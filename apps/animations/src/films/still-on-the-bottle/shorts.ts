@@ -5,7 +5,8 @@ const whole = (scene: string) => ({ scene, from: { at: 'start' }, to: { at: 'end
 
 /**
  * The film whole as a vertical (owner, 2026-11-19: the 9:16 at full length,
- * not a cut): every scene from its start to its end, back to back. It runs
+ * not a cut): every scene from its start to its end, back to back, the
+ * first from the guest's first word so it opens on his voice. It runs
  * past a short's 90 s (`film check --short` names it), by design.
  */
 export const shorts = [
@@ -14,7 +15,7 @@ export const shorts = [
     title: 'Still on the Bottle',
     hook: 'Could somebody fill my bottle?',
     spans: [
-      whole('cold'),
+      { scene: 'cold', from: { mark: 'bottle' }, to: { at: 'end' } },
       whole('question'),
       whole('milk'),
       whole('teeth'),
