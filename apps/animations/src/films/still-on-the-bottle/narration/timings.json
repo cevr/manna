@@ -1,0 +1,3318 @@
+{
+  "voice": "steward=uklw0mSGyyFcEsdp2z45,guest=TX3LPaxmHKxFdv7VOQHJ/eleven_v4/{\"stability\":0.5,\"similarity\":0.75}",
+  "scenes": {
+    "question": {
+      "hash": "27bc4294",
+      "file": "question.2c00184c924f.flac",
+      "duration": 13.07,
+      "words": [
+        {
+          "text": "How",
+          "start": 0,
+          "end": 0.24,
+          "voiced": {
+            "start": 0.08,
+            "end": 0.24
+          }
+        },
+        {
+          "text": "long",
+          "start": 0.32,
+          "end": 0.48,
+          "voiced": {
+            "start": 0.32,
+            "end": 0.48
+          }
+        },
+        {
+          "text": "have",
+          "start": 0.56,
+          "end": 0.64,
+          "voiced": {
+            "start": 0.56,
+            "end": 0.64
+          }
+        },
+        {
+          "text": "you",
+          "start": 0.68,
+          "end": 0.72,
+          "voiced": {
+            "start": 0.68,
+            "end": 0.72
+          }
+        },
+        {
+          "text": "been",
+          "start": 0.8,
+          "end": 0.88,
+          "voiced": {
+            "start": 0.8,
+            "end": 0.88
+          }
+        },
+        {
+          "text": "coming",
+          "start": 0.96,
+          "end": 1.2,
+          "voiced": {
+            "start": 0.96,
+            "end": 1.2
+          }
+        },
+        {
+          "text": "to",
+          "start": 1.24,
+          "end": 1.28,
+          "voiced": {
+            "start": 1.25,
+            "end": 1.28
+          }
+        },
+        {
+          "text": "this",
+          "start": 1.36,
+          "end": 1.44,
+          "voiced": {
+            "start": 1.36,
+            "end": 1.44
+          }
+        },
+        {
+          "text": "table?",
+          "start": 1.52,
+          "end": 1.88,
+          "voiced": {
+            "start": 1.54,
+            "end": 1.87
+          }
+        },
+        {
+          "text": "Years.",
+          "start": 2.88,
+          "end": 3.96,
+          "voiced": {
+            "start": 2.88,
+            "end": 3.45
+          }
+        },
+        {
+          "text": "Since",
+          "start": 4.608,
+          "end": 4.64,
+          "voiced": {
+            "start": 4.608,
+            "end": 4.64
+          }
+        },
+        {
+          "text": "I",
+          "start": 4.72,
+          "end": 4.8,
+          "voiced": {
+            "start": 4.73,
+            "end": 4.8
+          }
+        },
+        {
+          "text": "was",
+          "start": 4.88,
+          "end": 4.96,
+          "voiced": {
+            "start": 4.88,
+            "end": 4.96
+          }
+        },
+        {
+          "text": "small.",
+          "start": 5.16,
+          "end": 5.44,
+          "voiced": {
+            "start": 5.16,
+            "end": 5.39
+          }
+        },
+        {
+          "text": "But",
+          "start": 6.16,
+          "end": 6.24,
+          "voiced": {
+            "start": 6.17,
+            "end": 6.24
+          }
+        },
+        {
+          "text": "milk",
+          "start": 6.32,
+          "end": 6.56,
+          "voiced": {
+            "start": 6.32,
+            "end": 6.54
+          }
+        },
+        {
+          "text": "is",
+          "start": 6.64,
+          "end": 6.72,
+          "voiced": {
+            "start": 6.64,
+            "end": 6.72
+          }
+        },
+        {
+          "text": "good.",
+          "start": 6.8,
+          "end": 7.44,
+          "voiced": {
+            "start": 6.8,
+            "end": 7.07
+          }
+        },
+        {
+          "text": "It",
+          "start": 7.824,
+          "end": 7.84,
+          "voiced": {
+            "start": 7.824,
+            "end": 7.84
+          }
+        },
+        {
+          "text": "is",
+          "start": 7.92,
+          "end": 8,
+          "voiced": {
+            "start": 7.92,
+            "end": 8
+          }
+        },
+        {
+          "text": "the",
+          "start": 8.08,
+          "end": 8.16,
+          "voiced": {
+            "start": 8.08,
+            "end": 8.14
+          }
+        },
+        {
+          "text": "plain",
+          "start": 8.24,
+          "end": 8.56,
+          "voiced": {
+            "start": 8.34,
+            "end": 8.56
+          }
+        },
+        {
+          "text": "word",
+          "start": 8.72,
+          "end": 8.88,
+          "voiced": {
+            "start": 8.72,
+            "end": 8.88
+          }
+        },
+        {
+          "text": "of",
+          "start": 8.92,
+          "end": 8.96,
+          "voiced": {
+            "start": 8.92,
+            "end": 8.96
+          }
+        },
+        {
+          "text": "God,",
+          "start": 9.12,
+          "end": 9.84,
+          "voiced": {
+            "start": 9.12,
+            "end": 9.39
+          }
+        },
+        {
+          "text": "nothing",
+          "start": 10,
+          "end": 10.32,
+          "voiced": {
+            "start": 10,
+            "end": 10.32
+          }
+        },
+        {
+          "text": "mixed",
+          "start": 10.48,
+          "end": 10.64,
+          "voiced": {
+            "start": 10.53,
+            "end": 10.6
+          }
+        },
+        {
+          "text": "in.",
+          "start": 10.76,
+          "end": 10.96,
+          "voiced": {
+            "start": 10.96,
+            "end": 10.96
+          }
+        },
+        {
+          "text": "So",
+          "start": 11.52,
+          "end": 11.68,
+          "voiced": {
+            "start": 11.52,
+            "end": 11.68
+          }
+        },
+        {
+          "text": "what",
+          "start": 12,
+          "end": 12.08,
+          "voiced": {
+            "start": 12,
+            "end": 12.08
+          }
+        },
+        {
+          "text": "is",
+          "start": 12.16,
+          "end": 12.24,
+          "voiced": {
+            "start": 12.16,
+            "end": 12.24
+          }
+        },
+        {
+          "text": "wrong",
+          "start": 12.32,
+          "end": 12.48,
+          "voiced": {
+            "start": 12.32,
+            "end": 12.48
+          }
+        },
+        {
+          "text": "with",
+          "start": 12.56,
+          "end": 12.64,
+          "voiced": {
+            "start": 12.56,
+            "end": 12.62
+          }
+        },
+        {
+          "text": "milk?",
+          "start": 12.72,
+          "end": 13.07,
+          "voiced": {
+            "start": 12.72,
+            "end": 12.95
+          }
+        }
+      ],
+      "delivered": "d047b340"
+    },
+    "cold": {
+      "hash": "ae3053a8",
+      "file": "cold.6fb9df4d08ce.flac",
+      "duration": 8.33,
+      "words": [
+        {
+          "text": "Excuse",
+          "start": 0,
+          "end": 0.4,
+          "voiced": {
+            "start": 0.05,
+            "end": 0.4
+          }
+        },
+        {
+          "text": "me.",
+          "start": 0.48,
+          "end": 1.12,
+          "voiced": {
+            "start": 0.48,
+            "end": 0.65
+          }
+        },
+        {
+          "text": "Could",
+          "start": 1.728,
+          "end": 1.76,
+          "voiced": {
+            "start": 1.728,
+            "end": 1.76
+          }
+        },
+        {
+          "text": "somebody",
+          "start": 1.84,
+          "end": 2.08,
+          "voiced": {
+            "start": 1.84,
+            "end": 2.08
+          }
+        },
+        {
+          "text": "fill",
+          "start": 2.24,
+          "end": 2.32,
+          "voiced": {
+            "start": 2.29,
+            "end": 2.32
+          }
+        },
+        {
+          "text": "my",
+          "start": 2.4,
+          "end": 2.56,
+          "voiced": {
+            "start": 2.4,
+            "end": 2.56
+          }
+        },
+        {
+          "text": "bottle?",
+          "start": 2.6,
+          "end": 3.28,
+          "voiced": {
+            "start": 2.61,
+            "end": 2.98
+          }
+        },
+        {
+          "text": "With",
+          "start": 3.728,
+          "end": 3.76,
+          "voiced": {
+            "start": 3.728,
+            "end": 3.76
+          }
+        },
+        {
+          "text": "milk,",
+          "start": 3.84,
+          "end": 4.12,
+          "voiced": {
+            "start": 3.84,
+            "end": 4.1
+          }
+        },
+        {
+          "text": "please.",
+          "start": 4.16,
+          "end": 4.8,
+          "voiced": {
+            "start": 4.18,
+            "end": 4.55
+          }
+        },
+        {
+          "text": "Warm,",
+          "start": 5.2,
+          "end": 5.6,
+          "voiced": {
+            "start": 5.2,
+            "end": 5.6
+          }
+        },
+        {
+          "text": "if",
+          "start": 5.68,
+          "end": 5.76,
+          "voiced": {
+            "start": 5.68,
+            "end": 5.75
+          }
+        },
+        {
+          "text": "you",
+          "start": 5.84,
+          "end": 5.88,
+          "voiced": {
+            "start": 5.84,
+            "end": 5.88
+          }
+        },
+        {
+          "text": "have",
+          "start": 5.92,
+          "end": 6.08,
+          "voiced": {
+            "start": 5.92,
+            "end": 6.06
+          }
+        },
+        {
+          "text": "it.",
+          "start": 6.16,
+          "end": 6.56,
+          "voiced": {
+            "start": 6.16,
+            "end": 6.2
+          }
+        },
+        {
+          "text": "Why",
+          "start": 6.96,
+          "end": 7.12,
+          "voiced": {
+            "start": 6.98,
+            "end": 7.12
+          }
+        },
+        {
+          "text": "is",
+          "start": 7.2,
+          "end": 7.28,
+          "voiced": {
+            "start": 7.2,
+            "end": 7.28
+          }
+        },
+        {
+          "text": "everyone",
+          "start": 7.44,
+          "end": 7.6,
+          "voiced": {
+            "start": 7.44,
+            "end": 7.6
+          }
+        },
+        {
+          "text": "looking",
+          "start": 7.68,
+          "end": 7.92,
+          "voiced": {
+            "start": 7.68,
+            "end": 7.92
+          }
+        },
+        {
+          "text": "at",
+          "start": 8,
+          "end": 8.08,
+          "voiced": {
+            "start": 8,
+            "end": 8.07
+          }
+        },
+        {
+          "text": "me?",
+          "start": 8.2,
+          "end": 8.33,
+          "voiced": {
+            "start": 8.22,
+            "end": 8.31
+          }
+        }
+      ],
+      "delivered": "a81691f3"
+    },
+    "milk": {
+      "hash": "7c77987e",
+      "file": "milk.a837e9507156.flac",
+      "duration": 23.93,
+      "words": [
+        {
+          "text": "Nothing.",
+          "start": 0,
+          "end": 0.64,
+          "voiced": {
+            "start": 0.06,
+            "end": 0.56
+          }
+        },
+        {
+          "text": "Every",
+          "start": 1.6,
+          "end": 1.84,
+          "voiced": {
+            "start": 1.61,
+            "end": 1.84
+          }
+        },
+        {
+          "text": "guest",
+          "start": 1.92,
+          "end": 2.16,
+          "voiced": {
+            "start": 1.92,
+            "end": 2.16
+          }
+        },
+        {
+          "text": "at",
+          "start": 2.2,
+          "end": 2.24,
+          "voiced": {
+            "start": 2.2,
+            "end": 2.24
+          }
+        },
+        {
+          "text": "this",
+          "start": 2.32,
+          "end": 2.48,
+          "voiced": {
+            "start": 2.33,
+            "end": 2.48
+          }
+        },
+        {
+          "text": "table",
+          "start": 2.56,
+          "end": 2.88,
+          "voiced": {
+            "start": 2.56,
+            "end": 2.88
+          }
+        },
+        {
+          "text": "began",
+          "start": 2.96,
+          "end": 3.28,
+          "voiced": {
+            "start": 2.96,
+            "end": 3.28
+          }
+        },
+        {
+          "text": "with",
+          "start": 3.36,
+          "end": 3.44,
+          "voiced": {
+            "start": 3.36,
+            "end": 3.44
+          }
+        },
+        {
+          "text": "a",
+          "start": 3.52,
+          "end": 3.6,
+          "voiced": {
+            "start": 3.52,
+            "end": 3.58
+          }
+        },
+        {
+          "text": "cup.",
+          "start": 3.68,
+          "end": 4,
+          "voiced": {
+            "start": 3.68,
+            "end": 4
+          }
+        },
+        {
+          "text": "Nobody",
+          "start": 4.8,
+          "end": 5.12,
+          "voiced": {
+            "start": 4.8,
+            "end": 5.12
+          }
+        },
+        {
+          "text": "here",
+          "start": 5.2,
+          "end": 5.36,
+          "voiced": {
+            "start": 5.2,
+            "end": 5.36
+          }
+        },
+        {
+          "text": "is",
+          "start": 5.44,
+          "end": 5.52,
+          "voiced": {
+            "start": 5.44,
+            "end": 5.52
+          }
+        },
+        {
+          "text": "ashamed",
+          "start": 5.6,
+          "end": 6,
+          "voiced": {
+            "start": 5.6,
+            "end": 6
+          }
+        },
+        {
+          "text": "of",
+          "start": 6.08,
+          "end": 6.16,
+          "voiced": {
+            "start": 6.08,
+            "end": 6.16
+          }
+        },
+        {
+          "text": "one.",
+          "start": 6.24,
+          "end": 6.8,
+          "voiced": {
+            "start": 6.24,
+            "end": 6.46
+          }
+        },
+        {
+          "text": "Read",
+          "start": 7.2,
+          "end": 7.36,
+          "voiced": {
+            "start": 7.2,
+            "end": 7.36
+          }
+        },
+        {
+          "text": "what",
+          "start": 7.44,
+          "end": 7.52,
+          "voiced": {
+            "start": 7.44,
+            "end": 7.52
+          }
+        },
+        {
+          "text": "is",
+          "start": 7.6,
+          "end": 7.68,
+          "voiced": {
+            "start": 7.6,
+            "end": 7.68
+          }
+        },
+        {
+          "text": "written",
+          "start": 7.8,
+          "end": 7.92,
+          "voiced": {
+            "start": 7.8,
+            "end": 7.92
+          }
+        },
+        {
+          "text": "on",
+          "start": 8,
+          "end": 8.08,
+          "voiced": {
+            "start": 8,
+            "end": 8.08
+          }
+        },
+        {
+          "text": "yours.",
+          "start": 8.16,
+          "end": 8.68,
+          "voiced": {
+            "start": 8.16,
+            "end": 8.66
+          }
+        },
+        {
+          "text": "“As",
+          "start": 9.36,
+          "end": 9.44,
+          "voiced": {
+            "start": 9.36,
+            "end": 9.44
+          }
+        },
+        {
+          "text": "newborn",
+          "start": 9.52,
+          "end": 9.92,
+          "voiced": {
+            "start": 9.52,
+            "end": 9.92
+          }
+        },
+        {
+          "text": "babes,",
+          "start": 10,
+          "end": 10.64,
+          "voiced": {
+            "start": 10.01,
+            "end": 10.47
+          }
+        },
+        {
+          "text": "desire",
+          "start": 10.76,
+          "end": 11.12,
+          "voiced": {
+            "start": 10.76,
+            "end": 11.12
+          }
+        },
+        {
+          "text": "the",
+          "start": 11.2,
+          "end": 11.28,
+          "voiced": {
+            "start": 11.2,
+            "end": 11.28
+          }
+        },
+        {
+          "text": "sincere",
+          "start": 11.36,
+          "end": 11.92,
+          "voiced": {
+            "start": 11.36,
+            "end": 11.92
+          }
+        },
+        {
+          "text": "milk",
+          "start": 12.08,
+          "end": 12.32,
+          "voiced": {
+            "start": 12.08,
+            "end": 12.26
+          }
+        },
+        {
+          "text": "of",
+          "start": 12.36,
+          "end": 12.4,
+          "voiced": {
+            "start": 12.36,
+            "end": 12.4
+          }
+        },
+        {
+          "text": "the",
+          "start": 12.48,
+          "end": 12.56,
+          "voiced": {
+            "start": 12.49,
+            "end": 12.56
+          }
+        },
+        {
+          "text": "word,",
+          "start": 12.64,
+          "end": 13.2,
+          "voiced": {
+            "start": 12.64,
+            "end": 12.9
+          }
+        },
+        {
+          "text": "that",
+          "start": 13.28,
+          "end": 13.36,
+          "voiced": {
+            "start": 13.28,
+            "end": 13.36
+          }
+        },
+        {
+          "text": "ye",
+          "start": 13.44,
+          "end": 13.52,
+          "voiced": {
+            "start": 13.44,
+            "end": 13.52
+          }
+        },
+        {
+          "text": "may",
+          "start": 13.6,
+          "end": 13.68,
+          "voiced": {
+            "start": 13.6,
+            "end": 13.68
+          }
+        },
+        {
+          "text": "grow",
+          "start": 13.84,
+          "end": 14.08,
+          "voiced": {
+            "start": 13.86,
+            "end": 14.08
+          }
+        },
+        {
+          "text": "thereby.”",
+          "start": 14.16,
+          "end": 14.72,
+          "voiced": {
+            "start": 14.16,
+            "end": 14.6
+          }
+        },
+        {
+          "text": "There.",
+          "start": 15.776,
+          "end": 16.12,
+          "voiced": {
+            "start": 16.12,
+            "end": 16.12
+          }
+        },
+        {
+          "text": "So",
+          "start": 16.48,
+          "end": 16.64,
+          "voiced": {
+            "start": 16.48,
+            "end": 16.64
+          }
+        },
+        {
+          "text": "I'm",
+          "start": 16.88,
+          "end": 16.96,
+          "voiced": {
+            "start": 16.88,
+            "end": 16.96
+          }
+        },
+        {
+          "text": "right.",
+          "start": 17.04,
+          "end": 17.36,
+          "voiced": {
+            "start": 17.04,
+            "end": 17.21
+          }
+        },
+        {
+          "text": "You",
+          "start": 18.04,
+          "end": 18.08,
+          "voiced": {
+            "start": 18.04,
+            "end": 18.08
+          }
+        },
+        {
+          "text": "are.",
+          "start": 18.16,
+          "end": 18.68,
+          "voiced": {
+            "start": 18.16,
+            "end": 18.43
+          }
+        },
+        {
+          "text": "Right",
+          "start": 19.04,
+          "end": 19.2,
+          "voiced": {
+            "start": 19.04,
+            "end": 19.2
+          }
+        },
+        {
+          "text": "to",
+          "start": 19.28,
+          "end": 19.36,
+          "voiced": {
+            "start": 19.28,
+            "end": 19.36
+          }
+        },
+        {
+          "text": "the",
+          "start": 19.44,
+          "end": 19.48,
+          "voiced": {
+            "start": 19.44,
+            "end": 19.48
+          }
+        },
+        {
+          "text": "end",
+          "start": 19.52,
+          "end": 19.68,
+          "voiced": {
+            "start": 19.52,
+            "end": 19.68
+          }
+        },
+        {
+          "text": "of",
+          "start": 19.72,
+          "end": 19.76,
+          "voiced": {
+            "start": 19.72,
+            "end": 19.76
+          }
+        },
+        {
+          "text": "it.",
+          "start": 19.84,
+          "end": 20.24,
+          "voiced": {
+            "start": 19.84,
+            "end": 19.98
+          }
+        },
+        {
+          "text": "Grow.",
+          "start": 20.56,
+          "end": 21.52,
+          "voiced": {
+            "start": 20.56,
+            "end": 21.52
+          }
+        },
+        {
+          "text": "That",
+          "start": 21.712,
+          "end": 21.76,
+          "voiced": {
+            "start": 21.712,
+            "end": 21.76
+          }
+        },
+        {
+          "text": "is",
+          "start": 21.84,
+          "end": 21.92,
+          "voiced": {
+            "start": 21.84,
+            "end": 21.92
+          }
+        },
+        {
+          "text": "the",
+          "start": 22,
+          "end": 22.08,
+          "voiced": {
+            "start": 22.01,
+            "end": 22.08
+          }
+        },
+        {
+          "text": "word",
+          "start": 22.16,
+          "end": 22.32,
+          "voiced": {
+            "start": 22.16,
+            "end": 22.32
+          }
+        },
+        {
+          "text": "people",
+          "start": 22.4,
+          "end": 22.64,
+          "voiced": {
+            "start": 22.42,
+            "end": 22.64
+          }
+        },
+        {
+          "text": "drink",
+          "start": 22.72,
+          "end": 22.96,
+          "voiced": {
+            "start": 22.72,
+            "end": 22.96
+          }
+        },
+        {
+          "text": "right",
+          "start": 23.12,
+          "end": 23.36,
+          "voiced": {
+            "start": 23.12,
+            "end": 23.31
+          }
+        },
+        {
+          "text": "past.",
+          "start": 23.44,
+          "end": 23.93,
+          "voiced": {
+            "start": 23.44,
+            "end": 23.9
+          }
+        }
+      ],
+      "delivered": "6b90a88d"
+    },
+    "teeth": {
+      "hash": "377c4d55",
+      "file": "teeth.78da88514600.flac",
+      "duration": 32.89,
+      "words": [
+        {
+          "text": "What",
+          "start": 0,
+          "end": 0.16,
+          "voiced": {
+            "start": 0.03,
+            "end": 0.16
+          }
+        },
+        {
+          "text": "are",
+          "start": 0.2,
+          "end": 0.24,
+          "voiced": {
+            "start": 0.2,
+            "end": 0.24
+          }
+        },
+        {
+          "text": "those",
+          "start": 0.32,
+          "end": 0.56,
+          "voiced": {
+            "start": 0.32,
+            "end": 0.56
+          }
+        },
+        {
+          "text": "for?",
+          "start": 0.64,
+          "end": 0.96,
+          "voiced": {
+            "start": 0.64,
+            "end": 0.92
+          }
+        },
+        {
+          "text": "My",
+          "start": 2,
+          "end": 2.16,
+          "voiced": {
+            "start": 2,
+            "end": 2.15
+          }
+        },
+        {
+          "text": "teeth?",
+          "start": 2.24,
+          "end": 2.64,
+          "voiced": {
+            "start": 2.24,
+            "end": 2.45
+          }
+        },
+        {
+          "text": "Smiling,",
+          "start": 3.808,
+          "end": 4.4,
+          "voiced": {
+            "start": 3.808,
+            "end": 4.258
+          }
+        },
+        {
+          "text": "mostly.",
+          "start": 4.48,
+          "end": 4.96,
+          "voiced": {
+            "start": 4.48,
+            "end": 4.9
+          }
+        },
+        {
+          "text": "Milk",
+          "start": 6,
+          "end": 6.32,
+          "voiced": {
+            "start": 6,
+            "end": 6.32
+          }
+        },
+        {
+          "text": "grows",
+          "start": 6.4,
+          "end": 6.72,
+          "voiced": {
+            "start": 6.4,
+            "end": 6.72
+          }
+        },
+        {
+          "text": "them.",
+          "start": 6.84,
+          "end": 7.04,
+          "voiced": {
+            "start": 6.84,
+            "end": 6.95
+          }
+        },
+        {
+          "text": "And",
+          "start": 7.824,
+          "end": 7.84,
+          "voiced": {
+            "start": 7.824,
+            "end": 7.84
+          }
+        },
+        {
+          "text": "when",
+          "start": 7.92,
+          "end": 8,
+          "voiced": {
+            "start": 7.92,
+            "end": 8
+          }
+        },
+        {
+          "text": "teeth",
+          "start": 8.08,
+          "end": 8.32,
+          "voiced": {
+            "start": 8.1,
+            "end": 8.32
+          }
+        },
+        {
+          "text": "come,",
+          "start": 8.4,
+          "end": 8.96,
+          "voiced": {
+            "start": 8.4,
+            "end": 8.74
+          }
+        },
+        {
+          "text": "it",
+          "start": 9.04,
+          "end": 9.12,
+          "voiced": {
+            "start": 9.05,
+            "end": 9.12
+          }
+        },
+        {
+          "text": "is",
+          "start": 9.2,
+          "end": 9.28,
+          "voiced": {
+            "start": 9.2,
+            "end": 9.28
+          }
+        },
+        {
+          "text": "time",
+          "start": 9.44,
+          "end": 9.6,
+          "voiced": {
+            "start": 9.44,
+            "end": 9.6
+          }
+        },
+        {
+          "text": "for",
+          "start": 9.68,
+          "end": 9.76,
+          "voiced": {
+            "start": 9.68,
+            "end": 9.76
+          }
+        },
+        {
+          "text": "solid",
+          "start": 9.92,
+          "end": 10.24,
+          "voiced": {
+            "start": 9.92,
+            "end": 10.24
+          }
+        },
+        {
+          "text": "food.",
+          "start": 10.32,
+          "end": 10.72,
+          "voiced": {
+            "start": 10.32,
+            "end": 10.67
+          }
+        },
+        {
+          "text": "Chewing",
+          "start": 11.6,
+          "end": 12,
+          "voiced": {
+            "start": 11.6,
+            "end": 12
+          }
+        },
+        {
+          "text": "is",
+          "start": 12.24,
+          "end": 12.4,
+          "voiced": {
+            "start": 12.24,
+            "end": 12.4
+          }
+        },
+        {
+          "text": "thinking.",
+          "start": 12.56,
+          "end": 13.48,
+          "voiced": {
+            "start": 12.56,
+            "end": 12.98
+          }
+        },
+        {
+          "text": "Someone",
+          "start": 14,
+          "end": 14.24,
+          "voiced": {
+            "start": 14,
+            "end": 14.24
+          }
+        },
+        {
+          "text": "who",
+          "start": 14.32,
+          "end": 14.4,
+          "voiced": {
+            "start": 14.32,
+            "end": 14.4
+          }
+        },
+        {
+          "text": "only",
+          "start": 14.48,
+          "end": 14.72,
+          "voiced": {
+            "start": 14.48,
+            "end": 14.72
+          }
+        },
+        {
+          "text": "swallows",
+          "start": 14.8,
+          "end": 15.44,
+          "voiced": {
+            "start": 14.8,
+            "end": 15.44
+          }
+        },
+        {
+          "text": "never",
+          "start": 15.6,
+          "end": 15.84,
+          "voiced": {
+            "start": 15.6,
+            "end": 15.84
+          }
+        },
+        {
+          "text": "grows",
+          "start": 15.92,
+          "end": 16.24,
+          "voiced": {
+            "start": 15.92,
+            "end": 16.24
+          }
+        },
+        {
+          "text": "strong.",
+          "start": 16.48,
+          "end": 16.76,
+          "voiced": {
+            "start": 16.48,
+            "end": 16.68
+          }
+        },
+        {
+          "text": "Some",
+          "start": 17.6,
+          "end": 17.68,
+          "voiced": {
+            "start": 17.6,
+            "end": 17.68
+          }
+        },
+        {
+          "text": "people",
+          "start": 17.76,
+          "end": 18,
+          "voiced": {
+            "start": 17.79,
+            "end": 18
+          }
+        },
+        {
+          "text": "chew",
+          "start": 18.08,
+          "end": 18.32,
+          "voiced": {
+            "start": 18.08,
+            "end": 18.32
+          }
+        },
+        {
+          "text": "so",
+          "start": 18.48,
+          "end": 18.72,
+          "voiced": {
+            "start": 18.48,
+            "end": 18.72
+          }
+        },
+        {
+          "text": "hard",
+          "start": 18.8,
+          "end": 19.12,
+          "voiced": {
+            "start": 18.8,
+            "end": 19.12
+          }
+        },
+        {
+          "text": "they",
+          "start": 19.2,
+          "end": 19.36,
+          "voiced": {
+            "start": 19.2,
+            "end": 19.3
+          }
+        },
+        {
+          "text": "twist",
+          "start": 19.44,
+          "end": 19.68,
+          "voiced": {
+            "start": 19.44,
+            "end": 19.68
+          }
+        },
+        {
+          "text": "the",
+          "start": 19.76,
+          "end": 19.84,
+          "voiced": {
+            "start": 19.76,
+            "end": 19.84
+          }
+        },
+        {
+          "text": "whole",
+          "start": 19.92,
+          "end": 20.08,
+          "voiced": {
+            "start": 19.92,
+            "end": 20.08
+          }
+        },
+        {
+          "text": "thing.",
+          "start": 20.24,
+          "end": 20.64,
+          "voiced": {
+            "start": 20.27,
+            "end": 20.5
+          }
+        },
+        {
+          "text": "They",
+          "start": 21.52,
+          "end": 21.6,
+          "voiced": {
+            "start": 21.52,
+            "end": 21.6
+          }
+        },
+        {
+          "text": "do.",
+          "start": 21.68,
+          "end": 22.32,
+          "voiced": {
+            "start": 21.68,
+            "end": 21.98
+          }
+        },
+        {
+          "text": "They",
+          "start": 22.768,
+          "end": 22.8,
+          "voiced": {
+            "start": 22.768,
+            "end": 22.8
+          }
+        },
+        {
+          "text": "skip",
+          "start": 22.88,
+          "end": 23.12,
+          "voiced": {
+            "start": 22.88,
+            "end": 23.09
+          }
+        },
+        {
+          "text": "the",
+          "start": 23.16,
+          "end": 23.2,
+          "voiced": {
+            "start": 23.16,
+            "end": 23.2
+          }
+        },
+        {
+          "text": "first",
+          "start": 23.28,
+          "end": 23.52,
+          "voiced": {
+            "start": 23.28,
+            "end": 23.52
+          }
+        },
+        {
+          "text": "steps",
+          "start": 23.76,
+          "end": 24,
+          "voiced": {
+            "start": 23.76,
+            "end": 24
+          }
+        },
+        {
+          "text": "and",
+          "start": 24.16,
+          "end": 24.24,
+          "voiced": {
+            "start": 24.17,
+            "end": 24.24
+          }
+        },
+        {
+          "text": "fill",
+          "start": 24.4,
+          "end": 24.56,
+          "voiced": {
+            "start": 24.4,
+            "end": 24.56
+          }
+        },
+        {
+          "text": "the",
+          "start": 24.64,
+          "end": 24.72,
+          "voiced": {
+            "start": 24.64,
+            "end": 24.72
+          }
+        },
+        {
+          "text": "words",
+          "start": 24.8,
+          "end": 25.04,
+          "voiced": {
+            "start": 24.8,
+            "end": 25.04
+          }
+        },
+        {
+          "text": "with",
+          "start": 25.12,
+          "end": 25.2,
+          "voiced": {
+            "start": 25.13,
+            "end": 25.2
+          }
+        },
+        {
+          "text": "their",
+          "start": 25.28,
+          "end": 25.44,
+          "voiced": {
+            "start": 25.28,
+            "end": 25.44
+          }
+        },
+        {
+          "text": "own.",
+          "start": 25.52,
+          "end": 25.84,
+          "voiced": {
+            "start": 25.52,
+            "end": 25.76
+          }
+        },
+        {
+          "text": "That",
+          "start": 26.72,
+          "end": 26.88,
+          "voiced": {
+            "start": 26.72,
+            "end": 26.88
+          }
+        },
+        {
+          "text": "is",
+          "start": 26.92,
+          "end": 26.96,
+          "voiced": {
+            "start": 26.92,
+            "end": 26.96
+          }
+        },
+        {
+          "text": "why",
+          "start": 27.04,
+          "end": 27.2,
+          "voiced": {
+            "start": 27.04,
+            "end": 27.2
+          }
+        },
+        {
+          "text": "this",
+          "start": 27.28,
+          "end": 27.44,
+          "voiced": {
+            "start": 27.28,
+            "end": 27.44
+          }
+        },
+        {
+          "text": "table",
+          "start": 27.52,
+          "end": 27.84,
+          "voiced": {
+            "start": 27.52,
+            "end": 27.84
+          }
+        },
+        {
+          "text": "is",
+          "start": 27.92,
+          "end": 28,
+          "voiced": {
+            "start": 27.92,
+            "end": 28
+          }
+        },
+        {
+          "text": "served",
+          "start": 28.08,
+          "end": 28.4,
+          "voiced": {
+            "start": 28.08,
+            "end": 28.37
+          }
+        },
+        {
+          "text": "in",
+          "start": 28.48,
+          "end": 28.56,
+          "voiced": {
+            "start": 28.48,
+            "end": 28.56
+          }
+        },
+        {
+          "text": "order.",
+          "start": 28.72,
+          "end": 29.44,
+          "voiced": {
+            "start": 28.72,
+            "end": 29.05
+          }
+        },
+        {
+          "text": "One",
+          "start": 29.92,
+          "end": 30.08,
+          "voiced": {
+            "start": 29.92,
+            "end": 30.08
+          }
+        },
+        {
+          "text": "plain",
+          "start": 30.16,
+          "end": 30.4,
+          "voiced": {
+            "start": 30.16,
+            "end": 30.4
+          }
+        },
+        {
+          "text": "truth,",
+          "start": 30.48,
+          "end": 31.16,
+          "voiced": {
+            "start": 30.48,
+            "end": 30.85
+          }
+        },
+        {
+          "text": "then",
+          "start": 31.568,
+          "end": 31.6,
+          "voiced": {
+            "start": 31.568,
+            "end": 31.6
+          }
+        },
+        {
+          "text": "the",
+          "start": 31.64,
+          "end": 31.68,
+          "voiced": {
+            "start": 31.64,
+            "end": 31.68
+          }
+        },
+        {
+          "text": "next",
+          "start": 31.76,
+          "end": 32,
+          "voiced": {
+            "start": 31.76,
+            "end": 32
+          }
+        },
+        {
+          "text": "one",
+          "start": 32.08,
+          "end": 32.24,
+          "voiced": {
+            "start": 32.08,
+            "end": 32.24
+          }
+        },
+        {
+          "text": "laid",
+          "start": 32.32,
+          "end": 32.48,
+          "voiced": {
+            "start": 32.32,
+            "end": 32.48
+          }
+        },
+        {
+          "text": "on",
+          "start": 32.56,
+          "end": 32.64,
+          "voiced": {
+            "start": 32.56,
+            "end": 32.64
+          }
+        },
+        {
+          "text": "it.",
+          "start": 32.72,
+          "end": 32.89,
+          "voiced": {
+            "start": 32.72,
+            "end": 32.87
+          }
+        }
+      ],
+      "delivered": "08433e45"
+    },
+    "dish": {
+      "hash": "1ee55388",
+      "file": "dish.b79bab1e8b2f.flac",
+      "duration": 32.04,
+      "words": [
+        {
+          "text": "Fine.",
+          "start": 0,
+          "end": 0.48,
+          "voiced": {
+            "start": 0.13,
+            "end": 0.48
+          }
+        },
+        {
+          "text": "Then",
+          "start": 1.568,
+          "end": 1.6,
+          "voiced": {
+            "start": 1.568,
+            "end": 1.6
+          }
+        },
+        {
+          "text": "bring",
+          "start": 1.68,
+          "end": 1.84,
+          "voiced": {
+            "start": 1.68,
+            "end": 1.84
+          }
+        },
+        {
+          "text": "me",
+          "start": 1.92,
+          "end": 2,
+          "voiced": {
+            "start": 1.92,
+            "end": 2
+          }
+        },
+        {
+          "text": "the",
+          "start": 2.08,
+          "end": 2.2,
+          "voiced": {
+            "start": 2.08,
+            "end": 2.2
+          }
+        },
+        {
+          "text": "hardest",
+          "start": 2.32,
+          "end": 2.72,
+          "voiced": {
+            "start": 2.32,
+            "end": 2.72
+          }
+        },
+        {
+          "text": "dish",
+          "start": 2.84,
+          "end": 2.96,
+          "voiced": {
+            "start": 2.84,
+            "end": 2.96
+          }
+        },
+        {
+          "text": "you",
+          "start": 3.04,
+          "end": 3.12,
+          "voiced": {
+            "start": 3.04,
+            "end": 3.12
+          }
+        },
+        {
+          "text": "have.",
+          "start": 3.2,
+          "end": 3.56,
+          "voiced": {
+            "start": 3.2,
+            "end": 3.4
+          }
+        },
+        {
+          "text": "Straight",
+          "start": 4.32,
+          "end": 4.56,
+          "voiced": {
+            "start": 4.32,
+            "end": 4.56
+          }
+        },
+        {
+          "text": "from",
+          "start": 4.64,
+          "end": 4.72,
+          "voiced": {
+            "start": 4.64,
+            "end": 4.72
+          }
+        },
+        {
+          "text": "the",
+          "start": 4.76,
+          "end": 4.8,
+          "voiced": {
+            "start": 4.76,
+            "end": 4.8
+          }
+        },
+        {
+          "text": "bottle?",
+          "start": 4.88,
+          "end": 5.28,
+          "voiced": {
+            "start": 4.88,
+            "end": 5.22
+          }
+        },
+        {
+          "text": "Let's",
+          "start": 6.32,
+          "end": 6.48,
+          "voiced": {
+            "start": 6.34,
+            "end": 6.48
+          }
+        },
+        {
+          "text": "start",
+          "start": 6.6,
+          "end": 6.72,
+          "voiced": {
+            "start": 6.6,
+            "end": 6.72
+          }
+        },
+        {
+          "text": "you",
+          "start": 6.8,
+          "end": 6.88,
+          "voiced": {
+            "start": 6.8,
+            "end": 6.88
+          }
+        },
+        {
+          "text": "on",
+          "start": 6.96,
+          "end": 7.04,
+          "voiced": {
+            "start": 6.96,
+            "end": 7.04
+          }
+        },
+        {
+          "text": "bread.",
+          "start": 7.12,
+          "end": 7.76,
+          "voiced": {
+            "start": 7.12,
+            "end": 7.44
+          }
+        },
+        {
+          "text": "Bread?",
+          "start": 8.14,
+          "end": 8.84,
+          "voiced": {
+            "start": 8.14,
+            "end": 8.59
+          }
+        },
+        {
+          "text": "I",
+          "start": 9.184,
+          "end": 9.2,
+          "voiced": {
+            "start": 9.184,
+            "end": 9.2
+          }
+        },
+        {
+          "text": "was",
+          "start": 9.28,
+          "end": 9.36,
+          "voiced": {
+            "start": 9.28,
+            "end": 9.36
+          }
+        },
+        {
+          "text": "promised",
+          "start": 9.44,
+          "end": 9.76,
+          "voiced": {
+            "start": 9.46,
+            "end": 9.73
+          }
+        },
+        {
+          "text": "a",
+          "start": 9.8,
+          "end": 9.84,
+          "voiced": {
+            "start": 9.8,
+            "end": 9.84
+          }
+        },
+        {
+          "text": "feast.",
+          "start": 10,
+          "end": 10.76,
+          "voiced": {
+            "start": 10.06,
+            "end": 10.48
+          }
+        },
+        {
+          "text": "Can",
+          "start": 11.16,
+          "end": 11.2,
+          "voiced": {
+            "start": 11.16,
+            "end": 11.2
+          }
+        },
+        {
+          "text": "you",
+          "start": 11.28,
+          "end": 11.36,
+          "voiced": {
+            "start": 11.28,
+            "end": 11.36
+          }
+        },
+        {
+          "text": "add?",
+          "start": 11.44,
+          "end": 12.08,
+          "voiced": {
+            "start": 11.44,
+            "end": 11.69
+          }
+        },
+        {
+          "text": "Of",
+          "start": 12.16,
+          "end": 12.24,
+          "voiced": {
+            "start": 12.16,
+            "end": 12.24
+          }
+        },
+        {
+          "text": "course.",
+          "start": 12.32,
+          "end": 12.84,
+          "voiced": {
+            "start": 12.34,
+            "end": 12.68
+          }
+        },
+        {
+          "text": "The",
+          "start": 13.28,
+          "end": 13.36,
+          "voiced": {
+            "start": 13.28,
+            "end": 13.36
+          }
+        },
+        {
+          "text": "hardest",
+          "start": 13.44,
+          "end": 13.76,
+          "voiced": {
+            "start": 13.44,
+            "end": 13.76
+          }
+        },
+        {
+          "text": "sum",
+          "start": 13.84,
+          "end": 14.16,
+          "voiced": {
+            "start": 13.84,
+            "end": 14.16
+          }
+        },
+        {
+          "text": "anyone",
+          "start": 14.24,
+          "end": 14.56,
+          "voiced": {
+            "start": 14.25,
+            "end": 14.56
+          }
+        },
+        {
+          "text": "ever",
+          "start": 14.8,
+          "end": 14.96,
+          "voiced": {
+            "start": 14.8,
+            "end": 14.96
+          }
+        },
+        {
+          "text": "solved",
+          "start": 15.12,
+          "end": 15.52,
+          "voiced": {
+            "start": 15.12,
+            "end": 15.52
+          }
+        },
+        {
+          "text": "is",
+          "start": 15.68,
+          "end": 15.84,
+          "voiced": {
+            "start": 15.74,
+            "end": 15.84
+          }
+        },
+        {
+          "text": "only",
+          "start": 16,
+          "end": 16.16,
+          "voiced": {
+            "start": 16,
+            "end": 16.16
+          }
+        },
+        {
+          "text": "those",
+          "start": 16.24,
+          "end": 16.48,
+          "voiced": {
+            "start": 16.24,
+            "end": 16.48
+          }
+        },
+        {
+          "text": "first",
+          "start": 16.64,
+          "end": 16.88,
+          "voiced": {
+            "start": 16.64,
+            "end": 16.88
+          }
+        },
+        {
+          "text": "sums,",
+          "start": 16.96,
+          "end": 17.6,
+          "voiced": {
+            "start": 16.96,
+            "end": 17.43
+          }
+        },
+        {
+          "text": "combined.",
+          "start": 17.68,
+          "end": 18.76,
+          "voiced": {
+            "start": 17.68,
+            "end": 18.3
+          }
+        },
+        {
+          "text": "Solid",
+          "start": 19.28,
+          "end": 19.6,
+          "voiced": {
+            "start": 19.28,
+            "end": 19.6
+          }
+        },
+        {
+          "text": "food",
+          "start": 19.68,
+          "end": 19.92,
+          "voiced": {
+            "start": 19.68,
+            "end": 19.92
+          }
+        },
+        {
+          "text": "is",
+          "start": 20,
+          "end": 20.08,
+          "voiced": {
+            "start": 20,
+            "end": 20.08
+          }
+        },
+        {
+          "text": "the",
+          "start": 20.12,
+          "end": 20.16,
+          "voiced": {
+            "start": 20.12,
+            "end": 20.16
+          }
+        },
+        {
+          "text": "same.",
+          "start": 20.24,
+          "end": 21,
+          "voiced": {
+            "start": 20.24,
+            "end": 20.62
+          }
+        },
+        {
+          "text": "It",
+          "start": 21.488,
+          "end": 21.52,
+          "voiced": {
+            "start": 21.488,
+            "end": 21.52
+          }
+        },
+        {
+          "text": "leaves",
+          "start": 21.6,
+          "end": 21.76,
+          "voiced": {
+            "start": 21.6,
+            "end": 21.76
+          }
+        },
+        {
+          "text": "out",
+          "start": 21.84,
+          "end": 22,
+          "voiced": {
+            "start": 21.84,
+            "end": 22
+          }
+        },
+        {
+          "text": "nothing",
+          "start": 22.16,
+          "end": 22.56,
+          "voiced": {
+            "start": 22.16,
+            "end": 22.56
+          }
+        },
+        {
+          "text": "that",
+          "start": 22.64,
+          "end": 22.72,
+          "voiced": {
+            "start": 22.64,
+            "end": 22.71
+          }
+        },
+        {
+          "text": "was",
+          "start": 22.8,
+          "end": 22.88,
+          "voiced": {
+            "start": 22.8,
+            "end": 22.88
+          }
+        },
+        {
+          "text": "in",
+          "start": 22.92,
+          "end": 22.96,
+          "voiced": {
+            "start": 22.92,
+            "end": 22.96
+          }
+        },
+        {
+          "text": "the",
+          "start": 23.04,
+          "end": 23.08,
+          "voiced": {
+            "start": 23.04,
+            "end": 23.08
+          }
+        },
+        {
+          "text": "milk.",
+          "start": 23.12,
+          "end": 23.8,
+          "voiced": {
+            "start": 23.12,
+            "end": 23.46
+          }
+        },
+        {
+          "text": "It",
+          "start": 24.288,
+          "end": 24.32,
+          "voiced": {
+            "start": 24.288,
+            "end": 24.32
+          }
+        },
+        {
+          "text": "has",
+          "start": 24.4,
+          "end": 24.64,
+          "voiced": {
+            "start": 24.4,
+            "end": 24.56
+          }
+        },
+        {
+          "text": "all",
+          "start": 24.72,
+          "end": 24.8,
+          "voiced": {
+            "start": 24.72,
+            "end": 24.8
+          }
+        },
+        {
+          "text": "of",
+          "start": 24.88,
+          "end": 24.96,
+          "voiced": {
+            "start": 24.88,
+            "end": 24.96
+          }
+        },
+        {
+          "text": "it,",
+          "start": 25.04,
+          "end": 25.68,
+          "voiced": {
+            "start": 25.04,
+            "end": 25.17
+          }
+        },
+        {
+          "text": "and",
+          "start": 25.88,
+          "end": 25.92,
+          "voiced": {
+            "start": 25.88,
+            "end": 25.92
+          }
+        },
+        {
+          "text": "more.",
+          "start": 26.12,
+          "end": 26.64,
+          "voiced": {
+            "start": 26.12,
+            "end": 26.3
+          }
+        },
+        {
+          "text": "So",
+          "start": 27.2,
+          "end": 27.28,
+          "voiced": {
+            "start": 27.2,
+            "end": 27.28
+          }
+        },
+        {
+          "text": "I",
+          "start": 27.52,
+          "end": 27.68,
+          "voiced": {
+            "start": 27.52,
+            "end": 27.66
+          }
+        },
+        {
+          "text": "keep",
+          "start": 27.76,
+          "end": 27.84,
+          "voiced": {
+            "start": 27.77,
+            "end": 27.84
+          }
+        },
+        {
+          "text": "the",
+          "start": 27.92,
+          "end": 27.96,
+          "voiced": {
+            "start": 27.93,
+            "end": 27.96
+          }
+        },
+        {
+          "text": "milk.",
+          "start": 28,
+          "end": 28.52,
+          "voiced": {
+            "start": 28,
+            "end": 28.2
+          }
+        },
+        {
+          "text": "You",
+          "start": 28.8,
+          "end": 28.96,
+          "voiced": {
+            "start": 28.8,
+            "end": 28.96
+          }
+        },
+        {
+          "text": "never",
+          "start": 29.04,
+          "end": 29.28,
+          "voiced": {
+            "start": 29.04,
+            "end": 29.28
+          }
+        },
+        {
+          "text": "lose",
+          "start": 29.4,
+          "end": 29.52,
+          "voiced": {
+            "start": 29.4,
+            "end": 29.52
+          }
+        },
+        {
+          "text": "it.",
+          "start": 29.6,
+          "end": 30.24,
+          "voiced": {
+            "start": 29.6,
+            "end": 29.69
+          }
+        },
+        {
+          "text": "You",
+          "start": 30.32,
+          "end": 30.4,
+          "voiced": {
+            "start": 30.32,
+            "end": 30.4
+          }
+        },
+        {
+          "text": "just",
+          "start": 30.48,
+          "end": 30.64,
+          "voiced": {
+            "start": 30.48,
+            "end": 30.64
+          }
+        },
+        {
+          "text": "stop",
+          "start": 30.8,
+          "end": 30.96,
+          "voiced": {
+            "start": 30.8,
+            "end": 30.96
+          }
+        },
+        {
+          "text": "living",
+          "start": 31.04,
+          "end": 31.28,
+          "voiced": {
+            "start": 31.04,
+            "end": 31.28
+          }
+        },
+        {
+          "text": "on",
+          "start": 31.32,
+          "end": 31.36,
+          "voiced": {
+            "start": 31.32,
+            "end": 31.36
+          }
+        },
+        {
+          "text": "it",
+          "start": 31.44,
+          "end": 31.52,
+          "voiced": {
+            "start": 31.44,
+            "end": 31.52
+          }
+        },
+        {
+          "text": "alone.",
+          "start": 31.64,
+          "end": 32.04,
+          "voiced": {
+            "start": 31.64,
+            "end": 32.03
+          }
+        }
+      ],
+      "delivered": "28bfaa78"
+    },
+    "thesis": {
+      "hash": "e4087974",
+      "file": "thesis.2793b73f34b1.flac",
+      "duration": 4.98,
+      "words": [
+        {
+          "text": "“Grow",
+          "start": 0,
+          "end": 0.32,
+          "voiced": {
+            "start": 0.03,
+            "end": 0.32
+          }
+        },
+        {
+          "text": "in",
+          "start": 0.4,
+          "end": 0.48,
+          "voiced": {
+            "start": 0.4,
+            "end": 0.48
+          }
+        },
+        {
+          "text": "grace,",
+          "start": 0.56,
+          "end": 1.12,
+          "voiced": {
+            "start": 0.56,
+            "end": 1.12
+          }
+        },
+        {
+          "text": "and",
+          "start": 1.44,
+          "end": 1.68,
+          "voiced": {
+            "start": 1.46,
+            "end": 1.68
+          }
+        },
+        {
+          "text": "in",
+          "start": 1.76,
+          "end": 1.84,
+          "voiced": {
+            "start": 1.76,
+            "end": 1.84
+          }
+        },
+        {
+          "text": "the",
+          "start": 1.88,
+          "end": 1.92,
+          "voiced": {
+            "start": 1.88,
+            "end": 1.92
+          }
+        },
+        {
+          "text": "knowledge",
+          "start": 2,
+          "end": 2.4,
+          "voiced": {
+            "start": 2,
+            "end": 2.4
+          }
+        },
+        {
+          "text": "of",
+          "start": 2.44,
+          "end": 2.48,
+          "voiced": {
+            "start": 2.44,
+            "end": 2.48
+          }
+        },
+        {
+          "text": "our",
+          "start": 2.56,
+          "end": 2.64,
+          "voiced": {
+            "start": 2.56,
+            "end": 2.64
+          }
+        },
+        {
+          "text": "Lord",
+          "start": 2.8,
+          "end": 3.12,
+          "voiced": {
+            "start": 2.8,
+            "end": 3.12
+          }
+        },
+        {
+          "text": "and",
+          "start": 3.2,
+          "end": 3.28,
+          "voiced": {
+            "start": 3.2,
+            "end": 3.28
+          }
+        },
+        {
+          "text": "Saviour",
+          "start": 3.44,
+          "end": 3.84,
+          "voiced": {
+            "start": 3.44,
+            "end": 3.84
+          }
+        },
+        {
+          "text": "Jesus",
+          "start": 4.08,
+          "end": 4.4,
+          "voiced": {
+            "start": 4.08,
+            "end": 4.4
+          }
+        },
+        {
+          "text": "Christ.”",
+          "start": 4.48,
+          "end": 4.98,
+          "voiced": {
+            "start": 4.48,
+            "end": 4.96
+          }
+        }
+      ],
+      "delivered": "03dbe68d"
+    },
+    "turn": {
+      "hash": "27fa1068",
+      "file": "turn.b13932f89911.flac",
+      "duration": 28.38,
+      "words": [
+        {
+          "text": "You",
+          "start": 0,
+          "end": 0.16,
+          "voiced": {
+            "start": 0.11,
+            "end": 0.16
+          }
+        },
+        {
+          "text": "want",
+          "start": 0.24,
+          "end": 0.32,
+          "voiced": {
+            "start": 0.24,
+            "end": 0.32
+          }
+        },
+        {
+          "text": "the",
+          "start": 0.36,
+          "end": 0.4,
+          "voiced": {
+            "start": 0.38,
+            "end": 0.4
+          }
+        },
+        {
+          "text": "real",
+          "start": 0.48,
+          "end": 0.64,
+          "voiced": {
+            "start": 0.48,
+            "end": 0.64
+          }
+        },
+        {
+          "text": "reason?",
+          "start": 0.72,
+          "end": 1.92,
+          "voiced": {
+            "start": 0.72,
+            "end": 1.09
+          }
+        },
+        {
+          "text": "I",
+          "start": 2.52,
+          "end": 2.552,
+          "voiced": {
+            "start": 2.52,
+            "end": 2.552
+          }
+        },
+        {
+          "text": "was",
+          "start": 2.632,
+          "end": 2.712,
+          "voiced": {
+            "start": 2.632,
+            "end": 2.712
+          }
+        },
+        {
+          "text": "a",
+          "start": 2.739,
+          "end": 2.765,
+          "voiced": {
+            "start": 2.739,
+            "end": 2.765
+          }
+        },
+        {
+          "text": "boy.",
+          "start": 2.792,
+          "end": 3.219,
+          "voiced": {
+            "start": 2.792,
+            "end": 3.122
+          }
+        },
+        {
+          "text": "Somebody",
+          "start": 4.792,
+          "end": 5.112,
+          "voiced": {
+            "start": 4.792,
+            "end": 5.112
+          }
+        },
+        {
+          "text": "held",
+          "start": 5.192,
+          "end": 5.272,
+          "voiced": {
+            "start": 5.192,
+            "end": 5.272
+          }
+        },
+        {
+          "text": "a",
+          "start": 5.352,
+          "end": 5.432,
+          "voiced": {
+            "start": 5.352,
+            "end": 5.402
+          }
+        },
+        {
+          "text": "cup",
+          "start": 5.512,
+          "end": 5.672,
+          "voiced": {
+            "start": 5.512,
+            "end": 5.642
+          }
+        },
+        {
+          "text": "like",
+          "start": 5.752,
+          "end": 5.912,
+          "voiced": {
+            "start": 5.752,
+            "end": 5.862
+          }
+        },
+        {
+          "text": "this",
+          "start": 5.992,
+          "end": 6.232,
+          "voiced": {
+            "start": 5.992,
+            "end": 6.232
+          }
+        },
+        {
+          "text": "out",
+          "start": 6.312,
+          "end": 6.392,
+          "voiced": {
+            "start": 6.312,
+            "end": 6.382
+          }
+        },
+        {
+          "text": "to",
+          "start": 6.472,
+          "end": 6.552,
+          "voiced": {
+            "start": 6.472,
+            "end": 6.552
+          }
+        },
+        {
+          "text": "me,",
+          "start": 6.672,
+          "end": 7.432,
+          "voiced": {
+            "start": 6.672,
+            "end": 6.802
+          }
+        },
+        {
+          "text": "and",
+          "start": 7.499,
+          "end": 7.512,
+          "voiced": {
+            "start": 7.512,
+            "end": 7.512
+          }
+        },
+        {
+          "text": "it",
+          "start": 7.592,
+          "end": 7.632,
+          "voiced": {
+            "start": 7.592,
+            "end": 7.632
+          }
+        },
+        {
+          "text": "was",
+          "start": 7.672,
+          "end": 7.752,
+          "voiced": {
+            "start": 7.672,
+            "end": 7.752
+          }
+        },
+        {
+          "text": "the",
+          "start": 7.832,
+          "end": 7.992,
+          "voiced": {
+            "start": 7.832,
+            "end": 7.912
+          }
+        },
+        {
+          "text": "first",
+          "start": 8.112,
+          "end": 8.232,
+          "voiced": {
+            "start": 8.112,
+            "end": 8.232
+          }
+        },
+        {
+          "text": "time",
+          "start": 8.312,
+          "end": 8.632,
+          "voiced": {
+            "start": 8.332,
+            "end": 8.632
+          }
+        },
+        {
+          "text": "I",
+          "start": 8.712,
+          "end": 8.872,
+          "voiced": {
+            "start": 8.722,
+            "end": 8.872
+          }
+        },
+        {
+          "text": "knew",
+          "start": 8.952,
+          "end": 9.112,
+          "voiced": {
+            "start": 8.952,
+            "end": 9.112
+          }
+        },
+        {
+          "text": "the",
+          "start": 9.192,
+          "end": 9.272,
+          "voiced": {
+            "start": 9.202,
+            "end": 9.272
+          }
+        },
+        {
+          "text": "Lord",
+          "start": 9.352,
+          "end": 9.592,
+          "voiced": {
+            "start": 9.352,
+            "end": 9.582
+          }
+        },
+        {
+          "text": "was",
+          "start": 9.672,
+          "end": 9.752,
+          "voiced": {
+            "start": 9.672,
+            "end": 9.752
+          }
+        },
+        {
+          "text": "good.",
+          "start": 9.912,
+          "end": 10.392,
+          "voiced": {
+            "start": 9.922,
+            "end": 10.082
+          }
+        },
+        {
+          "text": "And",
+          "start": 11.336,
+          "end": 11.352,
+          "voiced": {
+            "start": 11.346,
+            "end": 11.352
+          }
+        },
+        {
+          "text": "I'm",
+          "start": 11.432,
+          "end": 11.512,
+          "voiced": {
+            "start": 11.432,
+            "end": 11.512
+          }
+        },
+        {
+          "text": "afraid",
+          "start": 11.632,
+          "end": 11.992,
+          "voiced": {
+            "start": 11.632,
+            "end": 11.992
+          }
+        },
+        {
+          "text": "that",
+          "start": 12.112,
+          "end": 12.232,
+          "voiced": {
+            "start": 12.112,
+            "end": 12.182
+          }
+        },
+        {
+          "text": "if",
+          "start": 12.472,
+          "end": 12.552,
+          "voiced": {
+            "start": 12.482,
+            "end": 12.552
+          }
+        },
+        {
+          "text": "I",
+          "start": 12.632,
+          "end": 12.712,
+          "voiced": {
+            "start": 12.632,
+            "end": 12.712
+          }
+        },
+        {
+          "text": "move",
+          "start": 12.792,
+          "end": 12.952,
+          "voiced": {
+            "start": 12.792,
+            "end": 12.952
+          }
+        },
+        {
+          "text": "on,",
+          "start": 13.032,
+          "end": 13.352,
+          "voiced": {
+            "start": 13.032,
+            "end": 13.332
+          }
+        },
+        {
+          "text": "I'll",
+          "start": 14.056,
+          "end": 14.152,
+          "voiced": {
+            "start": 14.066,
+            "end": 14.152
+          }
+        },
+        {
+          "text": "leave",
+          "start": 14.232,
+          "end": 14.392,
+          "voiced": {
+            "start": 14.232,
+            "end": 14.392
+          }
+        },
+        {
+          "text": "that",
+          "start": 14.472,
+          "end": 14.552,
+          "voiced": {
+            "start": 14.472,
+            "end": 14.542
+          }
+        },
+        {
+          "text": "behind.",
+          "start": 14.632,
+          "end": 15.252,
+          "voiced": {
+            "start": 14.632,
+            "end": 15.012
+          }
+        },
+        {
+          "text": "You",
+          "start": 15.912,
+          "end": 15.992,
+          "voiced": {
+            "start": 15.912,
+            "end": 15.992
+          }
+        },
+        {
+          "text": "won't.",
+          "start": 16.072,
+          "end": 16.472,
+          "voiced": {
+            "start": 16.072,
+            "end": 16.442
+          }
+        },
+        {
+          "text": "It",
+          "start": 17.336,
+          "end": 17.352,
+          "voiced": {
+            "start": 17.336,
+            "end": 17.352
+          }
+        },
+        {
+          "text": "is",
+          "start": 17.432,
+          "end": 17.512,
+          "voiced": {
+            "start": 17.432,
+            "end": 17.512
+          }
+        },
+        {
+          "text": "the",
+          "start": 17.592,
+          "end": 17.672,
+          "voiced": {
+            "start": 17.592,
+            "end": 17.672
+          }
+        },
+        {
+          "text": "same",
+          "start": 17.752,
+          "end": 17.992,
+          "voiced": {
+            "start": 17.752,
+            "end": 17.992
+          }
+        },
+        {
+          "text": "Lord",
+          "start": 18.152,
+          "end": 18.472,
+          "voiced": {
+            "start": 18.152,
+            "end": 18.472
+          }
+        },
+        {
+          "text": "in",
+          "start": 18.552,
+          "end": 18.632,
+          "voiced": {
+            "start": 18.552,
+            "end": 18.632
+          }
+        },
+        {
+          "text": "every",
+          "start": 18.872,
+          "end": 19.112,
+          "voiced": {
+            "start": 18.872,
+            "end": 19.112
+          }
+        },
+        {
+          "text": "dish",
+          "start": 19.272,
+          "end": 19.512,
+          "voiced": {
+            "start": 19.272,
+            "end": 19.512
+          }
+        },
+        {
+          "text": "on",
+          "start": 19.592,
+          "end": 19.672,
+          "voiced": {
+            "start": 19.592,
+            "end": 19.672
+          }
+        },
+        {
+          "text": "this",
+          "start": 19.752,
+          "end": 19.832,
+          "voiced": {
+            "start": 19.752,
+            "end": 19.832
+          }
+        },
+        {
+          "text": "table.",
+          "start": 19.912,
+          "end": 20.712,
+          "voiced": {
+            "start": 19.932,
+            "end": 20.302
+          }
+        },
+        {
+          "text": "Only",
+          "start": 21.368,
+          "end": 21.432,
+          "voiced": {
+            "start": 21.368,
+            "end": 21.432
+          }
+        },
+        {
+          "text": "more",
+          "start": 21.592,
+          "end": 21.832,
+          "voiced": {
+            "start": 21.592,
+            "end": 21.832
+          }
+        },
+        {
+          "text": "of",
+          "start": 21.872,
+          "end": 21.912,
+          "voiced": {
+            "start": 21.872,
+            "end": 21.912
+          }
+        },
+        {
+          "text": "him.",
+          "start": 21.992,
+          "end": 22.312,
+          "voiced": {
+            "start": 21.992,
+            "end": 22.242
+          }
+        },
+        {
+          "text": "And",
+          "start": 23.32,
+          "end": 23.352,
+          "voiced": {
+            "start": 23.32,
+            "end": 23.352
+          }
+        },
+        {
+          "text": "every",
+          "start": 23.512,
+          "end": 23.752,
+          "voiced": {
+            "start": 23.512,
+            "end": 23.752
+          }
+        },
+        {
+          "text": "dish",
+          "start": 23.832,
+          "end": 24.072,
+          "voiced": {
+            "start": 23.832,
+            "end": 24.072
+          }
+        },
+        {
+          "text": "here",
+          "start": 24.232,
+          "end": 24.392,
+          "voiced": {
+            "start": 24.232,
+            "end": 24.392
+          }
+        },
+        {
+          "text": "is",
+          "start": 24.472,
+          "end": 24.632,
+          "voiced": {
+            "start": 24.492,
+            "end": 24.632
+          }
+        },
+        {
+          "text": "served",
+          "start": 24.712,
+          "end": 25.032,
+          "voiced": {
+            "start": 24.712,
+            "end": 25.032
+          }
+        },
+        {
+          "text": "in",
+          "start": 25.112,
+          "end": 25.192,
+          "voiced": {
+            "start": 25.112,
+            "end": 25.192
+          }
+        },
+        {
+          "text": "one",
+          "start": 25.352,
+          "end": 25.512,
+          "voiced": {
+            "start": 25.352,
+            "end": 25.512
+          }
+        },
+        {
+          "text": "light,",
+          "start": 25.592,
+          "end": 26.312,
+          "voiced": {
+            "start": 25.592,
+            "end": 25.922
+          }
+        },
+        {
+          "text": "the",
+          "start": 26.852,
+          "end": 26.872,
+          "voiced": {
+            "start": 26.852,
+            "end": 26.872
+          }
+        },
+        {
+          "text": "light",
+          "start": 26.952,
+          "end": 27.272,
+          "voiced": {
+            "start": 26.952,
+            "end": 27.272
+          }
+        },
+        {
+          "text": "of",
+          "start": 27.432,
+          "end": 27.512,
+          "voiced": {
+            "start": 27.472,
+            "end": 27.512
+          }
+        },
+        {
+          "text": "his",
+          "start": 27.592,
+          "end": 27.752,
+          "voiced": {
+            "start": 27.592,
+            "end": 27.752
+          }
+        },
+        {
+          "text": "cross.",
+          "start": 27.832,
+          "end": 28.38,
+          "voiced": {
+            "start": 27.832,
+            "end": 28.372
+          }
+        }
+      ],
+      "delivered": "6cba254e"
+    },
+    "button": {
+      "hash": "762cc514",
+      "file": "button.4d09d16aace3.flac",
+      "duration": 3.74,
+      "words": [
+        {
+          "text": "The",
+          "start": 0,
+          "end": 0.16,
+          "voiced": {
+            "start": 0.03,
+            "end": 0.16
+          }
+        },
+        {
+          "text": "cup",
+          "start": 0.28,
+          "end": 0.4,
+          "voiced": {
+            "start": 0.28,
+            "end": 0.4
+          }
+        },
+        {
+          "text": "stays,",
+          "start": 0.48,
+          "end": 1.2,
+          "voiced": {
+            "start": 0.48,
+            "end": 1.04
+          }
+        },
+        {
+          "text": "by",
+          "start": 1.28,
+          "end": 1.36,
+          "voiced": {
+            "start": 1.28,
+            "end": 1.36
+          }
+        },
+        {
+          "text": "the",
+          "start": 1.4,
+          "end": 1.44,
+          "voiced": {
+            "start": 1.4,
+            "end": 1.44
+          }
+        },
+        {
+          "text": "way.",
+          "start": 1.52,
+          "end": 1.76,
+          "voiced": {
+            "start": 1.52,
+            "end": 1.71
+          }
+        },
+        {
+          "text": "It",
+          "start": 2.72,
+          "end": 2.8,
+          "voiced": {
+            "start": 2.77,
+            "end": 2.8
+          }
+        },
+        {
+          "text": "always",
+          "start": 2.96,
+          "end": 3.28,
+          "voiced": {
+            "start": 2.96,
+            "end": 3.28
+          }
+        },
+        {
+          "text": "does.",
+          "start": 3.36,
+          "end": 3.74,
+          "voiced": {
+            "start": 3.36,
+            "end": 3.71
+          }
+        }
+      ],
+      "delivered": "7bfc9c22"
+    }
+  }
+}

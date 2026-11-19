@@ -66,7 +66,7 @@ export const script = defineScript([
   },
   {
     id: 'question',
-    say: '{@steward}{ask}How long have you been coming to this table? {/} {@guest}{years}Years. {/} Since I was small. {/} {look}And I know that look. {/} {good}But milk is {*}good. {/} {plain}It is the plain word of God, {/} nothing mixed in. {/} {wrong}So what is wrong with {*}milk?',
+    say: '{@steward}{ask}How long have you been coming to this table? {/} {@guest}{years}Years. {/} Since I was small. {/} {good}But milk is {*}good. {/} {plain}It is the plain word of God, {/} nothing mixed in. {/} {wrong}So what is wrong with {*}milk?',
     cite: ['1 Peter 2:2', 'E. J. Waggoner, The Present Truth, August 17, 1893, 315'],
     cast: ['lead-feast'],
     picture: `STORY, shot and reverse shot across the table, the guest screen-left, the steward screen-right for the whole film. On \`ask\` a new panel: a medium shot of ${STEWARD}, standing at the long feast table in the courtyard by day, lanterns strung overhead, a clay pitcher in his hands, looking screen-left at someone across the table; nobody else near him. On years in-its-order cold.letter, close on the guest; on good in-its-order cold.what, the cup of milk beside the bread; on wrong back to the guest, close. ${CARDS}`,
@@ -80,7 +80,7 @@ export const script = defineScript([
   },
   {
     id: 'teeth',
-    say: '{@steward}{ask}Can I ask you something? {/} {teeth}What are those for? {/} {@guest}{smile}My teeth? {/} Smiling, mostly. {/} {@steward}{grows}Milk grows them. {/} {sign}And when teeth come, it is time for solid food. {/} {chew}Chewing is {*}thinking. {/} {swallow}Someone who only swallows never grows strong. {/} {@guest}{twist}Some people chew so hard they twist the whole thing. {/} {@steward}{they}They do. {/} {skip}They skip the first steps and fill the words with their own. {/} {order}That is why this table is served in {*}order. {/} {stone}One plain truth, {/} {next}then the next one laid on it.',
+    say: '{@steward}{teeth}What are those for? {/} {@guest}{smile}My teeth? {/} Smiling, mostly. {/} {@steward}{grows}Milk grows them. {/} {sign}And when teeth come, it is time for solid food. {/} {chew}Chewing is {*}thinking. {/} {swallow}Someone who only swallows never grows strong. {/} {@guest}{twist}Some people chew so hard they twist the whole thing. {/} {@steward}{they}They do. {/} {skip}They skip the first steps and fill the words with their own. {/} {order}That is why this table is served in {*}order. {/} {stone}One plain truth, {/} {next}then the next one laid on it.',
     cite: [
       'E. J. Waggoner, The Medical Missionary, September 1904, 286',
       '2 Peter 3:16',

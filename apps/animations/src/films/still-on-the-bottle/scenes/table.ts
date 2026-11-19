@@ -198,7 +198,6 @@ export const milk = drawing({
 
 export const teeth = drawing({
   timeline: {
-    ask: hold('ask', 'teeth'),
     teeth: hold('teeth', 'smile'),
     smile: hold('smile', 'sign'),
     sign: hold('sign', 'chew'),
@@ -213,8 +212,6 @@ export const teeth = drawing({
   },
   knobs: {
     push: PUSH,
-    askAt: STEWARD_MEDIUM,
-    askAtZoom: 1.5,
     teethAt: STEWARD_REVERSE,
     teethAtZoom: 1.25,
     smileAt: MIDDLE,
@@ -239,7 +236,6 @@ export const teeth = drawing({
     nextAtZoom: 1.1,
   },
   paintings: {
-    medium: STEWARD.ask,
     reverse: STEWARD.teeth,
     teeth: KEPT.teeth,
     use: KEPT.use,
@@ -255,7 +251,6 @@ export const teeth = drawing({
     play(
       f,
       [
-        { cue: 'ask', panel: 'medium' },
         { cue: 'teeth', panel: 'reverse' },
         { cue: 'smile', panel: 'teeth' },
         { cue: 'sign', panel: 'use' },
