@@ -25,6 +25,22 @@
       "set": "bottle-flow",
       "ask": "a01899aed34",
       "by": "implementor bottle-short"
+    },
+    {
+      "_tag": "Noted",
+      "at": 1795130429409,
+      "text": "Still on the Bottle: how the conversation should sound (ask a01899aed34) withdrawn: withdrawn: its captions counted in-turn stops from the model's alignment, which hides gaps; replaced by the same ask with the transcriber's measured gaps; no answers had been given",
+      "set": "bottle-flow",
+      "ask": "a01899aed34",
+      "by": "implementor bottle-short"
+    },
+    {
+      "_tag": "Asked",
+      "at": 1795130429813,
+      "text": "Still on the Bottle: how the conversation should sound (ask a1c53a70110)",
+      "set": "bottle-flow",
+      "ask": "a1c53a70110",
+      "by": "implementor bottle-short"
     }
   ],
   "filed": []
