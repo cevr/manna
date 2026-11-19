@@ -66,24 +66,23 @@ export const script = defineScript([
   },
   {
     id: 'question',
-    say: '{@steward}{ask}How long have you been coming to this table? {/} {@guest}{years}Years. {/} Since I was small. {/} Same seat, same cup. {/} {look}And I know that look. {/} {good}But milk is {*}good. {/} {plain}It is the plain word of God, {/} nothing mixed in. {/} {wrong}So what is wrong with {*}milk?',
+    say: '{@steward}{ask}How long have you been coming to this table? {/} {@guest}{years}Years. {/} Since I was small. {/} {look}And I know that look. {/} {good}But milk is {*}good. {/} {plain}It is the plain word of God, {/} nothing mixed in. {/} {wrong}So what is wrong with {*}milk?',
     cite: ['1 Peter 2:2', 'E. J. Waggoner, The Present Truth, August 17, 1893, 315'],
     cast: ['lead-feast'],
     picture: `STORY, shot and reverse shot across the table, the guest screen-left, the steward screen-right for the whole film. On \`ask\` a new panel: a medium shot of ${STEWARD}, standing at the long feast table in the courtyard by day, lanterns strung overhead, a clay pitcher in his hands, looking screen-left at someone across the table; nobody else near him. On years in-its-order cold.letter, close on the guest; on good in-its-order cold.what, the cup of milk beside the bread; on wrong back to the guest, close. ${CARDS}`,
   },
   {
     id: 'milk',
-    say: "{@steward}{nothing}Nothing. {/} {began}Every guest at this table began with a cup. {/} {shame}Nobody here is ashamed of one. {/} {read}Read what is written on yours. {/} {@guest}{rim}“As newborn babes, desire the sincere milk of the word, that ye may grow thereby.” {/} {right}There. {/} The milk of the word. {/} So I'm {*}right. {/} {@steward}{are}You are. {/} {end}Right to the end of it. {/} {@guest}{grow}Grow. {/} {@steward}{past}That is the word people drink right past.",
+    say: "{@steward}{nothing}Nothing. {/} {began}Every guest at this table began with a cup. {/} {shame}Nobody here is ashamed of one. {/} {read}Read what is written on yours. {/} {@guest}{rim}“As newborn babes, desire the sincere milk of the word, that ye may grow thereby.” {/} {right}There. {/} So I'm {*}right. {/} {@steward}{are}You are. {/} {end}Right to the end of it. {/} {@guest}{grow}Grow. {/} {@steward}{past}That is the word people drink right past.",
     cite: ['1 Peter 2:2', 'E. J. Waggoner, The Medical Missionary, September 1904, 286'],
     cast: ['lead-feast'],
     picture: `STORY with one IDEA insert. On nothing the steward's medium from \`question\`. On began in-its-order milk.shame, the row of every height each drinking from a cup. On read in-its-order cold.what, a slow push into the cup: its words, desire the sincere milk of the word, written round it in brown glaze, the one quotation shown, an object in the world. On right in-its-order cold.letter, the guest, pleased. On are the steward's medium again, dry. On grow the guest, close, the word landing. ${CARDS}`,
   },
   {
     id: 'teeth',
-    say: '{@steward}{ask}Can I ask you something? {/} {teeth}What are those for? {/} {@guest}{smile}My teeth? {/} Smiling, mostly. {/} {@steward}{grows}Milk grows them. {/} {sign}And when teeth come, it is time for solid food. {/} {chew}Chewing is work. {/} Chewing is {*}thinking. {/} {swallow}Someone who only swallows never grows strong. {/} {@guest}{enough}I am strong enough. {/} {@steward}{use}Strength comes by {*}use. {/} {@guest}{twist}Some people chew so hard they twist the whole thing. {/} {@steward}{they}They do. {/} {skip}They skip the first steps and fill the words with their own. {/} {order}That is why this table is served in {*}order. {/} {stone}One plain truth, {/} {next}then the next one laid on it.',
+    say: '{@steward}{ask}Can I ask you something? {/} {teeth}What are those for? {/} {@guest}{smile}My teeth? {/} Smiling, mostly. {/} {@steward}{grows}Milk grows them. {/} {sign}And when teeth come, it is time for solid food. {/} {chew}Chewing is {*}thinking. {/} {swallow}Someone who only swallows never grows strong. {/} {@guest}{twist}Some people chew so hard they twist the whole thing. {/} {@steward}{they}They do. {/} {skip}They skip the first steps and fill the words with their own. {/} {order}That is why this table is served in {*}order. {/} {stone}One plain truth, {/} {next}then the next one laid on it.',
     cite: [
       'E. J. Waggoner, The Medical Missionary, September 1904, 286',
-      'Hebrews 5:14',
       '2 Peter 3:16',
       'Ellen G. White, The Great Controversy, 520',
       'Hebrews 6:1',
@@ -93,17 +92,17 @@ export const script = defineScript([
   },
   {
     id: 'dish',
-    say: "{@guest}{fine}Fine. {/} {hardest}Then bring me the hardest dish you have. {/} {@steward}{straight}Straight from the bottle? {/} {bread}Let's start you on {*}bread. {/} {@guest}{promised}Bread? {/} I was promised a feast. {/} {@steward}{add}Can you add? {/} {@guest}{course}Of course. {/} {@steward}Multiply? {/} {@guest}{yes}Yes. {/} I'm not a child. {/} {@steward}{sum}The hardest sum anyone ever solved is only those first sums, {*}combined. {/} {same}Solid food is the same. {/} {leaves}It leaves out nothing that was in the milk. {/} {more}It has all of it, {/} and {*}more. {/} {@guest}{keep}So I keep the milk. {/} {@steward}{never}You never lose it. {/} {alone}You just stop living on it {*}alone.",
+    say: "{@guest}{fine}Fine. {/} {hardest}Then bring me the hardest dish you have. {/} {@steward}{straight}Straight from the bottle? {/} {bread}Let's start you on {*}bread. {/} {@guest}{promised}Bread? {/} I was promised a feast. {/} {@steward}{add}Can you add? {/} {@guest}{course}Of course. {/} {@steward}{sum}The hardest sum anyone ever solved is only those first sums, {*}combined. {/} {same}Solid food is the same. {/} {leaves}It leaves out nothing that was in the milk. {/} {more}It has all of it, {/} and {*}more. {/} {@guest}{keep}So I keep the milk. {/} {@steward}{never}You never lose it. {/} {alone}You just stop living on it {*}alone.",
     cite: [
       'E. J. Waggoner, The Present Truth, January 31, 1895, 65',
       'E. J. Waggoner, The Medical Missionary, September 1904, 286',
     ],
     cast: ['lead-feast'],
-    picture: `STORY into IDEA. On fine the guest, close, chin up. On \`bread\` a new panel: a two-shot across the table by day, ${STEWARD} setting a plate with one plain round loaf down in front of ${GUEST}, who looks at it, unimpressed; the bottle still in his other hand. On add in-its-order math.adds, the child at the slate; on yes the guest, close. On sum the slate, pushed in; on same in-its-order math.meat, the plate; on leaves in-its-order math.more, the cup of milk set on the plate beside the bread; on more the dishes round it, pushed in. ${CARDS}`,
+    picture: `STORY into IDEA. On fine the guest, close, chin up. On \`bread\` a new panel: a two-shot across the table by day, ${STEWARD} setting a plate with one plain round loaf down in front of ${GUEST}, who looks at it, unimpressed; the bottle still in his other hand. On add in-its-order math.adds, the child at the slate. On sum the slate, pushed in; on same in-its-order math.meat, the plate; on leaves in-its-order math.more, the cup of milk set on the plate beside the bread; on more the dishes round it, pushed in. ${CARDS}`,
   },
   {
     id: 'turn',
-    say: "{@guest}{real}You want the real reason? {//} {boy}I was a boy. {/} {cup}Somebody held a cup like this out to me, {/} and it was the first time I knew the Lord was good. {/} {afraid}And I'm afraid that if I move on, {/} I'll leave that {*}behind. {/} {@steward}{wont}You won't. {/} {lord}It is the same Lord in every dish on this table. {/} {only}Only {*}more of him. {/} {taken}Nothing you tasted there is taken away. {/} {light}And every dish here is served in one light, {/} {cross}the light of his {*}cross.",
+    say: "{@guest}{real}You want the real reason? {//} {boy}I was a boy. {/} {cup}Somebody held a cup like this out to me, {/} and it was the first time I knew the Lord was good. {/} {afraid}And I'm afraid that if I move on, {/} I'll leave that {*}behind. {/} {@steward}{wont}You won't. {/} {lord}It is the same Lord in every dish on this table. {/} {only}Only {*}more of him. {/} {light}And every dish here is served in one light, {/} {cross}the light of his {*}cross.",
     cite: [
       'E. J. Waggoner, The Medical Missionary, September 1904, 286',
       'Ellen G. White, Gospel Workers, 315',
