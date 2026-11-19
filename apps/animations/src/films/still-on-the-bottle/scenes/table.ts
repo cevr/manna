@@ -82,7 +82,7 @@ const placeCard = (ctx: CanvasRenderingContext2D, strip: Hand, words: Hand) => {
 
 export const cold = drawing({
   timeline: {
-    bottle: hold('bottle', 'fill'),
+    bottle: { at: 'start', until: 'fill', ease: 'outCubic' },
     fill: hold('fill', 'warm'),
     warm: hold('warm', 'stare'),
     stare: last('stare'),
