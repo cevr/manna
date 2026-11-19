@@ -51,7 +51,7 @@ const cupWords = (ctx: CanvasRenderingContext2D, hand: Hand) =>
     write(ctx, line, CUP[0], CUP[1] + i * 46, GLAZE, hand, { boil: 0 }),
   );
 
-/** The place card propped in front of the cup in `cold.what`, frame px: its middle and size. */
+/** The place card propped in front of the cup in `cold.what`, frame px: its centre (as `rounded` takes it) and size. */
 const CARD = { x: 640, y: 850, w: 470, h: 150 } as const;
 
 /** The place card's words (Psalm 34:8), in two lines. */
@@ -68,7 +68,7 @@ const CARD_TYPE = {
 
 /** Draw the place card at the set place, frame px. */
 const placeCard = (ctx: CanvasRenderingContext2D, strip: Hand, words: Hand) => {
-  const shape = rounded(CARD.x - CARD.w / 2, CARD.y - CARD.h / 2, CARD.w, CARD.h, 6);
+  const shape = rounded(CARD.x, CARD.y, CARD.w, CARD.h, 6);
   piece(
     ctx,
     shape,
@@ -76,7 +76,7 @@ const placeCard = (ctx: CanvasRenderingContext2D, strip: Hand, words: Hand) => {
     strip,
   );
   CARD_WORDS.forEach((line, i) =>
-    write(ctx, line, CARD.x, CARD.y - 18 + i * 48, CARD_TYPE, words, { boil: 0 }),
+    write(ctx, line, CARD.x, CARD.y - 10 + i * 48, CARD_TYPE, words, { boil: 0 }),
   );
 };
 
