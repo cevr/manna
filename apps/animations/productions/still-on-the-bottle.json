@@ -1,0 +1,31 @@
+{
+  "production": "still-on-the-bottle",
+  "title": "Still on the Bottle",
+  "film": "still-on-the-bottle",
+  "blurb": "A two-hander short of In Its Order: a grown guest at the feast still asks for his bottle, and the steward shows him the word he drinks right past.",
+  "versions": [
+    {
+      "at": 1795128900000,
+      "title": "The voiced animatic"
+    }
+  ],
+  "said": [
+    {
+      "_tag": "Noted",
+      "at": 1795130278449,
+      "text": "The owner heard the round-3 voiced animatic: the conversation feels flat and unconvincing, sentences end where they shouldn't, and the turns should run long and follow one after another; look to the reference films (Bennett's) for how.",
+      "quote": "Okay, so it doesn't feel particularly convincing the conversation. It feels flat. It feels like oftentimes sentences end when they shouldn't. We need to figure out how to make these conversations feel more fluid. Maybe it's the way we generate it and we generate it in too short of cadences. They need to feel like long and they come one after. Look at the videos that I sent you as the reference for this and try to figure out how we could get there",
+      "set": "bottle-flow",
+      "by": "implementor bottle-short"
+    },
+    {
+      "_tag": "Asked",
+      "at": 1795130317763,
+      "text": "Still on the Bottle: how the conversation should sound (ask a01899aed34)",
+      "set": "bottle-flow",
+      "ask": "a01899aed34",
+      "by": "implementor bottle-short"
+    }
+  ],
+  "filed": []
+}
