@@ -20,6 +20,7 @@
     "packages/hymnal/data/playback/*.json",
     "packages/hymnal/data/source-text.json",
     "**/*.d.swift.ts",
+    "apps/animations/src/films/cold-studies/looks/paper/vendor/**",
     ".claude/skills/argent-*/**"
   ]
 }

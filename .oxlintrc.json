@@ -246,6 +246,7 @@
     "**/*.d.kt.ts",
     "**/outputs/**",
     "**/lint/fixtures/**",
+    "apps/animations/src/films/cold-studies/looks/paper/vendor/**",
     "**/.alchemy/**",
     "**/.prerender/**",
     "apps/hymnal/dist/**",
