@@ -17,6 +17,13 @@ export const looks = {
     },
     play: 'cutpaper',
   },
+  grain: {
+    options: {
+      paper: 0,
+      pixel: 1,
+    },
+    play: 'paper',
+  },
 } as const satisfies Looks;
 
 /** A look's name. */
@@ -24,6 +31,12 @@ export type Style = keyof typeof looks.style.options;
 
 /** The look the study plays. */
 export const STYLE: Style = looks.style.play;
+
+/** A look the grain beat can be drawn in: the pop-up paper diorama, or pixel-art sprite stacking. */
+export type GrainLook = keyof typeof looks.grain.options;
+
+/** The look the grain beat plays (`--level grain=pixel` renders the other). */
+export const GRAIN: GrainLook = looks.grain.play;
 
 export const palette = {
   paper: '#eeddc8',

@@ -1,5 +1,17 @@
 import { drawing } from '@manna/film/canvas';
 import { paperGrain } from '../looks/paper/grain.ts';
+import { pixelGrain } from '../looks/pixel-stack/grain.ts';
+import { GRAIN } from '../palette.ts';
+
+/**
+ * The beat's light by its look: none in either, and the paper look under all
+ * the film's vignette, as with no light named; the pixel look under none of
+ * it, so every pixel keeps its palette colour.
+ */
+const LIGHT = {
+  paper: { color: '#ffffff', amount: 0, vignette: 1 },
+  pixel: { color: '#ffffff', amount: 0, vignette: 0 },
+} as const;
 
 export const grain = drawing({
   timeline: {
@@ -17,7 +29,8 @@ export const grain = drawing({
     snail: { mark: 'quiet', until: { at: 'end' }, ease: 'linear', track: 'snail' },
   },
   drift: 0,
-  draw: (f): void => paperGrain(f),
+  light: () => LIGHT[GRAIN],
+  draw: (f): void => (GRAIN === 'pixel' ? pixelGrain(f) : paperGrain(f)),
 });
 
 /** What the paper look draws the grain beat with. */
