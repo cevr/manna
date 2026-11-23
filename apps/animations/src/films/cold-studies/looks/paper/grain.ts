@@ -5,6 +5,7 @@ import {
   type Lighting,
   type Pop,
   KEY_DISTANCE,
+  type Stage,
   flapAt,
   lightStage,
   poseAll,
@@ -18,7 +19,7 @@ import { PAPER_LIGHT, type LensOptions, windSway } from './vendor/lib/paperkit-3
 const TARGET = new Vector3(-1, 0, -3);
 
 /** The lens: papercraft's template grade, warmed toward In Its Order's peach morning. */
-const LENS: LensOptions = {
+export const LENS: LensOptions = {
   haze: '#e8c79a',
   hazeStart: 30,
   hazeEnd: 90,
@@ -288,9 +289,24 @@ export const paperGrain = (f: GrainFrame) => {
   const { st, world } = built;
   poseWorld(f, world);
 
-  const night = f.at('sleep') * (1 - f.at('wake'));
+  lightAndGrade(st, f.at('sleep') * (1 - f.at('wake')), TARGET);
+
+  const wide = f.t < f.mark('first');
+  const view = wide ? overview(f) : close(f);
+  if (!wide) for (const g of world.near) g.visible = false;
+  st.camera.fov = view.fov;
+  st.camera.position.copy(view.from);
+  st.camera.lookAt(view.look);
+  st.camera.updateProjectionMatrix();
+  st.post.focus.copy(view.focus);
+  st.post.render(f.t);
+  ctx.drawImage(st.canvas, 0, 0, w, h);
+};
+
+/** Light the stage and set the lens's grade `night` of the way from morning to night, the key aimed at `target`. */
+export const lightAndGrade = (st: Stage, night: number, target: Vector3) => {
   const { light, m: mood } = moodAt(night);
-  lightStage(st, light, TARGET, KEY_DISTANCE);
+  lightStage(st, light, target, KEY_DISTANCE);
   PAPER_LIGHT.transTint.value.set(mood.trans);
   Object.assign(st.post.o, {
     exposure: mood.exposure,
@@ -303,15 +319,4 @@ export const paperGrain = (f: GrainFrame) => {
     tint: mood.tint,
   });
   st.post.apply();
-
-  const wide = f.t < f.mark('first');
-  const view = wide ? overview(f) : close(f);
-  if (!wide) for (const g of world.near) g.visible = false;
-  st.camera.fov = view.fov;
-  st.camera.position.copy(view.from);
-  st.camera.lookAt(view.look);
-  st.camera.updateProjectionMatrix();
-  st.post.focus.copy(view.focus);
-  st.post.render(f.t);
-  ctx.drawImage(st.canvas, 0, 0, w, h);
 };

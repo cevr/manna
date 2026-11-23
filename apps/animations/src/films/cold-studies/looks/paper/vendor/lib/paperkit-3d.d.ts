@@ -48,7 +48,11 @@ export function paperMaterial(o?: {
   normalScale?: number;
   emissive?: string | null;
   emissiveIntensity?: number;
+  vertexColors?: boolean;
 }): Material;
+
+/** Card side colour (the stock's thickness): a darkened copy of the print, with a hint of the paper core. */
+export function edgeColorFor(printColor: string, core?: string): string;
 
 export interface CardOptions {
   paint?: Paint | null;

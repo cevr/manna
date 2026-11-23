@@ -17,7 +17,20 @@ export const looks = {
     },
     play: 'cutpaper',
   },
+  grain: {
+    options: {
+      paper: 0,
+      stack: 1,
+    },
+    play: 'paper',
+  },
 } as const satisfies Looks;
+
+/** A level of the grain beat's look: the pop-up diorama (`paper`) or the stacked-slice model (`stack`). */
+export type GrainLevel = keyof typeof looks.grain.options;
+
+/** The level the grain beat plays. */
+export const GRAIN: GrainLevel = looks.grain.play;
 
 /** A look's name. */
 export type Style = keyof typeof looks.style.options;
