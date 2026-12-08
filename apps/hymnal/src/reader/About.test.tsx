@@ -12,7 +12,7 @@ import { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import AboutRoute from '../../app/(hymnal)/about';
+import AboutRoute from '../../app/(hymnal)/about+spa';
 import { params, routed, stack } from '../test/one';
 import { readerOn } from '../test/reader';
 import { hymnAt } from '~/hymns/hymns';
