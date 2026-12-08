@@ -1,0 +1,5 @@
+*.key
+images/*-full.png
+images/*-panel.png
+sync-deck.applescript
+gen.log

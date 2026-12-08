@@ -1,0 +1,48 @@
+/**
+ * Reading 115 — The Ministration of Good Angels. Content only: the beats. The
+ * pipeline lives in skills/bible/scripts/deck (see
+ * skills/bible/references/decks.md).
+ *
+ *   bun build_manifest.ts
+ */
+import { dirname } from "node:path"
+import { type Beat, writeManifest } from "../../../../../skills/bible/scripts/deck/manifest.ts"
+import { describe } from "../../../../../skills/bible/scripts/deck/series.ts"
+
+const JESUS = describe("jesus")
+
+const beats: ReadonlyArray<Beat> = [
+  { ref: "Ephesians 3:14-15", section: "One Family", concept: "an old apostle in a plain robe kneeling in prayer on a stone floor at night, above him the roof opening into a vast golden sky filled with ranks of tall radiant angels in flowing white robes with great white wings, faces calm and noble, heaven and earth joined in one light", note: "One family, two dwelling places: the family in heaven and the family in earth bear one name." },
+  { ref: "Job 1:6", section: "One Family", sourceImage: "../reading-102/images/s16b-job-1-6-7.png", note: "\"Sons of God\" used of heavenly beings who present themselves before the Lord." },
+  { ref: "1 John 3:1", section: "One Family", concept: "a loving father in eastern robes lifting a small ragged child into his arms at the door of a warm lamplit house, the rest of the household gathered smiling behind him", note: "The same title, sons of God, is given to us." },
+  { ref: "Job 38:7", section: "Older Than the Earth", concept: "a newly made earth, blue and green, hanging in the dawn of creation, and around it a great choir of tall radiant angels in flowing white robes with great white wings, faces calm and noble singing with lifted hands among bright morning stars", note: "Angels were present at creation and shouted for joy: they are older than the earth." },
+  { ref: "Genesis 3:24", section: "Older Than the Earth", concept: "two mighty cherubim with great wings standing guard at the eastern gate of a lush garden, a flaming sword of fire turning between them, a man and a woman in skins walking away in the dim foreground with bowed heads", note: "On guard at Eden before any human being had died: angels are not the spirits of dead men." },
+  { ref: "Revelation 5:11", section: "Older Than the Earth", concept: "a vast heavenly throne room seen from far back, a blazing throne of light at the centre encircled by an emerald rainbow, and around it an endless multitude of tall radiant angels in flowing white robes with great white wings, faces calm and noble stretching away rank on rank into golden distance", note: "Ten thousand times ten thousand, and thousands of thousands." },
+  { ref: "Genesis 18:8", section: "Older Than the Earth", concept: "the aged patriarch Abraham with a long white beard standing respectfully beside three travellers in plain cloaks seated under a great oak at noon, a simple meal of bread, milk and meat set before them, his tent behind", note: "Real beings: they sat under the tree and they did eat." },
+  { ref: "Hebrews 1:14", section: "Ministering Spirits", concept: "a stream of tall radiant angels in flowing white robes with great white wings, faces calm and noble descending from an opening of golden light in the clouds toward a small village at dusk, each going toward a different humble house", note: "All of them, sent forth, for them who shall be heirs of salvation." },
+  { ref: "Matthew 18:10", section: "Ministering Spirits", concept: "a small child asleep on a simple bed in a poor room at night, a tall gentle angel in white with folded wings standing watch beside the bed, a soft light falling from above", note: "Their angels do always behold the face of the Father." },
+  { ref: "Psalm 34:7", section: "Deliverance", concept: "a lone shepherd's tent in a dark valley at night, surrounded by a wide ring of shining angelic warriors with shields and spears of light standing guard, wolves and shadows held back beyond the ring", note: "Encampeth: a camp pitched round about, not an occasional visit." },
+  { ref: "Daniel 6:22", section: "Deliverance", concept: "the aged prophet Daniel with a white beard kneeling calmly in a stone den, great lions lying quiet around him, a shining angel standing among them with one hand resting on a lion's head, a shaft of dawn light from the opening above", note: "My God hath sent his angel, and hath shut the lions' mouths." },
+  { ref: "2 Kings 6:17", section: "Deliverance", concept: "the prophet Elisha and a young servant standing on a city wall at dawn, the hills all around filled with blazing horses and chariots of fire, and below in the valley a dark army of soldiers with spears", note: "The host was already there; only the young man's eyes changed." },
+  { ref: "Acts 12:7", section: "Deliverance", concept: "a dark stone prison cell, the apostle Peter, a strong grey-bearded fisherman, rising from between two sleeping soldiers as broken chains fall from his wrists, a radiant angel in white bending to rouse him, light flooding the cell", note: "The angel of the Lord came upon him, and his chains fell off." },
+  { ref: "Daniel 3:25", section: "Deliverance", concept: "a roaring brick furnace seen through its open mouth, three young Hebrew men walking unharmed in the flames beside a fourth radiant figure of dazzling white light, a king in royal robes starting back in astonishment in the foreground", note: "Four men loose, walking in the midst of the fire." },
+  { ref: "1 Kings 19:7", section: "Strength for the Journey", concept: "the weary prophet Elijah in a rough hair mantle asleep under a juniper tree in the desert, a gentle angel in white kneeling to touch his shoulder, a cake of bread on hot stones and a jar of water beside his head, soft dawn light", note: "Arise and eat; because the journey is too great for thee." },
+  { ref: "1 Peter 1:12", section: "Redemption and Joy", concept: "a group of tall radiant angels in flowing white robes with great white wings, faces calm and noble leaning forward together from the edge of a bright cloud, gazing down with deep wonder at a distant dark hill where three small crosses stand against a stormy sky", note: "Which things the angels desire to look into." },
+  { ref: "Luke 15:10", section: "Redemption and Joy", concept: "a ragged young man kneeling in tears in a field at evening with his face lifted, and in the sky above him a host of tall radiant angels in flowing white robes with great white wings, faces calm and noble rejoicing with lifted hands and trumpets in golden light", note: "Joy in the presence of the angels of God over one sinner that repenteth." },
+  { ref: "Ecclesiastes 5:6", section: "Witnesses and Recorders", concept: "two men in eastern robes arguing in a market street, one with a raised hand speaking hastily, while unseen beside them a solemn angel in white stands listening with a scroll in his hand", note: "Neither say thou before the angel that it was an error: our words are spoken before him." },
+  { ref: "Malachi 3:16", section: "Witnesses and Recorders", concept: "a small group of humble believers talking together earnestly by lamplight around a table, and above them, as in a vision, an angel writing with a quill in a great open book of light", note: "A book of remembrance was written before Him." },
+  { ref: "Daniel 7:10", section: "Angels in the Judgment", concept: "a heavenly court of judgment, a blazing white throne with a river of fire flowing out before it, great books lying open on a table of gold, and countless tall radiant angels in flowing white robes with great white wings, faces calm and noble standing in vast ranks on either side", note: "The judgment was set, and the books were opened, with the angels standing by." },
+  { ref: "Revelation 3:5", section: "Angels in the Judgment", character: "jesus", concept: `${JESUS} standing with one hand on the shoulder of a humble man clothed in a shining white robe, presenting him before a radiant throne of light, ranks of angels looking on with gladness`, note: "I will confess his name before my Father, and before his angels." },
+  { ref: "Matthew 16:27", section: "Angels at Christ's Return", character: "jesus", concept: `${JESUS} coming in dazzling glory on a great white cloud, crowned, surrounded by a countless host of angels with trumpets, the dark earth far below lit by his brightness`, note: "He comes in the glory of His Father with His angels." },
+  { ref: "Matthew 24:31", section: "Angels at Christ's Return", concept: "angels with trumpets sweeping down from a blazing sky over an opened hillside graveyard at dawn, lifting men, women and children in white robes upward by the hand, joy on every face", note: "They shall gather together His elect from the four winds." },
+  { ref: "1 Thessalonians 4:17", section: "Appeal", sourceImage: "../what-is-truth/images/day3-v2/d3-g-first-resurrection.png", note: "Caught up together to meet the Lord in the air: the angels who guard now are the angels who gather then." },
+  { ref: "Revelation 15:3", section: "Appeal", concept: "a great multitude of the redeemed in white robes standing on a shining sea like glass mingled with fire, holding harps of gold and singing with lifted faces, angels ranked behind them in golden light", note: "Great and marvellous are thy works: the song of the redeemed." },
+]
+
+await writeManifest(dirname(import.meta.path), {
+  title: "The Ministration of Good Angels",
+  subtitle: "Bible Readings — Chapter 115",
+  deckName: "Reading 115 - The Ministration of Good Angels",
+  titleConcept: "a lone traveller with a staff walking a mountain road at dusk, unaware of a great company of tall radiant angels in white with wide wings walking beside and above him in soft golden light",
+  beats,
+})
