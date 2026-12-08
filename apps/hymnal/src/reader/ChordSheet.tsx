@@ -32,7 +32,12 @@ export const ChordTapProvider = ChordTap.Provider;
 
 export const useChordTap = () => use(ChordTap);
 
-/** The chord route's params: the chords a place shows and the key they are played in, each as JSON. */
+/**
+ * The chord route's params, each as JSON: `chords`, the chords a place shows,
+ * and `played`, the key they are played in. Not `key`: One 2's router keeps
+ * a param of that name out of the URL, so a reload would lose it. A link
+ * that names the key `key` still opens its chord.
+ */
 const ChordsParam = Schema.fromJsonString(Schema.Array(Chord.Chord));
 const KeyParam = Schema.fromJsonString(Chord.Key);
 const encodeChords = Schema.encodeSync(ChordsParam);
@@ -42,7 +47,7 @@ const decodeKey = Schema.decodeUnknownOption(KeyParam);
 
 /** The sheet's route for `chords` played in `key`. */
 export const chordHref = (chords: ReadonlyArray<Chord.Chord>, key: Chord.Key): Href =>
-  `/chord?${String(new URLSearchParams({ chords: encodeChords(chords), key: encodeKey(key) }))}`;
+  `/chord?${String(new URLSearchParams({ chords: encodeChords(chords), played: encodeKey(key) }))}`;
 
 /** How the stack presents the chord route: a form sheet with a grabber, no header. */
 export const chordSheetOptions = {
@@ -55,10 +60,14 @@ export const chordSheetOptions = {
 
 /** The chord route's screen: the sheet for the chords its params name, or a word that they name none. */
 export function ChordScreen() {
-  const params = useParams<{ readonly chords?: string; readonly key?: string }>();
+  const params = useParams<{
+    readonly chords?: string;
+    readonly played?: string;
+    readonly key?: string;
+  }>();
   const shown = Option.all({
     chords: decodeChords(params.chords),
-    key: decodeKey(params.key),
+    key: decodeKey(params.played ?? params.key),
   }).pipe(Option.filter(({ chords }) => chords.length > 0));
   return <ChordSheet shown={shown} />;
 }

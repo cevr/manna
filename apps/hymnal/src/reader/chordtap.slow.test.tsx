@@ -210,6 +210,19 @@ describe('a tap on a chord', () => {
     expect(drawn(third.href)).toEqual(drawn(open.href));
   });
 
+  it('opens the same sheet from a link that names the key `key`, as links made before `played` do', () => {
+    const { href } = tapHymn3(1, 1);
+    expect(href).toContain('played=');
+    const older = href.replace('played=', 'key=');
+    const drawn = (at: string) => {
+      using _sheet = sheetAt(at);
+      return Option.getOrThrow(find('[data-testid="chord-sheet"]')).outerHTML;
+    };
+    expect(drawn(older)).toBe(drawn(href));
+    using _sheet = sheetAt(older);
+    expect(boxes().length).toBeGreaterThan(0);
+  });
+
   it('says it names no chord when its route names none', () => {
     freshRouter();
     params['chords'] = 'not chords';
