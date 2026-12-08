@@ -29,7 +29,7 @@
  */
 
 import { useAtom, useAtomSet, useAtomSubscribe, useAtomValue } from '@effect/atom-react';
-import { Link, useLinkTo, useSafeAreaInsets } from 'one';
+import { Link, useSafeAreaInsets } from 'one';
 import { Option } from 'effect';
 import { type ReactNode, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
@@ -48,6 +48,7 @@ import { shelvesOf } from '~/reader/lists';
 import { hymnsOffset, openAtTopic } from '~/reader/place';
 import { settings } from '~/store';
 import { color } from '~/color';
+import { useLinkPress } from '~/link';
 import { plain, useCue } from '~/feel/cue';
 
 import { AllAtOnce } from './AllAtOnce';
@@ -317,7 +318,7 @@ export function Title({
   readonly scroll: SharedValue<number>;
   readonly onAllAtOnce: () => void;
 }) {
-  const settings = useLinkTo({ href: Link.resolveHref('/settings') });
+  const settings = useLinkPress({ href: Link.resolveHref('/settings') });
   const moved = useAnimatedStyle(() => {
     'worklet';
     return { transform: [{ translateY: -scroll.value }] };

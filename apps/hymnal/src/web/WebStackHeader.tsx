@@ -10,9 +10,10 @@
 import { Option, Predicate } from 'effect';
 import { type Href, Link, useStack } from 'one';
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAccent } from '~/color';
+import { useLinkPress } from '~/link';
 
 export function WebStackHeader({ root, title }: { readonly root: Href; readonly title: string }) {
   const { focused } = useStack();
@@ -43,11 +44,12 @@ function Back({
   readonly right: ReactNode;
 }) {
   const accent = useAccent();
+  const back = useLinkPress({ href: Link.resolveHref(root) });
   return (
     <View style={styles.header}>
-      <Link href={root} style={[styles.back, { color: accent }]}>
-        ‹ {title}
-      </Link>
+      <Pressable {...back}>
+        <Text style={[styles.back, { color: accent }]}>‹ {title}</Text>
+      </Pressable>
       {right}
     </View>
   );

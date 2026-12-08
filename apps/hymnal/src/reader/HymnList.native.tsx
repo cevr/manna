@@ -50,7 +50,7 @@
 import { useAtomSet, useAtomValue } from '@effect/atom-react';
 import { AnimatedLegendList } from '@legendapp/list/reanimated';
 import { Option, Predicate } from 'effect';
-import { type Href, Link, useLinkTo } from 'one';
+import { type Href, Link } from 'one';
 import { useEffect, useMemo, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
@@ -74,6 +74,7 @@ import { useFindRoom } from '~/player/context';
 import { useStackBottom } from '~/player/StackBottom';
 import type { HymnText } from '~/hymns/hymns';
 import { color, useAccent } from '~/color';
+import { useLinkPress } from '~/link';
 
 import type { HymnListProps, RowOpening } from './HymnList';
 import { listEndSpace } from './end';
@@ -594,7 +595,7 @@ function ShelfHeader({
   readonly gutter: number;
 }) {
   const accent = useAccent();
-  const link = useLinkTo({ href });
+  const link = useLinkPress({ href });
   return (
     <Pressable
       {...link}
@@ -652,7 +653,7 @@ function HymnRow({
     onNone: (): Opening => 'push',
     onSome: (asked) => asked.of(hymn.number),
   });
-  const link = useLinkTo({ href: Link.resolveHref(href), replace: how === 'replace' });
+  const link = useLinkPress({ href: Link.resolveHref(href), replace: how === 'replace' });
   const pageFrom = useAtomSet(pagesFrom);
   const onPress: typeof link.onPress = (event) => {
     if (how === 'stay') event?.preventDefault();

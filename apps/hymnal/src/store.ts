@@ -10,12 +10,12 @@
 
 import { Effect, Layer, Option } from 'effect';
 import * as KeyValueStore from 'effect/persistence/KeyValueStore';
-import { One } from 'one';
 import { Platform } from 'react-native';
 
+import { openKeyValue } from '~/key-value';
 import { settingsOn } from './settings';
 
-type Database = ReturnType<typeof One.Database.openKeyValue>;
+type Database = ReturnType<typeof openKeyValue>;
 
 /**
  * One store call, its failure typed and logged with the method and the key
@@ -69,7 +69,7 @@ const storeOn = (db: Database) =>
 const onServer = !Reflect.has(globalThis, 'window');
 
 const opened = Effect.match(
-  call('open', Option.none(), () => One.Database.openKeyValue({ name: 'hymnal' })),
+  call('open', Option.none(), () => openKeyValue({ name: 'hymnal' })),
   {
     onFailure: () => KeyValueStore.layerMemory,
     onSuccess: (db) => Layer.succeed(KeyValueStore.KeyValueStore, storeOn(db)),

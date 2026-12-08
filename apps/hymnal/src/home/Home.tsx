@@ -3,17 +3,18 @@
  * field over the whole list or what the search finds (`Results`).
  */
 
-import { Link, useLinkTo } from 'one';
+import { Link } from 'one';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { color, useAccent } from '~/color';
+import { useLinkPress } from '~/link';
 
 import { Browse } from './Browse';
 import { Results } from './Results';
 
 export function Home() {
   const accent = useAccent();
-  const settings = useLinkTo({ href: Link.resolveHref('/settings') });
+  const settings = useLinkPress({ href: Link.resolveHref('/settings') });
   return (
     <View style={styles.screen}>
       <View style={styles.header}>

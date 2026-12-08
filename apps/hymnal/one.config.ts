@@ -7,6 +7,8 @@ export default {
   alias: {
     web: {
       'react-native': 'react-native-web',
+      '~/key-value': './vite/key-value.one3.js',
+      '~/audio-session': './vite/audio-session.one3.js',
       'virtual:hymnal': './.one-hymnal/hymnal.js',
       'virtual:hymnal-chords': './.one-hymnal/hymnal-chords.js',
       'virtual:hymnal-timing': './.one-hymnal/hymnal-timing.js',

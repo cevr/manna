@@ -24,6 +24,7 @@ import { Clock, Duration, Effect, Layer, Match, Option, Queue, Stream } from 'ef
 import { One } from 'one';
 import { Platform } from 'react-native';
 
+import { audioSession } from '~/audio-session';
 import { clockAt, placeOf, type Clock as Run } from '../follow/clock';
 import {
   Playback,
@@ -333,5 +334,5 @@ const webSession = (): Option.Option<Session> =>
 
 export const playbackLive = Layer.succeed(
   Playback,
-  playbackOn(() => ({ audio: One.Audio, network: One.Network }), webSession()),
+  playbackOn(() => ({ audio: audioSession, network: One.Network }), webSession()),
 );
