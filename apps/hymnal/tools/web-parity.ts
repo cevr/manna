@@ -252,6 +252,16 @@ async function drive(target: Target, port: number, browser: Browser) {
       await drag(page, 'seek', 100, 0);
       return roughTime(await valueOf(page, 'seek'));
     });
+    await step('words: Enter, ArrowDown twice, Enter', async () => {
+      await page.getByTestId('reader-word-seek-area').focus();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(1200);
+      const at = roughTime(await valueOf(page, 'seek'));
+      return at;
+    });
     await step('words: hold and drag down', async () => {
       const box = await page.getByTestId('syllable-2-1-1').boundingBox();
       if (!box) throw new Error('no syllable');
@@ -261,16 +271,6 @@ async function drive(target: Target, port: number, browser: Browser) {
       for (let k = 1; k <= 10; k++)
         await page.mouse.move(box.x + 4, box.y + 4 + k * 6, { steps: 2 });
       await page.mouse.up();
-      await page.waitForTimeout(1200);
-      const at = roughTime(await valueOf(page, 'seek'));
-      return at;
-    });
-    await step('words: Enter, ArrowDown twice, Enter', async () => {
-      await page.getByTestId('reader-word-seek-area').focus();
-      await page.keyboard.press('Enter');
-      await page.keyboard.press('ArrowDown');
-      await page.keyboard.press('ArrowDown');
-      await page.keyboard.press('Enter');
       await page.waitForTimeout(1200);
       const at = roughTime(await valueOf(page, 'seek'));
       return at;
