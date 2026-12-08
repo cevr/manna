@@ -128,6 +128,8 @@
     "android": "one run:android",
     "build": "one build",
     "build:one3": "bun vite/hymnal-gen.ts && $HOME/.local/bin/one build --outdir .one/web",
+    "build:app-one3": "bun vite/hymnal-gen.ts && cd app-one3 && $HOME/.local/bin/one build --outdir .one/web",
+    "build:app-one3:ios": "bun vite/hymnal-gen.ts && cd app-one3 && $HOME/.local/bin/one build --target ios-simulator",
     "serve:one3": "$HOME/.local/bin/one serve --outdir .one/web",
     "prebuild:native": "one prebuild",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo",

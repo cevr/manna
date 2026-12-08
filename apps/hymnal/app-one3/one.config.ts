@@ -2,7 +2,10 @@ import { fileURLToPath } from 'node:url';
 
 import type { OneProjectOptions } from 'one';
 
+import { ensureHymnalData } from './config/hymnal-data';
 import { jsExtensionAliases } from './config/js-extension';
+
+ensureHymnalData();
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 /** The workspace sources the native build reads whose imports carry a `.js` extension (`config/js-extension.ts`). */
