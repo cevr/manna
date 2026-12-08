@@ -1,0 +1,7 @@
+.hymn-row:active {
+  background-color: var(--soft);
+}
+
+.search-field::placeholder {
+  color: var(--muted);
+}

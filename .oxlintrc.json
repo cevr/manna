@@ -252,7 +252,8 @@
     "apps/hymnal/react-native.config.cjs",
     "apps/heartseed/dist/**",
     "apps/heartseed/react-native.config.cjs",
-    "apps/*/app/routes.d.ts"
+    "apps/*/app/routes.d.ts",
+    "apps/hymnal/app-one3/routes/routes.d.ts"
   ],
   "overrides": [
     {
