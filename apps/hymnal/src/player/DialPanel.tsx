@@ -163,7 +163,7 @@ export function DialPopover({
         { translateY: -oy },
       ],
     };
-  });
+  }, [progress, reduced, keyAt, size, below, open]);
 
   const measured = (event: LayoutChangeEvent) => {
     size.value = {
@@ -213,7 +213,7 @@ export function PanelRow({
       }),
     );
   }, []);
-  const drawn = useAnimatedStyle(() => ({ opacity: shown.value }));
+  const drawn = useAnimatedStyle(() => ({ opacity: shown.value }), [shown]);
   return <Animated.View style={drawn}>{children}</Animated.View>;
 }
 

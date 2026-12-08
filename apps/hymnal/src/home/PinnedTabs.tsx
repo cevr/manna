@@ -97,11 +97,12 @@ export function useTabReveal(scroll: SharedValue<number>, rest: number, height: 
       }
       state.value = next;
     },
+    [scroll, state, rest, progress, reduced],
   );
   const cover = useDerivedValue(() => {
     if (reduced) return shownHeight(Math.ceil(progress.value), height, scroll.value, rest);
     return shownHeight(progress.value, height, scroll.value, rest);
-  });
+  }, [reduced, progress, height, scroll, rest]);
   const jump = (at: number) => {
     state.value = jumped(state.value, at);
   };
@@ -143,18 +144,25 @@ export function PinnedTabs({
     (now, before) => {
       if (now !== before) scheduleOnRN(setShown, now);
     },
+    [reveal],
   );
   const place = useAnimatedStyle(() => {
     const at = { translateY: steadyAt(reveal.cover.value, reveal.height).layer };
     if (reveal.reduced) return { opacity: reveal.progress.value, transform: [at] };
     return { opacity: 1, transform: [at] };
-  });
-  const steady = useAnimatedStyle(() => ({
-    transform: [{ translateY: steadyAt(reveal.cover.value, reveal.height).steady }],
-  }));
-  const slide = useAnimatedStyle(() => ({
-    transform: [{ translateY: steadyAt(reveal.cover.value, reveal.height).tabs }],
-  }));
+  }, [reveal]);
+  const steady = useAnimatedStyle(
+    () => ({
+      transform: [{ translateY: steadyAt(reveal.cover.value, reveal.height).steady }],
+    }),
+    [reveal],
+  );
+  const slide = useAnimatedStyle(
+    () => ({
+      transform: [{ translateY: steadyAt(reveal.cover.value, reveal.height).tabs }],
+    }),
+    [reveal],
+  );
   return (
     <Animated.View
       testID="shown-tabs"

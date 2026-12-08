@@ -167,10 +167,11 @@ export function KeyWheel({
     (now) => {
       dim.value = now;
     },
+    [released, clock, reduced, dim],
   );
   const { height } = useWindowDimensions();
   const shadow = useShadow();
-  const backdrop = useAnimatedStyle(() => ({ opacity: dim.value }));
+  const backdrop = useAnimatedStyle(() => ({ opacity: dim.value }), [dim]);
   return (
     <View
       testID="key-wheel"
@@ -244,7 +245,7 @@ function Place({
       opacity: pose.opacity,
       transform: [{ translateX: pose.x }, { translateY: pose.y }, { scale: pose.scale * grown }],
     };
-  });
+  }, [item, items, clock, released, reduced, picked, grown]);
   return (
     <Animated.View
       testID={`key-wheel-place-${item}`}
@@ -276,7 +277,7 @@ function Ray({ item, items, at, clock, released, reduced, picked }: Clocked) {
         { rotate: `${angle}rad` },
       ],
     };
-  });
+  }, [item, items, clock, released, reduced, picked, angle]);
   return (
     <Animated.View
       testID="key-wheel-ray"

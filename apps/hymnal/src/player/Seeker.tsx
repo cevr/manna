@@ -60,7 +60,7 @@ export function Seeker(props: ScrubberProps) {
   const [width, setWidth] = useState(0);
   const share = placeAt(scrub.value, scrub.max, 1);
   const grown = useSharedValue(1);
-  const knob = useAnimatedStyle(() => ({ transform: [{ scale: grown.value }] }));
+  const knob = useAnimatedStyle(() => ({ transform: [{ scale: grown.value }] }), [grown]);
   /** The place under the touch at `x`, along the track (the knob's half inset at each end). */
   const under = (x: number) => placeAt(x - KNOB / 2, width - KNOB, scrub.max);
   const live = useRef({ scrub, under });

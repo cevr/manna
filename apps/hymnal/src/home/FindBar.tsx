@@ -271,18 +271,18 @@ export function FindBar({
       opacity: seen.value * (1 - FADE * dim.value),
       transform: [{ translateY: -lift }],
     };
-  });
+  }, [keyboard, stand, seen, dim]);
   const open = Math.max(FOLDED, width - cancelWidth - CANCEL_GAP);
   const grown = useAnimatedStyle(() => {
     if (width === 0) return {};
     return { width: FOLDED + (open - FOLDED) * progress.value };
-  });
+  }, [width, open, progress]);
   const slid = useAnimatedStyle(() => {
     if (width === 0) return { opacity: markSeen.value, transform: [{ translateX: 0 }] };
     const across = FOLDED + (open - FOLDED) * progress.value - HASH;
     return { opacity: markSeen.value, transform: [{ translateX: -across * side.value }] };
-  });
-  const faded = useAnimatedStyle(() => ({ opacity: fade.value }));
+  }, [width, markSeen, open, progress, side]);
+  const faded = useAnimatedStyle(() => ({ opacity: fade.value }), [fade]);
   const searchInk = (chosen === 'search' && color.onGlassChosen) || color.onGlass;
   const reach = (control: Control) => !inReach(control, drumsOpen) && outOfReach;
   const startSearch = () => {

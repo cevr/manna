@@ -102,7 +102,7 @@ export function useRail({
   const at = useSharedValue(-1);
   const y = useSharedValue(0);
   const height = useSharedValue(0);
-  const shift = useDerivedValue(() => railShift(rest, scroll.value));
+  const shift = useDerivedValue(() => railShift(rest, scroll.value), [rest, scroll]);
   const held = useSharedValue<ReadonlyArray<Mark>>(marks);
   useEffect(() => {
     held.value = marks;
@@ -170,11 +170,14 @@ export function Rail({
   const accent = useAccent();
   const { fontScale } = useWindowDimensions();
   const box = labelHeight(fontScale);
-  const shifted = useAnimatedStyle(() => ({ top: hold.shift.value }));
-  const thumb = useAnimatedStyle(() => ({
-    opacity: Math.min(1, hold.at.value + 1),
-    transform: [{ translateY: hold.y.value - THUMB / 2 }],
-  }));
+  const shifted = useAnimatedStyle(() => ({ top: hold.shift.value }), [hold.shift]);
+  const thumb = useAnimatedStyle(
+    () => ({
+      opacity: Math.min(1, hold.at.value + 1),
+      transform: [{ translateY: hold.y.value - THUMB / 2 }],
+    }),
+    [hold.at, hold.y],
+  );
   return (
     <>
       <View
@@ -230,11 +233,15 @@ function Bubble({
     (now, before) => {
       if (now !== before) scheduleOnRN(setShown, now);
     },
+    [hold.at],
   );
-  const place = useAnimatedStyle(() => ({
-    opacity: Math.min(1, hold.at.value + 1),
-    transform: [{ translateY: hold.shift.value + hold.y.value - BUBBLE / 2 }],
-  }));
+  const place = useAnimatedStyle(
+    () => ({
+      opacity: Math.min(1, hold.at.value + 1),
+      transform: [{ translateY: hold.shift.value + hold.y.value - BUBBLE / 2 }],
+    }),
+    [hold.at, hold.shift, hold.y],
+  );
   const mark = marks[shown];
   return (
     <Animated.View

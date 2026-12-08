@@ -252,7 +252,7 @@ export function KeyButton({
     if (held.current) return;
     scale.value = withTiming(1, { ...LET_GO, reduceMotion: ReduceMotion.Never });
   };
-  const pressed = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const pressed = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }), [scale]);
   return (
     <GestureDetector gesture={hold}>
       <Pressable
