@@ -1,7 +1,7 @@
 /**
  * The app's frame on every platform: the theme's colours as custom
  * properties, the colour scheme the reader chose, the system's sans-serif
- * face, and a column the full
+ * face (`sansFamily`), and a column the full
  * height of the window that a screen fills.
  */
 
@@ -9,6 +9,7 @@ import { useAtomValue } from '@effect/atom-react';
 import type { ReactNode } from 'react';
 
 import { settings } from '../state/store';
+import { sansFamily } from './platform';
 import { schemeOf } from './scheme';
 import { themeVars } from './tokens';
 
@@ -28,7 +29,7 @@ export function Shell({ children }: { readonly children: ReactNode }) {
         height: '100%',
         backgroundColor: 'var(--ground)',
         color: 'var(--ink)',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
+        fontFamily: sansFamily,
       }}
     >
       {children}

@@ -32,7 +32,13 @@ export function Home() {
   return (
     <SafeArea.View
       edges={['top', 'left', 'right']}
-      style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        flex: 1,
+        minHeight: 0,
+        backgroundColor: 'var(--ground)',
+      }}
     >
       <header
         style={{

@@ -25,7 +25,15 @@ export function HymnScreen({
   readonly hymn: Option.Option<HymnText>;
 }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        flex: 1,
+        minHeight: 0,
+        backgroundColor: 'var(--ground)',
+      }}
+    >
       <Stack.Screen options={{ title: hymnTitle(number, hymn) }} />
       {onWeb && <BackHeader href="/" title="Hymns" />}
       <Scroll style={{ flex: 1, minHeight: 0 }}>

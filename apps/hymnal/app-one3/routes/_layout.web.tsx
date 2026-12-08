@@ -15,7 +15,8 @@ export default function RootLayout() {
           display: 'flex',
           flexDirection: 'column',
           height: '100dvh',
-          fontFamily: 'system-ui, -apple-system, sans-serif',
+          fontFamily:
+            '-apple-system, "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         }}
       >
         <App />
