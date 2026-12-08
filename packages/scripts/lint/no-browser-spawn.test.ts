@@ -70,7 +70,7 @@ describe('manna/no-browser-spawn', () => {
     ],
     ["chromium.launchPersistentContext(profile, { headless: true, args: ['--mute-audio'] })"],
     ['chromium.launch({ executablePath: exact.chromium().executable, headless: true })'],
-    ["spawn(['git', 'show', 'HEAD:apps/hymnal-exact/tools/web/browser.txt'])"],
+    ["spawn(['git', 'show', 'HEAD:apps/hymnal/tools/web/browser.txt'])"],
     ['$`bun test ./src`'],
     ["page.evaluate('document.title')"],
     [

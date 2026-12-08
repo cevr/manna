@@ -1,6 +1,6 @@
 import { Predicate, Schema, SchemaGetter } from 'effect';
 
-/** One `exports` target, read as the file a runtime loads: a path, or conditions whose `default` is that path (their `types` is for a type check alone, such as Exact's, `@manna/exact-kit/effect`). */
+/** One `exports` target, read as the file a runtime loads: a path, or conditions whose `default` is that path (their `types` is for a type check alone). */
 const Target = Schema.Union([
   Schema.String,
   Schema.Struct({ types: Schema.optionalKey(Schema.String), default: Schema.String }),
