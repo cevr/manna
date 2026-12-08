@@ -39,7 +39,7 @@
 
 import { useAtom, useAtomSet, useAtomValue } from '@effect/atom-react';
 import { Match, Option } from 'effect';
-import { type Href, Link, useLinkTo, useRouter, useSafeAreaInsets } from 'one';
+import { type Href, Link, useRouter, useSafeAreaInsets } from 'one';
 import { use, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -57,6 +57,7 @@ import {
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { color, useAccent, useButton } from '~/color';
+import { useLinkPress } from '~/link';
 import { plain, useCue } from '~/feel/cue';
 import { settings } from '~/store';
 
@@ -456,7 +457,7 @@ function Opener({
 }) {
   const accent = useAccent();
   const cue = useCue();
-  const link = useLinkTo({ href: Link.resolveHref(href) });
+  const link = useLinkPress({ href: Link.resolveHref(href) });
   return (
     <Pressable
       {...link}

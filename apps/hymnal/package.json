@@ -127,6 +127,8 @@
     "ios": "one run:ios",
     "android": "one run:android",
     "build": "one build",
+    "build:one3": "bun vite/hymnal-gen.ts && $HOME/.local/bin/one build --outdir .one/web",
+    "serve:one3": "$HOME/.local/bin/one serve --outdir .one/web",
     "prebuild:native": "one prebuild",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo",
     "test:search": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/home/Search.test.tsx ./src/home/pinch.test.tsx ./src/home/zoom.test.tsx ./src/home/reveal.test.ts",

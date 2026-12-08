@@ -76,8 +76,7 @@ function AboutSheet({ hymn }: { readonly hymn: Option.Option<HymnText> }) {
   const setQuery = useAtomSet(searchQuery);
   const setSearching = useAtomSet(searchOpen);
   const openHymn = (number: number) => {
-    router.back();
-    router.push(`/hymns/${number}`);
+    router.replace(`/hymns/${number}`);
   };
   const setTopic = useAtomSet(openAtTopic);
   const home = () => {

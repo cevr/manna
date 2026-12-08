@@ -117,7 +117,7 @@ describe('About this hymn', () => {
     using _route = routeTo('100');
     const first = moreLike(100, 1)[0] ?? 0;
     clickIn(<AboutRoute />, `[data-testid="about-like-${first}"]`);
-    expect(routed).toEqual(['back', `push /hymns/${first}`]);
+    expect(routed).toEqual([`replace /hymns/${first}`]);
   });
 
   it('lists the hymn’s topics, its passages and the other hymns of its metre, each under its heading', () => {
@@ -223,7 +223,7 @@ describe('About this hymn', () => {
     using _route = routeTo('100');
     const [mate] = sameMetre(100);
     clickIn(<AboutRoute />, `[data-testid="about-tune-${mate}"]`);
-    expect(routed).toEqual(['back', `push /hymns/${mate}`]);
+    expect(routed).toEqual([`replace /hymns/${mate}`]);
   });
 });
 

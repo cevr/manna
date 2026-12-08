@@ -14,7 +14,7 @@
 import { RegistryContext } from '@effect/atom-react';
 import { Option } from 'effect';
 import type * as Atom from 'effect/reactivity/Atom';
-import { type Href, Link, useLinkTo } from 'one';
+import { type Href, Link } from 'one';
 import { type ReactElement, useContext, useLayoutEffect, useRef, useState } from 'react';
 import {
   type ColorValue,
@@ -30,6 +30,7 @@ import type { SharedValue } from 'react-native-reanimated';
 import type { Opening } from '~/home/opening';
 import type { HymnText } from '~/hymns/hymns';
 import { color, useAccent } from '~/color';
+import { useLinkPress } from '~/link';
 
 import { dismissal } from './keyboard';
 import type { Shelf } from './lists';
@@ -151,7 +152,7 @@ export function HymnList({ hymns, hrefOf, offset, empty }: HymnListProps) {
 /**
  * One hymn's row: a link (an anchor on the web), so Enter, a Cmd-click and
  * "Open in New Tab" work as on any link. A plain press opens the hymn
- * through the router, inside the app (`useLinkTo`'s press keeps the browser
+ * through the router, inside the app (`useLinkPress`'s press keeps the browser
  * from loading the page anew).
  */
 function Row({
@@ -165,7 +166,7 @@ function Row({
   readonly height: number;
   readonly accent: ColorValue;
 }) {
-  const link = useLinkTo({ href: Link.resolveHref(href) });
+  const link = useLinkPress({ href: Link.resolveHref(href) });
   return (
     <Pressable {...link} aria-label={`${hymn.number}, ${hymn.title}`}>
       {({ pressed }) => (
