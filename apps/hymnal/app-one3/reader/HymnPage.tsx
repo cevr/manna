@@ -5,7 +5,10 @@
  * time it is sung. Each sung line is its words, a muted hyphen between the
  * syllables of a word, and with chords on, each chord over the syllable it
  * changes on, spelled in the key the hymn's move reaches. A line that wraps
- * hangs under its first word. The words are set at the reader's size, font
+ * hangs under its first word. A line without chords is one paragraph of text
+ * runs (its hang a negative text indent, a word with hyphens held whole), so a page costs few elements: One
+ * 3 renders a route switch in a transition about a millisecond a frame, so
+ * every element the page draws delays the push the tap asked for. The words are set at the reader's size, font
  * and spacing (`src/reader/reading.ts`).
  */
 
@@ -23,7 +26,7 @@ import { headLine } from '~/reader/head-line';
 import { readingStyle, type ReadingStyle } from '~/reader/reading';
 
 import { settings } from '../state/store';
-import { serifFamily } from '../ui/platform';
+import { sansFamily, serifFamily } from '../ui/platform';
 import { type Box, type LineWord, pageOf, type PageSection } from './lines';
 
 const book = chordBook(bundled);
@@ -135,25 +138,16 @@ function SectionView({
 
 const fontFamily = (font: ReadingStyle['font']) => {
   if (font === 'serif') return serifFamily;
-  return 'system-ui, -apple-system, sans-serif';
+  return sansFamily;
 };
 
-/** A line's flow: words on a baseline, or with chords, boxes on their foot with room between. */
-const lineLook = (boxed: boolean) => {
-  if (boxed) return { alignItems: 'flex-end', columnGap: 5, rowGap: 6, marginBottom: 8 } as const;
-  return { alignItems: 'baseline', columnGap: 0, rowGap: 0, marginBottom: 0 } as const;
-};
+/** A line with chords: boxes on their foot with room between. */
+const boxedLook = { alignItems: 'flex-end', columnGap: 5, rowGap: 6, marginBottom: 8 } as const;
 
 /** The line's first word hangs out of the indent its wrapped rest sits at. */
 const hangOf = (w: number, text: ReadingStyle) => {
   if (w === 0) return -text.indent;
   return 0;
-};
-
-/** The space a plain word keeps after it: none after the line's last. */
-const spaceAfter = (w: number, words: ReadonlyArray<LineWord>) => {
-  if (w < words.length - 1) return '\u00A0';
-  return '';
 };
 
 function Line({
@@ -165,20 +159,36 @@ function Line({
   readonly text: ReadingStyle;
   readonly chordKey: Chord.Key;
 }) {
-  const boxed = words.some((word) => Option.isSome(word.boxes));
+  const look = {
+    margin: 0,
+    paddingLeft: text.indent,
+    fontSize: text.words.fontSize,
+    lineHeight: `${text.words.lineHeight}px`,
+    fontFamily: fontFamily(text.font),
+    color: 'var(--ink)',
+  } as const;
+  if (!words.some((word) => Option.isSome(word.boxes)))
+    return (
+      <p
+        aria-label={words.map((word) => word.syllables.join('')).join(' ')}
+        style={{ ...look, textIndent: -text.indent }}
+      >
+        {words.map((word, w) => (
+          <Fragment key={w}>
+            {w > 0 && ' '}
+            <Word syllables={word.syllables} />
+          </Fragment>
+        ))}
+      </p>
+    );
   return (
     <p
       style={{
+        ...look,
         display: 'flex',
         flexDirection: 'row',
         flexWrap: 'wrap',
-        ...lineLook(boxed),
-        margin: 0,
-        paddingLeft: text.indent,
-        fontSize: text.words.fontSize,
-        lineHeight: `${text.words.lineHeight}px`,
-        fontFamily: fontFamily(text.font),
-        color: 'var(--ink)',
+        ...boxedLook,
       }}
     >
       {words.map((word, w) => (
@@ -192,7 +202,7 @@ function Line({
           }}
         >
           {Option.match(word.boxes, {
-            onNone: () => <Syllables syllables={word.syllables} after={spaceAfter(w, words)} />,
+            onNone: () => <Syllables syllables={word.syllables} />,
             onSome: (boxes) =>
               boxes.map((box, b) => (
                 <ChordBox
@@ -216,24 +226,24 @@ const hyphen = (
   </span>
 );
 
-function Syllables({
-  syllables,
-  after,
-}: {
-  readonly syllables: ReadonlyArray<string>;
-  readonly after: string;
-}) {
+/** A word in a line of text: one that has hyphens held whole, so a line breaks only between words. */
+function Word({ syllables }: { readonly syllables: ReadonlyArray<string> }) {
+  if (syllables.length < 2) return syllables.join('');
   return (
-    <span aria-label={syllables.join('')}>
-      {syllables.map((syllable, s) => (
-        <Fragment key={s}>
-          {s > 0 && hyphen}
-          {syllable}
-        </Fragment>
-      ))}
-      {after}
+    <span style={{ whiteSpace: 'nowrap' }}>
+      <Syllables syllables={syllables} />
     </span>
   );
+}
+
+/** A word's syllables with a muted hyphen between, as plain text runs: one element for each hyphen only. */
+function Syllables({ syllables }: { readonly syllables: ReadonlyArray<string> }) {
+  return syllables.map((syllable, s) => (
+    <Fragment key={s}>
+      {s > 0 && hyphen}
+      {syllable}
+    </Fragment>
+  ));
 }
 
 function ChordBox({
@@ -264,7 +274,9 @@ function ChordBox({
         {names}
       </span>
       <span style={{ display: 'flex', flexDirection: 'row' }}>
-        <Syllables syllables={box.syllables} after="" />
+        <span aria-label={box.syllables.join('')}>
+          <Syllables syllables={box.syllables} />
+        </span>
         {more && hyphen}
       </span>
     </span>
