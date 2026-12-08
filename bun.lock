@@ -126,13 +126,6 @@
         "vite": "8.3.8",
       },
     },
-    "apps/heartseed-exact": {
-      "name": "@manna/heartseed-exact",
-      "dependencies": {
-        "@manna/exact-kit": "workspace:*",
-        "@manna/heartseed": "workspace:*",
-      },
-    },
     "apps/hymnal": {
       "name": "@manna/hymnal-app",
       "version": "0.1.0",
@@ -170,14 +163,6 @@
         "rolldown": "1.2.19",
         "sharp": "0.35.5",
         "vite": "8.3.8",
-      },
-    },
-    "apps/hymnal-exact": {
-      "name": "@manna/hymnal-exact",
-      "dependencies": {
-        "@manna/exact-kit": "workspace:*",
-        "@manna/hymnal": "workspace:*",
-        "@manna/hymnal-app": "workspace:*",
       },
     },
     "apps/screening": {
@@ -257,20 +242,6 @@
         "vitest": "^5.1.0",
       },
     },
-    "packages/exact-kit": {
-      "name": "@manna/exact-kit",
-      "bin": {
-        "manna-exact": "./src/bin.ts",
-      },
-      "dependencies": {
-        "@effect/platform-bun": "catalog:",
-        "@playwright/test": "1.65.1",
-        "effect": "catalog:",
-      },
-      "devDependencies": {
-        "effect-bun-test": "catalog:",
-      },
-    },
     "packages/film": {
       "name": "@manna/film",
       "version": "0.1.0",
@@ -316,19 +287,6 @@
         "@manna/film": "workspace:*",
         "effect-bun-test": "catalog:",
         "node-av": "7.1.0",
-      },
-    },
-    "packages/pixel-match": {
-      "name": "@manna/pixel-match",
-      "dependencies": {
-        "@manna/core": "workspace:*",
-        "@manna/exact-kit": "workspace:*",
-        "@manna/heartseed": "workspace:*",
-        "@manna/sim": "workspace:*",
-        "effect": "catalog:",
-      },
-      "devDependencies": {
-        "@playwright/test": "1.65.1",
       },
     },
     "packages/scripts": {
@@ -816,23 +774,15 @@
 
     "@manna/egw-search": ["@manna/egw-search@workspace:apps/egw-search"],
 
-    "@manna/exact-kit": ["@manna/exact-kit@workspace:packages/exact-kit"],
-
     "@manna/film": ["@manna/film@workspace:packages/film"],
 
     "@manna/firsttheblade": ["@manna/firsttheblade@workspace:apps/firsttheblade"],
 
     "@manna/heartseed": ["@manna/heartseed@workspace:apps/heartseed"],
 
-    "@manna/heartseed-exact": ["@manna/heartseed-exact@workspace:apps/heartseed-exact"],
-
     "@manna/hymnal": ["@manna/hymnal@workspace:packages/hymnal"],
 
     "@manna/hymnal-app": ["@manna/hymnal-app@workspace:apps/hymnal"],
-
-    "@manna/hymnal-exact": ["@manna/hymnal-exact@workspace:apps/hymnal-exact"],
-
-    "@manna/pixel-match": ["@manna/pixel-match@workspace:packages/pixel-match"],
 
     "@manna/screening": ["@manna/screening@workspace:apps/screening"],
 

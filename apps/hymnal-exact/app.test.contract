@@ -1,2 +1,0 @@
-test "the book opens on its list, under its name"
-  expect text "title" == "Hymns"

@@ -1,8 +1,0 @@
-{
-  "name": "exact-lab",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "exact": "bun tools/prepare.ts && manna-exact"
-  }
-}
