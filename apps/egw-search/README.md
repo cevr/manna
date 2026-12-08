@@ -54,13 +54,8 @@ the R2 bucket `heartseed-study-packs` (`StudyPackFiles`, adopted and retained;
 the deploy creates it), the Bun server from `EGW_STUDY_DIR` or
 `~/.bible/study`; each answers its version as its `ETag`, `304` for
 `If-None-Match`, and `404` until it is published. `bible.db` lives on the
-owner's Mac alone, so no deploy builds them: after a rebuild of `bible.db`, or
-a change to their builder (`apps/heartseed-exact/tools/study.ts`), run
-
-```sh
-bun run --cwd apps/egw-search study:publish            # build, upload, and check each answers 304
-bun run --cwd apps/egw-search study:publish --dry-run  # build and check only, no credentials
-```
+owner's Mac alone, so no deploy builds them; the packs in the bucket were
+built and uploaded there, and nothing in this repository rebuilds them now.
 
 Heartseed's web build reads both packs from another origin, so those paths
 alone answer any origin (`server/pack-cors.ts`, a global middleware of either

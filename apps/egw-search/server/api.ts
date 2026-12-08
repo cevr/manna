@@ -296,8 +296,8 @@ export const CommentaryGroup = HttpApiGroup.make('commentary').add(
 );
 
 /** The study packs a phone downloads and keeps (q126), each built from
- *  `bible.db` by `apps/heartseed-exact/tools/study.ts` and uploaded by
- *  `bun run study:publish`: OpenBible.info's cross-references, the Strong's
+ *  `bible.db` and already uploaded; nothing in this repository builds
+ *  them now: OpenBible.info's cross-references, the Strong's
  *  tags lined up with the KJV, Strong's dictionaries, and find's word index
  *  (`words`, `hs-find-index`'s pack, once it carries a version). */
 export const STUDY_NAMES = ['xrefs', 'tags', 'lexicon', 'words'] as const;

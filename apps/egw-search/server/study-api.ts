@@ -2,8 +2,7 @@
  * `GET /api/study/:name`: the reader's study packs (q126), as one file each.
  *
  * The packs are built from `bible.db`, which lives on the owner's Mac alone,
- * so neither host builds them: `bun run study:publish` builds them there and
- * uploads them. Each host reads them its own way (`StudyPacks`): the Worker
+ * so neither host builds them; they were built there and uploaded. Each host reads them its own way (`StudyPacks`): the Worker
  * from the R2 bucket `heartseed-study-packs`, the Bun server from a
  * directory. A pack's version is read from its head, the field before its
  * body, so the server keeps no second record of it.

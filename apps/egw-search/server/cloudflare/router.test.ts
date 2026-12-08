@@ -30,7 +30,7 @@ const memoryCache = () => {
   return { kept, open: () => settled(cache) };
 };
 
-/** The study packs' bucket, as `bun run study:publish` leaves it: the tags alone published. */
+/** The study packs' bucket, with the tags alone published. */
 const STUDY_TAGS = '{"format":1,"version":"1-00c0ffee","count":1,"sum":12648430,"parts":["-"]}';
 const STUDY_BUCKET = new Map([['tags.json', STUDY_TAGS]]);
 

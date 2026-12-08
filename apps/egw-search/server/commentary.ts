@@ -42,8 +42,8 @@ export interface BuiltPack {
 }
 
 /** FNV-1a's 32-bit hash of `text`'s UTF-16 code units, unsigned: the same
- *  function as Heartseed's `sumOf` (`apps/heartseed-exact/src/text/sum.ts`),
- *  held to it by the shared vector in both sides' tests. */
+ *  function a Heartseed reader checks a pack with, held to the shared vector
+ *  in its tests. */
 export const sumOf = (text: string): number => {
   let hash = 0x81_1c_9d_c5;
   for (let at = 0; at < text.length; at++)
@@ -60,9 +60,8 @@ const chapterText = ([key, verses]: readonly [string, CommentaryPack['verses'][s
  *  each after its length in decimal, then each chapter of the verse map as
  *  `chapterText` writes it, in the map's order. The lengths make the joined
  *  text name one pack whatever a note holds, a `\n` included; a chapter's
- *  text holds only digits, `.`, `:`, `,` and spaces. The same list as
- *  Heartseed's `packTexts` (`apps/heartseed-exact/src/commentary/pack.ts`),
- *  held to it by the shared vector in both sides' tests. */
+ *  text holds only digits, `.`, `:`, `,` and spaces, held to the shared
+ *  vector in its tests. */
 const packTexts = (
   notes: CommentaryPack['notes'],
   verses: CommentaryPack['verses'],
