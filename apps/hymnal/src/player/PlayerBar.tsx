@@ -280,7 +280,7 @@ function Frame({
   const [wheel, setWheel] = useState(Option.none<WheelDrawn>());
   const dim = useSharedValue(0);
   const reduced = useReduceMotion();
-  const fading = useAnimatedStyle(() => ({ opacity: 1 - FADE * dim.value }));
+  const fading = useAnimatedStyle(() => ({ opacity: 1 - FADE * dim.value }), [dim]);
   useWheelOpen(Option.exists(wheel, (drawn) => !drawn.closing));
   const ear = use(Ear);
   const named = !Option.exists(shown, (hymn) => hymn.number === track.number);
@@ -304,7 +304,7 @@ function Frame({
   useEffect(() => {
     height.value = withSpring(target, BAR_SPRING);
   }, [target]);
-  const springing = useAnimatedStyle(() => ({ height: height.value }));
+  const springing = useAnimatedStyle(() => ({ height: height.value }), [height]);
   const router = useRouter();
   const sheet = Option.match(page, {
     onNone: () => `/player?hymn=${track.number}` as const,

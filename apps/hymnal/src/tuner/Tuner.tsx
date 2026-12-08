@@ -513,11 +513,14 @@ export function Tuner({
     tell(Event.Sounding({ sounding }));
   }, [sounding]);
 
-  const swing = useAnimatedStyle(() => ({
-    transform: [{ rotate: `${(needle.value / NEEDLE_CENTS) * SWING}deg` }],
-  }));
-  const plain = useAnimatedStyle(() => ({ opacity: 1 - inTune.value }));
-  const held = useAnimatedStyle(() => ({ opacity: inTune.value }));
+  const swing = useAnimatedStyle(
+    () => ({
+      transform: [{ rotate: `${(needle.value / NEEDLE_CENTS) * SWING}deg` }],
+    }),
+    [needle],
+  );
+  const plain = useAnimatedStyle(() => ({ opacity: 1 - inTune.value }), [inTune]);
+  const held = useAnimatedStyle(() => ({ opacity: inTune.value }), [inTune]);
 
   const name = nameOf(phase, target, shown.heard);
   const readingLabel = Match.value(phase).pipe(
@@ -770,7 +773,7 @@ function StringCircle({
       withSpring(1, { damping: 12, stiffness: 220 }),
     );
   }, [picked, scale]);
-  const springing = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  const springing = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }), [scale]);
   return (
     <Pressable
       testID={`tuner-string-${id}`}

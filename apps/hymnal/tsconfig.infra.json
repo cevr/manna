@@ -8,6 +8,7 @@
     "alchemy.run.ts",
     "infra/**/*.ts",
     "scripts/**/*.ts",
+    "tools/**/*.ts",
     "src/remote.ts",
     "vite/sdkruntime.test.ts",
     "vite/words.ts"

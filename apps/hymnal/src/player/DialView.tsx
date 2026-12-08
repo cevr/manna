@@ -271,6 +271,7 @@ function Dial<A>(props: DialProps<A>) {
         );
       if (driven.value) scheduleOnRN(turned, passed(detents, before, now));
     },
+    [place, reduced, stretch, driven, turned, detents],
   );
 
   /** The row glides on from where it is at `speed` points a second, and snaps to a detent. */
@@ -350,7 +351,10 @@ function Dial<A>(props: DialProps<A>) {
   });
   const gesture = useCompetingGestures(pan, twice);
 
-  const notch = useAnimatedStyle(() => ({ transform: [stretched(axis, stretch.value)] }));
+  const notch = useAnimatedStyle(
+    () => ({ transform: [stretched(axis, stretch.value)] }),
+    [axis, stretch],
+  );
 
   const act = ({ nativeEvent }: AccessibilityActionEvent) => {
     const by = (nativeEvent.actionName === 'increment' && 1) || -1;
@@ -480,7 +484,7 @@ function Stop({
       opacity: 0.2 + 0.8 * Math.max(0, 1 - d / FADE),
       transform: [shifted(axis, x), { scale: 1 + 0.3 * Math.max(0, 1 - d) }],
     };
-  });
+  }, [n, place, ring, axis]);
   return (
     <Animated.View testID={`${testID}-stop-${own}`} style={[AXES[axis].stop, drawn]}>
       <View style={AXES[axis].tick} />
