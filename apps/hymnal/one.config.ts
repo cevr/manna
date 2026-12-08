@@ -16,4 +16,14 @@ export default {
     },
   },
   app: { name: 'Hymnal' },
+  native: {
+    reactNative: true,
+    app: {
+      ios: { bundleId: 'im.cvr.hymnal', deploymentTarget: '17.0' },
+      audio: {
+        background: true,
+        microphone: 'Hymnal listens to your guitar to tune it. Nothing is recorded or kept.',
+      },
+    },
+  },
 } satisfies OneProjectOptions;
