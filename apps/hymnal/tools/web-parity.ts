@@ -33,6 +33,8 @@
 
 import { chromium, type Browser, type Page } from '@playwright/test';
 
+import { listsSteps } from './parity-steps/one3-hy-lists';
+
 type Seen = { readonly value: string; readonly errors: ReadonlyArray<string> };
 
 interface Target {
@@ -651,6 +653,7 @@ async function drive(target: Target, port: number, browser: Browser) {
     }
     await context.close();
   }
+  await listsSteps({ step, browser, base, settle, watch, onlyScheme });
   return seen;
 }
 
