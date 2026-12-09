@@ -128,7 +128,10 @@ function SectionView({
       aria-label={section.name}
       style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
     >
-      <h2 style={{ margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>
+      <h2
+        aria-label={section.name}
+        style={{ margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}
+      >
         {section.label}
       </h2>
       <div style={{ display: 'flex', flexDirection: 'column', ...sectionLook(section.kind) }}>
