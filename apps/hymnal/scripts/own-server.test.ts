@@ -1,15 +1,16 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noTryCatch -- a host boundary: the test listens on real ports and spawns real processes, as the drive it checks does. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noTryCatch, effect/noNewPromise -- a host boundary: the test listens on real ports and spawns real processes, as the drive it checks does. */
 
 /**
  * The drive's own servers (`tools/own-server.ts`): a port something already
  * listens on is refused before anything is spawned, the refusal naming the
- * listener's pid and directory; a spawned server is driven only once its
- * listener is in the spawned process tree, and stopping it frees the port; a
- * server that exits before serving fails the start.
+ * listener's pid and directory; a spawned server is driven only once it
+ * listens on exactly its host and every listener on its port is in the
+ * spawned process tree, at the start and at each later check; stopping it
+ * frees the port; a server that exits before serving fails the start.
  */
 import { describe, expect, test } from 'bun:test';
 
-import { type Own, start, stop, taken, tree } from '../tools/own-server.ts';
+import { check, type Own, start, stop, taken, tree } from '../tools/own-server.ts';
 
 const freePort = () => {
   const probe = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response('') });
@@ -18,34 +19,76 @@ const freePort = () => {
   return port;
 };
 
+const serving = (port: number, hostname: string) => [
+  '/bin/sh',
+  '-c',
+  '"$0" -e "$1"; exit $?',
+  process.execPath,
+  `Bun.serve({ port: ${port}, hostname: '${hostname}', fetch: () => new Response('ok') })`,
+];
+
+const refusal = (port: number, hostname: string) =>
+  `port ${port} already answers: pid ${process.pid}, cwd ${process.cwd()} (on ${hostname}:${port})`;
+
 describe('own-server', () => {
   test.concurrent('a port that already answers is refused, naming its pid and directory', async () => {
     const other = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response('') });
     const port = other.port ?? 0;
-    const line = `port ${port} already answers: pid ${process.pid}, cwd ${process.cwd()}`;
     try {
       const spawned: Array<Own> = [];
       await expect(
         start(['/bin/sleep', '5'], '/', port, (own) => spawned.push(own)),
-      ).rejects.toThrow(line);
+      ).rejects.toThrow(refusal(port, '127.0.0.1'));
       expect(spawned).toEqual([]);
     } finally {
       await other.stop(true);
     }
   });
 
-  test.concurrent('a server it spawns is driven once it listens, and stopping its tree frees the port', async () => {
+  test.concurrent('a process outside the spawned tree that answers after the spawn is refused', async () => {
     const port = freePort();
-    const serve = `Bun.serve({ port: ${port}, hostname: '127.0.0.1', fetch: () => new Response('ok') })`;
-    const own = await start(
-      ['/bin/sh', '-c', '"$0" -e "$1"; exit $?', process.execPath, serve],
-      '/',
-      port,
-      () => {},
-    );
-    expect((await tree(own.child.pid)).has(process.pid)).toBe(false);
-    await stop(own);
+    const others: Array<ReturnType<typeof Bun.serve>> = [];
+    const spawned: Array<Own> = [];
+    try {
+      await expect(
+        start(['/bin/sleep', '5'], '/', port, (own) => {
+          spawned.push(own);
+          others.push(Bun.serve({ port, hostname: '127.0.0.1', fetch: () => new Response('') }));
+        }),
+      ).rejects.toThrow(`${refusal(port, '127.0.0.1')}, not the server this drive started`);
+    } finally {
+      await Promise.all([
+        ...spawned.map((own) => stop(own)),
+        ...others.map((other) => other.stop(true)),
+      ]);
+    }
+  });
+
+  test.concurrent('a server it spawns is driven while the port is its alone, and stopping its tree frees the port', async () => {
+    const port = freePort();
+    const own = await start(serving(port, '127.0.0.1'), '/', port, () => {});
+    const other = Bun.serve({ port, hostname: '0.0.0.0', fetch: () => new Response('') });
+    try {
+      await expect(check(own)).rejects.toThrow(
+        `${refusal(port, '*')}, not the server this drive started`,
+      );
+    } finally {
+      await other.stop(true);
+      await stop(own);
+    }
     expect(await taken(port)).toBeUndefined();
+  });
+
+  test.concurrent('a server on the wildcard, which a later 127.0.0.1 bind would shadow, is refused', async () => {
+    const port = freePort();
+    const spawned: Array<Own> = [];
+    try {
+      await expect(
+        start(serving(port, '0.0.0.0'), '/', port, (own) => spawned.push(own)),
+      ).rejects.toThrow(`listens on *:${port}, not on 127.0.0.1:${port}`);
+    } finally {
+      await Promise.all(spawned.map((own) => stop(own)));
+    }
   });
 
   test.concurrent('a server that exits before it serves fails the start', async () => {

@@ -30,12 +30,15 @@
  * its first (`--steps '^(load /player|bar: |tempo: )'`). The report is JSON
  * on stdout, each step with both targets' observations. It refuses to run,
  * naming the listener's pid and directory, when a target's port (4381, 4382)
- * already answers; drives a port only once its listener is the server it
- * spawned (`tools/own-server.ts`); ends its servers on every exit, a failed
- * step, SIGINT, SIGTERM and SIGHUP included; and exits 1 when a port of its own still
- * answers afterwards.
+ * already answers; serves each target on 127.0.0.1 alone (`--host` for
+ * One 2, `HOST` for One 3, whose serve takes no host flag) and drives it
+ * only while every listener on its port is the server it spawned, checked
+ * before the first request, every 2 s while it drives and after
+ * (`tools/own-server.ts`); ends its servers on every exit, a failed step,
+ * SIGINT, SIGTERM and SIGHUP included; and exits 1 when a port of its own
+ * still answers afterwards.
  */
-import { type Own, start, stop, taken } from './own-server';
+import { check, type Own, start, stop, taken, watch } from './own-server';
 
 import { chromium, type Browser, type Page } from '@playwright/test';
 
@@ -57,7 +60,14 @@ const targetOf = (name: string): Target => {
       name,
       one3: false,
       cwd: dir,
-      serve: (port) => ['./node_modules/.bin/one', 'serve', '--port', String(port)],
+      serve: (port) => [
+        './node_modules/.bin/one',
+        'serve',
+        '--host',
+        '127.0.0.1',
+        '--port',
+        String(port),
+      ],
     };
   if (name === 'pilot')
     return {
@@ -690,10 +700,16 @@ try {
   }
   for (const [k, target] of targets.entries()) {
     const port = ports[k] ?? 0;
-    const server = await start(target.serve(port), target.cwd, port, (own) => {
-      servers.add(own);
-      served.add(port);
-    });
+    const server = await start(
+      target.serve(port),
+      target.cwd,
+      port,
+      (own) => {
+        servers.add(own);
+        served.add(port);
+      },
+      { env: { HOST: '127.0.0.1' } },
+    );
     const browser = await chromium.launch({
       handleSIGINT: false,
       handleSIGTERM: false,
@@ -706,12 +722,19 @@ try {
       ],
     });
     browsers.add(browser);
+    await check(server);
+    const unwatch = watch(server, (message) => {
+      console.error(`web-parity: while it drove, ${message}`);
+      void end(1);
+    });
     try {
       runs.push(await drive(target, port, browser));
     } finally {
+      unwatch();
       await browser.close();
       browsers.delete(browser);
     }
+    await check(server);
     await stop(server);
     servers.delete(server);
   }
