@@ -31,15 +31,22 @@ const fake = () => {
   const set = (next: Partial<InstanceStatus>) => {
     s = { ...s, ...next };
   };
+  const watched: string[] = [];
   const device = deviceOver(
     () => instance,
-    { watchRemoteCommands: () => () => {} },
+    {
+      watchRemoteCommands: (onEvent) => {
+        watched.push('watch');
+        onEvent({ type: 'pause' });
+        return () => void watched.push('unwatch');
+      },
+    },
     {
       getState: async () => ({ isConnected: true }),
       addStateListener: () => ({ remove: () => {} }),
     },
   );
-  return { calls, set, audio: device.audio };
+  return { calls, set, watched, audio: device.audio };
 };
 
 describe("the One 3 device: One 2's session over an AudioPlayer", () => {
@@ -82,5 +89,13 @@ describe("the One 3 device: One 2's session over an AudioPlayer", () => {
     await audio.stop();
     expect(calls.slice(-3)).toEqual(['pause', 'replace null', 'clear']);
     expect((await audio.getPlaybackStatus()).state).toBe('idle');
+  });
+  test("the lock screen's presses come from One's own listener, until let go (H10)", () => {
+    const { watched, audio } = fake();
+    const heard: unknown[] = [];
+    const stop = audio.watchRemoteCommands((event) => void heard.push(event));
+    stop();
+    expect(heard).toEqual([{ type: 'pause' }]);
+    expect(watched).toEqual(['watch', 'unwatch']);
   });
 });
