@@ -1,0 +1,47 @@
+/**
+ * The hymn route's screen: its page in a scroll the height of the window,
+ * or `No hymn <n>`. The web draws its own way back to the list over it;
+ * a phone's stack draws its native header.
+ */
+
+import { Option } from 'effect';
+import { Stack } from 'one';
+import { Scroll } from 'one/ui';
+
+import type { HymnText } from '~/hymns/hymns';
+
+import { BackHeader } from '../ui/BackHeader';
+import { onWeb } from '../ui/platform';
+import { HymnPage, NoHymn } from './HymnPage';
+
+export const hymnTitle = (number: string, hymn: Option.Option<HymnText>) =>
+  Option.match(hymn, { onNone: () => `No hymn ${number}`.trim(), onSome: (h) => h.title });
+
+export function HymnScreen({
+  number,
+  hymn,
+}: {
+  readonly number: string;
+  readonly hymn: Option.Option<HymnText>;
+}) {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        flex: 1,
+        minHeight: 0,
+        backgroundColor: 'var(--ground)',
+      }}
+    >
+      <Stack.Screen options={{ title: hymnTitle(number, hymn) }} />
+      {onWeb && <BackHeader href="/" title="Hymns" />}
+      <Scroll style={{ flex: 1, minHeight: 0 }}>
+        {Option.match(hymn, {
+          onNone: () => <NoHymn number={number} />,
+          onSome: (h) => <HymnPage hymn={h} />,
+        })}
+      </Scroll>
+    </div>
+  );
+}

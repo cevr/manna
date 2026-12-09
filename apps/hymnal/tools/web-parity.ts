@@ -16,6 +16,10 @@
  * `bun tools/web-parity.ts [<a>] [<b>] [--steps <regex>]`, behind the hymnal
  * web lock (`lockf -k $TMPDIR/opencode/hymnal-web.lock …`). A target is
  * `v2` (One 2's `one serve` of `dist`, after `one build`) or
+ * `pilot` (the One 3 app in `app-one3`, served from its `.one/web` after
+ * `bun run build:app-one3`; its home, search and reader are the `pilot`
+ * steps, `--steps '^pilot '`, each in light and dark; a pattern starting
+ * `^pilot light` or `^pilot dark` drives that scheme alone), or
  * `one3:<outdir>` (One 3's `one serve --outdir <outdir>`, after a One 3
  * build into it with whichever config or routes directory it was built from;
  * `bun run build:one3` gives `one3:.one/web`). The default pair is `v2`
@@ -34,6 +38,7 @@ type Seen = { readonly value: string; readonly errors: ReadonlyArray<string> };
 interface Target {
   readonly name: string;
   readonly one3: boolean;
+  readonly cwd: string;
   readonly serve: (port: number) => ReadonlyArray<string>;
 }
 
@@ -45,13 +50,22 @@ const targetOf = (name: string): Target => {
     return {
       name,
       one3: false,
+      cwd: dir,
       serve: (port) => ['./node_modules/.bin/one', 'serve', '--port', String(port)],
     };
+  if (name === 'pilot')
+    return {
+      name,
+      one3: true,
+      cwd: `${dir}app-one3`,
+      serve: (port) => [one3, 'serve', '--outdir', '.one/web', '--port', String(port)],
+    };
   const outdir = /^one3:(.+)$/.exec(name)?.[1];
-  if (outdir === undefined) throw new Error(`a target is v2 or one3:<outdir>, not ${name}`);
+  if (outdir === undefined) throw new Error(`a target is v2, pilot or one3:<outdir>, not ${name}`);
   return {
     name,
     one3: true,
+    cwd: dir,
     serve: (port) => [one3, 'serve', '--outdir', outdir, '--port', String(port)],
   };
 };
@@ -59,6 +73,7 @@ const targetOf = (name: string): Target => {
 const argv = Bun.argv.slice(2);
 const flag = argv.indexOf('--steps');
 const only = new RegExp((flag >= 0 && argv[flag + 1]) || '');
+const onlyScheme = /^\^?pilot (light|dark)\b/.exec(only.source)?.[1];
 const named = argv.filter((_, i) => flag < 0 || (i !== flag && i !== flag + 1));
 const targets = [targetOf(named[0] ?? 'v2'), targetOf(named[1] ?? 'one3:.one/web')] as const;
 
@@ -380,6 +395,262 @@ async function drive(target: Target, port: number, browser: Browser) {
     });
     await context.close();
   }
+
+  for (const scheme of ['light', 'dark'] as const) {
+    if (onlyScheme && onlyScheme !== scheme) continue;
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      colorScheme: scheme,
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    watch(page);
+    const at = (name: string) => `pilot ${scheme}: ${name}`;
+    const field = () => page.locator('input').first();
+    const rows = () =>
+      page.$$eval('a[href^="/hymns/"]', (links) =>
+        links
+          .slice(0, 5)
+          .map(
+            (a) => `${a.getAttribute('href')} ${(a.textContent ?? '').replace(/\s+/g, ' ').trim()}`,
+          )
+          .join(' | '),
+      );
+    const focused = () =>
+      page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body) return 'body';
+        const role = el.getAttribute('role') ?? (el.matches('a[href]') ? 'link' : '');
+        return `${el.tagName} ${role} ${el.getAttribute('aria-label') ?? ''}`;
+      });
+    const paint = (x: number, y: number) =>
+      page.evaluate(
+        ([px, py]) => {
+          let el: Element | null = document.elementFromPoint(px ?? 0, py ?? 0);
+          while (el) {
+            const c = getComputedStyle(el).backgroundColor;
+            if (c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+            el = el.parentElement;
+          }
+          return getComputedStyle(document.body).backgroundColor;
+        },
+        [x, y],
+      );
+    const store = (values: Record<string, string>) =>
+      page.evaluate((entries) => {
+        localStorage.clear();
+        for (const [key, value] of Object.entries(entries))
+          localStorage.setItem(`One.Database.kv|hymnal|${key}`, value);
+      }, values);
+    const word = (text: string) =>
+      page.evaluate((wanted) => {
+        const el = [...document.querySelectorAll('span, div, p')].find(
+          (e) => e.textContent === wanted && e.children.length === 0,
+        );
+        if (!el) return 'none';
+        const s = getComputedStyle(el);
+        return `${s.fontSize} ${s.lineHeight} ${s.fontFamily} ${s.color}`;
+      }, text);
+    const line = (start: string) =>
+      page.evaluate((wanted) => {
+        const found = [...document.querySelectorAll<HTMLElement>('p, div, span')].filter((e) =>
+          e.innerText.replace(/\s+/g, ' ').trim().startsWith(wanted),
+        );
+        const el = found.at(-1);
+        if (!el) return 'none';
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const first = walker.nextNode()?.parentElement ?? el;
+        const s = getComputedStyle(first);
+        const b = el.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rects = [...range.getClientRects()]
+          .filter((r) => r.width > 0)
+          .sort((x, y) => x.top - y.top);
+        const lines: Array<{ bottom: number; left: number }> = [];
+        for (const r of rects) {
+          const last = lines.at(-1);
+          if (last && (r.top + r.bottom) / 2 < last.bottom) last.left = Math.min(last.left, r.left);
+          else lines.push({ bottom: r.bottom, left: r.left });
+        }
+        const starts = lines.map((l) => Math.round(l.left - b.left));
+        return `${s.fontSize} ${s.lineHeight} ${s.fontFamily} ${s.color} box=${Math.round(b.width)}x${Math.round(b.height)} line starts=${starts.slice(0, 4).join(',')}`;
+      }, start);
+    const look = (target: ReturnType<typeof page.locator>) =>
+      target.evaluate((el: Element) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let node = walker.nextNode();
+        while (node && (node.textContent ?? '').trim() === '') node = walker.nextNode();
+        const s = getComputedStyle(node?.parentElement ?? el);
+        return `${s.fontFamily} ${s.fontSize} ${s.fontWeight} ${s.fontStyle} ${s.color}`;
+      });
+    const pageText = (from: string, length: number) =>
+      page.evaluate(
+        ([start, size]) => {
+          const flat = document.body.innerText.replace(/\s+/g, ' ');
+          const i = flat.indexOf(start ?? '');
+          return i < 0 ? 'absent' : flat.slice(i, i + Number(size));
+        },
+        [from, String(length)],
+      );
+
+    const home = await page.goto(base + '/', { waitUntil: 'networkidle' });
+    await settle(page);
+    await step(at('home status and title'), async () => `${home?.status()} ${await page.title()}`);
+    await step(at('home heading'), async () => {
+      const heading = page.locator('h1, [role=heading]').first();
+      return `${await heading.innerText()} | ${await look(heading)}`;
+    });
+    await step(at('home focus as it opens'), focused);
+    await step(at('search field'), () =>
+      field().evaluate((input: HTMLInputElement) => {
+        const s = getComputedStyle(input);
+        const b = input.getBoundingClientRect();
+        return [
+          `type=${input.type} role=${input.getAttribute('role')}`,
+          `placeholder=${input.placeholder}`,
+          `autocapitalize=${input.getAttribute('autocapitalize')} autocorrect=${input.getAttribute('autocorrect')}`,
+          `spellcheck=${input.spellcheck} autocomplete=${input.autocomplete}`,
+          `box=${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.width)}x${Math.round(b.height)}`,
+          `border=${s.borderTopWidth} ${s.borderTopColor} radius=${s.borderTopLeftRadius}`,
+          `focus ring=${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`,
+          `font=${s.fontFamily} ${s.fontSize} ${s.fontWeight} ${s.color}`,
+          `placeholder font=${getComputedStyle(input, '::placeholder').fontFamily} ${getComputedStyle(input, '::placeholder').color}`,
+        ].join('; ');
+      }),
+    );
+    await step(at('home first rows'), rows);
+    await step(at('home first row look'), async () => {
+      const row = page.locator('a[href="/hymns/1"]').first();
+      const parts = row.locator('span, div, p').filter({ hasNotText: /^$/ });
+      const count = await parts.count();
+      const looks = [];
+      for (let i = 0; i < Math.min(count, 4); i++) looks.push(await look(parts.nth(i)));
+      return `${await look(row)} | ${[...new Set(looks)].join(' | ')}`;
+    });
+    await step(at('home first row box'), async () => {
+      const b = await page.locator('a[href="/hymns/1"]').first().boundingBox();
+      return b
+        ? `${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.width)}x${Math.round(b.height)}`
+        : 'none';
+    });
+    await step(at('home ground'), () => paint(200, 700));
+    await step(at('row press fill'), async () => {
+      const b = await page.locator('a[href="/hymns/2"]').first().boundingBox();
+      if (!b) throw new Error('no row 2');
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(150);
+      const held = await paint(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.move(b.x + b.width / 2, b.y + 400, { steps: 4 });
+      await page.mouse.up();
+      await page.waitForTimeout(300);
+      return `${held} then ${new URL(page.url()).pathname}`;
+    });
+    await field().focus();
+    await page.keyboard.type('great is');
+    await page.waitForTimeout(500);
+    await step(at('search rows'), rows);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
+    await step(
+      at('search Escape keeps the query'),
+      async () => `${await field().inputValue()} | ${await rows()}`,
+    );
+    await field().focus();
+    await page.keyboard.press('Tab');
+    await step(at('search Tab reaches the first result'), focused);
+    await field().fill('zzzq');
+    await page.waitForTimeout(500);
+    await step(at('search nothing found'), async () => {
+      const none = page.getByText('No hymn matches').first();
+      return `${await none.innerText()} | ${await look(none)}`;
+    });
+    await field().fill('great is');
+    await page.waitForTimeout(500);
+    await page.locator('a[href="/hymns/100"]').first().click();
+    await page.waitForURL('**/hymns/100');
+    await page.waitForTimeout(800);
+    await step(at('hymn opened'), async () => where(page));
+    await step(at('hymn heading'), async () => {
+      const heading = page.locator('h1, [role=heading]').filter({ hasText: 'Faithfulness' }).last();
+      return `${await heading.innerText()} | ${await look(heading)}`;
+    });
+    await step(at('hymn head line'), () => pageText('Faithfulness of God', 40));
+    await step(at('hymn first lines'), () => pageText('Great is Thy', 200));
+    await step(at('hymn section labels'), () =>
+      page.evaluate(() =>
+        document.body.innerText
+          .split('\n')
+          .map((s) => s.trim())
+          .filter((s) => /^(\d|Refrain)$/.test(s))
+          .slice(0, 6)
+          .join(' '),
+      ),
+    );
+    await step(at('hymn section names'), async () => {
+      const groups = page
+        .locator('[role=group][aria-label]')
+        .filter({ has: page.locator('h2, [role=heading]') });
+      const seen: string[] = [];
+      for (let i = 0; i < Math.min(await groups.count(), 6); i++) {
+        const tree = await groups.nth(i).ariaSnapshot();
+        seen.push(
+          tree
+            .split('\n')
+            .filter((l) => /^- group\b|^ {2}- heading\b/.test(l))
+            .map((l) => l.trim())
+            .join(' '),
+        );
+      }
+      return seen.join(' | ');
+    });
+    await step(at('hymn words look'), () => line('Great is Thy'));
+    await step(at('hymn ground'), () => paint(200, 700));
+    await page.goBack();
+    await page.waitForTimeout(800);
+    await step(
+      at('back keeps the query'),
+      async () => `${await field().inputValue()} | ${await rows()}`,
+    );
+    await page.locator('a[href="/hymns/100"]').first().click();
+    await page.waitForURL('**/hymns/100');
+    await page.waitForTimeout(800);
+    await step(at('back link'), async () => {
+      const back = page.getByRole('link', { name: /Hymns/ }).first();
+      const label = `${(await back.innerText()).trim()} ${await back.getAttribute('href')} ${await look(back)}`;
+      await back.click();
+      await page.waitForTimeout(800);
+      return `${label} -> ${where(page)} | ${await field().inputValue()} | ${await rows()}`;
+    });
+    for (const [name, values] of [
+      ['large serif', { 'reading.size': '5', 'reading.font': '"serif"' }],
+      ['largest, compact', { 'reading.size': '7', 'reading.spacing': '"compact"' }],
+      ['smallest, roomy', { 'reading.size': '0', 'reading.spacing': '"roomy"' }],
+      ['chords on', { chords: 'true' }],
+      ['chords on, appearance dark', { chords: 'true', appearance: '"dark"' }],
+      ['appearance light', { appearance: '"light"' }],
+    ] as const) {
+      await store(values);
+      await page.goto(base + '/hymns/100', { waitUntil: 'networkidle' });
+      await settle(page);
+      await step(at(`stored ${name}: words`), () => line('Great is Thy'));
+      await step(at(`stored ${name}: chord`), () => word('Db'));
+      await step(at(`stored ${name}: text`), () => pageText('Great is Thy', 160));
+      await step(at(`stored ${name}: ground`), () => paint(200, 700));
+    }
+    await store({});
+    for (const path of ['/hymns/9999', '/hymns/0', '/hymns/abc']) {
+      const missing = await page.goto(base + path, { waitUntil: 'networkidle' });
+      errors = errors.filter((e) => !e.includes('the server responded with a status of 404'));
+      await step(
+        at(`missing ${path}`),
+        async () =>
+          `${missing?.status()} ${(await page.locator('body').innerText()).trim().slice(0, 80)} | ${await look(page.locator('body'))}`,
+      );
+    }
+    await context.close();
+  }
   return seen;
 }
 
@@ -387,7 +658,7 @@ const runs: Array<Map<string, Seen>> = [];
 for (const [k, target] of targets.entries()) {
   const port = 4381 + k;
   const server = Bun.spawn([...target.serve(port)], {
-    cwd: dir,
+    cwd: target.cwd,
     stdout: 'ignore',
     stderr: 'ignore',
   });

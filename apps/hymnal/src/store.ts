@@ -8,73 +8,12 @@
  * failure for every page it renders.
  */
 
-import { Effect, Layer, Option } from 'effect';
+import { Effect, Layer } from 'effect';
 import * as KeyValueStore from 'effect/persistence/KeyValueStore';
 import { Platform } from 'react-native';
 
-import { openKeyValue } from '~/key-value';
 import { settingsOn } from './settings';
-
-type Database = ReturnType<typeof openKeyValue>;
-
-/**
- * One store call, its failure typed and logged with the method and the key
- * it read or wrote (none for a call on the whole store).
- */
-const call = <A>(method: string, key: Option.Option<string>, run: () => A) =>
-  Effect.try({
-    try: run,
-    catch: (cause) =>
-      Option.match(key, {
-        onNone: () => new KeyValueStore.KeyValueStoreError({ message: method, method, cause }),
-        onSome: (k) =>
-          new KeyValueStore.KeyValueStoreError({
-            message: `${method} ${k}`,
-            method,
-            key: k,
-            cause,
-          }),
-      }),
-  }).pipe(
-    Effect.tapError((error) =>
-      Effect.logWarning('settings.store.failed').pipe(
-        Effect.annotateLogs({
-          method,
-          key: Option.getOrElse(key, () => '*'),
-          cause: String(error.cause),
-        }),
-      ),
-    ),
-  );
-
-const storeOn = (db: Database) =>
-  KeyValueStore.makeStringOnly({
-    get: (key) =>
-      call('get', Option.some(key), () =>
-        Option.getOrUndefined(Option.fromNullishOr(db.getItem(key))),
-      ),
-    set: (key, value) => call('set', Option.some(key), () => db.setItem(key, value)),
-    remove: (key) => call('remove', Option.some(key), () => db.removeItem(key)),
-    clear: call('clear', Option.none(), () => db.clear()),
-    size: call('size', Option.none(), () => db.getAllKeys().length),
-    keys: call('keys', Option.none(), () => db.getAllKeys()),
-  });
-
-/**
- * The web's server, rendering a page: it has no window, so no store, and
- * keeps no setting. Told by the window alone: a browser that denies the page
- * its storage throws from `localStorage` itself, so the storage is touched
- * only inside the store's guarded open, which falls back to memory.
- */
-const onServer = !Reflect.has(globalThis, 'window');
-
-const opened = Effect.match(
-  call('open', Option.none(), () => openKeyValue({ name: 'hymnal' })),
-  {
-    onFailure: () => KeyValueStore.layerMemory,
-    onSuccess: (db) => Layer.succeed(KeyValueStore.KeyValueStore, storeOn(db)),
-  },
-);
+import { onServer, opened } from './settings-store';
 
 const device = Layer.unwrap(
   Effect.suspend(() => {

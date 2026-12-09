@@ -178,6 +178,8 @@ under its number, and the refrain written out each time it is sung.
   - `test:rest`: `src/feel`, `src/test` and the other test files at the root
     of `src`, named file by file.
   - `test:infra`: `infra`, `scripts` and `vite`.
+  - `test:one3`: `app-one3`, the One 3 app (no preload; its tests import
+    no react-native).
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/hymnal-app` at the repository root. A new test file
