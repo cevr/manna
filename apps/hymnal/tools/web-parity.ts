@@ -476,6 +476,14 @@ async function drive(target: Target, port: number, browser: Browser) {
         const starts = lines.map((l) => Math.round(l.left - b.left));
         return `${s.fontSize} ${s.lineHeight} ${s.fontFamily} ${s.color} box=${Math.round(b.width)}x${Math.round(b.height)} line starts=${starts.slice(0, 4).join(',')}`;
       }, start);
+    const look = (target: ReturnType<typeof page.locator>) =>
+      target.evaluate((el: Element) => {
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let node = walker.nextNode();
+        while (node && (node.textContent ?? '').trim() === '') node = walker.nextNode();
+        const s = getComputedStyle(node?.parentElement ?? el);
+        return `${s.fontFamily} ${s.fontSize} ${s.fontWeight} ${s.fontStyle} ${s.color}`;
+      });
     const pageText = (from: string, length: number) =>
       page.evaluate(
         ([start, size]) => {
@@ -489,7 +497,10 @@ async function drive(target: Target, port: number, browser: Browser) {
     const home = await page.goto(base + '/', { waitUntil: 'networkidle' });
     await settle(page);
     await step(at('home status and title'), async () => `${home?.status()} ${await page.title()}`);
-    await step(at('home heading'), () => page.locator('h1, [role=heading]').first().innerText());
+    await step(at('home heading'), async () => {
+      const heading = page.locator('h1, [role=heading]').first();
+      return `${await heading.innerText()} | ${await look(heading)}`;
+    });
     await step(at('home focus as it opens'), focused);
     await step(at('search field'), () =>
       field().evaluate((input: HTMLInputElement) => {
@@ -503,10 +514,20 @@ async function drive(target: Target, port: number, browser: Browser) {
           `box=${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.width)}x${Math.round(b.height)}`,
           `border=${s.borderTopWidth} ${s.borderTopColor} radius=${s.borderTopLeftRadius}`,
           `focus ring=${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`,
+          `font=${s.fontFamily} ${s.fontSize} ${s.fontWeight} ${s.color}`,
+          `placeholder font=${getComputedStyle(input, '::placeholder').fontFamily} ${getComputedStyle(input, '::placeholder').color}`,
         ].join('; ');
       }),
     );
     await step(at('home first rows'), rows);
+    await step(at('home first row look'), async () => {
+      const row = page.locator('a[href="/hymns/1"]').first();
+      const parts = row.locator('span, div, p').filter({ hasNotText: /^$/ });
+      const count = await parts.count();
+      const looks = [];
+      for (let i = 0; i < Math.min(count, 4); i++) looks.push(await look(parts.nth(i)));
+      return `${await look(row)} | ${[...new Set(looks)].join(' | ')}`;
+    });
     await step(at('home first row box'), async () => {
       const b = await page.locator('a[href="/hymns/1"]').first().boundingBox();
       return b
@@ -541,18 +562,20 @@ async function drive(target: Target, port: number, browser: Browser) {
     await step(at('search Tab reaches the first result'), focused);
     await field().fill('zzzq');
     await page.waitForTimeout(500);
-    await step(at('search nothing found'), () =>
-      page.getByText('No hymn matches').first().innerText(),
-    );
+    await step(at('search nothing found'), async () => {
+      const none = page.getByText('No hymn matches').first();
+      return `${await none.innerText()} | ${await look(none)}`;
+    });
     await field().fill('great is');
     await page.waitForTimeout(500);
     await page.locator('a[href="/hymns/100"]').first().click();
     await page.waitForURL('**/hymns/100');
     await page.waitForTimeout(800);
     await step(at('hymn opened'), async () => where(page));
-    await step(at('hymn heading'), () =>
-      page.locator('h1, [role=heading]').filter({ hasText: 'Faithfulness' }).last().innerText(),
-    );
+    await step(at('hymn heading'), async () => {
+      const heading = page.locator('h1, [role=heading]').filter({ hasText: 'Faithfulness' }).last();
+      return `${await heading.innerText()} | ${await look(heading)}`;
+    });
     await step(at('hymn head line'), () => pageText('Faithfulness of God', 40));
     await step(at('hymn first lines'), () => pageText('Great is Thy', 200));
     await step(at('hymn section labels'), () =>
@@ -569,7 +592,13 @@ async function drive(target: Target, port: number, browser: Browser) {
       page.evaluate(() =>
         [...document.querySelectorAll('section[aria-label], [role=group][aria-label]')]
           .filter((e) => e.querySelector(':scope > h2, :scope > [role=heading]'))
-          .map((e) => e.getAttribute('aria-label'))
+          .map((e) => {
+            const role = e.getAttribute('role') ?? (e.tagName === 'SECTION' ? 'region' : e.tagName);
+            const head = e.querySelector(':scope > h2, :scope > [role=heading]');
+            const level =
+              head?.getAttribute('aria-level') ?? /^H(\d)$/.exec(head?.tagName ?? '')?.[1] ?? '2';
+            return `${role} ${e.getAttribute('aria-label')} heading ${level}`;
+          })
           .slice(0, 6)
           .join(' | '),
       ),
@@ -587,7 +616,7 @@ async function drive(target: Target, port: number, browser: Browser) {
     await page.waitForTimeout(800);
     await step(at('back link'), async () => {
       const back = page.getByRole('link', { name: /Hymns/ }).first();
-      const label = `${(await back.innerText()).trim()} ${await back.getAttribute('href')}`;
+      const label = `${(await back.innerText()).trim()} ${await back.getAttribute('href')} ${await look(back)}`;
       await back.click();
       await page.waitForTimeout(800);
       return `${label} -> ${where(page)} | ${await field().inputValue()} | ${await rows()}`;
@@ -615,7 +644,7 @@ async function drive(target: Target, port: number, browser: Browser) {
       await step(
         at(`missing ${path}`),
         async () =>
-          `${missing?.status()} ${(await page.locator('body').innerText()).trim().slice(0, 80)}`,
+          `${missing?.status()} ${(await page.locator('body').innerText()).trim().slice(0, 80)} | ${await look(page.locator('body'))}`,
       );
     }
     await context.close();

@@ -1,0 +1,203 @@
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch -- a simulator drive, a host boundary: it builds the pilot, drives its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/web-parity.ts drives the web. */
+
+/**
+ * The One 3 pilot's iOS checks, the parts of v2 a web drive cannot see: the
+ * hymn page's native bar in the ground colour (v2's `src/stack.ts`) in light
+ * and dark, the find field's return key titled Search (v2's
+ * `returnKeyType="search"`), and the field's text held inside its border at
+ * the largest accessibility text size (v2's cap, `maxFontSizeMultiplier`).
+ * Each check prints one line, `ok` or `FAIL`, and the drive exits 1 when
+ * any fails.
+ *
+ * `bun tools/ios-pilot.ts [--no-build]`, behind the iOS build lock
+ * (`lockf -k /tmp/manna-ios-build.lock …`). It builds the pilot
+ * (`bun run build:app-one3:ios`) unless `--no-build`, installs it on the
+ * simulator named `verify-hymnal-one3`, and leaves that simulator shut down
+ * at its default text size and light appearance. `AGENT_DEVICE` names the
+ * agent-device binary (default `agent-device`).
+ */
+
+import { $ } from 'bun';
+
+import { theme } from '../src/theme';
+
+const hymnal = new URL('..', import.meta.url).pathname;
+const app = 'im.cvr.hymnal.one3';
+const ad = Bun.env['AGENT_DEVICE'] ?? 'agent-device';
+const shots = Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`;
+
+const devices: { devices: Record<string, { name: string; udid: string }[]> } = JSON.parse(
+  (await $`xcrun simctl list devices --json`.quiet()).stdout.toString(),
+);
+const udid: string | undefined = Object.values(devices.devices)
+  .flat()
+  .find((d) => d.name === 'verify-hymnal-one3')?.udid;
+if (udid === undefined) throw new Error('no simulator named verify-hymnal-one3');
+const pin = ['--session', 'ios-pilot', '--udid', udid, '--platform', 'ios'];
+const drive = async (args: string[]) => {
+  const r = await $`${ad} ${args} ${pin}`.nothrow().quiet();
+  return (r.stdout.toString() + r.stderr.toString()).trim();
+};
+
+type Rgb = readonly [number, number, number];
+const hex = (c: string): Rgb => [
+  Number.parseInt(c.slice(1, 3), 16),
+  Number.parseInt(c.slice(3, 5), 16),
+  Number.parseInt(c.slice(5, 7), 16),
+];
+const near = (a: Rgb, b: Rgb) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 6);
+
+/** A screenshot's pixels, read through sips' BMP; points are in the screen's own points. */
+const screenshot = async (name: string, pointWidth: number) => {
+  const png = `${shots}/${name}.png`;
+  const bmp = `${shots}/${name}.bmp`;
+  await $`xcrun simctl io ${udid} screenshot ${png}`.quiet();
+  await $`sips -s format bmp ${png} --out ${bmp}`.quiet();
+  const b = Buffer.from(await Bun.file(bmp).arrayBuffer());
+  const offset = b.readUInt32LE(10);
+  const width = b.readInt32LE(18);
+  const rawHeight = b.readInt32LE(22);
+  const height = Math.abs(rawHeight);
+  const bpp = b.readUInt16LE(28) / 8;
+  const stride = Math.ceil((width * bpp) / 4) * 4;
+  const scale = width / pointWidth;
+  const at = (px: number, py: number): Rgb => {
+    const x = Math.min(width - 1, Math.max(0, Math.round(px)));
+    const y = Math.min(height - 1, Math.max(0, Math.round(py)));
+    const row = rawHeight > 0 ? height - 1 - y : y;
+    const i = offset + row * stride + x * bpp;
+    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0];
+  };
+  return { png, width, height, scale, at };
+};
+
+let failed = 0;
+const report = (name: string, ok: boolean, seen: string) => {
+  if (!ok) failed++;
+  console.log(`${ok ? 'ok' : 'FAIL'} ${name}: ${seen}`);
+};
+
+type Node = {
+  type?: string;
+  label?: string;
+  ref?: string;
+  rect?: { x: number; y: number; width: number; height: number };
+};
+const nodes = async (): Promise<Node[]> => {
+  const out = await drive(['snapshot', '-i', '--json']);
+  try {
+    return JSON.parse(out.slice(out.indexOf('{'))).data?.nodes ?? [];
+  } catch {
+    console.log(`snapshot unread: ${out.slice(0, 300)}`);
+    return [];
+  }
+};
+const open = async () => {
+  const opened = await drive(['open', app, '--relaunch']);
+  const shown = await drive(['wait', 'text', 'Praise to the Lord', '20000']);
+  if (/^Error/m.test(opened) || /^Error/m.test(shown))
+    throw new Error(
+      `the pilot did not open its home: ${opened.slice(0, 300)} ${shown.slice(0, 300)}`,
+    );
+};
+
+/** How far right the field's placeholder ink reaches, in points from the field's left edge. */
+const inkReach = (
+  shot: Awaited<ReturnType<typeof screenshot>>,
+  rect: NonNullable<Node['rect']>,
+  ground: Rgb,
+) => {
+  let reach = 0;
+  for (let x = Math.round(rect.x * shot.scale); x < (rect.x + rect.width) * shot.scale; x++)
+    for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y += 2)
+      if (!near(shot.at(x, y), ground)) {
+        reach = x / shot.scale - rect.x;
+        break;
+      }
+  return reach;
+};
+
+await $`mkdir -p ${shots}`.quiet();
+if (!Bun.argv.includes('--no-build')) {
+  const built = await $`bun run build:app-one3:ios`.cwd(hymnal).nothrow().quiet();
+  if (built.exitCode !== 0)
+    throw new Error(`the pilot's iOS build failed: ${built.stderr.toString().slice(-600)}`);
+}
+await $`xcrun simctl boot ${udid}`.nothrow().quiet();
+await $`xcrun simctl bootstatus ${udid} -b`.quiet();
+try {
+  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
+  await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
+  for (const scheme of ['light', 'dark'] as const) {
+    await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
+    await open();
+    await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
+    await Bun.sleep(1200);
+    await drive(['alert', 'accept']);
+    const shown = await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
+    if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);
+    await Bun.sleep(800);
+    const bar = (await nodes()).find((n) => n.type === 'NavigationBar');
+    const shot = await screenshot(`bar-${scheme}`, 402);
+    const ground = hex(theme[scheme].ground);
+    const top = bar?.rect ?? { x: 0, y: 62, width: 402, height: 54 };
+    const seen = [0.3, 0.5, 0.8].map((f) =>
+      shot.at(shot.width * 0.96, (top.y + top.height * f) * shot.scale),
+    );
+    report(
+      `hymn bar ground, ${scheme}`,
+      seen.every((c) => near(c, ground)),
+      `bar=${bar === undefined ? 'none' : 'shown'} pixels=${seen.map((c) => c.join(',')).join(' ')} ground=${ground.join(',')}`,
+    );
+  }
+  await $`xcrun simctl ui ${udid} appearance light`.quiet();
+  await open();
+  const field = (await nodes()).find((n) => n.type === 'TextField');
+  const small = inkReach(
+    await screenshot('find-large', 402),
+    field?.rect ?? { x: 0, y: 0, width: 0, height: 0 },
+    hex(theme.light.ground),
+  );
+  const pressed = await drive(['press', `@${field?.ref ?? 'none'}`]);
+  await drive(['type', 'faith']);
+  await Bun.sleep(1500);
+  const tree = await drive(['snapshot', '--raw']);
+  if (!pressed.startsWith('Tapped')) console.log(`field not pressed: ${pressed.slice(0, 300)}`);
+  const keys = [...tree.matchAll(/"type":"Key"[^\n]*?"label":"([^"]+)"/g)].map((m) => m[1] ?? '');
+  const ret = keys.filter((k) =>
+    ['search', 'go', 'return', 'done', 'Search', 'Go', 'Return'].includes(k),
+  );
+  report(
+    'find field return key',
+    ret.length === 1 && ret[0]?.toLowerCase() === 'search',
+    `return keys=${ret.join(',') || 'none'} of ${keys.length} keys`,
+  );
+
+  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
+  await open();
+  const big = (await nodes()).find((n) => n.type === 'TextField');
+  const shot = await screenshot('find-xxxl', 402);
+  const ground = hex(theme.light.ground);
+  const rect = big?.rect ?? { x: 0, y: 0, width: 0, height: 0 };
+  let strays = 0;
+  for (let x = Math.round(shot.width * 0.968); x < shot.width - 2; x += 2)
+    for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y += 3)
+      if (!near(shot.at(x, y), ground)) strays++;
+  const grown = inkReach(shot, rect, ground) / Math.max(small, 1);
+  report(
+    "find field text grown with the text size to v2's cap of 1.3",
+    small > 0 && grown > 1.15 && grown < 1.4,
+    `placeholder reach large=${Math.round(small)} largest=${Math.round(small * grown)} ratio=${grown.toFixed(2)}`,
+  );
+  report(
+    'find field text inside its border at the largest text size',
+    big !== undefined && strays === 0,
+    `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
+  );
+} finally {
+  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
+  await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
+  await drive(['close']);
+  await $`xcrun simctl shutdown ${udid}`.nothrow().quiet();
+}
+process.exit(failed === 0 ? 0 : 1);
