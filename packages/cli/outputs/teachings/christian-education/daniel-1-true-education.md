@@ -21,7 +21,7 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 8. The same excuses, the last generation — Luke 14:18
 9. Appeal — Josh 24:15
 
-[Q] index: is education itself wrong? →1 · Daniel went to Babylon's school? →2 · Daniel stayed in Babylon? →3 · is moving the same as leaving sin? →3 · did Scripture say why they stayed? →4 · is "build Jerusalem" literal? →6 · must everyone move now? →7
+[Q] index: is education itself wrong? →1 · Daniel went to Babylon's school? →2 · did other Hebrews eat? →3 · Daniel stayed in Babylon? →3 · is moving the same as leaving sin? →3 · did Scripture say why they stayed? →4 · is "build Jerusalem" literal? →6 · must everyone move now? →7
 
 ---
 
@@ -84,7 +84,7 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 
 ## 3. Purposed in His Heart — Dan 1:8
 
-> Separation begins in the heart before it is a place on the map. Daniel was carried to Babylon; Babylon was never carried into Daniel, and God Himself became his teacher.
+> Separation begins in the heart before it is a place on the map. Other Hebrews sat at the same table and ate; four would not, and God Himself became their teacher.
 
 [WB]: in Babylon ≠ of Babylon → "God gave them" → ten times better
 
@@ -96,9 +96,21 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 - _2 Pet 1:4._ "Whereby are given unto us exceeding great and precious promises: that by these ye might be partakers of the divine nature, having escaped the corruption that is in the world through lust." — the escape is by the promises; the heart leaves first
 - _1 John 2:16._ "the lust of the flesh, and the lust of the eyes, and the pride of life" — table, entertainment, display: Babylon's three doors
 
+**Other Hebrews sat at the king's table — Dan 1:6, 10, 15:**
+
+- _Dan 1:6._ "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:" — "among these": four named out of a larger company of Israel's sons — Dan 1:3
+- _Dan 1:10._ "the children which are of your sort" — youth of the same age, nation and training, eating the king's meat
+- _Dan 1:15._ "all the children which did eat the portion of the king's meat" — the rest ate; only four asked for pulse
+- _Dan 1:19._ "among them all was found none like Daniel, Hananiah, Mishael, and Azariah" — the same captivity, the same opportunity, a different end
+- _Ex 23:2._ "Thou shalt not follow a multitude to do evil" — his own brethren were the multitude
+- read from the text, not from a witness: the pressure to conform came first from fellow Hebrews, not from Babylon
+
 [SOP FE 80.4] "That single instance of departure from principle would have weakened their sense of right and their abhorrence of wrong." — one meal would have undone them
 
 [SOP 15LtMs, Lt 121, 1900, par. 10] "This lust has many branches and comprehends much" — more than one sin is meant
+
+[Q] Did other Hebrews really eat the king's meat?
+→ Yes, by the text: "among these" — Dan 1:6; "of your sort" — Dan 1:10; "all the children which did eat" — Dan 1:15
 
 [Q] Daniel stayed in Babylon; why may we not stay in the city?
 → He was a captive with no decree to leave — Dan 1:3; when the decree came the word was "Go ye forth" — Isa 48:20
@@ -261,7 +273,8 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 ## 9. Appeal — Josh 24:15
 
 - Parents: take the children back; the first school is our own house — Deut 6:7
-- Purpose in your heart first, then take the household out — Dan 1:8; Rev 18:4
+- Purpose in your heart first, though your own brethren eat at the king's table — Dan 1:8, 15
+- Then take the household out — Rev 18:4
 - Name the tie that holds you: the degree, the career, the comfort, the music, the friends — 1 John 2:16
 - Go out to build, not to hide: repair the breach — Isa 58:12
 - Do not be the generation that was called and was not ready — Luke 19:44
