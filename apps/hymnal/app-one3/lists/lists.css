@@ -1,0 +1,11 @@
+.tab:active:not(.tab-chosen) {
+  opacity: 0.6;
+}
+
+.list-press:active {
+  background-color: var(--soft);
+}
+
+.fade-press:active {
+  opacity: 0.6;
+}

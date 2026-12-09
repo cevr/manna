@@ -5,6 +5,11 @@
  * app's registry (`searchQuery`), so the home screen mounted anew comes back
  * as the reader left it. It sits inside the safe area, clear of the status
  * bar and the notch.
+ *
+ * On a phone the whole hymnal is v2's phone list (`src/home/Home.native.tsx`):
+ * its tabs, groups, shelves, rail and `All at once` (`lists/TabList.tsx`).
+ * A query's results show over it, and the list stays mounted beneath, out
+ * of reach, so it keeps its place and its tab while the reader searches.
  */
 
 import { useAtom } from '@effect/atom-react';
@@ -15,7 +20,9 @@ import { hymns } from '~/hymns/hymns';
 import { hymnIndex, search } from '~/hymns/search';
 import { hymnsOffset, searchOffset, searchQuery } from '~/reader/place';
 
+import { PhoneHome } from './PhoneHome';
 import { HymnList } from '../ui/HymnList';
+import { onWeb } from '../ui/platform';
 import { SearchField } from '../ui/SearchField';
 import { foundOf, isBrowsing } from './found';
 
@@ -26,6 +33,11 @@ const offsetFor = (query: string) => {
 };
 
 export function Home() {
+  if (onWeb) return <WebHome />;
+  return <PhoneHome />;
+}
+
+function WebHome() {
   const [query, setQuery] = useAtom(searchQuery);
   const shown = useDeferredValue(query);
   const found = useMemo(() => foundOf(shown, hymns, (q) => search(hymnIndex(), q)), [shown]);

@@ -1,0 +1,55 @@
+/**
+ * The phone's home list as sizes, at the reader's text size (`scale`, 1 at
+ * the usual size): each kind of row has one height, so every row's place in
+ * the list's content is known before the list draws (`src/reader/pin.ts`,
+ * `src/reader/rail-marks.ts`), as v2's list knows it
+ * (`src/reader/HymnList.native.tsx`, `src/home/TabRow.tsx`,
+ * `src/home/AllAtOnce.tsx`). Pure, so the tests hold the sizes to v2's.
+ */
+
+import type { Row } from '~/reader/rows';
+
+/** A hymn row's line of text, and the space above and below it, at the usual text size. */
+export const hymnLine = 22;
+const hymnPadding = 11;
+
+/** A topic's (and a shelf header's) line of text, and the space above and below it. */
+export const topicLine = 20;
+const topicPadding = 8;
+
+/** A tab's line, the space inside a tab above and below it, and the row's own margin. */
+export const tabLine = 20;
+export const tabPadding = 6;
+export const tabMargin = 8;
+
+/** A row's height, by its kind, at text size `scale`: a shelf's header is a topic's height. */
+export const rowHeight = (kind: Row<unknown>['kind'], scale: number): number => {
+  if (kind === 'hymn') return Math.ceil(hymnLine * scale) + 2 * hymnPadding;
+  return Math.ceil(topicLine * scale) + 2 * topicPadding;
+};
+
+/** The tab row's height at text size `scale`: a tab's line, its padding and the row's margin. */
+export const tabRowHeight = (scale: number): number =>
+  Math.ceil(tabLine * scale) + 2 * tabPadding + 2 * tabMargin;
+
+/** `All at once`: two tiles a row, the space between and around them. */
+export const tileColumns = 2;
+export const tileGap = 10;
+
+/** A tile's name lines, its count's line, its strip, and the space inside it. */
+export const nameLine = 20;
+export const countLine = 18;
+export const stripHeight = 4;
+export const tilePadding = 12;
+
+/** A tile's height at text size `scale`: two lines of name, the count, the strip. */
+export const tileHeight = (scale: number): number =>
+  2 * Math.ceil(nameLine * scale) +
+  Math.ceil(countLine * scale) +
+  stripHeight +
+  2 * tilePadding +
+  8;
+
+/** The offset of the tiles' grid that shows tile `at` in its first row. */
+export const tileRowOffset = (at: number, scale: number): number =>
+  Math.floor(at / tileColumns) * (tileHeight(scale) + tileGap);
