@@ -650,15 +650,10 @@ async function otherTabs(kit: Kit) {
 }
 
 async function recentScreen(kit: Kit) {
-  const { report, raw, read, find, tap, open, recorded, back, tabs, rows } = kit;
+  const { report, raw, read, find, tap, open, recorded, back, rows } = kit;
   let all: Array<Node> = [];
   await open();
   all = await raw();
-  report(
-    'lists: the tab in use is kept across launches',
-    tabs(all).some((t) => t.startsWith('Sections*')),
-    tabs(all).join(' '),
-  );
   await tap('Recent, see all');
   await Bun.sleep(1200);
   all = await raw();
@@ -678,7 +673,7 @@ async function recentScreen(kit: Kit) {
     if (row3?.rect) await tap(row3.label ?? '');
     await Bun.sleep(1500);
   });
-  const headerOf = async (png: string) => (await read(png, 50, 140)).map((l) => l.text).join(' | ');
+  const headerOf = async (png: string) => (await read(png, 50, 112)).map((l) => l.text).join(' | ');
   const resting = frames[0] ? await headerOf(frames[0]) : 'no frames';
   const rest = new Set(resting.split(' | '));
   /** The first frame whose header reads a line of three letters or more the resting header lacks: the push's first frame (a stray letter Vision reads is no line). */
@@ -1200,7 +1195,7 @@ async function textSize(kit: Kit) {
     "lists: the rail's labels grow with the text size, capped at twice the usual",
     railGlyphsUsual > 0 &&
       bigGlyphs / railGlyphsUsual >= 1.35 &&
-      bigGlyphs / railGlyphsUsual <= 2.2,
+      bigGlyphs / railGlyphsUsual <= 1.8,
     `usual=${railGlyphsUsual.toFixed(1)} largest=${bigGlyphs.toFixed(1)} ratio=${(bigGlyphs / (railGlyphsUsual || 1)).toFixed(2)}`,
   );
   await bigTitleAndTiles(kit, all);
@@ -1212,6 +1207,24 @@ async function textSize(kit: Kit) {
   );
   await $`xcrun simctl ui ${udid} content_size large`.quiet();
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+}
+
+/** The tab chosen is the tab the next launch opens on: Topics chosen, the app closed and opened again. */
+async function tabKept(kit: Kit) {
+  const { report, raw, tap, open, tabs } = kit;
+  await open();
+  await tap('Topics');
+  await chosen(kit, 'Topics');
+  await open();
+  const all = await chosen(kit, 'Topics');
+  report(
+    'lists: the tab in use is kept across launches',
+    tabs(all).some((t) => t.startsWith('Topics*')),
+    tabs(all).join(' '),
+  );
+  await tap('Sections');
+  await chosen(kit, 'Sections');
+  await raw();
 }
 
 /** In Sections a topic's heading, and its pinned copy, open All at once, as in every tab (v2's `onGroup`). */
@@ -1304,6 +1317,7 @@ const listsSteps: ReadonlyArray<readonly [string, (kit: Kit) => Promise<void>]> 
   ['listsTabAndTabs', listsTabAndTabs],
   ['sectionsHeadings', sectionsHeadings],
   ['otherTabs', otherTabs],
+  ['tabKept', tabKept],
   ['recentScreen', recentScreen],
   ['deepAndKept', deepAndKept],
   ['railAndEnd', railAndEnd],
