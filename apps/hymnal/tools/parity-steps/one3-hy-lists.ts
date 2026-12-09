@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noTryCatch, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary -- a browser drive, a host boundary: it drives Chromium one step after another through Playwright's promises, as tools/web-parity.ts does. */
+/* oxlint-disable effect/noGlobals, effect/noTryCatch, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- a browser drive, a host boundary: it drives Chromium one step after another through Playwright's promises, as tools/web-parity.ts does. */
 
 /**
  * The web parity steps of the One 3 unit one3-hy-lists, run by

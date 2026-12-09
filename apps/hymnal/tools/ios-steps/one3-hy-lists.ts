@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch -- a simulator drive, a host boundary: it drives the pilot on its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/ios-pilot.ts does. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- a simulator drive, a host boundary: it drives the pilot on its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/ios-pilot.ts does. */
 
 /**
  * The simulator checks of the One 3 unit one3-hy-lists, run by
