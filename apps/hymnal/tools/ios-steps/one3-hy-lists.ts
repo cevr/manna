@@ -720,7 +720,16 @@ async function deepList(kit: Kit) {
   /** A band mid-push (the next topic's heading taking the pinned one's place) reads no whole topic: the list moves on a little. */
   const settled = async () => {
     const band = await read(await shot('deep'), start, start + 36);
-    return beneath(all) !== undefined && band.length === 1 && topics.has(band[0]?.text ?? '');
+    /** A topic's own heading just below the top pushes the pinned copy away: no topic is pinned whole until it passes. */
+    const pushing = all.some(
+      (node) =>
+        topics.has(node.label ?? '') &&
+        (node.rect?.y ?? 0) > start + 1 &&
+        (node.rect?.y ?? 0) < start + 44,
+    );
+    return (
+      beneath(all) !== undefined && !pushing && band.length === 1 && topics.has(band[0]?.text ?? '')
+    );
   };
   for (let tries = 0; tries < 3 && !(await settled()); tries++) {
     await pan(200, 700, -150, 250);
