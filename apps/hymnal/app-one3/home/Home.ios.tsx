@@ -1,9 +1,11 @@
 /**
- * A phone's home, as v2's (`src/home/Home.native.tsx`): the title, the
- * search field, and under them the home list with its tabs, groups,
- * shelves, rail and `All at once` (`lists/TabList.tsx`). A query's results
- * show over the list, which stays mounted beneath, out of reach, so it keeps
- * its place and its tab while the reader searches.
+ * A phone's home, as v2's (`src/home/Home.native.tsx`): the home list with
+ * the title `Hymns` and the tab row at its top, scrolling with its rows, and
+ * its groups, shelves, rail and `All at once` (`lists/TabList.tsx`). Over
+ * it stands the search field (v2's find bar at the list's foot is
+ * one3-hy-find's); a query's results show over the list, which stays
+ * mounted beneath, out of reach, so it keeps its place and its tab while the
+ * reader searches.
  */
 
 import { useAtom } from '@effect/atom-react';
@@ -15,7 +17,7 @@ import { hymns } from '~/hymns/hymns';
 import { hymnIndex, search } from '~/hymns/search';
 import { searchOffset, searchQuery } from '~/reader/place';
 
-import { tabRowHeight } from '../lists/look';
+import { tabRowHeight, titleHeight } from '../lists/look';
 import { useTabReveal } from '../lists/PinnedTabs';
 import { useTextScale } from '../lists/scale';
 import { TabList, useZoom } from '../lists/TabList';
@@ -24,13 +26,14 @@ import { HymnList } from '../ui/HymnList';
 import { SearchField } from '../ui/SearchField';
 import { foundOf, isBrowsing } from './found';
 
-export function PhoneHome() {
+export function Home() {
   const [query, setQuery] = useAtom(searchQuery);
   const shown = useDeferredValue(query);
   const found = useMemo(() => foundOf(shown, hymns, (q) => search(hymnIndex(), q)), [shown]);
   const scale = useTextScale();
   const scroll = useValue(0);
-  const reveal = useTabReveal(scroll, 0, tabRowHeight(scale));
+  const title = titleHeight(scale);
+  const reveal = useTabReveal(scroll, title, tabRowHeight(scale));
   const zoom = useZoom(scroll, reveal.cover);
   const searching = !isBrowsing(shown);
   return (
@@ -44,7 +47,6 @@ export function PhoneHome() {
         backgroundColor: 'var(--ground)',
       }}
     >
-      <Title onAllAtOnce={zoom.zoomOut} />
       <SearchField value={query} onChange={setQuery} />
       <div
         style={{
@@ -66,7 +68,15 @@ export function PhoneHome() {
             pointerEvents: (searching && 'none') || 'auto',
           }}
         >
-          <TabList scale={scale} scroll={scroll} reveal={reveal} zoom={zoom} enabled={!searching} />
+          <TabList
+            scale={scale}
+            title={<Title height={title} scale={scale} onAllAtOnce={zoom.zoomOut} />}
+            titleHeight={title}
+            scroll={scroll}
+            reveal={reveal}
+            zoom={zoom}
+            enabled={!searching}
+          />
         </div>
         {searching && (
           <div

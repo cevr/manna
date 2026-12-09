@@ -9,10 +9,11 @@
  * with the group at the list's top (`at`) in their first row. The zoom out
  * grows the tiles in from 1.06 in `tileTimes.in` (180 ms), and the zoom in
  * fades them out to 1.06 in `tileTimes.out` (140 ms); with Reduce Motion on
- * they cross-fade in `tileTimes.fade` (150 ms).
+ * they cross-fade in `tileTimes.fade` (150 ms). The tiles end in the space
+ * a list keeps over the home indicator (`listEndSpace`), as v2's `ListEnd`.
  */
 
-import { useReducedMotion, useWindowSize } from 'one';
+import { useReducedMotion, useSafeAreaInsets, useWindowSize } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { Scroll } from 'one/ui';
 import { useValue, Values } from 'one/values';
@@ -20,6 +21,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import type { ScrollHandle } from 'one';
 
 import { type Tab, tileCount, tileName, tilesFor, type Tile } from '~/home/tabs';
+import { listEndSpace } from '~/reader/end';
 
 import './lists.css';
 import {
@@ -59,6 +61,7 @@ export function AllAtOnce({
   const reduced = useReducedMotion();
   const tiles = useMemo(() => tilesFor(tab, playing), [tab, playing]);
   const height = tileHeight(scale);
+  const end = listEndSpace(useSafeAreaInsets().bottom, 0);
   const width = (useWindowSize().width - 2 * 16 - tileGap) / 2;
   const opacity = useValue(0);
   const zoom = useValue(tilesMotion(reduced, 'in').from);
@@ -178,6 +181,7 @@ export function AllAtOnce({
             No hymns here yet.
           </p>
         )}
+        <div aria-hidden style={{ height: end, flexShrink: 0 }} />
       </Scroll>
     </div>
   );

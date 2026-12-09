@@ -13,13 +13,15 @@
  * (`openingOffset`), no further than its end allows (`clampedStart`). A
  * topic's row stays pinned while its hymns scroll (`PinnedTopic`). Deep in
  * the list an upward scroll pins a copy of the tab row (`PinnedTabs`). A
+ * topic tapped in `About this hymn` (`openAtTopic`) opens the Topics tab
+ * afresh with that topic's row at the top (`topicOpening`). A
  * pinch in on the list, a tap on a group's row, or the title's VoiceOver
  * action zooms out to `All at once` (`AllAtOnce`) with the list's place
  * read then; the list stays mounted beneath it, out of reach. After the
  * last row the list keeps the end space over the bottom inset (`ListEnd`).
  */
 
-import { useAtom, useAtomValue } from '@effect/atom-react';
+import { useAtom, useAtomSet, useAtomSubscribe, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import { useSafeAreaInsets, useWindowSize, type VirtualListHandle } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
@@ -29,12 +31,13 @@ import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'reac
 
 import bundled from 'virtual:hymnal-indexes';
 
-import { showTiles, type Stood, Tiles, tiles as tilesAtom } from '~/home/finding';
+import { type Stood, Tiles, tiles as tilesAtom } from '~/home/finding';
 import { groupAt, openingOffset, type TabName, tabNamed, tabsOf } from '~/home/tabs';
 import { hymnAt, hymns } from '~/hymns/hymns';
 import { listEndSpace } from '~/reader/end';
 import { shelvesOf } from '~/reader/lists';
 import { clampedStart, topicStarts } from '~/reader/pin';
+import { openAtTopic } from '~/reader/place';
 import { GUTTER, type Mark, marksOf } from '~/reader/rail-marks';
 import { groupRowsOf, type Row, rowsOf } from '~/reader/rows';
 import type { HymnText } from '~/hymns/hymns';
@@ -42,8 +45,8 @@ import { useCue } from '~/feel/cue';
 
 import { settings } from '../state/store';
 import { AllAtOnce } from './AllAtOnce';
-import { rowHeight, tabRowHeight } from './look';
-import { pinchOf, zoomOf } from './moves';
+import { rowHeight, tabRowHeight, topicOpening } from './look';
+import { pinchOf, tilesZoom } from './moves';
 import { PinnedTabs, type TabReveal } from './PinnedTabs';
 import { PinnedTopic } from './PinnedTopic';
 import { Rail } from './Rail';
@@ -56,21 +59,22 @@ const hymnOf = (n: number) => hymnAt(String(n));
 export const useZoom = (scroll: Value<number>, cover: Value<number>) => {
   const [, setTiles] = useAtom(tilesAtom);
   const tell = useCue();
-  return zoomOf(
-    tell,
-    () => setTiles((state) => showTiles(state, { offset: scroll.get(), cover: cover.get() })),
-    () => setTiles(Tiles.Hidden()),
-  );
+  return tilesZoom(tell, setTiles, () => ({ offset: scroll.get(), cover: cover.get() }));
 };
 
 export function TabList({
   scale,
+  title,
+  titleHeight,
   scroll,
   reveal,
   zoom,
   enabled,
 }: {
   readonly scale: number;
+  /** The title over the tab row in the list's top, scrolling with the rows, and its height. */
+  readonly title: ReactNode;
+  readonly titleHeight: number;
   readonly scroll: Value<number>;
   readonly reveal: TabReveal;
   readonly zoom: ReturnType<typeof useZoom>;
@@ -92,7 +96,7 @@ export function TabList({
   const [start, setStart] = useState(Option.none<number>());
   const [visit, setVisit] = useState(0);
   const [leaving, setLeaving] = useState(Option.none<Stood>());
-  const head = tabRowHeight(scale);
+  const head = titleHeight + tabRowHeight(scale);
   const show = (name: TabName, at: number) => {
     kept.current.set(tab.name, scroll.get());
     reveal.jump(at);
@@ -109,6 +113,17 @@ export function TabList({
       scale={scale}
       {...(slide && { slide })}
     />
+  );
+  const setTopic = useAtomSet(openAtTopic);
+  useAtomSubscribe(
+    openAtTopic,
+    (topic) => {
+      if (Option.isNone(topic)) return;
+      setTopic(Option.none());
+      show('Topics', topicOpening(tabNamed(tabs, 'Topics'), hymns, topic.value, head, scale));
+      setVisit((n) => n + 1);
+    },
+    { immediate: true },
   );
   const { rows, sticky } = useMemo(() => {
     if (tab.name === 'Sections') return rowsOf(hymns, shelves, starred);
@@ -173,7 +188,12 @@ export function TabList({
           rows={rows}
           sticky={sticky}
           scale={scale}
-          head={tabRowOf()}
+          head={
+            <>
+              {title}
+              {tabRowOf()}
+            </>
+          }
           headHeight={head}
           start={start}
           scroll={scroll}
@@ -237,11 +257,42 @@ function GroupedList({
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const list = useRef<VirtualListHandle>(null);
   const opening = Option.match(start, {
-    onNone: () => reveal.rest,
-    onSome: (at) => clampedStart(at, rows, headHeight, heightOf, end, viewport, reveal.rest),
+    onNone: () => 0,
+    onSome: (at) => clampedStart(at, rows, headHeight, heightOf, end, viewport, 0),
   });
+  const placed = Option.isSome(start) && opening > 0;
+  const pending = useRef(placed);
+  /**
+   * The list opens at `start`: its row at the top (`scrollToIndex`), or
+   * at its end where the rows after it are fewer than a screen
+   * (`clampedStart`). A list opened at a place draws all its rows at once
+   * (`initialRowCount`), so the rows before the place are measured in its
+   * first draw, and goes there again each frame until it reports standing
+   * there or the reader scrolls it.
+   */
+  const place = () => {
+    if (!pending.current || Option.isNone(start)) return;
+    if (opening < start.value - 0.5) list.current?.scrollToEnd({ animated: false });
+    else
+      list.current?.scrollToIndex({
+        index: rowAt(rows, headHeight, heightOf, opening),
+        animated: false,
+      });
+  };
   useLayoutEffect(() => {
-    if (opening > 0) list.current?.scrollTo({ y: opening, animated: false });
+    let frames = 0;
+    let frame = 0;
+    if (pending.current) {
+      reveal.jump(opening);
+      scroll.set(opening);
+    }
+    const again = () => {
+      place();
+      frames += 1;
+      if (pending.current && frames < placeFrames) frame = requestAnimationFrame(again);
+    };
+    again();
+    return () => cancelAnimationFrame(frame);
   }, []);
   return (
     <div
@@ -261,9 +312,17 @@ function GroupedList({
         items={rows}
         itemKey={(row) => row.key}
         measurement="exact"
+        estimatedRowHeight={heightOf('hymn')}
+        {...(placed && { initialRowCount: rows.length })}
         keyboardDismissMode="on-drag"
         scrollOffset={scroll}
-        header={<div style={{ height: headHeight }}>{head}</div>}
+        onScroll={(event) => {
+          if (event.userInitiated || Math.abs(event.offset.y - opening) < 1)
+            pending.current = false;
+        }}
+        header={
+          <div style={{ display: 'flex', flexDirection: 'column', height: headHeight }}>{head}</div>
+        }
         footer={<div data-testid="list-end" style={{ height: end }} />}
         style={{ flex: 1, minHeight: 0 }}
         empty={
@@ -290,8 +349,8 @@ function GroupedList({
           marks={marks}
           sections={names}
           scroll={scroll}
-          rest={reveal.rest}
-          top={headHeight - reveal.rest}
+          rest={0}
+          top={headHeight}
           bottom={end}
           scale={scale}
           quiet={quiet}
@@ -307,3 +366,21 @@ function GroupedList({
     </div>
   );
 }
+
+/** How many frames a list opened at a place goes there again while its rows are measured. */
+const placeFrames = 30;
+
+/** The row at the list's top at offset `at`: the first whose top is at or below it, so a list opened there draws that row first. */
+const rowAt = <Hymn,>(
+  rows: ReadonlyArray<Row<Hymn>>,
+  top: number,
+  heightOf: (kind: Row<Hymn>['kind']) => number,
+  at: number,
+): number => {
+  let y = top;
+  for (const [index, row] of rows.entries()) {
+    if (y >= at - 0.5) return index;
+    y += heightOf(row.kind);
+  }
+  return rows.length - 1;
+};

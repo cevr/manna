@@ -20,7 +20,7 @@ import type { Row } from '~/reader/rows';
 
 import { hymnHref } from '../ui/href';
 import './lists.css';
-import { hymnLine, rowHeight, topicLine } from './look';
+import { groupHint, hymnLine, rowHeight, rowName, topicLine } from './look';
 
 const topicBox = (scale: number, gutter: number): CSSProperties => ({
   display: 'flex',
@@ -81,7 +81,7 @@ export function GroupHeader({
       role="heading"
       aria-level={2}
       aria-label={name}
-      aria-description="Shows every group at once"
+      aria-description={groupHint}
       className="list-press"
       onClick={onPress}
       style={topicBox(scale, gutter)}
@@ -127,10 +127,6 @@ export function ShelfHeader({
   );
 }
 
-/** A hymn row's name as VoiceOver reads it: its number and title, then `favourite` when it is one. */
-export const rowName = (hymn: HymnText, favourite: boolean): string =>
-  [`${hymn.number}, ${hymn.title}`, ...['favourite'].filter(() => favourite)].join(', ');
-
 /**
  * A hymn's row: a link that pushes its hymn, first handing the pager the
  * hymns of its list (`source`). A favourite's row ends with a star at the
@@ -142,12 +138,14 @@ export function HymnRow({
   hymn,
   source,
   favourite,
+  found,
   scale,
   gutter,
 }: {
   readonly hymn: HymnText;
   readonly source: ReadonlyArray<number>;
   readonly favourite: boolean;
+  readonly found: Option.Option<string>;
   readonly scale: number;
   readonly gutter: number;
 }) {
@@ -160,7 +158,7 @@ export function HymnRow({
   return (
     <Link
       href={hymnHref(hymn.number)}
-      aria-label={rowName(hymn, favourite)}
+      aria-label={rowName(hymn, favourite, found)}
       className="list-press"
       onClick={() => pageFrom(Option.some(source))}
       style={{
@@ -250,6 +248,7 @@ export function ListRow({
       hymn={row.hymn}
       source={row.source}
       favourite={row.favourite}
+      found={row.line}
       scale={scale}
       gutter={gutter}
     />

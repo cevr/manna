@@ -9,3 +9,7 @@
 .fade-press:active {
   opacity: 0.6;
 }
+
+.favourite:active {
+  background-color: var(--soft);
+}

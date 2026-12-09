@@ -2,9 +2,15 @@ import { expect, test } from 'bun:test';
 
 import type { Cue } from '~/feel/cue';
 import type { TabName } from '~/home/tabs';
-import type { Mark } from '~/reader/rail-marks';
+import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 
-import { chooseTab, pinchOf, pinMoved, railTo, zoomOf } from './moves';
+import { Tiles, tiles } from '~/home/finding';
+import { pinnedAt, topicStarts } from '~/reader/pin';
+import type { Mark } from '~/reader/rail-marks';
+import { rowsOf } from '~/reader/rows';
+
+import { rowHeight } from './look';
+import { chooseTab, favouriteOf, pinchOf, pinMoved, railTo, tilesZoom, zoomOf } from './moves';
 
 const recording = () => {
   const told: Array<Cue> = [];
@@ -92,4 +98,49 @@ test('a pinch in commits the zoom out once at 0.8, a quick short one as it lifts
   out.begin(0);
   out.change(1.3, 100);
   expect(commits).toBe(12);
+});
+
+test("the page's Favourite gives favourite-on as it keeps the hymn and favourite-off as it lets it go", () => {
+  const { told, tell } = recording();
+  const turned: Array<boolean> = [];
+  favouriteOf(tell, false, () => turned.push(true));
+  favouriteOf(tell, true, () => turned.push(false));
+  expect(told).toEqual([{ _tag: 'favourite-on' }, { _tag: 'favourite-off' }]);
+  expect(turned).toEqual([true, false]);
+});
+
+test("the zoom writes the app-wide tiles state the find bar reads: out with the list's place, in hidden", () => {
+  const registry = AtomRegistry.make();
+  const { told, tell } = recording();
+  const zoom = tilesZoom(
+    tell,
+    (f) => registry.set(tiles, f(registry.get(tiles))),
+    () => ({
+      offset: 420,
+      cover: 48,
+    }),
+  );
+  zoom.zoomOut();
+  expect(registry.get(tiles)).toEqual(Tiles.Shown({ stood: { offset: 420, cover: 48 } }));
+  zoom.zoomIn();
+  expect(Tiles.$is('Hidden')(registry.get(tiles))).toBe(true);
+  expect(told).toEqual([{ _tag: 'zoom-out' }, { _tag: 'zoom-in' }]);
+});
+
+test("the list's feel: a scroll down the Sections list past each topic's row tells section once a topic, in order", () => {
+  const hymns = Array.from({ length: 40 }, (_, i) => ({
+    number: i + 1,
+    title: `Hymn ${i + 1}`,
+    firstLine: '',
+    topic: `Topic ${Math.floor(i / 10) + 1}`,
+    sections: [],
+  }));
+  const { rows } = rowsOf(hymns, [], new Set<number>());
+  const height = (kind: Parameters<typeof rowHeight>[0]) => rowHeight(kind, 1);
+  const starts = topicStarts(rows, 97, height);
+  const { told, tell } = recording();
+  let pinned = -1;
+  for (let scroll = 0; scroll <= 2000; scroll += 7)
+    pinned = pinMoved(tell, pinned, pinnedAt(starts, scroll, height('topic')).index, -1, false);
+  expect(told).toEqual([0, 1, 2, 3].map((place) => ({ _tag: 'section', place })));
 });

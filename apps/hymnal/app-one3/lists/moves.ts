@@ -12,7 +12,7 @@
 import { Option } from 'effect';
 
 import { plain, type Tell } from '~/feel/cue';
-import { pinchAct, type PinchAct } from '~/home/find-rules';
+import { pinchAct, type PinchAct, showTiles, type Stood, Tiles } from '~/home/find-rules';
 import type { TabName } from '~/home/tabs';
 import { crossings, type Mark, markAt } from '~/reader/rail-marks';
 
@@ -77,6 +77,12 @@ export const railTo = (
   return { at: now, felt: mark.section };
 };
 
+/** The page's `Favourite` pressed: `favourite-off` when the hymn was a favourite, else `favourite-on`, then the list turned (`src/reader/FavouriteButton.tsx`). */
+export const favouriteOf = (tell: Tell, on: boolean, turn: () => void) => {
+  tell(plain((on && 'favourite-off') || 'favourite-on'));
+  turn();
+};
+
 /** The zoom out to `All at once` and back in, each with its cue. */
 export const zoomOf = (tell: Tell, show: () => void, hide: () => void) => ({
   zoomOut: () => {
@@ -88,6 +94,22 @@ export const zoomOf = (tell: Tell, show: () => void, hide: () => void) => ({
     hide();
   },
 });
+
+/**
+ * The zoom over the app-wide `tiles` state (`~/home/finding`, which the
+ * find bar reads too): out shows `All at once` with the list's place read
+ * then (`stood`), in hides it.
+ */
+export const tilesZoom = (
+  tell: Tell,
+  update: (f: (state: Tiles) => Tiles) => void,
+  stood: () => Stood,
+) =>
+  zoomOf(
+    tell,
+    () => update((state) => showTiles(state, stood())),
+    () => update(() => Tiles.Hidden()),
+  );
 
 /**
  * One pinch, read sample by sample: it asks `pinchAct` with velocity 0

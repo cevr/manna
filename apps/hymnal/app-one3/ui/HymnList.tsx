@@ -12,6 +12,7 @@ import { useAtomValue, useAtomSet } from '@effect/atom-react';
 import type * as Atom from 'effect/reactivity/Atom';
 import { Link, type VirtualListHandle } from 'one';
 import { VirtualList } from 'one/ui';
+import { Option } from 'effect';
 import { useLayoutEffect, useRef } from 'react';
 
 import type { HymnText } from '~/hymns/hymns';
@@ -70,6 +71,7 @@ export function HymnList({
             hymn={hymn}
             source={source}
             favourite={favourites.has(hymn.number)}
+            found={Option.none()}
             scale={scale}
             gutter={0}
           />
