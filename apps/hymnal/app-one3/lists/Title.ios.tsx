@@ -2,8 +2,8 @@
  * The phone home's title on iOS: v2's large title `Hymns`
  * (`src/home/Home.native.tsx`'s `Title`), 34 points bold at the reader's
  * text size (`scale`), a heading, in the list's top over the tab row, so it
- * scrolls with the rows. VoiceOver's actions on it hold `All at once`
- * (`onAllAtOnce`), the zoom the pinch runs: One's host views take no
+ * scrolls with the rows. VoiceOver's actions on it are `titleActions`:
+ * `All at once` runs `onAllAtOnce`, the zoom the pinch runs: One's host views take no
  * custom action, so the title is SwiftUI's text with its
  * `accessibilityActions` slot.
  */
@@ -16,6 +16,7 @@ import { theme } from '~/theme';
 
 import { settings } from '../state/store';
 import { schemeShowing } from '../ui/scheme';
+import { titleActions } from './moves';
 
 // oxlint-disable-next-line effect/noNullish -- SwiftUI's frame modifier names an unset bound by null
 const unset = null;
@@ -64,7 +65,9 @@ export function Title({
           }}
         />
         <iOS.ViewSlot.Content>
-          <iOS.Button label="All at once" onPress={onAllAtOnce} />
+          {titleActions(onAllAtOnce).map((action) => (
+            <iOS.Button key={action.name} label={action.name} onPress={action.run} />
+          ))}
         </iOS.ViewSlot.Content>
       </iOS.ViewSlot>
     </header>

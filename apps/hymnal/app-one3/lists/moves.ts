@@ -95,6 +95,13 @@ export const zoomOf = (tell: Tell, show: () => void, hide: () => void) => ({
   },
 });
 
+/** The home title's VoiceOver actions, each a name and what it runs: `All at once` zooms out as the pinch does. */
+export const titleActions = (
+  zoomOut: () => void,
+): ReadonlyArray<{ readonly name: string; readonly run: () => void }> => [
+  { name: 'All at once', run: zoomOut },
+];
+
 /**
  * The zoom over the app-wide `tiles` state (`~/home/finding`, which the
  * find bar reads too): out shows `All at once` with the list's place read

@@ -4,7 +4,8 @@
  * the reader's Favourites (`lists.favourites`, in number order), a second
  * press takes it out, each with its cue (`favourite-on`, `favourite-off`,
  * `favouriteOf`). Selected while the hymn is a favourite, drawn as a star
- * in the accent, filled then (`StarMark`).
+ * in the accent, filled then (`StarMark`). On iOS its name carries the
+ * state (`favouriteName`).
  */
 
 import { useAtom } from '@effect/atom-react';
@@ -14,6 +15,7 @@ import { toggleFavourite } from '~/reader/lists';
 
 import { settings } from '../state/store';
 import './lists.css';
+import { favouriteName } from './favouriteName';
 import { favouriteOf } from './moves';
 import { StarMark } from './StarMark';
 
@@ -25,7 +27,7 @@ export function FavouriteButton({ number }: { readonly number: number }) {
     <button
       type="button"
       role="button"
-      aria-label="Favourite"
+      aria-label={favouriteName(on)}
       aria-selected={on}
       className="favourite"
       onClick={() => favouriteOf(tell, on, () => setList((now) => toggleFavourite(now, number)))}

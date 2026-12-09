@@ -3,7 +3,8 @@
  * `src/reader/HymnList.native.tsx`): the tab row (`TabRow`, kept as
  * `settings.home.tab`) at the list's top, then the tab's list. Sections
  * names each section over its hymns under the Recent shelf (`rowsOf`), with
- * the number rail at its right edge (`Rail`); every other tab names its
+ * the number rail at its right edge (`Rail`), which takes the list no further
+ * than its end (`clampedStart`); every other tab names its
  * groups (`groupRowsOf`), each group's row a heading that zooms out to
  * `All at once`, and says `No hymns here yet.` with none. A favourite's row
  * is starred in every tab.
@@ -15,7 +16,7 @@
  * the list an upward scroll pins a copy of the tab row (`PinnedTabs`). A
  * topic tapped in `About this hymn` (`openAtTopic`) opens the Topics tab
  * afresh with that topic's row at the top (`topicOpening`). A
- * pinch in on the list, a tap on a group's row, or the title's VoiceOver
+ * pinch in on the list, a tap on a group's row in every tab, or the title's VoiceOver
  * action zooms out to `All at once` (`AllAtOnce`) with the list's place
  * read then; the list stays mounted beneath it, out of reach. After the
  * last row the list keeps the end space over the bottom inset (`ListEnd`).
@@ -199,7 +200,7 @@ export function TabList({
           scroll={scroll}
           reveal={reveal}
           rail={tab.name === 'Sections'}
-          onGroup={Option.liftPredicate(zoom.zoomOut, () => tab.name !== 'Sections')}
+          onGroup={Option.some(zoom.zoomOut)}
           empty="No hymns here yet."
         />
         <PinnedTabs reveal={reveal}>{tabRowOf}</PinnedTabs>
@@ -356,7 +357,15 @@ function GroupedList({
           felt={felt}
           onMark={(mark) =>
             list.current?.scrollTo({
-              y: Math.max(0, mark.offset - reveal.cover.get()),
+              y: clampedStart(
+                Math.max(0, mark.offset - reveal.cover.get()),
+                rows,
+                headHeight,
+                heightOf,
+                end,
+                viewport,
+                0,
+              ),
               animated: false,
             })
           }

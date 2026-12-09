@@ -1,7 +1,9 @@
 /**
  * `All at once`, as v2's (`src/home/AllAtOnce.tsx`): the home list zoomed
  * out to a tile per group of the tab in use (`tilesFor`), two a row, over
- * the list. A tile shows its group's name, how many hymns it holds and a
+ * the list. A tile shows its group's name in two lines at most and its count
+ * in one, each ended by an ellipsis where the text size cuts it (v2's
+ * `numberOfLines`), and a
  * strip of where they lie from hymn 1 to 695 (hidden from VoiceOver, which
  * reads the tile's name, `tileName`). A tap on a tile zooms back in with
  * that group's row at the list's top (`onPick`); `Done`, or a pinch out on
@@ -231,6 +233,12 @@ function TileView({
           lineHeight: `${Math.ceil(nameLine * scale)}px`,
           maxHeight: 2 * Math.ceil(nameLine * scale),
           overflow: 'hidden',
+          display: '-webkit-box',
+          WebkitBoxOrient: 'vertical',
+          WebkitLineClamp: 2,
+          lineClamp: 2,
+          textOverflow: 'ellipsis',
+          overflowWrap: 'anywhere',
           fontWeight: 600,
           color: 'var(--ink)',
           textSizeAdjust: 'none',
@@ -242,6 +250,9 @@ function TileView({
         style={{
           fontSize: 13 * scale,
           lineHeight: `${Math.ceil(countLine * scale)}px`,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
           color: 'var(--muted)',
           textSizeAdjust: 'none',
         }}
