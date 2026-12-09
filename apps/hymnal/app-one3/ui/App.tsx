@@ -5,6 +5,9 @@
  * phone's native header is v2's (`src/stack.ts`): the ground behind it, its
  * title in ink and its back button in the accent, in the scheme showing now,
  * since UIKit draws its bar from colours and not from the page's CSS.
+ * The player plays on across every screen: its bar lies over the foot of
+ * the screens, which keep its room at rest (`player/Bar.tsx`), and its
+ * sheet is the `player` route (`player/screen.ts`).
  */
 
 import { RegistryProvider, useAtomValue } from '@effect/atom-react';
@@ -12,6 +15,9 @@ import { Stack, useSystemScheme } from 'one';
 
 import { theme } from '~/theme';
 
+import { LivePlayer } from '../player/live';
+import { BarRoom, PlayerBar } from '../player/Bar';
+import { playerScreen } from '../player/screen';
 import { settings } from '../state/store';
 import { schemeShowing } from './scheme';
 import { Shell } from './Shell';
@@ -25,15 +31,33 @@ function Screens() {
       </Stack.Header>
       <Stack.Screen name="index" options={{ title: 'Hymns', headerShown: false }} />
       <Stack.Screen name="hymns/[number]" options={{ title: '' }} />
+      <Stack.Screen name="player" options={playerScreen} />
     </Stack>
   );
 }
+
+/** A column that fills its parent: the screens over the bar's room, and the bar over their foot. */
+const column = {
+  display: 'flex',
+  flexDirection: 'column',
+  flex: 1,
+  minHeight: 0,
+  position: 'relative',
+} as const;
 
 export function App() {
   return (
     <RegistryProvider>
       <Shell>
-        <Screens />
+        <LivePlayer>
+          <div style={column}>
+            <div style={column}>
+              <Screens />
+            </div>
+            <BarRoom />
+            <PlayerBar />
+          </div>
+        </LivePlayer>
       </Shell>
     </RegistryProvider>
   );
