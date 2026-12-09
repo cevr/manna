@@ -10,7 +10,16 @@ import type { Mark } from '~/reader/rail-marks';
 import { rowsOf } from '~/reader/rows';
 
 import { rowHeight } from './look';
-import { chooseTab, favouriteOf, pinchOf, pinMoved, railTo, tilesZoom, zoomOf } from './moves';
+import {
+  chooseTab,
+  favouriteOf,
+  pinchOf,
+  pinMoved,
+  railTo,
+  tilesZoom,
+  titleActions,
+  zoomOf,
+} from './moves';
 
 const recording = () => {
   const told: Array<Cue> = [];
@@ -143,4 +152,19 @@ test("the list's feel: a scroll down the Sections list past each topic's row tel
   for (let scroll = 0; scroll <= 2000; scroll += 7)
     pinned = pinMoved(tell, pinned, pinnedAt(starts, scroll, height('topic')).index, -1, false);
   expect(told).toEqual([0, 1, 2, 3].map((place) => ({ _tag: 'section', place })));
+});
+
+test("the title's VoiceOver action All at once shows the tiles at the list's place with the zoom-out cue, as the pinch does", () => {
+  const registry = AtomRegistry.make();
+  const { told, tell } = recording();
+  const zoom = tilesZoom(
+    tell,
+    (f) => registry.set(tiles, f(registry.get(tiles))),
+    () => ({ offset: 900, cover: 0 }),
+  );
+  const actions = titleActions(zoom.zoomOut);
+  expect(actions.map((action) => action.name)).toEqual(['All at once']);
+  actions[0]?.run();
+  expect(registry.get(tiles)).toEqual(Tiles.Shown({ stood: { offset: 900, cover: 0 } }));
+  expect(told).toEqual([{ _tag: 'zoom-out' }]);
 });

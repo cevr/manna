@@ -376,10 +376,11 @@ async function emptyZoom(kit: Kit) {
 
 /** The hymn page's Favourite button: selected while the hymn is a favourite, a press keeps it in `lists.favourites`, a second lets it go. */
 async function favouriteButton(kit: Kit) {
-  const { drive, report, raw, find, stored, store, shot, pixel } = kit;
+  const { drive, report, raw, stored, store, shot, pixel } = kit;
   /** One press at the button's middle: `tap` presses again when no label changes, and a press here changes only the button's state. */
+  const button = async () => (await raw()).find((n) => n.label?.startsWith('Favourite') === true);
   const press = async () => {
-    const r = find(await raw(), 'Favourite')?.rect;
+    const r = (await button())?.rect;
     if (r)
       await drive([
         'press',
@@ -389,7 +390,7 @@ async function favouriteButton(kit: Kit) {
   };
   /** The star's middle: the accent while it is filled, the ground while it is an outline. */
   const star = async (name: string) => {
-    const r = find(await raw(), 'Favourite')?.rect;
+    const r = (await button())?.rect;
     if (!r) return 'none';
     const at = await pixel(await shot(name), r.x + r.width / 2, r.y + r.height / 2);
     if (near(at, hex(theme.light.accent))) return 'filled';
@@ -402,15 +403,17 @@ async function favouriteButton(kit: Kit) {
   await drive(['open', 'hymnal://hymns/100']);
   await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
   await Bun.sleep(900);
-  const before = find(await raw(), 'Favourite');
+  const before = await button();
   const outline = await star('star-off');
   await press();
   await Bun.sleep(900);
+  const on = await button();
   const filled = await star('star-on');
   const kept = await stored('lists.favourites');
   await press();
   await Bun.sleep(900);
   const again = await star('star-off-again');
+  const off = await button();
   const left = await stored('lists.favourites');
   report(
     "lists: the page's Favourite button keeps the hymn among the favourites, its star filled, and a second press lets it go",
@@ -422,6 +425,7 @@ async function favouriteButton(kit: Kit) {
       left === '[]',
     `${before?.type ?? 'no button'} star ${outline} -> ${filled} kept=${kept} -> ${again} kept=${left}`,
   );
+  favouriteHeard(kit, [before, on, off]);
 }
 
 async function emptyLists(kit: Kit) {
@@ -564,11 +568,29 @@ async function listsTabAndTabs(kit: Kit) {
       pinnedRead.some((l) => l.text === 'Trinity'),
     `tile=${trinity?.label ?? 'none'} first row=${firstRow(all, top + 30)?.label ?? 'none'} top band=${pinnedRead.map((l) => l.text).join(' | ')}`,
   );
+  await pinnedAfterPick(kit);
   await tap('Sections');
   await Bun.sleep(900);
 
   await tap('Sections');
   await Bun.sleep(900);
+}
+
+/** After a tile's pick, a short scroll on: the picked group's own heading goes up and away, its pinned copy stays. */
+async function pinnedAfterPick(kit: Kit) {
+  const { report, raw, read, shot, listTop } = kit;
+  await kit.pan(200, 520, -120, 800);
+  await Bun.sleep(1200);
+  const all = await raw();
+  const pinnedTop = listTop(all);
+  const afterPan = await read(await shot('tile-picked-scrolled'), pinnedTop, pinnedTop + 36);
+  const trinityRow = all.find((n) => n.label === 'Trinity');
+  report(
+    "lists: after a tile's pick the picked group's topic stays pinned over its hymns as the list scrolls on",
+    afterPan.some((l) => l.text === 'Trinity') &&
+      (trinityRow?.rect === undefined || trinityRow.rect.y < pinnedTop - 1),
+    `top band=${afterPan.map((l) => l.text).join(' | ')} own row=${trinityRow?.rect ? Math.round(trinityRow.rect.y) : 'gone'} list top=${Math.round(pinnedTop)}`,
+  );
 }
 
 /** The screen once tab `name` shows chosen: a new tab view takes the chosen one's place, and a snapshot taken between the two misses it. */
@@ -742,8 +764,11 @@ async function deepList(kit: Kit) {
   return start;
 }
 
+/** A row's hymn number, from its name. */
+const numberOf = (row: Node | undefined) => row?.label?.split(',')[0] ?? 'none';
+
 async function keptPlace(kit: Kit, start: number) {
-  const { drive, report, raw, tap, back, firstRow } = kit;
+  const { drive, report, raw, tap, back, firstRow, stored } = kit;
   let all = await raw();
   const kept = firstRow(all, start + 36);
   if (kept?.rect) await tap(kept.label ?? '');
@@ -751,10 +776,12 @@ async function keptPlace(kit: Kit, start: number) {
   await back();
   all = await raw();
   const after = firstRow(all, start + 36);
+  const recent = await stored('lists.recent');
+  const joined = recent.startsWith(`[${numberOf(kept)}`);
   report(
     "lists: the list keeps its place across a hymn's push and back while the hymn joins Recent",
-    kept !== undefined && after?.label === kept.label,
-    `before=${kept?.label ?? 'none'} after=${after?.label ?? 'none'}`,
+    kept !== undefined && after?.label === kept.label && joined,
+    `before=${kept?.label ?? 'none'} after=${after?.label ?? 'none'} recent=${recent}`,
   );
   const field = all.find((n) => n.type === 'TextField');
   if (field?.rect)
@@ -787,8 +814,20 @@ async function keptPlace(kit: Kit, start: number) {
   );
 }
 
+/** The width Vision reads of the rail's three-digit labels, their middle one (a width follows the type's size, a box's height does not): at the usual text size, kept for the largest. */
+const railGlyphs = async (kit: Kit, rail: Node['rect'], name: string) => {
+  const labels = rail ? await kit.read(await kit.shot(name), rail.y, rail.y + rail.height) : [];
+  const heights = labels
+    .filter((l) => l.x >= 340 && /^\d{3}$/.test(l.text))
+    .map((l) => l.w)
+    .toSorted((a, b) => a - b);
+  return heights[Math.floor(heights.length / 2)] ?? 0;
+};
+let railGlyphsUsual = 0;
+
 /** The rail and its last label end over the list's end space. */
 async function railEnd(kit: Kit, rail: Node['rect']) {
+  railGlyphsUsual = await railGlyphs(kit, rail, 'rail-usual');
   const railShot = await kit.shot('rail-end');
   const railLabels = rail ? await kit.read(railShot, rail.y, rail.y + rail.height + 80) : [];
   const lastLabel = railLabels.filter((l) => l.x >= 350).at(-1);
@@ -938,6 +977,25 @@ async function zoom(kit: Kit) {
       .map((n) => `${n.type}:${n.label}`)
       .join(' | ')}`,
   );
+  const firstTile = tiles[0]?.rect;
+  const within = firstTile
+    ? all.filter(
+        (n) =>
+          n !== tiles[0] &&
+          (n.label ?? '') !== '' &&
+          n.rect !== undefined &&
+          n.rect.width > 0 &&
+          n.rect.x >= firstTile.x - 0.5 &&
+          n.rect.y >= firstTile.y - 0.5 &&
+          n.rect.x + n.rect.width <= firstTile.x + firstTile.width + 0.5 &&
+          n.rect.y + n.rect.height <= firstTile.y + firstTile.height + 0.5,
+      )
+    : [];
+  report(
+    'lists: a tile is one element to VoiceOver: nothing within it, its name, count and strip, is reached apart from it',
+    firstTile !== undefined && within.length === 0,
+    `tile=${tiles[0]?.label ?? 'none'} within=${within.map((n) => `${n.type}:${n.label ?? n.identifier ?? ''}`).join(' | ') || 'none'}`,
+  );
   report(
     'lists: beneath All at once the list, its tabs and its title are out of reach',
     kit.rows(all).length === 0 && kit.tabs(all).length === 0 && find(all, 'Hymns') === undefined,
@@ -976,6 +1034,43 @@ async function zoom(kit: Kit) {
   await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
 }
 
+/** VoiceOver's name for the Favourite button off, on and off again: the state in the name. */
+const favouriteHeard = (kit: Kit, [before, on, off]: ReadonlyArray<Node | undefined>) =>
+  kit.report(
+    "lists: VoiceOver hears the page's Favourite button's state in its name: Favourite, then Favourite, selected, then Favourite",
+    before?.label === 'Favourite' &&
+      on?.label === 'Favourite, selected' &&
+      on.type === 'Button' &&
+      off?.label === 'Favourite',
+    `${before?.label ?? 'none'} -> ${on?.label ?? 'none'} (${on?.type ?? ''}) -> ${off?.label ?? 'none'}`,
+  );
+
+/**
+ * Whether `lines` show `full` word by word: each line its next words
+ * whole, a line ended by an ellipsis (UIKit's truncating tail) its last
+ * word whole or its start, and no line a word cut short with no ellipsis.
+ */
+const shownWhole = (lines: ReadonlyArray<string>, full: string) => {
+  const words = full.split(/\s+/);
+  let at = 0;
+  for (const line of lines) {
+    const cut = /(…|\.\.\.)$/.test(line);
+    const seen = line
+      .replace(/(…|\.\.\.)$/, '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    for (const [k, word] of seen.entries()) {
+      const whole = words[at] === word;
+      const start = cut && k === seen.length - 1 && (words[at] ?? '').startsWith(word);
+      if (!whole && !start) return false;
+      at += 1;
+    }
+    if (!cut && line.trim() === '') return false;
+  }
+  return at > 0 && (at === words.length || /(…|\.\.\.)$/.test(lines.at(-1) ?? ''));
+};
+
 /** The title and All at once's tiles at the largest text size. */
 async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
   const { report, raw, find } = kit;
@@ -991,12 +1086,43 @@ async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
   await kit.drive(['gesture', 'pinch', '0.5', '200', String(Math.round(list.y + 300))]);
   await Bun.sleep(1200);
   const zoomed = await raw();
-  const tile = zoomed.find((n) => /, \d+ hymns?$/.test(n.label ?? ''))?.rect ?? none;
-  const tileRead = await kit.read(await kit.shot('big-tile'), tile.y, tile.y + tile.height);
+  const shown = zoomed.filter(
+    (n) =>
+      /, \d+ hymns?$/.test(n.label ?? '') &&
+      (n.rect?.y ?? -1) >= 0 &&
+      (n.rect?.y ?? 0) + (n.rect?.height ?? 0) <= 874,
+  );
+  const tile = shown[0]?.rect ?? none;
+  const lines = await kit.read(await kit.shot('big-tile'), 0, 874);
+  const reads = shown.slice(0, 4).map((n) => {
+    const r = n.rect ?? none;
+    const inside = lines
+      .filter(
+        (l) =>
+          l.x + l.w / 2 >= r.x &&
+          l.x + l.w / 2 <= r.x + r.width &&
+          l.y + l.h / 2 >= r.y &&
+          l.y + l.h / 2 <= r.y + r.height,
+      )
+      .toSorted((a, b) => a.y - b.y);
+    const label = n.label ?? '';
+    const name = label.replace(/, \d+ hymns?$/, '');
+    const count = label.slice(name.length + 2);
+    const nameLines = inside.slice(0, -1).map((l) => l.text);
+    const countLine = inside.at(-1)?.text ?? '';
+    return {
+      ok:
+        nameLines.length >= 1 &&
+        nameLines.length <= 2 &&
+        shownWhole(nameLines, name) &&
+        shownWhole([countLine], count),
+      text: `${nameLines.join('/')}+${countLine} for ${label}`,
+    };
+  });
   report(
-    "lists: All at once's tiles grow with the text size, their names and counts whole",
-    tile.height > 2 * 94 && tileRead.some((l) => /\d+ hymns?$/.test(l.text)),
-    `tile=${Math.round(tile.width)}x${Math.round(tile.height)} read=${tileRead.map((l) => l.text).join(' | ')}`,
+    "lists: All at once's tiles grow with the text size, each name in two lines at most and each count in one, whole or ended by an ellipsis, never cut mid-letter",
+    tile.height > 2 * 94 && reads.length >= 2 && reads.every((r) => r.ok),
+    `tile=${Math.round(tile.width)}x${Math.round(tile.height)} read=${reads.map((r) => `${(r.ok && 'ok') || 'CUT'} ${r.text}`).join(' | ')}`,
   );
   await kit.tap('Done');
   await Bun.sleep(900);
@@ -1065,6 +1191,16 @@ async function textSize(kit: Kit) {
   all = await raw();
   const bigRow = find(all, '1, Praise to the Lord')?.rect;
   const bigTabs = find(all, 'Sections')?.rect;
+  const bigGlyphs = await railGlyphs(
+    kit,
+    all.find((n) => n.identifier === 'rail')?.rect,
+    'rail-largest',
+  );
+  report(
+    "lists: the rail's labels grow with the text size, capped at twice the usual",
+    railGlyphsUsual > 0 && bigGlyphs / railGlyphsUsual >= 1.6 && bigGlyphs / railGlyphsUsual <= 2.4,
+    `usual=${railGlyphsUsual.toFixed(1)} largest=${bigGlyphs.toFixed(1)} ratio=${(bigGlyphs / (railGlyphsUsual || 1)).toFixed(2)}`,
+  );
   await bigTitleAndTiles(kit, all);
   all = await raw();
   report(
@@ -1074,6 +1210,80 @@ async function textSize(kit: Kit) {
   );
   await $`xcrun simctl ui ${udid} content_size large`.quiet();
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+}
+
+/** In Sections a topic's heading, and its pinned copy, open All at once, as in every tab (v2's `onGroup`). */
+async function sectionsHeadings(kit: Kit) {
+  const { drive, report, raw, find, tap, store, open, listTop, read, shot, back } = kit;
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  let all = await raw();
+  const heading = find(all, 'Adoration and Praise')?.rect;
+  if (heading)
+    await drive([
+      'press',
+      String(Math.round(heading.x + 60)),
+      String(Math.round(heading.y + heading.height / 2)),
+    ]);
+  await Bun.sleep(1200);
+  all = await raw();
+  const fromRow = find(all, 'Sections, all at once') !== undefined;
+  report(
+    "lists: in Sections a topic's heading opens All at once",
+    heading !== undefined && fromRow,
+    `heading=${heading ? Math.round(heading.y) : 'none'} all at once=${fromRow}`,
+  );
+  if (fromRow) await tap('Done');
+  await Bun.sleep(900);
+  await kit.pan(200, 700, -420, 800);
+  await Bun.sleep(1500);
+  all = await raw();
+  const top = listTop(all);
+  const band = await read(await shot('sections-pinned'), top, top + 36);
+  await drive(['press', '100', String(Math.round(top + 18))]);
+  await Bun.sleep(1200);
+  all = await raw();
+  const fromPin = find(all, 'Sections, all at once') !== undefined;
+  const pushed = all.some((n) => n.type === 'NavigationBar');
+  report(
+    "lists: in Sections the pinned copy of a topic's heading opens All at once",
+    band.length > 0 && fromPin,
+    `pinned=${band.map((l) => l.text).join(' | ') || 'none'} all at once=${fromPin} pushed=${pushed}`,
+  );
+  if (fromPin) await tap('Done');
+  if (pushed) await back();
+  await Bun.sleep(900);
+}
+
+/** A drag past the rail's bottom, the thumb's last place below the rail, as a quick reader's: the list stands at its end. */
+async function railBottom(kit: Kit) {
+  const { drive, report, raw, store, open, rows, listTop } = kit;
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  let all = await raw();
+  const rail = all.find((n) => n.identifier === 'rail')?.rect;
+  if (rail)
+    await drive([
+      'gesture',
+      'pan',
+      '385',
+      String(Math.round(rail.y + 10)),
+      '0',
+      String(Math.round(860 - rail.y - 10)),
+      '900',
+    ]);
+  await Bun.sleep(2000);
+  all = await raw();
+  const end = all.find((n) => n.identifier === 'list-end')?.rect;
+  const top = listTop(all);
+  const seen = rows(all).filter(
+    (n) => (n.rect?.y ?? 0) >= top - 1 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) <= 874,
+  );
+  report(
+    "lists: a drag past the rail's bottom stands the list at its end, its end space at the screen's foot under a screen of rows",
+    end !== undefined && Math.abs(end.y + end.height - 874) <= 1 && seen.length >= 8,
+    `list end=${end ? `${Math.round(end.y)}+${Math.round(end.height)}` : 'none'} rows=${seen.length} first=${seen[0]?.label ?? 'none'}`,
+  );
 }
 
 /** The list's own place kept across a push, from deep in the list. */
@@ -1090,10 +1300,12 @@ const listsSteps: ReadonlyArray<readonly [string, (kit: Kit) => Promise<void>]> 
   ['emptyLists', emptyLists],
   ['favouritesAndShelf', favouritesAndShelf],
   ['listsTabAndTabs', listsTabAndTabs],
+  ['sectionsHeadings', sectionsHeadings],
   ['otherTabs', otherTabs],
   ['recentScreen', recentScreen],
   ['deepAndKept', deepAndKept],
   ['railAndEnd', railAndEnd],
+  ['railBottom', railBottom],
   ['zoom', zoom],
   ['lateTopic', lateTopic],
   ['reducedMotion', reducedMotion],

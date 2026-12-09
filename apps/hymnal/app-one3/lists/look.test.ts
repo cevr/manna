@@ -1,6 +1,8 @@
 import { expect, test } from 'bun:test';
 import { Option } from 'effect';
 
+import { tabNamed, tabsOf } from '~/home/tabs';
+
 import {
   groupHint,
   rowHeight,
@@ -59,4 +61,28 @@ test("a row's name is v2's: number and title, favourite when starred, then the l
 
 test("a group row's hint is v2's words", () => {
   expect(groupHint).toBe('Shows every group at once');
+});
+
+test('the Scripture tab the home list draws names a book the Bible lacks Book <n>, each other by its name', () => {
+  const tabs = tabsOf({
+    hymns: [
+      { number: 1, topic: 'Worship' },
+      { number: 2, topic: 'Worship' },
+    ],
+    favourites: [],
+    recent: [],
+    indexes: {
+      topics: [],
+      metres: [],
+      tunes: [],
+      references: [
+        { hymn: 2, passage: { _tag: 'Chapter', book: 99, chapter: 1, verses: [] } },
+        { hymn: 1, passage: { _tag: 'Chapter', book: 1, chapter: 1, verses: [] } },
+      ],
+    },
+  });
+  expect(tabNamed(tabs, 'Scripture').groups.map((group) => group.name)).toEqual([
+    'Genesis',
+    'Book 99',
+  ]);
 });
