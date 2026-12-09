@@ -123,7 +123,11 @@ function SectionView({
   readonly chordKey: Chord.Key;
 }) {
   return (
-    <section aria-label={section.name} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+    <div
+      role="group"
+      aria-label={section.name}
+      style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
+    >
       <h2 style={{ margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>
         {section.label}
       </h2>
@@ -132,7 +136,7 @@ function SectionView({
           <Line key={l} words={line} text={text} chordKey={chordKey} />
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 

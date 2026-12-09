@@ -3,9 +3,11 @@
  * text the query, its placeholder muted (`app.css`).
  * On the web it is v2's field as react-native-web drew it: a searchbox text
  * input (so Escape leaves the query, and the browser draws no clear button)
- * with the browser's focus ring, focused as the home opens, and the browser's
+ * in v2's system font stack, with the browser's focus ring, focused as the home opens, and the browser's
  * own autocorrect, spellcheck and sentence capitals. On a phone it is v2's
- * find field: no capitals or autocorrect, a Search return key; its frame and
+ * find field: no capitals or autocorrect, a Search return key (a text input,
+ * since iOS's web-search keyboard titles its return key Go), its text grown
+ * with the system's text size to v2's cap of 1.3 times; its frame and
  * inset belong to a box around the input, since One 3's native input insets
  * its placeholder by its padding but not the text typed.
  */
@@ -13,7 +15,8 @@
 import type { CSSProperties } from 'react';
 
 import './app.css';
-import { onWeb } from './platform';
+import { onWeb, sansFamily } from './platform';
+import { useCappedTextSize } from './textSize';
 
 export const searchLabel = 'Number, title or first line';
 
@@ -25,10 +28,14 @@ const edge: CSSProperties = {
 };
 
 const text: CSSProperties = {
+  fontFamily: sansFamily,
   fontSize: 17,
   color: 'var(--ink)',
   backgroundColor: 'transparent',
 };
+
+/** v2's cap on how far the system's text size grows the field's text (`src/player/DialView.tsx`'s MOST_SCALE). */
+const mostScale = 1.3;
 
 const place: CSSProperties = { marginLeft: 16, marginRight: 16, marginBottom: 8 };
 
@@ -39,6 +46,7 @@ export function SearchField({
   readonly value: string;
   readonly onChange: (query: string) => void;
 }) {
+  const fontSize = useCappedTextSize(17, mostScale);
   if (onWeb)
     return (
       <input
@@ -79,7 +87,6 @@ export function SearchField({
       }}
     >
       <input
-        type="search"
         className="search-field"
         aria-label={searchLabel}
         placeholder={searchLabel}
@@ -90,6 +97,8 @@ export function SearchField({
         onInput={(event) => onChange(event.currentTarget.value)}
         style={{
           ...text,
+          fontSize,
+          textSizeAdjust: 'none',
           flex: 1,
           minWidth: 0,
           margin: 0,
