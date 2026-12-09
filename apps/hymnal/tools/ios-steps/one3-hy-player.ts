@@ -8,9 +8,13 @@
  * sprung taller; the seeker and the position bar adjustable elements; Sound
  * off keeping the score clock; a pan up on the bar opening the player as a
  * form sheet (its grabber, half the screen, the page under it) with its
- * groups; a drag on the position bar seeking; the title closing the sheet
- * onto its page. Then, at the largest text size, the stanza heading held to
- * v2's cap of 1.3. Each check prints one line, `ok` or `FAIL`.
+ * groups and its own native Pause button; a drag on the position bar seeking
+ * while the sheet stands; no tick line by the position bar; the grabber pulled
+ * up standing the sheet at its full detent; the title closing the sheet onto
+ * its page; a hymn opened over the sheet taking its place. Then, at the
+ * largest text size, the stanza heading held to v2's cap of 1.3; and the built
+ * app's background modes holding audio. Each check prints one line, `ok` or
+ * `FAIL`.
  */
 
 import { $ } from 'bun';
@@ -140,13 +144,16 @@ async function sheetChecks(
   opener: Rect | undefined,
 ) {
   const { drive, report } = d;
+  const pauses = (ns: ReadonlyArray<Node>) =>
+    ns.filter((n) => n.label === 'Pause hymn 100' && n.type === 'Button').length;
+  const barPauses = pauses(await r.all());
   if (opener) {
     const [x, y] = centre(opener);
     await drive(['gesture', 'pan', String(x), String(y), '0', '-220', '250']);
   }
   const grabber = await r.until('Sheet Grabber', 5000);
   await Bun.sleep(800);
-  let ns = await r.all();
+  const ns = await r.all();
   const groups = ['Recording', 'Stanzas', 'Start', 'Chord settings'].map((l) =>
     find(ns, l) ? l : `no ${l}`,
   );
@@ -159,6 +166,11 @@ async function sheetChecks(
       groups.every((g) => !g.startsWith('no ')) &&
       find(ns, '100, Great Is Thy Faithfulness', 'Button') !== undefined,
     `grabber=${grabber?.value ?? 'none'} page under=${under} groups=${groups.join(',')}`,
+  );
+  report(
+    `player sheet's Pause is a native button beside the bar's, ${scheme}`,
+    pauses(ns) > barPauses,
+    `Pause hymn 100 Buttons: ${barPauses} under the bar, ${pauses(ns)} with the sheet up`,
   );
   report(
     `player position bar is adjustable, ${scheme}`,
@@ -179,16 +191,70 @@ async function sheetChecks(
     ]);
   }
   await Bun.sleep(1500);
-  const moved = seconds(find(await r.all(), 'Position')?.value);
+  const dragged = await r.all();
+  const moved = seconds(find(dragged, 'Position')?.value);
+  const stood = find(dragged, 'Sheet Grabber')?.value ?? 'none';
   report(
-    `player drag on the position bar seeks, ${scheme}`,
-    moved > 130 && moved < 190,
-    `position after a drag to 70% of 3:40: ${moved}s`,
+    `player drag on the position bar seeks, the sheet stands, ${scheme}`,
+    moved > 130 && moved < 190 && stood === 'Half screen',
+    `position after a drag to 70% of 3:40: ${moved}s, grabber ${stood}`,
   );
+  return moved;
+}
+
+/**
+ * The sheet's position bar draws a track and a thumb and nothing under or over
+ * them (v2's 1db1aad5c: no tick line): every pixel 8 to 16 points above and
+ * below the track's centre, away from the thumb, is the sheet's ground.
+ */
+async function tickCheck(d: IosDrive, r: Reader, scheme: 'light' | 'dark', placed: number) {
+  const bar = find(await r.all(), 'Position')?.rect;
+  const shot = await d.screenshot(`player-sheet-${scheme}`, 402);
+  if (!bar) {
+    d.report(`player position bar draws no tick line, ${scheme}`, false, 'no Position');
+    return;
+  }
+  const mid = bar.y + bar.height / 2;
+  const ground = shot.at(Math.max(2, bar.x - 10) * shot.scale, mid * shot.scale);
+  const thumb = bar.x + (placed / 220) * bar.width;
+  let marked = 0;
+  let looked = 0;
+  for (let x = bar.x + 2; x < bar.x + bar.width - 2; x += 1)
+    for (const dy of [-16, -12, -8, 8, 12, 16]) {
+      if (Math.abs(x - thumb) < 20) continue;
+      looked += 1;
+      if (!near(shot.at(x * shot.scale, (mid + dy) * shot.scale), ground)) marked += 1;
+    }
+  d.report(
+    `player position bar draws no tick line, ${scheme}`,
+    looked > 300 && marked === 0,
+    `${marked} of ${looked} pixels by the track off the ground ${ground.join(',')}`,
+  );
+}
+
+/** The sheet's grabber pulled up stands it at its full detent, as v2's [0.5, 1]. */
+async function detentCheck(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
+  const grabber = find(await r.all(), 'Sheet Grabber');
+  if (grabber?.rect) {
+    const [x, y] = centre(grabber.rect);
+    await d.drive(['gesture', 'pan', String(x), String(y), '0', '-420', '500']);
+  }
+  await Bun.sleep(1200);
+  const full = find(await r.all(), 'Sheet Grabber')?.value ?? 'none';
+  d.report(
+    `player sheet stands at its full detent, ${scheme}`,
+    grabber?.value === 'Half screen' && full !== 'Half screen' && full !== 'none',
+    `grabber ${grabber?.value ?? 'none'} -> ${full}`,
+  );
+}
+
+/** The sheet's title closes it onto its hymn's page. */
+async function titleCheck(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
+  const { drive, report } = d;
   const open = find(await r.all(), 'Sheet Grabber') !== undefined;
   await drive(['press', 'label="100, Great Is Thy Faithfulness"']);
   await Bun.sleep(1500);
-  ns = await r.all();
+  const ns = await r.all();
   const closed = open && find(ns, 'Sheet Grabber') === undefined;
   const page = titled('Great Is Thy Faithfulness', ns);
   report(
@@ -242,13 +308,29 @@ async function stanzasHeight(d: IosDrive, r: Reader, size: string) {
   );
 }
 
+/** The built app declares audio among its background modes, as v2's `audio: { background: true }`. */
+async function backgroundCheck(d: IosDrive) {
+  const plist = `${import.meta.dir}/../../app-one3/.one/native/ios-simulator/Hymnal.app/Info.plist`;
+  const read = await $`plutil -extract UIBackgroundModes json -o - ${plist}`.nothrow().quiet();
+  const modes = read.stdout.toString().trim();
+  d.report(
+    'player plays on in the background: UIBackgroundModes holds audio',
+    modes.includes('"audio"'),
+    `UIBackgroundModes ${modes || 'none'}`,
+  );
+}
+
 export async function playerChecks(d: IosDrive) {
   const r = reader(d);
+  await backgroundCheck(d);
   await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
   for (const scheme of ['light', 'dark'] as const) {
     await $`xcrun simctl ui ${d.udid} appearance ${scheme}`.quiet();
     const opener = await playChecks(d, r, scheme, await barChecks(d, r, scheme));
-    await sheetChecks(d, r, scheme, opener);
+    const placed = await sheetChecks(d, r, scheme, opener);
+    await tickCheck(d, r, scheme, placed);
+    await detentCheck(d, r, scheme);
+    await titleCheck(d, r, scheme);
     await overChecks(d, r, scheme);
   }
   await $`xcrun simctl ui ${d.udid} appearance light`.quiet();

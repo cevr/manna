@@ -61,6 +61,35 @@ const paint = (target: Locator) =>
     return `bg ${s.backgroundColor} ink ${s.color}`;
   });
 
+/** Every play and pause asked of a media element since the page loaded (`sessionSpy`). */
+const mediaCalls = (page: Page) =>
+  page.evaluate(() => {
+    const calls: unknown = Reflect.get(globalThis, '__media');
+    return Array.isArray(calls) ? calls.map(String) : [];
+  });
+
+/** A switch's drawn colours: the first painted layer under its left and right ends, and its state. */
+const switchLook = async (target: Locator) => {
+  const b = await target.boundingBox();
+  if (!b) return 'none';
+  const layer = (x: number, y: number) =>
+    target.page().evaluate(
+      ([px, py]) => {
+        for (const el of document.elementsFromPoint(px ?? 0, py ?? 0)) {
+          const c = getComputedStyle(el).backgroundColor;
+          if (c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+        }
+        return 'none';
+      },
+      [x, y],
+    );
+  const y = b.y + b.height / 2;
+  const left = await layer(b.x + 6, y);
+  const right = await layer(b.x + b.width - 6, y);
+  const ends = await layer(b.x + b.width / 2, b.y + 1);
+  return `${Math.round(b.width)}x${Math.round(b.height)} checked ${await target.isChecked()} disabled ${await target.isDisabled()} left ${left} right ${right} mid-top ${ends}`;
+};
+
 const press = (page: Page, name: string) =>
   page
     .getByRole('button', { name, exact: true })
@@ -242,15 +271,19 @@ export async function playerSteps({ browser, base, step, settle, watch }: Drive)
     });
     await step(at('Sound off: the mark slashed, the score clock runs'), async () => {
       const before = rough(await seek().getAttribute('aria-valuetext'));
+      const asked = await mediaCalls(page);
       await press(page, 'Sound');
       await page.waitForTimeout(2500);
+      const off = (await mediaCalls(page)).slice(asked.length);
       const sound = page.getByRole('button', { name: 'Sound', exact: true }).first();
       const after = rough(await seek().getAttribute('aria-valuetext'));
       const ran = Number(after.slice(1, -1)) > Number(before.slice(1, -1));
       const state = `checked ${await sound.getAttribute('aria-checked')} ${(await page.getByTestId('mark-sound-off').count()) > 0 ? 'slashed' : 'waves'}`;
+      const kept = await mediaCalls(page);
       await press(page, 'Sound');
       await page.waitForTimeout(800);
-      return `${state} clock ran ${ran}`;
+      const on = (await mediaCalls(page)).slice(kept.length);
+      return `${state} clock ran ${ran} | media asked on Sound off [${off.join(',')}], last on Sound on ${on.at(-1) ?? 'none'}`;
     });
     await step(at('Media Session pause and play'), async () => {
       const told = await page.evaluate(() => {
@@ -362,6 +395,57 @@ export async function playerSteps({ browser, base, step, settle, watch }: Drive)
       await group.getByRole('switch', { name: 'Chords' }).first().click();
       await page.waitForTimeout(400);
       return `${first} || ${on}`;
+    });
+    await step(at('sheet switches: drawn on and off, as v2 draws them'), async () => {
+      const looks = async () => {
+        const out: string[] = [];
+        for (const name of ['Intro', 'Click', 'Chords'])
+          out.push(
+            `${name} ${await switchLook(page.getByRole('switch', { name, exact: true }).first())}`,
+          );
+        return out.join(' | ');
+      };
+      const first = await looks();
+      await page.getByRole('switch', { name: 'Click', exact: true }).first().click();
+      await page.waitForTimeout(400);
+      const clicked = await looks();
+      await page.getByRole('switch', { name: 'Click', exact: true }).first().click();
+      await page.getByRole('switch', { name: 'Intro', exact: true }).first().click();
+      await page.waitForTimeout(400);
+      const introOff = await looks();
+      await page.getByRole('switch', { name: 'Intro', exact: true }).first().click();
+      await page.waitForTimeout(400);
+      return `${first} || Click on: ${clicked} || Intro off: ${introOff}`;
+    });
+    await step(at('stanzas: stanza 1 alone cuts the timeline'), async () => {
+      const chips = page.getByRole('group', { name: 'Stanzas', exact: true });
+      const total = async () =>
+        /of (\d+:\d\d)/.exec(
+          (await page
+            .getByRole('slider', { name: 'Position', exact: true })
+            .first()
+            .getAttribute('aria-valuetext')) ?? '',
+        )?.[1] ?? 'none';
+      const recording = page.getByRole('group', { name: 'Recording', exact: true }).first();
+      const play = recording.getByRole('button', { name: 'Play hymn 100', exact: true }).first();
+      const started = (await play.count()) > 0;
+      if (started) {
+        await play.click();
+        await until(page, 'Pause hymn 100', 10000);
+      }
+      const every = await total();
+      await chips.getByRole('button', { name: 'Stanza 1', exact: true }).first().click();
+      await page.waitForTimeout(600);
+      const one = await total();
+      await chips.getByRole('button', { name: 'All', exact: true }).first().click();
+      await page.waitForTimeout(600);
+      const again = await total();
+      if (started)
+        await recording
+          .getByRole('button', { name: 'Pause hymn 100', exact: true })
+          .first()
+          .click();
+      return `played ${started} | every stanza: of ${every} | stanza 1 alone: of ${one} | All again: of ${again}`;
     });
     await step(at('sheet title goes to the page'), async () => {
       await press(page, '100, Great Is Thy Faithfulness');
@@ -517,13 +601,152 @@ export async function playerSteps({ browser, base, step, settle, watch }: Drive)
     );
     await context.close();
   }
+
+  for (const scheme of ['light', 'dark'] as const) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      colorScheme: scheme,
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    watch(page);
+    await page.goto(base + '/player?hymn=100', { waitUntil: 'networkidle' });
+    await settle(page);
+    await step(`player ${scheme}: the sheet's page links back to the hymns`, async () => {
+      const back = page.getByRole('link', { name: '‹ Hymns', exact: true }).first();
+      if ((await back.count()) === 0) return 'no link';
+      const look = await back.evaluate((el: Element) => {
+        const inked = [el, ...el.querySelectorAll('*')].filter((c) =>
+          c.textContent?.includes('Hymns'),
+        );
+        const s = getComputedStyle(inked.at(-1) ?? el);
+        return `${s.color} ${s.fontSize} ${s.textDecorationLine}`;
+      });
+      const at = await box(back);
+      await back.click();
+      await page
+        .waitForURL((url) => url.pathname === '/', { timeout: 5000 })
+        .catch(() => undefined);
+      return `${look} at ${at} | goes to ${where(page)}`;
+    });
+    await context.close();
+  }
+
+  {
+    /** Reduce Motion on: v2's Reanimated springs land at once, the key button's press excepted. */
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    watch(page);
+    await page.goto(base + '/hymns/100', { waitUntil: 'networkidle' });
+    await settle(page);
+    await step('player any: Reduce Motion: the bar jumps to its height, no spring', async () => {
+      await page.evaluate(() => {
+        const seen: number[] = [];
+        Reflect.set(globalThis, '__heights', seen);
+        const read = () => {
+          const el = document.querySelector('[data-testid="bar-spring"]');
+          const h = Math.round(el?.getBoundingClientRect().height ?? 0);
+          if (seen.at(-1) !== h) seen.push(h);
+          if (seen.length < 200) requestAnimationFrame(read);
+        };
+        requestAnimationFrame(read);
+      });
+      await press(page, 'Play hymn 100');
+      await until(page, 'Pause hymn 100', 8000);
+      await page.waitForTimeout(1500);
+      const seen = await page.evaluate(() => {
+        const heights: unknown = Reflect.get(globalThis, '__heights');
+        return Array.isArray(heights) ? heights.map(Number) : [];
+      });
+      const last = seen.at(-1) ?? 0;
+      return `heights ${seen.join('→')} (over the last: ${seen.some((h) => h > last)})`;
+    });
+    await step('player any: Reduce Motion: the knob grows and settles at once', async () => {
+      const seek = page.getByTestId('seek').first();
+      await seek.evaluate((el: Element) => {
+        const k = [...el.querySelectorAll('*')].find(
+          (c) => Math.round(c.getBoundingClientRect().width) === 14,
+        );
+        k?.setAttribute('data-knob', 'yes');
+      });
+      const scales: number[] = [];
+      const scale = async () => {
+        const s = await page
+          .locator('[data-knob="yes"]')
+          .first()
+          .evaluate((el: Element) => {
+            const m = /matrix\(([^,]+)/.exec(getComputedStyle(el).transform);
+            return m ? Number(m[1]) : 1;
+          });
+        if (scales.at(-1) !== Number(s.toFixed(2))) scales.push(Number(s.toFixed(2)));
+      };
+      const b = await seek.boundingBox();
+      if (!b) return 'no seeker';
+      await page.mouse.move(b.x + b.width * 0.3, b.y + b.height / 2);
+      await page.mouse.down();
+      for (let k = 1; k <= 6; k++)
+        await page.mouse.move(b.x + b.width * 0.3 + k * 4, b.y + b.height / 2);
+      for (let k = 0; k < 10; k++) {
+        await scale();
+        await page.waitForTimeout(30);
+      }
+      await page.mouse.up();
+      for (let k = 0; k < 10; k++) {
+        await scale();
+        await page.waitForTimeout(30);
+      }
+      return `knob scales ${scales.join('→')}`;
+    });
+    await context.close();
+  }
+
+  {
+    /** The recording held back 2 s, so the sheet's loading state shows. */
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    watch(page);
+    await page.route(/\.(m4a|mp3|aac|mp4)(\?|$)/, async (route) => {
+      await Bun.sleep(2000);
+      await route.continue();
+    });
+    await page.goto(base + '/player?hymn=100', { waitUntil: 'networkidle' });
+    await settle(page);
+    await step("player any: the sheet's spinner is the button, named Loading", async () => {
+      const group = page.getByRole('group', { name: 'Recording', exact: true }).first();
+      await group.getByRole('button', { name: 'Play hymn 100', exact: true }).first().click();
+      let seen = 'none';
+      for (let k = 0; k < 60 && seen === 'none'; k++) {
+        const loading = group.locator('[aria-label="Loading hymn 100"]').first();
+        if ((await loading.count()) > 0) seen = `role ${await loading.getAttribute('role')}`;
+        else await page.waitForTimeout(25);
+      }
+      const during = await roles(group);
+      await until(page, 'Pause hymn 100', 10000);
+      return `${seen} | ${during.replace(/"\d+:\d\d of \d+:\d\d"/g, '')}`;
+    });
+    await context.close();
+  }
 }
 
-/** Kept on the page before it loads, so a step can press the Media Session's buttons as the browser would. */
+/** Kept on the page before it loads, so a step can press the Media Session's buttons as the browser would, and read each play and pause asked of a media element. */
 export const sessionSpy = `
 (() => {
   const handlers = new Map();
   Reflect.set(globalThis, '__sessionHandlers', handlers);
+  const media = [];
+  Reflect.set(globalThis, '__media', media);
+  for (const call of ['play', 'pause']) {
+    const was = HTMLMediaElement.prototype[call];
+    HTMLMediaElement.prototype[call] = function (...args) {
+      media.push(call);
+      return was.apply(this, args);
+    };
+  }
   const session = navigator.mediaSession;
   if (!session) return;
   const set = session.setActionHandler.bind(session);
