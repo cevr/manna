@@ -4,9 +4,12 @@
  * The player's parity steps (unit one3-hy-player), run by `tools/web-parity.ts`
  * on both targets and compared there: the bar under a hymn page and its
  * play, seeker, Sound switch, spring, swipe and opener; the full player
- * sheet (`/player`), its position bar, buttons, stanza chips, Start and
- * Chords switches and title; another hymn played over a page; the Media
- * Session's presses; the recording's host; a play offline. Each step is
+ * sheet (`/player`), its position bar, buttons, stanza chips (stanza 1
+ * alone cutting the timeline), Start and Chords switches as drawn, title and
+ * back link; another hymn played over a page; the Media Session's presses and
+ * the media element's play and pause; the recording's host; a play offline;
+ * under Reduce Motion the bar and the knob landing at once; the sheet's
+ * spinner while the recording loads. Each step is
  * named `player <scheme>: <what>`, or `player any: <what>` where the scheme
  * does not matter (`--steps '^player '`), and observes the
  * same facts on v2 and on the One 3 app: roles, names, values and states
