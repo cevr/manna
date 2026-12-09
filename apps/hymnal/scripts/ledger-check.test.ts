@@ -32,6 +32,7 @@ describe('ledger-check', () => {
         'animation src/Row.tsx:25',
         'handler native/tool/Tool.swift:11',
         'handler src/Row.tsx:23',
+        'handler src/Row.tsx:34',
         'motion native/tool/Tool.swift:6',
         'motion src/Row.tsx:14',
         'setting native/tool/Tool.swift:5',

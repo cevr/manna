@@ -23,7 +23,8 @@
  *   shorthand, a destructured prop or an Effect call's cases (`onSome`);
  *   every `on<Upper>` property and `enabled` of a `use*Gesture` config;
  *   a call of `use*Gesture`, `Gesture.*`, `PanResponder.create` or
- *   `addEventListener`. A handler passed under another name, or one set
+ *   `addEventListener`; a DOM hit test (`.closest`, `.matches`) that
+ *   decides where a press acts. A handler passed under another name, or one set
  *   on a gesture object built in steps, is not seen.
  * - `string`: JSX text, and the literal text (through conditionals, `??`,
  *   `||`, `+` and templates) of a JSX child expression, of a JSX attribute
@@ -319,6 +320,7 @@ export const extractTs = (file: string, source: string): ReadonlyArray<Item> => 
     const name = lastName(path);
     if (path.startsWith('AccessibilityInfo.')) add('a11y', node.start, head);
     if (GESTURE_CALL.test(path) || name === 'addEventListener') add('handler', node.start, head);
+    if (name === 'closest' || name === 'matches') add('handler', node.start, head);
     if (STATE_CALL.test(path)) add('state', node.start, head);
     const builder =
       node.callee.type === 'MemberExpression' && BUILDER.test(name) && !EFFECT_CALL.test(path);

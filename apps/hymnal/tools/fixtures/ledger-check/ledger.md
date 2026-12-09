@@ -7,6 +7,7 @@
 | A1  | Row state, kept under `row.open` | `src/Row.tsx:8,10`                | u    | c              | open  |
 | A2  | Row slide and Reduce Motion      | `src/Row.tsx:12-14`, `Row.tsx:25` | u    | c              | open  |
 | A3  | Row button opens it              | `src/Row.tsx:17-23,28`            | u    | c              | open  |
+| A4  | A press on a button is not a row | `src/Row.tsx:34`                  | u    | c              | open  |
 
 ## B. Tool
 

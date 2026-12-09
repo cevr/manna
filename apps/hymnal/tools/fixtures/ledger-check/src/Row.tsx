@@ -29,3 +29,6 @@ export function Row() {
     </Pressable>
   );
 }
+
+export const onRow = (target: { closest: (selector: string) => boolean }) =>
+  !target.closest('[role="button"]');
