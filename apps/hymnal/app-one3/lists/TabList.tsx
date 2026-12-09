@@ -4,7 +4,9 @@
  * `settings.home.tab`) at the list's top, then the tab's list. Sections
  * names each section over its hymns under the Recent shelf (`rowsOf`), with
  * the number rail at its right edge (`Rail`), which takes the list no further
- * than its end (`clampedStart`); every other tab names its
+ * than its end: a mark the list's end cannot bring to its top takes it to its
+ * end (`clampedStart`, `scrollToEnd`), any other to its row
+ * (`scrollToIndex`), each placed by the list's own measured rows; every other tab names its
  * groups (`groupRowsOf`), each group's row a heading that zooms out to
  * `All at once`, and says `No hymns here yet.` with none. A favourite's row
  * is starred in every tab.
@@ -355,20 +357,17 @@ function GroupedList({
           scale={scale}
           quiet={quiet}
           felt={felt}
-          onMark={(mark) =>
-            list.current?.scrollTo({
-              y: clampedStart(
-                Math.max(0, mark.offset - reveal.cover.get()),
-                rows,
-                headHeight,
-                heightOf,
-                end,
-                viewport,
-                0,
-              ),
-              animated: false,
-            })
-          }
+          onMark={(mark) => {
+            const at = Math.max(0, mark.offset - reveal.cover.get());
+            if (at > clampedStart(at, rows, headHeight, heightOf, end, viewport, 0) + 0.5)
+              list.current?.scrollToEnd({ animated: false });
+            else
+              list.current?.scrollToIndex({
+                index: rowAt(rows, headHeight, heightOf, mark.offset),
+                viewOffset: reveal.cover.get(),
+                animated: false,
+              });
+          }}
         />
       )}
     </div>

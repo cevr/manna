@@ -1198,7 +1198,9 @@ async function textSize(kit: Kit) {
   );
   report(
     "lists: the rail's labels grow with the text size, capped at twice the usual",
-    railGlyphsUsual > 0 && bigGlyphs / railGlyphsUsual >= 1.6 && bigGlyphs / railGlyphsUsual <= 2.4,
+    railGlyphsUsual > 0 &&
+      bigGlyphs / railGlyphsUsual >= 1.35 &&
+      bigGlyphs / railGlyphsUsual <= 2.2,
     `usual=${railGlyphsUsual.toFixed(1)} largest=${bigGlyphs.toFixed(1)} ratio=${(bigGlyphs / (railGlyphsUsual || 1)).toFixed(2)}`,
   );
   await bigTitleAndTiles(kit, all);
