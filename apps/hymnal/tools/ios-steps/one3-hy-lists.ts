@@ -19,6 +19,8 @@
 
 import { $ } from 'bun';
 
+import { theme } from '../../src/theme';
+
 type Node = {
   index?: number;
   parentIndex?: number;
@@ -40,7 +42,7 @@ export interface ListsSim {
 const app = 'im.cvr.hymnal.one3';
 const hymnal = new URL('../..', import.meta.url).pathname;
 
-/** Vision's text recognition over a screenshot: each line found, its box in the image's pixels. */
+/** Vision's text recognition over a screenshot: each line found, its box in the image's pixels; on the CPU, since the Neural Engine's model fails to load under load (e5rt). */
 const ocrSource = `import Foundation
 import Vision
 import AppKit
@@ -49,6 +51,7 @@ guard let image = NSImage(contentsOf: url), let cg = image.cgImage(forProposedRe
 let request = VNRecognizeTextRequest()
 request.recognitionLevel = .accurate
 request.usesLanguageCorrection = false
+request.usesCPUOnly = true
 try VNImageRequestHandler(cgImage: cg).perform([request])
 let h = Double(cg.height), w = Double(cg.width)
 for o in request.results ?? [] {
@@ -82,9 +85,17 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
     await $`xcrun simctl io ${udid} screenshot ${png}`.quiet();
     return png;
   };
+  /** Vision's lines for `png`; Vision's model now and then fails to load, so a failed read is tried again, three times at most. */
+  const ocr = async (png: string) => {
+    for (let tries = 1; ; tries++) {
+      const run = await $`${shots}/ocr ${png}`.nothrow().quiet();
+      if (run.exitCode === 0 || tries === 3) return run.stdout;
+      await Bun.sleep(1000);
+    }
+  };
   /** The lines Vision reads between `top` and `bottom` points down the screen (3 pixels a point). */
   const read = async (png: string, top: number, bottom: number): Promise<Array<Line>> =>
-    (await $`${shots}/ocr ${png}`.quiet()).stdout
+    (await ocr(png))
       .toString()
       .trim()
       .split('\n')
@@ -179,10 +190,43 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
       .filter(
         (n) =>
           ['Sections', 'Lists', 'Topics', 'Metres', 'Scripture'].includes(n.label ?? '') &&
-          n.type === 'Button',
+          (n.type === 'Button' || n.type === 'Other'),
       )
       .map((n) => `${n.label}${n.selected ? '*' : ''}@${Math.round(n.rect?.y ?? 0)}`);
-  const listTop = (all: Array<Node>) => (find(all, 'Sections')?.rect?.y ?? 195) - 8;
+  /** The list's own top on screen: its scroll's, under the search field. */
+  const listTop = (all: Array<Node>) =>
+    all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect?.y ?? 122.67;
+  /** A screenshot's colour at a point, through sips' BMP (3 pixels a point). */
+  const pixel = async (png: string, x: number, y: number) => {
+    const bmp = png.replace(/\.png$/, '.bmp');
+    await $`sips -s format bmp ${png} --out ${bmp}`.quiet();
+    const b = Buffer.from(await Bun.file(bmp).arrayBuffer());
+    const offset = b.readUInt32LE(10);
+    const width = b.readInt32LE(18);
+    const rawHeight = b.readInt32LE(22);
+    const height = Math.abs(rawHeight);
+    const bpp = b.readUInt16LE(28) / 8;
+    const stride = Math.ceil((width * bpp) / 4) * 4;
+    const px = Math.round(x * 3);
+    const py = Math.round(y * 3);
+    const row = (rawHeight > 0 && height - 1 - py) || py;
+    const i = offset + row * stride + px * bpp;
+    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0] as const;
+  };
+  /** The heading nodes One reports, each with its level as its value. */
+  const headings = (all: Array<Node>, level: string) =>
+    all.filter((n) => n.value === level && n.type === 'Other' && (n.label ?? '') !== '');
+  /** The app's store value for `key`, read from the simulator's copy. */
+  const stored = async (key: string) => {
+    const dir = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
+      .toString()
+      .trim();
+    return (
+      await $`sqlite3 ${dir}/Library/one-kv-hymnal.sqlite ${`SELECT value FROM one_kv WHERE key = '${key}'`}`.quiet()
+    ).stdout
+      .toString()
+      .trim();
+  };
   const rows = (all: Array<Node>) =>
     all.filter(
       (n) => n.type === 'Link' && /^\d+, /.test(n.label ?? '') && (n.rect?.height ?? 0) > 0,
@@ -209,6 +253,9 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
     back,
     tabs,
     listTop,
+    pixel,
+    headings,
+    stored,
     rows,
     firstRow,
     pan,
@@ -216,6 +263,166 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
 }
 
 type Kit = Awaited<ReturnType<typeof kitOf>>;
+
+const hex = (c: string): readonly [number, number, number] => [
+  Number.parseInt(c.slice(1, 3), 16),
+  Number.parseInt(c.slice(3, 5), 16),
+  Number.parseInt(c.slice(5, 7), 16),
+];
+const near = (a: ReadonlyArray<number>, b: ReadonlyArray<number>) =>
+  a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 6);
+
+/** The title scrolls with the list, the tabs under it. */
+async function titleScrolls(kit: Kit) {
+  const { report, raw, find, store, open, pan } = kit;
+  const none = { x: 0, y: 0, width: 0, height: 0 };
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  const actions = await kit.drive(['snapshot', '--actions']);
+  report(
+    "lists: VoiceOver's actions on the title Hymns hold All at once",
+    /"Hymns" actions: \["All at once"\]/.test(actions),
+    actions
+      .split('\n')
+      .find((l) => l.includes('"Hymns"'))
+      ?.trim() ?? 'no title',
+  );
+  let all = await raw();
+  const title = find(all, 'Hymns')?.rect ?? none;
+  const sections = find(all, 'Sections')?.rect ?? none;
+  await pan(200, 650, -150, 600);
+  await Bun.sleep(1200);
+  all = await raw();
+  const titleAfter = find(all, 'Hymns')?.rect ?? none;
+  const moved = title.y - titleAfter.y;
+  const tabsMoved = sections.y - (find(all, 'Sections')?.rect ?? none).y;
+  report(
+    "lists: the title Hymns stands over the tabs in the list's top and scrolls with its rows",
+    title.height > 0 &&
+      title.y < sections.y &&
+      Math.abs(title.x - 16) <= 1 &&
+      moved > 60 &&
+      Math.abs(moved - tabsMoved) <= 2,
+    `title y ${Math.round(title.y)} -> ${Math.round(titleAfter.y)} x ${Math.round(title.x)} tabs moved ${Math.round(tabsMoved)}`,
+  );
+  await pan(200, 400, 300, 400);
+  await Bun.sleep(1200);
+}
+
+/** A tab is a button named by its tab, the chosen one selected on the selected fill. */
+async function tabFills(kit: Kit) {
+  const { report, raw, find, tabs, shot, pixel } = kit;
+  const all = await raw();
+  const png = await shot('tabs');
+  const ground = hex(theme.light.ground);
+  const selected = hex(theme.light.selected);
+  const chosen = find(all, 'Sections')?.rect;
+  const other = find(all, 'Topics')?.rect;
+  const chosenFill = chosen
+    ? await pixel(png, chosen.x + 6, chosen.y + chosen.height / 2)
+    : [0, 0, 0];
+  const otherFill = other ? await pixel(png, other.x + 4, other.y + other.height / 2) : [0, 0, 0];
+  report(
+    'lists: each tab is a button named by its tab, the one in use selected on the selected fill, the others on the ground',
+    tabs(all).join(' ').startsWith('Sections*@') &&
+      all.filter((n) => n.type === 'Button' && tabs([n]).length === 1).length === 5 &&
+      tabs(all).filter((t) => t.includes('*')).length === 1 &&
+      near(chosenFill, selected) &&
+      near(otherFill, ground),
+    `${tabs(all).join(' ')} chosen fill ${chosenFill.join(',')} other ${otherFill.join(',')}`,
+  );
+}
+
+/** The Lists tab empty zooms out to an empty All at once; Recent with nothing says so. */
+async function emptyZoom(kit: Kit) {
+  const { drive, report, raw, find, tap, headings } = kit;
+  let all: Array<Node> = [];
+  await tap('Lists');
+  await Bun.sleep(900);
+  all = await raw();
+  const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
+  await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 300))]);
+  await Bun.sleep(1200);
+  all = await raw();
+  const done = find(all, 'Done');
+  report(
+    "lists: All at once over an empty tab: its heading, a Done button, and v2's empty text",
+    headings(all, '2').some((n) => n.label === 'Lists, all at once') &&
+      done?.type === 'Button' &&
+      all.some((n) => n.label === 'No hymns here yet.'),
+    `headings=${headings(all, '2')
+      .map((n) => n.label)
+      .join(
+        ',',
+      )} done=${done?.type ?? 'none'} empty=${all.some((n) => n.label === 'No hymns here yet.')}`,
+  );
+  await tap('Done');
+  await Bun.sleep(900);
+  await tap('Sections');
+  await Bun.sleep(600);
+  await drive(['open', 'hymnal://recent']);
+  await Bun.sleep(2000);
+  all = await raw();
+  report(
+    "lists: Recent keeping nothing says v2's empty text under its title",
+    all.some((n) => n.label === 'The hymns you open show here.') &&
+      all.some((n) => n.label === 'Recent' && (n.rect?.y ?? 999) < 120),
+    all
+      .filter((n) => n.label === 'Recent' || (n.label ?? '').startsWith('The hymns'))
+      .map((n) => `${n.label}@${Math.round(n.rect?.y ?? 0)}`)
+      .join(' '),
+  );
+}
+
+/** The hymn page's Favourite button: selected while the hymn is a favourite, a press keeps it in `lists.favourites`, a second lets it go. */
+async function favouriteButton(kit: Kit) {
+  const { drive, report, raw, find, stored, store, shot, pixel } = kit;
+  /** One press at the button's middle: `tap` presses again when no label changes, and a press here changes only the button's state. */
+  const press = async () => {
+    const r = find(await raw(), 'Favourite')?.rect;
+    if (r)
+      await drive([
+        'press',
+        String(Math.round(r.x + r.width / 2)),
+        String(Math.round(r.y + r.height / 2)),
+      ]);
+  };
+  /** The star's middle: the accent while it is filled, the ground while it is an outline. */
+  const star = async (name: string) => {
+    const r = find(await raw(), 'Favourite')?.rect;
+    if (!r) return 'none';
+    const at = await pixel(await shot(name), r.x + r.width / 2, r.y + r.height / 2);
+    if (near(at, hex(theme.light.accent))) return 'filled';
+    if (near(at, hex(theme.light.ground))) return 'outline';
+    return at.join(',');
+  };
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await drive(['open', 'im.cvr.hymnal.one3', '--relaunch']);
+  await drive(['wait', 'text', 'Praise to the Lord', '20000']);
+  await drive(['open', 'hymnal://hymns/100']);
+  await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
+  await Bun.sleep(900);
+  const before = find(await raw(), 'Favourite');
+  const outline = await star('star-off');
+  await press();
+  await Bun.sleep(900);
+  const filled = await star('star-on');
+  const kept = await stored('lists.favourites');
+  await press();
+  await Bun.sleep(900);
+  const again = await star('star-off-again');
+  const left = await stored('lists.favourites');
+  report(
+    "lists: the page's Favourite button keeps the hymn among the favourites, its star filled, and a second press lets it go",
+    before?.type === 'Button' &&
+      outline === 'outline' &&
+      filled === 'filled' &&
+      kept === '[100]' &&
+      again === 'outline' &&
+      left === '[]',
+    `${before?.type ?? 'no button'} star ${outline} -> ${filled} kept=${kept} -> ${again} kept=${left}`,
+  );
+}
 
 async function emptyLists(kit: Kit) {
   const { report, raw, find, tap, store, open, tabs } = kit;
@@ -277,9 +484,12 @@ async function favouritesAndShelf(kit: Kit) {
     '5, All My Hope On God Is Founded, favourite',
     '6, O Worship the Lord',
   ]) {
-    await tap(label);
-    await Bun.sleep(1100);
-    pushedFromHome = await back();
+    for (let tries = 0; tries < 2; tries++) {
+      await tap(label);
+      await Bun.sleep(1100);
+      pushedFromHome = await back();
+      if (pushedFromHome !== 'none') break;
+    }
   }
   all = await raw();
   const shelf = find(all, 'Recent, see all');
@@ -361,8 +571,19 @@ async function listsTabAndTabs(kit: Kit) {
   await Bun.sleep(900);
 }
 
+/** The screen once tab `name` shows chosen: a new tab view takes the chosen one's place, and a snapshot taken between the two misses it. */
+async function chosen(kit: Kit, name: string) {
+  await Bun.sleep(900);
+  let all = await kit.raw();
+  for (let tries = 0; tries < 3 && !kit.tabs(all).some((t) => t.startsWith(`${name}*`)); tries++) {
+    await Bun.sleep(500);
+    all = await kit.raw();
+  }
+  return all;
+}
+
 async function otherTabs(kit: Kit) {
-  const { report, raw, find, tap, tabs, store, open } = kit;
+  const { report, find, tap, tabs, store, open, headings } = kit;
   await store({
     'lists.favourites': '[5,100]',
     'lists.recent': '[6,5,3,2,1]',
@@ -376,8 +597,7 @@ async function otherTabs(kit: Kit) {
     ['Scripture', 'Genesis', '17, Lord of All Being, Throned Afar'],
   ] as const) {
     await tap(name);
-    await Bun.sleep(900);
-    all = await raw();
+    all = await chosen(kit, name);
     const head = find(all, heading);
     const row = find(all, first);
     report(
@@ -386,8 +606,22 @@ async function otherTabs(kit: Kit) {
         head?.rect !== undefined &&
         row?.rect !== undefined &&
         row.rect.y > head.rect.y,
-      `${tabs(all).join(' ')} | heading=${head?.label ?? 'none'} first row=${row?.label ?? 'none'}`,
+      `${tabs(all).join(' ')} | heading=${head?.label ?? 'none'} first row=${row?.label ?? 'none'} | tab band: ${all
+        .filter((n) => Math.abs((n.rect?.y ?? 0) - 180) < 12)
+        .map((n) => `${n.type}:${n.label ?? ''}`)
+        .join(',')}`,
     );
+    if (name === 'Topics') {
+      const same = all.filter((n) => n.label === heading);
+      report(
+        "lists: a topic's row is one heading element, framed as the row, named by the topic",
+        same.length === 1 &&
+          headings(all, '2').some((n) => n.label === heading) &&
+          Math.round(head?.rect?.width ?? 0) === 402 &&
+          Math.round(head?.rect?.height ?? 0) === 36,
+        `${same.length} element(s) ${same.map((n) => `${n.type} value=${n.value ?? 'none'} ${Math.round(n.rect?.width ?? 0)}x${Math.round(n.rect?.height ?? 0)}`).join(', ')}`,
+      );
+    }
   }
   await tap('Sections');
   await Bun.sleep(900);
@@ -457,11 +691,10 @@ async function deepList(kit: Kit) {
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
   await Bun.sleep(1200);
-  /** The row under the middle of the pinned topic's band, if a row, not a heading, is there. */
+  /** The row at the list's very top running on under the middle of the pinned topic's band, if a row, not a heading, is there: its topic is the one pinned. */
   const beneath = (nodes: Array<Node>) =>
     rows(nodes).find(
-      (n) =>
-        (n.rect?.y ?? 0) <= start + 18 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > start + 18,
+      (n) => (n.rect?.y ?? 0) <= start + 1 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > start + 18,
     );
   all = await raw();
   const topics = new Set(sections.map((h) => h.topic));
@@ -554,12 +787,29 @@ async function keptPlace(kit: Kit, start: number) {
   );
 }
 
+/** The rail and its last label end over the list's end space. */
+async function railEnd(kit: Kit, rail: Node['rect']) {
+  const railShot = await kit.shot('rail-end');
+  const railLabels = rail ? await kit.read(railShot, rail.y, rail.y + rail.height + 80) : [];
+  const lastLabel = railLabels.filter((l) => l.x >= 350).at(-1);
+  kit.report(
+    "lists: the rail ends where the list's end space begins, its last label centred on its last band and whole over the home indicator",
+    rail !== undefined &&
+      Math.abs(rail.y + rail.height - (874 - 34 - 32)) <= 1 &&
+      lastLabel?.text === '695' &&
+      Math.abs(lastLabel.y + lastLabel.h / 2 - (rail.y + rail.height)) <= 4 &&
+      lastLabel.y + lastLabel.h <= 874 - 34,
+    `rail bottom=${(rail && Math.round(rail.y + rail.height)) || 'none'} last label=${lastLabel?.text ?? 'none'} middle@${Math.round((lastLabel?.y ?? 0) + (lastLabel?.h ?? 0) / 2)} bottom@${Math.round((lastLabel?.y ?? 0) + (lastLabel?.h ?? 0))}`,
+  );
+}
+
 async function railAndEnd(kit: Kit) {
   const { drive, report, raw, open, listTop, rows, firstRow } = kit;
   let all: Array<Node> = [];
   await open();
   all = await raw();
   const rail = all.find((n) => n.identifier === 'rail')?.rect;
+  await railEnd(kit, rail);
   report(
     'lists: the Sections list has the number rail at its right edge, its rows ending before it',
     rail !== undefined &&
@@ -609,6 +859,62 @@ async function railAndEnd(kit: Kit) {
   );
 }
 
+/** A late topic's tile opens the list no further than its end; All at once then opens at the topic pinned at the list's top. */
+async function lateTopic(kit: Kit) {
+  const { drive, report, raw, store, open, rows, udid } = kit;
+  await $`xcrun simctl ui ${udid} content_size large`.quiet();
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Topics"' });
+  await open();
+  let all = await raw();
+  const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
+  const pinchAt = String(Math.round((list?.y ?? 300) + 300));
+  await drive(['gesture', 'pinch', '0.5', '200', pinchAt]);
+  await Bun.sleep(1200);
+  /** The tiles whole on screen, top to bottom. */
+  const tilesOf = (nodes: Array<Node>) =>
+    nodes
+      .filter((n) => /, \d+ hymns?$/.test(n.label ?? '') && (n.rect?.y ?? 0) > 100)
+      .filter((n) => (n.rect?.y ?? 0) + (n.rect?.height ?? 0) <= 874 - 34)
+      .toSorted(
+        (a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0) || (a.rect?.x ?? 0) - (b.rect?.x ?? 0),
+      );
+  all = await raw();
+  for (let scrolls = 0; scrolls < 3; scrolls++) {
+    await drive(['scroll', 'bottom']);
+    await Bun.sleep(900);
+  }
+  all = await raw();
+  const last = tilesOf(all).at(-1);
+  const lastName = last?.label ?? '';
+  if (last?.rect)
+    await drive([
+      'press',
+      String(Math.round(last.rect.x + last.rect.width / 2)),
+      String(Math.round(last.rect.y + last.rect.height / 2)),
+    ]);
+  await Bun.sleep(1500);
+  all = await raw();
+  const bottom = Math.max(0, ...rows(all).map((n) => (n.rect?.y ?? 0) + (n.rect?.height ?? 0)));
+  report(
+    "lists: a late topic's tile opens the list no further than its end, its last row over the end space",
+    lastName !== '' && Math.abs(bottom - (874 - 34 - 32)) <= 2,
+    `tile=${lastName || 'none'} last row bottom=${Math.round(bottom)}`,
+  );
+  await drive(['gesture', 'pinch', '0.5', '200', pinchAt]);
+  await Bun.sleep(1200);
+  all = await raw();
+  const shown = all.find((n) => n.label === lastName)?.rect;
+  report(
+    "lists: All at once opens at the group pinned at the list's top",
+    shown !== undefined && shown.y > 100 && shown.y + shown.height < 874,
+    `tile ${lastName} at ${(shown && Math.round(shown.y)) || 'none'}`,
+  );
+  await kit.tap('Done');
+  await Bun.sleep(900);
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
+}
+
 async function zoom(kit: Kit) {
   const { udid, drive, report, raw, find, tap, open } = kit;
   let all: Array<Node> = [];
@@ -618,6 +924,34 @@ async function zoom(kit: Kit) {
   await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 250))]);
   await Bun.sleep(900);
   all = await raw();
+  const tiles = all.filter((n) => /, \d+ hymns?$/.test(n.label ?? ''));
+  report(
+    "lists: All at once's heading is a level-2 heading and each tile a button named by its group and count",
+    kit.headings(all, '2').some((n) => n.label === 'Sections, all at once') &&
+      tiles.length >= 4 &&
+      tiles.every((n) => n.type === 'Button'),
+    `headings=${kit
+      .headings(all, '2')
+      .map((n) => n.label)
+      .join(',')} tiles=${tiles
+      .slice(0, 3)
+      .map((n) => `${n.type}:${n.label}`)
+      .join(' | ')}`,
+  );
+  report(
+    'lists: beneath All at once the list, its tabs and its title are out of reach',
+    kit.rows(all).length === 0 && kit.tabs(all).length === 0 && find(all, 'Hymns') === undefined,
+    `rows=${kit.rows(all).length} tabs=${kit.tabs(all).length} title=${find(all, 'Hymns') ? 'reached' : 'none'}`,
+  );
+  await drive(['press', '6', '700']);
+  await Bun.sleep(900);
+  all = await raw();
+  report(
+    'lists: a tap between the tiles reaches nothing behind them',
+    find(all, 'Sections, all at once') !== undefined &&
+      !all.some((n) => n.type === 'NavigationBar'),
+    `still shown=${find(all, 'Sections, all at once') !== undefined} pushed=${all.some((n) => n.type === 'NavigationBar')}`,
+  );
   const zoomed =
     find(all, 'Sections, all at once') !== undefined &&
     all.some((n) => /^Adoration and Praise, \d+ hymns$/.test(n.label ?? ''));
@@ -642,6 +976,88 @@ async function zoom(kit: Kit) {
   await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
 }
 
+/** The title and All at once's tiles at the largest text size. */
+async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
+  const { report, raw, find } = kit;
+  const none = { x: 0, y: 0, width: 0, height: 0 };
+  const bigTitle = find(all, 'Hymns')?.rect ?? none;
+  report(
+    'lists: the title grows with the text size, whole on one line',
+    bigTitle.height > 100 && bigTitle.width > 250 && bigTitle.x + bigTitle.width <= 402,
+    `title=${Math.round(bigTitle.width)}x${Math.round(bigTitle.height)}`,
+  );
+  const list =
+    all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect ?? none;
+  await kit.drive(['gesture', 'pinch', '0.5', '200', String(Math.round(list.y + 300))]);
+  await Bun.sleep(1200);
+  const zoomed = await raw();
+  const tile = zoomed.find((n) => /, \d+ hymns?$/.test(n.label ?? ''))?.rect ?? none;
+  const tileRead = await kit.read(await kit.shot('big-tile'), tile.y, tile.y + tile.height);
+  report(
+    "lists: All at once's tiles grow with the text size, their names and counts whole",
+    tile.height > 2 * 94 && tileRead.some((l) => /\d+ hymns?$/.test(l.text)),
+    `tile=${Math.round(tile.width)}x${Math.round(tile.height)} read=${tileRead.map((l) => l.text).join(' | ')}`,
+  );
+  await kit.tap('Done');
+  await Bun.sleep(900);
+}
+
+/** With Reduce Motion on, the pinned tab row fades in where it rests and All at once fades in at its size: no frame shows either anywhere else. */
+async function reducedMotion(kit: Kit) {
+  const { udid, drive, report, raw, store, open, read, recorded, pan } = kit;
+  const motion = (on: boolean) =>
+    $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${on}`.quiet();
+  await motion(true);
+  await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
+  await open();
+  for (let flings = 0; flings < 3; flings++) {
+    await drive(['gesture', 'fling', 'up', '200', '650', '500']);
+    await Bun.sleep(1200);
+  }
+  const rowFrames = await recorded('reduced-tabs', async () => {
+    await pan(200, 400, 120, 300);
+    await Bun.sleep(1200);
+  });
+  let all = await raw();
+  const rest = all.find((n) => n.label === 'Sections' && n.type === 'Button')?.rect;
+  const seen: Array<Line | undefined> = [];
+  for (const f of rowFrames)
+    seen.push((await read(f, 100, 240)).find((l) => l.text.startsWith('Sections')));
+  const at = seen.filter((l) => l !== undefined).map((l) => Math.round(l.y));
+  report(
+    'lists: with Reduce Motion the pinned tab row fades in where it rests, never sliding',
+    rest !== undefined && at.length > 0 && Math.max(...at) - Math.min(...at) <= 16,
+    `rest=${Math.round(rest?.y ?? 0)} ${rowFrames.length} frames, label y across them=${[...new Set(at)].join(',')}`,
+  );
+  await pan(200, 400, 2000, 300);
+  await Bun.sleep(1200);
+  all = await raw();
+  const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
+  const tileFrames = await recorded('reduced-tiles', async () => {
+    await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 300))]);
+    await Bun.sleep(1200);
+  });
+  /** The heading in each frame: a zoom moves its start and grows it, a fade does neither (a faint frame may read it shorter). */
+  const heading: Array<Line | undefined> = [];
+  for (const f of tileFrames)
+    heading.push((await read(f, 40, 200)).find((l) => l.text.startsWith('Sections,')));
+  const headingLines = heading.filter((l) => l !== undefined);
+  const spread = (v: Array<number>) => Math.max(...v) - Math.min(...v);
+  const sizes = heading
+    .filter((l) => l !== undefined)
+    .map((l) => `${Math.round(l.x)}:${Math.round(l.h)}`);
+  report(
+    'lists: with Reduce Motion All at once fades in at its size, never zooming',
+    sizes.length > 0 &&
+      spread(headingLines.map((l) => l.x)) <= 2 &&
+      Math.max(...headingLines.map((l) => l.h)) - (headingLines.at(-1)?.h ?? 0) <= 3,
+    `${tileFrames.length} frames, heading x:height across them=${[...new Set(sizes)].join(',')}`,
+  );
+  await kit.tap('Done');
+  await Bun.sleep(900);
+  await motion(false);
+}
+
 async function textSize(kit: Kit) {
   const { udid, report, raw, find, store, open } = kit;
   let all: Array<Node> = [];
@@ -649,6 +1065,8 @@ async function textSize(kit: Kit) {
   all = await raw();
   const bigRow = find(all, '1, Praise to the Lord')?.rect;
   const bigTabs = find(all, 'Sections')?.rect;
+  await bigTitleAndTiles(kit, all);
+  all = await raw();
   report(
     'lists: rows and tabs grow with the text size',
     (bigRow?.height ?? 0) > 80 && (bigTabs?.height ?? 0) > 50,
@@ -658,18 +1076,35 @@ async function textSize(kit: Kit) {
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
 }
 
+/** The list's own place kept across a push, from deep in the list. */
+async function deepAndKept(kit: Kit) {
+  await keptPlace(kit, await deepList(kit));
+}
+
+/** The lists' steps in the order they run, each by name; `IOS_LISTS_ONLY` (names, comma-separated) runs only those named. */
+const listsSteps: ReadonlyArray<readonly [string, (kit: Kit) => Promise<void>]> = [
+  ['titleScrolls', titleScrolls],
+  ['tabFills', tabFills],
+  ['emptyZoom', emptyZoom],
+  ['favouriteButton', favouriteButton],
+  ['emptyLists', emptyLists],
+  ['favouritesAndShelf', favouritesAndShelf],
+  ['listsTabAndTabs', listsTabAndTabs],
+  ['otherTabs', otherTabs],
+  ['recentScreen', recentScreen],
+  ['deepAndKept', deepAndKept],
+  ['railAndEnd', railAndEnd],
+  ['zoom', zoom],
+  ['lateTopic', lateTopic],
+  ['reducedMotion', reducedMotion],
+  ['textSize', textSize],
+];
+
 export async function iosListsSteps(sim: ListsSim) {
   const kit = await kitOf(sim);
+  const only = (Bun.env['IOS_LISTS_ONLY'] ?? '').split(',').filter(Boolean);
   await $`xcrun simctl ui ${sim.udid} content_size large`.quiet();
   await $`xcrun simctl ui ${sim.udid} appearance light`.quiet();
-  await emptyLists(kit);
-  await favouritesAndShelf(kit);
-  await listsTabAndTabs(kit);
-  await otherTabs(kit);
-  await recentScreen(kit);
-  const start = await deepList(kit);
-  await keptPlace(kit, start);
-  await railAndEnd(kit);
-  await zoom(kit);
-  await textSize(kit);
+  for (const [name, step] of listsSteps)
+    if (only.length === 0 || only.includes(name)) await step(kit);
 }
