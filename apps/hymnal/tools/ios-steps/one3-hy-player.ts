@@ -204,8 +204,10 @@ async function sheetChecks(
 
 /**
  * The sheet's position bar draws a track and a thumb and nothing under or over
- * them (v2's 1db1aad5c: no tick line): every pixel 8 to 16 points above and
- * below the track's centre, away from the thumb, is the sheet's ground.
+ * them (v2's 1db1aad5c: no tick line). The form sheet is glass, its ground the
+ * page blurred under it, so each pixel 7 to 17 points above and below the
+ * track's centre, away from the thumb, is held to the ground 3 points either
+ * side of it: a line or a tick stands out from both, the blur from neither.
  */
 async function tickCheck(d: IosDrive, r: Reader, scheme: 'light' | 'dark', placed: number) {
   const bar = find(await r.all(), 'Position')?.rect;
@@ -215,20 +217,27 @@ async function tickCheck(d: IosDrive, r: Reader, scheme: 'light' | 'dark', place
     return;
   }
   const mid = bar.y + bar.height / 2;
-  const ground = shot.at(Math.max(2, bar.x - 10) * shot.scale, mid * shot.scale);
   const thumb = bar.x + (placed / 220) * bar.width;
+  const at = (x: number, y: number) => shot.at(x * shot.scale, y * shot.scale);
+  const apart = (a: Rgb, b: Rgb) => Math.max(...a.map((v, i) => Math.abs(v - (b[i] ?? 0))));
   let marked = 0;
   let looked = 0;
+  let most = 0;
   for (let x = bar.x + 2; x < bar.x + bar.width - 2; x += 1)
-    for (const dy of [-16, -12, -8, 8, 12, 16]) {
-      if (Math.abs(x - thumb) < 20) continue;
-      looked += 1;
-      if (!near(shot.at(x * shot.scale, (mid + dy) * shot.scale), ground)) marked += 1;
-    }
+    for (const side of [-1, 1])
+      for (let off = 7; off <= 17; off += 1) {
+        if (Math.abs(x - thumb) < 20) continue;
+        const y = mid + side * off;
+        const here = at(x, y);
+        const away = Math.min(apart(here, at(x, y - 3)), apart(here, at(x, y + 3)));
+        looked += 1;
+        most = Math.max(most, away);
+        if (away > 24) marked += 1;
+      }
   d.report(
     `player position bar draws no tick line, ${scheme}`,
     looked > 300 && marked === 0,
-    `${marked} of ${looked} pixels by the track off the ground ${ground.join(',')}`,
+    `${marked} of ${looked} pixels by the track stand out from the ground 3 points either side (most ${most})`,
   );
 }
 
