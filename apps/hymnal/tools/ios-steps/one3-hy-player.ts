@@ -11,10 +11,11 @@
  * groups and its own native Pause button; a drag on the position bar seeking
  * while the sheet stands; no tick line by the position bar; the grabber pulled
  * up standing the sheet at its full detent; the title closing the sheet onto
- * its page; a hymn opened over the sheet taking its place. Then, at the
- * largest text size, the stanza heading held to v2's cap of 1.3; and the built
- * app's background modes holding audio. Each check prints one line, `ok` or
- * `FAIL`.
+ * its page; a hymn opened over the sheet taking its place. Then, in light,
+ * each toggle's state told to VoiceOver in both states (Sound, a stanza chip,
+ * the sheet's switches); at the largest text size, the stanza heading held to
+ * v2's cap of 1.3; and the built app's background modes holding audio. Each
+ * check prints one line, `ok` or `FAIL`.
  */
 
 import { $ } from 'bun';
@@ -78,6 +79,18 @@ type Reader = ReturnType<typeof reader>;
 
 const find = (ns: Node[], label: string, type?: string) =>
   ns.find((n) => n.label === label && (type === undefined || n.type === type));
+/** The stanza chip labelled `label`: inside the Stanzas group, not the page's stanza heading of the same name. */
+const chip = (ns: Node[], label: string) => {
+  const group = find(ns, 'Stanzas')?.rect;
+  return ns.find(
+    (n) =>
+      n.label === label &&
+      group !== undefined &&
+      n.rect !== undefined &&
+      n.rect.y >= group.y &&
+      n.rect.y + n.rect.height <= group.y + group.height + 1,
+  );
+};
 const centre = (r: Rect) =>
   [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)] as const;
 const titled = (title: string, of: Node[]) =>
@@ -91,7 +104,7 @@ async function barChecks(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
   const ns = await r.all();
   const region = find(ns, 'Player', 'Other');
   const names = ['Key', 'Open player', 'Sound', 'Play hymn 100'].map((l) =>
-    find(ns, l, 'Button') ? l : `no ${l}`,
+    find(ns, l, l === 'Sound' ? undefined : 'Button') ? l : `no ${l}`,
   );
   const shot = await screenshot(`player-bar-${scheme}`, 402);
   const fill = shot.at(90 * shot.scale, ((region?.rect?.y ?? 0) + 6) * shot.scale);
@@ -312,8 +325,58 @@ async function stanzasHeight(d: IosDrive, r: Reader, size: string) {
   await r.until('Stanzas', 5000);
   await Bun.sleep(800);
   const ns = await r.all();
-  return (
-    (find(ns, 'Stanzas')?.rect?.height ?? 0) / (find(ns, 'Stanza 1', 'Button')?.rect?.height ?? 1)
+  return (find(ns, 'Stanzas')?.rect?.height ?? 0) / (chip(ns, 'Stanza 1')?.rect?.height ?? 1);
+}
+
+/**
+ * Each toggle of the bar and the sheet tells VoiceOver its state, in both
+ * states: Sound and a stanza chip as v2's `aria-checked` (on One 3.2.1 the
+ * value `checkbox, checked` or `checkbox, unchecked`), the Intro, Click
+ * and Chords switches as the system's switch (`1` or `0`).
+ */
+async function toggleChecks(d: IosDrive, r: Reader) {
+  const { drive, report } = d;
+  const value = async (label: string) => {
+    const ns = await r.all();
+    return (label.startsWith('Stanza ') ? chip(ns, label) : find(ns, label))?.value ?? 'none';
+  };
+  const both = async (label: string) => {
+    const was = await value(label);
+    await drive(['press', `label="${label}"`]);
+    await Bun.sleep(700);
+    const now = await value(label);
+    await drive(['press', `label="${label}"`]);
+    await Bun.sleep(700);
+    return [was, now, await value(label)] as const;
+  };
+  const told = (seen: readonly string[], on: string, off: string) =>
+    seen[0] === on && seen[1] === off && seen[2] === on;
+  await r.hymn();
+  const sound = await both('Sound');
+  report(
+    'player Sound tells VoiceOver checked or unchecked',
+    told(sound, 'checkbox, checked', 'checkbox, unchecked'),
+    `Sound value ${sound.join(' -> ')}`,
+  );
+  await drive(['press', 'label="Open player"']);
+  await r.until('Stanzas', 5000);
+  await Bun.sleep(800);
+  const stanza = await both('Stanza 1');
+  const intro = await both('Intro');
+  const ns = await r.all();
+  const switches = ['Click', 'Chords'].map((l) => {
+    const n = find(ns, l);
+    return `${l} ${n?.type ?? 'none'} ${n?.value ?? 'none'}`;
+  });
+  report(
+    'player stanza chip tells VoiceOver checked or unchecked',
+    told(stanza, 'checkbox, checked', 'checkbox, unchecked'),
+    `Stanza 1 value ${stanza.join(' -> ')}`,
+  );
+  report(
+    'player sheet switches tell VoiceOver on or off',
+    told(intro, '1', '0') && switches.every((w) => /^\w+ Switch [01]$/.test(w)),
+    `Intro value ${intro.join(' -> ')}; ${switches.join('; ')}`,
   );
 }
 
@@ -329,8 +392,19 @@ async function backgroundCheck(d: IosDrive) {
   );
 }
 
+/** Every stanza of hymn 100 chosen again, whatever an earlier sitting left stored. */
+async function allStanzas(d: IosDrive, r: Reader) {
+  await r.hymn();
+  await d.drive(['press', 'label="Open player"']);
+  await r.until('Stanzas', 5000);
+  await Bun.sleep(800);
+  if (find(await r.all(), 'All') !== undefined) await d.drive(['press', 'label="All"']);
+  await Bun.sleep(500);
+}
+
 export async function playerChecks(d: IosDrive) {
   const r = reader(d);
+  await allStanzas(d, r);
   await backgroundCheck(d);
   await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
   for (const scheme of ['light', 'dark'] as const) {
@@ -343,6 +417,7 @@ export async function playerChecks(d: IosDrive) {
     await overChecks(d, r, scheme);
   }
   await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+  await toggleChecks(d, r);
   const large = await stanzasHeight(d, r, 'large');
   const largest = await stanzasHeight(d, r, 'accessibility-extra-extra-extra-large');
   await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
