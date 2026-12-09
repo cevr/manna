@@ -312,7 +312,6 @@ function GroupedList({
         items={rows}
         itemKey={(row) => row.key}
         measurement="exact"
-        estimatedRowHeight={heightOf('hymn')}
         {...(placed && { initialRowCount: rows.length })}
         keyboardDismissMode="on-drag"
         scrollOffset={scroll}
