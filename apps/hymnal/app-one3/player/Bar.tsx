@@ -46,12 +46,12 @@ import { settings } from '../state/store';
 import { Spinner } from './Spinner';
 import { checkable } from './checkable';
 import { useReducedMotion } from './motion';
-import { KeyButton } from './KeyButton';
 import { BarMark } from './Mark';
 import { shownPage } from './page';
 import { RecordingNotice } from './RecordingNotice';
 import { Seeker } from './Seeker';
 import './player.css';
+import { KeyControl, KeyOverlay, useKeyRoom } from '../dials/KeyRoom';
 import { pick } from './pick';
 
 /** The bar's padding at each side, and the gap between its items, in points. */
@@ -145,6 +145,7 @@ function Frame({
   const cue = useCue();
   const router = useRouter();
   const named = !Option.exists(shown, (hymn) => hymn.number === track.number);
+  const keys = useKeyRoom(shown);
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const keySide = useRef<HTMLDivElement | null>(null);
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
@@ -193,6 +194,7 @@ function Frame({
   }));
   return (
     <section
+      ref={keys.bar}
       role="region"
       aria-label="Player"
       data-testid="bar"
@@ -236,13 +238,16 @@ function Frame({
             }}
           >
             <div ref={keySide} style={{ display: 'flex', flexDirection: 'row' }}>
-              {Option.match(shown, {
+              {Option.match(keys.thumb, {
                 onNone: () => <></>,
-                onSome: () => <PageKey />,
+                onSome: (bound) => <KeyControl room={keys} bound={bound} />,
               })}
             </div>
           </div>
-          <div style={{ display: 'flex', flex: 1, flexDirection: 'row', minWidth: 0 }}>
+          <div
+            motion={{ opacity: keys.fade }}
+            style={{ display: 'flex', flex: 1, flexDirection: 'row', minWidth: 0 }}
+          >
             <Opener track={track} state={state} href={sheet} named={named} />
           </div>
           <div
@@ -257,6 +262,7 @@ function Frame({
           >
             <div
               ref={marks}
+              motion={{ opacity: keys.fade }}
               data-testid="bar-marks"
               style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: GAP }}
             >
@@ -279,20 +285,8 @@ function Frame({
         )}
       </div>
       <RecordingNotice number={track.number} />
+      <KeyOverlay room={keys} />
     </section>
-  );
-}
-
-/** The page's key button: its face and press, the chords' state as its value; what it opens is the dials' (one3-hy-dials). */
-function PageKey() {
-  const chords = useAtomValue(settings.chords);
-  return (
-    <KeyButton
-      chords={chords}
-      value={pick(chords, '', 'Chords off')}
-      expanded={false}
-      onTap={() => {}}
-    />
   );
 }
 

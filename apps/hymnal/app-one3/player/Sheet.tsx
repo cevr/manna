@@ -11,10 +11,10 @@
  * page.`) that goes to its page, the player playing on; what the player is
  * doing, a polite live region; which recording plays; the position bar with
  * the time gone and the whole length; and the player's buttons. Then the
- * stanza choice, the `Start` group and `Chord settings` with its `Chords`
- * switch. The tempo dial (one3-hy-dials), the key, capo and placement dials
- * (one3-hy-dials, one3-hy-chords) and the reader's settings
- * (one3-hy-settings) join the sheet with their units, in v2's order.
+ * hymn's `Tempo` dial, the stanza choice, the `Start` group and `Chord
+ * settings` (its `Chords` switch, and while chords are on the key, capo and
+ * placement dials: `app-one3/dials`). The reader's settings
+ * (one3-hy-settings) join the sheet with their unit, in v2's order.
  */
 
 import { useAtomSet, useAtomValue } from '@effect/atom-react';
@@ -32,7 +32,6 @@ import { usePlayer } from '~/player/context';
 import { Command, type HymnPlayer, type Player, type Track, trackOf } from '~/player/player';
 import { clock } from '~/player/time';
 
-import { settings } from '../state/store';
 import { hymnHref } from '../ui/href';
 import { PlayPage } from './Bar';
 import { isCard, shownPage } from './page';
@@ -41,9 +40,10 @@ import { Position } from './Position';
 import { RecordingNotice } from './RecordingNotice';
 import { StanzaChips } from './StanzaChips';
 import { StartSwitches } from './StartSwitches';
-import { Switch } from './Switch';
 import { Toggle } from './Toggle';
 import './player.css';
+import { ChordSection } from '../dials/ChordSection';
+import { TempoDial } from '../dials/TempoDial';
 
 export function FullPlayer() {
   useGivesWay();
@@ -163,9 +163,10 @@ function Held({
             <Toggle track={track} state={state} send={pressed} />
           </div>
         </div>
+        <TempoDial key={`tempo-${track.number}`} number={track.number} />
         <StanzaChips number={track.number} />
         <StartSwitches />
-        <ChordSection />
+        <ChordSection key={track.number} track={track} />
       </div>
     </Scroll>
   );
@@ -213,29 +214,5 @@ function Nothing() {
         <div className="sheet-caption">No hymn is playing.</div>
       </div>
     </Scroll>
-  );
-}
-
-/**
- * `Chord settings` for the sheet's hymn: the `Chords` switch (its visible
- * word hidden from assistive technology). The key, capo and placement dials
- * under it while chords are on join with one3-hy-dials and one3-hy-chords.
- */
-function ChordSection() {
-  const chords = useAtomValue(settings.chords);
-  const setChords = useAtomSet(settings.chords);
-  return (
-    <div
-      role="group"
-      aria-label="Chord settings"
-      style={{ display: 'flex', flexDirection: 'column', paddingTop: 8, gap: 16 }}
-    >
-      <div className="switch-row">
-        <span aria-hidden style={{ fontSize: 17, color: 'var(--ink)' }}>
-          Chords
-        </span>
-        <Switch label="Chords" checked={chords} onChange={setChords} />
-      </div>
-    </div>
   );
 }

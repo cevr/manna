@@ -100,6 +100,7 @@
 }
 
 .key-face {
+  position: relative;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -144,22 +145,33 @@
 
 .chip {
   display: flex;
-  flex-direction: row;
   align-items: center;
   align-self: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+  background-color: transparent;
+}
+
+.chip-pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
   justify-content: center;
   gap: 6px;
   box-sizing: border-box;
   height: 32px;
   min-width: 44px;
   padding: 0 12px;
-  margin: 6px 0;
-  border-width: 0;
   border-radius: 16px;
   background-color: var(--pill);
 }
 
-.chip:active {
+.chip:active .chip-pill {
   opacity: 0.6;
 }
 

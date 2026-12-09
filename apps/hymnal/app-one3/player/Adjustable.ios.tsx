@@ -2,7 +2,7 @@
  * A drawn bar's adjustable element on iOS, as v2's `accessibilityRole="adjustable"`
  * with its increment and decrement actions: One 3 makes only a range input an
  * adjustable element (a UISlider), so one lies over the drawn bar, all but
- * transparent and taking no touch, named and valued as the bar. VoiceOver's
+ * transparent (at 0.005 no tint of its track shows) and taking no touch, named and valued as the bar. VoiceOver's
  * increment or decrement moves it, and the move is read as one nudge up or
  * down (`onNudge`); the input keeps the bar's place. A double tap on it does
  * nothing, and while the bar is still it is disabled.
@@ -36,7 +36,7 @@ export function Adjustable({ label, said, value, max, still, onNudge }: Adjustab
         right: 0,
         bottom: 0,
         margin: 0,
-        opacity: 0.02,
+        opacity: 0.005,
         pointerEvents: 'none',
       }}
     />

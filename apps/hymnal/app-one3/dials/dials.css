@@ -1,0 +1,17 @@
+.placement-global {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+  background-color: transparent;
+  text-align: left;
+}
+
+.placement-global:active {
+  opacity: 0.6;
+}
