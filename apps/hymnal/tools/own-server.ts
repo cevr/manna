@@ -4,10 +4,12 @@
  * The servers a drive starts, and only those: `start` refuses a port that
  * already answers, naming each listener's pid and working directory, and
  * returns only once the port's every listener is the spawned process or one of
- * its descendants; `stop` ends that whole process tree. A drive that served
- * on a fixed port drove whatever answered there, a leftover server of another
- * workspace included. The listeners are read through `lsof`; without it the
- * drive fails rather than trust a port.
+ * its descendants; `stop` ends its process group and tree. An answer on a
+ * port says nothing of whose server it is: a leftover server of another
+ * workspace answers as well. The server runs in a process group of its own,
+ * so a terminal's Ctrl-C reaches only the drive, which ends it. The listeners
+ * are read through `lsof`; without it the drive fails rather than trust a
+ * port.
  */
 
 import type { Subprocess } from 'bun';
@@ -100,7 +102,7 @@ export const start = async (
 ): Promise<Own> => {
   const held = await taken(port);
   if (held !== undefined) throw new Error(`${held}; a drive serves only a server it starts`);
-  const child = Bun.spawn([...argv], { cwd, stdout: 'ignore', stderr: 'ignore' });
+  const child = Bun.spawn([...argv], { cwd, stdout: 'ignore', stderr: 'ignore', detached: true });
   const own = { port, child };
   started(own);
   for (
@@ -141,9 +143,13 @@ const signal = (pids: Iterable<number>, sig: NodeJS.Signals) => {
     } catch {}
 };
 
-/** End `own`'s process tree: SIGTERM, and SIGKILL to whatever is left after `graceMs`. */
+/**
+ * End `own`'s process group (a process it spawns later included) and its
+ * process tree (one that left the group included): SIGTERM, and SIGKILL to
+ * whatever is left after `graceMs`.
+ */
 export const stop = async (own: Own, graceMs = 5000): Promise<void> => {
-  const pids = [...(await tree(own.child.pid))];
+  const pids = [-own.child.pid, ...(await tree(own.child.pid))];
   signal(pids, 'SIGTERM');
   for (const end = Date.now() + graceMs; Date.now() < end; await Bun.sleep(50))
     if (!pids.some(alive)) break;

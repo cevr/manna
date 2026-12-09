@@ -32,7 +32,7 @@
  * naming the listener's pid and directory, when a target's port (4381, 4382)
  * already answers; drives a port only once its listener is the server it
  * spawned (`tools/own-server.ts`); ends its servers on every exit, a failed
- * step, SIGINT and SIGTERM included; and exits 1 when a port of its own still
+ * step, SIGINT, SIGTERM and SIGHUP included; and exits 1 when a port of its own still
  * answers afterwards.
  */
 import { type Own, start, stop, taken } from './own-server';
@@ -663,9 +663,11 @@ async function drive(target: Target, port: number, browser: Browser) {
 const ports = targets.map((_, k) => 4381 + k);
 const servers = new Set<Own>();
 const served = new Set<number>();
+const browsers = new Set<Browser>();
 let ending: Promise<never> | undefined;
 const end = (code: number): Promise<never> =>
   (ending ??= (async () => {
+    for (const browser of browsers) await browser.close().catch(() => undefined);
     for (const own of servers) await stop(own);
     let left = false;
     for (const port of served) {
@@ -678,6 +680,7 @@ const end = (code: number): Promise<never> =>
   })());
 process.on('SIGINT', () => void end(130));
 process.on('SIGTERM', () => void end(143));
+process.on('SIGHUP', () => void end(129));
 
 const runs: Array<Map<string, Seen>> = [];
 try {
@@ -692,6 +695,9 @@ try {
       served.add(port);
     });
     const browser = await chromium.launch({
+      handleSIGINT: false,
+      handleSIGTERM: false,
+      handleSIGHUP: false,
       args: [
         '--mute-audio',
         '--autoplay-policy=no-user-gesture-required',
@@ -699,10 +705,12 @@ try {
         '--use-fake-ui-for-media-stream',
       ],
     });
+    browsers.add(browser);
     try {
       runs.push(await drive(target, port, browser));
     } finally {
       await browser.close();
+      browsers.delete(browser);
     }
     await stop(server);
     servers.delete(server);
