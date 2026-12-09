@@ -58,6 +58,19 @@ describe('boxesOf', () => {
     ]);
   });
 
+  test('starts a box at a change inside the word', () => {
+    const word = [
+      { text: 'faith', chords: [] },
+      { text: 'ful', chords: [G] },
+      { text: 'ness', chords: [] },
+    ];
+    expect(boxesOf(word, 3)).toEqual([
+      { chords: [], syllables: ['faith'] },
+      { chords: [G], syllables: ['ful'] },
+      { chords: [], syllables: ['ness'] },
+    ]);
+  });
+
   test("the line's first syllable stands alone", () => {
     const word = [
       { text: 'A', chords: [] },

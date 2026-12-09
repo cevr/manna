@@ -18,7 +18,8 @@
  * `v2` (One 2's `one serve` of `dist`, after `one build`) or
  * `pilot` (the One 3 app in `app-one3`, served from its `.one/web` after
  * `bun run build:app-one3`; its home, search and reader are the `pilot`
- * steps, `--steps '^pilot '`, each in light and dark), or
+ * steps, `--steps '^pilot '`, each in light and dark; a pattern starting
+ * `^pilot light` or `^pilot dark` drives that scheme alone), or
  * `one3:<outdir>` (One 3's `one serve --outdir <outdir>`, after a One 3
  * build into it with whichever config or routes directory it was built from;
  * `bun run build:one3` gives `one3:.one/web`). The default pair is `v2`
@@ -72,6 +73,7 @@ const targetOf = (name: string): Target => {
 const argv = Bun.argv.slice(2);
 const flag = argv.indexOf('--steps');
 const only = new RegExp((flag >= 0 && argv[flag + 1]) || '');
+const onlyScheme = /^\^?pilot (light|dark)\b/.exec(only.source)?.[1];
 const named = argv.filter((_, i) => flag < 0 || (i !== flag && i !== flag + 1));
 const targets = [targetOf(named[0] ?? 'v2'), targetOf(named[1] ?? 'one3:.one/web')] as const;
 
@@ -395,6 +397,7 @@ async function drive(target: Target, port: number, browser: Browser) {
   }
 
   for (const scheme of ['light', 'dark'] as const) {
+    if (onlyScheme && onlyScheme !== scheme) continue;
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       colorScheme: scheme,
@@ -448,6 +451,31 @@ async function drive(target: Target, port: number, browser: Browser) {
         const s = getComputedStyle(el);
         return `${s.fontSize} ${s.lineHeight} ${s.fontFamily} ${s.color}`;
       }, text);
+    const line = (start: string) =>
+      page.evaluate((wanted) => {
+        const found = [...document.querySelectorAll<HTMLElement>('p, div, span')].filter((e) =>
+          e.innerText.replace(/\s+/g, ' ').trim().startsWith(wanted),
+        );
+        const el = found.at(-1);
+        if (!el) return 'none';
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const first = walker.nextNode()?.parentElement ?? el;
+        const s = getComputedStyle(first);
+        const b = el.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rects = [...range.getClientRects()]
+          .filter((r) => r.width > 0)
+          .sort((x, y) => x.top - y.top);
+        const lines: Array<{ bottom: number; left: number }> = [];
+        for (const r of rects) {
+          const last = lines.at(-1);
+          if (last && (r.top + r.bottom) / 2 < last.bottom) last.left = Math.min(last.left, r.left);
+          else lines.push({ bottom: r.bottom, left: r.left });
+        }
+        const starts = lines.map((l) => Math.round(l.left - b.left));
+        return `${s.fontSize} ${s.lineHeight} ${s.fontFamily} ${s.color} box=${Math.round(b.width)}x${Math.round(b.height)} line starts=${starts.slice(0, 4).join(',')}`;
+      }, start);
     const pageText = (from: string, length: number) =>
       page.evaluate(
         ([start, size]) => {
@@ -537,7 +565,16 @@ async function drive(target: Target, port: number, browser: Browser) {
           .join(' '),
       ),
     );
-    await step(at('hymn words look'), () => word('Great'));
+    await step(at('hymn section names'), () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('section[aria-label], [role=group][aria-label]')]
+          .filter((e) => e.querySelector(':scope > h2, :scope > [role=heading]'))
+          .map((e) => e.getAttribute('aria-label'))
+          .slice(0, 6)
+          .join(' | '),
+      ),
+    );
+    await step(at('hymn words look'), () => line('Great is Thy'));
     await step(at('hymn ground'), () => paint(200, 700));
     await page.goBack();
     await page.waitForTimeout(800);
@@ -545,6 +582,16 @@ async function drive(target: Target, port: number, browser: Browser) {
       at('back keeps the query'),
       async () => `${await field().inputValue()} | ${await rows()}`,
     );
+    await page.locator('a[href="/hymns/100"]').first().click();
+    await page.waitForURL('**/hymns/100');
+    await page.waitForTimeout(800);
+    await step(at('back link'), async () => {
+      const back = page.getByRole('link', { name: /Hymns/ }).first();
+      const label = `${(await back.innerText()).trim()} ${await back.getAttribute('href')}`;
+      await back.click();
+      await page.waitForTimeout(800);
+      return `${label} -> ${where(page)} | ${await field().inputValue()} | ${await rows()}`;
+    });
     for (const [name, values] of [
       ['large serif', { 'reading.size': '5', 'reading.font': '"serif"' }],
       ['largest, compact', { 'reading.size': '7', 'reading.spacing': '"compact"' }],
@@ -556,7 +603,7 @@ async function drive(target: Target, port: number, browser: Browser) {
       await store(values);
       await page.goto(base + '/hymns/100', { waitUntil: 'networkidle' });
       await settle(page);
-      await step(at(`stored ${name}: words`), () => word('Great'));
+      await step(at(`stored ${name}: words`), () => line('Great is Thy'));
       await step(at(`stored ${name}: chord`), () => word('Db'));
       await step(at(`stored ${name}: text`), () => pageText('Great is Thy', 160));
       await step(at(`stored ${name}: ground`), () => paint(200, 700));
