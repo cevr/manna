@@ -22,6 +22,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../src/theme';
+import { playerChecks } from './ios-steps/one3-hy-player';
 
 const hymnal = new URL('..', import.meta.url).pathname;
 const app = 'im.cvr.hymnal.one3';
@@ -217,6 +218,7 @@ try {
     big !== undefined && strays === 0,
     `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
   );
+  await playerChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
