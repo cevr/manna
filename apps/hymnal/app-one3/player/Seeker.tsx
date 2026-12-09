@@ -27,6 +27,7 @@ import { nudged, placeAt } from '~/player/scrub-rules';
 import { clock } from '~/player/time';
 
 import { onWeb } from '../ui/platform';
+import { useReducedMotion } from './motion';
 import { Adjustable } from './Adjustable';
 import { pick } from './pick';
 
@@ -60,8 +61,17 @@ export function Seeker(props: ScrubberProps) {
   const width = () => track.current?.getBoundingClientRect().width ?? 0;
   /** The place under the touch at `x`, along the track (the knob's half inset at each end). */
   const under = (x: number) => placeAt(x - KNOB / 2, width() - KNOB, scrub.max);
-  const live = useRef({ scrub, under, cue });
-  live.current = { scrub, under, cue };
+  const reduced = useReducedMotion();
+  /** The knob's size moved to `to`: on its spring, or at once under Reduce Motion as v2's Reanimated springs. */
+  const grow = (
+    to: number,
+    spring: { readonly damping: number; readonly stiffness: number; readonly mass: number },
+  ) => {
+    if (live.current.reduced) grown.set(to);
+    else void grown.setSource(Values.spring(to, spring));
+  };
+  const live = useRef({ scrub, under, cue, reduced });
+  live.current = { scrub, under, cue, reduced };
   const stretch = useRef(0);
   const ref = useGesture(
     Gestures.race(
@@ -72,7 +82,7 @@ export function Seeker(props: ScrubberProps) {
         maxPointers: 1,
         cancelsWhenOutside: false,
         onStart: ({ x }) => {
-          void grown.setSource(Values.spring(GROWN, GROW));
+          grow(GROWN, GROW);
           live.current.cue(plain('seek-grab'));
           live.current.scrub.press(TOUCH);
           const grabbed = live.current.under(x);
@@ -88,7 +98,7 @@ export function Seeker(props: ScrubberProps) {
           live.current.scrub.move(seconds);
         },
         onEnd: (_, success) => {
-          void grown.setSource(Values.spring(1, SETTLE));
+          grow(1, SETTLE);
           live.current.cue(plain('seek-release'));
           if (success) live.current.scrub.lift(TOUCH);
           else live.current.scrub.drop(TOUCH);

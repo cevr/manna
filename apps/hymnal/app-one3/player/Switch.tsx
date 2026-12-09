@@ -1,6 +1,6 @@
 /**
- * A switch labelled `label`, as v2's React Native `Switch`: the system's on
- * a phone, a switch role on the web; disabled (and so marked) when told.
+ * A switch labelled `label` on a phone, as v2's React Native `Switch`: the
+ * system's; disabled (and so marked) when told. The web's is `Switch.web.tsx`.
  */
 
 import { Switch as SystemSwitch } from 'one/ui';

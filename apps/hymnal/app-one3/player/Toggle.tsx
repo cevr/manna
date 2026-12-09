@@ -7,13 +7,13 @@
  */
 
 import { Option } from 'effect';
-import { Spinner } from 'one/ui';
 import { Fragment } from 'react';
 
 import { playerFor } from '~/player/bar';
 import { type Button, buttonsOf, type Kind } from '~/player/button';
 import { type Command, Player, type Track } from '~/player/player';
 
+import { Spinner } from './Spinner';
 import { AccentButton } from './AccentButton';
 
 const titles: Record<Kind, string> = {

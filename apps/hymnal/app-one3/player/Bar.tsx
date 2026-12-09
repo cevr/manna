@@ -24,7 +24,6 @@ import { useAtom, useAtomSet, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import { useRouter, useSafeAreaInsets } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
-import { Spinner } from 'one/ui';
 import { useValue, Values } from 'one/values';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
@@ -44,6 +43,8 @@ import { usePlayer } from '~/player/context';
 import { Command, type HymnPlayer, type Player, type Track } from '~/player/player';
 
 import { settings } from '../state/store';
+import { Spinner } from './Spinner';
+import { useReducedMotion } from './motion';
 import { KeyButton } from './KeyButton';
 import { BarMark } from './Mark';
 import { shownPage } from './page';
@@ -159,9 +160,11 @@ function Frame({
   });
   const target = heightOf(state);
   const height = useValue(REST);
+  const reduced = useReducedMotion();
   useEffect(() => {
-    void height.setSource(Values.spring(target, BAR_SPRING));
-  }, [target]);
+    if (reduced) height.set(target);
+    else void height.setSource(Values.spring(target, BAR_SPRING));
+  }, [target, reduced]);
   const sheet = Option.match(page, {
     onNone: (): Sheet => ({ pathname: '/player', params: { hymn: String(track.number) } }),
     onSome: (other): Sheet => ({
