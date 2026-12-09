@@ -37,6 +37,9 @@ export default {
   app: { name: 'Hymnal', scheme: 'hymnal' },
   native: {
     reactNative: false,
-    app: { ios: { bundleId: 'im.cvr.hymnal.one3', deploymentTarget: '17.0' } },
+    app: {
+      ios: { bundleId: 'im.cvr.hymnal.one3', deploymentTarget: '17.0' },
+      audio: { background: true },
+    },
   },
 } satisfies OneProjectOptions;
