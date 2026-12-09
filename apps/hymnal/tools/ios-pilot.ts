@@ -5,7 +5,9 @@
  * hymn page's native bar in the ground colour (v2's `src/stack.ts`) in light
  * and dark, the find field's return key titled Search (v2's
  * `returnKeyType="search"`), and the field's text held inside its border at
- * the largest accessibility text size (v2's cap, `maxFontSizeMultiplier`).
+ * the largest accessibility text size (v2's cap, `maxFontSizeMultiplier`),
+ * and each stanza heading on a hymn page named by its section's name (v2's
+ * `aria-label` on the heading, `src/reader/HymnPage.tsx:489`).
  * Each check prints one line, `ok` or `FAIL`, and the drive exits 1 when
  * any fails.
  *
@@ -78,6 +80,9 @@ const report = (name: string, ok: boolean, seen: string) => {
 };
 
 type Node = {
+  index?: number;
+  parentIndex?: number;
+  value?: string;
   type?: string;
   label?: string;
   ref?: string;
@@ -137,6 +142,24 @@ try {
     const shown = await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
     if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);
     await Bun.sleep(800);
+    if (scheme === 'light') {
+      const raw: Node[] = (await drive(['snapshot', '--raw']))
+        .split('\n')
+        .filter((l) => l.startsWith('{"index"'))
+        .map((l) => JSON.parse(l));
+      const heads = raw
+        .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
+        .map((group) => ({
+          group: group.label,
+          head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
+        }));
+      report(
+        'stanza headings named as v2 names them',
+        heads.length > 0 && heads.every(({ group, head }) => head === group),
+        heads.map(({ group, head }) => `${group}: heading "${head ?? 'none'}"`).join(', ') ||
+          'no stanza group',
+      );
+    }
     const bar = (await nodes()).find((n) => n.type === 'NavigationBar');
     const shot = await screenshot(`bar-${scheme}`, 402);
     const ground = hex(theme[scheme].ground);

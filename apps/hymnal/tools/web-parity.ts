@@ -588,21 +588,23 @@ async function drive(target: Target, port: number, browser: Browser) {
           .join(' '),
       ),
     );
-    await step(at('hymn section names'), () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll('section[aria-label], [role=group][aria-label]')]
-          .filter((e) => e.querySelector(':scope > h2, :scope > [role=heading]'))
-          .map((e) => {
-            const role = e.getAttribute('role') ?? (e.tagName === 'SECTION' ? 'region' : e.tagName);
-            const head = e.querySelector(':scope > h2, :scope > [role=heading]');
-            const level =
-              head?.getAttribute('aria-level') ?? /^H(\d)$/.exec(head?.tagName ?? '')?.[1] ?? '2';
-            return `${role} ${e.getAttribute('aria-label')} heading ${level}`;
-          })
-          .slice(0, 6)
-          .join(' | '),
-      ),
-    );
+    await step(at('hymn section names'), async () => {
+      const groups = page
+        .locator('[role=group][aria-label]')
+        .filter({ has: page.locator('h2, [role=heading]') });
+      const seen: string[] = [];
+      for (let i = 0; i < Math.min(await groups.count(), 6); i++) {
+        const tree = await groups.nth(i).ariaSnapshot();
+        seen.push(
+          tree
+            .split('\n')
+            .filter((l) => /^- group\b|^ {2}- heading\b/.test(l))
+            .map((l) => l.trim())
+            .join(' '),
+        );
+      }
+      return seen.join(' | ');
+    });
     await step(at('hymn words look'), () => line('Great is Thy'));
     await step(at('hymn ground'), () => paint(200, 700));
     await page.goBack();
