@@ -22,25 +22,12 @@
  */
 
 import * as Chord from '@manna/hymnal/chord';
-import { useAtom, useAtomValue } from '@effect/atom-react';
-import { Clock, Duration, Effect, Fiber, Option } from 'effect';
-import {
-  createContext,
-  memo,
-  use,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { Clock } from 'effect';
+import { createContext, memo, use, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { color } from '~/color';
-import { useCue } from '~/feel/cue';
-import { hasChords, keyName, type Move, soundingKey } from '~/hymns/chords';
-import { styled } from '~/hymns/simple';
+import { keyName, soundingKey } from '~/hymns/chords';
 import type { ChordReader } from '~/reader/HymnPage';
 import { reader } from '~/reader/screen';
 
@@ -52,16 +39,14 @@ import {
   type CapoStop,
   capoStops,
   chipsOf,
-  isStill,
   keySaid,
   type KeyStop,
   keyStops,
   RESET_WAIT,
   shownOf,
-  step,
-  type Thumb,
   ThumbEvent,
 } from './thumb';
+import { type BoundThumb, useThumbOn } from './useThumb';
 
 /** What the dials read and set: the app's own stores, or a test's. */
 export const ChordReaderContext = createContext<ChordReader>(reader);
@@ -74,105 +59,11 @@ export { RESET_WAIT };
  */
 export const ResetClock = createContext<Clock.Clock>(Clock.Clock.defaultValue());
 
-/** The key model of hymn `number`'s page, bound to the stores, and its printed key if it has chords. */
-export const useThumb = (number: number) => {
-  const chordReader = use(ChordReaderContext);
-  const [chords, setChords] = useAtom(chordReader.chords);
-  const [move, setMove] = useAtom(chordReader.move(number));
-  const style = useAtomValue(chordReader.style);
-  const book = useMemo(() => chordReader.book.of(number), [chordReader.book, number]);
-  const printed = useMemo(
-    () =>
-      book.pipe(
-        Option.filter(hasChords),
-        Option.map((c) => styled(c, style).key),
-      ),
-    [book, style],
-  );
-  const [open, setOpen] = useState(false);
-  const [resets, setResets] = useState(0);
-  const [waiting, setWaiting] = useState(false);
-  const [openOn, setOpenOn] = useState(number);
-  if (openOn !== number) {
-    setOpenOn(number);
-    setOpen(false);
-    setWaiting(false);
-  }
-  if (open && !chords) {
-    setOpen(false);
-    setWaiting(false);
-  }
-  const cue = useCue();
-  const clock = use(ResetClock);
-  const now = useRef<Thumb>({ chords, move, open });
-  now.current = { chords, move, open };
-  const apply = (event: ThumbEvent) => {
-    const key = Option.orElse(printed, () =>
-      Option.liftPredicate(noKey, () => keyless(event, now.current.chords)),
-    );
-    for (const printedKey of Option.toArray(key)) {
-      const next = step(printedKey, now.current, event);
-      const was = now.current;
-      now.current = next.state;
-      if (next.state.chords !== was.chords) setChords(next.state.chords);
-      if (!sameMove(next.state.move, was.move)) setMove(next.state.move);
-      if (next.state.open !== was.open) setOpen(next.state.open);
-      for (const cued of next.cues) cue(cued);
-      if (!ThumbEvent.$is('Reset')(event) || isStill(was.move)) continue;
-      setResets((count) => count + 1);
-      setWaiting(next.state.open);
-    }
-  };
-  const latest = useRef(apply);
-  useLayoutEffect(() => {
-    latest.current = apply;
-  });
-  /** A touch of the reader's: it ends any wait for a reset's close. */
-  const keep = useCallback(() => setWaiting(false), []);
-  const send = useCallback((event: ThumbEvent) => {
-    setWaiting(false);
-    latest.current(event);
-  }, []);
-  useEffect(() => {
-    if (!waiting) return;
-    const closing = Effect.runFork(
-      Effect.sleep(Duration.millis(RESET_WAIT)).pipe(
-        Effect.andThen(
-          Effect.sync(() => {
-            setWaiting(false);
-            latest.current(ThumbEvent.ResetShown());
-          }),
-        ),
-        Effect.provideService(Clock.Clock, clock),
-      ),
-    );
-    return () => {
-      Effect.runFork(Fiber.interrupt(closing));
-    };
-  }, [waiting, resets, clock]);
-  const state = useMemo(() => ({ chords, move, open }), [chords, move, open]);
-  return useMemo(
-    () => ({ printed, state, send, keep, resets }),
-    [printed, state, send, keep, resets],
-  );
-};
+/** The key model of hymn `number`'s page, bound to the stores (`useThumbOn`), and its printed key if it has chords. */
+export const useThumb = (number: number) =>
+  useThumbOn(use(ChordReaderContext), use(ResetClock), number);
 
-export type BoundThumb = ReturnType<typeof useThumb>;
-
-/** The key a hymn with no chords steps from: a hold, a tap on the page and the switch's tap read none. */
-const noKey: Chord.Key = { tonic: 'C', minor: false };
-
-/**
- * The events a hymn with no chords takes: a hold, a tap on the page, and a
- * tap while chords are off, which turns them on (the key button is the
- * chords switch on every hymn's page). With chords on a tap opens nothing.
- */
-const keyless = (event: ThumbEvent, chords: boolean) =>
-  ThumbEvent.$is('Hold')(event) ||
-  ThumbEvent.$is('TapPage')(event) ||
-  (ThumbEvent.$is('Tap')(event) && !chords);
-
-const sameMove = (a: Move, b: Move) => a.transpose === b.transpose && a.capo === b.capo;
+export type { BoundThumb };
 
 /**
  * The dials `thumb` shows (`shownOf`), top to bottom, for a hymn printed in

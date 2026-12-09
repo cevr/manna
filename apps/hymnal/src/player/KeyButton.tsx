@@ -61,7 +61,10 @@ import type { BoundThumb } from './Dials';
 import type { Shown } from './KeyWheel';
 import { useReduceMotion } from './motion';
 import { type Face, faceOf, hintOf, saidOf, ThumbEvent } from './thumb';
+import { ACTIONS, actionsOf } from './keyactions';
 import { HOLD, idle, type Item, ORIGIN_X, Out, SLOP, step, Wheel, WheelEvent } from './wheel';
+
+export { actionsOf };
 
 /** The button's height: the wheel's origin lies on its middle. */
 const HEIGHT = 44;
@@ -78,20 +81,6 @@ const SPRING_OUT = { stiffness: 322, damping: 25.1, mass: 1, velocity: 3.5 };
 
 /** A tap's release, and Reduce Motion's spring-out: 200 ms on the strong ease-out. */
 const LET_GO = { duration: 200, easing: Easing.bezier(0.23, 1, 0.32, 1) };
-
-/** The wheel's items VoiceOver reaches as the key button's actions, in the wheel's order. */
-const ACTIONS: ReadonlyArray<{ readonly name: Item; readonly label: string }> = [
-  { name: 'tuner', label: 'Open tuner' },
-  { name: 'keyDown', label: 'Key down' },
-  { name: 'keyUp', label: 'Key up' },
-  { name: 'reset', label: 'Reset key' },
-];
-
-/** The key button's actions: the wheel's items while a hold offers the wheel (the Tuner with the ear), and the chords switch. */
-export const actionsOf = (offered: boolean, ear: boolean, chords: boolean) => [
-  ...ACTIONS.filter(({ name }) => offered && (name !== 'tuner' || ear)),
-  { name: 'chords', label: (chords && 'Turn chords off') || 'Turn chords on' },
-];
 
 /** The wheel open in `wheel`, as the bar draws it; none while it is shut. */
 const shownOf = (wheel: Wheel): Option.Option<Shown> =>
