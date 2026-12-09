@@ -44,6 +44,7 @@ import { Command, type HymnPlayer, type Player, type Track } from '~/player/play
 
 import { settings } from '../state/store';
 import { Spinner } from './Spinner';
+import { checkable } from './checkable';
 import { useReducedMotion } from './motion';
 import { KeyButton } from './KeyButton';
 import { BarMark } from './Mark';
@@ -409,7 +410,7 @@ function Sound() {
       className="bar-mark"
       role="button"
       aria-label="Sound"
-      aria-checked={on}
+      {...checkable(on)}
       onClick={() => {
         cue(plain((on && 'switch-off') || 'switch-on'));
         setOn(!on);

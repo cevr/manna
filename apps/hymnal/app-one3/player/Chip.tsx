@@ -12,6 +12,7 @@ import type { ReactNode } from 'react';
 import { useCappedTextSize } from '../ui/textSize';
 import { MOST_SCALE } from './scale';
 import './player.css';
+import { checkable } from './checkable';
 import { pick } from './pick';
 
 export function Chip({
@@ -35,7 +36,7 @@ export function Chip({
       type="button"
       data-testid={testID}
       aria-label={label}
-      aria-checked={checked}
+      {...checkable(checked)}
       aria-description={hint}
       onClick={onPress}
       className={pick(checked === true, 'chip chip-chosen', 'chip')}
