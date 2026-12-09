@@ -185,15 +185,16 @@ async function sheetChecks(
     moved > 130 && moved < 190,
     `position after a drag to 70% of 3:40: ${moved}s`,
   );
+  const open = find(await r.all(), 'Sheet Grabber') !== undefined;
   await drive(['press', 'label="100, Great Is Thy Faithfulness"']);
   await Bun.sleep(1500);
   ns = await r.all();
-  const closed = find(ns, 'Sheet Grabber') === undefined;
+  const closed = open && find(ns, 'Sheet Grabber') === undefined;
   const page = titled('Great Is Thy Faithfulness', ns);
   report(
     `player title closes the sheet onto its page, ${scheme}`,
     closed && page,
-    `sheet closed=${closed} page 100=${page}`,
+    `sheet was open=${open} closed=${closed} page 100=${page}`,
   );
 }
 
@@ -201,13 +202,13 @@ async function sheetChecks(
 async function overChecks(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
   const { udid, drive, report } = d;
   await drive(['press', 'label="Open player"']);
-  await r.until('Sheet Grabber', 5000);
+  const up = (await r.until('Sheet Grabber', 5000)) !== undefined;
   await $`xcrun simctl openurl ${udid} hymnal://hymns/5`.nothrow().quiet();
   await Bun.sleep(1200);
   await drive(['alert', 'accept']);
   await Bun.sleep(1500);
   const ns = await r.all();
-  const sheetGone = find(ns, 'Sheet Grabber') === undefined;
+  const sheetGone = up && find(ns, 'Sheet Grabber') === undefined;
   const over = titled('All My Hope On God Is Founded', ns);
   const back = ns.find(
     (n) => n.type === 'Button' && (n.rect?.y ?? 999) < 130 && (n.rect?.x ?? 999) < 80,
@@ -223,7 +224,7 @@ async function overChecks(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
   report(
     `player a hymn opened over the sheet takes its place, ${scheme}`,
     sheetGone && over && under,
-    `sheet gone=${sheetGone} hymn 5 shown=${over} back to 100=${under}`,
+    `sheet was up=${up} gone=${sheetGone} hymn 5 shown=${over} back to 100=${under}`,
   );
   await drive(['press', 'label="Pause hymn 100"']);
 }

@@ -171,14 +171,18 @@ export async function playerSteps({ browser, base, step, settle, watch }: Drive)
       },
     );
     await step(at('seeker while playing'), async () => {
-      const told = await page
-        .getByRole('button', { name: 'Open player', exact: true })
-        .first()
-        .getAttribute('aria-valuetext');
+      await page.waitForTimeout(1500);
+      const same = await bar().evaluate((region: Element) => {
+        const told = region
+          .querySelector('[aria-label="Open player"]')
+          ?.getAttribute('aria-valuetext');
+        const place = region.querySelector('[data-testid="seek"]')?.getAttribute('aria-valuetext');
+        return told !== undefined && told === place;
+      });
       const times = (await bar().ariaSnapshot())
         .split('\n')
-        .filter((l) => /\\d:\\d\\d/.test(l) && !/slider/.test(l));
-      return `seek ${rough(await seek().getAttribute('aria-valuetext'))} told ${rough(told)} times read: ${times.length}`;
+        .filter((l) => /\d:\d\d/.test(l) && !/slider/.test(l));
+      return `the opener tells the seeker's place: ${same}; times read: ${times.length}`;
     });
     await step(at('seeker track colours'), async () => {
       const played = page.getByTestId('seek-played').first();
