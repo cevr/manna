@@ -28,8 +28,14 @@
  * only the steps whose names match, for the screens a target has: steps in
  * one block run in order on one page, so a subset takes a block's steps from
  * its first (`--steps '^(load /player|bar: |tempo: )'`). The report is JSON
- * on stdout, each step with both targets' observations.
+ * on stdout, each step with both targets' observations. It refuses to run,
+ * naming the listener's pid and directory, when a target's port (4381, 4382)
+ * already answers; drives a port only once its listener is the server it
+ * spawned (`tools/own-server.ts`); ends its servers on every exit, a failed
+ * step, SIGINT and SIGTERM included; and exits 1 when a port of its own still
+ * answers afterwards.
  */
+import { type Own, start, stop, taken } from './own-server';
 
 import { chromium, type Browser, type Page } from '@playwright/test';
 
@@ -654,34 +660,56 @@ async function drive(target: Target, port: number, browser: Browser) {
   return seen;
 }
 
+const ports = targets.map((_, k) => 4381 + k);
+const servers = new Set<Own>();
+const served = new Set<number>();
+let ending: Promise<never> | undefined;
+const end = (code: number): Promise<never> =>
+  (ending ??= (async () => {
+    for (const own of servers) await stop(own);
+    let left = false;
+    for (const port of served) {
+      const held = await taken(port);
+      if (held === undefined) continue;
+      left = true;
+      console.error(`web-parity: after its servers ended, ${held}`);
+    }
+    process.exit(left ? 1 : code);
+  })());
+process.on('SIGINT', () => void end(130));
+process.on('SIGTERM', () => void end(143));
+
 const runs: Array<Map<string, Seen>> = [];
-for (const [k, target] of targets.entries()) {
-  const port = 4381 + k;
-  const server = Bun.spawn([...target.serve(port)], {
-    cwd: target.cwd,
-    stdout: 'ignore',
-    stderr: 'ignore',
-  });
-  for (let i = 0; i < 300; i++) {
-    const up = await fetch(`http://127.0.0.1:${port}/`).then(
-      () => true,
-      () => false,
-    );
-    if (up) break;
-    await Bun.sleep(100);
+try {
+  for (const port of ports) {
+    const held = await taken(port);
+    if (held !== undefined) throw new Error(`${held}; web-parity drives only a server it starts`);
   }
-  const browser = await chromium.launch({
-    args: [
-      '--mute-audio',
-      '--autoplay-policy=no-user-gesture-required',
-      '--use-fake-device-for-media-stream',
-      '--use-fake-ui-for-media-stream',
-    ],
-  });
-  runs.push(await drive(target, port, browser));
-  await browser.close();
-  server.kill();
-  await server.exited;
+  for (const [k, target] of targets.entries()) {
+    const port = ports[k] ?? 0;
+    const server = await start(target.serve(port), target.cwd, port, (own) => {
+      servers.add(own);
+      served.add(port);
+    });
+    const browser = await chromium.launch({
+      args: [
+        '--mute-audio',
+        '--autoplay-policy=no-user-gesture-required',
+        '--use-fake-device-for-media-stream',
+        '--use-fake-ui-for-media-stream',
+      ],
+    });
+    try {
+      runs.push(await drive(target, port, browser));
+    } finally {
+      await browser.close();
+    }
+    await stop(server);
+    servers.delete(server);
+  }
+} catch (error) {
+  console.error(`web-parity: ${error instanceof Error ? error.message : String(error)}`);
+  await end(1);
 }
 
 const [a = new Map<string, Seen>(), b = new Map<string, Seen>()] = runs;
@@ -712,4 +740,4 @@ console.log(
     1,
   ),
 );
-process.exit(failed.length === 0 ? 0 : 1);
+await end(failed.length === 0 ? 0 : 1);
