@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noNullish, effect/noGlobals, node/no-process-env -- the host boundary: the Swift module answers a missing value as null or leaves it out, One's key-value store answers a missing key with null, each becoming an Option here; and the build bakes the repository in through One's public variable ONE_PUBLIC_SLATE_REPO, which One replaces at compile time. */
+/* oxlint-disable effect/noGlobals, node/no-process-env -- the build bakes the repository in through One's public variable ONE_PUBLIC_SLATE_REPO, which One replaces at compile time. */
 import { Data, Effect, Option } from 'effect';
 import { Database } from 'one/database';
 
