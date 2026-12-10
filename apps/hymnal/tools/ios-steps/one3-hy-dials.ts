@@ -725,11 +725,22 @@ const seconds = (value: string | undefined) => {
   return m ? Number(m[1]) * 60 + Number(m[2]) : -1;
 };
 
+/** Hymn 100's key brought home to Db before a check that turns it: the dials opened, Reset pressed if it stands (the dials close after it), else the dials shut again; the key it was at, and whether it had moved. */
+async function homeKey(r: ReturnType<typeof reader>) {
+  await r.openDials();
+  const moved = await r.until('Reset', 'Button', 1500);
+  const from = r.find(await r.all(), 'Key', 'Slider')?.value;
+  await r.press(moved?.rect ?? (await r.key())?.rect);
+  await Bun.sleep(2500);
+  return { from, moved: moved !== undefined };
+}
+
 /** A key changed on the KEY wheel while hymn 100 plays: the player takes the recording for the key chosen, at the place it had reached. */
 async function keyMidPlay(d: IosDrive, r: ReturnType<typeof reader>) {
   const { report, drive } = d;
   await r.hymn();
   await r.chordsOn();
+  const { from, moved } = await homeKey(r);
   await r.press(r.find(await r.all(), 'Play hymn 100', 'Button')?.rect);
   const playing = await r.until('Pause hymn 100', 'Button', 15000);
   await Bun.sleep(6000);
@@ -752,7 +763,7 @@ async function keyMidPlay(d: IosDrive, r: ReturnType<typeof reader>) {
   report(
     "dials: a key changed on the wheel mid-play takes that key's recording (D, no notice of the printed key) at the place reached",
     playing !== undefined && at >= 7 && turned === 'D' && notice === undefined,
-    `played=${playing ? 'yes' : 'no'} the sheet's key "${turned}"; position after the change "${position?.value}" (${at}s) notice=${notice ? 'shown' : 'none'}`,
+    `from ${from}${moved ? ' (reset to Db first)' : ''}, played=${playing ? 'yes' : 'no'} the sheet's key "${turned}"; position after the change "${position?.value}" (${at}s) notice=${notice ? 'shown' : 'none'}`,
   );
   await r.press(
     r.find(await r.all(), 'Pause', 'Button')?.rect ??

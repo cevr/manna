@@ -362,6 +362,8 @@ async function toggleChecks(d: IosDrive, r: Reader) {
   await r.until('Stanzas', 5000);
   await Bun.sleep(800);
   const stanza = await both('Stanza 1');
+  await drive(['scroll', 'down']);
+  await Bun.sleep(800);
   const intro = await both('Intro');
   const ns = await r.all();
   const switches = ['Click', 'Chords'].map((l) => {
