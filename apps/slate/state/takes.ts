@@ -3,11 +3,14 @@
  * the inbox; once the writer has finished, `finish` moves it to its take name
  * (`<date>-<time>-take-<n>.mov`), numbered past every take the folder holds,
  * and a name another writer took first is passed over, so nothing is ever
- * overwritten. `abort` removes a partial whose writer failed. The folder is a
- * port (`Folder`): the app's is the Swift module, the tests' is the disk.
+ * overwritten. `abort` removes a partial whose writer failed. A partial a
+ * take cut off left behind (a kill, a crash, power loss) is recovered at the
+ * next launch by `sweep`: a take when it reads as a movie, else moved to the
+ * Trash; never deleted. The folder is a port (`Folder`): the app's is the
+ * Swift module, the tests' is the disk.
  */
 
-import { DateTime, Effect } from 'effect';
+import { DateTime, Effect, Option } from 'effect';
 
 /** The file system as a take's finish needs it. `place` moves `from` to `to` and answers false, moving nothing, when `to` exists. */
 export interface Folder<E = never> {
@@ -17,7 +20,7 @@ export interface Folder<E = never> {
 }
 
 const take = /^\d{4}-\d{2}-\d{2}-\d{6}-take-(\d+)\.mov$/;
-const partial = /^\.slate-[A-Za-z0-9-]+\.partial\.mov$/;
+const partial = /^\.slate-([A-Za-z0-9-]+)\.partial\.mov$/;
 
 const two = (n: number) => String(n).padStart(2, '0');
 
@@ -62,3 +65,49 @@ export const finish = <E>(
 /** Removes the partial recording a failed writer left. */
 export const abort = <E>(folder: Folder<E>, partialPath: string): Effect.Effect<void, E> =>
   folder.remove(partialPath);
+
+/** What recovering a cut take needs: whether a file reads as a movie, and the Trash. */
+export interface Leftovers<E = never> {
+  readonly readable: (path: string) => Effect.Effect<boolean, E>;
+  readonly trash: (path: string) => Effect.Effect<void, E>;
+}
+
+/** When the take a partial holds began, from its name (`partialName` of the start's epoch milliseconds). */
+export const startedAt = (name: string): Option.Option<number> =>
+  Option.filter(
+    Option.map(Option.fromNullishOr(partial.exec(name)?.[1]), Number),
+    (millis) => Number.isSafeInteger(millis) && millis > 0,
+  );
+
+/** What `sweep` did with the partials it found: the takes it recovered and the files it moved to the Trash. */
+export interface Swept {
+  readonly recovered: ReadonlyArray<string>;
+  readonly trashed: ReadonlyArray<string>;
+}
+
+/**
+ * Recovers every partial in `dir`: one that reads as a movie becomes a take
+ * named for when it began (`at` of its start, else of `now`), one that does
+ * not goes to the Trash. Afterwards `dir` holds no partial.
+ */
+export const sweep = <E>(
+  folder: Folder<E>,
+  leftovers: Leftovers<E>,
+  dir: string,
+  at: (millis: Option.Option<number>) => DateTime.DateTime,
+): Effect.Effect<Swept, E> =>
+  Effect.gen(function* () {
+    const names = (yield* folder.list(dir)).filter(isPartial);
+    const recovered: string[] = [];
+    const trashed: string[] = [];
+    for (const name of names) {
+      const path = join(dir, name);
+      if (yield* leftovers.readable(path)) {
+        recovered.push(yield* finish(folder, dir, path, at(startedAt(name))));
+      } else {
+        yield* leftovers.trash(path);
+        trashed.push(path);
+      }
+    }
+    return { recovered, trashed };
+  });

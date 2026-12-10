@@ -1,5 +1,4 @@
-/* oxlint-disable effect/noNodeBuiltinImport, effect/noGlobals, effect/noAsyncFunction, effect/noNewPromise -- a host script run by hand: it launches the built app with open, waits on it, reads the scratch inbox and ffprobe's JSON, and exits 0 on a pass. */
-
+/* oxlint-disable effect/noNodeBuiltinImport, effect/noGlobals, effect/noAsyncFunction, effect/noNewPromise, no-await-in-loop -- a host script run by hand: it launches the built app with open, signals the pid it started, reads the scratch inbox and ffprobe's JSON, and exits 0 when every case passes. */
 import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,76 +7,142 @@ import { isPartial, isTake } from '../state/takes';
 
 const appDir = join(import.meta.dir, '..');
 const bundle = join(appDir, '.one/native/macos/Slate.app');
+const binary = `${bundle}/Contents/MacOS/`;
 const sample = join(appDir, 'test/sample.mov');
-const inbox = mkdtempSync(join(tmpdir(), 'slate-drive-'));
-const seconds = 2;
+const scratch: string[] = [];
 
 const fail = (why: string): never => {
   console.error(`[drive] fail ${why}`);
-  rmSync(inbox, { recursive: true, force: true });
+  endApp('SIGTERM');
+  for (const dir of scratch) rmSync(dir, { recursive: true, force: true });
   process.exit(1);
 };
 
-/** Ends the app this drive launched, if it is still running after the wait. */
-const endApp = () => {
-  const found = Bun.spawnSync(['pgrep', '-f', `${bundle}/Contents/MacOS/`])
-    .stdout.toString()
-    .trim();
-  for (const pid of found.split('\n').filter(Boolean)) process.kill(Number(pid), 'SIGTERM');
+/** The pids of the app this drive launched (the bundle in this checkout). */
+const pids = () =>
+  Bun.spawnSync(['pgrep', '-f', binary]).stdout.toString().split('\n').filter(Boolean).map(Number);
+
+function endApp(signal: 'SIGTERM' | 'SIGKILL') {
+  for (const pid of pids()) process.kill(pid, signal);
+}
+
+const until = async (what: string, test: () => boolean, ms: number) => {
+  for (let waited = 0; waited < ms; waited += 100) {
+    if (test()) return;
+    await Bun.sleep(100);
+  }
+  fail(`waited ${ms} ms for ${what}`);
 };
 
-const launch = Bun.spawn(
-  [
-    'open',
-    '-g',
-    '-n',
-    '-W',
-    '--env',
-    `SLATE_SAMPLE=${sample}`,
-    '--env',
-    `SLATE_INBOX=${inbox}`,
-    '--env',
-    `SLATE_SCRIPT=record:${seconds * 1000},quit`,
-    bundle,
-  ],
-  { stdout: 'inherit', stderr: 'inherit' },
-);
-const ended = await Promise.race([
-  launch.exited.then(() => true),
-  Bun.sleep(90_000).then(() => false),
-]);
-if (!ended) {
-  endApp();
-  launch.kill();
-  fail('the app did not quit within 90 s');
+/** Launches the app in the background (never taking focus) on the test sample into `inbox` with `script`. */
+const launch = (inbox: string, script: string) =>
+  Bun.spawn(
+    [
+      'open',
+      '-g',
+      '-n',
+      '-W',
+      '--env',
+      `SLATE_SAMPLE=${sample}`,
+      '--env',
+      `SLATE_INBOX=${inbox}`,
+      '--env',
+      `SLATE_SCRIPT=${script}`,
+      bundle,
+    ],
+    { stdout: 'inherit', stderr: 'inherit' },
+  );
+
+const ended = async (app: ReturnType<typeof launch>, what: string) => {
+  const quit = await Promise.race([
+    app.exited.then(() => true),
+    Bun.sleep(90_000).then(() => false),
+  ]);
+  if (!quit) fail(`${what}: the app did not end within 90 s`);
+  await until(`${what}: the app's process to end`, () => pids().length === 0, 10_000);
+};
+
+const streamsOf = (
+  path: string,
+): ReadonlyArray<{ codec_type: string; codec_name: string; duration?: string }> =>
+  JSON.parse(
+    Bun.spawnSync([
+      'ffprobe',
+      '-v',
+      'error',
+      '-show_entries',
+      'stream=codec_type,codec_name,duration',
+      '-of',
+      'json',
+      path,
+    ]).stdout.toString(),
+  ).streams ?? [];
+
+/** Passes when `inbox` holds exactly one take, its video and audio tracks each of a length `fits` takes, and no hidden file. */
+const oneTake = (what: string, inbox: string, fits: (seconds: number) => boolean) => {
+  const names = readdirSync(inbox);
+  const hidden = names.filter((name) => name.startsWith('.'));
+  if (hidden.length > 0) fail(`${what}: hidden files left: ${hidden.join(', ')}`);
+  const takes = names.filter(isTake);
+  if (takes.length !== 1)
+    fail(`${what}: the inbox holds ${takes.length} takes: ${names.join(', ')}`);
+  const take = join(inbox, takes.join(''));
+  const streams = streamsOf(take);
+  const video = streams.filter((s) => s.codec_type === 'video');
+  const audio = streams.filter((s) => s.codec_type === 'audio');
+  if (video.length !== 1 || audio.length !== 1) fail(`${what}: streams ${JSON.stringify(streams)}`);
+  for (const stream of [...video, ...audio]) {
+    const seconds = Number(stream.duration);
+    if (!fits(seconds)) fail(`${what}: ${stream.codec_type} lasts ${seconds} s`);
+  }
+  console.log(
+    `[drive] pass ${what}: take=${takes.join('')} ${streams.map((s) => `${s.codec_type}=${s.codec_name} ${Number(s.duration).toFixed(2)}s`).join(' ')}`,
+  );
+};
+
+const scratchInbox = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'slate-drive-'));
+  scratch.push(dir);
+  return dir;
+};
+
+const partialIn = (inbox: string) => readdirSync(inbox).some(isPartial);
+
+if (pids().length > 0) fail('a Slate from this checkout is already running');
+
+{
+  const inbox = scratchInbox();
+  await ended(launch(inbox, 'record:2000,quit'), 'record and stop');
+  oneTake('record and stop', inbox, (s) => Math.abs(s - 2) <= 0.75);
 }
 
-const names = readdirSync(inbox);
-const takes = names.filter(isTake);
-if (names.some(isPartial)) fail(`a partial file was left: ${names.join(', ')}`);
-if (takes.length !== 1) fail(`the inbox holds ${takes.length} takes: ${names.join(', ')}`);
-const take = join(inbox, takes.join(''));
-const probe = Bun.spawnSync([
-  'ffprobe',
-  '-v',
-  'error',
-  '-show_entries',
-  'stream=codec_type,codec_name,duration',
-  '-of',
-  'json',
-  take,
-]);
-const streams: ReadonlyArray<{ codec_type: string; codec_name: string; duration?: string }> =
-  JSON.parse(probe.stdout.toString()).streams ?? [];
-const video = streams.filter((s) => s.codec_type === 'video');
-const audio = streams.filter((s) => s.codec_type === 'audio');
-if (video.length !== 1 || audio.length !== 1) fail(`streams: ${JSON.stringify(streams)}`);
-for (const stream of [...video, ...audio]) {
-  const length = Number(stream.duration);
-  if (!(Math.abs(length - seconds) <= 0.75))
-    fail(`${stream.codec_type} lasts ${length} s, not about ${seconds} s`);
+{
+  const inbox = scratchInbox();
+  await ended(launch(inbox, 'hold:2500,quit'), 'quit mid-take');
+  oneTake('quit mid-take', inbox, (s) => s >= 1.5);
 }
-console.log(
-  `[drive] pass take=${takes[0]} ${streams.map((s) => `${s.codec_type}=${s.codec_name} ${Number(s.duration).toFixed(2)}s`).join(' ')}`,
-);
-rmSync(inbox, { recursive: true, force: true });
+
+{
+  const inbox = scratchInbox();
+  const app = launch(inbox, 'hold:60000');
+  await until('the take to start', () => partialIn(inbox), 30_000);
+  await Bun.sleep(3000);
+  endApp('SIGTERM');
+  await ended(app, 'SIGTERM mid-take');
+  oneTake('SIGTERM mid-take', inbox, (s) => s >= 1.5);
+}
+
+{
+  const inbox = scratchInbox();
+  const app = launch(inbox, 'hold:60000');
+  await until('the take to start', () => partialIn(inbox), 30_000);
+  await Bun.sleep(4000);
+  endApp('SIGKILL');
+  await ended(app, 'SIGKILL mid-take');
+  if (!partialIn(inbox))
+    fail(`SIGKILL mid-take: no partial was left to recover: ${readdirSync(inbox).join(', ')}`);
+  await ended(launch(inbox, 'quit'), 'relaunch after SIGKILL');
+  oneTake('SIGKILL mid-take, recovered at relaunch', inbox, (s) => s >= 1.5);
+}
+
+for (const dir of scratch) rmSync(dir, { recursive: true, force: true });

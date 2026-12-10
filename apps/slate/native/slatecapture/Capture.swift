@@ -44,9 +44,27 @@ struct Finished: Codable {
   init() {}
 
   private var levelTimer: Timer?
+  private static var ending: [Any] = []
+
+  /// Finishes an open take when the app ends: on quit (Cmd-Q, a terminate) and on SIGTERM.
+  private static func finishOnExit() {
+    guard ending.isEmpty else { return }
+    let quitting = NotificationCenter.default.addObserver(
+      forName: NSApplication.willTerminateNotification, object: nil, queue: nil
+    ) { _ in Engine.shared.finishNow() }
+    signal(SIGTERM, SIG_IGN)
+    let term = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+    term.setEventHandler {
+      Engine.shared.finishNow()
+      exit(0)
+    }
+    term.resume()
+    ending = [quitting, term]
+  }
   private var observers: [NSObjectProtocol] = []
 
   func launch() -> Launch {
+    Capture.finishOnExit()
     let environment = ProcessInfo.processInfo.environment
     return Launch(
       sample: environment["SLATE_SAMPLE"], inbox: environment["SLATE_INBOX"],
@@ -128,9 +146,16 @@ struct Finished: Codable {
     Engine.shared.stopSources()
   }
 
-  /// Starts recording into `path` (a partial name in the inbox).
-  func record(_ path: String) throws {
-    try Engine.shared.record(path: path)
+  /// Starts recording into `path` (a partial name in the inbox); `final` is the take's name should the app end mid-take.
+  func record(_ path: String, _ final: String) throws {
+    try Engine.shared.record(path: path, final: final)
+  }
+
+  /// Whether the file at `path` reads as a movie with a video track and some length.
+  func readable(_ path: String) async -> Bool {
+    let asset = AVURLAsset(url: URL(fileURLWithPath: path))
+    guard let (duration, tracks) = try? await asset.load(.duration, .tracks) else { return false }
+    return duration.seconds > 0 && tracks.contains { $0.mediaType == .video }
   }
 
   /// Stops recording; answers once the file is written whole, or why not.

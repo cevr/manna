@@ -21,6 +21,8 @@ final class Engine: NSObject, @unchecked Sendable, AVCaptureVideoDataOutputSampl
   private var feed: SampleFeed?
 
   private var writer: AVAssetWriter?
+  private var partialPath: String?
+  private var finalPath: String?
   private var videoInput: AVAssetWriterInput?
   private var audioInput: AVAssetWriterInput?
   private var first = CMTime.invalid
@@ -246,11 +248,16 @@ final class Engine: NSObject, @unchecked Sendable, AVCaptureVideoDataOutputSampl
   // MARK: Recording
 
   /// Opens a recording into `path`, a .mov the writer creates; it starts at the next video frame.
-  func record(path: String) throws {
+  /// The movie is written in one-second fragments, so a file cut off (a kill, a crash, power loss)
+  /// still reads up to its last fragment. `final` is where the take goes if the app ends mid-take.
+  func record(path: String, final: String) throws {
     let url = URL(fileURLWithPath: path)
     let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
     writer.shouldOptimizeForNetworkUse = false
+    writer.movieFragmentInterval = CMTime(value: 1, timescale: 1)
     queue.sync {
+      self.partialPath = path
+      self.finalPath = final
       self.videoInput = nil
       self.audioInput = nil
       self.first = .invalid
@@ -273,6 +280,8 @@ final class Engine: NSObject, @unchecked Sendable, AVCaptureVideoDataOutputSampl
         self.writer = nil
         self.videoInput = nil
         self.audioInput = nil
+        self.partialPath = nil
+        self.finalPath = nil
         guard writer.status == .writing else {
           writer.cancelWriting()
           done.resume(returning: Finished(ok: false, seconds: 0, error: writer.error?.localizedDescription ?? "no frames came"))
@@ -287,6 +296,39 @@ final class Engine: NSObject, @unchecked Sendable, AVCaptureVideoDataOutputSampl
         }
       }
     }
+  }
+}
+
+extension Engine {
+  /// Ends a take as the app ends: finishes the writer (waiting up to 10 s) and moves the
+  /// file to the name chosen when the take began, never over another file. A take
+  /// that cannot be moved stays as a partial, which the next launch recovers.
+  func finishNow() {
+    let open: (AVAssetWriter, AVAssetWriterInput?, AVAssetWriterInput?, CMTime, String?, String?)? = queue.sync {
+      guard let writer = self.writer else { return nil }
+      let taken = (writer, self.videoInput, self.audioInput, self.last, self.partialPath, self.finalPath)
+      self.writer = nil
+      self.videoInput = nil
+      self.audioInput = nil
+      self.partialPath = nil
+      self.finalPath = nil
+      return taken
+    }
+    guard let (writer, video, audio, last, partial, final) = open else { return }
+    guard writer.status == .writing, last.isValid else {
+      writer.cancelWriting()
+      if let partial { try? FileManager.default.removeItem(atPath: partial) }
+      return
+    }
+    video?.markAsFinished()
+    audio?.markAsFinished()
+    writer.endSession(atSourceTime: last)
+    let done = DispatchSemaphore(value: 0)
+    writer.finishWriting { done.signal() }
+    _ = done.wait(timeout: .now() + 10)
+    guard writer.status == .completed, let partial, let final else { return }
+    if link(partial, final) == 0 { unlink(partial) }
+    NSLog("%@", "[slate] take.finished-at-exit final=\(final)")
   }
 }
 

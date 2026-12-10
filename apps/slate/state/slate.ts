@@ -3,8 +3,8 @@ import * as Atom from 'effect/reactivity/Atom';
 import type * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 
 import { type Device, type Kind, pick } from './devices';
-import { builtRepository, kept, native, type NativeError } from './native';
-import { abort, type Folder, finish, partialName } from './takes';
+import type { NativeError, Ports } from './ports';
+import { abort, type Folder, finish, nextNumber, partialName, sweep, takeName } from './takes';
 import { roomToRecord, words } from './words';
 
 /** Where the window stands: starting, unable to show a picture (and why), live, recording since a time, or saving. */
@@ -51,23 +51,26 @@ const deviceOf = (source: {
   kind: kinds.find((kind) => kind === source.kind) ?? 'external',
 });
 
-/** The inbox folder through the Swift module. */
-const folder: Folder<NativeError> = {
-  list: native.list,
-  place: native.place,
-  remove: native.remove,
-};
-
 /** Whether a take is open: recording, or being saved. */
 const isBusy = Predicate.or(Predicate.isTagged('Recording'), Predicate.isTagged('Saving'));
 /** Whether the window has settled after a take: live, or unable to show a picture. */
 const isSettled = Predicate.or(Predicate.isTagged('Live'), Predicate.isTagged('Blocked'));
 
+/** An instant on the Mac's own clock, which take names read. */
+const localAt = (millis: number) =>
+  DateTime.makeZonedUnsafe(millis, { timeZone: DateTime.zoneMakeLocal() });
+
 const keys = { camera: 'camera', microphone: 'microphone', inbox: 'inbox' } as const;
 const sample: Device = { id: 'sample', name: 'Test sample', kind: 'sample' };
 
 /** The window's acts over its atoms in `registry`, each an Effect that never fails: a failure is said in the window. */
-export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
+export const makeSlate = (registry: AtomRegistry.AtomRegistry, ports: Ports) => {
+  const { native, kept } = ports;
+  const folder: Folder<NativeError> = {
+    list: native.list,
+    place: native.place,
+    remove: native.remove,
+  };
   const set = <A>(atom: Atom.Writable<A>, value: A) => Effect.sync(() => registry.set(atom, value));
   const get = <A>(atom: Atom.Atom<A>) => Effect.sync(() => registry.get(atom));
   const say = (text: Option.Option<string>) => set(notice, text);
@@ -130,6 +133,11 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
     ),
   );
 
+  /** The device choice again once a take ends, as a device lost mid-take was kept until then (not for the test sample). */
+  const afterTake = Effect.flatMap(get(sampleSource), (running) =>
+    Option.match(running, { onNone: () => refresh, onSome: () => Effect.void }),
+  );
+
   const run = (effect: Effect.Effect<void>) => {
     Effect.runFork(effect);
   };
@@ -143,13 +151,13 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
         yield* abort(folder, partial);
         return yield* say(Option.some(words.failed(ended.reason)));
       }
-      const at = DateTime.makeZonedUnsafe(since, { timeZone: DateTime.zoneMakeLocal() });
-      const path = yield* finish(folder, dir, partial, at);
+      const path = yield* finish(folder, dir, partial, localAt(since));
       const take = { path, name: path.slice(path.lastIndexOf('/') + 1), seconds: ended.seconds };
       yield* Effect.sync(() => registry.update(takes, (list) => [...list, take]));
     }).pipe(
       Effect.catchTag('NativeError', (error) => say(Option.some(words.failed(error.reason)))),
       Effect.ensuring(set(phase, { _tag: 'Live' })),
+      Effect.andThen(afterTake),
     );
 
   const begin = Effect.gen(function* () {
@@ -160,7 +168,8 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
     yield* set(playing, Option.none());
     const since = yield* Clock.currentTimeMillis;
     const partial = `${dir}/${partialName(String(since))}`;
-    yield* native.record(partial);
+    const final = `${dir}/${takeName(localAt(since), nextNumber(yield* native.list(dir)))}`;
+    yield* native.record(partial, final);
     yield* set(phase, { _tag: 'Recording', since, partial });
   }).pipe(Effect.catchTag('NativeError', (error) => say(Option.some(words.failed(error.reason)))));
 
@@ -183,7 +192,7 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
       while (!wanted(yield* get(phase))) yield* Effect.sleep('50 millis');
     });
 
-  /** A launch's script: `record:<ms>` records that long, `quit` quits. */
+  /** A launch's script: `record:<ms>` records that long; `hold:<ms>` starts a take and leaves it open that long; `quit` quits. */
   const script = (text: string) =>
     Effect.forEach(text.split(','), (step) =>
       Effect.gen(function* () {
@@ -195,6 +204,11 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
           yield* press;
           yield* untilPhase(isSettled);
         }
+        if (act === 'hold') {
+          yield* untilPhase((now) => now._tag !== 'Starting');
+          yield* press;
+          yield* Effect.sleep(Number(value ?? '2000'));
+        }
         if (act === 'quit') yield* native.quit;
       }),
     );
@@ -202,7 +216,7 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
   const start = Effect.gen(function* () {
     const launch = yield* native.launch;
     yield* set(sampleSource, launch.sample);
-    const built = Option.map(builtRepository, (repo) => `${repo}/inbox`);
+    const built = Option.map(ports.repository, (repo) => `${repo}/inbox`);
     const remembered = yield* kept.get(keys.inbox);
     const dir = Option.getOrElse(
       Option.orElse(launch.inbox, () => Option.orElse(remembered, () => built)),
@@ -210,9 +224,25 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
     );
     yield* set(inbox, dir);
     yield* native.makeFolder(dir);
+    const now = yield* Clock.currentTimeMillis;
+    const swept = yield* sweep(folder, native, dir, (millis) =>
+      localAt(Option.getOrElse(millis, () => now)),
+    );
+    yield* Effect.sync(() =>
+      registry.update(takes, (list) => [
+        ...list,
+        ...swept.recovered.map((path) => ({
+          path,
+          name: path.slice(path.lastIndexOf('/') + 1),
+          seconds: 0,
+        })),
+      ]),
+    );
+    if (swept.trashed.length > 0) yield* say(Option.some(words.trashed(swept.trashed.length)));
+    const clock = yield* Clock.Clock;
     yield* native.onLevel((dbfs) => {
       registry.set(level, dbfs);
-      registry.set(tick, Effect.runSync(Clock.currentTimeMillis));
+      registry.set(tick, clock.currentTimeMillisUnsafe());
     });
     if (Option.isNone(launch.sample)) yield* native.onSources(() => run(refresh));
     yield* refresh;
@@ -249,6 +279,7 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry) => {
     );
 
   return {
+    effects: { start, press, refresh },
     start: () => run(start),
     chooseCamera: (id: string) => run(choose(keys.camera, id)),
     chooseMicrophone: (id: string) => run(choose(keys.microphone, id)),

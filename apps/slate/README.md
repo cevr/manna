@@ -52,8 +52,19 @@ A take is written to a hidden partial file in the inbox
 `<yyyy>-<mm>-<dd>-<hhmmss>-take-<nnn>.mov` only once the writer has
 finished. The number is one past the highest take number in the folder, and a
 rename never overwrites: a name some other file took first is passed over. A
-take whose writer failed leaves nothing behind. `state/takes.ts` is that
-rule; `state/takes.test.ts` holds it over seeded runs.
+take whose writer failed leaves nothing behind.
+
+Quitting mid-take (Cmd-Q, or a SIGTERM) finishes the take before the app ends
+and moves it to the name chosen when it began. The movie is written in
+one-second fragments, so a take cut off with no chance to finish (a SIGKILL, a
+crash, power loss) still reads up to its last second. At launch every partial
+left in the inbox is recovered: as a take named for when it began when it
+reads as a movie, else moved to the Trash; never deleted, never left.
+`state/takes.ts` is that rule; `state/takes.test.ts` holds it over seeded
+runs.
+
+After each take the camera and microphone are chosen again, so a device lost
+mid-take gives way to one still connected.
 
 ## Code
 
@@ -75,6 +86,8 @@ rule; `state/takes.test.ts` holds it over seeded runs.
 with three variables a normal launch never sets: `SLATE_SAMPLE` (the
 bundled `test/sample.mov` in place of the camera and microphone, so no
 permission is asked), `SLATE_INBOX` (a scratch folder) and `SLATE_SCRIPT`
-(`record:2000,quit`). It passes when the scratch inbox holds one take that
-ffprobe reads as a video and an audio track of about 2 s, and no partial file.
-Nothing plays through the speakers.
+(`record:<ms>`, `hold:<ms>` to leave a take open, `quit`). It runs four
+cases, each into its own scratch inbox: a take recorded and stopped; a quit
+mid-take; a SIGTERM mid-take; a SIGKILL mid-take and a relaunch. Each passes
+when the inbox then holds exactly one take that ffprobe reads as a video and
+an audio track, and no hidden file. Nothing plays through the speakers.

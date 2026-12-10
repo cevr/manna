@@ -25,6 +25,7 @@ import {
   takes,
   tick,
 } from '../state/slate';
+import { builtRepository, kept, native } from '../state/native';
 import { clock, meterFill, words } from '../state/words';
 
 const ink = 'light-dark(#1c1c1e, #f2f2f7)';
@@ -345,7 +346,7 @@ function Window(props: { readonly acts: Acts }) {
 /** The one window: the live picture, the record button, the meter, the pickers, the inbox and the strip of this session's takes. */
 export function Slate() {
   const [registry] = useState(() => AtomRegistry.make());
-  const [acts] = useState(() => makeSlate(registry));
+  const [acts] = useState(() => makeSlate(registry, { native, kept, repository: builtRepository }));
   useEffect(() => acts.start(), [acts]);
   return (
     <RegistryContext.Provider value={registry}>

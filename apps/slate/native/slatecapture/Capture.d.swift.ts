@@ -18,7 +18,8 @@ export declare const Capture: {
   open(camera: string, microphone: string): Promise<string>
   openSample(path: string): Promise<string>
   close(): Promise<void>
-  record(path: string): Promise<void>
+  record(path: string, final: string): Promise<void>
+  readable(path: string): Promise<boolean>
   stop(): Promise<Finished>
   onLevel(listener: (value0: number) => void): () => void
   freeBytes(path: string): Promise<number>

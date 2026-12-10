@@ -1,18 +1,9 @@
 /* oxlint-disable effect/noGlobals, node/no-process-env -- the build bakes the repository in through One's public variable ONE_PUBLIC_SLATE_REPO, which One replaces at compile time. */
-import { Data, Effect, Option } from 'effect';
+import { Effect, Option } from 'effect';
 import { Database } from 'one/database';
 
 import { Capture } from '../native/slatecapture/Capture.swift';
-
-/** A call into the Swift module that failed, with what it was doing. */
-export class NativeError extends Data.TaggedError('NativeError')<{
-  readonly act: string;
-  readonly reason: string;
-}> {
-  override get message() {
-    return this.reason;
-  }
-}
+import { type Ended, type Kept, type Launch, type Native, NativeError } from './ports';
 
 const reasonOf = (cause: unknown) => {
   if (cause instanceof Error) return cause.message;
@@ -25,20 +16,8 @@ const call = <A>(act: string, run: () => Promise<A>) =>
     catch: (cause) => new NativeError({ act, reason: reasonOf(cause) }),
   });
 
-/** What a launch asked for; a normal launch asks for none of it. */
-export interface Launch {
-  readonly sample: Option.Option<string>;
-  readonly inbox: Option.Option<string>;
-  readonly script: Option.Option<string>;
-}
-
-/** How a recording ended: written whole with its length, or why not. */
-export type Ended =
-  | { readonly _tag: 'Written'; readonly seconds: number }
-  | { readonly _tag: 'Broken'; readonly reason: string };
-
 /** The Swift module `native/slatecapture` as Effects. */
-export const native = {
+export const native: Native = {
   launch: Effect.map(
     call('launch', () => Capture.launch()),
     (raw): Launch => ({
@@ -54,7 +33,8 @@ export const native = {
     call('open', () => Capture.open(camera, microphone)),
   openSample: (path: string) => call('openSample', () => Capture.openSample(path)),
   close: call('close', () => Capture.close()),
-  record: (path: string) => call('record', () => Capture.record(path)),
+  record: (path: string, final: string) => call('record', () => Capture.record(path, final)),
+  readable: (path: string) => call('readable', () => Capture.readable(path)),
   stop: Effect.map(
     call('stop', () => Capture.stop()),
     (finished): Ended => {
@@ -80,7 +60,7 @@ export const native = {
 };
 
 /** The choices kept across launches, in One's key-value store. */
-export const kept = {
+export const kept: Kept = {
   get: (key: string) =>
     Effect.sync(() => Option.fromNullishOr(Database.openKeyValue({ name: 'slate' }).getItem(key))),
   set: (key: string, value: string) =>

@@ -1,6 +1,6 @@
 /* oxlint-disable effect/noNodeBuiltinImport -- the law is held on a real scratch folder on disk: hard links, files already there and a rival writer. */
 import { describe, expect, it } from 'bun:test';
-import { DateTime, Effect } from 'effect';
+import { DateTime, Effect, Option } from 'effect';
 import {
   existsSync,
   linkSync,
@@ -14,7 +14,18 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { abort, type Folder, finish, isPartial, isTake, partialName, takeName } from './takes';
+import {
+  abort,
+  type Folder,
+  finish,
+  isPartial,
+  isTake,
+  type Leftovers,
+  partialName,
+  startedAt,
+  sweep,
+  takeName,
+} from './takes';
 
 /** A small seeded generator (mulberry32), so a failing run names its seed. */
 const seeded = (seed: number) => {
@@ -51,6 +62,23 @@ const disk = (rival: (to: string) => void): Folder => ({
 
 const quiet = () => {};
 
+/** Recovery on disk: a file reads as a movie unless it holds 'broken'; the Trash is a folder beside the inbox. */
+const leftoversIn = (trash: string): Leftovers => ({
+  readable: (path) => Effect.sync(() => readFileSync(path, 'utf8') !== 'broken'),
+  trash: (path) =>
+    Effect.sync(() => {
+      const to = join(
+        trash,
+        `${readdirSync(trash).length}-${path.slice(path.lastIndexOf('/') + 1)}`,
+      );
+      linkSync(path, to);
+      unlinkSync(path);
+    }),
+});
+
+/** A recovered take's time: its start's, else a fixed now. */
+const timeOf = (millis: Option.Option<number>) => at(Option.getOrElse(millis, () => december10));
+
 /** Runs `body` in a fresh scratch folder and removes the folder after. */
 const inScratch = (body: (dir: string) => void) => {
   const dir = mkdtempSync(join(tmpdir(), 'slate-takes-'));
@@ -78,7 +106,19 @@ describe('the inbox', () => {
             'old',
           );
         }
+        const trash = mkdtempSync(join(tmpdir(), 'slate-trash-'));
+        const leftovers = leftoversIn(trash);
+        const cut = Math.floor(random() * 4);
+        const left: string[] = [];
+        for (let i = 0; i < cut; i += 1) {
+          const content = ['broken', `cut-${i}`][Math.floor(random() * 2)] ?? 'broken';
+          writeFileSync(join(dir, partialName(String(december10 - 60_000 * (i + 1)))), content);
+          left.push(content);
+        }
+        writeFileSync(join(dir, partialName('not-a-time')), 'cut-unnamed');
+        left.push('cut-unnamed');
         const already = readdirSync(dir).filter(isTake).length;
+        const recoveredAll: string[] = [];
         const placedAll: string[] = [];
         let rivals = 0;
         let clock = december10;
@@ -91,6 +131,9 @@ describe('the inbox', () => {
               rivals += 1;
             }
           });
+          const swept = Effect.runSync(sweep(folder, leftovers, dir, timeOf));
+          recoveredAll.push(...swept.recovered);
+          expect(readdirSync(dir).filter(isPartial)).toEqual([]);
           const count = Math.floor(random() * 6);
           for (let take = 0; take < count; take += 1) {
             const partial = join(dir, partialName(`${seed}-${run}-${take}`));
@@ -109,7 +152,16 @@ describe('the inbox', () => {
         const names = readdirSync(dir);
         expect(new Set(placedAll).size).toBe(placedAll.length);
         for (const placed of placedAll) expect(readFileSync(placed, 'utf8')).toBe('frames');
-        expect(names.filter(isTake).length).toBe(already + placedAll.length + rivals);
+        expect(names.filter(isTake).length).toBe(
+          already + recoveredAll.length + placedAll.length + rivals,
+        );
+        const kept = left.filter((content) => content !== 'broken');
+        expect(recoveredAll.map((path) => readFileSync(path, 'utf8')).toSorted()).toEqual(
+          kept.toSorted(),
+        );
+        const binned = readdirSync(trash).map((name) => readFileSync(join(trash, name), 'utf8'));
+        expect(binned).toEqual(left.filter((content) => content === 'broken'));
+        rmSync(trash, { recursive: true, force: true });
         expect(names.filter(isPartial)).toEqual([]);
         for (const name of foreign) expect(names).toContain(name);
       });
@@ -147,6 +199,32 @@ describe('the inbox', () => {
       const placed = Effect.runSync(finish(disk(quiet), dir, partial, at(december10)));
       expect(placed).toBe(join(dir, '2026-12-10-080000-take-042.mov'));
     });
+  });
+});
+
+describe('a cut take', () => {
+  it('is recovered as a take named for when it began, beside the takes there', () => {
+    inScratch((dir) => {
+      const trash = mkdtempSync(join(tmpdir(), 'slate-trash-'));
+      writeFileSync(join(dir, takeName(at(december10), 4)), 'there');
+      writeFileSync(join(dir, partialName(String(december10 + 60_000))), 'cut');
+      writeFileSync(join(dir, partialName(String(december10 + 120_000))), 'broken');
+      const swept = Effect.runSync(sweep(disk(quiet), leftoversIn(trash), dir, timeOf));
+      expect(swept.recovered).toEqual([join(dir, '2026-12-10-080100-take-005.mov')]);
+      expect(swept.trashed.length).toBe(1);
+      expect(readdirSync(dir).toSorted()).toEqual([
+        '2026-12-10-080000-take-004.mov',
+        '2026-12-10-080100-take-005.mov',
+      ]);
+      expect(readdirSync(trash).length).toBe(1);
+      rmSync(trash, { recursive: true, force: true });
+    });
+  });
+
+  it('reads when it began from its name, and nothing from another name', () => {
+    expect(startedAt(partialName('1796907600000'))).toEqual(Option.some(1_796_907_600_000));
+    expect(startedAt(partialName('x-1'))).toEqual(Option.none());
+    expect(startedAt('2026-12-10-080000-take-004.mov')).toEqual(Option.none());
   });
 });
 

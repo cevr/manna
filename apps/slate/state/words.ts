@@ -15,6 +15,7 @@ export const words = {
     `Slate may not use the ${what.map((w) => w.toLowerCase()).join(' or the ')}. Allow it in System Settings ▸ Privacy & Security ▸ ${what.join(' and ▸ ')}, then quit and reopen Slate.`,
   diskFull: (free: number) =>
     `The disk is nearly full: ${gigabytes(free)} free. Slate starts a take only with ${gigabytes(floorBytes)} free.`,
+  trashed: (count: number) => `Cut-off takes that could not be read went to the Trash: ${count}.`,
   failed: (why: string) => `The take was not saved: ${why}.`,
 } as const;
 
