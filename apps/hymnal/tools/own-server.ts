@@ -28,16 +28,21 @@ export interface Own {
   readonly child: Subprocess;
 }
 
-const lines = async (argv: ReadonlyArray<string>) => {
-  const child = Bun.spawn([...argv], { stdout: 'pipe', stderr: 'ignore' });
-  return (await new Response(child.stdout).text()).split('\n');
-};
+/**
+ * The output lines of `argv`, run to its end with `spawnSync`: an async
+ * spawn's stdout read can wait forever when Bun loses the pipe's end, as it
+ * does with several spawns at once.
+ */
+const lines = (argv: ReadonlyArray<string>) =>
+  Bun.spawnSync([...argv], { stdout: 'pipe', stderr: 'ignore' })
+    .stdout.toString()
+    .split('\n');
 
 /** Each process listening on TCP `port`, with the addresses it listens on. */
 export const listeners = async (port: number): Promise<ReadonlyArray<Listener>> => {
   const byPid = new Map<number, Array<string>>();
   let pid = 0;
-  for (const line of await lines(['lsof', '-nPbw', `-iTCP:${port}`, '-sTCP:LISTEN', '-Fpn'])) {
+  for (const line of lines(['lsof', '-nPbw', `-iTCP:${port}`, '-sTCP:LISTEN', '-Fpn'])) {
     if (line.startsWith('p')) {
       pid = Number(line.slice(1));
       byPid.set(pid, byPid.get(pid) ?? []);
@@ -48,7 +53,7 @@ export const listeners = async (port: number): Promise<ReadonlyArray<Listener>> 
 };
 
 const cwdOf = async (pid: number) =>
-  (await lines(['lsof', '-bw', '-a', '-p', String(pid), '-d', 'cwd', '-Fn']))
+  lines(['lsof', '-bw', '-a', '-p', String(pid), '-d', 'cwd', '-Fn'])
     .find((l) => l.startsWith('n'))
     ?.slice(1) ?? 'unknown';
 
@@ -68,7 +73,7 @@ export const answers = (port: number, host = '127.0.0.1', withinMs = 1000): Prom
 /** `root` and every process descended from it. */
 export const tree = async (root: number): Promise<ReadonlySet<number>> => {
   const children = new Map<number, Array<number>>();
-  for (const line of await lines(['ps', '-A', '-o', 'pid=,ppid='])) {
+  for (const line of lines(['ps', '-A', '-o', 'pid=,ppid='])) {
     const [pid, ppid] = line.trim().split(/\s+/).map(Number);
     if (pid === undefined || ppid === undefined || Number.isNaN(pid)) continue;
     children.set(ppid, [...(children.get(ppid) ?? []), pid]);
@@ -213,7 +218,7 @@ export const watch = (
 const running = async (pids: ReadonlyArray<number>, group: number) => {
   const live = new Set<number>();
   let grouped = false;
-  for (const line of await lines(['ps', '-A', '-o', 'pid=,pgid=,stat='])) {
+  for (const line of lines(['ps', '-A', '-o', 'pid=,pgid=,stat='])) {
     const [pid, pgid, stat] = line.trim().split(/\s+/);
     if (stat === undefined || stat.startsWith('Z')) continue;
     live.add(Number(pid));

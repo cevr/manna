@@ -756,6 +756,10 @@ const steps = [...new Set([...a.keys(), ...b.keys()])].map((name) => {
     seenB.errors.length === 0;
   return { step: name, ok, a: seenA, b: seenB };
 });
+if (steps.length === 0) {
+  console.error(`web-parity: --steps ${only.source} matches no step`);
+  await end(1);
+}
 const failed = steps.filter((s) => !s.ok);
 console.log(
   JSON.stringify(
