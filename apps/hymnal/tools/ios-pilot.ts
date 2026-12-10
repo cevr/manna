@@ -138,14 +138,13 @@ try {
   for (const scheme of ['light', 'dark'] as const) {
     await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
     await open();
-    /** Hymn 100 is open once its page's navigation bar shows (the home list has none): the system asks before it opens the link, so its prompt is accepted until then, and the link is sent again once if it never came. */
+    /** Hymn 100 is open once its page's navigation bar shows (the home list has none). agent-device hands the link over, answers the system's "Open in" prompt and reports a link the simulator never took; the link is sent again once if the page never showed. */
     const hymnShown = async () => (await nodes()).some((n) => n.type === 'NavigationBar');
     for (let sent = 0; sent < 2 && !(await hymnShown()); sent++) {
-      await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
-      for (let i = 0; i < 20 && !(await hymnShown()); i++) {
-        await drive(['alert', 'accept']);
-        await Bun.sleep(500);
-      }
+      const handed = await drive(['open', app, 'hymnal://hymns/100']);
+      for (let i = 0; i < 20 && !(await hymnShown()); i++) await Bun.sleep(500);
+      if (!(await hymnShown()))
+        console.log(`deep link ${scheme} send ${sent}: ${handed.slice(0, 300)}`);
     }
     const shown = await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
     if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);

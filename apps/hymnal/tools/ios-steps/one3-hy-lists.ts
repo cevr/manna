@@ -687,10 +687,13 @@ async function recentScreen(kit: Kit) {
     firstPushed = header;
     break;
   }
+  /** Hymn 3's title, or the part of it the screen's edge has not cut yet: three marks or more, all but the last starting the title (Vision reads the cut letter as any mark: "Goc", "God Himself Is \\"). */
+  const titleLike = (line: string) =>
+    line.length >= 3 && 'God Himself Is With Us'.startsWith(line.slice(0, -1));
   const fromRecent = await back();
   report(
     "lists: the hymn's title is in the header on the push's first frame",
-    firstPushed.split(' | ').some((line) => line.startsWith('God')),
+    firstPushed.split(' | ').some(titleLike),
     `${frames.length} frames, header at rest=${resting} first pushed=${firstPushed}`,
   );
   report(
