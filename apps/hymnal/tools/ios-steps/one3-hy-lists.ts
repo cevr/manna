@@ -690,7 +690,9 @@ async function recentScreen(kit: Kit) {
   const fromRecent = await back();
   report(
     "lists: the hymn's title is in the header on the push's first frame",
-    firstPushed.includes('God Himself'),
+    firstPushed
+      .split(' | ')
+      .some((line) => line.length >= 6 && 'God Himself Is With Us'.startsWith(line)),
     `${frames.length} frames, header at rest=${resting} first pushed=${firstPushed}`,
   );
   report(
