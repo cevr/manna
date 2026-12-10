@@ -1,11 +1,11 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- a browser drive's steps, a host boundary: they drive Chromium one step after another through Playwright's promises, as tools/web-parity.ts does. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction -- a browser drive's steps, a host boundary: they drive Chromium one step after another through Playwright's promises, as tools/web-parity.ts does. */
 
 /**
  * The dials' parity steps (unit one3-hy-dials), run by `tools/web-parity.ts`
  * on both targets and compared there, named `dials any: <what>`
  * (`--steps '^dials '`): with chords on, hymn 100's key button and its
  * state (`aria-expanded`) shut, open after a click and shut after another,
- * the key and capo dials it opens (names and values). The sheet's dials are
+ * the key and capo dials it opens (names and values), gone once the close ends. The sheet's dials are
  * the iPhone's checks (`tools/ios-steps/one3-hy-dials.ts`).
  */
 
@@ -41,7 +41,7 @@ export async function dialsSteps({ browser, base, step, settle }: Drive) {
           .join(', '),
       );
     await keyButton(page).click();
-    await page.waitForTimeout(900);
+    await page.getByRole('slider').first().waitFor({ state: 'detached', timeout: 3000 });
     return `expanded ${shut} → ${open} → ${await expanded(page)} | dials ${dials} | after ${await page.getByRole('slider').count()} sliders`;
   });
   await context.close();

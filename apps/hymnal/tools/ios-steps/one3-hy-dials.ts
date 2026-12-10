@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch -- a simulator drive, a host boundary: it drives the pilot through agent-device one step after another and reads its tree and screenshots, as tools/ios-pilot.ts does. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary, effect/noTryCatch -- a simulator drive, a host boundary: it drives the pilot through agent-device one step after another and reads its tree and screenshots, as tools/ios-pilot.ts does. */
 
 /**
  * The dials' iOS checks (unit one3-hy-dials), run by `tools/ios-pilot.ts`
