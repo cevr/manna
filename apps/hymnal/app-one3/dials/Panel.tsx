@@ -46,6 +46,28 @@ export const panelLook = {
   boxShadow: '0 6px 10px rgb(from var(--shadow) r g b / 14%)',
 } as const;
 
+/**
+ * The popover's edge as a fill one point wide round the panel rather than
+ * a border: on One 3 iOS a border stays drawn whole while an ancestor's
+ * motion fades the box, and the panel fades out over its close.
+ */
+const ringLook = {
+  padding: 1,
+  borderRadius: panelLook.borderRadius,
+  backgroundColor: panelLook.borderColor,
+  boxShadow: panelLook.boxShadow,
+} as const;
+
+/** The panel inside its ring: `panelLook` with no border or shadow of its own. */
+const ringedLook = {
+  display: panelLook.display,
+  flexDirection: panelLook.flexDirection,
+  padding: panelLook.padding,
+  gap: panelLook.gap,
+  borderRadius: panelLook.borderRadius - 1,
+  backgroundColor: panelLook.backgroundColor,
+} as const;
+
 /** The panel as a surface: its rows stand on it with no fill of their own. */
 export function DialPanel({
   testID,
@@ -67,7 +89,9 @@ const Staggered = createContext(false);
 /**
  * The panel over the bar, open while `open`: it springs out of the key
  * button, whose centre is `keyAt` points from the panel's left edge and
- * `below` points under the panel's bottom edge.
+ * `below` points under the panel's bottom edge. Its height, for that
+ * origin, is its laid-out one (`clientHeight`), not the drawn one the
+ * spring scales.
  */
 export function DialPopover({
   open,
@@ -93,7 +117,7 @@ export function DialPopover({
   const panel = useRef<HTMLDivElement | null>(null);
   const [height, setHeight] = useState(2 * DETENT + ROW_GAP + 2 * PANEL_PAD + 2);
   useLayoutEffect(() => {
-    const now = panel.current?.getBoundingClientRect().height ?? height;
+    const now = panel.current?.clientHeight ?? height;
     if (now !== height && now > 0) setHeight(now);
   });
   useEffect(() => {
@@ -119,12 +143,15 @@ export function DialPopover({
       data-testid="dials-panel"
       motion={{ opacity: pose.opacity, translateY: pose.translateY, scale: pose.scale }}
       style={{
-        ...panelLook,
         transformOrigin: `${keyAt}px ${height + below}px`,
         pointerEvents: pick(open, 'auto', 'none'),
       }}
     >
-      <Staggered value={!reduced}>{pick(open, children, last.current)}</Staggered>
+      <div style={ringLook}>
+        <div style={ringedLook}>
+          <Staggered value={!reduced}>{pick(open, children, last.current)}</Staggered>
+        </div>
+      </div>
     </div>
   );
 }

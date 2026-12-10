@@ -5,7 +5,10 @@
  * A finger drags the row sideways and flings it; let go, the row glides on
  * and snaps to a detent (`~/player/dial`, v2's physics, shared). A dial
  * either wraps (the keys) or stops at its ends (the capo, the tempo, the
- * placement), where a drag stops and cues a wall.
+ * placement), where a drag stops and cues a wall. The row's span is its
+ * laid-out width (`clientWidth`), not its drawn one: the popover springs
+ * open scaled, and a span read through that scale set the stop at the
+ * notch off it.
  *
  * Each stop is drawn by its distance from the notch, as v2 draws it: the
  * stop at the notch 1.3 times its neighbours' size, the stops fading toward
@@ -267,7 +270,7 @@ function Dial<A>(props: DialProps<A>) {
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const windowRef = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
-    const width = windowRef.current?.getBoundingClientRect().width ?? 0;
+    const width = windowRef.current?.clientWidth ?? 0;
     if (width !== span) setSpan(width);
   });
 

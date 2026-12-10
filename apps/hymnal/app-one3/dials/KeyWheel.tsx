@@ -168,6 +168,7 @@ function Place({
   }, [item, items, clock, released, reduced, picked, grown]);
   return (
     <div
+      aria-hidden
       data-testid={`key-wheel-place-${item}`}
       motion={{
         opacity: pose.opacity,
@@ -200,6 +201,7 @@ function Ray({ item, items, at, clock, released, reduced, picked }: Clocked) {
   }, [item, items, clock, released, reduced, picked]);
   return (
     <div
+      aria-hidden
       style={{
         position: 'absolute',
         left: at.x,

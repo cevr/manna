@@ -29,7 +29,7 @@
  * open the `#` gives way (`useRaised`).
  */
 
-import { Match, Option } from 'effect';
+import { Option } from 'effect';
 import { Gestures, useGesture } from 'one/gestures';
 import { useDerive, useValue, type Value, Values } from 'one/values';
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -61,7 +61,7 @@ import { KeyWheel } from './KeyWheel';
 import { DialPopover } from './Panel';
 import { type BoundThumb, useThumb } from './reader';
 import { keyActions } from './actions';
-import { pressCue } from './rules';
+import { eventOf, pressCue } from './rules';
 
 /** The hymn number the key model is held on off a hymn page: no hymn has it, so it has no chords and no dials. */
 const NO_PAGE = 0;
@@ -159,17 +159,7 @@ export function KeyControl({
       pick(now.current.reduced, Values.timing(1, LET_GO), Values.spring(1, SPRING_OUT)),
     );
   };
-  const choose = (item: Item) => {
-    const model = now.current.bound;
-    Match.value(item).pipe(
-      Match.when('tuner', () => model.send(ThumbEvent.Tune())),
-      Match.when('keyDown', () => model.send(ThumbEvent.StepKey({ by: -1 }))),
-      Match.when('keyUp', () => model.send(ThumbEvent.StepKey({ by: 1 }))),
-      Match.when('reset', () => model.send(ThumbEvent.Reset())),
-      Match.when('chords', () => model.send(ThumbEvent.Hold())),
-      Match.exhaustive,
-    );
-  };
+  const choose = (item: Item) => now.current.bound.send(eventOf(item));
   const run = (out: Out) =>
     Out.$match(out, {
       Tap: () => now.current.bound.send(ThumbEvent.Tap()),

@@ -8,12 +8,13 @@
  * slower curve (`followOf`).
  */
 
-import { Option } from 'effect';
+import { Match, Option } from 'effect';
 
 import type { Cue } from '~/feel/cue';
 import { plain } from '~/feel/cue';
 import { DETENT, type Detents, ownDetent } from '~/player/dial';
-import { Out } from '~/player/wheel';
+import { ThumbEvent } from '~/player/thumb';
+import { type Item, Out } from '~/player/wheel';
 
 import { pick } from '../player/pick';
 
@@ -90,3 +91,14 @@ export const resetCue: Cue = plain('reset');
 
 /** The cue the tempo's `Tap` tells at each press: `press`. */
 export const tapCue: Cue = plain('press');
+
+/** What picking a wheel's `item`, or VoiceOver's action of that name on the key button, asks of the key model. */
+export const eventOf = (item: Item): ThumbEvent =>
+  Match.value(item).pipe(
+    Match.when('tuner', () => ThumbEvent.Tune()),
+    Match.when('keyDown', () => ThumbEvent.StepKey({ by: -1 })),
+    Match.when('keyUp', () => ThumbEvent.StepKey({ by: 1 })),
+    Match.when('reset', () => ThumbEvent.Reset()),
+    Match.when('chords', () => ThumbEvent.Hold()),
+    Match.exhaustive,
+  );

@@ -3,10 +3,11 @@ import { Option } from 'effect';
 
 import { DETENT } from '~/player/dial';
 import { actionsOf } from '~/player/keyactions';
+import { ThumbEvent } from '~/player/thumb';
 import { Out } from '~/player/wheel';
 
 import { FROM_SCALE, panelPose, REDUCED_FADE, ROW_FADE, ROW_STAGGER, rowFrames } from './motion';
-import { followOf, nudgeOf, pressCue, resetCue, stopPose, tapCue, turnOf } from './rules';
+import { eventOf, followOf, nudgeOf, pressCue, resetCue, stopPose, tapCue, turnOf } from './rules';
 
 const keys = { name: 'key', count: 12, wrap: true } as const;
 const capo = { name: 'capo', count: 12, wrap: false } as const;
@@ -116,5 +117,15 @@ describe("the key button's VoiceOver actions (I12)", () => {
   });
   test('with chords off: Turn chords on alone', () => {
     expect(actionsOf(false, false, false).map((a) => a.label)).toEqual(['Turn chords on']);
+  });
+});
+
+describe("each VoiceOver action, and each wheel pick, asks the key model as v2's does (I12, G10)", () => {
+  test('Key down and Key up step a semitone, Reset key resets, the chords action holds, Open tuner tunes', () => {
+    expect(eventOf('keyDown')).toEqual(ThumbEvent.StepKey({ by: -1 }));
+    expect(eventOf('keyUp')).toEqual(ThumbEvent.StepKey({ by: 1 }));
+    expect(eventOf('reset')).toEqual(ThumbEvent.Reset());
+    expect(eventOf('chords')).toEqual(ThumbEvent.Hold());
+    expect(eventOf('tuner')).toEqual(ThumbEvent.Tune());
   });
 });
