@@ -676,8 +676,9 @@ async function recentScreen(kit: Kit) {
   const headerOf = async (png: string) => (await read(png, 50, 112)).map((l) => l.text).join(' | ');
   const resting = frames[0] ? await headerOf(frames[0]) : 'no frames';
   const rest = new Set(resting.split(' | '));
-  /** A line the resting bar reads, or a partial read of one as it slides away (its first three letters). */
-  const restLike = (line: string) => [...rest].some((r) => r.slice(0, 3) === line.slice(0, 3));
+  /** A line the resting bar reads, or a partial read of one as it slides away: its first three letters, or any piece of it cut at the screen's edge. */
+  const restLike = (line: string) =>
+    [...rest].some((r) => r.slice(0, 3) === line.slice(0, 3) || r.includes(line));
   /** The first frame whose header reads a line of three letters or more unlike the resting header's: the push's first frame (a stray letter Vision reads is no line). */
   let firstPushed = 'none';
   for (const frame of frames) {
