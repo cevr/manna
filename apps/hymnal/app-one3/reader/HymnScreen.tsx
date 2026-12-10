@@ -5,6 +5,7 @@
  */
 
 import { Option } from 'effect';
+import { Stack } from 'one';
 import { Scroll } from 'one/ui';
 
 import type { HymnText } from '~/hymns/hymns';
@@ -34,6 +35,7 @@ export function HymnScreen({
         backgroundColor: 'var(--ground)',
       }}
     >
+      <Stack.Screen options={{ title: hymnTitle(number, hymn) }} />
       {onWeb && <BackHeader href="/" title="Hymns" />}
       {Option.match(hymn, { onNone: () => <></>, onSome: (h) => <Visited number={h.number} /> })}
       <Scroll style={{ flex: 1, minHeight: 0 }}>
