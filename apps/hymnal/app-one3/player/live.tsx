@@ -14,7 +14,7 @@
 import { useAtomMount, useAtomSet, useAtomValue } from '@effect/atom-react';
 import { Effect, Layer, Option, SubscriptionRef } from 'effect';
 import { One, usePathname } from 'one';
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect } from 'react';
 
 import { book } from '~/follow/book';
 import { counted } from '~/follow/seeks';
@@ -91,7 +91,7 @@ export function LivePlayer({ children }: { readonly children: ReactNode }) {
   const invalidate = useAtomSet(player.hold.send);
   const path = usePathname();
   const setShown = useAtomSet(shownPage);
-  useEffect(() => {
+  useLayoutEffect(() => {
     setShown((before) => shownAfter(before, path, hymnAt, !onWeb));
     invalidate(HoldCommand.Invalidate({ reason: 'route' }));
   }, [path, setShown, invalidate]);
