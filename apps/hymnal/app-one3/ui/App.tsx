@@ -19,6 +19,7 @@ import { LivePlayer } from '../player/live';
 import { BarRoom, PlayerBar } from '../player/Bar';
 import { playerScreen } from '../player/screen';
 import { settings } from '../state/store';
+import { hymnOptions } from './hymnOptions';
 import { schemeShowing } from './scheme';
 import { Shell } from './Shell';
 
@@ -30,7 +31,7 @@ function Screens() {
         <Stack.Header.Title style={{ color: roles.ink }} />
       </Stack.Header>
       <Stack.Screen name="index" options={{ title: 'Hymns', headerShown: false }} />
-      <Stack.Screen name="hymns/[number]" options={{ title: '' }} />
+      <Stack.Screen name="hymns/[number]" options={hymnOptions} />
       <Stack.Screen name="player" options={playerScreen} />
     </Stack>
   );

@@ -1,6 +1,6 @@
 /**
  * A hymn's page on One 3: its section and first passage as a quiet line,
- * its number and title, a notice while chords are on and the hymn has none,
+ * its number and title with the `Favourite` button at the row's end, a notice while chords are on and the hymn has none,
  * then each stanza under its number and the refrain, marked and set in, each
  * time it is sung. Each sung line is its words, a muted hyphen between the
  * syllables of a word, and with chords on, each chord over the syllable it
@@ -25,6 +25,7 @@ import { styled } from '~/hymns/simple';
 import { headLine } from '~/reader/head-line';
 import { readingStyle, type ReadingStyle } from '~/reader/reading';
 
+import { FavouriteButton } from '../lists/FavouriteButton';
 import { settings } from '../state/store';
 import { sansFamily, serifFamily } from '../ui/platform';
 import { type Box, type LineWord, pageOf, type PageSection } from './lines';
@@ -74,25 +75,39 @@ export function HymnPage({ hymn }: { readonly hymn: HymnText }) {
           {headLine(hymn.topic, referencesOf(hymn.number))}
           <span style={{ whiteSpace: 'pre', color: 'var(--accent)' }}>{'  ›'}</span>
         </p>
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'baseline',
-            gap: 10,
-            fontSize: 22,
-          }}
-        >
-          <span
-            style={{ fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: 'var(--accent)' }}
+        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'baseline',
+              gap: 10,
+              flexShrink: 1,
+              fontSize: 22,
+            }}
           >
-            {hymn.number}
-          </span>
-          <h1
-            style={{ flexShrink: 1, margin: 0, fontSize: 22, fontWeight: 700, color: 'var(--ink)' }}
-          >
-            {hymn.title}
-          </h1>
+            <span
+              style={{
+                fontWeight: 600,
+                fontVariantNumeric: 'tabular-nums',
+                color: 'var(--accent)',
+              }}
+            >
+              {hymn.number}
+            </span>
+            <h1
+              style={{
+                flexShrink: 1,
+                margin: 0,
+                fontSize: 22,
+                fontWeight: 700,
+                color: 'var(--ink)',
+              }}
+            >
+              {hymn.title}
+            </h1>
+          </div>
+          <FavouriteButton number={hymn.number} />
         </div>
       </header>
       {on && Option.isNone(chords) && (
