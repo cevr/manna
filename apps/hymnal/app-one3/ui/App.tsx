@@ -13,34 +13,15 @@
 import { RegistryProvider, useAtomValue } from '@effect/atom-react';
 import { Stack, useSystemScheme } from 'one';
 
-import { hymnAt } from '~/hymns/hymns';
 import { theme } from '~/theme';
 
 import { LivePlayer } from '../player/live';
 import { BarRoom, PlayerBar } from '../player/Bar';
-import { pick } from '../player/pick';
 import { playerScreen } from '../player/screen';
-import { hymnTitle } from '../reader/HymnScreen';
-import { onWeb } from './platform';
 import { settings } from '../state/store';
+import { hymnOptions } from './hymnOptions';
 import { schemeShowing } from './scheme';
 import { Shell } from './Shell';
-
-/** A hymn's screen options from its route's number on a phone: its title is in the options the push carries, so UIKit's header has it from the push's first frame. The web draws its own header (`BackHeader`) and keeps the page's own title. */
-const hymnScreen = ({
-  route,
-}: {
-  readonly route: { readonly params: Record<string, string | string[]> };
-}) => {
-  const number = String(route.params['number'] ?? '');
-  return { title: hymnTitle(number, hymnAt(number)) };
-};
-
-const hymnOptions = pick<{ readonly title: string } | typeof hymnScreen>(
-  onWeb,
-  { title: '' },
-  hymnScreen,
-);
 
 function Screens() {
   const roles = theme[schemeShowing(useAtomValue(settings.appearance), useSystemScheme())];
