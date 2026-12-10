@@ -6,7 +6,16 @@ import { actionsOf } from '~/player/keyactions';
 import { ThumbEvent } from '~/player/thumb';
 import { Out } from '~/player/wheel';
 
-import { FROM_SCALE, panelPose, REDUCED_FADE, ROW_FADE, ROW_STAGGER, rowFrames } from './motion';
+import {
+  CLOSE,
+  FROM_SCALE,
+  OPEN,
+  panelPose,
+  REDUCED_FADE,
+  ROW_FADE,
+  ROW_STAGGER,
+  rowFrames,
+} from './motion';
 import { eventOf, followOf, nudgeOf, pressCue, resetCue, stopPose, tapCue, turnOf } from './rules';
 
 const keys = { name: 'key', count: 12, wrap: true } as const;
@@ -65,7 +74,7 @@ describe('a stop drawn by its distance from the notch (I5)', () => {
   });
 });
 
-describe("the dials' popover in motion (I1, I18, Q5)", () => {
+describe("the dials' popover in motion (I1, I18, Q3, Q5)", () => {
   test('it opens from 0.55 of its size, 10 points low, solid by 0.4 of the way', () => {
     expect(panelPose(0, true, false)).toEqual({ opacity: 0, translateY: 10, scale: FROM_SCALE });
     expect(panelPose(0.2, true, false).opacity).toBeCloseTo(0.5);
@@ -74,6 +83,16 @@ describe("the dials' popover in motion (I1, I18, Q5)", () => {
   });
   test('closing it fades over the whole way back', () => {
     expect(panelPose(0.2, false, false).opacity).toBeCloseTo(0.2);
+  });
+  test("its springs are v2's (Q3): the open 0.4 s with bounce 0.3, the close 0.35 s with none", () => {
+    const spring = (duration: number, bounce: number) => ({
+      stiffness: ((2 * Math.PI) / duration) ** 2,
+      damping: (4 * Math.PI * (1 - bounce)) / duration,
+    });
+    expect(OPEN.stiffness).toBeCloseTo(spring(0.4, 0.3).stiffness, 0);
+    expect(OPEN.damping).toBeCloseTo(spring(0.4, 0.3).damping, 0);
+    expect(CLOSE.stiffness).toBeCloseTo(spring(0.35, 0).stiffness, 0);
+    expect(CLOSE.damping).toBeCloseTo(spring(0.35, 0).damping, 0);
   });
   test('with Reduce Motion it is a fade alone', () => {
     expect(panelPose(0.3, true, true)).toEqual({ opacity: 0.3, translateY: 0, scale: 1 });
