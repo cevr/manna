@@ -1,7 +1,12 @@
 /**
  * The reader's settings, kept in a key-value store: the device's own on a
  * phone and the web (`src/store.ts`), or one a test hands in. A setting
- * survives a restart because `Atom.kvs` writes it through.
+ * survives a restart because `Atom.kvs` writes it through. Each stored
+ * setting lives as long as the app (`Atom.keepAlive`): one dropped when no
+ * mounted reader holds it is built again from the store at its next read,
+ * and on One 3 a page that reads one first in a navigation render longer
+ * than a frame (a hymn with chords on) had its render restarted by each
+ * build, so it never opened.
  *
  * A static web page is rendered with each default, so hydration reads the
  * default too and the stored value comes in the render after it; reading the
@@ -41,9 +46,11 @@ export const settingsOn = (store: Layer.Layer<KeyValueStore.KeyValueStore>) => {
     schema: S,
     initial: S['Type'],
   ) =>
-    Atom.withServerValue(
-      Atom.kvs({ runtime, key, schema, defaultValue: () => initial, mode: 'sync' }),
-      () => initial,
+    Atom.keepAlive(
+      Atom.withServerValue(
+        Atom.kvs({ runtime, key, schema, defaultValue: () => initial, mode: 'sync' }),
+        () => initial,
+      ),
     );
   const placement = setting('chords.placement', Placement, 'beat');
   const placementFor = Atom.family((number: number) =>
