@@ -145,16 +145,24 @@ try {
     if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);
     await Bun.sleep(800);
     if (scheme === 'light') {
-      const raw: Node[] = (await drive(['snapshot', '--raw']))
-        .split('\n')
-        .filter((l) => l.startsWith('{"index"'))
-        .map((l) => JSON.parse(l));
-      const heads = raw
-        .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
-        .map((group) => ({
-          group: group.label,
-          head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
-        }));
+      /** The hymn's stanza groups and their headings, read until the page shows them (up to 10 s): the title the wait found may be hymn 100's row on the home list's Recent shelf, under a push still on its way. */
+      const stanzaHeads = async () => {
+        const raw: Node[] = (await drive(['snapshot', '--raw']))
+          .split('\n')
+          .filter((l) => l.startsWith('{"index"'))
+          .map((l) => JSON.parse(l));
+        return raw
+          .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
+          .map((group) => ({
+            group: group.label,
+            head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
+          }));
+      };
+      let heads = await stanzaHeads();
+      for (let i = 0; i < 20 && heads.length === 0; i++) {
+        await Bun.sleep(500);
+        heads = await stanzaHeads();
+      }
       report(
         'stanza headings named as v2 names them',
         heads.length > 0 && heads.every(({ group, head }) => head === group),
