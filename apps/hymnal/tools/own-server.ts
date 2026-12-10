@@ -70,14 +70,19 @@ export const answers = (port: number, host = '127.0.0.1', withinMs = 1000): Prom
     Bun.sleep(withinMs).then(() => false),
   ]);
 
-/** `root` and every process descended from it. */
-export const tree = async (root: number): Promise<ReadonlySet<number>> => {
+/** Every process: its parent, its group and whether it still runs (a zombie does not). */
+const processes = () =>
+  lines(['ps', '-A', '-o', 'pid=,ppid=,pgid=,stat=']).flatMap((line) => {
+    const [pid, ppid, pgid, stat] = line.trim().split(/\s+/);
+    if (stat === undefined) return [];
+    return [
+      { pid: Number(pid), ppid: Number(ppid), pgid: Number(pgid), running: !stat.startsWith('Z') },
+    ];
+  });
+
+const treeIn = (all: ReturnType<typeof processes>, root: number): ReadonlySet<number> => {
   const children = new Map<number, Array<number>>();
-  for (const line of lines(['ps', '-A', '-o', 'pid=,ppid='])) {
-    const [pid, ppid] = line.trim().split(/\s+/).map(Number);
-    if (pid === undefined || ppid === undefined || Number.isNaN(pid)) continue;
-    children.set(ppid, [...(children.get(ppid) ?? []), pid]);
-  }
+  for (const { pid, ppid } of all) children.set(ppid, [...(children.get(ppid) ?? []), pid]);
   const seen = new Set<number>([root]);
   const queue = [root];
   for (let pid = queue.pop(); pid !== undefined; pid = queue.pop())
@@ -88,6 +93,9 @@ export const tree = async (root: number): Promise<ReadonlySet<number>> => {
       }
   return seen;
 };
+
+/** `root` and every process descended from it. */
+export const tree = async (root: number): Promise<ReadonlySet<number>> => treeIn(processes(), root);
 
 const named = async (port: number, found: ReadonlyArray<Listener>) =>
   found.length === 0
@@ -102,16 +110,14 @@ const named = async (port: number, found: ReadonlyArray<Listener>) =>
       ).join('\n');
 
 /**
- * The line naming what holds `port`, or undefined when nothing listens or
- * answers there. The listeners are read after the connect, so one that binds
- * between the two is named.
+ * The line naming what answers on 127.0.0.1:`port`, or undefined when
+ * nothing does. What does not answer there cannot take a drive's requests,
+ * which go to 127.0.0.1; a listener on another address is refused by
+ * `check` once the server is up. The listeners are read after the connect,
+ * so one that binds between the two is named.
  */
-export const taken = async (port: number): Promise<string | undefined> => {
-  const answered = await answers(port);
-  const found = await listeners(port);
-  if (found.length > 0 || answered) return await named(port, found);
-  return undefined;
-};
+export const taken = async (port: number): Promise<string | undefined> =>
+  (await answers(port)) ? await named(port, await listeners(port)) : undefined;
 
 /**
  * Whether `own`'s server listens yet; throws when a listener on its port is
@@ -214,17 +220,13 @@ export const watch = (
   };
 };
 
-/** Of `pids`, those still running (a zombie is not), and whether any process of `group` still runs. */
-const running = async (pids: ReadonlyArray<number>, group: number) => {
-  const live = new Set<number>();
-  let grouped = false;
-  for (const line of lines(['ps', '-A', '-o', 'pid=,pgid=,stat='])) {
-    const [pid, pgid, stat] = line.trim().split(/\s+/);
-    if (stat === undefined || stat.startsWith('Z')) continue;
-    live.add(Number(pid));
-    if (Number(pgid) === group) grouped = true;
-  }
-  return { pids: pids.filter((pid) => live.has(pid)), grouped };
+/** Of `pids`, those still running, and whether any process of `group` still runs. */
+const running = (all: ReturnType<typeof processes>, pids: ReadonlyArray<number>, group: number) => {
+  const live = all.filter((p) => p.running);
+  return {
+    pids: pids.filter((pid) => live.some((p) => p.pid === pid)),
+    grouped: live.some((p) => p.pgid === group),
+  };
 };
 
 const signal = (pids: Iterable<number>, sig: NodeJS.Signals) => {
@@ -243,12 +245,13 @@ const signal = (pids: Iterable<number>, sig: NodeJS.Signals) => {
  */
 export const stop = async (own: Own, graceMs = 5000): Promise<void> => {
   const group = own.child.pid;
-  const pids = [...(await tree(own.child.pid))];
+  const pids = [...treeIn(processes(), own.child.pid)];
   signal([-group, ...pids], 'SIGTERM');
-  for (const end = Date.now() + graceMs; Date.now() < end; await Bun.sleep(50)) {
-    const left = await running(pids, group);
+  for (const end = Date.now() + graceMs; Date.now() < end;) {
+    await Bun.sleep(25);
+    const left = running(processes(), pids, group);
     if (left.pids.length === 0 && !left.grouped) return;
   }
-  const left = await running(pids, group);
+  const left = running(processes(), pids, group);
   signal([...(left.grouped ? [-group] : []), ...left.pids], 'SIGKILL');
 };

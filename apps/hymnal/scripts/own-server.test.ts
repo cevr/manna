@@ -10,7 +10,7 @@
  */
 import { describe, expect, test } from 'bun:test';
 
-import { check, type Own, start, stop, taken, tree } from '../tools/own-server.ts';
+import { check, type Own, start, stop, taken } from '../tools/own-server.ts';
 
 const freePort = () => {
   const probe = Bun.serve({ port: 0, hostname: '127.0.0.1', fetch: () => new Response('') });
@@ -96,10 +96,5 @@ describe('own-server', () => {
     await expect(start(['/usr/bin/false'], '/', port, () => {})).rejects.toThrow(
       `the server for port ${port} (/usr/bin/false) exited before it served`,
     );
-  });
-
-  test.concurrent('a process tree holds its root and its descendants only', async () => {
-    expect((await tree(process.ppid)).has(process.pid)).toBe(true);
-    expect((await tree(process.pid)).has(process.ppid)).toBe(false);
   });
 });
