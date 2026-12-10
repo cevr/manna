@@ -30,7 +30,7 @@ import { useSafeAreaInsets, useWindowSize, type VirtualListHandle } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { VirtualList } from 'one/ui';
 import type { Value } from 'one/values';
-import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import bundled from 'virtual:hymnal-indexes';
 
@@ -282,6 +282,19 @@ function GroupedList({
         animated: false,
       });
   };
+  const ending = useRef(0);
+  /** The rail's end: the list goes to its end again each frame while the rows below are measured, until the reader scrolls it or the rail picks another mark. */
+  const toEnd = () => {
+    cancelAnimationFrame(ending.current);
+    let frames = 0;
+    const again = () => {
+      list.current?.scrollToEnd({ animated: false });
+      frames += 1;
+      if (frames < placeFrames) ending.current = requestAnimationFrame(again);
+    };
+    again();
+  };
+  useEffect(() => () => cancelAnimationFrame(ending.current), []);
   useLayoutEffect(() => {
     let frames = 0;
     let frame = 0;
@@ -319,6 +332,7 @@ function GroupedList({
         keyboardDismissMode="on-drag"
         scrollOffset={scroll}
         onScroll={(event) => {
+          if (event.userInitiated) cancelAnimationFrame(ending.current);
           if (event.userInitiated || Math.abs(event.offset.y - opening) < 1)
             pending.current = false;
         }}
@@ -359,14 +373,16 @@ function GroupedList({
           felt={felt}
           onMark={(mark) => {
             const at = Math.max(0, mark.offset - reveal.cover.get());
-            if (at > clampedStart(at, rows, headHeight, heightOf, end, viewport, 0) + 0.5)
-              list.current?.scrollToEnd({ animated: false });
-            else
-              list.current?.scrollToIndex({
-                index: rowAt(rows, headHeight, heightOf, mark.offset),
-                viewOffset: reveal.cover.get(),
-                animated: false,
-              });
+            if (at > clampedStart(at, rows, headHeight, heightOf, end, viewport, 0) + 0.5) {
+              toEnd();
+              return;
+            }
+            cancelAnimationFrame(ending.current);
+            list.current?.scrollToIndex({
+              index: rowAt(rows, headHeight, heightOf, mark.offset),
+              viewOffset: reveal.cover.get(),
+              animated: false,
+            });
           }}
         />
       )}
