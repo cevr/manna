@@ -220,38 +220,34 @@ export const watch = (
   };
 };
 
-/** Of `pids`, those still running, and whether any process of `group` still runs. */
-const running = (all: ReturnType<typeof processes>, pids: ReadonlyArray<number>, group: number) => {
-  const live = all.filter((p) => p.running);
-  return {
-    pids: pids.filter((pid) => live.some((p) => p.pid === pid)),
-    grouped: live.some((p) => p.pgid === group),
-  };
-};
-
-const signal = (pids: Iterable<number>, sig: NodeJS.Signals) => {
-  for (const pid of pids)
-    try {
-      process.kill(pid, sig);
-    } catch {}
-};
+/**
+ * Whether `group` still has a running member. A process group's id is not
+ * given to a new process while one of its members lives, so `-group` names
+ * this group alone while this holds.
+ */
+const lives = (group: number) => processes().some((p) => p.running && p.pgid === group);
 
 /**
- * End `own`'s process group (a process it spawns later included) and its
- * process tree (one that left the group included): SIGTERM, and SIGKILL to
- * whatever still runs after `graceMs`. It waits on the processes
- * themselves, not on the child's exit event, which Bun can miss for a
- * detached child.
+ * End `own`'s process group, the group its detached child leads (a process
+ * it spawns later included): SIGTERM, and SIGKILL to the group if it still
+ * runs after `graceMs`. It signals nothing but that group, and only while
+ * it has a running member: a process that left the group, or any other, is
+ * never signalled. It waits on the processes themselves, not on the child's
+ * exit event, which Bun can miss for a detached child.
  */
 export const stop = async (own: Own, graceMs = 5000): Promise<void> => {
   const group = own.child.pid;
-  const pids = [...treeIn(processes(), own.child.pid)];
-  signal([-group, ...pids], 'SIGTERM');
+  const signal = (sig: NodeJS.Signals) => {
+    if (!lives(group)) return false;
+    try {
+      process.kill(-group, sig);
+    } catch {}
+    return true;
+  };
+  if (!signal('SIGTERM')) return;
   for (const end = Date.now() + graceMs; Date.now() < end;) {
     await Bun.sleep(25);
-    const left = running(processes(), pids, group);
-    if (left.pids.length === 0 && !left.grouped) return;
+    if (!lives(group)) return;
   }
-  const left = running(processes(), pids, group);
-  signal([...(left.grouped ? [-group] : []), ...left.pids], 'SIGKILL');
+  signal('SIGKILL');
 };

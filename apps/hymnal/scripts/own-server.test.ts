@@ -6,7 +6,10 @@
  * listener's pid and directory; a spawned server is driven only once it
  * listens on exactly its host and every listener on its port is in the
  * spawned process tree, at the start and at each later check; stopping it
- * frees the port; a server that exits before serving fails the start.
+ * frees the port; a server that exits before serving fails the start;
+ * stopping ends the server's process group, a listener and a process deeper
+ * in the tree included, and no process outside it, a look-alike or one that
+ * left the group included.
  */
 import { describe, expect, test } from 'bun:test';
 
@@ -26,6 +29,14 @@ const serving = (port: number, hostname: string) => [
   process.execPath,
   `Bun.serve({ port: ${port}, hostname: '${hostname}', fetch: () => new Response('ok') })`,
 ];
+
+/** Whether `pid` still runs: `ps` lists it and it is not a zombie. */
+const runs = (pid: number) => {
+  const stat = Bun.spawnSync(['ps', '-o', 'stat=', '-p', String(pid)])
+    .stdout.toString()
+    .trim();
+  return stat !== '' && !stat.startsWith('Z');
+};
 
 const refusal = (port: number, hostname: string) =>
   `port ${port} already answers: pid ${process.pid}, cwd ${process.cwd()} (on ${hostname}:${port})`;
@@ -96,5 +107,59 @@ describe('own-server', () => {
     await expect(start(['/usr/bin/false'], '/', port, () => {})).rejects.toThrow(
       `the server for port ${port} (/usr/bin/false) exited before it served`,
     );
+  });
+
+  test.concurrent('stopping ends its whole process group, deeper processes included, and nothing outside it', async () => {
+    const port = freePort();
+    const pids = `${Bun.env['TMPDIR'] ?? '/tmp'}/own-server-test-${process.pid}-${port}.pids`;
+    const script = [
+      "const inGroup = Bun.spawn(['sleep', '300']);",
+      "const outside = Bun.spawn(['sleep', '300'], { detached: true });",
+      `require('node:fs').writeFileSync('${pids}', \`\${process.pid} \${inGroup.pid} \${outside.pid}\`);`,
+      `Bun.serve({ port: ${port}, hostname: '127.0.0.1', fetch: () => new Response('ok') });`,
+    ].join(' ');
+    const lookAlike = Bun.spawn(['sleep', '300']);
+    const spawned: Array<Own> = [];
+    try {
+      const own = await start(
+        [
+          '/bin/sh',
+          '-c',
+          '/bin/sh -c "$2" "$0" "$1" "$2"; exit $?',
+          process.execPath,
+          script,
+          `/bin/sh -c '"$0" -e "$1"; exit $?' "$0" "$1"; exit $?`,
+        ],
+        '/',
+        port,
+        (started) => spawned.push(started),
+      );
+      const [listener = 0, inGroup = 0, outside = 0] = (await Bun.file(pids).text())
+        .split(' ')
+        .map(Number);
+      await stop(own);
+      expect([runs(listener), runs(inGroup), runs(outside), runs(lookAlike.pid)]).toEqual([
+        false,
+        false,
+        true,
+        true,
+      ]);
+    } finally {
+      await Promise.all(spawned.map((own) => stop(own)));
+      const outside = Number(
+        (
+          await Bun.file(pids)
+            .text()
+            .catch(() => '')
+        ).split(' ')[2],
+      );
+      for (const pid of [lookAlike.pid, outside].filter((pid) => pid > 0))
+        try {
+          process.kill(pid, 'SIGTERM');
+        } catch {}
+      await Bun.file(pids)
+        .delete()
+        .catch(() => {});
+    }
   });
 });
