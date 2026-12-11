@@ -111,15 +111,19 @@ describe('own-server', () => {
 
   test.concurrent('stopping ends its whole process group, deeper processes included, and nothing outside it', async () => {
     const port = freePort();
-    const pids = `${Bun.env['TMPDIR'] ?? '/tmp'}/own-server-test-${process.pid}-${port}.pids`;
     const script = [
       "const inGroup = Bun.spawn(['sleep', '300']);",
       "const outside = Bun.spawn(['sleep', '300'], { detached: true });",
-      `require('node:fs').writeFileSync('${pids}', \`\${process.pid} \${inGroup.pid} \${outside.pid}\`);`,
-      `Bun.serve({ port: ${port}, hostname: '127.0.0.1', fetch: () => new Response('ok') });`,
+      `Bun.serve({ port: ${port}, hostname: '127.0.0.1', fetch: () => new Response(\`\${process.pid} \${inGroup.pid} \${outside.pid}\`) });`,
     ].join(' ');
+    const named = () =>
+      fetch(`http://127.0.0.1:${port}/`).then(
+        async (response) => (await response.text()).split(' ').map(Number),
+        () => [],
+      );
     const lookAlike = Bun.spawn(['sleep', '300']);
     const spawned: Array<Own> = [];
+    let pids: Array<number> = [];
     try {
       const own = await start(
         [
@@ -134,9 +138,8 @@ describe('own-server', () => {
         port,
         (started) => spawned.push(started),
       );
-      const [listener = 0, inGroup = 0, outside = 0] = (await Bun.file(pids).text())
-        .split(' ')
-        .map(Number);
+      pids = await named();
+      const [listener = 0, inGroup = 0, outside = 0] = pids;
       await stop(own);
       expect([runs(listener), runs(inGroup), runs(outside), runs(lookAlike.pid)]).toEqual([
         false,
@@ -145,21 +148,12 @@ describe('own-server', () => {
         true,
       ]);
     } finally {
+      if (pids.length === 0) pids = await named();
       await Promise.all(spawned.map((own) => stop(own)));
-      const outside = Number(
-        (
-          await Bun.file(pids)
-            .text()
-            .catch(() => '')
-        ).split(' ')[2],
-      );
-      for (const pid of [lookAlike.pid, outside].filter((pid) => pid > 0))
+      for (const pid of [lookAlike.pid, pids[2] ?? 0].filter((pid) => pid > 0))
         try {
           process.kill(pid, 'SIGTERM');
         } catch {}
-      await Bun.file(pids)
-        .delete()
-        .catch(() => {});
     }
   });
 });
