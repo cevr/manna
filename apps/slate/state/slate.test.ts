@@ -36,6 +36,8 @@ const mac = (cameras: Array<Source>) => {
         return true;
       }),
     remove: (path) => Effect.sync(() => files.delete(path)),
+    claim: () => done(true),
+    release: () => Effect.void,
     readable: () => done(true),
     trash: (path) => Effect.sync(() => files.delete(path)),
     reveal: () => Effect.void,

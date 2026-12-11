@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noNodeBuiltinImport, effect/noGlobals, effect/noTernary -- a host script run by hand or by the package's build: it runs One's CLI under the host's build lock with the repository baked in, and exits with its code. */
+/* oxlint-disable effect/noNodeBuiltinImport, effect/noGlobals, effect/noTernary -- a host script run by hand or by the package's build: it runs One's CLI under the host's build lock with the repository baked in, then marks the app one instance (LSMultipleInstancesProhibited, which One's config cannot set for macOS) and signs it again ad hoc with its entitlements; it exits with the first failing code. */
 
 import { join } from 'node:path';
 
@@ -23,10 +23,27 @@ const command = checking
       'slate.entitlements',
     ];
 
-const run = Bun.spawnSync(command, {
-  cwd: app,
-  env: { ...process.env, ONE_PUBLIC_SLATE_REPO: repo },
-  stdout: 'inherit',
-  stderr: 'inherit',
-});
-process.exit(run.exitCode ?? 1);
+const step = (argv: ReadonlyArray<string>) =>
+  Bun.spawnSync([...argv], {
+    cwd: app,
+    env: { ...process.env, ONE_PUBLIC_SLATE_REPO: repo },
+    stdout: 'inherit',
+    stderr: 'inherit',
+  }).exitCode ?? 1;
+
+const bundle = join(app, '.one/native/macos/Slate.app');
+const steps: ReadonlyArray<ReadonlyArray<string>> = checking
+  ? [command]
+  : [
+      command,
+      [
+        'plutil',
+        '-replace',
+        'LSMultipleInstancesProhibited',
+        '-bool',
+        'YES',
+        join(bundle, 'Contents/Info.plist'),
+      ],
+      ['codesign', '--force', '--sign', '-', '--entitlements', 'slate.entitlements', bundle],
+    ];
+process.exit(Number(steps.some((argv) => step(argv) !== 0)));

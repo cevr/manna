@@ -155,6 +155,7 @@ export const makeSlate = (registry: AtomRegistry.AtomRegistry, ports: Ports) => 
       const take = { path, name: path.slice(path.lastIndexOf('/') + 1), seconds: ended.seconds };
       yield* Effect.sync(() => registry.update(takes, (list) => [...list, take]));
     }).pipe(
+      Effect.ensuring(Effect.ignore(native.release(partial))),
       Effect.catchTag('NativeError', (error) => say(Option.some(words.failed(error.reason)))),
       Effect.ensuring(set(phase, { _tag: 'Live' })),
       Effect.andThen(afterTake),

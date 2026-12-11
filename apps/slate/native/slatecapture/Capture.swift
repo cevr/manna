@@ -151,6 +151,16 @@ struct Finished: Codable {
     try Engine.shared.record(path: path, final: final)
   }
 
+  /// Takes the owner lock of the partial at `path`; false while its writer (another Slate) is alive.
+  func claim(_ path: String) -> Bool {
+    Owners.claim(path)
+  }
+
+  /// Lets go of the partial's owner lock and removes its lock file.
+  func release(_ path: String) {
+    Owners.release(path)
+  }
+
   /// Whether the file at `path` reads as a movie with a video track and some length.
   func readable(_ path: String) async -> Bool {
     let asset = AVURLAsset(url: URL(fileURLWithPath: path))

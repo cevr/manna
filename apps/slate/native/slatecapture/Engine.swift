@@ -251,8 +251,15 @@ final class Engine: NSObject, @unchecked Sendable, AVCaptureVideoDataOutputSampl
   /// The movie is written in one-second fragments, so a file cut off (a kill, a crash, power loss)
   /// still reads up to its last fragment. `final` is where the take goes if the app ends mid-take.
   func record(path: String, final: String) throws {
+    guard Owners.claim(path) else { throw CaptureError("another Slate holds \(path)") }
     let url = URL(fileURLWithPath: path)
-    let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+    let writer: AVAssetWriter
+    do {
+      writer = try AVAssetWriter(outputURL: url, fileType: .mov)
+    } catch {
+      Owners.release(path)
+      throw error
+    }
     writer.shouldOptimizeForNetworkUse = false
     writer.movieFragmentInterval = CMTime(value: 1, timescale: 1)
     queue.sync {
@@ -317,7 +324,10 @@ extension Engine {
     guard let (writer, video, audio, last, partial, final) = open else { return }
     guard writer.status == .writing, last.isValid else {
       writer.cancelWriting()
-      if let partial { try? FileManager.default.removeItem(atPath: partial) }
+      if let partial {
+        try? FileManager.default.removeItem(atPath: partial)
+        Owners.release(partial)
+      }
       return
     }
     video?.markAsFinished()
@@ -327,8 +337,45 @@ extension Engine {
     writer.finishWriting { done.signal() }
     _ = done.wait(timeout: .now() + 10)
     guard writer.status == .completed, let partial, let final else { return }
-    if link(partial, final) == 0 { unlink(partial) }
+    if link(partial, final) == 0 {
+      unlink(partial)
+      Owners.release(partial)
+    }
     NSLog("%@", "[slate] take.finished-at-exit final=\(final)")
+  }
+}
+
+/// Each partial's owner: an advisory lock (flock) on `<partial>.lock` beside it, held
+/// while its writer lives. The kernel drops the lock when the process ends however it
+/// ends, so a held lock means a live writer, and a pid that is reused means nothing.
+enum Owners {
+  private static var held: [String: Int32] = [:]
+  private static let guardLock = NSLock()
+
+  static func lockPath(_ partial: String) -> String { partial + ".lock" }
+
+  /// Takes the partial's lock for this process; false when another live process holds it.
+  static func claim(_ partial: String) -> Bool {
+    guardLock.lock()
+    defer { guardLock.unlock() }
+    if held[partial] != nil { return true }
+    let fd = open(lockPath(partial), O_CREAT | O_RDWR | O_CLOEXEC, 0o644)
+    if fd < 0 { return false }
+    if flock(fd, LOCK_EX | LOCK_NB) != 0 {
+      close(fd)
+      return false
+    }
+    held[partial] = fd
+    return true
+  }
+
+  /// Removes the partial's lock file and lets the lock go.
+  static func release(_ partial: String) {
+    guardLock.lock()
+    defer { guardLock.unlock() }
+    guard let fd = held.removeValue(forKey: partial) else { return }
+    unlink(lockPath(partial))
+    close(fd)
   }
 }
 

@@ -37,6 +37,10 @@ export const isTake = (name: string): boolean => take.test(name);
 export const partialName = (id: string): string =>
   `.slate-${id.replace(/[^A-Za-z0-9-]/g, '-')}.partial.mov`;
 
+/** Whether a base name is a partial's owner lock file. */
+export const isLock = (name: string): boolean =>
+  name.endsWith('.lock') && isPartial(name.slice(0, -'.lock'.length));
+
 /** Whether a base name is a partial recording's. */
 export const isPartial = (name: string): boolean => partial.test(name);
 
@@ -66,8 +70,14 @@ export const finish = <E>(
 export const abort = <E>(folder: Folder<E>, partialPath: string): Effect.Effect<void, E> =>
   folder.remove(partialPath);
 
-/** What recovering a cut take needs: whether a file reads as a movie, and the Trash. */
+/**
+ * What recovering a cut take needs: the partial's owner lock (`claim` is false
+ * while the take's writer is alive; `release` lets it go and removes its lock
+ * file), whether a file reads as a movie, and the Trash.
+ */
 export interface Leftovers<E = never> {
+  readonly claim: (path: string) => Effect.Effect<boolean, E>;
+  readonly release: (path: string) => Effect.Effect<void, E>;
   readonly readable: (path: string) => Effect.Effect<boolean, E>;
   readonly trash: (path: string) => Effect.Effect<void, E>;
 }
@@ -86,9 +96,11 @@ export interface Swept {
 }
 
 /**
- * Recovers every partial in `dir`: one that reads as a movie becomes a take
- * named for when it began (`at` of its start, else of `now`), one that does
- * not goes to the Trash. Afterwards `dir` holds no partial.
+ * Recovers every partial in `dir` whose writer is gone: one that reads as a
+ * movie becomes a take named for when it began (`at` of its start, else of
+ * now), one that does not goes to the Trash. A partial whose writer is alive
+ * (its owner lock is held) is left exactly as it is, and a lock file whose
+ * partial is gone and whose owner is gone is removed.
  */
 export const sweep = <E>(
   folder: Folder<E>,
@@ -97,17 +109,27 @@ export const sweep = <E>(
   at: (millis: Option.Option<number>) => DateTime.DateTime,
 ): Effect.Effect<Swept, E> =>
   Effect.gen(function* () {
-    const names = (yield* folder.list(dir)).filter(isPartial);
+    const names = yield* folder.list(dir);
     const recovered: string[] = [];
     const trashed: string[] = [];
-    for (const name of names) {
+    for (const name of names.filter(isPartial)) {
       const path = join(dir, name);
-      if (yield* leftovers.readable(path)) {
+      if (!(yield* leftovers.claim(path))) continue;
+      const still = (yield* folder.list(dir)).includes(name);
+      if (still && (yield* leftovers.readable(path))) {
         recovered.push(yield* finish(folder, dir, path, at(startedAt(name))));
-      } else {
+      } else if (still) {
         yield* leftovers.trash(path);
         trashed.push(path);
       }
+      yield* leftovers.release(path);
+    }
+    const orphans = names.filter(
+      (name) => isLock(name) && !names.includes(name.slice(0, -'.lock'.length)),
+    );
+    for (const lock of orphans) {
+      const path = join(dir, lock.slice(0, -'.lock'.length));
+      if (yield* leftovers.claim(path)) yield* leftovers.release(path);
     }
     return { recovered, trashed };
   });

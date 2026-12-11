@@ -34,6 +34,8 @@ export const native: Native = {
   openSample: (path: string) => call('openSample', () => Capture.openSample(path)),
   close: call('close', () => Capture.close()),
   record: (path: string, final: string) => call('record', () => Capture.record(path, final)),
+  claim: (path: string) => call('claim', () => Capture.claim(path)),
+  release: (path: string) => call('release', () => Capture.release(path)),
   readable: (path: string) => call('readable', () => Capture.readable(path)),
   stop: Effect.map(
     call('stop', () => Capture.stop()),

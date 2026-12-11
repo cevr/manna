@@ -18,12 +18,14 @@ const fail = (why: string): never => {
   process.exit(1);
 };
 
-/** The pids of the app this drive launched (the bundle in this checkout). */
-const pids = () =>
-  Bun.spawnSync(['pgrep', '-f', binary]).stdout.toString().split('\n').filter(Boolean).map(Number);
+/** The pids of the app this drive launched from `app` (the bundle in this checkout, or the drive's copy). */
+const pids = (app = binary) =>
+  Bun.spawnSync(['pgrep', '-f', app]).stdout.toString().split('\n').filter(Boolean).map(Number);
+
+const copies: string[] = [];
 
 function endApp(signal: 'SIGTERM' | 'SIGKILL') {
-  for (const pid of pids()) process.kill(pid, signal);
+  for (const app of [binary, ...copies]) for (const pid of pids(app)) process.kill(pid, signal);
 }
 
 const until = async (what: string, test: () => boolean, ms: number) => {
@@ -35,7 +37,7 @@ const until = async (what: string, test: () => boolean, ms: number) => {
 };
 
 /** Launches the app in the background (never taking focus) on the test sample into `inbox` with `script`. */
-const launch = (inbox: string, script: string) =>
+const launch = (inbox: string, script: string, app = bundle) =>
   Bun.spawn(
     [
       'open',
@@ -48,18 +50,18 @@ const launch = (inbox: string, script: string) =>
       `SLATE_INBOX=${inbox}`,
       '--env',
       `SLATE_SCRIPT=${script}`,
-      bundle,
+      app,
     ],
     { stdout: 'inherit', stderr: 'inherit' },
   );
 
-const ended = async (app: ReturnType<typeof launch>, what: string) => {
+const ended = async (app: ReturnType<typeof launch>, what: string, from = binary) => {
   const quit = await Promise.race([
     app.exited.then(() => true),
     Bun.sleep(90_000).then(() => false),
   ]);
   if (!quit) fail(`${what}: the app did not end within 90 s`);
-  await until(`${what}: the app's process to end`, () => pids().length === 0, 10_000);
+  await until(`${what}: the app's process to end`, () => pids(from).length === 0, 10_000);
 };
 
 const streamsOf = (
@@ -130,6 +132,53 @@ if (pids().length > 0) fail('a Slate from this checkout is already running');
   endApp('SIGTERM');
   await ended(app, 'SIGTERM mid-take');
   oneTake('SIGTERM mid-take', inbox, (s) => s >= 1.5);
+}
+
+{
+  const inbox = scratchInbox();
+  const a = launch(inbox, 'record:20000,quit');
+  await until('the take to start', () => partialIn(inbox), 30_000);
+  const partial = readdirSync(inbox).filter(isPartial).join('');
+  const place = mkdtempSync(join(tmpdir(), 'slate-second-'));
+  scratch.push(place);
+  const copy = join(place, 'Slate.app');
+  const copyBinary = `${copy}/Contents/MacOS/`;
+  copies.push(copyBinary);
+  const unmarked = [
+    ['cp', '-cR', bundle, copy],
+    ['plutil', '-remove', 'LSMultipleInstancesProhibited', join(copy, 'Contents/Info.plist')],
+    [
+      'codesign',
+      '--force',
+      '--sign',
+      '-',
+      '--entitlements',
+      join(appDir, 'slate.entitlements'),
+      copy,
+    ],
+  ];
+  for (const argv of unmarked) {
+    if (Bun.spawnSync(argv, { stderr: 'ignore' }).exitCode !== 0)
+      fail(`second instance: ${argv[0]} failed`);
+  }
+  await ended(launch(inbox, 'quit', copy), 'a second instance on the same inbox', copyBinary);
+  const during = readdirSync(inbox);
+  if (pids().length !== 1) fail('second instance: the recording Slate ended early');
+  if (!during.includes(partial) || during.some(isTake)) {
+    fail(`second instance: the live partial ${partial} was touched: ${during.join(', ')}`);
+  }
+  console.log(`[drive] pass a second instance left the live partial ${partial} as it was`);
+  const again = Bun.spawnSync(
+    ['open', '-g', '-n', '--env', `SLATE_INBOX=${inbox}`, '--env', 'SLATE_SCRIPT=quit', bundle],
+    { stderr: 'ignore' },
+  );
+  await Bun.sleep(3000);
+  if (again.exitCode !== 0 || pids().length !== 1) {
+    fail(`one instance: a second open -n started another Slate (${pids().length} running)`);
+  }
+  console.log('[drive] pass a second open -n brought up the running Slate and started none');
+  await ended(a, 'the recording Slate');
+  oneTake('a second instance during a take', inbox, (s) => Math.abs(s - 20) <= 0.75);
 }
 
 {

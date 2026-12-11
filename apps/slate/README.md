@@ -32,6 +32,10 @@ ask for the camera and the microphone again after a rebuild.
 4. The iPhone's camera is picked when present; a choice you make in the
    Camera and Microphone rows is kept across launches.
 
+Slate is one instance (`LSMultipleInstancesProhibited`, set by
+`scripts/build.ts` after One's build, which then signs the app again ad
+hoc): a second launch brings up the running one.
+
 ## The window
 
 - The live picture, large. Without one it says why: no camera found, the
@@ -57,8 +61,11 @@ take whose writer failed leaves nothing behind.
 Quitting mid-take (Cmd-Q, or a SIGTERM) finishes the take before the app ends
 and moves it to the name chosen when it began. The movie is written in
 one-second fragments, so a take cut off with no chance to finish (a SIGKILL, a
-crash, power loss) still reads up to its last second. At launch every partial
-left in the inbox is recovered: as a take named for when it began when it
+crash, power loss) still reads up to its last second. Each partial has an owner: an
+advisory lock (`flock`) on `<partial>.lock` beside it, held while its
+writer lives and dropped by the kernel when that process ends however it
+ends. At launch every partial left in the inbox whose owner is gone is
+recovered (one whose lock is held is left exactly as it is): as a take named for when it began when it
 reads as a movie, else moved to the Trash; never deleted, never left.
 `state/takes.ts` is that rule; `state/takes.test.ts` holds it over seeded
 runs.
@@ -86,8 +93,10 @@ mid-take gives way to one still connected.
 with three variables a normal launch never sets: `SLATE_SAMPLE` (the
 bundled `test/sample.mov` in place of the camera and microphone, so no
 permission is asked), `SLATE_INBOX` (a scratch folder) and `SLATE_SCRIPT`
-(`record:<ms>`, `hold:<ms>` to leave a take open, `quit`). It runs four
+(`record:<ms>`, `hold:<ms>` to leave a take open, `quit`). It runs five
 cases, each into its own scratch inbox: a take recorded and stopped; a quit
-mid-take; a SIGTERM mid-take; a SIGKILL mid-take and a relaunch. Each passes
+mid-take; a SIGTERM mid-take; a second instance launched on the inbox of a
+take being recorded (it must leave the live partial as it is, and a second
+`open -n` must start no other Slate); a SIGKILL mid-take and a relaunch. Each passes
 when the inbox then holds exactly one take that ffprobe reads as a video and
 an audio track, and no hidden file. Nothing plays through the speakers.

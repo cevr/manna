@@ -57,6 +57,8 @@ export interface Native {
   readonly list: (dir: string) => Call<ReadonlyArray<string>>;
   readonly place: (from: string, to: string) => Call<boolean>;
   readonly remove: (path: string) => Call<void>;
+  readonly claim: (path: string) => Call<boolean>;
+  readonly release: (path: string) => Call<void>;
   readonly readable: (path: string) => Call<boolean>;
   readonly trash: (path: string) => Call<void>;
   readonly reveal: (path: string) => Call<void>;

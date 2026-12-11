@@ -19,6 +19,8 @@ export declare const Capture: {
   openSample(path: string): Promise<string>
   close(): Promise<void>
   record(path: string, final: string): Promise<void>
+  claim(path: string): Promise<boolean>
+  release(path: string): Promise<void>
   readable(path: string): Promise<boolean>
   stop(): Promise<Finished>
   onLevel(listener: (value0: number) => void): () => void

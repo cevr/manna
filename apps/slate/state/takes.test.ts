@@ -62,8 +62,19 @@ const disk = (rival: (to: string) => void): Folder => ({
 
 const quiet = () => {};
 
-/** Recovery on disk: a file reads as a movie unless it holds 'broken'; the Trash is a folder beside the inbox. */
-const leftoversIn = (trash: string): Leftovers => ({
+/**
+ * Recovery on disk: a file reads as a movie unless it holds 'broken'; the
+ * Trash is a folder beside the inbox; a partial in `live` has a writer alive,
+ * so its owner lock (`<partial>.lock`) cannot be taken.
+ */
+const leftoversIn = (trash: string, live: ReadonlySet<string> = new Set()): Leftovers => ({
+  claim: (path) =>
+    Effect.sync(() => {
+      if (live.has(path)) return false;
+      writeFileSync(`${path}.lock`, '');
+      return true;
+    }),
+  release: (path) => Effect.sync(() => rmSync(`${path}.lock`, { force: true })),
   readable: (path) => Effect.sync(() => readFileSync(path, 'utf8') !== 'broken'),
   trash: (path) =>
     Effect.sync(() => {
@@ -107,7 +118,22 @@ describe('the inbox', () => {
           );
         }
         const trash = mkdtempSync(join(tmpdir(), 'slate-trash-'));
-        const leftovers = leftoversIn(trash);
+        const live = new Set<string>();
+        const leftovers = leftoversIn(trash, live);
+        const writers = Math.floor(random() * 3);
+        for (let i = 0; i < writers; i += 1) {
+          const path = join(dir, partialName(String(december10 + 3_600_000 * (i + 1))));
+          writeFileSync(path, `live-${i}`);
+          writeFileSync(`${path}.lock`, '');
+          live.add(path);
+        }
+        const livePaths = [...live].toSorted();
+        writeFileSync(join(dir, `${partialName('gone')}.lock`), '');
+        const partialsNow = () =>
+          readdirSync(dir)
+            .filter(isPartial)
+            .map((name) => join(dir, name))
+            .toSorted();
         const cut = Math.floor(random() * 4);
         const left: string[] = [];
         for (let i = 0; i < cut; i += 1) {
@@ -133,7 +159,12 @@ describe('the inbox', () => {
           });
           const swept = Effect.runSync(sweep(folder, leftovers, dir, timeOf));
           recoveredAll.push(...swept.recovered);
-          expect(readdirSync(dir).filter(isPartial)).toEqual([]);
+          expect(partialsNow()).toEqual(livePaths);
+          for (const [i, path] of livePaths.entries()) {
+            expect(readFileSync(path, 'utf8')).toBe(`live-${i}`);
+            expect(existsSync(`${path}.lock`)).toBe(true);
+          }
+          expect(swept.trashed.filter((path) => live.has(path))).toEqual([]);
           const count = Math.floor(random() * 6);
           for (let take = 0; take < count; take += 1) {
             const partial = join(dir, partialName(`${seed}-${run}-${take}`));
@@ -146,10 +177,15 @@ describe('the inbox', () => {
             } else {
               Effect.runSync(abort(folder, partial));
             }
-            expect(readdirSync(dir).filter(isPartial)).toEqual([]);
+            expect(partialsNow()).toEqual(livePaths);
           }
         }
+        live.clear();
+        const afterWriters = Effect.runSync(sweep(disk(quiet), leftovers, dir, timeOf));
+        recoveredAll.push(...afterWriters.recovered);
+        for (const [i] of livePaths.entries()) left.push(`live-${i}`);
         const names = readdirSync(dir);
+        expect(names.filter((name) => name.startsWith('.'))).toEqual(['.DS_Store']);
         expect(new Set(placedAll).size).toBe(placedAll.length);
         for (const placed of placedAll) expect(readFileSync(placed, 'utf8')).toBe('frames');
         expect(names.filter(isTake).length).toBe(
