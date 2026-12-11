@@ -213,3 +213,6 @@ packages/cli/.bible/
 # argent: only the project flags are tracked (recordings, e2e runs and logs stay local)
 .argent/*
 !.argent/flags.json
+
+# Slate's takes (apps/slate): recordings stay local
+/inbox/

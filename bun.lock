@@ -187,6 +187,14 @@
       "name": "@manna/selah",
       "version": "0.1.0",
     },
+    "apps/slate": {
+      "name": "@manna/slate",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect/atom-react": "catalog:",
+        "effect": "catalog:",
+      },
+    },
     "apps/takes": {
       "name": "@manna/takes",
       "version": "0.1.0",
@@ -792,6 +800,8 @@
     "@manna/selah": ["@manna/selah@workspace:apps/selah"],
 
     "@manna/sim": ["@manna/sim@workspace:packages/sim"],
+
+    "@manna/slate": ["@manna/slate@workspace:apps/slate"],
 
     "@manna/takes": ["@manna/takes@workspace:apps/takes"],
 
