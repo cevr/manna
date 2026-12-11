@@ -22,6 +22,8 @@
 import { $ } from 'bun';
 
 import { theme } from '../src/theme';
+import { iosListsSteps } from './ios-steps/one3-hy-lists';
+import { playerChecks } from './ios-steps/one3-hy-player';
 
 const hymnal = new URL('..', import.meta.url).pathname;
 const app = 'im.cvr.hymnal.one3';
@@ -136,23 +138,37 @@ try {
   for (const scheme of ['light', 'dark'] as const) {
     await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
     await open();
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
-    await Bun.sleep(1200);
-    await drive(['alert', 'accept']);
+    /** Hymn 100 is open once its page's navigation bar shows (the home list has none): the system asks before it opens the link, so its prompt is accepted until then, and the link is sent again once if it never came. */
+    const hymnShown = async () => (await nodes()).some((n) => n.type === 'NavigationBar');
+    for (let sent = 0; sent < 2 && !(await hymnShown()); sent++) {
+      await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
+      for (let i = 0; i < 20 && !(await hymnShown()); i++) {
+        await drive(['alert', 'accept']);
+        await Bun.sleep(500);
+      }
+    }
     const shown = await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
     if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);
     await Bun.sleep(800);
     if (scheme === 'light') {
-      const raw: Node[] = (await drive(['snapshot', '--raw']))
-        .split('\n')
-        .filter((l) => l.startsWith('{"index"'))
-        .map((l) => JSON.parse(l));
-      const heads = raw
-        .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
-        .map((group) => ({
-          group: group.label,
-          head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
-        }));
+      /** The hymn's stanza groups and their headings, read until the page shows them (up to 10 s): the title the wait found may be hymn 100's row on the home list's Recent shelf, under a push still on its way. */
+      const stanzaHeads = async () => {
+        const raw: Node[] = (await drive(['snapshot', '--raw']))
+          .split('\n')
+          .filter((l) => l.startsWith('{"index"'))
+          .map((l) => JSON.parse(l));
+        return raw
+          .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
+          .map((group) => ({
+            group: group.label,
+            head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
+          }));
+      };
+      let heads = await stanzaHeads();
+      for (let i = 0; i < 20 && heads.length === 0; i++) {
+        await Bun.sleep(500);
+        heads = await stanzaHeads();
+      }
       report(
         'stanza headings named as v2 names them',
         heads.length > 0 && heads.every(({ group, head }) => head === group),
@@ -217,6 +233,8 @@ try {
     big !== undefined && strays === 0,
     `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
   );
+  await iosListsSteps({ udid, drive, report, shots });
+  await playerChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();

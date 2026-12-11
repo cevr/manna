@@ -3,16 +3,24 @@
  * virtualized, so the whole hymnal scrolls as one list. It comes back at the
  * offset the reader left it at (`offset`, kept in the app's registry), a
  * drag puts the keyboard away, and a pressed row is shaded. With no hymns
- * it shows `empty`.
+ * it shows `empty`. Given the reader's `favourites`, a phone draws its rows
+ * as the home list's (`lists/Rows.tsx`): grown with the text size, each
+ * favourite starred; the web draws no star in a row, as v2's web.
  */
 
 import { useAtomValue, useAtomSet } from '@effect/atom-react';
 import type * as Atom from 'effect/reactivity/Atom';
 import { Link, type VirtualListHandle } from 'one';
 import { VirtualList } from 'one/ui';
+import { Option } from 'effect';
 import { useLayoutEffect, useRef } from 'react';
 
 import type { HymnText } from '~/hymns/hymns';
+
+import { HymnRow as StarredRow } from '../lists/Rows';
+import { rowHeight } from '../lists/look';
+import { useTextScale } from '../lists/scale';
+import { onWeb } from './platform';
 
 import { hymnHref } from './href';
 import './app.css';
@@ -24,11 +32,16 @@ export function HymnList({
   hymns,
   empty,
   offset,
+  favourites,
 }: {
   readonly hymns: ReadonlyArray<HymnText>;
   readonly empty: string;
   readonly offset: Atom.Writable<number>;
+  /** A phone's rows star these; the web's star none. */
+  readonly favourites?: ReadonlySet<number>;
 }) {
+  const scale = useTextScale();
+  const source = hymns.map((hymn) => hymn.number);
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const list = useRef<VirtualListHandle>(null);
   const left = useAtomValue(offset);
@@ -42,7 +55,7 @@ export function HymnList({
       ref={list}
       items={hymns}
       itemKey={(hymn) => String(hymn.number)}
-      estimatedRowHeight={ROW}
+      estimatedRowHeight={(favourites && !onWeb && rowHeight('hymn', scale)) || ROW}
       keyboardDismissMode="on-drag"
       onScrollOffsetChange={keep}
       style={{ flex: 1, minHeight: 0 }}
@@ -51,7 +64,19 @@ export function HymnList({
           {empty}
         </p>
       }
-      renderItem={(hymn) => <HymnRow hymn={hymn} />}
+      renderItem={(hymn) => {
+        if (onWeb || !favourites) return <HymnRow hymn={hymn} />;
+        return (
+          <StarredRow
+            hymn={hymn}
+            source={source}
+            favourite={favourites.has(hymn.number)}
+            found={Option.none()}
+            scale={scale}
+            gutter={0}
+          />
+        );
+      }}
     />
   );
 }

@@ -1,0 +1,17 @@
+{
+  "name": "@manna/slate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Slate: a macOS One 3 app that records from the iPhone camera (Continuity Camera) into the repository's inbox/",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "check": "bun scripts/build.ts --check",
+    "drive": "bun scripts/drive.ts",
+    "test": "bun test --parallel=2 ./state",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo"
+  },
+  "dependencies": {
+    "@effect/atom-react": "catalog:",
+    "effect": "catalog:"
+  }
+}

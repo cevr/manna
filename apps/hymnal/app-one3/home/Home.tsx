@@ -1,13 +1,15 @@
 /**
- * The home screen: the title, the search field, and under it the whole
- * hymnal, or the hymns the query finds, ranked, as the v2 web's home does
- * (`src/home/Home.tsx`, `src/home/Results.tsx`). The query lives in the
- * app's registry (`searchQuery`), so the home screen mounted anew comes back
- * as the reader left it. It sits inside the safe area, clear of the status
- * bar and the notch.
+ * The web's home screen, as v2's (`src/home/Home.tsx`): the title `Hymns`,
+ * a level-1 heading, with a link to Settings beside it, and the search field
+ * over the whole hymnal or the hymns the query finds, ranked
+ * (`src/home/Results.tsx`). The query lives in the app's registry
+ * (`searchQuery`), so the home screen mounted anew comes back as the reader
+ * left it. It sits inside the safe area, clear of the status bar and the
+ * notch. A phone draws v2's phone home instead (`Home.ios.tsx`).
  */
 
 import { useAtom } from '@effect/atom-react';
+import { Link } from 'one';
 import { SafeArea } from 'one/ui';
 import { useDeferredValue, useMemo } from 'react';
 
@@ -54,6 +56,19 @@ export function Home() {
         }}
       >
         <h1 style={{ margin: 0, fontSize: 28, fontWeight: 700, color: 'var(--ink)' }}>Hymns</h1>
+        <Link
+          href="/settings"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            minHeight: 44,
+            fontSize: 17,
+            textDecoration: 'none',
+            color: 'var(--accent)',
+          }}
+        >
+          Settings
+        </Link>
       </header>
       <SearchField value={query} onChange={setQuery} />
       <HymnList key={shown} hymns={found.hymns} empty={found.empty} offset={offsetFor(shown)} />

@@ -1,0 +1,37 @@
+input.position {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 20px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 4px;
+  cursor: pointer;
+}
+input.position:disabled {
+  cursor: default;
+}
+input.position::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+}
+input.position::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+}
+input.position::-moz-range-track {
+  background: transparent;
+}
+input.position:disabled::-webkit-slider-thumb {
+  background: var(--muted);
+}
+input.position:disabled::-moz-range-thumb {
+  background: var(--muted);
+}
