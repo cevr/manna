@@ -28,8 +28,17 @@
  * only the steps whose names match, for the screens a target has: steps in
  * one block run in order on one page, so a subset takes a block's steps from
  * its first (`--steps '^(load /player|bar: |tempo: )'`). The report is JSON
- * on stdout, each step with both targets' observations.
+ * on stdout, each step with both targets' observations. It refuses to run,
+ * naming the listener's pid and directory, when a target's port (4381, 4382)
+ * already answers; serves each target on 127.0.0.1 alone (`--host` for
+ * One 2, `HOST` for One 3, whose serve takes no host flag) and drives it
+ * only while every listener on its port is the server it spawned, checked
+ * before the first request, every 2 s while it drives and after
+ * (`tools/own-server.ts`); ends its servers on every exit, a failed step,
+ * SIGINT, SIGTERM and SIGHUP included; and exits 1 when a port of its own
+ * still answers afterwards.
  */
+import { check, type Own, start, stop, taken, watch } from './own-server';
 
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { dialsSteps } from './parity-steps/one3-hy-dials';
@@ -54,7 +63,14 @@ const targetOf = (name: string): Target => {
       name,
       one3: false,
       cwd: dir,
-      serve: (port) => ['./node_modules/.bin/one', 'serve', '--port', String(port)],
+      serve: (port) => [
+        './node_modules/.bin/one',
+        'serve',
+        '--host',
+        '127.0.0.1',
+        '--port',
+        String(port),
+      ],
     };
   if (name === 'pilot')
     return {
@@ -660,34 +676,77 @@ async function drive(target: Target, port: number, browser: Browser) {
   return seen;
 }
 
+const ports = targets.map((_, k) => 4381 + k);
+const servers = new Set<Own>();
+const served = new Set<number>();
+const browsers = new Set<Browser>();
+let ending: Promise<never> | undefined;
+const end = (code: number): Promise<never> =>
+  (ending ??= (async () => {
+    for (const browser of browsers) await browser.close().catch(() => undefined);
+    for (const own of servers) await stop(own);
+    let left = false;
+    for (const port of served) {
+      const held = await taken(port);
+      if (held === undefined) continue;
+      left = true;
+      console.error(`web-parity: after its servers ended, ${held}`);
+    }
+    process.exit(left ? 1 : code);
+  })());
+process.on('SIGINT', () => void end(130));
+process.on('SIGTERM', () => void end(143));
+process.on('SIGHUP', () => void end(129));
+
 const runs: Array<Map<string, Seen>> = [];
-for (const [k, target] of targets.entries()) {
-  const port = 4381 + k;
-  const server = Bun.spawn([...target.serve(port)], {
-    cwd: target.cwd,
-    stdout: 'ignore',
-    stderr: 'ignore',
-  });
-  for (let i = 0; i < 300; i++) {
-    const up = await fetch(`http://127.0.0.1:${port}/`).then(
-      () => true,
-      () => false,
-    );
-    if (up) break;
-    await Bun.sleep(100);
+try {
+  for (const port of ports) {
+    const held = await taken(port);
+    if (held !== undefined) throw new Error(`${held}; web-parity drives only a server it starts`);
   }
-  const browser = await chromium.launch({
-    args: [
-      '--mute-audio',
-      '--autoplay-policy=no-user-gesture-required',
-      '--use-fake-device-for-media-stream',
-      '--use-fake-ui-for-media-stream',
-    ],
-  });
-  runs.push(await drive(target, port, browser));
-  await browser.close();
-  server.kill();
-  await server.exited;
+  for (const [k, target] of targets.entries()) {
+    const port = ports[k] ?? 0;
+    const server = await start(
+      target.serve(port),
+      target.cwd,
+      port,
+      (own) => {
+        servers.add(own);
+        served.add(port);
+      },
+      { env: { HOST: '127.0.0.1' } },
+    );
+    const browser = await chromium.launch({
+      handleSIGINT: false,
+      handleSIGTERM: false,
+      handleSIGHUP: false,
+      args: [
+        '--mute-audio',
+        '--autoplay-policy=no-user-gesture-required',
+        '--use-fake-device-for-media-stream',
+        '--use-fake-ui-for-media-stream',
+      ],
+    });
+    browsers.add(browser);
+    await check(server);
+    const unwatch = watch(server, (message) => {
+      console.error(`web-parity: while it drove, ${message}`);
+      void end(1);
+    });
+    try {
+      runs.push(await drive(target, port, browser));
+    } finally {
+      unwatch();
+      await browser.close();
+      browsers.delete(browser);
+    }
+    await check(server);
+    await stop(server);
+    servers.delete(server);
+  }
+} catch (error) {
+  console.error(`web-parity: ${error instanceof Error ? error.message : String(error)}`);
+  await end(1);
 }
 
 const [a = new Map<string, Seen>(), b = new Map<string, Seen>()] = runs;
@@ -703,6 +762,10 @@ const steps = [...new Set([...a.keys(), ...b.keys()])].map((name) => {
     seenB.errors.length === 0;
   return { step: name, ok, a: seenA, b: seenB };
 });
+if (steps.length === 0) {
+  console.error(`web-parity: --steps ${only.source} matches no step`);
+  await end(1);
+}
 const failed = steps.filter((s) => !s.ok);
 console.log(
   JSON.stringify(
@@ -718,4 +781,4 @@ console.log(
     1,
   ),
 );
-process.exit(failed.length === 0 ? 0 : 1);
+await end(failed.length === 0 ? 0 : 1);
