@@ -20,6 +20,7 @@ import { Option } from 'effect';
 
 import { ITEM, itemsOf, ORIGIN_X, overOf, slotOf } from '../../src/player/wheel';
 import { theme } from '../../src/theme';
+import { midFade, readFilm, seenOf } from '../../app-one3/dials/film';
 import type { IosDrive } from './one3-hy-player';
 
 /** The dials' stop, in points: `src/player/dial.ts`'s `DETENT`, which the tools' typecheck cannot import (its `~` paths are the app's). A drift shows as a drag that lands off its stop. */
@@ -489,56 +490,6 @@ const share = (v: number, from: number, to: number) =>
   Math.min(1, Math.max(0, (v - from) / (to - from || 1)));
 
 /**
- * The dials' panel through an open: on a line across its middle, where its
- * edges stand (the outermost pixels darker than the ground) and how dark
- * its left edge is.
- */
-const panelFrames = (frames: Bitmap[], scale: number, line: number, ground: Rgb) =>
-  frames.map((f) => {
-    const y = line * scale;
-    let left = -1;
-    let right = -1;
-    for (let x = 0; x < f.width; x++)
-      if (sum(f.at(x, y)) < sum(ground) - 30) {
-        if (left < 0) left = x;
-        right = x;
-      }
-    const edge =
-      left < 0 ? 0 : sum(ground) - Math.min(...[0, 1, 2].map((k) => sum(f.at(left + k, y))));
-    return { width: left < 0 ? 0 : (right - left) / scale, edge };
-  });
-
-/**
- * How far each frame stands from `from` toward `to`, 0 to 1: each pixel's
- * colour projected on its way between the two, over the pixels the two
- * tell apart, averaged. The page through a fading panel counts as the
- * share of the panel seen.
- */
-const sharesOf = (frames: Bitmap[], from: Bitmap, to: Bitmap) =>
-  frames.map((f) => {
-    let seen = 0;
-    let pixels = 0;
-    for (let y = 0; y < f.height; y += 2)
-      for (let x = 0; x < f.width; x += 2) {
-        const a = from.at(x, y);
-        const b = to.at(x, y);
-        const way = [0, 1, 2].map((i) => (b[i] ?? 0) - (a[i] ?? 0));
-        const length = way.reduce((s, v) => s + v * v, 0);
-        if (length < 40 * 40) continue;
-        const v = f.at(x, y);
-        seen += Math.min(
-          1,
-          Math.max(
-            0,
-            [0, 1, 2].reduce((s, i) => s + ((v[i] ?? 0) - (a[i] ?? 0)) * (way[i] ?? 0), 0) / length,
-          ),
-        );
-        pixels++;
-      }
-    return pixels === 0 ? 0 : seen / pixels;
-  });
-
-/**
  * A row's name (`KEY`, `CAPO`) through an open: in each frame the pixels
  * of the name's colour in its column, 20 points either side of the row's
  * middle, past those the closed frame has there, as a share of the open
@@ -557,7 +508,7 @@ const nameShares = (frames: Bitmap[], scale: number, middle: number, colour: Rgb
   return counts.map((n) => share(n, before, after));
 };
 
-/** The panel's open and close, filmed with Reduce Motion as it stands: its size, its fade (the frames between 5 and 95 % seen), its rows' stagger (the frames between each row's name a quarter seen). */
+/** The panel's open and close, filmed with Reduce Motion as it stands, read by `app-one3/dials/film.ts`: its width on the frames it is seen in (half solid where drawn), its fade (the frames between 5 and 95 % solid), its rows' stagger (the frames between each row's name a quarter seen). */
 async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
   const ns = await r.all();
   const capo = r.find(ns, 'Capo', 'Slider')?.rect ?? { x: 0, y: 600, width: 0, height: 31 };
@@ -568,20 +519,15 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   const top = capo.y - 50;
   const crop = { x: 0, y: top, width: 402, height: key.y + key.height + 40 - top };
   const scale = 3;
-  const ground = hex(theme.light.ground);
   const line = (capo.y + capo.height + key.y) / 2 - top;
   const openFrames = await film(d.udid, `${name}-open`, scale, crop, () => r.press(button), 700);
   const closeFrames = await film(d.udid, `${name}-close`, scale, crop, () => r.press(button), 700);
   const shut = openFrames[0] ?? closeFrames.at(-1);
   const shown = openFrames.at(-1) ?? closeFrames[0];
-  const opening = shut && shown ? sharesOf(openFrames, shut, shown) : [];
-  const closing = shut && shown ? sharesOf(closeFrames, shut, shown) : [];
-  const opened = panelFrames(openFrames, scale, line, ground);
-  const full = opened.at(-1) ?? { width: 1, edge: 1 };
-  const widths = opened
-    .filter((_, k) => (opening[k] ?? 0) > 0.3)
-    .map((f) => f.width / (full.width || 1));
-  const fading = (all: number[]) => all.filter((s) => s > 0.05 && s < 0.95).length;
+  const opening = shut && shown ? readFilm(openFrames, shut, shown, line * scale) : [];
+  const closing = shut && shown ? readFilm(closeFrames, shut, shown, line * scale) : [];
+  const seen = seenOf(opening);
+  const widths = seen.map((f) => f.width);
   const muted = hex(theme.light.muted);
   const lit = (shares: number[]) => shares.findIndex((s) => s >= 0.25);
   const keyRow = lit(nameShares(openFrames, scale, key.y + key.height / 2 - top, muted));
@@ -589,10 +535,11 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   return {
     least: Math.min(...widths),
     most: Math.max(...widths),
-    openFade: fading(opening),
-    closeFade: fading(closing),
+    openFade: midFade(opening),
+    closeFade: midFade(closing),
+    first: seen.slice(0, 3),
     stagger: capoRow - keyRow,
-    frames: opened.length,
+    frames: opening.length,
   };
 }
 
@@ -606,7 +553,7 @@ async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
   report(
     "dials: the dials' panel springs out of the key button and fades over the whole close; its rows fade in from the bottom up",
     moving.least < 0.8 && moving.most < 1.06 && moving.closeFade >= 6 && moving.stagger >= 1,
-    `widths while seen ${moving.least.toFixed(2)}..${moving.most.toFixed(2)} of its rest; frames mid-fade open ${moving.openFade} close ${moving.closeFade}; capo row half-seen ${moving.stagger} frames after the key row (${moving.frames} frames at 60/s)`,
+    `widths while seen ${moving.least.toFixed(2)}..${moving.most.toFixed(2)} of its rest; first seen ${moving.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${moving.openFade} close ${moving.closeFade}; capo row half-seen ${moving.stagger} frames after the key row (${moving.frames} frames at 60/s)`,
   );
   await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool true`.quiet();
   await Bun.sleep(1500);
@@ -620,7 +567,7 @@ async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
       still.openFade >= 2 &&
       still.openFade <= 12 &&
       Math.abs(still.stagger) <= 1,
-    `widths while seen ${still.least.toFixed(2)}..${still.most.toFixed(2)} of its rest; frames mid-fade open ${still.openFade} close ${still.closeFade}; rows half-seen ${still.stagger} frames apart`,
+    `widths while seen ${still.least.toFixed(2)}..${still.most.toFixed(2)} of its rest; first seen ${still.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${still.openFade} close ${still.closeFade}; rows half-seen ${still.stagger} frames apart`,
   );
 }
 
