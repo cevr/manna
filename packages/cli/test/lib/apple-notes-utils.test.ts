@@ -17,6 +17,6 @@ describe('a teaching styled for Apple Notes', () => {
 
   it('keeps each line of a paragraph on its own line', () => {
     const html = Bun.markdown.html('↗ one: Judg 2:10 (knew not)\n⇄ Two schools\n');
-    expect(styleTeachingLines(html)).toContain('↗ one: Judg 2:10 (knew not)<br>⇄ Two schools');
+    expect(styleTeachingLines(html)).toContain('↗ one: Judg 2:10 (knew not)</p><p>⇄ Two schools');
   });
 });

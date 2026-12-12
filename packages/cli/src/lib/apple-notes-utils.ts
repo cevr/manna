@@ -170,7 +170,7 @@ export function prepareMarkdownForAppleNotes(
 /**
  * Style a teaching's lines for a glance: a verse bullet's reference bold and
  * its gloss muted italic, so the two never read alike, and each line of a
- * paragraph on its own line, since Notes joins lines a soft break separates.
+ * paragraph a paragraph of its own, since Notes joins lines a soft break separates.
  */
 export function styleTeachingLines(html: string): string {
   return html
@@ -178,5 +178,8 @@ export function styleTeachingLines(html: string): string {
       /<li><em>([^<]+)<\/em> (&quot;.*?&quot;) — (.*?)<\/li>/g,
       '<li><b>$1</b> $2 <font color="#8a8a8e"><i>— $3</i></font></li>',
     )
-    .replace(/<p>([^]*?)<\/p>/g, (_, inner: string) => `<p>${inner.replaceAll('\n', '<br>')}</p>`);
+    .replace(
+      /<p>([^]*?)<\/p>/g,
+      (_, inner: string) => `<p>${inner.replaceAll('\n', '</p><p>')}</p>`,
+    );
 }
