@@ -20,7 +20,7 @@
  * afresh with that topic's row at the top (`topicOpening`). A
  * pinch in on the list, a tap on a group's row in every tab, or the title's VoiceOver
  * action zooms out to `All at once` (`AllAtOnce`) with the list's place
- * read then; the list stays mounted beneath it, out of reach. After the
+ * read then, the tile holding the player's hymn outlined (`usePlayingNumber`); the list stays mounted beneath it, out of reach. After the
  * last row the list keeps the end space over the bottom inset and the room
  * the find bar's `#` takes (`listEndSpace`, `FindRoom`). While the find
  * drums are open on a number the list goes to that hymn's first row under
@@ -53,6 +53,7 @@ import { useCue } from '~/feel/cue';
 
 import { useCovered } from '../find/covered';
 import { dialledPlace } from '../find/rules';
+import { usePlayingNumber } from '../player/playing';
 import { settings } from '../state/store';
 import { AllAtOnce } from './AllAtOnce';
 import { rowHeight, tabRowHeight, topicOpening } from './look';
@@ -95,6 +96,7 @@ export function TabList({
   const favourites = useAtomValue(settings.lists.favourites);
   const recent = useAtomValue(settings.lists.recent);
   const shown = useAtomValue(tilesAtom);
+  const playing = usePlayingNumber();
   const tabs = useMemo(
     () => tabsOf({ hymns, favourites, recent, indexes: bundled }),
     [favourites, recent],
@@ -170,7 +172,7 @@ export function TabList({
           tab={tab}
           at={groupAt(groups, at.offset, at.cover)}
           scale={scale}
-          playing={0}
+          playing={playing}
           closing={Option.isNone(stood)}
           onPick={pick}
           onClose={close}

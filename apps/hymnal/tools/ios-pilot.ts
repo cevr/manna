@@ -25,6 +25,7 @@ import { theme } from '../src/theme';
 import { dialsChecks } from './ios-steps/one3-hy-dials';
 import { findChecks } from './ios-steps/one3-hy-find';
 import { iosListsSteps } from './ios-steps/one3-hy-lists';
+import { nowMarkChecks } from './ios-steps/one3-hy-now-mark';
 import { playerChecks } from './ios-steps/one3-hy-player';
 
 const hymnal = new URL('..', import.meta.url).pathname;
@@ -263,6 +264,7 @@ try {
   await playerChecks({ udid, drive, screenshot, report, open });
   await dialsChecks({ udid, drive, screenshot, report, open });
   await findChecks({ udid, drive, screenshot, report, open });
+  await nowMarkChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
