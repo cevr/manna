@@ -28,7 +28,15 @@
  * VoiceOver reads the dial as one adjustable element named `label`, its
  * value `said`, a swipe up or down turning it a stop (`nudgeOf`): on iOS a
  * range input over the row (`Adjustable`), on the web the row is the
- * slider. The name column is hidden from assistive technology; it is as wide
+ * slider.
+ *
+ * A dial with `axis` `column` is a drum (the find drums), as v2's: it
+ * draws no name, only a window `DRUM_WINDOW` tall, the detent at the notch
+ * with one above and one below; its stops run down the window, its notch
+ * stands at the window's left, and its pan needs a vertical move to begin.
+ * A finger dragged up brings the higher detents to the notch, as on a picker
+ * wheel. Only the axis differs (`along`): the drag, glide, cues, ring and
+ * VoiceOver are the row's. The name column is hidden from assistive technology; it is as wide
  * as the widest row's name (`ROW_TITLES`) at the text size showing, so the
  * rows' notches line up. Every text grows with the system's text size at
  * most `MOST_SCALE` times.
@@ -67,8 +75,10 @@ export interface DialProps<A> {
   readonly dial: DialName;
   /** What VoiceOver names the dial by, and a test finds it by. */
   readonly label: string;
-  /** The small word at the row's left. */
+  /** The small word at the row's left; a drum (`axis` `column`) draws none. */
   readonly title: string;
+  /** `row` (the default), a sideways dial with its name; `column`, a drum. */
+  readonly axis?: Axis;
   readonly stops: ReadonlyArray<A>;
   /** The stop at the notch. */
   readonly index: number;
@@ -87,6 +97,15 @@ export interface DialProps<A> {
   readonly resets?: number;
   readonly testID: string;
 }
+
+/** Which way a dial turns: sideways, or up and down (a drum). */
+export type Axis = 'row' | 'column';
+
+/** How tall a drum's window is: the detent at the notch and one above and below it. */
+export const DRUM_WINDOW = 3 * DETENT;
+
+/** Of a move's two parts, the one along `axis`. */
+const along = (axis: Axis, x: number, y: number) => pick(axis === 'column', y, x);
 
 /** The width of the dial's name at its left, in points, at the system's default text size. */
 const TITLE = 58;
@@ -134,7 +153,20 @@ interface Hand {
 }
 
 function Dial<A>(props: DialProps<A>) {
-  const { dial, label, title, stops, index, wrap, said, drawStop, testID, resets = 0 } = props;
+  const {
+    dial,
+    label,
+    title,
+    stops,
+    index,
+    wrap,
+    said,
+    drawStop,
+    testID,
+    resets = 0,
+    axis = 'row',
+  } = props;
+  const drum = axis === 'column';
   const cue = useCue();
   const reduced = useReducedMotion();
   const detents: Detents = { name: dial, count: stops.length, wrap };
@@ -214,8 +246,16 @@ function Dial<A>(props: DialProps<A>) {
   const gesture = useGesture(
     Gestures.race(
       Gestures.pan({
-        activeOffsetX: [-SIDEWAYS, SIDEWAYS],
-        failOffsetY: [-UPWARDS, UPWARDS],
+        ...pick<{
+          readonly activeOffsetX?: [number, number];
+          readonly activeOffsetY?: [number, number];
+          readonly failOffsetX?: [number, number];
+          readonly failOffsetY?: [number, number];
+        }>(
+          drum,
+          { activeOffsetY: [-SIDEWAYS, SIDEWAYS], failOffsetX: [-UPWARDS, UPWARDS] },
+          { activeOffsetX: [-SIDEWAYS, SIDEWAYS], failOffsetY: [-UPWARDS, UPWARDS] },
+        ),
         maxPointers: 1,
         onBegin: () => {
           const h = hand.current;
@@ -234,12 +274,15 @@ function Dial<A>(props: DialProps<A>) {
           hand.current.dragged = true;
         },
         onChange: ({ translation }) => {
-          const to = dragTo(live.current.detents, hand.current.start - translation.x);
+          const to = dragTo(
+            live.current.detents,
+            hand.current.start - along(axis, translation.x, translation.y),
+          );
           place.set(to.place);
           if (to.wall && !hand.current.walled) wall();
           hand.current.walled = to.wall;
         },
-        onEnd: ({ velocity }) => settle(-velocity.x),
+        onEnd: ({ velocity }) => settle(-along(axis, velocity.x, velocity.y)),
         onFinalize: (_, success) => {
           const h = hand.current;
           if (h.dragged) {
@@ -270,7 +313,11 @@ function Dial<A>(props: DialProps<A>) {
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const windowRef = useRef<HTMLDivElement | null>(null);
   useLayoutEffect(() => {
-    const width = windowRef.current?.clientWidth ?? 0;
+    const width = along(
+      axis,
+      windowRef.current?.clientWidth ?? 0,
+      windowRef.current?.clientHeight ?? 0,
+    );
     if (width !== span) setSpan(width);
   });
 
@@ -289,25 +336,31 @@ function Dial<A>(props: DialProps<A>) {
       style={{
         position: 'relative',
         display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        height: DETENT,
+        flexDirection: pick(drum, 'column', 'row'),
+        alignItems: pick(drum, 'stretch', 'center'),
+        height: pick(drum, DRUM_WINDOW, DETENT),
         borderRadius: DETENT / 2,
         overflow: 'hidden',
-        touchAction: 'pan-y',
+        touchAction: pick(drum, 'pan-x', 'pan-y'),
       }}
     >
-      <RowName title={title} />
+      {!drum && <RowName title={title} />}
       <div
         ref={windowRef}
-        style={{ position: 'relative', flex: 1, height: DETENT, overflow: 'hidden' }}
+        style={{
+          position: 'relative',
+          flex: 1,
+          height: pick(drum, DRUM_WINDOW, DETENT),
+          overflow: 'hidden',
+        }}
       >
         <div
           data-testid={`${testID}-row`}
           style={{
             position: 'absolute',
-            top: 0,
-            left: span / 2 - DETENT / 2,
+            top: pick(drum, span / 2 - DETENT / 2, 0),
+            left: pick(drum, 0, span / 2 - DETENT / 2),
+            ...pick(drum, { right: 0 }, {}),
             height: DETENT,
             pointerEvents: 'none',
           }}
@@ -319,6 +372,7 @@ function Dial<A>(props: DialProps<A>) {
               own={ownDetent(detents, n)}
               place={place}
               ring={ring}
+              axis={axis}
               testID={testID}
             >
               {Option.match(stop, {
@@ -328,21 +382,39 @@ function Dial<A>(props: DialProps<A>) {
             </Stop>
           ))}
         </div>
-        <div
-          data-testid={`${testID}-notch`}
-          motion={{ scaleY: stretch }}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: '50%',
-            marginLeft: -1,
-            width: 2,
-            height: 9,
-            transformOrigin: 'top',
-            backgroundColor: 'var(--chord)',
-            pointerEvents: 'none',
-          }}
-        />
+        {pick(
+          drum,
+          <div
+            data-testid={`${testID}-notch`}
+            motion={{ scaleX: stretch }}
+            style={{
+              position: 'absolute',
+              left: 0,
+              top: '50%',
+              marginTop: -1,
+              width: 9,
+              height: 2,
+              transformOrigin: 'left',
+              backgroundColor: 'var(--chord)',
+              pointerEvents: 'none',
+            }}
+          />,
+          <div
+            data-testid={`${testID}-notch`}
+            motion={{ scaleY: stretch }}
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: '50%',
+              marginLeft: -1,
+              width: 2,
+              height: 9,
+              transformOrigin: 'top',
+              backgroundColor: 'var(--chord)',
+              pointerEvents: 'none',
+            }}
+          />,
+        )}
       </div>
       <Adjustable
         label={label}
@@ -409,6 +481,7 @@ function Stop({
   own,
   place,
   ring,
+  axis,
   testID,
   children,
 }: {
@@ -416,19 +489,29 @@ function Stop({
   readonly own: number;
   readonly place: Value<number>;
   readonly ring: number;
+  readonly axis: Axis;
   readonly testID: string;
   readonly children: ReactNode;
 }) {
   const pose = useDeriveFields(() => stopPose(slotOf(n, place.get(), ring)), [n, place, ring]);
+  const drum = axis === 'column';
   return (
     <div
       data-testid={`${testID}-stop-${own}`}
-      motion={{ translateX: pose.translateX, scale: pose.scale, opacity: pose.opacity }}
+      motion={pick(
+        drum,
+        { translateY: pose.translateX, scale: pose.scale, opacity: pose.opacity },
+        { translateX: pose.translateX, scale: pose.scale, opacity: pose.opacity },
+      )}
       style={{
         position: 'absolute',
         top: 0,
         left: 0,
-        width: DETENT,
+        ...pick<{ readonly right?: number; readonly width?: number }>(
+          drum,
+          { right: 0 },
+          { width: DETENT },
+        ),
         height: DETENT,
         display: 'flex',
         flexDirection: 'column',
@@ -439,10 +522,10 @@ function Stop({
       <div
         style={{
           position: 'absolute',
-          top: 3,
-          left: DETENT / 2,
-          width: 1,
-          height: 5,
+          top: pick(drum, DETENT / 2, 3),
+          left: pick(drum, 3, DETENT / 2),
+          width: pick(drum, 5, 1),
+          height: pick(drum, 1, 5),
           backgroundColor: 'var(--edge)',
         }}
       />
@@ -465,7 +548,8 @@ const same = <A,>(a: DialProps<A>, b: DialProps<A>) =>
   a.wrap === b.wrap &&
   a.said === b.said &&
   a.resets === b.resets &&
-  a.testID === b.testID;
+  a.testID === b.testID &&
+  a.axis === b.axis;
 
 // oxlint-disable-next-line effect/noAs -- memo erases a generic component's type parameter; this restores it.
 export const DialView = memo(Dial, same) as <A>(props: DialProps<A>) => ReactNode;

@@ -2,8 +2,8 @@
  * A list of hymns, each a row of its number and title that opens the hymn:
  * virtualized, so the whole hymnal scrolls as one list. It comes back at the
  * offset the reader left it at (`offset`, kept in the app's registry), a
- * drag puts the keyboard away, and a pressed row is shaded. With no hymns
- * it shows `empty`. Given the reader's `favourites`, a phone draws its rows
+ * finger's drag puts the keyboard away (never a scroll alone), and a pressed
+ * row is shaded. With no hymns it shows `empty`. Given the reader's `favourites`, a phone draws its rows
  * as the home list's (`lists/Rows.tsx`): grown with the text size, each
  * favourite starred; the web draws no star in a row, as v2's web.
  */
@@ -28,6 +28,19 @@ import './app.css';
 /** A row's height at the default text size: one 22-point line and its padding. */
 export const ROW = 44;
 
+/**
+ * A finger's drag on the list puts the keyboard away on the web, as v2's
+ * (`src/reader/keyboard.ts`): the focused field loses its focus. A scroll
+ * alone (a wheel, the list opening at its offset) leaves it, so the reader
+ * typing in the search field keeps it; a phone's list does this itself
+ * (`keyboardDismissMode`).
+ */
+const putKeyboardAway = () => {
+  if (!onWeb) return;
+  const focused = document.activeElement;
+  if (focused instanceof HTMLElement) focused.blur();
+};
+
 export function HymnList({
   hymns,
   empty,
@@ -51,33 +64,38 @@ export function HymnList({
     if (start.current > 0) list.current?.scrollTo({ y: start.current, animated: false });
   }, []);
   return (
-    <VirtualList
-      ref={list}
-      items={hymns}
-      itemKey={(hymn) => String(hymn.number)}
-      estimatedRowHeight={(favourites && !onWeb && rowHeight('hymn', scale)) || ROW}
-      keyboardDismissMode="on-drag"
-      onScrollOffsetChange={keep}
-      style={{ flex: 1, minHeight: 0 }}
-      empty={
-        <p role="status" style={{ margin: 0, padding: 16, fontSize: 17, color: 'var(--muted)' }}>
-          {empty}
-        </p>
-      }
-      renderItem={(hymn) => {
-        if (onWeb || !favourites) return <HymnRow hymn={hymn} />;
-        return (
-          <StarredRow
-            hymn={hymn}
-            source={source}
-            favourite={favourites.has(hymn.number)}
-            found={Option.none()}
-            scale={scale}
-            gutter={0}
-          />
-        );
-      }}
-    />
+    <div
+      onTouchMove={putKeyboardAway}
+      style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}
+    >
+      <VirtualList
+        ref={list}
+        items={hymns}
+        itemKey={(hymn) => String(hymn.number)}
+        estimatedRowHeight={(favourites && !onWeb && rowHeight('hymn', scale)) || ROW}
+        keyboardDismissMode="on-drag"
+        onScrollOffsetChange={keep}
+        style={{ flex: 1, minHeight: 0 }}
+        empty={
+          <p role="status" style={{ margin: 0, padding: 16, fontSize: 17, color: 'var(--muted)' }}>
+            {empty}
+          </p>
+        }
+        renderItem={(hymn) => {
+          if (onWeb || !favourites) return <HymnRow hymn={hymn} />;
+          return (
+            <StarredRow
+              hymn={hymn}
+              source={source}
+              favourite={favourites.has(hymn.number)}
+              found={Option.none()}
+              scale={scale}
+              gutter={0}
+            />
+          );
+        }}
+      />
+    </div>
   );
 }
 

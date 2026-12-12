@@ -34,6 +34,14 @@ export const tabLine = 20;
 export const tabPadding = 6;
 export const tabMargin = 8;
 
+/** A found line's line of text under a result's title, and the space above and below the two. */
+export const foundLine = 18;
+export const foundPadding = 8;
+
+/** A search result's row with its found line under its title, at text size `scale`. */
+export const foundHeight = (scale: number): number =>
+  Math.ceil(hymnLine * scale) + Math.ceil(foundLine * scale) + 2 * foundPadding;
+
 /** A row's height, by its kind, at text size `scale`: a shelf's header is a topic's height. */
 export const rowHeight = (kind: Row<unknown>['kind'], scale: number): number => {
   if (kind === 'hymn') return Math.ceil(hymnLine * scale) + 2 * hymnPadding;

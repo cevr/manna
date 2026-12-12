@@ -14,13 +14,24 @@ import { Option } from 'effect';
 import { Link } from 'one';
 import type { CSSProperties } from 'one/jsx';
 
+import type { Opening } from '~/home/opening';
 import type { HymnText } from '~/hymns/hymns';
 import { pagesFrom } from '~/reader/place';
 import type { Row } from '~/reader/rows';
 
 import { hymnHref } from '../ui/href';
 import './lists.css';
-import { groupHint, hymnLine, rowHeight, rowName, topicLine } from './look';
+import { pick } from '../player/pick';
+import {
+  foundHeight,
+  foundLine,
+  foundPadding,
+  groupHint,
+  hymnLine,
+  rowHeight,
+  rowName,
+  topicLine,
+} from './look';
 
 const topicBox = (scale: number, gutter: number): CSSProperties => ({
   display: 'flex',
@@ -127,12 +138,22 @@ export function ShelfHeader({
   );
 }
 
+/** How a row opens its hymn when its list's owner asks: `of` the hymn's opening (`openingAt`), and `opened` told which it took. */
+export interface RowOpening {
+  readonly of: (number: number) => Opening;
+  readonly opened: (how: Opening) => void;
+}
+
 /**
  * A hymn's row: a link that pushes its hymn, first handing the pager the
- * hymns of its list (`source`). A favourite's row ends with a star at the
- * number's size after its title, so a long title's ellipsis comes before
+ * hymns of its list (`source`), unless the list's owner asks (`opening`):
+ * then it may put the hymn in the shown page's place, or stay and move
+ * nothing, and tells the owner which. A favourite's row ends with a star at
+ * the number's size after its title, so a long title's ellipsis comes before
  * it; the star is hidden from VoiceOver, whose name for the row ends
- * `favourite`.
+ * `favourite`. A search's result found by another line shows that line
+ * (`found`) under its title, quiet, one line long, and VoiceOver reads it
+ * last.
  */
 export function HymnRow({
   hymn,
@@ -141,6 +162,7 @@ export function HymnRow({
   found,
   scale,
   gutter,
+  opening = Option.none(),
 }: {
   readonly hymn: HymnText;
   readonly source: ReadonlyArray<number>;
@@ -148,26 +170,37 @@ export function HymnRow({
   readonly found: Option.Option<string>;
   readonly scale: number;
   readonly gutter: number;
+  readonly opening?: Option.Option<RowOpening>;
 }) {
   const pageFrom = useAtomSet(pagesFrom);
+  const how = Option.match(opening, {
+    onNone: (): Opening => 'push',
+    onSome: (asked) => asked.of(hymn.number),
+  });
   const words: CSSProperties = {
     fontSize: 17 * scale,
     lineHeight: `${Math.ceil(hymnLine * scale)}px`,
     textSizeAdjust: 'none',
   };
+  const shownLine = Option.isSome(found);
   return (
     <Link
       href={hymnHref(hymn.number)}
+      replace={how === 'replace'}
       aria-label={rowName(hymn, favourite, found)}
       className="list-press"
-      onClick={() => pageFrom(Option.some(source))}
+      onClick={(event) => {
+        if (how === 'stay') event.preventDefault();
+        else pageFrom(Option.some(source));
+        for (const asked of Option.toArray(opening)) asked.opened(how);
+      }}
       style={{
         display: 'flex',
         flexDirection: 'row',
-        alignItems: 'center',
+        alignItems: pick(shownLine, 'flex-start', 'center'),
         gap: 12,
         boxSizing: 'border-box',
-        height: rowHeight('hymn', scale),
+        height: pick(shownLine, foundHeight(scale), rowHeight('hymn', scale)),
         marginRight: gutter,
         paddingLeft: 16,
         textDecoration: 'none',
@@ -179,6 +212,7 @@ export function HymnRow({
         style={{
           ...words,
           minWidth: 36,
+          paddingTop: pick(shownLine, foundPadding, 0),
           fontWeight: 600,
           fontVariantNumeric: 'tabular-nums',
           textAlign: 'right',
@@ -190,9 +224,8 @@ export function HymnRow({
       <span
         style={{
           display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 12,
+          flexDirection: 'column',
+          justifyContent: 'center',
           flex: 1,
           minWidth: 0,
           alignSelf: 'stretch',
@@ -202,21 +235,50 @@ export function HymnRow({
       >
         <span
           style={{
-            ...words,
-            flex: 1,
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 12,
             minWidth: 0,
-            whiteSpace: 'nowrap',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
           }}
         >
-          {hymn.title}
-        </span>
-        {favourite && (
-          <span aria-hidden style={{ ...words, color: 'var(--accent)' }}>
-            ★
+          <span
+            style={{
+              ...words,
+              flex: 1,
+              minWidth: 0,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {hymn.title}
           </span>
-        )}
+          {favourite && (
+            <span aria-hidden style={{ ...words, color: 'var(--accent)' }}>
+              ★
+            </span>
+          )}
+        </span>
+        {Option.match(found, {
+          onNone: () => <></>,
+          onSome: (line) => (
+            <span
+              data-testid="found-line"
+              style={{
+                fontSize: 15 * scale,
+                lineHeight: `${Math.ceil(foundLine * scale)}px`,
+                textSizeAdjust: 'none',
+                color: 'var(--muted)',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              {line}
+            </span>
+          ),
+        })}
       </span>
     </Link>
   );
@@ -228,11 +290,13 @@ export function ListRow({
   scale,
   gutter,
   onGroup,
+  opening = Option.none(),
 }: {
   readonly row: Row<HymnText>;
   readonly scale: number;
   readonly gutter: number;
   readonly onGroup: Option.Option<() => void>;
+  readonly opening?: Option.Option<RowOpening>;
 }) {
   if (row.kind === 'topic')
     return Option.match(onGroup, {
@@ -251,6 +315,7 @@ export function ListRow({
       found={row.line}
       scale={scale}
       gutter={gutter}
+      opening={opening}
     />
   );
 }

@@ -1,7 +1,8 @@
 /**
  * The hymn route's screen: its page in a scroll the height of the window,
  * or `No hymn <n>`. The web draws its own way back to the list over it;
- * a phone's stack draws its native header.
+ * a phone's stack draws its native header. Under the search's results open
+ * on it, it is hidden (`useCovered`), so assistive technology reads none of it.
  */
 
 import { Option } from 'effect';
@@ -10,6 +11,7 @@ import { Scroll } from 'one/ui';
 
 import type { HymnText } from '~/hymns/hymns';
 
+import { useCovered } from '../find/covered';
 import { Visited } from '../lists/Visited';
 import { BackHeader } from '../ui/BackHeader';
 import { onWeb } from '../ui/platform';
@@ -25,14 +27,17 @@ export function HymnScreen({
   readonly number: string;
   readonly hymn: Option.Option<HymnText>;
 }) {
+  const covered = useCovered();
   return (
     <div
+      aria-hidden={covered}
       style={{
         display: 'flex',
         flexDirection: 'column',
         flex: 1,
         minHeight: 0,
         backgroundColor: 'var(--ground)',
+        visibility: (covered && 'hidden') || 'visible',
       }}
     >
       <Stack.Screen options={{ title: hymnTitle(number, hymn) }} />

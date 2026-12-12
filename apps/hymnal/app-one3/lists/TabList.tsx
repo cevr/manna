@@ -21,7 +21,10 @@
  * pinch in on the list, a tap on a group's row in every tab, or the title's VoiceOver
  * action zooms out to `All at once` (`AllAtOnce`) with the list's place
  * read then; the list stays mounted beneath it, out of reach. After the
- * last row the list keeps the end space over the bottom inset (`ListEnd`).
+ * last row the list keeps the end space over the bottom inset and the room
+ * the find bar's `#` takes (`listEndSpace`, `FindRoom`). While the find
+ * drums are open on a number the list goes to that hymn's first row under
+ * its topic (`dialledPlace`), and stays where it is when it holds none.
  */
 
 import { useAtom, useAtomSet, useAtomSubscribe, useAtomValue } from '@effect/atom-react';
@@ -37,6 +40,8 @@ import bundled from 'virtual:hymnal-indexes';
 import { type Stood, Tiles, tiles as tilesAtom } from '~/home/finding';
 import { groupAt, openingOffset, type TabName, tabNamed, tabsOf } from '~/home/tabs';
 import { hymnAt, hymns } from '~/hymns/hymns';
+import { find, Find } from '~/player/bar';
+import { useFindRoom } from '~/player/context';
 import { listEndSpace } from '~/reader/end';
 import { shelvesOf } from '~/reader/lists';
 import { clampedStart, topicStarts } from '~/reader/pin';
@@ -46,6 +51,8 @@ import { groupRowsOf, type Row, rowsOf } from '~/reader/rows';
 import type { HymnText } from '~/hymns/hymns';
 import { useCue } from '~/feel/cue';
 
+import { useCovered } from '../find/covered';
+import { dialledPlace } from '../find/rules';
 import { settings } from '../state/store';
 import { AllAtOnce } from './AllAtOnce';
 import { rowHeight, tabRowHeight, topicOpening } from './look';
@@ -144,6 +151,7 @@ export function TabList({
     }),
   );
   const stood = Option.map(zoomed, (state) => state.stood);
+  const covered = useCovered();
   const close = () => {
     setLeaving(stood);
     zoom.zoomIn();
@@ -175,7 +183,7 @@ export function TabList({
     <>
       <div
         ref={pinchRef}
-        aria-hidden={Option.isSome(tilesOver)}
+        aria-hidden={Option.isSome(tilesOver) || covered}
         style={{
           position: 'relative',
           display: 'flex',
@@ -241,7 +249,7 @@ function GroupedList({
   const insets = useSafeAreaInsets();
   const viewport = useWindowSize().height;
   const heightOf = (kind: Row<HymnText>['kind']) => rowHeight(kind, scale);
-  const end = listEndSpace(insets.bottom, 0);
+  const end = listEndSpace(insets.bottom, useFindRoom());
   const names = useMemo(
     () =>
       sticky.flatMap((i) =>
@@ -295,6 +303,19 @@ function GroupedList({
     again();
   };
   useEffect(() => () => cancelAnimationFrame(ending.current), []);
+  const dialled = useAtomValue(find);
+  useEffect(() => {
+    if (!Find.$is('Open')(dialled)) return;
+    for (const at of Option.toArray(dialledPlace(rows, headHeight, heightOf, dialled.number))) {
+      cancelAnimationFrame(ending.current);
+      pending.current = false;
+      list.current?.scrollToIndex({
+        index: at.index,
+        viewOffset: reveal.cover.get() + at.under,
+        animated: false,
+      });
+    }
+  }, [dialled, rows, headHeight, scale]);
   useLayoutEffect(() => {
     let frames = 0;
     let frame = 0;

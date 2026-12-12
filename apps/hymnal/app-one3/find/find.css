@@ -1,0 +1,15 @@
+.find-press:active {
+  opacity: 0.6;
+}
+
+.find-box::placeholder {
+  color: var(--onGlassMuted);
+}
+
+.find-pass {
+  pointer-events: box-none;
+}
+
+.find-shut {
+  pointer-events: none;
+}

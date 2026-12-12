@@ -7,7 +7,9 @@
  * since UIKit draws its bar from colours and not from the page's CSS.
  * The player plays on across every screen: its bar lies over the foot of
  * the screens, which keep its room at rest (`player/Bar.tsx`), and its
- * sheet is the `player` route (`player/screen.ts`).
+ * sheet is the `player` route (`player/screen.ts`). On a phone the find bar
+ * stands over the screens and the bar, and the open search's results over
+ * the screens (`find/Finding.ios.tsx`).
  */
 
 import { RegistryProvider, useAtomValue } from '@effect/atom-react';
@@ -15,6 +17,7 @@ import { Stack, useSystemScheme } from 'one';
 
 import { theme } from '~/theme';
 
+import { Finding } from '../find/Finding';
 import { LivePlayer } from '../player/live';
 import { BarRoom, PlayerBar } from '../player/Bar';
 import { playerScreen } from '../player/screen';
@@ -52,11 +55,18 @@ export function App() {
       <Shell>
         <LivePlayer>
           <div style={column}>
-            <div style={column}>
-              <Screens />
-            </div>
-            <BarRoom />
-            <PlayerBar />
+            <Finding
+              bar={
+                <>
+                  <BarRoom />
+                  <PlayerBar />
+                </>
+              }
+            >
+              <div style={column}>
+                <Screens />
+              </div>
+            </Finding>
           </div>
         </LivePlayer>
       </Shell>
