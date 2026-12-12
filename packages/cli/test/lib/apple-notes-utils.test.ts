@@ -42,4 +42,17 @@ describe('a teaching styled for Apple Notes', () => {
       '<p><font color="#b5762a"><b>?</b></font> Is it literal? → No — Isa 58:12</p>',
     );
   });
+
+  it('styles a verse the same when a blank line parts it from the threads in one list', () => {
+    const styled = styleTeachingLines(
+      Bun.markdown.html(
+        '- _Dan 1:8._ "But Daniel purposed" — the first But\n\n- ↗ the few\n  - _Matt 7:14._ "few there be" — the rule\n',
+      ),
+    );
+    expect(styled).toContain(
+      '<li><b>Dan 1:8.</b> &quot;But Daniel purposed&quot; <font color="#8a8a8e"><i>— the first But</i></font>',
+    );
+    expect(styled).toContain('<li><font color="#2f8f8f"><b>↗ the few</b></font>');
+    expect(styled).not.toContain('<li><p>');
+  });
 });

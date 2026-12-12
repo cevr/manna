@@ -187,9 +187,10 @@ const coloured = (colour: string, text: string): string =>
  */
 export function styleTeachingLines(html: string): string {
   return html
+    .replace(/<li>\s*<p>(.*?)<\/p>/g, '<li>$1')
     .replace(
-      /<li><em>([^<]+)<\/em> (&quot;.*?&quot;) — (.*?)<\/li>/g,
-      '<li><b>$1</b> $2 <font color="#8a8a8e"><i>— $3</i></font></li>',
+      /<li><em>([^<]+)<\/em> (&quot;.*?&quot;) — (.*?)(?=\n|<\/li>)/g,
+      '<li><b>$1</b> $2 <font color="#8a8a8e"><i>— $3</i></font>',
     )
     .replace(
       /<p>([^]*?)<\/p>/g,
