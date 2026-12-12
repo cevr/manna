@@ -793,26 +793,26 @@ async function keptPlace(kit: Kit, start: number) {
     kept !== undefined && after?.label === kept.label && joined,
     `before=${kept?.label ?? 'none'} after=${after?.label ?? 'none'} recent=${recent}`,
   );
-  const field = all.find((n) => n.type === 'TextField');
-  if (field?.rect)
-    await drive([
-      'press',
-      String(Math.round(field.rect.x + 40)),
-      String(Math.round(field.rect.y + field.rect.height / 2)),
-    ]);
+  const pressId = async (id: string) => {
+    const r = all.find((n) => n.identifier === id)?.rect;
+    if (r)
+      await drive([
+        'press',
+        String(Math.round(r.x + r.width / 2)),
+        String(Math.round(r.y + r.height / 2)),
+      ]);
+  };
+  await pressId('find-search');
+  await Bun.sleep(900);
   await drive(['type', 'zz']);
   await Bun.sleep(900);
   const searching = await raw();
-  await drive([
-    'fill',
-    '@' + ((await drive(['snapshot', '-i'])).match(/@(e\d+) \[text-field\]/)?.[1] ?? 'e7'),
-    '',
-  ]);
-  await drive(['keyboard', 'dismiss']);
+  all = searching;
+  await pressId('find-cancel');
   await Bun.sleep(900);
   all = await raw();
   report(
-    'lists: a search shows over the list, and clearing it shows the list where it was',
+    'lists: a search shows over the list, and Cancel shows the list where it was',
     searching.some((n) => (n.label ?? '').startsWith('No hymn matches')) &&
       firstRow(all, start + 36)?.label === kept?.label,
     `search=${
@@ -824,33 +824,83 @@ async function keptPlace(kit: Kit, start: number) {
   );
 }
 
-/** The width Vision reads of the rail's three-digit labels, their middle one (a width follows the type's size, a box's height does not): at the usual text size, kept for the largest. */
+/** The rail's strip of a screenshot, from 344 points to the screen's right edge, so Vision reads its labels alone: over the whole screen it widens some labels' boxes with the rows beside them. */
+const railStrip = async (png: string) => {
+  const strip = png.replace(/\.png$/, '-rail.png');
+  await $`sips -c ${874 * 3} ${(402 - 344) * 3} --cropOffset 0 ${344 * 3} ${png} --out ${strip}`.quiet();
+  return strip;
+};
+
+/** How wide a label's ink runs in a strip's BMP, in points: the columns within 2 points of Vision's box holding a pixel off the ground beside the box. */
+const inkWidth = (bmp: Buffer, label: Line) => {
+  const offset = bmp.readUInt32LE(10);
+  const width = bmp.readInt32LE(18);
+  const rawHeight = bmp.readInt32LE(22);
+  const height = Math.abs(rawHeight);
+  const bpp = bmp.readUInt16LE(28) / 8;
+  const stride = Math.ceil((width * bpp) / 4) * 4;
+  const at = (x: number, y: number): [number, number, number] => {
+    const i = offset + ((rawHeight > 0 && height - 1 - y) || y) * stride + x * bpp;
+    return [bmp[i + 2] ?? 0, bmp[i + 1] ?? 0, bmp[i] ?? 0];
+  };
+  const x0 = Math.round(label.x * 3);
+  const y0 = Math.round(label.y * 3);
+  const w = Math.round(label.w * 3);
+  const h = Math.round(label.h * 3);
+  const ground = at(Math.max(0, x0 - 10), y0);
+  const off = (x: number) =>
+    Array.from({ length: h }, (_, dy) => at(x, y0 + dy)).some(
+      ([r, g, b]) =>
+        Math.abs(r - ground[0]) + Math.abs(g - ground[1]) + Math.abs(b - ground[2]) > 90,
+    );
+  const columns = Array.from({ length: w + 12 }, (_, dx) => x0 - 6 + dx).filter(
+    (x) => x >= 0 && x < width && off(x),
+  );
+  const [first, last] = [columns[0], columns.at(-1)];
+  return first === undefined || last === undefined ? 0 : (last - first + 1) / 3;
+};
+
+/** The ink width of the rail's three-digit labels, their middle one, found by Vision in the rail's strip and measured in its pixels (a width follows the type's size, a box's height does not, and Vision pads its boxes): at the usual text size, kept for the largest. */
 const railGlyphs = async (kit: Kit, rail: Node['rect'], name: string) => {
-  const labels = rail ? await kit.read(await kit.shot(name), rail.y, rail.y + rail.height) : [];
-  const heights = labels
-    .filter((l) => l.x >= 340 && /^\d{3}$/.test(l.text))
-    .map((l) => l.w)
+  if (!rail) return 0;
+  const strip = await railStrip(await kit.shot(name));
+  const labels = await kit.read(strip, rail.y, rail.y + rail.height);
+  const bmpPath = strip.replace(/\.png$/, '.bmp');
+  await $`sips -s format bmp ${strip} --out ${bmpPath}`.quiet();
+  const bmp = Buffer.from(await Bun.file(bmpPath).arrayBuffer());
+  const widths = labels
+    .filter((l) => /^\d{3}$/.test(l.text))
+    .map((l) => inkWidth(bmp, l))
     .toSorted((a, b) => a - b);
-  return heights[Math.floor(heights.length / 2)] ?? 0;
+  return widths[Math.floor(widths.length / 2)] ?? 0;
 };
 let railGlyphsUsual = 0;
+
+/** Where the list's end space begins, in points down the screen: 32 points over the bottom inset, or over the find bar's `#` where it stands higher (`listEndSpace`). */
+const endAt = (all: ReadonlyArray<Node>) =>
+  Math.min(874 - 34, all.find((n) => n.identifier === 'find-number')?.rect?.y ?? 874) - 32;
 
 /** The rail and its last label end over the list's end space. */
 async function railEnd(kit: Kit, rail: Node['rect']) {
   railGlyphsUsual = await railGlyphs(kit, rail, 'rail-usual');
   const railShot = await kit.shot('rail-end');
   const railLabels = rail ? await kit.read(railShot, rail.y, rail.y + rail.height + 80) : [];
-  const lastLabel = railLabels.filter((l) => l.x >= 350).at(-1);
+  const railEndAt = endAt(await kit.raw());
+  const lastLabel = railLabels.filter((l) => l.x >= 350 && /^\d+$/.test(l.text)).at(-1);
   kit.report(
     "lists: the rail ends where the list's end space begins, its last label centred on its last band and whole over the home indicator",
     rail !== undefined &&
-      Math.abs(rail.y + rail.height - (874 - 34 - 32)) <= 1 &&
+      Math.abs(rail.y + rail.height - railEndAt) <= 1 &&
       lastLabel?.text === '695' &&
       Math.abs(lastLabel.y + lastLabel.h / 2 - (rail.y + rail.height)) <= 4 &&
       lastLabel.y + lastLabel.h <= 874 - 34,
     `rail bottom=${(rail && Math.round(rail.y + rail.height)) || 'none'} last label=${lastLabel?.text ?? 'none'} middle@${Math.round((lastLabel?.y ?? 0) + (lastLabel?.h ?? 0) / 2)} bottom@${Math.round((lastLabel?.y ?? 0) + (lastLabel?.h ?? 0))}`,
   );
 }
+
+/** The numbers of the first and last rows a snapshot holds, as `first..last`. */
+const span = (shown: ReadonlyArray<Node>) =>
+  `${shown.at(0)?.label?.split(',')[0] ?? 'none'}..${shown.at(-1)?.label?.split(',')[0] ?? 'none'}`;
 
 async function railAndEnd(kit: Kit) {
   const { drive, report, raw, open, listTop, rows, firstRow } = kit;
@@ -903,8 +953,8 @@ async function railAndEnd(kit: Kit) {
   const last = rows(all).find((n) => n.label?.startsWith('695,'));
   report(
     "lists: at the list's end the last row keeps 32 points over the home indicator's inset",
-    last?.rect !== undefined && Math.abs(last.rect.y + last.rect.height - (874 - 34 - 32)) <= 2,
-    `last=${last?.label ?? 'none'} bottom=${last?.rect ? Math.round(last.rect.y + last.rect.height) : 'none'}`,
+    last?.rect !== undefined && Math.abs(last.rect.y + last.rect.height - endAt(all)) <= 2,
+    `last=${last?.label ?? 'none'} bottom=${last?.rect ? Math.round(last.rect.y + last.rect.height) : 'none'} rows=${span(rows(all))}`,
   );
 }
 
@@ -946,7 +996,7 @@ async function lateTopic(kit: Kit) {
   const bottom = Math.max(0, ...rows(all).map((n) => (n.rect?.y ?? 0) + (n.rect?.height ?? 0)));
   report(
     "lists: a late topic's tile opens the list no further than its end, its last row over the end space",
-    lastName !== '' && Math.abs(bottom - (874 - 34 - 32)) <= 2,
+    lastName !== '' && Math.abs(bottom - endAt(all)) <= 2,
     `tile=${lastName || 'none'} last row bottom=${Math.round(bottom)}`,
   );
   await drive(['gesture', 'pinch', '0.5', '200', pinchAt]);
@@ -1058,7 +1108,8 @@ const favouriteHeard = (kit: Kit, [before, on, off]: ReadonlyArray<Node | undefi
 /**
  * Whether `lines` show `full` word by word: each line its next words
  * whole, a line ended by an ellipsis (UIKit's truncating tail) its last
- * word whole or its start, and no line a word cut short with no ellipsis.
+ * word whole or its start, and no line a word cut short with no ellipsis;
+ * case aside, as Vision now and then capitalises a short word.
  */
 const shownWhole = (lines: ReadonlyArray<string>, full: string) => {
   const words = full.split(/\s+/);
@@ -1071,14 +1122,23 @@ const shownWhole = (lines: ReadonlyArray<string>, full: string) => {
       .split(/\s+/)
       .filter(Boolean);
     for (const [k, word] of seen.entries()) {
-      const whole = words[at] === word;
-      const start = cut && k === seen.length - 1 && (words[at] ?? '').startsWith(word);
+      const due = (words[at] ?? '').toLowerCase();
+      const whole = due === word.toLowerCase();
+      const start = cut && k === seen.length - 1 && due.startsWith(word.toLowerCase());
       if (!whole && !start) return false;
       at += 1;
     }
     if (!cut && line.trim() === '') return false;
   }
   return at > 0 && (at === words.length || /(…|\.\.\.)$/.test(lines.at(-1) ?? ''));
+};
+
+/** A tile's text in a screenshot, cut above its strip (`tilePadding` 12 and `stripHeight` 4 points from its foot), so Vision reads its name and count alone: the strip's marks under a count read as part of it. */
+const tileText = async (png: string, r: NonNullable<Node['rect']>, k: number) => {
+  const cut = png.replace(/\.png$/, `-tile${k}.png`);
+  const [x, y, w, h] = [r.x, r.y, r.width, r.height - 16].map((v) => Math.round(v * 3));
+  await $`sips -c ${h} ${w} --cropOffset ${y} ${x} ${png} --out ${cut}`.quiet();
+  return cut;
 };
 
 /** The title and All at once's tiles at the largest text size. */
@@ -1103,32 +1163,27 @@ async function bigTitleAndTiles(kit: Kit, all: Array<Node>) {
       (n.rect?.y ?? 0) + (n.rect?.height ?? 0) <= 874,
   );
   const tile = shown[0]?.rect ?? none;
-  const lines = await kit.read(await kit.shot('big-tile'), 0, 874);
-  const reads = shown.slice(0, 4).map((n) => {
+  const big = await kit.shot('big-tile');
+  const reads: Array<{ ok: boolean; text: string }> = [];
+  for (const [k, n] of shown.slice(0, 4).entries()) {
     const r = n.rect ?? none;
-    const inside = lines
-      .filter(
-        (l) =>
-          l.x + l.w / 2 >= r.x &&
-          l.x + l.w / 2 <= r.x + r.width &&
-          l.y + l.h / 2 >= r.y &&
-          l.y + l.h / 2 <= r.y + r.height,
-      )
+    const inside = (await kit.read(await tileText(big, r, k), 0, r.height))
+      .filter((l) => /[\p{L}\p{N}]/u.test(l.text))
       .toSorted((a, b) => a.y - b.y);
     const label = n.label ?? '';
     const name = label.replace(/, \d+ hymns?$/, '');
     const count = label.slice(name.length + 2);
     const nameLines = inside.slice(0, -1).map((l) => l.text);
     const countLine = inside.at(-1)?.text ?? '';
-    return {
+    reads.push({
       ok:
         nameLines.length >= 1 &&
         nameLines.length <= 2 &&
         shownWhole(nameLines, name) &&
         shownWhole([countLine], count),
       text: `${nameLines.join('/')}+${countLine} for ${label}`,
-    };
-  });
+    });
+  }
   report(
     "lists: All at once's tiles grow with the text size, each name in two lines at most and each count in one, whole or ended by an ellipsis, never cut mid-letter",
     tile.height > 2 * 94 && reads.length >= 2 && reads.every((r) => r.ok),
@@ -1209,8 +1264,8 @@ async function textSize(kit: Kit) {
   report(
     "lists: the rail's labels grow with the text size, capped at twice the usual",
     railGlyphsUsual > 0 &&
-      bigGlyphs / railGlyphsUsual >= 1.35 &&
-      bigGlyphs / railGlyphsUsual <= 1.8,
+      bigGlyphs / railGlyphsUsual >= 1.7 &&
+      bigGlyphs / railGlyphsUsual <= 2.05,
     `usual=${railGlyphsUsual.toFixed(1)} largest=${bigGlyphs.toFixed(1)} ratio=${(bigGlyphs / (railGlyphsUsual || 1)).toFixed(2)}`,
   );
   await bigTitleAndTiles(kit, all);

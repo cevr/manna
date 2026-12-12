@@ -23,6 +23,7 @@ import { $ } from 'bun';
 
 import { theme } from '../src/theme';
 import { dialsChecks } from './ios-steps/one3-hy-dials';
+import { findChecks } from './ios-steps/one3-hy-find';
 import { iosListsSteps } from './ios-steps/one3-hy-lists';
 import { playerChecks } from './ios-steps/one3-hy-player';
 
@@ -109,20 +110,32 @@ const open = async () => {
     );
 };
 
-/** How far right the field's placeholder ink reaches, in points from the field's left edge. */
-const inkReach = (
+/**
+ * How tall the field's placeholder ink stands, in points: from its highest
+ * ascender to its lowest descender, read from 8 points into the field
+ * (past the caret's blink) to 128 (`Number, t`, its comma's descender and
+ * its capital's height, short of the capsule's rounded end). A height and not a reach, since the open find
+ * box is narrower than its placeholder at the largest text size, which ends
+ * it with an ellipsis.
+ */
+const inkHeight = (
   shot: Awaited<ReturnType<typeof screenshot>>,
   rect: NonNullable<Node['rect']>,
   ground: Rgb,
 ) => {
-  let reach = 0;
-  for (let x = Math.round(rect.x * shot.scale); x < (rect.x + rect.width) * shot.scale; x++)
-    for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y += 2)
+  let top = Number.POSITIVE_INFINITY;
+  let bottom = Number.NEGATIVE_INFINITY;
+  for (
+    let x = Math.round((rect.x + 8) * shot.scale);
+    x < Math.min(rect.x + rect.width, rect.x + 128) * shot.scale;
+    x += 2
+  )
+    for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y++)
       if (!near(shot.at(x, y), ground)) {
-        reach = x / shot.scale - rect.x;
-        break;
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
       }
-  return reach;
+  return bottom < top ? 0 : (bottom - top + 1) / shot.scale;
 };
 
 await $`mkdir -p ${shots}`.quiet();
@@ -192,11 +205,20 @@ try {
   }
   await $`xcrun simctl ui ${udid} appearance light`.quiet();
   await open();
+  const search = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
+  await drive(['press', `@${search?.ref ?? 'none'}`]);
+  await Bun.sleep(1200);
   const field = (await nodes()).find((n) => n.type === 'TextField');
-  const small = inkReach(
+  const glassAlpha = Number.parseInt(theme.light.glass.slice(7, 9), 16) / 255;
+  const over = (i: 0 | 1 | 2) =>
+    Math.round(
+      hex(theme.light.glass)[i] * glassAlpha + hex(theme.light.ground)[i] * (1 - glassAlpha),
+    );
+  const boxFill: Rgb = [over(0), over(1), over(2)];
+  const small = inkHeight(
     await screenshot('find-large', 402),
     field?.rect ?? { x: 0, y: 0, width: 0, height: 0 },
-    hex(theme.light.ground),
+    boxFill,
   );
   const pressed = await drive(['press', `@${field?.ref ?? 'none'}`]);
   await drive(['type', 'faith']);
@@ -215,6 +237,9 @@ try {
 
   await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
   await open();
+  const searchBig = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
+  await drive(['press', `@${searchBig?.ref ?? 'none'}`]);
+  await Bun.sleep(1200);
   const big = (await nodes()).find((n) => n.type === 'TextField');
   const shot = await screenshot('find-xxxl', 402);
   const ground = hex(theme.light.ground);
@@ -223,11 +248,11 @@ try {
   for (let x = Math.round(shot.width * 0.968); x < shot.width - 2; x += 2)
     for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y += 3)
       if (!near(shot.at(x, y), ground)) strays++;
-  const grown = inkReach(shot, rect, ground) / Math.max(small, 1);
+  const grown = inkHeight(shot, rect, boxFill) / Math.max(small, 1);
   report(
     "find field text grown with the text size to v2's cap of 1.3",
     small > 0 && grown > 1.15 && grown < 1.4,
-    `placeholder reach large=${Math.round(small)} largest=${Math.round(small * grown)} ratio=${grown.toFixed(2)}`,
+    `placeholder height large=${small.toFixed(1)} largest=${(small * grown).toFixed(1)} ratio=${grown.toFixed(2)}`,
   );
   report(
     'find field text inside its border at the largest text size',
@@ -237,6 +262,7 @@ try {
   await iosListsSteps({ udid, drive, report, shots });
   await playerChecks({ udid, drive, screenshot, report, open });
   await dialsChecks({ udid, drive, screenshot, report, open });
+  await findChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
