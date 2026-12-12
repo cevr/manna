@@ -1,17 +1,25 @@
 ---
 created_at: '2026-12-09T03:00:01.765Z'
 topic: christian-education
-title: 'Daniel 1: Come Out of Babylon'
+title: 'Daniel 1: What Destroys Us?'
 kind: message
 apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 ---
-# Daniel 1: Come Out of Babylon
+# Daniel 1: What Destroys Us?
 
-**Judah went into Babylon because her children were not taught, and most never came out because Babylon had become home; God is calling a last generation out of the cities to rebuild the truth and be ready for Christ.**
+**God's people are destroyed for lack of knowledge and for love of Babylon: Judah went captive because her children were not taught, most never came out because Babylon had become home, and God calls a last generation out of the cities to rebuild the truth and be ready for Christ.**
+
+Opening Hymn — 272 Give Me the Bible · or 444 I'm a Pilgrim · or 445 I'm But a Stranger Here
+
+Closing Hymn — 329 Take the World, but Give Me Jesus · or 325 Jesus, I My Cross Have Taken · or 309 I Surrender All
+
+Central verse:
+
+- _Hos 4:6._ "My people are destroyed for lack of knowledge: because thou hast rejected knowledge, I will also reject thee, that thou shalt be no priest to me: seeing thou hast forgotten the law of thy God, I will also forget thy children." — what destroys us: knowledge rejected, the law forgotten, the children lost
 
 ## MAP
 
-1. How Judah came to Babylon — Hos 4:6
+1. What destroys us — Hos 4:6
 2. Two schools — Dan 1:4-7
 3. Purposed in his heart — Dan 1:8
 4. The call out, and why most stayed — Ezra 1:3
@@ -25,11 +33,11 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 
 ---
 
-## 1. How Judah Came to Babylon — Hos 4:6
+## 1. What Destroys Us — Hos 4:6
 
 > Christ sends the last generation to Daniel. His book opens with a nation in captivity, and God names the cause: the children were never taught.
 
-[WB]: forgot the law → children untaught → captivity → four boys taught at home
+[WB]: What destroys us? no knowledge · love of Babylon · a master obeyed → captivity → four boys taught at home
 
 **Written for us, and the cause named — Matt 24:15; Hos 4:6:**
 
@@ -41,6 +49,16 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 [PIONEER Haskell, SDP 14.3] "There is a Hebrew maxim which says that “Jerusalem was destroyed because the education of her children was neglected.”" — the saying itself
 
 [PIONEER Haskell, SDP 14.2] "the captivity of Judah is an object lesson to people of the last generation" — why we trace the cause
+
+**Self-destroyed: what we love, what masters us — Hos 13:9; 1 John 2:15; 2 Pet 2:19:**
+
+- _Hos 13:9._ "O Israel, thou hast destroyed thyself; but in me is thine help." — Nebuchadnezzar only finished it; the help is named in the same breath
+- _1 John 2:15._ "Love not the world, neither the things that are in the world. If any man love the world, the love of the Father is not in him." — the love of Babylon puts out the love of the Father
+- _2 Tim 4:10._ "Demas hath forsaken me, having loved this present world" — a fellow labourer lost by what he loved
+- _2 Pet 2:19._ "of whom a man is overcome, of the same is he brought in bondage" — whatever gains the mastery is the captor
+- _Rom 6:16._ "his servants ye are to whom ye obey" — the master is known by the obedience
+
+[RQ] What do I not know, what do I love, and what has the mastery over me?
 
 [Q] Is education itself the problem?
 → No: the lack of it destroyed them — Hos 4:6; the question is whose school — Prov 1:7
@@ -67,6 +85,16 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 [PIONEER Haskell, SDP 20.2] "They had not been educated in the schools of Jerusalem, much less in those of Babylon." — the home made them
 
 [SOP PP 592.2] "This was one of the special duties of every parent—one that was not to be delegated to another." — not handed to strangers
+
+**What is moulding the mind — Rom 12:2; 2 Cor 3:18:**
+
+- _Rom 12:2._ "be not conformed to this world: but be ye transformed by the renewing of your mind" — two moulds, and every mind is in one of them
+- _2 Cor 3:18._ "beholding as in a glass the glory of the Lord, are changed into the same image" — we become what we look at
+- _Prov 4:23._ "Keep thy heart with all diligence; for out of it are the issues of life." — guard the gate; Babylon's course enters there
+
+[SOP GC 555.1] "It is a law both of the intellectual and the spiritual nature that by beholding we become changed." — three years of Babylon's sights and sounds was the plan
+
+[SOP CG 302.1] "The mother should be careful how she trusts the molding of the infant mind to other hands." — whose hands are on the clay
 
 | Same royal family | Trained for | End |
 | --- | --- | --- |
@@ -272,6 +300,7 @@ apple_note_id: 'x-coredata://CF342100-3178-4D1E-A270-0C3B275F6425/ICNote/p2471'
 
 ## 9. Appeal — Josh 24:15
 
+- Answer the three questions: what do I not know, what do I love, what has the mastery? — Hos 4:6; 1 John 2:15; 2 Pet 2:19
 - Parents: take the children back; the first school is our own house — Deut 6:7
 - Purpose in your heart first, though your own brethren eat at the king's table — Dan 1:8, 15
 - Then take the household out — Rev 18:4
