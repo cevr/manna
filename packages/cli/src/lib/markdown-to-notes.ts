@@ -4,6 +4,7 @@ import { AppleScript } from '~/src/services/apple-script';
 import {
   escapeAppleScriptString,
   extractTitleFromMarkdown,
+  styleTeachingLines,
   wrapWithAppleNotesStyle,
   prepareMarkdownForAppleNotes,
 } from './apple-notes-utils.js';
@@ -30,7 +31,7 @@ interface CreateSimpleNoteOptions {
 
 const parseMarkdown = Effect.fn('parseMarkdown')(function* (content: string) {
   return yield* Effect.try({
-    try: () => Bun.markdown.html(content),
+    try: () => styleTeachingLines(Bun.markdown.html(content)),
     catch: (cause: unknown) =>
       new MarkdownParseError({
         message: `Markdown parsing failed`,

@@ -166,3 +166,17 @@ export function prepareMarkdownForAppleNotes(
 
   return contentToParse.replace(/(?=#{2,4}\s)/g, '\n\n\n').replace(/(?<=#{2,4}.*\n)/g, '\n\n');
 }
+
+/**
+ * Style a teaching's lines for a glance: a verse bullet's reference bold and
+ * its gloss muted italic, so the two never read alike, and each line of a
+ * paragraph on its own line, since Notes joins lines a soft break separates.
+ */
+export function styleTeachingLines(html: string): string {
+  return html
+    .replace(
+      /<li><em>([^<]+)<\/em> (&quot;.*?&quot;) — (.*?)<\/li>/g,
+      '<li><b>$1</b> $2 <font color="#8a8a8e"><i>— $3</i></font></li>',
+    )
+    .replace(/<p>([^]*?)<\/p>/g, (_, inner: string) => `<p>${inner.replaceAll('\n', '<br>')}</p>`);
+}
