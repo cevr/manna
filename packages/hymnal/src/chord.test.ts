@@ -186,32 +186,41 @@ const plain = (name: string): string => {
     : `${LETTERS[NATURALS.indexOf((pc + 1) % 12)]}b`;
 };
 
+/** A chord's symbol in parts. */
+interface Scored {
+  readonly root: string;
+  readonly suffix: string;
+  readonly bass: string | undefined;
+}
+
 /**
- * The symbol a score writes, by letter arithmetic alone: the root on its
- * degree's letter (a raised diminished root on the letter below), a member
- * bass on the letter its interval gives unless that takes three accidentals,
- * any other bass on its degree's letter; a minor key as its relative major.
- * Root and bass are then named as a guitarist plays them (`plain`), a member
- * bass on the letter its interval gives from the plain root.
+ * The root, suffix and bass a score writes, by letter arithmetic alone: the
+ * root on its degree's letter (a raised diminished root on the letter below),
+ * a member bass on the letter its interval gives unless that takes three
+ * accidentals, any other bass on its degree's letter; a minor key as its
+ * relative major.
  */
-const expected = (key: Chord.Key, chord: Chord.Chord): string => {
-  if (key.minor) return expected(relativeMajor(key), fromMajor(chord));
+const scored = (key: Chord.Key, chord: Chord.Chord): Scored => {
+  if (key.minor) return scored(relativeMajor(key), fromMajor(chord));
   const tonicLetter = LETTERS.indexOf(key.tonic[0] ?? 'C');
   const tonic = pitchOf(key.tonic);
   const degreeLetter = (degree: number) => tonicLetter + (DEGREE_LETTERS[degree] ?? 0);
-  const root = plain(
-    onLetter(degreeLetter(leadsUp(key, chord) ? chord.root - 1 : chord.root), tonic + chord.root) ??
-      '?',
-  );
-  const rootLetter = LETTERS.indexOf(root[0] ?? 'C');
-  const symbol = `${root}${SUFFIXES[chord.quality]}`;
-  if (chord.bass === undefined) return symbol;
+  const rootLetter = degreeLetter(leadsUp(key, chord) ? chord.root - 1 : chord.root);
+  const root = onLetter(rootLetter, tonic + chord.root) ?? '?';
+  const suffix = SUFFIXES[chord.quality];
+  if (chord.bass === undefined) return { root, suffix, bass: undefined };
   const pc = tonic + chord.bass;
   const member = MEMBERS[chord.quality].find(
     ([semitones]) => semitones === (chord.bass! - chord.root + 12) % 12,
   );
   const asMember = member === undefined ? undefined : onLetter(rootLetter + member[1], pc);
-  return `${symbol}/${plain(asMember ?? onLetter(degreeLetter(chord.bass), pc) ?? '?')}`;
+  return { root, suffix, bass: asMember ?? onLetter(degreeLetter(chord.bass), pc) ?? '?' };
+};
+
+/** The symbol a guitarist reads: the score's, its root and its bass each named `plain` on its own. */
+const expected = (key: Chord.Key, chord: Chord.Chord): string => {
+  const { root, suffix, bass } = scored(key, chord);
+  return `${plain(root)}${suffix}${bass === undefined ? '' : `/${plain(bass)}`}`;
 };
 
 /** What is wrong with a chord's symbol in a key: none when it is the one a score writes. */
@@ -349,6 +358,10 @@ describe('Chord.format', () => {
         expect(Chord.format({ root: 6, quality: 'm7' }, major('F#'))).toBe('Cm7');
         expect(Chord.format({ root: 11, quality: 'dim' }, major('F#'))).toBe('Fdim');
         expect(Chord.format({ root: 5, quality: '' }, major('Gb'))).toBe('B');
+        expect(Chord.format({ root: 11, quality: 'dim', bass: 2 }, major('F#'))).toBe('Fdim/G#');
+        expect(Chord.format({ root: 8, quality: '', bass: 0 }, { tonic: 'Eb', minor: true })).toBe(
+          'B/Eb',
+        );
         const awkward = /^(?:[A-G](?:##|bb)|Fb|E#|B#|Cb)$/;
         const names = KEYS.flatMap((key) =>
           Array.from({ length: 12 }, (_, root) => root).flatMap((root) =>

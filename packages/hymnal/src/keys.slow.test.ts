@@ -199,4 +199,21 @@ describe('the compiled hymns: chord names a guitarist plays', () => {
         expect([...wrong].slice(0, 10)).toEqual([]);
       }),
   );
+
+  it.effect(
+    'renames only the part that was awkward: Fdim/G# in F#, not Fdim/Ab; B/Eb in E-flat minor, not B/D#',
+    () =>
+      Effect.gen(function* () {
+        const hymns = yield* compiled;
+        const shown = (number: number, semitones: number) => {
+          const hymn = hymns.find((one) => one.number === number)!;
+          const key = above(hymn.key, semitones);
+          return new Set(placed(hymn).map((chord) => Chord.format(chord, key)));
+        };
+        const hymn1 = shown(1, 1);
+        expect([hymn1.has('Fdim/G#'), hymn1.has('Fdim/Ab')]).toEqual([true, false]);
+        const hymn11 = shown(11, 11);
+        expect([hymn11.has('B/Eb'), hymn11.has('B/D#')]).toEqual([true, false]);
+      }),
+  );
 });

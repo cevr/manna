@@ -81,8 +81,9 @@ voices sound, named and placed on the melody note where it changes.
   accidentals is spelled as its degree in the key instead. A root or bass
   then named with two accidentals, or as Fb, E#, B# or Cb, is named as a
   guitarist plays it, in every key and the key's own chords too: the natural
-  on its pitch, else one sharp or flat (E7/B, not Fb7/Cb; B in E-flat minor,
-  not Cb). A hymn's key is
+  on its pitch, else one sharp or flat, each part on its own and the other
+  kept as written (E7/B, not Fb7/Cb; Fdim/G# in F#, not E#dim/G#). A hymn's
+  key is
   its file's signature, minor where the signature says so; the files leave
   that flag unset, so a hymn read in a major key whose music closes on its vi
   minor chord is in the relative minor, its chords counted from that tonic,

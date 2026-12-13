@@ -499,20 +499,19 @@ const plainly = (name: string): string => {
  * degree there (a diminished chord on a raised degree from the degree below,
  * G#dim in G, F#dim in G minor); a bass that is one of the chord's notes is
  * spelled from the root's letter by its interval (G/B in E-flat, not G/Cb),
- * any other from the key. Root and bass are named as a guitarist plays them
- * (`plainly`), in every key, its own chords too: E7/B, not Fb7/Cb; B in
- * E-flat minor, not Cb.
+ * any other from the key. Root and bass are then each named as a guitarist
+ * plays them (`plainly`), in every key, its own chords too, the other part
+ * kept as written: E7/B, not Fb7/Cb; B/Eb in E-flat minor, not Cb/Eb.
  */
 export const format = (chord: Chord, key: Key): string => {
   const { home, from } = signatureOf(key);
   const pc = (degree: number) => mod12(pitchClass(key.tonic) + degree);
   const steps = letterIndex(home.tonic) + rootSteps({ ...chord, root: mod12(from + chord.root) });
-  const root = plainly(written(steps, pc(chord.root)));
-  const symbol = `${root}${SUFFIX[chord.quality]}`;
+  const symbol = `${plainly(written(steps, pc(chord.root)))}${SUFFIX[chord.quality]}`;
   if (chord.bass === undefined) return symbol;
   const interval = mod12(chord.bass - chord.root);
   const member = intervalsOf(chord.quality).includes(interval)
-    ? written(letterIndex(root) + intervalSteps(chord.quality, interval), pc(chord.bass))
+    ? written(steps + intervalSteps(chord.quality, interval), pc(chord.bass))
     : undefined;
   const bass = member !== undefined && member.length <= 3 ? member : spell(key, chord.bass);
   return `${symbol}/${plainly(bass)}`;
