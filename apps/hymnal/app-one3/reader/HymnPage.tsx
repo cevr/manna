@@ -12,7 +12,7 @@
  * and spacing (`src/reader/reading.ts`).
  */
 
-import * as Chord from '@manna/hymnal/chord';
+import type * as Chord from '@manna/hymnal/chord';
 import { useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import bundled from 'virtual:hymnal-chords';
@@ -27,6 +27,7 @@ import { FavouriteButton } from '../lists/FavouriteButton';
 import { settings } from '../state/store';
 import { sansFamily, serifFamily } from '../ui/platform';
 import { AboutLine } from './AboutLine';
+import { ChordName } from './ChordName';
 import { KeepAwake } from './KeepAwake';
 import { type Box, type LineWord, pageOf, type PageSection } from './lines';
 
@@ -277,22 +278,9 @@ function ChordBox({
   readonly text: ReadingStyle;
   readonly chordKey: Chord.Key;
 }) {
-  const names = box.chords.map((chord) => Chord.format(chord, chordKey)).join(' ');
   return (
     <span style={{ display: 'flex', flexDirection: 'column' }}>
-      <span
-        style={{
-          minHeight: text.chords.lineHeight,
-          paddingRight: 6,
-          fontSize: text.chords.fontSize,
-          lineHeight: `${text.chords.lineHeight}px`,
-          fontWeight: 600,
-          fontStyle: 'normal',
-          color: 'var(--chord)',
-        }}
-      >
-        {names}
-      </span>
+      <ChordName chords={box.chords} chordKey={chordKey} text={text} />
       <span style={{ display: 'flex', flexDirection: 'row' }}>
         <span aria-label={box.syllables.join('')}>
           <Syllables syllables={box.syllables} />

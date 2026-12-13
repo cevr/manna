@@ -555,6 +555,7 @@ async function persistCheck(k: Kit) {
     const tab = await read(['Lists:Button']);
     await k.link('hymnal://hymns/100');
     const page = await read(['Sound', 'Favourite:Button']);
+    await k.link('hymnal://');
     await k.link('hymnal://player?hymn=100');
     await k.reach('Keep screen on');
     const sheet = await read([
@@ -581,6 +582,7 @@ async function persistCheck(k: Kit) {
   await k.link('hymnal://hymns/100');
   await k.press('Sound');
   await k.press('Favourite');
+  await k.link('hymnal://');
   await k.link('hymnal://player?hymn=100');
   await k.reach('Intro');
   await k.tap(find(await k.all(), 'Click', 'Switch'));

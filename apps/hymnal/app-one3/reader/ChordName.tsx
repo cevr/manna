@@ -1,0 +1,76 @@
+/**
+ * A box's chord changes over its syllables, as v2's (`src/reader/Chords.tsx`):
+ * spelled in the played key, in the chord colour, at the reader's chord
+ * size. Where there are chords they are a button named by them (hint
+ * `Shows how to play it`) that opens the chord sheet (`chords/href.ts`);
+ * on a phone its target grows to 44 points tall and 6 to each side by a
+ * padding its margin takes back, so the row it sits in does not move. A box with no
+ * chord keeps a chord row's height.
+ */
+
+import * as Chord from '@manna/hymnal/chord';
+import { useRouter } from 'one';
+
+import type { ReadingStyle } from '~/reader/reading';
+
+import { chordHref } from '../chords/href';
+import { pick } from '../player/pick';
+import { onWeb } from '../ui/platform';
+import '../chords/chords.css';
+
+/** The least height of a tap target, in points. */
+export const TAP_TARGET = 44;
+
+/** How far a chord's target reaches past its text: up and down until it is `TAP_TARGET` tall over a row `lineHeight` tall, and 6 to each side. */
+export const chordSlop = (lineHeight: number) => {
+  const reach = Math.max(0, Math.ceil((TAP_TARGET - lineHeight) / 2));
+  return { top: reach, bottom: reach, left: 6, right: 6 };
+};
+
+/** The web's chord target: its text alone, as react-native-web's, which has no hit slop. */
+const NO_SLOP = { top: 0, bottom: 0, left: 0, right: 0 };
+
+export function ChordName({
+  chords,
+  chordKey,
+  text,
+}: {
+  readonly chords: ReadonlyArray<Chord.Chord>;
+  readonly chordKey: Chord.Key;
+  readonly text: ReadingStyle;
+}) {
+  const router = useRouter();
+  const look = {
+    minHeight: text.chords.lineHeight,
+    fontSize: text.chords.fontSize,
+    lineHeight: `${text.chords.lineHeight}px`,
+    fontWeight: 600,
+    fontStyle: 'normal',
+    color: 'var(--chord)',
+  } as const;
+  if (chords.length === 0) return <span style={{ ...look, paddingRight: 6 }} />;
+  const names = chords.map((chord) => Chord.format(chord, chordKey)).join(' ');
+  const slop = pick(onWeb, NO_SLOP, chordSlop(text.chords.lineHeight));
+  return (
+    <button
+      type="button"
+      className="chord-tap"
+      aria-label={names}
+      aria-description="Shows how to play it"
+      onClick={() => void router.push(chordHref(chords, chordKey))}
+      style={{
+        ...look,
+        marginTop: -slop.top,
+        marginBottom: -slop.bottom,
+        marginLeft: -slop.left,
+        marginRight: -slop.right,
+        paddingTop: slop.top,
+        paddingBottom: slop.bottom,
+        paddingLeft: slop.left,
+        paddingRight: 6 + slop.right,
+      }}
+    >
+      <span>{names}</span>
+    </button>
+  );
+}
