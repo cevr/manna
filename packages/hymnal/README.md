@@ -55,6 +55,28 @@ note by note, to check a file by eye against the printed hymn. `bun run split
 align <file.mid> <verses> <verse> < lines.txt` prints a verse laid on its
 notes, a melisma marked with the notes it holds (`is_2`).
 
+## Against Brad Warden's charts
+
+`bun run brad-check` holds our chords against Brad Warden's hymn chord
+charts (bradwarden.com/music/hymnchords), a guitarist's chords for the same
+hymnal, by hand: no gate or check runs it, and no test reaches the network.
+His ChordPro zip is fetched once into the user cache
+(`~/Library/Caches/manna/brad-check/cho` on macOS, `~/.cache/…` elsewhere)
+and read from there after; his charts carry no licence and never enter the
+repository. `--cho <dir>` reads a folder of his `.cho` files instead.
+
+His words are matched to our stanza 1 and refrain letter by letter, each of
+his chords lands on our syllable there, and his chords are raised by the
+semitones that fit ours best (seven hymns are in another key). A chord
+agrees when ours has its root and kind (C7 agrees with C, not Cm; a bass is
+not compared; `agrees` in `scripts/brad-check/compare.ts`). It prints the
+agreement of our guitar and full levels over the hymns in the same key whose
+stanza 1 is sung, the same by stanza 1's level, the hymns under 50%, the
+hymns whose stanza 1 opens with syllables that carry no guitar chord, and
+our words cut with "-ed" as a syllable of its own (`sav-ed`). `--json
+<file>` writes one row per hymn; `--hymn <n>` prints his chords beside
+ours, `=` or `x` for the guitar and the full level.
+
 ## The compiled hymnal
 
 `bun run compile` compiles every hymn of the SDA Hymnal (1985), 1 to 695,

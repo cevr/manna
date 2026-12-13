@@ -166,3 +166,44 @@ export function prepareMarkdownForAppleNotes(
 
   return contentToParse.replace(/(?=#{2,4}\s)/g, '\n\n\n').replace(/(?<=#{2,4}.*\n)/g, '\n\n');
 }
+
+/** The colour each kind of marker line shows in, muted so the verses lead. */
+const MARKER_COLOURS = {
+  thread: '#2f8f8f',
+  objection: '#b5762a',
+  ask: '#5c8f4e',
+  tie: '#8a74b8',
+} as const;
+
+const coloured = (colour: string, text: string): string =>
+  `<font color="${colour}"><b>${text}</b></font>`;
+
+/**
+ * Style a teaching's lines for a glance: a verse bullet's reference bold and
+ * its gloss muted italic, so the two never read alike; each line of a
+ * paragraph a paragraph of its own, since Notes joins lines a soft break
+ * separates; and each marker (a thread's name, an objection's mark, a
+ * question to the audience, a tie) in its own muted colour.
+ */
+export function styleTeachingLines(html: string): string {
+  return html
+    .replace(/<li>\s*<p>(.*?)<\/p>/g, '<li>$1')
+    .replace(
+      /<li><em>([^<]+)<\/em> (&quot;.*?&quot;) — (.*?)(?=\n|<\/li>)/g,
+      '<li><b>$1</b> $2 <font color="#8a8a8e"><i>— $3</i></font>',
+    )
+    .replace(
+      /<p>([^]*?)<\/p>/g,
+      (_, inner: string) => `<p>${inner.replaceAll('\n', '</p><p>')}</p>`,
+    )
+    .replace(
+      /<(li|p)>(↗ [^<\n]*)/g,
+      (_, tag: string, name: string) => `<${tag}>${coloured(MARKER_COLOURS.thread, name)}`,
+    )
+    .replace(/<p>\? /g, `<p>${coloured(MARKER_COLOURS.objection, '?')} `)
+    .replace(/<p>Ask: /g, `<p>${coloured(MARKER_COLOURS.ask, 'Ask:')} `)
+    .replace(
+      /<p>(▸ builds on:|⇄) /g,
+      (_, mark: string) => `<p>${coloured(MARKER_COLOURS.tie, mark)} `,
+    );
+}
