@@ -6,7 +6,8 @@
  * `chords any: <what>` (`--steps '^chords '`): with chords on, hymn 100's
  * first chord a button named by it and drawn as its text; a click opening
  * the sheet's route (`/chord?chords=…&played=…`) with `Done` and the
- * chord's box, named by its words; `Done` going back to the page; a direct
+ * chord's box, named by its words; `Done` going back to the page; hymn 181,
+ * which has none, saying `No chords for this hymn yet.` with no chord; a direct
  * load of three chords (an open F, A over D up the neck, A over E-flat
  * played as A) with each box's name, note, size and its dots, barre, nut and
  * first fret placed in it; `/chord` naming none saying `No chord`; and in
@@ -116,6 +117,16 @@ export async function chordsSteps(drive: Drive) {
     await page.getByRole('button', { name: 'Done', exact: true }).first().click();
     await page.waitForTimeout(900);
     return `${where(page)} | ${await page.getByRole('heading', { level: 1 }).first().innerText()}`;
+  });
+  await page.goto(drive.base + '/hymns/181', { waitUntil: 'networkidle' });
+  await drive.settle(page);
+  await step('chords any: a hymn with no chords says so, with no chord to tap', async () => {
+    const notice = page.getByText('No chords for this hymn yet.', { exact: true });
+    const look = await notice.first().evaluate((el) => {
+      const s = getComputedStyle(el);
+      return `${s.fontSize} ${s.color}`;
+    });
+    return `notice ${await notice.count()} ${look} | chord buttons ${await page.getByRole('button', { name: /^[A-G]/ }).count()}`;
   });
   await context.close();
   const loaded = await fresh(drive, 'light', three);
