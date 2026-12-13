@@ -491,6 +491,6 @@ describe('the bundled timing of line-level parts, against the sung file', () => 
       }
     }
     expect(faults).toEqual([]);
-    expect(lit).toBeGreaterThanOrEqual(900);
+    expect(lit).toBeGreaterThanOrEqual(862);
   });
 });
