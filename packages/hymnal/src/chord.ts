@@ -186,6 +186,10 @@ export interface Around {
   readonly held: boolean;
   /** The bass the harmony moves to next: the first later chord's on another bass. */
   readonly onward: number | undefined;
+  /** The root the guitar names that later chord by. */
+  readonly onwardRoot: number | undefined;
+  /** A chord on its own root (not itself) sounds before the harmony moves to that bass: it decorates that chord. */
+  readonly returns: boolean;
 }
 
 const DOMINANT: ReadonlySet<Quality> = new Set(['', '7', 'sus4', '7sus4']);
@@ -216,7 +220,9 @@ export const onBass = (chord: Chord): Chord | undefined => {
  *   goes on to that dominant or, over any bass but the sixth chord's root,
  *   a fourth above it (Bm7b5 to C is G7).
  * - A diminished seventh is the dominant seventh of the bass it leads to,
- *   one of its notes a semitone below that bass (G dim7 to A-flat is E-flat 7).
+ *   one of its notes a semitone below that bass, when the harmony goes on to
+ *   the chord on that bass (G dim7 to A-flat is E-flat 7); one that leaves
+ *   and returns to a chord on its root decorates it and stays.
  * - A suspended seventh or an augmented chord is the chord on its root it
  *   resolves to; its seventh when the harmony goes on a fourth up; else its
  *   triad.
@@ -247,8 +253,13 @@ const halfDiminished = (chord: Chord, { next }: Around): Chord | undefined => {
 };
 
 /** A diminished seventh as the dominant seventh of the bass it leads to. */
-const diminished = ({ root, quality }: Chord, { onward }: Around): Chord | undefined => {
-  if (quality !== 'dim7' || onward === undefined) return undefined;
+const diminished = (
+  { root, quality }: Chord,
+  { onward, onwardRoot, returns }: Around,
+): Chord | undefined => {
+  if (quality !== 'dim7' || onward === undefined || returns || onwardRoot !== onward) {
+    return undefined;
+  }
   const leading = mod12(onward - 1);
   return intervalsOf('dim7').some((i) => mod12(root + i) === leading)
     ? { root: mod12(onward + 7), quality: '7' }
@@ -283,6 +294,17 @@ const heldBass = (chord: Chord, { held }: Around): Chord | undefined => {
   const overThird = (quality === 'm' || quality === 'm7') && interval === 3;
   const outside = !intervalsOf(quality).includes(interval);
   return overThird || outside ? onBass(chord) : undefined;
+};
+
+/**
+ * Whether a chord sounds a semitone against a sung note it does not hold
+ * (degrees above the same tonic): a third under a sung fourth, a fifth under
+ * a sung augmented fifth.
+ */
+export const clashes = (chord: Chord, sung: number): boolean => {
+  const notes = intervalsOf(chord.quality).map((i) => mod12(chord.root + i));
+  const at = mod12(sung);
+  return !notes.includes(at) && (notes.includes(mod12(at + 1)) || notes.includes(mod12(at - 1)));
 };
 
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const;

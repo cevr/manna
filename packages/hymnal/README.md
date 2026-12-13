@@ -31,7 +31,11 @@ voices sound, named and placed on the melody note where it changes.
   augmented chord as the chord on its root it resolves to. It drops a
   neighbour chord, or a chord over a foreign held bass, only when it lasts
   less than a beat, counting voices that rock between the two as one
-  neighbour (Blessed Assurance's Gb over Db).
+  neighbour (Blessed Assurance's Gb over Db). No name is taken that sounds a
+  semitone against a melody note held half a beat or more where the plain
+  chords fit it (a sung fourth keeps G7sus4; `src/guitar-fit.slow.test.ts`
+  holds it over every hymn), and a diminished seventh that leaves and
+  returns to a chord on its root keeps its name.
 - `Syllables` counts the syllables a word may be sung in (the CMU dictionary,
   with sung contractions, elisions and archaic endings) and cuts it as a
   hymnal prints it under the notes: `Al-might-y`, `reign-eth`, `cre-a-tion`.
@@ -76,7 +80,8 @@ repository. `--cho <dir>` reads a folder of his `.cho` files instead.
 
 His words are matched to our stanza 1 and refrain letter by letter, each of
 his chords lands on our syllable there, and his chords are raised by the
-semitones that fit ours best (seven hymns are in another key). A chord
+semitones that fit ours best (`bun run brad-check` names the hymns in another
+key on its `in another key` line). A chord
 agrees when ours has its root and kind (C7 agrees with C, not Cm; a bass is
 not compared; `agrees` in `scripts/brad-check/compare.ts`). It prints the
 agreement of our guitar and full levels over the hymns in the same key whose

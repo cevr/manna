@@ -13,6 +13,8 @@ export interface Span {
   readonly start: number;
   readonly end: number;
   readonly chord: Chord.Chord;
+  /** A guitar chord named by its place (`Chord.strum`), not the plain name of the chord the voices sound. */
+  readonly named?: boolean;
 }
 
 export type Level = 'full' | 'guitar';
@@ -59,7 +61,8 @@ const merge = <S extends Span>(spans: readonly S[]): S[] =>
   spans.reduce<S[]>((out, span) => {
     const last = out.at(-1);
     if (last !== undefined && Chord.equals(last.chord, span.chord)) {
-      out[out.length - 1] = { ...last, end: span.end };
+      out[out.length - 1] =
+        span.named === true ? { ...last, end: span.end, named: true } : { ...last, end: span.end };
     } else out.push(span);
     return out;
   }, []);
@@ -168,38 +171,97 @@ const readSixths = (spans: readonly Span[]): Span[] =>
 
 const bassOf = (chord: Chord.Chord) => chord.bass ?? chord.root;
 
+/** The root a chord stands on: a six-four's bass, else the root the guitar names it by. */
+const standsOn = (chord: Chord.Chord, named: Chord.Chord | undefined): number | undefined => {
+  const sixFour =
+    chord.bass !== undefined &&
+    (chord.quality === '' || chord.quality === 'm') &&
+    mod12(chord.bass - chord.root) === 7;
+  return sixFour ? chord.bass : named?.root;
+};
+
+const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
+  Math.min(a.end, b.end) - Math.max(a.start, b.start);
+
+/**
+ * Whether a guitar chord the guitar named (`named`) sounds a semitone
+ * against a melody note held half a beat or more under it where every full
+ * chord under that note, played plain, does not: a clash the music does not
+ * have.
+ */
+const clashing = (score: Score, full: readonly Span[], span: Span): boolean => {
+  const half = score.ticksPerBeat / 2;
+  const tonic = tonicOf(score);
+  if (span.named !== true) return false;
+  return score.melody
+    .filter((note) => overlap(note, span) >= half)
+    .some((note) => {
+      const sung = note.key - tonic;
+      const plainFits = full
+        .filter((f) => overlap(f, note) > 0)
+        .every((f) => !Chord.clashes(Chord.simplify(f.chord), sung));
+      return plainFits && Chord.clashes(span.chord, sung);
+    });
+};
+
 /**
  * Each chord as a guitarist names it, from the chords around it (`Chord.strum`):
- * read from the last, so each chord sees the one after it already named.
+ * read from the last, so each chord sees the one after it already named. A
+ * chord in `plain` keeps its plain name (`Chord.simplify`).
  */
-const strum = (spans: readonly Span[]): Span[] => {
+const strum = (spans: readonly Span[], plain: ReadonlySet<number>): Span[] => {
   const out = [...spans];
   for (let i = spans.length - 1; i >= 0; i--) {
     const span = spans[i];
     if (span === undefined) continue;
     const bass = bassOf(span.chord);
     const [before, after] = [spans[i - 1]?.chord, spans[i + 1]?.chord];
-    const onward = spans.slice(i + 1).find((later) => bassOf(later.chord) !== bass);
-    const chord = Chord.strum(span.chord, {
+    const at = spans.findIndex((later, j) => j > i && bassOf(later.chord) !== bass);
+    const onward = at < 0 ? undefined : spans[at];
+    const between = spans.slice(i + 1, at < 0 ? undefined : at);
+    const named = Chord.strum(span.chord, {
       before,
       next: out[i + 1]?.chord,
       nextBass: after === undefined ? undefined : bassOf(after),
       held: [before, after].some((c) => c !== undefined && bassOf(c) === bass),
       onward: onward === undefined ? undefined : bassOf(onward.chord),
+      onwardRoot: onward === undefined ? undefined : standsOn(onward.chord, out[at]?.chord),
+      returns: between.some(
+        (s) => s.chord.root === span.chord.root && s.chord.quality !== span.chord.quality,
+      ),
     });
-    out[i] = { ...span, chord };
+    const simple = Chord.simplify(span.chord);
+    out[i] =
+      plain.has(i) || Chord.equals(named, simple)
+        ? { ...span, chord: simple }
+        : { ...span, chord: named, named: true };
   }
   return out;
 };
 
-/** The chords of [from, to) at a level. */
+/**
+ * The chords of [from, to) at a level. A guitar name that makes a clash the
+ * music does not have (`clashing`) is not taken: each chord under it keeps
+ * its plain name, as a suspension the melody sings (a sung fourth over
+ * G7sus4 stays G7sus4).
+ */
 export const chords = (score: Score, from: number, to: number, level: Level): Span[] => {
   const beat = score.ticksPerBeat;
   const sampled = merge(sample(score, from, to));
   const read = (spans: readonly Span[]) => merge(readSixths(dropShort(merge(spans), beat / 2)));
-  if (level === 'full') return read(dropPedals(sampled));
-  const strummed = strum(read(dropPedals(sampled, beat)));
-  return dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
+  const full = read(dropPedals(sampled));
+  if (level === 'full') return full;
+  const source = read(dropPedals(sampled, beat));
+  const plain = new Set<number>();
+  for (;;) {
+    const guitar = dropShort(dropNeighbors(merge(strum(source, plain)), beat), beat / 2);
+    const wrong = guitar.filter((span) => clashing(score, full, span));
+    const named = source.flatMap((span, i) =>
+      !plain.has(i) && wrong.some((w) => overlap(w, span) > 0) ? [i] : [],
+    );
+    if (named.length === 0) return guitar;
+    for (const i of named) plain.add(i);
+  }
 };
 
 export interface Change {
