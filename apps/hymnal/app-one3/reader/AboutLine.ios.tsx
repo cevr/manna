@@ -3,9 +3,12 @@
  * SwiftUI's button, so VoiceOver reads it named `About this hymn` with the
  * line as its value, as v2's `aria-valuetext` gives it (One's host views
  * give a button no value). It shows the section and first passage in the
- * muted role with an accent `›`, at the system's text size, dims while
- * pressed, and opens the sheet `About this hymn`. Drawn again only when its
- * hymn or section change.
+ * muted role with an accent `›` two spaces after its end, so a wrapped
+ * line ends in the `›` as v2's nested text does, at the system's text size;
+ * dims while pressed, and opens the sheet `About this hymn`. One's text
+ * takes one string in one colour, so the line in muted is drawn over the
+ * same line with its `›` in accent, laid out alike: only the `›` shows
+ * the accent. Drawn again only when its hymn or section change.
  */
 
 import { useRouter } from 'one';
@@ -44,10 +47,13 @@ export const AboutLine = memo(function AboutLine({
         accessibilityValueWithText: line,
       }}
     >
-      <iOS.HStack alignment="firstTextBaseline" spacing={6}>
+      <iOS.ZStack alignment="topLeading" swiftStyle={{ compositingGroup: true }}>
         <iOS.Text text={line} swiftStyle={{ fontSize, foregroundStyle: roles.muted }} />
-        <iOS.Text text="›" swiftStyle={{ fontSize, foregroundStyle: roles.accent }} />
-      </iOS.HStack>
+        <iOS.Text
+          text={`${line}  ›`}
+          swiftStyle={{ fontSize, foregroundStyle: roles.accent, blendMode: 'destinationOver' }}
+        />
+      </iOS.ZStack>
     </iOS.Button>
   );
 });

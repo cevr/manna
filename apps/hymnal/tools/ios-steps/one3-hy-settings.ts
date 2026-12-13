@@ -10,7 +10,8 @@
  * off and on; About's credits and links, and the Gemma Terms shown in place
  * and hidden; Appearance chosen in Settings redrawing a hymn page and its
  * bar at once; a hymn page's head line a button `About this hymn` whose
- * value is the line, opening the sheet About this hymn with Done, the hymn,
+ * value is the line, at the largest text size wrapping with its `›` after
+ * the words on the last row, opening the sheet About this hymn with Done, the hymn,
  * its groups and links; Done closing it; a hymn row opening that hymn where
  * the sheet was; an irregular metre grouping no hymns; a topic closing onto
  * home's Topics tab at it; a passage searching home for itself with the
@@ -441,6 +442,63 @@ const markHeight = (shot: Shot, rect: Rect) => {
   return rows / shot.scale;
 };
 
+/**
+ * The head line's ink in a shot, inside its button's frame: its rows of
+ * muted ink (runs of pixel rows holding the line's words), each with the
+ * words' end (the `›`'s own blended edge left out), and the accent `›`'s
+ * box, in points.
+ */
+const headInk = (shot: Shot, rect: Rect) => {
+  const muted = hex(theme.light.muted);
+  const accent = hex(theme.light.accent);
+  const close = (a: Rgb, b: Rgb) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 10);
+  const s = shot.scale;
+  const ink: Array<readonly [number, number]> = [];
+  const mark = { left: Infinity, top: Infinity, bottom: -Infinity };
+  for (let y = Math.round(rect.y * s) - 4; y < (rect.y + rect.height) * s + 4; y++)
+    for (let x = Math.round(rect.x * s) - 4; x < (rect.x + rect.width) * s + 4; x++) {
+      const c = shot.at(x, y);
+      if (close(c, accent)) {
+        mark.left = Math.min(mark.left, x / s);
+        mark.top = Math.min(mark.top, y / s);
+        mark.bottom = Math.max(mark.bottom, y / s);
+      } else if (close(c, muted)) ink.push([x / s, y / s]);
+    }
+  const rows: Array<{ top: number; bottom: number; end: number }> = [];
+  for (const [x, y] of ink) {
+    const last = rows.at(-1);
+    const words = x < mark.left - 1 || y < mark.top - 1 || y > mark.bottom + 1;
+    if (last && y - last.bottom <= 2 / s) {
+      last.bottom = y;
+      if (words) last.end = Math.max(last.end, x);
+    } else rows.push({ top: y, bottom: y, end: words ? x : -1 });
+  }
+  return { rows, mark };
+};
+
+/** At the largest text size hymn 100's head line wraps, and its `›` stands on the last row, just after the words end, as v2's does. */
+async function headLineWraps(k: Kit) {
+  const { report, screenshot } = k.d;
+  await k.link('hymnal://hymns/100');
+  const button = find(await k.all(), 'About this hymn', 'Button');
+  const shot = await screenshot('settings-head-line-largest', 402);
+  const { rows, mark } = button?.rect ? headInk(shot, button.rect) : { rows: [], mark: undefined };
+  const last = rows.at(-1);
+  const middle = mark ? (mark.top + mark.bottom) / 2 : -1;
+  const onLast = last !== undefined && middle >= last.top && middle <= last.bottom;
+  const gap = mark && last ? mark.left - last.end : -1;
+  const height = last ? last.bottom - last.top : 0;
+  report(
+    "about: at the largest text size the head line wraps and its › follows the words' end on the last row",
+    rows.length >= 2 &&
+      onLast &&
+      gap > 0 &&
+      gap < height * 1.5 &&
+      button?.value === 'Faithfulness of God · Psalms 36:5 +4',
+    `rows ${rows.length} (${rows.map((r) => `${r.top.toFixed(0)}..${r.bottom.toFixed(0)} to x ${r.end.toFixed(0)}`).join(', ')}); › at y ${middle.toFixed(0)} x ${mark?.left.toFixed(0)}, on the last row=${onLast}, ${gap.toFixed(1)} pt after the words; value "${button?.value ?? 'none'}"`,
+  );
+}
+
 /** The Text size dial's current `A` at the usual and the largest text size: grown only to v2's cap of 1.3. */
 async function readingCap(k: Kit) {
   const { udid, report, screenshot } = k.d;
@@ -458,6 +516,7 @@ async function readingCap(k: Kit) {
     .nothrow()
     .quiet();
   const big = await measure('largest');
+  await headLineWraps(k);
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   report(
     "reading: at the largest text size the size dial's A grows only to v2's cap of 1.3",
