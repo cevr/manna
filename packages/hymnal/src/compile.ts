@@ -43,6 +43,8 @@
  *   held note no full chord clashes with, where the plain guitar does not,
  *   is played plain over the least time that undoes it (`fitted`): in each
  *   reading the hymnal shows, and in each stanza's singing of the refrain.
+ * - A hymn read in a major key that closes on its vi minor is in the
+ *   relative minor, its chords counted from that tonic (`inClosingKey`).
  *
  * Each hymn carries its timing (`timing.ts`): the sung file's tempo map and
  * when each sung line and syllable starts, from the notes each stanza was
@@ -677,6 +679,69 @@ const versesOf = (source: Source) => {
  */
 export type Naming = 'strum' | 'plain';
 
+/** The qualities of a minor chord on its root: a hymn closing on one on its vi closes in the minor key. */
+const MINOR: ReadonlySet<Chord.Quality> = new Set(['m', 'm7', 'm6']);
+
+/** The degree, above a major tonic, of the tonic of the minor key on its signature. */
+const RELATIVE_MINOR = 9;
+
+/** The last chord a hymn sings, in its full harmony: the last chord of its last sung line that has one. */
+const closingChord = (hymn: Hymn): Chord.Chord | undefined =>
+  sungLines(hymn)
+    .flatMap((line) => (line.part._tag === 'Sung' ? (line.part.lines[line.line] ?? []) : []))
+    .flatMap((syllable) => syllable.full ?? [])
+    .at(-1)?.chord;
+
+/** Whether a major-keyed hymn closes on its relative minor, the chord on its vi. */
+const closesMinor = (hymn: Hymn): boolean => {
+  const last = closingChord(hymn);
+  return (
+    !hymn.key.minor && last !== undefined && last.root === RELATIVE_MINOR && MINOR.has(last.quality)
+  );
+};
+
+/** A part with each chord's degrees counted from the relative minor's tonic. */
+const fromMinorTonic = (part: Part): Part => {
+  if (part._tag === 'Plain') return part;
+  const placed = (chords: Syllable['full']) =>
+    chords === undefined
+      ? undefined
+      : Arr.map(chords, (one) => ({ ...one, chord: Chord.rebase(one.chord, RELATIVE_MINOR) }));
+  return {
+    ...part,
+    lines: Arr.map(part.lines, (line) =>
+      Arr.map(line, (syllable): Syllable => {
+        const out: Mutable<Syllable> = { ...syllable };
+        const full = placed(syllable.full);
+        const guitar = placed(syllable.guitar);
+        if (full !== undefined) out.full = full;
+        if (guitar !== undefined) out.guitar = guitar;
+        return out;
+      }),
+    ),
+  };
+};
+
+/**
+ * The hymn in the key its music closes in. A file's key signature says
+ * major or minor, but the hymnal's files leave the minor flag unset, so a
+ * hymn read in a major key that closes on its vi minor (`closes`, decided
+ * on the hymn as the file plays it) is in the relative minor: the
+ * signature's other key, each chord's degrees counted from its tonic, so
+ * every chord sounds and transposes as before.
+ */
+const inClosingKey = (hymn: Hymn, closes: boolean): Hymn => {
+  if (!closes) return hymn;
+  const out: Mutable<Hymn> = {
+    ...hymn,
+    key: Chord.relativeMinor(hymn.key),
+    stanzas: Arr.map(hymn.stanzas, fromMinorTonic),
+  };
+  if (hymn.refrain !== undefined)
+    out.refrain = { ...hymn.refrain, part: fromMinorTonic(hymn.refrain.part) };
+  return out;
+};
+
 /** Compiles three placement readings from one melody and alignment per stanza. */
 export const compilePlacements = (
   source: Source,
@@ -785,10 +850,14 @@ export const compilePlacements = (
     const laid = Arr.map(aligned, (one, n) => lay(score, one, naming, echoes(n), shown));
     const built = (pick: (one: Laid) => Syllable[][]) => build(laid, pick);
     const asPlayed = built((one) => one.lines);
+    const closes = closesMinor(asPlayed);
     return {
-      beat: confirmed ? built((one) => one.struck) : asPlayed,
-      simpler: built((one) => (confirmed ? one.simpler : one.folded)),
-      file: asPlayed,
+      beat: inClosingKey(confirmed ? built((one) => one.struck) : asPlayed, closes),
+      simpler: inClosingKey(
+        built((one) => (confirmed ? one.simpler : one.folded)),
+        closes,
+      ),
+      file: inClosingKey(asPlayed, closes),
     };
   });
 

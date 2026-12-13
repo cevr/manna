@@ -496,3 +496,15 @@ export const keyOnPitch = (pc: number, minor: boolean): Key => {
   const index = names.indexOf(at?.tonic ?? '');
   return keyFromSignature(index < 0 ? 0 : index - 7, minor);
 };
+
+/** The minor key a major key's signature also names (B-flat major: G minor); a minor key is its own. */
+export const relativeMinor = (key: Key): Key =>
+  key.minor ? key : keyFromSignature(MAJOR_BY_FIFTHS.indexOf(key.tonic) - 7, true);
+
+/** A chord's degrees counted from a tonic `semitones` above the one they were counted from. */
+export const rebase = (chord: Chord, semitones: number): Chord => {
+  const root = mod12(chord.root - semitones);
+  return chord.bass === undefined
+    ? { root, quality: chord.quality }
+    : { root, quality: chord.quality, bass: mod12(chord.bass - semitones) };
+};

@@ -945,3 +945,33 @@ describe('compile: a guitar name where it is placed', () => {
       }),
   );
 });
+
+describe('compile: the key a hymn closes in', () => {
+  it.effect(
+    'reads G minor where the signature is two flats and the hymn closes on its vi, as in Give to the Winds Your Fears',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(519);
+        const part = sung(hymn.stanzas[0]);
+        expect(hymn.key).toEqual({ tonic: 'G', minor: true });
+        expect(part.lines.at(-1)?.at(-1)?.guitar?.at(-1)?.chord).toEqual({ root: 0, quality: 'm' });
+        expect(chordLines(hymn, part, 'guitar')[0]).toBe('Gm . Cm Gm D Gm');
+      }),
+  );
+
+  it.effect(
+    'reads F minor where the signature is four flats and the hymn closes on its vi, as in Once to Every Man and Nation',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(606);
+        expect(hymn.key).toEqual({ tonic: 'F', minor: true });
+      }),
+  );
+
+  it.effect('keeps a major key where the hymn closes on its tonic, as in Amazing Grace', () =>
+    Effect.gen(function* () {
+      const hymn = yield* real(108);
+      expect(hymn.key).toEqual({ tonic: 'F', minor: false });
+    }),
+  );
+});

@@ -78,7 +78,11 @@ voices sound, named and placed on the melody note where it changes.
   signature writes, the 15 major and 15 minor keys from seven flats to seven
   sharps (`Key`; no E# major, no Db minor), so every degree spells with at
   most two accidentals. A member bass whose interval's letter would take three
-  accidentals is spelled as its degree in the key instead.
+  accidentals is spelled as its degree in the key instead. A hymn's key is
+  its file's signature, minor where the signature says so; the files leave
+  that flag unset, so a hymn read in a major key whose music closes on its vi
+  minor chord is in the relative minor, its chords counted from that tonic,
+  and sounds and transposes as before (`src/keys.slow.test.ts`).
 
 `bun run chart <file.mid> [verses] [full|guitar]` prints one verse's chords
 note by note, to check a file by eye against the printed hymn. `bun run split
