@@ -882,25 +882,45 @@ const wordsOf = (part: Part): string[] =>
     line.trim().replace(/\s+/g, ' '),
   );
 
-/** Hymn `n` compiled from its source text and its MIDI file, its refrain sung after each stanza. */
+/** Hymn `n` compiled from its source text and its MIDI file, its refrain, if any, sung after each stanza. */
 const real = (n: number) =>
   Effect.gen(function* () {
     const text = yield* (yield* SourceHymnal).getHymn(HymnId.make(n));
     const path = new URL(`../data/midi/${String(n).padStart(3, '0')}.mid`, import.meta.url)
       .pathname;
     const midi = yield* (yield* FileSystem.FileSystem).readFile(path);
-    return yield* compile({ ...source(midi, []), verses: text.verses, order: 'after-each' });
+    const base = { ...source(midi, []), verses: text.verses };
+    const refrain = text.verses.some((verse) => verse.id < 0);
+    return yield* compile(refrain ? { ...base, order: 'after-each' } : base);
   }).pipe(Effect.provide(Layer.merge(hymnal, BunServices.layer)));
+
+describe('compile: an opening the voices sing in octaves', () => {
+  it.effect('gives the pickup the dominant seventh before the tonic, as in Amazing Grace', () =>
+    Effect.gen(function* () {
+      const hymn = yield* real(108);
+      const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+      expect(lines[0]).toBe('C7 F . F7 . Bb . F');
+    }),
+  );
+
+  it.effect('harmonizes an opening sung in octaves, as in The Advent of Our God', () =>
+    Effect.gen(function* () {
+      const hymn = yield* real(117);
+      const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+      expect(lines[0]).toBe('E7 A . . . D');
+    }),
+  );
+});
 
 describe('compile: a guitar name where it is placed', () => {
   it.effect(
-    "keeps D7sus4 where the strong beat would carry the D7 it names over the next line's sung G, as in Only Trust Him",
+    "names D7, the next line's G kept on its sung G rather than struck later with D7 left over it, as in Only Trust Him",
     () =>
       Effect.gen(function* () {
         const hymn = yield* real(279);
         const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
-        expect(lines[0]).toBe('G . . . . . . D7sus4');
-        expect(lines[1]).toBe('. G . . . D');
+        expect(lines[0]).toBe('G . . . . . . D7');
+        expect(lines[1]).toBe('G . . . . D');
       }),
   );
 
@@ -912,5 +932,46 @@ describe('compile: a guitar name where it is placed', () => {
         const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
         expect(lines[0]).toBe('C . Am G Dm C Em F C');
       }),
+  );
+
+  it.effect(
+    'keeps Eb where the file plays it when the strong beat would leave Bb7 over a held G, as in Glorious Things of Thee Are Spoken',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(423);
+        const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+        expect(lines[0]).toBe('Eb . . Bb Bb7 Eb . .');
+        expect(lines[2]).toBe('Eb . . Bb Bb7 Eb . .');
+      }),
+  );
+});
+
+describe('compile: the key a hymn closes in', () => {
+  it.effect(
+    'reads G minor where the signature is two flats and the hymn closes on its vi, as in Give to the Winds Your Fears',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(519);
+        const part = sung(hymn.stanzas[0]);
+        expect(hymn.key).toEqual({ tonic: 'G', minor: true });
+        expect(part.lines.at(-1)?.at(-1)?.guitar?.at(-1)?.chord).toEqual({ root: 0, quality: 'm' });
+        expect(chordLines(hymn, part, 'guitar')[0]).toBe('Gm . Cm Gm D Gm');
+      }),
+  );
+
+  it.effect(
+    'reads F minor where the signature is four flats and the hymn closes on its vi, as in Once to Every Man and Nation',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(606);
+        expect(hymn.key).toEqual({ tonic: 'F', minor: true });
+      }),
+  );
+
+  it.effect('keeps a major key where the hymn closes on its tonic, as in Amazing Grace', () =>
+    Effect.gen(function* () {
+      const hymn = yield* real(108);
+      expect(hymn.key).toEqual({ tonic: 'F', minor: false });
+    }),
   );
 });

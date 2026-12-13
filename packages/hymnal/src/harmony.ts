@@ -7,6 +7,7 @@
 
 import * as Chord from './chord.js';
 import type { Note } from './midi.js';
+import * as Placement from './placement.js';
 import type { Score } from './score.js';
 
 export interface Span {
@@ -276,6 +277,144 @@ const readingsOf = (score: Score, from: number, to: number) => {
   return { full: read(dropPedals(sampled)), source: read(dropPedals(sampled, beat)) };
 };
 
+const DOMINANT: Chord.Chord = { root: 7, quality: '7' };
+
+/** The chords of `spans`, each once, the longest-sounding first. */
+const byLength = (spans: readonly Span[]): Chord.Chord[] => {
+  const length: Array<{ chord: Chord.Chord; ticks: number }> = [];
+  for (const span of spans) {
+    const known = length.find((c) => Chord.equals(c.chord, span.chord));
+    if (known === undefined) length.push({ chord: span.chord, ticks: span.end - span.start });
+    else known.ticks += span.end - span.start;
+  }
+  return length.toSorted((a, b) => b.ticks - a.ticks).map((c) => c.chord);
+};
+
+/** `from` and each strong beat after it, before `to`: where the compiler strikes a change. */
+const strongCuts = (grid: Placement.Grid, from: number, to: number): number[] => {
+  const cuts = [from];
+  for (let at = Placement.nextStrong(grid, from, to); at !== undefined;) {
+    cuts.push(at);
+    at = Placement.nextStrong(grid, at, to);
+  }
+  return cuts;
+};
+
+/**
+ * Whether a chord played over [start, end) sounds a semitone against no
+ * melody note it overlaps by half a beat (`clashFree`), and also holds each
+ * note that starts there and lasts a beat or more (`fits`).
+ */
+const stretch = (score: Score, start: number, end: number) => {
+  const beat = score.ticksPerBeat;
+  const tonic = tonicOf(score);
+  const sung = score.melody.filter((note) => note.end > start && note.start < end);
+  const clashFree = (chord: Chord.Chord) =>
+    sung.every(
+      (note) =>
+        overlap(note, { start, end }) < beat / 2 - beat / 16 ||
+        !Chord.clashes(chord, note.key - tonic),
+    );
+  const fits = (chord: Chord.Chord) =>
+    clashFree(chord) &&
+    sung.every(
+      (note) =>
+        note.start < start || note.end - note.start < beat || Chord.holds(chord, note.key - tonic),
+    );
+  return { clashFree, fits };
+};
+
+/** What an opening's chords are chosen from (`opening`). */
+interface Opening {
+  readonly score: Score;
+  readonly grid: Placement.Grid;
+  /** The voices' first chord, when the verse has one. */
+  readonly first: Chord.Chord | undefined;
+  /** Where the voices' first chord starts, and where the compiler strikes it. */
+  readonly until: number;
+  readonly struck: number;
+  readonly home: Chord.Chord;
+  readonly candidates: readonly Chord.Chord[];
+}
+
+/** The chord for the stretch from `start` to `next` (the last one when none), after `current`. */
+const choose = (
+  at: Opening,
+  start: number,
+  next: number | undefined,
+  current: Chord.Chord | undefined,
+): Chord.Chord | undefined => {
+  const toFirst = at.first === undefined ? [] : [at.first];
+  const short = stretch(at.score, start, next ?? at.until);
+  const long = stretch(at.score, start, next ?? at.struck);
+  const over = (chord: Chord.Chord) =>
+    next === undefined && toFirst.some((c) => Chord.equals(c, chord)) ? short : long;
+  const pickup = current === undefined && !Placement.beatAt(at.grid, start).strong;
+  const dominant = pickup && at.first?.root === 0 ? [DOMINANT] : [];
+  const order =
+    current === undefined
+      ? [...dominant, at.home, ...toFirst, ...at.candidates]
+      : [current, ...(next === undefined ? toFirst : []), ...at.candidates];
+  return (
+    order.find((chord) => over(chord).fits(chord)) ??
+    order.find((chord) => over(chord).clashFree(chord))
+  );
+};
+
+/**
+ * The chords a guitarist plays from the verse's first sung note where the
+ * voices name none yet: a pickup or opening line sung in unison or octaves.
+ * One chord goes from each strong beat to the next, where the compiler strikes
+ * them (`strongCuts`); the last runs on until the voices' first chord is
+ * struck, unless it is that chord, so no chord rings on over notes it was not
+ * chosen for. A stretch keeps the chord before it when that chord fits it
+ * (`stretch`); else it takes the first of the verse's own guitar chords, the
+ * longest-sounding first, that fits, else one that does not clash (`choose`).
+ * A pickup before the tonic takes its dominant seventh when that fits (a sung
+ * sol before I is V7, as guitarists chart it); else the opening takes the
+ * verse's tonic chord or its first chord, the first of them that fits. An
+ * opening with a stretch every chord clashes with stays as the voices sing
+ * it, with no chord.
+ */
+const opening = (score: Score, from: number, to: number, spans: readonly Span[]): Span[] => {
+  const grid: Placement.Grid = {
+    ticksPerBeat: score.ticksPerBeat,
+    meters: score.meters,
+    tonic: tonicOf(score),
+  };
+  const first = spans[0];
+  const until = first?.start ?? to;
+  const lead = score.melody.find((note) => note.start >= from && note.start < until);
+  if (lead === undefined || until - lead.start <= score.ticksPerBeat / 16) return [...spans];
+  const own = byLength(spans);
+  const triad = score.key.minor ? 'm' : '';
+  const tonicChord: Chord.Chord = { root: 0, quality: triad };
+  const subdominant: Chord.Chord = { root: 5, quality: triad };
+  const at: Opening = {
+    score,
+    grid,
+    first: first?.chord,
+    until,
+    struck:
+      first === undefined || Placement.beatAt(grid, first.start).strong
+        ? until
+        : (Placement.nextStrong(grid, first.start, first.end) ?? first.end),
+    home: own.find((c) => c.root === 0) ?? tonicChord,
+    candidates: own.length > 0 ? own : [tonicChord, DOMINANT, subdominant],
+  };
+  const cuts = strongCuts(grid, lead.start, until);
+  const out: Span[] = [];
+  for (const [i, start] of cuts.entries()) {
+    const current = out.at(-1)?.chord;
+    const chord = choose(at, start, cuts[i + 1], current);
+    if (chord === undefined) return [...spans];
+    if (current === undefined || !Chord.equals(current, chord))
+      out.push({ start: i === 0 ? from : start, end: until, chord });
+  }
+  const filled = out.map((span, i) => ({ ...span, end: out[i + 1]?.start ?? until }));
+  return merge([...filled, ...spans]);
+};
+
 /**
  * The guitar's chords of [from, to), each strummed chord in `plain` keeping
  * its plain name; `'all'` is the guitar with none of its readings by place:
@@ -283,7 +422,9 @@ const readingsOf = (score: Score, from: number, to: number) => {
  * clash the music does not have (`clashing`) is not taken: each chord under
  * it keeps its plain name too, as a suspension the melody sings (a sung
  * fourth over G7sus4 stays G7sus4). This guards the chords as the file
- * plays them; the compiler guards them again where it places them.
+ * plays them; the compiler guards them again where it places them. Where
+ * the voices name no chord over the verse's first sung notes, the guitar
+ * plays the chords a guitarist gives them (`opening`).
  */
 export const guitar = (
   score: Score,
@@ -296,7 +437,12 @@ export const guitar = (
   if (plain === 'all') {
     const spans = full.map((span) => ({ ...span, chord: Chord.simplify(span.chord) }));
     return {
-      spans: dropShort(dropNeighbors(merge(spans), beat, false), beat / 2),
+      spans: opening(
+        score,
+        from,
+        to,
+        dropShort(dropNeighbors(merge(spans), beat, false), beat / 2),
+      ),
       plain: new Set(),
       culprits: () => [],
     };
@@ -309,7 +455,11 @@ export const guitar = (
       clashing(score, full, span).flatMap((note) => culprits(strummed, span, note)),
     );
     if (named.length === 0) {
-      return { spans, plain: kept, culprits: (span, note) => culprits(strummed, span, note) };
+      return {
+        spans: opening(score, from, to, spans),
+        plain: kept,
+        culprits: (span, note) => culprits(strummed, span, note),
+      };
     }
     for (const i of named) kept.add(i);
   }

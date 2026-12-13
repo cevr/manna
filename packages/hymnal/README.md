@@ -41,14 +41,21 @@ voices sound, named and placed on the melody note where it changes.
   timing gives it there (its notes', even shares of a line laid on other
   syllables, or the intro's), against the melody the file sounds then: there
   a chord runs on over a later note than the one it was named over, so it
-  plays plain over the least time that undoes the clash (Only Trust Him
-  keeps D7sus4 into "There's", The First Noel keeps Dm).
+  plays plain over the least time that undoes the clash (The First Noel keeps
+  Dm). A change stays where the file plays it when the move to the strong
+  beat would leave the chord before it sounding a semitone against such a
+  held note (`Placement.leavesClash`): Only Trust Him strikes G on
+  "There's", not D7 over its sung G; Glorious Things keeps Eb on "are", not
+  Bb7 over its held G.
   `src/guitar-fit.slow.test.ts` reads the compiled hymns, every line they
   show, and holds it over every hymn: every clash the shown guitar keeps is
   one the plain guitar has, with the same chord.
 - `Syllables` counts the syllables a word may be sung in (the CMU dictionary,
   with sung contractions, elisions and archaic endings) and cuts it as a
-  hymnal prints it under the notes: `Al-might-y`, `reign-eth`, `cre-a-tion`.
+  hymnal prints it under the notes: `Al-might-y`, `reign-eth`, `cre-a-tion`,
+  between a word's parts (`foot-steps`, `up-on`). An "-ed" is its own
+  syllable only where a hymnal sings it so (`bless-ed`) or the text marks it
+  (`lovèd`).
 - `Syllables.stresses` marks which syllables a word stresses, from the
   dictionary or a stem and its ending.
 - `Align.align` lays a verse's words on its melody: each syllable on the note
@@ -56,8 +63,9 @@ voices sound, named and placed on the melody note where it changes.
   words in order. Holds are cheapest on short even notes and on notes the
   other voices sustain, lines start after the tune pauses, unstressed
   syllables keep off strong beats, and a word sung shorter (glo-rious) puts
-  two syllables on one note. The files carry no slurs, so a dotted note and
-  its short neighbour can go either way.
+  two syllables on one note. A word whose unmarked "-ed" the tune gives a
+  note of its own holds that note (`saved_2`, not `sav-ed`). The files carry
+  no slurs, so a dotted note and its short neighbour can go either way.
 - `Chord` keeps a root and bass as degrees above the tonic, so a hymn
   transposes by changing its key alone, and spells them in any key as a
   score does: a bass that is one of the chord's notes on the letter its
@@ -70,7 +78,19 @@ voices sound, named and placed on the melody note where it changes.
   signature writes, the 15 major and 15 minor keys from seven flats to seven
   sharps (`Key`; no E# major, no Db minor), so every degree spells with at
   most two accidentals. A member bass whose interval's letter would take three
-  accidentals is spelled as its degree in the key instead.
+  accidentals is spelled as its degree in the key instead. A root or bass
+  then named with two accidentals, or as Fb, E#, B# or Cb, is named as a
+  guitarist plays it, in every key and the key's own chords too: the natural
+  on its pitch, else one sharp or flat, each part on its own and the other
+  kept as written (E7/B, not Fb7/Cb; Fdim/G# in F#, not E#dim/G#). A hymn's
+  key is
+  its file's signature, minor where the signature says so; the files leave
+  that flag unset, so a hymn read in a major key whose music closes on its vi
+  minor chord is in the relative minor, its chords counted from that tonic,
+  and sounds and transposes as before (`src/keys.slow.test.ts`). A minor key
+  names every chord as its relative major does, on the same signature (Eb in
+  E minor as in G major); on the pitch where two signatures tie it is Eb
+  minor, spelled as G-flat major.
 
 `bun run chart <file.mid> [verses] [full|guitar]` prints one verse's chords
 note by note, to check a file by eye against the printed hymn. `bun run split
@@ -97,7 +117,8 @@ not compared; `agrees` in `scripts/brad-check/compare.ts`). It prints the
 agreement of our guitar and full levels over the hymns in the same key whose
 stanza 1 is sung, the same by stanza 1's level, the hymns under 50%, the
 hymns whose stanza 1 opens with syllables that carry no guitar chord, and
-our words cut with "-ed" as a syllable of its own (`sav-ed`). `--json
+our words still cut with "-ed" as a syllable of its own, each named
+(`wretch-ed`). `--json
 <file>` writes one row per hymn; `--hymn <n>` prints his chords beside
 ours, `=` or `x` for the guitar and the full level.
 
@@ -222,8 +243,12 @@ Where a chord goes, at both levels (`full` and `guitar`):
   chord: it folds into the chord before it.
 - Each line's first syllable carries the chord sounding when it starts.
   Changes in the rest between lines are dropped. Where the file plays a
-  line's pickup in unison or octaves no chord sounds, and the syllable
-  carries none.
+  line's pickup in unison or octaves no chord sounds, and at the full level
+  the syllable carries none. The guitar gives a verse's opening sung so the
+  chords a guitarist plays (`opening` in `src/harmony.ts`): V7 on a pickup
+  before the tonic where it holds the note, one chord from each strong beat
+  to the next, none that clashes with a held note; an opening every chord
+  clashes with keeps none (hymn 161).
 - A syllable sharing the note before it carries no chord.
 
 `bun run golden <compiled.json> <chart.chordpro> [--level full|guitar|both]

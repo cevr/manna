@@ -16,7 +16,7 @@
  * sung, then that split by stanza 1's level (`syllable` or `line`), the
  * hymns under 50% at their best transposition, the hymns whose stanza 1 opens
  * with syllables that carry no guitar chord, and our words cut with "-ed" as
- * a syllable of its own. `--json` writes one row per hymn; `--hymn` prints
+ * a syllable of its own, each named. `--json` writes one row per hymn; `--hymn` prints
  * one hymn's positions, his chord beside ours.
  */
 
@@ -222,7 +222,7 @@ const program = Effect.gen(function* () {
   );
   const splits = all.flatMap((h) => edSplits(h).map((w) => ({ number: h.number, w })));
   console.log(
-    `"-ed" cut as its own syllable: ${splits.length} in ${new Set(splits.map((s) => s.number)).size} hymns`,
+    `"-ed" cut as its own syllable: ${splits.length} in ${new Set(splits.map((s) => s.number)).size} hymns ${splits.map((s) => `${s.number}:${s.w}`).join(' ')}`,
   );
   if (jsonFlag !== undefined) {
     const out = rows.map(({ positions, ...row }) => ({ ...row, chords: positions.length }));

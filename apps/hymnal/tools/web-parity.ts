@@ -41,6 +41,7 @@
 import { check, type Own, start, stop, taken, watch } from './own-server';
 
 import { chromium, type Browser, type Page } from '@playwright/test';
+import { chordsSteps } from './parity-steps/one3-hy-chords';
 import { dialsSteps } from './parity-steps/one3-hy-dials';
 import { findSteps } from './parity-steps/one3-hy-find';
 import { followSteps } from './parity-steps/one3-hy-follow';
@@ -678,6 +679,7 @@ async function drive(target: Target, port: number, browser: Browser) {
   await dialsSteps({ browser, base, step, settle, watch });
   await findSteps({ browser, base, step, settle, watch });
   await settingsSteps({ browser, base, step, settle, watch });
+  await chordsSteps({ browser, base, step, settle, watch });
   await followSteps({ browser, base, step, settle, watch });
   return seen;
 }

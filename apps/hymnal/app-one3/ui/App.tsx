@@ -25,7 +25,7 @@ import { settings } from '../state/store';
 import { hymnOptions } from './hymnOptions';
 import { schemeShowing } from './scheme';
 import { Shell } from './Shell';
-import { aboutScreen, settingsScreen } from '../settings/screens';
+import { aboutScreen, chordScreen, settingsScreen } from '../settings/screens';
 
 function Screens() {
   const roles = theme[schemeShowing(useAtomValue(settings.appearance), useSystemScheme())];
@@ -39,6 +39,7 @@ function Screens() {
       <Stack.Screen name="player" options={playerScreen} />
       <Stack.Screen name="settings" options={settingsScreen} />
       <Stack.Screen name="about" options={aboutScreen} />
+      <Stack.Screen name="chord" options={chordScreen} />
     </Stack>
   );
 }

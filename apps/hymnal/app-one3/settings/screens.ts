@@ -1,6 +1,6 @@
 /**
- * The Settings and About-this-hymn screens' options, as v2's
- * (`src/sheets.ts`): titled `Settings` and `About this hymn`, no
+ * The Settings, About-this-hymn and chord screens' options, as v2's
+ * (`src/sheets.ts`): titled `Settings`, `About this hymn` and `Chord`, no
  * header; on a phone each a form sheet with its grabber, standing at half
  * the screen or the whole, as the player's. The web draws each in the
  * page's place.
@@ -20,3 +20,5 @@ const sheetTitled = (title: string) =>
 export const settingsScreen = sheetTitled('Settings');
 
 export const aboutScreen = sheetTitled('About this hymn');
+
+export const chordScreen = sheetTitled('Chord');

@@ -213,14 +213,17 @@ export const keyStops = (printed: Chord.Key): ReadonlyArray<KeyStop> =>
     };
   });
 
-/** The shapes a guitar plays with no barre and no capo: the open keys. */
-const OPEN = new Set(['C', 'A', 'G', 'E', 'D']);
+/** The shapes a guitar plays with no barre and no capo: the open keys, C, A, G, E and D major and A, E and D minor, by mode (major first). */
+const OPEN = [new Set(['C', 'A', 'G', 'E', 'D']), new Set(['A', 'E', 'D'])];
+
+/** Whether a key plays in open shapes: its tonic among the open keys of its own mode (Em and Dm, not Gm). */
+const isOpen = (key: Chord.Key): boolean => OPEN[Number(key.minor)]?.has(key.tonic) ?? false;
 
 /** One detent of the capo dial: a fret, and the key played there in the sounding key. */
 export interface CapoStop {
   readonly capo: number;
   readonly played: string;
-  /** Whether the chords played there are an open set (C, A, G, E or D). */
+  /** Whether the chords played there are an open set: C, A, G, E or D major, or A, E or D minor (`isOpen`). */
   readonly open: boolean;
 }
 
@@ -228,7 +231,7 @@ export interface CapoStop {
 export const capoStops = (printed: Chord.Key, move: Move): ReadonlyArray<CapoStop> =>
   Array.from({ length: 12 }, (_, capo) => {
     const key = playedKey(printed, { ...move, capo });
-    return { capo, played: keyName(key), open: OPEN.has(key.tonic) };
+    return { capo, played: keyName(key), open: isOpen(key) };
   });
 
 /** What VoiceOver reads for the capo dial at `move`. */

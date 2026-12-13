@@ -22,6 +22,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../src/theme';
+import { chordsChecks } from './ios-steps/one3-hy-chords';
 import { dialsChecks } from './ios-steps/one3-hy-dials';
 import { findChecks } from './ios-steps/one3-hy-find';
 import { followChecks } from './ios-steps/one3-hy-follow';
@@ -335,6 +336,7 @@ try {
   await dragThroughAbout();
   await nowMarkChecks({ udid, drive, screenshot, report, open });
   await settingsChecks({ udid, drive, screenshot, report, open });
+  await chordsChecks({ udid, drive, screenshot, report, open });
   await followChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();

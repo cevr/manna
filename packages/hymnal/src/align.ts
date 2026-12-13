@@ -33,7 +33,9 @@ export interface Alignment {
   readonly lines: ReadonlyArray<ReadonlyArray<Syllable>>;
   /** The verse's melody, one note per place. */
   readonly melody: readonly Note[];
-  /** Notes that continue a syllable. */
+  /** The syllables the placement laid, each held "-ed" counted apart as the placement weighed it. */
+  readonly placed: number;
+  /** Notes that continue a syllable as placed, before a held "-ed" joins its word. */
   readonly melismas: number;
   /** Syllables sung on the note before them, within a word and across words. */
   readonly shared: { readonly inWord: number; readonly acrossWords: number };
@@ -76,6 +78,8 @@ interface Planned {
   readonly stressed: boolean | undefined;
   /** Whether it may share the note before: a later syllable of a word that may be sung shorter. */
   readonly mayShare: boolean;
+  /** Whether it is an unmarked "-ed" the word before it holds on any note it takes (`Syllables.heldEnding`). */
+  readonly held: boolean;
 }
 
 const COST = {
@@ -110,7 +114,9 @@ const plan = (lines: readonly string[]): Planned[] =>
   lines.flatMap((line, l) =>
     wordsOf(line).flatMap((word, w) => {
       const counts = Syllables.counts(word);
-      const pieces = Syllables.split(word, Math.max(1, ...counts));
+      const ending = Syllables.heldEnding(word);
+      const pieces = Syllables.split(word, Math.max(1, ...counts) + (ending ? 1 : 0));
+      const held = ending && pieces.length > 1 && /^ed\W*$/i.test(pieces.at(-1) ?? '');
       const shorter = counts.some((count) => count < pieces.length);
       const stresses = Syllables.stresses(word, pieces.length);
       return pieces.map((text, p) => ({
@@ -121,6 +127,7 @@ const plan = (lines: readonly string[]): Planned[] =>
         pauses: p === pieces.length - 1 && /[,;:.!?]["'’”)]*$/.test(word),
         stressed: stresses?.[p],
         mayShare: shorter && p > 0,
+        held: held && p > 0 && p === pieces.length - 1,
       }));
     }),
   );
@@ -287,9 +294,14 @@ export const align = (score: Score, verse: number, lines: readonly string[]): Al
     notes: held[k] ?? 0,
   }));
   const shared = sung.filter((syllable) => syllable.notes === 0);
+  const cut = lines.map((_, l) => recut(sung.filter((syllable) => syllable.line === l)));
+  const placed = lines.map((_, l) =>
+    recut(sung.filter((syllable) => syllable.line === l).map((s) => ({ ...s, held: false }))),
+  );
   return {
-    lines: lines.map((_, l) => recut(sung.filter((syllable) => syllable.line === l))),
+    lines: cut,
     melody: notes.melody,
+    placed: placed.reduce((n, line) => n + line.length, 0),
     melismas: sung.reduce((n, syllable) => n + Math.max(0, syllable.notes - 1), 0),
     shared: {
       inWord: shared.filter((syllable) => syllable.mayShare).length,
@@ -299,11 +311,37 @@ export const align = (score: Score, verse: number, lines: readonly string[]): Al
   };
 };
 
-/** A word two of whose syllables share a note is cut again into as many pieces as it has notes (glo-rious). */
-const recut = (line: ReadonlyArray<Planned & { note: number; notes: number }>): Syllable[] => {
+type Sung = Planned & { note: number; notes: number };
+
+/** A word's pieces with its held "-ed" joined to the piece before: one syllable over both their notes (saved). */
+const hold = (pieces: readonly Sung[]): Sung[] => {
+  const out: Sung[] = [];
+  for (const piece of pieces) {
+    const before = out.at(-1);
+    if (!piece.held || before === undefined) {
+      out.push(piece);
+      continue;
+    }
+    out[out.length - 1] = {
+      ...before,
+      text: `${before.text}${piece.text}`,
+      pauses: piece.pauses,
+      note: before.notes > 0 ? before.note : piece.note,
+      notes: before.notes + piece.notes,
+    };
+  }
+  return out;
+};
+
+/**
+ * A word's pieces as sung: a held "-ed" joined to its stem, and a word two of
+ * whose syllables share a note cut again into as many pieces as it has notes
+ * (glo-rious).
+ */
+const recut = (line: readonly Sung[]): Syllable[] => {
   const words = [...new Set(line.map((syllable) => syllable.word))];
   return words.flatMap((w) => {
-    const pieces = line.filter((syllable) => syllable.word === w);
+    const pieces = hold(line.filter((syllable) => syllable.word === w));
     const sounding = pieces.filter((syllable) => syllable.notes > 0);
     if (sounding.length === pieces.length || sounding.length === 0) {
       return pieces.map(({ text, word, note, notes }) => ({ text, word, note, notes }));

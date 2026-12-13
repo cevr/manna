@@ -307,6 +307,10 @@ export const clashes = (chord: Chord, sung: number): boolean =>
     sung,
   );
 
+/** Whether a chord holds a sung note among its own (degrees above the same tonic). */
+export const holds = (chord: Chord, sung: number): boolean =>
+  intervalsOf(chord.quality).some((i) => mod12(chord.root + i) === mod12(sung));
+
 /** As `clashes`, the bass counted among the chord's notes: the chord as it sounds, over its bass. */
 export const clashesVoiced = (chord: Chord, sung: number): boolean =>
   against(
@@ -398,12 +402,34 @@ const written = (letter: number, pc: number): string => {
   return `${LETTERS[at]}${accidental}`;
 };
 
-/** Spells the note a degree above a key's tonic, by letter steps so each key keeps its own accidentals. */
-export const spell = (key: Key, degree: number): string =>
-  written(
-    letterIndex(key.tonic) + (STEPS[mod12(degree)] ?? 0),
-    mod12(pitchClass(key.tonic) + degree),
+/** The degree, above a minor tonic, of its relative major's tonic: B-flat is 3 above G. */
+const MINOR_TO_MAJOR = 3;
+
+/**
+ * The major key whose signature a key writes, and the degree above its tonic
+ * of the key's own tonic: a major key is its own (0); a minor key is its
+ * relative major (G minor: B-flat major, 9).
+ */
+const signatureOf = (key: Key): { readonly home: Key; readonly from: number } =>
+  key.minor
+    ? {
+        home: keyFromSignature(MINOR_BY_FIFTHS.indexOf(key.tonic) - 7, false),
+        from: 12 - MINOR_TO_MAJOR,
+      }
+    : { home: key, from: 0 };
+
+/**
+ * Spells the note a degree above a key's tonic, by letter steps from the
+ * major key its signature writes, so a minor key spells as its relative major
+ * does (E-flat in E minor as in G major) and each key keeps its own accidentals.
+ */
+export const spell = (key: Key, degree: number): string => {
+  const { home, from } = signatureOf(key);
+  return written(
+    letterIndex(home.tonic) + (STEPS[mod12(from + degree)] ?? 0),
+    mod12(pitchClass(home.tonic) + from + degree),
   );
+};
 
 /** Letter steps above a chord's root for each interval in it: a third is two letters up, a fifth four, a seventh six. */
 const INTERVAL_STEPS = [0, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6] as const;
@@ -423,10 +449,10 @@ const DIMINISHED: ReadonlySet<Quality> = new Set(['dim', 'dim7', 'm7b5']);
  */
 const RAISED: ReadonlySet<number> = new Set([1, 3, 8]);
 
-/** The letter, as steps above the tonic's, a chord's root is written on. */
-const rootSteps = (chord: Chord, key: Key): number => {
+/** The letter, as steps above a major tonic's, a chord's root is written on. */
+const rootSteps = (chord: Chord): number => {
   const degree = mod12(chord.root);
-  const raised = !key.minor && DIMINISHED.has(chord.quality) && RAISED.has(degree);
+  const raised = DIMINISHED.has(chord.quality) && RAISED.has(degree);
   return STEPS[raised ? degree - 1 : degree] ?? 0;
 };
 
@@ -448,23 +474,47 @@ const SUFFIX: Record<Quality, string> = {
   '7sus4': '7sus4',
 };
 
+/** Whether a guitarist reads a note's name as another note's: a double sharp or flat, Fb, E#, B# or Cb. */
+const awkward = (name: string): boolean =>
+  name.length > 2 || ['Fb', 'E#', 'B#', 'Cb'].includes(name);
+
 /**
- * A chord's symbol in a key: "Gm7/Bb". The root is spelled from its degree
- * (a diminished chord on a raised degree from the degree below, G#dim in G);
- * a bass that is one of the chord's notes is spelled from the root's letter
- * by its interval (G/B in E-flat, not G/Cb), any other from the key.
+ * A note's name as a guitarist plays it: the name itself, unless it is
+ * awkward; then the natural on its pitch (Ebb is D, Fb is E, B# is C), else
+ * the sharp or flat it leaned to (C## is D, E## is F#, Fbb is Eb).
+ */
+const plainly = (name: string): string => {
+  if (!awkward(name)) return name;
+  const pc = pitchClass(name);
+  const natural = NATURAL.findIndex((n) => n === pc);
+  if (natural >= 0) return written(natural, pc);
+  const below = NATURAL.findIndex((n) => n === mod12(pc - 1));
+  return written(name.includes('#') ? below : below + 1, pc);
+};
+
+/**
+ * A chord's symbol in a key: "Gm7/Bb". It is spelled in the major key the
+ * key's signature writes, so a minor key and its relative major name every
+ * chord alike (E-flat in E minor as in G major). The root is spelled from its
+ * degree there (a diminished chord on a raised degree from the degree below,
+ * G#dim in G, F#dim in G minor); a bass that is one of the chord's notes is
+ * spelled from the root's letter by its interval (G/B in E-flat, not G/Cb),
+ * any other from the key. Root and bass are then each named as a guitarist
+ * plays them (`plainly`), in every key, its own chords too, the other part
+ * kept as written: E7/B, not Fb7/Cb; B/Eb in E-flat minor, not Cb/Eb.
  */
 export const format = (chord: Chord, key: Key): string => {
-  const letter = letterIndex(key.tonic) + rootSteps(chord, key);
+  const { home, from } = signatureOf(key);
   const pc = (degree: number) => mod12(pitchClass(key.tonic) + degree);
-  const symbol = `${written(letter, pc(chord.root))}${SUFFIX[chord.quality]}`;
+  const steps = letterIndex(home.tonic) + rootSteps({ ...chord, root: mod12(from + chord.root) });
+  const symbol = `${plainly(written(steps, pc(chord.root)))}${SUFFIX[chord.quality]}`;
   if (chord.bass === undefined) return symbol;
   const interval = mod12(chord.bass - chord.root);
   const member = intervalsOf(chord.quality).includes(interval)
-    ? written(letter + intervalSteps(chord.quality, interval), pc(chord.bass))
+    ? written(steps + intervalSteps(chord.quality, interval), pc(chord.bass))
     : undefined;
   const bass = member !== undefined && member.length <= 3 ? member : spell(key, chord.bass);
-  return `${symbol}/${bass}`;
+  return `${symbol}/${plainly(bass)}`;
 };
 
 /** The key a MIDI key signature names. */
@@ -478,7 +528,9 @@ export const keyFromSignature = (fifths: number, minor: boolean): Key => {
 /**
  * The key on a tonic pitch class (0 = C), as a signature names it: the
  * spelling with fewer accidentals in its signature (Db major, C# minor), and
- * F# major and Eb minor where the two spellings tie.
+ * F# major and Eb minor where the two spellings tie, the names a guitarist's
+ * chart writes; a minor key's chords are still spelled on its own signature
+ * (Eb minor's as G-flat major's).
  */
 export const keyOnPitch = (pc: number, minor: boolean): Key => {
   const names: readonly string[] = minor ? MINOR_BY_FIFTHS : MAJOR_BY_FIFTHS;
@@ -491,4 +543,16 @@ export const keyOnPitch = (pc: number, minor: boolean): Key => {
     )[0];
   const index = names.indexOf(at?.tonic ?? '');
   return keyFromSignature(index < 0 ? 0 : index - 7, minor);
+};
+
+/** The minor key a major key's signature also names (B-flat major: G minor); a minor key is its own. */
+export const relativeMinor = (key: Key): Key =>
+  key.minor ? key : keyFromSignature(MAJOR_BY_FIFTHS.indexOf(key.tonic) - 7, true);
+
+/** A chord's degrees counted from a tonic `semitones` above the one they were counted from. */
+export const rebase = (chord: Chord, semitones: number): Chord => {
+  const root = mod12(chord.root - semitones);
+  return chord.bass === undefined
+    ? { root, quality: chord.quality }
+    : { root, quality: chord.quality, bass: mod12(chord.bass - semitones) };
 };
