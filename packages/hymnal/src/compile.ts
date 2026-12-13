@@ -473,7 +473,7 @@ const judge = (fit: Fit | undefined, inexact: boolean): Pick<Laid, 'level' | 'wh
 const alignOf = (score: Score.Score, n: number, lines: readonly string[]) => {
   const span = score.verses.spans[n] ?? { start: 0, end: 0 };
   const alignment = Align.align(score, n, lines);
-  const syllables = alignment.lines.reduce((sum, line) => sum + line.length, 0);
+  const syllables = alignment.placed;
   const fit: Fit | undefined = Number.isFinite(alignment.cost)
     ? {
         notes: alignment.melody.length,

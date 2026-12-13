@@ -20,6 +20,9 @@ describe('Syllables.counts', () => {
       expect(Syllables.counts('every')).toEqual([3, 2]);
       expect(Syllables.counts('us')).toEqual([1]);
       expect(Syllables.counts('blessed')).toEqual([1, 2]);
+      expect(Syllables.counts('saved')).toEqual([1]);
+      expect(Syllables.counts('promised')).toEqual([2]);
+      expect(Syllables.counts('lovèd')).toEqual([1, 2]);
       expect(Syllables.counts('—')).toEqual([]);
     }),
   );
@@ -41,6 +44,42 @@ describe('Syllables.counts', () => {
 });
 
 describe('Syllables.split', () => {
+  it.effect('keeps an "-ed" the text does not mark with its word, and cuts one it marks', () =>
+    Effect.sync(() => {
+      expect(cuts('That saved a wretch')).toEqual(['That', 'saved', 'a', 'wretch']);
+      expect(Syllables.split('lovèd', 2)).toEqual(['lov', 'èd']);
+    }),
+  );
+
+  it.effect("cuts a word between its parts and at the print's syllables", () =>
+    Effect.sync(() => {
+      expect(cuts('footsteps foursquare sometimes henceforth foretaste awesome')).toEqual([
+        'foot-steps',
+        'four-square',
+        'some-times',
+        'hence-forth',
+        'fore-taste',
+        'awe-some',
+      ]);
+      expect(cuts('upon Savior within without little shepherd precious')).toEqual([
+        'up-on',
+        'Sav-ior',
+        'with-in',
+        'with-out',
+        'lit-tle',
+        'shep-herd',
+        'pre-cious',
+      ]);
+      expect(cuts('leader wounded hiding golden battle')).toEqual([
+        'lead-er',
+        'wound-ed',
+        'hid-ing',
+        'gold-en',
+        'bat-tle',
+      ]);
+    }),
+  );
+
   it.effect('cuts words as a hymnal prints them', () =>
     Effect.sync(() => {
       expect(cuts('Praise to the Lord, the Almighty, the King of creation!')).toEqual([

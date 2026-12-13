@@ -29,6 +29,13 @@ const ARCHAIC = new Set([
   'wouldst',
 ]);
 
+/**
+ * Words a hymnal sings with "-ed" as its own syllable though they are spoken
+ * in one (bless-ed, be-lov-ed, learn-ed). Any other "-ed" is sung apart only
+ * where the text marks it, as "lovèd".
+ */
+const SUNG_ED = new Set(['blessed', 'beloved', 'learned']);
+
 /** The endings a stem takes, and the syllables each adds to it. */
 const ENDINGS: ReadonlyArray<readonly [RegExp, (stem: string) => number]> = [
   [/eth$/, () => 1],
@@ -92,6 +99,7 @@ const stemmed = (word: string): readonly number[] | undefined => {
 const normal = (word: string): string =>
   word
     .toLowerCase()
+    .replace(/[èé]/g, 'e')
     .replace(/[’‘]/g, "'")
     .replace(/[^a-z']/g, '')
     .replace(/^'+|'+$/g, '');
@@ -113,9 +121,26 @@ export const counts = (token: string): readonly number[] => {
     known(word.replace(/our$/, 'or')) ??
     (ARCHAIC.has(word) ? [1] : undefined) ??
     stemmed(word) ?? [syllable(word)];
-  const sungEd = /[^aeiouytd]ed$/.test(word) && / [DT]$/.test(DICTIONARY[word] ?? '');
+  const sungEd =
+    /[èé]d$/i.test(token.replace(/[^a-zèé]+$/i, '')) ||
+    (SUNG_ED.has(word) && / [DT]$/.test(DICTIONARY[word] ?? ''));
   const first = own[0];
   return sungEd && first !== undefined ? [...new Set([...own, first + 1])] : own;
+};
+
+/**
+ * Whether a word's "-ed", spoken in one with its stem and unmarked by the
+ * text, may still fall on a note of its own: the tune gives saved two notes
+ * where an older hymnal printed "sav-ed". The word then holds that note.
+ */
+export const heldEnding = (token: string): boolean => {
+  const word = normal(token);
+  return (
+    /[^aeiouytd]ed$/.test(word) &&
+    / [DT]$/.test(DICTIONARY[word] ?? '') &&
+    !/(?:IH|AH)0 [DT]$/.test(DICTIONARY[word] ?? '') &&
+    !counts(token).includes((counts(token)[0] ?? 0) + 1)
+  );
 };
 
 /** Words of one syllable spoken without stress: articles, prepositions, conjunctions, possessives. */
@@ -216,8 +241,37 @@ const ONSETS = new Set([
 /** Vowel pairs that may be two syllables (cre-a-tion, glo-ri-ous, al-le-lu-ia). */
 const HIATUS = new Set(['ia', 'io', 'iu', 'ea', 'eo', 'ua', 'uo', 'ue', 'ui', 'ie', 'oe', 'ai']);
 
-/** Endings printed as their own syllable when what is left is a word (reign-eth, sing-ing). */
-const SYLLABIC = ['ing', 'eth', 'est', 'ness', 'less', 'ful', 'ment', 'ly', 'er', 'ed'];
+/**
+ * Endings printed as their own syllable when what is left is a word
+ * (reign-eth, sing-ing), never after a doubled consonant no word ends in
+ * (rug-ged, not rugg-ed).
+ */
+const SYLLABIC = [
+  'ing',
+  'eth',
+  'est',
+  'ness',
+  'less',
+  'ful',
+  'ment',
+  'ly',
+  'er',
+  'ed',
+  'en',
+  'some',
+];
+
+/** Words of a stem and "-en" printed apart (gold-en); any other "-en" (bur-den, bro-ken) divides by its vowels. */
+const STEMMED_EN = new Set([
+  'golden',
+  'wooden',
+  'earthen',
+  'olden',
+  'leaden',
+  'silken',
+  'oaken',
+  'ashen',
+]);
 
 /**
  * Words whose ending is part of the word: the dictionary knows the stem only
@@ -250,6 +304,13 @@ const isKnown = (stem: string) =>
 
 const unstressed = (phonemes: string | undefined) => phonemes?.replace(/\d/g, '');
 
+/** Every way the dictionary sounds a word, stress marks dropped. */
+const sounds = (word: string): readonly string[] =>
+  ['', '(2)', '(3)', '(4)'].flatMap((n) => {
+    const phonemes = unstressed(DICTIONARY[`${word}${n}`]);
+    return phonemes === undefined ? [] : [phonemes];
+  });
+
 /**
  * Whether a word is its stem and an ending: an unknown word (reigneth) on a
  * known stem, or a known one that sounds as its stem does (redeem-er, but
@@ -261,6 +322,22 @@ const isEnding = (word: string, stem: string): boolean => {
   if (own === undefined) return true;
   const base = unstressed(DICTIONARY[stem] ?? DICTIONARY[`${stem}e`]);
   return base !== undefined && own.startsWith(`${base} `);
+};
+
+/**
+ * Whether a word sounds as its stem and an ending in any of the ways the
+ * dictionary sounds them: `stem` on the stem as spelled (lead-er, wound-ed),
+ * `e` on the stem with its silent e (hid-ing from hide). An e-stem ending in
+ * a consonant and l (sparkl-ing) or a soft g or c before -er (stran-ger) is
+ * none, as hymnals print them.
+ */
+const soundsEnding = (word: string, stem: string, ending: string): 'stem' | 'e' | undefined => {
+  if (sounds(word).length === 0) return undefined;
+  const begins = (base: string) => sounds(word).some((own) => own.startsWith(`${base} `));
+  if (sounds(stem).some(begins)) return 'stem';
+  const soft = ending === 'er' && /[gc]$/.test(stem);
+  if (soft || /[^aeiou]l$/.test(stem)) return undefined;
+  return sounds(`${stem}e`).some(begins) ? 'e' : undefined;
 };
 
 const vowelGroups = (letters: string): Nucleus[] => {
@@ -311,6 +388,32 @@ const joinGroups = (groups: readonly Nucleus[], count: number): Nucleus[] => {
 };
 
 /**
+ * Where a hymnal divides the consonants between two nuclei against the
+ * general rule: a p and h sounded apart (shep-herd), a consonant before a
+ * palatal i (pre-cious, na-tion), a v before -ior (Sav-ior), and a consonant
+ * with the l of a final -le (lit-tle, can-dle, but sick-le).
+ */
+const printedCut = (
+  letters: string,
+  left: Nucleus,
+  right: Nucleus,
+  phonemes: string | undefined,
+): number | undefined => {
+  const between = letters.slice(left.end, right.start);
+  const next = letters.slice(right.start, right.end);
+  if (between === 'ph' && phonemes !== undefined && !/(?:^| )F(?: |$)/.test(phonemes)) {
+    return left.end + 1;
+  }
+  if (/^[cgst]$/.test(between) && /^i[aeou]/.test(next)) return left.end;
+  if (between === 'v' && /^iou?$/.test(next) && letters[right.end] === 'r') return right.start;
+  const finalLe = right.start === letters.length - 1 && letters.endsWith('le');
+  if (finalLe && between.length >= 2 && between.endsWith('l') && !between.endsWith('ckl')) {
+    return right.start - 2;
+  }
+  return undefined;
+};
+
+/**
  * Where the consonants between two nuclei divide: one consonant opens the
  * next syllable unless the vowel before is short and stressed; more divide
  * before an onset they can begin together, else before the last.
@@ -321,9 +424,12 @@ const boundary = (
   right: Nucleus,
   vowel: string | undefined,
   first: boolean,
+  phonemes: string | undefined,
 ) => {
   const between = letters.slice(left.end, right.start);
   if (between.length === 0) return right.start;
+  const printed = printedCut(letters, left, right, phonemes);
+  if (printed !== undefined) return printed;
   if (between.length === 1 || /^[tscp]h$/.test(between)) {
     const closed = letters.slice(left.end - 2, left.end) === 'gh' || between === 'x';
     const spelled = letters.slice(left.start, left.end);
@@ -349,6 +455,7 @@ const byVowels = (word: string, count: number): string[] => {
   const entries = [letters, `${letters}e`].flatMap((w) =>
     ['', '(2)', '(3)', '(4)'].map((n) => DICTIONARY[`${w}${n}`]),
   );
+  const spoken = entries.find((phonemes) => phonemes !== undefined);
   const aligned = entries
     .map((phonemes) => phonemes?.split(' ').filter((p) => /\d$/.test(p)))
     .find((vowels) => vowels?.length === groups.length);
@@ -356,7 +463,7 @@ const byVowels = (word: string, count: number): string[] => {
   for (let i = 1; i < groups.length; i++) {
     const [left, right] = [groups[i - 1], groups[i]];
     if (left !== undefined && right !== undefined) {
-      cuts.push(boundary(letters, left, right, aligned?.[i - 1], i === 1));
+      cuts.push(boundary(letters, left, right, aligned?.[i - 1], i === 1, spoken));
     }
   }
   const at = (cut: number) => kept[cut] ?? word.length;
@@ -366,6 +473,14 @@ const byVowels = (word: string, count: number): string[] => {
     )
     .filter((p) => p !== '');
 };
+
+/**
+ * Whether a cut by a word's parts has as many pieces as its vowels give: such
+ * a cut moves where the word divides but never adds a piece, as a piece added
+ * would move the words that follow onto other notes.
+ */
+const keepsPieces = (word: string, count: number, pieces: readonly string[]) =>
+  pieces.length === byVowels(word, count).length;
 
 /** A word cut as its stem and an ending: the ending its own piece, or kept on the stem's last. */
 const byEnding = (word: string, count: number): string[] | undefined => {
@@ -389,21 +504,43 @@ const byEnding = (word: string, count: number): string[] | undefined => {
     }
   }
   for (const ending of SYLLABIC) {
-    const stem = lower.slice(0, -ending.length);
-    const cluster =
-      ending === 'er' && (stem.length < 4 || (/[^aeiouy]{2}$/.test(stem) && !stem.endsWith('ng')));
-    if (
-      lower.endsWith(ending) &&
-      stem.length >= 2 &&
-      !cluster &&
-      !ROOTED.has(lower) &&
-      isEnding(lower, stem) &&
-      counts(stem).includes(count - 1)
-    ) {
-      return [...cut(word.slice(0, -ending.length), count - 1), word.slice(-ending.length)];
-    }
+    const pieces = bySyllabic(word, count, ending);
+    if (pieces !== undefined) return pieces;
   }
   return undefined;
+};
+
+/** A word cut as its stem and `ending`, an ending printed as a syllable of its own (reign-eth). */
+const bySyllabic = (word: string, count: number, ending: string): string[] | undefined => {
+  const lower = word.toLowerCase();
+  const stem = lower.slice(0, -ending.length);
+  const cluster =
+    ending === 'er' && (stem.length < 4 || (/[^aeiouy]{2}$/.test(stem) && !stem.endsWith('ng')));
+  const doubled = stem.length >= 4 && /([^lsfz])\1$/.test(stem);
+  if (
+    !lower.endsWith(ending) ||
+    stem.length < 2 ||
+    cluster ||
+    doubled ||
+    ROOTED.has(lower) ||
+    !counts(stem).includes(count - 1)
+  ) {
+    return undefined;
+  }
+  const head = word.slice(0, -ending.length);
+  const tail = word.slice(-ending.length);
+  if (ending !== 'en' && isEnding(lower, stem)) return [...cut(head, count - 1), tail];
+  if (ending === 'en' && !STEMMED_EN.has(lower)) return undefined;
+  const sounded = soundsEnding(lower, stem, ending);
+  if (sounded === undefined) return undefined;
+  const stemmed =
+    sounded === 'e'
+      ? cut(`${head}e`, count - 1).map((piece, i, all) =>
+          i === all.length - 1 ? piece.slice(0, -1) : piece,
+        )
+      : cut(head, count - 1);
+  const pieces = [...stemmed, tail];
+  return keepsPieces(word, count, pieces) ? pieces : undefined;
 };
 
 /** A word the dictionary does not know, cut as two words it does (for-ev-er-more). */
@@ -419,13 +556,51 @@ const byCompound = (word: string, count: number): string[] | undefined => {
   return undefined;
 };
 
+/** Words that open on a Latin prefix (ad-dress, im-plore, re-fuse, trans-port): their parts are no English words. */
+const PREFIXED = /^(?:ad|com|con|de|dis|ex|im|in|pre|pro|re|sub|trans)/;
+
+/**
+ * A word the dictionary sounds as two words it knows, one after the other,
+ * the second stressed, cut between them (foot-steps, up-on, with-in,
+ * fore-taste) when each cuts into its own share of the pieces. An ending
+ * (wat-er) is `byEnding`'s to cut, not a word, and an unstressed second
+ * part (pad-re) is no word of its own.
+ */
+const bySound = (word: string, count: number): string[] | undefined => {
+  const lower = word.toLowerCase();
+  const owns = ['', '(2)', '(3)', '(4)'].flatMap((n) => DICTIONARY[`${lower}${n}`] ?? []);
+  const vowels = (phonemes: string) => phonemes.split(' ').filter((p) => /^[AEIOU]/.test(p));
+  if (PREFIXED.test(lower)) return undefined;
+  for (let at = 2; at <= lower.length - 2; at++) {
+    const [head, tail] = [lower.slice(0, at), lower.slice(at)];
+    if (SYLLABIC.includes(tail)) continue;
+    for (const a of sounds(head)) {
+      for (const b of sounds(tail)) {
+        const [first, second] = [vowels(a).length, vowels(b).length];
+        const own = owns.find((phonemes) => unstressed(phonemes) === `${a} ${b}`);
+        const stressed = own !== undefined && !vowels(own)[first]?.endsWith('0');
+        if (first + second !== count || first === 0 || second === 0 || !stressed) continue;
+        const pieces = [...cut(word.slice(0, at), first), ...cut(word.slice(at), second)];
+        if (keepsPieces(word, count, pieces)) return pieces;
+      }
+    }
+  }
+  return undefined;
+};
+
 /** Cuts a word of letters and apostrophes into at most `count` pieces. */
 const cut = (word: string, count: number): string[] => {
   if (count <= 1) return [word];
   const elided = word.toLowerCase().search(/e'(?:er|en)$/);
   if (elided > 0) return [...cut(word.slice(0, elided), count - 1), word.slice(elided)];
   if (word.includes("'")) return byVowels(word, count);
-  return byEnding(word, count) ?? byCompound(word, count) ?? byVowels(word, count);
+  if (/[èé]d$/i.test(word)) return [...cut(word.slice(0, -2), count - 1), word.slice(-2)];
+  return (
+    byEnding(word, count) ??
+    bySound(word, count) ??
+    byCompound(word, count) ??
+    byVowels(word, count)
+  );
 };
 
 /**
@@ -435,7 +610,7 @@ const cut = (word: string, count: number): string[] => {
  * the rest (fire on two notes).
  */
 export const split = (token: string, count: number): readonly string[] => {
-  const match = /^([^a-z']*)([a-z'’]*[a-z])([^a-z]*)$/i.exec(token);
+  const match = /^([^a-zèé']*)([a-zèé'’]*[a-zèé]*[a-z])([^a-z]*)$/i.exec(token);
   if (match === null || count <= 1) return [token];
   const [, lead = '', word = '', trail = ''] = match;
   const pieces = cut(word.replace(/’/g, "'"), count);

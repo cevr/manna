@@ -594,12 +594,14 @@ const caseOf = (seed: number) => {
     notes,
     word,
   });
+  const lines = [
+    [s(0, size, 0), s(size - 1, 0, 1)],
+    [s(size - 1, 0, 0), s(size, 1, 1), s(size + 1, 1, 2)],
+  ];
   const alignment: Align.Alignment = {
     melody,
-    lines: [
-      [s(0, size, 0), s(size - 1, 0, 1)],
-      [s(size - 1, 0, 0), s(size, 1, 1), s(size + 1, 1, 2)],
-    ],
+    lines,
+    placed: 5,
     cost: 0,
     melismas: size - 1,
     shared: { inWord: 0, acrossWords: 2 },

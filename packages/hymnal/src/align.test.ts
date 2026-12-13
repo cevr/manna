@@ -30,6 +30,7 @@ describe('align', () => {
         melody: [{ start: 768, end: 960, key: 72, channel: 0 }],
         lines: [[shared], [{ ...shared, notes: 1 }], [shared, { ...shared, word: 1 }]],
         cost: 0,
+        placed: 4,
         melismas: 0,
         shared: { inWord: 0, acrossWords: 3 },
       };
@@ -83,6 +84,25 @@ describe('align', () => {
       expect(aligned.shared).toEqual({ inWord: 1, acrossWords: 0 });
       expect(aligned.melismas).toBe(0);
     }),
+  );
+
+  it.effect(
+    'holds an unmarked "-ed" word over two notes rather than singing its ending apart',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* tune([
+          [60, 1],
+          [65, 0.5],
+          [69, 0.5],
+          [67, 1],
+          [65, 1],
+          [62, 1],
+          [65, 3],
+        ]);
+        expect(sung(score, ['That saved a wretch like me!'])).toEqual([
+          'That saved_2 a wretch like me!',
+        ]);
+      }),
   );
 
   it.effect('starts each line after the long note that ends the line before', () =>
