@@ -108,14 +108,16 @@ His ChordPro zip is fetched once into the user cache
 and read from there after; his charts carry no licence and never enter the
 repository. `--cho <dir>` reads a folder of his `.cho` files instead.
 
-His words are matched to our stanza 1 and refrain letter by letter, each of
-his chords lands on our syllable there, and his chords are raised by the
+His words are matched to our stanza and refrain letter by letter, the
+stanza whose words match his best (stanza 1 unless a later one matches
+more, as where he charts stanza 2; its `charted on a later stanza` line
+names them), each of his chords lands on our syllable there, and his chords are raised by the
 semitones that fit ours best (`bun run brad-check` names the hymns in another
 key on its `in another key` line). A chord
 agrees when ours has its root and kind (C7 agrees with C, not Cm; a bass is
 not compared; `agrees` in `scripts/brad-check/compare.ts`). It prints the
 agreement of our guitar and full levels over the hymns in the same key whose
-stanza 1 is sung, the same by stanza 1's level, the hymns under 50%, the
+charted stanza is sung, the same by that stanza's level, the hymns under 50%, the
 hymns whose stanza 1 opens with syllables that carry no guitar chord, and
 our words still cut with "-ed" as a syllable of its own, each named
 (`wretch-ed`). `--json

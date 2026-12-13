@@ -143,16 +143,16 @@ export interface Placed {
   readonly chord: Named;
 }
 
-/** A syllable of our stanza 1 or refrain; a plain part's words count as one syllable each. */
+/** A syllable of our stanza or refrain; a plain part's words count as one syllable each. */
 export interface OurSyllable {
-  readonly part: 'stanza1' | 'refrain';
+  readonly part: 'stanza' | 'refrain';
   readonly line: number;
   readonly text: string;
   readonly guitar: ReadonlyArray<Placed>;
   readonly full: ReadonlyArray<Placed>;
 }
 
-/** Our stanza 1 and refrain as letters, each letter's syllable and its place in it, and stanza 1's level. */
+/** Our stanza and refrain as letters, each letter's syllable and its place in it, and the stanza's level. */
 export interface OurText {
   readonly syllables: ReadonlyArray<OurSyllable>;
   readonly letters: string;
@@ -165,8 +165,9 @@ export interface OurText {
 const lettersOf = (text: string) =>
   [...text.toLowerCase().normalize('NFD')].filter((c) => c >= 'a' && c <= 'z').join('');
 
-/** Our stanza 1 and refrain, the parts his charts give, laid out letter by letter. */
-export const ourText = (hymn: Hymn): OurText => {
+/** Our stanza `at` (stanza 1 by default) and refrain, the parts his charts give, laid out letter by letter. */
+export const ourText = (hymn: Hymn, at = 0): OurText => {
+  const stanza = hymn.stanzas[at] ?? hymn.stanzas[0];
   const tonic = Chord.pitchClass(hymn.key.tonic);
   const named = (c: Chord.Chord): Named => ({
     root: mod12(tonic + c.root),
@@ -174,8 +175,8 @@ export const ourText = (hymn: Hymn): OurText => {
     bass: c.bass === undefined ? undefined : mod12(tonic + c.bass),
     name: Chord.format(c, hymn.key),
   });
-  const parts: ReadonlyArray<readonly ['stanza1' | 'refrain', Part]> = [
-    ['stanza1', hymn.stanzas[0]],
+  const parts: ReadonlyArray<readonly ['stanza' | 'refrain', Part]> = [
+    ['stanza', stanza],
     ...(hymn.refrain === undefined ? [] : [['refrain', hymn.refrain.part] as const]),
   ];
   const syllables: OurSyllable[] = [];
@@ -210,13 +211,12 @@ export const ourText = (hymn: Hymn): OurText => {
       }
     }
   }
-  const first = hymn.stanzas[0];
   return {
     syllables,
     letters,
     syllableOf,
     offsetOf,
-    level: first._tag === 'Plain' ? 'text' : first.level,
+    level: stanza._tag === 'Plain' ? 'text' : stanza.level,
   };
 };
 
@@ -341,6 +341,8 @@ export interface Compared {
   readonly number: number;
   readonly title: string;
   readonly level: OurText['level'];
+  /** Our stanza his chart is held against, from 1: the one whose words his match best. */
+  readonly stanza: number;
   /** The semitones his chords are raised by to fit ours best; 0 for the same key. */
   readonly transpose: number;
   readonly guitar: Tally;
@@ -349,7 +351,9 @@ export interface Compared {
 }
 
 /**
- * Holds his chart against our hymn: his letters are matched to ours; each
+ * Holds his chart against our hymn: against our stanza (with the refrain)
+ * whose letters match the most of his, the first on a tie, as he charts one
+ * stanza, mostly the first; his letters are matched to ours; each
  * chord of his lands on the syllable its first letter matches (a chord whose
  * first letter is unmatched, on the first matched letter of its words), and
  * is compared with the chord each of our levels sounds there. His chords are
@@ -358,9 +362,14 @@ export interface Compared {
  * guitar chord there; it agrees by `agrees`.
  */
 export const compare = (chart: Chart, hymn: Hymn): Compared => {
-  const ours = ourText(hymn);
   const his = writtenOf(chart);
-  const map = matchLetters(his.letters, ours.letters);
+  const tried = hymn.stanzas.map((_, at) => {
+    const text = ourText(hymn, at);
+    const letters = matchLetters(his.letters, text.letters);
+    return { at, text, letters, matched: letters.filter((to) => to >= 0).length };
+  });
+  const best = tried.reduce((a, b) => (b.matched > a.matched ? b : a));
+  const { text: ours, letters: map } = best;
   const landed = his.written.map((w) => {
     let at = w.letter >= 0 ? (map[w.letter] ?? -1) : -1;
     if (at < 0 && !w.hold) {
@@ -427,6 +436,7 @@ export const compare = (chart: Chart, hymn: Hymn): Compared => {
     number: chart.number,
     title: chart.title,
     level: ours.level,
+    stanza: best.at + 1,
     transpose,
     guitar: { agree: compared.filter((p) => p.guitarAgrees).length, of: compared.length },
     full: { agree: compared.filter((p) => p.fullAgrees).length, of: compared.length },

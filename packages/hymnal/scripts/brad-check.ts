@@ -12,8 +12,10 @@
  *
  * It prints how often our guitar level and our full level give the chord he
  * writes where he writes it (same root and kind, `agrees` in
- * `brad-check/compare.ts`), over the hymns in the same key whose stanza 1 is
- * sung, then that split by stanza 1's level (`syllable` or `line`), the
+ * `brad-check/compare.ts`), each chart held against the stanza whose words
+ * match his best (stanza 1 unless another matches more; those named), over
+ * the hymns in the same key whose charted stanza is sung, then that split by
+ * that stanza's level (`syllable` or `line`), the
  * hymns under 50% at their best transposition, the hymns whose stanza 1 opens
  * with syllables that carry no guitar chord, and our words cut with "-ed" as
  * a syllable of its own, each named. `--json` writes one row per hymn; `--hymn` prints
@@ -151,7 +153,7 @@ const sum = (rows: ReadonlyArray<Compared>, level: 'guitar' | 'full'): Tally => 
 
 const side = (r: Compared) => {
   console.log(
-    `${r.number}. ${r.title}: stanza 1 ${r.level}, transpose ${r.transpose}, guitar ${pct(r.guitar)}, full ${pct(r.full)}`,
+    `${r.number}. ${r.title}: stanza ${r.stanza} ${r.level}, transpose ${r.transpose}, guitar ${pct(r.guitar)}, full ${pct(r.full)}`,
   );
   for (const p of r.positions) {
     const mark =
@@ -199,13 +201,17 @@ const program = Effect.gen(function* () {
   console.log(
     `in another key (semitones up): ${moved.length} ${moved.map((r) => `${r.number}:+${r.transpose}`).join(' ')}`,
   );
-  console.log(`same key, stanza 1 sung: ${sameKey.length} hymns`);
+  const later = rows.filter((r) => r.stanza !== 1);
+  console.log(
+    `charted on a later stanza: ${later.length} ${later.map((r) => `${r.number}:${r.stanza}`).join(' ')}`,
+  );
+  console.log(`same key, charted stanza sung: ${sameKey.length} hymns`);
   console.log(`  guitar agreement ${pct(sum(sameKey, 'guitar'))}`);
   console.log(`  full agreement   ${pct(sum(sameKey, 'full'))}`);
   for (const level of ['syllable', 'line'] as const) {
     const at = sameKey.filter((r) => r.level === level);
     console.log(
-      `  stanza 1 at ${level}: ${at.length} hymns, guitar ${pct(sum(at, 'guitar'))}, full ${pct(sum(at, 'full'))}`,
+      `  charted stanza at ${level}: ${at.length} hymns, guitar ${pct(sum(at, 'guitar'))}, full ${pct(sum(at, 'full'))}`,
     );
   }
   const under = rows.filter((r) => r.guitar.of > 0 && r.guitar.agree / r.guitar.of < 0.5);
