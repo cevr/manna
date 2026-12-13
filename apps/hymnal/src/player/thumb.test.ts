@@ -235,4 +235,17 @@ describe('the key button and the dials’ detents', () => {
     expect(frets.map((stop) => stop.played).slice(0, 3)).toEqual(['Db', 'C', 'B']);
     expect(frets.filter((stop) => stop.open).map((stop) => stop.capo)).toEqual([1, 4, 6, 9, 11]);
   });
+
+  it('marks a minor key open where its relative major is: G minor not at no capo, E minor at capo 3, the frets B-flat major marks', () => {
+    const gm: Chord.Key = { tonic: 'G', minor: true };
+    const frets = capoStops(gm, still);
+    expect(frets.map((stop) => stop.played).slice(0, 4)).toEqual(['Gm', 'F#m', 'Fm', 'Em']);
+    expect(frets[0]?.open).toBe(false);
+    expect(frets[3]?.open).toBe(true);
+    const opens = (key: Chord.Key) =>
+      capoStops(key, still)
+        .filter((stop) => stop.open)
+        .map((stop) => stop.capo);
+    expect(opens(gm)).toEqual(opens({ tonic: 'Bb', minor: false }));
+  });
 });

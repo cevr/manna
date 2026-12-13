@@ -213,14 +213,18 @@ export const keyStops = (printed: Chord.Key): ReadonlyArray<KeyStop> =>
     };
   });
 
-/** The shapes a guitar plays with no barre and no capo: the open keys. */
-const OPEN = new Set(['C', 'A', 'G', 'E', 'D']);
+/** The shapes a guitar plays with no barre and no capo: the open keys, C, A, G, E and D major, as pitch classes. */
+const OPEN = new Set([0, 9, 7, 4, 2]);
+
+/** Whether a key plays in open shapes: a major key on an open tonic, a minor key whose relative major is one (Em, not Gm). */
+const isOpen = (key: Chord.Key): boolean =>
+  OPEN.has((Chord.pitchClass(key.tonic) + Number(key.minor) * 3) % 12);
 
 /** One detent of the capo dial: a fret, and the key played there in the sounding key. */
 export interface CapoStop {
   readonly capo: number;
   readonly played: string;
-  /** Whether the chords played there are an open set (C, A, G, E or D). */
+  /** Whether the chords played there are an open set: C, A, G, E or D major, or the minor key on one's signature (`isOpen`). */
   readonly open: boolean;
 }
 
@@ -228,7 +232,7 @@ export interface CapoStop {
 export const capoStops = (printed: Chord.Key, move: Move): ReadonlyArray<CapoStop> =>
   Array.from({ length: 12 }, (_, capo) => {
     const key = playedKey(printed, { ...move, capo });
-    return { capo, played: keyName(key), open: OPEN.has(key.tonic) };
+    return { capo, played: keyName(key), open: isOpen(key) };
   });
 
 /** What VoiceOver reads for the capo dial at `move`. */
