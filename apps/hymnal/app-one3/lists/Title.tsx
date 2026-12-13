@@ -2,11 +2,12 @@
  * The phone home's title, `Hymns`, a level-1 heading drawn as v2's large
  * title (`src/home/Home.native.tsx`'s `Title`): 34 points bold at the
  * reader's text size (`scale`), in the list's top over the tab row, so it
- * scrolls with the rows. `onAllAtOnce` is the zoom the heading's VoiceOver
+ * scrolls with the rows, the settings button at its end (`SettingsButton`). `onAllAtOnce` is the zoom the heading's VoiceOver
  * action runs where the platform gives a heading an action (`Title.ios.tsx`).
  */
 
 import { titleLine } from './look';
+import { SettingsButton } from './SettingsButton';
 
 export function Title({
   height,
@@ -41,6 +42,7 @@ export function Title({
       >
         Hymns
       </h1>
+      <SettingsButton />
     </header>
   );
 }

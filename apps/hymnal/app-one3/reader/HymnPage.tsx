@@ -20,14 +20,14 @@ import { Fragment, useMemo } from 'react';
 
 import { chordBook, hasChords, type HymnChords, playedKey } from '~/hymns/chords';
 import type { HymnText } from '~/hymns/hymns';
-import { referencesOf } from '~/hymns/indexes';
 import { styled } from '~/hymns/simple';
-import { headLine } from '~/reader/head-line';
 import { readingStyle, type ReadingStyle } from '~/reader/reading';
 
 import { FavouriteButton } from '../lists/FavouriteButton';
 import { settings } from '../state/store';
 import { sansFamily, serifFamily } from '../ui/platform';
+import { AboutLine } from './AboutLine';
+import { KeepAwake } from './KeepAwake';
 import { type Box, type LineWord, pageOf, type PageSection } from './lines';
 
 const book = chordBook(bundled);
@@ -70,11 +70,9 @@ export function HymnPage({ hymn }: { readonly hymn: HymnText }) {
         paddingBottom: 48,
       }}
     >
+      <KeepAwake />
       <header style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-        <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
-          {headLine(hymn.topic, referencesOf(hymn.number))}
-          <span style={{ whiteSpace: 'pre', color: 'var(--accent)' }}>{'  ›'}</span>
-        </p>
+        <AboutLine number={hymn.number} section={hymn.topic} />
         <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
           <div
             style={{

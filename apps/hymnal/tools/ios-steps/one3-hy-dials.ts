@@ -490,18 +490,21 @@ const share = (v: number, from: number, to: number) =>
   Math.min(1, Math.max(0, (v - from) / (to - from || 1)));
 
 /**
- * A row's name (`KEY`, `CAPO`) through an open: in each frame the pixels
- * of the name's colour in its column, 20 points either side of the row's
- * middle, past those the closed frame has there, as a share of the open
- * frame's; the page's words are of another colour.
+ * A row's name (`KEY`, `CAPO`) through an open: in each frame, of the
+ * pixels the open frame draws in the name's colour in its column, 20 points
+ * either side of the row's middle (the name's own ink), those drawn in that
+ * colour, past those the closed frame has there, as a share of the open
+ * frame's. The page's words seen through the fading panel lie outside the
+ * name's ink, so they are not counted.
  */
 const nameShares = (frames: Bitmap[], scale: number, middle: number, colour: Rgb) => {
-  const count = (f: Bitmap) => {
-    let n = 0;
+  const open = frames.at(-1);
+  const ink: Array<readonly [number, number]> = [];
+  if (open)
     for (let y = (middle - 20) * scale; y < (middle + 20) * scale; y++)
-      for (let x = 10 * scale; x < 100 * scale; x++) if (close(f.at(x, y), colour, 20)) n++;
-    return n;
-  };
+      for (let x = 10 * scale; x < 100 * scale; x++)
+        if (close(open.at(x, y), colour, 20)) ink.push([x, y]);
+  const count = (f: Bitmap) => ink.filter(([x, y]) => close(f.at(x, y), colour, 20)).length;
   const counts = frames.map(count);
   const before = counts[0] ?? 0;
   const after = counts.at(-1) ?? 0;

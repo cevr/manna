@@ -13,15 +13,14 @@
  * the time gone and the whole length; and the player's buttons. Then the
  * hymn's `Tempo` dial, the stanza choice, the `Start` group and `Chord
  * settings` (its `Chords` switch, and while chords are on the key, capo and
- * placement dials: `app-one3/dials`). The reader's settings
- * (one3-hy-settings) join the sheet with their unit, in v2's order.
+ * placement dials: `app-one3/dials`), and the reader's settings
+ * (`Reading`: text size, font, line spacing, the screen kept on), in
+ * v2's order; with no hymn, the reader's settings under the words.
  */
 
 import { useAtomSet, useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
-import { useIsFocused, useParams, useRouter } from 'one';
-import { useCurrent, useRouteValues } from 'one/values';
-import { useEffect } from 'react';
+import { useParams, useRouter } from 'one';
 import { Scroll } from 'one/ui';
 
 import { plain, useCue } from '~/feel/cue';
@@ -34,16 +33,17 @@ import { clock } from '~/player/time';
 
 import { hymnHref } from '../ui/href';
 import { PlayPage } from './Bar';
-import { isCard, shownPage } from './page';
-import { onWeb } from '../ui/platform';
+import { shownPage } from './page';
 import { Position } from './Position';
 import { RecordingNotice } from './RecordingNotice';
 import { StanzaChips } from './StanzaChips';
 import { StartSwitches } from './StartSwitches';
 import { Toggle } from './Toggle';
+import { useGivesWay } from './givesWay';
 import './player.css';
 import { ChordSection } from '../dials/ChordSection';
 import { TempoDial } from '../dials/TempoDial';
+import { Reading } from '../reader/Reading';
 
 export function FullPlayer() {
   useGivesWay();
@@ -51,24 +51,6 @@ export function FullPlayer() {
     onNone: () => <Nothing />,
     onSome: (player) => <Sheet player={player} />,
   });
-}
-
-/**
- * On a phone, a card (a hymn, Recent, home) opened while the sheet is up
- * takes the sheet's place, as v2's stack router does (`src/sheets.ts`): a
- * card the stack pushed over the sheet (a link, a deep link) is taken back
- * with the sheet and pushed where the sheet was. The web draws the sheet in
- * the page's place, so its history already does.
- */
-function useGivesWay() {
-  const focused = useIsFocused();
-  const path = useCurrent(useRouteValues().pathname);
-  const router = useRouter();
-  useEffect(() => {
-    if (onWeb || focused || !isCard(path)) return;
-    router.dismiss(2);
-    void router.push(path);
-  }, [focused, path, router]);
 }
 
 const hymnNamed = (number: Option.Option<string>): Option.Option<Track> =>
@@ -167,6 +149,7 @@ function Held({
         <StanzaChips number={track.number} />
         <StartSwitches />
         <ChordSection key={track.number} track={track} />
+        <Reading />
       </div>
     </Scroll>
   );
@@ -212,6 +195,7 @@ function Nothing() {
       <div style={pageStyle}>
         <h1 className="sheet-head">Player</h1>
         <div className="sheet-caption">No hymn is playing.</div>
+        <Reading />
       </div>
     </Scroll>
   );

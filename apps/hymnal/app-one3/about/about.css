@@ -1,0 +1,131 @@
+.about-sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding-top: 16px;
+  background-color: var(--ground);
+}
+
+.about-head {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.about-done {
+  margin: -12px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.about-done:active {
+  opacity: 0.6;
+}
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 20px 40px;
+}
+
+.about-name {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-heading {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.about-group {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 0.5px solid var(--line);
+}
+
+.about-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 0.5px solid var(--line);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+}
+
+.about-row:active {
+  background-color: var(--soft);
+}
+
+.about-number {
+  min-width: 32px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.about-title {
+  flex: 1;
+  font-size: 17px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about-detail {
+  flex-shrink: 1;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about-note {
+  margin: 0;
+  padding: 0 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-line {
+  align-self: flex-start;
+  margin: -8px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-line:active {
+  opacity: 0.6;
+}

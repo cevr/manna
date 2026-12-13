@@ -22,7 +22,30 @@ voices sound, named and placed on the melody note where it changes.
   second rhythm); otherwise the file plays fewer verses.
 - `Harmony.onNotes` gives each melody note of a verse its chord changes, at
   two levels: `full` (every chord of half a beat or more, inversions kept)
-  and `guitar` (what a guitarist strums).
+  and `guitar` (what a guitarist strums). The guitar names each chord by its
+  place (`Chord.strum`): a cadential six-four as the chord on its bass it goes
+  on to (G/D to D7 is D7); over a held bass, a minor chord over its third or
+  voices over a bass outside them as the chord on the bass (F#m/A is A, Cm/F
+  is F7); a half-diminished set or a diminished seventh as the dominant
+  seventh it leads with (Bm7b5 to C is G7); a suspended seventh or an
+  augmented chord as the chord on its root it resolves to. It drops a
+  neighbour chord, or a chord over a foreign held bass, only when it lasts
+  less than a beat, counting voices that rock between the two as one
+  neighbour (Blessed Assurance's Gb over Db). No name is taken that sounds a
+  semitone against a melody note held half a beat or more where the plain
+  chords fit it (a sung fourth keeps G7sus4), and a diminished seventh that
+  leaves and returns to a chord on its root keeps its name. The compiler
+  holds the same rule again where it places each guitar chord, after it folds
+  a short change and moves each change to the strong beat, in every reading
+  the hymnal shows and every singing of the refrain, at the times the hymn's
+  timing gives it there (its notes', even shares of a line laid on other
+  syllables, or the intro's), against the melody the file sounds then: there
+  a chord runs on over a later note than the one it was named over, so it
+  plays plain over the least time that undoes the clash (Only Trust Him
+  keeps D7sus4 into "There's", The First Noel keeps Dm).
+  `src/guitar-fit.slow.test.ts` reads the compiled hymns, every line they
+  show, and holds it over every hymn: every clash the shown guitar keeps is
+  one the plain guitar has, with the same chord.
 - `Syllables` counts the syllables a word may be sung in (the CMU dictionary,
   with sung contractions, elisions and archaic endings) and cuts it as a
   hymnal prints it under the notes: `Al-might-y`, `reign-eth`, `cre-a-tion`.
@@ -54,6 +77,29 @@ note by note, to check a file by eye against the printed hymn. `bun run split
 <line>…` (or lines on stdin) prints lines with their words cut. `bun run
 align <file.mid> <verses> <verse> < lines.txt` prints a verse laid on its
 notes, a melisma marked with the notes it holds (`is_2`).
+
+## Against Brad Warden's charts
+
+`bun run brad-check` holds our chords against Brad Warden's hymn chord
+charts (bradwarden.com/music/hymnchords), a guitarist's chords for the same
+hymnal, by hand: no gate or check runs it, and no test reaches the network.
+His ChordPro zip is fetched once into the user cache
+(`~/Library/Caches/manna/brad-check/cho` on macOS, `~/.cache/…` elsewhere)
+and read from there after; his charts carry no licence and never enter the
+repository. `--cho <dir>` reads a folder of his `.cho` files instead.
+
+His words are matched to our stanza 1 and refrain letter by letter, each of
+his chords lands on our syllable there, and his chords are raised by the
+semitones that fit ours best (`bun run brad-check` names the hymns in another
+key on its `in another key` line). A chord
+agrees when ours has its root and kind (C7 agrees with C, not Cm; a bass is
+not compared; `agrees` in `scripts/brad-check/compare.ts`). It prints the
+agreement of our guitar and full levels over the hymns in the same key whose
+stanza 1 is sung, the same by stanza 1's level, the hymns under 50%, the
+hymns whose stanza 1 opens with syllables that carry no guitar chord, and
+our words cut with "-ed" as a syllable of its own (`sav-ed`). `--json
+<file>` writes one row per hymn; `--hymn <n>` prints his chords beside
+ours, `=` or `x` for the guitar and the full level.
 
 ## The compiled hymnal
 

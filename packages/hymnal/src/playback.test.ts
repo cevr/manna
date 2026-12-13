@@ -132,7 +132,7 @@ test('playback sidecars stay one line, hymn-local and below 17 MB', () => {
   expect(
     changed,
     'Follow levels changed; run bun run --cwd packages/hymnal playback and review the census',
-  ).toEqual([214, 388]);
+  ).toEqual([]);
 });
 
 const hymn = Schema.decodeSync(Hymn)({
