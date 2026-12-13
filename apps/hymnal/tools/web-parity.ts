@@ -44,6 +44,7 @@ import { chromium, type Browser, type Page } from '@playwright/test';
 import { dialsSteps } from './parity-steps/one3-hy-dials';
 import { listsSteps } from './parity-steps/one3-hy-lists';
 import { playerSteps } from './parity-steps/one3-hy-player';
+import { settingsSteps } from './parity-steps/one3-hy-settings';
 
 type Seen = { readonly value: string; readonly errors: ReadonlyArray<string> };
 
@@ -673,6 +674,7 @@ async function drive(target: Target, port: number, browser: Browser) {
   await listsSteps({ step, browser, base, settle, watch, onlyScheme });
   await playerSteps({ browser, base, step, settle, watch });
   await dialsSteps({ browser, base, step, settle, watch });
+  await settingsSteps({ browser, base, step, settle, watch });
   return seen;
 }
 

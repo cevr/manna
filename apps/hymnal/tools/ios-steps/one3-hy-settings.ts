@@ -1,0 +1,541 @@
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- a simulator drive's steps, a host boundary: they drive the simulator through simctl and agent-device one step after another, as tools/ios-pilot.ts does. */
+
+/**
+ * The settings' iOS checks (unit one3-hy-settings), run by
+ * `tools/ios-pilot.ts` on a fresh install of the pilot, which they leave
+ * fresh again: the home title row's gear opening Settings as a half-height
+ * sheet; its headings, radios (`radio button, checked`) and switches as v2
+ * names them, the Chords heading standing apart; chords on showing Chord
+ * style and Chord placement and off hiding them; Sounds and haptics turning
+ * off and on; About's credits and links, and the Gemma Terms shown in place
+ * and hidden; Appearance chosen in Settings redrawing a hymn page and its
+ * bar at once; a hymn page's head line a button `About this hymn` whose
+ * value is the line, opening the sheet About this hymn with Done, the hymn,
+ * its groups and links; Done closing it; a hymn row opening that hymn where
+ * the sheet was; an irregular metre grouping no hymns; a topic closing onto
+ * home's Topics tab at it; a passage searching home for itself with the
+ * keyboard down; the player sheet's Reading group; its dial held to v2's
+ * cap of 1.3 at the largest text size; and every setting chosen through
+ * the screens coming back after a relaunch. Each check prints one line.
+ */
+
+import { $ } from 'bun';
+
+import { theme } from '../../src/theme';
+import type { IosDrive } from './one3-hy-player';
+
+type Rgb = readonly [number, number, number];
+type Shot = Awaited<ReturnType<IosDrive['screenshot']>>;
+type Rect = { x: number; y: number; width: number; height: number };
+type Node = {
+  index?: number;
+  parentIndex?: number;
+  type?: string;
+  label?: string;
+  value?: string;
+  selected?: boolean;
+  rect?: Rect;
+};
+
+const app = 'im.cvr.hymnal.one3';
+const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
+  .pathname;
+
+const hex = (c: string): Rgb => [
+  Number.parseInt(c.slice(1, 3), 16),
+  Number.parseInt(c.slice(3, 5), 16),
+  Number.parseInt(c.slice(5, 7), 16),
+];
+const near = (a: Rgb, b: Rgb) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 6);
+const centre = (r: Rect) => [
+  String(Math.round(r.x + r.width / 2)),
+  String(Math.round(r.y + r.height / 2)),
+];
+const find = (ns: Node[], label: string, type?: string) =>
+  ns.find((n) => n.label === label && (type === undefined || n.type === type));
+const heading = (ns: Node[], label: string, level: string) =>
+  ns.some((n) => n.label === label && n.value === level && n.type === 'Other');
+const radios = (ns: Node[], labels: ReadonlyArray<string>) =>
+  labels.map((l) => `${l}:${find(ns, l)?.value ?? 'none'}`).join(' ');
+const head100 = 'Faithfulness of God · Psalms 36:5 +4';
+const RADIO = 'radio button, checked';
+const OFF = 'radio button, unchecked';
+const hymnLinks = (ns: Node[]) =>
+  ns.filter((n) => n.type === 'Link' && /^\d+, /.test(n.label ?? ''));
+const groupsOf = (ns: Node[]) =>
+  ['More like this', 'Topics', 'Scripture', 'Sing to another tune'].filter((g) =>
+    heading(ns, g, '2'),
+  );
+
+/** The drive's reads and moves, shared by the checks. */
+const kit = (d: IosDrive) => {
+  const { udid, drive } = d;
+  /** Every element of the tree, a sheet's included. */
+  const all = async (): Promise<Node[]> =>
+    (await drive(['snapshot', '--raw', '--force-full']))
+      .split('\n')
+      .filter((l) => l.startsWith('{"index"'))
+      .map((l) => JSON.parse(l));
+  const until = async (label: string, ms: number, type?: string) => {
+    for (let t = 0; t < ms; t += 500) {
+      const hit = find(await all(), label, type);
+      if (hit) return hit;
+      await Bun.sleep(500);
+    }
+    return undefined;
+  };
+  const tap = async (n: Node | undefined) => {
+    if (n?.rect) await drive(['press', ...centre(n.rect)]);
+    await Bun.sleep(700);
+  };
+  const press = async (label: string) => {
+    await drive(['press', `label="${label}"`]);
+    await Bun.sleep(600);
+  };
+  const link = async (url: string) => {
+    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await Bun.sleep(1200);
+    await drive(['alert', 'accept']);
+    await Bun.sleep(1200);
+  };
+  const reach = async (label: string) => {
+    await drive(['scroll', 'down', '--until', `label="${label}"`]);
+    await Bun.sleep(600);
+  };
+  /** The pilot installed again, its stored settings and lists gone. */
+  const fresh = async () => {
+    await drive(['close']);
+    await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
+    await $`xcrun simctl install ${udid} ${built}`.quiet();
+  };
+  /** The pilot launched again on whichever home tab it kept, its Settings button shown. */
+  const relaunch = async () => {
+    await drive(['open', app, '--relaunch']);
+    return until('Settings', 20000, 'Button');
+  };
+  /** Settings opened by its link; the gear's own press is `gearCheck`'s. */
+  const settingsSheet = async () => {
+    await link('hymnal://settings');
+    return until('Sheet Grabber', 5000);
+  };
+  /** The sheet shown pulled down by its grabber. */
+  const close = async () => {
+    const grabber = find(await all(), 'Sheet Grabber');
+    if (grabber?.rect) {
+      const [x, y] = centre(grabber.rect);
+      const by = Math.min(700, 830 - Number(y));
+      await drive(['gesture', 'pan', String(x), String(y), '0', String(by), '300']);
+    }
+    await Bun.sleep(1200);
+  };
+  const aboutOf100 = async () => {
+    await link('hymnal://hymns/100');
+    await tap(find(await all(), 'About this hymn', 'Button'));
+    return until('Done', 5000, 'Button');
+  };
+  return {
+    d,
+    all,
+    until,
+    tap,
+    press,
+    link,
+    reach,
+    fresh,
+    relaunch,
+    settingsSheet,
+    close,
+    aboutOf100,
+  };
+};
+type Kit = ReturnType<typeof kit>;
+
+export async function settingsChecks(d: IosDrive) {
+  const k = kit(d);
+  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await k.fresh();
+  await d.open();
+  await gearCheck(k);
+  await chordsChecks(k);
+  await aboutAppCheck(k);
+  await appearanceCheck(k);
+  await aboutSheetChecks(k);
+  await aboutMoves(k);
+  await readingChecks(k);
+  await readingCap(k);
+  await persistCheck(k);
+  await $`xcrun simctl ui ${d.udid} content_size large`.nothrow().quiet();
+  await k.fresh();
+}
+
+/** The gear in the home title row; the Settings sheet's headings, radios and switches. */
+async function gearCheck(k: Kit) {
+  const { report } = k.d;
+  let ns = await k.all();
+  const gear = find(ns, 'Settings', 'Button')?.rect;
+  const title = ns.find((n) => n.label === 'Hymns' && n.type !== 'Button')?.rect;
+  const level =
+    gear && title ? Math.abs(gear.y + gear.height / 2 - (title.y + title.height / 2)) : 99;
+  const glyph = ns.some((n) => /⚙|gear/i.test(n.label ?? ''));
+  await k.press('Settings');
+  const sheet = await k.until('Sheet Grabber', 5000);
+  ns = await k.all();
+  report(
+    'settings: the gear in the home title row opens Settings as a sheet',
+    level < 8 && !glyph && sheet?.value === 'Half screen' && heading(ns, 'Settings', '1'),
+    `gear ${gear ? 'Settings button' : 'none'} off the title's middle ${Math.round(level)} pt, glyph told=${glyph}, sheet ${sheet?.value ?? 'none'}, heading=${heading(ns, 'Settings', '1')}`,
+  );
+  await k.close();
+  await k.settingsSheet();
+  ns = await k.all();
+  const appearance = radios(ns, ['System', 'Light', 'Dark']);
+  const chords = find(ns, 'Chords', 'Switch')?.value ?? 'none';
+  const feel = find(ns, 'Sounds and haptics', 'Switch')?.value ?? 'none';
+  const heads = ['Appearance', 'Chords'].filter((h) => heading(ns, h, '2'));
+  report(
+    'settings: headings, the Appearance radios and the switches as v2 names them',
+    heads.length === 2 &&
+      find(ns, 'Appearance', 'Other') !== undefined &&
+      appearance === `System:${RADIO} Light:${OFF} Dark:${OFF}` &&
+      chords === '0' &&
+      feel === '1' &&
+      find(ns, 'Chord style') === undefined,
+    `${appearance} | Chords ${chords} | Sounds and haptics ${feel} | headings ${heads.join(', ')}`,
+  );
+}
+
+/** Chords on and off with what it shows; the Chords heading apart; Sounds and haptics turned. */
+async function chordsChecks(k: Kit) {
+  const { report } = k.d;
+  await k.tap(find(await k.all(), 'Chords', 'Switch'));
+  const ns = await k.all();
+  const style = radios(ns, ['Simple', 'Advanced']);
+  const placement = radios(ns, ['On the beat', 'Simpler', 'As the file plays']);
+  const last = find(ns, 'Dark')?.rect;
+  const head = ns.find((n) => n.label === 'Chords' && n.value === '2')?.rect;
+  const apart = last && head ? head.y - (last.y + last.height) : -1;
+  await k.tap(find(ns, 'Chords', 'Switch'));
+  const off = await k.all();
+  report(
+    'settings: chords on show Chord style and Chord placement, off hides them',
+    style === `Simple:${RADIO} Advanced:${OFF}` &&
+      placement === `On the beat:${RADIO} Simpler:${OFF} As the file plays:${OFF}` &&
+      heading(ns, 'Chord placement', '2') &&
+      find(off, 'Chord style') === undefined &&
+      find(off, 'Simpler') === undefined,
+    `on: ${style} | ${placement} | off: Chord style ${find(off, 'Chord style') ? 'shown' : 'gone'}`,
+  );
+  report(
+    'settings: the Chords heading stands apart from the Appearance group',
+    apart >= 20,
+    `the Appearance group's last radio to the Chords heading ${Math.round(apart)} pt (the page's gap is 8, the heading's own 16)`,
+  );
+  const turn = async () => {
+    await k.tap(find(await k.all(), 'Sounds and haptics', 'Switch'));
+    return find(await k.all(), 'Sounds and haptics', 'Switch')?.value ?? 'none';
+  };
+  const seen = [await turn(), await turn()];
+  report(
+    'settings: Sounds and haptics turns off and on',
+    seen.join(' ') === '0 1',
+    `1 -> ${seen.join(' -> ')}`,
+  );
+}
+
+/** About: credits and links, the Gemma Terms shown in place and hidden. */
+async function aboutAppCheck(k: Kit) {
+  const { report } = k.d;
+  await k.reach('Gemma Terms of Use');
+  const ns = await k.all();
+  const links = ['CC BY 3.0', 'ai.google.dev/gemma/terms', 'Gemma Prohibited Use Policy'].map(
+    (l) => `${l}:${find(ns, l)?.type ?? 'none'}`,
+  );
+  const credit = ns.some((n) =>
+    (n.label ?? '').startsWith('Piano: Salamander Grand Piano V3 by Alexander Holm'),
+  );
+  const terms = (of: Node[]) => of.some((n) => (n.label ?? '').length > 2000);
+  const shut = terms(ns);
+  await k.tap(find(ns, 'Gemma Terms of Use', 'Button'));
+  const shown = terms(await k.all());
+  await k.tap(find(await k.all(), 'Gemma Terms of Use', 'Button'));
+  const hidden = terms(await k.all());
+  report(
+    'settings: About credits and links, the Gemma Terms shown in place and hidden',
+    heading(ns, 'About', '2') &&
+      credit &&
+      links.every((l) => l.endsWith(':Link')) &&
+      !shut &&
+      shown &&
+      !hidden,
+    `heading=${heading(ns, 'About', '2')} credit=${credit} ${links.join(' ')} terms ${shut} -> ${shown} -> ${hidden}`,
+  );
+  await k.close();
+}
+
+/** Dark chosen in Settings over a hymn page: the page and its bar drawn dark at once. */
+async function appearanceCheck(k: Kit) {
+  const { screenshot, report } = k.d;
+  await k.link('hymnal://hymns/100');
+  await k.link('hymnal://settings');
+  await k.press('Dark');
+  await k.close();
+  const bar = (await k.all()).find((n) => n.type === 'NavigationBar')?.rect ?? {
+    x: 0,
+    y: 62,
+    width: 402,
+    height: 54,
+  };
+  const shot = await screenshot('settings-dark-page', 402);
+  const dark = hex(theme.dark.ground);
+  const barPixel = shot.at(386 * shot.scale, (bar.y + bar.height * 0.5) * shot.scale);
+  const pagePixel = shot.at(386 * shot.scale, 600 * shot.scale);
+  report(
+    'settings: Appearance chosen in Settings redraws the open hymn page and its bar at once',
+    near(barPixel, dark) && near(pagePixel, dark),
+    `bar ${barPixel.join(',')} page ${pagePixel.join(',')} dark ground ${dark.join(',')}`,
+  );
+  await k.link('hymnal://settings');
+  await k.press('System');
+  await k.close();
+}
+
+/** The head line's button and the sheet it opens; Done; an irregular metre. */
+async function aboutSheetChecks(k: Kit) {
+  const { report } = k.d;
+  await k.link('hymnal://hymns/100');
+  const line = find(await k.all(), 'About this hymn', 'Button');
+  report(
+    'about: the head line is a button About this hymn whose value is the line',
+    line?.value === head100,
+    `button ${line ? 'About this hymn' : 'none'}, value "${line?.value ?? 'none'}"`,
+  );
+  await k.tap(line);
+  const sheet = await k.until('Done', 5000, 'Button');
+  let ns = await k.all();
+  const groups = groupsOf(ns);
+  const rows = hymnLinks(ns);
+  const words = ['FAITH AND TRUST', 'Faithfulness', 'Psalms 36:5'].filter((l) =>
+    find(ns, l, 'Link'),
+  );
+  report(
+    'about: the sheet shows Done, the hymn, its groups as headings and its rows as links',
+    sheet !== undefined &&
+      ns.some((n) => n.label === '100 Great Is Thy Faithfulness') &&
+      groups.length === 4 &&
+      rows.length >= 8 &&
+      find(rows, '535, I Am Trusting Thee, Lord Jesus') !== undefined &&
+      words.length === 3,
+    `Done ${sheet ? 'shown' : 'none'}, groups ${groups.join(', ')}, hymn links ${rows.length}, topic and passage links ${words.join(', ')}`,
+  );
+  await k.tap(find(ns, 'Done', 'Button'));
+  const closed = find(await k.all(), 'Done', 'Button') === undefined;
+  report('about: Done closes the sheet', sheet !== undefined && closed, `closed=${closed}`);
+  await k.link('hymnal://hymns/622');
+  await k.tap(find(await k.all(), 'About this hymn', 'Button'));
+  await k.until('Done', 5000, 'Button');
+  ns = await k.all();
+  const irregular = groupsOf(ns);
+  report(
+    'about: an irregular metre groups no hymns',
+    irregular.length > 0 && !irregular.includes('Sing to another tune'),
+    `622: ${irregular.join(', ')}`,
+  );
+  await k.tap(find(ns, 'Done', 'Button'));
+}
+
+/** A hymn row, a topic and a passage pressed in the sheet. */
+async function aboutMoves(k: Kit) {
+  const { report } = k.d;
+  await k.aboutOf100();
+  await k.tap(find(await k.all(), '535, I Am Trusting Thee, Lord Jesus', 'Link'));
+  await Bun.sleep(800);
+  let ns = await k.all();
+  const page = ns.some(
+    (n) => n.type === 'StaticText' && n.label === 'I Am Trusting Thee, Lord Jesus',
+  );
+  const gone = find(ns, 'Done', 'Button') === undefined;
+  await k.d.drive(['back']);
+  await Bun.sleep(1200);
+  const under = (await k.all()).some(
+    (n) => n.type === 'StaticText' && n.label === 'Great Is Thy Faithfulness',
+  );
+  report(
+    'about: a hymn row closes the sheet and opens that hymn over the page it came from',
+    page && gone && under,
+    `535 shown=${page} sheet gone=${gone} back to 100=${under}`,
+  );
+
+  await k.aboutOf100();
+  await k.reach('FAITH AND TRUST');
+  await k.tap(find(await k.all(), 'FAITH AND TRUST', 'Link'));
+  await Bun.sleep(1200);
+  ns = await k.all();
+  const home =
+    find(ns, 'Settings', 'Button') !== undefined && find(ns, 'Done', 'Button') === undefined;
+  const topic = ns.some(
+    (n) =>
+      (n.label ?? '').toUpperCase() === 'FAITH AND TRUST' &&
+      (n.rect?.y ?? 0) > 100 &&
+      (n.rect?.y ?? 0) < 420,
+  );
+  report(
+    "about: a topic closes onto home's Topics tab at it",
+    home && topic,
+    `home=${home} Topics tab ${find(ns, 'Topics', 'Button')?.value ?? 'none'} topic in view=${topic}`,
+  );
+
+  await k.aboutOf100();
+  await k.reach('Psalms 36:5');
+  await k.tap(find(await k.all(), 'Psalms 36:5', 'Link'));
+  await Bun.sleep(1500);
+  ns = await k.all();
+  const field = ns.find((n) => n.type === 'TextField' || n.type === 'SearchField');
+  const keyboard = ns.some((n) => n.type === 'Keyboard' || n.type === 'Key');
+  const found = hymnLinks(ns).length;
+  report(
+    'about: a passage searches home for it with the keyboard down',
+    find(ns, 'Done', 'Button') === undefined &&
+      (field?.value ?? '').includes('Psalms 36:5') &&
+      !keyboard &&
+      found > 0,
+    `query "${field?.value ?? 'none'}" keyboard=${keyboard} results ${found}`,
+  );
+}
+
+/** The player sheet's Reading group. */
+async function readingChecks(k: Kit) {
+  const { report } = k.d;
+  await k.link('hymnal://player?hymn=100');
+  await k.reach('Keep screen on');
+  const ns = await k.all();
+  const size = find(ns, 'Text size');
+  const fonts = radios(ns, ['System', 'Serif']);
+  const spacing = radios(ns, ['Compact', 'Normal', 'Roomy']);
+  const awake = find(ns, 'Keep screen on', 'Switch')?.value ?? 'none';
+  report(
+    "reading: the player sheet's Reading group: Text size, Font, Line spacing, Keep screen on",
+    find(ns, 'Reading', 'Other') !== undefined &&
+      (size?.type === 'Slider' || size?.type === 'Adjustable') &&
+      size?.value === '100%' &&
+      heading(ns, 'Font', '2') &&
+      heading(ns, 'Line spacing', '2') &&
+      fonts === `System:${RADIO} Serif:${OFF}` &&
+      spacing === `Compact:${OFF} Normal:${RADIO} Roomy:${OFF}` &&
+      awake === '0',
+    `Text size ${size?.type ?? 'none'} ${size?.value ?? ''} | ${fonts} | ${spacing} | Keep screen on ${awake}`,
+  );
+  await k.close();
+}
+
+/** How many rows of the dial's row hold the current stop's `A`, drawn in the `chord` role: its ink's height in points. */
+const markHeight = (shot: Shot, rect: Rect) => {
+  const chord = hex(theme.light.chord);
+  let rows = 0;
+  for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y++) {
+    for (let x = Math.round(rect.x * shot.scale); x < (rect.x + rect.width) * shot.scale; x += 2)
+      if (shot.at(x, y).every((v, i) => Math.abs(v - (chord[i] ?? 0)) <= 30)) {
+        rows++;
+        break;
+      }
+  }
+  return rows / shot.scale;
+};
+
+/** The Text size dial's current `A` at the usual and the largest text size: grown only to v2's cap of 1.3. */
+async function readingCap(k: Kit) {
+  const { udid, report, screenshot } = k.d;
+  const measure = async (name: string) => {
+    await k.relaunch();
+    await k.link('hymnal://player?hymn=100');
+    await k.reach('Compact');
+    const rect = find(await k.all(), 'Text size')?.rect;
+    const height = rect ? markHeight(await screenshot(`settings-size-${name}`, 402), rect) : 0;
+    await k.close();
+    return height;
+  };
+  const large = await measure('large');
+  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`
+    .nothrow()
+    .quiet();
+  const big = await measure('largest');
+  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
+  report(
+    "reading: at the largest text size the size dial's A grows only to v2's cap of 1.3",
+    large > 0 && big / large > 1.15 && big / large <= 1.4,
+    `A ink ${large.toFixed(1)} -> ${big.toFixed(1)} pt (${(big / Math.max(large, 1)).toFixed(2)})`,
+  );
+}
+
+/** Every setting chosen through the screens, read again after the app is relaunched. */
+async function persistCheck(k: Kit) {
+  const { report } = k.d;
+  const read = async (labels: ReadonlyArray<string>) => {
+    const ns = await k.all();
+    return labels.map((l) => {
+      const [label = l, type] = l.split(':');
+      const n = ns.find(
+        (o) =>
+          (o.label === label || (o.label ?? '').startsWith(`${label}, `)) &&
+          (type === undefined || o.type === type),
+      );
+      return `${label}=${n?.value ?? (n && (n.selected ? 'selected' : n.label === label ? 'unselected' : n.label)) ?? 'none'}`;
+    });
+  };
+  const readAll = async () => {
+    await k.relaunch();
+    await k.settingsSheet();
+    await k.reach('Sounds and haptics');
+    const s = await read([
+      'Dark',
+      'Chords:Switch',
+      'Advanced',
+      'Simpler',
+      'Sounds and haptics:Switch',
+    ]);
+    await k.close();
+    const tab = await read(['Lists:Button']);
+    await k.link('hymnal://hymns/100');
+    const page = await read(['Sound', 'Favourite:Button']);
+    await k.link('hymnal://player?hymn=100');
+    await k.reach('Keep screen on');
+    const sheet = await read([
+      'Intro:Switch',
+      'Click:Switch',
+      'Serif',
+      'Roomy',
+      'Keep screen on:Switch',
+    ]);
+    await k.close();
+    return [...s, ...tab, ...page, ...sheet];
+  };
+  const before = await readAll();
+  await k.relaunch();
+  await k.settingsSheet();
+  await k.press('Dark');
+  await k.tap(find(await k.all(), 'Chords', 'Switch'));
+  await k.press('Advanced');
+  await k.reach('Sounds and haptics');
+  await k.press('Simpler');
+  await k.tap(find(await k.all(), 'Sounds and haptics', 'Switch'));
+  await k.close();
+  await k.press('Lists');
+  await k.link('hymnal://hymns/100');
+  await k.press('Sound');
+  await k.press('Favourite');
+  await k.link('hymnal://player?hymn=100');
+  await k.reach('Intro');
+  await k.tap(find(await k.all(), 'Click', 'Switch'));
+  await k.tap(find(await k.all(), 'Intro', 'Switch'));
+  await k.reach('Keep screen on');
+  await k.press('Serif');
+  await k.press('Roomy');
+  await k.tap(find(await k.all(), 'Keep screen on', 'Switch'));
+  await k.close();
+  const after = await readAll();
+  const kept = before.filter((b, i) => b !== after[i]);
+  report(
+    'settings: every setting chosen through the screens comes back after a relaunch',
+    kept.length === before.length,
+    `first ${before.join(' ')} | after a relaunch ${after.join(' ')}`,
+  );
+}
