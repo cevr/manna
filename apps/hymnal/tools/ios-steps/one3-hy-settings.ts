@@ -376,7 +376,7 @@ async function aboutMoves(k: Kit) {
   const topic = ns.some(
     (n) =>
       (n.label ?? '').toUpperCase() === 'FAITH AND TRUST' &&
-      (n.rect?.y ?? 0) > 100 &&
+      (n.rect?.y ?? 0) >= 54 &&
       (n.rect?.y ?? 0) < 420,
   );
   report(

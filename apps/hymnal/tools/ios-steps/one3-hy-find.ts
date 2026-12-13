@@ -364,24 +364,30 @@ async function results(d: IosDrive, k: Kit) {
   );
 }
 
-/** A hymn pushed from the results, and Back to them. */
+/** A hymn pushed from the results, and Back to them; the tap that must stay on the page lands where a result stood under none of the page's own buttons or links (its About this hymn line, its Favourite). */
 async function pushed(d: IosDrive, k: Kit) {
   const { report, drive } = d;
   let ns = await k.all();
   const listed = k.rows(ns);
   const first = listed[0];
-  const second = listed[1];
   await k.press(first?.rect);
   ns = await k.until(k.onPage, 5000);
   const page = k.playing(ns);
   const labels = new Set(listed.map((n) => n.label));
   const under = ns.filter((n) => labels.has(n.label)).length;
+  const controls = ns
+    .filter((n) => n.type === 'Button' || n.type === 'Link')
+    .map((n) => n.rect ?? none);
+  const second = listed.slice(1).find((n) => {
+    const [x, y] = centre(n.rect ?? none);
+    return !controls.some((r) => x >= r.x && x <= r.x + r.width && y >= r.y && y <= r.y + r.height);
+  });
   await k.press(second?.rect);
   await Bun.sleep(1200);
   ns = await k.all();
   report(
     'find: a hymn pushed from the results leaves them under it, unread and out of reach: a tap where a result stood stays on the page',
-    listed.length > 1 && k.onPage(ns) && under === 0 && k.playing(ns) === page,
+    second !== undefined && k.onPage(ns) && under === 0 && k.playing(ns) === page,
     `results ${listed.length}, page ${page}, results read under it ${under}, page after a tap on ${second?.label ?? 'none'}'s place ${k.playing(ns)}`,
   );
   await drive(['back']);
