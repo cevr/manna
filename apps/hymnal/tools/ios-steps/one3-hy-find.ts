@@ -695,10 +695,46 @@ async function unbroken(d: IosDrive, k: Kit) {
   await k.pressId('find-cancel');
 }
 
+/** The top result row and where it stands, as `<number>@<y>`. */
+const topRow = (k: Kit, ns: Node[]) => {
+  const row = k.rows(ns).find((n) => (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > 50);
+  return `${row?.label?.split(',')[0] ?? 'none'}@${Math.round(row?.rect?.y ?? 0)}`;
+};
+
+/** Results flicked up while the keyboard is up (the drag puts it down), a hymn opened from them, and Back: the results stand where the reader left them, the same top row at the same height, as v2 keeps them. */
+async function keptPlace(d: IosDrive, k: Kit) {
+  await k.home();
+  await k.pressId('find-search');
+  await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+  await d.drive(['type', 'amazing']);
+  await k.until((all) => all.some((n) => n.label === 'Hymns about this'), 4000);
+  await Bun.sleep(1500);
+  await d.drive(['gesture', 'pan', '200', '420', '0', '-170', '1400']);
+  await Bun.sleep(2500);
+  let ns = await k.all();
+  const left = topRow(k, ns);
+  const keyboard = ns.some((n) => n.type === 'Keyboard');
+  await k.press(k.rows(ns).find((n) => n.label?.startsWith('163,'))?.rect);
+  await k.until(k.onPage, 5000);
+  await Bun.sleep(1500);
+  await d.drive(['back']);
+  await k.until((all) => !k.onPage(all) && k.rows(all).length > 0, 5000);
+  await Bun.sleep(1500);
+  ns = await k.all();
+  const back = topRow(k, ns);
+  d.report(
+    'find: results flicked with the keyboard up, then a hymn opened from them and Back, stand where the reader left them, the same top row at the same height',
+    !keyboard && left !== 'none@0' && back === left,
+    `left ${left} back ${back} keyboard after the flick ${keyboard}`,
+  );
+  await k.pressId('find-cancel');
+}
+
 const findSteps: ReadonlyArray<readonly [string, (d: IosDrive, k: Kit) => Promise<void>]> = [
   ['folded', folded],
   ['searching', searching],
   ['unbroken', unbroken],
+  ['keptPlace', keptPlace],
   ['drums', drums],
   ['onHymn', onHymn],
   ['motion', motion],
