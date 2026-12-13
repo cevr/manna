@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop -- a browser drive's steps, a host boundary: they drive Chromium one step after another through Playwright's promises, as tools/web-parity.ts does. */
+/* oxlint-disable effect/noAsyncFunction, eslint/no-await-in-loop -- a browser drive's steps, a host boundary: they drive Chromium one step after another through Playwright's promises, as tools/web-parity.ts does. */
 
 /**
  * The find's parity steps (unit one3-hy-find), run by `tools/web-parity.ts`
