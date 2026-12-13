@@ -1,0 +1,280 @@
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- a simulator drive's steps, a host boundary: they drive the simulator through simctl and agent-device one step after another, as tools/ios-pilot.ts does. */
+
+/**
+ * The follow's iOS checks (unit one3-hy-follow), run by `tools/ios-pilot.ts`:
+ * with Sound off (the score clock) hymn 695's lines are each one element
+ * named by its words, and one more, `Sung words`, carries the held seek's
+ * actions (`Seek by line or word` while playing); Play counts one bar in, a
+ * progress element `Count-in` valued `Beat <k> of <n>`; then the sung line
+ * is told selected (named `<words>, selected`) and no other line is. Hymn 100 follows its
+ * sung line down the page; a drag holds the follow and shows `Resume
+ * follow`, whose press scrolls back to the sung line. With Sound on its
+ * intro is a progress element `Introduction` before the first line. The
+ * count-in's newly lit mark pulses (grows to 1.6 times and back in 150 ms),
+ * filmed; under Reduce Motion it lights with no pulse. Each check prints one
+ * line, `ok` or `FAIL`. The pilot is installed afresh first, so each check
+ * starts from the reader's default settings (chords off, Sound on).
+ */
+
+import { $ } from 'bun';
+
+import type { IosDrive } from './one3-hy-player';
+
+type Rgb = readonly [number, number, number];
+type Rect = { x: number; y: number; width: number; height: number };
+type Node = { type?: string; label?: string; value?: string; identifier?: string; rect?: Rect };
+
+const near = (a: Rgb, b: Rgb, by: number) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= by);
+
+/** A BMP's pixels (as `ffmpeg` writes them), read at its own pixels. */
+const bitmap = async (path: string) => {
+  const b = Buffer.from(await Bun.file(path).arrayBuffer());
+  const offset = b.readUInt32LE(10);
+  const width = b.readInt32LE(18);
+  const rawHeight = b.readInt32LE(22);
+  const height = Math.abs(rawHeight);
+  const bpp = b.readUInt16LE(28) / 8;
+  const stride = Math.ceil((width * bpp) / 4) * 4;
+  const at = (px: number, py: number): Rgb => {
+    const x = Math.min(width - 1, Math.max(0, Math.round(px)));
+    const y = Math.min(height - 1, Math.max(0, Math.round(py)));
+    const row = rawHeight > 0 ? height - 1 - y : y;
+    const i = offset + row * stride + x * bpp;
+    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0];
+  };
+  return { width, height, at };
+};
+type Bitmap = Awaited<ReturnType<typeof bitmap>>;
+
+/** The screen filmed while `act` runs and `ms` after it, as frames at 60 a second, scaled to the screen's 402 points' width; the frames' folder and video removed after reading. */
+const film = async (udid: string, name: string, act: () => Promise<unknown>, ms: number) => {
+  const dir = `${Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`}/${name}-${Date.now()}`;
+  await $`mkdir -p ${dir}`.quiet();
+  const video = `${dir}.mp4`;
+  const recorder = Bun.spawn(
+    ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video],
+    { stdout: 'ignore', stderr: 'ignore' },
+  );
+  await Bun.sleep(1500);
+  await act();
+  await Bun.sleep(ms);
+  recorder.kill('SIGINT');
+  await recorder.exited;
+  await $`ffmpeg -loglevel error -y -i ${video} -vf fps=60,scale=402:-1 ${dir}/%04d.bmp`
+    .nothrow()
+    .quiet();
+  const names = (await $`ls ${dir}`.quiet()).stdout
+    .toString()
+    .trim()
+    .split('\n')
+    .filter((f) => f.endsWith('.bmp'))
+    .sort();
+  const frames: Bitmap[] = [];
+  for (const f of names) frames.push(await bitmap(`${dir}/${f}`));
+  await $`rm -r ${dir} ${video}`.nothrow().quiet();
+  return frames;
+};
+
+/** The widest run of ink-dark pixels in the count-in's row over `line` (its marks, 8 points wide at rest, each 6 apart), in points. */
+const markWidth = (frame: Bitmap, line: Rect, ink: Rgb) => {
+  let widest = 0;
+  for (let y = Math.round(line.y - 22); y <= Math.round(line.y - 6); y++) {
+    let run = 0;
+    for (let x = Math.round(line.x - 6); x <= Math.round(line.x + 70); x++) {
+      run = near(frame.at(x, y), ink, 40) ? run + 1 : 0;
+      widest = Math.max(widest, run);
+    }
+  }
+  return widest;
+};
+
+const app = 'im.cvr.hymnal.one3';
+const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
+  .pathname;
+
+const words695 = [
+  'Praise God from whom all blessings flow;',
+  'Praise Him all creatures here below;',
+  'Praise Him above, ye heavenly host;',
+  'Praise Father, Son, and Holy Ghost.',
+];
+const first100 = 'Great is Thy faithfulness, O God my Father,';
+const ink: Rgb = [0x2c, 0x45, 0x42];
+
+/** The drive's reads of the tree and the hymn pages each check starts from. */
+const kitOf = ({ udid, drive, report, open }: IosDrive) => {
+  const all = async (): Promise<Node[]> =>
+    (await drive(['snapshot', '--raw']))
+      .split('\n')
+      .filter((l) => l.startsWith('{"index"'))
+      .map((l) => JSON.parse(l));
+  const until = async (done: (ns: Node[]) => boolean, ms: number) => {
+    let ns = await all();
+    for (let t = 0; t < ms && !done(ns); t += 400) {
+      await Bun.sleep(400);
+      ns = await all();
+    }
+    return ns;
+  };
+  /** Hymn `n` opened from a fresh home, Sound set to `sound`. */
+  const hymn = async (n: number, sound: boolean) => {
+    await open();
+    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await Bun.sleep(1200);
+    await drive(['alert', 'accept']);
+    const ns = await until(has(`Play hymn ${n}`), 10000);
+    const on = /(^|, )checked$/.test(ns.find((x) => x.label === 'Sound')?.value ?? '');
+    if (on !== sound) await drive(['press', 'label="Sound"']);
+    await Bun.sleep(500);
+    return ns;
+  };
+  const play = (n: number) => drive(['press', `label="Play hymn ${n}"`]);
+  const pause = (n: number) => drive(['press', `label="Pause hymn ${n}"`]);
+  return { udid, drive, report, all, until, hymn, play, pause };
+};
+type Kit = ReturnType<typeof kitOf>;
+
+const has = (label: string, type?: string) => (ns: Node[]) =>
+  ns.some((n) => n.label === label && (type === undefined || n.type === type));
+
+/** Which of the lines named `words` are told selected now: named `<words>, selected` (One 3.2.1 hands iOS no selected trait from a host view, `follow/current.ios.ts`). */
+const selectedOf = (ns: Node[], words: ReadonlyArray<string>) =>
+  words.map((w) => ns.some((n) => n.label === `${w}, selected`));
+/** The lines on the screen told selected. */
+const sungShown = (ns: Node[]) =>
+  ns.filter(
+    (n) =>
+      n.identifier === 'line' &&
+      n.label?.endsWith(', selected') &&
+      (n.rect?.y ?? -1) > 0 &&
+      (n.rect?.y ?? 900) < 800,
+  ).length;
+
+/** Hymn 695 with Sound off: its lines, the count-in, the sung line selected, the seek's action. */
+const counted = async (k: Kit) => {
+  const before = await k.hymn(695, false);
+  const named = words695.filter((w) => before.some((n) => n.label === w));
+  const area = before.some((n) => n.label === 'Sung words');
+  const early = selectedOf(before, words695).filter(Boolean).length;
+  k.report(
+    'follow: each line of the words is one element named by its words, none selected before Play, beside the Sung words element',
+    named.length === 4 && area && early === 0,
+    `named ${named.length} of 4, Sung words ${area ? 'shown' : 'none'}, selected ${early}`,
+  );
+  await k.play(695);
+  const bar = (await k.until(has('Count-in'), 5000)).find((n) => n.label === 'Count-in');
+  k.report(
+    "follow: Play counts one bar in, a progress element Count-in valued Beat k of the meter's beats",
+    /^Beat [1-4] of 4$/.test(bar?.value ?? ''),
+    `Count-in ${bar ? `${bar.type} value=${bar.value}` : 'none'}`,
+  );
+  await k.until((ns) => !has('Count-in')(ns), 8000);
+  await Bun.sleep(400);
+  const sel = selectedOf(await k.all(), words695);
+  k.report(
+    'follow: after the count the sung line is told selected, no other line is',
+    sel[0] === true && sel.filter(Boolean).length === 1,
+    `selected ${sel.map((s, i) => (s ? i : '-')).join(' ')}`,
+  );
+  const rows = (await k.drive(['snapshot', '--actions']))
+    .split('\n')
+    .filter((l) => l.includes('Sung words'));
+  k.report(
+    'follow: while it plays the Sung words element offers the held seek, Seek by line or word',
+    rows.some((l) => l.includes('Seek by line or word')),
+    rows.join(' | ').slice(0, 300) || 'no Sung words row',
+  );
+  await k.pause(695);
+};
+
+/** Hymn 100 with Sound off: the follow down the page, a drag's hold and Resume follow. */
+const followed = async (k: Kit) => {
+  const top = await k.hymn(100, false);
+  const from = top.find((n) => n.label === first100)?.rect?.y ?? 0;
+  await k.play(100);
+  const gone = (ns: Node[]) => ns.find((n) => n.label === first100)?.rect?.y ?? -1000;
+  const deep = await k.until((ns) => gone(ns) < from - 200 && sungShown(ns) === 1, 60000);
+  const to = gone(deep);
+  k.report(
+    'follow: the page follows the sung line down',
+    from > 0 && to < from - 200 && sungShown(deep) === 1,
+    `first line from y=${Math.round(from)} to y=${Math.round(to)} (-1000: off the tree), sung lines on screen ${sungShown(deep)}`,
+  );
+  const sungNow = (ns: Node[]) =>
+    ns.find((n) => n.identifier === 'line' && n.label?.endsWith(', selected'))?.label;
+  const was = sungNow(deep);
+  await k.until((ns) => sungNow(ns) !== was, 8000);
+  await Bun.sleep(800);
+  await k.drive(['gesture', 'pan', '200', '400', '0', '300', '400']);
+  const held = has('Resume follow', 'Button')(await k.until(has('Resume follow', 'Button'), 3000));
+  k.report(
+    'follow: a drag, begun once the follow scroll rests, holds the follow and shows Resume follow',
+    held,
+    `Resume follow ${held ? 'shown' : 'none'}`,
+  );
+  await k.drive(['press', 'label="Resume follow"']);
+  await Bun.sleep(1500);
+  const back = await k.all();
+  const sung = sungShown(back);
+  const pill = has('Resume follow', 'Button')(back);
+  k.report(
+    'follow: Resume follow scrolls back to the sung line and hides',
+    !pill && sung >= 1,
+    `Resume follow ${pill ? 'shown' : 'none'}, sung lines on screen ${sung}`,
+  );
+  await k.pause(100);
+};
+
+/** Hymn 100 with Sound on: its intro's progress element. */
+const introduced = async (k: Kit) => {
+  await k.hymn(100, true);
+  await k.play(100);
+  const fill = (await k.until(has('Introduction'), 10000)).find((n) => n.label === 'Introduction');
+  k.report(
+    'follow: with Sound on the intro before the first line is a progress element Introduction',
+    /seconds? to the first line$/.test(fill?.value ?? ''),
+    `Introduction ${fill ? `${fill.type} value=${fill.value}` : 'none'}`,
+  );
+  await k.pause(100);
+};
+
+/** The count-in filmed with Reduce Motion `reduced`: its newly lit mark's widest and resting widths. */
+const pulse = async (k: Kit, reduced: boolean) => {
+  await $`xcrun simctl spawn ${k.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${reduced}`.quiet();
+  const line = (await k.hymn(100, false)).find((n) => n.label === first100)?.rect;
+  const frames = line
+    ? await film(k.udid, `follow-countin-${reduced}`, () => k.play(100), 3500)
+    : [];
+  const widths = line ? frames.map((frame) => markWidth(frame, line, ink)) : [];
+  const rest = widths.filter((w) => w >= 6).toSorted((a, b) => a - b)[0] ?? 0;
+  const widest = Math.max(0, ...widths);
+  await k.pause(100);
+  const seen = `${frames.length} frames, mark at rest ${rest} widest ${widest} points`;
+  if (reduced)
+    k.report(
+      'follow: under Reduce Motion the count-in marks light with no pulse',
+      rest >= 6 && widest <= rest + 1,
+      seen,
+    );
+  else
+    k.report(
+      'follow: each count-in mark pulses as it lights, growing past its rest and back',
+      rest >= 6 && widest >= rest * 1.3,
+      seen,
+    );
+};
+
+export async function followChecks(d: IosDrive) {
+  const k = kitOf(d);
+  await d.drive(['close']);
+  await $`xcrun simctl uninstall ${d.udid} ${app}`.nothrow().quiet();
+  await $`xcrun simctl install ${d.udid} ${built}`.quiet();
+  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await counted(k);
+  await followed(k);
+  await introduced(k);
+  await pulse(k, false);
+  await pulse(k, true);
+  await $`xcrun simctl spawn ${d.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
+  await k.drive(['press', 'label="Sound"']);
+}
