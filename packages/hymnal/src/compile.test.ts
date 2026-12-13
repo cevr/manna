@@ -914,13 +914,13 @@ describe('compile: an opening the voices sing in octaves', () => {
 
 describe('compile: a guitar name where it is placed', () => {
   it.effect(
-    "keeps D7sus4 where the strong beat would carry the D7 it names over the next line's sung G, as in Only Trust Him",
+    "names D7, the next line's G kept on its sung G rather than struck later with D7 left over it, as in Only Trust Him",
     () =>
       Effect.gen(function* () {
         const hymn = yield* real(279);
         const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
-        expect(lines[0]).toBe('G . . . . . . D7sus4');
-        expect(lines[1]).toBe('. G . . . D');
+        expect(lines[0]).toBe('G . . . . . . D7');
+        expect(lines[1]).toBe('G . . . . D');
       }),
   );
 
@@ -931,6 +931,17 @@ describe('compile: a guitar name where it is placed', () => {
         const hymn = yield* real(118);
         const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
         expect(lines[0]).toBe('C . Am G Dm C Em F C');
+      }),
+  );
+
+  it.effect(
+    'keeps Eb where the file plays it when the strong beat would leave Bb7 over a held G, as in Glorious Things of Thee Are Spoken',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(423);
+        const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+        expect(lines[0]).toBe('Eb . . Bb Bb7 Eb . .');
+        expect(lines[2]).toBe('Eb . . Bb Bb7 Eb . .');
       }),
   );
 });

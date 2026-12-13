@@ -35,7 +35,10 @@
  *   chords move only when the hymn's melody confirms those bars
  *   (`Placement.confirms`, judged on stanza 1 and the refrain after it): a
  *   file whose first tick is not the printed downbeat, or whose meter is not
- *   the printed one, keeps every guitar chord where it plays it.
+ *   the printed one, keeps every guitar chord where it plays it. A change
+ *   also stays where the file plays it when the move would leave the chord
+ *   before it a semitone against a held note no full chord clashes with
+ *   (`Placement.leavesClash`).
  * - A guitar chord named by its place that then sounds a semitone against a
  *   held note no full chord clashes with, where the plain guitar does not,
  *   is played plain over the least time that undoes it (`fitted`): in each
@@ -180,6 +183,7 @@ const strike = (
   score: Score.Score,
   alignment: Align.Alignment,
   placed: ReadonlyArray<ReadonlyArray<Placed[]>>,
+  held: readonly Placement.Note[],
   rule: Placement.RuleId = 'strong',
 ): Array<Array<Placed[]>> => {
   const tpb = score.ticksPerBeat;
@@ -214,6 +218,7 @@ const strike = (
       ),
       until: Math.min(...ends),
       before,
+      held,
     };
     const originals = sungAt.flatMap((k) => chords[k] ?? []);
     const out = line.map((): Placed[] => []);
@@ -228,6 +233,32 @@ const strike = (
 };
 
 type Reading = ReadonlyArray<ReadonlyArray<Placed[]>>;
+
+/**
+ * The verse's melody notes held half a beat or more that no full chord over
+ * them, as placed, clashes with: the notes a struck guitar chord may not be
+ * left to clash with (`Placement.leavesClash`).
+ */
+const heldUnder = (
+  score: Score.Score,
+  full: Reading,
+  anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>,
+  span: Score.Span,
+): Placement.Note[] => {
+  const tpb = score.ticksPerBeat;
+  const tonic = Chord.pitchClass(score.key.tonic);
+  const fullSounding = sounding(full, anchors, span, tpb);
+  const first = anchors[0]?.[0]?.start ?? span.start;
+  return score.melody.filter(
+    (note) =>
+      note.start >= first &&
+      note.start < span.end &&
+      note.end - note.start >= tpb / 2 &&
+      fullSounding.every(
+        (f) => overlap(f, note) <= 0 || !Chord.clashesVoiced(f.chord, note.key - tonic),
+      ),
+  );
+};
 
 /**
  * Each chord of a placed reading of one verse with the ticks it sounds: from
@@ -331,17 +362,7 @@ const fitted = <R extends Record<string, Reading>>(
   const tonic = Chord.pitchClass(score.key.tonic);
   const contexts = [self, ...echoes].map((context) => {
     const sung = (reading: Reading) => reading.slice(context.line);
-    const first = context.anchors[0]?.[0]?.start ?? context.span.start;
-    const fullSounding = sounding(sung(full), context.anchors, context.span, tpb);
-    const open = score.melody.filter(
-      (note) =>
-        note.start >= first &&
-        note.start < context.span.end &&
-        note.end - note.start >= half &&
-        fullSounding.every(
-          (f) => overlap(f, note) <= 0 || !Chord.clashesVoiced(f.chord, note.key - tonic),
-        ),
-    );
+    const open = heldUnder(score, sung(full), context.anchors, context.span);
     return { ...context, open, sung };
   });
   /**
@@ -535,13 +556,14 @@ const lay = (
     anchors,
     Harmony.chords(score, span.start, span.end, 'full'),
   );
+  const held = heldUnder(score, full, anchors, span);
   const readings = (spans: readonly Harmony.Span[]) => {
     const played = place(score, span, alignment, anchors, spans);
     return {
       played,
-      struck: strike(score, alignment, played),
-      simpler: strike(score, alignment, played, 'strong+length'),
-      folded: strike(score, alignment, played, 'length'),
+      struck: strike(score, alignment, played, held),
+      simpler: strike(score, alignment, played, held, 'strong+length'),
+      folded: strike(score, alignment, played, held, 'length'),
     };
   };
   const plain = Harmony.guitar(score, span.start, span.end, 'all').spans;

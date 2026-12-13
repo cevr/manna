@@ -41,8 +41,12 @@ voices sound, named and placed on the melody note where it changes.
   timing gives it there (its notes', even shares of a line laid on other
   syllables, or the intro's), against the melody the file sounds then: there
   a chord runs on over a later note than the one it was named over, so it
-  plays plain over the least time that undoes the clash (Only Trust Him
-  keeps D7sus4 into "There's", The First Noel keeps Dm).
+  plays plain over the least time that undoes the clash (The First Noel keeps
+  Dm). A change stays where the file plays it when the move to the strong
+  beat would leave the chord before it sounding a semitone against such a
+  held note (`Placement.leavesClash`): Only Trust Him strikes G on
+  "There's", not D7 over its sung G; Glorious Things keeps Eb on "are", not
+  Bb7 over its held G.
   `src/guitar-fit.slow.test.ts` reads the compiled hymns, every line they
   show, and holds it over every hymn: every clash the shown guitar keeps is
   one the plain guitar has, with the same chord.

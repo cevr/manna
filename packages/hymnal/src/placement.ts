@@ -11,8 +11,9 @@
  * in its line: never onto or past the next change's place today, never to
  * or past the line's end. A change at the line's very start moves only when
  * a different chord sounds before the line (`before`); its first syllable
- * then shows that chord held over. When a rule finds no place, the change
- * stays where it is.
+ * then shows that chord held over. When a rule finds no place, or the move
+ * would leave the chord before it clashing with a held melody note
+ * (`leavesClash`), the change stays where it is.
  *
  * The beat grid comes from the meters' ticks, bars counted from each
  * meter's start. A compound meter (6/8, 9/8, 12/8, 6/4) beats in dotted
@@ -55,6 +56,18 @@ export interface Line {
   readonly until: number;
   /** The chord sounding before the line starts, when one does. */
   readonly before: Chord.Chord | undefined;
+  /**
+   * The melody's notes no chord may be left to clash with (`leavesClash`):
+   * those held half a beat or more that no full chord over them clashes with.
+   */
+  readonly held?: readonly Note[];
+}
+
+export interface Note {
+  readonly start: number;
+  readonly end: number;
+  /** Its MIDI key. */
+  readonly key: number;
 }
 
 export interface Grid {
@@ -384,7 +397,35 @@ const strongLongTarget: Target = (line, grid, i, tick, limit) => {
   return longFrom(line, grid, strong, limit) ?? strong;
 };
 
-/** Each change moved to its target, bounded by the next change's place today and the line's end. */
+/**
+ * Whether moving a change from `from` to `to` leaves the chord before it
+ * (`left`) sounding a semitone against a held note (`Line.held`) for half a
+ * beat or more, where the change's own chord would not clash with it.
+ */
+export const leavesClash = (
+  line: Line,
+  grid: Grid,
+  left: Chord.Chord | undefined,
+  chord: Chord.Chord,
+  from: number,
+  to: number,
+): boolean =>
+  left !== undefined &&
+  (line.held ?? []).some((note) => {
+    const over = Math.min(note.end, to) - Math.max(note.start, from);
+    const degree = note.key - grid.tonic;
+    return (
+      over >= grid.ticksPerBeat / 2 &&
+      Chord.clashesVoiced(left, degree) &&
+      !Chord.clashesVoiced(chord, degree)
+    );
+  });
+
+/**
+ * Each change moved to its target, bounded by the next change's place today
+ * and the line's end; a change stays where it is when the move would leave
+ * the chord before it clashing with a held note (`leavesClash`).
+ */
 const moveEach = (line: Line, grid: Grid, target: Target): Change[] => {
   const slack = slackOf(grid);
   return line.changes.map((change, i) => {
@@ -396,6 +437,8 @@ const moveEach = (line: Line, grid: Grid, target: Target): Change[] => {
     const limit = Math.min(next === undefined ? line.until : tickOf(line, next), line.until);
     const to = target(line, grid, i, tick, limit);
     if (to === undefined || to <= tick + slack) return change;
+    const left = i === 0 ? line.before : line.changes[i - 1]?.chord;
+    if (leavesClash(line, grid, left, change.chord, tick, to)) return change;
     return { ...placeAt(line, to, slack), chord: change.chord };
   });
 };

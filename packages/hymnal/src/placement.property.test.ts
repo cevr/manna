@@ -7,6 +7,7 @@ import { compiled } from './compiled-fixture.js';
 import { type Hymn, PER_BEAT, type Syllable, sung, type Timing } from './hymn.js';
 import * as Midi from './midi.js';
 import * as Placement from './placement.js';
+import * as Sung from './sung.js';
 
 /** A fixed-seed source of numbers in [0, 1) (mulberry32), so each run draws the same lines. */
 const seeded = (seed: number) => {
@@ -80,10 +81,38 @@ const draw = (random: () => number): Drawn => {
     if (random() < 0.3 && next - s.start > TPB / 2)
       changes.push({ syllable: k, at: TPB / 2, chord: chord() });
   });
-  return {
-    line: { syllables, changes, until, before: random() < 0.7 ? chord() : undefined },
-    grid,
-  };
+  const before = random() < 0.7 ? chord() : undefined;
+  const held = syllables.flatMap((s) =>
+    s.length >= TPB / 2 && s.key !== undefined && random() < 0.6
+      ? [{ start: s.start, end: s.start + s.length, key: s.key }]
+      : [],
+  );
+  return { line: { syllables, changes, until, before, held }, grid };
+};
+
+/**
+ * Whether a change's move from `from` to `to` leaves the chord before it
+ * sounding a semitone against a held note for half a beat or more, where its
+ * own chord would not: found note by note, apart from the module.
+ */
+const leftClashing = (
+  line: Placement.Line,
+  grid: Placement.Grid,
+  i: number,
+  from: number,
+  to: number,
+) => {
+  const left = i === 0 ? line.before : line.changes[i - 1]?.chord;
+  const own = line.changes[i]?.chord;
+  if (left === undefined || own === undefined) return false;
+  return (line.held ?? []).some((note) => {
+    let over = 0;
+    for (let t = Math.max(from, note.start); t < Math.min(to, note.end); t++) over++;
+    const degree = note.key - grid.tonic;
+    return (
+      over >= TPB / 2 && Chord.clashesVoiced(left, degree) && !Chord.clashesVoiced(own, degree)
+    );
+  });
 };
 
 /** Every strong beat's tick strictly between `from` and `to`, found tick by tick with `beatAt`. */
@@ -126,16 +155,31 @@ const breaches = (line: Placement.Line, grid: Placement.Grid): string[] => {
       if (to !== from) out.push(`${at}: a held opening moved`);
       return;
     }
-    const strong = Placement.beatAt(grid, to).strong;
-    const first = strongBetween(grid, from, limit)[0];
-    if (!Placement.beatAt(grid, from).strong && first !== undefined && Math.abs(to - first) > SLACK)
-      out.push(`${at}: at ${to}, not the strong beat at ${first}`);
-    if (first === undefined && !Placement.beatAt(grid, from).strong && to !== from)
-      out.push(`${at}: moved with no strong beat before its limit`);
-    if (to !== from && !strong) out.push(`${at}: moved off a strong beat`);
-    if (Placement.beatAt(grid, from).strong && to !== from)
-      out.push(`${at}: moved from a strong beat`);
+    out.push(...struck(line, grid, i, from, to, limit).map((why) => `${at}: ${why}`));
   });
+  return out;
+};
+
+/** Why a change moved from `from` to `to` breaks R1's strong beat, or nothing. */
+const struck = (
+  line: Placement.Line,
+  grid: Placement.Grid,
+  i: number,
+  from: number,
+  to: number,
+  limit: number,
+): string[] => {
+  const first = strongBetween(grid, from, limit)[0];
+  const fromStrong = Placement.beatAt(grid, from).strong;
+  if (!fromStrong && first !== undefined && leftClashing(line, grid, i, from, first))
+    return to === from ? [] : ['moved, leaving the chord before it clashing'];
+  const out: string[] = [];
+  if (!fromStrong && first !== undefined && Math.abs(to - first) > SLACK)
+    out.push(`at ${to}, not the strong beat at ${first}`);
+  if (first === undefined && !fromStrong && to !== from)
+    out.push('moved with no strong beat before its limit');
+  if (to !== from && !Placement.beatAt(grid, to).strong) out.push('moved off a strong beat');
+  if (fromStrong && to !== from) out.push('moved from a strong beat');
   return out;
 };
 
@@ -258,6 +302,8 @@ const pad = (n: number) => String(n).padStart(3, '0');
 
 interface Loaded {
   readonly hymn: Hymn;
+  /** Its MIDI file's bytes. */
+  readonly bytes: Uint8Array;
   readonly grid: Placement.Grid;
   /** Whether its melody confirms the file's bars, the grid R1 strikes on. */
   readonly confirmed: boolean;
@@ -292,7 +338,7 @@ const loaded = Effect.gen(function* () {
         }
         const grid: Placement.Grid = { ticksPerBeat: PER_BEAT, meters, tonic: 0 };
         const confirmed = Placement.confirms(grid, Placement.judgedLines(hymn));
-        return { hymn, grid, confirmed } satisfies Loaded;
+        return { hymn, bytes, grid, confirmed } satisfies Loaded;
       }),
     { concurrency: 16 },
   );
@@ -312,6 +358,8 @@ interface Walked {
   readonly shows: boolean;
   /** Its full harmony's changes, each at its tick. */
   readonly full: ReadonlyArray<{ readonly tick: number; readonly chord: Chord.Chord }>;
+  /** The last full chord sung before it, when one was. */
+  readonly fullBefore: Chord.Chord | undefined;
 }
 
 type Sung = ReturnType<typeof sung>[number];
@@ -375,13 +423,16 @@ const walked = ({ hymn }: Loaded): Walked[] => {
   const stored = storedAt(hymn, all, timing);
   let held: Chord.Chord | undefined;
   let laid: Chord.Chord | undefined;
+  let fullHeld: Chord.Chord | undefined;
   return all.flatMap((line, i): Walked[] => {
     const [before, opens] = [held, line.verse !== 'refrain' && line.line === 0];
     const syllables = line.part._tag === 'Sung' ? (line.part.lines[line.line] ?? []) : [];
     const last = syllables.flatMap((s) => s.guitar ?? []).at(-1)?.chord;
     const inLaying = opens ? undefined : laid;
+    const fullBefore = fullHeld;
     held = last ?? held;
     laid = last ?? inLaying;
+    fullHeld = syllables.flatMap((s) => s.full ?? []).at(-1)?.chord ?? fullHeld;
     const time = timing.lines[i];
     const kept =
       stored(i) && line.part._tag === 'Sung' && time !== undefined && time.played && !time.even;
@@ -398,6 +449,7 @@ const walked = ({ hymn }: Loaded): Walked[] => {
             chord: c.chord,
           })),
         ),
+        fullBefore,
         held: before,
         next: time.until,
         opens,
@@ -409,11 +461,63 @@ const walked = ({ hymn }: Loaded): Walked[] => {
 /** The times are whole units: a change can sit a unit off the file's tick. */
 const UNIT_SLACK = PER_BEAT / 16;
 
-/** Why a stored line breaks R1, or nothing. */
+/** The melody of each hymn's sung file in the timing's units, each key a degree above its tonic. */
+const melodies = new Map<number, Placement.Note[]>();
+const melodyOf = ({ hymn, bytes }: Loaded): Placement.Note[] => {
+  const found = melodies.get(hymn.number);
+  if (found !== undefined) return found;
+  const { score } = Sung.of(Effect.runSync(Midi.parse(bytes)), hymn.verses.text);
+  const units = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
+  const tonic = Chord.pitchClass(hymn.key.tonic);
+  const melody = score.melody.map((note) => ({
+    start: units(note.start),
+    end: units(note.end),
+    key: note.key - tonic,
+  }));
+  melodies.set(hymn.number, melody);
+  return melody;
+};
+
+/**
+ * The melody's notes in a stored line held half a beat or more that no full
+ * chord over them clashes with: the full chord sung before the line, then each
+ * of the line's, to the next.
+ */
+const heldIn = ({ line, full, fullBefore, next }: Walked, melody: readonly Placement.Note[]) => {
+  const start = line.syllables[0]?.start ?? 0;
+  const changes = [
+    ...(fullBefore === undefined ? [] : [{ tick: -Infinity, chord: fullBefore }]),
+    ...full,
+  ];
+  const spans = changes.map((f, i) => ({
+    start: f.tick,
+    end: changes[i + 1]?.tick ?? next,
+    chord: f.chord,
+  }));
+  return melody.filter(
+    (note) =>
+      note.end > start &&
+      note.start < next &&
+      note.end - note.start >= PER_BEAT / 2 &&
+      spans.every(
+        (f) =>
+          Math.min(f.end, note.end) <= Math.max(f.start, note.start) ||
+          !Chord.clashesVoiced(f.chord, note.key),
+      ),
+  );
+};
+
+/**
+ * Why a stored line breaks R1, or nothing. A change off the beat with a
+ * strong beat before its limit breaks it unless the move there would leave
+ * the chord before it clashing with a held note (`Placement.leavesClash`).
+ */
 const storedBreaches = (
-  { at, line, held, next: owned, opens, shows }: Walked,
+  walk: Walked,
   grid: Placement.Grid,
+  melody: () => readonly Placement.Note[],
 ): string[] => {
+  const { at, line, held, next: owned, opens, shows } = walk;
   const out: string[] = [];
   const first = line.changes[0];
   const start = line.syllables[0]?.start ?? 0;
@@ -431,7 +535,10 @@ const storedBreaches = (
     if (i === 0 && (opens || opensHeld(line, change))) return;
     if (Placement.beatAt(grid, tick).strong) return;
     const strong = Placement.nextStrong(grid, tick + UNIT_SLACK, limit - UNIT_SLACK);
-    if (strong !== undefined)
+    if (strong === undefined) return;
+    const left = i === 0 ? line.before : line.changes[i - 1]?.chord;
+    const keep = { ...line, held: heldIn(walk, melody()) };
+    if (!Placement.leavesClash(keep, grid, left, change.chord, tick, strong))
       out.push(`${at}: change ${i} off the beat, a strong beat before its limit`);
   });
   return out;
@@ -524,7 +631,9 @@ describe('R1 over the compiled set', () => {
         const hymns = yield* loaded;
         const lines = hymns.flatMap((h) => walked(h).map((w) => ({ w, h })));
         const changes = lines.reduce((sum, { w }) => sum + w.line.changes.length, 0);
-        const found = lines.flatMap(({ w, h }) => (h.confirmed ? storedBreaches(w, h.grid) : []));
+        const found = lines.flatMap(({ w, h }) =>
+          h.confirmed ? storedBreaches(w, h.grid, () => melodyOf(h)) : [],
+        );
         expect(found.length, found.slice(0, 12).join('\n')).toBe(0);
         expect(lines.length).toBeGreaterThan(13_000);
         expect(changes).toBeGreaterThan(70_000);

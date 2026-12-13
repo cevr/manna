@@ -246,16 +246,15 @@ const tallyHymn = (
 /**
  * Each range with the most clashes its shown reading may keep, each one the
  * plain guitar makes with the same chord at the same note: the placement's
- * own (it moves a chord the voices play there to the strong beat), counted at
- * the head where the guard first held on the placed chords and on every line
- * the hymnal shows. The placement's follow-up brings them down; the ceiling
- * only falls.
+ * own (it moves a chord the voices play there to the strong beat), counted
+ * where a change first stayed put rather than leave the chord before it
+ * clashing with a held note (`Placement.leavesClash`). The ceiling only falls.
  */
 const RANGES = [
-  [1, 175, 498],
-  [176, 350, 687],
-  [351, 520, 538],
-  [521, 695, 333],
+  [1, 175, 311],
+  [176, 350, 428],
+  [351, 520, 351],
+  [521, 695, 207],
 ] as const;
 
 for (const [from, to, ceiling] of RANGES)
