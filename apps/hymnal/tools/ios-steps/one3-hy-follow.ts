@@ -275,7 +275,7 @@ const tap = (k: Kit, rect: Rect | undefined) =>
     String(Math.round((rect?.y ?? 0) + (rect?.height ?? 0) / 2)),
   ]);
 
-/** Hymn 100 playing with chords on (the key button's tap, the dials shut again): its first Db chord pressed opens the chord's sheet over the playing page, which takes no hold. */
+/** Hymn 100 playing with chords on (the key button's tap, the dials shut again), its follow held by a short drag so the page stands still: its first Db chord pressed opens the chord's sheet over the playing page, which takes no hold. */
 const chordPressed = async (k: Kit) => {
   await k.hymn(100, false);
   const key = (ns: Node[]) => ns.find((n) => n.label === 'Key' && n.type === 'Button')?.rect;
@@ -286,8 +286,17 @@ const chordPressed = async (k: Kit) => {
   }
   await k.play(100);
   await k.until((ns) => sungShown(ns) >= 1, 15000);
+  await k.drive(['gesture', 'pan', '200', '500', '0', '60', '400']);
+  await k.until(has('Resume follow', 'Button'), 3000);
+  await Bun.sleep(600);
   const db = (await k.all())
-    .filter((n) => n.label === 'Db' && n.type === 'Button' && (n.rect?.y ?? 0) > 100)
+    .filter(
+      (n) =>
+        n.label === 'Db' &&
+        n.type === 'Button' &&
+        (n.rect?.y ?? 0) > 100 &&
+        (n.rect?.y ?? 900) < 700,
+    )
     .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0];
   await tap(k, db?.rect);
   const ns = await k.until(has('Sheet Grabber'), 5000);
