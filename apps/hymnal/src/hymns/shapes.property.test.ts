@@ -21,7 +21,7 @@ import { describe, expect, it } from 'bun:test';
 import * as Chord from '@manna/hymnal/chord';
 import { Option } from 'effect';
 
-import { readChords } from '../../vite/chords';
+import { readChords, readPlaybackHymns } from '../../vite/chords';
 import { chordBook, type HymnChords, keyName, playedKey } from './chords';
 import { type Barre, describe as words, type Fingering, fingeringOf } from './shapes';
 import { simple } from './simple';
@@ -238,6 +238,35 @@ const report = (lines: ReadonlyArray<string>) => {
 
 const KEY_C: Chord.Key = { tonic: 'C', minor: false };
 
+/**
+ * What the page can sound, read apart from the chord book: each quality the
+ * compiled hymns store at the guitar level, on every root, since a move
+ * reaches every key. The walk must show exactly these.
+ */
+const stored = (): Set<string> => {
+  const qualities = new Set(
+    readPlaybackHymns()
+      .flatMap((h) => [
+        ...h.stanzas,
+        ...Option.toArray(Option.map(Option.fromUndefinedOr(h.refrain), (r) => r.part)),
+      ])
+      .flatMap((part) => {
+        if (part._tag === 'Plain') return [];
+        return part.lines.flat();
+      })
+      .flatMap((syllable) =>
+        Option.getOrElse(Option.fromUndefinedOr(syllable.guitar), () => []).map(
+          (change) => change.chord.quality,
+        ),
+      ),
+  );
+  return new Set(
+    [...qualities].flatMap((quality) =>
+      Array.from({ length: 12 }, (_, root) => `${root}${quality}/-1`),
+    ),
+  );
+};
+
 describe('every chord the page shows', () => {
   it('is fingered, by the guitar’s rules', () => {
     const chords = shown();
@@ -248,7 +277,8 @@ describe('every chord the page shows', () => {
     ]);
     expect(unfingered).toEqual([]);
     expect(faults).toEqual([]);
-    expect(chords.length).toBeGreaterThan(100);
+    expect(chords.length).toBeGreaterThan(0);
+    expect(new Set(chords.map(([c, key]) => idOf(soundingOf(c, key))))).toEqual(stored());
   });
 });
 
