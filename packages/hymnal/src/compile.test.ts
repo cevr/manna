@@ -882,15 +882,35 @@ const wordsOf = (part: Part): string[] =>
     line.trim().replace(/\s+/g, ' '),
   );
 
-/** Hymn `n` compiled from its source text and its MIDI file, its refrain sung after each stanza. */
+/** Hymn `n` compiled from its source text and its MIDI file, its refrain, if any, sung after each stanza. */
 const real = (n: number) =>
   Effect.gen(function* () {
     const text = yield* (yield* SourceHymnal).getHymn(HymnId.make(n));
     const path = new URL(`../data/midi/${String(n).padStart(3, '0')}.mid`, import.meta.url)
       .pathname;
     const midi = yield* (yield* FileSystem.FileSystem).readFile(path);
-    return yield* compile({ ...source(midi, []), verses: text.verses, order: 'after-each' });
+    const base = { ...source(midi, []), verses: text.verses };
+    const refrain = text.verses.some((verse) => verse.id < 0);
+    return yield* compile(refrain ? { ...base, order: 'after-each' } : base);
   }).pipe(Effect.provide(Layer.merge(hymnal, BunServices.layer)));
+
+describe('compile: an opening the voices sing in octaves', () => {
+  it.effect('gives the pickup the dominant seventh before the tonic, as in Amazing Grace', () =>
+    Effect.gen(function* () {
+      const hymn = yield* real(108);
+      const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+      expect(lines[0]).toBe('C7 F . F7 . Bb . F');
+    }),
+  );
+
+  it.effect('harmonizes an opening sung in octaves, as in The Advent of Our God', () =>
+    Effect.gen(function* () {
+      const hymn = yield* real(117);
+      const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+      expect(lines[0]).toBe('E7 A . . . D');
+    }),
+  );
+});
 
 describe('compile: a guitar name where it is placed', () => {
   it.effect(

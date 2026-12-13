@@ -222,8 +222,12 @@ Where a chord goes, at both levels (`full` and `guitar`):
   chord: it folds into the chord before it.
 - Each line's first syllable carries the chord sounding when it starts.
   Changes in the rest between lines are dropped. Where the file plays a
-  line's pickup in unison or octaves no chord sounds, and the syllable
-  carries none.
+  line's pickup in unison or octaves no chord sounds, and at the full level
+  the syllable carries none. The guitar gives a verse's opening sung so the
+  chords a guitarist plays (`opening` in `src/harmony.ts`): V7 on a pickup
+  before the tonic where it holds the note, one chord from each strong beat
+  to the next, none that clashes with a held note; an opening every chord
+  clashes with keeps none (hymn 161).
 - A syllable sharing the note before it carries no chord.
 
 `bun run golden <compiled.json> <chart.chordpro> [--level full|guitar|both]

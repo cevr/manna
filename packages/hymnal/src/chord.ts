@@ -307,6 +307,10 @@ export const clashes = (chord: Chord, sung: number): boolean =>
     sung,
   );
 
+/** Whether a chord holds a sung note among its own (degrees above the same tonic). */
+export const holds = (chord: Chord, sung: number): boolean =>
+  intervalsOf(chord.quality).some((i) => mod12(chord.root + i) === mod12(sung));
+
 /** As `clashes`, the bass counted among the chord's notes: the chord as it sounds, over its bass. */
 export const clashesVoiced = (chord: Chord, sung: number): boolean =>
   against(
