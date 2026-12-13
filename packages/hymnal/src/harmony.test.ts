@@ -185,6 +185,47 @@ describe('Score.findVerses', () => {
     }),
   );
 
+  /** A one-verse tune of 18 notes whose closing phrase, its last 8, differs from its opening. */
+  const HYMN: Fixture.Voice = [
+    ...[60, 62, 64, 65, 67, 69, 71, 72, 71, 69, 67, 65, 64, 62, 60, 62, 64].map(
+      (key): Fixture.Voice[number] => [key, 1],
+    ),
+    [60, 4],
+  ];
+  const CLOSING = HYMN.slice(-8);
+
+  it.effect('starts a one-verse file after an intro that plays the closing phrase', () =>
+    Effect.sync(() => {
+      const melody = file(CLOSING, HYMN);
+      expect(Score.findVerses(melody, 1, BAR)).toEqual({
+        spans: [{ start: 11 * 384, end: 32 * 384 }],
+        exact: true,
+      });
+    }),
+  );
+
+  it.effect('names the Amen a one-verse file sings after the closing phrase its intro plays', () =>
+    Effect.sync(() => {
+      const amen: Fixture.Voice = [
+        [65, 2],
+        [64, 4],
+      ];
+      const melody = file(CLOSING, HYMN, amen);
+      expect(Score.findVerses(melody, 1, BAR)).toEqual({
+        spans: [{ start: 11 * 384, end: 38 * 384 }],
+        exact: true,
+        amen: 32 * 384,
+      });
+    }),
+  );
+
+  it.effect('starts a one-verse file on its first note when it opens on its own first line', () =>
+    Effect.sync(() => {
+      expect(startsOf(Score.findVerses(file(HYMN), 1, BAR))).toEqual([0]);
+      expect(startsOf(Score.findVerses(file(HYMN.slice(0, 8), HYMN), 1, BAR))).toEqual([0]);
+    }),
+  );
+
   it.effect(
     'keeps each verse on its first note when a longer rest follows within a few notes',
     () =>

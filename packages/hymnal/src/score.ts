@@ -23,6 +23,12 @@ export interface Verses {
   readonly spans: readonly Span[];
   /** True when every verse's melody repeats the first exactly. */
   readonly exact: boolean;
+  /**
+   * Where the tune's closing Amen starts, in ticks: read only where an intro
+   * plays the tune's last phrase and the file sings two notes more after it.
+   * The words may not sing it.
+   */
+  readonly amen?: number;
 }
 
 export interface Score {
@@ -55,7 +61,9 @@ const closingKey = (harmony: readonly Note[]): Chord.Key => {
  * own rhythm, a note split or joined for its words, breaks the repeat: when
  * fewer verses repeat exactly than the text has, the missing ones are found
  * beside them (`fewer`). With no exact repeat, the expected count's closest
- * equal split only places each verse near its start. Verse 1 starts on note
+ * equal split only places each verse near its start. A text of one stanza
+ * is read as one verse, after the intro that plays the tune's closing phrase
+ * when the file opens with one (`closingIntro`). Verse 1 starts on note
  * 0 or at least two bars (`bar`, in ticks) in: where a note nearby follows
  * the tune's last keys, the intro ends there, else after the longest pause.
  * Each later verse starts on the note nearby that most follows the tune's
@@ -104,6 +112,8 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   const OPENING = 8;
   /** The run of the tune's last keys that marks an intro's end. */
   const ENDING = 4;
+  /** The notes of a closing Amen, one a syllable, the tune may sing after its last phrase. */
+  const AMEN = 2;
   /** The notes within `REACH` of `center`, after note `after` and before note `before`. */
   const nearby = (center: number, after: number, before = keys.length) =>
     Array.from({ length: 2 * REACH + 1 }, (_, d) => center - REACH + d).filter(
@@ -157,7 +167,43 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
     return { spans: equal(count, intro, length), exact: true };
   };
 
+  /**
+   * Where verse 1 starts in a file read as one verse from its first note: an
+   * organ intro playing the tune's closing phrase comes first. The intro ends
+   * at a note `i` at least two bars in, in the first half, when the `OPENING`
+   * or more keys before it are the tune's last keys, or its last keys before a
+   * closing Amen of `AMEN` notes, and every note before that run is a
+   * pickup, played before the first bar line after the file's first note.
+   * Of these the one after the longest pause ends the intro, ties to the
+   * longest run; with none, verse 1 starts on note 0. Where the run is the
+   * tune's last keys before an Amen, the Amen's start comes back too.
+   */
+  const closingIntro = (): Verses => {
+    const pickup = Math.floor((melody[0]?.start ?? 0) / bar + 1) * bar;
+    const runs = (i: number) =>
+      [0, AMEN].map((skip) => {
+        let k = 0;
+        while (k < i && keys[i - 1 - k] === keys[keys.length - skip - 1 - k]) k++;
+        return k;
+      });
+    const run = (i: number) => Math.max(...runs(i));
+    const ends = Array.from({ length: Math.floor(keys.length / 2) }, (_, d) => d + 1).filter(
+      (i) =>
+        (melody[i]?.start ?? 0) >= 2 * bar &&
+        run(i) >= OPENING &&
+        (melody[i - run(i)]?.start ?? 0) <= pickup,
+    );
+    if (ends.length === 0) return { spans: spans([0]), exact: true };
+    const first = best(ends, (i) => pause(i) * keys.length + run(i), 0);
+    const [plain = 0, before = 0] = runs(first);
+    const amen = melody[keys.length - AMEN]?.start;
+    return before > plain && amen !== undefined
+      ? { spans: spans([first]), exact: true, amen }
+      : { spans: spans([first]), exact: true };
+  };
+
   const wanted = split(expected);
+  if (wanted?.share === 1 && expected === 1) return closingIntro();
   if (wanted?.share === 1)
     return { spans: equal(expected, wanted.intro, wanted.length), exact: true };
   for (let count = 8; count >= 2; count--) {

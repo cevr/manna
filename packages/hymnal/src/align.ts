@@ -155,8 +155,8 @@ const strength = (score: Score, tick: number): number => {
 };
 
 /** A verse's notes and, for each, whether a phrase ends before it and what holding it costs. */
-const notesOf = (score: Score, verse: number) => {
-  const { start, end } = score.verses.spans[verse] ?? { start: 0, end: 0 };
+const notesOf = (score: Score, verse: number, end: number) => {
+  const { start } = score.verses.spans[verse] ?? { start: 0 };
   const beat = score.ticksPerBeat;
   const melody = score.melody.filter((note) => note.start >= start && note.start < end);
   const long = score.meter.denominator === 8 ? 1.5 * beat : 2 * beat;
@@ -280,12 +280,24 @@ const walk = (step: ReadonlyArray<ReadonlyArray<Step | undefined>>, S: number, N
 };
 
 /**
+ * Where a verse's words end in the score: at its span's end, or at the
+ * tune's closing Amen (`Score.Verses.amen`) inside the span when the words
+ * do not end on "Amen", which the organ then plays alone.
+ */
+const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
+  const end = score.verses.spans[verse]?.end ?? 0;
+  const amen = score.verses.amen;
+  const sungAmen = /\bamen\W*$/iu.test(lines.join(' '));
+  return amen !== undefined && amen < end && !sungAmen ? amen : end;
+};
+
+/**
  * Lays one verse's lines (its refrain's after them, as sung) on that verse
  * of the score's melody, by its place among the score's verses.
  */
 export const align = (score: Score, verse: number, lines: readonly string[]): Alignment => {
   const planned = plan(lines);
-  const notes = notesOf(score, verse);
+  const notes = notesOf(score, verse, wordsEnd(score, verse, lines));
   const { cost, step } = fill(planned, notes);
   const { first, held } = walk(step, planned.length, notes.melody.length);
   const sung = planned.map((syllable, k) => ({

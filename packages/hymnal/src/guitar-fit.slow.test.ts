@@ -253,8 +253,8 @@ const tallyHymn = (
 const RANGES = [
   [1, 175, 311],
   [176, 350, 428],
-  [351, 520, 351],
-  [521, 695, 207],
+  [351, 520, 350],
+  [521, 695, 206],
 ] as const;
 
 for (const [from, to, ceiling] of RANGES)
