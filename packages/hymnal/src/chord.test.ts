@@ -161,13 +161,28 @@ const KEYS = [...LETTERS]
 const leadsUp = (key: Chord.Key, chord: Chord.Chord) =>
   !key.minor && ['dim', 'dim7', 'm7b5'].includes(chord.quality) && [1, 3, 8].includes(chord.root);
 
+/** The major tonics the signatures name, from seven flats to seven sharps, and their relative minors. */
+const MAJORS = ['Cb', 'Gb', 'Db', 'Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#'];
+const MINORS = ['Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#'];
+
+/** A minor key's relative major, on the same signature. */
+const relativeMajor = (key: Chord.Key): Chord.Key =>
+  Chord.keyFromSignature(MINORS.indexOf(key.tonic) - 7, false);
+
+/** A chord's degrees counted from its key's relative major: 9 above a minor tonic's. */
+const fromMajor = (chord: Chord.Chord): Chord.Chord =>
+  chord.bass === undefined
+    ? { root: (chord.root + 9) % 12, quality: chord.quality }
+    : { root: (chord.root + 9) % 12, quality: chord.quality, bass: (chord.bass + 9) % 12 };
+
 /**
  * The symbol a score writes, by letter arithmetic alone: the root on its
  * degree's letter (a raised diminished root on the letter below), a member
  * bass on the letter its interval gives unless that takes three accidentals,
- * any other bass on its degree's letter.
+ * any other bass on its degree's letter; a minor key as its relative major.
  */
 const expected = (key: Chord.Key, chord: Chord.Chord): string => {
+  if (key.minor) return expected(relativeMajor(key), fromMajor(chord));
   const tonicLetter = LETTERS.indexOf(key.tonic[0] ?? 'C');
   const tonic = pitchOf(key.tonic);
   const degreeLetter = (degree: number) => tonicLetter + (DEGREE_LETTERS[degree] ?? 0);
@@ -318,7 +333,7 @@ describe('Chord.format', () => {
       expect(Chord.keyOnPitch(1, false)).toEqual(Db);
       expect(Chord.keyOnPitch(1, true)).toEqual({ tonic: 'C#', minor: true });
       expect(Chord.keyOnPitch(6, false)).toEqual({ tonic: 'F#', minor: false });
-      expect(Chord.keyOnPitch(3, true)).toEqual({ tonic: 'Eb', minor: true });
+      expect(Chord.keyOnPitch(3, true)).toEqual({ tonic: 'D#', minor: true });
       expect(Chord.keyOnPitch(8, true)).toEqual({ tonic: 'G#', minor: true });
       const all = Array.from({ length: 24 }, (_, i) => Chord.keyOnPitch(i % 12, i >= 12));
       expect(all.filter((key) => !Schema.is(Chord.Key)(key))).toEqual([]);
@@ -326,5 +341,47 @@ describe('Chord.format', () => {
         Array.from({ length: 24 }, (_, i) => i % 12),
       );
     }),
+  );
+
+  it.effect(
+    'names a minor key on the signature of the major key a minor third above, the tie too',
+    () =>
+      Effect.sync(() => {
+        const pairs = Array.from({ length: 12 }, (_, pc) => [
+          Chord.keyOnPitch(pc + 9, true),
+          Chord.relativeMinor(Chord.keyOnPitch(pc, false)),
+        ]);
+        expect(pairs.filter(([a, b]) => a?.tonic !== b?.tonic)).toEqual([]);
+        expect(MAJORS.map((_, i): string => Chord.keyFromSignature(i - 7, false).tonic)).toEqual(
+          MAJORS,
+        );
+      }),
+  );
+
+  it.effect(
+    'names every chord in a minor key as its relative major does, as in E minor and G major',
+    () =>
+      Effect.sync(() => {
+        const em: Chord.Key = { tonic: 'E', minor: true };
+        expect(Chord.format({ root: 11, quality: '' }, em)).toBe('Eb');
+        expect(Chord.format({ root: 11, quality: 'aug' }, em)).toBe('Eb+');
+        expect(Chord.format({ root: 11, quality: '' }, { tonic: 'F#', minor: true })).toBe('F');
+        expect(Chord.format({ root: 11, quality: '' }, { tonic: 'C#', minor: true })).toBe('C');
+        expect(Chord.format({ root: 11, quality: 'dim' }, { tonic: 'G', minor: true })).toBe(
+          'F#dim',
+        );
+        const wrong = MINORS.flatMap((tonic) => {
+          const key = { tonic, minor: true } as Chord.Key;
+          return Array.from({ length: 12 }, (_, root) => root).flatMap((root) =>
+            Chord.Quality.literals
+              .map((quality) => ({ root, quality, bass: (root + 4) % 12 }))
+              .filter(
+                (chord) =>
+                  Chord.format(chord, key) !== Chord.format(fromMajor(chord), relativeMajor(key)),
+              ),
+          );
+        });
+        expect(wrong).toEqual([]);
+      }),
   );
 });

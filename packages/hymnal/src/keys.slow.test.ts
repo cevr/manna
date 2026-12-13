@@ -2,6 +2,7 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect, FileSystem, Schema } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
+import * as Chord from './chord.js';
 import { Hymn, sung } from './hymn.js';
 
 const folder = new URL('../data/sdah-1985/', import.meta.url).pathname;
@@ -78,5 +79,59 @@ describe('the compiled hymns: the key each closes in', () => {
       });
       expect(vi.map((hymn) => hymn.number)).toEqual([]);
     }),
+  );
+});
+
+/** Every chord a hymn places, at both levels, in every part. */
+const placed = (hymn: Hymn): Chord.Chord[] =>
+  [...hymn.stanzas, ...(hymn.refrain === undefined ? [] : [hymn.refrain.part])].flatMap((part) =>
+    part._tag === 'Sung'
+      ? part.lines
+          .flat()
+          .flatMap((s) => [...(s.full ?? []), ...(s.guitar ?? [])].map((p) => p.chord))
+      : [],
+  );
+
+/** The key `semitones` above `key`, as the app transposes and capos: the key itself at an octave. */
+const above = (key: Chord.Key, semitones: number): Chord.Key =>
+  semitones % 12 === 0 ? key : Chord.keyOnPitch(Chord.pitchClass(key.tonic) + semitones, key.minor);
+
+describe('the compiled hymns: chord names in a minor key', () => {
+  it.effect(
+    'names every chord of a minor-keyed hymn, at every key a transpose and capo reach, as its relative major on the same signature does',
+    () =>
+      Effect.gen(function* () {
+        const hymns = (yield* compiled).filter((hymn) => hymn.key.minor);
+        const wrong = hymns.flatMap((hymn) =>
+          Array.from({ length: 12 }, (_, semitones) => {
+            const minor = above(hymn.key, semitones);
+            const major = Chord.keyOnPitch(Chord.pitchClass(minor.tonic) + 3, false);
+            return placed(hymn)
+              .map((chord) => [
+                Chord.format(chord, minor),
+                Chord.format(Chord.rebase(chord, 3), major),
+              ])
+              .filter(([a, b]) => a !== b)
+              .map(([a, b]) => `${hymn.number} +${semitones} ${minor.tonic}m: ${a}, not ${b}`);
+          }).flat(),
+        );
+        expect(hymns.length).toBe(SIGNED.length + CLOSING.length);
+        expect(wrong.slice(0, 10)).toEqual([]);
+      }),
+  );
+
+  it.effect(
+    'names the borrowed chord of The God of Abraham Praise in E minor Eb and Eb+, F at +2 and C at capo 3, as in G major',
+    () =>
+      Effect.gen(function* () {
+        const hymn = (yield* compiled).find((one) => one.number === 11);
+        const borrowed = placed(hymn!).filter((chord) => chord.root === 11);
+        const names = (semitones: number) => [
+          ...new Set(borrowed.map((chord) => Chord.format(chord, above(hymn!.key, semitones)))),
+        ];
+        expect(names(0)).toEqual(['Eb+', 'Eb']);
+        expect(names(2)).toEqual(['F+', 'F']);
+        expect(names(-3)).toEqual(['C+', 'C']);
+      }),
   );
 });
