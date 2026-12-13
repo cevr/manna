@@ -661,9 +661,44 @@ async function motion(d: IosDrive, k: Kit) {
   await keyboardPrefs(udid, 'false');
 }
 
+/** The section headings the results draw among their rows. */
+const SECTIONS = ['Hymns about this', 'More matches'];
+
+/** A query whose results span both sections ("amazing", as the verifier found it), read once the hymns about it have come in after the typing's pause: every row and heading from the first shown to the last stands flush against the one before it, and `More matches` is on the screen among them, as v2 draws it. */
+async function unbroken(d: IosDrive, k: Kit) {
+  await k.home();
+  await k.pressId('find-search');
+  await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
+  await d.drive(['type', 'amazing']);
+  await k.until((all) => all.some((n) => n.label === 'Hymns about this'), 4000);
+  await Bun.sleep(1500);
+  const ns = await k.all();
+  const drawn = ns
+    .filter(
+      (n) =>
+        (n.rect?.y ?? 0) > 40 &&
+        (n.rect?.y ?? 0) < 874 &&
+        ((n.type === 'Link' && /^\d+, /.test(n.label ?? '')) || SECTIONS.includes(n.label ?? '')),
+    )
+    .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0));
+  const gaps = drawn.slice(1).flatMap((n, i) => {
+    const above = drawn[i]?.rect ?? none;
+    const gap = (n.rect?.y ?? 0) - (above.y + above.height);
+    return Math.abs(gap) > 1 ? [`${Math.round(gap)} over ${n.label?.split(',')[0]}`] : [];
+  });
+  const more = drawn.find((n) => n.label === 'More matches');
+  d.report(
+    'find: results spanning both sections draw every row from the first shown to the last with no gap, More matches on the screen among them',
+    drawn.length > 8 && gaps.length === 0 && more !== undefined && more !== drawn.at(-1),
+    `gaps=${gaps.join(' ') || 'none'} shown=${drawn.map((n) => `${n.label?.split(',')[0]}@${Math.round(n.rect?.y ?? 0)}`).join(' ')}`,
+  );
+  await k.pressId('find-cancel');
+}
+
 const findSteps: ReadonlyArray<readonly [string, (d: IosDrive, k: Kit) => Promise<void>]> = [
   ['folded', folded],
   ['searching', searching],
+  ['unbroken', unbroken],
   ['drums', drums],
   ['onHymn', onHymn],
   ['motion', motion],
