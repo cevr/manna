@@ -236,16 +236,15 @@ describe('the key button and the dials’ detents', () => {
     expect(frets.filter((stop) => stop.open).map((stop) => stop.capo)).toEqual([1, 4, 6, 9, 11]);
   });
 
-  it('marks a minor key open where its relative major is: G minor not at no capo, E minor at capo 3, the frets B-flat major marks', () => {
-    const gm: Chord.Key = { tonic: 'G', minor: true };
-    const frets = capoStops(gm, still);
-    expect(frets.map((stop) => stop.played).slice(0, 4)).toEqual(['Gm', 'F#m', 'Fm', 'Em']);
-    expect(frets[0]?.open).toBe(false);
-    expect(frets[3]?.open).toBe(true);
+  it('marks a minor key open where it plays in Am, Em or Dm shapes, and a major key in C, A, G, E or D', () => {
     const opens = (key: Chord.Key) =>
       capoStops(key, still)
         .filter((stop) => stop.open)
-        .map((stop) => stop.capo);
-    expect(opens(gm)).toEqual(opens({ tonic: 'Bb', minor: false }));
+        .map((stop) => `${stop.capo} ${stop.played}`);
+    expect(opens({ tonic: 'D', minor: true })).toEqual(['0 Dm', '5 Am', '10 Em']);
+    expect(opens({ tonic: 'G', minor: true })).toEqual(['3 Em', '5 Dm', '10 Am']);
+    expect(opens({ tonic: 'F', minor: true })).toEqual(['1 Em', '3 Dm', '8 Am']);
+    expect(opens({ tonic: 'Bb', minor: false })).toEqual(['1 A', '3 G', '6 E', '8 D', '10 C']);
+    expect(opens({ tonic: 'G', minor: false })).toEqual(['0 G', '3 E', '5 D', '7 C', '10 A']);
   });
 });
