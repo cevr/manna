@@ -1,7 +1,7 @@
 import { HymnId } from '@manna/core/hymnal';
 import { SourceHymnal, layerSourceText } from '../scripts/source-text.js';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Effect, Layer } from 'effect';
+import { Effect, FileSystem, Layer } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
 import { sourceOf } from '../scripts/sources.js';
@@ -881,3 +881,36 @@ const wordsOf = (part: Part): string[] =>
   (part._tag === 'Sung' ? cuts(part, '') : [...part.lines]).map((line) =>
     line.trim().replace(/\s+/g, ' '),
   );
+
+/** Hymn `n` compiled from its source text and its MIDI file, its refrain sung after each stanza. */
+const real = (n: number) =>
+  Effect.gen(function* () {
+    const text = yield* (yield* SourceHymnal).getHymn(HymnId.make(n));
+    const path = new URL(`../data/midi/${String(n).padStart(3, '0')}.mid`, import.meta.url)
+      .pathname;
+    const midi = yield* (yield* FileSystem.FileSystem).readFile(path);
+    return yield* compile({ ...source(midi, []), verses: text.verses, order: 'after-each' });
+  }).pipe(Effect.provide(Layer.merge(hymnal, BunServices.layer)));
+
+describe('compile: a guitar name where it is placed', () => {
+  it.effect(
+    "keeps D7sus4 where the strong beat would carry the D7 it names over the next line's sung G, as in Only Trust Him",
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(279);
+        const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+        expect(lines[0]).toBe('G . . . . . . D7sus4');
+        expect(lines[1]).toBe('. G . . . D');
+      }),
+  );
+
+  it.effect(
+    'keeps Dm where the G7 after it folds away and the F it names would sound under a sung B, as in The First Noel',
+    () =>
+      Effect.gen(function* () {
+        const hymn = yield* real(118);
+        const lines = chordLines(hymn, sung(hymn.stanzas[0]), 'guitar');
+        expect(lines[0]).toBe('C . Am G Dm C Em F C');
+      }),
+  );
+});

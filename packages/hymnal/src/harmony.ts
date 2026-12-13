@@ -125,18 +125,18 @@ const rocking = (spans: readonly Span[], at: number, beat: number): number => {
 
 /**
  * Drops a neighbor: a chord that leaves and returns to the same chord within
- * less than a beat. Where the voices rock between the two, each return
- * shorter than a beat, the neighbor lasts from its first stroke to its last
- * and is kept whole when that is a beat or more (Gb, Db, Gb over a held Db,
- * an eighth each in 9/8, is the Gb a guitarist strums for the beat).
+ * less than a beat. Where the voices rock between the two (`rocks`), each
+ * return shorter than a beat, the neighbor lasts from its first stroke to its
+ * last and is kept whole when that is a beat or more (Gb, Db, Gb over a held
+ * Db, an eighth each in 9/8, is the Gb a guitarist strums for the beat).
  */
-const dropNeighbors = (spans: readonly Span[], beat: number): Span[] => {
+const dropNeighbors = (spans: readonly Span[], beat: number, rocks = true): Span[] => {
   const out = [...spans];
   for (let i = 1; i < out.length - 1; i++) {
     const [before, here, after] = [out[i - 1], out[i], out[i + 1]];
     if (before === undefined || here === undefined || after === undefined) continue;
     if (!Chord.equals(before.chord, after.chord)) continue;
-    const last = rocking(out, i, beat);
+    const last = rocks ? rocking(out, i, beat) : i;
     const end = out[last]?.end ?? here.end;
     if (end - here.start >= beat) {
       out.splice(i, last - i + 1, { ...here, end });
@@ -256,30 +256,101 @@ const strum = (spans: readonly Span[], plain: ReadonlySet<number>): Span[] => {
   return out;
 };
 
-/**
- * The chords of [from, to) at a level. A guitar name that makes a clash the
- * music does not have (`clashing`) is not taken: each chord under it keeps
- * its plain name, as a suspension the melody sings (a sung fourth over
- * G7sus4 stays G7sus4).
- */
-export const chords = (score: Score, from: number, to: number, level: Level): Span[] => {
+/** A guitar reading of [from, to): its chords, and which strummed chords keep their plain names. */
+export interface Guitar {
+  readonly spans: Span[];
+  /** The strummed chords played plain, by their index among the chords the guitar names. */
+  readonly plain: ReadonlySet<number>;
+  /**
+   * The named strummed chords to play plain when guitar chord `span` sounds
+   * against `note`: those under the note, else every one under `span`, as
+   * where the compiler moves or holds the chord on over a later note.
+   */
+  readonly culprits: (span: Span, note: { start: number; end: number }) => number[];
+}
+
+const readingsOf = (score: Score, from: number, to: number) => {
   const beat = score.ticksPerBeat;
   const sampled = merge(sample(score, from, to));
   const read = (spans: readonly Span[]) => merge(readSixths(dropShort(merge(spans), beat / 2)));
-  const full = read(dropPedals(sampled));
-  if (level === 'full') return full;
-  const source = read(dropPedals(sampled, beat));
-  const plain = new Set<number>();
+  return { full: read(dropPedals(sampled)), source: read(dropPedals(sampled, beat)) };
+};
+
+/**
+ * The guitar's chords of [from, to), each strummed chord in `plain` keeping
+ * its plain name; `'all'` is the guitar with none of its readings by place:
+ * the full harmony played plain (`Chord.simplify`), every neighbor dropped. A guitar name that makes a
+ * clash the music does not have (`clashing`) is not taken: each chord under
+ * it keeps its plain name too, as a suspension the melody sings (a sung
+ * fourth over G7sus4 stays G7sus4). This guards the chords as the file
+ * plays them; the compiler guards them again where it places them.
+ */
+export const guitar = (
+  score: Score,
+  from: number,
+  to: number,
+  plain: ReadonlySet<number> | 'all' = new Set(),
+): Guitar => {
+  const beat = score.ticksPerBeat;
+  const { full, source } = readingsOf(score, from, to);
+  if (plain === 'all') {
+    const spans = full.map((span) => ({ ...span, chord: Chord.simplify(span.chord) }));
+    return {
+      spans: dropShort(dropNeighbors(merge(spans), beat, false), beat / 2),
+      plain: new Set(),
+      culprits: () => [],
+    };
+  }
+  const kept = new Set(plain);
   for (;;) {
-    const strummed = strum(source, plain);
-    const guitar = dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
-    const named = guitar.flatMap((span) =>
+    const strummed = strum(source, kept);
+    const spans = dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
+    const named = spans.flatMap((span) =>
       clashing(score, full, span).flatMap((note) => culprits(strummed, span, note)),
     );
-    if (named.length === 0) return guitar;
-    for (const i of named) plain.add(i);
+    if (named.length === 0) {
+      return { spans, plain: kept, culprits: (span, note) => culprits(strummed, span, note) };
+    }
+    for (const i of named) kept.add(i);
   }
 };
+
+/**
+ * `spans` with `plain`'s chords in their place over [from, to): the guitar
+ * played plain there, its own reading on either side. A plain chord that
+ * enters the span by less than `slack` ticks is left out, the one beside it
+ * stretched over its time: where the two readings' changes lie a few ticks
+ * apart, not a chord.
+ */
+export const plainOver = (
+  spans: readonly Span[],
+  plain: readonly Span[],
+  from: number,
+  to: number,
+  slack = 0,
+): Span[] => {
+  const clip = (span: Span, start: number, end: number): Span[] =>
+    Math.min(span.end, end) > Math.max(span.start, start)
+      ? [{ start: Math.max(span.start, start), end: Math.min(span.end, end), chord: span.chord }]
+      : [];
+  const within = plain
+    .flatMap((span) => clip(span, from, to))
+    .filter((s) => s.end - s.start > slack);
+  const filled = within.map((span, i) => ({
+    ...span,
+    start: i === 0 ? from : span.start,
+    end: within[i + 1]?.start ?? to,
+  }));
+  return merge([
+    ...spans.flatMap((span) => clip(span, -Infinity, from)),
+    ...filled,
+    ...spans.flatMap((span) => clip(span, to, Infinity)),
+  ]);
+};
+
+/** The chords of [from, to) at a level: the full harmony, or the guitar's (`guitar`). */
+export const chords = (score: Score, from: number, to: number, level: Level): Span[] =>
+  level === 'full' ? readingsOf(score, from, to).full : guitar(score, from, to).spans;
 
 export interface Change {
   /** Ticks after the note starts: 0 is the note's own chord. */
