@@ -136,6 +136,7 @@ export function Results({ here }: { readonly here: boolean }) {
         <ResultList
           key={`${shown} ${about.map((hymn) => hymn.number).join(' ')}`}
           rows={rows}
+          here={here}
           opening={opening}
           empty={`No hymn matches “${shown}”.`}
         />
@@ -144,18 +145,37 @@ export function Results({ here }: { readonly here: boolean }) {
   );
 }
 
-/** The rows of one query, kept at the offset the reader left them at (`searchOffset`), with the room the find bar takes at their end. */
+/**
+ * `value` while `live`, and the last value seen live while not: what a
+ * screen under another keeps of what changes only for the one over it.
+ */
+const useHeldWhile = <A,>(value: A, live: boolean): A => {
+  const held = useRef(value);
+  if (live) held.current = value;
+  return held.current;
+};
+
+/**
+ * The rows of one query, kept at the offset the reader left them at
+ * (`searchOffset`), with the room the find bar takes at their end. That
+ * room is held as it was while a hymn pushed from them shows (`here`
+ * false): the `#` stands lower over the hymn's player bar, and a shorter
+ * end would pull a list left past its end (a drag that put the keyboard
+ * down) up to the new end, so Back would find it moved.
+ */
 function ResultList({
   rows,
+  here,
   opening,
   empty,
 }: {
   readonly rows: ReadonlyArray<Row<HymnText>>;
+  readonly here: boolean;
   readonly opening: RowOpening;
   readonly empty: string;
 }) {
   const scale = useTextScale();
-  const end = listEndSpace(0, useFindRoom());
+  const end = listEndSpace(0, useHeldWhile(useFindRoom(), here));
   // oxlint-disable-next-line effect/noNullish -- React sets a ref from null
   const list = useRef<VirtualListHandle>(null);
   const left = useAtomValue(searchOffset);
