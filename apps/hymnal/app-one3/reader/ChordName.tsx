@@ -70,7 +70,7 @@ export function ChordName({
         paddingRight: 6 + slop.right,
       }}
     >
-      {names}
+      <span>{names}</span>
     </button>
   );
 }
