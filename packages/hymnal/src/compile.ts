@@ -64,6 +64,7 @@ import {
   type Plain,
   type Reason,
   type Syllable,
+  sung as sungLines,
 } from './hymn.js';
 import * as Midi from './midi.js';
 import * as Placement from './placement.js';
@@ -234,7 +235,7 @@ type Reading = ReadonlyArray<ReadonlyArray<Placed[]>>;
  */
 const sounding = (
   reading: Reading,
-  anchors: ReturnType<typeof Align.anchorsOf>,
+  anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>,
   span: Score.Span,
   tpb: number,
 ): Harmony.Span[] => {
@@ -253,43 +254,37 @@ const overlap = (a: { start: number; end: number }, b: { start: number; end: num
   Math.min(a.end, b.end) - Math.max(a.start, b.start);
 
 /**
- * Where a laying's chords are sung: its own verse, or another stanza's
- * verse, where the stored refrain (the laying's lines from `line`) is sung
- * after that stanza on that stanza's syllables (`anchors`, one line for each
- * of those); `map` takes a time there to the time of the same place in the
- * laying's own verse.
+ * Where a laying's chords are sung: its own verse, or another singing of the
+ * refrain it stores (the laying's lines from `line`), each syllable at its
+ * time there (`anchors`, one line for each of those lines); `map` takes a
+ * time there to the time of the same place in the laying's own verse.
  */
 interface Context {
   readonly span: Score.Span;
-  readonly anchors: ReturnType<typeof Align.anchorsOf>;
+  readonly anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>;
   readonly line: number;
-  /** Whether the reading's line `line + l` is sung here. */
-  readonly same: (l: number) => boolean;
   readonly map: (tick: number) => number;
 }
 
 /**
- * Another stanza's singing of the refrain the laying stores, as a `Context`:
- * the lines it lays on as many syllables as the stored refrain, each stored
- * syllable's chords on the time it sings that syllable. A line laid on other
- * syllables is left out, as its times are even shares (`timing.ts`).
+ * Another singing of the refrain the laying stores, as a `Context`: each
+ * stored syllable's chords at the time the timing gives that syllable there,
+ * the chord last placed sounding until `end`.
  */
-const echoOf = (
+const occurrenceOf = (
   own: ReturnType<typeof Align.anchorsOf>,
   line: number,
-  span: Score.Span,
-  anchors: ReturnType<typeof Align.anchorsOf>,
+  end: number,
+  anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>,
 ): Context => {
   const here = own.slice(line);
-  const same = (l: number) => here[l]?.length === anchors[l]?.length;
   const there = anchors.flatMap((syllables, l) =>
-    same(l) ? syllables.map((anchor, k) => ({ anchor, to: here[l]?.[k] })) : [],
+    syllables.map((anchor, k) => ({ anchor, to: here[l]?.[k] })),
   );
   return {
-    span,
+    span: { start: anchors[0]?.[0]?.start ?? end, end },
     anchors,
     line,
-    same,
     map: (tick) => {
       const k = Math.max(
         0,
@@ -335,8 +330,7 @@ const fitted = <R extends Record<string, Reading>>(
   const slack = tpb / 16;
   const tonic = Chord.pitchClass(score.key.tonic);
   const contexts = [self, ...echoes].map((context) => {
-    const sung = (reading: Reading) =>
-      reading.slice(context.line).map((line, l) => (context.same(l) ? line : line.map(() => [])));
+    const sung = (reading: Reading) => reading.slice(context.line);
     const first = context.anchors[0]?.[0]?.start ?? context.span.start;
     const fullSounding = sounding(sung(full), context.anchors, context.span, tpb);
     const open = score.melody.filter(
@@ -556,7 +550,7 @@ const lay = (
       ? readings(plain)
       : fitted(
           score,
-          { span, anchors, line: 0, same: () => true, map: (tick) => tick },
+          { span, anchors, line: 0, map: (tick) => tick },
           echoes,
           full,
           plain,
@@ -707,17 +701,6 @@ export const compilePlacements = (
       return { beat: hymn, simpler: hymn, file: hymn };
     }
     const aligned = Arr.map(stanzas, (lines, n) => alignOf(score, n, [...lines, ...tail(n)]));
-    const stored = aligned[from];
-    /** For stanza `from`, the other stanzas' singings of the refrain it stores. */
-    const echoes = (n: number): Context[] => {
-      const own = stanzas[from]?.length ?? 0;
-      if (n !== from || stored === undefined) return [];
-      return aligned.flatMap((one, m) => {
-        const at = stanzas[m]?.length ?? 0;
-        const sings = m !== from && one.level !== 'text' && tail(m).length > 0;
-        return sings ? [echoOf(stored.anchors, own, one.span, one.anchors.slice(at))] : [];
-      });
-    };
     const grid: Placement.Grid = {
       ticksPerBeat: PER_BEAT,
       meters: score.meters.map((meter) => ({
@@ -746,10 +729,34 @@ export const compilePlacements = (
       return timed(hymn, (n) => laid[n]?.starts);
     };
     const unlaid = Arr.map(aligned, (one) => bare(score, one));
-    const confirmed = Placement.confirms(
-      grid,
-      Placement.judgedLines(build(unlaid, (one) => one.lines)),
-    );
+    const outline = build(unlaid, (one) => one.lines);
+    const confirmed = Placement.confirms(grid, Placement.judgedLines(outline));
+    const stored = aligned[from];
+    const own = stanzas[from]?.length ?? 0;
+    const tick = (time: number) => (time * score.ticksPerBeat) / PER_BEAT;
+    /**
+     * For stanza `from`, every other singing of the refrain it stores, at the
+     * times the hymn's timing gives each syllable there: those of the notes it
+     * is laid on, or even shares of its line where that stanza laid the line
+     * on other syllables, or the intro's for a refrain sung first.
+     */
+    const echoes = (n: number): Context[] => {
+      const timing = outline.timing;
+      if (n !== from || stored === undefined || timing === undefined) return [];
+      const lines = sungLines(outline);
+      const first = stored.anchors[own]?.[0]?.start;
+      return lines.flatMap((line, i) => {
+        const time = timing.lines[i];
+        if (line.verse !== 'refrain' || line.line !== 0 || time === undefined) return [];
+        if (first !== undefined && Math.abs(tick(time.start) - first) < score.ticksPerBeat / 16) {
+          return [];
+        }
+        const run = (refrain?.lines ?? []).map((_, l) => timing.lines[i + l]);
+        const anchors = run.map((one) => (one?.syllables ?? []).map((t) => ({ start: tick(t) })));
+        const end = tick(run.at(-1)?.until ?? time.until);
+        return [occurrenceOf(stored.anchors, own, end, anchors)];
+      });
+    };
     const shown = new Set<ReadingName>(
       confirmed ? ['played', 'struck', 'simpler'] : ['played', 'folded'],
     );

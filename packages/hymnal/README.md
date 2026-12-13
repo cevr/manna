@@ -37,12 +37,15 @@ voices sound, named and placed on the melody note where it changes.
   leaves and returns to a chord on its root keeps its name. The compiler
   holds the same rule again where it places each guitar chord, after it folds
   a short change and moves each change to the strong beat, in every reading
-  the hymnal shows and every singing of the refrain: there a chord runs on
-  over a later note than the one it was named over, so it plays plain over
-  the least time that undoes the clash (Only Trust Him keeps D7sus4 into
-  "There's", The First Noel keeps Dm). `src/guitar-fit.slow.test.ts` reads
-  the compiled hymns and holds it over every hymn: every clash the shown
-  guitar keeps is one the plain guitar has, with the same chord.
+  the hymnal shows and every singing of the refrain, at the times the hymn's
+  timing gives it there (its notes', even shares of a line laid on other
+  syllables, or the intro's), against the melody the file sounds then: there
+  a chord runs on over a later note than the one it was named over, so it
+  plays plain over the least time that undoes the clash (Only Trust Him
+  keeps D7sus4 into "There's", The First Noel keeps Dm).
+  `src/guitar-fit.slow.test.ts` reads the compiled hymns, every line they
+  show, and holds it over every hymn: every clash the shown guitar keeps is
+  one the plain guitar has, with the same chord.
 - `Syllables` counts the syllables a word may be sung in (the CMU dictionary,
   with sung contractions, elisions and archaic endings) and cuts it as a
   hymnal prints it under the notes: `Al-might-y`, `reign-eth`, `cre-a-tion`.

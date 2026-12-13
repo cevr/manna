@@ -67,18 +67,21 @@ interface Note {
 const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
   Math.min(a.end, b.end) - Math.max(a.start, b.start);
 
-/** The lines of `sung(hymn)` whose syllables have their notes' times, each with those times. */
+/**
+ * The lines of `sung(hymn)` with their times, every one the hymnal shows with
+ * chords: those laid on their notes, those whose times are even shares of
+ * their line, and those the file does not play (a refrain sung first, in the
+ * intro). A chord is read against the melody notes the file sounds while the
+ * hymnal shows it, whichever times the line has: those are what a singer
+ * hears under it.
+ */
 const timedLines = (hymn: Hymn) => {
   const timing = hymn.timing;
   return sung(hymn).map((line, i) => {
     const time = timing?.lines[i];
     const syllables = line.part._tag === 'Sung' ? (line.part.lines[line.line] ?? []) : [];
     const timed =
-      time !== undefined &&
-      time.played &&
-      !time.even &&
-      syllables.length > 0 &&
-      syllables.length === time.syllables.length;
+      time !== undefined && syllables.length > 0 && syllables.length === time.syllables.length;
     return { line, time: timed ? time : undefined, syllables };
   });
 };
@@ -125,6 +128,8 @@ interface Clash {
   /** The note's place in its line, the same for every stanza that sings it there. */
   readonly place: string;
   readonly text: string;
+  /** On a line whose times are even shares, or one the file does not play. */
+  readonly off: boolean;
 }
 
 /** The guitar's clashes with held notes that no full chord over them has. */
@@ -154,6 +159,7 @@ const clashesOf = (hymn: Hymn, melody: readonly Note[]): Clash[] => {
         {
           at: `${i}:${note.start}:${name(against)}`,
           place,
+          off: time.even || !time.played,
           text: `${hymn.number} ${part}${line.verse === 'refrain' ? '' : line.verse} L${line.line + 1} "${syllables[k]?.text ?? ''}" sung ${Chord.format({ root: mod12(degree), quality: '' }, hymn.key)} ${((note.end - note.start) / PER_BEAT).toFixed(2)}b guitar ${name(against)} full ${name(under)}`,
         },
       ];
@@ -171,7 +177,42 @@ interface Tally {
   readonly places: Set<string>;
   kept: number;
   plain: number;
+  /** The shown lines with chords whose times are even shares, and those the file does not play. */
+  even: number;
+  unplayed: number;
+  /** The kept clashes on those lines. */
+  keptOff: number;
 }
+
+/** Adds one reading's clashes to the tally, against the plain guitar's in the same reading. */
+const tallyReading = (
+  reading: 'beat' | 'simpler' | 'file',
+  clashes: readonly Clash[],
+  plain: readonly Clash[],
+  tally: Tally,
+) => {
+  const base = new Set(plain.map((clash) => clash.at));
+  const beat = reading === 'beat';
+  if (beat) tally.plain += base.size;
+  for (const clash of clashes) {
+    if (!base.has(clash.at)) {
+      tally.made.push(`${reading} ${clash.text}`);
+      if (beat) tally.places.add(clash.place);
+    } else if (beat) {
+      tally.kept++;
+      if (clash.off) tally.keptOff++;
+    }
+  }
+};
+
+/** Counts the hymn's shown lines with chords that are evenly timed, or that the file does not play. */
+const countLines = (hymn: Hymn, tally: Tally) => {
+  for (const { time, syllables } of timedLines(hymn)) {
+    if (time === undefined || !syllables.some((s) => s.guitar !== undefined)) continue;
+    if (time.even) tally.even++;
+    if (!time.played) tally.unplayed++;
+  }
+};
 
 /** Adds one hymn's clashes to the tally: those a rename makes, and those the plain guitar makes too. */
 const tallyHymn = (
@@ -192,22 +233,13 @@ const tallyHymn = (
       end: scale(note.end),
       key: note.key,
     }));
+    countLines(shown, tally);
     for (const [reading, hymn, against] of [
       ['beat', shown, plain.beat],
       ['simpler', modes.simpler, plain.simpler],
       ['file', modes.file, plain.file],
     ] as const) {
-      const base = new Set(clashesOf(against, melody).map((clash) => clash.at));
-      const beat = reading === 'beat';
-      if (beat) tally.plain += base.size;
-      for (const clash of clashesOf(hymn, melody)) {
-        if (base.has(clash.at)) {
-          if (beat) tally.kept++;
-        } else {
-          tally.made.push(`${reading} ${clash.text}`);
-          if (beat) tally.places.add(clash.place);
-        }
-      }
+      tallyReading(reading, clashesOf(hymn, melody), clashesOf(against, melody), tally);
     }
   });
 
@@ -215,12 +247,13 @@ const tallyHymn = (
  * Each range with the most clashes its shown reading may keep, each one the
  * plain guitar makes with the same chord at the same note: the placement's
  * own (it moves a chord the voices play there to the strong beat), counted at
- * the head where the guard first held on the placed chords. The placement's
- * follow-up brings them down; the ceiling only falls.
+ * the head where the guard first held on the placed chords and on every line
+ * the hymnal shows. The placement's follow-up brings them down; the ceiling
+ * only falls.
  */
 const RANGES = [
-  [1, 175, 495],
-  [176, 350, 686],
+  [1, 175, 498],
+  [176, 350, 687],
   [351, 520, 538],
   [521, 695, 333],
 ] as const;
@@ -232,12 +265,20 @@ for (const [from, to, ceiling] of RANGES)
       Effect.gen(function* () {
         const sources = yield* decodeSourceText(read('source-text.json'));
         const orders = yield* decodeOrders(read('fixes/refrains.json'));
-        const tally: Tally = { made: [], places: new Set(), kept: 0, plain: 0 };
+        const tally: Tally = {
+          made: [],
+          places: new Set(),
+          kept: 0,
+          plain: 0,
+          even: 0,
+          unplayed: 0,
+          keptOff: 0,
+        };
         for (const row of sources.hymns.filter((h) => h.number >= from && h.number <= to)) {
           yield* tallyHymn({ ...row, name: row.title }, orders, tally);
         }
         yield* Console.log(
-          `guitar-fit ${from}-${to}: ${tally.made.length} clashes a rename makes (${tally.places.size} places shown); ${tally.kept} kept that the plain names make too, of the ${tally.plain} they make`,
+          `guitar-fit ${from}-${to}: ${tally.made.length} clashes a rename makes (${tally.places.size} places shown); ${tally.kept} kept that the plain names make too (${tally.keptOff} on evenly timed or unplayed lines), of the ${tally.plain} they make; ${tally.even} evenly timed and ${tally.unplayed} unplayed lines read`,
         );
         expect(tally.made).toEqual([]);
         expect(tally.kept).toBeLessThanOrEqual(ceiling);
