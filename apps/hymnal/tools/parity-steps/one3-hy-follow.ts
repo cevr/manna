@@ -21,7 +21,8 @@
  * its lift plays from it. Each beat mark of the count-in pulses as it
  * lights and a held seek's end scrolls back in motion; under Reduce Motion
  * (the browser's \`prefers-reduced-motion\`) the marks light with no pulse
- * and the end stands back at once.
+ * and the end stands back at once. A still press on a chord (chords on)
+ * of a playing hymn opens the chord's sheet and takes no hold.
  */
 
 import type { Locator, Page } from '@playwright/test';
@@ -367,6 +368,38 @@ export async function followSteps({ browser, base, step, settle, watch }: Drive)
     return endsAtOnce(page, area(), 6);
   });
   await pause(page, 100);
+
+  await open(page, base, 100, { sound: 'false', chords: 'true' });
+  await settle(page);
+  await press(page, 'Play hymn 100');
+  await step(
+    'follow any: a still press on a chord on a playing hymn opens its sheet and takes no hold',
+    async () => {
+      await until(
+        async () => `${await progress(page, 'Count-in')} ${currentOf(await lines(page))}`,
+        (seen) => seen.startsWith('none ') && !seen.endsWith(' -1'),
+        10000,
+      );
+      const chord = page.getByRole('button', { name: 'Db', exact: true }).first();
+      const b = await chord.boundingBox();
+      if (!b) return 'no Db chord';
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(700);
+      const held = await shown(page.getByTestId('reader-seek-marker'));
+      await page.mouse.up();
+      const sheet = await page
+        .getByTestId('chord-sheet')
+        .first()
+        .waitFor({ timeout: 4000 })
+        .then(() => 'shown')
+        .catch(() => 'none');
+      const past =
+        (await progress(page, 'Count-in')) === 'none' && currentOf(await lines(page)) >= 0;
+      return `past the count ${past} hold ${held} status ${await status(page)} sheet ${sheet}`;
+    },
+  );
+  await page.goto(base + '/hymns/1', { waitUntil: 'networkidle' });
   await context.close();
 
   const still = await browser.newContext({

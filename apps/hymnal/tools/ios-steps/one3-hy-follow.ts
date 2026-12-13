@@ -11,7 +11,10 @@
  * follow`, whose press scrolls back to the sung line. With Sound on its
  * intro is a progress element `Introduction` before the first line. The
  * count-in's newly lit mark pulses (grows to 1.6 times and back in 150 ms),
- * filmed; under Reduce Motion it lights with no pulse. Each check prints one
+ * filmed; under Reduce Motion it lights with no pulse. With chords on, a
+ * chord pressed on playing hymn 100 opens its sheet over the page, which
+ * takes no hold and plays on; a chord link sent over hymn 181 (no chords)
+ * opens the chord sheet over it. Each check prints one
  * line, `ok` or `FAIL`. The pilot is installed afresh first, so each check
  * starts from the reader's default settings (chords off, Sound on).
  */
@@ -264,6 +267,71 @@ const pulse = async (k: Kit, reduced: boolean) => {
     );
 };
 
+/** Taps the middle of `rect`. */
+const tap = (k: Kit, rect: Rect | undefined) =>
+  k.drive([
+    'press',
+    String(Math.round((rect?.x ?? 0) + (rect?.width ?? 0) / 2)),
+    String(Math.round((rect?.y ?? 0) + (rect?.height ?? 0) / 2)),
+  ]);
+
+/** Hymn 100 playing with chords on (the key button's tap, the dials shut again): its first Db chord pressed opens the chord's sheet over the playing page, which takes no hold. */
+const chordPressed = async (k: Kit) => {
+  await k.hymn(100, false);
+  const key = (ns: Node[]) => ns.find((n) => n.label === 'Key' && n.type === 'Button')?.rect;
+  await tap(k, key(await k.all()));
+  if (has('Capo')(await k.until(has('Capo'), 2000))) {
+    await tap(k, key(await k.all()));
+    await Bun.sleep(1200);
+  }
+  await k.play(100);
+  await k.until((ns) => sungShown(ns) >= 1, 15000);
+  const db = (await k.all())
+    .filter((n) => n.label === 'Db' && n.type === 'Button' && (n.rect?.y ?? 0) > 100)
+    .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0];
+  await tap(k, db?.rect);
+  const ns = await k.until(has('Sheet Grabber'), 5000);
+  const sheet = has('Sheet Grabber')(ns) && has('Done', 'Button')(ns);
+  const held = ns.some((n) => n.identifier === 'reader-seek-marker');
+  const playing = has('Pause hymn 100', 'Button')(ns);
+  k.report(
+    'follow: a chord pressed on a playing hymn opens its sheet over the page, which takes no hold and plays on',
+    db !== undefined && sheet && !held && playing,
+    `Db ${db ? 'Button' : 'none'}, sheet ${sheet ? 'shown' : 'none'}, seek marker ${held ? 'shown' : 'none'}, ${playing ? 'playing' : 'not playing'}`,
+  );
+  await tap(k, ns.find((n) => n.label === 'Done' && n.type === 'Button')?.rect);
+  await Bun.sleep(800);
+  await k.pause(100);
+};
+
+/** The chords' three-chord link (`tools/ios-steps/one3-hy-chords.ts`), in C. */
+const chordLink = `hymnal://chord?${String(
+  new URLSearchParams({
+    chords: JSON.stringify([
+      { root: 5, quality: '' },
+      { root: 9, quality: '', bass: 2 },
+      { root: 9, quality: '', bass: 3 },
+    ]),
+    played: JSON.stringify({ tonic: 'C', minor: false }),
+  }),
+)}`;
+
+/** A chord link sent while hymn 181 (no chords) is open opens the chord sheet over it, as v2's does. No `alert accept` follows the link: with no system prompt up, agent-device accepts the open sheet, closing it. */
+const chordLinked = async (k: Kit) => {
+  await k.hymn(181, false);
+  await $`xcrun simctl openurl ${k.udid} ${chordLink}`.nothrow().quiet();
+  const ns = await k.until((all) => has('Sheet Grabber')(all) && has('Done', 'Button')(all), 6000);
+  const sheet = has('Sheet Grabber')(ns) && has('Done', 'Button')(ns);
+  const over = has('Does Jesus Care?')(ns);
+  k.report(
+    'follow: a chord link sent over hymn 181, which has no chords, opens the chord sheet over it',
+    sheet && over,
+    `sheet ${sheet ? 'shown' : 'none'}, hymn 181 ${over ? 'under it' : 'gone'}`,
+  );
+  await k.drive(['press', 'label="Done"']);
+  await Bun.sleep(800);
+};
+
 export async function followChecks(d: IosDrive) {
   const k = kitOf(d);
   await d.drive(['close']);
@@ -273,8 +341,10 @@ export async function followChecks(d: IosDrive) {
   await counted(k);
   await followed(k);
   await introduced(k);
+  await chordLinked(k);
   await pulse(k, false);
   await pulse(k, true);
+  await chordPressed(k);
   await $`xcrun simctl spawn ${d.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
   await k.drive(['press', 'label="Sound"']);
 }
