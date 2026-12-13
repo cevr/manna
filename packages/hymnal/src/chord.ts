@@ -301,8 +301,23 @@ const heldBass = (chord: Chord, { held }: Around): Chord | undefined => {
  * (degrees above the same tonic): a third under a sung fourth, a fifth under
  * a sung augmented fifth.
  */
-export const clashes = (chord: Chord, sung: number): boolean => {
-  const notes = intervalsOf(chord.quality).map((i) => mod12(chord.root + i));
+export const clashes = (chord: Chord, sung: number): boolean =>
+  against(
+    intervalsOf(chord.quality).map((i) => mod12(chord.root + i)),
+    sung,
+  );
+
+/** As `clashes`, the bass counted among the chord's notes: the chord as it sounds, over its bass. */
+export const clashesVoiced = (chord: Chord, sung: number): boolean =>
+  against(
+    [
+      ...intervalsOf(chord.quality).map((i) => mod12(chord.root + i)),
+      ...(chord.bass === undefined ? [] : [mod12(chord.bass)]),
+    ],
+    sung,
+  );
+
+const against = (notes: readonly number[], sung: number): boolean => {
   const at = mod12(sung);
   return !notes.includes(at) && (notes.includes(mod12(at + 1)) || notes.includes(mod12(at - 1)));
 };

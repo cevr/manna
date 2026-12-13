@@ -36,6 +36,10 @@
  *   (`Placement.confirms`, judged on stanza 1 and the refrain after it): a
  *   file whose first tick is not the printed downbeat, or whose meter is not
  *   the printed one, keeps every guitar chord where it plays it.
+ * - A guitar chord named by its place that then sounds a semitone against a
+ *   held note no full chord clashes with, where the plain guitar does not,
+ *   is played plain over the least time that undoes it (`fitted`): in each
+ *   reading the hymnal shows, and in each stanza's singing of the refrain.
  *
  * Each hymn carries its timing (`timing.ts`): the sung file's tempo map and
  * when each sung line and syllable starts, from the notes each stanza was
@@ -60,6 +64,7 @@ import {
   type Plain,
   type Reason,
   type Syllable,
+  sung as sungLines,
 } from './hymn.js';
 import * as Midi from './midi.js';
 import * as Placement from './placement.js';
@@ -112,11 +117,10 @@ const place = (
   span: Score.Span,
   alignment: Align.Alignment,
   anchors: ReturnType<typeof Align.anchorsOf>,
-  level: Harmony.Level,
+  spans: readonly Harmony.Span[],
 ): Array<Array<Placed[]>> => {
   const tpb = score.ticksPerBeat;
   const slack = tpb / 16;
-  const spans = Harmony.chords(score, span.start, span.end, level);
   const sung = alignment.lines.flatMap((line, l) =>
     line.map((syllable, k) => ({
       syllable,
@@ -223,6 +227,211 @@ const strike = (
   });
 };
 
+type Reading = ReadonlyArray<ReadonlyArray<Placed[]>>;
+
+/**
+ * Each chord of a placed reading of one verse with the ticks it sounds: from
+ * where it is placed to the next one, the last to the verse's end.
+ */
+const sounding = (
+  reading: Reading,
+  anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>,
+  span: Score.Span,
+  tpb: number,
+): Harmony.Span[] => {
+  const changes = reading.flatMap((line, l) =>
+    line.flatMap((placed, k) =>
+      placed.map((p) => ({
+        start: (anchors[l]?.[k]?.start ?? span.start) + p.at * tpb,
+        chord: p.chord,
+      })),
+    ),
+  );
+  return changes.map((change, i) => ({ ...change, end: changes[i + 1]?.start ?? span.end }));
+};
+
+const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
+  Math.min(a.end, b.end) - Math.max(a.start, b.start);
+
+/**
+ * Where a laying's chords are sung: its own verse, or another singing of the
+ * refrain it stores (the laying's lines from `line`), each syllable at its
+ * time there (`anchors`, one line for each of those lines); `map` takes a
+ * time there to the time of the same place in the laying's own verse.
+ */
+interface Context {
+  readonly span: Score.Span;
+  readonly anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>;
+  readonly line: number;
+  readonly map: (tick: number) => number;
+}
+
+/**
+ * Another singing of the refrain the laying stores, as a `Context`: each
+ * stored syllable's chords at the time the timing gives that syllable there,
+ * the chord last placed sounding until `end`.
+ */
+const occurrenceOf = (
+  own: ReturnType<typeof Align.anchorsOf>,
+  line: number,
+  end: number,
+  anchors: ReadonlyArray<ReadonlyArray<{ readonly start: number }>>,
+): Context => {
+  const here = own.slice(line);
+  const there = anchors.flatMap((syllables, l) =>
+    syllables.map((anchor, k) => ({ anchor, to: here[l]?.[k] })),
+  );
+  return {
+    span: { start: anchors[0]?.[0]?.start ?? end, end },
+    anchors,
+    line,
+    map: (tick) => {
+      const k = Math.max(
+        0,
+        there.findLastIndex(({ anchor }) => anchor.start <= tick),
+      );
+      const [at, next] = [there[k], there[k + 1]];
+      if (at?.to === undefined) return tick;
+      return Math.min(at.to.start + tick - at.anchor.start, next?.to?.start ?? Infinity);
+    },
+  };
+};
+
+/**
+ * The guitar's readings of one verse (`named`, its chords by their place)
+ * with no chord, where the reading places it, sounding a semitone against a
+ * melody note held half a beat or more that no full chord over it clashes
+ * with (`Chord.clashesVoiced`), unless the plain guitar (`plain`, placed the
+ * same way) sounds that chord there too. It is checked in each reading the
+ * hymnal shows (`shown`), over this verse and over the other stanzas'
+ * singings of the refrain it stores (`echoes`).
+ *
+ * The guard holds here, on the placed chords, as well as on the chords as the
+ * file plays them (`Harmony.guitar`): `place` folds a change shorter than a
+ * quarter note into the chord before it and `strike` moves each change to
+ * the strong beat, so a chord the guitar named runs on over a later note than
+ * the one it was named over, or the chord before it rings on in its place.
+ * Each such clash is undone by playing plain (`Harmony.plainOver`) over the
+ * least time that undoes it (`undo`), preferring the choice that brings back
+ * no clash the plain guitar has; every reading is then placed again.
+ */
+const fitted = <R extends Record<string, Reading>>(
+  score: Score.Score,
+  self: Context,
+  echoes: readonly Context[],
+  full: Reading,
+  plain: readonly Harmony.Span[],
+  readings: (spans: readonly Harmony.Span[]) => R,
+  named: readonly Harmony.Span[],
+  shown: ReadonlySet<string>,
+): R => {
+  const tpb = score.ticksPerBeat;
+  const half = tpb / 2;
+  const slack = tpb / 16;
+  const tonic = Chord.pitchClass(score.key.tonic);
+  const contexts = [self, ...echoes].map((context) => {
+    const sung = (reading: Reading) => reading.slice(context.line);
+    const first = context.anchors[0]?.[0]?.start ?? context.span.start;
+    const fullSounding = sounding(sung(full), context.anchors, context.span, tpb);
+    const open = score.melody.filter(
+      (note) =>
+        note.start >= first &&
+        note.start < context.span.end &&
+        note.end - note.start >= half &&
+        fullSounding.every(
+          (f) => overlap(f, note) <= 0 || !Chord.clashesVoiced(f.chord, note.key - tonic),
+        ),
+    );
+    return { ...context, open, sung };
+  });
+  /**
+   * The notes a reading's guitar clashes with, where this verse sings it and
+   * where another stanza sings its refrain, each with the chord that does,
+   * their times in this verse.
+   */
+  const clashes = (reading: Reading) =>
+    contexts.flatMap((context, c) => {
+      const guitar = sounding(context.sung(reading), context.anchors, context.span, tpb);
+      return context.open.flatMap((note) =>
+        guitar
+          .filter((g) => overlap(g, note) >= half && Chord.clashesVoiced(g.chord, note.key - tonic))
+          .map((g) => ({
+            key: `${c}:${note.start}:${Chord.format(g.chord, score.key)}`,
+            note: { start: context.map(note.start), end: context.map(note.end) },
+            chord: { start: context.map(g.start), end: context.map(g.end), chord: g.chord },
+          })),
+      );
+    });
+  const placed = readings(named);
+  const any = Object.entries(placed).some(
+    ([name, reading]) => shown.has(name) && clashes(reading).length > 0,
+  );
+  if (!any) return placed;
+  const base = new Map(
+    Object.entries(readings(plain))
+      .filter(([name]) => shown.has(name))
+      .map(([name, reading]) => [name, new Set(clashes(reading).map(({ key }) => key))] as const),
+  );
+  /** The readings of `spans`, the clashes they make, and how many the plain guitar makes too. */
+  const weigh = (spans: readonly Harmony.Span[], placed = readings(spans)) => {
+    const found = Object.entries(placed)
+      .filter(([name]) => shown.has(name))
+      .flatMap(([name, reading]) =>
+        clashes(reading).map((clash) => ({
+          ...clash,
+          kept: base.get(name)?.has(clash.key) ?? false,
+        })),
+      );
+    const made = found.filter((clash) => !clash.kept);
+    return { spans, placed, made, kept: found.length - made.length };
+  };
+  const first = weigh(named, placed);
+  /**
+   * The guitar with one clash undone by the least plain playing that undoes it:
+   * over the note, the chord it was placed from, or the time the chord placed
+   * there sounds; else that time with the chords on either side, whose names
+   * decide where the strong beat puts it; else the whole verse.
+   */
+  const undo = (at: ReturnType<typeof weigh>, clash: (typeof at.made)[number]) => {
+    const { note, chord } = clash;
+    const source = at.spans.findLast(
+      (s) => Chord.equals(s.chord, chord.chord) && s.start <= chord.start + slack,
+    );
+    const wide = {
+      start: Math.min(chord.start, source?.start ?? chord.start),
+      end: Math.max(chord.end, source?.end ?? chord.end),
+    };
+    const under = at.spans.filter((s) => overlap(s, wide) > slack);
+    const region = { start: under[0]?.start ?? wide.start, end: under.at(-1)?.end ?? wide.end };
+    const before = at.spans.findIndex((s) => s.end > region.start);
+    const after = at.spans.findLastIndex((s) => s.start < region.end);
+    const around = {
+      start: at.spans[Math.max(0, before - 1)]?.start ?? region.start,
+      end: at.spans[after + 1]?.end ?? region.end,
+    };
+    const verse = { start: self.span.start, end: self.span.end };
+    for (const regions of [[note, source ?? note, region], [around], [verse]]) {
+      const fewer = regions
+        .map((r) => weigh(Harmony.plainOver(at.spans, plain, r.start, r.end, slack)))
+        .filter((t) => t.made.length < at.made.length)
+        .toSorted((a, b) => a.made.length - b.made.length || a.kept - b.kept);
+      const next = fewer.find((t) => t.kept <= first.kept) ?? fewer[0];
+      if (next !== undefined) return next;
+    }
+    return undefined;
+  };
+  let at = first;
+  for (;;) {
+    let next: ReturnType<typeof weigh> | undefined;
+    for (const clash of at.made) {
+      next = undo(at, clash);
+      if (next !== undefined) break;
+    }
+    if (next === undefined) return at.placed;
+    at = next;
+  }
+};
+
 interface Laid {
   readonly level: 'syllable' | 'line' | 'text';
   readonly why: Reason[];
@@ -260,8 +469,8 @@ const judge = (fit: Fit | undefined, inexact: boolean): Pick<Laid, 'level' | 'wh
   return { level: 'syllable', why: ordered(notes) };
 };
 
-/** Lays stanza n with the refrain after it on its verse of the sung file. */
-const lay = (score: Score.Score, n: number, lines: readonly string[]): Laid => {
+/** Stanza n with the refrain after it aligned on its verse of the sung file, and judged. */
+const alignOf = (score: Score.Score, n: number, lines: readonly string[]) => {
   const span = score.verses.spans[n] ?? { start: 0, end: 0 };
   const alignment = Align.align(score, n, lines);
   const syllables = alignment.lines.reduce((sum, line) => sum + line.length, 0);
@@ -275,21 +484,87 @@ const lay = (score: Score.Score, n: number, lines: readonly string[]): Laid => {
       }
     : undefined;
   const { level, why } = judge(fit, !score.verses.exact);
+  return { span, alignment, fit, level, why, anchors: Align.anchorsOf(alignment, span.start) };
+};
+
+type Aligned = ReturnType<typeof alignOf>;
+
+/** A syllable as laid, its chords not yet given. */
+const syllableOf = (
+  s: Align.Syllable,
+  anchor: { start: number; end: number } | undefined,
+  tpb: number,
+): Mutable<Syllable> => ({
+  text: s.text,
+  word: s.word,
+  notes: s.notes,
+  beats: s.notes === 0 || anchor === undefined ? 0 : round((anchor.end - anchor.start) / tpb),
+});
+
+/** An aligned stanza's syllables with no chords: what the bar grid is judged on (`Placement.confirms`). */
+const bare = (score: Score.Score, { fit, level, why, alignment, anchors }: Aligned): Laid => {
   if (level === 'text')
     return { level, why, fit, lines: [], struck: [], simpler: [], folded: [], starts: undefined };
-  const anchors = Align.anchorsOf(alignment, span.start);
-  const full = place(score, span, alignment, anchors, 'full');
-  const guitar = place(score, span, alignment, anchors, 'guitar');
+  const lines = alignment.lines.map((line, l) =>
+    line.map((s, k) => syllableOf(s, anchors[l]?.[k], score.ticksPerBeat)),
+  );
+  const starts = anchors.map((line) => line.map((anchor) => anchor.start));
+  return { level, why, fit, lines, struck: lines, simpler: lines, folded: lines, starts };
+};
+
+type ReadingName = 'played' | 'struck' | 'simpler' | 'folded';
+
+/**
+ * Lays an aligned stanza: its chords on its syllables at both levels. The
+ * guitar's are guarded where they are placed (`fitted`), over this verse and
+ * over `echoes`, the other stanzas' singings of the refrain it stores.
+ */
+const lay = (
+  score: Score.Score,
+  { span, alignment, fit, level, why, anchors }: Aligned,
+  naming: Naming,
+  echoes: readonly Context[],
+  shown: ReadonlySet<ReadingName>,
+): Laid => {
+  if (level === 'text')
+    return { level, why, fit, lines: [], struck: [], simpler: [], folded: [], starts: undefined };
+  const full = place(
+    score,
+    span,
+    alignment,
+    anchors,
+    Harmony.chords(score, span.start, span.end, 'full'),
+  );
+  const readings = (spans: readonly Harmony.Span[]) => {
+    const played = place(score, span, alignment, anchors, spans);
+    return {
+      played,
+      struck: strike(score, alignment, played),
+      simpler: strike(score, alignment, played, 'strong+length'),
+      folded: strike(score, alignment, played, 'length'),
+    };
+  };
+  const plain = Harmony.guitar(score, span.start, span.end, 'all').spans;
+  const guitar =
+    naming === 'plain'
+      ? readings(plain)
+      : fitted(
+          score,
+          { span, anchors, line: 0, map: (tick) => tick },
+          echoes,
+          full,
+          plain,
+          readings,
+          Harmony.guitar(score, span.start, span.end).spans,
+          shown,
+        );
   const tpb = score.ticksPerBeat;
   const linesWith = (guitar: ReadonlyArray<ReadonlyArray<Placed[]>>) =>
     alignment.lines.map((line, l) =>
       line.map((s, k): Syllable => {
-        const anchor = anchors[l]?.[k];
-        const beats =
-          s.notes === 0 || anchor === undefined ? 0 : round((anchor.end - anchor.start) / tpb);
         const f = full[l]?.[k] ?? [];
         const g = guitar[l]?.[k] ?? [];
-        const syllable: Mutable<Syllable> = { text: s.text, word: s.word, notes: s.notes, beats };
+        const syllable = syllableOf(s, anchors[l]?.[k], tpb);
         if (Arr.isArrayNonEmpty(f)) syllable.full = f;
         if (Arr.isArrayNonEmpty(g)) syllable.guitar = g;
         return syllable;
@@ -299,10 +574,10 @@ const lay = (score: Score.Score, n: number, lines: readonly string[]): Laid => {
     level,
     why,
     fit,
-    lines: linesWith(guitar),
-    struck: linesWith(strike(score, alignment, guitar)),
-    simpler: linesWith(strike(score, alignment, guitar, 'strong+length')),
-    folded: linesWith(strike(score, alignment, guitar, 'length')),
+    lines: linesWith(guitar.played),
+    struck: linesWith(guitar.struck),
+    simpler: linesWith(guitar.simpler),
+    folded: linesWith(guitar.folded),
     starts: anchors.map((line) => line.map((anchor) => anchor.start)),
   };
 };
@@ -373,9 +648,17 @@ const versesOf = (source: Source) => {
   });
 };
 
+/**
+ * How the guitar names its chords: by their place (`strum`, what the hymnal
+ * shows), or every one by its plain name (`plain`, the reading a rename is
+ * measured against).
+ */
+export type Naming = 'strum' | 'plain';
+
 /** Compiles three placement readings from one melody and alignment per stanza. */
 export const compilePlacements = (
   source: Source,
+  naming: Naming = 'strum',
 ): Effect.Effect<Record<Placement.Placement, Hymn>, Midi.MidiParseError | VerseLayoutError> =>
   Effect.gen(function* () {
     const { stanzas, refrain } = yield* versesOf(source);
@@ -417,9 +700,20 @@ export const compilePlacements = (
       const hymn = timed(plain, () => undefined);
       return { beat: hymn, simpler: hymn, file: hymn };
     }
-    const laid = Arr.map(stanzas, (lines, n) => lay(score, n, [...lines, ...tail(n)]));
+    const aligned = Arr.map(stanzas, (lines, n) => alignOf(score, n, [...lines, ...tail(n)]));
+    const grid: Placement.Grid = {
+      ticksPerBeat: PER_BEAT,
+      meters: score.meters.map((meter) => ({
+        ...meter,
+        tick: (meter.tick * PER_BEAT) / score.ticksPerBeat,
+      })),
+      tonic: Chord.pitchClass(score.key.tonic),
+    };
     /** The hymn with each laying's lines `pick` chooses. */
-    const built = (pick: (one: Laid) => Syllable[][]): Hymn => {
+    const build = (
+      laid: Arr.NonEmptyReadonlyArray<Laid>,
+      pick: (one: Laid) => Syllable[][],
+    ): Hymn => {
       const chosen = Arr.map(laid, (one): Laid => ({ ...one, lines: pick(one) }));
       const parts = Arr.map(chosen, (one, n) => {
         const lines = stanzas[n] ?? [];
@@ -434,16 +728,41 @@ export const compilePlacements = (
       }
       return timed(hymn, (n) => laid[n]?.starts);
     };
-    const asPlayed = built((one) => one.lines);
-    const grid: Placement.Grid = {
-      ticksPerBeat: PER_BEAT,
-      meters: score.meters.map((meter) => ({
-        ...meter,
-        tick: (meter.tick * PER_BEAT) / score.ticksPerBeat,
-      })),
-      tonic: Chord.pitchClass(score.key.tonic),
+    const unlaid = Arr.map(aligned, (one) => bare(score, one));
+    const outline = build(unlaid, (one) => one.lines);
+    const confirmed = Placement.confirms(grid, Placement.judgedLines(outline));
+    const stored = aligned[from];
+    const own = stanzas[from]?.length ?? 0;
+    const tick = (time: number) => (time * score.ticksPerBeat) / PER_BEAT;
+    /**
+     * For stanza `from`, every other singing of the refrain it stores, at the
+     * times the hymn's timing gives each syllable there: those of the notes it
+     * is laid on, or even shares of its line where that stanza laid the line
+     * on other syllables, or the intro's for a refrain sung first.
+     */
+    const echoes = (n: number): Context[] => {
+      const timing = outline.timing;
+      if (n !== from || stored === undefined || timing === undefined) return [];
+      const lines = sungLines(outline);
+      const first = stored.anchors[own]?.[0]?.start;
+      return lines.flatMap((line, i) => {
+        const time = timing.lines[i];
+        if (line.verse !== 'refrain' || line.line !== 0 || time === undefined) return [];
+        if (first !== undefined && Math.abs(tick(time.start) - first) < score.ticksPerBeat / 16) {
+          return [];
+        }
+        const run = (refrain?.lines ?? []).map((_, l) => timing.lines[i + l]);
+        const anchors = run.map((one) => (one?.syllables ?? []).map((t) => ({ start: tick(t) })));
+        const end = tick(run.at(-1)?.until ?? time.until);
+        return [occurrenceOf(stored.anchors, own, end, anchors)];
+      });
     };
-    const confirmed = Placement.confirms(grid, Placement.judgedLines(asPlayed));
+    const shown = new Set<ReadingName>(
+      confirmed ? ['played', 'struck', 'simpler'] : ['played', 'folded'],
+    );
+    const laid = Arr.map(aligned, (one, n) => lay(score, one, naming, echoes(n), shown));
+    const built = (pick: (one: Laid) => Syllable[][]) => build(laid, pick);
+    const asPlayed = built((one) => one.lines);
     return {
       beat: confirmed ? built((one) => one.struck) : asPlayed,
       simpler: built((one) => (confirmed ? one.simpler : one.folded)),
