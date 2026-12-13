@@ -51,6 +51,7 @@ import { useTextScale } from '../lists/scale';
 import { pick } from '../player/pick';
 import { settings } from '../state/store';
 import { useCancelSearch } from './FindBar';
+import { aboutPause } from './pause';
 
 /** The search's results, seen and in reach while `here`: their screen shows, not a hymn pushed from them. */
 export function Results({ here }: { readonly here: boolean }) {
@@ -68,7 +69,9 @@ export function Results({ here }: { readonly here: boolean }) {
   const [asked, setAsked] = useState('');
   useEffect(() => {
     const pause = Effect.runFork(
-      afterPause(query).pipe(Effect.tap((paused) => Effect.sync(() => setAsked(paused)))),
+      afterPause(query, aboutPause()).pipe(
+        Effect.tap((paused) => Effect.sync(() => setAsked(paused))),
+      ),
     );
     return () => {
       Effect.runFork(Fiber.interrupt(pause));

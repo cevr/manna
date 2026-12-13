@@ -64,12 +64,12 @@ export const about = (query: string, count = 10): ReadonlyArray<number> =>
 export const PAUSE = 150;
 
 /**
- * `query`, once it has stood `PAUSE` ms: search mode runs it on each
- * keystroke and interrupts the one before, so only a pause in the typing
- * asks for the hymns about the query.
+ * `query`, once it has stood `pause` ms (`PAUSE` unless a test sets
+ * another): search mode runs it on each keystroke and interrupts the one
+ * before, so only a pause in the typing asks for the hymns about the query.
  */
-export const afterPause = (query: string): Effect.Effect<string> =>
-  Effect.as(Effect.sleep(Duration.millis(PAUSE)), query);
+export const afterPause = (query: string, pause: number = PAUSE): Effect.Effect<string> =>
+  Effect.as(Effect.sleep(Duration.millis(pause)), query);
 
 /**
  * The hymns about `asked` that search mode shows under the results of
