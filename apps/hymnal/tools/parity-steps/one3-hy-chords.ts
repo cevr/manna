@@ -126,7 +126,14 @@ export async function chordsSteps(drive: Drive) {
       const s = getComputedStyle(el);
       return `${s.fontSize} ${s.color}`;
     });
-    return `notice ${await notice.count()} ${look} | chord buttons ${await page.getByRole('button', { name: /^[A-G]/ }).count()}`;
+    const names = await page
+      .getByRole('button')
+      .evaluateAll((buttons) =>
+        buttons
+          .map((b) => b.getAttribute('aria-label') ?? b.textContent ?? '')
+          .filter((name) => /^[A-G][#b]?(?:m|maj|dim|aug|sus|add|\d|\/|\s|$)/.test(name)),
+      );
+    return `notice ${await notice.count()} ${look} | chord buttons ${names.length} ${names.join(' ')}`;
   });
   await context.close();
   const loaded = await fresh(drive, 'light', three);
