@@ -173,6 +173,42 @@ describe('his chords on our syllables', () => {
   });
 });
 
+describe('the stanza he charts', () => {
+  const stanza = (lines: Lines) => ({
+    _tag: 'Sung' as const,
+    level: 'syllable' as const,
+    lines,
+    fit,
+    why: [],
+  });
+  const two: Hymn = {
+    ...hymnOf([[bare('Praise', 0)]]),
+    verses: { text: 2, midi: 2, exact: true },
+    stanzas: [
+      stanza([[chorded('Praise', 0, C), chorded('my', 1, F), chorded('soul', 2, C)]]),
+      stanza([
+        [chorded('Praise', 0, C), chorded('Him', 1, G7), chorded('for', 2, Am), bare('grace', 3)],
+      ]),
+    ],
+  };
+
+  it('holds his chart against the stanza whose words his match best', () => {
+    const result = compare(chartOf('{title:900. Test}\n[C]Praise [G7]Him [Am]for grace'), two);
+    expect(result.stanza).toBe(2);
+    expect(result.positions.map((p) => [p.raw, p.syllable])).toEqual([
+      ['C', 'Praise'],
+      ['G7', 'Him'],
+      ['Am', 'for'],
+    ]);
+    expect(result.guitar).toEqual({ agree: 3, of: 3 });
+  });
+
+  it('keeps stanza 1 where it matches his words as well as any', () => {
+    const result = compare(chartOf('{title:900. Test}\n[C]Praise'), two);
+    expect(result.stanza).toBe(1);
+  });
+});
+
 describe('our hymns alone', () => {
   it('counts the syllables that open stanza 1 with no guitar chord', () => {
     expect(chordlessOpening(hymnOf([[bare('A', 0), chorded('maz', 1, F), bare('ing', 1)]]))).toBe(
