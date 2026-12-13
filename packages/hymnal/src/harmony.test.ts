@@ -317,3 +317,364 @@ describe('Harmony.onNotes', () => {
       }),
   );
 });
+
+/** Four voices, soprano first, each `[key, beats]`, read as a hymn's file with no intro. */
+const voiced = (
+  meter: readonly [number, number],
+  fifths: number,
+  voices: readonly Fixture.Voice[],
+) =>
+  Effect.gen(function* () {
+    const tracks = voices.map((voice, i) => ({
+      name: i === 0 ? 'S A T B' : '',
+      program: 5,
+      voices: [voice],
+    }));
+    return Score.fromMidi(yield* Midi.parse(Fixture.write({ meter, fifths, tracks })), 1);
+  });
+
+/** Each chord of a level over the whole file, with its beats after a colon when not one. */
+const spelled = (score: Score.Score, level: Harmony.Level) => {
+  const end = Math.max(...score.harmony.map((note) => note.end));
+  return Harmony.chords(score, 0, end, level)
+    .map(({ chord, start, end: to }) => {
+      const beats = (to - start) / score.ticksPerBeat;
+      return `${Chord.format(chord, score.key)}${beats === 1 ? '' : `:${beats}`}`;
+    })
+    .join(' ');
+};
+
+describe('Harmony.chords: the guitar names what a guitarist plays', () => {
+  it.effect('plays a cadential six-four as the dominant it resolves to over the same bass', () =>
+    Effect.gen(function* () {
+      const score = yield* voiced([4, 4], 0, [
+        [
+          [64, 1],
+          [64, 1],
+          [62, 1],
+          [60, 1],
+        ],
+        [
+          [60, 1],
+          [60, 1],
+          [59, 1],
+          [55, 1],
+        ],
+        [
+          [55, 1],
+          [52, 1],
+          [53, 1],
+          [52, 1],
+        ],
+        [
+          [48, 1],
+          [43, 2],
+          [48, 1],
+        ],
+      ]);
+      expect(spelled(score, 'full')).toBe('C C/G G7 C');
+      expect(spelled(score, 'guitar')).toBe('C G7:2 C');
+    }),
+  );
+
+  it.effect(
+    'plays a minor chord over its third as the chord on the bass while the bass holds, not over a walking bass',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([4, 4], 0, [
+          [
+            [67, 1],
+            [69, 1],
+            [69, 1],
+            [67, 1],
+            [67, 1],
+            [69, 1],
+            [71, 1],
+          ],
+          [
+            [64, 1],
+            [64, 1],
+            [65, 1],
+            [64, 1],
+            [62, 1],
+            [64, 1],
+            [67, 1],
+          ],
+          [
+            [60, 1],
+            [60, 1],
+            [60, 1],
+            [60, 1],
+            [55, 1],
+            [60, 1],
+            [62, 1],
+          ],
+          [
+            [48, 2],
+            [53, 1],
+            [48, 1],
+            [47, 1],
+            [48, 1],
+            [50, 1],
+          ],
+        ]);
+        expect(spelled(score, 'full')).toBe('C Am/C F C G/B Am/C G/D');
+        expect(spelled(score, 'guitar')).toBe('C:2 F C G Am G');
+      }),
+  );
+
+  it.effect(
+    'plays the voices over a held bass outside them as the chord on the bass: Cm over F is F7, as in Amazing Grace',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([3, 4], -1, [
+          [
+            [69, 2],
+            [72, 1],
+            [70, 2],
+            [69, 1],
+          ],
+          [
+            [65, 2],
+            [67, 1],
+            [65, 2],
+            [65, 1],
+          ],
+          [
+            [60, 2],
+            [63, 1],
+            [62, 2],
+            [60, 1],
+          ],
+          [
+            [53, 3],
+            [46, 2],
+            [53, 1],
+          ],
+        ]);
+        expect(spelled(score, 'full')).toBe('F:2 Cm/F Bb:2 F');
+        expect(spelled(score, 'guitar')).toBe('F:2 F7 Bb:2 F');
+      }),
+  );
+
+  it.effect(
+    'keeps a beat-long chord over a foreign held bass, which the full harmony drops, named by its voices when they leave out the bass chord',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([4, 4], 0, [
+          [
+            [67, 1],
+            [71, 1],
+            [72, 2],
+          ],
+          [
+            [64, 1],
+            [67, 1],
+            [67, 2],
+          ],
+          [
+            [60, 1],
+            [62, 1],
+            [64, 2],
+          ],
+          [[48, 4]],
+        ]);
+        expect(spelled(score, 'full')).toBe('C:4');
+        expect(spelled(score, 'guitar')).toBe('C G C:2');
+      }),
+  );
+
+  it.effect(
+    'plays a half-diminished chord as the dominant seventh it leads with, as at "wretch" and "now" in Amazing Grace',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([3, 4], -1, [
+          [
+            [69, 1],
+            [69, 1],
+            [70, 1],
+            [74, 1],
+            [71, 1],
+            [72, 1],
+            [69, 3],
+          ],
+          [
+            [65, 1],
+            [65, 1],
+            [64, 1],
+            [69, 1],
+            [65, 1],
+            [64, 1],
+            [65, 3],
+          ],
+          [
+            [62, 1],
+            [62, 1],
+            [60, 1],
+            [59, 1],
+            [62, 1],
+            [58, 1],
+            [60, 3],
+          ],
+          [
+            [50, 1],
+            [47, 1],
+            [48, 1],
+            [53, 1],
+            [55, 1],
+            [48, 1],
+            [53, 3],
+          ],
+        ]);
+        expect(spelled(score, 'full')).toBe('Dm Bm7b5 C7 Dm6/F G7 C7 F:3');
+        expect(spelled(score, 'guitar')).toBe('Dm G7 C7 G7:2 C7 F:3');
+      }),
+  );
+
+  it.effect(
+    'plays a diminished seventh as the dominant seventh of the bass it leads to, as in Great Is Thy Faithfulness',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([3, 4], -5, [
+          [
+            [70, 1],
+            [72, 1],
+            [73, 1],
+            [73, 3],
+          ],
+          [
+            [64, 1],
+            [64, 1],
+            [64, 1],
+            [65, 3],
+          ],
+          [
+            [61, 1],
+            [60, 1],
+            [58, 1],
+            [61, 3],
+          ],
+          [
+            [55, 3],
+            [56, 3],
+          ],
+        ]);
+        expect(spelled(score, 'full')).toBe('Gdim7 C/G Gdim7 Db/Ab:3');
+        expect(spelled(score, 'guitar')).toBe('Eb7 C Eb7 Db:3');
+      }),
+  );
+
+  it.effect(
+    'plays a suspended seventh and an augmented chord as the chord on their root they lead to',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([4, 4], 0, [
+          [
+            [72, 1],
+            [71, 1],
+            [72, 1],
+            [72, 1],
+            [72, 1],
+            [72, 1],
+          ],
+          [
+            [65, 1],
+            [65, 1],
+            [64, 1],
+            [64, 1],
+            [64, 1],
+            [65, 1],
+          ],
+          [
+            [62, 1],
+            [62, 1],
+            [60, 1],
+            [56, 1],
+            [58, 1],
+            [57, 1],
+          ],
+          [
+            [43, 1],
+            [43, 1],
+            [48, 1],
+            [48, 1],
+            [48, 1],
+            [53, 1],
+          ],
+        ]);
+        expect(spelled(score, 'full')).toBe('G7sus4 G7 C C+ C7 F');
+        expect(spelled(score, 'guitar')).toBe('G7:2 C C7:2 F');
+      }),
+  );
+
+  it.effect(
+    "keeps a neighbor chord over a held bass that rocks for a beat, as Blessed Assurance's Gb over Db",
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([9, 8], -5, [
+          [
+            [65, 1.5],
+            [66, 0.5],
+            [68, 0.5],
+            [70, 0.5],
+            [68, 1.5],
+          ],
+          [
+            [61, 1.5],
+            [61, 0.5],
+            [61, 0.5],
+            [61, 0.5],
+            [61, 1.5],
+          ],
+          [
+            [56, 1.5],
+            [58, 0.5],
+            [53, 0.5],
+            [54, 0.5],
+            [53, 1.5],
+          ],
+          [[49, 4.5]],
+        ]);
+        expect(spelled(score, 'full')).toBe('Db:1.5 Gb/Db:0.5 Db:0.5 Gb/Db:0.5 Db:1.5');
+        expect(spelled(score, 'guitar')).toBe('Db:1.5 Gb:1.5 Db:1.5');
+      }),
+  );
+
+  it.effect(
+    'keeps the dominant a six-four leads into on the guitar when the two last a beat, as in Hark! the Herald',
+    () =>
+      Effect.gen(function* () {
+        const score = yield* voiced([4, 4], -1, [
+          [
+            [60, 1],
+            [65, 1],
+            [65, 1.5],
+            [64, 0.5],
+            [65, 1],
+          ],
+          [
+            [57, 1],
+            [57, 1],
+            [57, 1.5],
+            [55, 0.5],
+            [57, 1],
+          ],
+          [
+            [53, 1],
+            [53, 1],
+            [53, 1],
+            [53, 0.5],
+            [52, 0.5],
+            [53, 1],
+          ],
+          [
+            [41, 3],
+            [48, 1],
+            [41, 1],
+          ],
+        ]);
+        expect(spelled(score, 'full')).toBe('F:3 F/C:0.5 C:0.5 F');
+        expect(spelled(score, 'guitar')).toBe('F:3 C F');
+      }),
+  );
+});

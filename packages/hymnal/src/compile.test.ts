@@ -214,7 +214,7 @@ describe('compile: hymn 1', () => {
         'F Dm C F C Dm Am Bb F Bb C7 Dm Gm7~C~C7 F',
         'F Dm C F C Dm Am Bb F Bb C7 Dm Gm7~C~C7 F',
         'F C F Bb F Bb C F Gm F C',
-        'F Bb C7 Dm Gm A Gm~C F',
+        'F Bb C7 Dm Gm A Bb~C F',
       ]);
       const a = stanza.lines[0]?.[12];
       expect(a?.text).toBe('a');

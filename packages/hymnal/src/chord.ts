@@ -174,6 +174,117 @@ export const simplify = (chord: Chord): Chord => {
   }
 };
 
+/** What a guitarist names a chord by: the chords around it. */
+export interface Around {
+  /** The chord before it, as the voices sound it. */
+  readonly before: Chord | undefined;
+  /** The chord after it, as the guitar names it. */
+  readonly next: Chord | undefined;
+  /** The bass under the chord after it. */
+  readonly nextBass: number | undefined;
+  /** Its bass holds from the chord before it or into the chord after. */
+  readonly held: boolean;
+  /** The bass the harmony moves to next: the first later chord's on another bass. */
+  readonly onward: number | undefined;
+}
+
+const DOMINANT: ReadonlySet<Quality> = new Set(['', '7', 'sus4', '7sus4']);
+
+/**
+ * The chord a bass stands for when the voices above it name another: the
+ * triad on the bass, with the seventh when the voices sound it (F#m over A
+ * is A; C minor over F is F7). Undefined when the voices hold neither its
+ * third nor its seventh (G over C sounds only C's major seventh and ninth).
+ */
+export const onBass = (chord: Chord): Chord | undefined => {
+  const bass = chord.bass ?? chord.root;
+  const above = new Set(intervalsOf(chord.quality).map((i) => mod12(chord.root + i - bass)));
+  const seventh = above.has(10);
+  const major = above.has(4);
+  if (!seventh && !major && !above.has(3)) return undefined;
+  return {
+    root: bass,
+    quality: major ? (seventh ? '7' : '') : seventh ? (above.has(3) ? 'm7' : '7') : 'm',
+  };
+};
+
+/**
+ * The chord a guitarist plays for a chord among others: named by its place
+ * as below, else as `simplify` names it.
+ * - A half-diminished set (Bm7b5, or Dm6, its same notes) is the dominant
+ *   seventh a major third below it, its ninth left out, when the harmony
+ *   goes on to that dominant or, over any bass but the sixth chord's root,
+ *   a fourth above it (Bm7b5 to C is G7).
+ * - A diminished seventh is the dominant seventh of the bass it leads to,
+ *   one of its notes a semitone below that bass (G dim7 to A-flat is E-flat 7).
+ * - A suspended seventh or an augmented chord is the chord on its root it
+ *   resolves to; its seventh when the harmony goes on a fourth up; else its
+ *   triad.
+ * - A second-inversion triad that comes from another chord and goes on to
+ *   the major or seventh chord on its bass is that chord (G/D to D7 is D7,
+ *   the cadential six-four); one between two chords on its bass is their
+ *   neighbor (I, IV over I, I) and stays.
+ * - Over a bass that holds, a minor chord over its third and a chord over a
+ *   bass outside it are the chord on the bass (`onBass`).
+ */
+export const strum = (chord: Chord, around: Around): Chord =>
+  halfDiminished(chord, around) ??
+  diminished(chord, around) ??
+  resolving(chord, around) ??
+  sixFour(chord, around) ??
+  heldBass(chord, around) ??
+  simplify(chord);
+
+/** A half-diminished set as the dominant seventh it is the upper notes of, where the harmony takes it so. */
+const halfDiminished = (chord: Chord, { next }: Around): Chord | undefined => {
+  const { root, quality } = chord;
+  const half = quality === 'm7b5' ? root : quality === 'm6' ? mod12(root - 3) : undefined;
+  if (half === undefined || next === undefined) return undefined;
+  const dominant = mod12(half - 4);
+  const bass = chord.bass ?? root;
+  const resolves = next.root === mod12(dominant + 5) && bass !== mod12(half + 3);
+  return next.root === dominant || resolves ? { root: dominant, quality: '7' } : undefined;
+};
+
+/** A diminished seventh as the dominant seventh of the bass it leads to. */
+const diminished = ({ root, quality }: Chord, { onward }: Around): Chord | undefined => {
+  if (quality !== 'dim7' || onward === undefined) return undefined;
+  const leading = mod12(onward - 1);
+  return intervalsOf('dim7').some((i) => mod12(root + i) === leading)
+    ? { root: mod12(onward + 7), quality: '7' }
+    : undefined;
+};
+
+/** A suspended seventh or an augmented chord as the chord on its root it resolves to. */
+const resolving = ({ root, quality }: Chord, { next }: Around): Chord | undefined => {
+  if (quality !== '7sus4' && quality !== 'aug') return undefined;
+  const up = next === undefined ? undefined : mod12(next.root - root);
+  if (next !== undefined && up === 0) return next;
+  return { root, quality: up === 5 ? '7' : '' };
+};
+
+/** A cadential six-four as the chord on its bass it goes on to. */
+const sixFour = (chord: Chord, { before, next, nextBass }: Around): Chord | undefined => {
+  const { root, quality, bass } = chord;
+  if (bass === undefined || (quality !== '' && quality !== 'm') || mod12(bass - root) !== 7) {
+    return undefined;
+  }
+  const arrives = before === undefined || before.root !== bass;
+  const resolves =
+    next !== undefined && next.root === bass && nextBass === bass && DOMINANT.has(next.quality);
+  return arrives && resolves ? next : undefined;
+};
+
+/** Over a held bass, a minor chord over its third or a chord over a bass outside it as the chord on the bass. */
+const heldBass = (chord: Chord, { held }: Around): Chord | undefined => {
+  const { root, quality, bass } = chord;
+  if (bass === undefined || !held) return undefined;
+  const interval = mod12(bass - root);
+  const overThird = (quality === 'm' || quality === 'm7') && interval === 3;
+  const outside = !intervalsOf(quality).includes(interval);
+  return overThird || outside ? onBass(chord) : undefined;
+};
+
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'] as const;
 const NATURAL = [0, 2, 4, 5, 7, 9, 11] as const;
 

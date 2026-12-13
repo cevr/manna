@@ -66,14 +66,17 @@ const merge = <S extends Span>(spans: readonly S[]): S[] =>
 
 /**
  * Drops a chord over a foreign bass that leaves and returns to the same
- * chord: the upper voices moving over a held bass, not a change.
+ * chord, when it lasts less than `min` ticks: the upper voices moving over
+ * a held bass, not a change. The full reading drops every one; the guitar
+ * keeps one a beat long, the chord a guitarist strums over the held bass.
  */
-const dropPedals = (spans: readonly Sampled[]): Span[] => {
+const dropPedals = (spans: readonly Sampled[], min = Infinity): Span[] => {
   const out: Sampled[] = [];
   spans.forEach((span, i) => {
     const [before, after] = [out.at(-1), spans[i + 1]];
     const neighbor =
       span.pedal &&
+      span.end - span.start < min &&
       before !== undefined &&
       after !== undefined &&
       Chord.equals(before.chord, after.chord);
@@ -98,16 +101,46 @@ const dropShort = (spans: readonly Span[], min: number): Span[] => {
   return merge(out);
 };
 
-/** Drops a chord shorter than a beat that leaves and returns to the same chord: a neighbor, not a change. */
+/**
+ * The last span of the neighbor at `at` as the voices rock: each return to
+ * the chord before it shorter than a beat and followed by the neighbor again.
+ */
+const rocking = (spans: readonly Span[], at: number, beat: number): number => {
+  const [before, here] = [spans[at - 1], spans[at]];
+  let last = at;
+  for (;;) {
+    const [back, again, past] = [spans[last + 1], spans[last + 2], spans[last + 3]];
+    if (before === undefined || here === undefined) return last;
+    if (back === undefined || again === undefined || past === undefined) return last;
+    if (back.end - back.start >= beat) return last;
+    if (!Chord.equals(again.chord, here.chord) || !Chord.equals(past.chord, before.chord)) {
+      return last;
+    }
+    last += 2;
+  }
+};
+
+/**
+ * Drops a neighbor: a chord that leaves and returns to the same chord within
+ * less than a beat. Where the voices rock between the two, each return
+ * shorter than a beat, the neighbor lasts from its first stroke to its last
+ * and is kept whole when that is a beat or more (Gb, Db, Gb over a held Db,
+ * an eighth each in 9/8, is the Gb a guitarist strums for the beat).
+ */
 const dropNeighbors = (spans: readonly Span[], beat: number): Span[] => {
   const out = [...spans];
   for (let i = 1; i < out.length - 1; i++) {
     const [before, here, after] = [out[i - 1], out[i], out[i + 1]];
     if (before === undefined || here === undefined || after === undefined) continue;
-    if (here.end - here.start < beat && Chord.equals(before.chord, after.chord)) {
-      out.splice(i - 1, 3, { ...before, end: after.end });
-      i -= 1;
+    if (!Chord.equals(before.chord, after.chord)) continue;
+    const last = rocking(out, i, beat);
+    const end = out[last]?.end ?? here.end;
+    if (end - here.start >= beat) {
+      out.splice(i, last - i + 1, { ...here, end });
+      continue;
     }
+    out.splice(i - 1, 3, { ...before, end: after.end });
+    i -= 1;
   }
   return out;
 };
@@ -133,14 +166,39 @@ const readSixths = (spans: readonly Span[]): Span[] =>
     return { ...span, chord: { root: below, quality: seventh, bass: root } };
   });
 
+const bassOf = (chord: Chord.Chord) => chord.bass ?? chord.root;
+
+/**
+ * Each chord as a guitarist names it, from the chords around it (`Chord.strum`):
+ * read from the last, so each chord sees the one after it already named.
+ */
+const strum = (spans: readonly Span[]): Span[] => {
+  const out = [...spans];
+  for (let i = spans.length - 1; i >= 0; i--) {
+    const span = spans[i];
+    if (span === undefined) continue;
+    const bass = bassOf(span.chord);
+    const [before, after] = [spans[i - 1]?.chord, spans[i + 1]?.chord];
+    const onward = spans.slice(i + 1).find((later) => bassOf(later.chord) !== bass);
+    const chord = Chord.strum(span.chord, {
+      before,
+      next: out[i + 1]?.chord,
+      nextBass: after === undefined ? undefined : bassOf(after),
+      held: [before, after].some((c) => c !== undefined && bassOf(c) === bass),
+      onward: onward === undefined ? undefined : bassOf(onward.chord),
+    });
+    out[i] = { ...span, chord };
+  }
+  return out;
+};
+
 /** The chords of [from, to) at a level. */
 export const chords = (score: Score, from: number, to: number, level: Level): Span[] => {
   const beat = score.ticksPerBeat;
-  const full = merge(
-    readSixths(dropShort(merge(dropPedals(merge(sample(score, from, to)))), beat / 2)),
-  );
-  if (level === 'full') return full;
-  const strummed = full.map((span) => ({ ...span, chord: Chord.simplify(span.chord) }));
+  const sampled = merge(sample(score, from, to));
+  const read = (spans: readonly Span[]) => merge(readSixths(dropShort(merge(spans), beat / 2)));
+  if (level === 'full') return read(dropPedals(sampled));
+  const strummed = strum(read(dropPedals(sampled, beat)));
   return dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
 };
 
