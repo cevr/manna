@@ -317,3 +317,223 @@ describe('Harmony.onNotes', () => {
       }),
   );
 });
+
+/** Four voices, soprano first, each `[key, beats]`, read as a hymn's file with no intro. */
+const voiced = (
+  meter: readonly [number, number],
+  fifths: number,
+  voices: readonly Fixture.Voice[],
+) =>
+  Effect.gen(function* () {
+    const tracks = voices.map((voice, i) => ({
+      name: i === 0 ? 'S A T B' : '',
+      program: 5,
+      voices: [voice],
+    }));
+    return Score.fromMidi(yield* Midi.parse(Fixture.write({ meter, fifths, tracks })), 1);
+  });
+
+/** A voice written as MIDI keys, each `key` a beat long or `key:beats`. */
+const voice = (notes: string): Fixture.Voice =>
+  notes.split(' ').map((note) => {
+    const [key, beats = '1'] = note.split(':');
+    return [Number(key), Number(beats)] as const;
+  });
+
+/** Each chord of a level over the whole file, with its beats after a colon when not one. */
+const spelled = (score: Score.Score, level: Harmony.Level) => {
+  const end = Math.max(...score.harmony.map((note) => note.end));
+  return Harmony.chords(score, 0, end, level)
+    .map(({ chord, start, end: to }) => {
+      const beats = (to - start) / score.ticksPerBeat;
+      return `${Chord.format(chord, score.key)}${beats === 1 ? '' : `:${beats}`}`;
+    })
+    .join(' ');
+};
+
+/** Both levels of four voices, soprano first. */
+const levels = (meter: readonly [number, number], fifths: number, ...voices: string[]) =>
+  Effect.map(voiced(meter, fifths, voices.map(voice)), (score) => ({
+    full: spelled(score, 'full'),
+    guitar: spelled(score, 'guitar'),
+  }));
+
+describe('Harmony.chords: the guitar names what a guitarist plays', () => {
+  it.effect('plays a cadential six-four as the dominant it resolves to over the same bass', () =>
+    Effect.gen(function* () {
+      expect(
+        yield* levels([4, 4], 0, '64 67 62 60', '60 60 59 55', '55 52 53 52', '48 43:2 48'),
+      ).toEqual({ full: 'C C/G G7 C', guitar: 'C G7:2 C' });
+    }),
+  );
+
+  it.effect(
+    'keeps a cadential six-four as its own chord under a sung note the dominant clashes with',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels([4, 4], 0, '64 64 62 60', '60 60 59 55', '55 52 53 52', '48 43:2 48'),
+        ).toEqual({ full: 'C C/G G7 C', guitar: 'C:2 G7 C' });
+      }),
+  );
+
+  it.effect(
+    'plays a minor chord over its third as the chord on the bass while the bass holds, not over a walking bass',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [4, 4],
+            0,
+            '67 69 69 67 67 69 71',
+            '64 64 65 64 62 64 67',
+            '60 60 60 60 55 60 62',
+            '48:2 53 48 47 48 50',
+          ),
+        ).toEqual({ full: 'C Am/C F C G/B Am/C G/D', guitar: 'C:2 F C G Am G' });
+      }),
+  );
+
+  it.effect(
+    'plays the voices over a held bass outside them as the chord on the bass: Cm over F is F7, as in Amazing Grace',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [3, 4],
+            -1,
+            '69:2 72 70:2 69',
+            '65:2 67 65:2 65',
+            '60:2 63 62:2 60',
+            '53:3 46:2 53',
+          ),
+        ).toEqual({ full: 'F:2 Cm/F Bb:2 F', guitar: 'F:2 F7 Bb:2 F' });
+      }),
+  );
+
+  it.effect(
+    'keeps a beat-long chord over a foreign held bass, which the full harmony drops, named by its voices when they leave out the bass chord',
+    () =>
+      Effect.gen(function* () {
+        expect(yield* levels([4, 4], 0, '67 71 72:2', '64 67 67:2', '60 62 64:2', '48:4')).toEqual({
+          full: 'C:4',
+          guitar: 'C G C:2',
+        });
+      }),
+  );
+
+  it.effect(
+    'plays a half-diminished chord as the dominant seventh it leads with, as at "wretch" and "now" in Amazing Grace',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [3, 4],
+            -1,
+            '69 69 70 74 71 72 69:3',
+            '65 65 64 69 65 64 65:3',
+            '62 62 60 59 62 58 60:3',
+            '50 47 48 53 55 48 53:3',
+          ),
+        ).toEqual({ full: 'Dm Bm7b5 C7 Dm6/F G7 C7 F:3', guitar: 'Dm G7 C7 G7:2 C7 F:3' });
+      }),
+  );
+
+  it.effect(
+    'plays a diminished seventh as the dominant seventh of the bass it goes on to, as in Great Is Thy Faithfulness',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels([3, 4], -5, '70 72 73 73:3', '64 64 64 65:3', '61 60 58 61:3', '55:3 56:3'),
+        ).toEqual({ full: 'Gdim7 C/G Gdim7 Db/Ab:3', guitar: 'Eb7 C Eb7 Db:3' });
+      }),
+  );
+
+  it.effect(
+    'keeps a diminished seventh that leaves and returns to the chord on its root, as at "cross" in Beneath the Cross',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [4, 4],
+            0,
+            '67 69 67 67:2',
+            '64 66 64 62:2',
+            '60 63 60 59:2',
+            '48 48 48 43:2',
+          ),
+        ).toEqual({ full: 'C Cdim7 C G:2', guitar: 'C Cdim7 C G:2' });
+      }),
+  );
+
+  it.effect(
+    'plays a suspended seventh and an augmented chord as the chord on their root they lead to',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [4, 4],
+            0,
+            '74 74 72 72 72 72',
+            '72 71 64 64 64 65',
+            '65 65 60 56 58 57',
+            '43 43 48 48 48 53',
+          ),
+        ).toEqual({ full: 'G7sus4 G7 C C+ C7 F', guitar: 'G7:2 C C7:2 F' });
+      }),
+  );
+
+  it.effect(
+    'keeps a suspended seventh and an augmented chord while the melody sings the fourth or the raised fifth, as at "me." in I Want Jesus to Walk With Me',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [4, 4],
+            0,
+            '72 71 72 68 70 69',
+            '65 65 64 64 64 65',
+            '62 62 60 60 60 60',
+            '43 43 48 48 48 53',
+          ),
+        ).toEqual({ full: 'G7sus4 G7 C C+ C7 F', guitar: 'G7sus4 G7 C C+ C7 F' });
+      }),
+  );
+
+  it.effect(
+    "keeps a neighbor chord over a held bass that rocks for a beat, as Blessed Assurance's Gb over Db",
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [9, 8],
+            -5,
+            '65:1.5 66:0.5 68:0.5 70:0.5 68:1.5',
+            '61:1.5 61:0.5 61:0.5 61:0.5 61:1.5',
+            '56:1.5 58:0.5 53:0.5 54:0.5 53:1.5',
+            '49:4.5',
+          ),
+        ).toEqual({
+          full: 'Db:1.5 Gb/Db:0.5 Db:0.5 Gb/Db:0.5 Db:1.5',
+          guitar: 'Db:1.5 Gb:1.5 Db:1.5',
+        });
+      }),
+  );
+
+  it.effect(
+    'keeps the tonic over a six-four whose dominant clashes with the sung tonic, as at "her-ald" in Hark! the Herald',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [4, 4],
+            -1,
+            '60 65 65:1.5 64:0.5 65',
+            '57 57 57:1.5 55:0.5 57',
+            '53 53 53 53:0.5 52:0.5 53',
+            '41:3 48 41',
+          ),
+        ).toEqual({ full: 'F:3 F/C:0.5 C:0.5 F', guitar: 'F:5' });
+      }),
+  );
+});

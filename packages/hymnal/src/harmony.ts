@@ -13,6 +13,8 @@ export interface Span {
   readonly start: number;
   readonly end: number;
   readonly chord: Chord.Chord;
+  /** A guitar chord named by its place (`Chord.strum`), not the plain name of the chord the voices sound. */
+  readonly named?: boolean;
 }
 
 export type Level = 'full' | 'guitar';
@@ -59,21 +61,25 @@ const merge = <S extends Span>(spans: readonly S[]): S[] =>
   spans.reduce<S[]>((out, span) => {
     const last = out.at(-1);
     if (last !== undefined && Chord.equals(last.chord, span.chord)) {
-      out[out.length - 1] = { ...last, end: span.end };
+      out[out.length - 1] =
+        span.named === true ? { ...last, end: span.end, named: true } : { ...last, end: span.end };
     } else out.push(span);
     return out;
   }, []);
 
 /**
  * Drops a chord over a foreign bass that leaves and returns to the same
- * chord: the upper voices moving over a held bass, not a change.
+ * chord, when it lasts less than `min` ticks: the upper voices moving over
+ * a held bass, not a change. The full reading drops every one; the guitar
+ * keeps one a beat long, the chord a guitarist strums over the held bass.
  */
-const dropPedals = (spans: readonly Sampled[]): Span[] => {
+const dropPedals = (spans: readonly Sampled[], min = Infinity): Span[] => {
   const out: Sampled[] = [];
   spans.forEach((span, i) => {
     const [before, after] = [out.at(-1), spans[i + 1]];
     const neighbor =
       span.pedal &&
+      span.end - span.start < min &&
       before !== undefined &&
       after !== undefined &&
       Chord.equals(before.chord, after.chord);
@@ -98,16 +104,46 @@ const dropShort = (spans: readonly Span[], min: number): Span[] => {
   return merge(out);
 };
 
-/** Drops a chord shorter than a beat that leaves and returns to the same chord: a neighbor, not a change. */
+/**
+ * The last span of the neighbor at `at` as the voices rock: each return to
+ * the chord before it shorter than a beat and followed by the neighbor again.
+ */
+const rocking = (spans: readonly Span[], at: number, beat: number): number => {
+  const [before, here] = [spans[at - 1], spans[at]];
+  let last = at;
+  for (;;) {
+    const [back, again, past] = [spans[last + 1], spans[last + 2], spans[last + 3]];
+    if (before === undefined || here === undefined) return last;
+    if (back === undefined || again === undefined || past === undefined) return last;
+    if (back.end - back.start >= beat) return last;
+    if (!Chord.equals(again.chord, here.chord) || !Chord.equals(past.chord, before.chord)) {
+      return last;
+    }
+    last += 2;
+  }
+};
+
+/**
+ * Drops a neighbor: a chord that leaves and returns to the same chord within
+ * less than a beat. Where the voices rock between the two, each return
+ * shorter than a beat, the neighbor lasts from its first stroke to its last
+ * and is kept whole when that is a beat or more (Gb, Db, Gb over a held Db,
+ * an eighth each in 9/8, is the Gb a guitarist strums for the beat).
+ */
 const dropNeighbors = (spans: readonly Span[], beat: number): Span[] => {
   const out = [...spans];
   for (let i = 1; i < out.length - 1; i++) {
     const [before, here, after] = [out[i - 1], out[i], out[i + 1]];
     if (before === undefined || here === undefined || after === undefined) continue;
-    if (here.end - here.start < beat && Chord.equals(before.chord, after.chord)) {
-      out.splice(i - 1, 3, { ...before, end: after.end });
-      i -= 1;
+    if (!Chord.equals(before.chord, after.chord)) continue;
+    const last = rocking(out, i, beat);
+    const end = out[last]?.end ?? here.end;
+    if (end - here.start >= beat) {
+      out.splice(i, last - i + 1, { ...here, end });
+      continue;
     }
+    out.splice(i - 1, 3, { ...before, end: after.end });
+    i -= 1;
   }
   return out;
 };
@@ -133,15 +169,116 @@ const readSixths = (spans: readonly Span[]): Span[] =>
     return { ...span, chord: { root: below, quality: seventh, bass: root } };
   });
 
-/** The chords of [from, to) at a level. */
+const bassOf = (chord: Chord.Chord) => chord.bass ?? chord.root;
+
+/** The root a chord stands on: a six-four's bass, else the root the guitar names it by. */
+const standsOn = (chord: Chord.Chord, named: Chord.Chord | undefined): number | undefined => {
+  const sixFour =
+    chord.bass !== undefined &&
+    (chord.quality === '' || chord.quality === 'm') &&
+    mod12(chord.bass - chord.root) === 7;
+  return sixFour ? chord.bass : named?.root;
+};
+
+const overlap = (a: { start: number; end: number }, b: { start: number; end: number }) =>
+  Math.min(a.end, b.end) - Math.max(a.start, b.start);
+
+/**
+ * The melody notes held half a beat or more under a guitar chord the guitar
+ * named (`named`) that it sounds a semitone against, where every full chord
+ * under the note, played plain, does not: clashes the music does not have.
+ */
+const clashing = (score: Score, full: readonly Span[], span: Span) => {
+  const half = score.ticksPerBeat / 2;
+  const tonic = tonicOf(score);
+  if (span.named !== true) return [];
+  return score.melody.filter((note) => {
+    if (overlap(note, span) < half) return false;
+    const sung = note.key - tonic;
+    const plainFits = full
+      .filter((f) => overlap(f, note) > 0)
+      .every((f) => !Chord.clashes(Chord.simplify(f.chord), sung));
+    return plainFits && Chord.clashes(span.chord, sung);
+  });
+};
+
+/**
+ * The named chords to play plain for one clash: those sounding under the
+ * clashing note, else, where a named chord ran on over it (a neighbor it
+ * absorbed), those under the guitar chord that clashes.
+ */
+const culprits = (
+  strummed: readonly Span[],
+  span: Span,
+  note: { start: number; end: number },
+): number[] => {
+  const named = (under: { start: number; end: number }) =>
+    strummed.flatMap((s, i) => (s.named === true && overlap(s, under) > 0 ? [i] : []));
+  const atNote = named({
+    start: Math.max(note.start, span.start),
+    end: Math.min(note.end, span.end),
+  });
+  return atNote.length > 0 ? atNote : named(span);
+};
+
+/**
+ * Each chord as a guitarist names it, from the chords around it (`Chord.strum`):
+ * read from the last, so each chord sees the one after it already named. A
+ * chord in `plain` keeps its plain name (`Chord.simplify`).
+ */
+const strum = (spans: readonly Span[], plain: ReadonlySet<number>): Span[] => {
+  const out = [...spans];
+  for (let i = spans.length - 1; i >= 0; i--) {
+    const span = spans[i];
+    if (span === undefined) continue;
+    const bass = bassOf(span.chord);
+    const [before, after] = [spans[i - 1]?.chord, spans[i + 1]?.chord];
+    const at = spans.findIndex((later, j) => j > i && bassOf(later.chord) !== bass);
+    const onward = at < 0 ? undefined : spans[at];
+    const between = spans.slice(i + 1, at < 0 ? undefined : at);
+    const named = Chord.strum(span.chord, {
+      before,
+      next: out[i + 1]?.chord,
+      nextBass: after === undefined ? undefined : bassOf(after),
+      held: [before, after].some((c) => c !== undefined && bassOf(c) === bass),
+      onward: onward === undefined ? undefined : bassOf(onward.chord),
+      onwardRoot: onward === undefined ? undefined : standsOn(onward.chord, out[at]?.chord),
+      returns: between.some(
+        (s) => s.chord.root === span.chord.root && s.chord.quality !== span.chord.quality,
+      ),
+    });
+    const simple = Chord.simplify(span.chord);
+    out[i] =
+      plain.has(i) || Chord.equals(named, simple)
+        ? { ...span, chord: simple }
+        : { ...span, chord: named, named: true };
+  }
+  return out;
+};
+
+/**
+ * The chords of [from, to) at a level. A guitar name that makes a clash the
+ * music does not have (`clashing`) is not taken: each chord under it keeps
+ * its plain name, as a suspension the melody sings (a sung fourth over
+ * G7sus4 stays G7sus4).
+ */
 export const chords = (score: Score, from: number, to: number, level: Level): Span[] => {
   const beat = score.ticksPerBeat;
-  const full = merge(
-    readSixths(dropShort(merge(dropPedals(merge(sample(score, from, to)))), beat / 2)),
-  );
+  const sampled = merge(sample(score, from, to));
+  const read = (spans: readonly Span[]) => merge(readSixths(dropShort(merge(spans), beat / 2)));
+  const full = read(dropPedals(sampled));
   if (level === 'full') return full;
-  const strummed = full.map((span) => ({ ...span, chord: Chord.simplify(span.chord) }));
-  return dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
+  const source = read(dropPedals(sampled, beat));
+  const plain = new Set<number>();
+  for (;;) {
+    const strummed = strum(source, plain);
+    const guitar = dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
+    const named = guitar.flatMap((span) =>
+      clashing(score, full, span).flatMap((note) => culprits(strummed, span, note)),
+    );
+    if (named.length === 0) return guitar;
+    for (const i of named) plain.add(i);
+  }
 };
 
 export interface Change {
