@@ -6,7 +6,11 @@
  * query finds, each found by a line other than its title showing that line
  * under it (`found`), and after a pause in the typing (`afterPause`) the
  * hymns about the query stand under its strongest matches (`resultRowsOf`:
- * `Hymns about this`, then `More matches`). On the home list a row pushes
+ * `Hymns about this`, then `More matches`). Each set of rows, a query and
+ * the hymns about it, is its own list (`ResultList`'s key): One 3's
+ * measured list draws rows put in between rows it has drawn only a batch at
+ * a time, and leaves the rest of them blank until it is scrolled, so the
+ * hymns about the query come in as a new list, drawn whole. On the home list a row pushes
  * its hymn; the results stay mounted under it, hidden (`visibility`), so no
  * touch reaches them and assistive technology does not see them, and
  * Back returns to them at the same scroll place. On a hymn page a row puts
@@ -130,7 +134,7 @@ export function Results({ here }: { readonly here: boolean }) {
     >
       {shown !== '' && (
         <ResultList
-          key={shown}
+          key={`${shown} ${about.map((hymn) => hymn.number).join(' ')}`}
           rows={rows}
           opening={opening}
           empty={`No hymn matches “${shown}”.`}
