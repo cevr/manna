@@ -78,7 +78,11 @@ voices sound, named and placed on the melody note where it changes.
   signature writes, the 15 major and 15 minor keys from seven flats to seven
   sharps (`Key`; no E# major, no Db minor), so every degree spells with at
   most two accidentals. A member bass whose interval's letter would take three
-  accidentals is spelled as its degree in the key instead. A hymn's key is
+  accidentals is spelled as its degree in the key instead. A root or bass
+  then named with two accidentals, or as Fb, E#, B# or Cb, is named as a
+  guitarist plays it, in every key and the key's own chords too: the natural
+  on its pitch, else one sharp or flat (E7/B, not Fb7/Cb; B in E-flat minor,
+  not Cb). A hymn's key is
   its file's signature, minor where the signature says so; the files leave
   that flag unset, so a hymn read in a major key whose music closes on its vi
   minor chord is in the relative minor, its chords counted from that tonic,

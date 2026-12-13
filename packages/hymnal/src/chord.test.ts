@@ -175,19 +175,35 @@ const fromMajor = (chord: Chord.Chord): Chord.Chord =>
     ? { root: (chord.root + 9) % 12, quality: chord.quality }
     : { root: (chord.root + 9) % 12, quality: chord.quality, bass: (chord.bass + 9) % 12 };
 
+/** A note's name as a guitarist plays it: a natural where one sounds, else one sharp or flat, as the written name leaned. */
+const plain = (name: string): string => {
+  if (name.length <= 2 && !['Fb', 'E#', 'B#', 'Cb'].includes(name)) return name;
+  const pc = pitchOf(name);
+  const natural = NATURALS.indexOf(pc);
+  if (natural >= 0) return LETTERS[natural] ?? '?';
+  return name.includes('#')
+    ? `${LETTERS[NATURALS.indexOf(pc - 1)]}#`
+    : `${LETTERS[NATURALS.indexOf((pc + 1) % 12)]}b`;
+};
+
 /**
  * The symbol a score writes, by letter arithmetic alone: the root on its
  * degree's letter (a raised diminished root on the letter below), a member
  * bass on the letter its interval gives unless that takes three accidentals,
  * any other bass on its degree's letter; a minor key as its relative major.
+ * Root and bass are then named as a guitarist plays them (`plain`), a member
+ * bass on the letter its interval gives from the plain root.
  */
 const expected = (key: Chord.Key, chord: Chord.Chord): string => {
   if (key.minor) return expected(relativeMajor(key), fromMajor(chord));
   const tonicLetter = LETTERS.indexOf(key.tonic[0] ?? 'C');
   const tonic = pitchOf(key.tonic);
   const degreeLetter = (degree: number) => tonicLetter + (DEGREE_LETTERS[degree] ?? 0);
-  const rootLetter = degreeLetter(leadsUp(key, chord) ? chord.root - 1 : chord.root);
-  const root = onLetter(rootLetter, tonic + chord.root) ?? '?';
+  const root = plain(
+    onLetter(degreeLetter(leadsUp(key, chord) ? chord.root - 1 : chord.root), tonic + chord.root) ??
+      '?',
+  );
+  const rootLetter = LETTERS.indexOf(root[0] ?? 'C');
   const symbol = `${root}${SUFFIXES[chord.quality]}`;
   if (chord.bass === undefined) return symbol;
   const pc = tonic + chord.bass;
@@ -195,7 +211,7 @@ const expected = (key: Chord.Key, chord: Chord.Chord): string => {
     ([semitones]) => semitones === (chord.bass! - chord.root + 12) % 12,
   );
   const asMember = member === undefined ? undefined : onLetter(rootLetter + member[1], pc);
-  return `${symbol}/${asMember ?? onLetter(degreeLetter(chord.bass), pc) ?? '?'}`;
+  return `${symbol}/${plain(asMember ?? onLetter(degreeLetter(chord.bass), pc) ?? '?')}`;
 };
 
 /** What is wrong with a chord's symbol in a key: none when it is the one a score writes. */
@@ -298,7 +314,7 @@ describe('Chord.format', () => {
       expect(Chord.format({ root: 1, quality: 'dim', bass: 4 }, major('F'))).toBe('F#dim/A');
       expect(Chord.format({ root: 8, quality: 'dim7' }, major('Ab'))).toBe('Edim7');
       expect(Chord.format({ root: 1, quality: 'dim', bass: 4 }, major('G'))).toBe('G#dim/B');
-      expect(Chord.format({ root: 0, quality: '', bass: 8 }, major('Ab'))).toBe('Ab/Fb');
+      expect(Chord.format({ root: 0, quality: '', bass: 8 }, major('Ab'))).toBe('Ab/E');
     }),
   );
 
@@ -317,6 +333,37 @@ describe('Chord.format', () => {
         );
         expect(wrong.slice(0, 10)).toEqual([]);
         expect(KEYS.length).toBe(30);
+      }),
+  );
+
+  it.effect(
+    'names root and bass as a guitarist plays them: no double sharp or flat, no Fb, E#, B# or Cb, the key own chords too',
+    () =>
+      Effect.sync(() => {
+        const major = (tonic: Extract<Chord.Key, { minor: false }>['tonic']) =>
+          ({ tonic, minor: false }) as const;
+        expect(Chord.format({ root: 1, quality: '' }, major('Db'))).toBe('D');
+        expect(Chord.format({ root: 3, quality: '' }, major('Db'))).toBe('E');
+        expect(Chord.format({ root: 3, quality: '7', bass: 10 }, major('Db'))).toBe('E7/B');
+        expect(Chord.format({ root: 8, quality: 'dim' }, major('F#'))).toBe('Ddim');
+        expect(Chord.format({ root: 6, quality: 'm7' }, major('F#'))).toBe('Cm7');
+        expect(Chord.format({ root: 11, quality: 'dim' }, major('F#'))).toBe('Fdim');
+        expect(Chord.format({ root: 5, quality: '' }, major('Gb'))).toBe('B');
+        const awkward = /^(?:[A-G](?:##|bb)|Fb|E#|B#|Cb)$/;
+        const names = KEYS.flatMap((key) =>
+          Array.from({ length: 12 }, (_, root) => root).flatMap((root) =>
+            Chord.Quality.literals.flatMap((quality) =>
+              [undefined, ...Array.from({ length: 12 }, (_, bass) => bass)].map((bass) =>
+                Chord.format(bass === undefined ? { root, quality } : { root, quality, bass }, key),
+              ),
+            ),
+          ),
+        );
+        const notes = names.flatMap((name) => {
+          const [chord = '', bass] = name.split('/');
+          return [/^[A-G][#b]*/.exec(chord)?.[0] ?? chord, ...(bass === undefined ? [] : [bass])];
+        });
+        expect(notes.filter((note) => awkward.test(note) || note.length > 2)).toEqual([]);
       }),
   );
 
@@ -365,7 +412,7 @@ describe('Chord.format', () => {
           { root: 7, quality: 'dim7' },
           { root: 2, quality: 'm7', bass: 0 },
         ].map((chord) => Chord.format(chord as Chord.Chord, ebm));
-        expect(names).toEqual(['Ebm', 'Cb', 'Db7', 'Bbdim7', 'Fm7/Eb']);
+        expect(names).toEqual(['Ebm', 'B', 'Db7', 'Bbdim7', 'Fm7/Eb']);
         expect(MAJORS.map((_, i): string => Chord.keyFromSignature(i - 7, false).tonic)).toEqual(
           MAJORS,
         );

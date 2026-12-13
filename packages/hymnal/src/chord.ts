@@ -474,6 +474,24 @@ const SUFFIX: Record<Quality, string> = {
   '7sus4': '7sus4',
 };
 
+/** Whether a guitarist reads a note's name as another note's: a double sharp or flat, Fb, E#, B# or Cb. */
+const awkward = (name: string): boolean =>
+  name.length > 2 || ['Fb', 'E#', 'B#', 'Cb'].includes(name);
+
+/**
+ * A note's name as a guitarist plays it: the name itself, unless it is
+ * awkward; then the natural on its pitch (Ebb is D, Fb is E, B# is C), else
+ * the sharp or flat it leaned to (C## is D, E## is F#, Fbb is Eb).
+ */
+const plainly = (name: string): string => {
+  if (!awkward(name)) return name;
+  const pc = pitchClass(name);
+  const natural = NATURAL.findIndex((n) => n === pc);
+  if (natural >= 0) return written(natural, pc);
+  const below = NATURAL.findIndex((n) => n === mod12(pc - 1));
+  return written(name.includes('#') ? below : below + 1, pc);
+};
+
 /**
  * A chord's symbol in a key: "Gm7/Bb". It is spelled in the major key the
  * key's signature writes, so a minor key and its relative major name every
@@ -481,20 +499,23 @@ const SUFFIX: Record<Quality, string> = {
  * degree there (a diminished chord on a raised degree from the degree below,
  * G#dim in G, F#dim in G minor); a bass that is one of the chord's notes is
  * spelled from the root's letter by its interval (G/B in E-flat, not G/Cb),
- * any other from the key.
+ * any other from the key. Root and bass are named as a guitarist plays them
+ * (`plainly`), in every key, its own chords too: E7/B, not Fb7/Cb; B in
+ * E-flat minor, not Cb.
  */
 export const format = (chord: Chord, key: Key): string => {
   const { home, from } = signatureOf(key);
-  const letter = letterIndex(home.tonic) + rootSteps({ ...chord, root: mod12(from + chord.root) });
   const pc = (degree: number) => mod12(pitchClass(key.tonic) + degree);
-  const symbol = `${written(letter, pc(chord.root))}${SUFFIX[chord.quality]}`;
+  const steps = letterIndex(home.tonic) + rootSteps({ ...chord, root: mod12(from + chord.root) });
+  const root = plainly(written(steps, pc(chord.root)));
+  const symbol = `${root}${SUFFIX[chord.quality]}`;
   if (chord.bass === undefined) return symbol;
   const interval = mod12(chord.bass - chord.root);
   const member = intervalsOf(chord.quality).includes(interval)
-    ? written(letter + intervalSteps(chord.quality, interval), pc(chord.bass))
+    ? written(letterIndex(root) + intervalSteps(chord.quality, interval), pc(chord.bass))
     : undefined;
   const bass = member !== undefined && member.length <= 3 ? member : spell(key, chord.bass);
-  return `${symbol}/${bass}`;
+  return `${symbol}/${plainly(bass)}`;
 };
 
 /** The key a MIDI key signature names. */

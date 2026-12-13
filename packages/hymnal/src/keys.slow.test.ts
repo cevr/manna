@@ -147,9 +147,56 @@ describe('the compiled hymns: chord names in a minor key', () => {
         const names = new Set(placed(hymn!).map((chord) => Chord.format(chord, key)));
         expect(key).toEqual({ tonic: 'Eb', minor: true });
         expect(
-          ['Ebm', 'Ebm7', 'Bbm', 'Ab', 'Db', 'Gb', 'Cb'].filter((name) => !names.has(name)),
+          ['Ebm', 'Ebm7', 'Bbm', 'Ab', 'Db', 'Gb', 'B'].filter((name) => !names.has(name)),
         ).toEqual([]);
         expect([...names].filter((name) => name.includes('#'))).toEqual([]);
+      }),
+  );
+});
+
+/** A root or bass a guitarist reads as another note: a double sharp or flat, Fb, E#, B# or Cb. */
+const AWKWARD = /^(?:[A-G](?:##|bb)|Fb|E#|B#|Cb)$/;
+
+/** Whether a chord's name has an awkward root or bass. */
+const awkward = (name: string): boolean => {
+  const [symbol = '', bass] = name.split('/');
+  const root = /^[A-G][#b]*/.exec(symbol)?.[0] ?? symbol;
+  return AWKWARD.test(root) || (bass !== undefined && AWKWARD.test(bass));
+};
+
+/** Every played key a transpose of -5..6 and a capo of 0..11 reach, one per setting. */
+const settings = (key: Chord.Key): Chord.Key[] =>
+  Array.from({ length: 12 * 12 }, (_, i) => above(key, Math.floor(i / 12) - 5 - (i % 12)));
+
+/** A hymn's chord names at every setting, both levels, each distinct chord once per setting. */
+const namesOf = (hymn: Hymn): { readonly key: Chord.Key; readonly name: string }[] => {
+  const chords = [
+    ...new Map(
+      placed(hymn).map((chord) => [`${chord.root}:${chord.quality}:${chord.bass}`, chord]),
+    ).values(),
+  ];
+  return settings(hymn.key).flatMap((key) =>
+    chords.map((chord) => ({ key, name: Chord.format(chord, key) })),
+  );
+};
+
+describe('the compiled hymns: chord names a guitarist plays', () => {
+  it.effect(
+    'names no chord at either level, at any transpose and capo, with a double sharp or flat or an Fb, E#, B# or Cb root or bass',
+    () =>
+      Effect.gen(function* () {
+        const hymns = yield* compiled;
+        const named = hymns.flatMap((hymn) =>
+          namesOf(hymn).map((one) => ({ ...one, number: hymn.number })),
+        );
+        const wrong = new Set(
+          named
+            .filter((one) => awkward(one.name))
+            .map((one) => `${one.number} ${one.key.tonic}${one.key.minor ? 'm' : ''}: ${one.name}`),
+        );
+        expect(hymns.length).toBe(695);
+        expect(named.length).toBeGreaterThan(1_000_000);
+        expect([...wrong].slice(0, 10)).toEqual([]);
       }),
   );
 });
