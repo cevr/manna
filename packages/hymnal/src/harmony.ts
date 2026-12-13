@@ -184,24 +184,41 @@ const overlap = (a: { start: number; end: number }, b: { start: number; end: num
   Math.min(a.end, b.end) - Math.max(a.start, b.start);
 
 /**
- * Whether a guitar chord the guitar named (`named`) sounds a semitone
- * against a melody note held half a beat or more under it where every full
- * chord under that note, played plain, does not: a clash the music does not
- * have.
+ * The melody notes held half a beat or more under a guitar chord the guitar
+ * named (`named`) that it sounds a semitone against, where every full chord
+ * under the note, played plain, does not: clashes the music does not have.
  */
-const clashing = (score: Score, full: readonly Span[], span: Span): boolean => {
+const clashing = (score: Score, full: readonly Span[], span: Span) => {
   const half = score.ticksPerBeat / 2;
   const tonic = tonicOf(score);
-  if (span.named !== true) return false;
-  return score.melody
-    .filter((note) => overlap(note, span) >= half)
-    .some((note) => {
-      const sung = note.key - tonic;
-      const plainFits = full
-        .filter((f) => overlap(f, note) > 0)
-        .every((f) => !Chord.clashes(Chord.simplify(f.chord), sung));
-      return plainFits && Chord.clashes(span.chord, sung);
-    });
+  if (span.named !== true) return [];
+  return score.melody.filter((note) => {
+    if (overlap(note, span) < half) return false;
+    const sung = note.key - tonic;
+    const plainFits = full
+      .filter((f) => overlap(f, note) > 0)
+      .every((f) => !Chord.clashes(Chord.simplify(f.chord), sung));
+    return plainFits && Chord.clashes(span.chord, sung);
+  });
+};
+
+/**
+ * The named chords to play plain for one clash: those sounding under the
+ * clashing note, else, where a named chord ran on over it (a neighbor it
+ * absorbed), those under the guitar chord that clashes.
+ */
+const culprits = (
+  strummed: readonly Span[],
+  span: Span,
+  note: { start: number; end: number },
+): number[] => {
+  const named = (under: { start: number; end: number }) =>
+    strummed.flatMap((s, i) => (s.named === true && overlap(s, under) > 0 ? [i] : []));
+  const atNote = named({
+    start: Math.max(note.start, span.start),
+    end: Math.min(note.end, span.end),
+  });
+  return atNote.length > 0 ? atNote : named(span);
 };
 
 /**
@@ -254,10 +271,10 @@ export const chords = (score: Score, from: number, to: number, level: Level): Sp
   const source = read(dropPedals(sampled, beat));
   const plain = new Set<number>();
   for (;;) {
-    const guitar = dropShort(dropNeighbors(merge(strum(source, plain)), beat), beat / 2);
-    const wrong = guitar.filter((span) => clashing(score, full, span));
-    const named = source.flatMap((span, i) =>
-      !plain.has(i) && wrong.some((w) => overlap(w, span) > 0) ? [i] : [],
+    const strummed = strum(source, plain);
+    const guitar = dropShort(dropNeighbors(merge(strummed), beat), beat / 2);
+    const named = guitar.flatMap((span) =>
+      clashing(score, full, span).flatMap((note) => culprits(strummed, span, note)),
     );
     if (named.length === 0) return guitar;
     for (const i of named) plain.add(i);
