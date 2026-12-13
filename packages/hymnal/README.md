@@ -84,8 +84,8 @@ voices sound, named and placed on the melody note where it changes.
   minor chord is in the relative minor, its chords counted from that tonic,
   and sounds and transposes as before (`src/keys.slow.test.ts`). A minor key
   names every chord as its relative major does, on the same signature (Eb in
-  E minor as in G major), and on the pitch where two signatures tie it is D#
-  minor, the relative of F# major.
+  E minor as in G major); on the pitch where two signatures tie it is Eb
+  minor, spelled as G-flat major.
 
 `bun run chart <file.mid> [verses] [full|guitar]` prints one verse's chords
 note by note, to check a file by eye against the printed hymn. `bun run split

@@ -92,20 +92,23 @@ const placed = (hymn: Hymn): Chord.Chord[] =>
       : [],
   );
 
+/** The minor tonics the signatures name, from seven flats to seven sharps. */
+const MINORS = ['Ab', 'Eb', 'Bb', 'F', 'C', 'G', 'D', 'A', 'E', 'B', 'F#', 'C#', 'G#', 'D#', 'A#'];
+
 /** The key `semitones` above `key`, as the app transposes and capos: the key itself at an octave. */
 const above = (key: Chord.Key, semitones: number): Chord.Key =>
   semitones % 12 === 0 ? key : Chord.keyOnPitch(Chord.pitchClass(key.tonic) + semitones, key.minor);
 
 describe('the compiled hymns: chord names in a minor key', () => {
   it.effect(
-    'names every chord of a minor-keyed hymn, at every key a transpose and capo reach, as its relative major on the same signature does',
+    'names every chord of a minor-keyed hymn, at every key a transpose and capo reach, as the major key on its signature does',
     () =>
       Effect.gen(function* () {
         const hymns = (yield* compiled).filter((hymn) => hymn.key.minor);
         const wrong = hymns.flatMap((hymn) =>
           Array.from({ length: 12 }, (_, semitones) => {
             const minor = above(hymn.key, semitones);
-            const major = Chord.keyOnPitch(Chord.pitchClass(minor.tonic) + 3, false);
+            const major = Chord.keyFromSignature(MINORS.indexOf(minor.tonic) - 7, false);
             return placed(hymn)
               .map((chord) => [
                 Chord.format(chord, minor),
@@ -132,6 +135,21 @@ describe('the compiled hymns: chord names in a minor key', () => {
         expect(names(0)).toEqual(['Eb+', 'Eb']);
         expect(names(2)).toEqual(['F+', 'F']);
         expect(names(-3)).toEqual(['C+', 'C']);
+      }),
+  );
+
+  it.effect(
+    'names Wondrous Love a semitone up in E-flat minor, with flats, as G-flat major does',
+    () =>
+      Effect.gen(function* () {
+        const hymn = (yield* compiled).find((one) => one.number === 162);
+        const key = above(hymn!.key, 1);
+        const names = new Set(placed(hymn!).map((chord) => Chord.format(chord, key)));
+        expect(key).toEqual({ tonic: 'Eb', minor: true });
+        expect(
+          ['Ebm', 'Ebm7', 'Bbm', 'Ab', 'Db', 'Gb', 'Cb'].filter((name) => !names.has(name)),
+        ).toEqual([]);
+        expect([...names].filter((name) => name.includes('#'))).toEqual([]);
       }),
   );
 });

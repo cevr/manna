@@ -508,12 +508,13 @@ export const keyFromSignature = (fifths: number, minor: boolean): Key => {
 /**
  * The key on a tonic pitch class (0 = C), as a signature names it: the
  * spelling with fewer accidentals in its signature (Db major, C# minor), and
- * the six sharps of F# major and its relative D# minor where the two
- * spellings tie, so a key and its relative always share a signature.
+ * F# major and Eb minor where the two spellings tie, the names a guitarist's
+ * chart writes; a minor key's chords are still spelled on its own signature
+ * (Eb minor's as G-flat major's).
  */
 export const keyOnPitch = (pc: number, minor: boolean): Key => {
   const names: readonly string[] = minor ? MINOR_BY_FIFTHS : MAJOR_BY_FIFTHS;
-  const tied = minor ? 'D#' : 'F#';
+  const tied = minor ? 'Eb' : 'F#';
   const at = names
     .map((tonic, i) => ({ tonic, fifths: Math.abs(i - 7) }))
     .filter(({ tonic }) => pitchClass(tonic) === mod12(pc))

@@ -333,7 +333,7 @@ describe('Chord.format', () => {
       expect(Chord.keyOnPitch(1, false)).toEqual(Db);
       expect(Chord.keyOnPitch(1, true)).toEqual({ tonic: 'C#', minor: true });
       expect(Chord.keyOnPitch(6, false)).toEqual({ tonic: 'F#', minor: false });
-      expect(Chord.keyOnPitch(3, true)).toEqual({ tonic: 'D#', minor: true });
+      expect(Chord.keyOnPitch(3, true)).toEqual({ tonic: 'Eb', minor: true });
       expect(Chord.keyOnPitch(8, true)).toEqual({ tonic: 'G#', minor: true });
       const all = Array.from({ length: 24 }, (_, i) => Chord.keyOnPitch(i % 12, i >= 12));
       expect(all.filter((key) => !Schema.is(Chord.Key)(key))).toEqual([]);
@@ -344,14 +344,28 @@ describe('Chord.format', () => {
   );
 
   it.effect(
-    'names a minor key on the signature of the major key a minor third above, the tie too',
+    'names a minor key on the signature of the major key a minor third above, but Eb minor at the tie, spelled as G-flat major',
     () =>
       Effect.sync(() => {
         const pairs = Array.from({ length: 12 }, (_, pc) => [
           Chord.keyOnPitch(pc + 9, true),
           Chord.relativeMinor(Chord.keyOnPitch(pc, false)),
         ]);
-        expect(pairs.filter(([a, b]) => a?.tonic !== b?.tonic)).toEqual([]);
+        expect(pairs.filter(([a, b]) => a?.tonic !== b?.tonic)).toEqual([
+          [
+            { tonic: 'Eb', minor: true },
+            { tonic: 'D#', minor: true },
+          ],
+        ]);
+        const ebm = Chord.keyOnPitch(3, true);
+        const names = [
+          { root: 0, quality: 'm' },
+          { root: 8, quality: '' },
+          { root: 10, quality: '7' },
+          { root: 7, quality: 'dim7' },
+          { root: 2, quality: 'm7', bass: 0 },
+        ].map((chord) => Chord.format(chord as Chord.Chord, ebm));
+        expect(names).toEqual(['Ebm', 'Cb', 'Db7', 'Bbdim7', 'Fm7/Eb']);
         expect(MAJORS.map((_, i): string => Chord.keyFromSignature(i - 7, false).tonic)).toEqual(
           MAJORS,
         );
