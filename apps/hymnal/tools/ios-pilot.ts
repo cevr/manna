@@ -78,6 +78,72 @@ const screenshot = async (name: string, pointWidth: number) => {
   return { png, width, height, scale, at };
 };
 
+/** The rows a raw snapshot holds, each as one JSON line. */
+const rawNodes = async (): Promise<Node[]> =>
+  (await drive(['snapshot', '--raw']))
+    .split('\n')
+    .filter((l) => l.startsWith('{"index"'))
+    .map((l) => JSON.parse(l));
+
+/** The find's test seam in the simulator's copy of the app: a file in its documents holding how long to hold back the hymns about the query, in ms (`find/pause.ios.ts`). */
+const pauseSeam = async () =>
+  `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout.toString().trim()}/Documents/hymnal-about-pause`;
+
+/**
+ * The results of "love" dragged slowly up 300 points over 5 s, begun once
+ * the typing ends, the app opened afresh holding the hymns about the query
+ * back `pause` ms by the find's test seam (none: the shipped `PAUSE`):
+ * whether those hymns had come before the drag, whether they came, and the
+ * top row once the list rests.
+ */
+const draggedResults = async (pause: number | undefined) => {
+  const seam = await pauseSeam();
+  if (pause === undefined)
+    await Bun.file(seam)
+      .delete()
+      .catch(() => undefined);
+  else await Bun.write(seam, String(pause));
+  await open();
+  const search = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
+  await drive(['press', `@${search?.ref ?? 'none'}`]);
+  await Bun.sleep(1200);
+  await drive(['type', 'love']);
+  const early = (await rawNodes()).some((n) => n.label === 'Hymns about this');
+  await drive(['gesture', 'pan', '200', '480', '0', '-300', '5000']);
+  await Bun.sleep(2000);
+  const ns = await rawNodes();
+  const top = ns
+    .filter((n) => (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > 50 && (n.rect?.y ?? 0) < 874)
+    .filter(
+      (n) =>
+        (n.type === 'Link' && /^\d+, /.test(n.label ?? '')) ||
+        n.label === 'Hymns about this' ||
+        n.label === 'More matches',
+    )
+    .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0];
+  return {
+    early,
+    came: ns.some((n) => n.label === 'Hymns about this'),
+    top: `${top?.label?.split(',')[0] ?? 'none'}@${Math.round(top?.rect?.y ?? 0)}`,
+  };
+};
+
+/** The hymns about the query coming in during a slow drag of the results (held back 4 s by the test seam) leave the list following the finger to the drag's end: it rests where the same drag rests with them in before it began, as v2's does. */
+const dragThroughAbout = async () => {
+  const before = await draggedResults(undefined);
+  const during = await draggedResults(4000);
+  await Bun.file(await pauseSeam()).delete();
+  report(
+    "find: the hymns about the query coming in during a drag of the results leave the list following the finger to the drag's end",
+    before.came &&
+      during.came &&
+      !during.early &&
+      before.top !== 'none@0' &&
+      during.top === before.top,
+    `in before the drag: rests at ${before.top}; in during it (came before it ${during.early}, came ${during.came}): rests at ${during.top}`,
+  );
+};
+
 let failed = 0;
 const report = (name: string, ok: boolean, seen: string) => {
   if (!ok) failed++;
@@ -264,6 +330,7 @@ try {
   await playerChecks({ udid, drive, screenshot, report, open });
   await dialsChecks({ udid, drive, screenshot, report, open });
   await findChecks({ udid, drive, screenshot, report, open });
+  await dragThroughAbout();
   await nowMarkChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
