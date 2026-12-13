@@ -10,31 +10,56 @@
  * 3 renders a route switch in a transition about a millisecond a frame, so
  * every element the page draws delays the push the tap asked for. The words are set at the reader's size, font
  * and spacing (`src/reader/reading.ts`).
+ *
+ * While the player plays this hymn, the page follows it (`follow/`): the
+ * sung line is selected and its syllables muted with the sung one in the
+ * accent (a line with no syllable times lit whole on a soft tint), and the
+ * page scrolls each line in before it is sung. The sung words are the held
+ * seek's area (`SeekArea`), the chosen line outlined in the accent and its
+ * chosen word underlined.
  */
 
 import * as Chord from '@manna/hymnal/chord';
 import { useAtomValue } from '@effect/atom-react';
 import { Option } from 'effect';
 import bundled from 'virtual:hymnal-chords';
-import { Fragment, useMemo } from 'react';
+import { Fragment, type RefCallback, useMemo } from 'react';
 
 import { chordBook, hasChords, type HymnChords, playedKey } from '~/hymns/chords';
 import type { HymnText } from '~/hymns/hymns';
 import { styled } from '~/hymns/simple';
 import { readingStyle, type ReadingStyle } from '~/reader/reading';
 
+import { currentOf, sungName } from '../follow/current';
+import { PAGE_FOOT, PAGE_TOP, type Paint, useLineFollow } from '../follow/follow';
+import { WithIntro } from '../follow/Intro';
 import { FavouriteButton } from '../lists/FavouriteButton';
 import { settings } from '../state/store';
 import { sansFamily, serifFamily } from '../ui/platform';
 import { AboutLine } from './AboutLine';
 import { KeepAwake } from './KeepAwake';
 import { type Box, type LineWord, pageOf, type PageSection } from './lines';
+import { SeekArea } from './SeekArea';
+import { useSeekTreatment, type WordSeek } from './seek';
+import { firstLines } from '~/reader/sung-lines';
 
 const book = chordBook(bundled);
 
 const hymnKeyAtRest: Chord.Key = { tonic: 'C', minor: false };
 
-export function HymnPage({ hymn }: { readonly hymn: HymnText }) {
+export function HymnPage({
+  hymn,
+  seek,
+  pad,
+  page: pageRef,
+}: {
+  readonly hymn: HymnText;
+  readonly seek: WordSeek;
+  /** The held seek's padding over and under the words. */
+  readonly pad: number;
+  /** The article's ref: the follow measures its lines against it. */
+  readonly page: RefCallback<Element>;
+}) {
   const on = useAtomValue(settings.chords);
   const chordStyle = useAtomValue(settings.chordStyle);
   const placement = useAtomValue(settings.effectivePlacement(hymn.number));
@@ -58,16 +83,18 @@ export function HymnPage({ hymn }: { readonly hymn: HymnText }) {
     onSome: (c: HymnChords) => playedKey(c.key, move),
   });
   const page = useMemo(() => pageOf(hymn, words, chords), [hymn, words, chords]);
+  const firsts = useMemo(() => firstLines(hymn.sections), [hymn.sections]);
   return (
     <article
+      ref={pageRef}
       style={{
         display: 'flex',
         flexDirection: 'column',
         gap: 24,
         paddingLeft: 20,
         paddingRight: 20,
-        paddingTop: 8,
-        paddingBottom: 48,
+        paddingTop: PAGE_TOP + pad,
+        paddingBottom: PAGE_FOOT + pad,
       }}
     >
       <KeepAwake />
@@ -113,9 +140,17 @@ export function HymnPage({ hymn }: { readonly hymn: HymnText }) {
           No chords for this hymn yet.
         </p>
       )}
-      {page.map((section, k) => (
-        <SectionView key={k} section={section} text={text} chordKey={key} />
-      ))}
+      <SeekArea seek={seek}>
+        {page.map((section, k) => (
+          <SectionView
+            key={k}
+            section={section}
+            first={firsts[k] ?? 0}
+            text={text}
+            chordKey={key}
+          />
+        ))}
+      </SeekArea>
     </article>
   );
 }
@@ -128,10 +163,13 @@ const sectionLook = (kind: PageSection['kind']) => {
 
 function SectionView({
   section,
+  first,
   text,
   chordKey,
 }: {
   readonly section: PageSection;
+  /** Its first line's place in the hymn as sung, from 0. */
+  readonly first: number;
   readonly text: ReadingStyle;
   readonly chordKey: Chord.Key;
 }) {
@@ -149,7 +187,7 @@ function SectionView({
       </h2>
       <div style={{ display: 'flex', flexDirection: 'column', ...sectionLook(section.kind) }}>
         {section.lines.map((line, l) => (
-          <Line key={l} words={line} text={text} chordKey={chordKey} />
+          <Line key={l} index={first + l} words={line} text={text} chordKey={chordKey} />
         ))}
       </div>
     </div>
@@ -170,15 +208,76 @@ const hangOf = (w: number, text: ReadingStyle) => {
   return 0;
 };
 
+/** Each word's first syllable's place in the line, from 0. */
+const startsOf = (words: ReadonlyArray<LineWord>): ReadonlyArray<number> => {
+  const starts: number[] = [];
+  let at = 0;
+  for (const word of words) {
+    starts.push(at);
+    at += word.syllables.length;
+  }
+  return starts;
+};
+
+/** A syllable's look as the follow paints it: the accent, muted, or none (the line's own colour). */
+const paintLook = (paint: Paint) => {
+  if (paint === 'accent') return { color: 'var(--accent)' };
+  if (paint === 'muted') return { color: 'var(--muted)' };
+  return {};
+};
+
+/** The held seek's chosen word: the accent, underlined in it. */
+const chosenLook = {
+  color: 'var(--accent)',
+  textDecorationLine: 'underline',
+  textDecorationColor: 'var(--accent)',
+} as const;
+
+/**
+ * The line's look in the follow and the held seek: lit whole (the accent on
+ * a soft tint, the tint alone during a count-in) when sung with no syllable
+ * times, and outlined in the accent while the held seek chooses it.
+ */
+const markedLook = (whole: boolean, counting: boolean, chosen: boolean) => ({
+  ...(whole && { backgroundColor: 'var(--soft)' }),
+  ...(whole && !counting && { color: 'var(--accent)' }),
+  ...(chosen && {
+    outlineWidth: 2,
+    outlineStyle: 'solid' as const,
+    outlineOffset: 2,
+    outlineColor: 'var(--accent)',
+    borderRadius: 4,
+  }),
+});
+
+/** How a line's syllables are drawn: each one's paint by its place in the line, and whether word `w` is the held seek's choice. */
+interface Marking {
+  readonly paint: (syllable: number) => Paint;
+  readonly chosen: (w: number) => boolean;
+  /** Whether any syllable is painted or any word chosen: else the words are plain text runs. */
+  readonly any: boolean;
+}
+
 function Line({
+  index,
   words,
   text,
   chordKey,
 }: {
+  /** The line's place in the hymn as sung, from 0: its mark in the follow and the held seek. */
+  readonly index: number;
   readonly words: ReadonlyArray<LineWord>;
   readonly text: ReadingStyle;
   readonly chordKey: Chord.Key;
 }) {
+  const follow = useLineFollow(index);
+  const seek = useSeekTreatment(index);
+  const starts = startsOf(words);
+  const marking: Marking = {
+    paint: follow.paint,
+    chosen: seek.word,
+    any: (follow.marked && !follow.whole) || seek.line,
+  };
   const look = {
     margin: 0,
     paddingLeft: text.indent,
@@ -186,57 +285,85 @@ function Line({
     lineHeight: `${text.words.lineHeight}px`,
     fontFamily: fontFamily(text.font),
     color: 'var(--ink)',
+    ...markedLook(follow.whole, follow.counting, seek.line),
   } as const;
+  const state = currentOf(follow.marked);
   if (!words.some((word) => Option.isSome(word.boxes)))
     return (
-      <p
-        aria-label={words.map((word) => word.syllables.join('')).join(' ')}
-        style={{ ...look, textIndent: -text.indent }}
-      >
-        {words.map((word, w) => (
-          <Fragment key={w}>
-            {w > 0 && ' '}
-            <Word syllables={word.syllables} />
-          </Fragment>
-        ))}
-      </p>
+      <WithIntro index={index}>
+        <p
+          ref={follow.ref}
+          data-testid="line"
+          {...state}
+          aria-label={sungName(
+            words.map((word) => word.syllables.join('')).join(' '),
+            follow.marked,
+          )}
+          style={{ ...look, textIndent: -text.indent }}
+        >
+          {words.map((word, w) => (
+            <Fragment key={w}>
+              {w > 0 && ' '}
+              <Word syllables={word.syllables} from={starts[w] ?? 0} w={w} marking={marking} />
+            </Fragment>
+          ))}
+        </p>
+      </WithIntro>
     );
   return (
-    <p
-      style={{
-        ...look,
-        display: 'flex',
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        ...boxedLook,
-      }}
-    >
-      {words.map((word, w) => (
-        <span
-          key={w}
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'flex-end',
-            marginLeft: hangOf(w, text),
-          }}
-        >
-          {Option.match(word.boxes, {
-            onNone: () => <Syllables syllables={word.syllables} />,
-            onSome: (boxes) =>
-              boxes.map((box, b) => (
-                <ChordBox
-                  key={b}
-                  box={box}
-                  more={b < boxes.length - 1}
-                  text={text}
-                  chordKey={chordKey}
+    <WithIntro index={index}>
+      <p
+        ref={follow.ref}
+        data-testid="line"
+        {...state}
+        style={{
+          ...look,
+          display: 'flex',
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          ...boxedLook,
+        }}
+      >
+        {words.map((word, w) => (
+          <span
+            key={w}
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'flex-end',
+              marginLeft: hangOf(w, text),
+            }}
+          >
+            {Option.match(word.boxes, {
+              onNone: () => (
+                <Syllables
+                  syllables={word.syllables}
+                  from={starts[w] ?? 0}
+                  w={w}
+                  marking={marking}
                 />
-              )),
-          })}
-        </span>
-      ))}
-    </p>
+              ),
+              onSome: (boxes) =>
+                boxes.map((box, b) => (
+                  <ChordBox
+                    key={b}
+                    box={box}
+                    more={b < boxes.length - 1}
+                    text={text}
+                    chordKey={chordKey}
+                    from={
+                      (starts[w] ?? 0) +
+                      boxes.slice(0, b).reduce((n, before) => n + before.syllables.length, 0)
+                    }
+                    w={w}
+                    marking={marking}
+                  />
+                )),
+            })}
+          </span>
+        ))}
+      </p>
+    </WithIntro>
   );
 }
 
@@ -246,22 +373,49 @@ const hyphen = (
   </span>
 );
 
+/** Where a run of syllables stands: its first syllable's place in the line, its word's, and the line's marking. */
+interface Placed {
+  readonly from: number;
+  readonly w: number;
+  readonly marking: Marking;
+}
+
 /** A word in a line of text: one that has hyphens held whole, so a line breaks only between words. */
-function Word({ syllables }: { readonly syllables: ReadonlyArray<string> }) {
-  if (syllables.length < 2) return syllables.join('');
+function Word({
+  syllables,
+  from,
+  w,
+  marking,
+}: { readonly syllables: ReadonlyArray<string> } & Placed) {
+  if (syllables.length < 2 && !marking.any) return syllables.join('');
   return (
     <span style={{ whiteSpace: 'nowrap' }}>
-      <Syllables syllables={syllables} />
+      <Syllables syllables={syllables} from={from} w={w} marking={marking} />
     </span>
   );
 }
 
-/** A word's syllables with a muted hyphen between, as plain text runs: one element for each hyphen only. */
-function Syllables({ syllables }: { readonly syllables: ReadonlyArray<string> }) {
+/**
+ * A word's syllables with a muted hyphen between, as plain text runs: one
+ * element for each hyphen only. On the sung line, or the held seek's, each
+ * syllable is a run of its own in its paint, the chosen word underlined.
+ */
+function Syllables({
+  syllables,
+  from,
+  w,
+  marking,
+}: { readonly syllables: ReadonlyArray<string> } & Placed) {
+  const chosen = marking.chosen(w);
   return syllables.map((syllable, s) => (
     <Fragment key={s}>
       {s > 0 && hyphen}
-      {syllable}
+      {(marking.any && (
+        <span style={{ ...paintLook(marking.paint(from + s)), ...(chosen && chosenLook) }}>
+          {syllable}
+        </span>
+      )) ||
+        syllable}
     </Fragment>
   ));
 }
@@ -271,12 +425,15 @@ function ChordBox({
   more,
   text,
   chordKey,
+  from,
+  w,
+  marking,
 }: {
   readonly box: Box;
   readonly more: boolean;
   readonly text: ReadingStyle;
   readonly chordKey: Chord.Key;
-}) {
+} & Placed) {
   const names = box.chords.map((chord) => Chord.format(chord, chordKey)).join(' ');
   return (
     <span style={{ display: 'flex', flexDirection: 'column' }}>
@@ -295,7 +452,7 @@ function ChordBox({
       </span>
       <span style={{ display: 'flex', flexDirection: 'row' }}>
         <span aria-label={box.syllables.join('')}>
-          <Syllables syllables={box.syllables} />
+          <Syllables syllables={box.syllables} from={from} w={w} marking={marking} />
         </span>
         {more && hyphen}
       </span>
