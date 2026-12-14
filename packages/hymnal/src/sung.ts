@@ -18,6 +18,7 @@
 
 import type { Midi, Note } from './midi.js';
 import * as Score from './score.js';
+import * as Syllables from './syllables.js';
 
 /** A file with no tempo event plays at 120 quarter notes a minute (`midi.ts`). */
 const DEFAULT_TEMPO = 500_000;
@@ -46,9 +47,24 @@ export interface Sung {
 const byStart = (notes: ReadonlyArray<Note>) =>
   [...notes].sort((a, b) => a.start - b.start || a.key - b.key);
 
-/** A hymn's file as it is sung by a text of `stanzas` stanzas. */
-export const of = (midi: Midi, stanzas: number): Sung => {
-  const read = Score.fromMidi(midi, stanzas);
+/**
+ * The fewest notes a verse's words are sung on: each word's fewest sung
+ * syllables (`Syllables.sungCounts`), as the aligner may lay it.
+ */
+export const need = (lines: ReadonlyArray<string>): number =>
+  lines
+    .flatMap((line) => line.split(/\s+/).filter((token) => /\p{L}/u.test(token)))
+    .reduce((sum, word) => {
+      const counts = Syllables.sungCounts(word);
+      return sum + (counts.length === 0 ? 1 : Math.min(...counts));
+    }, 0);
+
+/**
+ * A hymn's file as it is sung by a text of `stanzas` stanzas, verse 1's words
+ * sung on `syllables` notes at least, where known.
+ */
+export const of = (midi: Midi, stanzas: number, syllables?: number): Sung => {
+  const read = Score.fromMidi(midi, stanzas, syllables);
   const spans = read.verses.spans;
   const played = spans.length;
   const last = spans.at(-1);
@@ -101,7 +117,7 @@ export const of = (midi: Midi, stanzas: number): Sung => {
   return {
     midi: out,
     score: {
-      ...Score.fromMidi(out, stanzas),
+      ...Score.fromMidi(out, stanzas, syllables),
       verses: { spans: sungSpans, exact: read.verses.exact },
     },
     played,

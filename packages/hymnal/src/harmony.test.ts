@@ -193,10 +193,13 @@ describe('Score.findVerses', () => {
     [60, 4],
   ];
   const CLOSING = HYMN.slice(-8);
+  /** `melody` with a rest of `ticks` before note `i`: the organ's lift, a sixth of a beat. */
+  const lift = (melody: ReturnType<typeof file>, i: number, ticks = 64) =>
+    melody.map((note, k) => (k === i - 1 ? { ...note, end: note.end - ticks } : note));
 
   it.effect('starts a one-verse file after an intro that plays the closing phrase', () =>
     Effect.sync(() => {
-      const melody = file(CLOSING, HYMN);
+      const melody = lift(file(CLOSING, HYMN), CLOSING.length);
       expect(Score.findVerses(melody, 1, BAR)).toEqual({
         spans: [{ start: 11 * 384, end: 32 * 384 }],
         exact: true,
@@ -210,13 +213,52 @@ describe('Score.findVerses', () => {
         [65, 2],
         [64, 4],
       ];
-      const melody = file(CLOSING, HYMN, amen);
+      const melody = lift(file(CLOSING, HYMN, amen), CLOSING.length);
       expect(Score.findVerses(melody, 1, BAR)).toEqual({
         spans: [{ start: 11 * 384, end: 38 * 384 }],
         exact: true,
         amen: 32 * 384,
       });
     }),
+  );
+
+  it.effect(
+    'starts a verse on its first note when its closing phrase repeats its opening, a breath after it',
+    () =>
+      Effect.sync(() => {
+        expect(startsOf(Score.findVerses(file(CLOSING, HYMN), 1, BAR))).toEqual([0]);
+        const breath = lift(file(CLOSING, HYMN), CLOSING.length, 24);
+        expect(startsOf(Score.findVerses(breath, 1, BAR))).toEqual([0]);
+      }),
+  );
+
+  it.effect('starts a one-verse file after an intro whose lift is a twentieth of a bar', () =>
+    Effect.sync(() => {
+      const melody = lift(file(CLOSING, HYMN), CLOSING.length, 40);
+      expect(startsOf(Score.findVerses(melody, 1, BAR))).toEqual([11]);
+    }),
+  );
+
+  it.effect(
+    'keeps a lifted opening phrase when the notes after it are too few for the words, else cuts it',
+    () =>
+      Effect.sync(() => {
+        const melody = lift(file(CLOSING, HYMN), CLOSING.length);
+        const notes = CLOSING.length + HYMN.length;
+        expect(startsOf(Score.findVerses(melody, 1, BAR, notes))).toEqual([0]);
+        expect(startsOf(Score.findVerses(melody, 1, BAR, HYMN.length + 1))).toEqual([0]);
+        expect(startsOf(Score.findVerses(melody, 1, BAR, HYMN.length))).toEqual([11]);
+      }),
+  );
+
+  it.effect(
+    'starts a file that plays the tune twice on its first note, though a lift parts them',
+    () =>
+      Effect.sync(() => {
+        expect(startsOf(Score.findVerses(lift(file(HYMN, HYMN), HYMN.length), 1, BAR))).toEqual([
+          0,
+        ]);
+      }),
   );
 
   it.effect('starts a one-verse file on its first note when it opens on its own first line', () =>

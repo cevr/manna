@@ -749,12 +749,16 @@ export const compilePlacements = (
 ): Effect.Effect<Record<Placement.Placement, Hymn>, Midi.MidiParseError | VerseLayoutError> =>
   Effect.gen(function* () {
     const { stanzas, refrain } = yield* versesOf(source);
-    const sung = Sung.of(yield* Midi.parse(source.midi), stanzas.length);
-    const { midi, score } = sung;
     const lastOnly = refrain?.order === 'first-and-last' || refrain?.order === 'after-last';
     const from = lastOnly ? stanzas.length - 1 : 0;
     const tail = (n: number) =>
       refrain === undefined || (lastOnly && n !== from) ? [] : refrain.lines;
+    const sung = Sung.of(
+      yield* Midi.parse(source.midi),
+      stanzas.length,
+      Sung.need([...stanzas[0], ...tail(0)]),
+    );
+    const { midi, score } = sung;
     const spans = score.verses.spans;
     /** The hymn with its timing: each stanza on its verse of the sung file. */
     const timed = (hymn: Mutable<Hymn>, starts: (n: number) => number[][] | undefined): Hymn => {

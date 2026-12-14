@@ -151,11 +151,15 @@ lists the hymns with no chords, and
 `apps/hymnal/src/follow/wordlight.acceptance.slow.test.tsx`,
 `apps/hymnal/src/player/placement.slow.test.tsx`,
 `apps/hymnal/src/player/keyplay.slow.test.ts` and
-`apps/hymnal/scripts/follow.slow.test.ts` play or light every hymn.
+`apps/hymnal/scripts/follow.slow.test.ts` play or light every hymn. Run
+one alone from `apps/hymnal` with `bun test --preload ./src/test/setup.ts
+<file>`: without the setup the hymns' `virtual:hymnal` import is not found.
 `src/underlay-open.slow.test.ts` is the open underlay law: it passes while
 every `LAW` line in `src/underlay-fixture.ts` is still laid off its printed
-page. A fix that lays one as the page does moves it to `HELD` in the same
-commit, where `src/underlay.test.ts` keeps it.
+page, and every `ALONE` hymn's verse 1, read alone, still loses its
+opening. A fix that lays one as the page does moves it to `HELD` in the same
+commit, where `src/underlay.test.ts` keeps it; a verse that keeps its
+opening moves to `OPENINGS` there the same way.
 
 The app reads a hymn through `@manna/hymnal/hymn`, which imports only
 `effect` and `@manna/hymnal/chord` (no Bun, Node or dictionary). A hymn holds

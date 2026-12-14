@@ -75,7 +75,12 @@ const closingKey = (harmony: readonly Note[]): Chord.Key => {
  * equal split in ticks puts every later verse after the tune's last keys and
  * on verse 1's opening keys, in full, gives the read.
  */
-export const findVerses = (melody: readonly Note[], expected: number, bar: number): Verses => {
+export const findVerses = (
+  melody: readonly Note[],
+  expected: number,
+  bar: number,
+  syllables?: number,
+): Verses => {
   const keys = melody.map((note) => note.key);
   const end = melody.at(-1)?.end ?? 0;
   const pause = (i: number) => {
@@ -114,6 +119,12 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   const ENDING = 4;
   /** The notes of a closing Amen, one a syllable, the tune may sing after its last phrase. */
   const AMEN = 2;
+  /**
+   * The bar's share the organ lifts, at least, between an intro's last note and verse 1's
+   * first: a sixth of a beat in 4/4. Over the hymnal's files an intro's lift is 84 to 168
+   * ticks of 384 a beat, the breath after a verse's own opening phrase at most 44.
+   */
+  const LIFT = 1 / 24;
   /** The notes within `REACH` of `center`, after note `after` and before note `before`. */
   const nearby = (center: number, after: number, before = keys.length) =>
     Array.from({ length: 2 * REACH + 1 }, (_, d) => center - REACH + d).filter(
@@ -170,10 +181,16 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   /**
    * Where verse 1 starts in a file read as one verse from its first note: an
    * organ intro playing the tune's closing phrase comes first. The intro ends
-   * at a note `i` at least two bars in, in the first half, when the `OPENING`
-   * or more keys before it are the tune's last keys, or its last keys before a
-   * closing Amen of `AMEN` notes, and every note before that run is a
-   * pickup, played before the first bar line after the file's first note.
+   * at a note `i` at least two bars in, before the half (the tune after an
+   * intro holds the phrase it plays and more), after the organ's `LIFT` (a
+   * verse's own opening phrase, repeated as its close, runs on with a breath),
+   * when the notes from it on are enough for verse 1's `syllables` where the
+   * words are known (an intro is notes beyond the verse; a verse's own opening
+   * phrase cut leaves too few for its words),
+   * when the `OPENING` or more keys before it are the tune's last keys, or its
+   * last keys before a closing Amen of `AMEN` notes, and every note before
+   * that run is a pickup, played before the first bar line after the file's
+   * first note.
    * Of these the one after the longest pause ends the intro, ties to the
    * longest run; with none, verse 1 starts on note 0. Where the run is the
    * tune's last keys before an Amen, the Amen's start comes back too.
@@ -190,6 +207,9 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
     const ends = Array.from({ length: Math.floor(keys.length / 2) }, (_, d) => d + 1).filter(
       (i) =>
         (melody[i]?.start ?? 0) >= 2 * bar &&
+        2 * i < keys.length &&
+        keys.length - i >= (syllables ?? 0) &&
+        (melody[i]?.start ?? 0) - (melody[i - 1]?.end ?? 0) >= LIFT * bar &&
         run(i) >= OPENING &&
         (melody[i - run(i)]?.start ?? 0) <= pickup,
     );
@@ -274,8 +294,11 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   return { spans: spans(starts), exact: false };
 };
 
-/** Reads a hymn's file; `expectedVerses` is the number of verses its text has. */
-export const fromMidi = (midi: Midi, expectedVerses: number): Score => {
+/**
+ * Reads a hymn's file; `expectedVerses` is the number of verses its text has,
+ * `syllables` the fewest notes verse 1's words are sung on, where known.
+ */
+export const fromMidi = (midi: Midi, expectedVerses: number, syllables?: number): Score => {
   const tracks = harmonyTracks(midi);
   const harmony = tracks.flatMap((track) => track.notes).sort((a, b) => a.start - b.start);
   const melody = melodyOf(midi, tracks);
@@ -293,6 +316,6 @@ export const fromMidi = (midi: Midi, expectedVerses: number): Score => {
         : Chord.keyFromSignature(signature.fifths, signature.minor),
     harmony,
     melody,
-    verses: findVerses(melody, expectedVerses, beatsPerBar * midi.ticksPerBeat),
+    verses: findVerses(melody, expectedVerses, beatsPerBar * midi.ticksPerBeat, syllables),
   };
 };
