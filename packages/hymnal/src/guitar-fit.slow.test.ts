@@ -4,7 +4,9 @@
  * sung line of every hymn, each guitar chord sounding from where the compiled
  * hymn places it to the next one, no chord sounds a semitone against a melody
  * note held half a beat or more, where no full chord over the note does, unless
- * the plain guitar (`compilePlacements(source, 'plain')`: the full harmony
+ * the voices sound it too (`voiced`: every tone of the guitar's chord sounds in
+ * a full chord over the note that holds the sung note, as the tenor's G under
+ * the tune's F# in Gmaj7/B), or unless the plain guitar (`compilePlacements(source, 'plain')`: the full harmony
  * played plain, no chord named by its place) sounds the same chord there too.
  * A rename may not make a clash the music does not have. The shown reading is
  * read from the compiled data, the simpler and the file's from the compiler.
@@ -42,15 +44,30 @@ const TONES: Record<Chord.Quality, ReadonlyArray<number>> = {
 };
 const mod12 = (n: number) => ((n % 12) + 12) % 12;
 
+/** A chord's pitch classes, its bass among them, as degrees above the tonic. */
+const tonesOf = (chord: Chord.Chord) => [
+  ...TONES[chord.quality].map((i) => mod12(chord.root + i)),
+  ...(chord.bass === undefined ? [] : [mod12(chord.bass)]),
+];
+
 /** A chord, its bass among its notes, a semitone from a sung note it does not hold. */
 const clashes = (chord: Chord.Chord, sung: number) => {
-  const tones = [
-    ...TONES[chord.quality].map((i) => mod12(chord.root + i)),
-    ...(chord.bass === undefined ? [] : [mod12(chord.bass)]),
-  ];
+  const tones = tonesOf(chord);
   const at = mod12(sung);
   return !tones.includes(at) && (tones.includes(mod12(at + 1)) || tones.includes(mod12(at - 1)));
 };
+
+/**
+ * Whether the voices sound every tone of a guitar chord with the sung note
+ * (`sung`), in one full chord over it: the semitone the guitar sounds
+ * against the note is the voices' own, and the guitar adds no tone the music
+ * lacks (G under the tune's F# where alto, tenor and bass sing G, B and D).
+ */
+const voiced = (chord: Chord.Chord, under: readonly Chord.Chord[], sung: number) =>
+  under.some((full) => {
+    const tones = tonesOf(full);
+    return tones.includes(mod12(sung)) && tonesOf(chord).every((tone) => tones.includes(tone));
+  });
 
 interface Sounding {
   readonly start: number;
@@ -148,7 +165,11 @@ const clashesOf = (hymn: Hymn, melody: readonly Note[]): Clash[] => {
       const degree = note.key - tonic;
       const under = full.filter((f) => overlap(f, note) > 0);
       if (under.some((f) => clashes(f.chord, degree))) return [];
-      const against = guitar.filter((g) => overlap(g, note) >= half && clashes(g.chord, degree));
+      const voices = under.map((f) => f.chord);
+      const against = guitar.filter(
+        (g) =>
+          overlap(g, note) >= half && clashes(g.chord, degree) && !voiced(g.chord, voices, degree),
+      );
       if (against.length === 0) return [];
       const k = time.syllables.findLastIndex((start) => start <= note.start);
       const name = (chords: readonly Sounding[]) =>
@@ -251,11 +272,36 @@ const tallyHymn = (
  * clashing with a held note (`Placement.leavesClash`). The ceiling only falls.
  */
 const RANGES = [
-  [1, 175, 311],
-  [176, 350, 428],
-  [351, 520, 350],
-  [521, 695, 206],
+  [1, 175, 149],
+  [176, 350, 273],
+  [351, 520, 233],
+  [521, 695, 88],
 ] as const;
+
+it.effect(
+  'takes no guitar chord the voices sound with the sung note for a clash, and keeps one that adds a tone',
+  () =>
+    Effect.sync(() => {
+      const G: Chord.Chord = { root: 0, quality: '' };
+      expect(voiced(G, [{ root: 0, quality: 'maj7', bass: 4 }], 11)).toBe(true);
+      expect(voiced(G, [{ root: 5, quality: '', bass: 0 }], 5)).toBe(false);
+      expect(voiced({ root: 2, quality: 'm' }, [{ root: 5, quality: 'maj7', bass: 9 }], 4)).toBe(
+        false,
+      );
+      expect(voiced(G, [{ root: 0, quality: 'dim' }], 6)).toBe(false);
+      expect(voiced(G, [G], 11)).toBe(false);
+      expect(
+        voiced(
+          G,
+          [
+            { root: 0, quality: 'maj7' },
+            { root: 7, quality: '' },
+          ],
+          11,
+        ),
+      ).toBe(true);
+    }),
+);
 
 for (const [from, to, ceiling] of RANGES)
   it.effect(
