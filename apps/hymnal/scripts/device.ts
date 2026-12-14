@@ -170,35 +170,35 @@ const overFile = (
     }),
   );
 
-const ProfilePlist = Schema.Struct({
-  TeamIdentifier: Schema.Array(Schema.String),
-  Entitlements: Schema.Struct({ 'application-identifier': Schema.String }),
-  ProvisionedDevices: Schema.optionalKey(Schema.Array(Schema.String)),
-  ExpirationDate: Schema.String,
-});
-
-/** A profile file's grant, read through `security cms` and `plutil`; none when it cannot be read. */
+/** A profile file's grant, read through `security cms` and `plutil -extract`; none when it cannot be read. */
 const profileAt = (file: string, cwd: string) =>
-  Effect.gen(function* () {
-    const plist = yield* spawn('security', ['cms', '-D', '-i', file], cwd, 'pipe');
-    const json = yield* overFile(
-      plist,
-      '.plist',
-      'plutil',
-      ['-convert', 'json', '-r', '-o', '-'],
-      cwd,
-    );
-    const read = yield* Schema.decodeEffect(Schema.fromJsonString(ProfilePlist))(json);
-    return {
-      team: Option.getOrElse(Arr.head(read.TeamIdentifier), () => ''),
-      appId: read.Entitlements['application-identifier'],
-      devices: read.ProvisionedDevices ?? [],
-      expires: DateTime.make(read.ExpirationDate).pipe(
-        Option.map(DateTime.toEpochMillis),
-        Option.getOrElse(() => 0),
-      ),
-    } satisfies Profile;
-  }).pipe(Effect.option);
+  Effect.scoped(
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const plist = yield* fs.makeTempFileScoped({ suffix: '.plist' });
+      yield* fs.writeFileString(
+        plist,
+        yield* spawn('security', ['cms', '-D', '-i', file], cwd, 'pipe'),
+      );
+      const extract = (key: string, format: 'raw' | 'json') =>
+        spawn('plutil', ['-extract', key, format, '-o', '-', plist], cwd, 'pipe').pipe(
+          Effect.map((text) => text.trim()),
+        );
+      const devices = yield* extract('ProvisionedDevices', 'json').pipe(
+        Effect.flatMap(Schema.decodeEffect(Schema.fromJsonString(Schema.Array(Schema.String)))),
+        Effect.orElseSucceed((): ReadonlyArray<string> => []),
+      );
+      return {
+        team: yield* extract('TeamIdentifier.0', 'raw'),
+        appId: yield* extract('Entitlements.application-identifier', 'raw'),
+        devices,
+        expires: DateTime.make(yield* extract('ExpirationDate', 'raw')).pipe(
+          Option.map(DateTime.toEpochMillis),
+          Option.getOrElse(() => 0),
+        ),
+      } satisfies Profile;
+    }),
+  ).pipe(Effect.option);
 
 /** The value of `name` in the environment, else what `fallback` finds. */
 const fromEnv = <E, R>(name: string, fallback: Effect.Effect<string, E, R>) =>
