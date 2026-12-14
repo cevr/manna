@@ -1,7 +1,9 @@
 /**
  * A hymn's page on One 3: its section and first passage as a quiet line,
- * its number and title with the `Favourite` button at the row's end, a notice while chords are on and the hymn has none,
- * then each stanza under its number and the refrain, marked and set in, each
+ * its number and title across the page's width (the `Favourite` button
+ * stands in the title bar, `TitleFavourite`), a notice while chords are on
+ * and the hymn has none, then each stanza under its number (`stanzaLook`)
+ * and the refrain, marked and set in, each
  * time it is sung. Each sung line is its words, a muted hyphen between the
  * syllables of a word, and with chords on, each chord over the syllable it
  * changes on, spelled in the key the hymn's move reaches. A line that wraps
@@ -33,7 +35,6 @@ import { readingStyle, type ReadingStyle } from '~/reader/reading';
 import { currentOf, sungName } from '../follow/current';
 import { PAGE_FOOT, PAGE_TOP, type Paint, useLineFollow } from '../follow/follow';
 import { WithIntro } from '../follow/Intro';
-import { FavouriteButton } from '../lists/FavouriteButton';
 import { settings } from '../state/store';
 import { sansFamily, serifFamily } from '../ui/platform';
 import { AboutLine } from './AboutLine';
@@ -101,39 +102,37 @@ export function HymnPage({
       <KeepAwake />
       <header style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <AboutLine number={hymn.number} section={hymn.topic} />
-        <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
-          <div
+        <div
+          data-testid="hymn-name"
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'baseline',
+            gap: 10,
+            flexShrink: 1,
+            fontSize: 22,
+          }}
+        >
+          <span
             style={{
-              display: 'flex',
-              flexDirection: 'row',
-              alignItems: 'baseline',
-              gap: 10,
-              flexShrink: 1,
-              fontSize: 22,
+              fontWeight: 600,
+              fontVariantNumeric: 'tabular-nums',
+              color: 'var(--accent)',
             }}
           >
-            <span
-              style={{
-                fontWeight: 600,
-                fontVariantNumeric: 'tabular-nums',
-                color: 'var(--accent)',
-              }}
-            >
-              {hymn.number}
-            </span>
-            <h1
-              style={{
-                flexShrink: 1,
-                margin: 0,
-                fontSize: 22,
-                fontWeight: 700,
-                color: 'var(--ink)',
-              }}
-            >
-              {hymn.title}
-            </h1>
-          </div>
-          <FavouriteButton number={hymn.number} />
+            {hymn.number}
+          </span>
+          <h1
+            style={{
+              flexShrink: 1,
+              margin: 0,
+              fontSize: 22,
+              fontWeight: 700,
+              color: 'var(--ink)',
+            }}
+          >
+            {hymn.title}
+          </h1>
         </div>
       </header>
       {on && Option.isNone(chords) && (
@@ -155,6 +154,26 @@ export function HymnPage({
     </article>
   );
 }
+
+/** The label over a refrain: `Refrain`, small and muted, as v2's is. */
+const refrainLabel = { margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--muted)' } as const;
+
+/**
+ * The label over a stanza, its number: v2's 13-point semibold `1` read
+ * as an `i` on the phone (owner, 14 Dec 2026), so the number is set
+ * larger and bold in lining, tabular figures, still muted.
+ */
+const stanzaLook = {
+  ...refrainLabel,
+  fontSize: 17,
+  fontWeight: 700,
+  fontVariantNumeric: 'lining-nums tabular-nums',
+} as const;
+
+const labelLook = (kind: PageSection['kind']) => {
+  if (kind === 'refrain') return refrainLabel;
+  return stanzaLook;
+};
 
 /** A section's indent and slant: a refrain set in and in italics, as v2's is. */
 const sectionLook = (kind: PageSection['kind']) => {
@@ -180,10 +199,7 @@ function SectionView({
       aria-label={section.name}
       style={{ display: 'flex', flexDirection: 'column', gap: 4 }}
     >
-      <h2
-        aria-label={section.name}
-        style={{ margin: 0, fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}
-      >
+      <h2 aria-label={section.name} style={labelLook(section.kind)}>
         {section.label}
       </h2>
       <div style={{ display: 'flex', flexDirection: 'column', ...sectionLook(section.kind) }}>
