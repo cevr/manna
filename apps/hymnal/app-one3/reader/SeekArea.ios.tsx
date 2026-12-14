@@ -80,7 +80,7 @@ export function SeekArea({
       cancelsWhenOutside: false,
       onPointersBeforeStart: (batch, control) => {
         latest.current = Option.some(control);
-        if (batch.phase === 'down' && !now.current.available()) control.fail();
+        if (batch.phase === 'down' && (!now.current.available() || chord.recent())) control.fail();
       },
       onStart: ({ translation }) => {
         if (Math.hypot(translation.x, translation.y) > SLOP || chord.recent()) return;
