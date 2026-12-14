@@ -57,12 +57,24 @@ const vowelsIn = (phonemes: string) => (phonemes.match(/\d/g) ?? []).length;
 
 /**
  * Vowels a singer may run together: a diphthong before an unstressed R
- * (fire, our, power) and an unstressed I before a schwa (glorious, obedience).
+ * (fire, our, power) and an unstressed I before a schwa (glorious,
+ * obedience). Each is one count fewer the aligner may choose.
  */
 const MERGES = /(?:AY|AW|OW)\d (?:[A-Z]+ )?ER0|(?:IY|IH)\d (?:AH|ER)0/g;
 
+/**
+ * Vowels a singer may drop (syncope): an unstressed R or schwa after a
+ * stressed vowel and its consonants, before another unstressed vowel
+ * (ev'ry, vict'ry, conqu'ring, wand'rers, rev'rence, Cal-vary) or before
+ * -nly (heav'nly). An unstressed first syllable keeps its vowel (for-ev-er),
+ * and so does one before a stress (ad-o-ra-tion, re-sur-rec-tion). Each is
+ * one count fewer the aligner may choose, never one it must: the tune
+ * decides whether a page sings ev-ery in two or in three.
+ */
+const SYNCOPES = /(?<=[12](?: [A-Z]+)+ )(?:(?:ER|AH)0 (?=[A-Z]{2}0)|AH0 (?=N L ))/g;
+
 /** The counts the dictionary gives a word: its own first, then fewer as sung or as its variants say. */
-const known = (word: string): readonly number[] | undefined => {
+const known = (word: string, syncope = true): readonly number[] | undefined => {
   const phonemes = DICTIONARY[word];
   if (phonemes === undefined) return undefined;
   const own = vowelsIn(phonemes);
@@ -71,25 +83,26 @@ const known = (word: string): readonly number[] | undefined => {
     const variant = DICTIONARY[`${word}(${i})`];
     if (variant !== undefined && vowelsIn(variant) < own) counts.push(vowelsIn(variant));
   }
-  const merges = phonemes.match(MERGES)?.length ?? 0;
-  for (let k = 1; k <= merges; k++) counts.push(own - k);
+  const fewer =
+    (phonemes.match(MERGES)?.length ?? 0) + (syncope ? (phonemes.match(SYNCOPES)?.length ?? 0) : 0);
+  for (let k = 1; k <= fewer; k++) counts.push(own - k);
   return [...new Set(counts)];
 };
 
 const nuclei = (word: string) => word.replace(/e$/, '').match(/[aeiouy]+/g)?.length ?? 1;
 
-const stemmed = (word: string): readonly number[] | undefined => {
+const stemmed = (word: string, syncope = true): readonly number[] | undefined => {
   for (const [ending, adds] of ENDINGS) {
     if (!ending.test(word)) continue;
     const stem = word.replace(ending, '');
     const stems = [stem, `${stem}e`, stem.replace(/(.)\1$/, '$1'), stem.replace(/i$/, 'y')];
     for (const candidate of stems.filter((s) => s.length >= 2)) {
-      const counts = known(candidate);
+      const counts = known(candidate, syncope);
       if (counts !== undefined) return counts.map((n) => n + adds(candidate));
     }
   }
   for (let cut = 3; cut <= word.length - 3; cut++) {
-    const [head, tail] = [known(word.slice(0, cut)), known(word.slice(cut))];
+    const [head, tail] = [known(word.slice(0, cut), syncope), known(word.slice(cut), syncope)];
     if (head?.[0] !== undefined && tail?.[0] !== undefined) return [head[0] + tail[0]];
   }
   return undefined;
@@ -104,29 +117,43 @@ const normal = (word: string): string =>
     .replace(/[^a-z']/g, '')
     .replace(/^'+|'+$/g, '');
 
-/**
- * The syllables a word may be sung in, the likeliest first; an empty list
- * for a token with no letters.
- */
-export const counts = (token: string): readonly number[] => {
+const countsOf = (token: string, syncope: boolean): readonly number[] => {
   const word = normal(token);
   if (word === '') return [];
   if (word.includes("'") && DICTIONARY[word] === undefined) {
     const joined = word.replace(/([aeiou])'e([rn])/g, '$1$2').replace(/'s$/, '');
     if (joined.includes("'")) return [nuclei(joined.replace(/'/g, ''))];
-    const own = known(joined) ?? stemmed(joined);
-    return [own === undefined ? nuclei(joined) : Math.min(...own)];
+    const own = known(joined, syncope) ?? stemmed(joined, syncope);
+    if (own === undefined) return [nuclei(joined)];
+    if (word.indexOf("'") !== word.length - 2 || !word.endsWith("'s")) return [Math.min(...own)];
+    const fewest = Math.min(...(known(joined, false) ?? stemmed(joined, false) ?? own));
+    return [fewest, ...own.filter((count) => count < fewest)];
   }
-  const own = known(word) ??
-    known(word.replace(/our$/, 'or')) ??
+  const own = known(word, syncope) ??
+    known(word.replace(/our$/, 'or'), syncope) ??
     (ARCHAIC.has(word) ? [1] : undefined) ??
-    stemmed(word) ?? [syllable(word)];
+    stemmed(word, syncope) ?? [syllable(word)];
   const sungEd =
     /[èé]d$/i.test(token.replace(/[^a-zèé]+$/i, '')) ||
     (SUNG_ED.has(word) && / [DT]$/.test(DICTIONARY[word] ?? ''));
   const first = own[0];
   return sungEd && first !== undefined ? [...new Set([...own, first + 1])] : own;
 };
+
+/**
+ * The syllables a word may be sung in, the likeliest first; an empty list
+ * for a token with no letters. A word the text elides (heav'n, o'er) is
+ * sung in its fewest; a possessive in its stem's fewest spoken count
+ * (vic-tory's), or one fewer by syncope (Calvary's in three or two).
+ */
+export const counts = (token: string): readonly number[] => countsOf(token, true);
+
+/**
+ * The syllables a word may be sung in with no vowel dropped by syncope
+ * (`SYNCOPES`): the aligner asks more of the tune before it drops one than
+ * before it runs two vowels together.
+ */
+export const withoutSyncope = (token: string): readonly number[] => countsOf(token, false);
 
 /**
  * Whether a word's "-ed", spoken in one with its stem and unmarked by the
@@ -143,16 +170,24 @@ export const heldEnding = (token: string): boolean => {
   );
 };
 
+const sungOf = (token: string, own: readonly number[]): readonly number[] =>
+  heldEnding(token) && own.length > 0 ? [...own, Math.max(...own) + 1] : own;
+
 /**
  * The notes a word may be sung on, the likeliest first: its syllables
  * (`counts`), and one note more when it may hold an unmarked "-ed" on a
- * note of its own (`heldEnding`). The aligner lays a word on these, and the
- * census holds a line to its metre by them.
+ * note of its own (`heldEnding`). The aligner lays a word on these.
  */
-export const sungCounts = (token: string): readonly number[] => {
-  const own = counts(token);
-  return heldEnding(token) && own.length > 0 ? [...own, Math.max(...own) + 1] : own;
-};
+export const sungCounts = (token: string): readonly number[] => sungOf(token, counts(token));
+
+/**
+ * The notes a word may be sung on with no vowel dropped by syncope: the
+ * census holds a line to its metre by these, since a dropped vowel is the
+ * tune's to ask for, and counting it would let a word moved over a line
+ * break pass the metre (My faith looks up to / Thee, Thou Lamb of Calvary).
+ */
+export const sungWithoutSyncope = (token: string): readonly number[] =>
+  sungOf(token, withoutSyncope(token));
 
 /** Words of one syllable spoken without stress: articles, prepositions, conjunctions, possessives. */
 const WEAK = new Set([

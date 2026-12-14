@@ -11,7 +11,8 @@
  * line, and less surely after a comma or a stop inside one. An unstressed
  * syllable (the, a-far) starts off the bar's strong beats. When the
  * words have more syllables than the tune has notes, a word sung shorter
- * (glo-rious) puts two of its syllables on one note.
+ * (glo-rious) puts two of its syllables on one note; dropping a vowel
+ * (ev'ry) costs more, so a tune that has the note keeps it (ev-er-y).
  */
 
 import type { Note } from './midi.js';
@@ -78,6 +79,8 @@ interface Planned {
   readonly stressed: boolean | undefined;
   /** Whether it may share the note before: a later syllable of a word that may be sung shorter. */
   readonly mayShare: boolean;
+  /** Whether that share drops an unstressed vowel (ev'ry), which a tune asks for only a note short. */
+  readonly syncope: boolean;
   /** Whether it is an unmarked "-ed" the word before it holds on any note it takes (`Syllables.heldEnding`). */
   readonly held: boolean;
 }
@@ -95,6 +98,14 @@ const COST = {
   restInWords: 0.6,
   weakOnStrong: 0.2,
   shareInWord: 0.5,
+  /**
+   * A share only a dropped vowel allows (ev'ry). The tune has no slur to
+   * say where a page drops one it need not, with a melisma elsewhere; the
+   * price is calibrated against the page-read lines of `HELD` in
+   * underlay-fixture.ts: at 1.4 128:1:2 breaks, at 1.6 the 232:2:6-7 fix
+   * does (align.test.ts).
+   */
+  shareSyncope: 1.5,
   shareAcross: 3,
 } as const;
 
@@ -118,6 +129,7 @@ const plan = (lines: readonly string[]): Planned[] =>
       const pieces = Syllables.split(word, Math.max(1, ...Syllables.sungCounts(word)));
       const held = ending && pieces.length > 1 && /^ed\W*$/i.test(pieces.at(-1) ?? '');
       const shorter = counts.some((count) => count < pieces.length);
+      const merges = Syllables.withoutSyncope(word).some((count) => count < pieces.length);
       const stresses = Syllables.stresses(word, pieces.length);
       return pieces.map((text, p) => ({
         line: l,
@@ -127,6 +139,7 @@ const plan = (lines: readonly string[]): Planned[] =>
         pauses: p === pieces.length - 1 && /[,;:.!?]["'’”)]*$/.test(word),
         stressed: stresses?.[p],
         mayShare: shorter && p > 0,
+        syncope: shorter && !merges && p > 0,
         held: held && p > 0 && p === pieces.length - 1,
       }));
     }),
@@ -236,7 +249,12 @@ class Table {
   }
 }
 
-const fill = (planned: readonly Planned[], notes: Notes) => {
+const shareCost = (syllable: Planned, syncope: number) => {
+  if (!syllable.mayShare) return COST.shareAcross;
+  return syllable.syncope ? syncope : COST.shareInWord;
+};
+
+const fill = (planned: readonly Planned[], notes: Notes, syncope: number) => {
   const [S, N] = [planned.length, notes.melody.length];
   const table = new Table(S, N);
   table.offer(0, 0, 0, 'start');
@@ -248,12 +266,7 @@ const fill = (planned: readonly Planned[], notes: Notes) => {
     if (j < N)
       table.offer(i + 1, j + 1, here + startCost(notes, planned[i - 1], syllable, j), 'start');
     if (i > 0 && j > 0) {
-      table.offer(
-        i + 1,
-        j,
-        here + (syllable.mayShare ? COST.shareInWord : COST.shareAcross),
-        'share',
-      );
+      table.offer(i + 1, j, here + shareCost(syllable, syncope), 'share');
     }
   };
   for (let i = 0; i <= S; i++) {
@@ -293,12 +306,18 @@ const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
 
 /**
  * Lays one verse's lines (its refrain's after them, as sung) on that verse
- * of the score's melody, by its place among the score's verses.
+ * of the score's melody, by its place among the score's verses; `syncope`
+ * prices a share only a dropped vowel allows (`COST.shareSyncope`).
  */
-export const align = (score: Score, verse: number, lines: readonly string[]): Alignment => {
+export const align = (
+  score: Score,
+  verse: number,
+  lines: readonly string[],
+  syncope: number = COST.shareSyncope,
+): Alignment => {
   const planned = plan(lines);
   const notes = notesOf(score, verse, wordsEnd(score, verse, lines));
-  const { cost, step } = fill(planned, notes);
+  const { cost, step } = fill(planned, notes, syncope);
   const { first, held } = walk(step, planned.length, notes.melody.length);
   const sung = planned.map((syllable, k) => ({
     ...syllable,

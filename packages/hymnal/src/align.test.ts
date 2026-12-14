@@ -1,10 +1,12 @@
-import { Effect } from 'effect';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Effect, FileSystem } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
 import { align, anchorsOf, type Alignment } from './align.js';
 import * as Midi from './midi.js';
 import * as Fixture from './midi-fixture.js';
 import * as Score from './score.js';
+import * as Sung from './sung.js';
 
 /** One verse of a tune in 4/4, a bass striking with every note so none moves alone. */
 const tune = (soprano: Fixture.Voice) =>
@@ -125,5 +127,59 @@ describe('align', () => {
         'And sing_2 His praise a gain.',
       ]);
     }),
+  );
+
+  it.effect(
+    'prices a dropped vowel where pages differ: 1.4 breaks 128:1:2, 1.6 undoes 232:2:6-7',
+    () =>
+      Effect.gen(function* () {
+        const starts = (n: number, stanzas: number, first: readonly string[]) =>
+          Effect.gen(function* () {
+            const path = new URL(`../data/midi/${String(n).padStart(3, '0')}.mid`, import.meta.url)
+              .pathname;
+            const midi = yield* Midi.parse(yield* (yield* FileSystem.FileSystem).readFile(path));
+            const score = Sung.of(midi, stanzas, Sung.need(first)).score;
+            return (verse: number, lines: readonly string[], price: number) => {
+              const laid = align(score, verse, lines, price);
+              return laid.lines.map((line) => laid.melody[line[0]?.note ?? 0]?.start);
+            };
+          });
+        const morning = [
+          'Break forth, O beauteous heavenly light,',
+          'And usher in the morning;',
+          'Ye shepherds, shrink not with affright,',
+          "But hear the angel's warning.",
+          'This Child, now weak in infancy,',
+          'Our confidence and joy shall be,',
+          'The power of Satan breaking,',
+          'Our peace eternal making.',
+        ];
+        const at128 = yield* starts(128, 2, morning);
+        expect([1.4, 1.5].map((price) => at128(0, morning, price)[1])).toEqual([11904, 12288]);
+        const at232 = yield* starts(232, 5, [
+          'At the name of Jesus',
+          'Every knee shall bow,',
+          'Every tongue confess Him',
+          'King of glory now;',
+          "'Tis the Father's pleasure",
+          'We should call Him Lord,',
+          'Who from the beginning',
+          'Was the mighty Word.',
+        ]);
+        const thrones = [
+          'At His voice creation',
+          'Sprang at once to sight,',
+          'All the angel faces,',
+          'All the hosts of light,',
+          'Thrones and dominations',
+          'Stars upon their way,',
+          'All the heavenly orders',
+          'In their great array.',
+        ];
+        expect([1.5, 1.6].map((price) => at232(1, thrones, price).slice(5, 7))).toEqual([
+          [39168, 41472],
+          [38784, 40320],
+        ]);
+      }).pipe(Effect.provide(BunServices.layer)),
   );
 });
