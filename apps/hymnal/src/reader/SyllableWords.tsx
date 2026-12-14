@@ -32,8 +32,8 @@
  * muted colour and the sung syllable the accent: a change of colour only, so
  * nothing moves. A line the timing gives no syllable times (held to even
  * shares, not played, or a line-level line its other singings lay
- * elsewhere; `vite/timing.ts`) is highlighted whole, in the accent on a soft
- * tint.
+ * elsewhere or that sings a syllable on the note before it; `vite/timing.ts`)
+ * is highlighted whole, in the accent on a soft tint.
  *
  * A syllable's text takes no touch, so a tap in the target of the chord over
  * it (`chordSlop`, 44 points tall) opens that chord wherever the syllable

@@ -1,4 +1,5 @@
-import { Effect } from 'effect';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Effect, FileSystem } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
 import * as Syllables from './syllables.js';
@@ -24,6 +25,81 @@ describe('Syllables.counts', () => {
       expect(Syllables.counts('promised')).toEqual([2]);
       expect(Syllables.counts('lovèd')).toEqual([1, 2]);
       expect(Syllables.counts('—')).toEqual([]);
+    }),
+  );
+
+  it.effect(
+    'lets an unstressed vowel between a consonant and a vowel go unsung, the tune choosing',
+    () =>
+      Effect.sync(() => {
+        expect(
+          ['heavenly', 'wanderers', 'conquering', 'reverence', 'victory', 'every'].map((w) =>
+            Syllables.counts(w),
+          ),
+        ).toEqual([
+          [3, 2],
+          [3, 2],
+          [3, 2],
+          [3, 2],
+          [3, 2],
+          [3, 2],
+        ]);
+        expect(
+          ['heaven', 'beautiful', 'Almighty', 'forever', 'adoration', 'resurrection'].map((w) =>
+            Syllables.counts(w),
+          ),
+        ).toEqual([[2], [3], [3], [3], [4], [4]]);
+        expect(
+          ["Calvary's", "victory's", "power's", "heav'nly"].map((w) => Syllables.counts(w)),
+        ).toEqual([[3, 2], [2], [2, 1], [2]]);
+      }),
+  );
+
+  it.effect(
+    'sings abraham in two or three, a sung form the hymnal prints, and keeps the words near it in sound whole',
+    () =>
+      Effect.sync(() => {
+        expect(['Abraham', "Abraham's"].map((w) => Syllables.counts(w))).toEqual([
+          [3, 2],
+          [3, 2],
+        ]);
+        expect(Syllables.withoutSyncope('Abraham')).toEqual([3]);
+        expect(
+          [
+            'alcohol',
+            'Idaho',
+            'Omaha',
+            'tomahawk',
+            'adoration',
+            'resurrection',
+            'disarrayed',
+            'glorify',
+          ].map((w) => Syllables.counts(w)),
+        ).toEqual([[3], [3], [3], [3], [4], [4], [3], [3]]);
+      }),
+  );
+
+  it.effect('holds every sung form the hymnal prints to a word of its text', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const text = yield* fs.readFileString(
+        new URL('../data/source-text.json', import.meta.url).pathname,
+      );
+      const words = new Set(text.toLowerCase().match(/[a-z]+/g) ?? []);
+      expect([...Syllables.SUNG_FEWER].filter((word) => !words.has(word))).toEqual([]);
+    }).pipe(Effect.provide(BunServices.layer)),
+  );
+
+  it.effect('tells a dropped vowel from vowels run together, so the aligner asks more of it', () =>
+    Effect.sync(() => {
+      expect(
+        ['heavenly', 'wanderers', 'memory', 'exploration', "Calvary's", 'glorious', 'power'].map(
+          (w) => Syllables.withoutSyncope(w),
+        ),
+      ).toEqual([[3], [3], [3], [4], [3], [3, 2], [2, 1]]);
+      expect(
+        ['Calvary,', 'heavenly', 'passed'].map((w) => Syllables.sungWithoutSyncope(w)),
+      ).toEqual([[3], [3], [1, 2]]);
     }),
   );
 
