@@ -22,6 +22,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../src/theme';
+import { barTitleChecks } from './ios-steps/one3-hy-bar-title';
 import { chordsChecks } from './ios-steps/one3-hy-chords';
 import { dialsChecks } from './ios-steps/one3-hy-dials';
 import { findChecks } from './ios-steps/one3-hy-find';
@@ -333,6 +334,7 @@ try {
   );
   await iosListsSteps({ udid, drive, report, shots });
   await playerChecks({ udid, drive, screenshot, report, open });
+  await barTitleChecks({ udid, drive, screenshot, report, open });
   await dialsChecks({ udid, drive, screenshot, report, open });
   await findChecks({ udid, drive, screenshot, report, open });
   await dragThroughAbout();
