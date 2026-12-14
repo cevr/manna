@@ -168,9 +168,9 @@ test('every corpus stanza subset, occurrence and word keeps independent sung sco
   }
   expect(census.hymns).toBe(695);
   expect(census.lines).toBe(15_560);
-  expect(census.timed).toBe(15_134);
-  expect(census.lineOnly).toBe(426);
-  expect(census.shared).toBe(24);
+  expect(census.timed).toBe(15_110);
+  expect(census.lineOnly).toBe(450);
+  expect(census.shared).toBe(0);
   expect(census.subsets).toBe(9475);
   expect(census.words).toBeGreaterThan(70_000);
   expect(census.repeated).toBeGreaterThan(1000);

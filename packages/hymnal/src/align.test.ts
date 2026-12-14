@@ -197,5 +197,54 @@ describe('align', () => {
           });
         }),
     );
+    it.effect(
+      "393 stanza 3: line 4's phrase is short, so heaven-ly drops its vowel and vi takes bar 14's half note",
+      () =>
+        Effect.gen(function* () {
+          const sabbath = (yield* verseOf(393, 4, [
+            'Lord of the Sabbath and its light,',
+            'I hail Thy hallowed day of rest;',
+            "It is my weary soul's delight,",
+            'The solace of my careworn breast,',
+            'The solace of my careworn breast.',
+          ]))(2, [
+            'How sweetly now they glide along!',
+            'How hallowed is the calm they yield!',
+            'Transporting is their rapturous song,',
+            'And heavenly visions seem revealed,',
+            'And heavenly visions seem revealed.',
+          ]);
+          expect(sabbath.pieces[3]?.slice(0, 6)).toEqual([
+            'And',
+            'heaven',
+            'ly',
+            'vi',
+            'sions',
+            'seem',
+          ]);
+        }),
+    );
+
+    it.effect(
+      '272 stanza 1: To starts line 2 on its own note and wan-derer drops a vowel, sharing no note across words',
+      () =>
+        Effect.gen(function* () {
+          const bible = [
+            'Give me the Bible, star of gladness gleaming,',
+            'To cheer the wanderer lone and tempest tossed,',
+            'No storm can hide that peaceful radiance beaming,',
+            'Since Jesus came to seek and save the lost.',
+            'Give me the Bible; holy message shining,',
+            'Thy light shall guide me in the narrow way.',
+            'Precept and promise, law and love combining,',
+            "'Till night shall vanish in eternal day.",
+          ];
+          const laid = (yield* verseOf(272, 3, bible))(0, bible);
+          expect({ start: laid.starts[1], line: laid.pieces[1] }).toEqual({
+            start: 9216,
+            line: ['To', 'cheer', 'the', 'wan', 'derer', 'lone', 'and', 'tem', 'pest', 'tossed,'],
+          });
+        }),
+    );
   });
 });

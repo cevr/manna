@@ -161,11 +161,14 @@ opening. A fix that lays one as the page does moves it to `HELD` in the same
 commit, where `src/underlay.test.ts` keeps it; a verse that keeps its
 opening moves to `OPENINGS` there the same way. A vowel drops (heav'n-ly,
 `dropsFor` in `src/align.ts`) only where the verse, laid with every vowel
-sung, shows a phrase too short for its words: a share across words, or a
-line one note off the phrase break the other voices strike on.
-`src/align.test.ts` shows 232 stanza 2 dropping one to start line 7 on its
-break, and 128 stanza 1 keeping heav-en-ly in three, where the phrase has
-the notes.
+sung, shows a phrase too short for its words: a syllable sung on the note
+before it where no dropped vowel allows it (across words, or inside a word
+whose vowel the dictionary keeps, as be-low in 695), or a line one note off
+the phrase break the other voices strike on. Where the rule opens a line the
+dropped vowel costs nothing; no price weighs it. `src/align.test.ts` shows
+232 stanza 2 dropping one to start line 7 on its break, 128 stanza 1 keeping
+heav-en-ly in three, where the phrase has the notes, and the two lines a
+price would move first (393:3:4 and 272:1:2).
 
 The app reads a hymn through `@manna/hymnal/hymn`, which imports only
 `effect` and `@manna/hymnal/chord` (no Bun, Node or dictionary). A hymn holds

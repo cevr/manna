@@ -101,13 +101,6 @@ const COST = {
   restInWords: 0.6,
   weakOnStrong: 0.2,
   shareInWord: 0.5,
-  /**
-   * A share only a dropped vowel allows (ev'ry), in a line whose phrase
-   * cannot carry its words without it (`dropsFor`): there it is weighed
-   * against the other ways to fit, a share across words above it and a
-   * shortened word (glo-rious) below.
-   */
-  shareSyncope: 1.4,
   shareAcross: 3,
 } as const;
 
@@ -262,11 +255,14 @@ interface Drops {
   readonly starts: ReadonlyMap<number, number>;
 }
 
+/**
+ * What a syllable sung on the note before it costs. A share only a dropped
+ * vowel allows (heav'n-ly) is free in a line `dropsFor` opens, since the
+ * phrase there cannot carry the word whole, and barred in every other line.
+ */
 const shareCost = (syllable: Planned, drops: Drops) => {
   if (syllable.syncope)
-    return syllable.mayShare && drops.lines.has(syllable.line)
-      ? COST.shareSyncope
-      : Number.POSITIVE_INFINITY;
+    return syllable.mayShare && drops.lines.has(syllable.line) ? 0 : Number.POSITIVE_INFINITY;
   return syllable.mayShare ? COST.shareInWord : COST.shareAcross;
 };
 
@@ -342,7 +338,9 @@ const missesOf = (planned: readonly Planned[], notes: Notes, laid: Laid): Miss[]
 /**
  * Where a vowel may drop, read from the verse laid with none dropped
  * (`whole`): a phrase cannot carry its words with every vowel sung when that
- * laying shares a note across words (the verse is short of notes), or when
+ * laying sings a syllable on the note before it where no dropped vowel
+ * allows it, across words or inside a word whose vowel the dictionary keeps
+ * (be-low on one note; the verse is short of notes), or when
  * a line misses the phrase break it starts on by one note, its first word on
  * the closing note of the phrase before (All | the heav-en-ly) or the line
  * before's last word on the opening note of its own (treach-er-ous | shoal,

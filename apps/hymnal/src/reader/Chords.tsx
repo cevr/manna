@@ -9,8 +9,9 @@
  * syllable it changes on with no padded spaces. Both alignment levels keep
  * these compiled anchors, so a wrapped word takes its chords with it.
  * Lines of both levels light by syllable where the score gives note times
- * (at line level, where the line's other singings on the same notes agree,
- * `vite/timing.ts`); any other line is marked whole.
+ * (at line level, where the line's other singings on the same notes agree
+ * and it lays every syllable on a note of its own, `vite/timing.ts`); any
+ * other line is marked whole.
  *
  * The chords are spelled in the key the move reaches, read from a context by
  * each chord's text alone: a turn of a dial redraws the chord texts, never
