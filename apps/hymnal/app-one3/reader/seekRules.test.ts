@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import type { HoldState, HoldToken } from '~/player/word-seek';
-import type { Step } from '~/reader/seek-rules';
+import { BACK_STRIP, Contact, contactAfter, PointerInput, type Step } from '~/reader/seek-rules';
 
 import { holdKey, isSeekAction, keyAction, onWords, seekActionsOf, SHORTCUTS } from './seekRules';
 
@@ -106,5 +106,20 @@ describe('the hold as the page draws it', () => {
       Held({ _tag: 'Line', line: 2, ms: 0 }, 0),
     ].map((held) => holdKey(held as HoldState));
     expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+describe("the pointer hold's back strip", () => {
+  const down = (x: number) =>
+    contactAfter(
+      Contact.Idle(),
+      PointerInput.Down({ id: 1, primary: true, button: 0, x, y: 300, startable: true }),
+    );
+  test("a press in the screen's left BACK_STRIP pixels (the browser's back swipe) never starts a hold; one at its edge does", () => {
+    expect(BACK_STRIP).toBe(20);
+    expect(down(19)[0]._tag).toBe('Idle');
+    expect(down(19)[1]._tag).toBe('None');
+    expect(down(20)[0]._tag).toBe('Candidate');
+    expect(down(20)[1]._tag).toBe('Arm');
   });
 });

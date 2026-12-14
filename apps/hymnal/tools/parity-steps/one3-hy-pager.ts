@@ -7,10 +7,9 @@
  * page's one level-one heading; the hyphens drawn between a word's
  * syllables are hidden from a screen reader, so its line is read whole.
  * About for a number with no hymn says `No hymn`. On playing hymn 100 a
- * press held in the screen's left 20 pixels (the browser's back swipe)
- * takes no hold; a press held on the words does, and while it holds a
- * wheel moves nothing and the context menu is kept back; Escape cancels it
- * and the hymn plays on.
+ * press held on the words holds, and while it holds a wheel moves nothing
+ * and the context menu is kept back; Escape cancels it and the hymn plays
+ * on.
  */
 
 import type { Page } from '@playwright/test';
@@ -97,16 +96,6 @@ export async function pagerSteps({ browser, base, step, settle, watch }: Drive) 
     .first()
     .click();
   await page.waitForTimeout(3500);
-  await step("pager any: a press held in the screen's left 20 pixels takes no hold", async () => {
-    const line = await lineInView(page);
-    if (!line) return 'no line in view';
-    await page.mouse.move(12, line.y);
-    await page.mouse.down();
-    await page.waitForTimeout(700);
-    const held = await marker(page);
-    await page.mouse.up();
-    return `hold ${held}`;
-  });
   await step(
     'pager any: a press held on the words holds; a wheel moves nothing and the context menu is kept back while it holds',
     async () => {
@@ -122,19 +111,13 @@ export async function pagerSteps({ browser, base, step, settle, watch }: Drive) 
       await page.mouse.wheel(0, 300);
       await page.waitForTimeout(400);
       const after = await scroll.evaluate((el) => el.scrollTop);
-      const menu = await page.evaluate(
-        ({ x, y }) => {
-          const target = document.elementFromPoint(x, y);
-          const event = new MouseEvent('contextmenu', {
-            bubbles: true,
-            cancelable: true,
-            clientX: x,
-            clientY: y,
-          });
-          return target ? !target.dispatchEvent(event) : false;
-        },
-        { x: line.x + 40, y: line.y },
-      );
+      const menu = await page.evaluate(() => {
+        const target = document.querySelector(
+          '[data-testid="reader-word-seek-area"] [data-testid="line"]',
+        );
+        const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+        return target ? !target.dispatchEvent(event) : false;
+      });
       return `hold ${held} wheel moved ${Math.abs(after - before) > 2} menu kept back ${menu}`;
     },
   );
