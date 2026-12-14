@@ -23,6 +23,8 @@ import { useTextScale } from '../lists/scale';
 import { onWeb } from './platform';
 
 import { hymnHref } from './href';
+import { PressArea } from './Press';
+import { pressable } from './pressArea';
 import './app.css';
 
 /** A row's height at the default text size: one 22-point line and its padding. */
@@ -114,6 +116,7 @@ function HymnRow({ hymn }: { readonly hymn: HymnText }) {
         paddingLeft: 16,
         textDecoration: 'none',
         color: 'var(--ink)',
+        ...pressable,
       }}
     >
       <span
@@ -143,6 +146,7 @@ function HymnRow({ hymn }: { readonly hymn: HymnText }) {
       >
         {hymn.title}
       </span>
+      <PressArea />
     </Link>
   );
 }

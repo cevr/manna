@@ -17,12 +17,14 @@ import { gemmaTerms } from '../../assets/meaning/gemma-terms.js';
 import { CREDIT_END, creditHead } from '~/credit';
 import { GEMMA_NOTICE } from '~/gemma-notice';
 
+import { PressArea } from '../ui/Press';
 import { Heading } from './Choices';
 
 function Out({ url, children }: { readonly url: string; readonly children: string }) {
   return (
     <span role="link" className="settings-link" onClick={() => void One.Linking.open(url)}>
       {children}
+      <PressArea />
     </span>
   );
 }
@@ -65,6 +67,7 @@ function GemmaTerms() {
         className="settings-terms-button"
       >
         {GEMMA_NOTICE.termsButton}
+        <PressArea />
       </button>
       {open && (
         <p data-testid="gemma-terms-text" className="settings-terms">

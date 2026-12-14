@@ -25,6 +25,8 @@ import type { ScrollHandle } from 'one';
 import { type Tab, tileCount, tileName, tilesFor, type Tile } from '~/home/tabs';
 import { listEndSpace } from '~/reader/end';
 
+import { PressArea } from '../ui/Press';
+import { pressable } from '../ui/pressArea';
 import './lists.css';
 import {
   countLine,
@@ -225,6 +227,7 @@ function TileView({
         backgroundColor: 'var(--soft)',
         textAlign: 'left',
         fontFamily: 'inherit',
+        ...pressable,
       }}
     >
       <span
@@ -284,6 +287,7 @@ function TileView({
           />
         ))}
       </span>
+      <PressArea />
     </button>
   );
 }

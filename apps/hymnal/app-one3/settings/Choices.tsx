@@ -15,6 +15,7 @@ import type { CSSProperties } from 'react';
 import { plain, useCue } from '~/feel/cue';
 
 import { pick } from '../player/pick';
+import { PressArea } from '../ui/Press';
 import { Switch } from '../player/Switch';
 import { radioGroupRole } from './groupRole';
 import './settings.css';
@@ -72,6 +73,7 @@ export function Choices<A extends string>({
           <span aria-hidden className="settings-check">
             {pick(chosen === choice.value, '✓', '')}
           </span>
+          <PressArea />
         </button>
       ))}
     </div>

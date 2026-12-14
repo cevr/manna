@@ -20,6 +20,8 @@ import { pagesFrom } from '~/reader/place';
 import type { Row } from '~/reader/rows';
 
 import { hymnHref } from '../ui/href';
+import { PressArea } from '../ui/Press';
+import { pressable } from '../ui/pressArea';
 import './lists.css';
 import { pick } from '../player/pick';
 import {
@@ -95,9 +97,10 @@ export function GroupHeader({
       aria-description={groupHint}
       className="list-press"
       onClick={onPress}
-      style={topicBox(scale, gutter)}
+      style={{ ...topicBox(scale, gutter), ...pressable }}
     >
       <span style={topicWords(scale)}>{name}</span>
+      <PressArea />
     </div>
   );
 }
@@ -120,7 +123,7 @@ export function ShelfHeader({
       role="button"
       aria-label={`${name}, see all`}
       className="list-press"
-      style={{ ...topicBox(scale, gutter), textDecoration: 'none' }}
+      style={{ ...topicBox(scale, gutter), ...pressable, textDecoration: 'none' }}
     >
       <span style={topicWords(scale)}>{name}</span>
       <span
@@ -134,6 +137,7 @@ export function ShelfHeader({
       >
         See all ›
       </span>
+      <PressArea />
     </Link>
   );
 }
@@ -206,6 +210,7 @@ export function HymnRow({
         textDecoration: 'none',
         color: 'var(--ink)',
         backgroundColor: 'var(--ground)',
+        ...pressable,
       }}
     >
       <span
@@ -280,6 +285,7 @@ export function HymnRow({
           ),
         })}
       </span>
+      <PressArea />
     </Link>
   );
 }

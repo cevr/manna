@@ -39,6 +39,7 @@
 }
 
 .settings-row {
+  position: relative;
   width: 100%;
   margin: 0;
   border: 0;
@@ -84,10 +85,12 @@
 }
 
 .settings-link {
+  position: relative;
   color: var(--accent);
 }
 
 .settings-terms-button {
+  position: relative;
   display: flex;
   margin: 0;
   padding: 0;

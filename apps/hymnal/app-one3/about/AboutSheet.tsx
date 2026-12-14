@@ -33,6 +33,7 @@ import { openAtTopic, searchAt, searchOpen, searchQuery } from '~/reader/place';
 
 import { useGivesWay } from '../player/givesWay';
 import { hymnHref } from '../ui/href';
+import { PressArea } from '../ui/Press';
 import { onWeb } from '../ui/platform';
 import { homeSteps, hymnGoes } from './steps';
 import './about.css';
@@ -152,6 +153,7 @@ const hymnRows = (numbers: ReadonlyArray<number>, prefix: string, open: (number:
       >
         <span className="about-number">{hymn.number}</span>
         <span className="about-title">{hymn.title}</span>
+        <PressArea />
       </button>
     )),
   );
@@ -181,6 +183,7 @@ function SearchRow({
         onNone: () => <></>,
         onSome: (text) => <span className="about-detail">{text}</span>,
       })}
+      <PressArea />
     </button>
   );
 }

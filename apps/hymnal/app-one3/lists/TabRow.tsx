@@ -13,6 +13,8 @@ import type { Value } from 'one/values';
 import { useCue } from '~/feel/cue';
 import type { TabName } from '~/home/tabs';
 
+import { PressArea } from '../ui/Press';
+import { pressable } from '../ui/pressArea';
 import './lists.css';
 import { tabLine, tabMargin, tabPadding } from './look';
 import { chooseTab } from './moves';
@@ -75,9 +77,11 @@ export function TabRow({
                 textSizeAdjust: 'none',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
+                ...pressable,
               }}
             >
               {name}
+              <PressArea />
             </button>
           );
         })}
