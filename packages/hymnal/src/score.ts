@@ -114,6 +114,12 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   const ENDING = 4;
   /** The notes of a closing Amen, one a syllable, the tune may sing after its last phrase. */
   const AMEN = 2;
+  /**
+   * The bar's share the organ lifts, at least, between an intro's last note and verse 1's
+   * first: a sixth of a beat in 4/4. Over the hymnal's files an intro's lift is 84 to 168
+   * ticks of 384 a beat, the breath after a verse's own opening phrase at most 44.
+   */
+  const LIFT = 1 / 24;
   /** The notes within `REACH` of `center`, after note `after` and before note `before`. */
   const nearby = (center: number, after: number, before = keys.length) =>
     Array.from({ length: 2 * REACH + 1 }, (_, d) => center - REACH + d).filter(
@@ -170,10 +176,13 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   /**
    * Where verse 1 starts in a file read as one verse from its first note: an
    * organ intro playing the tune's closing phrase comes first. The intro ends
-   * at a note `i` at least two bars in, in the first half, when the `OPENING`
-   * or more keys before it are the tune's last keys, or its last keys before a
-   * closing Amen of `AMEN` notes, and every note before that run is a
-   * pickup, played before the first bar line after the file's first note.
+   * at a note `i` at least two bars in, before the half (the tune after an
+   * intro holds the phrase it plays and more), after the organ's `LIFT` (a
+   * verse's own opening phrase, repeated as its close, runs on with a breath),
+   * when the `OPENING` or more keys before it are the tune's last keys, or its
+   * last keys before a closing Amen of `AMEN` notes, and every note before
+   * that run is a pickup, played before the first bar line after the file's
+   * first note.
    * Of these the one after the longest pause ends the intro, ties to the
    * longest run; with none, verse 1 starts on note 0. Where the run is the
    * tune's last keys before an Amen, the Amen's start comes back too.
@@ -190,6 +199,8 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
     const ends = Array.from({ length: Math.floor(keys.length / 2) }, (_, d) => d + 1).filter(
       (i) =>
         (melody[i]?.start ?? 0) >= 2 * bar &&
+        2 * i < keys.length &&
+        (melody[i]?.start ?? 0) - (melody[i - 1]?.end ?? 0) >= LIFT * bar &&
         run(i) >= OPENING &&
         (melody[i - run(i)]?.start ?? 0) <= pickup,
     );

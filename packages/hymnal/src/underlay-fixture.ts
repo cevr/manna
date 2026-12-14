@@ -1,6 +1,8 @@
 import { Effect, FileSystem, Schema } from 'effect';
 
 import { Hymn, sung } from './hymn.js';
+import * as Midi from './midi.js';
+import * as Score from './score.js';
 
 /**
  * Lines of the compiled hymnal held to the printed page: for each, the tick
@@ -1092,4 +1094,27 @@ export const laid = (
       ([text, k]) => [text, k, words.find((w) => w.text === text)?.ticks[k]] as const,
     );
     return { words: found, pieces };
+  });
+
+/** Hymns whose verse 1, read alone, keeps its opening though its closing phrase repeats it. */
+export const OPENINGS: ReadonlyArray<number> = [10, 152, 540];
+
+/** Whether verse 1 of hymn `n`, read alone, starts on its own first note. */
+export const keepsOpening = (n: number) =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const name = String(n).padStart(3, '0');
+    const hymn = yield* decode(
+      yield* fs.readFileString(new URL(`../data/sdah-1985/${name}.json`, import.meta.url).pathname),
+    );
+    const midi = yield* Midi.parse(
+      yield* fs.readFile(new URL(`../data/midi/${name}.mid`, import.meta.url).pathname),
+    );
+    const score = Score.fromMidi(midi, hymn.verses.midi);
+    const span = score.verses.spans[0];
+    const verse = score.melody.filter(
+      (note) => span !== undefined && note.start >= span.start && note.start < span.end,
+    );
+    const alone = Score.findVerses(verse, 1, score.beatsPerBar * score.ticksPerBeat);
+    return alone.spans[0]?.start === verse[0]?.start;
   });
