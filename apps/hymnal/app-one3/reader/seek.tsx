@@ -154,13 +154,15 @@ const choiceOf = (target: SeekTarget): Choice => {
   return { line: target.line, word: Option.none() };
 };
 
-/** Hymn `number`'s held seek on its page, its scroll held through `host`. */
+/** Hymn `number`'s held seek on its page, its scroll held through `host`, offered only while the page is the one `shown`. */
 export const useWordSeek = ({
   number,
   host,
+  shown,
 }: {
   readonly number: number;
   readonly host: PreviewHost;
+  readonly shown: boolean;
 }): WordSeek => {
   const player = usePlayer();
   const registry = use(RegistryContext);
@@ -181,11 +183,14 @@ export const useWordSeek = ({
   const marks = useMemo(previewMarksOf, []);
   const own = useRef(Option.none<Own>());
   const [via, setVia] = useState(Option.none<'pointer' | 'steps'>());
-  const now = useRef({ host, reduced, targets, offer });
-  now.current = { host, reduced, targets, offer };
+  const now = useRef({ host, reduced, targets, offer, shown });
+  now.current = { host, reduced, targets, offer, shown };
 
   const available = () =>
-    Option.isNone(own.current) && now.current.host.ready() && registry.get(now.current.offer);
+    Option.isNone(own.current) &&
+    now.current.shown &&
+    now.current.host.ready() &&
+    registry.get(now.current.offer);
   const subscribe = useCallback(
     (listener: () => void) => {
       const stops = [now.current.host.subscribe(listener), registry.subscribe(offer, listener)];

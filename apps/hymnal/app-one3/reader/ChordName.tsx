@@ -4,7 +4,9 @@
  * size. Where there are chords they are a button named by them (hint
  * `Shows how to play it`) that opens the chord sheet (`chords/href.ts`);
  * on a phone its target grows to 44 points tall and 6 to each side by a
- * padding its margin takes back, so the row it sits in does not move. A box with no
+ * padding its margin takes back, so the row it sits in does not move. Its
+ * press tells the page's held seek (`chordTouch.ts`), so a finger held on a
+ * chord takes no hold. A box with no
  * chord keeps a chord row's height.
  */
 
@@ -16,6 +18,7 @@ import type { ReadingStyle } from '~/reader/reading';
 import { chordHref } from '../chords/href';
 import { pick } from '../player/pick';
 import { onWeb } from '../ui/platform';
+import { useChordTouch } from './chordTouch';
 import '../chords/chords.css';
 
 /** The least height of a tap target, in points. */
@@ -40,6 +43,7 @@ export function ChordName({
   readonly text: ReadingStyle;
 }) {
   const router = useRouter();
+  const touch = useChordTouch();
   const look = {
     minHeight: text.chords.lineHeight,
     fontSize: text.chords.fontSize,
@@ -57,6 +61,7 @@ export function ChordName({
       className="chord-tap"
       aria-label={names}
       aria-description="Shows how to play it"
+      onPointerDown={touch.pressed}
       onClick={() => void router.push(chordHref(chords, chordKey))}
       style={{
         ...look,

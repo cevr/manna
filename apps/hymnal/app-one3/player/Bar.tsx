@@ -17,7 +17,8 @@
  *
  * Play springs the bar from 56 to 88 points (BAR_SPRING) and shows the
  * seeker under the buttons; Pause settles it back. A swipe up anywhere on the
- * bar, far or fast enough, opens the sheet with the `sheet-open` cue.
+ * bar, far or fast enough, opens the sheet with the `sheet-open` cue. Over a
+ * hymn page a pan from the bar's left edge goes back (`BackEdge`).
  */
 
 import { useAtom, useAtomSet, useAtomValue } from '@effect/atom-react';
@@ -284,9 +285,45 @@ function Frame({
           />
         )}
       </div>
+      {Option.isSome(shown) && <BackEdge />}
       <RecordingNotice number={track.number} />
       <KeyOverlay room={keys} />
     </section>
+  );
+}
+
+/** How far a pan on the bar's edge strip goes right, or how fast, in points and points a second, to go back. */
+export const BACK_PAN = 40;
+export const BACK_SPEED = 500;
+
+/**
+ * The bar's left edge over a hymn page, as v2's (`src/player/PlayerBar.tsx`
+ * `BackEdge`): a strip as wide as the bar's own padding, over the whole
+ * bar, where a pan to the right, `BACK_PAN` far or `BACK_SPEED` fast, goes
+ * back, as the stack's own edge pan does above the bar. The bar lies outside
+ * the stack, so the stack's back gesture never gets a touch that starts on it.
+ */
+function BackEdge() {
+  const router = useRouter();
+  const live = useRef(router);
+  live.current = router;
+  const back = useGesture(
+    Gestures.pan({
+      activeOffsetX: [-1000, 10],
+      failOffsetY: [-24, 24],
+      onEnd: ({ translation, velocity }, success) => {
+        if (!success || (translation.x < BACK_PAN && velocity.x < BACK_SPEED)) return;
+        live.current.back();
+      },
+    }),
+  );
+  return (
+    <div
+      ref={back}
+      aria-hidden
+      data-testid="bar-back-edge"
+      style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: PAD }}
+    />
   );
 }
 

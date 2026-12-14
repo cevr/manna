@@ -383,11 +383,17 @@ export const useFollow = (number: number) => {
         scrollTo,
       ),
     );
+  /** A held seek's end asked for while its padding was still drawn: run once the page has laid out without it. */
+  const ending = useRef(Option.none<() => void>());
   useLayoutEffect(() => {
     const before = drawnPad.current;
     drawnPad.current = pad;
     if (Option.isSome(centred.current)) measureCentre(centred.current.value);
     else if (pad < before) scrollTo(Math.max(0, offset.current - (before - pad)));
+    if (pad > 0) return;
+    const next = ending.current;
+    ending.current = Option.none();
+    Option.map(next, (run) => requestAnimationFrame(() => run()));
   }, [pad]);
   useEffect(
     () => () => {
@@ -423,7 +429,11 @@ export const useFollow = (number: number) => {
       wantedPad.current = 0;
       setPad(0);
     },
-    end: (restore, animated) => Option.map(follower, (f) => f.endPreview(restore, animated)),
+    end: (restore, animated) => {
+      const run = () => void Option.map(follower, (f) => f.endPreview(restore, animated));
+      if (drawnPad.current === 0) return run();
+      ending.current = Option.some(run);
+    },
   };
 
   return {
