@@ -137,15 +137,22 @@ export async function barTitleChecks(d: IosDrive) {
       })
       .filter((l) => l.y + l.h / 2 >= band.y && l.y + l.h / 2 <= band.y + band.height);
   };
-  /** Hymn `n` opened by its link from a fresh home, Sound off, and played past its first second. */
-  const play = async (n: number) => {
+  let silenced = false;
+  /** Hymn `n` opened by its link from a fresh home. */
+  const page = async (n: number) => {
     await open();
     await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
-    const ns = await until(`Play hymn ${n}`, 10000);
-    if (/(^|, )checked$/.test(find(ns, 'Sound')?.value ?? ''))
+    return until(`Play hymn ${n}`, 10000);
+  };
+  /** Hymn `n` opened by its link, Sound off (on again once the checks end), and played past its first second. */
+  const play = async (n: number) => {
+    const ns = await page(n);
+    if (/(^|, )checked$/.test(find(ns, 'Sound')?.value ?? '')) {
       await drive(['press', 'label="Sound"']);
+      silenced = true;
+    }
     await Bun.sleep(400);
     await drive(['press', `label="Play hymn ${n}"`]);
     await until(`Pause hymn ${n}`, 10000);
@@ -199,4 +206,6 @@ export async function barTitleChecks(d: IosDrive) {
     }
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
+  if (silenced && /(^|, )unchecked$/.test(find(await page(3), 'Sound')?.value ?? ''))
+    await drive(['press', 'label="Sound"']);
 }
