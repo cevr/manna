@@ -141,7 +141,17 @@ The gate runs only this package's unit tests. A change to its code, its
 data or its compiled hymns also runs `bun run test:slow` here, each
 `*.slow.test.*` file one after another (`scripts/slow.ts`), and the unit's
 request names each file's result: the census, layout and playback laws
-read every hymn and are the ones such a change breaks unseen.
+read every hymn and are the ones such a change breaks unseen. The app's
+slow tests read the compiled hymns too, so the same change runs them and
+its request names each result:
+`apps/hymnal/src/follow/seek-targets.property.slow.test.ts` counts the
+timed and line-only lines, `apps/hymnal/src/reader/reader.slow.test.tsx`
+lists the hymns with no chords, and
+`apps/hymnal/src/follow/staleness.slow.test.ts`,
+`apps/hymnal/src/follow/wordlight.acceptance.slow.test.tsx`,
+`apps/hymnal/src/player/placement.slow.test.tsx`,
+`apps/hymnal/src/player/keyplay.slow.test.ts` and
+`apps/hymnal/scripts/follow.slow.test.ts` play or light every hymn.
 
 The app reads a hymn through `@manna/hymnal/hymn`, which imports only
 `effect` and `@manna/hymnal/chord` (no Bun, Node or dictionary). A hymn holds
