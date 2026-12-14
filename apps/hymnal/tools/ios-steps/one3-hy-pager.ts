@@ -27,7 +27,14 @@ import type { IosDrive } from './one3-hy-player';
 
 type Rgb = readonly [number, number, number];
 type Rect = { x: number; y: number; width: number; height: number };
-type Node = { type?: string; label?: string; value?: string; identifier?: string; rect?: Rect };
+type Node = {
+  type?: string;
+  label?: string;
+  value?: string;
+  identifier?: string;
+  ref?: string;
+  rect?: Rect;
+};
 
 const app = 'im.cvr.hymnal.one3';
 const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
@@ -547,6 +554,130 @@ const aboutNone = async (k: Kit) => {
   if (done !== undefined) await k.drive(['press', 'label="Done"']);
 };
 
+/** A word element in view between y 130 and 650. */
+const aWord = (n: Node) =>
+  n.type === 'Other' &&
+  n.ref !== undefined &&
+  /^[A-Za-z]/.test(n.label ?? '') &&
+  (n.rect?.y ?? 0) > 130 &&
+  (n.rect?.y ?? 999) < 650 &&
+  (n.rect?.x ?? -1) >= 0 &&
+  (n.rect?.x ?? 999) < 402;
+
+/** The words of one row of hymn 100's page, read at the row whose first and last words stand farthest apart (at least 250 points) between y 130 and 650. */
+const wideRow = (ns: Node[]) => {
+  const rows = new Map<number, Node[]>();
+  for (const n of ns.filter(aWord)) {
+    const y = Math.round(n.rect?.y ?? 0);
+    rows.set(y, [...(rows.get(y) ?? []), n]);
+  }
+  const span = (r: Node[]) => {
+    const xs = r.map((n) => n.rect?.x ?? 0);
+    return Math.max(...xs) - Math.min(...xs);
+  };
+  const row = [...rows.values()]
+    .filter((r) => r.length >= 2 && span(r) >= 250)
+    .toSorted((a, b) => span(b) - span(a))[0];
+  const sorted = (row ?? []).toSorted((a, b) => (a.rect?.x ?? 0) - (b.rect?.x ?? 0));
+  return { first: sorted[0], last: sorted.at(-1) };
+};
+
+/** The seek's status read again and again for up to 1.2 s while a gesture holds, until one shows. */
+const readHeld = async (k: Kit) => {
+  let s = await k.status();
+  for (const start = Date.now(); s === 'none' && Date.now() - start < 1200;) s = await k.status();
+  return s;
+};
+
+/** Hymn 100 playing with its chords on (each word its own element then): a hold of a second dragged right to left across a row's words (250 points or more in 250 ms) takes the seek and turns no page; the same drag held 1 ms turns to hymn 101. */
+const stillUnderHold = async (k: Kit) => {
+  const across = async (hold: number) => {
+    let row = wideRow(await k.all());
+    for (let i = 0; i < 8 && (row.first === undefined || row.last === undefined); i++) {
+      await Bun.sleep(700);
+      row = wideRow(await k.all());
+    }
+    const { first, last } = row;
+    if (first === undefined || last === undefined)
+      return { said: 'no row', header: (await k.shown()).header, span: 0 };
+    const span = Math.round((last.rect?.x ?? 0) - (first.rect?.x ?? 0));
+    const said = await k.whileHeld(
+      ['gesture', 'drag', `@${last.ref}`, `@${first.ref}`, String(hold), '250', '0'],
+      hold > 100 ? 500 : 0,
+      async () => (hold > 100 ? readHeld(k) : 'none'),
+    );
+    await Bun.sleep(2200);
+    return { said, header: (await k.shown()).header, span };
+  };
+  const held = await across(1000);
+  const quick = await across(1);
+  k.report(
+    'pager: the pager stands still while a hold lasts: a held drag across a row takes the seek and turns no page, the same drag unheld turns it',
+    /^Line \d+ of 24/.test(held.said) &&
+      held.header === 'Great Is Thy Faithfulness' &&
+      quick.header === 'Children of the Heavenly Father',
+    `held ${held.span} pt: status ${held.said}, page ${held.header}; unheld ${quick.span} pt: page ${quick.header}`,
+  );
+  await k.drive(['press', 'label="Pause hymn 100"']);
+  await chordsKey(k);
+};
+
+/** The key button's tap, which turns the chords on or off; the dials it may open shut again. */
+const chordsKey = async (k: Kit) => {
+  const key = async () =>
+    k.tap((await k.all()).find((n) => n.label === 'Key' && n.type === 'Button')?.rect);
+  await key();
+  if (has('Capo')(await k.until(has('Capo'), 2000))) {
+    await key();
+    await Bun.sleep(1200);
+  }
+};
+
+/** The page's highest Db chord button in view. */
+const firstDb = (ns: Node[]) =>
+  ns
+    .filter(
+      (n) =>
+        n.label === 'Db' &&
+        n.type === 'Button' &&
+        (n.rect?.y ?? 0) > 100 &&
+        (n.rect?.y ?? 900) < 700,
+    )
+    .toSorted((a, b) => (a.rect?.y ?? 0) - (b.rect?.y ?? 0))[0]?.rect;
+
+/** Hymn 100 playing with chords on (the key button's tap, the dials shut again), its follow held so the page stands still: its first Db chord held 1.8 s opens the chord's sheet on the lift and takes no seek, the hymn playing on. It is left playing with its chords on, for `stillUnderHold`. */
+const chordHeld = async (k: Kit) => {
+  await k.hymn(100);
+  await chordsKey(k);
+  await k.drive(['press', 'label="Play hymn 100"']);
+  await k.until(
+    (ns) => !has('Count-in')(ns) && ns.some((x) => x.label?.endsWith(', selected')),
+    12000,
+  );
+  await k.drive(['gesture', 'pan', '200', '500', '0', '60', '400']);
+  await k.until(has('Resume follow', 'Button'), 3000);
+  await Bun.sleep(600);
+  const db = firstDb(await k.all());
+  const at =
+    db === undefined
+      ? ['0', '0']
+      : [db.x + db.width / 2, db.y + db.height / 2].map((v) => String(Math.round(v)));
+  const said = await k.whileHeld(['longpress', ...at, '1800'], 1000, async () => {
+    let s = await k.status();
+    for (const start = Date.now(); s === 'none' && Date.now() - start < 600;) s = await k.status();
+    return s;
+  });
+  const ns = await k.until(has('Done', 'Button'), 4000);
+  const sheet = has('Done', 'Button')(ns);
+  k.report(
+    'pager: a chord held 1.8 s on a playing hymn opens its sheet on the lift and takes no seek, the hymn playing on',
+    db !== undefined && said === 'none' && sheet && has('Pause hymn 100', 'Button')(ns),
+    `Db ${db === undefined ? 'none' : `at ${at.join(',')}`}; status while held ${said}; sheet ${sheet ? 'open' : 'none'}; ${has('Pause hymn 100', 'Button')(ns) ? 'playing' : 'not playing'}`,
+  );
+  if (sheet) await k.drive(['press', 'label="Done"']);
+  await Bun.sleep(800);
+};
+
 export async function pagerChecks(d: IosDrive) {
   const k = kitOf(d);
   await d.drive(['close']);
@@ -562,4 +693,6 @@ export async function pagerChecks(d: IosDrive) {
   await ends(k);
   await page695(k);
   await aboutNone(k);
+  await chordHeld(k);
+  await stillUnderHold(k);
 }
