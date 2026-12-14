@@ -311,6 +311,7 @@ export const LAW: ReadonlyArray<Underlay> = [
       ['the', 3552],
       ['wanderers,', 3600],
     ],
+    pieces: [['wanderers,', 1, 3696]],
   },
   {
     hymn: 255,

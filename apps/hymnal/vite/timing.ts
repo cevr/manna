@@ -26,8 +26,8 @@
  *   Two syllables on one note share a start, a step of 0.
  * Only a line whose words may be lit carries words: played, not even, in a
  * Sung part, with note times that pass `sound`, and, in a `line`-level part,
- * laid as its other singings lay it (`agrees`). Any other line is marked
- * whole.
+ * laid as its other singings lay it (`agrees`) with each syllable on a note
+ * of its own. Any other line is marked whole.
  *
  * A line's times are its notes' times at either chord level; the words the
  * compiler laid on those notes are less sure at `line` level, its grade for
@@ -197,10 +197,16 @@ const agrees = (
         ),
   });
 
+/** Whether every syllable of a line is laid on a note of its own, none on the note before it. */
+const ownNotes = (line: Weighed) =>
+  Option.exists(line.syllables, (syllables) => syllables.every((syllable) => syllable.notes > 0));
+
 /**
  * Whether each line lights its words: a `syllable`-level line whose note
- * times may light it, and a `line`-level one that also `agrees`. `verses`
- * is read only when a `line`-level line has note times.
+ * times may light it, and a `line`-level one that also `agrees` and lays
+ * every syllable on a note of its own: agreement between singings cannot
+ * vouch for a line whose own laying sings a syllable on the note before it.
+ * `verses` is read only when a `line`-level line has note times.
  */
 const litOf = (weighed: ReadonlyArray<Weighed>, verses: () => Verses): ReadonlyArray<boolean> => {
   const timed = weighed.filter((one) => Option.isSome(one.syllables));
@@ -212,7 +218,7 @@ const litOf = (weighed: ReadonlyArray<Weighed>, verses: () => Verses): ReadonlyA
       Arr.findFirst(places, ([other]) => other === one),
       {
         onNone: () => false,
-        onSome: ([, place]) => one.sure || agrees(one, place, places),
+        onSome: ([, place]) => one.sure || (ownNotes(one) && agrees(one, place, places)),
       },
     ),
   );

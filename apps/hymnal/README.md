@@ -991,7 +991,9 @@ it (one per syllable, in order, inside the line). At `line` level, the
 compiler's less sure placing of the words, it lights only when every other
 singing of it on the same notes of the sung file lays it alike: a refrain
 line each syllable on the same note, a stanza line opening within one note
-(`vite/timing.ts`, `agrees`). A Plain part's line, a line held to even
+(`vite/timing.ts`, `agrees`), and only when it lays each syllable on a note
+of its own: a line that sings a syllable on the note before it is laid off
+its page however its singings agree. A Plain part's line, a line held to even
 shares, an unplayed line and a line-level line that fails that check keep
 whole-line follow marks. Input hashes
 prevent metadata from being joined to different corpus words.

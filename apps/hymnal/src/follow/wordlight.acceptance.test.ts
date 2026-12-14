@@ -4,13 +4,15 @@
  * included, on a fake clock, with Sound on (the recording's place) and Sound
  * off (the score clock). Any other line (a Plain part, a line held to even
  * shares, a line the recording does not play, a line whose times do not fit
- * it, a line-level line another singing lays elsewhere) is marked whole.
+ * it, a line-level line another singing lays elsewhere or that sings a
+ * syllable on the note before it) is marked whole.
  *
  * The oracle reads the compiled timing (`hymn.timing`) through the tempo
  * map, as `vite/timing.ts` does, never the bundled encoding. A line's note
  * times may light it when it is played, not even, in a Sung part, and its
  * times fit it (one per syllable of its part's line, none before the one
- * before, inside `[start, until)` in ms); at `line` level they must also
+ * before, inside `[start, until)` in ms); at `line` level its part's line
+ * must lay each syllable on a note of its own, and its times must also
  * agree with every other such line of its place in the music (stanza or
  * refrain, line index) whose verse of the sung file plays the same keys at
  * the same steps: a refrain line has each syllable on the same note of its
@@ -101,6 +103,7 @@ const laidOf = (number: number): ReadonlyArray<Laid> => {
               place: `${at.verse === 'refrain'}/${at.line}`,
               refrain: at.verse === 'refrain',
               sure: part.level === 'syllable',
+              ownNotes: (part.lines[at.line] ?? []).every((syllable) => syllable.notes > 0),
               ticks: line.syllables,
             },
             () => ok,
@@ -144,7 +147,10 @@ const laidOf = (number: number): ReadonlyArray<Laid> => {
     start: ms(line.start),
     until: ms(line.until),
     times: Option.liftPredicate(line.syllables.map(ms), () =>
-      Option.exists(Arr.get(fit, i).pipe(Option.flatten), (one) => one.sure || agrees(i)),
+      Option.exists(
+        Arr.get(fit, i).pipe(Option.flatten),
+        (one) => one.sure || (one.ownNotes && agrees(i)),
+      ),
     ),
   }));
 };

@@ -11,8 +11,9 @@
  * line, and less surely after a comma or a stop inside one. An unstressed
  * syllable (the, a-far) starts off the bar's strong beats. When the
  * words have more syllables than the tune has notes, a word sung shorter
- * (glo-rious) puts two of its syllables on one note; dropping a vowel
- * (ev'ry) costs more, so a tune that has the note keeps it (ev-er-y).
+ * (glo-rious) puts two of its syllables on one note. A vowel drops (ev'ry)
+ * only where the phrase cannot carry its words with it sung (`dropsFor`), so a
+ * tune that has the note keeps it (ev-er-y).
  */
 
 import type { Note } from './midi.js';
@@ -73,13 +74,15 @@ interface Planned {
   readonly word: number;
   readonly text: string;
   readonly lineStart: boolean;
+  /** Whether it begins its word. */
+  readonly wordStart: boolean;
   /** Whether the words pause after it: its word ends in a comma or a stop. */
   readonly pauses: boolean;
   /** Whether it is stressed, when the dictionary knows. */
   readonly stressed: boolean | undefined;
-  /** Whether it may share the note before: a later syllable of a word that may be sung shorter. */
+  /** Whether it may share the note before: a later syllable of a word that may be sung shorter, of a word that drops a vowel only its last, one for each vowel it may drop. */
   readonly mayShare: boolean;
-  /** Whether that share drops an unstressed vowel (ev'ry), which a tune asks for only a note short. */
+  /** Whether that share drops an unstressed vowel (ev'ry), which only a phrase too short for its words asks for (`dropsFor`). */
   readonly syncope: boolean;
   /** Whether it is an unmarked "-ed" the word before it holds on any note it takes (`Syllables.heldEnding`). */
   readonly held: boolean;
@@ -98,14 +101,6 @@ const COST = {
   restInWords: 0.6,
   weakOnStrong: 0.2,
   shareInWord: 0.5,
-  /**
-   * A share only a dropped vowel allows (ev'ry). The tune has no slur to
-   * say where a page drops one it need not, with a melisma elsewhere; the
-   * price is calibrated against the page-read lines of `HELD` in
-   * underlay-fixture.ts: at 1.4 128:1:2 breaks, at 1.6 the 232:2:6-7 fix
-   * does (align.test.ts).
-   */
-  shareSyncope: 1.5,
   shareAcross: 3,
 } as const;
 
@@ -130,15 +125,17 @@ const plan = (lines: readonly string[]): Planned[] =>
       const held = ending && pieces.length > 1 && /^ed\W*$/i.test(pieces.at(-1) ?? '');
       const shorter = counts.some((count) => count < pieces.length);
       const merges = Syllables.withoutSyncope(word).some((count) => count < pieces.length);
+      const drops = pieces.length - Math.min(...counts);
       const stresses = Syllables.stresses(word, pieces.length);
       return pieces.map((text, p) => ({
         line: l,
         word: w,
         text,
         lineStart: w === 0 && p === 0,
+        wordStart: p === 0,
         pauses: p === pieces.length - 1 && /[,;:.!?]["'’”)]*$/.test(word),
         stressed: stresses?.[p],
-        mayShare: shorter && p > 0,
+        mayShare: shorter && p >= (merges ? 1 : pieces.length - drops),
         syncope: shorter && !merges && p > 0,
         held: held && p > 0 && p === pieces.length - 1,
       }));
@@ -181,19 +178,22 @@ const notesOf = (score: Score, verse: number, end: number) => {
     const before = melody[j - 1];
     return before === undefined || rests[j] === true || note.start - before.start >= long;
   });
+  const alone = melody.map(
+    (note) =>
+      !score.harmony.some(
+        (other) =>
+          other !== note && Math.abs(other.start - note.start) <= beat / 16 && other.key < note.key,
+      ),
+  );
   const hold = melody.map((note, j) => {
     const before = melody[j - 1];
     if (before === undefined || rests[j] === true) return Number.POSITIVE_INFINITY;
-    const alone = !score.harmony.some(
-      (other) =>
-        other !== note && Math.abs(other.start - note.start) <= beat / 16 && other.key < note.key,
-    );
     const length = note.end - note.start;
     const even = length <= beat && Math.abs(before.end - before.start - length) < beat / 8;
     const downbeat = strength(score, note.start) === 2;
     return (
       COST.hold +
-      (alone ? COST.alone : 0) +
+      (alone[j] === true ? COST.alone : 0) +
       (even ? COST.evenPair : 0) +
       (length < beat ? COST.short : 0) +
       (before.key === note.key ? COST.repeat : 0) +
@@ -201,7 +201,7 @@ const notesOf = (score: Score, verse: number, end: number) => {
     );
   });
   const strong = melody.map((note) => strength(score, note.start));
-  return { melody, rests, breaks, hold, strong };
+  return { melody, rests, breaks, alone, hold, strong };
 };
 
 type Step = 'hold' | 'start' | 'share';
@@ -249,12 +249,24 @@ class Table {
   }
 }
 
-const shareCost = (syllable: Planned, syncope: number) => {
-  if (!syllable.mayShare) return COST.shareAcross;
-  return syllable.syncope ? syncope : COST.shareInWord;
+/** Where a laying may drop a vowel: in which lines, and the note each line's first syllable must start on. */
+interface Drops {
+  readonly lines: ReadonlySet<number>;
+  readonly starts: ReadonlyMap<number, number>;
+}
+
+/**
+ * What a syllable sung on the note before it costs. A share only a dropped
+ * vowel allows (heav'n-ly) is free in a line `dropsFor` opens, since the
+ * phrase there cannot carry the word whole, and barred in every other line.
+ */
+const shareCost = (syllable: Planned, drops: Drops) => {
+  if (syllable.syncope)
+    return syllable.mayShare && drops.lines.has(syllable.line) ? 0 : Number.POSITIVE_INFINITY;
+  return syllable.mayShare ? COST.shareInWord : COST.shareAcross;
 };
 
-const fill = (planned: readonly Planned[], notes: Notes, syncope: number) => {
+const fill = (planned: readonly Planned[], notes: Notes, drops: Drops) => {
   const [S, N] = [planned.length, notes.melody.length];
   const table = new Table(S, N);
   table.offer(0, 0, 0, 'start');
@@ -263,11 +275,11 @@ const fill = (planned: readonly Planned[], notes: Notes, syncope: number) => {
     if (i > 0 && j < N)
       table.offer(i, j + 1, here + (notes.hold[j] ?? Number.POSITIVE_INFINITY), 'hold');
     if (syllable === undefined) return;
-    if (j < N)
+    const pinned = syllable.lineStart ? drops.starts.get(syllable.line) : undefined;
+    if (j < N && (pinned === undefined || pinned === j))
       table.offer(i + 1, j + 1, here + startCost(notes, planned[i - 1], syllable, j), 'start');
-    if (i > 0 && j > 0) {
-      table.offer(i + 1, j, here + shareCost(syllable, syncope), 'share');
-    }
+    if (i > 0 && j > 0 && pinned === undefined)
+      table.offer(i + 1, j, here + shareCost(syllable, drops), 'share');
   };
   for (let i = 0; i <= S; i++) {
     for (let j = 0; j <= N; j++) {
@@ -292,6 +304,91 @@ const walk = (step: ReadonlyArray<ReadonlyArray<Step | undefined>>, S: number, N
   return { first, held };
 };
 
+type Laid = ReturnType<typeof walk> & { readonly cost: number };
+
+interface Miss {
+  /** The line too long for its phrase. */
+  readonly long: number;
+  /** The line whose first syllable missed its break, and that break's note. */
+  readonly line: number;
+  readonly note: number;
+  /** Whether the line's first word fell back on the phrase before (else the line before's last word ran on). */
+  readonly late: boolean;
+}
+
+/** The lines a laying lays one note off a phrase break they could drop a vowel to meet. */
+const missesOf = (planned: readonly Planned[], notes: Notes, laid: Laid): Miss[] => {
+  const { first, held } = laid;
+  const opens = (j: number) => notes.breaks[j] === true && notes.alone[j] !== true;
+  const word = (k: number) => held[k] === 1 && planned[k]?.wordStart === true;
+  const dropsIn = (line: number) => planned.some((s) => s.line === line && s.syncope);
+  return planned.flatMap((syllable, k): Miss[] => {
+    const j = first[k] ?? 0;
+    if (!syllable.lineStart || k === 0 || (held[k] ?? 0) === 0 || opens(j)) return [];
+    const late = word(k) && first[k + 1] === j + 1 && word(k + 1) && opens(j + 1);
+    const early = word(k - 1) && first[k - 1] === j - 1 && opens(j - 1);
+    if (late && dropsIn(syllable.line))
+      return [{ long: syllable.line, line: syllable.line, note: j + 1, late: true }];
+    if (early && dropsIn(syllable.line - 1))
+      return [{ long: syllable.line - 1, line: syllable.line, note: j - 1, late: false }];
+    return [];
+  });
+};
+
+/**
+ * Where a vowel may drop, read from the verse laid with none dropped
+ * (`whole`): a phrase cannot carry its words with every vowel sung when that
+ * laying sings a syllable on the note before it where no dropped vowel
+ * allows it, across words or inside a word whose vowel the dictionary keeps
+ * (be-low on one note; the verse is short of notes), or when
+ * a line misses the phrase break it starts on by one note, its first word on
+ * the closing note of the phrase before (All | the heav-en-ly) or the line
+ * before's last word on the opening note of its own (treach-er-ous | shoal,
+ * Chart). A break is a phrase's only where the other voices strike again,
+ * and a word held across one (morn—ing) misses none. A short verse may drop
+ * a vowel in any line. A missed break lets the line too long for its phrase
+ * drop one, with that line on its break and the lines on the far side of it
+ * from the miss kept on the breaks they start on; the lines on the near side,
+ * which the miss pushed, lay again. A laying that then misses another break
+ * the same way repairs that one too.
+ */
+const dropsFor = (
+  planned: readonly Planned[],
+  notes: Notes,
+  whole: Laid,
+  lay: (drops: Drops) => Laid,
+): Laid => {
+  if (planned.some((syllable, k) => !syllable.mayShare && whole.held[k] === 0))
+    return lay({ lines: new Set(planned.map((syllable) => syllable.line)), starts: new Map() });
+  const opens = (j: number) => notes.breaks[j] === true && notes.alone[j] !== true;
+  const anchors = planned.flatMap((syllable, k) => {
+    const j = whole.first[k] ?? 0;
+    return syllable.lineStart && (whole.held[k] ?? 0) > 0 && opens(j)
+      ? [[syllable.line, j] as const]
+      : [];
+  });
+  let laid = whole;
+  let missed: Miss[] = [];
+  for (;;) {
+    const found = missesOf(planned, notes, laid).filter(
+      (m) => !missed.some((n) => n.line === m.line),
+    );
+    if (found.length === 0) return laid;
+    missed = [...missed, ...found];
+    const next = lay({
+      lines: new Set(missed.map((m) => m.long)),
+      starts: new Map([
+        ...anchors.filter(([line]) =>
+          missed.every((m) => (m.late ? line > m.long : line <= m.long)),
+        ),
+        ...missed.map((m) => [m.line, m.note] as const),
+      ]),
+    });
+    if (!Number.isFinite(next.cost)) return laid;
+    laid = next;
+  }
+};
+
 /**
  * Where a verse's words end in the score: at its span's end, or at the
  * tune's closing Amen (`Score.Verses.amen`) inside the span when the words
@@ -306,19 +403,19 @@ const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
 
 /**
  * Lays one verse's lines (its refrain's after them, as sung) on that verse
- * of the score's melody, by its place among the score's verses; `syncope`
- * prices a share only a dropped vowel allows (`COST.shareSyncope`).
+ * of the score's melody, by its place among the score's verses: first with
+ * every vowel sung, then, where that laying shows a phrase too short for its
+ * words (`dropsFor`), with a vowel dropped there.
  */
-export const align = (
-  score: Score,
-  verse: number,
-  lines: readonly string[],
-  syncope: number = COST.shareSyncope,
-): Alignment => {
+export const align = (score: Score, verse: number, lines: readonly string[]): Alignment => {
   const planned = plan(lines);
   const notes = notesOf(score, verse, wordsEnd(score, verse, lines));
-  const { cost, step } = fill(planned, notes, syncope);
-  const { first, held } = walk(step, planned.length, notes.melody.length);
+  const lay = (drops: Drops): Laid => {
+    const { cost, step } = fill(planned, notes, drops);
+    return { cost, ...walk(step, planned.length, notes.melody.length) };
+  };
+  const whole = lay({ lines: new Set(), starts: new Map() });
+  const { cost, first, held } = dropsFor(planned, notes, whole, lay);
   const sung = planned.map((syllable, k) => ({
     ...syllable,
     note: first[k] ?? 0,

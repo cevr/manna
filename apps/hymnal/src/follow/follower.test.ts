@@ -320,6 +320,35 @@ describe('the bundled timing of a hand-made hymn 11, through the follower', () =
     expect(markAt(base, line.syllables[1] ?? 0)).toBe(1);
   });
 
+  it('marks a line-level line whole when its own laying sings a syllable on the note before it', () => {
+    /** Syllable 2 of stanza 1's line 2 laid on the note before it. */
+    const onNoteBefore = (part: Hymn['stanzas'][number], k: number): Hymn['stanzas'][number] =>
+      Match.value({ part, k }).pipe(
+        Match.when({ k: 0, part: { _tag: 'Sung' } }, ({ part: sungPart }) => ({
+          ...sungPart,
+          lines: Arr.map(sungPart.lines, (line, i) =>
+            Match.value(i).pipe(
+              Match.when(1, () =>
+                Arr.map(line, (s, j) =>
+                  Match.value(j).pipe(
+                    Match.when(1, () => ({ ...s, notes: 0 })),
+                    Match.orElse(() => s),
+                  ),
+                ),
+              ),
+              Match.orElse(() => line),
+            ),
+          ),
+        })),
+        Match.orElse(() => part),
+      );
+    const shared: Hymn = { ...hymn, stanzas: Arr.map(hymn.stanzas, onNoteBefore) };
+    expect([base, timelineFor(shared)].map((one) => one.lines[1]?.syllables.length ?? -1)).toEqual([
+      line1.syllables.length,
+      0,
+    ]);
+  });
+
   it('marks a line whole when its times are out of order, outside the line or short a syllable', () => {
     const [first = 0, ...rest] = line1.syllables;
     const broken = {
@@ -426,11 +455,12 @@ describe('the bundled timing of line-level parts, against the sung file', () => 
   /** Hymn `number`'s bundled timeline. */
   const timelineOfHymn = (number: number) => Option.getOrThrow(book.of(number));
 
-  it('lights the owner’s hymn 11 on every line, its 16 line-level lines included', () => {
+  it('lights the owner’s hymn 11 on every line but stanza 2’s second, whose At is laid on whose’s note, its 16 line-level lines included', () => {
     const hymn = Option.getOrThrow(Arr.findFirst(hymns, (one) => one.number === 11));
     const lines = timelineOfHymn(11).lines;
     expect(lines.length).toBe(24);
-    expect(lines.filter((line) => line.syllables.length > 0).length).toBe(24);
+    expect(lines.filter((line) => line.syllables.length > 0).length).toBe(23);
+    expect(lines[9]?.syllables.length).toBe(0);
     expect(
       sung(hymn).filter((at) => at.part._tag === 'Sung' && at.part.level === 'line').length,
     ).toBe(16);
@@ -491,6 +521,6 @@ describe('the bundled timing of line-level parts, against the sung file', () => 
       }
     }
     expect(faults).toEqual([]);
-    expect(lit).toBeGreaterThanOrEqual(752);
+    expect(lit).toBeGreaterThanOrEqual(736);
   });
 });
