@@ -40,9 +40,12 @@ const SUNG_ED = new Set(['blessed', 'beloved', 'learned']);
  * Sung forms the hymnal prints with one vowel fewer than the dictionary
  * gives, taken, as a dropped vowel (`SYNCOPES`) is, only where the phrase
  * rule opens the line. An entry needs a page that prints it: abraham is
- * A-braham in two on engraving 011 (stanzas 1 and 2, and A-braham's in 3).
+ * A-braham in two on engraving 011 (stanzas 1 and 2, and A-braham's in 3);
+ * heaven is one note on 565 (stanza 3, "Thee in heaven") and 199; given is
+ * one dotted half on 199 (stanza 4, "is given"); hasten is has-teneth in two
+ * on 598 (stanza 4).
  */
-export const SUNG_FEWER: ReadonlySet<string> = new Set(['abraham']);
+export const SUNG_FEWER: ReadonlySet<string> = new Set(['abraham', 'heaven', 'given', 'hasten']);
 
 /** The endings a stem takes, and the syllables each adds to it. */
 const ENDINGS: ReadonlyArray<readonly [RegExp, (stem: string) => number]> = [
@@ -118,6 +121,36 @@ const stemmed = (word: string, syncope = true): readonly number[] | undefined =>
   return undefined;
 };
 
+/** The words a hyphen joins in a token (Self-fed, harvest-time), each kept with its hyphen and counted on its own; one part for any other token. */
+const compoundParts = (token: string): readonly string[] =>
+  token
+    .split(/(?<=[a-zèé'’])-(?=[a-zèé'’])/i)
+    .map((part, i, all) => (i < all.length - 1 ? `${part}-` : part));
+
+/** Every total of one count from each part, the total of each part's likeliest first. */
+const sums = (parts: ReadonlyArray<readonly number[]>): readonly number[] => [
+  ...new Set(
+    parts.reduce<number[]>(
+      (totals, counts) => totals.flatMap((total) => counts.map((count) => total + count)),
+      [0],
+    ),
+  ),
+];
+
+/** One count for each part, each part's likeliest first, that together make `total`; undefined when none does. */
+const shares = (
+  parts: ReadonlyArray<readonly number[]>,
+  total: number,
+): readonly number[] | undefined => {
+  const [head, ...rest] = parts;
+  if (head === undefined) return total === 0 ? [] : undefined;
+  for (const count of head) {
+    const tail = shares(rest, total - count);
+    if (tail !== undefined) return [count, ...tail];
+  }
+  return undefined;
+};
+
 /** A word as the dictionary keys it: lower case, letters and inner apostrophes. */
 const normal = (word: string): string =>
   word
@@ -127,18 +160,24 @@ const normal = (word: string): string =>
     .replace(/[^a-z']/g, '')
     .replace(/^'+|'+$/g, '');
 
+/** The counts of a word the text elides (heav'n, ope'd, Calvary's), `word` normalized and holding an apostrophe the dictionary lacks. */
+const elidedCounts = (word: string, syncope: boolean): readonly number[] => {
+  const joined = word.replace(/([aeiou])'e([rn])/g, '$1$2').replace(/'s$/, '');
+  if (joined.endsWith("'d")) return [Math.min(...countsOf(joined.slice(0, -2), syncope))];
+  if (joined.includes("'")) return [nuclei(joined.replace(/'/g, ''))];
+  const own = known(joined, syncope) ?? stemmed(joined, syncope);
+  if (own === undefined) return [nuclei(joined)];
+  if (word.indexOf("'") !== word.length - 2 || !word.endsWith("'s")) return [Math.min(...own)];
+  const fewest = Math.min(...(known(joined, false) ?? stemmed(joined, false) ?? own));
+  return [fewest, ...own.filter((count) => count < fewest)];
+};
+
 const countsOf = (token: string, syncope: boolean): readonly number[] => {
+  const parts = compoundParts(token);
+  if (parts.length > 1) return sums(parts.map((part) => countsOf(part, syncope)));
   const word = normal(token);
   if (word === '') return [];
-  if (word.includes("'") && DICTIONARY[word] === undefined) {
-    const joined = word.replace(/([aeiou])'e([rn])/g, '$1$2').replace(/'s$/, '');
-    if (joined.includes("'")) return [nuclei(joined.replace(/'/g, ''))];
-    const own = known(joined, syncope) ?? stemmed(joined, syncope);
-    if (own === undefined) return [nuclei(joined)];
-    if (word.indexOf("'") !== word.length - 2 || !word.endsWith("'s")) return [Math.min(...own)];
-    const fewest = Math.min(...(known(joined, false) ?? stemmed(joined, false) ?? own));
-    return [fewest, ...own.filter((count) => count < fewest)];
-  }
+  if (word.includes("'") && DICTIONARY[word] === undefined) return elidedCounts(word, syncope);
   const own = known(word, syncope) ??
     known(word.replace(/our$/, 'or'), syncope) ??
     (ARCHAIC.has(word) ? [1] : undefined) ??
@@ -153,8 +192,10 @@ const countsOf = (token: string, syncope: boolean): readonly number[] => {
 /**
  * The syllables a word may be sung in, the likeliest first; an empty list
  * for a token with no letters. A word the text elides (heav'n, o'er) is
- * sung in its fewest; a possessive in its stem's fewest spoken count
- * (vic-tory's), or one fewer by syncope (Calvary's in three or two).
+ * sung in its fewest, and an elided -ed (ope'd) adds none; a possessive in
+ * its stem's fewest spoken count (vic-tory's), or one fewer by syncope
+ * (Calvary's in three or two); a hyphened word (Self-fed) its parts' counts
+ * summed.
  */
 export const counts = (token: string): readonly number[] => countsOf(token, true);
 
@@ -370,10 +411,12 @@ const sounds = (word: string): readonly string[] =>
 /**
  * Whether a word is its stem and an ending: an unknown word (reigneth) on a
  * known stem, or a known one that sounds as its stem does (redeem-er, but
- * not fath-er).
+ * not fath-er). An e-stem ending in a consonant and l (troubl-ed, trembl-ing)
+ * is none, as hymnals print them: trou-bled, not troubl-ed.
  */
 const isEnding = (word: string, stem: string): boolean => {
   if (!isKnown(stem)) return false;
+  if (DICTIONARY[stem] === undefined && /[^aeiou]l$/.test(stem)) return false;
   const own = unstressed(DICTIONARY[word]);
   if (own === undefined) return true;
   const base = unstressed(DICTIONARY[stem] ?? DICTIONARY[`${stem}e`]);
@@ -566,7 +609,29 @@ const byEnding = (word: string, count: number): string[] | undefined => {
   return undefined;
 };
 
-/** A word cut as its stem and `ending`, an ending printed as a syllable of its own (reign-eth). */
+/**
+ * A stem's pieces with its ending: the ending a piece of its own (reign-eth),
+ * or, where the stem is sung a vowel short before an ending that opens on a
+ * vowel, kept on the stem's spoken last piece, as the page prints has-teneth;
+ * before ly the stem stays whole (heaven-ly).
+ */
+const withEnding = (head: string, tail: string, stem: string, count: number): string[] => {
+  const spoken = withoutSyncope(stem);
+  if (
+    /^[aeiouy]/.test(tail.toLowerCase()) &&
+    !spoken.includes(count - 1) &&
+    spoken.includes(count)
+  ) {
+    const pieces = cut(head, count);
+    return [...pieces.slice(0, -1), `${pieces.at(-1) ?? ''}${tail}`];
+  }
+  return [...cut(head, count - 1), tail];
+};
+
+/**
+ * A word cut as its stem and `ending`, an ending printed as a syllable of its
+ * own (reign-eth) or kept on a stem sung short (`withEnding`).
+ */
 const bySyllabic = (word: string, count: number, ending: string): string[] | undefined => {
   const lower = word.toLowerCase();
   const stem = lower.slice(0, -ending.length);
@@ -585,7 +650,7 @@ const bySyllabic = (word: string, count: number, ending: string): string[] | und
   }
   const head = word.slice(0, -ending.length);
   const tail = word.slice(-ending.length);
-  if (ending !== 'en' && isEnding(lower, stem)) return [...cut(head, count - 1), tail];
+  if (ending !== 'en' && isEnding(lower, stem)) return withEnding(head, tail, stem, count);
   if (ending === 'en' && !STEMMED_EN.has(lower)) return undefined;
   const sounded = soundsEnding(lower, stem, ending);
   if (sounded === undefined) return undefined;
@@ -666,6 +731,15 @@ const cut = (word: string, count: number): string[] => {
  * the rest (fire on two notes).
  */
 export const split = (token: string, count: number): readonly string[] => {
+  const parts = compoundParts(token);
+  if (parts.length > 1 && count > 1) {
+    const options = parts.map((part) => counts(part));
+    const each = shares(options, count) ?? options.map((own) => Math.max(1, ...own));
+    const pieces = parts.flatMap((part, i) => split(part, each[i] ?? 1));
+    return pieces.length <= count
+      ? pieces
+      : [...pieces.slice(0, count - 1), pieces.slice(count - 1).join('')];
+  }
   const match = /^([^a-zèé']*)([a-zèé'’]*[a-zèé]*[a-z])([^a-z]*)$/i.exec(token);
   if (match === null || count <= 1) return [token];
   const [, lead = '', word = '', trail = ''] = match;

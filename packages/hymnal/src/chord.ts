@@ -198,7 +198,9 @@ const DOMINANT: ReadonlySet<Quality> = new Set(['', '7', 'sus4', '7sus4']);
  * The chord a bass stands for when the voices above it name another: the
  * triad on the bass, with the seventh when the voices sound it (F#m over A
  * is A; C minor over F is F7). Undefined when the voices hold neither its
- * third nor its seventh (G over C sounds only C's major seventh and ninth).
+ * third nor its seventh (G over C sounds only C's major seventh and ninth),
+ * or when they sound a semitone from its fifth and not the fifth (D over
+ * B-flat holds F#: B-flat's F would sound against it).
  */
 export const onBass = (chord: Chord): Chord | undefined => {
   const bass = chord.bass ?? chord.root;
@@ -206,6 +208,7 @@ export const onBass = (chord: Chord): Chord | undefined => {
   const seventh = above.has(10);
   const major = above.has(4);
   if (!seventh && !major && !above.has(3)) return undefined;
+  if ((above.has(6) || above.has(8)) && !above.has(7)) return undefined;
   return {
     root: bass,
     quality: major ? (seventh ? '7' : '') : seventh ? (above.has(3) ? 'm7' : '7') : 'm',
