@@ -146,6 +146,16 @@ export async function barTitleChecks(d: IosDrive) {
     await drive(['alert', 'accept']);
     return until(`Play hymn ${n}`, 10000);
   };
+  /** Sound on again on hymn 3's page, read back until the switch says so and then held a second for the store to keep it, three tries at most. */
+  const soundOn = async () => {
+    let value = find(await page(3), 'Sound')?.value ?? '';
+    for (let tries = 0; tries < 3 && !/(^|, )checked$/.test(value); tries++) {
+      await drive(['press', 'label="Sound"']);
+      await Bun.sleep(1000);
+      value = find(await all(), 'Sound')?.value ?? '';
+    }
+    await Bun.sleep(1000);
+  };
   /** Hymn `n` opened by its link, Sound off (on again once the checks end), and played past its first second. */
   const play = async (n: number) => {
     const ns = await page(n);
@@ -206,6 +216,5 @@ export async function barTitleChecks(d: IosDrive) {
     }
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
-  if (silenced && /(^|, )unchecked$/.test(find(await page(3), 'Sound')?.value ?? ''))
-    await drive(['press', 'label="Sound"']);
+  if (silenced) await soundOn();
 }
