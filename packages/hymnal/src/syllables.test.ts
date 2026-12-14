@@ -54,6 +54,34 @@ describe('Syllables.counts', () => {
       }),
   );
 
+  it.effect(
+    'lets a schwa go unsung before a silent H and a secondary stress, and keeps one before any other consonant and a stress',
+    () =>
+      Effect.sync(() => {
+        expect(['Abraham', "Abraham's"].map((w) => Syllables.counts(w))).toEqual([
+          [3, 2],
+          [3, 2],
+        ]);
+        expect(Syllables.withoutSyncope('Abraham')).toEqual([3]);
+        expect(
+          [
+            'adoration',
+            'exploration',
+            'resurrection',
+            'disarrayed',
+            'glorify',
+            'glorified',
+            'magnify',
+            'satisfy',
+            'destitute',
+            'sacrifice',
+            'multitude',
+            'jubilee',
+          ].map((w) => Syllables.counts(w)),
+        ).toEqual([[4], [4], [4], [3], [3], [3], [3], [3], [3], [3], [3], [3]]);
+      }),
+  );
+
   it.effect('tells a dropped vowel from vowels run together, so the aligner asks more of it', () =>
     Effect.sync(() => {
       expect(

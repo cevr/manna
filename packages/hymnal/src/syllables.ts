@@ -66,12 +66,16 @@ const MERGES = /(?:AY|AW|OW)\d (?:[A-Z]+ )?ER0|(?:IY|IH)\d (?:AH|ER)0/g;
  * Vowels a singer may drop (syncope): an unstressed R or schwa after a
  * stressed vowel and its consonants, before another unstressed vowel
  * (ev'ry, vict'ry, conqu'ring, wand'rers, rev'rence, Cal-vary) or before
- * -nly (heav'nly). An unstressed first syllable keeps its vowel (for-ev-er),
- * and so does one before a stress (ad-o-ra-tion, re-sur-rec-tion). Each is
+ * -nly (heav'nly), and a schwa there before an H and a vowel with secondary
+ * stress, where the H goes silent and the vowels run together (A-braham in
+ * two). An unstressed first syllable keeps its vowel (for-ev-er), and so does
+ * one before a stress across any other consonant (ad-o-ra-tion,
+ * re-sur-rec-tion, glo-ri-fy, sat-is-fy). Each is
  * one count fewer the aligner may choose, never one it must: the tune
  * decides whether a page sings ev-ery in two or in three.
  */
-const SYNCOPES = /(?<=[12](?: [A-Z]+)+ )(?:(?:ER|AH)0 (?=[A-Z]{2}0)|AH0 (?=N L ))/g;
+const SYNCOPES =
+  /(?<=[12](?: [A-Z]+)+ )(?:(?:ER|AH)0 (?=[A-Z]{2}0)|AH0 (?=N L )|AH0 (?=HH [A-Z]{2}2))/g;
 
 /** The counts the dictionary gives a word: its own first, then fewer as sung or as its variants say. */
 const known = (word: string, syncope = true): readonly number[] | undefined => {
