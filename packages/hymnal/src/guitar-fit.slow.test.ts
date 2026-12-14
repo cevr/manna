@@ -4,7 +4,9 @@
  * sung line of every hymn, each guitar chord sounding from where the compiled
  * hymn places it to the next one, no chord sounds a semitone against a melody
  * note held half a beat or more, where no full chord over the note does, unless
- * the plain guitar (`compilePlacements(source, 'plain')`: the full harmony
+ * the voices sound it too (`voiced`: every tone of the guitar's chord sounds in
+ * a full chord over the note that holds the sung note, as the tenor's G under
+ * the tune's F# in Gmaj7/B), or unless the plain guitar (`compilePlacements(source, 'plain')`: the full harmony
  * played plain, no chord named by its place) sounds the same chord there too.
  * A rename may not make a clash the music does not have. The shown reading is
  * read from the compiled data, the simpler and the file's from the compiler.
@@ -42,14 +44,47 @@ const TONES: Record<Chord.Quality, ReadonlyArray<number>> = {
 };
 const mod12 = (n: number) => ((n % 12) + 12) % 12;
 
+/** A chord's pitch classes, its bass among them, as degrees above the tonic. */
+const tonesOf = (chord: Chord.Chord) => [
+  ...TONES[chord.quality].map((i) => mod12(chord.root + i)),
+  ...(chord.bass === undefined ? [] : [mod12(chord.bass)]),
+];
+
 /** A chord, its bass among its notes, a semitone from a sung note it does not hold. */
 const clashes = (chord: Chord.Chord, sung: number) => {
-  const tones = [
-    ...TONES[chord.quality].map((i) => mod12(chord.root + i)),
-    ...(chord.bass === undefined ? [] : [mod12(chord.bass)]),
-  ];
+  const tones = tonesOf(chord);
   const at = mod12(sung);
   return !tones.includes(at) && (tones.includes(mod12(at + 1)) || tones.includes(mod12(at - 1)));
+};
+
+/** The slices shorter than this are a file's few ticks off the grid, not a chord the voices hold. */
+const SLACK = PER_BEAT / 16;
+
+/**
+ * Whether the voices (`voices`, each key a degree above the tonic) sound every
+ * tone of a guitar chord through [from, to), at each slice between their
+ * onsets and releases: the semitone the guitar sounds against the sung note
+ * is the voices' own, and the guitar adds no tone the music lacks (G under
+ * the tune's F# where alto, tenor and bass sing G, B and D). A chord name
+ * over the note is not enough: the voices may have moved on under it.
+ */
+const voiced = (chord: Chord.Chord, voices: readonly Note[], from: number, to: number) => {
+  const cuts = [
+    ...new Set([
+      from,
+      to,
+      ...voices.flatMap((v) => [v.start, v.end]).filter((t) => t > from && t < to),
+    ]),
+  ].toSorted((a, b) => a - b);
+  const tones = tonesOf(chord);
+  return cuts.slice(1).every((end, k) => {
+    const start = cuts[k] ?? from;
+    if (end - start < SLACK) return true;
+    const sounding = new Set(
+      voices.filter((v) => v.start <= start && v.end >= end).map((v) => mod12(v.key)),
+    );
+    return tones.every((tone) => sounding.has(tone));
+  });
 };
 
 interface Sounding {
@@ -133,7 +168,7 @@ interface Clash {
 }
 
 /** The guitar's clashes with held notes that no full chord over them has. */
-const clashesOf = (hymn: Hymn, melody: readonly Note[]): Clash[] => {
+const clashesOf = (hymn: Hymn, melody: readonly Note[], voices: readonly Note[]): Clash[] => {
   const guitar = soundingOf(hymn, 'guitar');
   const full = soundingOf(hymn, 'full');
   const tonic = Chord.pitchClass(hymn.key.tonic);
@@ -148,7 +183,13 @@ const clashesOf = (hymn: Hymn, melody: readonly Note[]): Clash[] => {
       const degree = note.key - tonic;
       const under = full.filter((f) => overlap(f, note) > 0);
       if (under.some((f) => clashes(f.chord, degree))) return [];
-      const against = guitar.filter((g) => overlap(g, note) >= half && clashes(g.chord, degree));
+      const heard = voices.map((v) => ({ ...v, key: v.key - tonic }));
+      const against = guitar.filter(
+        (g) =>
+          overlap(g, note) >= half &&
+          clashes(g.chord, degree) &&
+          !voiced(g.chord, heard, Math.max(g.start, note.start), Math.min(g.end, note.end)),
+      );
       if (against.length === 0) return [];
       const k = time.syllables.findLastIndex((start) => start <= note.start);
       const name = (chords: readonly Sounding[]) =>
@@ -214,12 +255,8 @@ const countLines = (hymn: Hymn, tally: Tally) => {
   }
 };
 
-/** Adds one hymn's clashes to the tally: those a rename makes, and those the plain guitar makes too. */
-const tallyHymn = (
-  row: Parameters<typeof sourceOf>[0],
-  orders: Parameters<typeof sourceOf>[2],
-  tally: Tally,
-) =>
+/** One hymn's readings, each its clashes and the plain guitar's in the same reading. */
+const readingsOf = (row: Parameters<typeof sourceOf>[0], orders: Parameters<typeof sourceOf>[2]) =>
   Effect.gen(function* () {
     const bytes = readFileSync(`${data}midi/${padded(row.number)}.mid`);
     const source = yield* sourceOf(row, bytes, orders);
@@ -228,19 +265,44 @@ const tallyHymn = (
     const plain = yield* compilePlacements(source, 'plain');
     const { score } = Sung.of(yield* Midi.parse(bytes), shown.verses.text);
     const scale = (tick: number) => Math.round((tick * PER_BEAT) / score.ticksPerBeat);
-    const melody = score.melody.map((note) => ({
-      start: scale(note.start),
-      end: scale(note.end),
-      key: note.key,
-    }));
+    const scaled = (notes: readonly Note[]) =>
+      notes.map((note) => ({ start: scale(note.start), end: scale(note.end), key: note.key }));
+    const melody = scaled(score.melody);
+    const voices = [...melody, ...scaled(score.harmony)];
+    const of = (hymn: Hymn, against: Hymn) => ({
+      clashes: clashesOf(hymn, melody, voices),
+      plain: clashesOf(against, melody, voices),
+    });
+    const beat = of(shown, plain.beat);
+    return {
+      shown,
+      beat,
+      readings: [
+        ['beat', beat],
+        ['simpler', of(modes.simpler, plain.simpler)],
+        ['file', of(modes.file, plain.file)],
+      ] as const,
+    };
+  });
+
+/** The clashes the shown reading keeps: those the plain guitar makes with the same chord at the same note. */
+const keptOf = (row: Parameters<typeof sourceOf>[0], orders: Parameters<typeof sourceOf>[2]) =>
+  Effect.map(readingsOf(row, orders), ({ beat: { clashes, plain } }) => {
+    const base = new Set(plain.map((clash) => clash.at));
+    return clashes.filter((clash) => base.has(clash.at)).map((clash) => clash.text);
+  });
+
+/** Adds one hymn's clashes to the tally: those a rename makes, and those the plain guitar makes too. */
+const tallyHymn = (
+  row: Parameters<typeof sourceOf>[0],
+  orders: Parameters<typeof sourceOf>[2],
+  tally: Tally,
+) =>
+  Effect.gen(function* () {
+    const { shown, readings } = yield* readingsOf(row, orders);
     countLines(shown, tally);
-    for (const [reading, hymn, against] of [
-      ['beat', shown, plain.beat],
-      ['simpler', modes.simpler, plain.simpler],
-      ['file', modes.file, plain.file],
-    ] as const) {
-      tallyReading(reading, clashesOf(hymn, melody), clashesOf(against, melody), tally);
-    }
+    for (const [reading, { clashes, plain }] of readings)
+      tallyReading(reading, clashes, plain, tally);
   });
 
 /**
@@ -251,11 +313,61 @@ const tallyHymn = (
  * clashing with a held note (`Placement.leavesClash`). The ceiling only falls.
  */
 const RANGES = [
-  [1, 175, 311],
-  [176, 350, 428],
-  [351, 520, 350],
-  [521, 695, 206],
+  [1, 175, 164],
+  [176, 350, 280],
+  [351, 520, 235],
+  [521, 695, 108],
 ] as const;
+
+const held = (keys: readonly number[], start: number, end: number): Note[] =>
+  keys.map((key) => ({ start, end, key }));
+
+it.effect(
+  'takes no guitar chord for a clash while the voices sound each of its tones, and keeps one once they move on',
+  () =>
+    Effect.sync(() => {
+      const G: Chord.Chord = { root: 0, quality: '' };
+      expect(voiced(G, held([4, 0, 7, 11], 0, 96), 0, 96)).toBe(true);
+      expect(
+        voiced(G, [...held([4, 0, 7, 11], 0, 48), ...held([5, 9, 0, 11], 48, 96)], 0, 96),
+      ).toBe(false);
+      expect(voiced(G, held([4, 0, 7, 11], 0, 93), 0, 96)).toBe(true);
+      expect(voiced(G, held([0, 5, 9, 5], 0, 96), 0, 96)).toBe(false);
+      expect(voiced({ root: 2, quality: 'm' }, held([9, 5, 0, 4], 0, 96), 0, 96)).toBe(false);
+    }),
+);
+
+/** Places where the voices move on under a held chord name: the guitar's tone is not sung there, so the clash stays counted. */
+const COUNTED = [
+  '122 R L2 "ry"',
+  '309 R L3 "Sav"',
+  '315 S4 L1 "I" sung E 2.00b guitar F',
+  '423 S2 L7 "er,"',
+  '532 S1 L5 "meas"',
+  '574 S1 L3 "help"',
+  '611 S4 L1 "duced"',
+  '656 S1 L1 "cend"',
+];
+
+/** Places where the voices sound every tone of the guitar's chord through the sung note. */
+const CLEARED = ['47 S4 L1 "ly"', '221 S3 L2 "He"', '474 R L3 "how"'];
+
+it.effect(
+  "counts a clash where the voices move on under a held chord name, and none where they sound the guitar's chord",
+  () =>
+    Effect.gen(function* () {
+      const sources = yield* decodeSourceText(read('source-text.json'));
+      const orders = yield* decodeOrders(read('fixes/refrains.json'));
+      const numbers = new Set([...COUNTED, ...CLEARED].map((place) => Number(place.split(' ')[0])));
+      const kept: string[] = [];
+      for (const row of sources.hymns.filter((h) => numbers.has(h.number))) {
+        kept.push(...(yield* keptOf({ ...row, name: row.title }, orders)));
+      }
+      const found = (place: string) => kept.some((text) => text.startsWith(`${place} `));
+      expect(COUNTED.filter((place) => !found(place))).toEqual([]);
+      expect(CLEARED.filter(found)).toEqual([]);
+    }),
+);
 
 for (const [from, to, ceiling] of RANGES)
   it.effect(

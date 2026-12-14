@@ -506,6 +506,34 @@ describe('Harmony.chords: the guitar names what a guitarist plays', () => {
   );
 
   it.effect(
+    'names the voices\' own chord over a held bass whose fifth they raise, as D over B-flat at "trou-" in hymn 290',
+    () =>
+      Effect.gen(function* () {
+        expect(yield* levels([4, 4], -1, '69:3 67', '62:3 62', '53:2 54 55', '46:4')).toEqual({
+          full: 'Bbmaj7:2 D/Bb Gm/Bb',
+          guitar: 'Bb:2 D Bb',
+        });
+      }),
+  );
+
+  it.effect(
+    'names the voices\' own chord over a held bass whose fifth they raise, as C# over A at "and" in hymn 111',
+    () =>
+      Effect.gen(function* () {
+        expect(
+          yield* levels(
+            [4, 4],
+            1,
+            '72:0.5 73:0.5 74',
+            '64:0.5 65:0.5 66',
+            '55:0.5 56:0.5 57',
+            '45 50',
+          ),
+        ).toEqual({ full: 'Am7:0.5 C#/A:0.5 D', guitar: 'Am7:0.5 C#:0.5 D' });
+      }),
+  );
+
+  it.effect(
     'plays a half-diminished chord as the dominant seventh it leads with, as at "wretch" and "now" in Amazing Grace',
     () =>
       Effect.gen(function* () {

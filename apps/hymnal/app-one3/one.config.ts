@@ -34,7 +34,7 @@ export default {
     web: replaced,
     native: { ...replaced, ...jsExtensionAliases(root, jsExtensionDirs) },
   },
-  app: { name: 'Hymnal', scheme: 'hymnal' },
+  app: { name: 'Hymnal 3', scheme: 'hymnal' },
   native: {
     reactNative: false,
     app: {
