@@ -75,7 +75,12 @@ const closingKey = (harmony: readonly Note[]): Chord.Key => {
  * equal split in ticks puts every later verse after the tune's last keys and
  * on verse 1's opening keys, in full, gives the read.
  */
-export const findVerses = (melody: readonly Note[], expected: number, bar: number): Verses => {
+export const findVerses = (
+  melody: readonly Note[],
+  expected: number,
+  bar: number,
+  syllables?: number,
+): Verses => {
   const keys = melody.map((note) => note.key);
   const end = melody.at(-1)?.end ?? 0;
   const pause = (i: number) => {
@@ -179,6 +184,9 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
    * at a note `i` at least two bars in, before the half (the tune after an
    * intro holds the phrase it plays and more), after the organ's `LIFT` (a
    * verse's own opening phrase, repeated as its close, runs on with a breath),
+   * when the notes from it on are enough for verse 1's `syllables` where the
+   * words are known (an intro is notes beyond the verse; a verse's own opening
+   * phrase cut leaves too few for its words),
    * when the `OPENING` or more keys before it are the tune's last keys, or its
    * last keys before a closing Amen of `AMEN` notes, and every note before
    * that run is a pickup, played before the first bar line after the file's
@@ -200,6 +208,7 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
       (i) =>
         (melody[i]?.start ?? 0) >= 2 * bar &&
         2 * i < keys.length &&
+        keys.length - i >= (syllables ?? 0) &&
         (melody[i]?.start ?? 0) - (melody[i - 1]?.end ?? 0) >= LIFT * bar &&
         run(i) >= OPENING &&
         (melody[i - run(i)]?.start ?? 0) <= pickup,
@@ -285,8 +294,11 @@ export const findVerses = (melody: readonly Note[], expected: number, bar: numbe
   return { spans: spans(starts), exact: false };
 };
 
-/** Reads a hymn's file; `expectedVerses` is the number of verses its text has. */
-export const fromMidi = (midi: Midi, expectedVerses: number): Score => {
+/**
+ * Reads a hymn's file; `expectedVerses` is the number of verses its text has,
+ * `syllables` the fewest notes verse 1's words are sung on, where known.
+ */
+export const fromMidi = (midi: Midi, expectedVerses: number, syllables?: number): Score => {
   const tracks = harmonyTracks(midi);
   const harmony = tracks.flatMap((track) => track.notes).sort((a, b) => a.start - b.start);
   const melody = melodyOf(midi, tracks);
@@ -304,6 +316,6 @@ export const fromMidi = (midi: Midi, expectedVerses: number): Score => {
         : Chord.keyFromSignature(signature.fifths, signature.minor),
     harmony,
     melody,
-    verses: findVerses(melody, expectedVerses, beatsPerBar * midi.ticksPerBeat),
+    verses: findVerses(melody, expectedVerses, beatsPerBar * midi.ticksPerBeat, syllables),
   };
 };

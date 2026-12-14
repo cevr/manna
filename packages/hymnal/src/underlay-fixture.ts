@@ -3,6 +3,7 @@ import { Effect, FileSystem, Schema } from 'effect';
 import { Hymn, sung } from './hymn.js';
 import * as Midi from './midi.js';
 import * as Score from './score.js';
+import * as Sung from './sung.js';
 
 /**
  * Lines of the compiled hymnal held to the printed page: for each, the tick
@@ -1097,9 +1098,9 @@ export const laid = (
   });
 
 /** Hymns whose verse 1, read alone, keeps its opening though its closing phrase repeats it. */
-export const OPENINGS: ReadonlyArray<number> = [10, 152, 540];
+export const OPENINGS: ReadonlyArray<number> = [10, 58, 152, 540];
 
-/** Whether verse 1 of hymn `n`, read alone, starts on its own first note. */
+/** Whether verse 1 of hymn `n`, read alone with its words (stanza 1 and the refrain sung after it), starts on its own first note. */
 export const keepsOpening = (n: number) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -1115,6 +1116,18 @@ export const keepsOpening = (n: number) =>
     const verse = score.melody.filter(
       (note) => span !== undefined && note.start >= span.start && note.start < span.end,
     );
-    const alone = Score.findVerses(verse, 1, score.beatsPerBar * score.ticksPerBeat);
+    const lines = sung(hymn);
+    const order = hymn.refrain?.order;
+    const chorus =
+      order === 'first-and-last' || order === 'after-last'
+        ? []
+        : lines.filter((l) => l.verse === 'refrain').slice(0, hymn.refrain?.part.lines.length);
+    const words = [...lines.filter((l) => l.verse === 1), ...chorus].map((l) => l.text);
+    const alone = Score.findVerses(
+      verse,
+      1,
+      score.beatsPerBar * score.ticksPerBeat,
+      Sung.need(words),
+    );
     return alone.spans[0]?.start === verse[0]?.start;
   });

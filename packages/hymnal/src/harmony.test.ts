@@ -232,6 +232,25 @@ describe('Score.findVerses', () => {
       }),
   );
 
+  it.effect('starts a one-verse file after an intro whose lift is a twentieth of a bar', () =>
+    Effect.sync(() => {
+      const melody = lift(file(CLOSING, HYMN), CLOSING.length, 40);
+      expect(startsOf(Score.findVerses(melody, 1, BAR))).toEqual([11]);
+    }),
+  );
+
+  it.effect(
+    'keeps a lifted opening phrase when the notes after it are too few for the words, else cuts it',
+    () =>
+      Effect.sync(() => {
+        const melody = lift(file(CLOSING, HYMN), CLOSING.length);
+        const notes = CLOSING.length + HYMN.length;
+        expect(startsOf(Score.findVerses(melody, 1, BAR, notes))).toEqual([0]);
+        expect(startsOf(Score.findVerses(melody, 1, BAR, HYMN.length + 1))).toEqual([0]);
+        expect(startsOf(Score.findVerses(melody, 1, BAR, HYMN.length))).toEqual([11]);
+      }),
+  );
+
   it.effect(
     'starts a file that plays the tune twice on its first note, though a lift parts them',
     () =>
