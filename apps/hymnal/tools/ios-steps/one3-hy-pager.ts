@@ -453,7 +453,7 @@ const unoffered = async (k: Kit) => {
   );
 };
 
-/** A hold dragged up six lines and released on playing hymn 100, filmed: the frames the page takes to stand back at the sung line. */
+/** A hold dragged up six lines and released on playing hymn 100, filmed: the frames the page takes to stand back at the sung line, read as the last run of motion of 15 points or more (the follow's own steps after it are smaller; the hold's start jumps before it). */
 const endFrames = async (k: Kit) => {
   await k.playing(100);
   const frames = await film(
@@ -464,16 +464,22 @@ const endFrames = async (k: Kit) => {
   );
   const rows = frames.map((f) => inkRows(f, 130, 760));
   const shifts = rows.slice(1).map((r, i) => shiftOf(rows[i] ?? [], r));
-  const moving = shifts.map((s) => s !== 0);
-  let last = -1;
-  for (let i = moving.length - 1; i >= 0 && last < 0; i--) if (moving[i]) last = i;
-  let first = last;
-  while (first > 0 && moving[first - 1]) first--;
   await k.drive(['press', 'label="Pause hymn 100"']);
-  return {
-    frames: last < 0 ? 0 : last - first + 1,
-    total: shifts.slice(first, last + 1).reduce((a, b) => a + b, 0),
-  };
+  return runsOf(shifts).findLast((run) => Math.abs(run.total) >= 15) ?? { frames: 0, total: 0 };
+};
+
+/** The page's runs of motion between still frames: each run's frames and the points it moved, so the end's own scroll is told from the follow's small steps around it. */
+const runsOf = (shifts: number[]) => {
+  const runs: { frames: number; total: number }[] = [];
+  let run = { frames: 0, total: 0 };
+  for (const s of [...shifts, 0]) {
+    if (s !== 0) run = { frames: run.frames + 1, total: run.total + s };
+    else if (run.frames > 0) {
+      runs.push(run);
+      run = { frames: 0, total: 0 };
+    }
+  }
+  return runs;
 };
 
 /** The held seek's end with motion and under Reduce Motion. */
