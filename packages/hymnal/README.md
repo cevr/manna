@@ -137,6 +137,12 @@ by level, the reasons, the inexact verse splits, the held hymns and the
 alignment key's result. The same inputs give the same bytes. Flags, each
 relative to the repository root: `--midi`, `--out`, `--key`.
 
+The gate runs only this package's unit tests. A change to its code, its
+data or its compiled hymns also runs `bun run test:slow` here, each
+`*.slow.test.*` file one after another (`scripts/slow.ts`), and the unit's
+request names each file's result: the census, layout and playback laws
+read every hymn and are the ones such a change breaks unseen.
+
 The app reads a hymn through `@manna/hymnal/hymn`, which imports only
 `effect` and `@manna/hymnal/chord` (no Bun, Node or dictionary). A hymn holds
 its key, its meter, each stanza in order and its refrain once, with the
