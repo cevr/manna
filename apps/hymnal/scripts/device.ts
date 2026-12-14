@@ -2,10 +2,15 @@
  * `bun run build:app-one3:device`: builds the One 3 hymnal (`app-one3`) in
  * Release, its JS bundled in the app, signs it for the owner's iPhone and
  * installs it there beside the v2 hymnal, under its own bundle id
- * (`im.cvr.hymnal.one3`) and home-screen name (`Hymnal 3`, its
- * `app.name`): `one build --target ios` (which also writes the types the
- * release's check reads), then `one release ios --device-app --install-device`.
- * No dev server, no TestFlight.
+ * (`im.cvr.hymnal.one3`) and home-screen name (`Hymnal 3`), which this
+ * build alone passes to `app-one3/one.config.ts` through `sideBySideEnv`:
+ * every other build of the app, the simulator's included, is `Hymnal.app`.
+ * `one build --target ios` (which also writes the types the release's check
+ * reads) writes `.one/native/ios`, apart from the simulator's
+ * `.one/native/ios-simulator`, so neither build reads the other's app; then
+ * `one release ios --device-app --install-device`. No dev server, no
+ * TestFlight. `--no-install` stops after the build and prints the app's
+ * path, reading no phone, team or profile.
  *
  * Nothing machine-bound is kept in the repository; each is read at the run:
  * - the phone: `HYMNAL_DEVICE`, else the first paired, available physical
@@ -31,16 +36,22 @@ import {
   Effect,
   FileSystem,
   Option,
-  Order,
   Path,
   Schema,
+  Stdio,
   Stream,
 } from 'effect';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-/** The One 3 app's bundle id, as `app-one3/one.config.ts` declares it. */
+/** The side-by-side build's bundle id, beside the v2 hymnal's `im.cvr.hymnal`. */
 export const BUNDLE_ID = 'im.cvr.hymnal.one3';
+
+/** The side-by-side build's home-screen name, beside the v2 hymnal's `Hymnal`. */
+export const APP_NAME = 'Hymnal 3';
+
+/** The environment `app-one3/one.config.ts` reads the side-by-side build's name and bundle id from. */
+export const sideBySideEnv = { HYMNAL_APP_NAME: APP_NAME, HYMNAL_BUNDLE_ID: BUNDLE_ID };
 
 /** A step of the phone build that could not go on, and what to do about it. */
 class DeviceFailed extends Schema.TaggedError<DeviceFailed>()('DeviceFailed', {
@@ -100,20 +111,6 @@ export const fits = (
   profile.devices.includes(want.udid) &&
   profile.expires > want.now;
 
-/** The name of the app `one build` wrote last: an earlier build under another `app.name` stays beside it. */
-export const newestOf = (
-  apps: ReadonlyArray<{ readonly name: string; readonly modified: number }>,
-) =>
-  Arr.head(
-    Arr.sort(
-      apps,
-      Order.mapInput(
-        Order.flip(Order.Number),
-        ({ modified }: { readonly modified: number }) => modified,
-      ),
-    ),
-  ).pipe(Option.map(({ name }) => name));
-
 /** The `one release ios` arguments that sign the built device app for the phone and install it there. */
 export const releaseArgs = (run: {
   readonly app: string;
@@ -147,6 +144,7 @@ const spawn = (
   args: ReadonlyArray<string>,
   cwd: string,
   stdout: 'pipe' | 'inherit',
+  env: Record<string, string> = {},
 ) =>
   Effect.scoped(
     Effect.gen(function* () {
@@ -156,6 +154,8 @@ const spawn = (
           cwd,
           stdout,
           stderr: 'inherit',
+          env,
+          extendEnv: true,
           forceKillAfter: '3 seconds',
         }),
       );
@@ -227,6 +227,22 @@ if (import.meta.main)
     const path = yield* Path.Path;
     const app = path.resolve(import.meta.dir, '..');
     const home = yield* Config.String('HOME');
+
+    const root = path.join(app, 'app-one3');
+    const one = path.join(home, '.local/bin/one');
+    const built = path.join(root, '.one', 'native', 'ios', `${APP_NAME}.app`);
+    const buildApp = Effect.gen(function* () {
+      yield* spawn('bun', ['vite/hymnal-gen.ts'], app, 'inherit');
+      yield* spawn(one, ['build', '--target', 'ios'], root, 'inherit', sideBySideEnv);
+      if (!(yield* fs.exists(built)))
+        return yield* DeviceFailed.make({ message: `one build wrote no ${built}` });
+    });
+
+    if ((yield* (yield* Stdio.Stdio).args).includes('--no-install')) {
+      yield* Console.log(`device: Release build of ${BUNDLE_ID}, not installed`);
+      yield* buildApp;
+      return yield* Console.log(built);
+    }
 
     const udid = yield* fromEnv(
       'HYMNAL_DEVICE',
@@ -322,32 +338,12 @@ if (import.meta.main)
     const build = Number(
       (yield* spawn('git', ['rev-list', '--count', 'HEAD'], app, 'pipe')).trim(),
     );
-    yield* spawn('bun', ['vite/hymnal-gen.ts'], app, 'inherit');
-    const root = path.join(app, 'app-one3');
-    const one = path.join(home, '.local/bin/one');
     yield* Console.log(`device: Release build ${build} of ${BUNDLE_ID} for the paired iPhone`);
-    yield* spawn(one, ['build', '--target', 'ios'], root, 'inherit');
-    const built = path.join(root, '.one', 'native', 'ios');
-    const apps = yield* Effect.forEach(
-      (yield* fs.readDirectory(built)).filter((name) => name.endsWith('.app')),
-      (name) =>
-        fs.stat(path.join(built, name)).pipe(
-          Effect.map((info) => ({
-            name,
-            modified: Option.match(info.mtime, { onNone: () => 0, onSome: (at) => at.getTime() }),
-          })),
-        ),
-    );
-    const bundle = yield* newestOf(apps).pipe(
-      Effect.fromOption,
-      Effect.mapError(() =>
-        DeviceFailed.make({ message: `one build wrote no .app under ${built}` }),
-      ),
-    );
+    yield* buildApp;
     const out = path.join(root, 'dist', 'ios');
     yield* spawn(
       one,
-      releaseArgs({ app: path.join(built, bundle), out, build, team, udid, profile }),
+      releaseArgs({ app: built, out, build, team, udid, profile }),
       root,
       'inherit',
     );

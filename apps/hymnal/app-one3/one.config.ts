@@ -1,3 +1,5 @@
+/* oxlint-disable node/no-process-env, effect/noGlobals -- One evaluates this config at the build, before any Effect runtime; the phone's side-by-side build passes its name and bundle id through the environment. */
+
 import { fileURLToPath } from 'node:url';
 
 import type { OneProjectOptions } from 'one';
@@ -26,6 +28,14 @@ const replaced = {
   'virtual:hymnal-indexes': '../.one-hymnal/hymnal-indexes.js',
 };
 
+/**
+ * The app's home-screen name and bundle id: `Hymnal`, what every build writes
+ * (the simulator's `Hymnal.app` included), unless the phone's side-by-side
+ * build (`scripts/device.ts`) passes its own beside the v2 hymnal.
+ */
+const name = process.env['HYMNAL_APP_NAME'] ?? 'Hymnal';
+const bundleId = process.env['HYMNAL_BUNDLE_ID'] ?? 'im.cvr.hymnal.one3';
+
 export default {
   routesDirectory: 'routes',
   web: { defaultRenderMode: 'ssg' },
@@ -34,11 +44,11 @@ export default {
     web: replaced,
     native: { ...replaced, ...jsExtensionAliases(root, jsExtensionDirs) },
   },
-  app: { name: 'Hymnal 3', scheme: 'hymnal' },
+  app: { name, scheme: 'hymnal' },
   native: {
     reactNative: false,
     app: {
-      ios: { bundleId: 'im.cvr.hymnal.one3', deploymentTarget: '17.0' },
+      ios: { bundleId, deploymentTarget: '17.0' },
       audio: { background: true },
     },
   },
