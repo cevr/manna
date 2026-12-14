@@ -27,6 +27,44 @@ describe('Syllables.counts', () => {
     }),
   );
 
+  it.effect(
+    'lets an unstressed vowel between a consonant and a vowel go unsung, the tune choosing',
+    () =>
+      Effect.sync(() => {
+        expect(
+          ['heavenly', 'wanderers', 'conquering', 'reverence', 'victory', 'every'].map((w) =>
+            Syllables.counts(w),
+          ),
+        ).toEqual([
+          [3, 2],
+          [3, 2],
+          [3, 2],
+          [3, 2],
+          [3, 2],
+          [3, 2],
+        ]);
+        expect(
+          ['heaven', 'beautiful', 'Almighty', 'forever'].map((w) => Syllables.counts(w)),
+        ).toEqual([[2], [3], [3], [3]]);
+        expect(
+          ["Calvary's", "victory's", "power's", "heav'nly"].map((w) => Syllables.counts(w)),
+        ).toEqual([[3, 2], [2], [2, 1], [2]]);
+      }),
+  );
+
+  it.effect('tells a dropped vowel from vowels run together, so the aligner asks more of it', () =>
+    Effect.sync(() => {
+      expect(
+        ['heavenly', 'wanderers', 'memory', 'exploration', "Calvary's", 'glorious', 'power'].map(
+          (w) => Syllables.withoutSyncope(w),
+        ),
+      ).toEqual([[3], [3], [3], [4], [3], [3, 2], [2, 1]]);
+      expect(
+        ['Calvary,', 'heavenly', 'passed'].map((w) => Syllables.sungWithoutSyncope(w)),
+      ).toEqual([[3], [3], [1, 2]]);
+    }),
+  );
+
   it.effect("counts the hymnal's elisions, archaic endings and compounds", () =>
     Effect.sync(() => {
       expect(
