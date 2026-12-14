@@ -17,6 +17,18 @@ deep include changes Vite's cache hash too; changing only the eligible
 extensions does not invalidate an existing cache. The validation script
 stays included so its CommonJS default export is available.
 
+## The One 3 app on the phone
+
+`bun run build:app-one3:device` (`scripts/device.ts`) builds the One 3 app
+(`app-one3`) for iOS with its JS bundled, no dev server, and installs it on
+the paired iPhone beside the v2 hymnal: its own bundle id
+`im.cvr.hymnal.one3` and home-screen name `Hymnal 3` (`app-one3/one.config.ts`),
+so v2's `im.cvr.hymnal` stays as it is. It signs with `one release ios
+--device-app --install-device` and reads the phone, the team and the
+development profile at the run (`HYMNAL_DEVICE`, `HYMNAL_TEAM_ID`,
+`HYMNAL_PROFILE` override each); the build number is the commit count. The
+phone must be unlocked for the install.
+
 ## The reader
 
 One screen and a stack: the home screen lists all 695 hymns, number and
