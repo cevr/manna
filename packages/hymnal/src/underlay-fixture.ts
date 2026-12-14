@@ -652,6 +652,60 @@ export const LAW: ReadonlyArray<Underlay> = [
 /** Lines the compile lays as the page does at main: any fix must keep them. */
 export const HELD: ReadonlyArray<Underlay> = [
   {
+    hymn: 11,
+    part: 1,
+    line: 1,
+    page: `${ENGRAVING}011.png`,
+    words: [
+      ['The', 3360],
+      ['God', 3456],
+      ['of', 3552],
+      ['Abraham', 3648],
+      ['praise,', 3840],
+    ],
+    pieces: [['Abraham', 1, 3744]],
+  },
+  {
+    hymn: 11,
+    part: 2,
+    line: 1,
+    page: `${ENGRAVING}011.png`,
+    words: [
+      ['The', 9504],
+      ['God', 9600],
+      ['of', 9696],
+      ['Abraham', 9792],
+      ['praise,', 9984],
+    ],
+    pieces: [['Abraham', 1, 9888]],
+  },
+  {
+    hymn: 11,
+    part: 2,
+    line: 2,
+    page: `${ENGRAVING}011.png`,
+    words: [
+      ['At', 10272],
+      ['whose', 10368],
+      ['supreme', 10464],
+      ['command', 10656],
+    ],
+  },
+  {
+    hymn: 11,
+    part: 3,
+    line: 5,
+    page: `${ENGRAVING}011.png`,
+    words: [
+      ['Hail,', 18720],
+      ["Abraham's", 18816],
+      ['God', 19008],
+      ['and', 19104],
+      ['mine!', 19200],
+    ],
+    pieces: [["Abraham's", 1, 18912]],
+  },
+  {
     hymn: 158,
     part: 1,
     line: 1,

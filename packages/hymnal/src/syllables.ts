@@ -36,6 +36,14 @@ const ARCHAIC = new Set([
  */
 const SUNG_ED = new Set(['blessed', 'beloved', 'learned']);
 
+/**
+ * Sung forms the hymnal prints with one vowel fewer than the dictionary
+ * gives, taken, as a dropped vowel (`SYNCOPES`) is, only where the phrase
+ * rule opens the line. An entry needs a page that prints it: abraham is
+ * A-braham in two on engraving 011 (stanzas 1 and 2, and A-braham's in 3).
+ */
+export const SUNG_FEWER: ReadonlySet<string> = new Set(['abraham']);
+
 /** The endings a stem takes, and the syllables each adds to it. */
 const ENDINGS: ReadonlyArray<readonly [RegExp, (stem: string) => number]> = [
   [/eth$/, () => 1],
@@ -67,7 +75,8 @@ const MERGES = /(?:AY|AW|OW)\d (?:[A-Z]+ )?ER0|(?:IY|IH)\d (?:AH|ER)0/g;
  * stressed vowel and its consonants, before another unstressed vowel
  * (ev'ry, vict'ry, conqu'ring, wand'rers, rev'rence, Cal-vary) or before
  * -nly (heav'nly). An unstressed first syllable keeps its vowel (for-ev-er),
- * and so does one before a stress (ad-o-ra-tion, re-sur-rec-tion). Each is
+ * and so does one before a stress (ad-o-ra-tion, re-sur-rec-tion,
+ * glo-ri-fy). Each is
  * one count fewer the aligner may choose, never one it must: the tune
  * decides whether a page sings ev-ery in two or in three.
  */
@@ -84,7 +93,8 @@ const known = (word: string, syncope = true): readonly number[] | undefined => {
     if (variant !== undefined && vowelsIn(variant) < own) counts.push(vowelsIn(variant));
   }
   const fewer =
-    (phonemes.match(MERGES)?.length ?? 0) + (syncope ? (phonemes.match(SYNCOPES)?.length ?? 0) : 0);
+    (phonemes.match(MERGES)?.length ?? 0) +
+    (syncope ? (phonemes.match(SYNCOPES)?.length ?? 0) + Number(SUNG_FEWER.has(word)) : 0);
   for (let k = 1; k <= fewer; k++) counts.push(own - k);
   return [...new Set(counts)];
 };
