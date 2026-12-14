@@ -212,12 +212,40 @@ const referenceStrongAfter = (grid: Placement.Grid, from: number, end: number) =
   return from;
 };
 
-/** Independent event-list oracle. It never calls the production placement rules. */
+/**
+ * Whether moving a change from `from` to `to` would leave `left`, the chord
+ * before it, sounding a semitone against one of `held` for half a beat or
+ * more where the change's own `chord` would not.
+ */
+const referenceLeavesClash = (
+  held: readonly Midi.Note[],
+  tpb: number,
+  tonic: number,
+  left: Chord.Chord | undefined,
+  chord: Chord.Chord,
+  from: number,
+  to: number,
+) =>
+  left !== undefined &&
+  held.some(
+    (note) =>
+      Math.min(note.end, to) - Math.max(note.start, from) >= tpb / 2 &&
+      Chord.clashesVoiced(left, note.key - tonic) &&
+      !Chord.clashesVoiced(chord, note.key - tonic),
+  );
+
+/**
+ * Independent event-list oracle. It never calls the production placement
+ * rules. A change stays where the file plays it when its move would leave
+ * the chord before it clashing with a held note (`held`, `heldNotes`).
+ */
 const expectedChanges = (
   line: Placement.Line,
   grid: Placement.Grid,
   strong: boolean,
   simpler: boolean,
+  held: readonly Midi.Note[] = [],
+  tonic = 0,
 ) => {
   const tick = (c: Placement.Change) => (line.syllables[c.syllable]?.start ?? 0) + c.at;
   const slack = grid.ticksPerBeat / 16;
@@ -243,14 +271,20 @@ const expectedChanges = (
   let events = line.changes.map((c, i) => {
     const from = tick(c);
     let to = from;
-    const held =
+    const opening =
       c.syllable === 0 &&
       c.at === 0 &&
       (line.before === undefined || Chord.equals(line.before, c.chord));
-    if (strong && !held && !isStrong(from)) {
+    if (strong && !opening && !isStrong(from)) {
       const next = line.changes[i + 1];
       const end = Math.min(line.until, next === undefined ? line.until : tick(next));
       to = referenceStrongAfter(grid, from, end);
+      const left = i === 0 ? line.before : line.changes[i - 1]?.chord;
+      if (
+        to > from + slack &&
+        referenceLeavesClash(held, grid.ticksPerBeat, tonic, left, c.chord, from, to)
+      )
+        to = from;
     }
     let syllable = c.syllable;
     let offset = c.at;
@@ -328,10 +362,19 @@ const comparePlacementLine = (
   input: Placement.Line,
   grid: Placement.Grid,
   confirmed: boolean,
+  held: readonly Midi.Note[],
+  tonic: number,
 ) => {
   const faults: number[][] = [];
   for (const mode of ['beat', 'simpler', 'file'] as const) {
-    const expected = expectedChanges(input, grid, mode !== 'file' && confirmed, mode === 'simpler');
+    const expected = expectedChanges(
+      input,
+      grid,
+      mode !== 'file' && confirmed,
+      mode === 'simpler',
+      held,
+      tonic,
+    );
     const part = refrain ? modes[mode].refrain?.part : modes[mode].stanzas[v];
     const actual =
       part?._tag !== 'Sung'
@@ -443,6 +486,45 @@ it.effect('P4 generated meters, boundaries and shared onsets obey each placement
   }),
 );
 
+/**
+ * The verse's melody notes held half a beat or more that no full chord the
+ * file stores over them clashes with, each full chord sounding from its
+ * syllable's time to the next one, the last to the verse's end.
+ */
+const heldNotes = (
+  file: Hymn,
+  v: number,
+  count: number,
+  alignment: Align.Alignment,
+  end: number,
+  tpb: number,
+  tonic: number,
+) => {
+  const anchors = Align.anchorsOf(alignment, 0);
+  const changes = alignment.lines.flatMap((_, l) => {
+    const part = l >= count ? file.refrain?.part : file.stanzas[v];
+    if (part?._tag !== 'Sung') return [];
+    return (part.lines[l >= count ? l - count : l] ?? []).flatMap((s, k) =>
+      (s.full ?? []).map((c) => ({
+        start: (anchors[l]?.[k]?.start ?? 0) + Math.round(c.at * tpb),
+        chord: c.chord,
+      })),
+    );
+  });
+  const spans = changes.map((c, i) => ({ ...c, end: changes[i + 1]?.start ?? end }));
+  const first = anchors[0]?.[0]?.start ?? 0;
+  return alignment.melody.filter(
+    (note) =>
+      note.start >= first &&
+      note.end - note.start >= tpb / 2 &&
+      spans.every(
+        (s) =>
+          Math.min(s.end, note.end) - Math.max(s.start, note.start) <= 0 ||
+          !Chord.clashesVoiced(s.chord, note.key - tonic),
+      ),
+  );
+};
+
 const placementFaults = (
   modes: Record<Placement.Placement, Hymn>,
   score: Score.Score,
@@ -463,8 +545,11 @@ const placementFaults = (
     },
     Placement.judgedLines(file),
   );
+  const tonic = Chord.pitchClass(file.key.tonic);
   let lines = 0;
-  for (const { v, count, alignment } of aligned) {
+  for (const { v, count, span, alignment } of aligned) {
+    const end = span?.end ?? alignment.melody.at(-1)?.end ?? 0;
+    const held = heldNotes(file, v, count, alignment, end, score.ticksPerBeat, tonic);
     let before: Chord.Chord | undefined;
     for (const [l] of alignment.lines.entries()) {
       const refrain = l >= count;
@@ -477,7 +562,18 @@ const placementFaults = (
       if (refrain && v !== storedFrom) continue;
       lines++;
       faults.push(
-        ...comparePlacementLine(modes, v, lineIndex, refrain, owned, input, grid, confirmed),
+        ...comparePlacementLine(
+          modes,
+          v,
+          lineIndex,
+          refrain,
+          owned,
+          input,
+          grid,
+          confirmed,
+          held,
+          tonic,
+        ),
       );
     }
   }
