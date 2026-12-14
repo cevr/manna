@@ -10,7 +10,9 @@
  * hymn (`/player?hymn=<n>`, with `page=<m>` while another hymn sounds over
  * the page), named `Open player` with the place it has told as its value, and
  * holding the hymn's number and title only when the bar's hymn is not the
- * page's own (else a grabber); a compact Play for the page's hymn while
+ * page's own (else a grabber), shrinking to the room the other items leave
+ * and drawing nothing past it, so a long title ends in an ellipsis before the
+ * compact Play; a compact Play for the page's hymn while
  * another sounds; the Sound switch; and the player's button. While the
  * opener shows the grabber the key's column and the marks' each take the
  * wider one's width, so the grabber stands at the bar's centre.
@@ -247,7 +249,13 @@ function Frame({
           </div>
           <div
             motion={{ opacity: keys.fade }}
-            style={{ display: 'flex', flex: 1, flexDirection: 'row', minWidth: 0 }}
+            style={{
+              display: 'flex',
+              flex: 1,
+              flexDirection: 'row',
+              minWidth: 0,
+              overflow: 'hidden',
+            }}
           >
             <Opener track={track} state={state} href={sheet} named={named} />
           </div>
