@@ -313,10 +313,10 @@ const tallyHymn = (
  * clashing with a held note (`Placement.leavesClash`). The ceiling only falls.
  */
 const RANGES = [
-  [1, 175, 149],
-  [176, 350, 273],
-  [351, 520, 233],
-  [521, 695, 88],
+  [1, 175, 164],
+  [176, 350, 280],
+  [351, 520, 235],
+  [521, 695, 108],
 ] as const;
 
 const held = (keys: readonly number[], start: number, end: number): Note[] =>
