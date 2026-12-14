@@ -45,7 +45,7 @@ describe('Syllables.counts', () => {
           [3, 2],
         ]);
         expect(
-          ['heaven', 'beautiful', 'Almighty', 'forever', 'adoration', 'resurrection'].map((w) =>
+          ['leaven', 'beautiful', 'Almighty', 'forever', 'adoration', 'resurrection'].map((w) =>
             Syllables.counts(w),
           ),
         ).toEqual([[2], [3], [3], [3], [4], [4]]);
@@ -119,6 +119,22 @@ describe('Syllables.counts', () => {
   );
 });
 
+describe('Syllables.counts, as the page sings', () => {
+  it.effect(
+    'counts a word a page sings in fewer, an elided -ed, and each part of a hyphened word',
+    () =>
+      Effect.sync(() => {
+        expect(Syllables.counts('heaven')).toEqual([2, 1]);
+        expect(Syllables.counts('given;')).toEqual([2, 1]);
+        expect(Syllables.counts("ope'd")).toEqual([1]);
+        expect(Syllables.counts('Self-fed,')).toEqual([2]);
+        expect(Syllables.counts('broken-hearted')).toEqual([4]);
+        expect(Syllables.counts('heaven-drawn')).toEqual([3, 2]);
+        expect(Syllables.counts('hasteneth')).toEqual([3, 2]);
+      }),
+  );
+});
+
 describe('Syllables.sungCounts', () => {
   it.effect(
     'gives a word that may hold an unmarked -ed one note more, as the aligner lays it',
@@ -131,6 +147,24 @@ describe('Syllables.sungCounts', () => {
         expect(Syllables.sungCounts('naked')).toEqual([2]);
         expect(Syllables.sungCounts('wounded')).toEqual(Syllables.counts('wounded'));
         expect(Syllables.sungCounts('—')).toEqual([]);
+      }),
+  );
+});
+
+describe('Syllables.split, hyphened words and -led', () => {
+  it.effect(
+    'cuts a hyphened word part by part, each part its share of the count, a consonant-l stem before -ed, and a stem sung short before its ending as printed',
+    () =>
+      Effect.sync(() => {
+        expect(Syllables.split('Self-fed,', 2)).toEqual(['Self-', 'fed,']);
+        expect(Syllables.split('heaven-drawn', 2)).toEqual(['heaven-', 'drawn']);
+        expect(Syllables.split('heaven-drawn', 3)).toEqual(['heav', 'en-', 'drawn']);
+        expect(Syllables.split('broken-hearted', 4)).toEqual(['bro', 'ken-', 'heart', 'ed']);
+        expect(Syllables.split('troubled', 2)).toEqual(['trou', 'bled']);
+        expect(Syllables.split('trembled', 2)).toEqual(['trem', 'bled']);
+        expect(Syllables.split('hasteneth', 2)).toEqual(['has', 'teneth']);
+        expect(Syllables.split('hastening', 2)).toEqual(['has', 'tening']);
+        expect(Syllables.split('heavenly', 2)).toEqual(['heaven', 'ly']);
       }),
   );
 });
