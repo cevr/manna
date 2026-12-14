@@ -45,6 +45,7 @@ import { chordsSteps } from './parity-steps/one3-hy-chords';
 import { dialsSteps } from './parity-steps/one3-hy-dials';
 import { findSteps } from './parity-steps/one3-hy-find';
 import { followSteps } from './parity-steps/one3-hy-follow';
+import { pagerSteps } from './parity-steps/one3-hy-pager';
 import { listsSteps } from './parity-steps/one3-hy-lists';
 import { playerSteps } from './parity-steps/one3-hy-player';
 import { settingsSteps } from './parity-steps/one3-hy-settings';
@@ -681,6 +682,7 @@ async function drive(target: Target, port: number, browser: Browser) {
   await settingsSteps({ browser, base, step, settle, watch });
   await chordsSteps({ browser, base, step, settle, watch });
   await followSteps({ browser, base, step, settle, watch });
+  await pagerSteps({ browser, base, step, settle, watch });
   return seen;
 }
 
