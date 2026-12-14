@@ -1,4 +1,5 @@
-import { Effect } from 'effect';
+import * as BunServices from '@effect/platform-bun/BunServices';
+import { Effect, FileSystem } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
 import * as Syllables from './syllables.js';
@@ -55,7 +56,7 @@ describe('Syllables.counts', () => {
   );
 
   it.effect(
-    'lets a schwa go unsung before a silent H and a secondary stress, and keeps one before any other consonant and a stress',
+    'sings abraham in two or three, a sung form the hymnal prints, and keeps the words near it in sound whole',
     () =>
       Effect.sync(() => {
         expect(['Abraham', "Abraham's"].map((w) => Syllables.counts(w))).toEqual([
@@ -65,21 +66,28 @@ describe('Syllables.counts', () => {
         expect(Syllables.withoutSyncope('Abraham')).toEqual([3]);
         expect(
           [
+            'alcohol',
+            'Idaho',
+            'Omaha',
+            'tomahawk',
             'adoration',
-            'exploration',
             'resurrection',
             'disarrayed',
             'glorify',
-            'glorified',
-            'magnify',
-            'satisfy',
-            'destitute',
-            'sacrifice',
-            'multitude',
-            'jubilee',
           ].map((w) => Syllables.counts(w)),
-        ).toEqual([[4], [4], [4], [3], [3], [3], [3], [3], [3], [3], [3], [3]]);
+        ).toEqual([[3], [3], [3], [3], [4], [4], [3], [3]]);
       }),
+  );
+
+  it.effect('holds every sung form the hymnal prints to a word of its text', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const text = yield* fs.readFileString(
+        new URL('../data/source-text.json', import.meta.url).pathname,
+      );
+      const words = new Set(text.toLowerCase().match(/[a-z]+/g) ?? []);
+      expect([...Syllables.SUNG_FEWER].filter((word) => !words.has(word))).toEqual([]);
+    }).pipe(Effect.provide(BunServices.layer)),
   );
 
   it.effect('tells a dropped vowel from vowels run together, so the aligner asks more of it', () =>

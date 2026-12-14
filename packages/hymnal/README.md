@@ -168,7 +168,12 @@ the phrase break the other voices strike on. Where the rule opens a line the
 dropped vowel costs nothing; no price weighs it. `src/align.test.ts` shows
 232 stanza 2 dropping one to start line 7 on its break, 128 stanza 1 keeping
 heav-en-ly in three, where the phrase has the notes, and the two lines a
-price would move first (393:3:4 and 272:1:2).
+price would move first (393:3:4 and 272:1:2). A word the dictionary counts
+whole but the hymnal prints with one vowel fewer (A-braham, engraving 011)
+is an entry in `SUNG_FEWER` (`src/syllables.ts`), taken only where the
+phrase rule opens the line, as a dropped vowel is. An entry is added from a
+page reading, with its page named in the table's doc, and the syllables
+test holds every entry to a word of the hymnal's text.
 
 The app reads a hymn through `@manna/hymnal/hymn`, which imports only
 `effect` and `@manna/hymnal/chord` (no Bun, Node or dictionary). A hymn holds
