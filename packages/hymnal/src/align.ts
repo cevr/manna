@@ -98,6 +98,13 @@ const COST = {
   restInWords: 0.6,
   weakOnStrong: 0.2,
   shareInWord: 0.5,
+  /**
+   * A share only a dropped vowel allows (ev'ry). The tune has no slur to
+   * say where a page drops one it need not, with a melisma elsewhere; the
+   * price is calibrated against the page-read lines of `HELD` in
+   * underlay-fixture.ts: at 1.4 128:1:2 breaks, at 1.6 the 232:2:6-7 fix
+   * does (align.test.ts).
+   */
   shareSyncope: 1.5,
   shareAcross: 3,
 } as const;
@@ -242,12 +249,12 @@ class Table {
   }
 }
 
-const shareCost = (syllable: Planned) => {
+const shareCost = (syllable: Planned, syncope: number) => {
   if (!syllable.mayShare) return COST.shareAcross;
-  return syllable.syncope ? COST.shareSyncope : COST.shareInWord;
+  return syllable.syncope ? syncope : COST.shareInWord;
 };
 
-const fill = (planned: readonly Planned[], notes: Notes) => {
+const fill = (planned: readonly Planned[], notes: Notes, syncope: number) => {
   const [S, N] = [planned.length, notes.melody.length];
   const table = new Table(S, N);
   table.offer(0, 0, 0, 'start');
@@ -259,7 +266,7 @@ const fill = (planned: readonly Planned[], notes: Notes) => {
     if (j < N)
       table.offer(i + 1, j + 1, here + startCost(notes, planned[i - 1], syllable, j), 'start');
     if (i > 0 && j > 0) {
-      table.offer(i + 1, j, here + shareCost(syllable), 'share');
+      table.offer(i + 1, j, here + shareCost(syllable, syncope), 'share');
     }
   };
   for (let i = 0; i <= S; i++) {
@@ -299,12 +306,18 @@ const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
 
 /**
  * Lays one verse's lines (its refrain's after them, as sung) on that verse
- * of the score's melody, by its place among the score's verses.
+ * of the score's melody, by its place among the score's verses; `syncope`
+ * prices a share only a dropped vowel allows (`COST.shareSyncope`).
  */
-export const align = (score: Score, verse: number, lines: readonly string[]): Alignment => {
+export const align = (
+  score: Score,
+  verse: number,
+  lines: readonly string[],
+  syncope: number = COST.shareSyncope,
+): Alignment => {
   const planned = plan(lines);
   const notes = notesOf(score, verse, wordsEnd(score, verse, lines));
-  const { cost, step } = fill(planned, notes);
+  const { cost, step } = fill(planned, notes, syncope);
   const { first, held } = walk(step, planned.length, notes.melody.length);
   const sung = planned.map((syllable, k) => ({
     ...syllable,

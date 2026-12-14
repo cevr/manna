@@ -44,8 +44,10 @@ describe('Syllables.counts', () => {
           [3, 2],
         ]);
         expect(
-          ['heaven', 'beautiful', 'Almighty', 'forever'].map((w) => Syllables.counts(w)),
-        ).toEqual([[2], [3], [3], [3]]);
+          ['heaven', 'beautiful', 'Almighty', 'forever', 'adoration', 'resurrection'].map((w) =>
+            Syllables.counts(w),
+          ),
+        ).toEqual([[2], [3], [3], [3], [4], [4]]);
         expect(
           ["Calvary's", "victory's", "power's", "heav'nly"].map((w) => Syllables.counts(w)),
         ).toEqual([[3, 2], [2], [2, 1], [2]]);

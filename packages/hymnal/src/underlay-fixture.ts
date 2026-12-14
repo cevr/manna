@@ -1154,6 +1154,83 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['exploration', 3, 6720],
     ],
   },
+  {
+    hymn: 134,
+    part: 1,
+    line: 3,
+    page: `${ENGRAVING}134.png`,
+    words: [
+      ['For', 4800],
+      ['Thou', 4896],
+      ['hast', 5088],
+      ['left', 5184],
+      ['Thy', 5376],
+      ['heavenly', 5472],
+      ['throne', 5760],
+    ],
+    pieces: [['heavenly', 1, 5664]],
+  },
+  {
+    hymn: 232,
+    part: 2,
+    line: 6,
+    page: photo(232),
+    words: [
+      ['Stars', 9792],
+      ['upon', 9840],
+      ['their', 9984],
+      ['way,', 10080],
+    ],
+    pieces: [['upon', 1, 9888]],
+  },
+  {
+    hymn: 232,
+    part: 2,
+    line: 7,
+    page: photo(232),
+    words: [
+      ['All', 10368],
+      ['the', 10464],
+      ['heavenly', 10560],
+      ['orders', 10656],
+    ],
+    pieces: [
+      ['heavenly', 1, 10608],
+      ['orders', 1, 10752],
+    ],
+  },
+  {
+    hymn: 551,
+    part: 1,
+    line: 4,
+    page: `${ENGRAVING}551.png`,
+    words: [
+      ['Hiding', 3552],
+      ['rock', 3648],
+      ['and', 3792],
+      ['treacherous', 3840],
+      ['shoal,', 3936],
+    ],
+    pieces: [
+      ['Hiding', 1, 3624],
+      ['treacherous', 1, 3888],
+    ],
+  },
+  {
+    hymn: 551,
+    part: 1,
+    line: 5,
+    page: `${ENGRAVING}551.png`,
+    words: [
+      ['Chart', 4128],
+      ['and', 4200],
+      ['compass', 4224],
+      ['come', 4416],
+      ['from', 4480],
+      ['Thee;', 4512],
+    ],
+    pieces: [['compass', 1, 4368]],
+  },
 ];
 
 const decode = Schema.decodeEffect(Schema.fromJsonString(Hymn));

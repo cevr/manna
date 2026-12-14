@@ -159,7 +159,11 @@ every `LAW` line in `src/underlay-fixture.ts` is still laid off its printed
 page, and every `ALONE` hymn's verse 1, read alone, still loses its
 opening. A fix that lays one as the page does moves it to `HELD` in the same
 commit, where `src/underlay.test.ts` keeps it; a verse that keeps its
-opening moves to `OPENINGS` there the same way.
+opening moves to `OPENINGS` there the same way. The price of a dropped
+vowel (`COST.shareSyncope` in `src/align.ts`, heav'n-ly) is calibrated on
+these page-read lines, since the files carry no slurs to say where a page
+drops one it need not: `src/align.test.ts` shows 1.4 breaking 128:1:2 and
+1.6 undoing 232:2:6-7.
 
 The app reads a hymn through `@manna/hymnal/hymn`, which imports only
 `effect` and `@manna/hymnal/chord` (no Bun, Node or dictionary). A hymn holds
