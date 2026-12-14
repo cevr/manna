@@ -143,6 +143,17 @@ export const heldEnding = (token: string): boolean => {
   );
 };
 
+/**
+ * The notes a word may be sung on, the likeliest first: its syllables
+ * (`counts`), and one note more when it may hold an unmarked "-ed" on a
+ * note of its own (`heldEnding`). The aligner lays a word on these, and the
+ * census holds a line to its metre by them.
+ */
+export const sungCounts = (token: string): readonly number[] => {
+  const own = counts(token);
+  return heldEnding(token) && own.length > 0 ? [...own, Math.max(...own) + 1] : own;
+};
+
 /** Words of one syllable spoken without stress: articles, prepositions, conjunctions, possessives. */
 const WEAK = new Set([
   'a',

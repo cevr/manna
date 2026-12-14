@@ -115,7 +115,7 @@ const plan = (lines: readonly string[]): Planned[] =>
     wordsOf(line).flatMap((word, w) => {
       const counts = Syllables.counts(word);
       const ending = Syllables.heldEnding(word);
-      const pieces = Syllables.split(word, Math.max(1, ...counts) + (ending ? 1 : 0));
+      const pieces = Syllables.split(word, Math.max(1, ...Syllables.sungCounts(word)));
       const held = ending && pieces.length > 1 && /^ed\W*$/i.test(pieces.at(-1) ?? '');
       const shorter = counts.some((count) => count < pieces.length);
       const stresses = Syllables.stresses(word, pieces.length);

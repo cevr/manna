@@ -43,6 +43,22 @@ describe('Syllables.counts', () => {
   );
 });
 
+describe('Syllables.sungCounts', () => {
+  it.effect(
+    'gives a word that may hold an unmarked -ed one note more, as the aligner lays it',
+    () =>
+      Effect.sync(() => {
+        expect(Syllables.sungCounts('Challenged')).toEqual([2, 3]);
+        expect(Syllables.sungCounts('saved')).toEqual([1, 2]);
+        expect(Syllables.sungCounts('promised')).toEqual([2, 3]);
+        expect(Syllables.sungCounts('blessed')).toEqual([1, 2]);
+        expect(Syllables.sungCounts('naked')).toEqual([2]);
+        expect(Syllables.sungCounts('wounded')).toEqual(Syllables.counts('wounded'));
+        expect(Syllables.sungCounts('—')).toEqual([]);
+      }),
+  );
+});
+
 describe('Syllables.split', () => {
   it.effect('keeps an "-ed" the text does not mark with its word, and cuts one it marks', () =>
     Effect.sync(() => {

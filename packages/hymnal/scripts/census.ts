@@ -74,7 +74,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 import { Order } from '../src/hymn.js';
-import { counts } from '../src/syllables.js';
+import { sungCounts } from '../src/syllables.js';
 import { decodeOrders } from './sources.js';
 
 const DATA = path.resolve(import.meta.dir, '../data');
@@ -2005,11 +2005,11 @@ export const metreOf = (printed: string | null): readonly number[] | undefined =
 
 const syllableMemo = new Map<string, readonly [number, number]>();
 
-/** The fewest and the most syllables a word may be sung in. */
+/** The fewest and the most notes a word may be sung on (`sungCounts`, as the aligner lays it). */
 const syllablesOf = (word: string): readonly [number, number] => {
   const known = syllableMemo.get(word);
   if (known !== undefined) return known;
-  const all = counts(word);
+  const all = sungCounts(word);
   const found =
     all.length === 0 ? ([0, 0] as const) : ([Math.min(...all), Math.max(...all)] as const);
   syllableMemo.set(word, found);
