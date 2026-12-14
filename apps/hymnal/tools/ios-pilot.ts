@@ -30,6 +30,7 @@ import { iosListsSteps } from './ios-steps/one3-hy-lists';
 import { nowMarkChecks } from './ios-steps/one3-hy-now-mark';
 import { pagerChecks } from './ios-steps/one3-hy-pager';
 import { playerChecks } from './ios-steps/one3-hy-player';
+import { readerHeadChecks } from './ios-steps/one3-hy-reader-head';
 import { settingsChecks } from './ios-steps/one3-hy-settings';
 
 const hymnal = new URL('..', import.meta.url).pathname;
@@ -340,6 +341,7 @@ try {
   await chordsChecks({ udid, drive, screenshot, report, open });
   await followChecks({ udid, drive, screenshot, report, open });
   await pagerChecks({ udid, drive, screenshot, report, open });
+  await readerHeadChecks({ udid, drive, screenshot, report, open });
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
