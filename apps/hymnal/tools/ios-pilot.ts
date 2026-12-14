@@ -14,9 +14,12 @@
  * `bun tools/ios-pilot.ts [--no-build]`, behind the iOS build lock
  * (`lockf -k /tmp/manna-ios-build.lock …`). It builds the pilot
  * (`bun run build:app-one3:ios`) unless `--no-build`, installs it on the
- * simulator named `verify-hymnal-one3`, and leaves that simulator shut down
- * at its default text size and light appearance. `AGENT_DEVICE` names the
- * agent-device binary (default `agent-device`).
+ * simulator named `verify-hymnal-one3` (`IOS_PILOT_SIMULATOR` names another),
+ * and leaves that simulator shut down at its default text size and light
+ * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
+ * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
+ * `follow`, `pager`, `reader-head`, `press`) runs only those checks.
+ * `AGENT_DEVICE` names the agent-device binary (default `agent-device`).
  */
 
 import { $ } from 'bun';
@@ -32,21 +35,26 @@ import { nowMarkChecks } from './ios-steps/one3-hy-now-mark';
 import { pagerChecks } from './ios-steps/one3-hy-pager';
 import { playerChecks } from './ios-steps/one3-hy-player';
 import { readerHeadChecks } from './ios-steps/one3-hy-reader-head';
+import { rowPressChecks } from './ios-steps/one3-hy-row-press';
 import { settingsChecks } from './ios-steps/one3-hy-settings';
 
 const hymnal = new URL('..', import.meta.url).pathname;
 const app = 'im.cvr.hymnal.one3';
 const ad = Bun.env['AGENT_DEVICE'] ?? 'agent-device';
 const shots = Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`;
+const simulator = Bun.env['IOS_PILOT_SIMULATOR'] ?? 'verify-hymnal-one3';
+const steps = Bun.env['IOS_PILOT_STEPS']?.split(',');
+/** Whether the checks named `name` run (`IOS_PILOT_STEPS`; all when it is unset). */
+const runs = (name: string) => steps === undefined || steps.includes(name);
 
 const devices: { devices: Record<string, { name: string; udid: string }[]> } = JSON.parse(
   (await $`xcrun simctl list devices --json`.quiet()).stdout.toString(),
 );
 const udid: string | undefined = Object.values(devices.devices)
   .flat()
-  .find((d) => d.name === 'verify-hymnal-one3')?.udid;
-if (udid === undefined) throw new Error('no simulator named verify-hymnal-one3');
-const pin = ['--session', 'ios-pilot', '--udid', udid, '--platform', 'ios'];
+  .find((d) => d.name === simulator)?.udid;
+if (udid === undefined) throw new Error(`no simulator named ${simulator}`);
+const pin = ['--session', `ios-pilot-${simulator}`, '--udid', udid, '--platform', 'ios'];
 const drive = async (args: string[]) => {
   const r = await $`${ad} ${args} ${pin}`.nothrow().quiet();
   return (r.stdout.toString() + r.stderr.toString()).trim();
@@ -222,128 +230,132 @@ await $`xcrun simctl bootstatus ${udid} -b`.quiet();
 try {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
-  for (const scheme of ['light', 'dark'] as const) {
-    await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
-    await open();
-    /** Hymn 100 is open once its page's navigation bar shows (the home list has none): the system asks before it opens the link, so its prompt is accepted until then, and the link is sent again once if it never came. */
-    const hymnShown = async () => (await nodes()).some((n) => n.type === 'NavigationBar');
-    for (let sent = 0; sent < 2 && !(await hymnShown()); sent++) {
-      await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
-      for (let i = 0; i < 20 && !(await hymnShown()); i++) {
-        await drive(['alert', 'accept']);
-        await Bun.sleep(500);
+  if (runs('pilot')) {
+    for (const scheme of ['light', 'dark'] as const) {
+      await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
+      await open();
+      /** Hymn 100 is open once its page's navigation bar shows (the home list has none): the system asks before it opens the link, so its prompt is accepted until then, and the link is sent again once if it never came. */
+      const hymnShown = async () => (await nodes()).some((n) => n.type === 'NavigationBar');
+      for (let sent = 0; sent < 2 && !(await hymnShown()); sent++) {
+        await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
+        for (let i = 0; i < 20 && !(await hymnShown()); i++) {
+          await drive(['alert', 'accept']);
+          await Bun.sleep(500);
+        }
       }
-    }
-    const shown = await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
-    if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);
-    await Bun.sleep(800);
-    if (scheme === 'light') {
-      /** The hymn's stanza groups and their headings, read until the page shows them (up to 10 s): the title the wait found may be hymn 100's row on the home list's Recent shelf, under a push still on its way. */
-      const stanzaHeads = async () => {
-        const raw: Node[] = (await drive(['snapshot', '--raw']))
-          .split('\n')
-          .filter((l) => l.startsWith('{"index"'))
-          .map((l) => JSON.parse(l));
-        return raw
-          .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
-          .map((group) => ({
-            group: group.label,
-            head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
-          }));
-      };
-      let heads = await stanzaHeads();
-      for (let i = 0; i < 20 && heads.length === 0; i++) {
-        await Bun.sleep(500);
-        heads = await stanzaHeads();
+      const shown = await drive(['wait', 'text', 'Great Is Thy Faithfulness', '10000']);
+      if (/^Error/m.test(shown)) throw new Error(`hymn 100 did not open: ${shown.slice(0, 300)}`);
+      await Bun.sleep(800);
+      if (scheme === 'light') {
+        /** The hymn's stanza groups and their headings, read until the page shows them (up to 10 s): the title the wait found may be hymn 100's row on the home list's Recent shelf, under a push still on its way. */
+        const stanzaHeads = async () => {
+          const raw: Node[] = (await drive(['snapshot', '--raw']))
+            .split('\n')
+            .filter((l) => l.startsWith('{"index"'))
+            .map((l) => JSON.parse(l));
+          return raw
+            .filter((n) => /^Stanza \d+$/.test(n.label ?? '') && n.value !== '2')
+            .map((group) => ({
+              group: group.label,
+              head: raw.find((n) => n.parentIndex === group.index && n.value === '2')?.label,
+            }));
+        };
+        let heads = await stanzaHeads();
+        for (let i = 0; i < 20 && heads.length === 0; i++) {
+          await Bun.sleep(500);
+          heads = await stanzaHeads();
+        }
+        report(
+          'stanza headings named as v2 names them',
+          heads.length > 0 && heads.every(({ group, head }) => head === group),
+          heads.map(({ group, head }) => `${group}: heading "${head ?? 'none'}"`).join(', ') ||
+            'no stanza group',
+        );
       }
+      const bar = (await nodes()).find((n) => n.type === 'NavigationBar');
+      const shot = await screenshot(`bar-${scheme}`, 402);
+      const ground = hex(theme[scheme].ground);
+      const top = bar?.rect ?? { x: 0, y: 62, width: 402, height: 54 };
+      const seen = [0.3, 0.5, 0.8].map((f) =>
+        shot.at(shot.width * 0.96, (top.y + top.height * f) * shot.scale),
+      );
       report(
-        'stanza headings named as v2 names them',
-        heads.length > 0 && heads.every(({ group, head }) => head === group),
-        heads.map(({ group, head }) => `${group}: heading "${head ?? 'none'}"`).join(', ') ||
-          'no stanza group',
+        `hymn bar ground, ${scheme}`,
+        seen.every((c) => near(c, ground)),
+        `bar=${bar === undefined ? 'none' : 'shown'} pixels=${seen.map((c) => c.join(',')).join(' ')} ground=${ground.join(',')}`,
       );
     }
-    const bar = (await nodes()).find((n) => n.type === 'NavigationBar');
-    const shot = await screenshot(`bar-${scheme}`, 402);
-    const ground = hex(theme[scheme].ground);
-    const top = bar?.rect ?? { x: 0, y: 62, width: 402, height: 54 };
-    const seen = [0.3, 0.5, 0.8].map((f) =>
-      shot.at(shot.width * 0.96, (top.y + top.height * f) * shot.scale),
+    await $`xcrun simctl ui ${udid} appearance light`.quiet();
+    await open();
+    const search = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
+    await drive(['press', `@${search?.ref ?? 'none'}`]);
+    await Bun.sleep(1200);
+    const field = (await nodes()).find((n) => n.type === 'TextField');
+    const glassAlpha = Number.parseInt(theme.light.glass.slice(7, 9), 16) / 255;
+    const over = (i: 0 | 1 | 2) =>
+      Math.round(
+        hex(theme.light.glass)[i] * glassAlpha + hex(theme.light.ground)[i] * (1 - glassAlpha),
+      );
+    const boxFill: Rgb = [over(0), over(1), over(2)];
+    const small = inkHeight(
+      await screenshot('find-large', 402),
+      field?.rect ?? { x: 0, y: 0, width: 0, height: 0 },
+      boxFill,
+    );
+    const pressed = await drive(['press', `@${field?.ref ?? 'none'}`]);
+    await drive(['type', 'faith']);
+    await Bun.sleep(1500);
+    const tree = await drive(['snapshot', '--raw']);
+    if (!pressed.startsWith('Tapped')) console.log(`field not pressed: ${pressed.slice(0, 300)}`);
+    const keys = [...tree.matchAll(/"type":"Key"[^\n]*?"label":"([^"]+)"/g)].map((m) => m[1] ?? '');
+    const ret = keys.filter((k) =>
+      ['search', 'go', 'return', 'done', 'Search', 'Go', 'Return'].includes(k),
     );
     report(
-      `hymn bar ground, ${scheme}`,
-      seen.every((c) => near(c, ground)),
-      `bar=${bar === undefined ? 'none' : 'shown'} pixels=${seen.map((c) => c.join(',')).join(' ')} ground=${ground.join(',')}`,
+      'find field return key',
+      ret.length === 1 && ret[0]?.toLowerCase() === 'search',
+      `return keys=${ret.join(',') || 'none'} of ${keys.length} keys`,
+    );
+
+    await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
+    await open();
+    const searchBig = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
+    await drive(['press', `@${searchBig?.ref ?? 'none'}`]);
+    await Bun.sleep(1200);
+    const big = (await nodes()).find((n) => n.type === 'TextField');
+    const shot = await screenshot('find-xxxl', 402);
+    const ground = hex(theme.light.ground);
+    const rect = big?.rect ?? { x: 0, y: 0, width: 0, height: 0 };
+    let strays = 0;
+    for (let x = Math.round(shot.width * 0.968); x < shot.width - 2; x += 2)
+      for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y += 3)
+        if (!near(shot.at(x, y), ground)) strays++;
+    const grown = inkHeight(shot, rect, boxFill) / Math.max(small, 1);
+    report(
+      "find field text grown with the text size to v2's cap of 1.3",
+      small > 0 && grown > 1.15 && grown < 1.4,
+      `placeholder height large=${small.toFixed(1)} largest=${(small * grown).toFixed(1)} ratio=${grown.toFixed(2)}`,
+    );
+    report(
+      'find field text inside its border at the largest text size',
+      big !== undefined && strays === 0,
+      `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
     );
   }
-  await $`xcrun simctl ui ${udid} appearance light`.quiet();
-  await open();
-  const search = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
-  await drive(['press', `@${search?.ref ?? 'none'}`]);
-  await Bun.sleep(1200);
-  const field = (await nodes()).find((n) => n.type === 'TextField');
-  const glassAlpha = Number.parseInt(theme.light.glass.slice(7, 9), 16) / 255;
-  const over = (i: 0 | 1 | 2) =>
-    Math.round(
-      hex(theme.light.glass)[i] * glassAlpha + hex(theme.light.ground)[i] * (1 - glassAlpha),
-    );
-  const boxFill: Rgb = [over(0), over(1), over(2)];
-  const small = inkHeight(
-    await screenshot('find-large', 402),
-    field?.rect ?? { x: 0, y: 0, width: 0, height: 0 },
-    boxFill,
-  );
-  const pressed = await drive(['press', `@${field?.ref ?? 'none'}`]);
-  await drive(['type', 'faith']);
-  await Bun.sleep(1500);
-  const tree = await drive(['snapshot', '--raw']);
-  if (!pressed.startsWith('Tapped')) console.log(`field not pressed: ${pressed.slice(0, 300)}`);
-  const keys = [...tree.matchAll(/"type":"Key"[^\n]*?"label":"([^"]+)"/g)].map((m) => m[1] ?? '');
-  const ret = keys.filter((k) =>
-    ['search', 'go', 'return', 'done', 'Search', 'Go', 'Return'].includes(k),
-  );
-  report(
-    'find field return key',
-    ret.length === 1 && ret[0]?.toLowerCase() === 'search',
-    `return keys=${ret.join(',') || 'none'} of ${keys.length} keys`,
-  );
-
-  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
-  await open();
-  const searchBig = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
-  await drive(['press', `@${searchBig?.ref ?? 'none'}`]);
-  await Bun.sleep(1200);
-  const big = (await nodes()).find((n) => n.type === 'TextField');
-  const shot = await screenshot('find-xxxl', 402);
-  const ground = hex(theme.light.ground);
-  const rect = big?.rect ?? { x: 0, y: 0, width: 0, height: 0 };
-  let strays = 0;
-  for (let x = Math.round(shot.width * 0.968); x < shot.width - 2; x += 2)
-    for (let y = Math.round(rect.y * shot.scale); y < (rect.y + rect.height) * shot.scale; y += 3)
-      if (!near(shot.at(x, y), ground)) strays++;
-  const grown = inkHeight(shot, rect, boxFill) / Math.max(small, 1);
-  report(
-    "find field text grown with the text size to v2's cap of 1.3",
-    small > 0 && grown > 1.15 && grown < 1.4,
-    `placeholder height large=${small.toFixed(1)} largest=${(small * grown).toFixed(1)} ratio=${grown.toFixed(2)}`,
-  );
-  report(
-    'find field text inside its border at the largest text size',
-    big !== undefined && strays === 0,
-    `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
-  );
-  await iosListsSteps({ udid, drive, report, shots });
-  await playerChecks({ udid, drive, screenshot, report, open });
-  await barTitleChecks({ udid, drive, screenshot, report, open });
-  await dialsChecks({ udid, drive, screenshot, report, open });
-  await findChecks({ udid, drive, screenshot, report, open });
-  await dragThroughAbout();
-  await nowMarkChecks({ udid, drive, screenshot, report, open });
-  await settingsChecks({ udid, drive, screenshot, report, open });
-  await chordsChecks({ udid, drive, screenshot, report, open });
-  await followChecks({ udid, drive, screenshot, report, open });
-  await pagerChecks({ udid, drive, screenshot, report, open });
-  await readerHeadChecks({ udid, drive, screenshot, report, open });
+  const d = { udid, drive, screenshot, report, open };
+  if (runs('lists')) await iosListsSteps({ udid, drive, report, shots });
+  if (runs('player')) await playerChecks(d);
+  if (runs('bar-title')) await barTitleChecks(d);
+  if (runs('dials')) await dialsChecks(d);
+  if (runs('find')) await findChecks(d);
+  if (runs('find')) await dragThroughAbout();
+  if (runs('now-mark')) await nowMarkChecks(d);
+  if (runs('settings')) await settingsChecks(d);
+  if (runs('chords')) await chordsChecks(d);
+  if (runs('follow')) await followChecks(d);
+  if (runs('pager')) await pagerChecks(d);
+  if (runs('reader-head')) await readerHeadChecks(d);
+  if (runs('press')) await rowPressChecks(d);
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();

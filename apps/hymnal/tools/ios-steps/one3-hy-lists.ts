@@ -20,6 +20,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../../src/theme';
+import { drifted, onTitle } from './press';
 
 type Node = {
   index?: number;
@@ -123,16 +124,16 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
     }
     return now;
   };
-  /** Presses the node named `label` at its middle, and once more if the screen has not changed (a press lost while the app settles). */
+  /** Presses the node named `label` as a finger does (`press.ts`), a hymn's row on its title's text and anything else at its middle, and once more if the screen has not changed (a press lost while the app settles). */
   const tap = async (label: string) => {
     const before = await steady();
     const node = find(before, label);
     if (!node?.rect) return `no ${label}`;
     const r = node.rect;
-    const at = [String(Math.round(r.x + r.width / 2)), String(Math.round(r.y + r.height / 2))];
-    await drive(['press', ...at]);
+    const [x, y] = /^\d+, /.test(label) ? onTitle(r) : onTitle(r, r.width);
+    await drifted(drive, x, y);
     if (face(await steady()) !== face(before)) return 'pressed';
-    return drive(['press', ...at]);
+    return drifted(drive, x, y);
   };
   const close = async () => {
     await drive(['close']);

@@ -24,6 +24,7 @@ import { $ } from 'bun';
 
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
+import { drifted, onTitle } from './press';
 
 type Rgb = readonly [number, number, number];
 type Shot = Awaited<ReturnType<IosDrive['screenshot']>>;
@@ -85,12 +86,20 @@ const kit = (d: IosDrive) => {
     }
     return undefined;
   };
+  /** Presses a node: a link (a hymn's row, a topic, a passage) as a finger does, on its title's text (`press.ts`); any other control still, at its middle. */
   const tap = async (n: Node | undefined) => {
-    if (n?.rect) await drive(['press', ...centre(n.rect)]);
+    if (n?.rect && n.type === 'Link') await drifted(drive, ...onTitle(n.rect, 40));
+    else if (n?.rect) await drive(['press', ...centre(n.rect)]);
     await Bun.sleep(700);
   };
   const press = async (label: string) => {
     await drive(['press', `label="${label}"`]);
+    await Bun.sleep(600);
+  };
+  /** Presses a Settings row (a choice) named `label` as a finger does, on its words (`press.ts`). */
+  const row = async (label: string) => {
+    const n = find(await all(), label);
+    if (n?.rect) await drifted(drive, ...onTitle(n.rect, 40));
     await Bun.sleep(600);
   };
   const link = async (url: string) => {
@@ -138,6 +147,7 @@ const kit = (d: IosDrive) => {
     d,
     all,
     until,
+    row,
     tap,
     press,
     link,
@@ -278,7 +288,7 @@ async function appearanceCheck(k: Kit) {
   const { screenshot, report } = k.d;
   await k.link('hymnal://hymns/100');
   await k.link('hymnal://settings');
-  await k.press('Dark');
+  await k.row('Dark');
   await k.close();
   const bar = (await k.all()).find((n) => n.type === 'NavigationBar')?.rect ?? {
     x: 0,
@@ -296,7 +306,7 @@ async function appearanceCheck(k: Kit) {
     `bar ${barPixel.join(',')} page ${pagePixel.join(',')} dark ground ${dark.join(',')}`,
   );
   await k.link('hymnal://settings');
-  await k.press('System');
+  await k.row('System');
   await k.close();
 }
 
@@ -571,11 +581,11 @@ async function persistCheck(k: Kit) {
   const before = await readAll();
   await k.relaunch();
   await k.settingsSheet();
-  await k.press('Dark');
+  await k.row('Dark');
   await k.tap(find(await k.all(), 'Chords', 'Switch'));
-  await k.press('Advanced');
+  await k.row('Advanced');
   await k.reach('Sounds and haptics');
-  await k.press('Simpler');
+  await k.row('Simpler');
   await k.tap(find(await k.all(), 'Sounds and haptics', 'Switch'));
   await k.close();
   await k.press('Lists');
@@ -588,8 +598,8 @@ async function persistCheck(k: Kit) {
   await k.tap(find(await k.all(), 'Click', 'Switch'));
   await k.tap(find(await k.all(), 'Intro', 'Switch'));
   await k.reach('Keep screen on');
-  await k.press('Serif');
-  await k.press('Roomy');
+  await k.row('Serif');
+  await k.row('Roomy');
   await k.tap(find(await k.all(), 'Keep screen on', 'Switch'));
   await k.close();
   const after = await readAll();

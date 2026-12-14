@@ -25,6 +25,7 @@ import { $ } from 'bun';
 
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
+import { drifted, onTitle } from './press';
 
 /** The find bar's sizes, in points: `src/player/bar.ts`'s `HASH`, `HASH_GAP`, `DOCKED_LIFT` and `REST`, which the tools' typecheck cannot import (their `~` paths are the app's). */
 const HASH = 44;
@@ -141,6 +142,11 @@ const kitOf = (d: IosDrive) => {
     return drive(['press', String(x), String(y)]);
   };
   const pressId = async (id: string) => press(byId(await all(), id)?.rect);
+  /** Presses a hymn's row as a finger does, on its title's text (`press.ts`). */
+  const pressRow = async (rect: Rect | undefined) => {
+    const [x, y] = onTitle(rect ?? none);
+    return drifted(drive, x, y);
+  };
   const home = async () => {
     await open();
     return until((ns) => byId(ns, 'find-number') !== undefined, 8000);
@@ -175,7 +181,21 @@ const kitOf = (d: IosDrive) => {
   };
   const rows = (ns: Node[]) =>
     ns.filter((n) => n.type === 'Link' && /^\d+, /.test(n.label ?? '') && (n.rect?.y ?? 0) > 40);
-  return { all, byId, named, until, press, pressId, home, hymn, onPage, playing, hint, rows };
+  return {
+    all,
+    byId,
+    named,
+    until,
+    press,
+    pressId,
+    pressRow,
+    home,
+    hymn,
+    onPage,
+    playing,
+    hint,
+    rows,
+  };
 };
 type Kit = ReturnType<typeof kitOf>;
 
@@ -370,7 +390,7 @@ async function pushed(d: IosDrive, k: Kit) {
   let ns = await k.all();
   const listed = k.rows(ns);
   const first = listed[0];
-  await k.press(first?.rect);
+  await k.pressRow(first?.rect);
   ns = await k.until(k.onPage, 5000);
   const page = k.playing(ns);
   const labels = new Set(listed.map((n) => n.label));
@@ -558,7 +578,7 @@ async function onHymn(d: IosDrive, k: Kit) {
   await k.until((all) => k.byId(all, 'find-box')?.focused === true, 3000);
   await drive(['type', 'Rock of Ages']);
   ns = await k.until((all) => k.rows(all).some((n) => n.label?.startsWith('300, ')), 4000);
-  await k.press(k.rows(ns).find((n) => n.label?.startsWith('300, '))?.rect);
+  await k.pressRow(k.rows(ns).find((n) => n.label?.startsWith('300, '))?.rect);
   ns = await k.until((all) => k.playing(all) === '300', 5000);
   const closed = k.byId(ns, 'find-box') === undefined;
   await drive(['back']);
@@ -640,7 +660,7 @@ async function motion(d: IosDrive, k: Kit) {
     await Bun.sleep(1200);
     let ns = await k.home();
     const row = k.rows(ns).find((n) => (n.rect?.y ?? 0) > 300);
-    const glide = await film(udid, `find-glide-${reduced}`, () => k.press(row?.rect), 900);
+    const glide = await film(udid, `find-glide-${reduced}`, () => k.pressRow(row?.rect), 900);
     const tops = glide.map((f) => Math.round(capsuleTop(f, CLEAR_X, glass)));
     const docked = tops[0] ?? 0;
     const over = tops.at(-1) ?? 0;
@@ -720,7 +740,7 @@ async function keptPlace(d: IosDrive, k: Kit) {
   let ns = await k.all();
   const left = topRow(k, ns);
   const keyboard = ns.some((n) => n.type === 'Keyboard');
-  await k.press(k.rows(ns).find((n) => n.label?.startsWith('163,'))?.rect);
+  await k.pressRow(k.rows(ns).find((n) => n.label?.startsWith('163,'))?.rect);
   await k.until(k.onPage, 5000);
   await Bun.sleep(1500);
   await d.drive(['back']);
