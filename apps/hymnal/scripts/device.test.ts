@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 import { Option } from 'effect';
 
-import { BUNDLE_ID, type Devices, fits, phoneOf, releaseArgs, teamOf } from './device.ts';
+import { BUNDLE_ID, type Devices, fits, newestOf, phoneOf, releaseArgs, teamOf } from './device.ts';
 
 const device = (udid: string, deviceType: string, reality: string, pairingState: string) => ({
   hardwareProperties: { udid, deviceType, reality },
@@ -52,6 +52,16 @@ describe('the phone build', () => {
     expect(fits({ ...good, team: 'U' }, want)).toBe(false);
     expect(fits({ ...good, devices: ['other'] }, want)).toBe(false);
     expect(fits({ ...good, expires: Date.UTC(2026, 11, 1) }, want)).toBe(false);
+  });
+
+  it('releases the app the last build wrote, not an older one beside it', () => {
+    expect(
+      newestOf([
+        { name: 'Hymnal.app', modified: 1 },
+        { name: 'Hymnal 3.app', modified: 2 },
+      ]),
+    ).toEqual(Option.some('Hymnal 3.app'));
+    expect(newestOf([])).toEqual(Option.none());
   });
 
   it('asks one for a device install of the expected bundle id', () => {

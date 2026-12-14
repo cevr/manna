@@ -31,6 +31,7 @@ import {
   Effect,
   FileSystem,
   Option,
+  Order,
   Path,
   Schema,
   Stream,
@@ -98,6 +99,20 @@ export const fits = (
   (profile.appId === `${want.team}.${want.bundleId}` || profile.appId === `${want.team}.*`) &&
   profile.devices.includes(want.udid) &&
   profile.expires > want.now;
+
+/** The name of the app `one build` wrote last: an earlier build under another `app.name` stays beside it. */
+export const newestOf = (
+  apps: ReadonlyArray<{ readonly name: string; readonly modified: number }>,
+) =>
+  Arr.head(
+    Arr.sort(
+      apps,
+      Order.mapInput(
+        Order.flip(Order.Number),
+        ({ modified }: { readonly modified: number }) => modified,
+      ),
+    ),
+  ).pipe(Option.map(({ name }) => name));
 
 /** The `one release ios` arguments that sign the built device app for the phone and install it there. */
 export const releaseArgs = (run: {
@@ -313,9 +328,17 @@ if (import.meta.main)
     yield* Console.log(`device: Release build ${build} of ${BUNDLE_ID} for the paired iPhone`);
     yield* spawn(one, ['build', '--target', 'ios'], root, 'inherit');
     const built = path.join(root, '.one', 'native', 'ios');
-    const bundle = yield* Arr.findFirst(yield* fs.readDirectory(built), (name) =>
-      name.endsWith('.app'),
-    ).pipe(
+    const apps = yield* Effect.forEach(
+      (yield* fs.readDirectory(built)).filter((name) => name.endsWith('.app')),
+      (name) =>
+        fs.stat(path.join(built, name)).pipe(
+          Effect.map((info) => ({
+            name,
+            modified: Option.match(info.mtime, { onNone: () => 0, onSome: (at) => at.getTime() }),
+          })),
+        ),
+    );
+    const bundle = yield* newestOf(apps).pipe(
       Effect.fromOption,
       Effect.mapError(() =>
         DeviceFailed.make({ message: `one build wrote no .app under ${built}` }),
