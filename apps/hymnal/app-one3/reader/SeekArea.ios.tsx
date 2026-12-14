@@ -17,7 +17,9 @@
  * pager are turned off (`Followed`, `Pages`). The words take no text
  * selection (`userSelect: 'none'`), as v2's native text takes none: One 3
  * keeps prose selectable, and its own long press would take the finger
- * from the hold and offer Copy over the words.
+ * from the hold and offer Copy over the words. The area carries no test
+ * id: One 3 makes a view with one an accessibility group, and VoiceOver's
+ * touch then stops at the stanza over a chord's button.
  *
  * VoiceOver reads one element before the words, `Sung words`, whose
  * actions are the seek's (`useSeekActions`): `Seek by line or word` while
@@ -113,7 +115,6 @@ export function SeekArea({
     <ChordTouchProvider value={chord}>
       <div
         ref={hold}
-        data-testid="reader-word-seek-area"
         style={{
           display: 'flex',
           flexDirection: 'column',
