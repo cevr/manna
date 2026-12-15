@@ -23,7 +23,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 
 import { Node, nodesToText } from '../egw/ast.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
-import { readCitations, type CitationPlace } from './citations.js';
+import { placeOf, readCitations, type CitationPlace } from './citations.js';
 import { LocalBook, type LocalParagraph } from './format.js';
 
 const encodeNodes = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Node)));
@@ -122,7 +122,16 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
     }
     let nodes: readonly Node[] = tableNodes(paragraph.text);
     if (paragraph.kind !== 'table') {
-      const reading = readCitations(paragraph.text, place);
+      const start = Option.firstSomeOf([
+        Option.flatMap(Option.fromUndefinedOr(paragraph.place), placeOf),
+        place,
+      ]);
+      const placed = (paragraph.placed ?? []).flatMap((entry) =>
+        Option.toArray(
+          Option.map(placeOf(entry.place), (at) => ({ printed: entry.printed, place: at })),
+        ),
+      );
+      const reading = readCitations(paragraph.text, start, placed);
       place = reading.place;
       nodes = reading.nodes;
       citations += reading.citations.length;

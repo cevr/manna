@@ -5,6 +5,7 @@
 
 export * from './format.js';
 export {
+  placeOf,
   readCitations,
   type Citation,
   type CitationPlace,

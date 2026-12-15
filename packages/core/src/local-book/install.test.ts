@@ -1,3 +1,5 @@
+import { test as plainTest } from 'bun:test';
+
 import { BunCrypto, BunServices } from '@effect/platform-bun';
 import * as SqliteBun from '@effect/sql-sqlite-bun/SqliteClient';
 import { describe, expect, it } from 'effect-bun-test';
@@ -5,11 +7,18 @@ import { Effect, Layer, Option, Path, Result, Schema, Stream } from 'effect';
 import * as SqlClient from 'effect/sql/SqlClient';
 
 import { planEgwSync, reportEgwSync } from '../corpus-supply/egw-sync.js';
+import type { Node } from '../egw/ast.js';
 import { EGWApiClient } from '../egw/client.js';
 import type { Book as EGWBook } from '../egw/schemas.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { readLocalBook, type LocalBook, type LocalParagraph } from './format.js';
-import { addLocalBook, localBookId, removeLocalBook } from './install.js';
+import { addLocalBook, localBookId, planLocalBook, removeLocalBook } from './install.js';
+
+const refTitles = (nodes: readonly Node[]): readonly string[] =>
+  nodes.flatMap((node) => {
+    if (node._tag === 'ScriptureRef') return [node.title];
+    return [];
+  });
 
 const database = () =>
   Layer.fresh(
@@ -156,6 +165,35 @@ describe('local books', () => {
       expect(report.localOnly).toBe(1);
       expect(yield* dump()).toBe(before);
     }).pipe(Effect.provide(Layer.merge(database(), library))));
+
+  plainTest("reads a paragraph's relative citations from its place when it names one", () => {
+    const paragraphs: readonly LocalParagraph[] = [
+      { page: 1, kind: 'answer', text: '"Bread from heaven." Ex. 16:4. Compare Gen. 2:3.' },
+      { page: 1, kind: 'answer', text: '"They found none." Verse 27.', place: 'Exodus 16' },
+      { page: 1, kind: 'answer', text: '"He rested." Verse 2.' },
+    ];
+    const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs });
+    const titles = plan.rows.map((row) => refTitles(row.nodes));
+    expect(titles).toEqual([['Exodus 16:4', 'Genesis 2:3'], ['Exodus 16:27'], ['Exodus 16:2']]);
+  });
+
+  plainTest(
+    'reads a relative citation named in placed from its place, after a citation of another chapter',
+    () => {
+      const paragraphs: readonly LocalParagraph[] = [
+        {
+          page: 1,
+          kind: 'answer',
+          text: 'The 1260 years. Rev. 13:5. Thus verse 35 brings us to 1798; see verse 3.',
+          placed: [{ printed: 'verse 35', place: 'Daniel 11' }],
+        },
+      ];
+      const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs });
+      const titles = plan.rows.map((row) => refTitles(row.nodes));
+      expect(titles).toEqual([['Revelation 13:5', 'Daniel 11:35', 'Daniel 11:3']]);
+      expect(plan.unread).toEqual([]);
+    },
+  );
 
   test('add then remove leaves the tables as they were; adding twice equals adding once', () =>
     Effect.gen(function* () {

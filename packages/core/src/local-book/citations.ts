@@ -9,7 +9,8 @@
  * - a citation with its book: "Heb. 11:26", "1 Cor. 10:2-4", "I Peter 1:9, 10",
  *   "Rom. 6:23; 5:12" (a later chapter of the same book);
  * - a verse of the chapter last cited: "Verse 31", "Verses 3, 4";
- * - a chapter and verse of the book last cited: "chap. 5:3".
+ * - a chapter and verse of the book last cited: "chap. 5:3", or of the book
+ *   named in words just before it: "Matthew, chap. 10:37".
  * A citation whose book or chapter the KJV lacks stays text, and is reported
  * in `unread` so a check can show it.
  */
@@ -86,13 +87,14 @@ const capitalised = (token: string): string =>
     .join('');
 
 const NUMBER = String.raw`\d{1,3}`;
-/** A range or list continuing a citation: "-4", ", 10", "; 5:12". A number
- *  followed by a capitalised word is the next citation's ("2 Peter"), so it
- *  is left to that one. */
-const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*)?${NUMBER}(?![\d:]|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))*`;
+/** A range or list continuing a citation: "-4", ", 10", "; 5:12". A 1, 2
+ *  or 3 followed by a capitalised word is the next citation's ordinal
+ *  ("2 Peter"), so it is left to that one. */
+const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?![\d:]|\s*\.\s*[A-Z][a-z]*\.?\s+\d)|${NUMBER}(?![\d:]|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))`;
+const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*)?${LAST})*`;
 
 const ABSOLUTE = new RegExp(
-  String.raw`(?<![A-Za-z])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
+  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
   'g',
 );
 const RELATIVE_VERSE = new RegExp(
@@ -100,7 +102,7 @@ const RELATIVE_VERSE = new RegExp(
   'g',
 );
 const RELATIVE_CHAPTER = new RegExp(
-  String.raw`(?<![A-Za-z])(?<word>[Cc]hap(?:ter)?\.?)\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
+  String.raw`(?<![A-Za-z])(?:(?:(?<ordinal>[1-3])\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s*[,(]\s*)?(?<word>[Cc]hap(?:ter)?\.?)\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
   'g',
 );
 
@@ -220,7 +222,10 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
     book = bookOf(Option.fromUndefinedOr(groups.get('ordinal')), name);
     chapter = Number(groups.get('chapter'));
   } else if (match.kind === 'chapter') {
-    book = Option.map(place, (at) => at.book);
+    book = Option.match(Option.fromUndefinedOr(groups.get('name')), {
+      onNone: () => Option.map(place, (at) => at.book),
+      onSome: (name) => bookOf(Option.fromUndefinedOr(groups.get('ordinal')), name),
+    });
     chapter = Number(groups.get('chapter'));
   } else {
     book = Option.map(place, (at) => at.book);
@@ -247,20 +252,45 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
   });
 };
 
+/** A chapter named in full or in short ("Exodus 16", "Ex. 16") as the place
+ *  relative citations read from; none when the KJV has no such chapter. */
+export const placeOf = (printed: string): Option.Option<CitationPlace> => {
+  const found = Option.fromNullOr(
+    printed.trim().match(/^((?:[1-3]|III|II|I)\s+)?([A-Za-z][A-Za-z .]*?)\.?\s+(\d{1,3})$/),
+  );
+  return Option.flatMap(found, (match) => {
+    const chapter = Number(match[3]);
+    return Option.flatMap(
+      bookOf(Option.fromUndefinedOr(match[1]?.trim()), match[2] ?? ''),
+      (book) => Option.filter(Option.some({ book, chapter }), () => inChapter(book, chapter, 1)),
+    );
+  });
+};
+
 /** A paragraph's text read for citations, starting at `place` (the chapter
- *  the paragraphs before it cited last). A relative citation links only its
+ *  the paragraphs before it cited last); a relative citation printed as one
+ *  of `placed` reads from that entry's place instead, each entry once. A relative citation links only its
  *  numbers ("Verse " stays text, "31" is the link), so the link's printed
  *  text names the verses relink reads. */
 export const readCitations = (
   text: string,
   place: Option.Option<CitationPlace>,
+  placed: readonly { readonly printed: string; readonly place: CitationPlace }[] = [],
 ): CitationReading => {
   const citations: Citation[] = [];
   const unread: string[] = [];
   const nodes: Node[] = [];
+  const open = [...placed];
   let at = place;
   let cursor = 0;
   for (const match of matchesIn(text)) {
+    const override = Option.fromUndefinedOr(
+      open.find((entry) => match.kind !== 'absolute' && entry.printed === match.printed.trim()),
+    );
+    if (Option.isSome(override)) {
+      open.splice(open.indexOf(override.value), 1);
+      at = Option.some(override.value.place);
+    }
     const read = readMatch(match, at);
     if (Option.isNone(read)) {
       if (match.kind === 'absolute' || Option.isSome(at)) unread.push(match.printed);

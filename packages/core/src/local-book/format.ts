@@ -9,7 +9,9 @@
  * for a person.
  */
 
-import { Effect, FileSystem, Path, Schema } from 'effect';
+import { Effect, FileSystem, Option, Path, Schema } from 'effect';
+
+import { placeOf } from './citations.js';
 
 /** What a paragraph is in its book. A heading opens a part at its level; the
  *  rest are body text, kept apart so a reader can ask for one kind. */
@@ -28,12 +30,33 @@ const PageNumber = Schema.Int.check(Schema.isGreaterThan(0));
 /** One paragraph: the printed page it starts on, its kind, and its text.
  *  Scripture citations stay in the text as printed ("Heb. 11:26",
  *  "Verse 31"); the installer finds them. A table's rows are its lines. A
- *  heading's `level` is 1 for the book's title, 2 for a part, 3 below. */
+ *  heading's `level` is 1 for the book's title, 2 for a part, 3 below.
+ *  `place` names the chapter the paragraph's relative citations read from
+ *  ("Exodus 16"), when the book means another than the one cited last: a
+ *  "Verse 27" that goes back past an aside's citation. `placed` names it
+ *  for one relative citation inside the paragraph, by its printed text
+ *  ("verse 35"), when a citation of another chapter stands before it in
+ *  the same paragraph: each entry takes the first such citation not taken. */
+const ChapterPlace = Schema.String.check(
+  Schema.makeFilter(
+    (printed: string) => Option.isSome(placeOf(printed)) || 'a chapter the KJV has, as "Exodus 16"',
+  ),
+);
+
 export const LocalParagraph = Schema.Struct({
   page: PageNumber,
   kind: LocalParagraphKind,
   text: Schema.String.check(Schema.isTrimmed(), Schema.isNonEmpty()),
   level: Schema.optional(Schema.Literals([1, 2, 3])),
+  place: Schema.optional(ChapterPlace),
+  placed: Schema.optional(
+    Schema.Array(
+      Schema.Struct({
+        printed: Schema.String.check(Schema.isTrimmed(), Schema.isNonEmpty()),
+        place: ChapterPlace,
+      }),
+    ),
+  ),
 });
 export type LocalParagraph = typeof LocalParagraph.Type;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Option } from 'effect';
 
-import { readCitations } from './citations.js';
+import { placeOf, readCitations } from './citations.js';
 
 const verses = (text: string, place = Option.none<{ book: number; chapter: number }>()) =>
   readCitations(text, place).citations.map((citation) => ({
@@ -24,6 +24,10 @@ describe('readCitations', () => {
       { title: 'Ezekiel 18:4', linked: 'Eze. 18:4', verses: ['18:4'] },
       { title: 'Song of Solomon 2:1', linked: 'Cant. 2:1', verses: ['2:1'] },
     ]);
+  });
+
+  it('keeps a number past 3 before a capitalised word in the list', () => {
+    expect(verses('Eze. 23:2-4, 43 Jer. 3:1').map((cited) => cited.verses.length)).toEqual([4, 1]);
   });
 
   it('leaves a number before the next book to that book', () => {
@@ -49,6 +53,19 @@ describe('readCitations', () => {
     expect(second.nodes[0]).toEqual({ _tag: 'Text', text: '"How can I?" Verse ' });
   });
 
+  it('reads "chap. c:v" of a book named in words just before it, not the book cited last', () => {
+    const reading = readCitations(
+      'hated his own flesh. Eph. 5:29); but St. Matthew (chap. 10:37), and Matthew, chap. 10:38, and In chap. 5:3.',
+      Option.none(),
+    );
+    expect(reading.citations.map((citation) => [citation.title, citation.linked])).toEqual([
+      ['Ephesians 5:29', 'Eph. 5:29'],
+      ['Matthew 10:37', '10:37'],
+      ['Matthew 10:38', '10:38'],
+      ['Matthew 5:3', '5:3'],
+    ]);
+  });
+
   it('keeps a citation the KJV lacks as text and reports it', () => {
     const reading = readCitations('Matt. 24:55 and Verse 3 alone', Option.none());
     expect(reading.citations).toEqual([]);
@@ -58,5 +75,12 @@ describe('readCitations', () => {
 
   it('reads no citation in prose that only looks like one', () => {
     expect(verses('In 1844, at 3:00 the job was done; is 4:5 a time?')).toEqual([]);
+  });
+
+  it('reads a place named in full or in short, and none for a chapter the KJV lacks', () => {
+    expect(placeOf('Exodus 16')).toEqual(Option.some({ book: 2, chapter: 16 }));
+    expect(placeOf('I Cor. 13')).toEqual(Option.some({ book: 46, chapter: 13 }));
+    expect(placeOf('Jude 2')).toEqual(Option.none());
+    expect(placeOf('Verse 27')).toEqual(Option.none());
   });
 });

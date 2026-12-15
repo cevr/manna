@@ -37,7 +37,16 @@ below), `paragraph`, `question`, `answer`, `table` (its rows are its lines)
 and `note`. `page` is the printed page the paragraph starts on; pages never go
 back. Scripture stays in the text as printed: "Heb. 11:26", "1 Cor. 10:2-4",
 "I Peter 1:9, 10", "Verse 31" (the chapter cited last), "chap. 5:3" (the book
-cited last).
+cited last). The chapter cited last carries over from one paragraph to the
+next. Two optional fields say otherwise where the book means another chapter:
+
+- `place`, a chapter ("Exodus 16"), is where the paragraph's relative
+  citations start reading: a "Verse 27" that goes back past an aside's
+  citation.
+- `placed`, a list of `{"printed": "verse 35", "place": "Daniel 11"}`, reads
+  one relative citation inside the paragraph, the first printed so and not
+  yet taken, from that chapter: a "verse 35" after a citation of another
+  chapter in the same paragraph.
 
 The format holds no database detail. `tests`: `install.test.ts` adds a tract
 (`fixtures/tract`) and generated books.
