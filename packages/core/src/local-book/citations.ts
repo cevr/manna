@@ -97,6 +97,12 @@ const ABSOLUTE = new RegExp(
   String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
   'g',
 );
+/** A verse of a book of one chapter, printed with no chapter ("Jude 14",
+ *  "2 John 7"): read as chapter 1, as the platform titles it ("Jude 1:14"). */
+const ONE_CHAPTER = new RegExp(
+  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?![\d:])(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
+  'g',
+);
 const RELATIVE_VERSE = new RegExp(
   String.raw`(?<![A-Za-z])(?<word>[Vv]erses?|[Vv]s?\.)\s+(?<verse>${NUMBER})(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
   'g',
@@ -171,8 +177,9 @@ interface Match {
 
 const matchesIn = (text: string): readonly Match[] => {
   const found: Match[] = [];
-  const add = (pattern: RegExp, kind: Match['kind']) => {
+  const add = (pattern: RegExp, kind: Match['kind'], keep = (_: RegExpMatchArray) => true) => {
     for (const match of text.matchAll(pattern)) {
+      if (!keep(match)) continue;
       const start = match.index;
       found.push({
         start,
@@ -190,6 +197,12 @@ const matchesIn = (text: string): readonly Match[] => {
     }
   };
   add(ABSOLUTE, 'absolute');
+  add(ONE_CHAPTER, 'absolute', (match) =>
+    Option.exists(
+      bookOf(Option.fromUndefinedOr(match.groups?.['ordinal']), match.groups?.['name'] ?? ''),
+      (book) => Option.exists(getBibleBook(book), (found) => found.chapters === 1),
+    ),
+  );
   add(RELATIVE_CHAPTER, 'chapter');
   add(RELATIVE_VERSE, 'verse');
   const ordered = found.toSorted((left, right) => left.start - right.start || right.end - left.end);
@@ -220,7 +233,7 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
   if (match.kind === 'absolute') {
     const name = groups.get('name') ?? '';
     book = bookOf(Option.fromUndefinedOr(groups.get('ordinal')), name);
-    chapter = Number(groups.get('chapter'));
+    chapter = Number(groups.get('chapter') ?? '1');
   } else if (match.kind === 'chapter') {
     book = Option.match(Option.fromUndefinedOr(groups.get('name')), {
       onNone: () => Option.map(place, (at) => at.book),

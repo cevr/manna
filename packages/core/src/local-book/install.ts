@@ -21,6 +21,7 @@ import { DateTime, Effect, Option, Schema } from 'effect';
 import { Digest } from 'effect/crypto';
 import * as SqlClient from 'effect/sql/SqlClient';
 
+import { BIBLE_BOOKS } from '../bible/canon.js';
 import { Node, nodesToText } from '../egw/ast.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { placeOf, readCitations, type CitationPlace, type CitationReading } from './citations.js';
@@ -244,6 +245,24 @@ const refuseCollision = Effect.fn('LocalBook.refuseCollision')(function* (
  *  verses ("KJV — Exodus 19:3"): a ScriptureRef's dataLink names one. */
 const KJV_BOOK_ID = 1965;
 
+/** Each canon book's name as the KJV book's paragraphs print it: no spaces
+ *  and the Psalms in the singular ("KJV — 1Samuel 3:4", "KJV — SongofSolomon
+ *  2:1", "KJV — Psalm 23:1"), while a ScriptureRef's title keeps the canon's. */
+const KJV_NAMES: ReadonlyMap<string, string> = new Map(
+  BIBLE_BOOKS.map((book) => [
+    book.name,
+    book.name.replaceAll(' ', '').replace(/^Psalms$/, 'Psalm'),
+  ]),
+);
+
+/** The KJV paragraph's short refcode for a ScriptureRef title ("1 Samuel 3:4"
+ *  is "KJV — 1Samuel 3:4"). */
+const kjvRefcode = (title: string): string => {
+  const at = title.lastIndexOf(' ');
+  const name = title.slice(0, at);
+  return `KJV — ${KJV_NAMES.get(name) ?? name}${title.slice(at)}`;
+};
+
 /** Nodes whose ScriptureRefs link to their first verse's paragraph in the
  *  KJV book, as the platform's own nodes do ("1965.4132"); empty when the
  *  database holds no such verse. */
@@ -253,7 +272,7 @@ const withDataLinks = (
 ): readonly Node[] =>
   nodes.map((node) => {
     if (node._tag !== 'ScriptureRef') return node;
-    return { ...node, dataLink: verses.get(`KJV — ${node.title}`) ?? '' };
+    return { ...node, dataLink: verses.get(kjvRefcode(node.title)) ?? '' };
   });
 
 const writeRows = Effect.fn('LocalBook.writeRows')(function* (
