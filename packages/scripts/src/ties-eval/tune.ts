@@ -2,9 +2,6 @@ import { fuse } from '@manna/core/search';
 
 import { reciprocal } from './stats.ts';
 
-/** One leg's ranked verse keys per item, best first. */
-export type Lists = ReadonlyMap<string, readonly number[]>;
-
 /** The repo's reciprocal-rank fusion of the legs' lists for one item, at the given weights. */
 export const fused = (
   lists: readonly (readonly number[])[],

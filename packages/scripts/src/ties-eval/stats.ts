@@ -1,10 +1,10 @@
 import { stream } from './sample.ts';
 
 /** How many resamples the bootstrap draws for one interval. */
-export const RESAMPLES = 2000;
+const RESAMPLES = 2000;
 
 /** Whether a rank counts as a hit at depth `k`: found, and at or above `k`. */
-export const hit = (rank: number, k: number): boolean => rank > 0 && rank <= k;
+const hit = (rank: number, k: number): boolean => rank > 0 && rank <= k;
 
 /** The share of ranks at or above `k`, from 0 to 1; 0 for no ranks. */
 export const rate = (ranks: readonly number[], k: number): number => {

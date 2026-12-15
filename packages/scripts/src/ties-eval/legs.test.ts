@@ -17,6 +17,7 @@ import {
 import { cell, interval, median, rate, reciprocal } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
 import { nearest } from './vectors.ts';
+import { bareId } from './witness-score.ts';
 import { claimOf, quotes, witnessPool } from './witness.ts';
 import { anyOf, contentWords } from './words.ts';
 
@@ -212,6 +213,7 @@ describe('the leg harness', () => {
           '- **12MR 219.4** — When power is allied with wickedness (Rev 13:11) it serves "the dragon" agencies.',
         ),
       ).toBe('When power is allied with wickedness it serves agencies.');
+      expect([bareId('DA:130.3740'), bareId('130.3740')]).toEqual(['130.3740', '130.3740']);
       expect(
         quotes('he said the law of God stands forever', 'The law of God stands forever.'),
       ).toBe(true);

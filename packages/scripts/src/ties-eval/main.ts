@@ -24,7 +24,7 @@ import { checkLock, parseLock } from './lock.ts';
 import { runLegs, printWitness, type LegName } from './legs.ts';
 import { reviewText } from './review.ts';
 import { openReadOnly, versesOf } from './scratch.ts';
-import { prepare, resolverOf } from './setup.ts';
+import { prepare, resolverOf, type Scratch } from './setup.ts';
 import { witnessLegs } from './witness-score.ts';
 import { freezeWitness, loadWitness } from './witness.ts';
 import { findToday, hitRate, tiesToday, type Ranked } from './score.ts';
@@ -149,6 +149,10 @@ const leg = Flag.String('leg').pipe(
     'The leg to score: today, loose, vectors, cocite, fusion, rerank, ties, witness, or all',
   ),
 );
+const ranks = Flag.String('ranks').pipe(
+  Flag.optional,
+  Flag.withDescription('Write each find item with the rank every leg gave it to this JSON file'),
+);
 const freezeWitnessFlag = Flag.Boolean('freeze-witness').pipe(
   Flag.withDefault(false),
   Flag.withDescription('Draw the Ellen White witness test once and lock it; refused once locked'),
@@ -167,11 +171,18 @@ const LEGS: readonly LegName[] = [
 const isLeg = (name: string): name is LegName => LEGS.some((known) => known === name);
 
 /** The witness test: the existing Ellen White search scored on the frozen witness items. */
-const witness = Effect.fn('tiesEval.witness')(function* (egw: string, index: string) {
+const witness = Effect.fn('tiesEval.witness')(function* (scratch: Scratch) {
+  const { egw, search, index } = scratch;
   const { items, sum } = yield* loadWitness();
   yield* Console.log(`\nwitness test: ${items.length} items (sha256 ${sum} against witness.lock)`);
   const db = openReadOnly(egw);
-  const legs = yield* witnessLegs({ egw, index, queries: items.map((item) => item.query), db });
+  const legs = yield* witnessLegs({
+    egw,
+    search,
+    index,
+    queries: items.map((item) => item.query),
+    db,
+  });
   db.close();
   if (Option.isNone(legs))
     return yield* Console.log('witness: not run: the EGW vector index did not load');
@@ -180,9 +191,12 @@ const witness = Effect.fn('tiesEval.witness')(function* (egw: string, index: str
 
 /** The legs past today, over the scratch indexes. */
 const legs = Effect.fn('tiesEval.legs')(
-  function* (name: string, test: Test) {
+  function* (name: string, test: Test, ranksFile: Option.Option<string>) {
     const scratch = yield* prepare();
-    const names = new Set<LegName>(LEGS.filter((known) => name === 'all' || known === name));
+    const asked = name.split(',');
+    const names = new Set<LegName>(
+      LEGS.filter((known) => name === 'all' || (known !== 'today' && asked.includes(known))),
+    );
     if (names.size > 0) {
       const versesDb = openReadOnly(scratch.verses);
       const pioneerDb = openReadOnly(scratch.pioneer);
@@ -197,11 +211,12 @@ const legs = Effect.fn('tiesEval.legs')(
         },
         test.find,
         test.ties,
+        ranksFile,
       );
       versesDb.close();
       pioneerDb.close();
     }
-    if (name === 'all' || name === 'witness') yield* witness(scratch.egw, scratch.index);
+    if (name === 'all' || asked.includes('witness')) yield* witness(scratch);
   },
   Effect.provide(Layer.merge(BibleLive, layerBunEmbedder)),
 );
@@ -232,6 +247,7 @@ const command = Command.make(
     leg,
     freeze: freezeFlag,
     freezeWitness: freezeWitnessFlag,
+    ranks,
     lockExcludes: lockExcludesFlag,
     source,
     out,
@@ -257,10 +273,11 @@ const command = Command.make(
         return yield* Console.log(`froze ${items.length} witness items at ${lock.source}`);
       }
       if (args.leg === 'today') return yield* today(test);
-      if (args.leg !== 'all' && args.leg !== 'witness' && !isLeg(args.leg))
+      const unknown = args.leg.split(',').filter((name) => name !== 'witness' && !isLeg(name));
+      if (args.leg !== 'all' && unknown.length > 0)
         return yield* fail(`no leg named ${args.leg}: ${[...LEGS, 'witness', 'all'].join(', ')}`);
       if (args.leg === 'all') yield* today(test);
-      yield* legs(args.leg, test);
+      yield* legs(args.leg, test, args.ranks);
     }).pipe(
       Effect.tapErrorTag('EvalFailed', (error) => Console.error(`ties:eval: ${error.message}`)),
     ),

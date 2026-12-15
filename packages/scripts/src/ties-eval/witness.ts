@@ -23,11 +23,11 @@ export type Resolve = (
 ) => Option.Option<{ readonly paragraph: string; readonly text: string }>;
 
 /** How many items the witness test draws. */
-export const WITNESS_DRAW = 60;
-export const WITNESS_SEED = 1;
-export const WITNESS_DIR = `${EVAL_DIR}/../witness`;
-export const WITNESS_FILE = 'witness.jsonl';
-export const WITNESS_LOCK = 'witness.lock';
+const WITNESS_DRAW = 60;
+const WITNESS_SEED = 1;
+const WITNESS_DIR = `${EVAL_DIR}/../witness`;
+const WITNESS_FILE = 'witness.jsonl';
+const WITNESS_LOCK = 'witness.lock';
 
 const REFCODE = /(?<![A-Za-z0-9])(\d{0,2}[A-Z][A-Za-z]{0,5}\d?) (\d{1,4})\.(\d{1,3})(?![\d.]*\d)/gu;
 const VERSE_REF =
@@ -138,7 +138,7 @@ export const witnessPool = (files: readonly TeachingFile[], resolve: Resolve) =>
   };
 };
 
-export const WitnessRow = Schema.fromJsonString(
+const WitnessRow = Schema.fromJsonString(
   Schema.Struct({
     id: Schema.String,
     query: Schema.String,

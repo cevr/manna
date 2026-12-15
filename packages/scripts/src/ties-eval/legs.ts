@@ -1,6 +1,6 @@
 import { BibleDatabase } from '@manna/core/bible-db';
 import type { Database } from 'bun:sqlite';
-import { Clock, Console, Effect, Option } from 'effect';
+import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
 
 import { citedVerses, coCited, keyVerse, verseKey, type Weighing } from './cocite.ts';
 import {
@@ -31,10 +31,10 @@ import { WITNESS_DEPTH, type Answer } from './witness-score.ts';
 import type { WitnessItem } from './witness.ts';
 
 /** How many results a leg hands to fusion and the reranker. */
-export const POOL = 50;
+const POOL = 50;
 
 /** One leg's answer per item: where the meant verse came (0 for not at all) and how long it took. */
-export interface Scored {
+interface Scored {
   readonly name: string;
   readonly about: string;
   readonly ranks: ReadonlyMap<string, number>;
@@ -61,7 +61,7 @@ const now = Clock.currentTimeNanos;
 const since = (started: bigint) => Effect.map(now, (end) => Number(end - started) / 1e6);
 
 /** Runs a list-returning search over every item, timing each. */
-export const listed = Effect.fn('tiesEval.listed')(function* <R>(input: {
+const listed = Effect.fn('tiesEval.listed')(function* <R>(input: {
   readonly name: string;
   readonly about: string;
   readonly items: readonly FindItem[];
@@ -105,7 +105,7 @@ export const findLines = (leg: Scored, items: readonly FindItem[]): readonly str
 
 /** The ties table of one leg: per split, the pair count and the top-10 hit rate with its interval
  *  (and, for a leg with no depth, the rate at any depth). */
-export const tieLines = (leg: Scored, pairs: readonly TiePair[], k: number): readonly string[] => [
+const tieLines = (leg: Scored, pairs: readonly TiePair[], k: number): readonly string[] => [
   `\nties, leg ${leg.name}: ${leg.about}`,
   `  ${pad('split', 9)} ${pad('n', 4)} ${pad(`top${k}`, 13)} ms`,
   ...(['all', ...SPLITS] as const).map((split) => {
@@ -117,7 +117,7 @@ export const tieLines = (leg: Scored, pairs: readonly TiePair[], k: number): rea
 ];
 
 /** The witness table: per leg and split, top-1, top-5 and top-20. */
-export const witnessLines = (
+const witnessLines = (
   name: string,
   about: string,
   items: readonly WitnessItem[],
@@ -171,7 +171,7 @@ export const fusion = (
 };
 
 /** Everything the legs read: the scratch indexes, the verses and the model homes. */
-export interface Inputs {
+interface Inputs {
   readonly versesDb: Database;
   readonly pioneerDb: Database;
   readonly verses: ReadonlyMap<number, string>;
@@ -371,6 +371,32 @@ const rerankLeg = Effect.fn('tiesEval.rerankLeg')(function* (
   );
 });
 
+const RanksFile = Schema.fromJsonString(
+  Schema.Array(
+    Schema.Struct({
+      id: Schema.String,
+      group: Schema.String,
+      split: Schema.String,
+      query: Schema.String,
+      verse: Schema.String,
+      ranks: Schema.Record(Schema.String, Schema.Finite),
+    }),
+  ),
+);
+
+/** Each item with the rank every leg gave its verse, for picking examples. */
+const ranksJson = (legs: readonly Scored[], items: readonly FindItem[]): string =>
+  Schema.encodeSync(RanksFile)(
+    items.map((item) => ({
+      id: item.id,
+      group: item.group,
+      split: item.split,
+      query: item.query,
+      verse: item.verse,
+      ranks: Object.fromEntries(legs.map((leg) => [leg.name, leg.ranks.get(item.id) ?? 0])),
+    })),
+  );
+
 /** Which legs a run prints. */
 export type LegName = 'loose' | 'vectors' | 'cocite' | 'fusion' | 'rerank' | 'ties' | 'today';
 
@@ -485,6 +511,7 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
   inputs: Inputs,
   items: readonly FindItem[],
   pairs: readonly TiePair[],
+  ranksFile: Option.Option<string>,
 ) {
   const wants = (name: LegName) => names.has(name);
   const combined = wants('fusion') || wants('rerank');
@@ -518,6 +545,10 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
   const base = fused.find((leg) => leg.name === 'loose+gemma+cocite');
   if (wants('rerank') && base) find.push(yield* rerankLeg(base, inputs, items));
   yield* Effect.forEach(find, (leg) => print(findLines(leg, items)));
+  if (Option.isSome(ranksFile)) {
+    const fs = yield* FileSystem.FileSystem;
+    yield* fs.writeFileString(ranksFile.value, ranksJson(find, items));
+  }
   if (!wants('ties')) return;
   yield* print(
     [

@@ -13,6 +13,8 @@ export interface Scratch {
   readonly cache: string;
   readonly bible: string;
   readonly egw: string;
+  /** A second clone the search service may write its empty schema tables into. */
+  readonly search: string;
   readonly index: string;
   readonly verses: string;
   readonly pioneer: string;
@@ -71,6 +73,10 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
   const bibleHome = path.join(home, '.bible');
   const bible = yield* cloned(path.join(bibleHome, 'bible.db'), path.join(cache, 'bible.db'));
   const egw = yield* cloned(path.join(bibleHome, 'egw-paragraphs.db'), path.join(cache, 'egw.db'));
+  const search = yield* cloned(
+    path.join(bibleHome, 'egw-paragraphs.db'),
+    path.join(cache, 'egw-search.db'),
+  );
   const index = yield* cloned(path.join(bibleHome, 'vectors.bvi'), path.join(cache, 'vectors.bvi'));
   const verses = yield* built(path.join(cache, 'verses.db'), 'the stemmed verse index', (db) => {
     const source = openReadOnly(bible);
@@ -88,7 +94,7 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
       return `${made.paragraphs} paragraphs citing ${made.refs} verses`;
     },
   );
-  return { cache, bible, egw, index, verses, pioneer, bibleHome } satisfies Scratch;
+  return { cache, bible, egw, search, index, verses, pioneer, bibleHome } satisfies Scratch;
 });
 
 /** Finds a refcode's paragraph in the Ellen White scope of the corpus clone; a refcode two

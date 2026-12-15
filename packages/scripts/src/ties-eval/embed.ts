@@ -62,7 +62,7 @@ export interface ModelHomes {
 }
 
 /** How many threads one model session runs on (the host's heavy share). */
-export const THREADS = 4;
+const THREADS = 4;
 
 const sessionOptions = { intraOpNumThreads: THREADS, interOpNumThreads: 1 };
 
@@ -73,7 +73,7 @@ const placeModel = (home: 'bible' | 'cache', homes: ModelHomes) =>
   });
 
 /** A unit vector, or the zero vector for a zero input. */
-export const normalized = (values: Float32Array): Float32Array => {
+const normalized = (values: Float32Array): Float32Array => {
   let sum = 0;
   for (const value of values) sum += value * value;
   const norm = Math.sqrt(sum) || 1;
@@ -113,7 +113,7 @@ const rows = (tensor: Tensor): readonly Float32Array[] => {
 };
 
 /** Encodes texts with a model, prompts already applied: each a unit vector at full width. */
-export type Encode = (texts: readonly string[]) => Effect.Effect<readonly Float32Array[]>;
+type Encode = (texts: readonly string[]) => Effect.Effect<readonly Float32Array[]>;
 
 /** Loads a model once and returns its encoder. */
 export const loadEncoder = Effect.fn('tiesEval.loadEncoder')(function* (
@@ -154,10 +154,7 @@ export const loadEncoder = Effect.fn('tiesEval.loadEncoder')(function* (
 });
 
 /** Scores (query, passage) pairs with the cross-encoder: higher is more relevant. */
-export type Rerank = (
-  query: string,
-  passages: readonly string[],
-) => Effect.Effect<readonly number[]>;
+type Rerank = (query: string, passages: readonly string[]) => Effect.Effect<readonly number[]>;
 
 /** Loads the reranker once and returns its scorer. */
 export const loadReranker = Effect.fn('tiesEval.loadReranker')(function* (homes: ModelHomes) {

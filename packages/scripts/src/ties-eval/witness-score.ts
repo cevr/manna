@@ -23,13 +23,14 @@ import { anyOf, contentWords } from './words.ts';
 /** How deep the witness test looks. */
 export const WITNESS_DEPTH = 20;
 
+/** A paragraph id without the book code the vector index qualifies it by (`DA:130.3740`). */
+export const bareId = (id: string): string => id.slice(id.indexOf(':') + 1);
+
 /** Paragraph ids a witness leg returned for one query, and how long it took. */
 export interface Answer {
   readonly ids: readonly string[];
   readonly ms: number;
 }
-
-const immutable = (file: string) => `file://${encodeURI(file)}?immutable=1`;
 
 const sourcesOf = (egw: string) =>
   Layer.effect(
@@ -38,7 +39,7 @@ const sourcesOf = (egw: string) =>
       const paragraphs = yield* EGWParagraphDatabase;
       return SearchCorpusSources.of({ _tag: 'wired', sources: { paragraphs } });
     }),
-  ).pipe(Layer.provide(EGWDbBun.layerBun(immutable(egw))), Layer.orDie);
+  ).pipe(Layer.provide(EGWDbBun.layerBun(egw)), Layer.orDie);
 
 const textOnly = Layer.succeed(
   QueryEmbedder,
@@ -63,6 +64,8 @@ const timed = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
  *  index: hybrid (the repo's fusion), text alone (its FTS), and the vector scan alone. */
 export const witnessLegs = Effect.fn('tiesEval.witnessLegs')(function* (input: {
   readonly egw: string;
+  /** The writable clone the search service opens. */
+  readonly search: string;
   readonly index: string;
   readonly queries: readonly string[];
   readonly db: Database;
@@ -76,7 +79,7 @@ export const witnessLegs = Effect.fn('tiesEval.witnessLegs')(function* (input: {
   const vectorLayer = Layer.merge(ResolvedVectorIndex.layerOf(loaded), VectorIndexBytes.None);
   const service = (embedder: Layer.Layer<QueryEmbedder>) =>
     SearchService.Live.pipe(
-      Layer.provide(sourcesOf(input.egw)),
+      Layer.provide(sourcesOf(input.search)),
       Layer.provide(vectorLayer),
       Layer.provide(embedder),
     );
@@ -94,7 +97,7 @@ export const witnessLegs = Effect.fn('tiesEval.witnessLegs')(function* (input: {
       ),
     ).pipe(
       Effect.map(([result, ms]): Answer => ({
-        ids: result.paragraphs.map((hit) => hit.paragraphId),
+        ids: result.paragraphs.map((hit) => bareId(hit.paragraphId)),
         ms,
       })),
     );
@@ -109,8 +112,8 @@ export const witnessLegs = Effect.fn('tiesEval.witnessLegs')(function* (input: {
   const vector = yield* Effect.forEach(input.queries, (query) =>
     timed(
       Effect.map(embedder.embedQuery(query), (vector) =>
-        scanVectorIndex(loaded.index, vector, { topK: WITNESS_DEPTH }).neighbors.map(
-          (n) => n.paragraphId,
+        scanVectorIndex(loaded.index, vector, { topK: WITNESS_DEPTH }).neighbors.map((n) =>
+          bareId(n.paragraphId),
         ),
       ),
     ).pipe(
