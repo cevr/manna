@@ -31,6 +31,7 @@
     "./bible-db": "./src/bible-db/index.ts",
     "./bible-db/bun": "./src/bible-db/bible-database-bun.ts",
     "./hymnal": "./src/hymnal/index.ts",
+    "./local-book": "./src/local-book/index.ts",
     "./hymnal/bun": "./src/hymnal/service-bun.ts",
     "./assets/kjv.json": "./assets/kjv.json",
     "./assets/kjv-strongs.json": "./assets/kjv-strongs.json",

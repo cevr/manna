@@ -1,0 +1,288 @@
+/**
+ * The Scripture citations in a paragraph's printed text, found and read the
+ * way the corpus links them: each becomes a `ScriptureRef` node titled with
+ * its first verse in full ("Hebrews 11:26") around the text as printed, so
+ * `manna egw relink` reads the same verses from a local book as from a
+ * platform one.
+ *
+ * Three printed shapes are read:
+ * - a citation with its book: "Heb. 11:26", "1 Cor. 10:2-4", "I Peter 1:9, 10",
+ *   "Rom. 6:23; 5:12" (a later chapter of the same book);
+ * - a verse of the chapter last cited: "Verse 31", "Verses 3, 4";
+ * - a chapter and verse of the book last cited: "chap. 5:3".
+ * A citation whose book or chapter the KJV lacks stays text, and is reported
+ * in `unread` so a check can show it.
+ */
+
+import { Option } from 'effect';
+
+import { BIBLE_BOOK_ALIASES, BIBLE_BOOKS, getBibleBook } from '../bible/canon.js';
+import { kjvChapterEnds } from '../bible/chapter-ends.js';
+import { parseBibleQuery } from '../bible/parse.js';
+import type { Node } from '../egw/ast.js';
+
+/** Where a relative citation stands: the book and chapter cited last. */
+export interface CitationPlace {
+  readonly book: number;
+  readonly chapter: number;
+}
+
+/** One citation found: where it lies in the text, what it printed, and the
+ *  verses it names (KJV numbering), the first being its title's. */
+export interface Citation {
+  readonly start: number;
+  readonly end: number;
+  readonly printed: string;
+  readonly linked: string;
+  readonly title: string;
+  readonly book: number;
+  readonly verses: readonly { readonly chapter: number; readonly verse: number }[];
+  readonly relative: boolean;
+}
+
+/** What reading one paragraph found: its citations, the printed ones it could
+ *  not place, its nodes, and the place the next paragraph starts from. */
+export interface CitationReading {
+  readonly citations: readonly Citation[];
+  readonly unread: readonly string[];
+  readonly nodes: readonly Node[];
+  readonly place: Option.Option<CitationPlace>;
+}
+
+/** Old abbreviations the canon's aliases lack. */
+const OLD_ABBREVIATIONS: ReadonlyMap<string, number> = new Map([
+  ['cant', 22],
+  ['canticles', 22],
+  ['eccles', 21],
+  ['ezek', 26],
+  ['eze', 26],
+  ['jas', 59],
+  ['phile', 57],
+  ['thes', 52],
+]);
+
+const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const NAME_TOKENS: readonly string[] = [
+  ...new Set([
+    ...[...BIBLE_BOOK_ALIASES.keys()].map((alias) => alias.replace(/^[1-3]\s*/, '')),
+    ...BIBLE_BOOKS.map((book) => book.name.replace(/^[1-3]\s*/, '').toLowerCase()),
+    ...OLD_ABBREVIATIONS.keys(),
+  ]),
+]
+  .filter((token) => /^[a-z][a-z ]*$/.test(token) && token.length >= 2)
+  .toSorted((left, right) => right.length - left.length);
+
+/** A token as a pattern that matches it capitalised, the rest in any case:
+ *  the scanner's patterns are case-sensitive so a range's lookahead can tell a
+ *  capitalised word from a lower-case one. */
+const capitalised = (token: string): string =>
+  [...token]
+    .map((char, index) => {
+      if (index === 0) return escape(char.toUpperCase());
+      if (/[a-z]/.test(char)) return `[${char}${char.toUpperCase()}]`;
+      return escape(char);
+    })
+    .join('');
+
+const NUMBER = String.raw`\d{1,3}`;
+/** A range or list continuing a citation: "-4", ", 10", "; 5:12". A number
+ *  followed by a capitalised word is the next citation's ("2 Peter"), so it
+ *  is left to that one. */
+const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*)?${NUMBER}(?![\d:]|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))*`;
+
+const ABSOLUTE = new RegExp(
+  String.raw`(?<![A-Za-z])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
+  'g',
+);
+const RELATIVE_VERSE = new RegExp(
+  String.raw`(?<![A-Za-z])(?<word>[Vv]erses?|[Vv]s?\.)\s+(?<verse>${NUMBER})(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
+  'g',
+);
+const RELATIVE_CHAPTER = new RegExp(
+  String.raw`(?<![A-Za-z])(?<word>[Cc]hap(?:ter)?\.?)\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
+  'g',
+);
+
+const ORDINALS: ReadonlyMap<string, string> = new Map([
+  ['I', '1'],
+  ['II', '2'],
+  ['III', '3'],
+  ['1', '1'],
+  ['2', '2'],
+  ['3', '3'],
+]);
+
+/** The canon's number for a printed book name, with its ordinal if any. */
+const bookOf = (ordinal: Option.Option<string>, name: string): Option.Option<number> => {
+  const key = name.toLowerCase();
+  const prefix = Option.getOrElse(
+    Option.flatMap(ordinal, (printed) => Option.fromUndefinedOr(ORDINALS.get(printed))),
+    () => '',
+  );
+  const old = Option.fromUndefinedOr(OLD_ABBREVIATIONS.get(key));
+  if (prefix.length === 0 && Option.isSome(old)) return old;
+  const parsed = parseBibleQuery(`${prefix} ${key} 1:1`.trim());
+  if (parsed._tag === 'single') return Option.some(parsed.ref.book);
+  return Option.none();
+};
+
+const inChapter = (book: number, chapter: number, verse: number): boolean =>
+  Option.exists(kjvChapterEnds(book, chapter), (last) => verse >= 1 && verse <= last);
+
+/** The verses a printed list names from its first chapter and verse on: a
+ *  number after "-" ends a range, after "," or ";" is the next verse, and
+ *  "c:v" moves to chapter c. */
+const versesOf = (
+  chapter: number,
+  verse: number,
+  rest: string,
+): readonly { readonly chapter: number; readonly verse: number }[] => {
+  const out = [{ chapter, verse }];
+  let at = chapter;
+  let last = verse;
+  for (const part of rest.matchAll(/([-–]|,|;)\s*(?:(\d+)\s*:\s*)?(\d+)/g)) {
+    const separator = part[1] ?? ',';
+    const number = Number(part[3]);
+    if (Option.isSome(Option.fromUndefinedOr(part[2]))) {
+      at = Number(part[2]);
+      last = number;
+      out.push({ chapter: at, verse: number });
+    } else if ((separator === '-' || separator === '–') && number > last && number - last <= 200) {
+      for (let next = last + 1; next <= number; next += 1) out.push({ chapter: at, verse: next });
+      last = number;
+    } else {
+      last = number;
+      out.push({ chapter: at, verse: number });
+    }
+  }
+  return out;
+};
+
+interface Match {
+  readonly start: number;
+  readonly end: number;
+  readonly printed: string;
+  readonly kind: 'absolute' | 'verse' | 'chapter';
+  readonly groups: ReadonlyMap<string, string>;
+}
+
+const matchesIn = (text: string): readonly Match[] => {
+  const found: Match[] = [];
+  const add = (pattern: RegExp, kind: Match['kind']) => {
+    for (const match of text.matchAll(pattern)) {
+      const start = match.index;
+      found.push({
+        start,
+        end: start + match[0].length,
+        printed: match[0],
+        kind,
+        groups: new Map(
+          Object.entries(match.groups ?? {}).flatMap(([key, value]) =>
+            Option.toArray(
+              Option.map(Option.fromUndefinedOr(value), (found) => [key, found] as const),
+            ),
+          ),
+        ),
+      });
+    }
+  };
+  add(ABSOLUTE, 'absolute');
+  add(RELATIVE_CHAPTER, 'chapter');
+  add(RELATIVE_VERSE, 'verse');
+  const ordered = found.toSorted((left, right) => left.start - right.start || right.end - left.end);
+  const kept: Match[] = [];
+  for (const match of ordered) {
+    if (
+      Option.match(Option.fromUndefinedOr(kept.at(-1)), {
+        onNone: () => true,
+        onSome: (previous) => match.start >= previous.end,
+      })
+    )
+      kept.push(match);
+  }
+  return kept;
+};
+
+const titleOf = (book: number, chapter: number, verse: number): string =>
+  `${Option.match(getBibleBook(book), { onNone: () => String(book), onSome: (found) => found.name })} ${String(chapter)}:${String(verse)}`;
+
+/** One match read at `place`: its citation, or none when its book, chapter
+ *  or first verse is not the KJV's. */
+const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Option<Citation> => {
+  const groups = match.groups;
+  const firstVerse = Number(groups.get('verse'));
+  const rest = groups.get('rest') ?? '';
+  let book: Option.Option<number> = Option.none();
+  let chapter = 0;
+  if (match.kind === 'absolute') {
+    const name = groups.get('name') ?? '';
+    book = bookOf(Option.fromUndefinedOr(groups.get('ordinal')), name);
+    chapter = Number(groups.get('chapter'));
+  } else if (match.kind === 'chapter') {
+    book = Option.map(place, (at) => at.book);
+    chapter = Number(groups.get('chapter'));
+  } else {
+    book = Option.map(place, (at) => at.book);
+    chapter = Option.match(place, { onNone: () => 0, onSome: (at) => at.chapter });
+  }
+  return Option.flatMap(book, (number) => {
+    if (!inChapter(number, chapter, firstVerse)) return Option.none();
+    const word = groups.get('word') ?? '';
+    let linked = match.printed;
+    if (match.kind !== 'absolute')
+      linked = match.printed.slice(match.printed.indexOf(word) + word.length).trimStart();
+    return Option.some({
+      start: match.start + match.printed.length - linked.length,
+      end: match.end,
+      printed: match.printed,
+      linked,
+      title: titleOf(number, chapter, firstVerse),
+      book: number,
+      verses: versesOf(chapter, firstVerse, rest).filter((at) =>
+        inChapter(number, at.chapter, at.verse),
+      ),
+      relative: match.kind !== 'absolute',
+    });
+  });
+};
+
+/** A paragraph's text read for citations, starting at `place` (the chapter
+ *  the paragraphs before it cited last). A relative citation links only its
+ *  numbers ("Verse " stays text, "31" is the link), so the link's printed
+ *  text names the verses relink reads. */
+export const readCitations = (
+  text: string,
+  place: Option.Option<CitationPlace>,
+): CitationReading => {
+  const citations: Citation[] = [];
+  const unread: string[] = [];
+  const nodes: Node[] = [];
+  let at = place;
+  let cursor = 0;
+  for (const match of matchesIn(text)) {
+    const read = readMatch(match, at);
+    if (Option.isNone(read)) {
+      if (match.kind === 'absolute' || Option.isSome(at)) unread.push(match.printed);
+      continue;
+    }
+    const citation = read.value;
+    if (citation.start > cursor)
+      nodes.push({ _tag: 'Text', text: text.slice(cursor, citation.start) });
+    nodes.push({
+      _tag: 'ScriptureRef',
+      title: citation.title,
+      dataLink: '',
+      children: [{ _tag: 'Text', text: citation.linked }],
+    });
+    cursor = citation.end;
+    citations.push(citation);
+    const lastVerse = citation.verses.at(-1);
+    at = Option.some({
+      book: citation.book,
+      chapter: lastVerse?.chapter ?? Number(citation.title.split(' ').at(-1)?.split(':')[0]),
+    });
+  }
+  if (cursor < text.length) nodes.push({ _tag: 'Text', text: text.slice(cursor) });
+  return { citations, unread, nodes, place: at };
+};

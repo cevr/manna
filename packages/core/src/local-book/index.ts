@@ -1,0 +1,24 @@
+/**
+ * Local books: texts kept outside the EGW library, added to the paragraph
+ * corpus in the platform's shape (`FORMAT.md`).
+ */
+
+export * from './format.js';
+export {
+  readCitations,
+  type Citation,
+  type CitationPlace,
+  type CitationReading,
+} from './citations.js';
+export {
+  addLocalBook,
+  listLocalBooks,
+  LOCAL_BOOK_ID_BASE,
+  localBookId,
+  LocalBookRefusedError,
+  planLocalBook,
+  removeLocalBook,
+  type LocalBookAddReport,
+  type LocalBookPlan,
+  type LocalBookRemoveReport,
+} from './install.js';

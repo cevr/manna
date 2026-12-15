@@ -1,0 +1,82 @@
+# Local books
+
+A local book is a text kept outside the EGW library (a scanned pioneer book, a
+tract) and added to the paragraph corpus in the shape the library's books have,
+so lookup, search, the Bible links and commentary read it like any other book.
+
+```
+manna egw add <folder> [--db <path>] [--dry-run] [--json]
+manna egw remove <code> [--db <path>] [--json]
+```
+
+`--db` names the paragraph database (default `EGW_PARAGRAPH_DB`, else
+`~/.bible/egw-paragraphs.db`); point it at a copy to try a book first.
+
+## The folder
+
+`book.json`, the metadata (`LocalBookMeta` in `format.ts`):
+
+| field                          | what                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| `code`                         | the code ref codes print, e.g. `BRHC89`; letters, digits, `-`; never a library book's code |
+| `title`, `author`, `publisher` | as the title page has them                                                                 |
+| `year`                         | the printing's year                                                                        |
+| `shelf`                        | the corpus section it stands on: `pioneer-library`, `bible`, …                             |
+| `source`                       | `url` of the scan or file, its `sha256`, an optional `note`                                |
+
+`paragraphs.jsonl`, one paragraph per line in reading order (`LocalParagraph`):
+
+```json
+{"page":12,"kind":"question","text":"5. Why did Moses give up the riches of Egypt?"}
+{"page":12,"kind":"answer","text":"\"Esteeming the reproach of Christ greater riches than the treasures in Egypt.\" Heb. 11:26."}
+{"page":14,"kind":"heading","level":2,"text":"The Sure Word of Prophecy"}
+```
+
+`kind` is one of `heading` (with `level` 1 for the title, 2 for a part, 3
+below), `paragraph`, `question`, `answer`, `table` (its rows are its lines)
+and `note`. `page` is the printed page the paragraph starts on; pages never go
+back. Scripture stays in the text as printed: "Heb. 11:26", "1 Cor. 10:2-4",
+"I Peter 1:9, 10", "Verse 31" (the chapter cited last), "chap. 5:3" (the book
+cited last).
+
+The format holds no database detail. `tests`: `install.test.ts` adds a tract
+(`fixtures/tract`) and generated books.
+
+## What `add` writes
+
+The rows a book the sync installs has (BRHC99 is the model):
+
+- `books`: the code, title, author, paragraph count, `book_type` `book` and
+  `section` = `shelf`. The id is `localBookId(code)`, in a range from
+  900,000,000 the library's ids (under 20,000) never reach, the same in every
+  database.
+- `paragraphs`: `ref_code` = `para_id` = `<id>.<n>` in reading order;
+  `refcode_short` = `<CODE> <page>.<k>`, k counting the page's body
+  paragraphs, `<CODE> <page>` for a heading; `element_type` `h1`-`h3`, `p`
+  (`standard-indented`) or `table`; each citation a `ScriptureRef` node titled
+  with its first verse in full ("Hebrews 11:26") around the printed text.
+- `paragraph_bible_refs`: written by the same `relinkBibleRefs` that
+  `manna egw relink` runs, so the two agree.
+- `paragraphs_fts`: kept by the table's triggers.
+- `local_books`: one row per local book (code, digest, year, publisher,
+  source). It is the mark that a book was added here: `remove` takes out only
+  a book with a row, every row of it, and refuses a library book.
+
+Adding the same folder again changes nothing (its digest matches); a changed
+folder replaces that book's rows only. A code or id another book holds is
+refused.
+
+## What reads it
+
+- Lookup (`manna egw "BRHC89 12.1"`), the FTS search and the Bible links read
+  it at once. `manna egw search` scopes by author: a non-White book is in
+  `--scope pioneer` and `all`, not the default `egw`. A running search daemon
+  answers from the database it started on; run with `BIBLE_SEARCH_DAEMON=off`
+  (or restart the daemon) after adding to a database it is not serving.
+- The vector index (`~/.bible/vectors.bvi`, `packages/scripts`
+  `build:vectors`) holds the paragraphs it was built from; a local book joins
+  semantic search when the index is built again.
+- The weekly sync installs only the ids the library lists, so it never
+  touches a local book; its report counts one as local-only.
+- A paragraph-schema version bump drops and rebuilds `paragraphs`; a local
+  book is then added again from its folder.

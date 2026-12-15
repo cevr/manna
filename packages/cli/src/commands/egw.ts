@@ -15,6 +15,7 @@ import { egwCatalog } from './egw/catalog.js';
 import { egwCommentary } from './egw/commentary.js';
 import { egwDownload } from './egw/download.js';
 import { ServiceLayer } from './egw/layers.js';
+import { egwAdd, egwRemove } from './egw/local.js';
 import { egwLookup, lookupReference } from './egw/lookup.js';
 import { egwRelink } from './egw/relink.js';
 import { egwReport } from './egw/report.js';
@@ -38,6 +39,8 @@ export const egwWithSubcommands = Command.make('egw', { query }, (args) =>
       yield* Console.log('       manna egw search <query> [--remote]');
       yield* Console.log('       manna egw sync [--json]');
       yield* Console.log('       manna egw relink [code...]');
+      yield* Console.log('       manna egw add <folder> [--db <path>] [--dry-run] [--json]');
+      yield* Console.log('       manna egw remove <code> [--db <path>] [--json]');
       yield* Console.log('       manna egw report [name] [--web]');
       yield* Console.log('');
       yield* Console.log('Examples:');
@@ -74,6 +77,8 @@ export const egwWithSubcommands = Command.make('egw', { query }, (args) =>
     egwRelink,
     egwReport,
     egwDaemon,
+    egwAdd,
+    egwRemove,
   ]),
   Command.provide(() => ServiceLayer),
 );

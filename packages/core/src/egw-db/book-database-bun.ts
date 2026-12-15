@@ -52,6 +52,18 @@ export const layerBun = (filename: string): Layer.Layer<EGWParagraphDatabase, Sq
   EGWParagraphDatabase.layerCore.pipe(Layer.provide(SqliteBun.layer({ filename })));
 
 /**
+ * The database service with the SQL client it runs on, both over `filename`:
+ * for a caller that writes tables beside the service's own (a local book's
+ * `local_books`, `@manna/core/local-book`). Built fresh: a command whose
+ * parent already built `layerCore` over the default file would otherwise be
+ * handed that service, over another database than the client.
+ */
+export const layerBunWithClient = (filename: string) =>
+  Layer.fresh(EGWParagraphDatabase.layerCore).pipe(
+    Layer.provideMerge(SqliteBun.layer({ filename })),
+  );
+
+/**
  * Backwards-compatible alias. Resolves the EGW_PARAGRAPH_DB config and
  * provides sqlite-bun. Same dependency surface as the old `Live` layer.
  */

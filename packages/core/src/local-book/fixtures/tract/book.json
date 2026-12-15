@@ -1,0 +1,13 @@
+{
+  "code": "TRACT1",
+  "title": "The Seventh Day: A Test Tract",
+  "author": "Fixture Author",
+  "year": 1874,
+  "publisher": "Fixture Press, Battle Creek",
+  "shelf": "pioneer-library",
+  "source": {
+    "url": "https://example.org/tract-1874.pdf",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "note": "a hand-made test book: prose and a table, no questions"
+  }
+}

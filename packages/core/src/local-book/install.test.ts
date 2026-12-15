@@ -1,0 +1,269 @@
+import { BunCrypto, BunServices } from '@effect/platform-bun';
+import * as SqliteBun from '@effect/sql-sqlite-bun/SqliteClient';
+import { describe, expect, it } from 'effect-bun-test';
+import { Effect, Layer, Option, Path, Result, Schema, Stream } from 'effect';
+import * as SqlClient from 'effect/sql/SqlClient';
+
+import { planEgwSync, reportEgwSync } from '../corpus-supply/egw-sync.js';
+import { EGWApiClient } from '../egw/client.js';
+import type { Book as EGWBook } from '../egw/schemas.js';
+import { EGWParagraphDatabase } from '../egw-db/book-database.js';
+import { readLocalBook, type LocalBook, type LocalParagraph } from './format.js';
+import { addLocalBook, localBookId, removeLocalBook } from './install.js';
+
+const database = () =>
+  Layer.fresh(
+    EGWParagraphDatabase.layerCore.pipe(
+      Layer.provideMerge(SqliteBun.layer({ filename: ':memory:' })),
+      Layer.provideMerge(BunCrypto.layer),
+    ),
+  );
+
+const test = it.scopedLive.layer(BunServices.layer);
+
+const encodeDump = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+
+/** The book, paragraph and link tables, every column, in key order. */
+const dump = Effect.fn('dump')(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  const books = yield* sql`SELECT * FROM books ORDER BY book_id`;
+  const paragraphs = yield* sql`SELECT * FROM paragraphs ORDER BY book_id, ref_code`;
+  const links = yield* sql`SELECT * FROM paragraph_bible_refs ORDER BY 1, 2, 3, 4, 5`;
+  return encodeDump({ books, paragraphs, links });
+});
+
+/** A platform book as the sync leaves one: code PLAT, id 1286. */
+const seedPlatformBook = Effect.fn('seedPlatformBook')(function* () {
+  const sql = yield* SqlClient.SqlClient;
+  yield* sql`INSERT INTO books (book_id, book_code, book_title, book_author, paragraph_count, created_at)
+    VALUES (1286, 'PLAT', 'A Platform Book', 'Someone', 1, '2026-01-01T00:00:00.000Z')`;
+  yield* sql`INSERT INTO paragraphs (book_id, ref_code, para_id, refcode_short, nodes_json, content_text,
+      puborder, element_type, page_number, paragraph_number, is_chapter_heading, created_at, updated_at)
+    VALUES (1286, '1286.5', '1286.5', 'PLAT 3.1', '[{"_tag":"Text","text":"Seventh day"}]', 'Seventh day',
+      1, 'p', 3, 1, 0, '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`;
+});
+
+/** A seeded generator of small books, so each run tries the same cases. */
+const random = (seed: number) => {
+  let state = seed >>> 0;
+  return (below: number): number => {
+    state = (Math.imul(state, 1_664_525) + 1_013_904_223) >>> 0;
+    return state % below;
+  };
+};
+
+const PHRASES = [
+  'Search the scriptures.',
+  'For God so loved the world. John 3:16.',
+  'Verse 17 says more.',
+  'Rev. 14:6-12; 22:14 close the book.',
+  'In 1844 the time ended.',
+  'Ps. 119:105, 130.',
+];
+const KINDS: readonly LocalParagraph['kind'][] = [
+  'paragraph',
+  'question',
+  'answer',
+  'note',
+  'table',
+  'heading',
+];
+
+const generatedBook = (seed: number): LocalBook => {
+  const next = random(seed);
+  let page = 1 + next(5);
+  const paragraphs: LocalParagraph[] = [
+    { page, kind: 'heading', level: 1, text: `Book ${String(seed)}` },
+  ];
+  for (let index = 0; index < 1 + next(12); index += 1) {
+    page += next(2);
+    const kind = KINDS[next(KINDS.length)] ?? 'paragraph';
+    const text = [PHRASES[next(PHRASES.length)], PHRASES[next(PHRASES.length)]].join(' ');
+    paragraphs.push({ page, kind, text });
+  }
+  return {
+    meta: {
+      code: `GEN${String(seed)}`,
+      title: `Generated ${String(seed)}`,
+      author: 'Generator',
+      year: 1850 + next(50),
+      publisher: 'Seeded Press',
+      shelf: 'pioneer-library',
+      source: { url: `https://example.org/${String(seed)}.pdf`, sha256: 'a'.repeat(64) },
+    },
+    paragraphs,
+  };
+};
+
+const tractFolder = Effect.map(Path.Path, (path) =>
+  path.join(import.meta.dir, 'fixtures', 'tract'),
+);
+
+const libraryBook: EGWBook = {
+  book_id: 1286,
+  code: 'PLAT',
+  lang: 'en',
+  type: 'book',
+  title: 'A Platform Book',
+  author: 'Someone',
+  npages: 1,
+  pub_year: '1899',
+  folder_id: 1,
+  cover: {},
+  files: {},
+  permission_required: 'public',
+  sort: 1,
+  is_audiobook: false,
+  nelements: 1,
+};
+
+/** The library as the sync sees it: one book, PLAT. */
+const library = Layer.succeed(
+  EGWApiClient,
+  EGWApiClient.of({
+    getLanguages: Effect.succeed([]),
+    getFoldersByLanguage: () => Effect.succeed([]),
+    getBooksByFolder: () => Effect.succeed([]),
+    getBooks: () => Stream.fromIterable([libraryBook]),
+    getBook: () => Effect.succeed(libraryBook),
+    getBookToc: () => Effect.succeed([]),
+    getChapterContent: () => Effect.succeed([]),
+    downloadBook: () => Effect.succeed(new ArrayBuffer(0)),
+    search: () =>
+      Effect.succeed({
+        next: Option.getOrNull(Option.none<string>()),
+        previous: Option.getOrNull(Option.none<string>()),
+        total: 0,
+        count: 0,
+        results: [],
+      }),
+    getSuggestions: () => Effect.succeed([]),
+    getBookCoverUrl: () => Effect.succeed('https://example.test/cover'),
+    getMirrors: Effect.succeed([]),
+  }),
+);
+
+describe('local books', () => {
+  test('the weekly sync plans no install of a local book, even on refresh, and counts it local-only', () =>
+    Effect.gen(function* () {
+      yield* seedPlatformBook();
+      const added = yield* addLocalBook(generatedBook(3), { dryRun: false });
+      const before = yield* dump();
+      const plan = yield* planEgwSync({ lang: 'en', refresh: true, recheckLimit: 100 });
+      const report = yield* reportEgwSync(plan, []);
+      expect(plan.pending.map((book) => book.id)).toEqual([1286]);
+      expect(plan.pending.some((book) => book.id === added.bookId)).toBe(false);
+      expect(report.localOnly).toBe(1);
+      expect(yield* dump()).toBe(before);
+    }).pipe(Effect.provide(Layer.merge(database(), library))));
+
+  test('add then remove leaves the tables as they were; adding twice equals adding once', () =>
+    Effect.gen(function* () {
+      yield* seedPlatformBook();
+      for (let seed = 1; seed <= 40; seed += 1) {
+        const book = generatedBook(seed);
+        const before = yield* dump();
+        const first = yield* addLocalBook(book, { dryRun: false });
+        const once = yield* dump();
+        const second = yield* addLocalBook(book, { dryRun: false });
+        expect([first.outcome, second.outcome]).toEqual(['added', 'unchanged']);
+        expect(yield* dump()).toBe(once);
+        expect(first.links).toBe(first.ownLinks);
+        yield* removeLocalBook(book.meta.code);
+        expect(yield* dump()).toBe(before);
+      }
+    }).pipe(Effect.provide(database())));
+
+  test('refuses a code or id another book holds, and removes only a local book', () =>
+    Effect.gen(function* () {
+      yield* seedPlatformBook();
+      const book = generatedBook(7);
+      const before = yield* dump();
+      const clash = { ...book, meta: { ...book.meta, code: 'plat' } };
+      const refused = yield* Effect.result(addLocalBook(clash, { dryRun: false }));
+      const removed = yield* Effect.result(removeLocalBook('PLAT'));
+      const missing = yield* Effect.result(removeLocalBook('NONE'));
+      expect([refused, removed, missing].map((result) => Result.isFailure(result))).toEqual([
+        true,
+        true,
+        true,
+      ]);
+      expect(yield* dump()).toBe(before);
+    }).pipe(Effect.provide(database())));
+
+  test('a changed folder replaces that book only', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      const kept = generatedBook(11);
+      const changing = generatedBook(12);
+      yield* addLocalBook(kept, { dryRun: false });
+      yield* addLocalBook(changing, { dryRun: false });
+      const keptRows = () =>
+        sql`SELECT * FROM paragraphs WHERE book_id = ${localBookId('GEN11')} ORDER BY ref_code`;
+      const keptBefore = yield* keptRows();
+      const changed = {
+        ...changing,
+        paragraphs: [
+          ...changing.paragraphs,
+          { page: 99, kind: 'note' as const, text: 'Added later. Gen. 1:1.' },
+        ],
+      };
+      const replaced = yield* addLocalBook(changed, { dryRun: false });
+      expect(replaced.outcome).toBe('replaced');
+      expect(yield* keptRows()).toEqual(keptBefore);
+      const last = yield* sql<{ refcode_short: string; content_text: string }>`
+        SELECT refcode_short, content_text FROM paragraphs WHERE book_id = ${localBookId('GEN12')}
+        ORDER BY puborder DESC LIMIT 1`;
+      expect(last).toEqual([
+        { refcode_short: 'GEN12 99.1', content_text: 'Added later. Gen. 1:1.' },
+      ]);
+    }).pipe(Effect.provide(database())));
+
+  test('a tract with no questions is added in the platform shape and found by search and verse', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      const db = yield* EGWParagraphDatabase;
+      const tract = yield* readLocalBook(yield* tractFolder);
+      const dry = yield* addLocalBook(tract, { dryRun: true });
+      expect(dry.outcome).toBe('dry-run');
+      expect(yield* sql`SELECT * FROM books`).toEqual([]);
+      const added = yield* addLocalBook(tract, { dryRun: false });
+      expect([added.paragraphs, added.citations, added.links, added.ownLinks]).toEqual([
+        7, 5, 8, 8,
+      ]);
+      const rows = yield* sql<{
+        ref_code: string;
+        refcode_short: string;
+        element_type: string;
+        page_number: number;
+      }>`SELECT ref_code, refcode_short, element_type, page_number
+          FROM paragraphs WHERE book_id = ${added.bookId} ORDER BY puborder`;
+      const id = String(localBookId('TRACT1'));
+      expect(rows.map((row) => [row.ref_code, row.refcode_short, row.element_type])).toEqual([
+        [`${id}.1`, 'TRACT1 1', 'h1'],
+        [`${id}.2`, 'TRACT1 1.1', 'p'],
+        [`${id}.3`, 'TRACT1 1.2', 'p'],
+        [`${id}.4`, 'TRACT1 2', 'h2'],
+        [`${id}.5`, 'TRACT1 2.1', 'table'],
+        [`${id}.6`, 'TRACT1 2.2', 'p'],
+        [`${id}.7`, 'TRACT1 3.1', 'p'],
+      ]);
+      const verses = yield* sql<{ v: string }>`
+        SELECT bible_book || '.' || bible_chapter || '.' || bible_verse AS v FROM paragraph_bible_refs
+        WHERE para_book_id = ${added.bookId} ORDER BY para_ref_code, bible_book, bible_chapter, bible_verse`;
+      expect(verses.map((row) => row.v)).toEqual([
+        '1.2.2',
+        '1.2.3',
+        '2.20.8',
+        '2.20.11',
+        '42.4.16',
+        '58.4.9',
+        '58.4.10',
+        '58.4.11',
+      ]);
+      const hits = yield* db.searchParagraphs('sanctified', { limit: 5 });
+      expect(hits.map((hit) => hit.bookCode)).toEqual(['TRACT1']);
+      const commentary = yield* db.getParagraphsByBibleRef(58, 4, 10);
+      expect(commentary.length).toBe(1);
+    }).pipe(Effect.provide(database())));
+});
