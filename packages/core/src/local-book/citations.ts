@@ -167,7 +167,9 @@ const inChapter = (book: number, chapter: number, verse: number): boolean =>
 
 /** The verses a printed list names from its first chapter and verse on: a
  *  number after "-" ends a range, after "," or ";" is the next verse, and
- *  "c:v" moves to chapter c. */
+ *  "c:v" moves to chapter c. A range into another chapter ("11:40-12:3")
+ *  names its first verse alone and stays in that chapter, as relink reads
+ *  it. */
 const versesOf = (
   chapter: number,
   verse: number,
@@ -179,11 +181,13 @@ const versesOf = (
   for (const part of rest.matchAll(/([-–]|,|;)\s*(?:(\d+)\s*:\s*)?(\d+)/g)) {
     const separator = part[1] ?? ',';
     const number = Number(part[3]);
+    const range = separator === '-' || separator === '–';
+    if (range && Option.isSome(Option.fromUndefinedOr(part[2]))) continue;
     if (Option.isSome(Option.fromUndefinedOr(part[2]))) {
       at = Number(part[2]);
       last = number;
       out.push({ chapter: at, verse: number });
-    } else if ((separator === '-' || separator === '–') && number > last && number - last <= 200) {
+    } else if (range && number > last && number - last <= 200) {
       for (let next = last + 1; next <= number; next += 1) out.push({ chapter: at, verse: next });
       last = number;
     } else {

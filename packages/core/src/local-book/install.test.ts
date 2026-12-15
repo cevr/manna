@@ -355,6 +355,29 @@ describe('local books', () => {
       expect([added.citations, added.ownLinks, added.links]).toEqual([2, 2, 2]);
     }).pipe(Effect.provide(database())));
 
+  test('a range into another chapter counts the one verse relink writes for it', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      const book: LocalBook = {
+        meta: generatedBook(11).meta,
+        paragraphs: [
+          { page: 1, kind: 'paragraph', text: 'Read Dan. 11:40-12:3, and Gen. 1:31-2:1.' },
+          { page: 1, kind: 'paragraph', text: 'See Dan. 11:40-12:3, 5.' },
+        ],
+      };
+      const added = yield* addLocalBook(book, { dryRun: false });
+      const rows = yield* sql<{ readonly c: number; readonly v: number }>`
+        SELECT bible_chapter AS c, bible_verse AS v FROM paragraph_bible_refs
+        WHERE para_book_id = ${added.bookId} ORDER BY para_ref_code, bible_book, c, v`;
+      expect(rows.map((row) => `${String(row.c)}:${String(row.v)}`)).toEqual([
+        '1:31',
+        '11:40',
+        '11:5',
+        '11:40',
+      ]);
+      expect([added.citations, added.ownLinks, added.links]).toEqual([3, 4, 4]);
+    }).pipe(Effect.provide(database())));
+
   test('a ScriptureRef of every book of the Bible gets the node a platform book has for the same verse', () =>
     Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;

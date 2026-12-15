@@ -10,10 +10,18 @@ manna egw remove <code> [--db <path>] [--json]
 ```
 
 `--db` names the paragraph database (default `EGW_PARAGRAPH_DB`, else
-`~/.bible/egw-paragraphs.db`); point it at a copy to try a book first.
-`--dry-run` only reads the database, opened read-only: the file stays
-byte-equal, and none is created where none is. `remove` refuses a database
-that does not exist. The report lists each unread citation with its
+`~/.bible/egw-paragraphs.db`); point it at a copy to try a book first. A
+plain copy of the file alone, with no `-wal` or `-shm` beside it, will do.
+`--dry-run` only reads the database, opened read-only (immutable when no
+`-wal` or `-shm` stands beside it): the file stays byte-equal, no `-wal`
+or `-shm` is left beside it, and none is created where none is. `add`
+checks the book by the same reads before it writes, and `remove` finds the
+book by them, so a refusal leaves the database as a dry run does; only a
+real add or remove writes, and may leave a `-wal` and `-shm`. `remove`
+refuses a database that does not exist, and both refuse a file that is not a
+paragraph database. Every failure (a missing folder or book file, a bad
+`book.json` or line, a database that cannot be read, a refusal) prints one
+line and exits 1. The report lists each unread citation with its
 paragraph: a form the reader does not know, a chapter or verse the KJV lacks,
 or anything else that looks like one (a capitalised word, then chapter:verse).
 
@@ -45,8 +53,11 @@ back. Scripture stays in the text as printed: "Heb. 11:26", "1 Cor. 10:2-4",
 "I Peter 1:9, 10", "1 Jno. 3:2", "Song of Sol. 2:4", "Philem. 10", "Apoc. 14:6"
 (the canon's names and abbreviations, and the old forms in `citations.ts`), "Jude 14" (a book of one chapter, read as chapter 1), "Ps. 23" (a chapter
 whole, titled "Psalms 23:1" as the platform titles one), "Verse 31" (the chapter cited last), "chap. 5:3" (the book
-cited last). The chapter cited last carries over from one paragraph to the
-next; a `note` is an aside, so the chapter its own citations name carries on
+cited last). A range into another chapter ("Dan. 11:40-12:3") links its
+first verse alone, as relink writes it. A chapter in Roman numerals ("Dan.
+viii. 14", "Acts iii. 19") is not read yet, and is not in the unread report
+either. The chapter cited last carries over from one paragraph to the
+next, and a relative citation always reads from it, even where the text means another chapter; a `note` is an aside, so the chapter its own citations name carries on
 only through the notes that follow it, and the paragraph after them reads
 from the chapter cited before the note. Two optional fields say otherwise where the book means another chapter:
 
