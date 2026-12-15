@@ -1,8 +1,11 @@
 import type { CSSProperties } from 'one/jsx';
+import type { ReactNode } from 'react';
 
-/** A press area's options: `held` opens a press of any length, `onDown` hears the finger land. */
+/** A press area's options: `onDown` hears the finger land; `look` is the control's pressed look (`soft` by default, as most rows' `:active`; `fade` for one that fades; `none`); `children` makes the area the control's content in flow, laid out by `style`, not a positioned layer over it. */
 export interface PressAreaProps {
-  readonly held?: boolean;
+  readonly look?: 'soft' | 'fade' | 'none';
+  readonly children?: ReactNode;
+  readonly style?: CSSProperties;
   readonly onDown?: () => void;
 }
 

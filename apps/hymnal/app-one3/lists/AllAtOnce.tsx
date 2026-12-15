@@ -287,7 +287,7 @@ function TileView({
           />
         ))}
       </span>
-      <PressArea />
+      <PressArea look="fade" />
     </button>
   );
 }

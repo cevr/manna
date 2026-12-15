@@ -6,8 +6,8 @@
  * on a phone its target grows to 44 points tall and 6 to each side by a
  * padding its margin takes back, so the row it sits in does not move. Its
  * press tells the page's held seek (`chordTouch.ts`), so a finger held on a
- * chord takes no hold. On a phone the chord's press area (`PressArea`,
- * held) opens the sheet on the lift of a press of any length that drifts
+ * chord takes no hold. On a phone the chord's press area (`PressArea`)
+ * opens the sheet on the lift of a press of any length that drifts
  * as a finger does, as v2's Pressable does (One 3's button clicks only for
  * a still press under about half a second), and tells the seek the press
  * began (One 3's button gives no `pointerdown` on iOS). A box with no chord
@@ -84,7 +84,7 @@ export function ChordName({
       }}
     >
       <span>{names}</span>
-      <PressArea held onDown={touch.pressed} />
+      <PressArea look="none" onDown={touch.pressed} />
     </button>
   );
 }

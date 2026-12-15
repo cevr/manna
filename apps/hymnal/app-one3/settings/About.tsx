@@ -24,7 +24,7 @@ function Out({ url, children }: { readonly url: string; readonly children: strin
   return (
     <span role="link" className="settings-link" onClick={() => void One.Linking.open(url)}>
       {children}
-      <PressArea />
+      <PressArea look="none" />
     </span>
   );
 }
@@ -67,7 +67,7 @@ function GemmaTerms() {
         className="settings-terms-button"
       >
         {GEMMA_NOTICE.termsButton}
-        <PressArea />
+        <PressArea look="fade" />
       </button>
       {open && (
         <p data-testid="gemma-terms-text" className="settings-terms">

@@ -14,7 +14,6 @@ import { useCue } from '~/feel/cue';
 import type { TabName } from '~/home/tabs';
 
 import { PressArea } from '../ui/Press';
-import { pressable } from '../ui/pressArea';
 import './lists.css';
 import { tabLine, tabMargin, tabPadding } from './look';
 import { chooseTab } from './moves';
@@ -63,10 +62,7 @@ export function TabRow({
               style={{
                 margin: 0,
                 borderWidth: 0,
-                paddingLeft: 12,
-                paddingRight: 12,
-                paddingTop: tabPadding,
-                paddingBottom: tabPadding,
+                padding: 0,
                 borderRadius: 16,
                 backgroundColor: (chosen && 'var(--selected)') || 'transparent',
                 color: (chosen && 'var(--ink)') || 'var(--accent)',
@@ -77,11 +73,19 @@ export function TabRow({
                 textSizeAdjust: 'none',
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
-                ...pressable,
               }}
             >
-              {name}
-              <PressArea />
+              <PressArea
+                look={(chosen && 'none') || 'fade'}
+                style={{
+                  paddingLeft: 12,
+                  paddingRight: 12,
+                  paddingTop: tabPadding,
+                  paddingBottom: tabPadding,
+                }}
+              >
+                {name}
+              </PressArea>
             </button>
           );
         })}
