@@ -7,9 +7,11 @@ export * from './format.js';
 export {
   placeOf,
   readCitations,
+  readTable,
   type Citation,
   type CitationPlace,
   type CitationReading,
+  type VerseText,
 } from './citations.js';
 export {
   addLocalBook,

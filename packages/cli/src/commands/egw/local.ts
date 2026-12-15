@@ -126,6 +126,9 @@ const addLines = (report: LocalBookAddReport): readonly string[] => [
   ...Option.toArray(
     Option.liftPredicate(report, (done) => done.outcome === 'added' || done.outcome === 'replaced'),
   ).map((done) => `relink wrote ${String(done.links)} links`),
+  ...Option.toArray(Option.liftPredicate(report.converted, (count) => count > 0)).map(
+    (count) => `${String(count)} Roman chapters written in Arabic`,
+  ),
   ...report.unread.map((miss) => `  unread citation at ${miss.refCode}: ${miss.printed}`),
 ];
 

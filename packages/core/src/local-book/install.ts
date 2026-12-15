@@ -21,10 +21,16 @@ import { DateTime, Effect, Option, Schema } from 'effect';
 import { Digest } from 'effect/crypto';
 import * as SqlClient from 'effect/sql/SqlClient';
 
-import { BIBLE_BOOKS } from '../bible/canon.js';
+import { BIBLE_BOOKS, getBibleBook } from '../bible/canon.js';
 import { Node, nodesToText } from '../egw/ast.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
-import { placeOf, readCitations, type CitationPlace, type CitationReading } from './citations.js';
+import {
+  placeOf,
+  readCitations,
+  readTable,
+  type CitationPlace,
+  type VerseText,
+} from './citations.js';
 import { LocalBook, type LocalParagraph } from './format.js';
 
 const encodeNodes = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Node)));
@@ -77,19 +83,12 @@ export interface LocalBookPlan {
   readonly code: string;
   readonly rows: readonly LocalParagraphRow[];
   readonly citations: number;
+  /** The citations whose Roman chapter the link prints in Arabic ("Dan. viii. 14" as
+   *  "Daniel 8:14"). */
+  readonly converted: number;
   readonly ownLinks: number;
   readonly unread: readonly { readonly refCode: string; readonly printed: string }[];
 }
-
-/** A table's rows, one to a line. */
-const tableLines = (text: string): readonly string[] => text.split('\n');
-
-/** A table's rows' nodes as one paragraph's: a line break between rows. */
-const joinLines = (lines: readonly (readonly Node[])[]): readonly Node[] =>
-  lines.flatMap((line, index): readonly Node[] => {
-    if (index === 0) return line;
-    return [{ _tag: 'LineBreak' }, ...line];
-  });
 
 interface Element {
   readonly type: string;
@@ -104,7 +103,10 @@ const elementOf = (paragraph: LocalParagraph): Element => {
 };
 
 /** The rows `book` becomes, pure: the same book plans the same rows. */
-export const planLocalBook = (book: LocalBook): LocalBookPlan => {
+export const planLocalBook = (
+  book: LocalBook,
+  verseText: VerseText = () => Option.none(),
+): LocalBookPlan => {
   const code = book.meta.code;
   const bookId = localBookId(code);
   const perPage = new Map<number, number>();
@@ -112,6 +114,7 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
   let place: Option.Option<CitationPlace> = Option.none();
   let aside: Option.Option<CitationPlace> = Option.none();
   let citations = 0;
+  let converted = 0;
   let ownLinks = 0;
   const rows = book.paragraphs.map((paragraph, index): LocalParagraphRow => {
     const puborder = index + 1;
@@ -126,9 +129,7 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
       number = Option.some(next);
       short = `${short}.${String(next)}`;
     }
-    let readings: readonly CitationReading[] = tableLines(paragraph.text).map((line) =>
-      readCitations(line, Option.none()),
-    );
+    let reading = readTable(paragraph.text, verseText);
     const note = paragraph.kind === 'note';
     const inAside = note && book.paragraphs[index - 1]?.kind === 'note';
     if (paragraph.kind !== 'table') {
@@ -141,14 +142,14 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
           Option.map(placeOf(entry.place), (at) => ({ printed: entry.printed, place: at })),
         ),
       );
-      const reading = readCitations(paragraph.text, start, placed);
+      reading = readCitations(paragraph.text, start, placed, verseText);
       if (note) aside = reading.place;
       else place = reading.place;
-      readings = [reading];
     }
-    const nodes = joinLines(readings.map((reading) => reading.nodes));
-    const read = readings.flatMap((reading) => reading.citations);
+    const nodes = reading.nodes;
+    const read = reading.citations;
     citations += read.length;
+    converted += read.filter((citation) => citation.converted).length;
     ownLinks += new Set(
       read.flatMap((citation) => [
         ...citation.verses.map(
@@ -157,8 +158,7 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
         ...citation.chapters.map((chapter) => `${String(citation.book)}.${String(chapter)}.`),
       ]),
     ).size;
-    for (const printed of readings.flatMap((reading) => reading.unread))
-      unread.push({ refCode: short, printed });
+    for (const printed of reading.unread) unread.push({ refCode: short, printed });
     return {
       ref_code: refCode,
       refcode_short: short,
@@ -173,7 +173,7 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
       kind: paragraph.kind,
     };
   });
-  return { bookId, code, rows, citations, ownLinks, unread };
+  return { bookId, code, rows, citations, converted, ownLinks, unread };
 };
 
 const ensureLocalBooksTable = (sql: SqlClient.SqlClient) =>
@@ -224,6 +224,9 @@ export interface LocalBookAddReport {
   readonly outcome: 'added' | 'replaced' | 'unchanged' | 'dry-run';
   readonly paragraphs: number;
   readonly citations: number;
+  /** The citations whose Roman chapter the link prints in Arabic ("Dan. viii. 14" as
+   *  "Daniel 8:14"). */
+  readonly converted: number;
   readonly ownLinks: number;
   readonly links: number;
   readonly unread: LocalBookPlan['unread'];
@@ -348,15 +351,34 @@ const reportOf = (
   outcome,
   paragraphs: plan.rows.length,
   citations: plan.citations,
+  converted: plan.converted,
   ownLinks: plan.ownLinks,
   links,
   unread: plan.unread,
   digest,
 });
 
+/** The database's KJV verses by book, chapter and verse, read from its KJV book's paragraphs;
+ *  none when it has no paragraphs table. */
+const kjvVerses = Effect.fn('LocalBook.kjvVerses')(function* (sql: SqlClient.SqlClient) {
+  let rows: readonly { readonly refcode_short: string; readonly content_text: string }[] = [];
+  if (yield* hasTable(sql, 'paragraphs'))
+    rows = yield* sql<{ readonly refcode_short: string; readonly content_text: string }>`
+      SELECT refcode_short, content_text FROM paragraphs WHERE book_id = ${KJV_BOOK_ID}
+    `;
+  const texts = new Map(rows.map((row) => [row.refcode_short, row.content_text]));
+  const verseText: VerseText = (book, chapter, verse) =>
+    Option.flatMap(getBibleBook(book), (found) =>
+      Option.fromUndefinedOr(
+        texts.get(kjvRefcode(`${found.name} ${String(chapter)}:${String(verse)}`)),
+      ),
+    );
+  return verseText;
+});
+
 const checked = Effect.fn('LocalBook.checked')(function* (book: LocalBook) {
   const sql = yield* SqlClient.SqlClient;
-  const plan = planLocalBook(book);
+  const plan = planLocalBook(book, yield* kjvVerses(sql));
   const digest = yield* digestOf(book);
   const before = yield* refuseCollision(sql, plan.code, plan.bookId);
   return { plan, digest, before };
@@ -472,6 +494,10 @@ export const removeLocalBook = Effect.fn('LocalBook.remove')(function* (code: st
       `;
       yield* deleteRows(sql, found.book_id);
       yield* sql`DELETE FROM local_books WHERE book_id = ${found.book_id}`;
+      const left = yield* sql<{
+        readonly books: number;
+      }>`SELECT count(*) AS books FROM local_books`;
+      if ((left[0]?.books ?? 0) === 0) yield* sql`DROP TABLE local_books`;
       const removed: LocalBookRemoveReport = {
         code: found.book_code,
         bookId: found.book_id,

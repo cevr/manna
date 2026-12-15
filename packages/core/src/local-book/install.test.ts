@@ -326,6 +326,61 @@ describe('local books', () => {
       ]);
     }).pipe(Effect.provide(database())));
 
+  test('removing the last local book leaves no local_books table', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      const tables = sql<{ name: string }>`SELECT name FROM sqlite_master ORDER BY name`;
+      const before = yield* tables;
+      yield* addLocalBook(generatedBook(21), { dryRun: false });
+      yield* addLocalBook(generatedBook(22), { dryRun: false });
+      yield* removeLocalBook('GEN21');
+      expect((yield* tables).map((row) => row.name)).toContain('local_books');
+      yield* removeLocalBook('GEN22');
+      expect(yield* tables).toEqual(before);
+    }).pipe(Effect.provide(database())));
+
+  test('a Roman chapter is stored in Arabic, counted by the dry run, and a relative verse reads the chapter its quote is from', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      for (const [order, ref, text] of [
+        [
+          1,
+          'KJV — Genesis 1:9',
+          '9 And God said, Let the waters under the heaven be gathered together',
+        ],
+        [2, 'KJV — Genesis 5:9', '9 And Enos lived ninety years, and begat Cainan:'],
+      ] as const)
+        yield* sql`INSERT INTO paragraphs (book_id, ref_code, para_id, refcode_short, nodes_json, content_text,
+            puborder, element_type, page_number, paragraph_number, is_chapter_heading, created_at, updated_at)
+          VALUES (1965, ${`1965.${String(order)}`}, ${`1965.${String(order)}`}, ${ref}, '[]', ${text}, ${order}, 'p', 1, 1, 0,
+            '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`;
+      const book: LocalBook = {
+        meta: generatedBook(23).meta,
+        paragraphs: [
+          {
+            page: 1,
+            kind: 'paragraph',
+            text: 'The sanctuary (Dan. viii. 13, 14; ix. 24) is cleansed.',
+          },
+          {
+            page: 1,
+            kind: 'paragraph',
+            text: 'Gen. 1:1. “And Enos lived ninety years, and begat Cainan.” v. 9.',
+          },
+        ],
+      };
+      const dry = yield* addLocalBook(book, { dryRun: true });
+      expect(dry.converted).toBe(1);
+      yield* addLocalBook(book, { dryRun: false });
+      const rows = yield* sql<{ content_text: string; nodes_json: string }>`
+        SELECT content_text, nodes_json FROM paragraphs WHERE book_id = ${dry.bookId} ORDER BY puborder`;
+      expect(rows[0]?.content_text).toBe('The sanctuary (Daniel 8:13, 14; 9:24) is cleansed.');
+      expect(rows.map((row) => refTitles(decodeNodes(row.nodes_json)))).toEqual([
+        ['Daniel 8:13'],
+        ['Genesis 1:1', 'Genesis 5:9'],
+      ]);
+    }).pipe(Effect.provide(database())));
+
   test('a dry run, a refused remove and a list create no table', () =>
     Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;

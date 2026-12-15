@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Option } from 'effect';
 
-import { placeOf, readCitations } from './citations.js';
+import { placeOf, readCitations, readTable } from './citations.js';
 
 const verses = (text: string, place = Option.none<{ book: number; chapter: number }>()) =>
   readCitations(text, place).citations.map((citation) => ({
@@ -205,5 +205,153 @@ describe('readCitations', () => {
     expect(placeOf('I Cor. 13')).toEqual(Option.some({ book: 46, chapter: 13 }));
     expect(placeOf('Jude 2')).toEqual(Option.none());
     expect(placeOf('Verse 27')).toEqual(Option.none());
+  });
+});
+
+const at = (book: number, chapter: number) => Option.some({ book, chapter });
+
+/** Each printed form the cite-forms measurement taught, with where reading starts, the
+ *  titles it links and the text each link prints. */
+const TAUGHT: readonly (readonly [
+  string,
+  Option.Option<{ book: number; chapter: number }>,
+  readonly (readonly [string, string])[],
+])[] = [
+  ['Dan. viii. 14', Option.none(), [['Daniel 8:14', 'Daniel 8:14']]],
+  ['Rev. xiv. 6-12', Option.none(), [['Revelation 14:6', 'Revelation 14:6-12']]],
+  ['Matt. xxiv. 14.', Option.none(), [['Matthew 24:14', 'Matthew 24:14']]],
+  ['Ps. xxiii. 1', Option.none(), [['Psalms 23:1', 'Psalm 23:1']]],
+  ['Dan. viii. 13, 14; ix. 24', Option.none(), [['Daniel 8:13', 'Daniel 8:13, 14; 9:24']]],
+  [
+    'Gen. 2:2, 3. Ps. 23.',
+    Option.none(),
+    [
+      ['Genesis 2:2', 'Gen. 2:2'],
+      ['Psalms 23:1', 'Ps. 23'],
+    ],
+  ],
+  [
+    'Daniel 2, 7 and 8.',
+    Option.none(),
+    [
+      ['Daniel 2:1', 'Daniel 2'],
+      ['Daniel 7:1', '7'],
+      ['Daniel 8:1', '8'],
+    ],
+  ],
+  ['John 7 years he labored', Option.none(), []],
+  ['He read Mark 3 times', Option.none(), []],
+  ['Daniel 12 men came', Option.none(), []],
+  ['Acts 2', Option.none(), [['Acts 2:1', 'Acts 2']]],
+  [
+    'Psalm 91; 119:142, 151',
+    Option.none(),
+    [
+      ['Psalms 91:1', 'Psalm 91'],
+      ['Psalms 119:142', '119:142, 151'],
+    ],
+  ],
+  ['as before, (25:34, 35)', at(40, 24), [['Matthew 25:34', '25:34, 35']]],
+  [
+    'Ch 15:7 and ch. 21:1',
+    at(23, 1),
+    [
+      ['Isaiah 15:7', '15:7'],
+      ['Isaiah 21:1', '21:1'],
+    ],
+  ],
+  [
+    'the four beasts of chapter 7. Verse 17.',
+    at(27, 2),
+    [
+      ['Daniel 7:1', '7'],
+      ['Daniel 7:17', '17'],
+    ],
+  ],
+  [
+    'the Omega, as in chapter 1:8. Verse 14, as before noticed',
+    at(66, 22),
+    [
+      ['Revelation 1:8', '1:8'],
+      ['Revelation 22:14', '14'],
+    ],
+  ],
+  [
+    'ver. 14, vers. 3-5, v.9, V. 2, Ver, 7',
+    at(1, 5),
+    [
+      ['Genesis 5:14', '14'],
+      ['Genesis 5:3', '3-5'],
+      ['Genesis 5:9', '9'],
+      ['Genesis 5:2', '2'],
+      ['Genesis 5:7', '7'],
+    ],
+  ],
+  ['Luke informs us (3:1-3) that', at(40, 1), [['Luke 3:1', '3:1-3']]],
+  ['In 1Samuel it is the house of the Lord. Chap 1:7', at(7, 1), [['1 Samuel 1:7', '1:7']]],
+  ['Isaiah speaks of both (ver. 20)', at(66, 21), []],
+  ['Read Revelation 13:5: and', Option.none(), [['Revelation 13:5', 'Revelation 13:5']]],
+  [
+    'the faith. 2 Peter 3:7, 13.  John 14:1, 2.',
+    Option.none(),
+    [
+      ['2 Peter 3:7', '2 Peter 3:7'],
+      ['John 14:1', 'John 14:1, 2'],
+    ],
+  ],
+  ['the Seer 37Romans 8:18.)', Option.none(), [['Romans 8:18', 'Romans 8:18']]],
+  ['Vol. 4:310 and Church 5:120 and p. 3:4', at(1, 1), []],
+];
+
+describe('the forms the measurement taught', () => {
+  it.each(TAUGHT)('reads %p', (text, start, expected) => {
+    expect(
+      readCitations(text, start).citations.map((citation) => [citation.title, citation.linked]),
+    ).toEqual(expected.map(([title, linked]) => [title, linked]));
+  });
+
+  it('reports a Testimonies page as no Bible citation, and a Roman chapter with no book as one', () => {
+    expect(
+      readCitations('Church 5:120; Vol. 4:310; Test. 2:40; chap. xii. 5', Option.none()).unread,
+    ).toEqual(['chap. xii. 5']);
+  });
+
+  it('takes a heading that names a book as the place a bare chapter and verse reads from', () => {
+    const heading = readCitations('GALATIANS', Option.none());
+    expect(heading.place).toEqual(at(48, 0));
+    expect(
+      readCitations('Key-verse, 3:11.', heading.place).citations.map((citation) => citation.title),
+    ).toEqual(['Galatians 3:11']);
+  });
+
+  it('reads a table by rows and cells, a ditto from its column above', () => {
+    const table = readTable('Hosea 1:10\tthe Gentiles\tRomans 9:25\n” 3:5\tReturn\tMatthew 2:15');
+    expect(table.citations.map((citation) => [citation.title, citation.start])).toEqual([
+      ['Hosea 1:10', 0],
+      ['Romans 9:25', 24],
+      ['Hosea 3:5', 38],
+      ['Matthew 2:15', 49],
+    ]);
+  });
+
+  it('reads a relative verse from the chapter the text before it quotes', () => {
+    const verseText = (_book: number, chapter: number) =>
+      Option.some(
+        Option.getOrElse(
+          Option.liftPredicate(
+            'And Enos lived ninety years, and begat Cainan',
+            () => chapter === 5,
+          ),
+          () => 'other words',
+        ),
+      );
+    expect(
+      readCitations(
+        '“And Enos lived ninety years, and begat Cainan.” v. 9.',
+        at(1, 1),
+        [],
+        verseText,
+      ).citations.map((citation) => citation.title),
+    ).toEqual(['Genesis 5:9']);
   });
 });
