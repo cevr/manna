@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'bun:test';
+import { readCitations } from '@manna/core/local-book';
+import { Option } from 'effect';
+
+import { blindTokens, oracleLinks, romanValue } from './oracle.ts';
+import { scoreParagraph } from './score.ts';
+import { platformLinks } from './spans.ts';
+
+describe('platformLinks', () => {
+  it('reads each link span out of the nodes, a page break printing nothing', () => {
+    const read = platformLinks(
+      '[{"_tag":"Text","text":"See "},{"_tag":"PageBreak","page":6},{"_tag":"ScriptureRef","title":"Psalms 119:105","dataLink":"1965.1","children":[{"_tag":"Text","text":"Ps. 119:105"}]},{"_tag":"Text","text":"."}]',
+    );
+    expect(read.text).toBe('See Ps. 119:105.');
+    expect(read.links.map((link) => [link.start, link.end, Option.getOrNull(link.verse)])).toEqual([
+      [4, 15, { book: 19, chapter: 119, verse: 105 }],
+    ]);
+  });
+});
+
+describe('the Roman oracle', () => {
+  it('reads a book, a Roman chapter and an Arabic verse, and classes what it cannot see', () => {
+    expect([romanValue('viii'), romanValue('xiv'), romanValue('xlix'), romanValue('q')]).toEqual([
+      8, 14, 49, 0,
+    ]);
+    const text = 'The sanctuary (Dan. viii. 13, 14; ix. 24) and Ant. xiii. 5.';
+    expect(
+      oracleLinks(text).map((link) => [link.printed, link.book, link.chapter, link.verse]),
+    ).toEqual([['Dan. viii. 13', 27, 8, 13]]);
+    expect(blindTokens(text).map((token) => [token.printed, token.class])).toEqual([
+      ['ix. 24', 'list'],
+      ['xiii. 5', 'not-a-book'],
+    ]);
+  });
+});
+
+describe('scoreParagraph', () => {
+  it('counts right, wrong, missed and extra against the truth', () => {
+    const text = 'Gen. 1:1. Ex. 20:8. then 8:35. And Lev. 1:1.';
+    const truth = [
+      {
+        start: 0,
+        end: 8,
+        printed: 'Gen. 1:1',
+        verse: Option.some({ book: 1, chapter: 1, verse: 1 }),
+      },
+      {
+        start: 10,
+        end: 18,
+        printed: 'Ex. 20:8',
+        verse: Option.some({ book: 2, chapter: 20, verse: 9 }),
+      },
+      {
+        start: 25,
+        end: 29,
+        printed: '8:35',
+        verse: Option.some({ book: 15, chapter: 8, verse: 35 }),
+      },
+    ];
+    const { tally } = scoreParagraph(text, truth, readCitations(text, Option.none()));
+    expect([tally.right, tally.wrong, tally.missed, tally.silent, tally.extra]).toEqual([
+      1, 1, 1, 1, 1,
+    ]);
+  });
+});

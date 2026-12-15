@@ -1,0 +1,191 @@
+import type { Citation, CitationReading } from '@manna/core/local-book';
+import { Option } from 'effect';
+
+import type { Verse } from './spans.ts';
+
+/** A link the truth holds for a paragraph: its span and the verse it names, none when the
+ *  truth's title does not read as a verse. */
+export interface TrueLink {
+  readonly start: number;
+  readonly end: number;
+  readonly printed: string;
+  readonly verse: Option.Option<Verse>;
+}
+
+/** One finding, kept for the item lists: what kind, the printed text, and what each side read. */
+export interface Finding {
+  readonly kind: 'wrong' | 'extra' | 'missed' | 'silent' | 'noise' | 'unparsed';
+  readonly printed: string;
+  readonly truth: string;
+  readonly reader: string;
+}
+
+/** The counts one paragraph or a whole half adds up to. */
+export interface Tally {
+  readonly paragraphs: number;
+  readonly truth: number;
+  readonly unparsed: number;
+  readonly made: number;
+  readonly right: number;
+  readonly wrong: number;
+  readonly extra: number;
+  readonly missed: number;
+  readonly silent: number;
+  readonly unread: number;
+  readonly noise: number;
+}
+
+/** A tally of nothing. */
+export const EMPTY: Tally = {
+  paragraphs: 0,
+  truth: 0,
+  unparsed: 0,
+  made: 0,
+  right: 0,
+  wrong: 0,
+  extra: 0,
+  missed: 0,
+  silent: 0,
+  unread: 0,
+  noise: 0,
+};
+
+/** Two tallies added. */
+export const add = (left: Tally, right: Tally): Tally => ({
+  paragraphs: left.paragraphs + right.paragraphs,
+  truth: left.truth + right.truth,
+  unparsed: left.unparsed + right.unparsed,
+  made: left.made + right.made,
+  right: left.right + right.right,
+  wrong: left.wrong + right.wrong,
+  extra: left.extra + right.extra,
+  missed: left.missed + right.missed,
+  silent: left.silent + right.silent,
+  unread: left.unread + right.unread,
+  noise: left.noise + right.noise,
+});
+
+const overlaps = (a: { start: number; end: number }, b: { start: number; end: number }) =>
+  a.start < b.end && b.start < a.end;
+
+/** Whether a reader citation names a verse: its book, and the verse among its verses or the
+ *  first verse of a chapter it cites whole. */
+export const names = (citation: Citation, verse: Verse): boolean =>
+  citation.book === verse.book &&
+  (citation.verses.some((at) => at.chapter === verse.chapter && at.verse === verse.verse) ||
+    (verse.verse === 1 && citation.chapters.includes(verse.chapter)));
+
+const named = (citation: Citation): string => `${citation.title} "${citation.printed}"`;
+
+/** Where each unread report line lies in the text: every place it is printed. */
+const unreadSpans = (text: string, unread: readonly string[]) =>
+  [...new Set(unread)].flatMap((printed) => {
+    const spans: { start: number; end: number; printed: string }[] = [];
+    let from = text.indexOf(printed);
+    while (from >= 0) {
+      spans.push({ start: from, end: from + printed.length, printed });
+      from = text.indexOf(printed, from + 1);
+    }
+    return spans;
+  });
+
+const verseText = (verse: Option.Option<Verse>): string =>
+  Option.match(verse, {
+    onNone: () => 'unparsed',
+    onSome: (at) => `${String(at.book)}|${String(at.chapter)}|${String(at.verse)}`,
+  });
+
+/** One paragraph's tally and its findings. */
+export interface ParagraphScore {
+  readonly tally: Tally;
+  readonly findings: readonly Finding[];
+}
+
+/** One paragraph's reading scored against its truth: a truth link is right when a citation
+ *  over its span names its verse, wrong when the citations over it name another, missed
+ *  (and silent when no unread line covers it either) when none lies over it; a citation
+ *  over no truth link is extra; an unread line over no truth link is noise. */
+export const scoreParagraph = (
+  text: string,
+  truth: readonly TrueLink[],
+  reading: CitationReading,
+): ParagraphScore => {
+  const findings: Finding[] = [];
+  const unread = unreadSpans(text, reading.unread);
+  let right = 0;
+  let wrong = 0;
+  let missed = 0;
+  let silent = 0;
+  let unparsed = 0;
+  for (const link of truth) {
+    const over = reading.citations.filter((citation) => overlaps(citation, link));
+    if (Option.isNone(link.verse)) {
+      unparsed += 1;
+      findings.push({
+        kind: 'unparsed',
+        printed: link.printed,
+        truth: 'unparsed',
+        reader: over.map(named).join('; '),
+      });
+      continue;
+    }
+    const verse = link.verse.value;
+    if (over.some((citation) => names(citation, verse))) right += 1;
+    else if (over.length > 0) {
+      wrong += 1;
+      findings.push({
+        kind: 'wrong',
+        printed: link.printed,
+        truth: verseText(link.verse),
+        reader: over.map(named).join('; '),
+      });
+    } else {
+      missed += 1;
+      const reported = unread.some((span) => overlaps(span, link));
+      if (!reported) silent += 1;
+      let kind: Finding['kind'] = 'missed';
+      if (!reported) kind = 'silent';
+      findings.push({ kind, printed: link.printed, truth: verseText(link.verse), reader: '' });
+    }
+  }
+  const extras = reading.citations.filter(
+    (citation) => !truth.some((link) => overlaps(citation, link)),
+  );
+  for (const citation of extras)
+    findings.push({ kind: 'extra', printed: citation.printed, truth: '', reader: named(citation) });
+  const noise = unread.filter((span) => !truth.some((link) => overlaps(span, link)));
+  for (const span of noise)
+    findings.push({ kind: 'noise', printed: span.printed, truth: '', reader: '' });
+  return {
+    tally: {
+      paragraphs: 1,
+      truth: truth.length,
+      unparsed,
+      made: reading.citations.length,
+      right,
+      wrong,
+      extra: extras.length,
+      missed,
+      silent,
+      unread: reading.unread.length,
+      noise: noise.length,
+    },
+    findings,
+  };
+};
+
+const percent = (part: number, whole: number): string => {
+  if (whole === 0) return '-';
+  return `${((100 * part) / whole).toFixed(2)}%`;
+};
+
+/** A tally as table rows: the counts, wrong (with extra) as a share of links made and
+ *  missed as a share of the truth's links. */
+export const tallyRows = (name: string, tally: Tally): string =>
+  [
+    `## ${name}`,
+    `paragraphs ${String(tally.paragraphs)}  truth links ${String(tally.truth)}  unparsed titles ${String(tally.unparsed)}`,
+    `made ${String(tally.made)}  right ${String(tally.right)}  wrong ${String(tally.wrong)}  extra ${String(tally.extra)}  missed ${String(tally.missed)} (silent ${String(tally.silent)})`,
+    `unread lines ${String(tally.unread)}  of them not a citation ${String(tally.noise)}`,
+    `wrong+extra / made ${percent(tally.wrong + tally.extra, tally.made)}  missed / truth ${percent(tally.missed, tally.truth)}`,
+  ].join('\n');
