@@ -362,8 +362,9 @@ interface Pressed {
 /** Waits, up to 3 s, until two screenshots 200 ms apart show the screen alike, so a press never lands while a sheet, an overlay or a page still moves (One drops a touch then); answers how long it waited, or that the screen never came to rest. */
 const atRest = async (d: IosDrive) => {
   const grid = async (name: string) => {
-    const shot = await d.screenshot(name, 402);
+    const shot = await d.screenshot(name, 402).catch(() => undefined);
     const points: Array<number> = [];
+    if (!shot) return points;
     for (let y = 60; y < 860; y += 20)
       for (let x = 10; x < 400; x += 20) points.push(...shot.at(x * shot.scale, y * shot.scale));
     return points;
@@ -386,7 +387,7 @@ const presser = (d: IosDrive, k: Kit, kind: Kind) => {
   const control = async () => {
     const again =
       left && (await k.all()).find((n) => n.label === left?.label && n.type === left?.type);
-    return shown(again) ? again : kind.reach();
+    return shown(again) ? again : ((await kind.reach()) ?? kind.reach());
   };
   return async (at: (r: Rect) => readonly [number, number], by: number): Promise<Pressed> => {
     const target = await control();
@@ -499,7 +500,7 @@ const softPoints = async (d: IosDrive, name: string) => {
   return n;
 };
 
-/** A row on the home list shows its pressed fill while a finger rests on it, and loses it once a drag takes the touch, as v2's Pressable. */
+/** A row on the home list shows its pressed fill while a finger rests on it (the most of its looks every half second as it rests 3 s, the gesture's start being late at times), and loses it once a drag takes the touch (its last look as it drags 120 points over 3 s), as v2's Pressable. */
 async function pressedLook(d: IosDrive, k: Kit) {
   const row = (await k.home()).find((n) => n.type === 'Link' && (n.rect?.y ?? 0) > 400);
   const r = row?.rect;
@@ -509,16 +510,25 @@ async function pressedLook(d: IosDrive, k: Kit) {
   }
   const [x, y] = [String(Math.round(r.x + r.width - 40)), String(Math.round(r.y + r.height / 2))];
   const idle = await softPoints(d, 'press-look-idle');
-  const hold = d.drive(['gesture', 'pan', x, y, '0', '0', '2000']);
-  await Bun.sleep(700);
-  const held = await softPoints(d, 'press-look-held');
-  await hold;
-  await Bun.sleep(1200);
+  const during = async (args: Array<string>, name: string) => {
+    const state = { done: false };
+    const gesture = d.drive(['gesture', 'pan', x, y, ...args]).finally(() => {
+      state.done = true;
+    });
+    const seen: Array<number> = [];
+    for (let t = 0; !state.done && t < 20; t++) {
+      await Bun.sleep(500);
+      const n = await softPoints(d, `${name}-${t}`).catch(() => undefined);
+      if (n !== undefined && !state.done) seen.push(n);
+    }
+    await gesture;
+    await Bun.sleep(1200);
+    return seen;
+  };
+  const held = Math.max(0, ...(await during(['0', '0', '3000'], 'press-look-held')));
   await k.home();
-  const drag = d.drive(['gesture', 'pan', x, y, '0', '-80', '2000']);
-  await Bun.sleep(1300);
-  const dragged = await softPoints(d, 'press-look-dragged');
-  await drag;
+  const dragged =
+    (await during(['0', '-120', '3000'], 'press-look-dragged')).at(-1) ?? Number.POSITIVE_INFINITY;
   d.report(
     'press: a row shows its pressed look while held, and loses it when the scroll takes the touch',
     held > idle + 500 && dragged < idle + 100,
