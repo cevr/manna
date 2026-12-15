@@ -23,7 +23,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 
 import { Node, nodesToText } from '../egw/ast.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
-import { placeOf, readCitations, type CitationPlace } from './citations.js';
+import { placeOf, readCitations, type CitationPlace, type CitationReading } from './citations.js';
 import { LocalBook, type LocalParagraph } from './format.js';
 
 const encodeNodes = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Node)));
@@ -80,10 +80,14 @@ export interface LocalBookPlan {
   readonly unread: readonly { readonly refCode: string; readonly printed: string }[];
 }
 
-const tableNodes = (text: string): readonly Node[] =>
-  text.split('\n').flatMap((line, index): readonly Node[] => {
-    if (index === 0) return [{ _tag: 'Text', text: line }];
-    return [{ _tag: 'LineBreak' }, { _tag: 'Text', text: line }];
+/** A table's rows, one to a line. */
+const tableLines = (text: string): readonly string[] => text.split('\n');
+
+/** A table's rows' nodes as one paragraph's: a line break between rows. */
+const joinLines = (lines: readonly (readonly Node[])[]): readonly Node[] =>
+  lines.flatMap((line, index): readonly Node[] => {
+    if (index === 0) return line;
+    return [{ _tag: 'LineBreak' }, ...line];
   });
 
 interface Element {
@@ -105,6 +109,7 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
   const perPage = new Map<number, number>();
   const unread: { refCode: string; printed: string }[] = [];
   let place: Option.Option<CitationPlace> = Option.none();
+  let aside: Option.Option<CitationPlace> = Option.none();
   let citations = 0;
   let ownLinks = 0;
   const rows = book.paragraphs.map((paragraph, index): LocalParagraphRow => {
@@ -120,11 +125,15 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
       number = Option.some(next);
       short = `${short}.${String(next)}`;
     }
-    let nodes: readonly Node[] = tableNodes(paragraph.text);
+    let readings: readonly CitationReading[] = tableLines(paragraph.text).map((line) =>
+      readCitations(line, Option.none()),
+    );
+    const note = paragraph.kind === 'note';
+    const inAside = note && book.paragraphs[index - 1]?.kind === 'note';
     if (paragraph.kind !== 'table') {
       const start = Option.firstSomeOf([
         Option.flatMap(Option.fromUndefinedOr(paragraph.place), placeOf),
-        place,
+        Option.firstSomeOf([Option.filter(aside, () => inAside), place]),
       ]);
       const placed = (paragraph.placed ?? []).flatMap((entry) =>
         Option.toArray(
@@ -132,18 +141,22 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
         ),
       );
       const reading = readCitations(paragraph.text, start, placed);
-      place = reading.place;
-      nodes = reading.nodes;
-      citations += reading.citations.length;
-      ownLinks += new Set(
-        reading.citations.flatMap((citation) =>
-          citation.verses.map(
-            (at) => `${String(citation.book)}.${String(at.chapter)}.${String(at.verse)}`,
-          ),
-        ),
-      ).size;
-      for (const printed of reading.unread) unread.push({ refCode: short, printed });
+      if (note) aside = reading.place;
+      else place = reading.place;
+      readings = [reading];
     }
+    const nodes = joinLines(readings.map((reading) => reading.nodes));
+    const read = readings.flatMap((reading) => reading.citations);
+    citations += read.length;
+    ownLinks += new Set(
+      read.flatMap((citation) =>
+        citation.verses.map(
+          (at) => `${String(citation.book)}.${String(at.chapter)}.${String(at.verse)}`,
+        ),
+      ),
+    ).size;
+    for (const printed of readings.flatMap((reading) => reading.unread))
+      unread.push({ refCode: short, printed });
     return {
       ref_code: refCode,
       refcode_short: short,
@@ -227,6 +240,22 @@ const refuseCollision = Effect.fn('LocalBook.refuseCollision')(function* (
   return Option.fromUndefinedOr(local.find((row) => row.book_id === bookId));
 });
 
+/** The platform's book of the King James Version, whose paragraphs are its
+ *  verses ("KJV — Exodus 19:3"): a ScriptureRef's dataLink names one. */
+const KJV_BOOK_ID = 1965;
+
+/** Nodes whose ScriptureRefs link to their first verse's paragraph in the
+ *  KJV book, as the platform's own nodes do ("1965.4132"); empty when the
+ *  database holds no such verse. */
+const withDataLinks = (
+  nodes: readonly Node[],
+  verses: ReadonlyMap<string, string>,
+): readonly Node[] =>
+  nodes.map((node) => {
+    if (node._tag !== 'ScriptureRef') return node;
+    return { ...node, dataLink: verses.get(`KJV — ${node.title}`) ?? '' };
+  });
+
 const writeRows = Effect.fn('LocalBook.writeRows')(function* (
   sql: SqlClient.SqlClient,
   book: LocalBook,
@@ -234,6 +263,10 @@ const writeRows = Effect.fn('LocalBook.writeRows')(function* (
   now: string,
 ) {
   const meta = book.meta;
+  const kjv = yield* sql<{ readonly refcode_short: string; readonly para_id: string }>`
+    SELECT refcode_short, para_id FROM paragraphs WHERE book_id = ${KJV_BOOK_ID}
+  `;
+  const verses = new Map(kjv.map((row) => [row.refcode_short, row.para_id]));
   yield* sql`
     INSERT INTO books (
       book_id, book_code, book_title, book_author, paragraph_count, created_at,
@@ -251,7 +284,7 @@ const writeRows = Effect.fn('LocalBook.writeRows')(function* (
         is_chapter_heading, created_at, updated_at
       ) VALUES (
         ${plan.bookId}, ${row.ref_code}, ${row.ref_code}, ${row.refcode_short}, NULL,
-        ${encodeNodes(row.nodes)}, ${row.content_text}, ${row.puborder}, ${row.element_type},
+        ${encodeNodes(withDataLinks(row.nodes, verses))}, ${row.content_text}, ${row.puborder}, ${row.element_type},
         ${Option.getOrNull(row.element_subtype)}, ${row.page_number}, ${Option.getOrNull(row.paragraph_number)},
         ${row.is_chapter_heading}, ${now}, ${now}
       )

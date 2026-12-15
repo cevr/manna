@@ -166,6 +166,37 @@ describe('local books', () => {
       expect(yield* dump()).toBe(before);
     }).pipe(Effect.provide(Layer.merge(database(), library))));
 
+  plainTest('reads the paragraph after a note from the chapter cited before it', () => {
+    const plan = planLocalBook({
+      meta: generatedBook(1).meta,
+      paragraphs: [
+        { page: 1, kind: 'answer', text: '“Of brass.” Dan. 2:39.' },
+        { page: 1, kind: 'note', text: 'As in “all faint because of you.” Joshua 2:9. Verse 10.' },
+        { page: 1, kind: 'note', text: 'And verse 11.' },
+        { page: 1, kind: 'answer', text: '“Strong as iron.” Verse 40.' },
+      ],
+    });
+    expect(plan.rows.map((row) => refTitles(row.nodes))).toEqual([
+      ['Daniel 2:39'],
+      ['Joshua 2:9', 'Joshua 2:10'],
+      ['Joshua 2:11'],
+      ['Daniel 2:40'],
+    ]);
+  });
+
+  plainTest('links the citations in each row of a table, a line break between rows', () => {
+    const plan = planLocalBook({
+      meta: generatedBook(1).meta,
+      paragraphs: [
+        { page: 1, kind: 'table', text: 'Kingdoms\nBabylon: Dan. 2:38\nRome: Dan. 2:40; Luke 2:1' },
+      ],
+    });
+    const [row] = plan.rows;
+    expect(refTitles(row?.nodes ?? [])).toEqual(['Daniel 2:38', 'Daniel 2:40', 'Luke 2:1']);
+    expect(row?.content_text).toBe('Kingdoms Babylon: Dan. 2:38 Rome: Dan. 2:40; Luke 2:1');
+    expect([plan.citations, plan.ownLinks]).toEqual([3, 3]);
+  });
+
   plainTest("reads a paragraph's relative citations from its place when it names one", () => {
     const paragraphs: readonly LocalParagraph[] = [
       { page: 1, kind: 'answer', text: '"Bread from heaven." Ex. 16:4. Compare Gen. 2:3.' },
@@ -254,6 +285,36 @@ describe('local books', () => {
         ORDER BY puborder DESC LIMIT 1`;
       expect(last).toEqual([
         { refcode_short: 'GEN12 99.1', content_text: 'Added later. Gen. 1:1.' },
+      ]);
+    }).pipe(Effect.provide(database())));
+
+  test("links each ScriptureRef to its first verse's paragraph in the KJV book, as platform nodes do", () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      yield* sql`INSERT INTO books (book_id, book_code, book_title, book_author, paragraph_count, created_at)
+        VALUES (1965, 'KJV', 'King James Version', 'King James Ist', 1, '2026-01-01T00:00:00.000Z')`;
+      yield* sql`INSERT INTO paragraphs (book_id, ref_code, para_id, refcode_short, nodes_json, content_text,
+          puborder, element_type, page_number, paragraph_number, is_chapter_heading, created_at, updated_at)
+        VALUES (1965, '1965.4', '1965.4', 'KJV — Genesis 1:1', '[]', 'In the beginning', 4, 'p', 1, 1, 0,
+          '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`;
+      const added = yield* addLocalBook(
+        {
+          meta: generatedBook(3).meta,
+          paragraphs: [
+            { page: 1, kind: 'answer', text: '“In the beginning.” Gen. 1:1. Compare John 1:1.' },
+          ],
+        },
+        { dryRun: false },
+      );
+      const [row] = yield* sql<{
+        nodes_json: string;
+      }>`SELECT nodes_json FROM paragraphs WHERE book_id = ${added.bookId}`;
+      const links = [
+        ...(row?.nodes_json ?? '').matchAll(/"title":"([^"]+)","dataLink":"([^"]*)"/g),
+      ].map((found) => [found[1], found[2]]);
+      expect(links).toEqual([
+        ['Genesis 1:1', '1965.4'],
+        ['John 1:1', ''],
       ]);
     }).pipe(Effect.provide(database())));
 

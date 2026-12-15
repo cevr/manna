@@ -33,12 +33,15 @@ manna egw remove <code> [--db <path>] [--json]
 ```
 
 `kind` is one of `heading` (with `level` 1 for the title, 2 for a part, 3
-below), `paragraph`, `question`, `answer`, `table` (its rows are its lines)
+below), `paragraph`, `question`, `answer`, `table` (its rows are its lines; each row's absolute citations are linked, none
+relative)
 and `note`. `page` is the printed page the paragraph starts on; pages never go
 back. Scripture stays in the text as printed: "Heb. 11:26", "1 Cor. 10:2-4",
 "I Peter 1:9, 10", "Verse 31" (the chapter cited last), "chap. 5:3" (the book
 cited last). The chapter cited last carries over from one paragraph to the
-next. Two optional fields say otherwise where the book means another chapter:
+next; a `note` is an aside, so the chapter its own citations name carries on
+only through the notes that follow it, and the paragraph after them reads
+from the chapter cited before the note. Two optional fields say otherwise where the book means another chapter:
 
 - `place`, a chapter ("Exodus 16"), is where the paragraph's relative
   citations start reading: a "Verse 27" that goes back past an aside's
@@ -63,7 +66,9 @@ The rows a book the sync installs has (BRHC99 is the model):
   `refcode_short` = `<CODE> <page>.<k>`, k counting the page's body
   paragraphs, `<CODE> <page>` for a heading; `element_type` `h1`-`h3`, `p`
   (`standard-indented`) or `table`; each citation a `ScriptureRef` node titled
-  with its first verse in full ("Hebrews 11:26") around the printed text.
+  with its first verse in full ("Hebrews 11:26") around the printed text, its
+  `dataLink` that verse's paragraph in the database's KJV book ("1965.4132")
+  as the platform's nodes have it, empty when the database has no KJV book.
 - `paragraph_bible_refs`: written by the same `relinkBibleRefs` that
   `manna egw relink` runs, so the two agree.
 - `paragraphs_fts`: kept by the table's triggers.
