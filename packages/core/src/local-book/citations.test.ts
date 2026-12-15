@@ -26,6 +26,14 @@ describe('readCitations', () => {
     ]);
   });
 
+  it('reads a verse of a one-chapter book printed with no chapter as chapter 1, and no other book so', () => {
+    expect(verses('Jude 14, 15. 2 John 7. Obad. 21. John 7. Gen. 3 tells it.')).toEqual([
+      { title: 'Jude 1:14', linked: 'Jude 14, 15', verses: ['1:14', '1:15'] },
+      { title: '2 John 1:7', linked: '2 John 7', verses: ['1:7'] },
+      { title: 'Obadiah 1:21', linked: 'Obad. 21', verses: ['1:21'] },
+    ]);
+  });
+
   it('keeps a number past 3 before a capitalised word in the list', () => {
     expect(verses('Eze. 23:2-4, 43 Jer. 3:1').map((cited) => cited.verses.length)).toEqual([4, 1]);
   });

@@ -1,0 +1,530 @@
+[
+  {
+    "book": "Genesis",
+    "platform": "DAR",
+    "printed": "Genesis 10:10",
+    "title": "Genesis 10:10",
+    "dataLink": "1965.502",
+    "kjv": "KJV — Genesis 10:10"
+  },
+  {
+    "book": "Exodus",
+    "platform": "DAR",
+    "printed": "Exodus 15:17",
+    "title": "Exodus 15:17",
+    "dataLink": "1965.3944",
+    "kjv": "KJV — Exodus 15:17"
+  },
+  {
+    "book": "Leviticus",
+    "platform": "DAR",
+    "printed": "Leviticus 16:33",
+    "title": "Leviticus 16:33",
+    "dataLink": "1965.6580",
+    "kjv": "KJV — Leviticus 16:33"
+  },
+  {
+    "book": "Numbers",
+    "platform": "DAR",
+    "printed": "Numbers 14:34",
+    "title": "Numbers 14:34",
+    "dataLink": "1965.8422",
+    "kjv": "KJV — Numbers 14:34"
+  },
+  {
+    "book": "Deuteronomy",
+    "platform": "DAR",
+    "printed": "Deuteronomy 28:49",
+    "title": "Deuteronomy 28:49",
+    "dataLink": "1965.11509",
+    "kjv": "KJV — Deuteronomy 28:49"
+  },
+  {
+    "book": "Joshua",
+    "platform": "BHB",
+    "printed": "Joshua 24:15",
+    "title": "Joshua 24:15",
+    "dataLink": "1965.13202",
+    "kjv": "KJV — Joshua 24:15"
+  },
+  {
+    "book": "Judges",
+    "platform": "DAR",
+    "printed": "Judges 18:1",
+    "title": "Judges 18:1",
+    "dataLink": "1965.14227",
+    "kjv": "KJV — Judges 18:1"
+  },
+  {
+    "book": "Ruth",
+    "platform": "BHB",
+    "printed": "Ruth 2:20",
+    "title": "Ruth 2:20",
+    "dataLink": "1965.14583",
+    "kjv": "KJV — Ruth 2:20"
+  },
+  {
+    "book": "1 Samuel",
+    "platform": "BHB",
+    "printed": "1 Samuel 15:2",
+    "title": "1 Samuel 15:2",
+    "dataLink": "1965.15387",
+    "kjv": "KJV — 1Samuel 15:2"
+  },
+  {
+    "book": "2 Samuel",
+    "platform": "BHB",
+    "printed": "2 Samuel 23:2",
+    "title": "2 Samuel 23:2",
+    "dataLink": "1965.17613",
+    "kjv": "KJV — 2Samuel 23:2"
+  },
+  {
+    "book": "1 Kings",
+    "platform": "DAR",
+    "printed": "1 Kings 21:8",
+    "title": "1 Kings 21:8",
+    "dataLink": "1965.19244",
+    "kjv": "KJV — 1Kings 21:8"
+  },
+  {
+    "book": "2 Kings",
+    "platform": "DAR",
+    "printed": "2 Kings 20:14",
+    "title": "2 Kings 20:14",
+    "dataLink": "1965.20572",
+    "kjv": "KJV — 2Kings 20:14"
+  },
+  {
+    "book": "1 Chronicles",
+    "platform": "BHB",
+    "printed": "1 Chronicles 28:19",
+    "title": "1 Chronicles 28:19",
+    "dataLink": "1965.22706",
+    "kjv": "KJV — 1Chronicles 28:19"
+  },
+  {
+    "book": "2 Chronicles",
+    "platform": "DAR",
+    "printed": "2 Chronicles 20:7",
+    "title": "2 Chronicles 20:7",
+    "dataLink": "1965.23592",
+    "kjv": "KJV — 2Chronicles 20:7"
+  },
+  {
+    "book": "Ezra",
+    "platform": "DAR",
+    "printed": "Ezra 1:1",
+    "title": "Ezra 1:1",
+    "dataLink": "1965.24456",
+    "kjv": "KJV — Ezra 1:1"
+  },
+  {
+    "book": "Nehemiah",
+    "platform": "DAR",
+    "printed": "Nehemiah 2:1",
+    "title": "Nehemiah 2:1",
+    "dataLink": "1965.25050",
+    "kjv": "KJV — Nehemiah 2:1"
+  },
+  {
+    "book": "Esther",
+    "platform": "DAR",
+    "printed": "Esther 1:1",
+    "title": "Esther 1:1",
+    "dataLink": "1965.25853",
+    "kjv": "KJV — Esther 1:1"
+  },
+  {
+    "book": "Job",
+    "platform": "DAR",
+    "printed": "Job 23:3",
+    "title": "Job 23:3",
+    "dataLink": "1965.27324",
+    "kjv": "KJV — Job 23:3"
+  },
+  {
+    "book": "Psalms",
+    "platform": "DAR",
+    "printed": "Ps. 119:105",
+    "title": "Psalms 119:105",
+    "dataLink": "1965.32625",
+    "kjv": "KJV — Psalm 119:105"
+  },
+  {
+    "book": "Proverbs",
+    "platform": "DAR",
+    "printed": "Proverbs 11:8",
+    "title": "Proverbs 11:8",
+    "dataLink": "1965.34054",
+    "kjv": "KJV — Proverbs 11:8"
+  },
+  {
+    "book": "Ecclesiastes",
+    "platform": "DAR",
+    "printed": "Ecclesiastes 9:5",
+    "title": "Ecclesiastes 9:5",
+    "dataLink": "1965.35652",
+    "kjv": "KJV — Ecclesiastes 9:5"
+  },
+  {
+    "book": "Song of Solomon",
+    "platform": "AA",
+    "printed": "Song of Solomon 6:10",
+    "title": "Song of Solomon 6:10",
+    "dataLink": "1965.35950",
+    "kjv": "KJV — SongofSolomon 6:10"
+  },
+  {
+    "book": "Isaiah",
+    "platform": "DAR",
+    "printed": "Isaiah 39:1",
+    "title": "Isaiah 39:1",
+    "dataLink": "1965.37570",
+    "kjv": "KJV — Isaiah 39:1"
+  },
+  {
+    "book": "Jeremiah",
+    "platform": "DAR",
+    "printed": "Jeremiah 25:8",
+    "title": "Jeremiah 25:8",
+    "dataLink": "1965.39881",
+    "kjv": "KJV — Jeremiah 25:8"
+  },
+  {
+    "book": "Lamentations",
+    "platform": "BHB",
+    "printed": "Lamentations 2:19",
+    "title": "Lamentations 2:19",
+    "dataLink": "1965.41529",
+    "kjv": "KJV — Lamentations 2:19"
+  },
+  {
+    "book": "Ezekiel",
+    "platform": "DAR",
+    "printed": "Ezekiel 14:19",
+    "title": "Ezekiel 14:19",
+    "dataLink": "1965.42345",
+    "kjv": "KJV — Ezekiel 14:19"
+  },
+  {
+    "book": "Daniel",
+    "platform": "DAR",
+    "printed": "Daniel 12:1",
+    "title": "Daniel 12:1",
+    "dataLink": "1965.45056",
+    "kjv": "KJV — Daniel 12:1"
+  },
+  {
+    "book": "Hosea",
+    "platform": "BHB",
+    "printed": "Hosea 13:12",
+    "title": "Hosea 13:12",
+    "dataLink": "1965.45462",
+    "kjv": "KJV — Hosea 13:12"
+  },
+  {
+    "book": "Joel",
+    "platform": "DAR",
+    "printed": "Joel 2:32",
+    "title": "Joel 2:32",
+    "dataLink": "1965.45596",
+    "kjv": "KJV — Joel 2:32"
+  },
+  {
+    "book": "Amos",
+    "platform": "DAR",
+    "printed": "Amos 9:3",
+    "title": "Amos 9:3",
+    "dataLink": "1965.45917",
+    "kjv": "KJV — Amos 9:3"
+  },
+  {
+    "book": "Obadiah",
+    "platform": "DAR",
+    "printed": "Obadiah 16",
+    "title": "Obadiah 1:16",
+    "dataLink": "1965.45975",
+    "kjv": "KJV — Obadiah 1:16"
+  },
+  {
+    "book": "Jonah",
+    "platform": "BHB",
+    "printed": "Jonah 1:1",
+    "title": "Jonah 1:1",
+    "dataLink": "1965.45989",
+    "kjv": "KJV — Jonah 1:1"
+  },
+  {
+    "book": "Micah",
+    "platform": "BHB",
+    "printed": "Micah 5:7",
+    "title": "Micah 5:7",
+    "dataLink": "1965.46214",
+    "kjv": "KJV — Micah 5:7"
+  },
+  {
+    "book": "Nahum",
+    "platform": "BHB",
+    "printed": "Nahum 2:3",
+    "title": "Nahum 2:3",
+    "dataLink": "1965.46343",
+    "kjv": "KJV — Nahum 2:3"
+  },
+  {
+    "book": "Habakkuk",
+    "platform": "DAR",
+    "printed": "Habakkuk 2:11",
+    "title": "Habakkuk 2:11",
+    "dataLink": "1965.46461",
+    "kjv": "KJV — Habakkuk 2:11"
+  },
+  {
+    "book": "Zephaniah",
+    "platform": "BHB",
+    "printed": "Zephaniah 1:2",
+    "title": "Zephaniah 1:2",
+    "dataLink": "1965.46524",
+    "kjv": "KJV — Zephaniah 1:2"
+  },
+  {
+    "book": "Haggai",
+    "platform": "BHB",
+    "printed": "Haggai 1:6",
+    "title": "Haggai 1:6",
+    "dataLink": "1965.46642",
+    "kjv": "KJV — Haggai 1:6"
+  },
+  {
+    "book": "Zechariah",
+    "platform": "DAR",
+    "printed": "Zechariah 6:13",
+    "title": "Zechariah 6:13",
+    "dataLink": "1965.46878",
+    "kjv": "KJV — Zechariah 6:13"
+  },
+  {
+    "book": "Malachi",
+    "platform": "DAR",
+    "printed": "Malachi 4:1",
+    "title": "Malachi 4:1",
+    "dataLink": "1965.47249",
+    "kjv": "KJV — Malachi 4:1"
+  },
+  {
+    "book": "Matthew",
+    "platform": "DAR",
+    "printed": "Matthew 24:15",
+    "title": "Matthew 24:15",
+    "dataLink": "1965.48940",
+    "kjv": "KJV — Matthew 24:15"
+  },
+  {
+    "book": "Mark",
+    "platform": "DAR",
+    "printed": "Mark 1:14",
+    "title": "Mark 1:14",
+    "dataLink": "1965.49460",
+    "kjv": "KJV — Mark 1:14"
+  },
+  {
+    "book": "Luke",
+    "platform": "DAR",
+    "printed": "Luke 17:17",
+    "title": "Luke 17:17",
+    "dataLink": "1965.52371",
+    "kjv": "KJV — Luke 17:17"
+  },
+  {
+    "book": "John",
+    "platform": "DAR",
+    "printed": "John 16:7",
+    "title": "John 16:7",
+    "dataLink": "1965.54525",
+    "kjv": "KJV — John 16:7"
+  },
+  {
+    "book": "Acts",
+    "platform": "DAR",
+    "printed": "Acts 16:26",
+    "title": "Acts 16:26",
+    "dataLink": "1965.56099",
+    "kjv": "KJV — Acts 16:26"
+  },
+  {
+    "book": "Romans",
+    "platform": "DAR",
+    "printed": "Romans 8:29",
+    "title": "Romans 8:29",
+    "dataLink": "1965.57392",
+    "kjv": "KJV — Romans 8:29"
+  },
+  {
+    "book": "1 Corinthians",
+    "platform": "DAR",
+    "printed": "1 Corinthians 15:50",
+    "title": "1 Corinthians 15:50",
+    "dataLink": "1965.58662",
+    "kjv": "KJV — 1Corinthians 15:50"
+  },
+  {
+    "book": "2 Corinthians",
+    "platform": "DAR",
+    "printed": "2 Corinthians 5:10",
+    "title": "2 Corinthians 5:10",
+    "dataLink": "1965.58907",
+    "kjv": "KJV — 2Corinthians 5:10"
+  },
+  {
+    "book": "Galatians",
+    "platform": "DAR",
+    "printed": "Galatians 4:26",
+    "title": "Galatians 4:26",
+    "dataLink": "1965.59460",
+    "kjv": "KJV — Galatians 4:26"
+  },
+  {
+    "book": "Ephesians",
+    "platform": "DAR",
+    "printed": "Ephesians 1:20",
+    "title": "Ephesians 1:20",
+    "dataLink": "1965.59602",
+    "kjv": "KJV — Ephesians 1:20"
+  },
+  {
+    "book": "Philippians",
+    "platform": "DAR",
+    "printed": "Philippians 2:9",
+    "title": "Philippians 2:9",
+    "dataLink": "1965.59958",
+    "kjv": "KJV — Philippians 2:9"
+  },
+  {
+    "book": "Colossians",
+    "platform": "DAR",
+    "printed": "Colossians 1:15",
+    "title": "Colossians 1:15",
+    "dataLink": "1965.60122",
+    "kjv": "KJV — Colossians 1:15"
+  },
+  {
+    "book": "1 Thessalonians",
+    "platform": "DAR",
+    "printed": "1 Thessalonians 4:16",
+    "title": "1 Thessalonians 4:16",
+    "dataLink": "1965.60408",
+    "kjv": "KJV — 1Thessalonians 4:16"
+  },
+  {
+    "book": "2 Thessalonians",
+    "platform": "DAR",
+    "printed": "2 Thessalonians 2:8",
+    "title": "2 Thessalonians 2:8",
+    "dataLink": "1965.60512",
+    "kjv": "KJV — 2Thessalonians 2:8"
+  },
+  {
+    "book": "1 Timothy",
+    "platform": "DAR",
+    "printed": "1 Timothy 6:18",
+    "title": "1 Timothy 6:18",
+    "dataLink": "1965.60794",
+    "kjv": "KJV — 1Timothy 6:18"
+  },
+  {
+    "book": "2 Timothy",
+    "platform": "DAR",
+    "printed": "2 Timothy 4:1",
+    "title": "2 Timothy 4:1",
+    "dataLink": "1965.60929",
+    "kjv": "KJV — 2Timothy 4:1"
+  },
+  {
+    "book": "Titus",
+    "platform": "BHB",
+    "printed": "Titus 2:4",
+    "title": "Titus 2:4",
+    "dataLink": "1965.61014",
+    "kjv": "KJV — Titus 2:4"
+  },
+  {
+    "book": "Philemon",
+    "platform": "BHB",
+    "printed": "Philemon 1:9",
+    "title": "Philemon 1:9",
+    "dataLink": "1965.61087",
+    "kjv": "KJV — Philemon 1:9"
+  },
+  {
+    "book": "Hebrews",
+    "platform": "DAR",
+    "printed": "Hebrews 13:22",
+    "title": "Hebrews 13:22",
+    "dataLink": "1965.61733",
+    "kjv": "KJV — Hebrews 13:22"
+  },
+  {
+    "book": "James",
+    "platform": "DAR",
+    "printed": "James 2:5",
+    "title": "James 2:5",
+    "dataLink": "1965.61806",
+    "kjv": "KJV — James 2:5"
+  },
+  {
+    "book": "1 Peter",
+    "platform": "DAR",
+    "printed": "1 Peter 1:1",
+    "title": "1 Peter 1:1",
+    "dataLink": "1965.61965",
+    "kjv": "KJV — 1Peter 1:1"
+  },
+  {
+    "book": "2 Peter",
+    "platform": "DAR",
+    "printed": "2 Peter 1:19",
+    "title": "2 Peter 1:19",
+    "dataLink": "1965.62217",
+    "kjv": "KJV — 2Peter 1:19"
+  },
+  {
+    "book": "1 John",
+    "platform": "DAR",
+    "printed": "1 John 3:15",
+    "title": "1 John 3:15",
+    "dataLink": "1965.62415",
+    "kjv": "KJV — 1John 3:15"
+  },
+  {
+    "book": "2 John",
+    "platform": "HST",
+    "printed": "2 John 7",
+    "title": "2 John 1:7",
+    "dataLink": "1965.62535",
+    "kjv": "KJV — 2John 1:7"
+  },
+  {
+    "book": "3 John",
+    "platform": "BHB",
+    "printed": "3 John 2",
+    "title": "3 John 1:2",
+    "dataLink": "1965.62553",
+    "kjv": "KJV — 3John 1:2"
+  },
+  {
+    "book": "Jude",
+    "platform": "DAR",
+    "printed": "Jude 14",
+    "title": "Jude 1:14",
+    "dataLink": "1965.62607",
+    "kjv": "KJV — Jude 1:14"
+  },
+  {
+    "book": "Revelation",
+    "platform": "DAR",
+    "printed": "Revelation 1:1",
+    "title": "Revelation 1:1",
+    "dataLink": "1965.62633",
+    "kjv": "KJV — Revelation 1:1"
+  }
+]

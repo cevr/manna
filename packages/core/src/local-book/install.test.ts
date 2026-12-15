@@ -7,11 +7,12 @@ import { Effect, Layer, Option, Path, Result, Schema, Stream } from 'effect';
 import * as SqlClient from 'effect/sql/SqlClient';
 
 import { planEgwSync, reportEgwSync } from '../corpus-supply/egw-sync.js';
-import type { Node } from '../egw/ast.js';
+import { Node } from '../egw/ast.js';
 import { EGWApiClient } from '../egw/client.js';
 import type { Book as EGWBook } from '../egw/schemas.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { readLocalBook, type LocalBook, type LocalParagraph } from './format.js';
+import platformRefs from './fixtures/platform-scripture-refs.json';
 import { addLocalBook, localBookId, planLocalBook, removeLocalBook } from './install.js';
 
 const refTitles = (nodes: readonly Node[]): readonly string[] =>
@@ -31,6 +32,7 @@ const database = () =>
 const test = it.scopedLive.layer(BunServices.layer);
 
 const encodeDump = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
+const decodeNodes = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Array(Node)));
 
 /** The book, paragraph and link tables, every column, in key order. */
 const dump = Effect.fn('dump')(function* () {
@@ -316,6 +318,43 @@ describe('local books', () => {
         ['Genesis 1:1', '1965.4'],
         ['John 1:1', ''],
       ]);
+    }).pipe(Effect.provide(database())));
+
+  test('a ScriptureRef of every book of the Bible gets the node a platform book has for the same verse', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      yield* sql`INSERT INTO books (book_id, book_code, book_title, book_author, paragraph_count, created_at)
+        VALUES (1965, 'KJV', 'King James Version', 'King James Ist', ${platformRefs.length}, '2026-01-01T00:00:00.000Z')`;
+      for (const [index, ref] of platformRefs.entries()) {
+        yield* sql`INSERT INTO paragraphs (book_id, ref_code, para_id, refcode_short, nodes_json, content_text,
+            puborder, element_type, page_number, paragraph_number, is_chapter_heading, created_at, updated_at)
+          VALUES (1965, ${ref.dataLink}, ${ref.dataLink}, ${ref.kjv}, '[]', '', ${index}, 'p', 1, ${index}, 0,
+            '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z')`;
+      }
+      const added = yield* addLocalBook(
+        {
+          meta: generatedBook(5).meta,
+          paragraphs: platformRefs.map((ref) => ({
+            page: 1,
+            kind: 'paragraph' as const,
+            text: `See ${ref.printed}.`,
+          })),
+        },
+        { dryRun: false },
+      );
+      const rows = yield* sql<{ nodes_json: string }>`
+        SELECT nodes_json FROM paragraphs WHERE book_id = ${added.bookId} ORDER BY puborder`;
+      const nodes = rows.flatMap((row) =>
+        decodeNodes(row.nodes_json).filter((node) => node._tag === 'ScriptureRef'),
+      );
+      expect(nodes).toEqual(
+        platformRefs.map((ref) => ({
+          _tag: 'ScriptureRef',
+          title: ref.title,
+          dataLink: ref.dataLink,
+          children: [{ _tag: 'Text', text: ref.printed }],
+        })),
+      );
     }).pipe(Effect.provide(database())));
 
   test('a tract with no questions is added in the platform shape and found by search and verse', () =>
