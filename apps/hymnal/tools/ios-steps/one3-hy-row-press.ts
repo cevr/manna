@@ -40,7 +40,11 @@ interface Kind {
   readonly opened: (after: Array<Node>) => boolean;
   /** Puts back what an opening press opened, so the control shows again where it stood; with none, the app is opened afresh. */
   readonly undo?: () => Promise<void>;
+  /** False for a sheet's rows, whose sheet springs a 30-point drag back, rows and all, on the base as here: only that it opens nothing is checked. */
+  readonly holdsDrag?: false;
 }
+
+const app = 'im.cvr.hymnal.one3';
 
 const kit = (d: IosDrive) => {
   const { udid, drive, open } = d;
@@ -79,9 +83,9 @@ const kit = (d: IosDrive) => {
   /** The home list on its Sections tab, the app opened afresh. */
   const home = async () => {
     await open();
-    let ns = await until((all) => named(all, 'Sections', 'Button') !== undefined, 8000);
-    if (named(ns, 'Sections', 'Button')?.selected !== true) {
-      await still(named(ns, 'Sections', 'Button'));
+    let ns = await until((all) => named(all, 'Sections') !== undefined, 8000);
+    if (named(ns, 'Sections')?.selected !== true) {
+      await still(named(ns, 'Sections'));
       ns = await all();
     }
     return ns;
@@ -90,8 +94,33 @@ const kit = (d: IosDrive) => {
     await drive(['back']);
     await Bun.sleep(1200);
   };
+  /** A sheet raised to its full height by a drag up its rows (a short drag of a half sheet's rows moves the sheet, which springs back), so its rows scroll under a drag. */
+  const raise = async () => {
+    const grabber = named(await all(), 'Sheet Grabber')?.rect;
+    if (grabber)
+      await drive([
+        'gesture',
+        'pan',
+        '200',
+        String(Math.round(grabber.y + 80)),
+        '0',
+        '-200',
+        '400',
+      ]);
+    await Bun.sleep(1200);
+  };
+  /** The app's store set, while it is closed, to the 50 hymns 1 to 50 in Recent, no favourite and the Sections tab, so the Recent screen scrolls. */
+  const recentFifty = async () => {
+    await drive(['close']);
+    await $`xcrun simctl terminate ${udid} ${app}`.nothrow().quiet();
+    const dir = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
+      .toString()
+      .trim();
+    const recent = JSON.stringify(Array.from({ length: 50 }, (_, i) => i + 1));
+    await $`sqlite3 ${dir}/Library/one-kv-hymnal.sqlite ${`CREATE TABLE IF NOT EXISTS one_kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL); DELETE FROM one_kv; INSERT INTO one_kv (key, value) VALUES ('lists.recent', '${recent}'), ('lists.favourites', '[]'), ('home.tab', '"Sections"');`}`.quiet();
+  };
   const stillOn = async (label: string, type?: string) => still(named(await all(), label, type));
-  return { drive, all, named, until, still, stillOn, link, home, back };
+  return { drive, all, named, until, still, stillOn, link, home, back, raise, recentFifty };
 };
 type Kit = ReturnType<typeof kit>;
 
@@ -135,7 +164,7 @@ const kinds = (k: Kit): Array<Kind> => [
     reach: async () => k.named(await k.home(), 'Recent, see all', 'Button'),
     inset: 24,
     drag: -1,
-    opened: (a) => a.some((x) => x.type === 'NavigationBar' && x.label === 'Recent'),
+    opened: (a) => anyPage(a) && a.some((x) => x.type === 'StaticText' && x.label === 'Recent'),
     undo: k.back,
   },
   {
@@ -151,11 +180,11 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'a home tab',
-    reach: async () => k.named(await k.home(), 'Lists', 'Button'),
+    reach: async () => k.named(await k.home(), 'Lists'),
     inset: 99,
     drag: -1,
-    opened: (a) => k.named(a, 'Lists', 'Button')?.selected === true,
-    undo: () => k.stillOn('Sections', 'Button'),
+    opened: (a) => k.named(a, 'Lists')?.selected === true,
+    undo: () => k.stillOn('Sections'),
   },
   {
     name: 'a tile of All at once',
@@ -174,10 +203,7 @@ const kinds = (k: Kit): Array<Kind> => [
     name: 'a row of the Recent screen',
     reach: async () => {
       await k.still(k.named(await k.home(), 'Recent, see all', 'Button'));
-      const ns = await k.until(
-        (all) => all.some((x) => x.type === 'NavigationBar' && x.label === 'Recent'),
-        4000,
-      );
+      const ns = await k.until(anyPage, 4000);
       return ns.find(
         (x) => x.type === 'Link' && /^\d+, /.test(x.label ?? '') && (x.rect?.y ?? 0) > 100,
       );
@@ -207,11 +233,13 @@ const kinds = (k: Kit): Array<Kind> => [
     reach: async () => {
       await k.home();
       await k.link('hymnal://settings');
+      await k.raise();
       return k.named(await k.until((all) => k.named(all, 'Dark') !== undefined, 5000), 'Dark');
     },
     inset: 24,
     drag: -1,
     opened: (a) => k.named(a, 'Dark')?.value === CHECKED,
+    holdsDrag: false,
     undo: () => k.stillOn('System'),
   },
   {
@@ -241,6 +269,7 @@ const kinds = (k: Kit): Array<Kind> => [
           'Button',
         ),
       );
+      await k.raise();
       return k.named(
         await k.until(
           (all) => k.named(all, '535, I Am Trusting Thee, Lord Jesus', 'Link') !== undefined,
@@ -253,6 +282,7 @@ const kinds = (k: Kit): Array<Kind> => [
     inset: 72,
     drag: -1,
     opened: (a) => hymnPage(535)(a),
+    holdsDrag: false,
   },
   {
     name: 'a chord on a hymn page',
@@ -362,8 +392,8 @@ async function dragChecks(d: IosDrive, kind: Kind, press: ReturnType<typeof pres
   const opens = drags.filter((p) => p.opened).length;
   const moved = drags.filter(scrolled).length;
   d.report(
-    `press: ${kind.name}, dragged ${DRAG} pt, scrolls and opens nothing`,
-    opens === 0 && moved === TRIES,
+    `press: ${kind.name}, dragged ${DRAG} pt, ${kind.holdsDrag === false ? 'opens nothing' : 'scrolls and opens nothing'}`,
+    opens === 0 && (moved === TRIES || kind.holdsDrag === false),
     `opened ${opens}/${TRIES}, scrolled ${moved}/${TRIES}`,
   );
 }
@@ -372,6 +402,7 @@ export async function rowPressChecks(d: IosDrive) {
   const k = kit(d);
   const only = Bun.env['IOS_PRESS_ONLY']?.split(',');
   await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await k.recentFifty();
   for (const kind of kinds(k).filter((c) => !only || only.includes(c.name))) {
     const press = presser(d, k, kind);
     await pressChecks(d, kind, press);
