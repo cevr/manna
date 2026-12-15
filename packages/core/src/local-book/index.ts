@@ -13,6 +13,7 @@ export {
 } from './citations.js';
 export {
   addLocalBook,
+  checkLocalBook,
   listLocalBooks,
   LOCAL_BOOK_ID_BASE,
   localBookId,

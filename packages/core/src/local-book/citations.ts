@@ -38,6 +38,9 @@ export interface Citation {
   readonly title: string;
   readonly book: number;
   readonly verses: readonly { readonly chapter: number; readonly verse: number }[];
+  /** The chapters it names whole ("Ps. 23"), linked as the platform links
+   *  them: titled with their first verse, read as the chapter alone. */
+  readonly chapters: readonly number[];
   readonly relative: boolean;
 }
 
@@ -50,16 +53,29 @@ export interface CitationReading {
   readonly place: Option.Option<CitationPlace>;
 }
 
-/** Old abbreviations the canon's aliases lack. */
+/** Old abbreviations the canon's aliases lack, as nineteenth-century books
+ *  print them, an ordinal's book under its ordinal ("1 jno"). */
 const OLD_ABBREVIATIONS: ReadonlyMap<string, number> = new Map([
   ['cant', 22],
   ['canticles', 22],
+  ['song of sol', 22],
+  ['song of songs', 22],
   ['eccles', 21],
+  ['eccl', 21],
   ['ezek', 26],
   ['eze', 26],
   ['jas', 59],
   ['phile', 57],
+  ['philem', 57],
   ['thes', 52],
+  ['jno', 43],
+  ['1 jno', 62],
+  ['2 jno', 63],
+  ['3 jno', 64],
+  ['1 thes', 52],
+  ['2 thes', 53],
+  ['apoc', 66],
+  ['apocalypse', 66],
 ]);
 
 const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -68,7 +84,7 @@ const NAME_TOKENS: readonly string[] = [
   ...new Set([
     ...[...BIBLE_BOOK_ALIASES.keys()].map((alias) => alias.replace(/^[1-3]\s*/, '')),
     ...BIBLE_BOOKS.map((book) => book.name.replace(/^[1-3]\s*/, '').toLowerCase()),
-    ...OLD_ABBREVIATIONS.keys(),
+    ...[...OLD_ABBREVIATIONS.keys()].map((alias) => alias.replace(/^[1-3]\s*/, '')),
   ]),
 ]
   .filter((token) => /^[a-z][a-z ]*$/.test(token) && token.length >= 2)
@@ -94,15 +110,26 @@ const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?![\d:]|\s*\.\s*[A-Z][a-z]*\
 const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*)?${LAST})*`;
 
 const ABSOLUTE = new RegExp(
-  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
+  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\.?\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
   'g',
 );
 /** A verse of a book of one chapter, printed with no chapter ("Jude 14",
  *  "2 John 7"): read as chapter 1, as the platform titles it ("Jude 1:14"). */
 const ONE_CHAPTER = new RegExp(
-  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?![\d:])(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
+  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\.?\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?![\d:])(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
   'g',
 );
+/** A chapter cited whole ("Ps. 23", "Numbers 6"): titled with its first
+ *  verse, as the platform titles one ("Numbers 6:1"). */
+const WHOLE_CHAPTER = new RegExp(
+  String.raw`(?<![A-Za-z\d])(?:(?<ordinal>[1-3]|III|II|I)\.?\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?![\d:])`,
+  'g',
+);
+/** What looks like a citation (a capitalised word or abbreviation, an
+ *  optional ordinal before it, then chapter:verse): one no pattern above
+ *  takes is reported unread, so a book's unknown forms are seen. */
+const LOOKS_CITED =
+  /(?<![A-Za-z\d])(?:(?:[1-3]|III|II|I)\.?\s+)?[A-Z][a-z]+\.?(?:\s+(?:of\s+)?[A-Z][a-z]+\.?)?\s+(?<chapter>\d{1,3})\s*:\s*\d{1,3}/g;
 const RELATIVE_VERSE = new RegExp(
   String.raw`(?<![A-Za-z])(?<word>[Vv]erses?|[Vv]s?\.)\s+(?<verse>${NUMBER})(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
   'g',
@@ -128,8 +155,8 @@ const bookOf = (ordinal: Option.Option<string>, name: string): Option.Option<num
     Option.flatMap(ordinal, (printed) => Option.fromUndefinedOr(ORDINALS.get(printed))),
     () => '',
   );
-  const old = Option.fromUndefinedOr(OLD_ABBREVIATIONS.get(key));
-  if (prefix.length === 0 && Option.isSome(old)) return old;
+  const old = Option.fromUndefinedOr(OLD_ABBREVIATIONS.get(`${prefix} ${key}`.trim()));
+  if (Option.isSome(old)) return old;
   const parsed = parseBibleQuery(`${prefix} ${key} 1:1`.trim());
   if (parsed._tag === 'single') return Option.some(parsed.ref.book);
   return Option.none();
@@ -171,7 +198,7 @@ interface Match {
   readonly start: number;
   readonly end: number;
   readonly printed: string;
-  readonly kind: 'absolute' | 'verse' | 'chapter';
+  readonly kind: 'absolute' | 'whole' | 'verse' | 'chapter';
   readonly groups: ReadonlyMap<string, string>;
 }
 
@@ -197,12 +224,13 @@ const matchesIn = (text: string): readonly Match[] => {
     }
   };
   add(ABSOLUTE, 'absolute');
-  add(ONE_CHAPTER, 'absolute', (match) =>
-    Option.exists(
+  const chapters = (match: RegExpMatchArray) =>
+    Option.flatMap(
       bookOf(Option.fromUndefinedOr(match.groups?.['ordinal']), match.groups?.['name'] ?? ''),
-      (book) => Option.exists(getBibleBook(book), (found) => found.chapters === 1),
-    ),
-  );
+      (book) => Option.map(getBibleBook(book), (found) => found.chapters),
+    );
+  add(ONE_CHAPTER, 'absolute', (match) => Option.exists(chapters(match), (count) => count === 1));
+  add(WHOLE_CHAPTER, 'whole', (match) => Option.exists(chapters(match), (count) => count > 1));
   add(RELATIVE_CHAPTER, 'chapter');
   add(RELATIVE_VERSE, 'verse');
   const ordered = found.toSorted((left, right) => left.start - right.start || right.end - left.end);
@@ -230,6 +258,27 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
   const rest = groups.get('rest') ?? '';
   let book: Option.Option<number> = Option.none();
   let chapter = 0;
+  if (match.kind === 'whole') {
+    const whole = Number(groups.get('chapter'));
+    return Option.flatMap(
+      Option.filter(
+        bookOf(Option.fromUndefinedOr(groups.get('ordinal')), groups.get('name') ?? ''),
+        (number) => inChapter(number, whole, 1),
+      ),
+      (number) =>
+        Option.some({
+          start: match.start,
+          end: match.end,
+          printed: match.printed,
+          linked: match.printed,
+          title: titleOf(number, whole, 1),
+          book: number,
+          verses: [],
+          chapters: [whole],
+          relative: false,
+        }),
+    );
+  }
   if (match.kind === 'absolute') {
     const name = groups.get('name') ?? '';
     book = bookOf(Option.fromUndefinedOr(groups.get('ordinal')), name);
@@ -260,6 +309,7 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
       verses: versesOf(chapter, firstVerse, rest).filter((at) =>
         inChapter(number, at.chapter, at.verse),
       ),
+      chapters: [],
       relative: match.kind !== 'absolute',
     });
   });
@@ -296,7 +346,8 @@ export const readCitations = (
   const open = [...placed];
   let at = place;
   let cursor = 0;
-  for (const match of matchesIn(text)) {
+  const matches = matchesIn(text);
+  for (const match of matches) {
     const override = Option.fromUndefinedOr(
       open.find((entry) => match.kind !== 'absolute' && entry.printed === match.printed.trim()),
     );
@@ -306,7 +357,8 @@ export const readCitations = (
     }
     const read = readMatch(match, at);
     if (Option.isNone(read)) {
-      if (match.kind === 'absolute' || Option.isSome(at)) unread.push(match.printed);
+      if (match.kind === 'absolute' || match.kind === 'whole' || Option.isSome(at))
+        unread.push(match.printed);
       continue;
     }
     const citation = read.value;
@@ -327,5 +379,10 @@ export const readCitations = (
     });
   }
   if (cursor < text.length) nodes.push({ _tag: 'Text', text: text.slice(cursor) });
+  for (const looks of text.matchAll(LOOKS_CITED)) {
+    const number = looks.index + looks[0].lastIndexOf(looks.groups?.['chapter'] ?? '');
+    if (!matches.some((match) => match.start <= number && number < match.end))
+      unread.push(looks[0]);
+  }
   return { citations, unread, nodes, place: at };
 };

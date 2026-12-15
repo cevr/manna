@@ -64,6 +64,22 @@ export const layerBunWithClient = (filename: string) =>
   );
 
 /**
+ * A SQL client over `filename` that never creates it: an empty in-memory
+ * database when no file is there. `readonly` opens the file read-only, so
+ * nothing the client runs can change it (a local book's dry run); a refusal
+ * of `remove` on a missing file leaves none behind.
+ */
+export const layerBunExistingClient = (filename: string, options: { readonly readonly: boolean }) =>
+  Layer.unwrap(
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      if (yield* fs.exists(filename))
+        return SqliteBun.layer({ filename, readonly: options.readonly });
+      return SqliteBun.layer({ filename: ':memory:' });
+    }),
+  );
+
+/**
  * Backwards-compatible alias. Resolves the EGW_PARAGRAPH_DB config and
  * provides sqlite-bun. Same dependency surface as the old `Live` layer.
  */

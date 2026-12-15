@@ -150,11 +150,12 @@ export const planLocalBook = (book: LocalBook): LocalBookPlan => {
     const read = readings.flatMap((reading) => reading.citations);
     citations += read.length;
     ownLinks += new Set(
-      read.flatMap((citation) =>
-        citation.verses.map(
+      read.flatMap((citation) => [
+        ...citation.verses.map(
           (at) => `${String(citation.book)}.${String(at.chapter)}.${String(at.verse)}`,
         ),
-      ),
+        ...citation.chapters.map((chapter) => `${String(citation.book)}.${String(chapter)}.`),
+      ]),
     ).size;
     for (const printed of readings.flatMap((reading) => reading.unread))
       unread.push({ refCode: short, printed });
@@ -188,6 +189,17 @@ const ensureLocalBooksTable = (sql: SqlClient.SqlClient) =>
       added_at TEXT NOT NULL
     )
   `);
+
+/** Whether the database has table `name`: a read never creates one, so a
+ *  dry run, a refusal and a list leave the file as they found it. */
+const hasTable = Effect.fn('LocalBook.hasTable')(function* (
+  sql: SqlClient.SqlClient,
+  name: string,
+) {
+  const found = yield* sql<{ readonly name: string }>`
+    SELECT name FROM sqlite_master WHERE type = 'table' AND name = ${name}`;
+  return found.length > 0;
+});
 
 /** The book's digest: SHA-256 over its format JSON, so a changed folder is
  *  told from the same one. */
@@ -224,12 +236,16 @@ const refuseCollision = Effect.fn('LocalBook.refuseCollision')(function* (
   code: string,
   bookId: number,
 ) {
-  const local = yield* sql<LocalBookRow>`SELECT book_id, book_code, digest FROM local_books`;
+  let local: readonly LocalBookRow[] = [];
+  if (yield* hasTable(sql, 'local_books'))
+    local = yield* sql<LocalBookRow>`SELECT book_id, book_code, digest FROM local_books`;
   const localIds = new Set(local.map((row) => row.book_id));
-  const holders = yield* sql<{ readonly book_id: number; readonly book_code: string }>`
-    SELECT book_id, book_code FROM books
-    WHERE book_id = ${bookId} OR lower(book_code) = lower(${code})
-  `;
+  let holders: readonly { readonly book_id: number; readonly book_code: string }[] = [];
+  if (yield* hasTable(sql, 'books'))
+    holders = yield* sql<{ readonly book_id: number; readonly book_code: string }>`
+      SELECT book_id, book_code FROM books
+      WHERE book_id = ${bookId} OR lower(book_code) = lower(${code})
+    `;
   const foreign = holders.filter((row) => !localIds.has(row.book_id) || row.book_id !== bookId);
   if (foreign.length > 0) {
     const names = foreign.map((row) => `${row.book_code} (id ${String(row.book_id)})`).join(', ');
@@ -321,6 +337,40 @@ const deleteRows = (sql: SqlClient.SqlClient, bookId: number) =>
     { concurrency: 1 },
   );
 
+const reportOf = (
+  plan: LocalBookPlan,
+  digest: string,
+  outcome: LocalBookAddReport['outcome'],
+  links: number,
+): LocalBookAddReport => ({
+  code: plan.code,
+  bookId: plan.bookId,
+  outcome,
+  paragraphs: plan.rows.length,
+  citations: plan.citations,
+  ownLinks: plan.ownLinks,
+  links,
+  unread: plan.unread,
+  digest,
+});
+
+const checked = Effect.fn('LocalBook.checked')(function* (book: LocalBook) {
+  const sql = yield* SqlClient.SqlClient;
+  const plan = planLocalBook(book);
+  const digest = yield* digestOf(book);
+  const before = yield* refuseCollision(sql, plan.code, plan.bookId);
+  return { plan, digest, before };
+});
+
+/** `addLocalBook`'s dry run: checks and plans `book` against the database
+ *  by reads alone, so a read-only client over it, or an empty one where no
+ *  database exists yet, is enough; a code or id another book holds is
+ *  refused. */
+export const checkLocalBook = Effect.fn('LocalBook.check')(function* (book: LocalBook) {
+  const { plan, digest } = yield* checked(book);
+  return reportOf(plan, digest, 'dry-run', 0);
+});
+
 /** Adds `book`, or replaces the rows of the same book added before when its
  *  folder changed; the same folder again changes nothing. A code or id
  *  another book holds is refused. `dryRun` checks and plans, writing
@@ -329,29 +379,18 @@ export const addLocalBook = Effect.fn('LocalBook.add')(function* (
   book: LocalBook,
   options: { readonly dryRun: boolean },
 ) {
+  if (options.dryRun) return yield* checkLocalBook(book);
   const sql = yield* SqlClient.SqlClient;
   const database = yield* EGWParagraphDatabase;
-  const plan = planLocalBook(book);
-  const digest = yield* digestOf(book);
-  yield* ensureLocalBooksTable(sql);
-  const report = (outcome: LocalBookAddReport['outcome'], links: number): LocalBookAddReport => ({
-    code: plan.code,
-    bookId: plan.bookId,
-    outcome,
-    paragraphs: plan.rows.length,
-    citations: plan.citations,
-    ownLinks: plan.ownLinks,
-    links,
-    unread: plan.unread,
-    digest,
-  });
-  const before = yield* refuseCollision(sql, plan.code, plan.bookId);
-  if (options.dryRun) return report('dry-run', 0);
+  const { plan, digest, before } = yield* checked(book);
+  const report = (outcome: LocalBookAddReport['outcome'], links: number) =>
+    reportOf(plan, digest, outcome, links);
   if (Option.exists(before, (row) => row.digest === digest)) return report('unchanged', 0);
   const now = DateTime.formatIso(yield* DateTime.now);
   const meta = book.meta;
   const links = yield* sql.withTransaction(
     Effect.gen(function* () {
+      yield* ensureLocalBooksTable(sql);
       yield* deleteRows(sql, plan.bookId);
       yield* sql`DELETE FROM local_books WHERE book_id = ${plan.bookId}`;
       yield* writeRows(sql, book, plan, now);
@@ -389,10 +428,11 @@ export interface LocalBookRemoveReport {
  *  or a code no book holds, is refused. */
 export const removeLocalBook = Effect.fn('LocalBook.remove')(function* (code: string) {
   const sql = yield* SqlClient.SqlClient;
-  yield* ensureLocalBooksTable(sql);
-  const local = yield* sql<LocalBookRow>`
-    SELECT book_id, book_code, digest FROM local_books WHERE lower(book_code) = lower(${code})
-  `;
+  let local: readonly LocalBookRow[] = [];
+  if (yield* hasTable(sql, 'local_books'))
+    local = yield* sql<LocalBookRow>`
+      SELECT book_id, book_code, digest FROM local_books WHERE lower(book_code) = lower(${code})
+    `;
   const known = Option.fromUndefinedOr(local[0]);
   if (Option.isNone(known)) {
     const platform = yield* sql<{ readonly book_id: number }>`
@@ -427,7 +467,7 @@ export const removeLocalBook = Effect.fn('LocalBook.remove')(function* (code: st
 /** The local books a database holds, with what `local_books` records. */
 export const listLocalBooks = Effect.fn('LocalBook.list')(function* () {
   const sql = yield* SqlClient.SqlClient;
-  yield* ensureLocalBooksTable(sql);
+  if (!(yield* hasTable(sql, 'local_books'))) return [];
   return yield* sql<{
     readonly book_id: number;
     readonly book_code: string;

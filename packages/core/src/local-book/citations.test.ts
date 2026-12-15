@@ -10,7 +10,107 @@ const verses = (text: string, place = Option.none<{ book: number; chapter: numbe
     verses: citation.verses.map((at) => `${String(at.chapter)}:${String(at.verse)}`),
   }));
 
+/** Every form a nineteenth-century book prints a book in, with the title its
+ *  ScriptureRef gets. */
+const FORMS: readonly (readonly [string, string])[] = [
+  ['Gen. 1:1', 'Genesis 1:1'],
+  ['Ex. 20:8', 'Exodus 20:8'],
+  ['Exod. 20:8', 'Exodus 20:8'],
+  ['Lev. 23:3', 'Leviticus 23:3'],
+  ['Num. 6:24', 'Numbers 6:24'],
+  ['Deut. 6:5', 'Deuteronomy 6:5'],
+  ['Josh. 24:15', 'Joshua 24:15'],
+  ['Judg. 6:12', 'Judges 6:12'],
+  ['Ruth 1:16', 'Ruth 1:16'],
+  ['1 Sam. 15:22', '1 Samuel 15:22'],
+  ['I. Sam. 15:22', '1 Samuel 15:22'],
+  ['I Sam. 3:10', '1 Samuel 3:10'],
+  ['2 Sam. 23:2', '2 Samuel 23:2'],
+  ['II Sam. 7:12', '2 Samuel 7:12'],
+  ['1 Kings 8:27', '1 Kings 8:27'],
+  ['2 Kings 2:11', '2 Kings 2:11'],
+  ['1 Chron. 29:11', '1 Chronicles 29:11'],
+  ['2 Chron. 7:14', '2 Chronicles 7:14'],
+  ['Ezra 7:10', 'Ezra 7:10'],
+  ['Neh. 8:8', 'Nehemiah 8:8'],
+  ['Esth. 4:14', 'Esther 4:14'],
+  ['Job 19:25', 'Job 19:25'],
+  ['Ps. 119:105', 'Psalms 119:105'],
+  ['Psa. 119:105', 'Psalms 119:105'],
+  ['Psalm 23:1', 'Psalms 23:1'],
+  ['Prov. 3:5', 'Proverbs 3:5'],
+  ['Eccl. 12:13', 'Ecclesiastes 12:13'],
+  ['Eccles. 12:13', 'Ecclesiastes 12:13'],
+  ['Cant. 2:4', 'Song of Solomon 2:4'],
+  ['Song of Sol. 2:4', 'Song of Solomon 2:4'],
+  ['Song of Sol 2:4', 'Song of Solomon 2:4'],
+  ['Song of Solomon 2:4', 'Song of Solomon 2:4'],
+  ['Isa. 53:5', 'Isaiah 53:5'],
+  ['Jer. 31:3', 'Jeremiah 31:3'],
+  ['Lam. 3:22', 'Lamentations 3:22'],
+  ['Eze. 36:26', 'Ezekiel 36:26'],
+  ['Ezek. 36:26', 'Ezekiel 36:26'],
+  ['Dan. 8:14', 'Daniel 8:14'],
+  ['Hos. 4:6', 'Hosea 4:6'],
+  ['Joel 2:28', 'Joel 2:28'],
+  ['Amos 3:7', 'Amos 3:7'],
+  ['Obad. 21', 'Obadiah 1:21'],
+  ['Jonah 1:2', 'Jonah 1:2'],
+  ['Mic. 6:8', 'Micah 6:8'],
+  ['Nah. 1:7', 'Nahum 1:7'],
+  ['Hab. 2:14', 'Habakkuk 2:14'],
+  ['Zeph. 1:14', 'Zephaniah 1:14'],
+  ['Hag. 2:7', 'Haggai 2:7'],
+  ['Zech. 4:6', 'Zechariah 4:6'],
+  ['Mal. 3:6', 'Malachi 3:6'],
+  ['Matt. 24:14', 'Matthew 24:14'],
+  ['Mark 16:15', 'Mark 16:15'],
+  ['Luke 4:16', 'Luke 4:16'],
+  ['John 3:16', 'John 3:16'],
+  ['Jno. 3:16', 'John 3:16'],
+  ['Acts 2:38', 'Acts 2:38'],
+  ['Rom. 6:23', 'Romans 6:23'],
+  ['1 Cor. 10:4', '1 Corinthians 10:4'],
+  ['II Cor. 5:17', '2 Corinthians 5:17'],
+  ['2 Cor. 5:17', '2 Corinthians 5:17'],
+  ['Gal. 3:29', 'Galatians 3:29'],
+  ['Eph. 2:8', 'Ephesians 2:8'],
+  ['Phil. 4:13', 'Philippians 4:13'],
+  ['Col. 2:14', 'Colossians 2:14'],
+  ['1 Thess. 4:16', '1 Thessalonians 4:16'],
+  ['1 Thes. 4:16', '1 Thessalonians 4:16'],
+  ['2 Thess. 2:3', '2 Thessalonians 2:3'],
+  ['2 Thes. 2:3', '2 Thessalonians 2:3'],
+  ['1 Tim. 4:1', '1 Timothy 4:1'],
+  ['2 Tim. 3:16', '2 Timothy 3:16'],
+  ['Titus 2:13', 'Titus 2:13'],
+  ['Tit. 2:13', 'Titus 2:13'],
+  ['Philem. 10', 'Philemon 1:10'],
+  ['Phile. 10', 'Philemon 1:10'],
+  ['Heb. 4:9', 'Hebrews 4:9'],
+  ['Jas. 2:10', 'James 2:10'],
+  ['James 2:10', 'James 2:10'],
+  ['1 Pet. 1:19', '1 Peter 1:19'],
+  ['2 Pet. 1:21', '2 Peter 1:21'],
+  ['1 Jno. 3:2', '1 John 3:2'],
+  ['I John 3:2', '1 John 3:2'],
+  ['2 Jno. 7', '2 John 1:7'],
+  ['3 Jno. 2', '3 John 1:2'],
+  ['III John 2', '3 John 1:2'],
+  ['Jude 14', 'Jude 1:14'],
+  ['Rev. 14:6', 'Revelation 14:6'],
+  ['Apoc. 14:6', 'Revelation 14:6'],
+  ['Ps. 23', 'Psalms 23:1'],
+  ['Numbers 6', 'Numbers 6:1'],
+];
+
 describe('readCitations', () => {
+  it.each(FORMS)('reads %p as %p', (printed, title) => {
+    expect(
+      verses(`See ${printed}. Then more.`).map((cited) => [cited.title, cited.linked]),
+    ).toEqual([[title, printed]]);
+  });
+
   it('reads a citation with its book, titled with its first verse in full', () => {
     expect(verses('treasures in Egypt." Heb. 11:26. People in that age')).toEqual([
       { title: 'Hebrews 11:26', linked: 'Heb. 11:26', verses: ['11:26'] },
@@ -26,12 +126,27 @@ describe('readCitations', () => {
     ]);
   });
 
-  it('reads a verse of a one-chapter book printed with no chapter as chapter 1, and no other book so', () => {
-    expect(verses('Jude 14, 15. 2 John 7. Obad. 21. John 7. Gen. 3 tells it.')).toEqual([
-      { title: 'Jude 1:14', linked: 'Jude 14, 15', verses: ['1:14', '1:15'] },
-      { title: '2 John 1:7', linked: '2 John 7', verses: ['1:7'] },
-      { title: 'Obadiah 1:21', linked: 'Obad. 21', verses: ['1:21'] },
+  it('reads a number alone as a verse of a one-chapter book, and as a whole chapter of any other', () => {
+    expect(
+      readCitations(
+        'Jude 14, 15. 2 John 7. John 7. Gen. 3 tells it. Ps. 151.',
+        Option.none(),
+      ).citations.map((cited) => [cited.title, cited.linked, cited.verses.length, cited.chapters]),
+    ).toEqual([
+      ['Jude 1:14', 'Jude 14, 15', 2, []],
+      ['2 John 1:7', '2 John 7', 1, []],
+      ['John 7:1', 'John 7', 0, [7]],
+      ['Genesis 3:1', 'Gen. 3', 0, [3]],
     ]);
+  });
+
+  it('reports what looks like a citation but is not read, and nothing it reads', () => {
+    expect(
+      readCitations(
+        'Song of Sol. 2:4 and Hezekiah 3:4, Ps. 151, Unicornword 2:1; II Bogus. 4:5. Verse 3 and Rev. 1:1.',
+        Option.none(),
+      ).unread,
+    ).toEqual(['Ps. 151', 'Hezekiah 3:4', 'Unicornword 2:1', 'II Bogus. 4:5']);
   });
 
   it('keeps a number past 3 before a capitalised word in the list', () => {

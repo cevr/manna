@@ -13,7 +13,13 @@ import type { Book as EGWBook } from '../egw/schemas.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { readLocalBook, type LocalBook, type LocalParagraph } from './format.js';
 import platformRefs from './fixtures/platform-scripture-refs.json';
-import { addLocalBook, localBookId, planLocalBook, removeLocalBook } from './install.js';
+import {
+  addLocalBook,
+  listLocalBooks,
+  localBookId,
+  planLocalBook,
+  removeLocalBook,
+} from './install.js';
 
 const refTitles = (nodes: readonly Node[]): readonly string[] =>
   nodes.flatMap((node) => {
@@ -318,6 +324,35 @@ describe('local books', () => {
         ['Genesis 1:1', '1965.4'],
         ['John 1:1', ''],
       ]);
+    }).pipe(Effect.provide(database())));
+
+  test('a dry run, a refused remove and a list create no table', () =>
+    Effect.gen(function* () {
+      const sql = yield* SqlClient.SqlClient;
+      const tables = sql<{ name: string }>`SELECT name FROM sqlite_master ORDER BY name`;
+      const before = yield* tables;
+      const dry = yield* addLocalBook(generatedBook(7), { dryRun: true });
+      expect(dry.outcome).toBe('dry-run');
+      expect(Result.isFailure(yield* Effect.result(removeLocalBook('NOPE9')))).toBe(true);
+      expect(yield* listLocalBooks()).toEqual([]);
+      expect(yield* tables).toEqual(before);
+    }).pipe(Effect.provide(database())));
+
+  test('the report names each unread citation with its paragraph, dry run and add alike, and relink reads a whole chapter as counted', () =>
+    Effect.gen(function* () {
+      const book: LocalBook = {
+        meta: generatedBook(9).meta,
+        paragraphs: [
+          { page: 1, kind: 'paragraph', text: 'Read Ps. 23 and Song of Sol. 2:4.' },
+          { page: 1, kind: 'paragraph', text: 'The word speaks Unicornword 22:2 here.' },
+        ],
+      };
+      const unread = [{ refCode: `${book.meta.code} 1.2`, printed: 'Unicornword 22:2' }];
+      const dry = yield* addLocalBook(book, { dryRun: true });
+      expect(dry.unread).toEqual(unread);
+      const added = yield* addLocalBook(book, { dryRun: false });
+      expect(added.unread).toEqual(unread);
+      expect([added.citations, added.ownLinks, added.links]).toEqual([2, 2, 2]);
     }).pipe(Effect.provide(database())));
 
   test('a ScriptureRef of every book of the Bible gets the node a platform book has for the same verse', () =>
