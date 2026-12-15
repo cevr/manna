@@ -8,7 +8,7 @@ import {
 } from 'oxlint-plugin-effect/rule-bindings';
 
 const MESSAGE =
-  'a process started on a browser (its binary, its path or its launch flags): no tool of ours starts Chrome, Chrome for Testing or Chromium itself (owner, 2026-11-23: "stop using chrome and use a real testing framework"). Drive the page through Playwright, which starts and stops its own browser (`chromium.launch`, `chromium.launchPersistentContext`), or through Exact\'s own verbs.';
+  'a process started on a browser (its binary, its path or its launch flags): no tool of ours starts Chrome, Chrome for Testing or Chromium itself (owner, 2026-11-23: "stop using chrome and use a real testing framework"). Drive the page through Playwright, which starts and stops its own browser (`chromium.launch`, `chromium.launchPersistentContext`; the film engine\'s one launch is `openView`, packages/film/src/tools/chrome.ts), or through Exact\'s own verbs.';
 
 /** The calls that start a process: Bun's, node's `child_process`' and execa's. */
 const SPAWNERS = new Set([
@@ -99,7 +99,7 @@ const spawns = (call: ESTree.CallExpression) =>
   });
 
 const DRIVER_MESSAGE =
-  'a browser driver other than Playwright (Puppeteer, chrome-launcher, Selenium, WebdriverIO) starts its own Chrome: no tool of ours does (owner, 2026-11-23: "stop using chrome and use a real testing framework"). Drive the page through Playwright (`chromium.launch`, `chromium.launchPersistentContext`), or through Exact\'s own verbs.';
+  'a browser driver other than Playwright (Puppeteer, chrome-launcher, Selenium, WebdriverIO) starts its own Chrome: no tool of ours does (owner, 2026-11-23: "stop using chrome and use a real testing framework"). Drive the page through Playwright (`chromium.launch`, `chromium.launchPersistentContext`; the film engine\'s one launch is `openView`, packages/film/src/tools/chrome.ts), or through Exact\'s own verbs.';
 
 /** The packages that start or drive a browser of their own, Playwright aside. */
 const DRIVERS = /^(?:puppeteer(?:-core)?|chrome-launcher|selenium-webdriver|webdriverio)(?:\/|$)/u;
