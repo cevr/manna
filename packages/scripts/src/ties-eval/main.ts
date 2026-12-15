@@ -2,6 +2,7 @@
 
 import { BunCrypto, BunRuntime, BunServices } from '@effect/platform-bun';
 import { BibleService } from '@manna/core/bible/service';
+import { layerBunEmbedder } from '@manna/core/search/bun';
 import * as BibleDbBun from '@manna/core/bible-db/bun';
 import { Clock, Console, Effect, FileSystem, Layer, Option, Path, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
@@ -20,7 +21,12 @@ import {
   TieRow,
 } from './freeze.ts';
 import { checkLock, parseLock } from './lock.ts';
+import { runLegs, printWitness, type LegName } from './legs.ts';
 import { reviewText } from './review.ts';
+import { openReadOnly, versesOf } from './scratch.ts';
+import { prepare, resolverOf } from './setup.ts';
+import { witnessLegs } from './witness-score.ts';
+import { freezeWitness, loadWitness } from './witness.ts';
 import { findToday, hitRate, tiesToday, type Ranked } from './score.ts';
 
 interface Test {
@@ -139,7 +145,65 @@ const today = Effect.fn('tiesEval.today')(function* (test: Test) {
 
 const leg = Flag.String('leg').pipe(
   Flag.withDefault('today'),
-  Flag.withDescription('The leg to score: today (manna verse and bible.db cross_refs)'),
+  Flag.withDescription(
+    'The leg to score: today, loose, vectors, cocite, fusion, rerank, ties, witness, or all',
+  ),
+);
+const freezeWitnessFlag = Flag.Boolean('freeze-witness').pipe(
+  Flag.withDefault(false),
+  Flag.withDescription('Draw the Ellen White witness test once and lock it; refused once locked'),
+);
+
+const LEGS: readonly LegName[] = [
+  'today',
+  'loose',
+  'vectors',
+  'cocite',
+  'fusion',
+  'rerank',
+  'ties',
+];
+
+const isLeg = (name: string): name is LegName => LEGS.some((known) => known === name);
+
+/** The witness test: the existing Ellen White search scored on the frozen witness items. */
+const witness = Effect.fn('tiesEval.witness')(function* (egw: string, index: string) {
+  const { items, sum } = yield* loadWitness();
+  yield* Console.log(`\nwitness test: ${items.length} items (sha256 ${sum} against witness.lock)`);
+  const db = openReadOnly(egw);
+  const legs = yield* witnessLegs({ egw, index, queries: items.map((item) => item.query), db });
+  db.close();
+  if (Option.isNone(legs))
+    return yield* Console.log('witness: not run: the EGW vector index did not load');
+  yield* printWitness(items, legs.value);
+});
+
+/** The legs past today, over the scratch indexes. */
+const legs = Effect.fn('tiesEval.legs')(
+  function* (name: string, test: Test) {
+    const scratch = yield* prepare();
+    const names = new Set<LegName>(LEGS.filter((known) => name === 'all' || known === name));
+    if (names.size > 0) {
+      const versesDb = openReadOnly(scratch.verses);
+      const pioneerDb = openReadOnly(scratch.pioneer);
+      yield* runLegs(
+        names,
+        {
+          versesDb,
+          pioneerDb,
+          verses: versesOf(versesDb),
+          cache: scratch.cache,
+          homes: { bible: `${scratch.bibleHome}/models`, cache: `${scratch.cache}/models` },
+        },
+        test.find,
+        test.ties,
+      );
+      versesDb.close();
+      pioneerDb.close();
+    }
+    if (name === 'all' || name === 'witness') yield* witness(scratch.egw, scratch.index);
+  },
+  Effect.provide(Layer.merge(BibleLive, layerBunEmbedder)),
 );
 const freezeFlag = Flag.Boolean('freeze').pipe(
   Flag.withDefault(false),
@@ -164,7 +228,15 @@ const review = Flag.String('review').pipe(
 
 const command = Command.make(
   'ties:eval',
-  { leg, freeze: freezeFlag, lockExcludes: lockExcludesFlag, source, out, review },
+  {
+    leg,
+    freeze: freezeFlag,
+    freezeWitness: freezeWitnessFlag,
+    lockExcludes: lockExcludesFlag,
+    source,
+    out,
+    review,
+  },
   (args) =>
     Effect.gen(function* () {
       if (args.freeze) return yield* freeze(args.source, args.out);
@@ -175,9 +247,20 @@ const command = Command.make(
         yield* fs.writeFileString(args.review.value, reviewText(test.find, test.ties, SEED));
         yield* Console.log(`review sheet: ${args.review.value}`);
       }
-      if (args.leg !== 'today')
-        return yield* fail(`no leg named ${args.leg}: today is the only one`);
-      yield* today(test);
+      if (args.freezeWitness) {
+        const path = yield* Path.Path;
+        const lock = yield* parseLock(yield* readText(path.join(EVAL_DIR, LOCK)));
+        const scratch = yield* prepare();
+        const db = openReadOnly(scratch.egw);
+        const items = yield* freezeWitness(lock.source, resolverOf(db));
+        db.close();
+        return yield* Console.log(`froze ${items.length} witness items at ${lock.source}`);
+      }
+      if (args.leg === 'today') return yield* today(test);
+      if (args.leg !== 'all' && args.leg !== 'witness' && !isLeg(args.leg))
+        return yield* fail(`no leg named ${args.leg}: ${[...LEGS, 'witness', 'all'].join(', ')}`);
+      if (args.leg === 'all') yield* today(test);
+      yield* legs(args.leg, test);
     }).pipe(
       Effect.tapErrorTag('EvalFailed', (error) => Console.error(`ties:eval: ${error.message}`)),
     ),

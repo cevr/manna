@@ -65,7 +65,7 @@ export const readText = Effect.fn('tiesEval.readText')(function* (file: string) 
 });
 
 /** The stdout of a git command run at the repo root, or EvalFailed when it exits non-zero. */
-const git = (args: ReadonlyArray<string>) =>
+export const git = (args: ReadonlyArray<string>) =>
   Effect.gen(function* () {
     const spawner = yield* ChildProcessSpawner;
     const child = yield* spawner.spawn(
