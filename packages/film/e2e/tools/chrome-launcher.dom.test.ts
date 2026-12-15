@@ -41,7 +41,7 @@ type Middle = typeof Generated.Type | 'killOpen' | 'crashOpen';
 /** How a sequence ends: the fixture exits, or the test kills it. */
 const End = Schema.Literals(['exit', 'sigkill']);
 
-/** The reference model: the flags the first open fixed, whether its Chrome runs, how many views are open. */
+/** The reference model: the flags the first open fixed, whether its Chrome runs (ended with its last view), how many views are open. */
 interface Model {
   readonly flags: Option.Option<'open:gpu' | 'open:soft'>;
   readonly chrome: 'none' | 'running' | 'dead';
@@ -58,8 +58,12 @@ interface Transition {
 
 /** What `command` does to `model`, and the result the launcher must report for it. */
 const stepOf = (model: Model, command: Middle): Transition => {
-  if (command === 'close')
-    return { next: { ...model, views: Math.max(0, model.views - 1) }, result: 'ok' };
+  if (command === 'close') {
+    const views = Math.max(0, model.views - 1);
+    if (views === 0 && model.chrome === 'running')
+      return { next: { ...model, views, chrome: 'dead' }, result: 'ok' };
+    return { next: { ...model, views }, result: 'ok' };
+  }
   if (command === 'killOpen' || command === 'crashOpen')
     return stepOf(stepOf(model, 'killChrome').next, 'open:gpu');
   if (command === 'killChrome') {
