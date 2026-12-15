@@ -1,12 +1,19 @@
 import { BunCrypto, BunServices } from '@effect/platform-bun';
+import type { ParagraphDatabaseError } from '@manna/core/egw-db';
 import * as EGWDbBun from '@manna/core/egw-db/bun';
 import {
   addLocalBook,
+  checkLocalBook,
+  checkRemoval,
   readLocalBook,
   removeLocalBook,
+  requireParagraphDatabase,
   type LocalBookAddReport,
+  type LocalBookFormatError,
+  LocalBookRefusedError,
 } from '@manna/core/local-book';
-import { Config, Console, Effect, Layer, Option, Path, Runtime, Schema } from 'effect';
+import { Config, Console, Effect, FileSystem, Layer, Option, Path, Runtime, Schema } from 'effect';
+import type { PlatformError } from 'effect/PlatformError';
 import { Argument, Command, Flag } from 'effect/cli';
 
 import { encodeJson } from './format.js';
@@ -22,7 +29,7 @@ const json = Flag.Boolean('json').pipe(
   Flag.withDefault(false),
 );
 
-/** A refusal already printed as its message: the command exits 1 with no
+/** A failure already printed as its one line: the command exits 1 with no
  *  stack trace. */
 class LocalBookCommandRefused extends Schema.TaggedError<LocalBookCommandRefused>()(
   'LocalBookCommandRefused',
@@ -31,11 +38,45 @@ class LocalBookCommandRefused extends Schema.TaggedError<LocalBookCommandRefused
   override readonly [Runtime.errorReported] = false;
 }
 
-/** A local-book refusal printed on stderr as its message alone. */
-const printRefusal = (error: { readonly message: string }) =>
-  Console.error(error.message).pipe(
-    Effect.andThen(Effect.fail(LocalBookCommandRefused.make({ message: error.message }))),
-  );
+/** Every failure `add` and `remove` can meet. */
+type LocalBookCommandError =
+  | LocalBookRefusedError
+  | LocalBookFormatError
+  | ParagraphDatabaseError
+  | PlatformError
+  | Schema.SchemaError;
+
+/** The one line a failure prints, `db` the database the command was given. */
+const failureLine = (db: string, error: LocalBookCommandError): string => {
+  switch (error._tag) {
+    case 'LocalBookRefusedError':
+      return error.message;
+    case 'LocalBookFormatError':
+      return `${error.path}: ${error.message}`;
+    case 'SqlError': {
+      const cause = error.reason.cause;
+      let detail = error.message;
+      if (cause instanceof Error) detail = cause.message;
+      return `cannot read the paragraph database ${db}: ${detail}`;
+    }
+    case 'ParagraphDataIntegrityError':
+      return `the paragraph database ${db} holds a row it cannot read, at ${error.location}`;
+    case 'PlatformError':
+    case 'SchemaError':
+      return error.message;
+  }
+};
+
+/** The one place `add` and `remove` turn a failure into its line on stderr
+ *  and exit 1. */
+const failing =
+  (db: string) =>
+  (error: LocalBookCommandError): Effect.Effect<never, LocalBookCommandRefused> => {
+    const message = failureLine(db, error);
+    return Console.error(message).pipe(
+      Effect.andThen(Effect.fail(LocalBookCommandRefused.make({ message }))),
+    );
+  };
 
 /** The paragraph database `--db` names, else the one every egw command reads. */
 const databasePath = Effect.fn('LocalBook.databasePath')(function* (path: Option.Option<string>) {
@@ -45,46 +86,40 @@ const databasePath = Effect.fn('LocalBook.databasePath')(function* (path: Option
     Config.withDefault(paths.join(home, '.bible', 'egw-paragraphs.db')),
   );
   return paths.resolve(Option.getOrElse(path, () => configured));
-});
+}, Effect.orDie);
 
-/** The database service and its SQL client over that database, to write. */
-const databaseLayer = (path: Option.Option<string>) =>
-  Layer.unwrap(
-    Effect.map(databasePath(path), (filename) =>
-      EGWDbBun.layerBunWithClient(filename).pipe(Layer.provideMerge(BunCrypto.layer)),
-    ),
-  ).pipe(Layer.provide(BunServices.layer));
+/** Runs `command` over the database `--db` names, with its failures printed
+ *  by `failing`. */
+const overDatabase = <A>(
+  path: Option.Option<string>,
+  command: (
+    db: string,
+  ) => Effect.Effect<A, LocalBookCommandError, FileSystem.FileSystem | Path.Path>,
+) =>
+  Effect.gen(function* () {
+    const db = yield* databasePath(path);
+    return yield* command(db).pipe(Effect.catch(failing(db)));
+  }).pipe(Effect.provide(BunServices.layer));
 
-/** A client that only reads that database (a dry run): the file stays byte-equal,
- *  and none is created where none is. */
-const readOnlyLayer = (path: Option.Option<string>) =>
-  Layer.unwrap(
-    Effect.map(databasePath(path), (filename) =>
-      EGWDbBun.layerBunExistingClient(filename, { readonly: true }).pipe(
-        Layer.merge(BunCrypto.layer),
-      ),
-    ),
-  ).pipe(Layer.provide(BunServices.layer));
+/** Reads `db` alone: refuses a file that is not a paragraph database, then
+ *  runs `check`. Nothing is written and no -wal or -shm is left. */
+const readingOnly = <A, E, R>(db: string, check: Effect.Effect<A, E, R>) =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    if (yield* fs.exists(db)) yield* requireParagraphDatabase(db);
+    return yield* check;
+  }).pipe(Effect.provide(Layer.merge(EGWDbBun.layerBunReadOnlyClient(db), BunCrypto.layer)));
 
-/** The paragraph service a dry run is handed and never reaches, over an
- *  empty in-memory database of its own. */
-const scratchService = Layer.fresh(EGWDbBun.layerBun(':memory:'));
+/** Runs `write` over `db` with the paragraph service, creating the file
+ *  where none is. */
+const writingTo = <A, E, R>(db: string, write: Effect.Effect<A, E, R>) =>
+  write.pipe(
+    Effect.provide(EGWDbBun.layerBunWithClient(db).pipe(Layer.provideMerge(BunCrypto.layer))),
+  );
 
-/** A dry run's database is read-only and its paragraph service runs over
- *  an empty in-memory database the dry run never touches; an add writes. */
-const addLayer = (args: { readonly db: Option.Option<string>; readonly dryRun: boolean }) => {
-  if (!args.dryRun) return databaseLayer(args.db);
-  return Layer.merge(readOnlyLayer(args.db), scratchService);
-};
-
-/** The client `remove` writes through; where no database exists, an empty
- *  in-memory one, so the refusal creates no file. */
-const removeLayer = (path: Option.Option<string>) =>
-  Layer.unwrap(
-    Effect.map(databasePath(path), (filename) =>
-      EGWDbBun.layerBunExistingClient(filename, { readonly: false }),
-    ),
-  ).pipe(Layer.provide(BunServices.layer));
+/** Runs `write` over `db`, which exists, with a SQL client alone. */
+const writingExisting = <A, E, R>(db: string, write: Effect.Effect<A, E, R>) =>
+  write.pipe(Effect.provide(EGWDbBun.layerBunExistingClient(db)));
 
 const addLines = (report: LocalBookAddReport): readonly string[] => [
   `${report.outcome} ${report.code} (id ${String(report.bookId)}): ${String(report.paragraphs)} paragraphs, ${String(report.citations)} citations, ${String(report.ownLinks)} verse links read`,
@@ -103,41 +138,50 @@ const dryRun = Flag.Boolean('dry-run').pipe(
 );
 
 /** `manna egw add <folder>`: a local book added to the paragraph corpus in
- *  the platform's shape, or replaced when its folder changed. */
+ *  the platform's shape, or replaced when its folder changed. The book is
+ *  checked against the database by reads first, so a dry run or a refusal
+ *  writes nothing. */
 export const egwAdd = Command.make('add', { folder, db: database, dryRun, json }, (args) =>
-  Effect.gen(function* () {
-    const book = yield* readLocalBook(args.folder);
-    const report = yield* addLocalBook(book, { dryRun: args.dryRun });
-    if (args.json) {
-      yield* Console.log(yield* encodeJson(report));
-      return;
-    }
-    for (const line of addLines(report)) yield* Console.log(line);
-  }).pipe(
-    Effect.catchTags({ LocalBookRefusedError: printRefusal, LocalBookFormatError: printRefusal }),
+  overDatabase(args.db, (db) =>
+    Effect.gen(function* () {
+      const book = yield* readLocalBook(args.folder);
+      let report = yield* readingOnly(db, checkLocalBook(book));
+      if (!args.dryRun) report = yield* writingTo(db, addLocalBook(book, { dryRun: false }));
+      if (args.json) {
+        yield* Console.log(yield* encodeJson(report));
+        return;
+      }
+      for (const line of addLines(report)) yield* Console.log(line);
+    }),
   ),
 ).pipe(
   Command.withDescription(
     'Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus',
   ),
-  Command.provide((args) => Layer.merge(addLayer(args), BunServices.layer)),
 );
 
 const code = Argument.String('code').pipe(Argument.withDescription("The local book's code"));
 
-/** `manna egw remove <code>`: a book `add` added, taken out whole. */
+/** `manna egw remove <code>`: a book `add` added, taken out whole. A missing
+ *  database or a refused code is found by reads, so neither writes. */
 export const egwRemove = Command.make('remove', { code, db: database, json }, (args) =>
-  Effect.gen(function* () {
-    const report = yield* removeLocalBook(args.code);
-    if (args.json) {
-      yield* Console.log(yield* encodeJson(report));
-      return;
-    }
-    yield* Console.log(
-      `removed ${report.code} (id ${String(report.bookId)}): ${String(report.paragraphs)} paragraphs, ${String(report.links)} links`,
-    );
-  }).pipe(Effect.catchTag('LocalBookRefusedError', printRefusal)),
-).pipe(
-  Command.withDescription('Remove a book that egw add added; a library book is refused'),
-  Command.provide((args) => Layer.merge(removeLayer(args.db), BunServices.layer)),
-);
+  overDatabase(args.db, (db) =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      if (!(yield* fs.exists(db)))
+        return yield* LocalBookRefusedError.make({
+          code: args.code,
+          message: `no paragraph database at ${db}`,
+        });
+      yield* readingOnly(db, checkRemoval(args.code));
+      const report = yield* writingExisting(db, removeLocalBook(args.code));
+      if (args.json) {
+        yield* Console.log(yield* encodeJson(report));
+        return;
+      }
+      yield* Console.log(
+        `removed ${report.code} (id ${String(report.bookId)}): ${String(report.paragraphs)} paragraphs, ${String(report.links)} links`,
+      );
+    }),
+  ),
+).pipe(Command.withDescription('Remove a book that egw add added; a library book is refused'));

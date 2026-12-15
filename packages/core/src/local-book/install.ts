@@ -424,9 +424,23 @@ export interface LocalBookRemoveReport {
   readonly links: number;
 }
 
-/** Removes a book added here, every row of it; a book the library supplied,
- *  or a code no book holds, is refused. */
-export const removeLocalBook = Effect.fn('LocalBook.remove')(function* (code: string) {
+/** Refuses a database without the paragraph corpus's `books` and
+ *  `paragraphs` tables, named `name` in the refusal; reads alone. */
+export const requireParagraphDatabase = Effect.fn('LocalBook.requireParagraphDatabase')(function* (
+  name: string,
+) {
+  const sql = yield* SqlClient.SqlClient;
+  const tables = yield* Effect.forEach(['books', 'paragraphs'], (table) => hasTable(sql, table));
+  if (tables.every(Boolean)) return;
+  return yield* LocalBookRefusedError.make({
+    code: '',
+    message: `${name} is not a paragraph database: it has no books and paragraphs tables`,
+  });
+});
+
+/** The local book `removeLocalBook` would take out, by reads alone; a book
+ *  the library supplied, or a code no book holds, is refused. */
+export const checkRemoval = Effect.fn('LocalBook.checkRemoval')(function* (code: string) {
   const sql = yield* SqlClient.SqlClient;
   let local: readonly LocalBookRow[] = [];
   if (yield* hasTable(sql, 'local_books'))
@@ -434,16 +448,21 @@ export const removeLocalBook = Effect.fn('LocalBook.remove')(function* (code: st
       SELECT book_id, book_code, digest FROM local_books WHERE lower(book_code) = lower(${code})
     `;
   const known = Option.fromUndefinedOr(local[0]);
-  if (Option.isNone(known)) {
-    const platform = yield* sql<{ readonly book_id: number }>`
-      SELECT book_id FROM books WHERE lower(book_code) = lower(${code})
-    `;
-    let message = `no local book has the code ${code}`;
-    if (platform.length > 0)
-      message = `${code} was not added locally: only a book \`manna egw add\` added can be removed`;
-    return yield* LocalBookRefusedError.make({ code, message });
-  }
-  const found = known.value;
+  if (Option.isSome(known)) return known.value;
+  const platform = yield* sql<{ readonly book_id: number }>`
+    SELECT book_id FROM books WHERE lower(book_code) = lower(${code})
+  `;
+  let message = `no local book has the code ${code}`;
+  if (platform.length > 0)
+    message = `${code} was not added locally: only a book \`manna egw add\` added can be removed`;
+  return yield* LocalBookRefusedError.make({ code, message });
+});
+
+/** Removes a book added here, every row of it; a book the library supplied,
+ *  or a code no book holds, is refused. */
+export const removeLocalBook = Effect.fn('LocalBook.remove')(function* (code: string) {
+  const sql = yield* SqlClient.SqlClient;
+  const found = yield* checkRemoval(code);
   return yield* sql.withTransaction(
     Effect.gen(function* () {
       const counts = yield* sql<{ readonly paragraphs: number; readonly links: number }>`

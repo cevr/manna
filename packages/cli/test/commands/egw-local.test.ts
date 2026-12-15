@@ -1,7 +1,19 @@
 import { BunServices } from '@effect/platform-bun';
 import * as EGWDbBun from '@manna/core/egw-db/bun';
 import { writeLocalBook, type LocalBook } from '@manna/core/local-book';
-import { Cause, ConfigProvider, Effect, Exit, FileSystem, Layer, Logger, Runtime } from 'effect';
+import { Database } from 'bun:sqlite';
+import {
+  Cause,
+  ConfigProvider,
+  Console,
+  Effect,
+  Exit,
+  FileSystem,
+  Layer,
+  Logger,
+  Option,
+  Runtime,
+} from 'effect';
 import { FetchHttpClient } from 'effect/http';
 import { Command } from 'effect/cli';
 import { describe, expect, it } from 'effect-bun-test';
@@ -100,5 +112,233 @@ describe('manna egw add and remove with --db', () => {
         expect(yield* sha(db)).toBe(added);
         expect(yield* fs.exists(`${home}/.bible`)).toBe(false);
       }).pipe(Effect.provide(BunServices.layer)),
+  );
+});
+
+/** Runs `manna egw <args>` as `run` does, recording what it prints. */
+const runRecorded = (home: string, args: readonly string[]) =>
+  Effect.gen(function* () {
+    const out: string[] = [];
+    const err: string[] = [];
+    const recording: Console.Console = {
+      ...Console.Console.defaultValue(),
+      log: (...parts: readonly unknown[]) => {
+        out.push(parts.map(String).join(' '));
+      },
+      error: (...parts: readonly unknown[]) => {
+        err.push(parts.map(String).join(' '));
+      },
+    };
+    const exit = yield* run(home, args).pipe(Effect.provideService(Console.Console, recording));
+    return {
+      exit,
+      out,
+      err: err
+        .join('\n')
+        .split('\n')
+        .filter((line) => line.length > 0),
+    };
+  });
+
+/** A corpus database in WAL journal mode, closed, so no -wal or -shm stays
+ *  beside it; with `library`, a library book holds the code TEST89. */
+const corpusAt = (path: string, library: boolean) =>
+  Effect.scoped(Layer.build(EGWDbBun.layerBunWithClient(path))).pipe(
+    Effect.andThen(
+      Effect.sync(() => {
+        if (!library) return;
+        const db = new Database(path);
+        db.run(`INSERT INTO books (book_id, book_code, book_title, book_author, created_at)
+          VALUES (4242, 'TEST89', 'A Library Book', 'Somebody', '2026-12-15')`);
+        db.close();
+      }),
+    ),
+  );
+
+/** The bytes of `path`, where it is, and whether a -wal and a -shm stand
+ *  beside it. */
+const filesAt = (path: string) =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    let bytes = 'absent';
+    if (yield* fs.exists(path))
+      bytes = new Bun.CryptoHasher('sha256').update(yield* fs.readFile(path)).digest('hex');
+    const sides = yield* Effect.forEach([`${path}-wal`, `${path}-shm`], (side) =>
+      Effect.map(fs.exists(side), (there) => `${side} ${String(there)}`),
+    );
+    return [`${path} ${bytes}`, ...sides];
+  });
+
+describe('manna egw add and remove on a plain copy of a corpus database', () => {
+  it.scoped(
+    'a dry run, a refused add and a refused remove leave the copy byte-equal with no -wal or -shm',
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'egw-local-plain-' });
+        const home = `${dir}/home`;
+        yield* fs.makeDirectory(home);
+        const folder = `${dir}/book`;
+        yield* writeLocalBook(folder, book);
+        const corpus = `${dir}/corpus.db`;
+        yield* corpusAt(corpus, true);
+        const header = yield* fs.readFile(corpus);
+        expect([header[18], header[19]]).toEqual([2, 2]);
+        const plain = `${dir}/plain.db`;
+        yield* fs.writeFile(plain, header);
+        const before = yield* filesAt(plain);
+        expect(before.slice(1)).toEqual([`${plain}-wal false`, `${plain}-shm false`]);
+
+        const dry = yield* runRecorded(home, ['add', folder, '--db', plain, '--dry-run']);
+        expect(Exit.isFailure(dry.exit)).toBe(true);
+        expect(dry.err).toEqual([expect.stringContaining('TEST89 collides with TEST89')]);
+        expect(yield* filesAt(plain)).toEqual(before);
+
+        const added = yield* runRecorded(home, ['add', folder, '--db', plain]);
+        expect(Exit.isFailure(added.exit)).toBe(true);
+        expect(added.err).toEqual([expect.stringContaining('TEST89 collides with TEST89')]);
+        expect(yield* filesAt(plain)).toEqual(before);
+
+        const removed = yield* runRecorded(home, ['remove', 'TEST89', '--db', plain]);
+        expect(Exit.isFailure(removed.exit)).toBe(true);
+        expect(removed.err).toEqual([expect.stringContaining('TEST89 was not added locally')]);
+        expect(yield* filesAt(plain)).toEqual(before);
+      }).pipe(Effect.provide(BunServices.layer)),
+  );
+
+  it.scoped('a dry run reports a book on a plain copy, as FORMAT.md says to try one first', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'egw-local-try-' });
+      const home = `${dir}/home`;
+      yield* fs.makeDirectory(home);
+      const folder = `${dir}/book`;
+      yield* writeLocalBook(folder, book);
+      const corpus = `${dir}/corpus.db`;
+      yield* corpusAt(corpus, false);
+      const plain = `${dir}/plain.db`;
+      yield* fs.writeFile(plain, yield* fs.readFile(corpus));
+      const before = yield* filesAt(plain);
+
+      const dry = yield* runRecorded(home, ['add', folder, '--db', plain, '--dry-run']);
+      expect(Exit.isSuccess(dry.exit)).toBe(true);
+      expect(dry.out[0]).toContain('dry-run TEST89');
+      expect(yield* filesAt(plain)).toEqual(before);
+    }).pipe(Effect.provide(BunServices.layer)),
+  );
+});
+
+describe('manna egw add and remove failures', () => {
+  it.scoped('each prints one line, exits 1 with no stack trace, and writes no database', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'egw-local-fail-' });
+      const home = `${dir}/home`;
+      yield* fs.makeDirectory(home);
+      const folder = `${dir}/book`;
+      yield* writeLocalBook(folder, book);
+      const badBook = `${dir}/bad`;
+      yield* fs.makeDirectory(badBook);
+      yield* fs.writeFileString(`${badBook}/book.json`, '{"code":');
+      yield* fs.writeFileString(`${badBook}/paragraphs.jsonl`, '');
+      const noParagraphs = `${dir}/half`;
+      yield* writeLocalBook(noParagraphs, book);
+      yield* fs.remove(`${noParagraphs}/paragraphs.jsonl`);
+      const corpus = `${dir}/corpus.db`;
+      yield* corpusAt(corpus, false);
+      const text = `${dir}/text.db`;
+      yield* fs.writeFileString(text, 'not a database, only words\n'.repeat(200));
+      const other = `${dir}/other.db`;
+      yield* Effect.sync(() => {
+        const db = new Database(other);
+        db.run('CREATE TABLE notes (body TEXT)');
+        db.close();
+      });
+      const missing = `${dir}/missing.db`;
+
+      const cases: readonly {
+        readonly name: string;
+        readonly args: readonly string[];
+        readonly says: string;
+      }[] = [
+        {
+          name: 'missing folder',
+          args: ['add', `${dir}/nowhere`, '--db', corpus, '--dry-run'],
+          says: 'nowhere',
+        },
+        {
+          name: 'bad book file',
+          args: ['add', badBook, '--db', corpus, '--dry-run'],
+          says: 'book.json',
+        },
+        {
+          name: 'missing book file',
+          args: ['add', noParagraphs, '--db', corpus],
+          says: 'paragraphs.jsonl',
+        },
+        {
+          name: 'dry run on a text file',
+          args: ['add', folder, '--db', text, '--dry-run'],
+          says: 'text.db',
+        },
+        { name: 'add to a text file', args: ['add', folder, '--db', text], says: 'text.db' },
+        {
+          name: 'remove from a text file',
+          args: ['remove', 'TEST89', '--db', text],
+          says: 'text.db',
+        },
+        {
+          name: 'dry run on another database',
+          args: ['add', folder, '--db', other, '--dry-run'],
+          says: 'other.db',
+        },
+        { name: 'add to another database', args: ['add', folder, '--db', other], says: 'other.db' },
+        {
+          name: 'remove from another database',
+          args: ['remove', 'TEST89', '--db', other],
+          says: 'other.db',
+        },
+        {
+          name: 'remove from a missing database',
+          args: ['remove', 'TEST89', '--db', missing],
+          says: 'missing.db',
+        },
+        {
+          name: 'refused remove',
+          args: ['remove', 'NOPE9', '--db', corpus],
+          says: 'no local book has the code NOPE9',
+        },
+      ];
+      const files = () => Effect.forEach([corpus, text, other, missing], filesAt);
+      const before = yield* files();
+      const seen = yield* Effect.forEach(cases, (entry) =>
+        Effect.map(runRecorded(home, entry.args), (result) => {
+          const failure = Exit.match(result.exit, {
+            onSuccess: () => Option.none<unknown>(),
+            onFailure: (cause) => Option.some(Cause.squash(cause)),
+          });
+          return {
+            name: entry.name,
+            failed: Option.isSome(failure),
+            reported: Option.exists(failure, (error) => Runtime.getErrorReported(error)),
+            lines: result.err.length,
+            says: result.err.join(' ').includes(entry.says),
+            out: result.out.length,
+          };
+        }),
+      );
+      expect(seen).toEqual(
+        cases.map((entry) => ({
+          name: entry.name,
+          failed: true,
+          reported: false,
+          lines: 1,
+          says: true,
+          out: 0,
+        })),
+      );
+      expect(yield* files()).toEqual(before);
+      expect(yield* fs.exists(`${home}/.bible`)).toBe(false);
+    }).pipe(Effect.provide(BunServices.layer)),
   );
 });

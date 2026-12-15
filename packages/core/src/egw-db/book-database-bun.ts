@@ -64,20 +64,29 @@ export const layerBunWithClient = (filename: string) =>
   );
 
 /**
- * A SQL client over `filename` that never creates it: an empty in-memory
- * database when no file is there. `readonly` opens the file read-only, so
- * nothing the client runs can change it (a local book's dry run); a refusal
- * of `remove` on a missing file leaves none behind.
+ * A SQL client that only reads `filename` and never creates it: an empty
+ * in-memory database when no file is there. A file with no -wal or -shm
+ * beside it (a plain copy of a WAL database) is opened immutable, so SQLite
+ * writes no side file beside it; one with them is opened read-only through
+ * them, so a write in the -wal is read too.
  */
-export const layerBunExistingClient = (filename: string, options: { readonly readonly: boolean }) =>
+export const layerBunReadOnlyClient = (filename: string) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
-      if (yield* fs.exists(filename))
-        return SqliteBun.layer({ filename, readonly: options.readonly });
-      return SqliteBun.layer({ filename: ':memory:' });
+      if (!(yield* fs.exists(filename))) return SqliteBun.layer({ filename: ':memory:' });
+      const sides = yield* Effect.forEach([`${filename}-wal`, `${filename}-shm`], (side) =>
+        fs.exists(side),
+      );
+      if (sides.some(Boolean)) return SqliteBun.layer({ filename, readonly: true });
+      const uri = filename.replaceAll('%', '%25').replaceAll('?', '%3f').replaceAll('#', '%23');
+      return SqliteBun.layer({ filename: `file:${uri}?immutable=1`, readonly: true });
     }),
   );
+
+/** A SQL client that reads and writes `filename`, which must exist. */
+export const layerBunExistingClient = (filename: string) =>
+  SqliteBun.layer({ filename, create: false });
 
 /**
  * Backwards-compatible alias. Resolves the EGW_PARAGRAPH_DB config and
