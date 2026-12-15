@@ -18,6 +18,10 @@ export interface Finding {
   readonly printed: string;
   readonly truth: string;
   readonly reader: string;
+  /** The verse the reader's link names first, for a wrong or extra link. */
+  readonly readerVerse: Option.Option<Verse>;
+  /** The truth link's verse, for a wrong, missed or silent link. */
+  readonly truthVerse: Option.Option<Verse>;
 }
 
 /** The counts one paragraph or a whole half adds up to. */
@@ -33,6 +37,8 @@ export interface Tally {
   readonly silent: number;
   readonly unread: number;
   readonly noise: number;
+  readonly convertedRight: number;
+  readonly convertedWrong: number;
 }
 
 /** A tally of nothing. */
@@ -48,6 +54,8 @@ export const EMPTY: Tally = {
   silent: 0,
   unread: 0,
   noise: 0,
+  convertedRight: 0,
+  convertedWrong: 0,
 };
 
 /** Two tallies added. */
@@ -63,6 +71,8 @@ export const add = (left: Tally, right: Tally): Tally => ({
   silent: left.silent + right.silent,
   unread: left.unread + right.unread,
   noise: left.noise + right.noise,
+  convertedRight: left.convertedRight + right.convertedRight,
+  convertedWrong: left.convertedWrong + right.convertedWrong,
 });
 
 const overlaps = (a: { start: number; end: number }, b: { start: number; end: number }) =>
@@ -76,6 +86,21 @@ export const names = (citation: Citation, verse: Verse): boolean =>
     (verse.verse === 1 && citation.chapters.includes(verse.chapter)));
 
 const named = (citation: Citation): string => `${citation.title} "${citation.printed}"`;
+
+/** The verse a citation names first: its first verse, or a whole chapter's first. */
+export const firstVerse = (citation: Citation): Option.Option<Verse> =>
+  Option.orElse(
+    Option.map(Option.fromUndefinedOr(citation.verses[0]), (at) => ({
+      book: citation.book,
+      ...at,
+    })),
+    () =>
+      Option.map(Option.fromUndefinedOr(citation.chapters[0]), (chapter) => ({
+        book: citation.book,
+        chapter,
+        verse: 1,
+      })),
+  );
 
 /** Where each unread report line lies in the text: every place it is printed. */
 const unreadSpans = (text: string, unread: readonly string[]) =>
@@ -100,6 +125,23 @@ export interface ParagraphScore {
   readonly tally: Tally;
   readonly findings: readonly Finding[];
 }
+
+/** The Roman chapters the reader wrote in Arabic: right when the converted link names a
+ *  truth link's verse and prints no Roman numeral, wrong when it names none it lies over. */
+const conversions = (truth: readonly TrueLink[], reading: CitationReading) => {
+  const converted = reading.citations.filter((citation) => citation.converted);
+  const named = (citation: Citation) =>
+    truth.filter(
+      (link) =>
+        overlaps(citation, link) && Option.exists(link.verse, (verse) => names(citation, verse)),
+    );
+  return {
+    convertedRight: converted
+      .filter((citation) => !/(?<![A-Za-z])[ivxlc]+\./.test(citation.linked))
+      .reduce((total, citation) => total + named(citation).length, 0),
+    convertedWrong: converted.filter((citation) => named(citation).length === 0).length,
+  };
+};
 
 /** One paragraph's reading scored against its truth: a truth link is right when a citation
  *  over its span names its verse, wrong when the citations over it name another, missed
@@ -126,6 +168,8 @@ export const scoreParagraph = (
         printed: link.printed,
         truth: 'unparsed',
         reader: over.map(named).join('; '),
+        readerVerse: Option.none(),
+        truthVerse: Option.none(),
       });
       continue;
     }
@@ -138,6 +182,8 @@ export const scoreParagraph = (
         printed: link.printed,
         truth: verseText(link.verse),
         reader: over.map(named).join('; '),
+        readerVerse: Option.flatMap(Option.fromUndefinedOr(over[0]), firstVerse),
+        truthVerse: link.verse,
       });
     } else {
       missed += 1;
@@ -145,17 +191,38 @@ export const scoreParagraph = (
       if (!reported) silent += 1;
       let kind: Finding['kind'] = 'missed';
       if (!reported) kind = 'silent';
-      findings.push({ kind, printed: link.printed, truth: verseText(link.verse), reader: '' });
+      findings.push({
+        kind,
+        printed: link.printed,
+        truth: verseText(link.verse),
+        reader: '',
+        readerVerse: Option.none(),
+        truthVerse: link.verse,
+      });
     }
   }
   const extras = reading.citations.filter(
     (citation) => !truth.some((link) => overlaps(citation, link)),
   );
   for (const citation of extras)
-    findings.push({ kind: 'extra', printed: citation.printed, truth: '', reader: named(citation) });
+    findings.push({
+      kind: 'extra',
+      printed: citation.printed,
+      truth: '',
+      reader: named(citation),
+      readerVerse: firstVerse(citation),
+      truthVerse: Option.none(),
+    });
   const noise = unread.filter((span) => !truth.some((link) => overlaps(span, link)));
   for (const span of noise)
-    findings.push({ kind: 'noise', printed: span.printed, truth: '', reader: '' });
+    findings.push({
+      kind: 'noise',
+      printed: span.printed,
+      truth: '',
+      reader: '',
+      readerVerse: Option.none(),
+      truthVerse: Option.none(),
+    });
   return {
     tally: {
       paragraphs: 1,
@@ -169,6 +236,7 @@ export const scoreParagraph = (
       silent,
       unread: reading.unread.length,
       noise: noise.length,
+      ...conversions(truth, reading),
     },
     findings,
   };
@@ -178,6 +246,10 @@ const percent = (part: number, whole: number): string => {
   if (whole === 0) return '-';
   return `${((100 * part) / whole).toFixed(2)}%`;
 };
+
+/** The Roman conversions as a row: right, wrong, and the truth's links left unconverted. */
+export const conversionRow = (name: string, tally: Tally): string =>
+  `${name}: converted-right ${String(tally.convertedRight)}  converted-wrong ${String(tally.convertedWrong)}  left ${String(tally.truth - tally.convertedRight)}`;
 
 /** A tally as table rows: the counts, wrong (with extra) as a share of links made and
  *  missed as a share of the truth's links. */

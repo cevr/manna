@@ -1,4 +1,10 @@
-import { readCitations, type CitationPlace, type CitationReading } from '@manna/core/local-book';
+import {
+  readCitations,
+  readTable,
+  type CitationPlace,
+  type CitationReading,
+  type VerseText,
+} from '@manna/core/local-book';
 import { Database } from 'bun:sqlite';
 import { Effect, Option, Schema } from 'effect';
 
@@ -97,46 +103,27 @@ export const readBook = (
   database: Database,
   book: number,
   textOf: (at: Paragraph) => string,
+  verseText: VerseText,
 ): ReadonlyMap<string, CitationReading> => {
   const readings = new Map<string, CitationReading>();
   let place: Option.Option<CitationPlace> = Option.none();
   for (const paragraph of allParagraphs(database, book)) {
-    const reading = readOne(paragraph, place, textOf);
+    const reading = readOne(paragraph, place, textOf, verseText);
     readings.set(paragraph.ref, reading);
     place = reading.place;
   }
   return readings;
 };
 
-/** One paragraph read as the tool reads it: a table row by row with no chapter carried in or
- *  out, the citations' spans moved to where each row starts; any other from `place`. */
+/** One paragraph read as the tool reads it: a table by `readTable`, any other from `place`. */
 export const readOne = (
   paragraph: Paragraph,
   place: Option.Option<CitationPlace>,
   textOf: (at: Paragraph) => string,
+  verseText: VerseText,
 ): CitationReading => {
-  const text = textOf(paragraph);
-  if (!paragraph.table) return readCitations(text, place);
-  let offset = 0;
-  const rows = text.split('\n').map((line) => {
-    const reading = readCitations(line, Option.none());
-    const at = offset;
-    offset += line.length + 1;
-    return {
-      ...reading,
-      citations: reading.citations.map((citation) => ({
-        ...citation,
-        start: citation.start + at,
-        end: citation.end + at,
-      })),
-    };
-  });
-  return {
-    citations: rows.flatMap((row) => row.citations),
-    unread: rows.flatMap((row) => row.unread),
-    nodes: rows.flatMap((row) => row.nodes),
-    place,
-  };
+  if (paragraph.table) return { ...readTable(textOf(paragraph), verseText), place };
+  return readCitations(textOf(paragraph), place, [], verseText);
 };
 
 /** Whether the KJV in a bible.db holds a verse. */

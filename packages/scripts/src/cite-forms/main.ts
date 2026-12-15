@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 import { BunCrypto, BunRuntime, BunServices } from '@effect/platform-bun';
-import type { CitationReading } from '@manna/core/local-book';
+import type { CitationReading, VerseText } from '@manna/core/local-book';
 import type { Database } from 'bun:sqlite';
 import { Config, Console, Effect, FileSystem, Layer, Option, Path, Runtime, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
@@ -20,6 +20,7 @@ import {
 import { blindTokens, oracleLinks, type TokenClass } from './oracle.ts';
 import {
   add,
+  conversionRow,
   EMPTY,
   scoreParagraph,
   tallyRows,
@@ -27,7 +28,8 @@ import {
   type Tally,
   type TrueLink,
 } from './score.ts';
-import { platformLinks } from './spans.ts';
+import { platformLinks, type Verse } from './spans.ts';
+import { kjvAll, kjvText, quotes } from './verse.ts';
 
 /** The measurement could not run: a changed sample, a missing paragraph, a bad flag. */
 class MeasureFailed extends Schema.TaggedError<MeasureFailed>()('MeasureFailed', {
@@ -224,6 +226,7 @@ interface Scored {
   readonly tally: Tally;
   readonly findings: readonly Finding[];
   readonly blind: readonly { readonly printed: string; readonly class: TokenClass }[];
+  readonly text: string;
 }
 
 const CODES = new Map<number, string>([...BOOKS, [ROMAN_BOOK, 'PTUK14']]);
@@ -231,15 +234,21 @@ const CODES = new Map<number, string>([...BOOKS, [ROMAN_BOOK, 'PTUK14']]);
 const books = new Map<number, ReadonlyMap<string, CitationReading>>();
 
 /** A book's readings, each book read once a run. */
-const readingIn = (database: Database, book: number, textOf: (at: Paragraph) => string) =>
+const readingIn = (
+  database: Database,
+  book: number,
+  textOf: (at: Paragraph) => string,
+  verseText: VerseText,
+) =>
   Option.getOrElse(Option.fromUndefinedOr(books.get(book)), () => {
-    const read = readBook(database, book, textOf);
+    const read = readBook(database, book, textOf, verseText);
     books.set(book, read);
     return read;
   });
 
 const scoreOne = (
   database: Database,
+  verseText: VerseText,
   row: { readonly split: Split; readonly book: number; readonly ref: string; readonly sum: string },
   truthOf: (paragraph: Paragraph, text: string) => readonly TrueLink[],
   roman: boolean,
@@ -254,7 +263,8 @@ const scoreOne = (
   const scored = scoreParagraph(
     text,
     truthOf(paragraph, text),
-    readingIn(database, row.book, textOf).get(row.ref) ?? readOne(paragraph, Option.none(), textOf),
+    readingIn(database, row.book, textOf, verseText).get(row.ref) ??
+      readOne(paragraph, Option.none(), textOf, verseText),
   );
   let blind: Scored['blind'] = [];
   if (roman) blind = blindTokens(text);
@@ -264,7 +274,46 @@ const scoreOne = (
     ref: row.ref,
     ...scored,
     blind,
+    text,
   });
+};
+
+/** What the verse text shows of one finding: a wrong link whose paragraph quotes the reader's
+ *  verse and not the platform's shows the platform wrong ('platform'), the other way the
+ *  reader wrong ('reader'); an extra link whose paragraph quotes its verse shows it right. */
+type Shown = 'platform' | 'reader' | 'extra-right' | 'none';
+
+const shownBy = (bible: Database, text: string, finding: Finding): Shown => {
+  const quoted = (verse: Option.Option<Verse>) =>
+    Option.exists(
+      Option.flatMap(verse, (at) => kjvText(bible, at)),
+      (said) => quotes(text, said),
+    );
+  if (finding.kind === 'extra' && quoted(finding.readerVerse)) return 'extra-right';
+  if (finding.kind !== 'wrong') return 'none';
+  const reader = quoted(finding.readerVerse);
+  const platform = quoted(finding.truthVerse);
+  if (reader && !platform) return 'platform';
+  if (platform && !reader) return 'reader';
+  return 'none';
+};
+
+/** The verse text's verdicts on one half's wrong and extra links, and the share of links made
+ *  that stay wrong once the cases it shows right are counted for neither side. */
+const shownRow = (bible: Database, name: string, items: readonly Scored[]): string => {
+  const counts = new Map<Shown, number>();
+  const tally = sum(items);
+  for (const item of items)
+    for (const finding of item.findings) {
+      const shown = shownBy(bible, item.text, finding);
+      counts.set(shown, (counts.get(shown) ?? 0) + 1);
+    }
+  const platform = counts.get('platform') ?? 0;
+  const extraRight = counts.get('extra-right') ?? 0;
+  const left = tally.wrong - platform + tally.extra - extraRight;
+  let share = '-';
+  if (tally.made > 0) share = `${((100 * left) / tally.made).toFixed(2)}%`;
+  return `verse text, ${name}: wrong it shows the platform's link wrong ${String(platform)}, the reader's wrong ${String(counts.get('reader') ?? 0)}; extra it shows right ${String(extraRight)}; wrong+extra not shown right ${String(left)} / made ${share}`;
 };
 
 const sum = (items: readonly Scored[]) =>
@@ -296,16 +345,30 @@ const listed = (items: readonly Scored[], split: Split, kinds: ReadonlySet<strin
     );
 
 /** Scores the frozen sample and prints its tables, and the items of one half when asked. */
-const measure = Effect.fn('citeForms.measure')(function* (db: string, list: Option.Option<string>) {
+const measure = Effect.fn('citeForms.measure')(function* (
+  db: string,
+  bible: string,
+  list: Option.Option<string>,
+) {
   const sample = yield* loadSample();
+  const verses = yield* withCorpus(bible, (database) => Effect.sync(() => kjvAll(database)));
+  const verseText: VerseText = (book, chapter, verse) =>
+    Option.fromUndefinedOr(verses.get(`${String(book)}|${String(chapter)}|${String(verse)}`));
   const scored = yield* withCorpus(db, (database) =>
     Effect.all({
       linked: Effect.forEach(sample.linked, (row) =>
-        scoreOne(database, row, (paragraph) => platformLinks(paragraph.nodes).links, false),
+        scoreOne(
+          database,
+          verseText,
+          row,
+          (paragraph) => platformLinks(paragraph.nodes).links,
+          false,
+        ),
       ),
       roman: Effect.forEach(sample.roman, (row) =>
         scoreOne(
           database,
+          verseText,
           row,
           (_paragraph, text) =>
             row.expected.map(([start, end, book, chapter, verse]) => ({
@@ -319,16 +382,31 @@ const measure = Effect.fn('citeForms.measure')(function* (db: string, list: Opti
       ),
     }),
   );
+  const shown = yield* withCorpus(bible, (database) =>
+    Effect.sync(() =>
+      (['dev', 'held-out'] as const).map((split) =>
+        shownRow(
+          database,
+          `platform-linked, ${split}`,
+          scored.linked.filter((item) => item.split === split),
+        ),
+      ),
+    ),
+  );
   const dropped = sample.roman.reduce((total, row) => total + row.dropped, 0);
   yield* Console.log(
     [
       `cite-forms v${String(VERSION)}: ${String(sample.linked.length)} platform-linked paragraphs from ${String(BOOKS.length)} books, ${String(sample.roman.length)} Roman paragraphs (PTUK vol. 14, oracle; ${String(dropped)} oracle verses not in the KJV left out)`,
       ...report('platform-linked', scored.linked),
+      ...shown,
       ...BOOKS.map(([book, code]) => {
         const tally = sum(scored.linked.filter((item) => item.code === code));
         return `  ${code} (${String(book)}): made ${String(tally.made)} right ${String(tally.right)} wrong ${String(tally.wrong)} extra ${String(tally.extra)} missed ${String(tally.missed)} silent ${String(tally.silent)} noise ${String(tally.noise)}`;
       }),
       ...report('Roman (PTUK vol. 14)', scored.roman),
+      ...(['dev', 'held-out'] as const).map((split) =>
+        conversionRow(`Roman ${split}`, sum(scored.roman.filter((item) => item.split === split))),
+      ),
       ...blindRows(scored.roman),
     ].join('\n'),
   );
@@ -366,7 +444,7 @@ const command = Command.make(
       const home = yield* Config.String('HOME');
       const db = Option.getOrElse(args.db, () => path.join(home, '.bible', 'egw-paragraphs.db'));
       if (args.freeze) return yield* freeze(db, path.join(home, '.bible', 'bible.db'));
-      yield* measure(db, args.list);
+      yield* measure(db, path.join(home, '.bible', 'bible.db'), args.list);
     }).pipe(
       Effect.tapErrorTag('MeasureFailed', (error) => Console.error(`cite-forms: ${error.message}`)),
     ),

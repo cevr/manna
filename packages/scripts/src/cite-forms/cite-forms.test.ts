@@ -4,6 +4,7 @@ import { Option } from 'effect';
 
 import { blindTokens, oracleLinks, romanValue } from './oracle.ts';
 import { scoreParagraph } from './score.ts';
+import { quotes, sharedRun } from './verse.ts';
 import { platformLinks } from './spans.ts';
 
 describe('platformLinks', () => {
@@ -36,7 +37,7 @@ describe('the Roman oracle', () => {
 
 describe('scoreParagraph', () => {
   it('counts right, wrong, missed and extra against the truth', () => {
-    const text = 'Gen. 1:1. Ex. 20:8. then 8:35. And Lev. 1:1.';
+    const text = 'Gen. 1:1. Ex. 20:8. then the third. And Lev. 1:1.';
     const truth = [
       {
         start: 0,
@@ -52,8 +53,8 @@ describe('scoreParagraph', () => {
       },
       {
         start: 25,
-        end: 29,
-        printed: '8:35',
+        end: 34,
+        printed: 'the third',
         verse: Option.some({ book: 15, chapter: 8, verse: 35 }),
       },
     ];
@@ -61,5 +62,13 @@ describe('scoreParagraph', () => {
     expect([tally.right, tally.wrong, tally.missed, tally.silent, tally.extra]).toEqual([
       1, 1, 1, 1, 1,
     ]);
+  });
+});
+
+describe('the verse-text check', () => {
+  it('counts the words a paragraph and a verse share in a row', () => {
+    const verse = '9 And Enos lived ninety years, and begat Cainan:';
+    expect(sharedRun('“And Enos lived ninety years, and begat Cainan.” v. 9.', verse)).toBe(8);
+    expect(quotes('Enos lived long', verse)).toBe(false);
   });
 });
