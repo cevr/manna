@@ -21,6 +21,7 @@
 
 import { $ } from 'bun';
 
+import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 import { DRIFT_MS, driftArgs, onTitle } from './press';
 
@@ -32,6 +33,7 @@ type Node = {
   label?: string;
   value?: string;
   selected?: boolean;
+  enabled?: boolean;
   rect?: Rect;
 };
 
@@ -45,6 +47,8 @@ interface Kind {
   readonly name: string;
   readonly reach: () => Promise<Node | undefined>;
   readonly inset: number;
+  /** What VoiceOver reads of the control (`reading`), as the base build without the press area reads it. */
+  readonly reads: string;
   readonly drag: 1 | -1;
   readonly opened: (after: Array<Node>) => boolean;
   /** Puts back what an opening press opened, so the control shows again where it stood; with none, the app is opened afresh. */
@@ -142,6 +146,7 @@ const row = (ns: Array<Node>, n: number, below = 0) =>
 const kinds = (k: Kit): Array<Kind> => [
   {
     name: "a hymn's row on the home list",
+    reads: 'Link "1, Praise to the Lord"',
     reach: async () => row(await k.home(), 1),
     inset: 72,
     drag: -1,
@@ -150,6 +155,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: "a hymn's row on the Recent shelf",
+    reads: 'Link "1, Praise to the Lord"',
     reach: async () => {
       const ns = await k.home();
       const shelf = k.named(ns, 'Recent, see all', 'Button');
@@ -168,6 +174,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: "the Recent shelf's See all",
+    reads: 'Button "Recent, see all"',
     reach: async () => k.named(await k.home(), 'Recent, see all', 'Button'),
     inset: 24,
     drag: -1,
@@ -176,6 +183,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: "a section's heading",
+    reads: 'Other "Adoration and Praise" value="2"',
     reach: async () =>
       (await k.home()).find((x) => x.label === 'Adoration and Praise' && x.value === '2'),
     inset: 24,
@@ -187,6 +195,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'a home tab',
+    reads: 'Button "Lists"',
     reach: async () => k.named(await k.home(), 'Lists'),
     inset: 99,
     drag: -1,
@@ -195,6 +204,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'a tile of All at once',
+    reads: 'Button "Trinity, 4 hymns"',
     reach: async () => {
       const ns = await k.home();
       await k.still(ns.find((x) => x.label === 'Adoration and Praise' && x.value === '2'));
@@ -208,6 +218,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'a row of the Recent screen',
+    reads: 'Link "1, Praise to the Lord"',
     reach: async () => {
       await k.still(k.named(await k.home(), 'Recent, see all', 'Button'));
       const ns = await k.until(anyPage, 4000);
@@ -222,6 +233,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'a find result',
+    reads: 'Link "132, O Come, All Ye Faithful"',
     reach: async () => {
       await k.still(k.named(await k.home(), 'Search', 'Button'));
       await k.drive(['type', 'faith']);
@@ -237,6 +249,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'an Appearance choice in Settings',
+    reads: 'Other "Dark" value="radio button, unchecked"',
     reach: async () => {
       await k.home();
       await k.link('hymnal://settings');
@@ -250,6 +263,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'the Gemma terms in Settings',
+    reads: 'Button "Gemma Terms of Use"',
     reach: async () => {
       await k.home();
       await k.link('hymnal://settings');
@@ -265,6 +279,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: "a hymn's row in About this hymn",
+    reads: 'Link "535, I Am Trusting Thee, Lord Jesus"',
     reach: async () => {
       await k.home();
       await k.link('hymnal://hymns/100');
@@ -291,6 +306,7 @@ const kinds = (k: Kit): Array<Kind> => [
   },
   {
     name: 'a chord on a hymn page',
+    reads: 'Button "Db"',
     reach: async () => {
       await k.home();
       await k.link('hymnal://hymns/100');
@@ -343,6 +359,27 @@ interface Pressed {
   readonly at: string;
 }
 
+/** Waits, up to 3 s, until two screenshots 200 ms apart show the screen alike, so a press never lands while a sheet, an overlay or a page still moves (One drops a touch then); answers how long it waited, or that the screen never came to rest. */
+const atRest = async (d: IosDrive) => {
+  const grid = async (name: string) => {
+    const shot = await d.screenshot(name, 402);
+    const points: Array<number> = [];
+    for (let y = 60; y < 860; y += 20)
+      for (let x = 10; x < 400; x += 20) points.push(...shot.at(x * shot.scale, y * shot.scale));
+    return points;
+  };
+  const start = Date.now();
+  let last = await grid('press-rest-a');
+  while (Date.now() - start < 3000) {
+    await Bun.sleep(200);
+    const next = await grid('press-rest-b');
+    if (next.every((v, i) => Math.abs(v - (last[i] ?? 0)) <= 2))
+      return `at rest after ${Date.now() - start} ms`;
+    last = next;
+  }
+  return 'never at rest in 3 s';
+};
+
 /** A kind's presser: each press finds the control again where the last left it, else reaches it afresh, and puts back what an opening press opened. */
 const presser = (d: IosDrive, k: Kit, kind: Kind) => {
   let left: Node | undefined;
@@ -354,6 +391,8 @@ const presser = (d: IosDrive, k: Kit, kind: Kind) => {
   return async (at: (r: Rect) => readonly [number, number], by: number): Promise<Pressed> => {
     const target = await control();
     if (!target?.rect) return { target, opened: false, after: [], at: 'not found' };
+    const began = kind.opened(await k.all());
+    const rest = await atRest(d);
     const [x, y] = at(target.rect);
     await d.drive(driftArgs(x, y, by, DRIFT_MS));
     const after = await k.until(kind.opened, 2500);
@@ -361,7 +400,7 @@ const presser = (d: IosDrive, k: Kit, kind: Kind) => {
     left = target;
     if (opened && kind.undo) await kind.undo();
     else if (opened) left = undefined;
-    return { target, opened, after, at: `at ${x},${y}` };
+    return { target, opened, after, at: `at ${x},${y}${began ? ', began open' : ''} (${rest})` };
   };
 };
 
@@ -376,7 +415,10 @@ async function pressChecks(d: IosDrive, kind: Kind, press: ReturnType<typeof pre
       d.report(
         `press: ${kind.name}, pressed on its ${spot} ${drift === 0 ? 'still' : `drifting ${drift} pt`}, opens`,
         opens === TRIES,
-        `${opens}/${TRIES} ${presses.at(-1)?.at ?? ''}`,
+        `${opens}/${TRIES} ${presses.at(-1)?.at ?? ''}${presses
+          .filter((p) => !p.opened)
+          .map((p) => `; missed ${p.at}`)
+          .join('')}`,
       );
     }
 }
@@ -427,12 +469,78 @@ async function dragChecks(d: IosDrive, kind: Kind, press: ReturnType<typeof pres
   );
 }
 
+/** What VoiceOver reads of a control, from its snapshot: its role, name, value, selected state and whether it is enabled. */
+const reading = (n: Node | undefined) =>
+  n === undefined
+    ? 'not found'
+    : [
+        n.type,
+        JSON.stringify(n.label ?? ''),
+        n.value === undefined ? '' : `value=${JSON.stringify(n.value)}`,
+        n.selected === true ? 'selected' : '',
+        n.enabled === false ? 'disabled' : '',
+      ]
+        .filter((s) => s !== '')
+        .join(' ');
+
+/** The light scheme's `soft`, a pressed row's fill. */
+const SOFT = [1, 3, 5].map((i) => Number.parseInt(theme.light.soft.slice(i, i + 2), 16));
+
+/** How many points of the home list's rows, sampled every 4 by 2, show the pressed fill. */
+const softPoints = async (d: IosDrive, name: string) => {
+  const shot = await d.screenshot(name, 402);
+  let n = 0;
+  for (let y = 200; y < 800; y += 2)
+    for (let x = 4; x < 354; x += 4)
+      if (
+        shot.at(x * shot.scale, y * shot.scale).every((v, i) => Math.abs(v - (SOFT[i] ?? 0)) <= 6)
+      )
+        n++;
+  return n;
+};
+
+/** A row on the home list shows its pressed fill while a finger rests on it, and loses it once a drag takes the touch, as v2's Pressable. */
+async function pressedLook(d: IosDrive, k: Kit) {
+  const row = (await k.home()).find((n) => n.type === 'Link' && (n.rect?.y ?? 0) > 400);
+  const r = row?.rect;
+  if (!r) {
+    d.report('press: a row shows its pressed look while held', false, 'no row on the home list');
+    return;
+  }
+  const [x, y] = [String(Math.round(r.x + r.width - 40)), String(Math.round(r.y + r.height / 2))];
+  const idle = await softPoints(d, 'press-look-idle');
+  const hold = d.drive(['gesture', 'pan', x, y, '0', '0', '2000']);
+  await Bun.sleep(700);
+  const held = await softPoints(d, 'press-look-held');
+  await hold;
+  await Bun.sleep(1200);
+  await k.home();
+  const drag = d.drive(['gesture', 'pan', x, y, '0', '-80', '2000']);
+  await Bun.sleep(1300);
+  const dragged = await softPoints(d, 'press-look-dragged');
+  await drag;
+  d.report(
+    'press: a row shows its pressed look while held, and loses it when the scroll takes the touch',
+    held > idle + 500 && dragged < idle + 100,
+    `soft points idle=${idle} held=${held} dragging=${dragged}`,
+  );
+}
+
 export async function rowPressChecks(d: IosDrive) {
   const k = kit(d);
   const only = Bun.env['IOS_PRESS_ONLY']?.split(',');
   await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
   await k.recentFifty();
+  const readOnly = Bun.env['IOS_PRESS_READ_ONLY'] === '1';
+  if (!readOnly && (!only || only.includes('pressed look'))) await pressedLook(d, k);
   for (const kind of kinds(k).filter((c) => !only || only.includes(c.name))) {
+    const control = await kind.reach();
+    d.report(
+      `press: ${kind.name}, read by VoiceOver as it was`,
+      reading(control) === kind.reads,
+      reading(control),
+    );
+    if (readOnly) continue;
     const press = presser(d, k, kind);
     await pressChecks(d, kind, press);
     await dragChecks(d, kind, press);
