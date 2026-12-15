@@ -63,22 +63,21 @@ export const egwWithSubcommands = Command.make('egw', { query }, (args) =>
     } else {
       yield* lookupReference(parsed);
     }
-  }),
+  }).pipe(Effect.provide(ServiceLayer)),
 ).pipe(
   Command.withSubcommands([
-    egwBooks,
-    egwCatalog,
-    egwDownload,
-    egwStudy,
-    egwSearch,
-    egwLookup,
-    egwCommentary,
-    egwSync,
-    egwRelink,
-    egwReport,
-    egwDaemon,
+    egwBooks.pipe(Command.provide(() => ServiceLayer)),
+    egwCatalog.pipe(Command.provide(() => ServiceLayer)),
+    egwDownload.pipe(Command.provide(() => ServiceLayer)),
+    egwStudy.pipe(Command.provide(() => ServiceLayer)),
+    egwSearch.pipe(Command.provide(() => ServiceLayer)),
+    egwLookup.pipe(Command.provide(() => ServiceLayer)),
+    egwCommentary.pipe(Command.provide(() => ServiceLayer)),
+    egwSync.pipe(Command.provide(() => ServiceLayer)),
+    egwRelink.pipe(Command.provide(() => ServiceLayer)),
+    egwReport.pipe(Command.provide(() => ServiceLayer)),
+    egwDaemon.pipe(Command.provide(() => ServiceLayer)),
     egwAdd,
     egwRemove,
   ]),
-  Command.provide(() => ServiceLayer),
 );
