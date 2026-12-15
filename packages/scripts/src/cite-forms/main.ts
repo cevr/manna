@@ -45,6 +45,10 @@ const SEED = 1;
 const VERSION = 1;
 const PER_BOOK = 200;
 const ROMAN_COUNT = 300;
+/** The fresh held-out of round 2: a new seed, a hundred paragraphs a book, none in the
+ *  first sample, so no rule was ever read against them. The first sample is all dev. */
+const FRESH_SEED = 2;
+const FRESH_PER_BOOK = 100;
 /** The Present Truth, vol. 14: the one source in the corpus that prints Roman chapters at
  *  scale, with no platform links. */
 const ROMAN_BOOK = 12445;
@@ -109,11 +113,12 @@ const drawn = (
   paragraphs: readonly Paragraph[],
   book: number,
   count: number,
+  seed = SEED,
 ): readonly Paragraph[] =>
   paragraphs
     .map((paragraph) => ({
       paragraph,
-      rank: fnvHex(`${String(SEED)}:${String(book)}:${paragraph.ref}`),
+      rank: fnvHex(`${String(seed)}:${String(book)}:${paragraph.ref}`),
     }))
     .toSorted(
       (a, b) => a.rank.localeCompare(b.rank) || a.paragraph.ref.localeCompare(b.paragraph.ref),
@@ -197,7 +202,49 @@ const freeze = Effect.fn('citeForms.freeze')(function* (db: string, bible: strin
   );
 });
 
-/** The sample's files, each checked against the lock's sum. */
+/** Draws the fresh held-out once, from the same books by a new seed and none of the first
+ *  sample's paragraphs, and writes it with its own lock; a second run refuses. */
+const freezeFresh = Effect.fn('citeForms.freezeFresh')(function* (db: string) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  if (yield* fs.exists(path.join(SAMPLE_DIR, 'fresh-lock.txt')))
+    return yield* fail(`${SAMPLE_DIR}/fresh-lock.txt exists: the fresh held-out is frozen`);
+  const first = new Set(
+    (yield* Effect.forEach(
+      lines(yield* fs.readFileString(path.join(SAMPLE_DIR, 'sample.jsonl'))),
+      (line) => decodeSample(line),
+    )).map((row) => row.ref),
+  );
+  const rows = yield* withCorpus(db, (database) =>
+    Effect.sync(() =>
+      BOOKS.flatMap(([book]) =>
+        drawn(
+          linkedParagraphs(database, book).filter((paragraph) => !first.has(paragraph.ref)),
+          book,
+          FRESH_PER_BOOK,
+          FRESH_SEED,
+        ).map((paragraph) =>
+          encodeSample({
+            split: 'held-out',
+            book,
+            ref: paragraph.ref,
+            sum: fnvHex(platformLinks(paragraph.nodes).text),
+          }),
+        ),
+      ),
+    ),
+  );
+  yield* fs.writeFileString(path.join(SAMPLE_DIR, 'fresh.jsonl'), `${rows.join('\n')}\n`);
+  const sum = yield* sha256Of(path.join(SAMPLE_DIR, 'fresh.jsonl'));
+  yield* fs.writeFileString(
+    path.join(SAMPLE_DIR, 'fresh-lock.txt'),
+    [`cite-forms v2`, `seed ${String(FRESH_SEED)}`, `sha256 ${sum} fresh.jsonl`].join('\n') + '\n',
+  );
+  yield* Console.log(`froze ${String(rows.length)} fresh held-out paragraphs in ${SAMPLE_DIR}`);
+});
+
+/** The sample's files, each checked against its lock's sum: the first sample's paragraphs
+ *  all dev, the fresh ones held-out, the Roman stratum as split at its freeze. */
 const loadSample = Effect.fn('citeForms.loadSample')(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -207,11 +254,23 @@ const loadSample = Effect.fn('citeForms.loadSample')(function* () {
     if (!lock.includes(`sha256 ${sum} ${file}`))
       return yield* fail(`${file} changed since sample/lock.txt`);
   }
+  const freshLock = lines(yield* fs.readFileString(path.join(SAMPLE_DIR, 'fresh-lock.txt')));
+  if (
+    !freshLock.includes(
+      `sha256 ${yield* sha256Of(path.join(SAMPLE_DIR, 'fresh.jsonl'))} fresh.jsonl`,
+    )
+  )
+    return yield* fail('fresh.jsonl changed since sample/fresh-lock.txt');
+  const first = yield* Effect.forEach(
+    lines(yield* fs.readFileString(path.join(SAMPLE_DIR, 'sample.jsonl'))),
+    (line) => decodeSample(line),
+  );
+  const fresh = yield* Effect.forEach(
+    lines(yield* fs.readFileString(path.join(SAMPLE_DIR, 'fresh.jsonl'))),
+    (line) => decodeSample(line),
+  );
   return {
-    linked: yield* Effect.forEach(
-      lines(yield* fs.readFileString(path.join(SAMPLE_DIR, 'sample.jsonl'))),
-      (line) => decodeSample(line),
-    ),
+    linked: [...first.map((row) => ({ ...row, split: 'dev' as const })), ...fresh],
     roman: yield* Effect.forEach(
       lines(yield* fs.readFileString(path.join(SAMPLE_DIR, 'roman.jsonl'))),
       (line) => decodeRoman(line),
@@ -420,6 +479,10 @@ const measure = Effect.fn('citeForms.measure')(function* (
   yield* Console.log(`\n# ${list.value} items\n${listed(scored[set], split, kinds).join('\n')}`);
 });
 
+const freshFlag = Flag.Boolean('freeze-fresh').pipe(
+  Flag.withDefault(false),
+  Flag.withDescription('Draw the fresh held-out and write it with its lock (once)'),
+);
 const freezeFlag = Flag.Boolean('freeze').pipe(
   Flag.withDefault(false),
   Flag.withDescription('Draw the sample and write it with its lock (once)'),
@@ -437,13 +500,14 @@ const listFlag = Flag.String('list').pipe(
 
 const command = Command.make(
   'cite-forms',
-  { freeze: freezeFlag, db: dbFlag, list: listFlag },
+  { freeze: freezeFlag, freezeFresh: freshFlag, db: dbFlag, list: listFlag },
   (args) =>
     Effect.gen(function* () {
       const path = yield* Path.Path;
       const home = yield* Config.String('HOME');
       const db = Option.getOrElse(args.db, () => path.join(home, '.bible', 'egw-paragraphs.db'));
       if (args.freeze) return yield* freeze(db, path.join(home, '.bible', 'bible.db'));
+      if (args.freezeFresh) return yield* freezeFresh(db);
       yield* measure(db, path.join(home, '.bible', 'bible.db'), args.list);
     }).pipe(
       Effect.tapErrorTag('MeasureFailed', (error) => Console.error(`cite-forms: ${error.message}`)),
