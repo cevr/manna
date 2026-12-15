@@ -3,7 +3,7 @@ import { readCitations } from '@manna/core/local-book';
 import { Option } from 'effect';
 
 import { blindTokens, oracleLinks, romanValue } from './oracle.ts';
-import { scoreParagraph } from './score.ts';
+import { classesOf, scoreParagraph } from './score.ts';
 import { quotes, sharedRun } from './verse.ts';
 import { platformLinks } from './spans.ts';
 
@@ -70,5 +70,36 @@ describe('the verse-text check', () => {
     const verse = '9 And Enos lived ninety years, and begat Cainan:';
     expect(sharedRun('“And Enos lived ninety years, and begat Cainan.” v. 9.', verse)).toBe(8);
     expect(quotes('Enos lived long', verse)).toBe(false);
+  });
+});
+
+describe('classesOf', () => {
+  it('calls a citation explicit when it prints its book or continues a list that does', () => {
+    const text = 'See Rom. 8:1, 4; 9:3 and verse 14, then chap. 5:2, 3:5, 2 Cor. 1:1 and Ps. 23.';
+    let cursor = 0;
+    const spans = [
+      'Rom. 8:1',
+      '4',
+      '9:3',
+      'verse 14',
+      'chap. 5:2',
+      '3:5',
+      '2 Cor. 1:1',
+      'Ps. 23',
+    ].map((printed) => {
+      const start = text.indexOf(printed, cursor);
+      cursor = start + printed.length;
+      return { start, end: cursor, printed };
+    });
+    expect(classesOf(text, spans)).toEqual([
+      'explicit',
+      'explicit',
+      'explicit',
+      'relative',
+      'relative',
+      'relative',
+      'explicit',
+      'explicit',
+    ]);
   });
 });

@@ -42,7 +42,7 @@ const fail = (message: string) => Effect.fail(MeasureFailed.make({ message }));
 /** Where the frozen sample lives: beside this file. */
 const SAMPLE_DIR = new URL('./sample', import.meta.url).pathname;
 const SEED = 1;
-const VERSION = 1;
+const VERSION = 2;
 const PER_BOOK = 200;
 const ROMAN_COUNT = 300;
 /** The fresh held-out of round 2: a new seed, a hundred paragraphs a book, none in the
@@ -319,12 +319,10 @@ const scoreOne = (
   if (roman) textOf = (at: Paragraph) => at.text;
   const text = textOf(paragraph);
   if (fnvHex(text) !== row.sum) return fail(`${row.ref} text changed since the freeze`);
-  const scored = scoreParagraph(
-    text,
-    truthOf(paragraph, text),
+  const reading =
     readingIn(database, row.book, textOf, verseText).get(row.ref) ??
-      readOne(paragraph, Option.none(), textOf, verseText),
-  );
+    readOne(paragraph, Option.none(), textOf, verseText);
+  const scored = scoreParagraph(text, truthOf(paragraph, text), reading, unlinkedOf(reading));
   let blind: Scored['blind'] = [];
   if (roman) blind = blindTokens(text);
   return Effect.succeed({
@@ -335,6 +333,14 @@ const scoreOne = (
     blind,
     text,
   });
+};
+
+/** The relative citations a reading left unlinked and reported, where they lie. */
+const unlinkedOf = (
+  reading: CitationReading,
+): readonly { readonly start: number; readonly end: number; readonly printed: string }[] => {
+  if ('unlinked' in reading && Array.isArray(reading.unlinked)) return reading.unlinked;
+  return [];
 };
 
 /** What the verse text shows of one finding: a wrong link whose paragraph quotes the reader's
@@ -375,6 +381,68 @@ const shownRow = (bible: Database, name: string, items: readonly Scored[]): stri
   return `verse text, ${name}: wrong it shows the platform's link wrong ${String(platform)}, the reader's wrong ${String(counts.get('reader') ?? 0)}; extra it shows right ${String(extraRight)}; wrong+extra not shown right ${String(left)} / made ${share}`;
 };
 
+const met = (part: number, whole: number, bound: number): string => {
+  if (whole === 0) return `- (bound ${String(bound)}%)`;
+  const share = (100 * part) / whole;
+  let verdict = 'NOT MET';
+  if (share < bound) verdict = 'met';
+  return `${share.toFixed(2)}% (bound < ${String(bound)}%: ${verdict})`;
+};
+
+/** One half's explicit and relative tables, with the bounds of round 2's law: the platform's
+ *  links the verse text shows wrong and the extras it shows right are taken out first. */
+const splitRows = (bible: Database, name: string, items: readonly Scored[]): readonly string[] => {
+  const tally = sum(items);
+  const shown = {
+    explicit: { platform: 0, extraRight: 0 },
+    relative: { platform: 0, extraRight: 0 },
+  };
+  for (const item of items)
+    for (const finding of item.findings) {
+      const verdict = shownBy(bible, item.text, finding);
+      if (verdict === 'platform') shown[finding.kind2].platform += 1;
+      if (verdict === 'extra-right') shown[finding.kind2].extraRight += 1;
+    }
+  const row = (cls: 'explicit' | 'relative') => {
+    const at = tally[cls];
+    return `${cls}: platform links ${String(at.truth)}  made ${String(at.made)}  right ${String(at.right)}  wrong ${String(at.wrong)} (platform's shown wrong ${String(shown[cls].platform)})  extra ${String(at.extra)} (shown right ${String(shown[cls].extraRight)})  missed ${String(at.missed)} (silent ${String(at.silent)})`;
+  };
+  const wrongOf = (cls: 'explicit' | 'relative') =>
+    tally[cls].wrong - shown[cls].platform + tally[cls].extra - shown[cls].extraRight;
+  return [
+    `## ${name}: explicit and relative`,
+    row('explicit'),
+    `  explicit wrong+extra / made ${met(wrongOf('explicit'), tally.explicit.made, 0.5)}`,
+    `  explicit missed / platform's explicit ${met(tally.explicit.missed, tally.explicit.truth, 1.5)}`,
+    row('relative'),
+    `  relative wrong (each extra not shown right counted wrong) / made ${met(wrongOf('relative'), tally.relative.made, 2)}`,
+    `  relative citations left unlinked and reported ${String(tally.unlinked)}, of them the platform links ${String(tally.unlinkedLinked)}`,
+  ];
+};
+
+/** One half's relative extras the verse text does not show right, forty drawn by a seed for
+ *  an eye check. */
+const extraSample = (bible: Database, items: readonly Scored[]): readonly string[] =>
+  items
+    .flatMap((item) =>
+      item.findings
+        .filter(
+          (finding) =>
+            finding.kind === 'extra' &&
+            finding.kind2 === 'relative' &&
+            shownBy(bible, item.text, finding) !== 'extra-right',
+        )
+        .map((finding) => ({
+          rank: fnvHex(
+            `extras:${String(FRESH_SEED)}:${item.ref}:${finding.printed}:${finding.reader}`,
+          ),
+          line: `  extra ${item.code} ${item.ref}: "${finding.printed}" reader ${finding.reader} | …${item.text.slice(Math.max(0, item.text.indexOf(finding.printed) - 160), item.text.indexOf(finding.printed)).replaceAll('\n', ' ')}⟦${finding.printed}⟧`,
+        })),
+    )
+    .toSorted((a, b) => a.rank.localeCompare(b.rank))
+    .slice(0, 40)
+    .map((entry) => entry.line);
+
 const sum = (items: readonly Scored[]) =>
   items.reduce((total, item) => add(total, item.tally), EMPTY);
 
@@ -399,7 +467,7 @@ const listed = (items: readonly Scored[], split: Split, kinds: ReadonlySet<strin
         .filter((finding) => kinds.has(finding.kind))
         .map(
           (finding) =>
-            `  ${finding.kind} ${item.code} ${item.ref}: "${finding.printed}" truth ${finding.truth} reader ${finding.reader}`,
+            `  ${finding.kind} ${finding.kind2} ${item.code} ${item.ref}: "${finding.printed}" truth ${finding.truth} reader ${finding.reader}`,
         ),
     );
 
@@ -452,12 +520,24 @@ const measure = Effect.fn('citeForms.measure')(function* (
       ),
     ),
   );
+  const splitTables = yield* withCorpus(bible, (database) =>
+    Effect.sync(() =>
+      (['dev', 'held-out'] as const).flatMap((half) =>
+        splitRows(
+          database,
+          `platform-linked, ${half}`,
+          scored.linked.filter((item) => item.split === half),
+        ),
+      ),
+    ),
+  );
   const dropped = sample.roman.reduce((total, row) => total + row.dropped, 0);
   yield* Console.log(
     [
       `cite-forms v${String(VERSION)}: ${String(sample.linked.length)} platform-linked paragraphs from ${String(BOOKS.length)} books, ${String(sample.roman.length)} Roman paragraphs (PTUK vol. 14, oracle; ${String(dropped)} oracle verses not in the KJV left out)`,
       ...report('platform-linked', scored.linked),
       ...shown,
+      ...splitTables,
       ...BOOKS.map(([book, code]) => {
         const tally = sum(scored.linked.filter((item) => item.code === code));
         return `  ${code} (${String(book)}): made ${String(tally.made)} right ${String(tally.right)} wrong ${String(tally.wrong)} extra ${String(tally.extra)} missed ${String(tally.missed)} silent ${String(tally.silent)} noise ${String(tally.noise)}`;
@@ -477,6 +557,31 @@ const measure = Effect.fn('citeForms.measure')(function* (
     );
   const kinds = new Set(['wrong', 'extra', 'missed', 'silent', 'noise', 'unparsed']);
   yield* Console.log(`\n# ${list.value} items\n${listed(scored[set], split, kinds).join('\n')}`);
+  if (set !== 'linked') return;
+  const items = scored.linked.filter((item) => item.split === split);
+  const platformWrong = yield* withCorpus(bible, (database) =>
+    Effect.sync(() =>
+      items.flatMap((item) =>
+        item.findings
+          .filter((finding) => shownBy(database, item.text, finding) === 'platform')
+          .map(
+            (finding) =>
+              `  ${finding.kind2} ${item.code} ${item.ref}: "${finding.printed}" platform ${finding.truth} reader ${finding.reader}`,
+          ),
+      ),
+    ),
+  );
+  const sampled = yield* withCorpus(bible, (database) =>
+    Effect.sync(() => extraSample(database, items)),
+  );
+  yield* Console.log(
+    [
+      `\n# ${list.value}: the platform's links the verse text shows wrong`,
+      ...platformWrong,
+      `\n# ${list.value}: forty relative extras for the eye, by seed ${String(FRESH_SEED)}`,
+      ...sampled,
+    ].join('\n'),
+  );
 });
 
 const freshFlag = Flag.Boolean('freeze-fresh').pipe(
