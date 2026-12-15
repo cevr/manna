@@ -13,6 +13,7 @@ export interface Paragraph {
   readonly puborder: number;
   readonly text: string;
   readonly nodes: string;
+  readonly table: boolean;
 }
 
 const Rows = Schema.Array(
@@ -21,6 +22,7 @@ const Rows = Schema.Array(
     puborder: Schema.Finite,
     content_text: Schema.String,
     nodes_json: Schema.String,
+    element_type: Schema.NullOr(Schema.String),
   }),
 );
 const decodeRows = Schema.decodeUnknownSync(Rows);
@@ -35,9 +37,10 @@ const paragraphsOf = (
     puborder: row.puborder,
     text: row.content_text,
     nodes: row.nodes_json,
+    table: row.element_type === 'table',
   }));
 
-const COLUMNS = 'ref_code, puborder, content_text, nodes_json';
+const COLUMNS = 'ref_code, puborder, content_text, nodes_json, element_type';
 
 /** A database file opened read-only and immutable, so no byte of it or its side files moves. */
 export const withCorpus = <A, E>(
@@ -106,8 +109,39 @@ export const readInContext = (
     CONTEXT,
   ).toReversed();
   let place: Option.Option<CitationPlace> = Option.none();
-  for (const earlier of before) place = readCitations(textOf(earlier), place).place;
-  return readCitations(textOf(paragraph), place);
+  for (const earlier of before) place = readOne(earlier, place, textOf).place;
+  return readOne(paragraph, place, textOf);
+};
+
+/** One paragraph read as the tool reads it: a table row by row with no chapter carried in or
+ *  out, the citations' spans moved to where each row starts; any other from `place`. */
+export const readOne = (
+  paragraph: Paragraph,
+  place: Option.Option<CitationPlace>,
+  textOf: (at: Paragraph) => string,
+): CitationReading => {
+  const text = textOf(paragraph);
+  if (!paragraph.table) return readCitations(text, place);
+  let offset = 0;
+  const rows = text.split('\n').map((line) => {
+    const reading = readCitations(line, Option.none());
+    const at = offset;
+    offset += line.length + 1;
+    return {
+      ...reading,
+      citations: reading.citations.map((citation) => ({
+        ...citation,
+        start: citation.start + at,
+        end: citation.end + at,
+      })),
+    };
+  });
+  return {
+    citations: rows.flatMap((row) => row.citations),
+    unread: rows.flatMap((row) => row.unread),
+    nodes: rows.flatMap((row) => row.nodes),
+    place,
+  };
 };
 
 /** Whether the KJV in a bible.db holds a verse. */

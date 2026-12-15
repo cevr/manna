@@ -22,6 +22,7 @@ interface RawNode {
   readonly _tag?: string;
   readonly text?: string;
   readonly title?: string;
+  readonly tag?: string;
   readonly children?: readonly RawNode[];
 }
 
@@ -29,6 +30,7 @@ const RawNode: Schema.Codec<RawNode> = Schema.Struct({
   _tag: Schema.optionalKey(Schema.String),
   text: Schema.optionalKey(Schema.String),
   title: Schema.optionalKey(Schema.String),
+  tag: Schema.optionalKey(Schema.String),
   children: Schema.optionalKey(Schema.Array(Schema.suspend((): Schema.Codec<RawNode> => RawNode))),
 });
 const decodeNodes = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Array(RawNode)));
@@ -63,7 +65,8 @@ const textOf = (node: RawNode): string =>
   );
 
 /** A paragraph's nodes read back into its plain text and the spans of its Scripture links,
- *  each span the characters its link's children print. */
+ *  each span the characters its link's children print. A line break prints a new line and a
+ *  table cell after another in its row a tab, as a local book's table row prints them. */
 export const platformLinks = (nodesJson: string): PlatformParagraph => {
   const nodes = decodeNodes(nodesJson);
   const links: PlatformLink[] = [];
@@ -86,6 +89,12 @@ export const platformLinks = (nodesJson: string): PlatformParagraph => {
       text += textOf(node);
       return;
     }
+    if (node._tag === 'LineBreak') {
+      text += '\n';
+      return;
+    }
+    if ((node.tag === 'td' || node.tag === 'th') && text.length > 0 && !text.endsWith('\n'))
+      text += '\t';
     for (const child of node.children ?? []) walk(child);
   };
   for (const node of nodes) walk(node);
