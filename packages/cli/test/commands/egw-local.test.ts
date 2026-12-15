@@ -1,4 +1,5 @@
 import { BunServices } from '@effect/platform-bun';
+import * as EGWDbBun from '@manna/core/egw-db/bun';
 import { writeLocalBook, type LocalBook } from '@manna/core/local-book';
 import { Cause, ConfigProvider, Effect, Exit, FileSystem, Layer, Logger, Runtime } from 'effect';
 import { FetchHttpClient } from 'effect/http';
@@ -61,5 +62,43 @@ describe('manna egw add and remove with --db', () => {
       expect(yield* fs.exists(db)).toBe(true);
       expect(yield* fs.exists(`${home}/.bible`)).toBe(false);
     }).pipe(Effect.provide(BunServices.layer)),
+  );
+
+  it.scoped(
+    'a dry run leaves the database byte-equal and creates none, and remove creates none',
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'egw-local-dry-' });
+        const home = `${dir}/home`;
+        yield* fs.makeDirectory(home);
+        const folder = `${dir}/book`;
+        yield* writeLocalBook(folder, book);
+        const sha = (path: string) =>
+          Effect.map(fs.readFile(path), (bytes) =>
+            new Bun.CryptoHasher('sha256').update(bytes).digest('hex'),
+          );
+
+        const absent = `${dir}/absent.db`;
+        const dryAbsent = yield* run(home, ['add', folder, '--db', absent, '--dry-run']);
+        const removeAbsent = yield* run(home, ['remove', 'TEST89', '--db', absent]);
+        expect(Exit.isSuccess(dryAbsent)).toBe(true);
+        expect(Exit.isFailure(removeAbsent)).toBe(true);
+        expect(yield* fs.exists(absent)).toBe(false);
+
+        const db = `${dir}/corpus.db`;
+        yield* Effect.scoped(Layer.build(EGWDbBun.layerBunWithClient(db)));
+        const empty = yield* sha(db);
+        const dryFirst = yield* run(home, ['add', folder, '--db', db, '--dry-run']);
+        expect(Exit.isSuccess(dryFirst)).toBe(true);
+        expect(yield* sha(db)).toBe(empty);
+
+        expect(Exit.isSuccess(yield* run(home, ['add', folder, '--db', db]))).toBe(true);
+        const added = yield* sha(db);
+        const dryAgain = yield* run(home, ['add', folder, '--db', db, '--dry-run']);
+        expect(Exit.isSuccess(dryAgain)).toBe(true);
+        expect(yield* sha(db)).toBe(added);
+        expect(yield* fs.exists(`${home}/.bible`)).toBe(false);
+      }).pipe(Effect.provide(BunServices.layer)),
   );
 });

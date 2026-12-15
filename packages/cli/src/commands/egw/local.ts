@@ -38,17 +38,52 @@ const printRefusal = (error: { readonly message: string }) =>
   );
 
 /** The paragraph database `--db` names, else the one every egw command reads. */
+const databasePath = Effect.fn('LocalBook.databasePath')(function* (path: Option.Option<string>) {
+  const paths = yield* Path.Path;
+  const home = yield* Config.String('HOME').pipe(Config.withDefault('.'));
+  const configured = yield* Config.String('EGW_PARAGRAPH_DB').pipe(
+    Config.withDefault(paths.join(home, '.bible', 'egw-paragraphs.db')),
+  );
+  return paths.resolve(Option.getOrElse(path, () => configured));
+});
+
+/** The database service and its SQL client over that database, to write. */
 const databaseLayer = (path: Option.Option<string>) =>
   Layer.unwrap(
-    Effect.gen(function* () {
-      const paths = yield* Path.Path;
-      const home = yield* Config.String('HOME').pipe(Config.withDefault('.'));
-      const configured = yield* Config.String('EGW_PARAGRAPH_DB').pipe(
-        Config.withDefault(paths.join(home, '.bible', 'egw-paragraphs.db')),
-      );
-      const filename = paths.resolve(Option.getOrElse(path, () => configured));
-      return EGWDbBun.layerBunWithClient(filename).pipe(Layer.provideMerge(BunCrypto.layer));
-    }),
+    Effect.map(databasePath(path), (filename) =>
+      EGWDbBun.layerBunWithClient(filename).pipe(Layer.provideMerge(BunCrypto.layer)),
+    ),
+  ).pipe(Layer.provide(BunServices.layer));
+
+/** A client that only reads that database (a dry run): the file stays byte-equal,
+ *  and none is created where none is. */
+const readOnlyLayer = (path: Option.Option<string>) =>
+  Layer.unwrap(
+    Effect.map(databasePath(path), (filename) =>
+      EGWDbBun.layerBunExistingClient(filename, { readonly: true }).pipe(
+        Layer.merge(BunCrypto.layer),
+      ),
+    ),
+  ).pipe(Layer.provide(BunServices.layer));
+
+/** The paragraph service a dry run is handed and never reaches, over an
+ *  empty in-memory database of its own. */
+const scratchService = Layer.fresh(EGWDbBun.layerBun(':memory:'));
+
+/** A dry run's database is read-only and its paragraph service runs over
+ *  an empty in-memory database the dry run never touches; an add writes. */
+const addLayer = (args: { readonly db: Option.Option<string>; readonly dryRun: boolean }) => {
+  if (!args.dryRun) return databaseLayer(args.db);
+  return Layer.merge(readOnlyLayer(args.db), scratchService);
+};
+
+/** The client `remove` writes through; where no database exists, an empty
+ *  in-memory one, so the refusal creates no file. */
+const removeLayer = (path: Option.Option<string>) =>
+  Layer.unwrap(
+    Effect.map(databasePath(path), (filename) =>
+      EGWDbBun.layerBunExistingClient(filename, { readonly: false }),
+    ),
   ).pipe(Layer.provide(BunServices.layer));
 
 const addLines = (report: LocalBookAddReport): readonly string[] => [
@@ -85,7 +120,7 @@ export const egwAdd = Command.make('add', { folder, db: database, dryRun, json }
   Command.withDescription(
     'Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus',
   ),
-  Command.provide((args) => Layer.merge(databaseLayer(args.db), BunServices.layer)),
+  Command.provide((args) => Layer.merge(addLayer(args), BunServices.layer)),
 );
 
 const code = Argument.String('code').pipe(Argument.withDescription("The local book's code"));
@@ -104,5 +139,5 @@ export const egwRemove = Command.make('remove', { code, db: database, json }, (a
   }).pipe(Effect.catchTag('LocalBookRefusedError', printRefusal)),
 ).pipe(
   Command.withDescription('Remove a book that egw add added; a library book is refused'),
-  Command.provide((args) => databaseLayer(args.db)),
+  Command.provide((args) => Layer.merge(removeLayer(args.db), BunServices.layer)),
 );
