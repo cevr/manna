@@ -6,7 +6,7 @@ import {
   removeLocalBook,
   type LocalBookAddReport,
 } from '@manna/core/local-book';
-import { Config, Console, Effect, Layer, Option, Path } from 'effect';
+import { Config, Console, Effect, Layer, Option, Path, Runtime, Schema } from 'effect';
 import { Argument, Command, Flag } from 'effect/cli';
 
 import { encodeJson } from './format.js';
@@ -21,6 +21,21 @@ const json = Flag.Boolean('json').pipe(
   Flag.withDescription('Output the report as JSON'),
   Flag.withDefault(false),
 );
+
+/** A refusal already printed as its message: the command exits 1 with no
+ *  stack trace. */
+class LocalBookCommandRefused extends Schema.TaggedError<LocalBookCommandRefused>()(
+  'LocalBookCommandRefused',
+  { message: Schema.String },
+) {
+  override readonly [Runtime.errorReported] = false;
+}
+
+/** A local-book refusal printed on stderr as its message alone. */
+const printRefusal = (error: { readonly message: string }) =>
+  Console.error(error.message).pipe(
+    Effect.andThen(Effect.fail(LocalBookCommandRefused.make({ message: error.message }))),
+  );
 
 /** The paragraph database `--db` names, else the one every egw command reads. */
 const databaseLayer = (path: Option.Option<string>) =>
@@ -63,7 +78,9 @@ export const egwAdd = Command.make('add', { folder, db: database, dryRun, json }
       return;
     }
     for (const line of addLines(report)) yield* Console.log(line);
-  }),
+  }).pipe(
+    Effect.catchTags({ LocalBookRefusedError: printRefusal, LocalBookFormatError: printRefusal }),
+  ),
 ).pipe(
   Command.withDescription(
     'Add a local book (book.json + paragraphs.jsonl) to the paragraph corpus',
@@ -84,7 +101,7 @@ export const egwRemove = Command.make('remove', { code, db: database, json }, (a
     yield* Console.log(
       `removed ${report.code} (id ${String(report.bookId)}): ${String(report.paragraphs)} paragraphs, ${String(report.links)} links`,
     );
-  }),
+  }).pipe(Effect.catchTag('LocalBookRefusedError', printRefusal)),
 ).pipe(
   Command.withDescription('Remove a book that egw add added; a library book is refused'),
   Command.provide((args) => databaseLayer(args.db)),

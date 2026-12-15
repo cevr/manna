@@ -1,6 +1,6 @@
 import { BunServices } from '@effect/platform-bun';
 import { writeLocalBook, type LocalBook } from '@manna/core/local-book';
-import { ConfigProvider, Effect, Exit, FileSystem, Layer, Logger } from 'effect';
+import { Cause, ConfigProvider, Effect, Exit, FileSystem, Layer, Logger, Runtime } from 'effect';
 import { FetchHttpClient } from 'effect/http';
 import { Command } from 'effect/cli';
 import { describe, expect, it } from 'effect-bun-test';
@@ -52,6 +52,12 @@ describe('manna egw add and remove with --db', () => {
       expect(Exit.isSuccess(added)).toBe(true);
       expect(Exit.isSuccess(removed)).toBe(true);
       expect(Exit.isFailure(refused)).toBe(true);
+      if (Exit.isFailure(refused)) {
+        const error = Cause.squash(refused.cause);
+        expect(error).toBeInstanceOf(Error);
+        expect(String(error)).toContain('no local book has the code NOPE9');
+        expect(Runtime.getErrorReported(error)).toBe(false);
+      }
       expect(yield* fs.exists(db)).toBe(true);
       expect(yield* fs.exists(`${home}/.bible`)).toBe(false);
     }).pipe(Effect.provide(BunServices.layer)),
