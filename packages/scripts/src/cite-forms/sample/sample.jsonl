@@ -24,7 +24,7 @@
 {"split":"dev","book":12861,"ref":"DAR 255.1","sum":"19e1ea2b"}
 {"split":"dev","book":12861,"ref":"DAR 583.5","sum":"04c42ed7"}
 {"split":"held-out","book":12861,"ref":"DAR 583.4","sum":"4c3f0628"}
-{"split":"dev","book":12861,"ref":"DAR 201.2","sum":"a9978057"}
+{"split":"dev","book":12861,"ref":"DAR 201.2","sum":"b3203857"}
 {"split":"dev","book":12861,"ref":"DAR 556.5","sum":"42999bbb"}
 {"split":"dev","book":12861,"ref":"DAR 437.3","sum":"81b78e83"}
 {"split":"held-out","book":12861,"ref":"DAR 754.48","sum":"29a3123a"}
@@ -82,7 +82,7 @@
 {"split":"held-out","book":12861,"ref":"DAR 21.1","sum":"37e5b21c"}
 {"split":"held-out","book":12861,"ref":"DAR 387.2","sum":"3e71cf09"}
 {"split":"held-out","book":12861,"ref":"DAR 756.17","sum":"09415c6c"}
-{"split":"held-out","book":12861,"ref":"DAR 63.1","sum":"0f81cb26"}
+{"split":"held-out","book":12861,"ref":"DAR 63.1","sum":"66e5ab42"}
 {"split":"dev","book":12861,"ref":"DAR 387.1","sum":"dd9338f1"}
 {"split":"dev","book":12861,"ref":"DAR 453.5","sum":"b2b43171"}
 {"split":"dev","book":12861,"ref":"DAR 14.6","sum":"012bfbdc"}
@@ -190,7 +190,7 @@
 {"split":"held-out","book":12861,"ref":"DAR 757.23","sum":"c472654d"}
 {"split":"dev","book":12861,"ref":"DAR 197.2","sum":"42852bbb"}
 {"split":"held-out","book":12861,"ref":"DAR 555.1","sum":"d7fa0529"}
-{"split":"held-out","book":12861,"ref":"DAR 197.3","sum":"79919c99"}
+{"split":"held-out","book":12861,"ref":"DAR 197.3","sum":"c9c9e119"}
 {"split":"held-out","book":12861,"ref":"DAR 142.1","sum":"5571b6bb"}
 {"split":"dev","book":12861,"ref":"DAR 757.26","sum":"08497a6f"}
 {"split":"held-out","book":12861,"ref":"DAR 314.2","sum":"cba410ba"}
@@ -400,7 +400,7 @@
 {"split":"held-out","book":932,"ref":"932.340","sum":"8b97418d"}
 {"split":"held-out","book":959,"ref":"959.348","sum":"2d3a9473"}
 {"split":"dev","book":959,"ref":"959.910","sum":"a9ddfa6a"}
-{"split":"dev","book":959,"ref":"959.350","sum":"ff22caae"}
+{"split":"dev","book":959,"ref":"959.350","sum":"28043c1c"}
 {"split":"held-out","book":959,"ref":"959.351","sum":"37793e9c"}
 {"split":"dev","book":959,"ref":"959.804","sum":"831499c3"}
 {"split":"dev","book":959,"ref":"959.819","sum":"b87805b4"}
@@ -466,7 +466,7 @@
 {"split":"held-out","book":959,"ref":"959.445","sum":"cee0e586"}
 {"split":"held-out","book":959,"ref":"959.704","sum":"e5e963ef"}
 {"split":"dev","book":959,"ref":"959.776","sum":"bf04520f"}
-{"split":"held-out","book":959,"ref":"959.474","sum":"81c6a584"}
+{"split":"held-out","book":959,"ref":"959.474","sum":"36db888c"}
 {"split":"dev","book":959,"ref":"959.707","sum":"a4db38c9"}
 {"split":"held-out","book":959,"ref":"959.443","sum":"b6d0b75c"}
 {"split":"dev","book":959,"ref":"959.770","sum":"0ff7183d"}
@@ -476,7 +476,7 @@
 {"split":"held-out","book":959,"ref":"959.788","sum":"c7d65f3a"}
 {"split":"held-out","book":959,"ref":"959.708","sum":"94f9d66f"}
 {"split":"dev","book":959,"ref":"959.772","sum":"5d9f8aaf"}
-{"split":"held-out","book":959,"ref":"959.160","sum":"a942f159"}
+{"split":"held-out","book":959,"ref":"959.160","sum":"51096591"}
 {"split":"held-out","book":959,"ref":"959.1019","sum":"395cdff4"}
 {"split":"dev","book":959,"ref":"959.631","sum":"5c8cf70a"}
 {"split":"dev","book":959,"ref":"959.167","sum":"585419c4"}
@@ -639,7 +639,7 @@
 {"split":"held-out","book":1446,"ref":"1446.780","sum":"dec8d3bf"}
 {"split":"held-out","book":1446,"ref":"1446.1053","sum":"7f27b001"}
 {"split":"dev","book":1446,"ref":"1446.903","sum":"bf340f53"}
-{"split":"dev","book":1446,"ref":"1446.1043","sum":"c4de3e07"}
+{"split":"dev","book":1446,"ref":"1446.1043","sum":"05e0e0d1"}
 {"split":"held-out","book":1446,"ref":"1446.902","sum":"55cf98a7"}
 {"split":"held-out","book":1446,"ref":"1446.1042","sum":"bcbde3dc"}
 {"split":"dev","book":1446,"ref":"1446.974","sum":"498741e3"}
@@ -799,7 +799,7 @@
 {"split":"held-out","book":1446,"ref":"1446.227","sum":"8b5a784c"}
 {"split":"dev","book":1446,"ref":"1446.1601","sum":"0d200166"}
 {"split":"held-out","book":1640,"ref":"1640.889","sum":"45a75045"}
-{"split":"dev","book":1640,"ref":"1640.1098","sum":"07c4e178"}
+{"split":"dev","book":1640,"ref":"1640.1098","sum":"f940afd8"}
 {"split":"dev","book":1640,"ref":"1640.695","sum":"e8f7d04b"}
 {"split":"dev","book":1640,"ref":"1640.655","sum":"36590785"}
 {"split":"held-out","book":1640,"ref":"1640.814","sum":"92910beb"}
@@ -977,7 +977,7 @@
 {"split":"dev","book":1640,"ref":"1640.967","sum":"24f45fdf"}
 {"split":"dev","book":1640,"ref":"1640.860","sum":"fa9150b2"}
 {"split":"dev","book":1640,"ref":"1640.806","sum":"bddf73c5"}
-{"split":"held-out","book":1640,"ref":"1640.1015","sum":"716d5797"}
+{"split":"held-out","book":1640,"ref":"1640.1015","sum":"97e17675"}
 {"split":"dev","book":1640,"ref":"1640.864","sum":"2e36ef80"}
 {"split":"held-out","book":1640,"ref":"1640.876","sum":"514da052"}
 {"split":"dev","book":1640,"ref":"1640.871","sum":"e74b2221"}
@@ -1067,7 +1067,7 @@
 {"split":"held-out","book":1653,"ref":"1653.83","sum":"dded37ea"}
 {"split":"dev","book":1653,"ref":"1653.93","sum":"aaab1986"}
 {"split":"dev","book":1653,"ref":"1653.1410","sum":"a9d87214"}
-{"split":"dev","book":1653,"ref":"1653.2965","sum":"44f70260"}
+{"split":"dev","book":1653,"ref":"1653.2965","sum":"30008e27"}
 {"split":"dev","book":1653,"ref":"1653.3762","sum":"a701d805"}
 {"split":"dev","book":1653,"ref":"1653.28","sum":"b237f653"}
 {"split":"held-out","book":1653,"ref":"1653.3648","sum":"1caabb80"}
@@ -1115,7 +1115,7 @@
 {"split":"held-out","book":1653,"ref":"1653.2993","sum":"3678daa6"}
 {"split":"dev","book":1653,"ref":"1653.2983","sum":"7ac426da"}
 {"split":"held-out","book":1653,"ref":"1653.2982","sum":"5133f017"}
-{"split":"dev","book":1653,"ref":"1653.3799","sum":"d65bbfb5"}
+{"split":"dev","book":1653,"ref":"1653.3799","sum":"e20dab0d"}
 {"split":"dev","book":1653,"ref":"1653.648","sum":"951f0cd2"}
 {"split":"held-out","book":1653,"ref":"1653.649","sum":"a3494faf"}
 {"split":"dev","book":1653,"ref":"1653.2996","sum":"4eec8442"}
@@ -1144,7 +1144,7 @@
 {"split":"dev","book":1653,"ref":"1653.2835","sum":"79f39785"}
 {"split":"dev","book":1653,"ref":"1653.3427","sum":"6d6d11ca"}
 {"split":"held-out","book":1653,"ref":"1653.2834","sum":"fd8bb0ab"}
-{"split":"dev","book":1653,"ref":"1653.3793","sum":"552d9f83"}
+{"split":"dev","book":1653,"ref":"1653.3793","sum":"a32084bb"}
 {"split":"dev","book":1653,"ref":"1653.1537","sum":"de77e3ab"}
 {"split":"dev","book":1653,"ref":"1653.3414","sum":"523437c8"}
 {"split":"dev","book":1653,"ref":"1653.510","sum":"f90b228e"}
@@ -1229,7 +1229,7 @@
 {"split":"held-out","book":1645,"ref":"1645.7095","sum":"6ddf0166"}
 {"split":"dev","book":1645,"ref":"1645.4187","sum":"44591b8a"}
 {"split":"dev","book":1645,"ref":"1645.3843","sum":"5ed4159e"}
-{"split":"dev","book":1645,"ref":"1645.6615","sum":"045457c6"}
+{"split":"dev","book":1645,"ref":"1645.6615","sum":"97802e4e"}
 {"split":"held-out","book":1645,"ref":"1645.6689","sum":"584afc2a"}
 {"split":"dev","book":1645,"ref":"1645.4871","sum":"a1b6ce9d"}
 {"split":"held-out","book":1645,"ref":"1645.3185","sum":"295d1e9c"}
@@ -1259,7 +1259,7 @@
 {"split":"dev","book":1645,"ref":"1645.4604","sum":"7b5108f9"}
 {"split":"dev","book":1645,"ref":"1645.7098","sum":"1fb06484"}
 {"split":"held-out","book":1645,"ref":"1645.4184","sum":"5fd490cb"}
-{"split":"held-out","book":1645,"ref":"1645.6616","sum":"de09eb53"}
+{"split":"held-out","book":1645,"ref":"1645.6616","sum":"50d307d3"}
 {"split":"dev","book":1645,"ref":"1645.6684","sum":"b878113c"}
 {"split":"dev","book":1645,"ref":"1645.4820","sum":"1ad2db81"}
 {"split":"dev","book":1645,"ref":"1645.4868","sum":"8ff526ca"}
@@ -1331,7 +1331,7 @@
 {"split":"held-out","book":1645,"ref":"1645.3158","sum":"56cf8ed1"}
 {"split":"dev","book":1645,"ref":"1645.1010","sum":"1dc77e7f"}
 {"split":"dev","book":1645,"ref":"1645.5267","sum":"ea94b552"}
-{"split":"dev","book":1645,"ref":"1645.4129","sum":"00bfff41"}
+{"split":"dev","book":1645,"ref":"1645.4129","sum":"c3343ebd"}
 {"split":"held-out","book":1645,"ref":"1645.2564","sum":"4162c425"}
 {"split":"held-out","book":1645,"ref":"1645.4847","sum":"b9c4d63a"}
 {"split":"dev","book":1645,"ref":"1645.4857","sum":"6aae299c"}
@@ -1798,203 +1798,203 @@
 {"split":"dev","book":1518,"ref":"1518.949","sum":"086d93b2"}
 {"split":"held-out","book":1518,"ref":"1518.931","sum":"12921520"}
 {"split":"dev","book":1518,"ref":"1518.3005","sum":"c3d2d1f0"}
-{"split":"dev","book":1237,"ref":"SSP 237.1","sum":"3e326a67"}
-{"split":"held-out","book":1237,"ref":"SSP 151.1","sum":"2d500852"}
-{"split":"dev","book":1237,"ref":"SSP 363.1","sum":"bd3b2e26"}
-{"split":"dev","book":1237,"ref":"SSP 21.2","sum":"772f23f0"}
-{"split":"held-out","book":1237,"ref":"SSP 343.2","sum":"adb4fd70"}
+{"split":"dev","book":1237,"ref":"SSP 237.1","sum":"89634253"}
+{"split":"held-out","book":1237,"ref":"SSP 151.1","sum":"4381d498"}
+{"split":"dev","book":1237,"ref":"SSP 363.1","sum":"7b053c54"}
+{"split":"dev","book":1237,"ref":"SSP 21.2","sum":"8e1984c8"}
+{"split":"held-out","book":1237,"ref":"SSP 343.2","sum":"d59fe95e"}
 {"split":"dev","book":1237,"ref":"SSP 338.1","sum":"f27287ee"}
-{"split":"held-out","book":1237,"ref":"SSP 160.3","sum":"7a58ccbf"}
-{"split":"held-out","book":1237,"ref":"SSP 354.2","sum":"b947f9d8"}
-{"split":"held-out","book":1237,"ref":"SSP 135.1","sum":"f2168513"}
-{"split":"held-out","book":1237,"ref":"SSP 45.1","sum":"b5266d18"}
-{"split":"held-out","book":1237,"ref":"SSP 161.2","sum":"c4fb0bea"}
-{"split":"held-out","book":1237,"ref":"SSP 146.1","sum":"4a71cc20"}
-{"split":"held-out","book":1237,"ref":"SSP 38.1","sum":"ae5e6c64"}
-{"split":"held-out","book":1237,"ref":"SSP 100.1","sum":"40980551"}
-{"split":"dev","book":1237,"ref":"SSP 290.2","sum":"aa85629b"}
-{"split":"held-out","book":1237,"ref":"SSP 330.2","sum":"254f81ba"}
+{"split":"held-out","book":1237,"ref":"SSP 160.3","sum":"ed72b719"}
+{"split":"held-out","book":1237,"ref":"SSP 354.2","sum":"96c79744"}
+{"split":"held-out","book":1237,"ref":"SSP 135.1","sum":"886ca62d"}
+{"split":"held-out","book":1237,"ref":"SSP 45.1","sum":"46ef2a50"}
+{"split":"held-out","book":1237,"ref":"SSP 161.2","sum":"a5c108f8"}
+{"split":"held-out","book":1237,"ref":"SSP 146.1","sum":"d8c6e888"}
+{"split":"held-out","book":1237,"ref":"SSP 38.1","sum":"8210703a"}
+{"split":"held-out","book":1237,"ref":"SSP 100.1","sum":"7fbc51b3"}
+{"split":"dev","book":1237,"ref":"SSP 290.2","sum":"1e7e28e1"}
+{"split":"held-out","book":1237,"ref":"SSP 330.2","sum":"dd77a9aa"}
 {"split":"held-out","book":1237,"ref":"SSP 393.9","sum":"4198ace8"}
-{"split":"dev","book":1237,"ref":"SSP 274.2","sum":"4ac30a89"}
-{"split":"held-out","book":1237,"ref":"SSP 77.2","sum":"0fd2cd2c"}
+{"split":"dev","book":1237,"ref":"SSP 274.2","sum":"f389f541"}
+{"split":"held-out","book":1237,"ref":"SSP 77.2","sum":"665823d4"}
 {"split":"dev","book":1237,"ref":"SSP 77.1","sum":"5661b6b6"}
-{"split":"held-out","book":1237,"ref":"SSP 254.1","sum":"7dcf86f6"}
-{"split":"held-out","book":1237,"ref":"SSP 116.2","sum":"2e0a01c3"}
-{"split":"held-out","book":1237,"ref":"SSP 249.1","sum":"00c76009"}
-{"split":"held-out","book":1237,"ref":"SSP 169.2","sum":"5ebd7be0"}
-{"split":"held-out","book":1237,"ref":"SSP 191.1","sum":"836f848b"}
-{"split":"held-out","book":1237,"ref":"SSP 255.2","sum":"70c4d59c"}
-{"split":"dev","book":1237,"ref":"SSP 286.3","sum":"2f891997"}
-{"split":"held-out","book":1237,"ref":"SSP 46.2","sum":"746c2ba5"}
-{"split":"dev","book":1237,"ref":"SSP 236.2","sum":"a6325bef"}
-{"split":"dev","book":1237,"ref":"SSP 109.3","sum":"49721d63"}
-{"split":"dev","book":1237,"ref":"SSP 90.2","sum":"02d0fbc4"}
-{"split":"held-out","book":1237,"ref":"SSP 57.2","sum":"1c9d8b5e"}
-{"split":"dev","book":1237,"ref":"SSP 201.2","sum":"8ca89737"}
-{"split":"dev","book":1237,"ref":"SSP 143.1","sum":"c44b99c5"}
-{"split":"held-out","book":1237,"ref":"SSP 132.2","sum":"d97fe8a3"}
-{"split":"dev","book":1237,"ref":"SSP 342.2","sum":"b27de956"}
-{"split":"dev","book":1237,"ref":"SSP 299.1","sum":"eef120ee"}
-{"split":"held-out","book":1237,"ref":"SSP 266.2","sum":"6b23bb40"}
-{"split":"dev","book":1237,"ref":"SSP 192.1","sum":"c62ae99b"}
-{"split":"held-out","book":1237,"ref":"SSP 312.2","sum":"da9a3c5c"}
+{"split":"held-out","book":1237,"ref":"SSP 254.1","sum":"bc810044"}
+{"split":"held-out","book":1237,"ref":"SSP 116.2","sum":"103a67e5"}
+{"split":"held-out","book":1237,"ref":"SSP 249.1","sum":"77148b93"}
+{"split":"held-out","book":1237,"ref":"SSP 169.2","sum":"04691f7c"}
+{"split":"held-out","book":1237,"ref":"SSP 191.1","sum":"dc5d5ef1"}
+{"split":"held-out","book":1237,"ref":"SSP 255.2","sum":"3a5fcec0"}
+{"split":"dev","book":1237,"ref":"SSP 286.3","sum":"50f4aa1d"}
+{"split":"held-out","book":1237,"ref":"SSP 46.2","sum":"5f9da8f5"}
+{"split":"dev","book":1237,"ref":"SSP 236.2","sum":"5e50116f"}
+{"split":"dev","book":1237,"ref":"SSP 109.3","sum":"3009c0f5"}
+{"split":"dev","book":1237,"ref":"SSP 90.2","sum":"f4015e32"}
+{"split":"held-out","book":1237,"ref":"SSP 57.2","sum":"26e6dad0"}
+{"split":"dev","book":1237,"ref":"SSP 201.2","sum":"86d9d48d"}
+{"split":"dev","book":1237,"ref":"SSP 143.1","sum":"9658f0c3"}
+{"split":"held-out","book":1237,"ref":"SSP 132.2","sum":"44de842f"}
+{"split":"dev","book":1237,"ref":"SSP 342.2","sum":"a6565d48"}
+{"split":"dev","book":1237,"ref":"SSP 299.1","sum":"c91f6ec4"}
+{"split":"held-out","book":1237,"ref":"SSP 266.2","sum":"4269e0ae"}
+{"split":"dev","book":1237,"ref":"SSP 192.1","sum":"40b63df5"}
+{"split":"held-out","book":1237,"ref":"SSP 312.2","sum":"3ecb77e4"}
 {"split":"dev","book":1237,"ref":"SSP 391.15","sum":"4183fc79"}
-{"split":"held-out","book":1237,"ref":"SSP 331.1","sum":"77c3aae8"}
-{"split":"dev","book":1237,"ref":"SSP 233.3","sum":"23cc5400"}
-{"split":"dev","book":1237,"ref":"SSP 126.2","sum":"7ee01d51"}
+{"split":"held-out","book":1237,"ref":"SSP 331.1","sum":"8504a59c"}
+{"split":"dev","book":1237,"ref":"SSP 233.3","sum":"5558d6a0"}
+{"split":"dev","book":1237,"ref":"SSP 126.2","sum":"9737ea51"}
 {"split":"held-out","book":1237,"ref":"SSP 391.16","sum":"ec28d34f"}
-{"split":"dev","book":1237,"ref":"SSP 300.2","sum":"9393a181"}
-{"split":"held-out","book":1237,"ref":"SSP 65.1","sum":"bf1e0164"}
-{"split":"held-out","book":1237,"ref":"SSP 213.2","sum":"1f468b05"}
-{"split":"dev","book":1237,"ref":"SSP 117.2","sum":"3bebd56d"}
-{"split":"held-out","book":1237,"ref":"SSP 168.1","sum":"c59a4790"}
+{"split":"dev","book":1237,"ref":"SSP 300.2","sum":"e5167659"}
+{"split":"held-out","book":1237,"ref":"SSP 65.1","sum":"67d662f2"}
+{"split":"held-out","book":1237,"ref":"SSP 213.2","sum":"733e785d"}
+{"split":"dev","book":1237,"ref":"SSP 117.2","sum":"5daeb2b5"}
+{"split":"held-out","book":1237,"ref":"SSP 168.1","sum":"3fe91b3c"}
 {"split":"held-out","book":1237,"ref":"SSP 398.11","sum":"fc46db7c"}
-{"split":"held-out","book":1237,"ref":"SSP 344.3","sum":"00687f88"}
-{"split":"held-out","book":1237,"ref":"SSP 95.2","sum":"3c2e52cf"}
-{"split":"held-out","book":1237,"ref":"SSP 76.1","sum":"a48292c2"}
-{"split":"held-out","book":1237,"ref":"SSP 106.1","sum":"d65adbd6"}
-{"split":"dev","book":1237,"ref":"SSP 64.1","sum":"4d3bc8e4"}
-{"split":"held-out","book":1237,"ref":"SSP 367.2","sum":"eec0b96e"}
-{"split":"dev","book":1237,"ref":"SSP 287.2","sum":"33101b1f"}
-{"split":"dev","book":1237,"ref":"SSP 301.3","sum":"e7869cb4"}
-{"split":"dev","book":1237,"ref":"SSP 127.1","sum":"d4a3a41a"}
-{"split":"dev","book":1237,"ref":"SSP 296.2","sum":"9eed6bd1"}
-{"split":"dev","book":1237,"ref":"SSP 252.2","sum":"32795ade"}
-{"split":"dev","book":1237,"ref":"SSP 325.1","sum":"68d3a718"}
-{"split":"held-out","book":1237,"ref":"SSP 56.3","sum":"9eea1e53"}
-{"split":"held-out","book":1237,"ref":"SSP 165.2","sum":"243631e5"}
-{"split":"held-out","book":1237,"ref":"SSP 142.1","sum":"cf5786d9"}
-{"split":"held-out","book":1237,"ref":"SSP 11.2","sum":"cb460011"}
-{"split":"held-out","book":1237,"ref":"SSP 323.2","sum":"297c5f81"}
-{"split":"held-out","book":1237,"ref":"SSP 276.1","sum":"352062fe"}
-{"split":"dev","book":1237,"ref":"SSP 309.3","sum":"dd74484b"}
-{"split":"dev","book":1237,"ref":"SSP 154.1","sum":"65be2f2a"}
+{"split":"held-out","book":1237,"ref":"SSP 344.3","sum":"0f10e31e"}
+{"split":"held-out","book":1237,"ref":"SSP 95.2","sum":"3b95aa07"}
+{"split":"held-out","book":1237,"ref":"SSP 76.1","sum":"a222f548"}
+{"split":"held-out","book":1237,"ref":"SSP 106.1","sum":"2e865e96"}
+{"split":"dev","book":1237,"ref":"SSP 64.1","sum":"ed2fdd60"}
+{"split":"held-out","book":1237,"ref":"SSP 367.2","sum":"f31adc46"}
+{"split":"dev","book":1237,"ref":"SSP 287.2","sum":"43cfcb87"}
+{"split":"dev","book":1237,"ref":"SSP 301.3","sum":"1ff4eb74"}
+{"split":"dev","book":1237,"ref":"SSP 127.1","sum":"42ae8c08"}
+{"split":"dev","book":1237,"ref":"SSP 296.2","sum":"5e78243f"}
+{"split":"dev","book":1237,"ref":"SSP 252.2","sum":"af593212"}
+{"split":"dev","book":1237,"ref":"SSP 325.1","sum":"1e335a42"}
+{"split":"held-out","book":1237,"ref":"SSP 56.3","sum":"0b93855d"}
+{"split":"held-out","book":1237,"ref":"SSP 165.2","sum":"70e75a45"}
+{"split":"held-out","book":1237,"ref":"SSP 142.1","sum":"1fb3a633"}
+{"split":"held-out","book":1237,"ref":"SSP 11.2","sum":"b1b48a65"}
+{"split":"held-out","book":1237,"ref":"SSP 323.2","sum":"3ea28f03"}
+{"split":"held-out","book":1237,"ref":"SSP 276.1","sum":"dad7c3f8"}
+{"split":"dev","book":1237,"ref":"SSP 309.3","sum":"14424453"}
+{"split":"dev","book":1237,"ref":"SSP 154.1","sum":"ac8520d8"}
 {"split":"held-out","book":1237,"ref":"SSP 267.1","sum":"601f53d1"}
-{"split":"dev","book":1237,"ref":"SSP 267.2","sum":"76a09a15"}
-{"split":"dev","book":1237,"ref":"SSP 278.2","sum":"0ac4c2ae"}
-{"split":"dev","book":1237,"ref":"SSP 178.1","sum":"4d227a85"}
-{"split":"dev","book":1237,"ref":"SSP 105.1","sum":"65418274"}
-{"split":"dev","book":1237,"ref":"SSP 35.1","sum":"c15eb36c"}
-{"split":"dev","book":1237,"ref":"SSP 279.1","sum":"b72a57af"}
-{"split":"held-out","book":1237,"ref":"SSP 220.2","sum":"91c49f3a"}
-{"split":"dev","book":1237,"ref":"SSP 313.2","sum":"e20e1938"}
-{"split":"held-out","book":1237,"ref":"SSP 19.2","sum":"da28d4c3"}
-{"split":"dev","book":1237,"ref":"SSP 22.1","sum":"677d4f30"}
+{"split":"dev","book":1237,"ref":"SSP 267.2","sum":"9b5d6ccd"}
+{"split":"dev","book":1237,"ref":"SSP 278.2","sum":"3ca001bc"}
+{"split":"dev","book":1237,"ref":"SSP 178.1","sum":"6d306469"}
+{"split":"dev","book":1237,"ref":"SSP 105.1","sum":"4f8550ee"}
+{"split":"dev","book":1237,"ref":"SSP 35.1","sum":"36ee2bf4"}
+{"split":"dev","book":1237,"ref":"SSP 279.1","sum":"9928f6e7"}
+{"split":"held-out","book":1237,"ref":"SSP 220.2","sum":"06ae9f20"}
+{"split":"dev","book":1237,"ref":"SSP 313.2","sum":"afb0add4"}
+{"split":"held-out","book":1237,"ref":"SSP 19.2","sum":"5b7e868d"}
+{"split":"dev","book":1237,"ref":"SSP 22.1","sum":"34570c50"}
 {"split":"dev","book":1237,"ref":"SSP 406.5","sum":"ea378861"}
-{"split":"dev","book":1237,"ref":"SSP 295.1","sum":"20080bd4"}
-{"split":"held-out","book":1237,"ref":"SSP 251.2","sum":"af5af56b"}
+{"split":"dev","book":1237,"ref":"SSP 295.1","sum":"7afe6570"}
+{"split":"held-out","book":1237,"ref":"SSP 251.2","sum":"bb95d0f9"}
 {"split":"held-out","book":1237,"ref":"SSP 389.15","sum":"c0b0f797"}
 {"split":"dev","book":1237,"ref":"SSP 386.13","sum":"aa41ad0b"}
-{"split":"held-out","book":1237,"ref":"SSP 42.2","sum":"fe9b1228"}
-{"split":"held-out","book":1237,"ref":"SSP 212.3","sum":"6ef28134"}
-{"split":"dev","book":1237,"ref":"SSP 244.3","sum":"900083b1"}
+{"split":"held-out","book":1237,"ref":"SSP 42.2","sum":"a11fa53c"}
+{"split":"held-out","book":1237,"ref":"SSP 212.3","sum":"71ccc174"}
+{"split":"dev","book":1237,"ref":"SSP 244.3","sum":"29027c4d"}
 {"split":"held-out","book":1237,"ref":"SSP 389.11","sum":"7e237971"}
-{"split":"held-out","book":1237,"ref":"SSP 136.2","sum":"e3645c3d"}
+{"split":"held-out","book":1237,"ref":"SSP 136.2","sum":"6dd02219"}
 {"split":"held-out","book":1237,"ref":"SSP 389.13","sum":"9087c1e6"}
 {"split":"dev","book":1237,"ref":"SSP 386.19","sum":"b7317e3a"}
-{"split":"held-out","book":1237,"ref":"SSP 366.1","sum":"8c23e047"}
-{"split":"dev","book":1237,"ref":"SSP 228.1","sum":"b4e62411"}
+{"split":"held-out","book":1237,"ref":"SSP 366.1","sum":"68bb8819"}
+{"split":"dev","book":1237,"ref":"SSP 228.1","sum":"9f3b297b"}
 {"split":"held-out","book":1237,"ref":"SSP 396.8","sum":"66969db0"}
-{"split":"held-out","book":1237,"ref":"SSP 82.2","sum":"9fe2fb27"}
-{"split":"held-out","book":1237,"ref":"SSP 271.2","sum":"3a0ed40c"}
-{"split":"dev","book":1237,"ref":"SSP 171.2","sum":"6c147368"}
-{"split":"held-out","book":1237,"ref":"SSP 359.3","sum":"43d84685"}
-{"split":"held-out","book":1237,"ref":"SSP 358.2","sum":"8a96fc53"}
-{"split":"held-out","book":1237,"ref":"SSP 302.1","sum":"ba79bb94"}
-{"split":"dev","book":1237,"ref":"SSP 206.1","sum":"3c572694"}
-{"split":"held-out","book":1237,"ref":"SSP 179.3","sum":"6e3fdb73"}
-{"split":"dev","book":1237,"ref":"SSP 155.2","sum":"42d72ba2"}
-{"split":"dev","book":1237,"ref":"SSP 104.2","sum":"0ffa0557"}
-{"split":"held-out","book":1237,"ref":"SSP 318.2","sum":"c4b544c5"}
-{"split":"dev","book":1237,"ref":"SSP 329.1","sum":"11d19534"}
+{"split":"held-out","book":1237,"ref":"SSP 82.2","sum":"d6737e9f"}
+{"split":"held-out","book":1237,"ref":"SSP 271.2","sum":"1e7b71f4"}
+{"split":"dev","book":1237,"ref":"SSP 171.2","sum":"0cd31f5a"}
+{"split":"held-out","book":1237,"ref":"SSP 359.3","sum":"0274bbe5"}
+{"split":"held-out","book":1237,"ref":"SSP 358.2","sum":"2762acbb"}
+{"split":"held-out","book":1237,"ref":"SSP 302.1","sum":"59a17a54"}
+{"split":"dev","book":1237,"ref":"SSP 206.1","sum":"9a4f4aaa"}
+{"split":"held-out","book":1237,"ref":"SSP 179.3","sum":"5141620b"}
+{"split":"dev","book":1237,"ref":"SSP 155.2","sum":"fe5b64b6"}
+{"split":"dev","book":1237,"ref":"SSP 104.2","sum":"dd430d13"}
+{"split":"held-out","book":1237,"ref":"SSP 318.2","sum":"76c6b8cb"}
+{"split":"dev","book":1237,"ref":"SSP 329.1","sum":"07c1d2d6"}
 {"split":"held-out","book":1237,"ref":"SSP 128.1","sum":"2b859645"}
-{"split":"held-out","book":1237,"ref":"SSP 177.1","sum":"594b69ad"}
-{"split":"dev","book":1237,"ref":"SSP 303.1","sum":"24e3a5ba"}
-{"split":"dev","book":1237,"ref":"SSP 128.2","sum":"d6aa0f33"}
-{"split":"held-out","book":1237,"ref":"SSP 347.2","sum":"7a1610f2"}
+{"split":"held-out","book":1237,"ref":"SSP 177.1","sum":"a1b317e7"}
+{"split":"dev","book":1237,"ref":"SSP 303.1","sum":"0f4e610c"}
+{"split":"dev","book":1237,"ref":"SSP 128.2","sum":"e9751c8f"}
+{"split":"held-out","book":1237,"ref":"SSP 347.2","sum":"c6b4eb4a"}
 {"split":"dev","book":1237,"ref":"SSP 389.9","sum":"05725edc"}
-{"split":"dev","book":1237,"ref":"SSP 18.2","sum":"e5ee3930"}
-{"split":"dev","book":1237,"ref":"SSP 350.3","sum":"8e0c0e9f"}
-{"split":"held-out","book":1237,"ref":"SSP 54.1","sum":"21b0f689"}
-{"split":"held-out","book":1237,"ref":"SSP 23.3","sum":"ceebaa69"}
-{"split":"held-out","book":1237,"ref":"SSP 131.1","sum":"c248aeb3"}
-{"split":"held-out","book":1237,"ref":"SSP 341.2","sum":"a35df94d"}
-{"split":"held-out","book":1237,"ref":"SSP 52.1","sum":"b0f5e5b2"}
-{"split":"held-out","book":1237,"ref":"SSP 43.1","sum":"ba1b957d"}
-{"split":"held-out","book":1237,"ref":"SSP 158.2","sum":"28742955"}
-{"split":"held-out","book":1237,"ref":"SSP 140.1","sum":"6b7c99bf"}
-{"split":"held-out","book":1237,"ref":"SSP 78.3","sum":"a39d7e0c"}
+{"split":"dev","book":1237,"ref":"SSP 18.2","sum":"e3c20c76"}
+{"split":"dev","book":1237,"ref":"SSP 350.3","sum":"b94bb7a7"}
+{"split":"held-out","book":1237,"ref":"SSP 54.1","sum":"7857a32d"}
+{"split":"held-out","book":1237,"ref":"SSP 23.3","sum":"9a35ad83"}
+{"split":"held-out","book":1237,"ref":"SSP 131.1","sum":"e5650e7b"}
+{"split":"held-out","book":1237,"ref":"SSP 341.2","sum":"0d3714f5"}
+{"split":"held-out","book":1237,"ref":"SSP 52.1","sum":"ae28f7f8"}
+{"split":"held-out","book":1237,"ref":"SSP 43.1","sum":"2189ce29"}
+{"split":"held-out","book":1237,"ref":"SSP 158.2","sum":"52a24e47"}
+{"split":"held-out","book":1237,"ref":"SSP 140.1","sum":"10f33519"}
+{"split":"held-out","book":1237,"ref":"SSP 78.3","sum":"80c4cb0c"}
 {"split":"dev","book":1237,"ref":"SSP 383.21","sum":"d490578d"}
-{"split":"held-out","book":1237,"ref":"SSP 36.1","sum":"d7cbbbea"}
-{"split":"dev","book":1237,"ref":"SSP 119.2","sum":"605d034b"}
-{"split":"dev","book":1237,"ref":"SSP 102.2","sum":"678311ab"}
-{"split":"dev","book":1237,"ref":"SSP 349.1","sum":"391962d0"}
-{"split":"held-out","book":1237,"ref":"SSP 265.1","sum":"48a89021"}
-{"split":"dev","book":1237,"ref":"SSP 270.2","sum":"c376bd3c"}
-{"split":"dev","book":1237,"ref":"SSP 180.2","sum":"3b61b6a6"}
-{"split":"held-out","book":1237,"ref":"SSP 229.1","sum":"7f23ad51"}
-{"split":"dev","book":1237,"ref":"SSP 150.1","sum":"df29a8bb"}
+{"split":"held-out","book":1237,"ref":"SSP 36.1","sum":"f0ced4f8"}
+{"split":"dev","book":1237,"ref":"SSP 119.2","sum":"3b183cf1"}
+{"split":"dev","book":1237,"ref":"SSP 102.2","sum":"a011bd2d"}
+{"split":"dev","book":1237,"ref":"SSP 349.1","sum":"ecd2ebb2"}
+{"split":"held-out","book":1237,"ref":"SSP 265.1","sum":"bbed0097"}
+{"split":"dev","book":1237,"ref":"SSP 270.2","sum":"bfb40d7a"}
+{"split":"dev","book":1237,"ref":"SSP 180.2","sum":"109afa4e"}
+{"split":"held-out","book":1237,"ref":"SSP 229.1","sum":"67f352ff"}
+{"split":"dev","book":1237,"ref":"SSP 150.1","sum":"0248f28d"}
 {"split":"held-out","book":1237,"ref":"SSP 394.6","sum":"97c03cb8"}
-{"split":"held-out","book":1237,"ref":"SSP 289.1","sum":"6b2ee940"}
-{"split":"dev","book":1237,"ref":"SSP 263.2","sum":"f831e129"}
-{"split":"dev","book":1237,"ref":"SSP 197.2","sum":"51d9eb39"}
-{"split":"held-out","book":1237,"ref":"SSP 85.1","sum":"4290b04e"}
-{"split":"held-out","book":1237,"ref":"SSP 292.3","sum":"4eb38647"}
-{"split":"held-out","book":1237,"ref":"SSP 247.1","sum":"dd6b031f"}
-{"split":"dev","book":1237,"ref":"SSP 256.2","sum":"644a545a"}
-{"split":"dev","book":1237,"ref":"SSP 114.1","sum":"0437ab7e"}
-{"split":"held-out","book":1237,"ref":"SSP 186.1","sum":"e25efeea"}
-{"split":"dev","book":1237,"ref":"SSP 210.2","sum":"89702e19"}
-{"split":"held-out","book":1237,"ref":"SSP 75.2","sum":"18ee5b99"}
+{"split":"held-out","book":1237,"ref":"SSP 289.1","sum":"20a58156"}
+{"split":"dev","book":1237,"ref":"SSP 263.2","sum":"dc3803e9"}
+{"split":"dev","book":1237,"ref":"SSP 197.2","sum":"5ffdb5cb"}
+{"split":"held-out","book":1237,"ref":"SSP 85.1","sum":"1d7c49a8"}
+{"split":"held-out","book":1237,"ref":"SSP 292.3","sum":"944fc1b5"}
+{"split":"held-out","book":1237,"ref":"SSP 247.1","sum":"259a6dcd"}
+{"split":"dev","book":1237,"ref":"SSP 256.2","sum":"0bc92a36"}
+{"split":"dev","book":1237,"ref":"SSP 114.1","sum":"7cdf86dc"}
+{"split":"held-out","book":1237,"ref":"SSP 186.1","sum":"ee818b22"}
+{"split":"dev","book":1237,"ref":"SSP 210.2","sum":"93b3fee7"}
+{"split":"held-out","book":1237,"ref":"SSP 75.2","sum":"d95f4bef"}
 {"split":"dev","book":1237,"ref":"SSP 375.22","sum":"9af22589"}
-{"split":"held-out","book":1237,"ref":"SSP 51.2","sum":"ee0b4b20"}
-{"split":"dev","book":1237,"ref":"SSP 44.1","sum":"98fa0215"}
-{"split":"dev","book":1237,"ref":"SSP 284.1","sum":"56cdddf2"}
+{"split":"held-out","book":1237,"ref":"SSP 51.2","sum":"c3239de8"}
+{"split":"dev","book":1237,"ref":"SSP 44.1","sum":"b676b84d"}
+{"split":"dev","book":1237,"ref":"SSP 284.1","sum":"1586c20a"}
 {"split":"dev","book":1237,"ref":"SSP 9.2","sum":"482daed2"}
-{"split":"held-out","book":1237,"ref":"SSP 257.2","sum":"6900559d"}
-{"split":"dev","book":1237,"ref":"SSP 216.2","sum":"8776523c"}
-{"split":"held-out","book":1237,"ref":"SSP 209.1","sum":"87e97299"}
-{"split":"dev","book":1237,"ref":"SSP 234.2","sum":"6c00d8ea"}
+{"split":"held-out","book":1237,"ref":"SSP 257.2","sum":"ad342549"}
+{"split":"dev","book":1237,"ref":"SSP 216.2","sum":"7688b002"}
+{"split":"held-out","book":1237,"ref":"SSP 209.1","sum":"9bc5a5e1"}
+{"split":"dev","book":1237,"ref":"SSP 234.2","sum":"fe68dd12"}
 {"split":"dev","book":1237,"ref":"SSP 395.13","sum":"d9679db7"}
-{"split":"held-out","book":1237,"ref":"SSP 147.2","sum":"5af15ba1"}
-{"split":"held-out","book":1237,"ref":"SSP 260.2","sum":"1f33f91d"}
-{"split":"dev","book":1237,"ref":"SSP 92.2","sum":"9c2825ea"}
-{"split":"dev","book":1237,"ref":"SSP 61.2","sum":"f44cea36"}
-{"split":"dev","book":1237,"ref":"SSP 166.2","sum":"52436c87"}
-{"split":"dev","book":1237,"ref":"SSP 351.2","sum":"1c081a9c"}
-{"split":"held-out","book":1237,"ref":"SSP 275.2","sum":"adc4b983"}
-{"split":"dev","book":1237,"ref":"SSP 185.1","sum":"c6ebfe8c"}
+{"split":"held-out","book":1237,"ref":"SSP 147.2","sum":"41dfde41"}
+{"split":"held-out","book":1237,"ref":"SSP 260.2","sum":"022eb365"}
+{"split":"dev","book":1237,"ref":"SSP 92.2","sum":"0c3e39e8"}
+{"split":"dev","book":1237,"ref":"SSP 61.2","sum":"e7b4afc4"}
+{"split":"dev","book":1237,"ref":"SSP 166.2","sum":"97914f85"}
+{"split":"dev","book":1237,"ref":"SSP 351.2","sum":"ee63b5f2"}
+{"split":"held-out","book":1237,"ref":"SSP 275.2","sum":"c6e858bf"}
+{"split":"dev","book":1237,"ref":"SSP 185.1","sum":"6ff06c3a"}
 {"split":"dev","book":1237,"ref":"SSP 159.2","sum":"c2a7ca20"}
 {"split":"dev","book":1237,"ref":"SSP 190.1","sum":"e915944b"}
-{"split":"held-out","book":1237,"ref":"SSP 159.3","sum":"45b24ed2"}
-{"split":"held-out","book":1237,"ref":"SSP 239.2","sum":"e4795cab"}
-{"split":"held-out","book":1237,"ref":"SSP 190.2","sum":"c35a3fb1"}
-{"split":"dev","book":1237,"ref":"SSP 58.2","sum":"df149a61"}
-{"split":"dev","book":1237,"ref":"SSP 215.1","sum":"2c1ece61"}
-{"split":"held-out","book":1237,"ref":"SSP 14.3","sum":"5ec3b810"}
-{"split":"dev","book":1237,"ref":"SSP 200.1","sum":"8a26d49c"}
-{"split":"held-out","book":1237,"ref":"SSP 69.1","sum":"ebad71dc"}
-{"split":"held-out","book":1237,"ref":"SSP 348.3","sum":"35ca16b3"}
-{"split":"held-out","book":1237,"ref":"SSP 67.1","sum":"29ede0a9"}
+{"split":"held-out","book":1237,"ref":"SSP 159.3","sum":"8ccbb34e"}
+{"split":"held-out","book":1237,"ref":"SSP 239.2","sum":"7efab9c3"}
+{"split":"held-out","book":1237,"ref":"SSP 190.2","sum":"d90cb079"}
+{"split":"dev","book":1237,"ref":"SSP 58.2","sum":"0b10ae27"}
+{"split":"dev","book":1237,"ref":"SSP 215.1","sum":"9244f50f"}
+{"split":"held-out","book":1237,"ref":"SSP 14.3","sum":"445bdd7c"}
+{"split":"dev","book":1237,"ref":"SSP 200.1","sum":"176e3d3a"}
+{"split":"held-out","book":1237,"ref":"SSP 69.1","sum":"36c7c85a"}
+{"split":"held-out","book":1237,"ref":"SSP 348.3","sum":"a4597fab"}
+{"split":"held-out","book":1237,"ref":"SSP 67.1","sum":"80406439"}
 {"split":"held-out","book":1237,"ref":"SSP 387.13","sum":"ff0ec7dd"}
 {"split":"dev","book":1237,"ref":"SSP 405.8","sum":"9311a5ce"}
-{"split":"held-out","book":1237,"ref":"SSP 74.1","sum":"1debbd1e"}
-{"split":"dev","book":1237,"ref":"SSP 372.1","sum":"ba7e6dd7"}
-{"split":"dev","book":1237,"ref":"SSP 97.1","sum":"5d8a3cd4"}
-{"split":"held-out","book":1237,"ref":"SSP 307.2","sum":"6281d54e"}
-{"split":"dev","book":1237,"ref":"SSP 30.2","sum":"5ab49b05"}
-{"split":"dev","book":1237,"ref":"SSP 269.2","sum":"3b6f7f52"}
-{"split":"dev","book":1237,"ref":"SSP 124.2","sum":"94023474"}
-{"split":"dev","book":1237,"ref":"SSP 241.4","sum":"0c38dbc7"}
-{"split":"dev","book":1237,"ref":"SSP 115.2","sum":"b4992eb7"}
-{"split":"held-out","book":1237,"ref":"SSP 225.1","sum":"67f9b3b7"}
-{"split":"dev","book":1237,"ref":"SSP 125.1","sum":"cbfe2394"}
-{"split":"held-out","book":1237,"ref":"SSP 50.1","sum":"04a2cfbd"}
-{"split":"held-out","book":1237,"ref":"SSP 66.2","sum":"3504c455"}
-{"split":"held-out","book":1237,"ref":"SSP 285.1","sum":"fa3f9916"}
-{"split":"dev","book":1237,"ref":"SSP 327.1","sum":"55d95c0d"}
+{"split":"held-out","book":1237,"ref":"SSP 74.1","sum":"7f179204"}
+{"split":"dev","book":1237,"ref":"SSP 372.1","sum":"ae59e711"}
+{"split":"dev","book":1237,"ref":"SSP 97.1","sum":"4dcbbffe"}
+{"split":"held-out","book":1237,"ref":"SSP 307.2","sum":"44626b88"}
+{"split":"dev","book":1237,"ref":"SSP 30.2","sum":"8bb279a5"}
+{"split":"dev","book":1237,"ref":"SSP 269.2","sum":"42bc028c"}
+{"split":"dev","book":1237,"ref":"SSP 124.2","sum":"8ce0d462"}
+{"split":"dev","book":1237,"ref":"SSP 241.4","sum":"2e46ce3b"}
+{"split":"dev","book":1237,"ref":"SSP 115.2","sum":"b8f45b4f"}
+{"split":"held-out","book":1237,"ref":"SSP 225.1","sum":"ec25f809"}
+{"split":"dev","book":1237,"ref":"SSP 125.1","sum":"e5cb94e8"}
+{"split":"held-out","book":1237,"ref":"SSP 50.1","sum":"a55d9a93"}
+{"split":"held-out","book":1237,"ref":"SSP 66.2","sum":"aeaa7aad"}
+{"split":"held-out","book":1237,"ref":"SSP 285.1","sum":"4156e396"}
+{"split":"dev","book":1237,"ref":"SSP 327.1","sum":"a3f5dd85"}
 {"split":"dev","book":1237,"ref":"SSP 241.2","sum":"81e1159a"}
-{"split":"dev","book":1237,"ref":"SSP 336.1","sum":"606ffded"}
-{"split":"held-out","book":1237,"ref":"SSP 12.3","sum":"83d6b1a7"}
-{"split":"held-out","book":1237,"ref":"SSP 172.2","sum":"edf3384d"}
-{"split":"dev","book":1237,"ref":"SSP 13.1","sum":"56b13889"}
+{"split":"dev","book":1237,"ref":"SSP 336.1","sum":"2177bad1"}
+{"split":"held-out","book":1237,"ref":"SSP 12.3","sum":"da0d734b"}
+{"split":"held-out","book":1237,"ref":"SSP 172.2","sum":"0e236a57"}
+{"split":"dev","book":1237,"ref":"SSP 13.1","sum":"3b961b31"}
