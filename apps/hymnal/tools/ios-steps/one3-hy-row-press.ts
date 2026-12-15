@@ -10,8 +10,9 @@
  * a hymn's page) pressed as a finger presses it (`press.ts`), on its
  * title's text and at its edge, still and drifting 2, 4 and 8 points: it
  * opens, three times of three, as v2's Pressable does up to about 10
- * points; and a drag of 30 points scrolls its scroll view and opens
- * nothing, three times of three. Each press finds its control where the
+ * points; and a drag of 30 points opens nothing, three times of three, and
+ * scrolls its scroll view where the view's content is taller than the view
+ * (else it names both heights: the content fits, nothing to scroll). Each press finds its control where the
  * last left it, what an opening press opened put back, else on the app
  * opened afresh. Each check prints `ok` or `FAIL` through `report`, named
  * `press: …`; `IOS_PRESS_ONLY` (comma-separated kind names) runs only those
@@ -24,7 +25,15 @@ import type { IosDrive } from './one3-hy-player';
 import { DRIFT_MS, driftArgs, onTitle } from './press';
 
 type Rect = { x: number; y: number; width: number; height: number };
-type Node = { type?: string; label?: string; value?: string; selected?: boolean; rect?: Rect };
+type Node = {
+  index?: number;
+  parentIndex?: number;
+  type?: string;
+  label?: string;
+  value?: string;
+  selected?: boolean;
+  rect?: Rect;
+};
 
 const CHECKED = 'radio button, checked';
 const STILL_AND_DRIFTS = [0, 2, 4, 8] as const;
@@ -40,8 +49,6 @@ interface Kind {
   readonly opened: (after: Array<Node>) => boolean;
   /** Puts back what an opening press opened, so the control shows again where it stood; with none, the app is opened afresh. */
   readonly undo?: () => Promise<void>;
-  /** False for a sheet's rows, whose sheet springs a 30-point drag back, rows and all, on the base as here: only that it opens nothing is checked. */
-  readonly holdsDrag?: false;
 }
 
 const app = 'im.cvr.hymnal.one3';
@@ -239,7 +246,6 @@ const kinds = (k: Kit): Array<Kind> => [
     inset: 24,
     drag: -1,
     opened: (a) => k.named(a, 'Dark')?.value === CHECKED,
-    holdsDrag: false,
     undo: () => k.stillOn('System'),
   },
   {
@@ -282,7 +288,6 @@ const kinds = (k: Kit): Array<Kind> => [
     inset: 72,
     drag: -1,
     opened: (a) => hymnPage(535)(a),
-    holdsDrag: false,
   },
   {
     name: 'a chord on a hymn page',
@@ -384,17 +389,41 @@ const scrolled = ({ target, after }: Pressed) => {
   );
 };
 
-/** A kind dragged `DRAG` points from its title: its scroll view scrolls and nothing opens, three times of three. */
+/** The vertical scroll view a control stands in, from a snapshot: its nearest scroll view ancestor whose children are no wider than it; its height (the viewport) and its content's, from its children's highest top to their lowest bottom. */
+const room = (ns: Array<Node>, target: Node | undefined) => {
+  const at = new Map(ns.map((n) => [n.index, n]));
+  const children = (v: Node) => ns.filter((n) => n.parentIndex === v.index && n.rect !== undefined);
+  const vertical = (v: Node) =>
+    v.type === 'ScrollView' &&
+    v.rect !== undefined &&
+    children(v).length > 0 &&
+    children(v).every((c) => (c.rect?.width ?? 0) <= (v.rect?.width ?? 0) + 1);
+  let n = ns.find((m) => m.label === target?.label && m.type === target?.type);
+  while (n && !vertical(n)) n = n.parentIndex === undefined ? undefined : at.get(n.parentIndex);
+  if (!n?.rect) return undefined;
+  const rects = children(n).flatMap((c) => (c.rect ? [c.rect] : []));
+  const top = Math.min(...rects.map((c) => c.y));
+  const bottom = Math.max(...rects.map((c) => c.y + c.height));
+  return { viewport: Math.round(n.rect.height), content: Math.round(bottom - top) };
+};
+
+/** A kind dragged `DRAG` points from its title, three times of three: nothing opens, and where its scroll view's content is taller than the view, the view scrolls; where it is not, there is nothing to scroll. */
 async function dragChecks(d: IosDrive, kind: Kind, press: ReturnType<typeof presser>) {
   const drags: Array<Pressed> = [];
   for (let t = 0; t < TRIES; t++)
     drags.push(await press((r) => spots.title(r, kind.inset), kind.drag * DRAG));
   const opens = drags.filter((p) => p.opened).length;
   const moved = drags.filter(scrolled).length;
+  const last = drags.at(-1);
+  const heights = last ? room(last.after, last.target) : undefined;
+  const fits = heights !== undefined && heights.content <= heights.viewport;
+  const sizes = heights
+    ? `content ${heights.content} pt, viewport ${heights.viewport} pt`
+    : 'no scroll view found';
   d.report(
-    `press: ${kind.name}, dragged ${DRAG} pt, ${kind.holdsDrag === false ? 'opens nothing' : 'scrolls and opens nothing'}`,
-    opens === 0 && (moved === TRIES || kind.holdsDrag === false),
-    `opened ${opens}/${TRIES}, scrolled ${moved}/${TRIES}`,
+    `press: ${kind.name}, dragged ${DRAG} pt, opens nothing and ${fits ? 'its content fits, nothing to scroll' : 'scrolls'}`,
+    opens === 0 && (moved === TRIES || fits),
+    `opened ${opens}/${TRIES}, scrolled ${moved}/${TRIES}, ${sizes}`,
   );
 }
 
