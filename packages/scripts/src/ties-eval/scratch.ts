@@ -1,35 +1,8 @@
 import { Database } from 'bun:sqlite';
 
 import { verseKey } from './cocite.ts';
+import { CANDIDATE_AUTHORS, ruling } from './pioneer-books.ts';
 import { anyOf, contentWords } from './words.ts';
-
-/** The pioneer line as the co-citation legs read it, by the corpus's author names: a provisional
- *  filter (plan.md, Decisions), printed with every run that uses it. */
-export const PIONEER_AUTHORS: readonly string[] = [
-  'Ellen Gould White',
-  'Ellen G. White Estate',
-  'Uriah Smith',
-  'Stephen Nelson Haskell',
-  'S.N. Haskell, Wm. Ings, J.H. Durland',
-  'John Nevins Andrews',
-  'James Springer White',
-  'Joseph Harvey Waggoner',
-  'John Norton Loughborough',
-  'Joseph Bates',
-  'Alonzo Trevier Jones',
-  'Ellet Joseph Waggoner',
-  'William Warren Prescott',
-  'William Miller',
-  'Josiah Litch',
-  'Sylvester Bliss',
-  'Joshua V. Himes',
-  'Signs of the Times [J.V. Himes]',
-  'Charles Fitch',
-  'Apollos Hale',
-  'George Storrs',
-  'Nathan(iel) N. Whiting',
-  'Owen Russel Loomies Crosier (Crozier)',
-];
 
 /** The tokenizer every scratch word index uses: Porter stemming over unicode61. */
 export const TOKENIZER = 'porter unicode61 remove_diacritics 1';
@@ -67,26 +40,54 @@ export const buildVerses = (source: Database, target: Database): number => {
 
 interface RefRow {
   readonly id: number;
+  readonly bookId: number;
   readonly book: number;
   readonly chapter: number;
   readonly verse: number;
 }
 
-/** Copies every pioneer-line paragraph that cites a verse out of an egw-paragraphs.db into
- *  `target`: its text under a stemmed word index, and the verses it cites. */
-export const buildPioneer = (source: Database, target: Database, authors: readonly string[]) => {
-  const marks = authors.map(() => '?').join(', ');
+interface BookRow {
+  readonly id: number;
+  readonly author: string;
+  readonly code: string;
+  readonly title: string;
+  readonly type: string;
+  readonly subtype: string;
+  readonly section: string;
+}
+
+/** Copies every paragraph that cites a verse, in a book the pioneer-line ruling keeps, out of an
+ *  egw-paragraphs.db into `target`: its text under a stemmed word index, and the verses it cites.
+ *  Every candidate book's ruling and counts go into `books`, kept or not. */
+export const buildPioneer = (source: Database, target: Database) => {
+  const marks = CANDIDATE_AUTHORS.map(() => '?').join(', ');
+  const books = source
+    .query<BookRow, string[]>(
+      `SELECT book_id AS id, book_author AS author, book_code AS code, book_title AS title,
+         coalesce(book_type, '') AS type, coalesce(book_subtype, '') AS subtype,
+         coalesce(section, '') AS section
+       FROM books WHERE book_author IN (${marks})`,
+    )
+    .all(...CANDIDATE_AUTHORS);
   const refs = source
     .query<RefRow, string[]>(
-      `SELECT p.rowid AS id, r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
+      `SELECT p.rowid AS id, p.book_id AS bookId, r.bible_book AS book, r.bible_chapter AS chapter,
+         r.bible_verse AS verse
        FROM paragraph_bible_refs r
        JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
        JOIN books b ON b.book_id = p.book_id
        WHERE b.book_author IN (${marks}) AND r.bible_verse IS NOT NULL`,
     )
-    .all(...authors);
+    .all(...CANDIDATE_AUTHORS);
+  const kept = new Set(
+    books.filter((book) => ruling(book).verdict === 'kept').map((book) => book.id),
+  );
+  const keptRefs = refs.filter((ref) => kept.has(ref.bookId));
   target.run('CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL)');
   target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
+  target.run(
+    'CREATE TABLE books (code TEXT, title TEXT, author TEXT, verdict TEXT, reason TEXT, paragraphs INTEGER, refs INTEGER)',
+  );
   target.run(
     `CREATE VIRTUAL TABLE paras_fts USING fts5(text, content=paras, content_rowid=id, tokenize='${TOKENIZER}')`,
   );
@@ -95,15 +96,73 @@ export const buildPioneer = (source: Database, target: Database, authors: readon
   );
   const insertPara = target.prepare('INSERT INTO paras (id, text) VALUES (?, ?)');
   const insertRef = target.prepare('INSERT INTO refs (para, verse) VALUES (?, ?)');
-  const ids = [...new Set(refs.map((ref) => ref.id))];
+  const insertBook = target.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?)');
+  const ids = [...new Set(keptRefs.map((ref) => ref.id))];
+  const paragraphsOf = new Map<number, Set<number>>();
+  const refsOf = new Map<number, number>();
+  for (const ref of refs) {
+    paragraphsOf.set(ref.bookId, (paragraphsOf.get(ref.bookId) ?? new Set()).add(ref.id));
+    refsOf.set(ref.bookId, (refsOf.get(ref.bookId) ?? 0) + 1);
+  }
   target.transaction(() => {
     for (const id of ids) insertPara.run(id, text.get(id)?.text ?? '');
-    for (const ref of refs) insertRef.run(ref.id, verseKey(ref.book, ref.chapter, ref.verse));
+    for (const ref of keptRefs) insertRef.run(ref.id, verseKey(ref.book, ref.chapter, ref.verse));
+    for (const book of books) {
+      const rule = ruling(book);
+      insertBook.run(
+        book.code,
+        book.title,
+        book.author,
+        rule.verdict,
+        rule.reason,
+        paragraphsOf.get(book.id)?.size ?? 0,
+        refsOf.get(book.id) ?? 0,
+      );
+    }
   })();
   target.run('CREATE INDEX refs_para ON refs (para)');
   target.run('CREATE INDEX refs_verse ON refs (verse)');
   target.run("INSERT INTO paras_fts (paras_fts) VALUES ('rebuild')");
-  return { paragraphs: ids.length, refs: refs.length };
+  return { paragraphs: ids.length, refs: keptRefs.length, books: kept.size };
+};
+
+interface RuledRow {
+  readonly code: string;
+  readonly title: string;
+  readonly verdict: string;
+  readonly reason: string;
+  readonly paragraphs: number;
+  readonly refs: number;
+}
+
+/** The ruling the pioneer index was built under, as lines: each reason with its books, and per
+ *  book the paragraphs that cite a verse and the citations (`code paragraphs/citations`). */
+export const rulingLines = (db: Database): readonly string[] => {
+  const rows = db
+    .query<RuledRow, []>(
+      'SELECT code, title, verdict, reason, paragraphs, refs FROM books ORDER BY verdict, reason, code',
+    )
+    .all();
+  const groups = new Map<string, RuledRow[]>();
+  for (const row of rows) {
+    const key = `${row.verdict}: ${row.reason}`;
+    groups.set(key, [...(groups.get(key) ?? []), row]);
+  }
+  return [...groups].flatMap(([key, books]) => {
+    const paragraphs = books.reduce((sum, book) => sum + book.paragraphs, 0);
+    const refs = books.reduce((sum, book) => sum + book.refs, 0);
+    const head = `  ${key} (${books.length} books, ${paragraphs} paragraphs, ${refs} citations)`;
+    if (books[0]?.verdict === 'doubtful') {
+      return [
+        head,
+        ...books.map((book) => `    ${book.code} ${book.paragraphs}/${book.refs}: ${book.title}`),
+      ];
+    }
+    return [
+      head,
+      `    ${books.map((book) => `${book.code} ${book.paragraphs}/${book.refs}`).join('; ')}`,
+    ];
+  });
 };
 
 /** Every verse's key and text, in canonical order. */

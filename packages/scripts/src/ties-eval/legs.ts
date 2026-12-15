@@ -20,7 +20,7 @@ import {
   citingOf,
   looseParagraphs,
   looseVerses,
-  PIONEER_AUTHORS,
+  rulingLines,
   refsOf,
   TOKENIZER,
 } from './scratch.ts';
@@ -537,7 +537,10 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
   if (wants('vectors')) find.push(...vectorFind);
   const cocite = yield* cocitationLeg(inputs, items);
   if (wants('cocite') || combined) {
-    yield* Console.log(`\npioneer line (provisional author filter): ${PIONEER_AUTHORS.join('; ')}`);
+    yield* print([
+      '\npioneer line (provisional, by book: the authors of plan.md Decisions; for Ellen White her own lifetime books, periodical articles, letters and manuscripts), per book paragraphs/citations:',
+      ...rulingLines(inputs.pioneerDb),
+    ]);
   }
   if (wants('cocite')) find.push(cocite);
   const fused = fusions(loose, cocite, vectorFind, items);
