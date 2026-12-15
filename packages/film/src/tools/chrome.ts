@@ -1,20 +1,25 @@
-import type { Browser as Puppeteer, CDPSession } from 'puppeteer-core';
+import type { BrowserContext, CDPSession, Page } from 'playwright-core';
 import {
   Boolean as Bool,
   Config,
   Deferred,
   Effect,
-  FileSystem,
+  type FileSystem,
   Match,
   Option,
-  Order,
-  Path,
-  Predicate,
+  type Path,
   Schema,
   type Scope,
   Semaphore,
 } from 'effect';
 import { drawsOnGpu } from './chrome-gpu.ts';
+import {
+  type Held,
+  type Launch,
+  launchOptions,
+  spawnedDuring,
+  startedChrome,
+} from './chrome-launch.ts';
 import { leased, makeLease } from './chrome-lease.ts';
 import {
   PROFILE_ROOT,
@@ -26,8 +31,7 @@ import {
 import { BrowserFailed, BrowserMissing } from './errors.ts';
 
 /**
- * The flags every Chrome runs headless and quiet with, as Bun 1.4.4 spawned
- * its Chrome (`ChromeProcess.rs`): no first-run or default-browser prompt,
+ * The flags every Chrome runs headless and quiet with: no first-run or default-browser prompt,
  * no extensions or background networking, no throttling of a page that is
  * hidden (a headless page always is), no rate limit on protocol calls, and
  * no startup window (each view is a window of its own).
@@ -95,7 +99,7 @@ const ownedByLauncher = (flag: string) =>
 
 /**
  * Chrome's whole command line on `platform` for a caller's `requested`
- * flags, in `profile`: Bun 1.4.4's list in its order, `--disable-gpu` unless
+ * flags, in `profile`: the headless and quiet lists in their order, `--disable-gpu` unless
  * the caller asks for the GPU on macOS (`drawsOnGpu`), the silent flags,
  * the keychain flags, then the caller's own in their order (Chrome takes the last of a repeated
  * switch), less any profile, debugging or keychain switch of theirs in any
@@ -150,30 +154,27 @@ export interface View extends EventTarget {
 /** A protocol call's params: a JSON object. */
 type Params = Schema.JsonObject;
 
-/** A protocol session as this file sends on it: any method by name. */
+/** What hears a protocol event: its params. */
+type Listener = (params: Params) => void;
+
+/** A protocol session as this file sends on it and hears: any method or event by name. */
 interface Wire {
   send(method: string, params?: Params): Promise<unknown>;
+  on(event: string, listener: Listener): unknown;
+  once(event: string, listener: Listener): unknown;
+  off(event: string, listener: Listener): unknown;
 }
 
 /** `session` as a `Wire`. */
 const wireOf = (session: CDPSession): Wire => session;
 
-/** How this process's Chrome is launched: the flags it was asked for, its executable and command line. */
-interface Launch {
-  readonly flags: string;
-  readonly executable: string;
-  readonly argv: ReadonlyArray<string>;
-}
-
-/** A Chrome that runs: puppeteer's browser and its browser-wide protocol session. */
+/** A Chrome that runs: Playwright's context over its profile. */
 interface Running {
-  readonly browser: Puppeteer;
-  readonly session: CDPSession;
-  readonly root: Wire;
+  readonly context: BrowserContext;
   /**
-   * Whether it still runs, as far as this process has seen: its pipe open
-   * and its process not exited. Both are read only some time after Chrome
-   * is gone, so a dead Chrome can still pass (`viewOf` then opens again).
+   * Whether it still runs, as far as this process has seen: its pipe open.
+   * The pipe is read as closed only some time after Chrome is gone, so a
+   * dead Chrome can still pass (`viewOf` then opens again).
    */
   readonly runs: () => boolean;
   /** The lease's generation it was launched in (`chromeLease`). */
@@ -189,16 +190,6 @@ let running: Option.Option<Running> = Option.none();
 /** One view opens at a time, so views asked for at once wait for the one that launches Chrome. */
 const opening = Semaphore.makeUnsafe(1);
 
-/** A handle of Chrome's process or pipes that can hold this process's event loop open, or let it go. */
-interface Held {
-  readonly ref: () => unknown;
-  readonly unref: () => unknown;
-}
-
-/** Whether a value is a handle with `ref` and `unref`. */
-const isHeld = (value: unknown): value is Held =>
-  ['ref', 'unref'].every((name) => Predicate.isFunction(Reflect.get(Object(value), name)));
-
 /** Chrome's process and its pipes, the handles that keep this process alive while they are referenced. */
 let handles: ReadonlyArray<Held> = [];
 
@@ -207,8 +198,8 @@ let waiting = 0;
 
 /**
  * Chrome holds this process open only while a call into it waits on an
- * answer, as Bun's own Chrome did: an idle Chrome (no call out) lets a
- * script that is done exit, and its exit handler ends Chrome.
+ * answer: an idle Chrome (no call out) lets a script that is done exit, and
+ * Playwright's exit handler and `chrome-profile.ts`' end Chrome.
  */
 const holdOpen = (change: 1 | -1) =>
   Effect.sync(() => {
@@ -218,6 +209,14 @@ const holdOpen = (change: 1 | -1) =>
       Bool.match(hold, { onTrue: () => handle.ref(), onFalse: () => handle.unref() });
   });
 
+/** `effect`, with this process held open while it runs. */
+const held = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+  Effect.acquireUseRelease(
+    holdOpen(1),
+    () => effect,
+    () => holdOpen(-1),
+  );
+
 /** The generation of this process's Chrome that holders use now (`chromeLease`): each Chrome launched in it is tagged with it. */
 let generation = 0;
 
@@ -226,7 +225,7 @@ let generation = 0;
  * before it opens until after it closes (`openView`), and a caller may hold
  * it longer to keep Chrome warm between its views (`makeBrowser`). When the
  * last holder's scope closes, the Chrome of the generation it held is ended
- * (`endChrome`: its process group killed, its pipes closed with it) and
+ * (`endChrome`: its process group killed, its pipe closed with it) and
  * forgotten, so the next hold begins a generation and launches Chrome again.
  * An idle Chrome's handles are unreferenced (`holdOpen`), yet once a render
  * has drawn on it Bun still keeps the event loop open while it runs, so a
@@ -249,146 +248,6 @@ export const chromeLease = makeLease(
     ),
 );
 
-/** `effect`, with this process held open while it runs. */
-const held = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-  Effect.acquireUseRelease(
-    holdOpen(1),
-    () => effect,
-    () => holdOpen(-1),
-  );
-
-/**
- * The names Bun 1.4.4 looks for on `$PATH`, in its order (its
- * `ChromeProcess.rs`, `find_chrome`).
- */
-const PATH_BROWSERS = [
-  'google-chrome-stable',
-  'google-chrome',
-  'chromium-browser',
-  'chromium',
-  'brave-browser',
-  'microsoft-edge',
-  'chrome',
-];
-
-/** The app bundles Bun 1.4.4 looks for on macOS, each in `/Applications`, then in `~/Applications`. */
-const MAC_BROWSERS = [
-  'Google Chrome.app/Contents/MacOS/Google Chrome',
-  'Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary',
-  'Chromium.app/Contents/MacOS/Chromium',
-  'Brave Browser.app/Contents/MacOS/Brave Browser',
-  'Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-];
-
-/** The headless shell inside its Playwright revision for CPU `arch`, as Bun 1.4.4 names it on macOS (none for another CPU). */
-const macShell = (arch: string): ReadonlyArray<string> =>
-  Match.value(arch).pipe(
-    Match.when(
-      (cpu) => cpu === 'arm64' || cpu === 'x64',
-      (cpu) => [`chrome-headless-shell-mac-${cpu}/chrome-headless-shell`],
-    ),
-    Match.orElse(() => []),
-  );
-
-/** Playwright's browser cache under the home folder, macOS's. */
-const PLAYWRIGHT_CACHES = [['Library', 'Caches', 'ms-playwright']];
-
-/** Chromium's executable inside one of Playwright's `chromium-<revision>` folders, on macOS. */
-const PLAYWRIGHT_BINARIES = [
-  'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
-  'chrome-mac/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
-  'chrome-mac-arm64/Chromium.app/Contents/MacOS/Chromium',
-  'chrome-mac/Chromium.app/Contents/MacOS/Chromium',
-];
-
-/** The newest `<prefix><revision>` folder's binary in Playwright's cache `cache`, the first of `binaries` there. */
-const newestIn = (cache: string, prefix: string, binaries: ReadonlyArray<string>) =>
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const byRevision = Order.mapInput(Order.Number, (name: string) =>
-      Number(name.slice(prefix.length)),
-    );
-    const revisions = (yield* fs.readDirectory(cache))
-      .filter((name) => name.startsWith(prefix) && /^\d+$/.test(name.slice(prefix.length)))
-      .toSorted(Order.flip(byRevision));
-    return yield* Effect.findFirst(
-      revisions.flatMap((revision) => binaries.map((binary) => path.join(cache, revision, binary))),
-      (file) => fs.exists(file),
-    );
-  }).pipe(Effect.orElseSucceed(() => Option.none<string>()));
-
-/** The first of `effects` to find a file. */
-const firstFound = (
-  effects: ReadonlyArray<
-    Effect.Effect<Option.Option<string>, never, FileSystem.FileSystem | Path.Path>
-  >,
-) =>
-  Effect.reduce(
-    effects,
-    () => Option.none<string>(),
-    (found, next) =>
-      Option.match(found, { onSome: () => Effect.succeed(found), onNone: () => next }),
-  );
-
-/** The newest Chromium a Playwright install left in its cache, when there is one. */
-const playwrightChromium = Effect.gen(function* () {
-  const path = yield* Path.Path;
-  const home = yield* Config.String('HOME');
-  return yield* firstFound(
-    PLAYWRIGHT_CACHES.map((cache) =>
-      newestIn(path.join(home, ...cache), 'chromium-', PLAYWRIGHT_BINARIES),
-    ),
-  );
-}).pipe(Effect.orElseSucceed(() => Option.none<string>()));
-
-/** The first of `files` that exists, when one does. */
-const existing = (files: ReadonlyArray<string>) =>
-  Effect.gen(function* () {
-    const fs = yield* FileSystem.FileSystem;
-    return yield* Effect.findFirst(files, (file) => fs.exists(file));
-  }).pipe(Effect.orElseSucceed(() => Option.none<string>()));
-
-/**
- * The Chrome Bun 1.4.4 finds on macOS, searched as it searches
- * (`ChromeProcess.rs`, `find_chrome`): the first of `PATH_BROWSERS` on
- * `$PATH`, else the first of `MAC_BROWSERS` in `/Applications` or
- * `~/Applications`, else the newest headless shell in Playwright's cache.
- */
-const chromeSearch = Effect.gen(function* () {
-  const path = yield* Path.Path;
-  const home = yield* Config.String('HOME');
-  const search = yield* Config.String('PATH').pipe(Config.withDefault(''));
-  const folders = ['/Applications', path.join(home, 'Applications')];
-  return yield* firstFound([
-    Effect.sync(() =>
-      Option.firstSomeOf(
-        PATH_BROWSERS.map((name) => Option.fromNullishOr(Bun.which(name, { PATH: search }))),
-      ),
-    ),
-    existing(
-      MAC_BROWSERS.flatMap((browser) => folders.map((folder) => path.join(folder, browser))),
-    ),
-    newestIn(
-      path.join(home, 'Library', 'Caches', 'ms-playwright'),
-      'chromium_headless_shell-',
-      macShell(process.arch),
-    ),
-  ]);
-}).pipe(Effect.orElseSucceed(() => Option.none<string>()));
-
-/** The Chrome to launch: `BUN_CHROME_PATH` when set (it must exist), else the first `chromeSearch` or Playwright's cache finds. */
-const executable = Effect.gen(function* () {
-  const named = yield* Config.option(Config.String('BUN_CHROME_PATH')).pipe(Effect.orDie);
-  const found = yield* Option.match(named, {
-    onSome: (file) => existing([file]),
-    onNone: () => firstFound([chromeSearch, playwrightChromium]),
-  });
-  return yield* Effect.fromOption(found, () =>
-    BrowserMissing.make({ executable: Option.getOrElse(named, () => 'Chrome or Chromium') }),
-  );
-});
-
 /** How this process's first view launches Chrome for `requested`: in a new profile folder of this process's. */
 const firstLaunch = (requested: ReadonlyArray<string>) =>
   Effect.gen(function* () {
@@ -396,11 +255,10 @@ const firstLaunch = (requested: ReadonlyArray<string>) =>
       Config.withDefault(PROFILE_ROOT),
       Effect.orDie,
     );
-    const file = yield* executable;
     const profile = yield* profileFolder(root);
     return {
       flags: requested.join(' '),
-      executable: file,
+      profile,
       argv: chromeFlags(process.platform, requested, profile),
     } satisfies Launch;
   });
@@ -408,62 +266,48 @@ const firstLaunch = (requested: ReadonlyArray<string>) =>
 /** A failed launch or protocol call, as the browser's failure. */
 const failed = (cause: unknown) => BrowserFailed.make({ reason: String(cause) });
 
+/** What Playwright says when its own Chromium is not installed. */
+const NOT_INSTALLED = "Executable doesn't exist";
+
+/** A failed launch: `BrowserMissing` when Playwright's Chromium is not installed, else the browser's failure. */
+const launchFailed = (cause: unknown): BrowserMissing | BrowserFailed =>
+  Bool.match(String(cause).includes(NOT_INSTALLED), {
+    onTrue: () => BrowserMissing.make({ executable: "Playwright's Chromium" }),
+    onFalse: () => failed(cause),
+  });
+
 /**
- * Chrome launched as `launch` says, over a pipe: its whole command line
- * stated (no puppeteer default), no signal handler of puppeteer's (Effect's
- * runtime owns the process's signals), no protocol timeout (a render's call
- * may take minutes), and no target puppeteer attaches to (each view drives
- * its own session).
+ * The one launch of this engine's browsers: Playwright's persistent context
+ * in `launch`'s profile, as `launchOptions` say. The process Playwright
+ * starts it as (`spawnedDuring`), the leader of its own process group, is
+ * held for `endChrome`, and it and its pipes are referenced only while a
+ * call waits (`holdOpen`).
  */
 const launchChrome = (launch: Launch) =>
   Effect.gen(function* () {
-    const { launch: start } = yield* Effect.promise(() => import('puppeteer-core'));
-    const browser = yield* Effect.tryPromise({
-      try: () =>
-        start({
-          executablePath: launch.executable,
-          pipe: true,
-          ignoreDefaultArgs: true,
-          args: [...launch.argv],
-          waitForInitialPage: false,
-          handleSIGINT: false,
-          handleSIGTERM: false,
-          handleSIGHUP: false,
-          protocolTimeout: 0,
-          targetFilter: () => false,
-        }),
-      catch: failed,
-    });
-    const child = Option.fromNullishOr(browser.process());
-    const leader = Option.flatMap(child, (chrome) => Option.fromUndefinedOr(chrome.pid));
-    Option.map(leader, holdChrome);
-    handles = Option.match(child, {
-      onNone: () => [],
-      onSome: (chrome) =>
-        [chrome, ...chrome.stdio].flatMap((handle): ReadonlyArray<Held> => {
-          if (isHeld(handle)) return [handle];
-          return [];
-        }),
-    });
+    const { chromium } = yield* Effect.promise(() => import('playwright-core'));
+    const { value: context, spawned } = yield* spawnedDuring(
+      `--user-data-dir=${launch.profile}`,
+      Effect.tryPromise({
+        try: () => chromium.launchPersistentContext(launch.profile, launchOptions(launch)),
+        catch: launchFailed,
+      }),
+    );
+    const chromeProcess = yield* startedChrome(
+      spawned,
+      Effect.ignore(Effect.tryPromise(() => context.close())),
+    );
+    const browser = yield* Effect.fromOption(Option.fromNullishOr(context.browser()), () =>
+      failed('the launched context has no browser'),
+    );
+    holdChrome(chromeProcess.pid);
+    handles = chromeProcess.handles;
     const gone = () => {
-      Option.map(leader, releaseChrome);
-      running = Option.filter(running, (now) => now.browser !== browser);
+      releaseChrome(chromeProcess.pid);
+      running = Option.filter(running, (now) => now.context !== context);
     };
     browser.once('disconnected', gone);
-    Option.map(child, (chrome) => chrome.once('exit', gone));
-    const exited = () =>
-      Option.exists(
-        child,
-        (chrome) =>
-          Option.isSome(Option.fromNullishOr(chrome.exitCode)) ||
-          Option.isSome(Option.fromNullishOr(chrome.signalCode)),
-      );
-    const runs = () => browser.connected && !exited();
-    const session = yield* Effect.tryPromise({
-      try: () => browser.target().createCDPSession(),
-      catch: failed,
-    });
-    const chrome: Running = { browser, session, root: wireOf(session), runs, generation };
+    const chrome: Running = { context, runs: () => browser.isConnected(), generation };
     running = Option.some(chrome);
     return chrome;
   });
@@ -495,13 +339,6 @@ const viewOf = (launch: Launch, options: ViewOptions) =>
 /** A call on `wire`, its failure the browser's. */
 const sendOn = (wire: Wire, method: string, params?: Params) =>
   Effect.tryPromise({ try: () => wire.send(method, params), catch: failed });
-
-/** `Target.createTarget`'s and `Target.attachToTarget`'s answers, as far as a view reads them. */
-const Created = Schema.Struct({ targetId: Schema.String });
-const Attached = Schema.Struct({ sessionId: Schema.String });
-
-/** `Target.detachedFromTarget`'s params: the session that ended. */
-const Detached = Schema.Struct({ sessionId: Schema.String });
 
 /** `Page.navigate`'s answer: an `errorText` when the load failed before it began. */
 const Navigated = Schema.Struct({ errorText: Schema.optionalKey(Schema.String) });
@@ -573,55 +410,38 @@ const thrownMessage = (details: NonNullable<(typeof Evaluated.Type)['exceptionDe
   return Bool.match(colon < 0, { onTrue: () => first, onFalse: () => first.slice(colon + 2) });
 };
 
-/** A tab of `chrome` sized as `options` say, its session up with `Page` and `Runtime` enabled. */
+/** A tab of `chrome` sized as `options` say, its own protocol session up with `Page` and `Runtime` enabled. */
 const viewIn = (chrome: Running, options: ViewOptions) =>
   Effect.gen(function* () {
-    const { targetId } = yield* sendOn(chrome.root, 'Target.createTarget', {
-      url: 'about:blank',
-      newWindow: true,
-      width: options.width,
-      height: options.height,
-    }).pipe(Effect.flatMap(Schema.decodeUnknownEffect(Created)), Effect.mapError(failed));
-    const { sessionId } = yield* sendOn(chrome.root, 'Target.attachToTarget', {
-      targetId,
-      flatten: true,
-    }).pipe(Effect.flatMap(Schema.decodeUnknownEffect(Attached)), Effect.mapError(failed));
-    const session = yield* Effect.fromOption(
-      Option.flatMap(Option.fromUndefinedOr(chrome.session.connection()), (connection) =>
-        Option.fromNullishOr(connection.session(sessionId)),
-      ),
-      () => failed(`no session ${sessionId} for target ${targetId}`),
-    );
+    const page = yield* Effect.tryPromise({ try: () => chrome.context.newPage(), catch: failed });
+    const session = yield* Effect.tryPromise({
+      try: () => chrome.context.newCDPSession(page),
+      catch: failed,
+    });
     yield* sendOn(wireOf(session), 'Page.enable');
     yield* sendOn(wireOf(session), 'Runtime.enable');
-    return tabOf(chrome, targetId, session, options);
+    yield* sendOn(wireOf(session), 'Emulation.setDeviceMetricsOverride', {
+      width: options.width,
+      height: options.height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    return tabOf(chrome, page, wireOf(session), options);
   });
 
-/** The view over `session`, the tab `targetId` of `chrome`. */
-const tabOf = (
-  chrome: Running,
-  targetId: string,
-  session: CDPSession,
-  options: ViewOptions,
-): View => {
+/** The view over `session`, the protocol session of `page` in `chrome`. */
+const tabOf = (chrome: Running, page: Page, session: Wire, options: ViewOptions): View => {
   const events = new EventTarget();
   const closed = Deferred.makeUnsafe<never, BrowserFailed>();
-  const detached: Parameters<CDPSession['off']>[1] = (data) =>
-    Option.map(
-      Option.filter(
-        Schema.decodeUnknownOption(Detached)(data),
-        (gone) => gone.sessionId === session.id(),
-      ),
-      () => close('the tab closed'),
-    );
+  const shut = () => close('the tab closed');
   const died = () => close("this process's Chrome closed");
   const close = (reason: string) => {
-    chrome.session.off('Target.detachedFromTarget', detached);
-    chrome.browser.off('disconnected', died);
+    page.off('close', shut);
+    chrome.context.off('close', died);
     Deferred.doneUnsafe(closed, Effect.fail(BrowserFailed.make({ reason })));
   };
-  chrome.session.on('Target.detachedFromTarget', detached);
-  chrome.browser.once('disconnected', died);
+  page.once('close', shut);
+  chrome.context.once('close', died);
   const heard = new Set<string>();
   const hear = (type: string) => {
     if (heard.has(type)) return;
@@ -637,7 +457,7 @@ const tabOf = (
   );
   const run = <A>(effect: Effect.Effect<A, BrowserFailed>) =>
     Effect.runPromise(held(Effect.raceFirst(effect, Deferred.await(closed))));
-  const send = (method: string, params?: Params) => sendOn(wireOf(session), method, params);
+  const send = (method: string, params?: Params) => sendOn(session, method, params);
   const load = (start: Effect.Effect<unknown, BrowserFailed>) =>
     Effect.gen(function* () {
       const loaded = yield* Deferred.make<void>();
@@ -701,7 +521,7 @@ const tabOf = (
       ),
     close: () => {
       close('the view closed');
-      Effect.runFork(Effect.ignore(sendOn(chrome.root, 'Target.closeTarget', { targetId })));
+      Effect.runFork(Effect.ignore(Effect.tryPromise(() => page.close())));
     },
   };
 };
@@ -711,7 +531,7 @@ const tabOf = (
  * The first view launches Chrome with `requested` (`chromeFlags`: muted); a
  * later one asking for other flags fails, since the running Chrome cannot
  * take them. When this process's Chrome died, the next view launches it
- * again: the same executable, command line and profile. The view holds
+ * again: the same command line and profile. The view holds
  * `chromeLease` from before it opens until after it closes, so no other
  * scope's end stops Chrome under it.
  */

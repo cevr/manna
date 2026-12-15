@@ -1,0 +1,99 @@
+ties-eval v1
+seed 1
+source 7d5aa6b0ec027b5b1accb0d1575af1ff633df826 packages/cli/outputs
+count 39 gloss dropped: cites a writing
+count 667 gloss dropped: names a reference
+count 1259 gloss dropped: over 25 words
+count 159 gloss dropped: quotes its verse
+count 14 gloss dropped: under two content words
+count 21 lines chain
+count 23 lines tangent
+count 352 lines thread
+count 1790 pool garbled
+count 2237 pool gloss
+count 77 pool map
+count 622 teaching files read
+count 226 ties dropped: a chapter-only or repeated hop
+count 5181 verse bullets
+sha256 fef2d3f7c4c5ad11cc9fa020c434a50eca7f727c275e473d132e27e811d285d0 find.jsonl
+sha256 61bc65efc63fb1c0084d5fe62dfdacd1ad5b50ef36f47ac42101164595d74f4e ties.jsonl
+sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 exclude.txt
+split dev packages/cli/outputs/messages/2026-06-13-fire-and-brimstone-the-forgotten-half-of-the-third-angels-message.md
+split dev packages/cli/outputs/readings/chapter-72.md
+split held-out packages/cli/outputs/studies/2026-06-06-the-seven-trumpets-the-eastern-question-and-the-day-of-slaughter.md
+split dev packages/cli/outputs/studies/2026-06-10-daniel-and-the-revelation-a-bible-handbook-study.md
+split dev packages/cli/outputs/studies/2026-06-17-righteousness-by-faith-a-bible-handbook-study.md
+split held-out packages/cli/outputs/studies/2026-06-19-the-chain-of-truth-a-bible-handbook-study.md
+split dev packages/cli/outputs/studies/2026-06-20-peace-faith-and-works-a-sabbath-school-study-of-the-holy-place.md
+split held-out packages/cli/outputs/studies/2026-06-20-the-chain-of-truth-a-bible-only-handbook-study.md
+split dev packages/cli/outputs/studies/2026-06-20-the-father-the-son-and-the-holy-spirit-a-bible-handbook-study.md
+split dev packages/cli/outputs/studies/2026-06-22-the-seven-times-a-bible-handbook-study-of-the-2520.md
+split dev packages/cli/outputs/studies/2026-06-26-why-he-tarries-country-living-and-the-third-angel-in-verity.md
+split held-out packages/cli/outputs/studies/2026-07-06-last-generation-theology-a-bible-handbook-study.md
+split dev packages/cli/outputs/studies/2026-07-06-why-suffering-a-bible-handbook-study-series.md
+split held-out packages/cli/outputs/studies/2026-07-12-the-two-classes-a-bible-handbook-study.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v0-21-studies/08-the-throne-room-and-the-sealed-book.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v0-21-studies/09-the-seven-seals.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v0-21-studies/13-the-two-beasts.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/dan-05-belshazzars-feast-and-the-handwriting.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/dan-06-the-lions-den.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/dan-07-the-four-beasts-and-the-ancient-of-days.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/dan-08-the-ram-the-goat-and-the-2300-days.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/dan-09-the-seventy-weeks.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/dan-10-the-man-in-linen-and-the-war-behind-history.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-03-the-final-three-letters.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-04-the-throne-room.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-07-the-sealed-and-the-redeemed.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-08-the-seventh-seal-and-first-four-trumpets.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-09-the-two-woe-trumpets.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-10-the-mighty-angel-and-the-little-book.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-11-the-two-witnesses-and-the-seventh-trumpet.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-12-the-woman-the-dragon-and-the-man-child.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-13-the-two-beasts.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-14-the-three-angels-messages.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-15-the-seven-last-plagues-prepared.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-16-the-seven-vials-of-wrath.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-18-come-out-of-her-my-people.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-19-the-marriage-and-the-rider.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-20-the-millennium-and-the-great-white-throne.md
+split held-out packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-21-the-new-heaven-and-new-earth.md
+split dev packages/cli/outputs/studies/daniel-revelation/archive/v1-daniel-revelation/rev-22-the-river-the-tree-and-the-final-call.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d01-daniel-1-the-test-at-babylons-table.md
+split held-out packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d02-daniel-2-the-great-image.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d04-daniel-4-the-tree-and-the-seven-times.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d05-daniel-5-the-handwriting-on-the-wall.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d06-daniel-6-the-lions-den.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d08-daniel-8-the-ram-the-goat-and-the-2300-days.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d09-daniel-8-14-the-sanctuary.md
+split held-out packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d10-daniel-9-the-seventy-weeks.md
+split held-out packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d12-daniel-11-kings-north-south.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/d13-daniel-12-michael-stands.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r01-revelation-1-the-opening-vision.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r03-revelation-4-5-the-heavenly-sanctuary-and-the-throne.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r04-revelation-6-the-seven-seals.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r05-revelation-7-the-sealing.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r07-revelation-10-the-little-book-open.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r08-revelation-11-the-two-witnesses.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r09-revelation-12-the-woman-the-dragon-and-the-wilderness.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r11-revelation-14-the-three-angels-messages.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r12-revelation-15-16-the-seven-last-plagues.md
+split held-out packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r13-revelation-17-18-babylon-the-mother-and-her-daughters.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r14-revelation-19-the-triumph-of-the-saints.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r15-revelation-20-the-millennium.md
+split dev packages/cli/outputs/studies/daniel-revelation/v4-line-upon-line/sessions/r16-revelation-21-22-the-new-jerusalem.md
+split dev packages/cli/outputs/studies/godhead/sections/01-one-god-three-persons.md
+split held-out packages/cli/outputs/studies/godhead/sections/08-the-three-and-our-salvation.md
+split dev packages/cli/outputs/studies/sections/a-time-is-360-seven-times-is-2520-the-reckoning.md
+split dev packages/cli/outputs/studies/sections/the-word-made-flesh.md
+split dev packages/cli/outputs/studies/the-way-home/02-the-bridge-destroyed-and-restored.md
+split dev packages/cli/outputs/studies/the-way-home/30-close-of-probation-jacobs-trouble-plagues.md
+split dev packages/cli/outputs/teachings/christian-education/daniel-1-true-education.md
+split dev packages/cli/outputs/teachings/christian-perfection/christian-perfection.md
+split dev packages/cli/outputs/teachings/country-living/out-of-the-cities-up-to-the-mountains.md
+split held-out packages/cli/outputs/teachings/godhead/that-their-writings-may-speak-again.md
+split dev packages/cli/outputs/teachings/great-controversy/reading-102-origin-history-destiny-of-satan.md
+split held-out packages/cli/outputs/teachings/great-controversy/reading-115-the-ministration-of-good-angels.md
+split dev packages/cli/outputs/teachings/law-and-gospel/why-we-need-christ.md
+split dev packages/cli/outputs/teachings/righteousness-by-faith/romans-7-and-8.md
+split dev packages/cli/outputs/teachings/righteousness-by-faith/romans-9.md
+split held-out packages/cli/outputs/teachings/state-of-the-dead/reading-105-the-two-resurrections.md

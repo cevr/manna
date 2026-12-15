@@ -32,6 +32,7 @@
     "test:budget": "bun packages/scripts/src/test-budget.ts",
     "test:reads": "bun packages/scripts/src/test-reads.ts",
     "test:slow": "sh packages/scripts/src/test-slow.sh",
+    "ties:eval": "bun packages/scripts/src/ties-eval/main.ts",
     "gate": "sh packages/scripts/src/gate.sh",
     "dead-exports": "bun packages/scripts/src/dead-exports.ts",
     "merge-audit": "bun packages/scripts/src/merge-audit.ts",

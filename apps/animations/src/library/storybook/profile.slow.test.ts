@@ -5,13 +5,13 @@ import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
 const FIXTURE = `${import.meta.dir}/fixtures/profile-page.ts`;
 
-/** Every Chrome profile a temp folder holds: Bun's own, puppeteer's own, and the film launcher's by process. */
+/** Every Chrome profile a temp folder holds: Bun's own, Playwright's own, and the film launcher's by process. */
 const profilesIn = (tmp: string) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const names = yield* fs.readDirectory(tmp);
     const own = names.filter(
-      (name) => name.endsWith('.bun-chrome') || name.startsWith('puppeteer_dev_chrome_profile'),
+      (name) => name.endsWith('.bun-chrome') || name.startsWith('playwright_chromiumdev_profile'),
     );
     const film = yield* Effect.map(
       Effect.orElseSucceed(fs.readDirectory(`${tmp}/bible-film-chrome`), () => []),

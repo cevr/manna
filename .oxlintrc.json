@@ -1749,8 +1749,9 @@
     },
     {
       // Every Chrome the film tools, their browser tests and the films'
-      // renders launch is launched by openView, which mutes it and removes
-      // its profile (packages/film/lint/chrome-through-open-view.ts).
+      // renders launch is launched by openView, through Playwright, which
+      // mutes it and removes its profile
+      // (packages/film/lint/chrome-through-open-view.ts).
       "files": [
         "**/packages/film/**/*.ts",
         "**/packages/film/**/*.tsx",
@@ -1962,16 +1963,10 @@
     },
     {
       // No tool starts a browser binary itself: Playwright starts and stops
-      // its own (owner, 2026-11-23; packages/scripts/lint/no-browser-spawn.ts).
-      // The film's renderer drives Chrome through Puppeteer and is held by
-      // `manna/chrome-mock-keychain` instead.
+      // its own (owner, 2026-11-23; packages/scripts/lint/no-browser-spawn.ts),
+      // the film engine's too (`openView`, through Playwright).
       "files": ["apps/**/*.ts", "packages/**/*.ts", "apps/**/*.mjs", "packages/**/*.mjs"],
-      "excludeFiles": [
-        "**/*.test.ts",
-        "**/*.test.tsx",
-        "**/fixtures/**",
-        "packages/film/src/tools/chrome.ts"
-      ],
+      "excludeFiles": ["**/*.test.ts", "**/*.test.tsx", "**/fixtures/**"],
       "rules": {
         "manna/no-browser-spawn": "error"
       }
