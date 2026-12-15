@@ -1,0 +1,16 @@
+ties-eval witness v1
+seed 1
+source 7d5aa6b0ec027b5b1accb0d1575af1ff633df826 packages/cli/outputs
+count 622 teaching files read
+count 460 pool
+count 1531 dropped: a heading, quote or table row
+count 4 dropped: a note to himself
+count 869 dropped: cites more than one paragraph
+count 930 dropped: claim broken where a reference was taken out
+count 364 dropped: claim over 40 words
+count 159 dropped: claim quotes its paragraph
+count 56 dropped: claim under four content words
+count 461 dropped: claim under six words
+count 376 dropped: paragraph already drawn
+count 1546 dropped: refcode outside the Ellen White scope
+sha256 36bc104c5b5350c69733c922042dd02b7d5678ccfdf1e4ab7a1beab7cdcc342a witness.jsonl
