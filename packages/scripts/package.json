@@ -21,6 +21,7 @@
   "dependencies": {
     "@effect/ai-typesafe": "catalog:",
     "@effect/platform-bun": "catalog:",
+    "@huggingface/transformers": "4.3.2",
     "@manna/core": "workspace:*",
     "@manna/film": "workspace:*",
     "effect": "catalog:",
