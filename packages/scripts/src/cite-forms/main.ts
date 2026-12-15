@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 
 import { BunCrypto, BunRuntime, BunServices } from '@effect/platform-bun';
+import type { CitationReading } from '@manna/core/local-book';
 import type { Database } from 'bun:sqlite';
 import { Config, Console, Effect, FileSystem, Layer, Option, Path, Runtime, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
@@ -11,7 +12,8 @@ import {
   kjvHas,
   linkedParagraphs,
   paragraphAt,
-  readInContext,
+  readOne,
+  readBook,
   withCorpus,
   type Paragraph,
 } from './corpus.ts';
@@ -226,6 +228,16 @@ interface Scored {
 
 const CODES = new Map<number, string>([...BOOKS, [ROMAN_BOOK, 'PTUK14']]);
 
+const books = new Map<number, ReadonlyMap<string, CitationReading>>();
+
+/** A book's readings, each book read once a run. */
+const readingIn = (database: Database, book: number, textOf: (at: Paragraph) => string) =>
+  Option.getOrElse(Option.fromUndefinedOr(books.get(book)), () => {
+    const read = readBook(database, book, textOf);
+    books.set(book, read);
+    return read;
+  });
+
 const scoreOne = (
   database: Database,
   row: { readonly split: Split; readonly book: number; readonly ref: string; readonly sum: string },
@@ -242,7 +254,7 @@ const scoreOne = (
   const scored = scoreParagraph(
     text,
     truthOf(paragraph, text),
-    readInContext(database, row.book, paragraph, textOf),
+    readingIn(database, row.book, textOf).get(row.ref) ?? readOne(paragraph, Option.none(), textOf),
   );
   let blind: Scored['blind'] = [];
   if (roman) blind = blindTokens(text);

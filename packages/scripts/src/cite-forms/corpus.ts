@@ -90,27 +90,22 @@ export const paragraphAt = (
     )[0],
   );
 
-/** How many paragraphs before one the reader reads first, for the chapter they cite last. */
-export const CONTEXT = 5;
-
-/** A paragraph read as the local-book tool reads a book: the paragraphs before it first, so
- *  a relative citation starts from the chapter they cited last. */
-export const readInContext = (
+/** A whole book read as the local-book tool reads one, in order from its first paragraph, so
+ *  a relative citation starts from the chapter the paragraphs before it cited last: each
+ *  paragraph's reading by its ref code. */
+export const readBook = (
   database: Database,
   book: number,
-  paragraph: Paragraph,
   textOf: (at: Paragraph) => string,
-): CitationReading => {
-  const before = paragraphsOf(
-    database,
-    `select ${COLUMNS} from paragraphs where book_id = ? and puborder < ? order by puborder desc limit ?`,
-    book,
-    paragraph.puborder,
-    CONTEXT,
-  ).toReversed();
+): ReadonlyMap<string, CitationReading> => {
+  const readings = new Map<string, CitationReading>();
   let place: Option.Option<CitationPlace> = Option.none();
-  for (const earlier of before) place = readOne(earlier, place, textOf).place;
-  return readOne(paragraph, place, textOf);
+  for (const paragraph of allParagraphs(database, book)) {
+    const reading = readOne(paragraph, place, textOf);
+    readings.set(paragraph.ref, reading);
+    place = reading.place;
+  }
+  return readings;
 };
 
 /** One paragraph read as the tool reads it: a table row by row with no chapter carried in or
