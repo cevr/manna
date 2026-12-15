@@ -2,6 +2,7 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { describe, expect, it } from 'effect-bun-test';
 import { Arbitrary, Effect, FileSystem, Schema } from 'effect';
 import { chromeFlags } from './chrome.ts';
+import { launchOptions } from './chrome-launch.ts';
 import { GPU_FLAG } from './chrome-gpu.ts';
 import { profileFolder } from './chrome-profile.ts';
 
@@ -29,8 +30,8 @@ describe("a Chrome's profile folder", () => {
   );
 });
 
-/** The flags Bun 1.4.4 spawned every Chrome with (`ChromeProcess.rs`), but `--disable-gpu`. */
-const BUN_FLAGS = [
+/** The headless and quiet flags every Chrome runs with, but `--disable-gpu`. */
+const HEADLESS_FLAGS = [
   '--headless',
   '--no-first-run',
   '--no-default-browser-check',
@@ -59,8 +60,13 @@ const POOL = [
   '--use-mock-keychain',
 ];
 
-/** The flags of puppeteer's own defaults that move a page's pixels. */
-const PIXEL_MOVERS = ['--force-color-profile', '--hide-scrollbars', '--headless='];
+/** The flags of Playwright's own defaults that move a page's pixels. */
+const PIXEL_MOVERS = [
+  '--force-color-profile',
+  '--hide-scrollbars',
+  '--headless=',
+  '--blink-settings',
+];
 
 const asked = Arbitrary.all({
   platform: Arbitrary.schema(Schema.Literals(['darwin', 'linux'])),
@@ -121,7 +127,7 @@ const count = (flags: ReadonlyArray<string>, flag: string) =>
 
 describe("Chrome's command line", () => {
   it.effect(
-    "states every flag: Bun's, the silent ones, the keychain ones, one profile, the pipe, the GPU only on a Mac that asks, the request last",
+    'states every flag: the headless and quiet ones, the silent ones, the keychain ones, one profile, the pipe, the GPU only on a Mac that asks, the request last',
     () =>
       Effect.gen(function* () {
         const result = yield* Arbitrary.checkEffect(
@@ -131,7 +137,7 @@ describe("Chrome's command line", () => {
             const gpu = platform === 'darwin' && requested.includes(GPU_FLAG);
             const kept = requested.filter((flag) => !owned(flag));
             return (
-              BUN_FLAGS.every((flag) => line.includes(flag)) &&
+              HEADLESS_FLAGS.every((flag) => line.includes(flag)) &&
               [
                 '--mute-audio',
                 '--disable-audio-output',
@@ -174,6 +180,31 @@ describe("Chrome's command line", () => {
           { runs: 1000, seed: 12 },
         );
         expect(Arbitrary.formatCheckFailure(result)).toBeUndefined();
+      }),
+  );
+});
+
+describe("Playwright's launch", () => {
+  it.effect(
+    'starts its own Chromium with the command line stated whole: none of its defaults, the keychain flags explicit, no signal handler',
+    () =>
+      Effect.sync(() => {
+        const argv = chromeFlags('darwin', [GPU_FLAG], '/nonexistent/profile');
+        const options = launchOptions({ flags: GPU_FLAG, profile: '/nonexistent/profile', argv });
+        expect(options).toMatchObject({
+          channel: 'chromium',
+          ignoreDefaultArgs: true,
+          args: argv,
+          // oxlint-disable-next-line effect/noNullish -- Playwright's own option: null turns its viewport emulation off
+          viewport: null,
+          handleSIGINT: false,
+          handleSIGTERM: false,
+          handleSIGHUP: false,
+        });
+        expect(options).not.toHaveProperty('executablePath');
+        expect(options.args).toEqual(
+          expect.arrayContaining(['--use-mock-keychain', '--password-store=basic']),
+        );
       }),
   );
 });

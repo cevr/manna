@@ -423,12 +423,12 @@ export class DraftsUnread extends Schema.TaggedError<DraftsUnread>()('DraftsUnre
   }
 }
 
-/** No Chrome to render with: none where `BUN_CHROME_PATH` points, or none found (`chrome.ts`). */
+/** No Chrome to render with: Playwright's own Chromium is not installed (`chrome.ts`). */
 export class BrowserMissing extends Schema.TaggedError<BrowserMissing>()('BrowserMissing', {
   executable: Schema.String,
 }) {
   override get message() {
-    return `no Chrome at ${this.executable}: install Google Chrome or Chromium, or set BUN_CHROME_PATH to its executable`;
+    return `no ${this.executable} to render with: install it with bunx playwright-core install chromium`;
   }
 }
 

@@ -328,9 +328,9 @@ The words a talk is made in:
 - **media pool**: every original a film may draw on: the footage library.
 
 Preflights: `film doctor` checks headless Chrome (a page opened and closed
-in the Chrome `openView` launches on puppeteer-core: `BUN_CHROME_PATH`, else
-the Chrome Bun 1.4.4 would find, else Playwright's cached Chromium;
-`BrowserMissing` names `BUN_CHROME_PATH`; on macOS the renderer's Chrome runs
+in the Chrome `openView` launches through Playwright: Playwright's own
+Chromium, never one installed on the host; `BrowserMissing` names its
+install command; on macOS the renderer's Chrome runs
 its GPU, see "Encoders"), the `elevenlabs` CLI and its
 login (`auth status`, free), the H.264 encoder a render would use (a page
 chooses it as a render does; the line says `hardware` or `software`, the
@@ -834,10 +834,13 @@ The Mac's hardware encoder lives in Chrome's GPU process, which
 runs with `--use-gl=disabled`, which holds no hardware encoder).
 
 Every Chrome is launched by `openView` (`tools/chrome.ts`) through
-puppeteer-core's `launch`, one per process, over a pipe
-(`--remote-debugging-pipe`), with its whole command line stated
-(`chromeFlags`; puppeteer's own defaults are off): `--user-data-dir` (the
-process's profile, below), the pipe, Bun 1.4.4's list as Bun spawned it
+Playwright's `chromium.launchPersistentContext` (`launchChrome`, the one
+launch of the engine: Playwright's own Chromium, `channel: 'chromium'`),
+one per process, over a pipe (`--remote-debugging-pipe`), with its whole
+command line stated (`chromeFlags`; `ignoreDefaultArgs`, so none of
+Playwright's defaults, none of whose pixel-moving flags apply, and no signal
+handler or viewport of Playwright's): `--user-data-dir` (the
+process's profile, below), the pipe, the headless and quiet list
 (`--headless`, `--no-first-run`, `--no-default-browser-check`,
 `--disable-extensions`, `--disable-background-networking`, the three
 background-throttling flags, `--disable-ipc-flooding-protection`,
@@ -849,13 +852,19 @@ on macOS (`GPU_FLAG`, `--enable-gpu`; `tools/chrome-gpu.ts`, `drawsOnGpu`),
 the host's keychain, so a run with `HOME` moved raises no "A keychain cannot
 be found" dialog; a caller's own keychain switch is dropped in any spelling
 Chromium reads as the same switch: one or two dashes, ASCII whitespace at
-either end), then the caller's flags in their order. Its executable is `BUN_CHROME_PATH`, else the
-one Bun 1.4.4 would find, searched here as Bun searches (`chromeSearch`: the
-browsers it names on `$PATH`, then its app bundles in `/Applications` and
-`~/Applications`, then Playwright's headless shell), else Playwright's
-cached Chromium. A Chrome launched again after the first one died has the
-same executable, command line and profile, so it runs its GPU too. Chrome
-counts as dead once its pipe closes or its process exits; one that died
+either end), then the caller's flags in their order. Each view is a page of
+that context driven over a protocol session of its own (`newCDPSession`),
+sized by `Emulation.setDeviceMetricsOverride` at one device pixel. The
+process Playwright starts Chrome as is caught as it spawns it
+(`tools/chrome-launch.ts`, `spawnedDuring`: node's `child_process.spawn`
+wrapped for that one launch alone, matched by the profile's
+`--user-data-dir`; none caught fails the launch, `startedChrome`), so its
+process and pipes are referenced only while a call waits and a script that
+is done exits with a view still open, Chrome ended by the exit handler; the
+test pins `playwright-core` to the version that spawns this way. A Chrome
+launched again after the first one died has the
+same command line and profile, so it runs its GPU too. Chrome
+counts as dead once its pipe closes; one that died
 before this process saw either fails a new view's first call, and that view
 then opens once more, in Chrome launched again. Each
 process's profile is `$TMPDIR/bible-film-chrome/<pid>` (or under
