@@ -176,7 +176,7 @@ describe('readCitations', () => {
     expect(second.nodes[0]).toEqual({ _tag: 'Text', text: '"How can I?" Verse ' });
   });
 
-  it('reads "chap. c:v" of a book named in words just before it, not the book cited last', () => {
+  it('reads "chap. c:v" of a book named in words just before it, and leaves one that only follows it unlinked', () => {
     const reading = readCitations(
       'hated his own flesh. Eph. 5:29); but St. Matthew (chap. 10:37), and Matthew, chap. 10:38, and In chap. 5:3.',
       Option.none(),
@@ -185,8 +185,10 @@ describe('readCitations', () => {
       ['Ephesians 5:29', 'Eph. 5:29'],
       ['Matthew 10:37', '10:37'],
       ['Matthew 10:38', '10:38'],
-      ['Matthew 5:3', '5:3'],
     ]);
+    expect(
+      reading.unlinked.map((entry) => [entry.printed, Option.getOrElse(entry.candidate, () => '')]),
+    ).toEqual([['chap. 5:3', 'Matthew 5:3']]);
   });
 
   it('keeps a citation the KJV lacks as text and reports it', () => {
@@ -326,7 +328,7 @@ describe('the forms the measurement taught', () => {
     };
     expect(titles('Verse 3.', at(1, 1))).toEqual([['Genesis 1:3'], []]);
     expect(titles('Verse 3.')).toEqual([[], ['Verse 3']]);
-    expect(titles('Rom. 5:1. Verse 3.')).toEqual([['Romans 5:1', 'Romans 5:3'], []]);
+    expect(titles('Rom. 5:1. Verse 3.')).toEqual([['Romans 5:1'], ['Verse 3']]);
     expect(titles('Rom. 5:1. Isaiah says the same. Verse 3.')).toEqual([
       ['Romans 5:1'],
       ['Verse 3'],
@@ -336,6 +338,29 @@ describe('the forms the measurement taught', () => {
     ).toEqual([['Romans 5:1'], ['Verse 3']]);
     expect(titles('Key-verse, 3:11.')).toEqual([[], ['3:11']]);
     expect(titles('the people.”-9:1, 2.')).toEqual([[], ['9:1, 2']]);
+  });
+
+  it('reports a relative citation that only follows an explicit one with the verse it suggests, and links it once its place is declared', () => {
+    const candidates = (text: string) =>
+      readCitations(text, Option.none()).unlinked.map((entry) => [
+        entry.printed,
+        Option.getOrElse(entry.candidate, () => ''),
+      ]);
+    expect(candidates('Dan. 8:13. Then verse 14 and chap. 9:25.')).toEqual([
+      ['verse 14', 'Daniel 8:14'],
+      ['chap. 9:25', 'Daniel 9:25'],
+    ]);
+    expect(candidates('Rom. 5:1. Isaiah says the same. Verse 3.')).toEqual([['Verse 3', '']]);
+    expect(
+      readCitations('Dan. 8:13. Then verse 14.', Option.none(), [
+        { printed: 'verse 14', place: { book: 27, chapter: 8 } },
+      ]).citations.map((citation) => citation.title),
+    ).toEqual(['Daniel 8:13', 'Daniel 8:14']);
+    expect(
+      readCitations('Verse 13. Rom. 5:1. Verse 3.', at(27, 8)).citations.map(
+        (citation) => citation.title,
+      ),
+    ).toEqual(['Daniel 8:13', 'Romans 5:1']);
   });
 
   it('reports each relative form it does not link, so none is missed silently', () => {
@@ -427,6 +452,6 @@ describe('the forms the measurement taught', () => {
     ]);
     expect(
       titles('Dan. 7:1. “And the ten horns out of this kingdom are ten kings.” Verse 25.'),
-    ).toEqual(['Daniel 7:1', 'Daniel 7:25']);
+    ).toEqual(['Daniel 7:1']);
   });
 });

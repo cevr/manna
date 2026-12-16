@@ -83,8 +83,13 @@ export interface LocalBookPlan {
   readonly ownLinks: number;
   readonly unread: readonly { readonly refCode: string; readonly printed: string }[];
   /** The relative citations left unlinked because nothing anchors them, each with its
-   *  paragraph: not guessed, and not unread. */
-  readonly unlinked: readonly { readonly refCode: string; readonly printed: string }[];
+   *  paragraph and the verse an explicit citation before it suggests: not guessed, and not
+   *  unread. */
+  readonly unlinked: readonly {
+    readonly refCode: string;
+    readonly printed: string;
+    readonly candidate: Option.Option<string>;
+  }[];
 }
 
 interface Element {
@@ -105,7 +110,7 @@ export const planLocalBook = (book: LocalBook, bible: Bible = noBible): LocalBoo
   const bookId = localBookId(code);
   const perPage = new Map<number, number>();
   const unread: { refCode: string; printed: string }[] = [];
-  const unlinked: { refCode: string; printed: string }[] = [];
+  const unlinked: LocalBookPlan['unlinked'][number][] = [];
   let citations = 0;
   let converted = 0;
   let ownLinks = 0;
@@ -145,7 +150,8 @@ export const planLocalBook = (book: LocalBook, bible: Bible = noBible): LocalBoo
       ]),
     ).size;
     for (const printed of reading.unread) unread.push({ refCode: short, printed });
-    for (const entry of reading.unlinked) unlinked.push({ refCode: short, printed: entry.printed });
+    for (const entry of reading.unlinked)
+      unlinked.push({ refCode: short, printed: entry.printed, candidate: entry.candidate });
     return {
       ref_code: refCode,
       refcode_short: short,

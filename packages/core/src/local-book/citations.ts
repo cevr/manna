@@ -50,12 +50,14 @@ export interface Citation {
   readonly converted: boolean;
 }
 
-/** A relative citation left unlinked because nothing anchors it: where it lies and what it
- *  printed. */
+/** A relative citation left unlinked because nothing anchors it: where it lies, what it
+ *  printed, and the verse an explicit citation earlier in its paragraph suggests ("Daniel
+ *  8:14" for a "verse 14" after "Dan. 8:13"), which a person accepts by declaring the place. */
 export interface Unlinked {
   readonly start: number;
   readonly end: number;
   readonly printed: string;
+  readonly candidate: Option.Option<string>;
 }
 
 /** What reading one paragraph found: its citations, the printed ones it could
@@ -715,11 +717,10 @@ const nothingForeign = (anchor: CitationPlace, between: string, bible: Bible): b
   );
 };
 
-/** Where a relative citation reads from, when it is anchored: a place declared for its
- *  printed text; else the one chapter the words quoted just before it are from; else a book
- *  named in words just before a citation that prints its chapter ("Luke informs us
- *  (3:1-3)"); else the paragraph's declared place or its explicit citation before it, with
- *  nothing foreign between. */
+/** Where a relative citation reads from, when it is anchored: the one chapter the words
+ *  quoted just before it are from; else a book named in words just before a citation that
+ *  prints its chapter ("Luke informs us (3:1-3)"); else `anchor`, with nothing foreign
+ *  between. */
 const anchorOf = (
   match: Match,
   gap: string,
@@ -733,20 +734,26 @@ const anchorOf = (
       Option.orElse(quotedPlace(match, gap, bible), () =>
         quotedPlace(match, QUOTED_AFTER.exec(after)?.[0] ?? '', bible),
       ),
-      (place) => ({ place, moves: false }),
+      (place) => ({ place, moves: false, declared: false }),
     ),
-    Option.map(namedBefore(match, gap), (book) => ({ place: { book, chapter: 0 }, moves: true })),
+    Option.map(namedBefore(match, gap), (book) => ({
+      place: { book, chapter: 0 },
+      moves: true,
+      declared: false,
+    })),
     Option.map(
       Option.filter(anchor, (at) => nothingForeign(at, between, bible)),
-      (place) => ({ place, moves: true }),
+      (place) => ({ place, moves: true, declared: true }),
     ),
   ]);
 
-/** Where a relative citation reads from, and whether the citations after it may read from
- *  there too: not when only its quotation placed it. */
+/** Where a relative citation reads from, whether the citations after it may read from
+ *  there too (not when only its quotation placed it), and whether the paragraph's declared
+ *  place placed it, so that it may carry that anchor on. */
 interface Anchored {
   readonly place: CitationPlace;
   readonly moves: boolean;
+  readonly declared: boolean;
 }
 
 /** Where a relative citation with no declared place reads from: the explicit citation whose
@@ -765,7 +772,7 @@ const relativeFrom = (
   },
 ): Option.Option<Anchored> => {
   if (match.kind === 'bare' && Option.isSome(context.listed))
-    return Option.map(context.listed, (place) => ({ place, moves: true }));
+    return Option.map(context.listed, (place) => ({ place, moves: true, declared: false }));
   if (OF_ELSEWHERE.test(context.text.slice(match.end))) return Option.none();
   return anchorOf(
     match,
@@ -777,10 +784,21 @@ const relativeFrom = (
   );
 };
 
+/** The citation `match` would be if the explicit citation before it anchored it (`context`'s
+ *  anchor being the place that citation leaves): reported as its candidate, never linked. */
+const candidateOf = (
+  match: Match,
+  context: Parameters<typeof relativeFrom>[1],
+): Option.Option<Citation> =>
+  Option.flatMap(relativeFrom(match, context), (at) => readMatch(match, Option.some(at.place)));
+
 /** A paragraph's text read for citations. `place` is the paragraph's declared place, and a
  *  relative citation printed as one of `placed` reads from that entry's place instead, each
- *  entry once. A relative citation is linked only when anchored (`anchorOf`); any other is
- *  left as text and reported in `unlinked`. A relative citation links only its numbers
+ *  entry once. A relative citation is linked only when anchored (`anchorOf`) by the declared
+ *  place, carried by the relative citations it placed and ended by any other citation, or by
+ *  its quotation; any other is left as text and reported in `unlinked`, with the verse the
+ *  explicit citation before it would give as its candidate, since a guess from an earlier
+ *  citation is wrong too often to link. A relative citation links only its numbers
  *  ("Verse " stays text, "31" is the link), so the link's printed text names the verses
  *  relink reads. */
 export const readCitations = (
@@ -795,8 +813,10 @@ export const readCitations = (
   const nodes: Node[] = [];
   const open = [...placed];
   let anchor = place;
+  let earlier = place;
   let lastCited = place;
   let since = 0;
+  let sinceEarlier = 0;
   let cursor = 0;
   let previousEnd = 0;
   const ordinals = ordinalForms(text);
@@ -810,36 +830,54 @@ export const readCitations = (
     previousEnd = match.end;
     let from = lastCited;
     let moves = true;
+    let declared = false;
     if (match.relative) {
       const override = Option.fromUndefinedOr(
         open.find((entry) => entry.printed === match.printed.trim()),
       );
-      let found: Option.Option<Anchored> = Option.none();
-      if (Option.isSome(override)) {
-        open.splice(open.indexOf(override.value), 1);
-        found = Option.some({ place: override.value.place, moves: true });
-      } else
-        found = relativeFrom(match, {
-          text,
-          gap,
-          after: text.slice(
-            match.end,
-            Option.match(Option.fromUndefinedOr(matches[index + 1]), {
-              onNone: () => text.length,
-              onSome: (next) => next.start,
-            }),
-          ),
-          anchor,
-          between: text.slice(since, match.start),
-          listed: Option.filter(lastCited, () => previousExplicit && LIST_GAP.test(gap)),
-          bible,
-        });
+      const context = {
+        text,
+        gap,
+        after: text.slice(
+          match.end,
+          Option.match(Option.fromUndefinedOr(matches[index + 1]), {
+            onNone: () => text.length,
+            onSome: (next) => next.start,
+          }),
+        ),
+        anchor,
+        between: text.slice(since, match.start),
+        listed: Option.filter(lastCited, () => previousExplicit && LIST_GAP.test(gap)),
+        bible,
+      };
+      const found: Option.Option<Anchored> = Option.match(override, {
+        onNone: () => relativeFrom(match, context),
+        onSome: (entry) => {
+          open.splice(open.indexOf(entry), 1);
+          return Option.some({ place: entry.place, moves: true, declared: true });
+        },
+      });
       if (Option.isNone(found)) {
-        unlinked.push({ start: match.start, end: match.end, printed: match.printed });
+        const suggested = candidateOf(match, {
+          ...context,
+          anchor: earlier,
+          between: text.slice(sinceEarlier, match.start),
+        });
+        unlinked.push({
+          start: match.start,
+          end: match.end,
+          printed: match.printed,
+          candidate: Option.map(suggested, (citation) => citation.title),
+        });
+        if (Option.isSome(suggested)) {
+          earlier = placeAfter(text, match, suggested.value, earlier, true);
+          sinceEarlier = match.end;
+        }
         continue;
       }
       from = Option.some(found.value.place);
       moves = found.value.moves;
+      declared = found.value.declared;
     }
     const read = readMatch(match, from);
     if (Option.isNone(read)) {
@@ -860,7 +898,9 @@ export const readCitations = (
     previousExplicit = !match.relative;
     lastCited = placeAfter(text, match, citation, lastCited, false);
     if (moves) {
-      anchor = placeAfter(text, match, citation, anchor, true);
+      earlier = placeAfter(text, match, citation, earlier, true);
+      sinceEarlier = match.end;
+      anchor = Option.filter(placeAfter(text, match, citation, anchor, true), () => declared);
       since = match.end;
     }
   }
@@ -872,7 +912,7 @@ export const readCitations = (
     unread,
     unlinked: unlinked.toSorted((left, right) => left.start - right.start),
     nodes,
-    place: anchor,
+    place: earlier,
   };
 };
 
@@ -928,6 +968,7 @@ const ordinalForms = (text: string): readonly Unlinked[] =>
       start: found.index,
       end: found.index + found[0].length,
       printed: found[0],
+      candidate: Option.none(),
     })),
   );
 
@@ -953,6 +994,7 @@ const looksRelative = (text: string, matches: readonly Match[]): readonly Unlink
       start: looks.index,
       end: looks.index + looks[0].length,
       printed: looks[0],
+      candidate: Option.none(),
     })),
   );
   return found.filter(

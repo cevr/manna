@@ -192,11 +192,17 @@ describe('local books', () => {
       });
       expect(plan.rows.map((row) => refTitles(row.nodes))).toEqual([
         ['Daniel 2:39'],
-        ['Joshua 2:9', 'Joshua 2:10'],
+        ['Joshua 2:9'],
         [],
         [],
       ]);
-      expect(plan.unlinked.map((entry) => entry.printed)).toEqual(['verse 11', 'Verse 40']);
+      expect(
+        plan.unlinked.map((entry) => [entry.printed, Option.getOrElse(entry.candidate, () => '')]),
+      ).toEqual([
+        ['Verse 10', 'Joshua 2:10'],
+        ['verse 11', ''],
+        ['Verse 40', ''],
+      ]);
     },
   );
 

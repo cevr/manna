@@ -90,20 +90,28 @@ one paragraph to the next. It is anchored, in this order, by:
    Such a citation decides alone and anchors nothing after it;
 3. a book named in words just before a relative citation that prints its
    chapter ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7");
-4. the paragraph's `place`, or the explicit citation before it in the
-   paragraph, with nothing foreign between: no book named in words but that
-   one ("Isaiah speaks of both (ver. 20)" is not of the chapter before), and no
-   quotation of eight words or more that is not of that chapter. An explicit
-   citation printed as an aside ("(See Psalms 114.)", "compare Isa. 8:19")
-   anchors nothing after it, and a relative chapter printed as a look back
-   ("as in chapter 1:8", "(see chap. 8:1)") is linked but leaves the anchor as
-   it was.
+4. the paragraph's `place`, with nothing foreign between: no book named in
+   words but that one ("Isaiah speaks of both (ver. 20)" is not of the
+   chapter), and no quotation of eight words or more that is not of that
+   chapter. The place carries on through the relative citations it (or an
+   entry of `placed`) linked; any other citation ends it, and a relative
+   chapter printed as a look back ("as in chapter 1:8", "(see chap. 8:1)") is
+   linked but leaves it as it was.
+
+An explicit citation earlier in the paragraph never anchors one: "Dan. 8:13.
+Then verse 14" leaves "verse 14" unlinked, since a guess from the citation
+before is wrong too often (about one in twenty-five on the measured books) and a
+wrong link misleads where a reported one does not. The report names the verse
+that citation suggests as a candidate ("verse 14, perhaps Daniel 8:14"); to
+accept it, declare the place with `placed`
+(`{"printed": "verse 14", "place": "Daniel 8"}`) and add the book again.
 
 A relative citation that says it is of somewhere else ("verse 6 of Revelation
 12", "verses 2-17 of that chapter") is not anchored. Every relative citation
 not anchored stays text and goes to the add and dry-run reports as an
-**unlinked relative citation** with its paragraph, a class apart from the
-unread report, so none is missed silently. So do the relative forms the
+**unlinked relative citation** with its paragraph and its candidate when it
+has one, a class apart from the unread report, so none is missed silently; the
+report counts the unlinked ones and how many of them have a candidate. So do the relative forms the
 reader does not link: an ordinal ("13th and 14th verses", "15th v.", "the
 8th verse of chapter 3", "eighth chapter of 1 Kings"), a chapter after its
 number ("21 chap.", "14 Rev."), a range of chapters in words ("chapters 53 to
@@ -119,7 +127,9 @@ Two optional fields declare where a paragraph's relative citations are:
 - `placed`, a list of `{"printed": "verse 35", "place": "Daniel 11"}`, reads
   one relative citation inside the paragraph, the first printed so and not
   yet taken, from that chapter: a "verse 35" after a citation of another
-  chapter in the same paragraph.
+  chapter in the same paragraph, or one the report gives a candidate for.
+  The relative citations after it with nothing foreign between read from
+  that chapter too.
 
 The format holds no database detail. `tests`: `install.test.ts` adds a tract
 (`fixtures/tract`) and generated books.
