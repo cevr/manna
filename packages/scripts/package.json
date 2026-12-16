@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "build:webster": "bun src/webster-compiler/main.ts",
+    "br1889": "bun src/br1889/main.ts",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo && bun src/typecheck-coverage.ts",
     "test": "bun test --no-isolate --parallel=4 --timings=node_modules/.cache/bun-test/timings.json --update-timings --path-ignore-patterns='**/*.slow.test.*' src lint",
     "test:slow": "bun test --parallel=4 .slow.test.",

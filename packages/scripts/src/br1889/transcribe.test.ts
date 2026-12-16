@@ -1,0 +1,157 @@
+import { describe, expect, test } from 'bun:test';
+import { Option } from 'effect';
+
+import fixture from './fixture/pages-162-164.json' with { type: 'json' };
+import type { BookPage } from './layout.ts';
+import { mendOpening, wordCountsOf } from './opening.ts';
+import { linesOf, transcribeReading, vocabularyOf, type PageLine } from './transcribe.ts';
+
+const pages: readonly BookPage[] = fixture.pages.map((page) => ({
+  page: page.page,
+  copy: 'A',
+  pdfPage: page.pdfPage,
+  lines: page.lines,
+}));
+const lines = linesOf(pages);
+const vocabulary = vocabularyOf(pages);
+
+/** The lines from just after `title` to the line before `until`, else to the end. */
+const between = (title: string, until: (line: PageLine) => boolean): readonly PageLine[] => {
+  const from = lines.findIndex((line) => line.text.startsWith(title)) + 1;
+  const to = lines.findIndex((line, index) => index > from && until(line));
+  return lines.slice(from, to + (lines.length + 1) * Number(to < 0));
+};
+
+const departing = transcribeReading(
+  { title: 'Departing and Being with Christ', page: 162 },
+  between('Departing and Being', (line) => line.page > 162),
+  vocabulary,
+);
+const absent = transcribeReading(
+  { title: 'Absent from the Body', page: 163 },
+  between('Absent from the Body', () => false),
+  vocabulary,
+);
+
+const questions = (paragraphs: readonly { readonly kind: string; readonly text: string }[]) =>
+  paragraphs
+    .filter((paragraph) => paragraph.kind === 'question')
+    .map((paragraph) => paragraph.text);
+
+describe('the transcription of the fixture pages (pp. 162-164 of copy A)', () => {
+  test('pins the page images the fixture was read from', () => {
+    expect(fixture.pages.map((page) => [page.page, page.pdfPage, page.pngSha256])).toEqual([
+      [162, 165, '0727b68c09a0defe25e8fc8d85b5c36ba302734853669aadbe5c95c68064b00c'],
+      [163, 166, '8393cfbd265f6539b268f369d813e35e94c6446e094068c37526dc7553b04a13'],
+      [164, 167, 'ee404553c0e44634935ba1c45605d737cba4be2f309eaa31bf7e9184a81603ac'],
+    ]);
+  });
+
+  test('heads a reading with its title and restores the drawn initial of question 1', () => {
+    expect(departing.paragraphs[0]).toEqual({
+      page: 162,
+      kind: 'heading',
+      level: 2,
+      text: 'Departing and Being with Christ',
+    });
+    expect(departing.paragraphs[1]).toEqual({
+      page: 162,
+      kind: 'question',
+      text: '1. When writing to the Philippians, in what condition did the apostle find himself?',
+    });
+  });
+
+  test('numbers every question in sequence, mending a number OCR misread', () => {
+    expect(questions(departing.paragraphs).map((text) => text.split('.')[0])).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+    ]);
+    expect(questions(absent.paragraphs).map((text) => Number(text.split('.')[0]))).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+    ]);
+    expect(absent.questions).toBe(13);
+    expect(absent.fixes).toEqual([
+      { reading: 'Absent from the Body', page: 164, printed: 'rz', number: 11, by: 'sequence' },
+    ]);
+  });
+
+  test('joins a question cut by the page and keeps a number inside an answer as prose', () => {
+    expect(questions(absent.paragraphs)[6]).toBe(
+      '7. How is it proved that Paul looked forward to the redeemed state, beyond the resurrection, when he expressed a desire to be clothed upon with the house from heaven?',
+    );
+    expect(
+      absent.paragraphs.find((paragraph) => paragraph.page === 164 && paragraph.kind === 'question')
+        ?.text,
+    ).toBe('8. When is the Jody to be redeemed?');
+    expect(absent.breaks).toEqual([
+      {
+        kind: 'stray',
+        inNote: false,
+        reading: 'Absent from the Body',
+        page: 164,
+        expected: 11,
+        printed: '12',
+        text: '12. This life we have in prospect, dy faith. This life is equivalent to the',
+      },
+    ]);
+  });
+
+  test('reads citations in the book form and notes under their header', () => {
+    expect(departing.paragraphs[2]?.text).toEndWith('Phil. 1:23.');
+    expect(questions(absent.paragraphs)[11]).toBe(
+      '12. To what condition, then, does the apostle refer by the words (2 Cor. 5:6), “At home in the body”?',
+    );
+    expect(absent.paragraphs.find((paragraph) => paragraph.text.startsWith('Not till'))?.text).toBe(
+      'Not till he is redeemed from all that is mortal and corruptible. 1 Cor. 15:50; 1 Thess. 4:17.',
+    );
+    const notes = [...departing.paragraphs, ...absent.paragraphs]
+      .filter((paragraph) => paragraph.kind === 'note')
+      .map((paragraph) => paragraph.text.split(' ').slice(0, 4).join(' '));
+    expect(notes).toContain('Notes. — The dead');
+    expect(notes).toContain('Note. — To be');
+    expect(
+      departing.paragraphs.some((paragraph) =>
+        paragraph.text.includes('which clearly implies that'),
+      ),
+    ).toBe(true);
+  });
+
+  test('splits a note OCR joined to the answer before it', () => {
+    const glued = transcribeReading(
+      { title: 'T', page: 1 },
+      [
+        { page: 1, text: '' },
+        { page: 1, text: '2. What was said?' },
+        { page: 1, text: '“Given to the Medes.” Verse 28. Nore. — Cyaxares was king.' },
+      ],
+      vocabulary,
+    );
+    expect(glued.paragraphs.slice(1).map((paragraph) => [paragraph.kind, paragraph.text])).toEqual([
+      ['question', '2. What was said?'],
+      ['answer', '“Given to the Medes.” Verse 28.'],
+      ['note', 'Note. — Cyaxares was king.'],
+    ]);
+  });
+});
+
+describe('mendOpening', () => {
+  const counts = wordCountsOf(pages);
+
+  test('drops the specks before a drawn initial and restores its letter', () => {
+    expect(mendOpening('1. Eae HAT did the apostle say?', Option.none(), counts)).toBe(
+      '1. What did the apostle say?',
+    );
+  });
+
+  test('takes the second reading of the page when tesseract lost the question', () => {
+    expect(
+      mendOpening(
+        '1. become?',
+        Option.some('HEN man had been created from the dust, what did he become?'),
+        counts,
+      ),
+    ).toBe('1. When man had been created from the dust, what did he become?');
+  });
+});

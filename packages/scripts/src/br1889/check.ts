@@ -1,0 +1,457 @@
+/**
+ * The acceptance check's five points over a built book and the scratch
+ * database it was added to, each a list of lines and a pass mark, and the
+ * seeded samples a reader holds against the scan.
+ */
+
+import type { Database } from 'bun:sqlite';
+
+import { placeOf, readCitations, type LocalParagraph } from '@manna/core/local-book';
+import { Option } from 'effect';
+
+import type { BuiltBook } from './book.ts';
+import {
+  BREAK_LOOKS,
+  CITATION_LOOKS,
+  LINE_FIXES,
+  MISMATCH_LOOKS,
+  PAGE_READS,
+  TEXT_FIXES,
+  UNREAD_LOOKS,
+} from './settled.ts';
+import type { Rule, Settlement } from './settle.ts';
+import { faultsOf, printedNames, type VisibleRow } from './visible.ts';
+import { outsideAlphabet } from './alphabet.ts';
+
+/** `yes` when `holds`, else `no`: a line's word for a test. */
+export const said = (holds: boolean, yes: string, no: string): string => {
+  if (holds) return yes;
+  return no;
+};
+
+/** One point of the check: its lines and whether it holds. */
+export interface Point {
+  readonly title: string;
+  readonly lines: readonly string[];
+  readonly ok: boolean;
+}
+
+/** A number generator from a seed (mulberry32), so a sample is the same on
+ *  every run. */
+export const seeded = (seed: number) => {
+  let state = seed >>> 0;
+  return (): number => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
+  };
+};
+
+/** `count` items of `items`, drawn without repeats by `seed`, in their order. */
+export const sampleOf = <A>(items: readonly A[], count: number, seed: number): readonly A[] => {
+  const next = seeded(seed);
+  const order = items.map((item, index) => ({ item, index, key: next() }));
+  return order
+    .toSorted((left, right) => left.key - right.key)
+    .slice(0, count)
+    .toSorted((left, right) => left.index - right.index)
+    .map((entry) => entry.item);
+};
+
+/** Point 1: the scan's checksum and the title page's year and copyright,
+ *  as the OCR of copy A's first two pages and the transcription give them. */
+export const sourcePoint = (input: {
+  readonly sha256: string;
+  readonly pinned: string;
+  readonly titleOcr: string;
+  readonly backOcr: string;
+  readonly paragraphs: readonly LocalParagraph[];
+}): Point => {
+  const yearLine = input.titleOcr.split('\n').find((line) => /^\s*1889\.?\s*$/.test(line)) ?? '';
+  const copyright =
+    input.backOcr.split('\n').find((line) => /COPYRIGHTED\s+1888/i.test(line)) ?? '';
+  const front = input.paragraphs
+    .filter((paragraph) => paragraph.page === 1)
+    .map((paragraph) => paragraph.text);
+  const transcribed =
+    front.includes('1889.') &&
+    front.some((text) => text.startsWith('Copyrighted 1888, by Review and Herald'));
+  return {
+    title: 'source',
+    ok: input.sha256 === input.pinned && yearLine.length > 0 && copyright.length > 0 && transcribed,
+    lines: [
+      `scan A sha256 ${input.sha256} (pinned ${said(input.sha256 === input.pinned, 'equal', `DIFFERENT: ${input.pinned}`)})`,
+      `title page (A pdf 1): "${yearLine.trim()}"`,
+      `its back (A pdf 2): "${copyright.trim()}"`,
+      `transcription page 1: "1889." and "Copyrighted 1888, by Review and Herald." ${said(transcribed, 'present', 'MISSING')}`,
+    ],
+  };
+};
+
+/** A question OCR cut in two: its text stops short (no mark to end it, or
+ *  an inline answer run on after its question mark stops mid-word) and the answer
+ *  after it opens in lower case or cites nothing. */
+export const cutQuestions = (paragraphs: readonly LocalParagraph[]) =>
+  paragraphs.flatMap((paragraph, index) => {
+    const next = paragraphs[index + 1];
+    if (paragraph.kind !== 'question' || next?.kind !== 'answer') return [];
+    const short =
+      /\?\s*[—–-][^?]*[A-Za-z-]$/.test(paragraph.text) || !/[?.!:—]["”’)\]]?$/.test(paragraph.text);
+    const rest =
+      /^[^A-Za-z]*[a-z]/.test(next.text) ||
+      readCitations(next.text, Option.none()).citations.length === 0;
+    if (!short || !rest) return [];
+    return [{ page: paragraph.page, question: paragraph.text, answer: next.text }];
+  });
+
+/** Point 2: the readings, each with its title and questions, and every break
+ *  in a reading's numbers with what explains it. */
+export const structurePoint = (
+  book: BuiltBook,
+  notReadings: ReadonlySet<string>,
+  prose: ReadonlyMap<string, string>,
+): Point => {
+  const readings = book.readings.filter((reading) => !notReadings.has(reading.title));
+  const headings = new Set(
+    book.paragraphs
+      .filter((paragraph) => paragraph.kind === 'heading')
+      .map((paragraph) => paragraph.text),
+  );
+  const untitled = readings.filter((reading) => !headings.has(reading.title));
+  const noQuestions = readings.filter(
+    (reading) => reading.questions === 0 && !prose.has(reading.title),
+  );
+  const proseFound = readings.filter(
+    (reading) => reading.questions === 0 && prose.has(reading.title),
+  );
+  const open = book.breaks.filter((found) => found.by === 'open');
+  const unused = [
+    ...book.unusedFixes.map((fix) => `  unused text fix p.${String(fix.page)}: ${fix.wrong}`),
+    ...book.unusedLines.map((fix) => `  unused line fix p.${String(fix.page)}: ${fix.wrong}`),
+    ...book.unusedLooks.map((look) => `  unused ${look}`),
+  ];
+  const by = (kind: string) => book.breaks.filter((found) => found.by === kind).length;
+  const questions = readings.reduce((sum, reading) => sum + reading.questions, 0);
+  const cut = cutQuestions(book.paragraphs);
+  const odd = book.paragraphs.flatMap((paragraph) =>
+    outsideAlphabet(paragraph.text).map((token) => ({
+      page: paragraph.page,
+      kind: paragraph.kind,
+      token,
+    })),
+  );
+  const oddInQuestions = odd.filter((found) => found.kind === 'question');
+  return {
+    title: 'structure',
+    ok:
+      readings.length === 162 &&
+      untitled.length === 0 &&
+      noQuestions.length === 0 &&
+      proseFound.length === prose.size &&
+      open.length === 0 &&
+      unused.length === 0 &&
+      cut.length === 0,
+    lines: [
+      `${String(readings.length)} readings (the title page: "one hundred and sixty-two readings"), each headed by its title from the contents; ${String(untitled.length)} without one`,
+      `${String(questions)} questions (the title page: "over twenty-eight hundred"); ${String(noQuestions.length)} readings without a question but the prose ones (${String(proseFound.length)} of ${String(prose.size)})`,
+      ...proseFound.map(
+        (reading) =>
+          `  prose p.${String(reading.page)} ${reading.title}: ${prose.get(reading.title) ?? ''}`,
+      ),
+      `titles found on the page: ${String(readings.filter((reading) => reading.titleFound).length)}; placed by the contents' page: ${String(readings.filter((reading) => !reading.titleFound).length)}`,
+      `question numbers corrected: ${String(book.fixes.length)} (${String(book.fixes.filter((fix) => fix.by === 'hint').length)} by another reading's number, ${String(book.fixes.filter((fix) => fix.by === 'sequence').length)} by the sequence)`,
+      `breaks in the numbers: ${String(book.breaks.length)}; explained as not a question ${String(by('not-a-question'))}, by a look at the page ${String(by('look'))}; unexplained ${String(open.length)}`,
+      ...book.breaks.map(
+        (found) =>
+          `  p.${String(found.page)} ${found.kind} "${found.printed}" (expected ${String(found.expected)}): ${found.by}: ${found.explanation || found.text}`,
+      ),
+      `paragraphs left out as lettering from the page's art and margins: ${String(book.dropped.length)} (${(['headpiece', 'running head', 'speckle'] as const).map((kind) => `${kind} ${String(book.dropped.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+      ...book.dropped.map(
+        (found) => `  p.${String(found.page)} ${found.kind}: ${found.text.slice(0, 70)}`,
+      ),
+      `fixes and looks from the page images: ${String(TEXT_FIXES.length + LINE_FIXES.length + CITATION_LOOKS.length + BREAK_LOOKS.length + MISMATCH_LOOKS.length + PAGE_READS.length + UNREAD_LOOKS.length)}, unused ${String(unused.length)}`,
+      ...unused,
+      `questions cut in two (no mark to end them, or an inline answer stopped mid-word, before an answer in lower case or with no citation): ${String(cut.length)}`,
+      ...cut.map(
+        (found) =>
+          `  p.${String(found.page)} ${found.question.slice(-60)} | ${found.answer.slice(0, 60)}`,
+      ),
+      `tokens outside the book's alphabet (letters, digits and its punctuation; a quotation mark inside a word): ${String(odd.length)}, ${String(oddInQuestions.length)} of them in questions, each left after the other readings settled the rest (all listed in alphabet.md)`,
+      ...oddInQuestions.map((found) => `  p.${String(found.page)} ${found.token}`),
+    ],
+  };
+};
+
+const RULES: readonly Rule[] = ['agreed', 'words', 'vote', 'look', 'open'];
+
+/** Point 3: every citation a verse of the KJV, the rule that settled each,
+ *  and the quotations whose words do not match their verse. */
+export const referencesPoint = (input: {
+  readonly book: BuiltBook;
+  readonly links: readonly {
+    readonly book: number;
+    readonly chapter: number;
+    readonly verse: number;
+  }[];
+  readonly verseExists: (book: number, chapter: number, verse: number) => boolean;
+  readonly unread: readonly { readonly refCode: string; readonly printed: string }[];
+  readonly rows: readonly (VisibleRow & { readonly refcode_short: string })[];
+}): Point => {
+  const names = printedNames(input.rows);
+  const faults = input.rows.flatMap((row) =>
+    faultsOf(
+      row,
+      names,
+      input.unread
+        .filter((entry) => entry.refCode === row.refcode_short)
+        .map((entry) => entry.printed),
+    ),
+  );
+  const missing = input.links.filter(
+    (link) => !input.verseExists(link.book, link.chapter, link.verse),
+  );
+  const counts = RULES.map(
+    (rule) =>
+      `${rule} ${String(input.book.settlements.filter((settled) => settled.rule === rule).length)}`,
+  );
+  const open = input.book.settlements.filter((settled) => settled.rule === 'open');
+  const unexplained = input.book.mismatches.filter((mismatch) => mismatch.explanation.length === 0);
+  const unreadPage = (refCode: string) => Number(refCode.split(' ')[1]?.split('.')[0]);
+  const lookOf = (entry: { readonly refCode: string; readonly printed: string }) =>
+    UNREAD_LOOKS.find(
+      (look) => look.page === unreadPage(entry.refCode) && look.printed === entry.printed,
+    );
+  const unreadOpen = input.unread.filter((entry) => !lookOf(entry));
+  const unreadUnused = UNREAD_LOOKS.filter(
+    (look) => !input.unread.some((entry) => lookOf(entry) === look),
+  );
+  return {
+    title: 'references',
+    ok:
+      missing.length === 0 &&
+      open.length === 0 &&
+      unexplained.length === 0 &&
+      unreadOpen.length === 0 &&
+      unreadUnused.length === 0 &&
+      faults.length === 0,
+    lines: [
+      `visible citation text that is not exactly its links (a citation that read alone links another verse, a near-miss of a book name or of "Verse", a trailing number, a citation repeated, a stray mark before one): ${String(faults.length)}`,
+      ...faults.map(
+        (fault) =>
+          `  ${fault.kind} p.${String(fault.page)} "${fault.token}": ${fault.context.replaceAll('\n', ' ')}`,
+      ),
+      `${String(input.links.length)} verse links; ${String(missing.length)} name no KJV verse in bible.db`,
+      ...missing.map(
+        (link) => `  missing ${String(link.book)} ${String(link.chapter)}:${String(link.verse)}`,
+      ),
+      `citations the parser could not read: ${String(input.unread.length)}, unexplained ${String(unreadOpen.length)}`,
+      ...input.unread.map(
+        (entry) =>
+          `  unread ${entry.refCode}: ${entry.printed}: ${lookOf(entry)?.saw ?? 'UNEXPLAINED'}`,
+      ),
+      ...unreadUnused.map((look) => `  unused unread look p.${String(look.page)}: ${look.printed}`),
+      `citations settled, by rule: ${counts.join(', ')} (agreed: every reading the same; words: the quoted words fit that verse; vote: three or more readings, two ahead; look: the page image)`,
+      `settled by agreed alone, no quotation of four words or more before them to hold against the verse: ${String(input.book.settlements.filter((settled) => settled.rule === 'agreed' && !settled.quoted).length)}; tesseract lost and another reading put in (an edit over its garbled print, held by the visible-text count above): ${String(input.book.settlements.filter((settled) => settled.read === '' && settled.chosen !== '').length)}`,
+      ...open.map(
+        (settled) =>
+          `  open p.${String(settled.page)} "${settled.read}": ${settled.readings.join(' ; ')}`,
+      ),
+      `quotations whose words do not match the cited verse: ${String(input.book.mismatches.length)}, unexplained ${String(unexplained.length)}`,
+      ...input.book.mismatches.map(
+        (mismatch) =>
+          `  p.${String(mismatch.page)} ${mismatch.cited} (${mismatch.score.toFixed(2)}): ${mismatch.explanation || 'UNEXPLAINED'}`,
+      ),
+    ],
+  };
+};
+
+/** Point 4: the rows in BRHC99's shape and relink's count equal to the
+ *  importer's own. */
+export const rowsPoint = (input: {
+  readonly db: Database;
+  readonly code: string;
+  readonly ownLinks: number;
+  readonly relinked: number;
+  readonly paragraphs: number;
+}): Point => {
+  const book = input.db
+    .query<
+      {
+        book_id: number;
+        book_author: string;
+        book_type: string;
+        section: string;
+        paragraph_count: number;
+      },
+      [string]
+    >(
+      'SELECT book_id, book_author, book_type, section, paragraph_count FROM books WHERE book_code = ?',
+    )
+    .get(input.code);
+  const local = input.db
+    .query<{ year: number }, [string]>('SELECT year FROM local_books WHERE book_code = ?')
+    .get(input.code);
+  if (!book || !local)
+    return { title: 'shape', ok: false, lines: [`${input.code} is not in the scratch database`] };
+  const rows = input.db
+    .query<
+      {
+        ref_code: string;
+        para_id: string;
+        refcode_short: string;
+        element_type: string;
+        puborder: number;
+        nodes_json: string;
+      },
+      [number]
+    >(
+      'SELECT ref_code, para_id, refcode_short, element_type, puborder, nodes_json FROM paragraphs WHERE book_id = ? ORDER BY puborder',
+    )
+    .all(book.book_id);
+  const shortCode = new RegExp(`^${input.code} \\d+(\\.\\d+)?$`);
+  const badRef = rows.filter(
+    (row) =>
+      row.ref_code !== row.para_id ||
+      row.ref_code !== `${String(book.book_id)}.${String(row.puborder)}`,
+  );
+  const badShort = rows.filter((row) => !shortCode.test(row.refcode_short));
+  const types = [...new Set(rows.map((row) => row.element_type))].toSorted();
+  const scripture = rows.filter((row) => row.nodes_json.includes('"ScriptureRef"')).length;
+  const platform = input.db
+    .query<{ element_type: string }, [string]>(
+      'SELECT DISTINCT element_type FROM paragraphs WHERE book_id = (SELECT book_id FROM books WHERE book_code = ?) ORDER BY 1',
+    )
+    .all('BRHC99')
+    .map((row) => row.element_type);
+  const ok =
+    book.book_id >= 900_000_000 &&
+    local.year === 1889 &&
+    rows.length === input.paragraphs &&
+    book.paragraph_count === rows.length &&
+    badRef.length === 0 &&
+    badShort.length === 0 &&
+    types.every((type) => ['h1', 'h2', 'h3', 'p', 'table'].includes(type)) &&
+    input.relinked === input.ownLinks;
+  return {
+    title: 'shape',
+    ok,
+    lines: [
+      `book ${input.code} id ${String(book.book_id)} (local range from 900,000,000), author "${book.book_author}", year ${String(local.year)}, type ${book.book_type}, shelf ${book.section}, ${String(book.paragraph_count)} paragraphs`,
+      `ref_code = para_id = <id>.<order>: ${String(rows.length - badRef.length)}/${String(rows.length)}; refcode_short "${input.code} <page>[.<n>]": ${String(rows.length - badShort.length)}/${String(rows.length)}`,
+      `element types ${types.join(', ')} (BRHC99: ${platform.join(', ') || 'not in this database'}); ${String(scripture)} paragraphs carry Scripture as linked nodes`,
+      `links: the importer ${String(input.ownLinks)}, manna egw relink ${String(input.relinked)}: ${said(input.relinked === input.ownLinks, 'equal', 'DIFFERENT')}`,
+    ],
+  };
+};
+
+/** The years the book may print and the OCR artefacts that read as later
+ *  ones: "1998" is 1798 (the papacy's wound, Rev. 13), "1970" a library's
+ *  stamp in copy B. */
+export const KNOWN_YEAR_ARTEFACTS: ReadonlyMap<string, string> = new Map([
+  ['1998', 'OCR of "1798"'],
+  ['1970', "copy B's library stamp"],
+]);
+
+/** Point 5: no year after 1889 in the text but the named artefacts. */
+export const pioneerPoint = (paragraphs: readonly LocalParagraph[]): Point => {
+  const later = paragraphs.flatMap((paragraph) =>
+    [...paragraph.text.matchAll(/(?<![\d,.$£:])(1[89]\d\d|20\d\d)(?![\d,])/g)]
+      .map((match) => match[1] ?? '')
+      .filter((year) => Number(year) > 1889)
+      .map((year) => ({ page: paragraph.page, year, around: paragraph.text })),
+  );
+  const unknown = later.filter((entry) => !KNOWN_YEAR_ARTEFACTS.has(entry.year));
+  return {
+    title: 'pioneer line',
+    ok: unknown.length === 0,
+    lines: [
+      `years after 1889 in the text: ${String(later.length)}, every one a named artefact: ${said(unknown.length === 0, 'yes', 'NO')}`,
+      ...later.map(
+        (entry) =>
+          `  p.${String(entry.page)} ${entry.year}: ${KNOWN_YEAR_ARTEFACTS.get(entry.year) ?? 'UNNAMED'}`,
+      ),
+    ],
+  };
+};
+
+/** The seeded sample of questions with the references their answers cite. */
+export const questionSample = (
+  paragraphs: readonly LocalParagraph[],
+  shortCodes: readonly string[],
+  count: number,
+): string => {
+  const questions = paragraphs
+    .map((paragraph, index) => ({ paragraph, index }))
+    .filter((entry) => entry.paragraph.kind === 'question')
+    .map((entry) => entry.index);
+  const rows = sampleOf(questions, count, 1889).map((index) => {
+    const question = paragraphs[index];
+    const answers: LocalParagraph[] = [];
+    for (
+      let at = index + 1;
+      at < paragraphs.length &&
+      paragraphs[at]?.kind !== 'question' &&
+      paragraphs[at]?.kind !== 'heading';
+      at += 1
+    ) {
+      const next = paragraphs[at];
+      if (next?.kind === 'answer') answers.push(next);
+    }
+    const cited = answers.flatMap((answer) =>
+      readCitations(
+        answer.text,
+        Option.flatMap(Option.fromUndefinedOr(answer.place), placeOf),
+      ).citations.map((citation) => citation.printed),
+    );
+    return `| ${String(question?.page ?? 0)} | ${shortCodes[index] ?? ''} | ${(question?.text ?? '').replaceAll('|', '/')} | ${cited.join('; ')} |`;
+  });
+  return [
+    '# BRHC89: a seeded sample of 60 questions',
+    '',
+    'Drawn with seed 1889 by `bun run br1889 --check`; hold each against the scan at its printed page.',
+    '',
+    '| page | ref | question | its answer cites |',
+    '| --- | --- | --- | --- |',
+    ...rows,
+    '',
+  ].join('\n');
+};
+
+/** The seeded sample of settled citations: `count` settled by vote and
+ *  `count` by a look, each with the readings and its crop of the page. */
+export const settledSample = (
+  settlements: readonly Settlement[],
+  cropOf: (settled: Settlement) => string,
+  count: number,
+): string => {
+  const lines = (rule: Rule) =>
+    sampleOf(
+      settlements.filter((settled) => settled.rule === rule),
+      count,
+      1889,
+    ).map(
+      (settled) =>
+        `| ${String(settled.page)} | ${settled.read || '(none)'} | ${settled.chosen || '(none)'} | ${settled.readings.join('; ').replaceAll('|', '/')} | ${settled.evidence.replaceAll('|', '/')} | ${cropOf(settled)} |`,
+    );
+  const head = [
+    '| page | tesseract read | settled as | the readings | why | crop |',
+    '| --- | --- | --- | --- | --- | --- |',
+  ];
+  return [
+    '# BRHC89: a seeded sample of settled citations',
+    '',
+    'Drawn with seed 1889. Each crop is the band of the page image around the citation.',
+    '',
+    `## Settled by vote (${String(count)})`,
+    '',
+    ...head,
+    ...lines('vote'),
+    '',
+    `## Settled by a look at the page (${String(count)})`,
+    '',
+    ...head,
+    ...lines('look'),
+    '',
+  ].join('\n');
+};

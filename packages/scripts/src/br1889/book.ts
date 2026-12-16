@@ -1,0 +1,695 @@
+/**
+ * The whole book built from its OCR readings: every page placed, each
+ * reading of the contents transcribed from tesseract's text, its question
+ * numbers checked against the run and the other readings, and every
+ * Scripture citation settled (`settle.ts`). The result is a local book
+ * (`@manna/core/local-book`) and the report the check prints.
+ */
+
+import { settleAlphabet } from './alphabet.ts';
+import {
+  placeOf,
+  type CitationPlace,
+  type LocalBookMeta,
+  type LocalParagraph,
+} from '@manna/core/local-book';
+import { Option } from 'effect';
+
+import { CONTENTS, type ContentsEntry } from './contents.ts';
+import { prefaceOf, TITLE_PAGES } from './front.ts';
+import { bookPages, numberPages, type BookPage, type PageSource, type ScanPage } from './layout.ts';
+import {
+  settleParagraph,
+  type Mismatch,
+  type OtherReading,
+  type Settlement,
+  type VerseText,
+} from './settle.ts';
+import { dropCaptions, type DroppedCaption } from './captions.ts';
+import { mendOpening, wordCountsOf, type WordCounts } from './opening.ts';
+import { said } from './check.ts';
+import {
+  BREAK_LOOKS,
+  CITATION_LOOKS,
+  LINE_FIXES,
+  MISMATCH_LOOKS,
+  PAGE_FIXES,
+  PAGE_READS,
+  TEXT_FIXES,
+  type LineFix,
+  type PageRead,
+  type TextFix,
+} from './settled.ts';
+import {
+  cleanCitations,
+  cleanText,
+  firstQuestionFrom,
+  joinLines,
+  likeness,
+  linesOf,
+  questionHints,
+  titleLine,
+  titleLineFrom,
+  transcribeProse,
+  transcribeReading,
+  vocabularyOf,
+  type NumberFix,
+  type PageLine,
+  type QuestionBreak,
+} from './transcribe.ts';
+
+/** One scanned page with every reading of it: tesseract's (the text the
+ *  transcription is made from), macOS Vision's, and for copy A the scan's
+ *  own OmniPage text layer. */
+export interface OcrPage extends ScanPage {
+  readonly vision: string;
+  readonly omnipage: string;
+}
+
+/** What the book is built from. `abbyyB` is archive.org's ABBYY text of
+ *  copy B's images, one text for the whole scan. */
+export interface BookInput {
+  readonly meta: LocalBookMeta;
+  readonly A: readonly OcrPage[];
+  readonly B: readonly OcrPage[];
+  readonly abbyyB: string;
+  readonly verseText: VerseText;
+}
+
+/** A reading of the contents as built: how many questions it has. */
+export interface ReadingReport {
+  readonly title: string;
+  readonly page: number;
+  readonly questions: number;
+  readonly titleFound: boolean;
+}
+
+/** A break in a reading's question numbers and what explains it. */
+export interface ExplainedBreak extends QuestionBreak {
+  readonly explanation: string;
+  readonly by: 'not-a-question' | 'look' | 'open';
+}
+
+/** The book and everything the check reports about how it was made. */
+export interface BuiltBook {
+  readonly paragraphs: readonly LocalParagraph[];
+  readonly sources: readonly PageSource[];
+  readonly readings: readonly ReadingReport[];
+  readonly breaks: readonly ExplainedBreak[];
+  readonly fixes: readonly NumberFix[];
+  /** Text fixes whose wrong text no paragraph on their page holds. */
+  readonly unusedFixes: readonly TextFix[];
+  /** Line fixes whose wrong line no page holds. */
+  readonly unusedLines: readonly LineFix[];
+  /** Looks (citation, break, quotation) nothing in the book matched. */
+  readonly unusedLooks: readonly string[];
+  /** Paragraphs OCR read from the page's art and margins, left out. */
+  readonly dropped: readonly DroppedCaption[];
+  readonly settlements: readonly Settlement[];
+  readonly mismatches: readonly ExplainedMismatch[];
+}
+
+/** A quotation whose words do not match its verse, and what the page shows
+ *  ('' when nothing explains it yet). */
+export interface ExplainedMismatch extends Mismatch {
+  readonly explanation: string;
+}
+
+const FIRST_READING_PAGE = 11;
+const LAST_PAGE = 599;
+const MIN_LETTERS = 200;
+
+const GAME_OF_LIFE = 'The Game of Life';
+
+/** The contents entries that are not readings: the chart and the Game of
+ *  Life, which the title page's "one hundred and sixty-two readings" leaves
+ *  out. */
+export const NOT_READINGS: ReadonlySet<string> = new Set([
+  'Eight Prominent Lines of Prophecy',
+  GAME_OF_LIFE,
+]);
+
+/** Readings the book prints as prose, with no questions, and what the page
+ *  shows. */
+export const PROSE_READINGS: ReadonlyMap<string, string> = new Map([
+  [
+    "The World's Curse",
+    'pp. 305-306 print the reading as an essay on strong drink, with no numbered questions',
+  ],
+]);
+
+const textOf = (
+  pages: ReadonlyMap<number, OcrPage>,
+  pdfPage: number,
+  kind: 'text' | 'vision' | 'omnipage',
+): string =>
+  Option.match(Option.fromUndefinedOr(pages.get(pdfPage)), {
+    onNone: () => '',
+    onSome: (page) => page[kind],
+  });
+
+/** The OCR pages of the copy a printed page was taken from. */
+const copyText = (places: Places, copy: BookPage['copy']): ReadonlyMap<number, OcrPage> => {
+  if (copy === 'A') return places.a;
+  return places.b;
+};
+
+/** The other readings of the printed page `page` and the one after it. */
+const othersFor = (input: BookInput, places: Places, page: number): readonly OtherReading[] => {
+  const here = [page, page + 1].flatMap((number) =>
+    Option.toArray(Option.fromUndefinedOr(places.byPage.get(number))),
+  );
+  const first = here[0];
+  if (!first) return [];
+  const join = (pick: (at: BookPage) => string) => here.map(pick).join('\n');
+  const inB = here.flatMap((at) => Option.toArray(Option.fromUndefinedOr(places.bOf.get(at.page))));
+  const abbyy = (pdfPage: number): OtherReading => {
+    const centre = Math.round((pdfPage / Math.max(1, input.B.length)) * input.abbyyB.length);
+    return {
+      name: 'B-abbyy',
+      text: input.abbyyB.slice(Math.max(0, centre - 30_000), centre + 30_000),
+    };
+  };
+  if (first.copy === 'B')
+    return [
+      { name: 'B-vision', text: join((at) => textOf(places.b, at.pdfPage, 'vision')) },
+      abbyy(first.pdfPage),
+    ];
+  const out: OtherReading[] = [
+    {
+      name: 'A-vision',
+      text: join((at) => said(at.copy === 'A', textOf(places.a, at.pdfPage, 'vision'), '')),
+    },
+    {
+      name: 'A-omnipage',
+      text: join((at) => said(at.copy === 'A', textOf(places.a, at.pdfPage, 'omnipage'), '')),
+    },
+  ];
+  const ownB = inB[0];
+  if (!ownB || !places.bOf.has(page)) return out;
+  return [
+    ...out,
+    {
+      name: 'B-tesseract',
+      text: inB.map((pdfPage) => textOf(places.b, pdfPage, 'text')).join('\n'),
+    },
+    {
+      name: 'B-vision',
+      text: inB.map((pdfPage) => textOf(places.b, pdfPage, 'vision')).join('\n'),
+    },
+    abbyy(ownB),
+  ];
+};
+
+interface Places {
+  readonly byPage: ReadonlyMap<number, BookPage>;
+  readonly bOf: ReadonlyMap<number, number>;
+  readonly a: ReadonlyMap<number, OcrPage>;
+  readonly b: ReadonlyMap<number, OcrPage>;
+}
+
+const visionOf = (places: Places, page: number): string =>
+  Option.match(Option.fromUndefinedOr(places.byPage.get(page)), {
+    onNone: () => '',
+    onSome: (at) => textOf(copyText(places, at.copy), at.pdfPage, 'vision'),
+  });
+
+/** Where each reading starts among the lines: after its title, found in a
+ *  second reading of its first page, else in tesseract's own lines, else
+ *  at its page's first line. */
+const startsOf = (lines: readonly PageLine[], readings: readonly ContentsEntry[], places: Places) =>
+  readings.map((reading) => {
+    const found = Option.firstSomeOf([
+      Option.liftPredicate(
+        titleLineFrom(lines, reading, visionOf(places, reading.page)),
+        (at) => at >= 0,
+      ),
+      Option.liftPredicate(titleLine(lines, reading), (at) => at >= 0),
+    ]);
+    return Option.match(found, {
+      onNone: () => ({
+        start: Math.max(
+          0,
+          lines.findIndex((line) => line.page >= reading.page),
+        ),
+        titled: false,
+      }),
+      onSome: (at) => ({ start: at + 1, titled: true }),
+    });
+  });
+
+const explainBreak = (found: QuestionBreak): ExplainedBreak => {
+  const look = BREAK_LOOKS.find(
+    (entry) => entry.page === found.page && entry.printed === found.printed,
+  );
+  if (look) return { ...found, explanation: look.saw, by: 'look' };
+  if (!found.text.includes('?') && found.kind === 'stray')
+    return {
+      ...found,
+      explanation:
+        'a line of prose or verse that opens with a number or a word read as one; it asks nothing',
+      by: 'not-a-question',
+    };
+  return { ...found, explanation: '', by: 'open' };
+};
+
+/** The transcription with each page read again in its place; a read no
+ *  paragraph's page takes is returned. */
+const readPages = <P extends LocalParagraph & { readonly reading: string }>(
+  paragraphs: readonly P[],
+  reads: readonly PageRead[],
+) => {
+  let out: (LocalParagraph & { readonly reading: string })[] = [...paragraphs];
+  const unused: PageRead[] = [];
+  for (const read of reads) {
+    const at = out.findIndex((paragraph) => paragraph.page === read.page);
+    const first = out[at];
+    if (!first) {
+      unused.push(read);
+      continue;
+    }
+    const fresh = read.paragraphs.map((paragraph) => ({
+      page: read.page,
+      kind: paragraph.kind,
+      text: paragraph.text,
+      reading: first.reading,
+    }));
+    out = [
+      ...out.slice(0, at),
+      ...fresh,
+      ...out.slice(at).filter((paragraph) => paragraph.page !== read.page),
+    ];
+  }
+  return { paragraphs: out, unused };
+};
+
+/** The pages with each line fix made; a fix no line takes is returned. */
+const fixLines = (pages: readonly BookPage[], fixes: readonly LineFix[]) => {
+  const unused: LineFix[] = [];
+  const out = pages.map((page) => {
+    let lines = [...page.lines];
+    for (const fix of fixes.filter((entry) => entry.page === page.page)) {
+      const at = lines.findIndex((line) => line.startsWith(fix.wrong));
+      if (at < 0) {
+        unused.push(fix);
+        continue;
+      }
+      lines = [
+        ...lines.slice(0, at),
+        ...fix.right.split('\n').filter((line) => line.length > 0),
+        ...lines.slice(at + 1),
+      ];
+    }
+    return { ...page, lines };
+  });
+  return { pages: out, unused };
+};
+
+/** The transcription with each text fix made: the first paragraph on the
+ *  fix's page holding its wrong text; a fix none holds is returned unused. */
+const applyFixes = <P extends LocalParagraph>(
+  paragraphs: readonly P[],
+  fixes: readonly TextFix[],
+) => {
+  const out = [...paragraphs];
+  const unused: TextFix[] = [];
+  for (const fix of fixes) {
+    const at = out.findIndex(
+      (paragraph) => paragraph.page === fix.page && paragraph.text.includes(fix.wrong),
+    );
+    const found = out[at];
+    if (!found) {
+      unused.push(fix);
+      continue;
+    }
+    if (fix.before) out.splice(at, 0, { ...found, ...fix.before });
+    const here = at + Number(Boolean(fix.before));
+    if (fix.whole) {
+      out[here] = { ...found, kind: fix.whole, text: fix.right };
+      continue;
+    }
+    if (fix.right.length === 0 && fix.wrong === found.text) {
+      out.splice(here, 1);
+      continue;
+    }
+    const text = found.text.replace(fix.wrong, () => fix.right);
+    const placed = Option.match(Option.fromUndefinedOr(fix.placed), {
+      onNone: () => ({}),
+      onSome: (entry) => ({ placed: [...(found.placed ?? []), entry] }),
+    });
+    const place = Option.match(Option.fromUndefinedOr(fix.place), {
+      onNone: () => ({}),
+      onSome: (named) => ({ place: named }),
+    });
+    out[here] = { ...found, ...placed, ...place, text };
+  }
+  return { paragraphs: out, unused };
+};
+
+/** A reading's lines without the next reading's title at their end: the
+ *  title stands just before the next reading's start, blank lines between. */
+const trimTitle = (
+  own: readonly PageLine[],
+  following: Option.Option<ContentsEntry>,
+): readonly PageLine[] => {
+  if (Option.isNone(following)) return own;
+  const next = following.value;
+  let end = own.length;
+  while (end > 0 && own.length - end < 4) {
+    const text = own[end - 1]?.text ?? '';
+    if (text.trim().length > 0 && likeness(text, next.title) <= 0.6) break;
+    end -= 1;
+  }
+  const cut = own.slice(end).some((line) => likeness(line.text, next.title) > 0.6);
+  if (cut) return own.slice(0, end);
+  return own;
+};
+
+/** Every reading's paragraphs settled against the other readings, in order. */
+const settleAll = (
+  input: BookInput,
+  places: Places,
+  paragraphs: readonly (LocalParagraph & { readonly reading: string })[],
+) => {
+  let place = Option.none<CitationPlace>();
+  let recent: CitationPlace[] = [];
+  let reading = '';
+  const settlements: Settlement[] = [];
+  const mismatches: Mismatch[] = [];
+  const out = paragraphs.map((paragraph): LocalParagraph => {
+    const { reading: title, ...plain } = paragraph;
+    if (paragraph.kind === 'heading' || paragraph.kind === 'table') return plain;
+    if (title !== reading) {
+      recent = [];
+      reading = title;
+    }
+    const settled = settleParagraph({
+      page: paragraph.page,
+      text: paragraph.text,
+      place: Option.firstSomeOf([
+        Option.flatMap(Option.fromUndefinedOr(paragraph.place), placeOf),
+        place,
+      ]),
+      others: othersFor(input, places, paragraph.page),
+      verseText: input.verseText,
+      looks: CITATION_LOOKS,
+      recent,
+    });
+    for (const cited of settled.cited.toReversed())
+      recent = [
+        cited,
+        ...recent.filter((at) => at.book !== cited.book || at.chapter !== cited.chapter),
+      ].slice(0, 6);
+    place = settled.place;
+    settlements.push(...settled.settlements);
+    mismatches.push(...settled.mismatches);
+    return Option.match(settled.hint, {
+      onNone: () => ({ ...plain, text: settled.text }),
+      onSome: (hint) => ({ ...plain, text: settled.text, place: hint }),
+    });
+  });
+  return { paragraphs: out, settlements, mismatches };
+};
+
+/** A paragraph's text with the stray marks OCR leaves at a quotation's or a
+ *  citation's end taken out: a question mark read after a closing quote
+ *  ("far better.”? Verse 23"), a doubled stop or a stop and semicolon after
+ *  a paragraph's last citation ("Dan. 1:6..;"), a comma after a question's
+ *  mark. */
+const tidy = (text: string): string =>
+  text
+    .replace(/\?\s*[—–~*-]+[.,]?$/, '?')
+    .replace(
+      /([”’"'.?!:])\s+(?:[{}\\%+»_|]+|1[%'])\s*(?=(?:[1-3I]\s?)?[A-Z][a-z]+\.?\s?\d)/g,
+      '$1 ',
+    )
+    .replace(/\s\?\*[’?](?=\s+(?:[1-3I]\s)?[A-Z][a-z]+\.?\s?\d)/g, '?”')
+    .replace(/(?<![A-Za-z])([A-Z][a-z]{1,6}\.)(?=\d{1,3}:\d)/g, '$1 ')
+    .replace(/\s?\?\?\?(?=\s|$)/g, '?”')
+    .replace(/\.[’”]?\?\?(?=\s)/g, '.”')
+    .replace(/\s\?\?’(?=\s)/g, '?”')
+    .replace(/”\?\?(?=\s)/g, '”')
+    .replace(/([”’.?!])\s+[b-z]\s+(?=(?:[1-3I]\s?)?[A-Z][a-z]+\.?\s?\d)/g, '$1 ')
+    .replace(/(\b\d{1,3}:\d{1,3})(?=[A-Z][a-z])/g, '$1 ')
+    .replace(/(\d,\s?)(?:II|Il|lI|ll)(?=[.;,]?(?:\s|$))/g, '$111')
+    .replace(/(?<=\b11) ?(?:II|Il|lI|ll)(?=[.;,]?(?:\s|$))/g, '')
+    .replace(/([.,;!])”\?[)>’'*-]*(?=\s|$)/g, '$1”')
+    .replace(/([.?!\]])[.,;:]*;$/, '$1')
+    .replace(/(\d)[.,;:]*;[.,;:]*$/, '$1.')
+    .replace(/(\d)\.\.(?=\s|$)/g, '$1.')
+    .replace(/\?[,.]$/, '?');
+
+/** Whether one letter added, dropped or changed turns `left` into `right`. */
+const oneEdit = (left: string, right: string): boolean => {
+  if (Math.abs(left.length - right.length) > 1) return false;
+  const head = [...left].findIndex((char, index) => char !== right[index]);
+  if (head < 0) return true;
+  return [
+    left.slice(head + 1) === right.slice(head + 1),
+    left.slice(head + 1) === right.slice(head),
+    left.slice(head) === right.slice(head + 1),
+  ].some(Boolean);
+};
+
+const NAMED = /(?<![A-Za-z])([A-Z][a-z]{1,7})(?=\.?\s\d{1,3}:\d)/g;
+const NAME_LIKE = /(?<![A-Za-z])([A-Za-z]{3,8})(?=\.?\s?(\d{1,3}:\d|\d))/g;
+
+/** The paragraphs with each book name OCR misread by one letter in a
+ *  citation ("Web. 11:4", "yames 5:10", "Nerse 40") printed as the book
+ *  prints it elsewhere: the names it prints before a chapter and verse five
+ *  times or more, and "Verse". */
+const mendNames = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] => {
+  const counts = new Map<string, number>();
+  for (const paragraph of paragraphs)
+    for (const found of paragraph.text.matchAll(NAMED))
+      counts.set(found[1] ?? '', (counts.get(found[1] ?? '') ?? 0) + 1);
+  const names = [...counts]
+    .filter(([, count]) => count >= 5)
+    .toSorted((left, right) => right[1] - left[1])
+    .map(([name]) => name);
+  const known = [...names, 'Verse', 'Verses'];
+  const nameFor = (word: string, numbers: string): string => {
+    const lower = word.toLowerCase();
+    if (known.some((name) => name.toLowerCase() === lower)) return word;
+    const match = known.find(
+      (name) =>
+        (numbers.includes(':') || name.startsWith('Verse')) && oneEdit(lower, name.toLowerCase()),
+    );
+    return match ?? word;
+  };
+  const colon = new RegExp(
+    String.raw`(?<![A-Za-z])((?:${names.join('|')})\.? \d{1,3})\. ?(\d{1,3})(?=[.;,)]?(?:\s|$))`,
+    'g',
+  );
+  return paragraphs.map((paragraph) => ({
+    ...paragraph,
+    text: paragraph.text
+      .replace(colon, '$1:$2')
+      .replace(NAME_LIKE, (word: string, _same: string, numbers: string) => nameFor(word, numbers)),
+  }));
+};
+
+/** A question's last mark as printed, a question mark: OCR reads it with
+ *  specks after it ("?P", "? ‘", "?.,") or as "°" or ">". */
+const endAsking = (kind: LocalParagraph['kind'], text: string): string => {
+  if (kind !== 'question') return text;
+  return text
+    .replace(/^(\d{1,2})\.\s+[^\w\s]{1,2}\s+\1\.\s/, '$1. ')
+    .replace(/(?<=\s)[|_}{#~<>@=+]+\s/g, '')
+    .replace(/([a-z])[_‘“]([a-z])/g, '$1 $2')
+    .replace(/\?(?:P|[^\w\s]|\s)+$/, (found) => {
+      if (/^\?[”’]$/.test(found)) return found;
+      return '?';
+    })
+    .replace(/\s?[>°|}]+\?$/, '?')
+    .replace(/^([^?]*[a-z])P\.?$/, '$1?')
+    .replace(/\s[>°]$/, '?');
+};
+
+/** A reading's paragraphs with question 1's opening mended. */
+const mendFirst = (
+  paragraphs: readonly LocalParagraph[],
+  second: Option.Option<string>,
+  counts: WordCounts,
+): readonly LocalParagraph[] =>
+  paragraphs
+    .map((paragraph) => {
+      if (paragraph.kind !== 'question' || !paragraph.text.startsWith('1.')) return paragraph;
+      return {
+        ...paragraph,
+        text: cleanCitations(cleanText(mendOpening(paragraph.text, second, counts))),
+      };
+    })
+    .reduce<LocalParagraph[]>((out, paragraph) => {
+      const last = out.at(-1);
+      const index = out.length - 1;
+      const tail = /\?\s*[—–-]\s*([A-Za-z]+)$/.exec(last?.text ?? '')?.[1] ?? '';
+      const runsOn = new RegExp(String.raw`^[—–-]\s*${tail}\b`);
+      if (!last || last.kind !== 'question' || tail.length === 0 || !runsOn.test(paragraph.text)) {
+        out.push(paragraph);
+        return out;
+      }
+      const text = `${last.text.slice(0, last.text.length - tail.length).trimEnd()} ${paragraph.text.replace(/^[—–-]\s*/, '')}`;
+      out[index] = { ...last, text };
+      return out;
+    }, []);
+
+/** The book from its readings. */
+export const buildBook = (input: BookInput): BuiltBook => {
+  const laid = bookPages({ A: input.A, B: input.B }, PAGE_FIXES, {
+    first: 1,
+    last: LAST_PAGE,
+    minLetters: MIN_LETTERS,
+  });
+  const lined = fixLines(laid.pages, LINE_FIXES);
+  const bOf = new Map<number, number>();
+  for (const [pdfPage, page] of numberPages(input.B, PAGE_FIXES.B))
+    if (!bOf.has(page)) bOf.set(page, pdfPage);
+  const places: Places = {
+    byPage: new Map(lined.pages.map((page) => [page.page, page])),
+    bOf,
+    a: new Map(input.A.map((page) => [page.pdfPage, page])),
+    b: new Map(input.B.map((page) => [page.pdfPage, page])),
+  };
+  const vocabulary = vocabularyOf(lined.pages);
+  const counts = wordCountsOf(lined.pages);
+  const readings = CONTENTS.toSorted((left, right) => left.page - right.page).filter(
+    (entry) => entry.page < LAST_PAGE,
+  );
+  const body = readings.filter((entry) => entry.title !== GAME_OF_LIFE);
+  const lines = linesOf(
+    lined.pages.filter((page) => page.page >= FIRST_READING_PAGE && page.page < 585),
+  );
+  const starts = startsOf(lines, body, places);
+  const transcribed = body.map((reading, index) => {
+    const own = trimTitle(
+      lines.slice(starts[index]?.start ?? 0, starts[index + 1]?.start ?? lines.length),
+      Option.fromUndefinedOr(body[index + 1]),
+    );
+    const pages = [...new Set(own.map((line) => line.page))];
+    const hints = questionHints(
+      pages.flatMap((page) =>
+        othersFor(input, places, page)
+          .filter((other) => other.name !== 'B-abbyy')
+          .map((other) => other.text),
+      ),
+    );
+    const titled = starts[index]?.titled ?? false;
+    const first = Option.filter(
+      firstQuestionFrom(reading, visionOf(places, reading.page)),
+      () => !titled,
+    );
+    if (NOT_READINGS.has(reading.title))
+      return {
+        reading,
+        titled,
+        text: {
+          paragraphs: transcribeProse(reading.title, reading.page, own),
+          breaks: [],
+          questions: 0,
+          fixes: [],
+        },
+      };
+    const text = transcribeReading(reading, own, vocabulary, hints, first);
+    return {
+      reading,
+      titled,
+      text: {
+        ...text,
+        paragraphs: mendFirst(
+          text.paragraphs,
+          firstQuestionFrom(reading, visionOf(places, reading.page)),
+          counts,
+        ),
+      },
+    };
+  });
+  const game = transcribeProse(
+    GAME_OF_LIFE,
+    585,
+    linesOf(lined.pages.filter((page) => page.page >= 585 && page.page <= 593)),
+  );
+  const paragraphs = [
+    ...transcribed.flatMap(({ reading, text }) =>
+      text.paragraphs.map((paragraph) => ({ ...paragraph, reading: reading.title })),
+    ),
+    ...game.map((paragraph) => ({ ...paragraph, reading: GAME_OF_LIFE })),
+  ];
+  const front = [
+    ...TITLE_PAGES,
+    ...prefaceOf(
+      [3, 4].map((pdfPage) => textOf(places.a, pdfPage, 'text')),
+      vocabulary,
+    ),
+  ];
+  const reread = readPages(paragraphs, PAGE_READS);
+  const fixed = applyFixes(reread.paragraphs, TEXT_FIXES);
+  const captions = dropCaptions(fixed.paragraphs, vocabulary);
+  const settled = settleAll(input, places, captions.paragraphs);
+  const spelled = (paragraph: LocalParagraph): string => {
+    if (paragraph.kind !== 'question') return paragraph.text;
+    const readings = [paragraph.page, paragraph.page + 1].flatMap((page) =>
+      othersFor(input, places, page).map((other) => other.text),
+    );
+    return settleAlphabet(paragraph.text, readings).text;
+  };
+  const breaks = transcribed
+    .filter(({ reading }) => !NOT_READINGS.has(reading.title))
+    .flatMap(({ text }) => text.breaks.map(explainBreak));
+  const unusedLooks = [
+    ...CITATION_LOOKS.filter(
+      (look) =>
+        !settled.settlements.some(
+          (entry) =>
+            entry.rule === 'look' && entry.page === look.page && entry.evidence === look.saw,
+        ),
+    ).map((look) => `citation look p.${String(look.page)} "${look.read}"`),
+    ...BREAK_LOOKS.filter(
+      (look) =>
+        !breaks.some(
+          (found) =>
+            found.by === 'look' && found.page === look.page && found.printed === look.printed,
+        ),
+    ).map((look) => `break look p.${String(look.page)} "${look.printed}"`),
+    ...reread.unused.map((read) => `page read p.${String(read.page)}`),
+    ...MISMATCH_LOOKS.filter(
+      (look) =>
+        !settled.mismatches.some(
+          (mismatch) => mismatch.page === look.page && mismatch.cited === look.cited,
+        ),
+    ).map((look) => `quotation look p.${String(look.page)} ${look.cited}`),
+  ];
+  return {
+    paragraphs: [
+      ...front,
+      ...mendNames(
+        settled.paragraphs.map((paragraph) => ({
+          ...paragraph,
+          text: endAsking(paragraph.kind, tidy(spelled(paragraph))),
+        })),
+      ),
+    ],
+    sources: laid.sources,
+    readings: transcribed.map(({ reading, titled, text }) => ({
+      title: reading.title,
+      page: reading.page,
+      questions: text.questions,
+      titleFound: titled,
+    })),
+    breaks,
+    fixes: transcribed.flatMap(({ text }) => text.fixes),
+    unusedFixes: fixed.unused,
+    unusedLines: lined.unused,
+    unusedLooks,
+    dropped: captions.dropped,
+    settlements: settled.settlements,
+    mismatches: settled.mismatches.map((mismatch) => ({
+      ...mismatch,
+      explanation:
+        MISMATCH_LOOKS.find((look) => look.page === mismatch.page && look.cited === mismatch.cited)
+          ?.saw ?? '',
+    })),
+  };
+};
+
+export { cleanCitations, cleanText, joinLines };

@@ -1,0 +1,420 @@
+/**
+ * `bun run br1889 [--check]`: builds the 1889 Bible Readings for the Home
+ * Circle as a local book folder from its two scans, and with `--check` adds
+ * it to a scratch copy of the paragraph database through `manna egw add`
+ * and prints the acceptance check's five points (exit 1 when one fails).
+ * The real corpus is only ever read, as a copy.
+ */
+
+import { Database } from 'bun:sqlite';
+
+import { BunRuntime, BunServices, BunHttpClient } from '@effect/platform-bun';
+import {
+  planLocalBook,
+  readLocalBook,
+  writeLocalBook,
+  type LocalBookMeta,
+} from '@manna/core/local-book';
+import { Config, Console, Effect, FileSystem, Layer, Option, Schema } from 'effect';
+import { Command, Flag } from 'effect/cli';
+import * as ChildProcess from 'effect/process/ChildProcess';
+import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
+
+import { buildBook, NOT_READINGS, PROSE_READINGS, type BuiltBook, type OcrPage } from './book.ts';
+import type { Settlement } from './settle.ts';
+import {
+  pioneerPoint,
+  questionSample,
+  referencesPoint,
+  rowsPoint,
+  said,
+  settledSample,
+  sourcePoint,
+  structurePoint,
+  type Point,
+} from './check.ts';
+import { outsideAlphabet } from './alphabet.ts';
+import { cropOf } from './crop.ts';
+import {
+  ABBYY_B,
+  cachedText,
+  omnipageOf,
+  pinned,
+  readScan,
+  SCAN_A,
+  SCAN_B,
+  SourceError,
+  visionReaderOf,
+  type Scan,
+} from './sources.ts';
+
+const repo = new URL('../../../../', import.meta.url).pathname.replace(/\/$/, '');
+
+const CODE = 'BRHC89';
+
+/** The pages copy B gives, by printed page, for the source note. */
+const ranges = (pages: readonly number[]): string => {
+  const out: string[] = [];
+  let start = -1;
+  let last = -2;
+  for (const page of [...pages, -10]) {
+    if (page === last + 1) {
+      last = page;
+      continue;
+    }
+    if (start >= 0)
+      out.push(said(start === last, String(start), `${String(start)}-${String(last)}`));
+    start = page;
+    last = page;
+  }
+  return out.join(', ');
+};
+
+const metaOf = (copyB: readonly number[], unchecked: number): LocalBookMeta => ({
+  code: CODE,
+  title: 'Bible Readings for the Home Circle',
+  author: 'Review and Herald (J. O. Corliss, ed.)',
+  year: 1889,
+  publisher: 'Review and Herald Publishing Co., Battle Creek, Mich.',
+  shelf: 'pioneer-library',
+  source: {
+    url: SCAN_A.url,
+    sha256: SCAN_A.sha256,
+    note: `Transcribed by tesseract from copy A, every Scripture citation and question number settled against macOS Vision, A's OmniPage layer and copy B (packages/scripts/src/br1889). Printed pages ${ranges(copyB)} are from copy B, ${SCAN_B.name}: ${SCAN_B.url} sha256 ${SCAN_B.sha256}. ${String(unchecked)} citations rest on the readings' agreement alone, with no quotation before them whose words were held against the verse.`,
+  },
+});
+
+const run = (command: string, args: readonly string[], env: Record<string, string> = {}) =>
+  Effect.flatMap(ChildProcessSpawner, (spawner) =>
+    spawner.string(
+      ChildProcess.make(command, args, {
+        cwd: repo,
+        env,
+        extendEnv: true,
+        forceKillAfter: '5 seconds',
+      }),
+    ),
+  ).pipe(
+    Effect.mapError((cause) =>
+      SourceError.make({ message: `${command} ${args.join(' ')}: ${String(cause)}` }),
+    ),
+  );
+
+/** A copy of `from` at `to` (a clone where the file system makes one), with
+ *  its write-ahead log; the original is only read. */
+const copyDatabase = Effect.fn('br1889.copyDatabase')(function* (from: string, to: string) {
+  const fs = yield* FileSystem.FileSystem;
+  for (const suffix of ['', '-wal', '-shm'])
+    yield* fs.remove(`${to}${suffix}`, { force: true }).pipe(Effect.orDie);
+  for (const suffix of ['', '-wal']) {
+    if (!(yield* fs.exists(`${from}${suffix}`).pipe(Effect.orElseSucceed(() => false)))) continue;
+    yield* run('cp', ['-c', `${from}${suffix}`, `${to}${suffix}`]).pipe(
+      Effect.catch(() => run('cp', [`${from}${suffix}`, `${to}${suffix}`])),
+    );
+  }
+});
+
+const pagesOf = Effect.fn('br1889.pages')(function* (
+  scan: Scan,
+  cache: string,
+  omnipage: readonly string[],
+) {
+  return yield* Effect.forEach(
+    Array.from({ length: scan.pages }, (_, index) => index + 1),
+    (pdfPage) =>
+      Effect.all({
+        text: cachedText(cache, scan.copy, 'tess', pdfPage),
+        vision: cachedText(cache, scan.copy, 'vision', pdfPage),
+      }).pipe(
+        Effect.map((read): OcrPage => ({
+          copy: scan.copy,
+          pdfPage,
+          text: read.text,
+          vision: read.vision,
+          omnipage: omnipage[pdfPage - 1] ?? '',
+        })),
+      ),
+  );
+});
+
+const AddReport = Schema.Struct({
+  paragraphs: Schema.Finite,
+  ownLinks: Schema.Finite,
+  unread: Schema.Array(Schema.Struct({ refCode: Schema.String, printed: Schema.String })),
+});
+
+const checkBook = Effect.fn('br1889.check')(function* (input: {
+  readonly book: BuiltBook;
+  readonly folder: string;
+  readonly work: string;
+  readonly report: string;
+  readonly cache: string;
+  readonly paragraphsDb: string;
+  readonly bibleDb: Database;
+  readonly titleOcr: string;
+  readonly backOcr: string;
+  readonly scanSha: string;
+}) {
+  const fs = yield* FileSystem.FileSystem;
+  const scratch = `${input.work}/scratch/egw-paragraphs.db`;
+  yield* fs.makeDirectory(`${input.work}/scratch`, { recursive: true }).pipe(Effect.orDie);
+  yield* copyDatabase(input.paragraphsDb, scratch);
+  const cli = ['packages/cli/src/main.ts', 'egw'];
+  const env = { EGW_PARAGRAPH_DB: scratch, BIBLE_SEARCH_DAEMON: 'off' };
+  const added = yield* run(
+    'bun',
+    [...cli, 'add', input.folder, '--db', scratch, '--json'],
+    env,
+  ).pipe(
+    Effect.flatMap(Schema.decodeUnknownEffect(Schema.fromJsonString(AddReport))),
+    Effect.mapError((cause) => SourceError.make({ message: `manna egw add: ${String(cause)}` })),
+  );
+  const written = yield* readLocalBook(input.folder).pipe(
+    Effect.mapError((cause) =>
+      SourceError.make({ message: `read ${input.folder}: ${String(cause)}` }),
+    ),
+  );
+  const relinkOut = yield* run('bun', [...cli, 'relink', CODE], env);
+  const relinked = Number(/(\d+) links/.exec(relinkOut)?.[1] ?? -1);
+  const db = new Database(scratch, { readonly: true });
+  const links = db
+    .query<{ book: number; chapter: number; verse: number }, [string]>(
+      'SELECT bible_book AS book, bible_chapter AS chapter, bible_verse AS verse FROM paragraph_bible_refs WHERE para_book_id = (SELECT book_id FROM books WHERE book_code = ?)',
+    )
+    .all(CODE);
+  const shorts = db
+    .query<{ refcode_short: string }, [string]>(
+      'SELECT refcode_short FROM paragraphs WHERE book_id = (SELECT book_id FROM books WHERE book_code = ?) ORDER BY puborder',
+    )
+    .all(CODE)
+    .map((row) => row.refcode_short);
+  const verse = input.bibleDb.query<{ n: number }, [number, number, number]>(
+    "SELECT 1 AS n FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
+  );
+  const points: readonly Point[] = [
+    sourcePoint({
+      sha256: input.scanSha,
+      pinned: SCAN_A.sha256,
+      titleOcr: input.titleOcr,
+      backOcr: input.backOcr,
+      paragraphs: input.book.paragraphs,
+    }),
+    structurePoint(input.book, NOT_READINGS, PROSE_READINGS),
+    referencesPoint({
+      book: input.book,
+      links,
+      verseExists: (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
+      unread: added.unread,
+      rows: planLocalBook(written).rows,
+    }),
+    rowsPoint({ db, code: CODE, ownLinks: added.ownLinks, relinked, paragraphs: added.paragraphs }),
+    pioneerPoint(input.book.paragraphs),
+  ];
+  db.close();
+  const pageLines = input.book.sources.map(
+    (source) =>
+      `${String(source.page)} ${said(source.copy === 'none', 'NONE', `${source.copy} pdf ${String(source.pdfPage)}`)}${said(source.art, ' (a plate or blank: no text)', '')}`,
+  );
+  for (const [index, point] of points.entries()) {
+    yield* Console.log(`${String(index + 1)}. ${point.title}: ${said(point.ok, 'ok', 'FAILED')}`);
+    for (const line of point.lines) yield* Console.log(`   ${line}`);
+  }
+  yield* Console.log(
+    `pages 1-${String(input.book.sources.length)} and their source (A, B or NONE):`,
+  );
+  yield* Console.log(`   ${pageLines.join('; ')}`);
+  const questionShorts = input.book.paragraphs.map((_, index) => shorts[index] ?? '');
+  yield* fs
+    .writeFileString(
+      `${input.report}/sample.md`,
+      questionSample(input.book.paragraphs, questionShorts, 60),
+    )
+    .pipe(Effect.orDie);
+  const crops = new Map<string, string>();
+  for (const settled of input.book.settlements.filter(
+    (entry) => entry.rule === 'vote' || entry.rule === 'look',
+  ))
+    crops.set(
+      `${String(settled.page)}|${settled.read}`,
+      yield* cropOf(
+        input.cache,
+        input.book.sources,
+        settled.page,
+        needlesOf(settled),
+        `${input.report}/crops`,
+      ).pipe(Effect.orElseSucceed(() => '')),
+    );
+  yield* fs
+    .writeFileString(
+      `${input.report}/settled-sample.md`,
+      settledSample(
+        input.book.settlements,
+        (settled) => crops.get(`${String(settled.page)}|${settled.read}`) ?? '',
+        40,
+      ),
+    )
+    .pipe(Effect.orDie);
+  yield* fs
+    .writeFileString(
+      `${input.report}/alphabet.md`,
+      [
+        "# Tokens outside the book's alphabet",
+        '',
+        ...input.book.paragraphs.flatMap((paragraph) =>
+          outsideAlphabet(paragraph.text).map(
+            (token) => `- p.${String(paragraph.page)} ${paragraph.kind}: ${token}`,
+          ),
+        ),
+        '',
+      ].join('\n'),
+    )
+    .pipe(Effect.orDie);
+  yield* Console.log(
+    `wrote ${input.report}/sample.md, ${input.report}/settled-sample.md and ${input.report}/alphabet.md`,
+  );
+  return (
+    points.every((point) => point.ok) &&
+    input.book.sources.every((source) => source.copy !== 'none')
+  );
+});
+
+const check = Flag.Boolean('check').pipe(
+  Flag.withDescription('Add the book to a scratch database copy and print the five checks'),
+  Flag.withDefault(false),
+);
+const workFlag = Flag.String('work').pipe(
+  Flag.withDescription(
+    'Scratch folder: scans, OCR cache, the book, the scratch database (default tmp/br1889)',
+  ),
+  Flag.optional,
+);
+const reportFlag = Flag.String('report').pipe(
+  Flag.withDescription('Folder for sample.md and settled-sample.md (default: the work folder)'),
+  Flag.optional,
+);
+
+const looks = Flag.Boolean('looks').pipe(
+  Flag.withDescription(
+    'Write looks.md: every open citation, unexplained quotation and open break with a crop of its page, for settled.ts',
+  ),
+  Flag.withDefault(false),
+);
+
+/** What to find on the page for a settled citation: what tesseract read,
+ *  what was chosen, each other reading's value, then their numbers alone. */
+const needlesOf = (settled: Settlement): readonly string[] => {
+  const values = [
+    settled.read,
+    settled.chosen,
+    ...settled.readings.map((reading) => reading.slice(reading.indexOf(':') + 1).trim()),
+  ].filter((value) => value.length > 2);
+  return [...values, ...values.map((value) => value.replace(/[^0-9:]/g, '').replace(/^:+/, ''))];
+};
+
+/** Every item no rule settles, each with a crop of its page, for a person
+ *  to look at and record in \`settled.ts\`. */
+const writeLooks = Effect.fn('br1889.looks')(function* (
+  book: BuiltBook,
+  cache: string,
+  report: string,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const crop = (page: number, needles: readonly string[]) =>
+    cropOf(cache, book.sources, page, needles, `${report}/looks`).pipe(
+      Effect.orElseSucceed(() => ''),
+    );
+  const lines: string[] = ['# Items to settle by looking', ''];
+  for (const settled of book.settlements.filter((entry) => entry.rule === 'open'))
+    lines.push(
+      `- citation p.${String(settled.page)} "${settled.read}": ${settled.readings.join(' ; ')} | ${yield* crop(settled.page, needlesOf(settled))}`,
+    );
+  for (const mismatch of book.mismatches.filter((entry) => entry.explanation.length === 0))
+    lines.push(
+      `- quotation p.${String(mismatch.page)} ${mismatch.cited} (${mismatch.score.toFixed(2)}): ${mismatch.quote} | ${yield* crop(mismatch.page, [mismatch.cited, mismatch.quote.slice(-30)])}`,
+    );
+  for (const found of book.breaks.filter((entry) => entry.by === 'open'))
+    lines.push(
+      `- break p.${String(found.page)} ${found.kind} "${found.printed}" (expected ${String(found.expected)}): ${found.text} | ${yield* crop(found.page, [found.text.slice(0, 30), found.text.slice(4, 20)])}`,
+    );
+  for (const fix of [...book.unusedFixes, ...book.unusedLines])
+    lines.push(`- unused fix p.${String(fix.page)}: ${fix.wrong} |`);
+  for (const look of book.unusedLooks) lines.push(`- unused ${look} |`);
+  yield* fs.writeFileString(`${report}/looks.md`, `${lines.join('\n')}\n`).pipe(Effect.orDie);
+  yield* Console.log(`wrote ${report}/looks.md: ${String(lines.length - 2)} items`);
+});
+
+const command = Command.make(
+  'br1889',
+  { check, looks, work: workFlag, report: reportFlag },
+  (args) =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const home = yield* Config.String('HOME').pipe(Config.withDefault('.'));
+      const paragraphsDb = yield* Config.String('EGW_PARAGRAPH_DB').pipe(
+        Config.withDefault(`${home}/.bible/egw-paragraphs.db`),
+      );
+      const work = Option.getOrElse(args.work, () => `${repo}/tmp/br1889`);
+      const report = Option.getOrElse(args.report, () => work);
+      const cache = `${work}/cache`;
+      yield* fs.makeDirectory(`${work}/scan`, { recursive: true }).pipe(Effect.orDie);
+      yield* fs.makeDirectory(report, { recursive: true }).pipe(Effect.orDie);
+      const scanA = yield* pinned(`${work}/scan`, SCAN_A);
+      const pdfA = scanA.path;
+      const pdfB = (yield* pinned(`${work}/scan`, SCAN_B)).path;
+      const abbyy = (yield* pinned(`${work}/scan`, ABBYY_B)).path;
+      const reader = yield* visionReaderOf(
+        cache,
+        new URL('vision-ocr.swift', import.meta.url).pathname,
+      );
+      yield* readScan(SCAN_A, pdfA, cache, reader);
+      yield* readScan(SCAN_B, pdfB, cache, reader);
+      const omnipage = (yield* omnipageOf(pdfA, cache)).split('\f');
+      const A = yield* pagesOf(SCAN_A, cache, omnipage);
+      const B = yield* pagesOf(SCAN_B, cache, []);
+      yield* copyDatabase(`${home}/.bible/bible.db`, `${work}/bible.db`);
+      const bibleDb = new Database(`${work}/bible.db`, { readonly: true });
+      const verse = bibleDb.query<{ text: string }, [number, number, number]>(
+        "SELECT text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
+      );
+      const book = buildBook({
+        meta: metaOf([], 0),
+        A,
+        B,
+        abbyyB: yield* fs.readFileString(abbyy).pipe(Effect.orDie),
+        verseText: (at, chapter, number) => verse.get(at, chapter, number)?.text ?? '',
+      });
+      const fromB = book.sources
+        .filter((source) => source.copy === 'B' && !source.art)
+        .map((source) => source.page);
+      const folder = `${work}/book`;
+      const unchecked = book.settlements.filter(
+        (settled) => settled.rule === 'agreed' && !settled.quoted,
+      ).length;
+      yield* writeLocalBook(folder, {
+        meta: metaOf(fromB, unchecked),
+        paragraphs: book.paragraphs,
+      });
+      yield* Console.log(`${folder}: ${String(book.paragraphs.length)} paragraphs`);
+      if (args.looks) yield* writeLooks(book, cache, report);
+      if (!args.check) return;
+      const ok = yield* checkBook({
+        book,
+        folder,
+        work,
+        report,
+        cache,
+        paragraphsDb,
+        bibleDb,
+        titleOcr: `${A[0]?.text ?? ''}\n${A[0]?.vision ?? ''}`,
+        backOcr: `${A[1]?.text ?? ''}\n${A[1]?.vision ?? ''}`,
+        scanSha: scanA.sha256,
+      });
+      bibleDb.close();
+      if (!ok) return yield* SourceError.make({ message: 'a check failed' });
+    }),
+);
+
+Command.run(command, { version: '1' }).pipe(
+  Effect.provide(Layer.mergeAll(BunHttpClient.layer, BunServices.layer)),
+  BunRuntime.runMain,
+);

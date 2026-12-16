@@ -1,0 +1,1565 @@
+/**
+ * What a person settled by looking at the page images: the page numbers no
+ * rule places, the citations no reading or vote settles, and the breaks in
+ * a reading's question numbers the sequence does not explain. Each entry
+ * says what the image shows.
+ */
+
+import type { LocalParagraph } from '@manna/core/local-book';
+
+import type { Look } from './settle.ts';
+
+/** Scanned pages whose printed number no running head gives: copy A's
+ *  first contents page and copy B's plate of the game won. */
+export const PAGE_FIXES = {
+  A: new Map<number, number>([[5, 1]]),
+  B: new Map<number, number>([[722, 592]]),
+} as const;
+
+/** Citations settled by looking: on `page`, tesseract's `read` ('' for
+ *  none) is `chosen` ('' for none). */
+export const CITATION_LOOKS: readonly Look[] = [
+  {
+    page: 27,
+    read: 'Dan. 7:4',
+    chosen: 'Dan. 7:4',
+    saw: '"Dan. 7:4." closes the quotation',
+  },
+  {
+    page: 31,
+    read: 'Dan. 7:25',
+    chosen: 'Dan. 7:25',
+    saw: '"— A. Clarke, on Dan. 7:25."',
+  },
+  {
+    page: 32,
+    read: 'Verse 6',
+    chosen: 'Verse 6',
+    saw: '"days." Verse 6.',
+  },
+  {
+    page: 33,
+    read: 'John 10:35',
+    chosen: 'John 10:35',
+    saw: '"the Scripture cannot be broken." John 10:35.',
+  },
+  {
+    page: 44,
+    read: '2 Thess. 2:3',
+    chosen: '2 Thess. 2:3',
+    saw: '"the man of sin" (2 Thess. 2:3)',
+  },
+  {
+    page: 50,
+    read: '',
+    chosen: 'Gen. 2:3',
+    saw: '"no other passage than this of Gen. 2:3"; tesseract lost it',
+  },
+  {
+    page: 77,
+    read: '',
+    chosen: 'Dan. 7:9, 10',
+    saw: '"Dan. 7:9, 10." under the quotation; tesseract lost it',
+  },
+  {
+    page: 79,
+    read: '1 Cor. 6:1-3',
+    chosen: '1 Cor. 6:1-3',
+    saw: '"1 Cor. 6:1–3."',
+  },
+  {
+    page: 95,
+    read: 'Dan. 9:27',
+    chosen: 'Dan. 9:27',
+    saw: '"See Dan. 9:27 (cause the sacrifice …)"',
+  },
+  {
+    page: 95,
+    read: '',
+    chosen: 'Heb. 9:10',
+    saw: '"read also Heb. 9:10."; tesseract lost it',
+  },
+  {
+    page: 97,
+    read: 'Ezra 6:14',
+    chosen: 'Ezra 6:14',
+    saw: '"— Notes on Ezra 6:14."',
+  },
+  {
+    page: 112,
+    read: 'Ex. 20:8-11',
+    chosen: 'Ex. 20:8-11',
+    saw: '"Creative power (Ex. 20:8–11)"',
+  },
+  {
+    page: 125,
+    read: '',
+    chosen: 'Deut. 5:22',
+    saw: '"and he added no more." Deut. 5:22.; tesseract lost it',
+  },
+  {
+    page: 125,
+    read: 'Acts 13:14, 42, 443',
+    chosen: 'Acts 13:14, 42, 44; 16:13; 18:1-4, 11',
+    saw: '"see Acts 13:14, 42, 44; 16:13; 18:1–4, 11."',
+  },
+  {
+    page: 125,
+    read: 'Rev. 1:10',
+    chosen: 'Rev. 1:10',
+    saw: '"on the Lord\'s day." Rev. 1:10.',
+  },
+  {
+    page: 130,
+    read: 'Peter 1:5',
+    chosen: '1 Peter 1:5',
+    saw: '"1 Peter 1:5; Isa. 25:9; 35:4." (the 1 is a broken figure)',
+  },
+  {
+    page: 130,
+    read: 'Isa. 25:9; 35:4',
+    chosen: 'Isa. 25:9; 35:4',
+    saw: '"1 Peter 1:5; Isa. 25:9; 35:4."',
+  },
+  {
+    page: 135,
+    read: 'Cor. 15:56',
+    chosen: '1 Cor. 15:56',
+    saw: '"the strength of sin is the law." 1 Cor. 15:56.',
+  },
+  {
+    page: 136,
+    read: '1 John 5:12',
+    chosen: '1 John 5:12',
+    saw: '"hath not life." 1 John 5:12.',
+  },
+  {
+    page: 156,
+    read: '',
+    chosen: 'Gen. 3:22, 23',
+    saw: '"from the garden of Eden." Gen. 3:22, 23.; tesseract lost it',
+  },
+  {
+    page: 161,
+    read: 'Thess. 4:16, 17',
+    chosen: '1 Thess. 4:16, 17',
+    saw: '"ever be with the Lord." 1 Thess. 4:16, 17.',
+  },
+  {
+    page: 163,
+    read: 'Verse 4',
+    chosen: 'Verse 4',
+    saw: '"this tabernacle" (verse 4)',
+  },
+  {
+    page: 164,
+    read: '1 Thess. 4:16',
+    chosen: '1 Thess. 4:16',
+    saw: '"shall rise first." 1 Thess. 4:16.',
+  },
+  {
+    page: 168,
+    read: 'Rev. 20:13',
+    chosen: 'Rev. 20:13',
+    saw: '"See Rev. 20:13; 1 Cor. 15:55, margin"',
+  },
+  {
+    page: 168,
+    read: '1 Cor. 15:55',
+    chosen: '1 Cor. 15:55',
+    saw: '"See Rev. 20:13; 1 Cor. 15:55, margin"',
+  },
+  {
+    page: 171,
+    read: 'James 5:4',
+    chosen: 'James 5:4',
+    saw: '"kept back by fraud, crieth." James 5:4.',
+  },
+  {
+    page: 196,
+    read: 'Rom. 7:73; 3:20',
+    chosen: 'Rom. 7:7; 3:20',
+    saw: '"Rom. 7:7; 3:20, last clause."',
+  },
+  {
+    page: 244,
+    read: 'Rev. 14:9, 10',
+    chosen: 'Rev. 14:9, 10',
+    saw: '"Rev. / 14:9, 10." across the line',
+  },
+  {
+    page: 258,
+    read: 'John 3:1',
+    chosen: '1 John 3:1',
+    saw: '"should be called the sons of God." 1 John 3:1.',
+  },
+  {
+    page: 259,
+    read: 'John 1:11',
+    chosen: 'John 1:11',
+    saw: '"received him not." John 1:11.',
+  },
+  {
+    page: 261,
+    read: 'Mark 15:1',
+    chosen: 'Mark 15:1',
+    saw: '"before Pilate (Mark 15:1)"',
+  },
+  {
+    page: 261,
+    read: 'verses 17-19',
+    chosen: 'verses 17-19',
+    saw: '"mocked by the soldiers (verses 17–19)"',
+  },
+  {
+    page: 263,
+    read: 'James 2:9, 1',
+    chosen: 'James 2:9, 11',
+    saw: '"transgressor of the law." James 2:9, 11.',
+  },
+  {
+    page: 267,
+    read: 'Acts 1:15',
+    chosen: 'Acts 1:15',
+    saw: '"about a hundred and twenty)." Acts 1:15.',
+  },
+  {
+    page: 283,
+    read: 'Num. 4:1',
+    chosen: 'Num. 4:15',
+    saw: '"lest they die." Num. 4:15 (the 5 half printed)',
+  },
+  {
+    page: 286,
+    read: 'Acts 2:33; 1:4, 5',
+    chosen: 'Acts 2:33; 1:4, 5',
+    saw: '"see and hear." Acts 2:33; 1:4, 5.',
+  },
+  {
+    page: 288,
+    read: '',
+    chosen: 'Gen. 3:8, 9',
+    saw: '"— Dr. A. Clarke, on Gen. 3:8, 9."; tesseract lost it',
+  },
+  {
+    page: 290,
+    read: 'Verse 7',
+    chosen: 'Verse 7',
+    saw: '"to profit withal." Verse 7.',
+  },
+  {
+    page: 295,
+    read: '1 Cor. 9:25',
+    chosen: '1 Cor. 9:25',
+    saw: '"temperate in all things." 1 Cor. 9:25.',
+  },
+  {
+    page: 315,
+    read: 'John 15:4',
+    chosen: 'John 15:4, 5',
+    saw: '"See John 15:4, 5; Phil. 2:13; …"',
+  },
+  {
+    page: 317,
+    read: 'Hebrews 9:1',
+    chosen: 'Hebrews 9:1',
+    saw: '"Hebrews 9:1 is a text that hinders many"',
+  },
+  {
+    page: 323,
+    read: 'Prov. 11:2',
+    chosen: 'Prov. 11:2',
+    saw: '"(Prov. 11:2)"',
+  },
+  {
+    page: 335,
+    read: '1 Cor. 5:33; 4:21',
+    chosen: '1 Cor. 5:3; 4:21',
+    saw: '"(e. g., 1 Cor. 5:3; 4:21; Rom. 12:11; Matt. 5:3)"',
+  },
+  {
+    page: 342,
+    read: '1 Peter 1:18, 19',
+    chosen: '1 Peter 1:18, 19',
+    saw: '"to redeem us. 1 Peter 1:18, 19."',
+  },
+  {
+    page: 370,
+    read: 'Gen. 39:7-12',
+    chosen: 'Gen. 39:7-12',
+    saw: '"sorely tempted (Gen. 39:7–12)"',
+  },
+  {
+    page: 370,
+    read: 'Gen. 41:38-44',
+    chosen: 'Gen. 41:38-44',
+    saw: '"however (Gen. 41:38–44)"',
+  },
+  {
+    page: 377,
+    read: 'verse 8',
+    chosen: 'verse 8',
+    saw: '"no part with me." Verse 8.',
+  },
+  {
+    page: 382,
+    read: 'Tim. 2:4',
+    chosen: '1 Tim. 2:4',
+    saw: '"the knowledge of the truth." 1 Tim. 2:4.',
+  },
+  {
+    page: 392,
+    read: 'verses 36',
+    chosen: 'verses 36, 37',
+    saw: '"profession of atheism. Verses 36, 37."',
+  },
+  {
+    page: 392,
+    read: 'verse 35',
+    chosen: 'verse 35',
+    saw: '"verse 35" of Daniel 11, the chapter the reading expounds',
+  },
+  {
+    page: 392,
+    read: 'verse 40',
+    chosen: 'verse 40',
+    saw: '"verse 40" of Daniel 11, the chapter the reading expounds',
+  },
+  {
+    page: 392,
+    read: 'verse 38',
+    chosen: 'verse 38',
+    saw: '"verse 38" of Daniel 11, the chapter the reading expounds',
+  },
+  {
+    page: 392,
+    read: 'verse 39',
+    chosen: 'verse 39',
+    saw: '"verse 39" of Daniel 11, the chapter the reading expounds',
+  },
+  {
+    page: 393,
+    read: 'verses 36-39',
+    chosen: 'verses 36-39',
+    saw: '"the atheistical king of verses 36–39"',
+  },
+  {
+    page: 393,
+    read: 'verse 40',
+    chosen: 'verse 40',
+    saw: '"does verse 40 call for"; "the closing declaration of verse 40"',
+  },
+  {
+    page: 394,
+    read: 'verses 41-43',
+    chosen: 'verses 41-43',
+    saw: '"To what do verses 41–43 relate?"',
+  },
+  {
+    page: 394,
+    read: 'verse 44',
+    chosen: 'verse 44',
+    saw: '"the testimony of verse 44"',
+  },
+  {
+    page: 418,
+    read: 'Rev. 20:4',
+    chosen: 'Rev. 20:4',
+    saw: '"the period of 1,000 years of Rev. 20:4 will follow"',
+  },
+  {
+    page: 421,
+    read: 'Rev. 8:10, 11',
+    chosen: 'Rev. 8:10, 11',
+    saw: '"the third trumpet (Rev. 8: / 10, 11)" across the line',
+  },
+  {
+    page: 422,
+    read: '',
+    chosen: 'Gen. 1:2',
+    saw: '"its original state of chaos. Gen. 1:2."; tesseract lost it',
+  },
+  {
+    page: 439,
+    read: '2 Cor. 6:16-18',
+    chosen: '2 Cor. 6:16-18',
+    saw: '"saith the Lord Almighty." 2 Cor. 6:16–18.',
+  },
+  {
+    page: 440,
+    read: '',
+    chosen: 'Luke 10:27',
+    saw: '"and thy neighbor as thyself." Luke 10:27.; tesseract lost it',
+  },
+  {
+    page: 452,
+    read: '1 Thess. 4:16',
+    chosen: '1 Thess. 4:16',
+    saw: '"the dead in Christ shall rise first." 1 Thess. 4:16.',
+  },
+  {
+    page: 454,
+    read: 'John 3:73; 1:12, 13',
+    chosen: 'John 3:7; 1:12, 13',
+    saw: '"Ye must be born again." John 3:7; 1:12, 13.',
+  },
+  {
+    page: 454,
+    read: 'Mark 16:15',
+    chosen: 'Mark 16:15',
+    saw: '"to every creature." Mark 16:15.',
+  },
+  {
+    page: 465,
+    read: 'Verses 12, 14',
+    chosen: 'Verses 13, 14',
+    saw: '"Verses 13, 14." (the 3 is broken in the plate; the quote is Ps. 103:13, 14)',
+  },
+  {
+    page: 467,
+    read: 'Rom. 8:32',
+    chosen: 'Rom. 8:32',
+    saw: '"freely give us all things?" Rom. 8:32.',
+  },
+  {
+    page: 473,
+    read: 'Mal. 1:11',
+    chosen: 'Mal. 1:11',
+    saw: '"saith the Lord of hosts." Mal. 1:11.',
+  },
+  {
+    page: 477,
+    read: '',
+    chosen: 'Ps. 104:34',
+    saw: '"My meditation of him shall be sweet." Ps. 104:34.; tesseract lost it',
+  },
+  {
+    page: 483,
+    read: 'John 17:11',
+    chosen: 'John 17:11',
+    saw: '"Matt. 6:13; John 17:11; Prov. 3:26; Ps. 91"',
+  },
+  {
+    page: 483,
+    read: '',
+    chosen: 'Prov. 3:26',
+    saw: '"John 17:11; Prov. 3:26; Ps. 91"; tesseract lost it',
+  },
+  {
+    page: 486,
+    read: 'Mal. 3:10',
+    chosen: 'Mal. 3:10, 11',
+    saw: '"saith the Lord of hosts." Mal. / 3:10, 11.',
+  },
+  {
+    page: 498,
+    read: 'Cor. 12:25',
+    chosen: '1 Cor. 12:25',
+    saw: '"care one for another." 1 Cor. 12:25.',
+  },
+  {
+    page: 512,
+    read: 'Eccl. 2:11',
+    chosen: 'Eccl. 2:11',
+    saw: '"no profit under the sun." Eccl. 2:11.',
+  },
+  {
+    page: 513,
+    read: '2 Peter 4:7',
+    chosen: '2 Peter 4:7',
+    saw: 'the plate prints "2 Peter 4:7"; the words are 1 Peter 4:7 (2 Peter has three chapters): a misprint kept as printed',
+  },
+  {
+    page: 521,
+    read: 'verse 12',
+    chosen: 'verse 12',
+    saw: '"Read the connection from verse 12." (1 Cor. 12:12)',
+  },
+  {
+    page: 487,
+    read: 'Acts 19:18-20',
+    chosen: 'Acts 19:18-20',
+    saw: '"that recorded in Acts 19:18–20"',
+  },
+  {
+    page: 521,
+    read: 'I Cor. 10:24',
+    chosen: '1 Cor. 10:24',
+    saw: '"Let no man seek his own." 1 Cor. 10:24.',
+  },
+  {
+    page: 521,
+    read: 'Zech. 7:9, 10',
+    chosen: 'Zech. 7:9, 10',
+    saw: '"Read also Zech. 7:9, 10."',
+  },
+  {
+    page: 526,
+    read: '1 Tim. 6:10',
+    chosen: '1 Tim. 6:10',
+    saw: '"in 1 Tim. 6:10, the English translation reads"',
+  },
+  {
+    page: 526,
+    read: 'James 1:15',
+    chosen: 'James 1:15',
+    saw: '"bringeth forth sin." James / 1:15.',
+  },
+  {
+    page: 527,
+    read: 'Isa. 53:5',
+    chosen: 'Isa. 53:5',
+    saw: '"with his stripes we are healed." Isa. 53:5.',
+  },
+  {
+    page: 536,
+    read: '1 Cor. 3:13',
+    chosen: '1 Cor. 3:13',
+    saw: '"of what sort it is." 1 Cor. 3:13.',
+  },
+  {
+    page: 539,
+    read: 'Eph. 6:13-17',
+    chosen: 'Eph. 6:13-17',
+    saw: '"the sword of the spirit. Eph. 6: / 13–17."',
+  },
+  {
+    page: 544,
+    read: 'Verses 5, 6',
+    chosen: 'Verses 5, 6',
+    saw: '"exalt. Verses 5, 6." (1 Peter 5:5, 6)',
+  },
+  {
+    page: 545,
+    read: '',
+    chosen: 'Col. 3:18',
+    saw: '"as it is fit in the Lord." Col. 3:18.',
+  },
+  {
+    page: 545,
+    read: 'Col. 3:18',
+    chosen: 'Col. 3:18',
+    saw: '"as it is fit in the Lord." Col. 3:18.',
+  },
+  {
+    page: 550,
+    read: '1 Peter 4:9',
+    chosen: '1 Peter 4:9',
+    saw: '"Use hospitality one to another." 1 Peter 4:9.; B\'s readings place it a line on, across "an-other"',
+  },
+  {
+    page: 550,
+    read: '',
+    chosen: '',
+    about: '1 Peter 4:9',
+    saw: '"Use hospitality one to another." 1 Peter 4:9. is printed once, where tesseract reads it',
+  },
+  {
+    page: 553,
+    read: '1 Kings 17:8-16',
+    chosen: '1 Kings 17:8-16',
+    saw: '"See also 1 Kings 17: / 8–16; Job 31:32."',
+  },
+  {
+    page: 565,
+    read: 'Lev. 18:18',
+    chosen: 'Lev. 18:18',
+    saw: '"besides the other in her lifetime." Lev. 18:18.',
+  },
+  {
+    page: 572,
+    read: '1 Cor. 15:22',
+    chosen: '1 Cor. 15:22',
+    saw: '"shall all be made alive." 1 Cor. 15:22. (the other readings joined the 15:51-53 above)',
+  },
+  {
+    page: 136,
+    read: 'Heb. 9:11',
+    chosen: 'Heb. 9:11',
+    saw: '"not made with hands." Heb. 9:11.',
+  },
+  {
+    page: 392,
+    read: 'Verses 36, 37',
+    chosen: 'Verses 36, 37',
+    saw: '"profession of atheism. Verses 36, 37."',
+  },
+  {
+    page: 409,
+    read: 'Rev. 6:13',
+    chosen: 'Rev. 6:13',
+    saw: '(p. 411) "that which St. John uses in the prophecy. [Rev. 6:13.]"',
+  },
+  {
+    page: 419,
+    read: 'verses 9, 10',
+    chosen: 'verses 9, 10',
+    saw: '"along the streams and rivers (verses 9, 10)."',
+  },
+  {
+    page: 544,
+    read: '1 Peter 2:14',
+    chosen: '1 Peter 2:14',
+    saw: '"Commentary, under 1 Peter 2:14."',
+  },
+  {
+    page: 544,
+    read: 'Acts 4:13-22; 5:29-31',
+    chosen: 'Acts 4:13-22; 5:29-31',
+    saw: '"(Notes, Matt. 5:10–12; Acts 4:13–22; 5:29–31; 1 Peter 3:13–16; 4:12–16)"',
+  },
+  {
+    page: 544,
+    read: '1 Peter 3:13-16; 4:12-16',
+    chosen: '1 Peter 3:13-16; 4:12-16',
+    saw: '"(Notes, Matt. 5:10–12; Acts 4:13–22; 5:29–31; 1 Peter 3:13–16; 4:12–16)"',
+  },
+  {
+    page: 544,
+    read: 'Rom. 13:3-5',
+    chosen: 'Rom. 13:3-5',
+    saw: '"— Scott, on Rom. 13:3–5."',
+  },
+  {
+    page: 78,
+    read: 'Rev. 11:15',
+    chosen: 'Rev. 11:15',
+    saw: '"Dan. 7:14; Luke 19:12, 15; Rev. 11:15."',
+  },
+  {
+    page: 118,
+    read: '1 Cor. 15:34',
+    chosen: '1 Cor. 15:34',
+    saw: '"Dan. 4:27; 1 Cor. 15:34."',
+  },
+  {
+    page: 135,
+    read: 'Heb. 10:38; 11:6',
+    chosen: 'Heb. 10:38; 11:6',
+    saw: '"Rom. 5:1; Heb. 10:38; 11:6."',
+  },
+  {
+    page: 148,
+    read: '1 Cor. 15:23',
+    chosen: '1 Cor. 15:23',
+    saw: '"1 Thess. 4:16; 1 Cor. 15:23."',
+  },
+  {
+    page: 162,
+    read: 'Cor. 15:51-54',
+    chosen: '1 Cor. 15:51-54',
+    saw: '"See also 1 Cor. 15:51–54; 2 Tim. 4:7, 8."',
+  },
+  {
+    page: 162,
+    read: '2 Tim. 4:7, 8',
+    chosen: '2 Tim. 4:7, 8',
+    saw: '"See also 1 Cor. 15:51–54; 2 Tim. 4:7, 8."',
+  },
+  {
+    page: 180,
+    read: 'Heb. 10:12, 13',
+    chosen: 'Heb. 10:12, 13',
+    saw: '"Ps. 110:1, 4; Heb. 10:12, 13."',
+  },
+  {
+    page: 259,
+    read: 'John 17:5',
+    chosen: 'John 17:5',
+    saw: '"Heb. 1:2; John 17:5."',
+  },
+  {
+    page: 282,
+    read: 'Jer. 31:3',
+    chosen: 'Jer. 31:3',
+    saw: '"Rom. 5:7, 8; Jer. 31:3."',
+  },
+  {
+    page: 331,
+    read: '1 Peter 1:3-9',
+    chosen: '1 Peter 1:3-9',
+    saw: '"James 1:2, 3; 1 Peter 1:3–9."',
+  },
+  {
+    page: 337,
+    read: '1 Cor. 10:1-4',
+    chosen: '1 Cor. 10:1-4',
+    saw: '"Joshua 5:13, 14; 1 Cor. 10:1–4."',
+  },
+  {
+    page: 453,
+    read: '1 John 3:8',
+    chosen: '1 John 3:8',
+    saw: '"John 8:44; 1 John 3:8; Eph. 2:2, 3."',
+  },
+  {
+    page: 474,
+    read: 'Ex. 3:5',
+    chosen: 'Ex. 3:5',
+    saw: '"Joshua 5:15; Ex. 3:5."',
+  },
+  {
+    page: 553,
+    read: 'Job 31:32',
+    chosen: 'Job 31:32',
+    saw: '"See also 1 Kings 17:8–16; Job 31:32."',
+  },
+  {
+    page: 572,
+    read: 'Heb. 11:35',
+    chosen: 'Heb. 11:35',
+    saw: '"Rev. 20:5, 9; Dan. 12:2; Heb. 11:35."',
+  },
+  {
+    page: 127,
+    read: 'Col. 2:16',
+    chosen: 'Col. 2:16',
+    saw: '(p. 128) "— Notes on Col. 2:16."',
+  },
+  {
+    page: 413,
+    read: 'Rev. 1:4',
+    chosen: 'Rev. 1:4, 11, 19; 22:18, 19',
+    saw: '"(Rev. 1:4, 11, 19; 22:18, 19)"',
+  },
+];
+
+/** A break in a reading's question numbers, explained by looking. */
+export interface BreakLook {
+  readonly page: number;
+  readonly printed: string;
+  readonly saw: string;
+}
+
+/** The breaks the page images explain. */
+export const BREAK_LOOKS: readonly BreakLook[] = [
+  {
+    page: 287,
+    printed: 'lo',
+    saw: '"and, lo, I am with you alway" (Matt. 28:20): the word lo opens the line, no question number',
+  },
+];
+
+/** A quotation whose words do not match the verse it cites, explained by
+ *  looking at the page. */
+export interface MismatchLook {
+  readonly page: number;
+  readonly cited: string;
+  readonly saw: string;
+}
+
+/** The quotations the page images explain. */
+export const MISMATCH_LOOKS: readonly MismatchLook[] = [];
+
+/** A correction of the transcription's text that a look at the page made:
+ *  on `page`, the paragraph holding `wrong` prints `right` instead, and
+ *  reads its relative citations from `place` when it names one; a paragraph
+ *  whose whole text is `wrong` and whose `right` is empty goes (a caption or
+ *  a line OCR set out of its place). */
+export interface TextFix {
+  readonly page: number;
+  readonly wrong: string;
+  readonly right: string;
+  readonly place?: string;
+  /** A relative citation inside the paragraph, by its printed text, and the
+   *  chapter it reads from (`placed` in the book format). */
+  readonly placed?: { readonly printed: string; readonly place: string };
+  /** The whole paragraph is `right`, as this kind (a chart's garbled text
+   *  read again from the image). */
+  readonly whole?: LocalParagraph['kind'];
+  /** A paragraph OCR lost, put before this one (a question whose line the
+   *  drawn initial took). */
+  readonly before?: { readonly kind: LocalParagraph['kind']; readonly text: string };
+  readonly saw: string;
+}
+
+/** The corrections the page images show. */
+export const TEXT_FIXES: readonly TextFix[] = [
+  {
+    page: 283,
+    wrong: 'Isa. 48:183',
+    right: 'Isa. 48:18;',
+    saw: '"Isa. 48:18; 1:19, 20; John 15:10." (tesseract read the semicolon as 3)',
+  },
+  {
+    page: 310,
+    wrong: 'Verse 38',
+    right: 'Verse 38',
+    place: 'Acts 10',
+    saw: 'the bracket "[Jesus of Nazareth. Verse 38]" names a verse of Acts 10, the chapter the quotation (Acts 10:43) is from',
+  },
+  {
+    page: 11,
+    wrong: 'John 5:39.',
+    right: '',
+    saw: 'the citation printed once, after the answer; OCR read it a second time as a paragraph of its own',
+  },
+  {
+    page: 11,
+    wrong: 'Search the Scriptures',
+    whole: 'answer',
+    right:
+      '“Search the Scriptures; for in them ye think ye have eternal life; and they are they which testify of me.” John 5:39.',
+    before: {
+      kind: 'question',
+      text: '1. What did Christ say to the people of his day concerning the Scriptures?',
+    },
+    saw: 'the book\'s first question under the headpiece and its drawn initial: "WHAT did Christ say to the people of his day concerning the Scriptures?" and its answer "Search the Scriptures; ... testify of me." John 5:39.; OCR took the question for the headpiece and the answer for question 1',
+  },
+  {
+    page: 577,
+    wrong: 'SHALL BE EVIL SPOKEN OF',
+    whole: 'paragraph',
+    right: '“By reason of whom the way of truth shall be evil spoken of.” 2 Peter 2:2.',
+    saw: 'the caption under the full-page picture: "BY REASON OF WHOM THE WAY OF TRUTH SHALL BE EVIL SPOKEN OF." 2 Peter 2:2; OCR read the picture around it as letters',
+  },
+  {
+    page: 391,
+    wrong: 'The eleventh chapter of Daniel',
+    right: 'The eleventh chapter of Daniel',
+    place: 'Daniel 11',
+    saw: 'the reading opens on Daniel 11; its "verse 3", "verses 5-15" and the rest are of that chapter',
+  },
+  {
+    page: 418,
+    wrong: 'Earthly kingdoms given Wicked raised',
+    whole: 'table',
+    right:
+      'Diagram of the Seven Trumpets.\nFirst Trumpet: A. D. 395. Goths. Alaric. 33 years.\nSecond Trumpet: 428. Vandals. Genseric. 40 years.\nThird Trumpet: 468. Huns. Attila. 11 years.\nFourth Trumpet: 479. Heruli. Odoacer. 141 years.\nFifth Trumpet, or First Woe: 620. Saracens. Mohammed. 679 years. July 27, 1299. Othman. 150 years.\nSixth Trumpet, or Second Woe: July 27, 1449. Turks. Four Sultanies. 391 years and 15 days.\nMessage of Rev. 10: Aug. 11, 1840. “Time no longer.” ‘Quickly.’ 4 years.\nSeventh Trumpet, or Third Woe: 1844. Anger of Nations. Wrath of God. Investigative Judgment. Plagues. Indefinite.\nThe End: Earthly kingdoms given to Christ. Rev. 11:15. Righteous raised. 1 Thess. 4. Earth Desolate. Saints Judge the Wicked Dead. 1,000 years of Rev. 20.\nWicked raised and destroyed. Rev. 20:9. 2 Peter 3:13. New Earth. Saints’ Home. Eternity.',
+    saw: 'the diagram of the seven trumpets (p. 418), read column by column from the image; OCR ran its columns together',
+  },
+  {
+    page: 396,
+    wrong: 'Jude g; 1 Thess.',
+    right: 'Jude 9; 1 Thess.',
+    saw: '"Christ. Jude 9; 1 Thess. 4:16; John 5:25, 28."',
+  },
+  {
+    page: 526,
+    wrong: "“SIN. WHEN (TIS FINISHED BRINGETH FORTH DLATH.' gression of the law.” 1 John 3:4.",
+    right: '',
+    saw: 'the illustration\'s caption ("Sin, when it is finished, bringeth forth death.") and the end of the first answer, which OCR read before the title',
+  },
+  {
+    page: 526,
+    wrong: 'for sin is the trans-',
+    right: 'for sin is the transgression of the law.” 1 John 3:4.',
+    saw: '"for sin is the trans- / gression of the law." 1 John 3:4.',
+  },
+  {
+    page: 544,
+    wrong:
+      'Notes, Matt. 5210-12; Acts 4:13-22; 5:29-31; I Peter 3:13-163 4:12-16).?? — Scott, on Rom. 13° 3-5.',
+    right:
+      'Notes, Matt. 5:10-12; Acts 4:13-22; 5:29-31; 1 Peter 3:13-16; 4:12-16).” — Scott, on Rom. 13:3-5.',
+    saw: '"(Notes, Matt. 5:10–12; Acts 4:13–22; 5:29–31; 1 Peter 3:13–16; 4:12–16)." — Scott, on Rom. 13:3–5.',
+  },
+  {
+    page: 544,
+    wrong: 'under 1 Peter 214.',
+    right: 'under 1 Peter 2:14.',
+    saw: '"Commentary, under 1 Peter 2:14."',
+  },
+  {
+    page: 17,
+    wrong: 'Verses 10, Il.',
+    right: 'Verses 10, 11.',
+    saw: '"Verses 10, 11." (OCR read 11 as Il)',
+  },
+  {
+    page: 547,
+    wrong: 'xePeter 1iei3".',
+    right: '1 Peter 1:13.',
+    saw: '"at the revelation of Jesus Christ." 1 Peter 1:13.',
+  },
+  {
+    page: 339,
+    wrong: '“For which things’ sake the wzath of God',
+    right: '“For which things’ sake the wrath of God',
+    place: 'Colossians 3',
+    saw: '"Verse 6." after the words of Col. 3:6, the chapter the reading cited just before',
+  },
+  {
+    page: 550,
+    wrong: 'every good work.” 1 Tim. 5:9, To.',
+    right: 'every good work.” 1 Tim. 5:9, 10.',
+    saw: '"good work." 1 Tim. 5:9, 10.',
+  },
+  {
+    page: 576,
+    wrong: '“Thy word have I Aid in mine heart’ Ps. 19:11.',
+    right: '“Thy word have I hid in mine heart.” Ps. 119:11.',
+    saw: '"Thy word have I hid in mine heart." Ps. 119:11.',
+  },
+  {
+    page: 581,
+    wrong: '“Whereby [z. “., “through',
+    right: '“Whereby [i. e., “through',
+    place: '2 Peter 1',
+    saw: '"Whereby [i. e., "through the knowledge of God, and of Jesus our Lord." Verse 2]": verse 2 of 2 Peter 1, the chapter the quotation (2 Peter 1:4) is from',
+  },
+  {
+    page: 51,
+    wrong: 'He shall “ think to change times and laws” Chap 7:25.',
+    right: 'He shall “think to change times and laws.” Chap. 7:25.',
+    place: 'Daniel 7',
+    saw: '"To this work of the papacy Daniel had reference when he said, He shall "think to change times and laws." Chap. 7:25.": Daniel 7:25',
+  },
+  {
+    page: 71,
+    wrong: 'Acts 1:9-113; Rev. 14:34.',
+    right: 'Acts 1:9-11; Rev. 14:14.',
+    saw: '(p. 73) "go into heaven." Acts 1:9–11; Rev. 14:14.',
+  },
+  {
+    page: 408,
+    wrong: '“And white robes were given unto every one of them, and it was said unto them,',
+    right: '',
+    saw: 'the first line of the answer to question 7, which runs on unbroken into "That they should rest yet for a little season" (the next fix joins them)',
+  },
+  {
+    page: 408,
+    wrong: 'That they should rest yet for a little season, unti] their',
+    right:
+      '“And white robes were given unto every one of them, and it was said unto them, that they should rest yet for a little season, until their',
+    saw: '"And white robes were given unto every one of them; and it was said unto them, that they should rest yet for a little season, until their fellow-servants also and their brethren, that should be killed as they were, should be fulfilled." Verse 11.',
+  },
+  {
+    page: 408,
+    wrong: 'should be fulfilled.” Verse IL.',
+    right: 'should be fulfilled.” Verse 11.',
+    saw: '"should be fulfilled." Verse 11."',
+  },
+  {
+    page: 392,
+    wrong: 'Thus we find ourselves located by verse 35',
+    right: 'Thus we find ourselves located by verse 35',
+    placed: {
+      printed: 'verse 35',
+      place: 'Daniel 11',
+    },
+    saw: '"Thus we find ourselves located by verse 35, in the year 1798": the reading (Daniel 11) after the note cited Rev. 13:5',
+  },
+  {
+    page: 441,
+    wrong: 'Did not our heart burn within us',
+    right: 'Did not our heart burn within us',
+    place: 'Luke 24',
+    saw: '"Did not our heart burn within us ... ?" Verse 32: Luke 24:32, the Emmaus question',
+  },
+  {
+    page: 174,
+    wrong: 'Isa. 13:93 24:1-63',
+    right: 'Isa. 13:9; 24:1-6;',
+    saw: '"2 Peter 3:10; Isa. 13:9; 24:1–6; Jer. 4:23–27." (OCR read each ; as 3)',
+  },
+  {
+    page: 305,
+    wrong: 'T is a wasting consumption',
+    right: 'It is a wasting consumption',
+    saw: '"It is a wasting consumption, fastening upon the vitals of society" under a drawn capital I',
+  },
+  {
+    page: 226,
+    wrong: 'Eze. 23:2-43',
+    right: 'Eze. 23:2-4;',
+    saw: '"Eze. 23:2–4; Rev. 17:3–6." (OCR read the dash as ~ and ; as 3)',
+  },
+  {
+    page: 79,
+    wrong: 'CHARLES WESLEN',
+    right: 'CHARLES WESLEY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "CHARLES WESLEY."',
+  },
+  {
+    page: 87,
+    wrong: '\\SARG WATTS',
+    right: 'ISAAC WATTS.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "ISAAC WATTS."',
+  },
+  {
+    page: 153,
+    wrong: 'ANALLIA B. TAPPAN',
+    right: 'WILLIAM B. TAPPAN.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "WILLIAM B. TAPPAN."',
+  },
+  {
+    page: 167,
+    wrong: '\\SARG WATTS',
+    right: 'ISAAC WATTS.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "ISAAC WATTS."',
+  },
+  {
+    page: 171,
+    wrong: 'SANE TAYLOR',
+    right: 'JANE TAYLOR.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "JANE TAYLOR."',
+  },
+  {
+    page: 222,
+    wrong: '“AWALLIAM B. COLLYER',
+    right: 'WILLIAM B. COLLYER.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "WILLIAM B. COLLYER."',
+  },
+  {
+    page: 271,
+    wrong: 'WARRIET AUBER',
+    right: 'HARRIET AUBER.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "HARRIET AUBER."',
+  },
+  {
+    page: 281,
+    wrong: 'Pp. P. BUSS',
+    right: 'P. P. BLISS.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "P. P. BLISS."',
+  },
+  {
+    page: 333,
+    wrong: 'CHARLES WESLEN',
+    right: 'CHARLES WESLEY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "CHARLES WESLEY."',
+  },
+  {
+    page: 345,
+    wrong: 'JOUN WREFORD',
+    right: 'JOHN WREFORD.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "JOHN WREFORD."',
+  },
+  {
+    page: 381,
+    wrong: 'Auaustus MW. TOPLADY',
+    right: 'AUGUSTUS M. TOPLADY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "AUGUSTUS M. TOPLADY."',
+  },
+  {
+    page: 387,
+    wrong: 'PULIP DODDRIDGE',
+    right: 'PHILIP DODDRIDGE.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "PHILIP DODDRIDGE."',
+  },
+  {
+    page: 390,
+    wrong: '\\SAAG WATTS',
+    right: 'ISAAC WATTS.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "ISAAC WATTS."',
+  },
+  {
+    page: 405,
+    wrong: 'Wh. COWPER',
+    right: 'WM. COWPER.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "WM. COWPER."',
+  },
+  {
+    page: 427,
+    wrong: 'MRS. PHOEBE PALNER',
+    right: 'MRS. PHŒBE PALMER.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "MRS. PHŒBE PALMER."',
+  },
+  {
+    page: 441,
+    wrong: 'SAMUEL MEDLEY',
+    right: 'SAMUEL MEDLEY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "SAMUEL MEDLEY."',
+  },
+  {
+    page: 460,
+    wrong: 'Wu. COWPER',
+    right: 'WM. COWPER.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "WM. COWPER."',
+  },
+  {
+    page: 502,
+    wrong: 'ANDIA FW SIGOURNEY',
+    right: 'LYDIA H. SIGOURNEY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "LYDIA H. SIGOURNEY."',
+  },
+  {
+    page: 509,
+    wrong: 'GWARLES WESLEN',
+    right: 'CHARLES WESLEY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "CHARLES WESLEY."',
+  },
+  {
+    page: 513,
+    wrong: '\\SAKG WATTS',
+    right: 'ISAAC WATTS.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "ISAAC WATTS."',
+  },
+  {
+    page: 522,
+    wrong: 'CMARLES WESLEY',
+    right: 'CHARLES WESLEY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "CHARLES WESLEY."',
+  },
+  {
+    page: 540,
+    wrong: 'MRS. HORATIUS BONAR',
+    right: 'MRS. HORATIUS BONAR.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "MRS. HORATIUS BONAR."',
+  },
+  {
+    page: 549,
+    wrong: 'W. WW. BELLAMY',
+    right: 'W. H. BELLAMY.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "W. H. BELLAMY."',
+  },
+  {
+    page: 583,
+    wrong: 'ANME R. SHITH',
+    right: 'ANNIE R. SMITH.',
+    whole: 'paragraph',
+    saw: 'the hymn\'s author signed under it: "ANNIE R. SMITH."',
+  },
+  {
+    page: 75,
+    wrong: '{Za wp JAND THE BOOKS 7 Ya J NERE OPENED”',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 77,
+    wrong: 'THE JUDGMENT. vid',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 97,
+    wrong: 'REDOEGRS',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 128,
+    wrong: 'SEEM',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 133,
+    wrong: 'AR e WHOSOEVER DRIRKETH OF THE WATER THAT A SHALL GIVE AMA. SHALL NEVER THIRST.',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 140,
+    wrong: 'CUED',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 144,
+    wrong: 'AND TAEIR WORKS DO FOLLOW THE',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 159,
+    wrong: 'REMEMBER MEWHENg ei THOUCOMEST = Ze INTo THY KINGDOM,',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 235,
+    wrong: 'FVRST BEAST."',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 277,
+    wrong: "GOD'S MEMORIAL. QI7",
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 311,
+    wrong:
+      '00 Se SE ee BEROLD, THE DAYS COME, SAITH THE LORD, THAT V WILL MAKE A NEW GCOVE- NANT WITH THE ROUSE OF ISRAEL, AND WITH THE ROUSE OF JUDAR.”',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 318,
+    wrong: 'STRANGE THINGS TO OUR LARS.”',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 382,
+    wrong: 'ND SO DOING.”',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 413,
+    wrong: 'OOOO re SSN',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 413,
+    wrong: 'WHAT THE SPIRIT SAITY. 5',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 435,
+    wrong: 'Sy 4? SSK aS ee THIS Poor WIDOW © HATH CAST INMORE THANTHEYALES. 4',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 481,
+    wrong: 'RISE PHARISEE "AND PUBLICAN',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 37,
+    wrong: "OUR LORD'S GREAT PROPHECY.. 37",
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 204,
+    wrong: '904. TWE GENTILE SABBATH.',
+    right: '',
+    saw: "lettering from the page's art, its running head or specks, not the book's text",
+  },
+  {
+    page: 81,
+    wrong: '1. May ae prominent figure was connected with the first covenant?',
+    right: '1. What prominent figure was connected with the first covenant?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "W|HAT prominent figure was connected with the first covenant?"',
+  },
+  {
+    page: 98,
+    wrong: '1. Is God appointed the day of judgment?',
+    right: '1. Has God appointed the day of judgment?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "H|AS God appointed the day of judgment?"',
+  },
+  {
+    page: 103,
+    wrong: '1. At announcement is made by the second angel of Rev. 14?',
+    right: '1. What announcement is made by the second angel of Rev. 14?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "W|HAT announcement is made by the second angel of Rev. 14?"',
+  },
+  {
+    page: 107,
+    wrong: '1. See the third angel?',
+    right: '1. Against whose worship are the dwellers of earth warned by the third angel?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "A|GAINST whose worship are the dwellers of earth warned by the third angel?"',
+  },
+  {
+    page: 147,
+    wrong: '1. Isa the principal result of man’s fall.',
+    right: '1. Name the principal result of man’s fall.',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "N|AME the principal result of man\'s fall."',
+  },
+  {
+    page: 158,
+    wrong: '1. become?',
+    right: '1. When man had been created from the dust, what did he become?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "W|HEN man had been created from the dust, what did he become?"',
+  },
+  {
+    page: 163,
+    wrong: '1. Can what subject does Paul treat in 2 Cor. 5:1-8?',
+    right: '1. Upon what subject does Paul treat in 2 Cor. 5:1-8?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "U|PON what subject does Paul treat in 2 Cor. 5 : 1-8?"',
+  },
+  {
+    page: 181,
+    wrong: '1. Is God prepared a dwelling-place for his people?',
+    right: '1. Has God prepared a dwelling-place for his people?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "H|AS God prepared a dwelling-place for his people?"',
+  },
+  {
+    page: 190,
+    wrong: '1. Isa must all men appear?',
+    right: '1. Where must all men appear?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "W|HERE must all men appear?"',
+  },
+  {
+    page: 193,
+    wrong: '1. By. Gbrist?',
+    right: '1. Did our Saviour abolish anything on the cross?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "D|ID our Saviour abolish any- thing on the cross?"',
+  },
+  {
+    page: 226,
+    wrong: '1. Isa SNS',
+    right: '1. What symbol is introduced in Rev. 12:3?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "W|HAT symbol is introduced in Rev. 12 : 3?"',
+  },
+  {
+    page: 334,
+    wrong: '1. Is God made known his will concerning the condition of his people?',
+    right: '1. Has God made known his will concerning the condition of his people?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "H|AS God made known his will concerning the condition of his people?"',
+  },
+  {
+    page: 445,
+    wrong: '1. Is anything been left as a legacy to the righteous?',
+    right: '1. Has anything been left as a legacy to the righteous?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "H|AS anything been left as a legacy to the righteous?"',
+  },
+  {
+    page: 468,
+    wrong: '1. Ddressing the Father, what attribute did Christ ascribe to him?',
+    right: '1. Addressing the Father, what attribute did Christ ascribe to him?',
+    whole: 'question',
+    saw: 'the reading\'s first question under a drawn initial: "A|DDRESSING the Father, what attribute did Christ ascribe to him?"',
+  },
+  {
+    page: 193,
+    wrong: '\\ID our Saviour abolish anything on the cross? ',
+    right: '',
+    saw: 'the first question, "Did our Saviour abolish anything on the cross?", which OCR read into the answer under it',
+  },
+  {
+    page: 226,
+    wrong:
+      '“WE DOETH GREAT WON has plundered our seas, ravaged our cnasts, burnotour towas, and destrayed the livesofaur people. He, is at this time transporting large armies of foreign mercenaries to complete the work of death, desolation, and tyranny already begun with ci scarcely has excite] from time as we hol be,totally tbe prote|',
+    right: '',
+    saw: 'the headpiece: "HE DOETH GREAT WONDERS." over a panel quoting the Declaration of Independence, not the reading\'s text',
+  },
+  {
+    page: 226,
+    wrong: 'HAT symbol is introduced in Rev. 12:3?',
+    right: '',
+    saw: 'the first question read a second time; it stands as question 1',
+  },
+  {
+    page: 580,
+    wrong: '1. The that overcometh shall inherit all things',
+    right:
+      '“He that overcometh shall inherit all things; and I will be his God, and he shall be my son.” Rev. 21:7.',
+    whole: 'answer',
+    before: {
+      kind: 'question',
+      text: '1. What general promise is given to the overcomer?',
+    },
+    saw: '"WHAT general promise is given to the overcomer?" under a drawn initial, then the answer "He that overcometh ... my son." Rev. 21:7.',
+  },
+];
+
+/** A line of a page's OCR a look corrected before the transcription reads
+ *  it: on `page`, the line starting with `wrong` becomes the lines of
+ *  `right` (none when `right` is empty). For question numbers OCR lost. */
+export interface LineFix {
+  readonly page: number;
+  readonly wrong: string;
+  readonly right: string;
+  readonly saw: string;
+}
+
+/** The lines the page images correct. */
+export const LINE_FIXES: readonly LineFix[] = [
+  {
+    page: 257,
+    wrong: 'su: How does Paul speak',
+    right: '11. How does Paul speak of Christ’s relation to the Father ?',
+    saw: '"11. How does Paul speak of Christ\'s relation to the Father?"',
+  },
+  {
+    page: 284,
+    wrong: '<6. What does he say',
+    right: '16. What does he say in another place of those who persist in willful',
+    saw: '"16. What does he say in another place of those who persist in willful"',
+  },
+  {
+    page: 292,
+    wrong: '3: Who clainis',
+    right: '3. Who claims the gold and silver of earth ?',
+    saw: '"3. Who claims the gold and silver of earth?"',
+  },
+  {
+    page: 420,
+    wrong: '4 What is represented by a',
+    right: '7. What is represented by a third part of the earth in Rev. 8:7,',
+    saw: '"7. What is represented by a third part of the earth in Rev. 8:7,"',
+  },
+  {
+    page: 536,
+    wrong: '‘* Judge not, that ye be not judged',
+    right:
+      '2. What general rule of recompense is given in the Scriptures ?\n‘* Judge not, that ye be not judged, for with what judgment ye judge, ye shalt',
+    saw: '"2. What general rule of recompense is given in the Scriptures?" (tesseract lost the line; A-vision reads it)',
+  },
+  {
+    page: 547,
+    wrong: '54. What end is referred to?',
+    right: '14. What end is referred to?',
+    saw: '"14. What end is referred to?"',
+  },
+  {
+    page: 25,
+    wrong: '5. In symbolic language, what is represented by winds? Jer. 25 : 31—',
+    right: '5. In symbolic language, what is represented by winds? Jer. 25:31-33; 49:36, 37.',
+    saw: '"5. In symbolic language, what is represented by winds? Jer. 25:31– / 33; 49:36, 37."',
+  },
+  {
+    page: 25,
+    wrong: '333 49 + 36, 37-',
+    right: '',
+    saw: 'the second line of the citation, joined to the first',
+  },
+];
+
+/** A citation the book prints that names no KJV verse, so the reader leaves
+ *  it as text, and what the page shows it to be. */
+export interface UnreadLook {
+  readonly page: number;
+  readonly printed: string;
+  readonly saw: string;
+}
+
+/** The citations left as text, each a misprint the page image shows. */
+export const UNREAD_LOOKS: readonly UnreadLook[] = [
+  {
+    page: 513,
+    printed: '2 Peter 4:7',
+    saw: 'the plate prints "2 Peter 4:7" after "But the end of all things is at hand: be ye therefore sober, and watch unto prayer", the words of 1 Peter 4:7; 2 Peter has three chapters, so the citation is the book\'s misprint, kept as printed',
+  },
+];
+
+/** A page whose print OCR cannot lay out (a chart, a diagram), read again
+ *  from its image: its paragraphs replace every paragraph the transcription
+ *  made on that page. */
+export interface PageRead {
+  readonly page: number;
+  readonly saw: string;
+  readonly paragraphs: readonly { readonly kind: LocalParagraph['kind']; readonly text: string }[];
+}
+
+/** The pages read again from their images. */
+export const PAGE_READS: readonly PageRead[] = [
+  {
+    page: 62,
+    saw: 'the chart "The Law of God", two columns: as given by Jehovah, as changed by man',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'The Law of God\nAs given by Jehovah: “I will not alter the thing that is gone out of my lips.”\nAs changed by man: “He shall think himself able to change times and laws.” Daniel 7:25, Douay Bible.\nI. Thou shalt have no other gods before me. | I. I am the Lord thy God: thou shalt not have strange gods before me.\nII. Thou shalt not make unto thee any graven image, or any likeness of any thing that is in heaven above, or that is in the earth beneath, or that is in the water under the earth; thou shalt not bow down thyself to them, nor serve them; for I the Lord thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me, and showing mercy unto thousands of them that love me, and keep my commandments. | (left out)\nIII. Thou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain. | II. Thou shalt not take the name of the Lord thy God in vain.\nIV. Remember the Sabbath day to keep it holy. Six days shalt thou labor, and do all thy work; but the seventh day is the Sabbath of the Lord thy God: in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy man-servant, nor thy maid-servant, nor thy cattle, nor thy stranger that is within thy gates; for in six days the Lord made heaven and earth, the sea, and all that in them is, and rested the seventh day; wherefore the Lord blessed the Sabbath day, and hallowed it. | III. Remember that thou keep holy the Sabbath day.\nV. Honor thy father and thy mother, that thy days may be long upon the land which the Lord thy God giveth thee. | IV. Honor thy father and thy mother.\nVI. Thou shalt not kill. | V. Thou shalt not kill.\nVII. Thou shalt not commit adultery. | VI. Thou shalt not commit adultery.\nVIII. Thou shalt not steal. | VII. Thou shalt not steal.\nIX. Thou shalt not bear false witness against thy neighbor. | VIII. Thou shalt not bear false witness against thy neighbor.\nX. Thou shalt not covet thy neighbor’s house, thou shalt not covet thy neighbor’s wife, nor his man-servant, nor his maid-servant, nor his ox, nor his ass, nor any thing that is thy neighbor’s. | IX. Thou shalt not covet thy neighbor’s wife. X. Thou shalt not covet thy neighbor’s goods.\n[See Ex. 20:3-17.] | [See Butler’s Catechism, p. 28, edition of 1877, published by Hoffman Bros., Milwaukee, Wis.]',
+      },
+    ],
+  },
+  {
+    page: 94,
+    saw: 'the "Diagram of the 2300 Days" and the paragraph under it',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'Diagram of the 2300 Days.\n“Unto 2,300 days; then shall the sanctuary be cleansed.”: 2300 years, B. C. 457 to A. D. 1844.\n“70 weeks are determined upon thy people.”: 490 years, B. C. 457 to A. D. 34.\n7 weeks: 49 years, B. C. 457 to B. C. 408.\n3 score and 2 (62) weeks: 434 years, B. C. 408 to A. D. 27.\n1 week: 7 years, A. D. 27 to A. D. 34; 3½ and 3½, the cross at A. D. 31.\n1810 years: A. D. 34 to A. D. 1844.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The parallel lines show the full time of 2300 years. Commencing at B. C. 457, when the decree was given to restore and build Jerusalem, seven prophetic weeks, or forty-nine years, are measured off to show the time occupied in building the wall of the city. This time, however, is a part of the sixty-nine weeks that were to reach to the Messiah. Christ was anointed, as shown in the Reading, in A. D. 27. In the middle of the seventieth week (seven years) following, Messiah was crucified, when the sacrifices and oblations of the earthly sanctuary were to cease. Three and a half years later the Jews were rejected, and the remaining 1810 years are devoted to the Gentiles. These, as we have seen, ended in 1844.',
+      },
+    ],
+  },
+  {
+    page: 176,
+    saw: 'the "Diagram of the Kingdoms of Grace and Glory" and the paragraph under it',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'Diagram of the Kingdoms of Grace and Glory.\nMarks: Adam. Abraham. Moses. Samuel. David. Babylonish Captivity. Medo-Persia. Grecia. Rome. Christ’s Death. Jerusalem Destroyed. Second Advent. New Jerusalem Descends.\nAdam to the Second Advent: Earthly kingdoms where sin reigns, and God’s law is disregarded.\nSecond Advent to New Jerusalem: 1,000 years. Earth desolate. Judgment of wicked.\nAfter: New Earth.\nAdam to the Second Advent: Kingdom of Grace, God’s arrangement to save men from sin and fit them for heaven.\nAdam to the bondage: Melchisedec Priesthood. Bondage.\nThe bondage to Christ’s death: Levitical Priesthood.\nChrist’s death to the Second Advent: Melchisedec Priesthood.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The two upper horizontal lines are designed to show the original kingdom given to Adam (Gen. 1:26), but which he, through disobedience, lost. Satan brought sin into that kingdom, and thus transformed it into a realm of wickedness. Another line, parallel to the others, represents the condition into which God permits men to come to show their allegiance to him, and may be denominated the kingdom of grace. This co-exists with the kingdoms of the world, and at any time those of any nation who so desire, may become subjects of this kingdom by keeping God’s commandments, and applying for pardon of their sins through the world’s Redeemer—the Lord Jesus Christ. Prior to the children of Israel’s going into Egyptian bondage, there was a priesthood known as the Melchisedec priesthood. After Israel went into bondage, we hear no more of the Melchisedec priesthood; but upon their release from slavery, the Levitical priesthood was instituted as a temporary measure until Christ should come and die for the sins of the world, and become our High Priest after the order of Melchisedec. Ps. 110:1, 4; Heb. 6:20. When Christ lays off his priesthood, and comes again, the kingdom of grace ceases, and he becomes King of kings. The earth lies desolate 1,000 years; then it is cleansed, and becomes the eternal abode of the saints,—the kingdom prepared for them from the foundation of the world. Matt. 25:34.',
+      },
+    ],
+  },
+  {
+    page: 218,
+    saw: 'the "Diagram of the Millennium" and the paragraph under it',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'Diagram of the Millennium.\nAt its opening: The second coming of Christ. The righteous raised. The binding of Satan.\nAt its close: The holy city descends. The wicked raised. Satan loosed and destroyed.\nChristian Age: Last Days.\nThe Millennium, 1,000 years between the two resurrections: The Earth Desolated.\nEternity: New Earth State.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The diagram shows, at the left, the closing part of the Christian age. The perpendicular line through the parallel lines, marks the end of the Christian age, when the coming of Christ occurs, the righteous dead are raised, and the binding of Satan and the opening of the millennium take place. The millennium reaches from that point to the time when the wicked dead are raised. During this 1,000 years the earth lies desolate, the wicked having fallen dead at the second coming of Christ, and the righteous being at the same time taken to heaven to spend the millennium with the Saviour, where they sit in judgment on the wicked, preparatory to their being raised for the reception of their punishment. When these are raised, that unlooses Satan (releases him from his state of inactivity), and he, with the host of the wicked, encompasses the camp of the saints to destroy it, and then fire comes down from God out of heaven and devours them. The earth is cleansed by the same fire, and then becomes the eternal abode of the saints, as shown at the right of the diagram.',
+      },
+    ],
+  },
+  {
+    page: 428,
+    saw: 'the "Diagram of Eight Prominent Lines of Prophecy"',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'Diagram of Eight Prominent Lines of Prophecy.\nKingdoms: Babylon, Dan. 2:38, B. C. 606. Medo-Persia, Dan. 2:39, 538. Grecia, Dan. 8:21, 331. Rome, Dan. 2:40; Luke 2:1, 161; A. D. 31. Ten Kingdoms of Western Europe, Dan. 2:41-43; 7:24, 351 and 483. The End: Christ comes. Earthly kingdoms cease. Dan. 2:44; 7:27.\n1260 Years Papal Supremacy: Dan. 7:25; Rev. 13:5, 538 to 1798. Body of Beast destroyed. Dan. 7:11.\nUnited States: Rev. 13:11-17, 1776.\n7 Trumpets, Rev. 8 and 9: First four trumpets, 225 years, 395 to 620. Fifth trumpet, 1st Woe, 679 years, to July 27, 1299, and 150 years, to July 27, 1449. Sixth trumpet, 2d Woe, 391 years and 15 days, to Aug. 11, 1840; 4 years, to 1844. Seventh trumpet, 3d Woe.\nThree Messages: Rev. 14:6-12.\n7 Seals, Rev. 6: 1 White, from 31; 2 Red, 100; 3 Black, 323; 4 Pale, 538; 5 Reformation, 1517; 6, 1755, 1780, 1833; 7th Seal, Rev. 8:1, 2.\n7 Churches, Rev. 2 and 3: 1 Ephesus, to 100; 2 Smyrna, to 323; 3 Pergamos, to 538; 4 Thyatira, to 1798; 5 Sardis, to 1833; 6 Philadelphia, to 1844; 7 Laodicea.\nThe 2300 Years and its Divisions, Dan. 8:14: from B. C. 457, 483 years, 69 weeks, Dan. 9:24-27, to A. D. 27; 7 yrs, 1 wk, A. D. 27 to A. D. 34, the cross at A. D. 31; 1810 years, to 1844. Investigative Judgment. Cleansing of Sanctuary.\nThe End: Righteous dead raised. 1 Thess. 4:16. Righteous living translated. Satan bound. Rev. 20:2. 1000 years. Earth desolate. Saints in heaven judge the wicked dead. Rev. 20:4. New Jerusalem descends. Satan loosed, wicked raised and destroyed. New Earth. Eternity.',
+      },
+    ],
+  },
+  {
+    page: 579,
+    saw: 'the end of "False Shepherds" (question 14) and the poem under it, "Ask for the Guide Book"',
+    paragraphs: [
+      {
+        kind: 'question',
+        text: '14. What is to be the future of those who “add unto” or “take away from” the words of prophecy?',
+      },
+      {
+        kind: 'answer',
+        text: '“For I testify unto every man that heareth the words of the prophecy of this book, If any man shall add unto these things, God shall add unto him the plagues that are written in this book: and if any man shall take away from the words of the book of this prophecy, God shall take away his part out of the book of life, and out of the holy city, and from the things which are written in this book.” Rev. 22:18, 19. “Howl, ye shepherds, and cry: and wallow yourselves in the ashes, ye principal of the flock; for the days of your slaughter and of your dispersion are accomplished; and ye shall fall like a pleasant vessel, and the shepherds shall have no way to flee, nor the principal of the flock to escape. A voice of the cry of the shepherds, and a howling of the principal of the flock, shall be heard; for the Lord hath spoiled their pasture, and the peaceable habitations are cut down because of the fierce anger of the Lord.” Jer. 25:34-37.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Ask for the Guide Book, the Bible from heaven; For our salvation its pages were given; If of a truth you are seeking the way, Ask for the Guide Book, believe, and obey.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Heed not the voices that bid you remain, Heed not the false guides who seek only gain; Ask for the Guide Book,—its teachings are true,— Heeding it daily will carry you through.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Thousands are traveling in death’s downward way; Few walk the path that is narrow to-day: One ends in darkness, and one ends in light,— One is the wrong way, and one is the right.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Though you may teach that the Saviour has died, Claim to be just and appear sanctified,— Still, if the law of the Lord you deny, “Vain your profession,” the Lord will reply.',
+      },
+    ],
+  },
+];
