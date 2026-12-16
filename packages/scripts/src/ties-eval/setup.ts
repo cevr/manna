@@ -1,4 +1,4 @@
-import { pioneerLine } from '@manna/core/pioneer-line';
+import { LATER_NOTE, pioneerLine } from '@manna/core/pioneer-line';
 import { EGW_SCOPE_AUTHORS } from '@manna/core/writings';
 import { Database } from 'bun:sqlite';
 import { Clock, Config, Console, Effect, FileSystem, Option, Path, Stream } from 'effect';
@@ -64,8 +64,9 @@ const built = Effect.fn('tiesEval.built')(function* (
   return file;
 });
 
-/** A digest of what the pioneer index reads from the list (each book's ruling, until and overlap),
- *  so a changed list builds a new index. */
+/** A digest of what the pioneer index reads from the list (each book's ruling, rule, year basis,
+ *  until, overlap and ranges) and of the reader's later-note pattern, so a changed list or reader
+ *  builds a new index. */
 const listDigest = () =>
   Bun.hash(
     pioneerLine()
@@ -73,11 +74,14 @@ const listDigest = () =>
         [
           book.id,
           book.ruling,
+          book.rule,
+          book.yearBasis,
           book.until ?? '',
           (book.overlap?.pages ?? []).join(';'),
           (book.apparatus ?? []).map((range) => `${range.from}..${range.to}`).join(';'),
         ].join('|'),
       )
+      .concat(LATER_NOTE.source)
       .join('\n'),
   ).toString(16);
 
@@ -113,7 +117,11 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
       const source = openReadOnly(egw);
       const made = buildPioneer(source, db);
       source.close();
-      return `${made.paragraphs} paragraphs in ${made.books} kept books citing ${made.refs} verses; ${made.apparatus} citing paragraphs of later apparatus left out`;
+      return `${made.paragraphs} paragraphs in ${made.books} kept books citing ${made.refs} verses; citing paragraphs left out, by why: ${Object.entries(
+        made.leftOut,
+      )
+        .map(([why, count]) => `${why} ${count}`)
+        .join(', ')}`;
     },
   );
   return { cache, bible, egw, search, index, verses, pioneer, bibleHome } satisfies Scratch;

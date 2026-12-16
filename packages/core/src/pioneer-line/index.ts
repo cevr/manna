@@ -23,6 +23,13 @@ export const LaterApparatus = Schema.Struct({
 });
 export type LaterApparatus = typeof LaterApparatus.Type;
 
+/** Where a row's year comes from: the book's own imprint (title page, copyright line, its own
+ *  dateline), the latest date its text gives as its own present (a dateline, "at the present
+ *  time", a signature date, a credit line naming where it was first printed), only a bound from
+ *  the series it belongs to, a named outside source, or nowhere. */
+export const YearBasis = Schema.Literals(['imprint', 'text', 'series', 'external', 'none']);
+export type YearBasis = typeof YearBasis.Type;
+
 /** One corpus book's row in the list (`README.md`, "A row"). */
 export const PioneerBook = Schema.Struct({
   id: Schema.Int,
@@ -34,6 +41,8 @@ export const PioneerBook = Schema.Struct({
   rule: Schema.String,
   year: Schema.optionalKey(Schema.Int),
   yearFrom: Schema.String,
+  yearBasis: YearBasis,
+  yearRange: Schema.optionalKey(Schema.Tuple([Schema.Int, Schema.Int])),
   printing: Schema.optionalKey(Schema.Int),
   evidence: Schema.optionalKey(Schema.String),
   attribution: Schema.optionalKey(Schema.String),
@@ -152,15 +161,174 @@ export const apparatusSpans = (book: PioneerBook, paragraphs: readonly CorpusPar
 export const inApparatus = (spans: readonly (readonly [number, number])[], order: number) =>
   spans.some(([from, to]) => order >= from && order <= to);
 
-/** Whether one paragraph of a book stays on the line: its book is kept, it is not on a page another
- *  kept book holds (`page` 0 when the corpus gives none), and it is not dated after the book's
- *  `until` (its author's death); an undated item stays. */
-export const paragraphKept = (book: PioneerBook, ref: string, page: number): boolean =>
-  book.ruling === 'kept' &&
-  !(book.overlap?.pages ?? []).some(([from, to]) => page >= from && page <= to) &&
-  Option.all([Option.fromUndefinedOr(book.until), itemDate(ref)]).pipe(
-    Option.match({
-      onNone: () => true,
-      onSome: ([until, date]) => date.slice(0, until.length) <= until,
-    }),
+const DATED_ITEMS = new Set([
+  'her periodical articles, each dated',
+  "the author's articles in a periodical, each dated",
+  'paper of the pioneer line (owner, q227)',
+  'her letters and manuscripts, each dated',
+  'a Millerite paper, its issues dated',
+]);
+
+/** Whether a row is read item by item, each paragraph dated by its item: a periodical, a paper or
+ *  her letters, unless the row's year is its own imprint, which dates the whole book. */
+export const datedItems = (book: PioneerBook) =>
+  DATED_ITEMS.has(book.rule) && book.yearBasis !== 'imprint';
+
+const DATE_LINE = new RegExp(
+  `^[\\s\\W]*(?:(?:${MONTHS.join('|')})\\.?\\s+(?:\\d{1,2},?\\s*)?)?(?:1[6-9]\\d\\d)[\\s.\\]]*$`,
+  'u',
+);
+
+/** The date a paragraph that is only a date line ("February 16, 1899", "August 1850", "1899")
+ *  gives the item it heads. */
+const headingDate = (text: string): Option.Option<string> =>
+  Option.filter(Option.some(text), (line) => line.length <= 40 && DATE_LINE.test(line)).pipe(
+    Option.flatMap(itemDate),
+  );
+
+/** A bracketed note naming a later product: the CD-ROM, a compiled book, the White Estate, a
+ *  collection's editors, or a retyping after 1944, when the last author of the line had died. */
+export const LATER_NOTE =
+  /CD-ROM|compiled book|White Estate|Not included in this collection|Retyped[^\]]*?\b(?:19[4-9]\d|20\d\d)\b/iu;
+
+interface Segment {
+  readonly text: string;
+  readonly bracketed: boolean;
+}
+
+/** A paragraph's text cut into its runs outside brackets and its top-level bracketed groups, the
+ *  first a group already open when `carried`, the last a group still open at the end. */
+const segments = (text: string, carried: boolean): readonly Segment[] => {
+  const runs: Segment[] = [];
+  let depth = Number(carried);
+  let current = '';
+  for (const char of text) {
+    if (char === '[' && depth === 0) {
+      runs.push({ text: current, bracketed: false });
+      current = '';
+    }
+    const closing = char === ']' && depth > 0;
+    current += char;
+    depth += Number(char === '[') - Number(closing);
+    if (closing && depth === 0) {
+      runs.push({ text: current, bracketed: true });
+      current = '';
+    }
+  }
+  runs.push({ text: current, bracketed: depth > 0 });
+  return runs;
+};
+
+/** One paragraph read for later notes: its text with each later bracketed note cut, whether a
+ *  later note was all it held, and whether a later note runs on into the next paragraph. */
+export const cutLaterNotes = (text: string, carried: boolean) => {
+  const runs = segments(text, carried);
+  const later = (run: Segment, index: number) =>
+    run.bracketed && ((carried && index === 0) || LATER_NOTE.test(run.text));
+  const kept = runs
+    .filter((run, index) => !later(run, index))
+    .map((run) => run.text)
+    .join('')
+    .trim();
+  const cut = runs.some(later);
+  return {
+    text: kept,
+    whole: cut && kept === '',
+    runsOn:
+      runs.length > 0 &&
+      later(runs[runs.length - 1] ?? { text: '', bracketed: false }, runs.length - 1),
+  };
+};
+
+/** The item a ref names when it ends in the item's year, with or without a paragraph number
+ *  ("3LtMs, Lt 64, 1876, par. 7" and "3LtMs, Lt 64, 1876" both name "3LtMs, Lt 64, 1876"): a
+ *  later note left open ends with its item. */
+const ITEM = /^(.+, \d{4})(?:, par\. \d+)?$/u;
+
+/** A paragraph of a book as the reader reads it: its corpus ref code, the ref it is cited by, its
+ *  place, its printed page (0 when the corpus gives none) and its text. */
+export interface BookParagraph extends CorpusParagraph {
+  readonly ref: string;
+  readonly page: number;
+  readonly text: string;
+}
+
+/** Why the line leaves a paragraph of a kept book out. */
+export type LeftOut = 'overlap' | 'after-death' | 'undated' | 'apparatus' | 'later-note';
+
+/** One book read as the line reads it: each kept paragraph's place with its text (each later
+ *  bracketed note cut), and why each other paragraph is left out. A paragraph is left out when
+ *  another kept book holds its page, when its date passes the row's `until`, when it lies in a later
+ *  apparatus range, when it is wholly a later bracketed note (to the note's closing bracket,
+ *  however many paragraphs it runs, or to the end of its item when the bracket never closes), or when a dated-items row cannot date it (by its ref, or,
+ *  item by item, the nearest dated heading or ref before it); the first of these names why. */
+export const readBook = (book: PioneerBook, paragraphs: readonly BookParagraph[]) => {
+  const kept = new Map<number, string>();
+  const left = new Map<number, LeftOut>();
+  if (book.ruling !== 'kept') return { kept, left };
+  const { spans } = apparatusSpans(book, paragraphs);
+  const byItem = datedItems(book);
+  let date: Option.Option<string> = Option.none();
+  let carried = false;
+  let item = '';
+  for (const paragraph of paragraphs.toSorted((a, b) => a.order - b.order)) {
+    const itemNow = ITEM.exec(paragraph.ref)?.[1] ?? item;
+    carried = carried && itemNow === item;
+    item = itemNow;
+    date = Option.orElse(itemDate(paragraph.ref), () =>
+      Option.filter(
+        Option.orElse(headingDate(paragraph.text.trim()), () => date),
+        () => byItem,
+      ),
+    );
+    const note = cutLaterNotes(paragraph.text, carried);
+    carried = note.runsOn;
+    const afterDeath = Option.all([Option.fromUndefinedOr(book.until), date]).pipe(
+      Option.exists(([until, day]) => day.slice(0, until.length) > until),
+    );
+    const reasons: readonly (readonly [boolean, LeftOut])[] = [
+      [
+        (book.overlap?.pages ?? []).some(
+          ([from, to]) => paragraph.page >= from && paragraph.page <= to,
+        ),
+        'overlap',
+      ],
+      [afterDeath, 'after-death'],
+      [inApparatus(spans, paragraph.order), 'apparatus'],
+      [note.whole, 'later-note'],
+      [byItem && Option.isNone(date), 'undated'],
+    ];
+    Option.fromUndefinedOr(reasons.find(([hit]) => hit)).pipe(
+      Option.map(([, reason]) => reason),
+      Option.match({
+        onNone: () => kept.set(paragraph.order, note.text),
+        onSome: (reason) => left.set(paragraph.order, reason),
+      }),
+    );
+  }
+  return { kept, left };
+};
+
+/** The year a consumer may show beside a tie from a book's paragraph: the item's own year when
+ *  the book is read item by item and the ref names one; else the row's year when it comes from
+ *  the imprint, the text or a named outside source, the number's own year or the series' span
+ *  when only the series bounds it, and nothing when the book shows no year. */
+export const shownYear = (book: PioneerBook, ref: string): Option.Option<string> =>
+  Option.filter(itemDate(ref), () => datedItems(book)).pipe(
+    Option.map((date) => date.slice(0, 4)),
+    Option.orElse(() =>
+      Option.filter(Option.some(book), (row) => row.yearBasis !== 'none').pipe(
+        Option.flatMap((row) =>
+          Option.orElse(Option.map(Option.fromUndefinedOr(row.year), String), () =>
+            Option.map(
+              Option.filter(
+                Option.fromUndefinedOr(row.yearRange),
+                () => row.yearBasis === 'series',
+              ),
+              ([first, last]) => `${first}–${last}`,
+            ),
+          ),
+        ),
+      ),
+    ),
   );

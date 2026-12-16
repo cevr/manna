@@ -69,6 +69,15 @@ const corpora = () => {
     'Eternal life, a note added after his death.',
   );
   para.run(1, 'f', 'DAR 120.1', 120, 5, 'Eternal life, on a page another kept book holds.');
+  para.run(1, 'h', 'DAR 221.1', 221, 6, '[CD-ROM Editor’s Note: Eternal life, see the CD-ROM.]');
+  para.run(
+    1,
+    'i',
+    'DAR 222.1',
+    222,
+    7,
+    'Grace in his text. [CD-ROM Editor’s Note: a page corrected.]',
+  );
   para.run(2, 'c', 'PFOF1 1.1', 1, 1, 'Love gave the Son, a later author says.');
   para.run(3, 'd', 'BR-ASI9 1.1', 1, 1, 'Eternal life is the gift, says a later reading.');
   const ref = egw.prepare('INSERT INTO paragraph_bible_refs VALUES (?, ?, ?, ?, ?)');
@@ -82,6 +91,8 @@ const corpora = () => {
   ref.run(1, 'e', 43, 3, 16);
   ref.run(1, 'g', 43, 3, 16);
   ref.run(1, 'f', 43, 3, 16);
+  ref.run(1, 'h', 43, 3, 16);
+  ref.run(1, 'i', 43, 3, 16);
   ref.run(2, 'c', 43, 3, 16);
   ref.run(3, 'd', 45, 6, 23);
   return { bible, egw };
@@ -171,6 +182,7 @@ describe('the leg harness', () => {
         ruling,
         rule,
         yearFrom: 'none in the book',
+        yearBasis: 'none' as const,
       });
       const list: readonly PioneerBook[] = [
         {
@@ -183,19 +195,26 @@ describe('the leg harness', () => {
         row(3, 'BR-ASI9', 'doubtful-out', 'lifetime first publication not shown'),
       ];
       expect(buildPioneer(egw, pioneer, list)).toEqual({
-        paragraphs: 2,
-        refs: 4,
+        paragraphs: 3,
+        refs: 5,
         books: 1,
-        apparatus: 1,
+        leftOut: { apparatus: 1, 'after-death': 1, overlap: 1, 'later-note': 1 },
       });
       expect(
-        pioneer.query("SELECT count(*) AS n FROM paras WHERE text LIKE '%later foreword%'").get(),
+        pioneer
+          .query(
+            "SELECT count(*) AS n FROM paras WHERE text LIKE '%later foreword%' OR text LIKE '%CD-ROM%'",
+          )
+          .get(),
       ).toEqual({ n: 0 });
+      expect(pioneer.query("SELECT text FROM paras WHERE text LIKE '%his text%'").get()).toEqual({
+        text: 'Grace in his text.',
+      });
       expect(rulingLines(pioneer)).toEqual([
         '  doubtful-out: lifetime first publication not shown (1 books, 1 paragraphs, 1 citations)',
         '    BR-ASI9 1/1: Bible Readings',
-        '  kept: lifetime edition (1 books, 5 paragraphs, 7 citations)',
-        '    DAR 5/7',
+        '  kept: lifetime edition (1 books, 7 paragraphs, 9 citations)',
+        '    DAR 7/9',
         '  out: later writer, off the line (1 books, 1 paragraphs, 1 citations)',
         '    PFOF1 1/1',
       ]);
@@ -221,7 +240,7 @@ describe('the leg harness', () => {
       const found = looseParagraphs(pioneer)('eternal life', 5);
       expect(found.length).toBe(1);
       expect(refsOf(pioneer)(found[0] ?? '')).toEqual([JOHN_3_16, ROM_6_23]);
-      expect(citingOf(pioneer)(JOHN_3_16).length).toBe(2);
+      expect(citingOf(pioneer)(JOHN_3_16).length).toBe(3);
     }),
   );
 

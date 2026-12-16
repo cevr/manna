@@ -1,7 +1,23 @@
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
-import { paragraphKept, pioneerBook, pioneerLine } from './index.js';
+import { type BookParagraph, pioneerBook, pioneerLine, readBook, shownYear } from './index.js';
+
+const para = (order: number, ref: string, text: string, page = 0): BookParagraph => ({
+  code: `${order}`,
+  ref,
+  order,
+  page,
+  text,
+});
+
+const read = (code: string, paragraphs: readonly BookParagraph[]) =>
+  pioneerLine()
+    .books.filter((book) => book.code === code)
+    .map((book) => {
+      const { kept, left } = readBook(book, paragraphs);
+      return { kept: [...kept.keys()], left: Object.fromEntries(left) };
+    });
 
 const ruled = (code: string) =>
   pioneerLine()
@@ -45,6 +61,7 @@ describe('the committed pioneer list', () => {
       expect(ruled('PH151')[0]).toMatch(/^out: a compilation/u);
       expect(ruled('LCFMC')).toEqual(['kept: lifetime edition']);
       expect(ruled('RWOI')).toEqual(['kept: later printing, later apparatus set apart']);
+      expect(ruled('CIS')).toEqual(["kept: the author's own preface; no year shown"]);
       for (const code of ['FP1889', 'HSFM', 'EGWARGC']) {
         expect(ruled(code)).toEqual(['kept: pioneer-era item (owner, q228)']);
       }
@@ -89,8 +106,19 @@ describe('the committed pioneer list', () => {
           ['PP', 'PP 17..PP 28.3'],
           ['DA', 'DA 17..DA 17.9'],
           ['TDOC', '1387.10..1387.10'],
+          ['GCDB', '1665.5..1665.22'],
+          ['GCB', '1670.5..1670.21'],
+          ['GCDB', '1663.5..1663.12'],
+          ['GCB', '1669.5..1669.6'],
+          ['PGGC', 'PGGC 2..PGGC 2.5'],
+          ['AdEx', '730.265..730.266'],
+          ['BEST', '1363.20..1363.20'],
+          ['PBE', '1152.3..1152.4'],
         ].filter(([code = '', range = '']) => !opening(code).includes(range)),
       ).toEqual([]);
+      expect(books.filter((book) => opening(book.code).includes('1680.2257..1680.2257'))).toEqual(
+        [],
+      );
       expect(ruled('DHF')).toEqual(["doubtful-out: a later hand: the edition adds others' words"]);
       expect(ruled('PH149')).toEqual([
         "out: a compilation in the author's lifetime (front matter states it)",
@@ -99,23 +127,67 @@ describe('the committed pioneer list', () => {
   );
 
   it.effect(
-    "gives every kept row a year no later than its author's death, its printing beside it",
+    "gives every kept row a year basis, a text year no later than its author's death, a series row its span",
     () =>
       Effect.sync(() => {
         const line = pioneerLine();
-        const itemByItem = /each dated|issues dated|paper of the pioneer line|Millerite paper/u;
-        const wrong = line.books.filter((book) => {
-          const died = Number((line.lineAuthorsDied[book.author]?.date ?? '').slice(0, 4));
-          const year = book.year ?? 0;
-          return (
-            book.ruling === 'kept' &&
-            (year === 0 ||
-              (died > 0 && year > died && !itemByItem.test(book.rule)) ||
-              (book.printing ?? year) < year)
-          );
-        });
-        expect(wrong.map((book) => `${book.code} ${book.year ?? 'no year'}`)).toEqual([]);
+        const kept = line.books.filter((book) => book.ruling === 'kept');
+        const died = (author: string) =>
+          Number((line.lineAuthorsDied[author]?.date ?? '').slice(0, 4));
+        expect(
+          kept
+            .filter(
+              (book) =>
+                (book.yearBasis === 'text' &&
+                  died(book.author) > 0 &&
+                  (book.year ?? 0) > died(book.author)) ||
+                (book.yearBasis !== 'none' && book.yearBasis !== 'series' && !('year' in book)) ||
+                (book.yearBasis === 'series' && !('year' in book) && !('yearRange' in book)) ||
+                (book.printing ?? book.year ?? 0) < (book.year ?? 0),
+            )
+            .map((book) => `${book.code} ${book.yearBasis} ${book.year ?? 'no year'}`),
+        ).toEqual([]);
+        const shown = (code: string) =>
+          kept.filter((book) => book.code === code).map((book) => shownYear(book, ''));
+        expect(shown('RWOI')).toEqual([Option.some('1888')]);
+        expect(shown('TDOC')).toEqual([Option.some('1920')]);
+        expect(shown('SpTB01')).toEqual([Option.some('1903')]);
+        expect(shown('SpTB13')).toEqual([Option.some('1903–1913')]);
+        expect(shown('CIS')).toEqual([Option.none()]);
+        expect(shown('SDP')).toEqual([Option.none()]);
         expect(ruled('JEO')).toEqual(['doubtful-out: lifetime first publication not shown']);
+        expect(ruled('PH012')).toEqual(['doubtful-out: lifetime first publication not shown']);
+      }),
+  );
+
+  it.effect(
+    'reads a dated-items row item by item, and leaves out the later notes of its corpus copy',
+    () =>
+      Effect.sync(() => {
+        expect(
+          read('ST', [
+            para(
+              1,
+              'ST, par. 5',
+              'the E.G. White articles published until shortly after Mrs. White’s death in 1915',
+            ),
+            para(2, 'ST January 1, 1880, par. 1', 'her article'),
+            para(3, 'ST, par. 9', 'her signature'),
+          ]),
+        ).toEqual([{ kept: [2, 3], left: { 1: 'undated' } }]);
+        expect(
+          read('ADRE', [
+            para(
+              1,
+              '1640.4',
+              '[CD-ROM Editor’s Note: The Advent Review was published the latter part of 1850.',
+            ),
+            para(2, '1640.5', 'No. 1 (August): Paging = pp. 1-16'),
+            para(3, '1640.11', 'No. 5 (November): published in Paris, Maine.]'),
+            para(4, '1640.2000012', '1850'),
+            para(5, 'ADRE August 1850, page 1', 'THE ADVENT REVIEW'),
+          ]),
+        ).toEqual([{ kept: [4, 5], left: { 1: 'later-note', 2: 'later-note', 3: 'later-note' } }]);
       }),
   );
 
@@ -123,12 +195,9 @@ describe('the committed pioneer list', () => {
     Effect.sync(() => {
       const sketches = pioneerBook(934);
       expect(Option.map(sketches, (book) => book.overlap?.code)).toEqual(Option.some('HS'));
-      expect(Option.map(sketches, (book) => paragraphKept(book, 'HSFM 150.1', 150))).toEqual(
-        Option.some(false),
-      );
-      expect(Option.map(sketches, (book) => paragraphKept(book, 'HSFM 300.1', 300))).toEqual(
-        Option.some(true),
-      );
+      expect(
+        read('HSFM', [para(1, 'HSFM 150.1', 'hers', 150), para(2, 'HSFM 300.1', 'his', 300)]),
+      ).toEqual([{ kept: [2], left: { 1: 'overlap' } }]);
     }),
   );
 });

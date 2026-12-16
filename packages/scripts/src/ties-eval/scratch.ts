@@ -3,12 +3,14 @@ import { Option } from 'effect';
 
 import {
   apparatusSpans,
-  inApparatus,
-  listCoverage,
-  paragraphKept,
+  type BookParagraph,
   type CorpusParagraph,
+  type LeftOut,
+  listCoverage,
   pioneerLine,
   type PioneerBook,
+  readBook,
+  shownYear,
 } from '@manna/core/pioneer-line';
 
 import { verseKey } from './cocite.ts';
@@ -51,8 +53,6 @@ export const buildVerses = (source: Database, target: Database): number => {
 interface RefRow {
   readonly id: number;
   readonly bookId: number;
-  readonly ref: string;
-  readonly page: number;
   readonly order: number;
   readonly book: number;
   readonly chapter: number;
@@ -86,27 +86,44 @@ export const buildPioneer = (
     .map((book) => book.id);
   const refs = source
     .query<RefRow, []>(
-      `SELECT p.rowid AS id, p.book_id AS bookId, coalesce(p.refcode_short, p.ref_code) AS ref,
-         coalesce(p.page_number, 0) AS page, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
+      `SELECT p.rowid AS id, p.book_id AS bookId, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
        FROM paragraph_bible_refs r
        JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
        WHERE r.bible_verse IS NOT NULL`,
     )
     .all();
   const kept = new Set(keptIds);
-  const onLine = refs.filter((ref) =>
-    Option.fromUndefinedOr(rowOf.get(ref.bookId)).pipe(
-      Option.exists((row) => paragraphKept(row, ref.ref, ref.page)),
+  const onLine = refs.filter((ref) => kept.has(ref.bookId));
+  const citing = new Map<number, Set<number>>();
+  for (const ref of onLine)
+    citing.set(ref.bookId, (citing.get(ref.bookId) ?? new Set()).add(ref.order));
+  const paragraphsWithText = bookParagraphs(source);
+  const keptTextOf = new Map<string, string>();
+  const leftOf = new Map<string, LeftOut>();
+  const readCiting = (row: PioneerBook, orders: ReadonlySet<number>) => {
+    const read = readBook(row, paragraphsWithText(row.id));
+    for (const order of orders) {
+      Option.map(Option.fromUndefinedOr(read.kept.get(order)), (text) =>
+        keptTextOf.set(`${row.id}:${order}`, text),
+      );
+      Option.map(Option.fromUndefinedOr(read.left.get(order)), (why) =>
+        leftOf.set(`${row.id}:${order}`, why),
+      );
+    }
+  };
+  for (const [id, orders] of citing)
+    Option.map(Option.fromUndefinedOr(rowOf.get(id)), (row) => readCiting(row, orders));
+  const place = (ref: RefRow) => `${ref.bookId}:${ref.order}`;
+  const keptRefs = onLine.filter((ref) => keptTextOf.has(place(ref)));
+  const leftCiting = new Map(
+    onLine.flatMap((ref) =>
+      Option.toArray(
+        Option.map(Option.fromUndefinedOr(leftOf.get(place(ref))), (why) => [ref.id, why] as const),
+      ),
     ),
   );
-  const paragraphsIn = paragraphsOfBook(source);
-  const spansOf = new Map(
-    list
-      .filter((book) => book.ruling === 'kept' && (book.apparatus ?? []).length > 0)
-      .map((book) => [book.id, apparatusSpans(book, paragraphsIn(book.id)).spans]),
-  );
-  const isApparatus = (ref: RefRow) => inApparatus(spansOf.get(ref.bookId) ?? [], ref.order);
-  const keptRefs = onLine.filter((ref) => !isApparatus(ref));
+  const leftOut: Partial<Record<LeftOut, number>> = {};
+  for (const why of leftCiting.values()) leftOut[why] = (leftOut[why] ?? 0) + 1;
   target.run('CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL)');
   target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
   target.run(
@@ -115,13 +132,13 @@ export const buildPioneer = (
   target.run(
     `CREATE VIRTUAL TABLE paras_fts USING fts5(text, content=paras, content_rowid=id, tokenize='${TOKENIZER}')`,
   );
-  const text = source.prepare<{ readonly text: string }, [number]>(
-    'SELECT content_text AS text FROM paragraphs WHERE rowid = ?',
-  );
   const insertPara = target.prepare('INSERT INTO paras (id, text) VALUES (?, ?)');
   const insertRef = target.prepare('INSERT INTO refs (para, verse) VALUES (?, ?)');
   const insertBook = target.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-  const ids = [...new Set(keptRefs.map((ref) => ref.id))];
+  const textOf = new Map(
+    keptRefs.map((ref) => [ref.id, keptTextOf.get(place(ref)) ?? ''] as const),
+  );
+  const ids = [...textOf.keys()];
   const paragraphsOf = new Map<number, Set<number>>();
   const refsOf = new Map<number, number>();
   for (const ref of refs) {
@@ -129,7 +146,7 @@ export const buildPioneer = (
     refsOf.set(ref.bookId, (refsOf.get(ref.bookId) ?? 0) + 1);
   }
   target.transaction(() => {
-    for (const id of ids) insertPara.run(id, text.get(id)?.text ?? '');
+    for (const id of ids) insertPara.run(id, textOf.get(id) ?? '');
     for (const ref of keptRefs) insertRef.run(ref.id, verseKey(ref.book, ref.chapter, ref.verse));
     for (const book of books) {
       const row = rowOf.get(book.id);
@@ -139,7 +156,10 @@ export const buildPioneer = (
         book.author,
         row?.ruling ?? 'unlisted',
         row?.rule ?? 'no row in the pioneer list',
-        String(row?.year ?? ''),
+        Option.getOrElse(
+          Option.flatMap(Option.fromUndefinedOr(row), (book) => shownYear(book, '')),
+          () => '',
+        ),
         paragraphsOf.get(book.id)?.size ?? 0,
         refsOf.get(book.id) ?? 0,
       );
@@ -152,8 +172,19 @@ export const buildPioneer = (
     paragraphs: ids.length,
     refs: keptRefs.length,
     books: kept.size,
-    apparatus: new Set(onLine.filter(isApparatus).map((ref) => ref.id)).size,
+    leftOut,
   };
+};
+
+/** Each paragraph of one corpus book as the line reads it: its ref code, the ref it is cited by,
+ *  its place, its printed page and its text. */
+const bookParagraphs = (source: Database) => {
+  const query = source.prepare<BookParagraph, [number]>(
+    `SELECT ref_code AS code, coalesce(refcode_short, ref_code) AS ref, puborder AS "order",
+       coalesce(page_number, 0) AS page, coalesce(content_text, '') AS text
+     FROM paragraphs WHERE book_id = ?`,
+  );
+  return (book: number) => query.all(book);
 };
 
 /** Each paragraph of one corpus book: its ref code and its place in the book. */
