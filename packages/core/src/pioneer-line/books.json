@@ -18461,12 +18461,12 @@
       "yearBasis": "text",
       "yearRule": "item",
       "until": "1915-07-16",
-      "evidence": "her items, each dated by its ref code, 1897 to 1897 (9017 dated paragraphs, 2 undated); items after 16 July 1915 are dropped by until; set apart and left out wherever the list is read: the White Estate's note that its file copy ends at par. 44, and the five \"questionable paragraphs\" a third typewritten copy adds (12LtMs, Ms 112, 1897, par. 45 to 12LtMs, Ms 112, 1897, par. 50)",
+      "evidence": "her items, each dated by its ref code, 1897 to 1897 (9017 dated paragraphs, 2 undated); items after 16 July 1915 are dropped by until; set apart and left out wherever the list is read: paragraphs the Estate's note calls questionable (owner, q230) (12LtMs, Ms 112, 1897, par. 45 to 12LtMs, Ms 112, 1897, par. 50)",
       "apparatus": [
         {
           "from": "12LtMs, Ms 112, 1897, par. 45",
           "to": "12LtMs, Ms 112, 1897, par. 50",
-          "what": "the White Estate's note that its file copy ends at par. 44, and the five \"questionable paragraphs\" a third typewritten copy adds"
+          "what": "paragraphs the Estate's note calls questionable (owner, q230)"
         }
       ]
     },
