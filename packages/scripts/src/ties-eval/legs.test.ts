@@ -48,7 +48,7 @@ const corpora = () => {
     'CREATE TABLE books (book_id INT, book_author TEXT, book_code TEXT, book_title TEXT, book_type TEXT, book_subtype TEXT, section TEXT)',
   );
   egw.run(
-    'CREATE TABLE paragraphs (book_id INT, ref_code TEXT, refcode_short TEXT, page_number INT, content_text TEXT)',
+    'CREATE TABLE paragraphs (book_id INT, ref_code TEXT, refcode_short TEXT, page_number INT, puborder INT, content_text TEXT)',
   );
   egw.run(
     'CREATE TABLE paragraph_bible_refs (para_book_id INT, para_ref_code TEXT, bible_book INT, bible_chapter INT, bible_verse INT)',
@@ -56,13 +56,21 @@ const corpora = () => {
   egw.run(
     "INSERT INTO books VALUES (1, 'Uriah Smith', 'DAR', 'Daniel and the Revelation', 'book', '', ''), (2, 'LeRoy Edwin Froom', 'PFOF1', 'Prophetic Faith', 'book', '', ''), (3, 'Ellen G. White Estate', 'BR-ASI9', 'Bible Readings', 'book', '', 'reference')",
   );
-  const para = egw.prepare('INSERT INTO paragraphs VALUES (?, ?, ?, ?, ?)');
-  para.run(1, 'a', 'DAR 1.1', 1, 'The gift of eternal life is free, as love gave the Son.');
-  para.run(1, 'b', 'DAR 1.2', 1, 'Creation and the love of God.');
-  para.run(1, 'e', 'DAR July 2, 1904, page 9.1', 9, 'Eternal life, a note added after his death.');
-  para.run(1, 'f', 'DAR 120.1', 120, 'Eternal life, on a page another kept book holds.');
-  para.run(2, 'c', 'PFOF1 1.1', 1, 'Love gave the Son, a later author says.');
-  para.run(3, 'd', 'BR-ASI9 1.1', 1, 'Eternal life is the gift, says a later reading.');
+  const para = egw.prepare('INSERT INTO paragraphs VALUES (?, ?, ?, ?, ?, ?)');
+  para.run(1, 'g', 'DAR i.1', 0, 1, 'Eternal life, says the later foreword a publisher added.');
+  para.run(1, 'a', 'DAR 1.1', 1, 2, 'The gift of eternal life is free, as love gave the Son.');
+  para.run(1, 'b', 'DAR 1.2', 1, 3, 'Creation and the love of God.');
+  para.run(
+    1,
+    'e',
+    'DAR July 2, 1904, page 9.1',
+    9,
+    4,
+    'Eternal life, a note added after his death.',
+  );
+  para.run(1, 'f', 'DAR 120.1', 120, 5, 'Eternal life, on a page another kept book holds.');
+  para.run(2, 'c', 'PFOF1 1.1', 1, 1, 'Love gave the Son, a later author says.');
+  para.run(3, 'd', 'BR-ASI9 1.1', 1, 1, 'Eternal life is the gift, says a later reading.');
   const ref = egw.prepare('INSERT INTO paragraph_bible_refs VALUES (?, ?, ?, ?, ?)');
   ref.run(1, 'a', 45, 6, 23);
   ref.run(1, 'a', 43, 3, 16);
@@ -72,6 +80,7 @@ const corpora = () => {
     "INSERT INTO paragraph_bible_refs (para_book_id, para_ref_code, bible_book, bible_chapter) VALUES (1, 'b', 43, 3)",
   );
   ref.run(1, 'e', 43, 3, 16);
+  ref.run(1, 'g', 43, 3, 16);
   ref.run(1, 'f', 43, 3, 16);
   ref.run(2, 'c', 43, 3, 16);
   ref.run(3, 'd', 45, 6, 23);
@@ -168,16 +177,25 @@ describe('the leg harness', () => {
           ...row(1, 'DAR', 'kept', 'lifetime edition'),
           until: '1903-03-06',
           overlap: { code: 'X', pages: [[100, 130]], note: 'held by X' },
+          apparatus: [{ from: 'g', to: 'g', what: 'a later foreword' }],
         },
         row(2, 'PFOF1', 'out', 'later writer, off the line'),
         row(3, 'BR-ASI9', 'doubtful-out', 'lifetime first publication not shown'),
       ];
-      expect(buildPioneer(egw, pioneer, list)).toEqual({ paragraphs: 2, refs: 4, books: 1 });
+      expect(buildPioneer(egw, pioneer, list)).toEqual({
+        paragraphs: 2,
+        refs: 4,
+        books: 1,
+        apparatus: 1,
+      });
+      expect(
+        pioneer.query("SELECT count(*) AS n FROM paras WHERE text LIKE '%later foreword%'").get(),
+      ).toEqual({ n: 0 });
       expect(rulingLines(pioneer)).toEqual([
         '  doubtful-out: lifetime first publication not shown (1 books, 1 paragraphs, 1 citations)',
         '    BR-ASI9 1/1: Bible Readings',
-        '  kept: lifetime edition (1 books, 4 paragraphs, 6 citations)',
-        '    DAR 4/6',
+        '  kept: lifetime edition (1 books, 5 paragraphs, 7 citations)',
+        '    DAR 5/7',
         '  out: later writer, off the line (1 books, 1 paragraphs, 1 citations)',
         '    PFOF1 1/1',
       ]);
@@ -185,6 +203,19 @@ describe('the leg harness', () => {
       expect(listMismatch(egw, [...list.slice(0, 2), row(4, 'GONE', 'out', 'gone')])).toEqual(
         Option.some(
           'the pioneer list does not match the corpus: no row for 3 BR-ASI9; rows for books it lacks: 4 GONE',
+        ),
+      );
+      expect(
+        listMismatch(egw, [
+          {
+            ...row(1, 'DAR', 'kept', 'lifetime edition'),
+            apparatus: [{ from: 'g', to: 'zz', what: '' }],
+          },
+          ...list.slice(1),
+        ]),
+      ).toEqual(
+        Option.some(
+          'the pioneer list does not match the corpus: no row for none; rows for books it lacks: none; apparatus ref codes the corpus lacks: 1 DAR zz',
         ),
       );
       const found = looseParagraphs(pioneer)('eternal life', 5);

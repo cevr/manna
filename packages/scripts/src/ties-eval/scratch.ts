@@ -2,8 +2,11 @@ import { Database } from 'bun:sqlite';
 import { Option } from 'effect';
 
 import {
+  apparatusSpans,
+  inApparatus,
   listCoverage,
   paragraphKept,
+  type CorpusParagraph,
   pioneerLine,
   type PioneerBook,
 } from '@manna/core/pioneer-line';
@@ -50,6 +53,7 @@ interface RefRow {
   readonly bookId: number;
   readonly ref: string;
   readonly page: number;
+  readonly order: number;
   readonly book: number;
   readonly chapter: number;
   readonly verse: number;
@@ -64,7 +68,7 @@ interface BookRow {
 
 /** Copies every paragraph that cites a verse and that the pioneer line keeps (`@manna/core/pioneer-line`:
  *  its book ruled kept, the paragraph not dated after its author's death, not a page another kept
- *  book holds) out of an egw-paragraphs.db into `target`: its text under a stemmed word index, and
+ *  book holds, not in a later printing's apparatus) out of an egw-paragraphs.db into `target`: its text under a stemmed word index, and
  *  the verses it cites. Every corpus book's ruling and counts go into `books`, kept or not. */
 export const buildPioneer = (
   source: Database,
@@ -83,18 +87,26 @@ export const buildPioneer = (
   const refs = source
     .query<RefRow, []>(
       `SELECT p.rowid AS id, p.book_id AS bookId, coalesce(p.refcode_short, p.ref_code) AS ref,
-         coalesce(p.page_number, 0) AS page, r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
+         coalesce(p.page_number, 0) AS page, p.puborder AS "order", r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
        FROM paragraph_bible_refs r
        JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
        WHERE r.bible_verse IS NOT NULL`,
     )
     .all();
   const kept = new Set(keptIds);
-  const keptRefs = refs.filter((ref) =>
+  const onLine = refs.filter((ref) =>
     Option.fromUndefinedOr(rowOf.get(ref.bookId)).pipe(
       Option.exists((row) => paragraphKept(row, ref.ref, ref.page)),
     ),
   );
+  const paragraphsIn = paragraphsOfBook(source);
+  const spansOf = new Map(
+    list
+      .filter((book) => book.ruling === 'kept' && (book.apparatus ?? []).length > 0)
+      .map((book) => [book.id, apparatusSpans(book, paragraphsIn(book.id)).spans]),
+  );
+  const isApparatus = (ref: RefRow) => inApparatus(spansOf.get(ref.bookId) ?? [], ref.order);
+  const keptRefs = onLine.filter((ref) => !isApparatus(ref));
   target.run('CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL)');
   target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
   target.run(
@@ -136,11 +148,25 @@ export const buildPioneer = (
   target.run('CREATE INDEX refs_para ON refs (para)');
   target.run('CREATE INDEX refs_verse ON refs (verse)');
   target.run("INSERT INTO paras_fts (paras_fts) VALUES ('rebuild')");
-  return { paragraphs: ids.length, refs: keptRefs.length, books: kept.size };
+  return {
+    paragraphs: ids.length,
+    refs: keptRefs.length,
+    books: kept.size,
+    apparatus: new Set(onLine.filter(isApparatus).map((ref) => ref.id)).size,
+  };
 };
 
-/** What is wrong between the pioneer list and an egw-paragraphs.db's books table: the books
- *  with no row and the rows whose book the corpus lacks; none when every book has its row. */
+/** Each paragraph of one corpus book: its ref code and its place in the book. */
+const paragraphsOfBook = (source: Database) => {
+  const query = source.prepare<CorpusParagraph, [number]>(
+    'SELECT ref_code AS code, puborder AS "order" FROM paragraphs WHERE book_id = ?',
+  );
+  return (book: number) => query.all(book);
+};
+
+/** What is wrong between the pioneer list and an egw-paragraphs.db: the books with no row, the
+ *  rows whose book the corpus lacks, and the apparatus ref codes a book's paragraphs lack; none
+ *  when every book has its row and every apparatus range its ends. */
 export const listMismatch = (
   source: Database,
   list: readonly PioneerBook[] = pioneerLine().books,
@@ -155,9 +181,22 @@ export const listMismatch = (
   );
   const named = (books: readonly { readonly id: number; readonly code: string }[]) =>
     books.map((book) => `${book.id} ${book.code}`).join(', ') || 'none';
+  const paragraphsIn = paragraphsOfBook(source);
+  const unresolved = list
+    .filter((book) => (book.apparatus ?? []).length > 0)
+    .flatMap((book) =>
+      apparatusSpans(book, paragraphsIn(book.id)).missing.map(
+        (code) => `${book.id} ${book.code} ${code}`,
+      ),
+    );
+  const parts = [
+    `no row for ${named(unlisted)}`,
+    `rows for books it lacks: ${named(gone)}`,
+    `apparatus ref codes the corpus lacks: ${unresolved.join(', ')}`,
+  ].filter((_, index) => index < 2 || unresolved.length > 0);
   return Option.liftPredicate(
-    `the pioneer list does not match the corpus: no row for ${named(unlisted)}; rows for books it lacks: ${named(gone)}`,
-    () => unlisted.length > 0 || gone.length > 0,
+    `the pioneer list does not match the corpus: ${parts.join('; ')}`,
+    () => unlisted.length > 0 || gone.length > 0 || unresolved.length > 0,
   );
 };
 

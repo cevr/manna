@@ -14,6 +14,15 @@ import data from './books.json';
 export const PioneerRuling = Schema.Literals(['kept', 'out', 'doubtful-out']);
 export type PioneerRuling = typeof PioneerRuling.Type;
 
+/** A run of a later printing's added matter (a foreword, prologue, sketch, appendix, notes or
+ *  index), from the paragraph with corpus ref code `from` to the one with `to` in corpus order. */
+export const LaterApparatus = Schema.Struct({
+  from: Schema.String,
+  to: Schema.String,
+  what: Schema.String,
+});
+export type LaterApparatus = typeof LaterApparatus.Type;
+
 /** One corpus book's row in the list (`README.md`, "A row"). */
 export const PioneerBook = Schema.Struct({
   id: Schema.Int,
@@ -36,6 +45,7 @@ export const PioneerBook = Schema.Struct({
       note: Schema.String,
     }),
   ),
+  apparatus: Schema.optionalKey(Schema.Array(LaterApparatus)),
 });
 export type PioneerBook = typeof PioneerBook.Type;
 
@@ -113,6 +123,34 @@ export const itemDate = (ref: string): Option.Option<string> =>
       Option.fromNullishOr(YEAR.exec(ref)).pipe(Option.map((year) => year[1] ?? '')),
     ),
   );
+
+/** A paragraph of a book as the corpus orders it: its ref code and its place. */
+export interface CorpusParagraph {
+  readonly code: string;
+  readonly order: number;
+}
+
+/** The places of a book's later apparatus, each range from its `from` paragraph to its `to` in
+ *  corpus order, and the ref codes the book's paragraphs lack. */
+export const apparatusSpans = (book: PioneerBook, paragraphs: readonly CorpusParagraph[]) => {
+  const orderOf = new Map(paragraphs.map((paragraph) => [paragraph.code, paragraph.order]));
+  const ranges = book.apparatus ?? [];
+  return {
+    spans: ranges.flatMap((range) =>
+      Option.toArray(
+        Option.all([
+          Option.fromUndefinedOr(orderOf.get(range.from)),
+          Option.fromUndefinedOr(orderOf.get(range.to)),
+        ]),
+      ),
+    ),
+    missing: ranges.flatMap((range) => [range.from, range.to]).filter((code) => !orderOf.has(code)),
+  };
+};
+
+/** Whether a paragraph's place falls in one of a book's apparatus spans. */
+export const inApparatus = (spans: readonly (readonly [number, number])[], order: number) =>
+  spans.some(([from, to]) => order >= from && order <= to);
 
 /** Whether one paragraph of a book stays on the line: its book is kept, it is not on a page another
  *  kept book holds (`page` 0 when the corpus gives none), and it is not dated after the book's

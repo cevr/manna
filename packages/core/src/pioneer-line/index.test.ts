@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
-import { itemDate, listCoverage, paragraphKept, type PioneerBook } from './index.js';
+import {
+  apparatusSpans,
+  inApparatus,
+  itemDate,
+  listCoverage,
+  paragraphKept,
+  type PioneerBook,
+} from './index.js';
 
 const row = (id: number, code: string, extra: Partial<PioneerBook> = {}): PioneerBook => ({
   id,
@@ -56,6 +63,31 @@ describe('the pioneer line', () => {
         expect(paragraphKept(sketches, 'HSFM 150.1', 150)).toBe(false);
         expect(paragraphKept(sketches, 'HSFM 300.1', 300)).toBe(true);
         expect(paragraphKept(row(2, 'X', { ruling: 'out' }), 'X 1.1', 1)).toBe(false);
+      }),
+  );
+
+  it.effect(
+    "places a later printing's apparatus by its ref codes and names the codes the book lacks",
+    () =>
+      Effect.sync(() => {
+        const book = row(28, 'EW', {
+          rule: 'later printing, later apparatus set apart',
+          apparatus: [
+            { from: 'EW vii', to: 'EW xxxii.1', what: 'the Historical Prologue' },
+            { from: 'EW 297', to: 'EW 999', what: 'an appendix' },
+          ],
+        });
+        const paragraphs = [
+          { code: 'EW vii', order: 28 },
+          { code: 'EW xxxii.1', order: 120 },
+          { code: 'EW 11', order: 125 },
+          { code: 'EW 297', order: 826 },
+        ];
+        const { spans, missing } = apparatusSpans(book, paragraphs);
+        expect(spans).toEqual([[28, 120]]);
+        expect(missing).toEqual(['EW 999']);
+        expect(inApparatus(spans, 60)).toBe(true);
+        expect(inApparatus(spans, 125)).toBe(false);
       }),
   );
 });

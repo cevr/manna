@@ -4,7 +4,7 @@
 
 It lives in `@manna/core` (`@manna/core/pioneer-line`) because both the ties eval (`packages/scripts/src/ties-eval`) and the `manna` find and ties commands read it. The eval refuses to build its index when a corpus book has no row, or a row names a book the corpus lacks (`listCoverage`): that run is the check against the real corpus. The gate's test checks the same function on a fixture.
 
-Counts: 793 kept, 531 out, 162 doubtful-out.
+Counts: 786 kept, 539 out, 161 doubtful-out.
 
 ## A row
 
@@ -18,6 +18,7 @@ Counts: 793 kept, 531 out, 162 doubtful-out.
 - `attribution`: an author the front matter does not give, with its source (Fundamental Principles 1872, Uriah Smith's).
 - `until`: for a book of dated items (periodicals, letters and manuscripts, papers), the last day an item may carry: the author's death, 16 July 1915 for Ellen White. `paragraphKept` drops a paragraph whose ref code is dated later; a ref that names only a year is compared by its year, and one that names no date stays.
 - `overlap`: pages another kept book holds. Historical Sketches of the Foreign Missions (HSFM) prints Ellen White's sections on pages 119–249 and 280–294; the corpus also holds them as her book HS, so `paragraphKept` counts those pages under HS only.
+- `apparatus`: a later printing's added matter, set apart (a foreword, prologue, biographical sketch, appendix, notes set apart at the end, an index, a study-guide notice). Each range names its first and last paragraph by the corpus `ref_code` and what it is; `apparatusSpans` places it in corpus order (`puborder`), and the eval's index holds none of its paragraphs. The eval refuses to build when a range's ref code is not in the book.
 
 `lineAuthorsDied` gives each line author's death date and its source.
 
@@ -25,11 +26,13 @@ Counts: 793 kept, 531 out, 162 doubtful-out.
 
 A work first published in its author's lifetime under the author's name is kept, in a later printing too, unless its front matter states a later hand (a compilation, a re-arrangement, an abridgement, added or removed text, completion or editing by others, an adaptation). The lifetime first publication is shown from the front matter, else from the corpus, else marked external with its source; a work whose lifetime first publication is not shown is doubtful-out.
 
+Added matter is ruled by where it stands (Amendment 5). A lifetime work whose later printing adds only separable apparatus is kept under "later printing, later apparatus set apart", with the apparatus named in the row and left out wherever the list is read: Early Writings' Historical Prologue, the Testimonies' "The Times of Volume N", a White Estate foreword, the 1992 matter of The Great Second Advent Movement. Additions inside the author's text (an added paragraph, bracketed notes through the text, a completed or re-arranged text) stay a later hand. A book whose title or front matter says it is selections or extracts from the author's writings put together by another hand is out as a compilation, whatever date its text carries.
+
 | ruling       | rule                                                                          | books |
 | ------------ | ----------------------------------------------------------------------------- | ----- |
 | doubtful-out | a committee's statement: the author's part not shown                          | 2     |
 | doubtful-out | a debate or hearing report: others' words are in its text                     | 9     |
-| doubtful-out | a later hand: the edition adds others' words                                  | 2     |
+| doubtful-out | a later hand: the edition adds others' words                                  | 1     |
 | doubtful-out | a revised edition: the reviser and its year not shown                         | 2     |
 | doubtful-out | authorship not shown in the front matter                                      | 1     |
 | doubtful-out | its front matter judges it printed after the author's death                   | 1     |
@@ -39,25 +42,26 @@ A work first published in its author's lifetime under the author's name is kept,
 | kept         | first publication stated in its text, in the author's lifetime                | 5     |
 | kept         | her letters and manuscripts, each dated                                       | 25    |
 | kept         | her periodical articles, each dated                                           | 78    |
-| kept         | later printing of a lifetime work, no later change stated                     | 22    |
-| kept         | later printing, later foreword silent on the text                             | 14    |
-| kept         | later printing, text attested unchanged                                       | 6     |
-| kept         | lifetime edition                                                              | 196   |
+| kept         | later printing of a lifetime work, no later change stated                     | 16    |
+| kept         | later printing, later apparatus set apart                                     | 27    |
+| kept         | later printing, text attested unchanged                                       | 1     |
+| kept         | lifetime edition                                                              | 193   |
 | kept         | paper of the pioneer line (owner, q227)                                       | 42    |
 | kept         | pioneer-era item (owner, q228)                                                | 3     |
-| kept         | text dated in the author's lifetime; printing year not shown                  | 126   |
+| kept         | text dated in the author's lifetime; printing year not shown                  | 120   |
 | kept         | the author's articles in a periodical, each dated                             | 242   |
 | kept         | the author's own preface shows the author published it                        | 5     |
 | out          | a CD-ROM editor's summary, not a writing of the line                          | 1     |
-| out          | a compilation in the author's lifetime (front matter states it)               | 21    |
+| out          | a compilation in the author's lifetime (front matter states it)               | 30    |
 | out          | a compilation made after the author's death                                   | 144   |
 | out          | a compilation, undated (a string of credited quotations)                      | 11    |
 | out          | a devotional re-arrangement made after her death                              | 15    |
 | out          | a first printing after the author's death                                     | 5     |
 | out          | a later hand: completed by others after her death                             | 1     |
-| out          | a later hand: edited by others after the author's death                       | 3     |
+| out          | a later hand: edited by others after the author's death                       | 2     |
 | out          | a later hand: text added after her death                                      | 1     |
-| out          | a later hand: text added after the author's death                             | 3     |
+| out          | a later hand: text added after the author's death                             | 2     |
+| out          | a reprint of a book the list keeps                                            | 1     |
 | out          | an adaptation by others                                                       | 1     |
 | out          | an adaptation or condensation by others                                       | 21    |
 | out          | an author off the line                                                        | 191   |
@@ -67,11 +71,12 @@ A work first published in its author's lifetime under the author's name is kept,
 | out          | the only year shown is after the author's death                               | 1     |
 
 - "lifetime edition": the front matter dates the edition in the author's lifetime.
-- "later printing, text attested unchanged": a later foreword says the text is the author's (quoted). "later printing of a lifetime work, no later change stated": the front matter holds only the original matter. "later printing, later foreword silent on the text": a later foreword that says nothing of the text (quoted).
+- "later printing, text attested unchanged": a later foreword says the text is the author's (quoted). "later printing of a lifetime work, no later change stated": the front matter holds only the original matter. "later printing, later foreword silent on the text": a later foreword that says nothing of the text (quoted), where the foreword cannot be set apart by range. "later printing, later apparatus set apart": a later printing whose only additions are separable apparatus, each range named in `apparatus` and left out.
 - "the author's own preface shows the author published it": an "Author's Preface", or a preface signed by the author, with no year in the book.
 - "text dated in the author's lifetime; printing year not shown": no printing year in the book, but every full date its paragraphs carry (Month day, year) falls in the author's life; the row's year is the latest of them, quoted with its ref, marked as the text's date. Kept as her letters and manuscripts are kept, by the date of the text (orchestrator, Amendment 4).
 - "a year its own text states, in the author's lifetime; printing year not shown" and "first publication stated in its text, in the author's lifetime": a dateline, signature or credit line the text gives (quoted), for a book with no printing year.
 - "a compilation, undated (a string of credited quotations)": a fifth or more of its paragraphs end in a credit line ("—Testimonies for the Church 5:25").
+- "a reprint of a book the list keeps": the book's body is another kept book's text (LELJB is AJB), so its citations count once.
 - "lifetime first publication not shown": no year in the front matter, the corpus or the text; the EGW Writings API's book record, which carries a publication year, could not be read here (its client credentials were refused).
 - "a compilation in the author's lifetime (front matter states it)": the front matter says the book was gathered from other writings (Christian Education, Counsels to Teachers, Gospel Workers, Selections from the Testimonies); out until the owner rules on lifetime compilations.
 - Ellen White's periodicals and letters and manuscripts are dated per item: a periodical item by the dateline in its ref code (`RH July 16, 1915, par. 3`), a letter or manuscript by its year (`Lt 12, 1915, par. 1`). Items after 16 July 1915 are dropped (the Review's 1939 and 1956–59 reprints, the Bible Training School to 1917). Paragraphs with no date in their ref code are each volume's own header paragraphs and stay; none of them cites a verse.

@@ -70,7 +70,13 @@ const listDigest = () =>
   Bun.hash(
     pioneerLine()
       .books.map((book) =>
-        [book.id, book.ruling, book.until ?? '', (book.overlap?.pages ?? []).join(';')].join('|'),
+        [
+          book.id,
+          book.ruling,
+          book.until ?? '',
+          (book.overlap?.pages ?? []).join(';'),
+          (book.apparatus ?? []).map((range) => `${range.from}..${range.to}`).join(';'),
+        ].join('|'),
       )
       .join('\n'),
   ).toString(16);
@@ -107,7 +113,7 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
       const source = openReadOnly(egw);
       const made = buildPioneer(source, db);
       source.close();
-      return `${made.paragraphs} paragraphs in ${made.books} kept books citing ${made.refs} verses`;
+      return `${made.paragraphs} paragraphs in ${made.books} kept books citing ${made.refs} verses; ${made.apparatus} citing paragraphs of later apparatus left out`;
     },
   );
   return { cache, bible, egw, search, index, verses, pioneer, bibleHome } satisfies Scratch;

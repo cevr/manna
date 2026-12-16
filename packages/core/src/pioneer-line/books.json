@@ -123,8 +123,8 @@
       "source": "Encyclopedia of Seventh-day Adventists, \"Smith, Annie Rebekah (1828–1855)\"; EGWD \"Smith, Annie Rebekah\""
     },
     "Rebekah Smith": {
-      "date": "",
-      "source": "not found; her book (PSAS, 1871) carries her own preface"
+      "date": "1875",
+      "source": "Center for Adventist Research, Uriah Smith Mark Bovee Collection finding aid: \"Samuel (d. 1852) and Rebekah Smith (d. 1875)\" (external)"
     },
     "Percy Tilson Magan": {
       "date": "1947",
@@ -290,10 +290,17 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, text attested unchanged",
+      "rule": "later printing, later apparatus set apart",
       "year": 1900,
       "yearFrom": "EGWC bibliography EGWC 699.14: \"Christ’s Object Lessons. Oakland: Pacific Press, 1900. 436 pp. Currently published by the Review and Herald.\"",
-      "evidence": "COL 7.4: \"For a time after the reset and reillustrated edition was published, in 1923, it was impossible to secure the book in its original form, which was used by those who prepared 8 the Index to the writings of Mrs. Ellen G. White. The printing of\""
+      "evidence": "COL 7.4: \"For a time after the reset and reillustrated edition was published, in 1923, it was impossible to secure the book in its original form, which was used by those who prepared 8 the Index to the writings of Mrs. Ellen G. White. The printing of\"; set apart and left out wherever the list is read: the later Preface: \"this new edition ... the sincere wish of the Publishers\" (COL 7 to COL 8.2)",
+      "apparatus": [
+        {
+          "from": "COL 7",
+          "to": "COL 8.2",
+          "what": "the later Preface: \"this new edition ... the sincere wish of the Publishers\""
+        }
+      ]
     },
     {
       "id": 16,
@@ -436,10 +443,24 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1882,
       "yearFrom": "EGWC bibliography EGWC 697.8: \"Early Writings of Mrs. White. Battle Creek: Review and Herald; also Oakland: Pacific Press, 1882. 71, 40, 154 pp.\"",
-      "evidence": "EW iii.2: \"This popular little volume is rightly named, being a republication of the first three Ellen G. White books—Christian Experience and Views of Mrs. E. G. White, First printed in 1851; A Supplement to Experience and Views, Issued in 1854; and \""
+      "evidence": "EW iii.2: \"This popular little volume is rightly named, being a republication of the first three Ellen G. White books—Christian Experience and Views of Mrs. E. G. White, First printed in 1851; A Supplement to Experience and Views, Issued in 1854; and \"; set apart and left out wherever the list is read: the later preface: \"Rare indeed it is in these changing times that a book lives on through a century\" (EW iii to EW v.2); a study-guide notice (EW vi.6 to EW vi.6); the Historical Prologue, \"added to furnish the reader with a knowledge of the times\" in the fifth edition (EW iv.3) (EW vii to EW xxxii.1); the Appendix of later notes (EW 297 to EW 304.3)",
+      "apparatus": [
+        {
+          "from": "EW iii",
+          "to": "EW v.2",
+          "what": "the later preface: \"Rare indeed it is in these changing times that a book lives on through a century\""
+        },
+        { "from": "EW vi.6", "to": "EW vi.6", "what": "a study-guide notice" },
+        {
+          "from": "EW vii",
+          "to": "EW xxxii.1",
+          "what": "the Historical Prologue, \"added to furnish the reader with a knowledge of the times\" in the fifth edition (EW iv.3)"
+        },
+        { "from": "EW 297", "to": "EW 304.3", "what": "the Appendix of later notes" }
+      ]
     },
     {
       "id": 29,
@@ -448,10 +469,17 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1903,
       "yearFrom": "EGWC bibliography EGWC 700.7: \"Education. Oakland: Pacific Press, 1903. 321 pp.\"",
-      "evidence": "Ed 7.1: \"It is rare, indeed, for a book devoted to the subject of education to be read so widely or to endure so well the tests of changing times as has the present work now appearing in this new, popular form. The fundamental principles clearly unf\""
+      "evidence": "Ed 7.1: \"It is rare, indeed, for a book devoted to the subject of education to be read so widely or to endure so well the tests of changing times as has the present work now appearing in this new, popular form. The fundamental principles clearly unf\"; set apart and left out wherever the list is read: the later Foreword, with its study-guide notice (Ed 7 to Ed 8.4)",
+      "apparatus": [
+        {
+          "from": "Ed 7",
+          "to": "Ed 8.4",
+          "what": "the later Foreword, with its study-guide notice"
+        }
+      ]
     },
     {
       "id": 30,
@@ -1044,10 +1072,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
+      "rule": "later printing, later apparatus set apart",
       "year": 1890,
       "yearFrom": "EGWC bibliography EGWC 698.11: \"Patriarchs and Prophets. Battle Creek: Review and Herald; Oakland: Pacific Press, [1890]. 756 pp.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: a study-guide notice (PP 18.3 to PP 18.3)",
+      "apparatus": [{ "from": "PP 18.3", "to": "PP 18.3", "what": "a study-guide notice" }]
     },
     {
       "id": 86,
@@ -1256,11 +1285,14 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, text attested unchanged",
+      "rule": "later printing, later apparatus set apart",
       "year": 1858,
       "yearFrom": "EGWC bibliography EGWC 694.12: \"Spiritual Gifts. Battle Creek: James, White, etc., 1858-64. 4 vols.\"",
       "printing": 1945,
-      "evidence": "1SG 2.2: \"Being photographically reproduced, the pages carry with them such few typographical errors as may have occurred in the first printing. They are bound in a form similar to the original editions. In this reissued form, as was often the case i\""
+      "evidence": "1SG 2.2: \"Being photographically reproduced, the pages carry with them such few typographical errors as may have occurred in the first printing. They are bound in a form similar to the original editions. In this reissued form, as was often the case i\"; set apart and left out wherever the list is read: the Preface to Reprinted Edition (1SG 2 to 1SG 2.3)",
+      "apparatus": [
+        { "from": "1SG 2", "to": "1SG 2.3", "what": "the Preface to Reprinted Edition" }
+      ]
     },
     {
       "id": 105,
@@ -1281,10 +1313,13 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
+      "rule": "later printing, later apparatus set apart",
       "year": 1864,
       "yearFrom": "EGWC bibliography EGWC 694.12: \"Spiritual Gifts. Battle Creek: James, White, etc., 1858-64. 4 vols.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: the Preface to Facsimile Edition (3SG ii to 3SG ii.7)",
+      "apparatus": [
+        { "from": "3SG ii", "to": "3SG ii.7", "what": "the Preface to Facsimile Edition" }
+      ]
     },
     {
       "id": 107,
@@ -1305,10 +1340,17 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, text attested unchanged",
+      "rule": "later printing, later apparatus set apart",
       "year": 1892,
       "yearFrom": "EGWC bibliography EGWC 698.16: \"Steps to Christ. Chicago: Fleming H. Revell Company, 1892. 153 pp.\"",
-      "evidence": "SC 6.1: \"This edition marks a forward step in standardizing the paging of the book in forthcoming English-language printings. With no change in the text, but with a format, spelling, and capitalization in keeping with the times, this little compendi\""
+      "evidence": "SC 6.1: \"This edition marks a forward step in standardizing the paging of the book in forthcoming English-language printings. With no change in the text, but with a format, spelling, and capitalization in keeping with the times, this little compendi\"; set apart and left out wherever the list is read: the Trustees' Foreword, with its study-guide notice (SC 5 to SC 6.3)",
+      "apparatus": [
+        {
+          "from": "SC 5",
+          "to": "SC 6.3",
+          "what": "the Trustees' Foreword, with its study-guide notice"
+        }
+      ]
     },
     {
       "id": 109,
@@ -1341,10 +1383,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1904,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Eight (8T 5 to 8T 8.3)",
+      "apparatus": [{ "from": "8T 5", "to": "8T 8.3", "what": "The Times of Volume Eight" }]
     },
     {
       "id": 113,
@@ -1353,10 +1396,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1882,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Five (5T 3 to 5T 7.4)",
+      "apparatus": [{ "from": "5T 3", "to": "5T 7.4", "what": "The Times of Volume Five" }]
     },
     {
       "id": 114,
@@ -1365,10 +1409,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1875,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Four (4T 5 to 4T 7.3)",
+      "apparatus": [{ "from": "4T 5", "to": "4T 7.3", "what": "The Times of Volume Four" }]
     },
     {
       "id": 115,
@@ -1377,10 +1422,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1909,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Nine (9T 3 to 9T 10.3)",
+      "apparatus": [{ "from": "9T 3", "to": "9T 10.3", "what": "The Times of Volume Nine" }]
     },
     {
       "id": 116,
@@ -1389,10 +1435,22 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1855,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: the Preface to Fourth Edition and The Background of Volume One (1T ii to 1T 8.2); the Appendix, signed \"The Trustees of the Ellen G. White Publications\" (1T 713 to 1T 718.5)",
+      "apparatus": [
+        {
+          "from": "1T ii",
+          "to": "1T 8.2",
+          "what": "the Preface to Fourth Edition and The Background of Volume One"
+        },
+        {
+          "from": "1T 713",
+          "to": "1T 718.5",
+          "what": "the Appendix, signed \"The Trustees of the Ellen G. White Publications\""
+        }
+      ]
     },
     {
       "id": 117,
@@ -1401,10 +1459,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1902,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Seven (7T 3 to 7T 8.3)",
+      "apparatus": [{ "from": "7T 3", "to": "7T 8.3", "what": "The Times of Volume Seven" }]
     },
     {
       "id": 118,
@@ -1413,10 +1472,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1900,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Six (6T 3 to 6T 8.3)",
+      "apparatus": [{ "from": "6T 3", "to": "6T 8.3", "what": "The Times of Volume Six" }]
     },
     {
       "id": 119,
@@ -1425,10 +1485,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1872,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Three (3T 3 to 3T 7.3)",
+      "apparatus": [{ "from": "3T 3", "to": "3T 7.3", "what": "The Times of Volume Three" }]
     },
     {
       "id": 120,
@@ -1437,10 +1498,14 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1868,
       "yearFrom": "EGWC bibliography EGWC 694.1: \"In 1885 began the republication of these Testimonies in what became, finally, a series of nine volumes, carrying the title: Testimonies for the Church, with type reset, index for each volume, and certain minor editing for purposes of gramma\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: The Times of Volume Two (2T 5 to 2T 8.5); the Appendix of later notes (2T 712 to 2T 712.3)",
+      "apparatus": [
+        { "from": "2T 5", "to": "2T 8.5", "what": "The Times of Volume Two" },
+        { "from": "2T 712", "to": "2T 712.3", "what": "the Appendix of later notes" }
+      ]
     },
     {
       "id": 121,
@@ -1517,10 +1582,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
+      "rule": "later printing, later apparatus set apart",
       "year": 1911,
       "yearFrom": "EGWC bibliography EGWC 700.12: \"The Acts of the Apostles. Mountain View: Pacific Press Publishing Association, 1911. 630 pp.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: a study-guide notice (AA vi.3 to AA vi.3)",
+      "apparatus": [{ "from": "AA vi.3", "to": "AA vi.3", "what": "a study-guide notice" }]
     },
     {
       "id": 128,
@@ -1541,10 +1607,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
+      "rule": "later printing, later apparatus set apart",
       "year": 1898,
       "yearFrom": "EGWC bibliography EGWC 699.12: \"The Desire of Ages. Oakland: Pacific Press, [1898]. 866 pp.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: a study-guide notice (DA 17.9 to DA 17.9)",
+      "apparatus": [{ "from": "DA 17.9", "to": "DA 17.9", "what": "a study-guide notice" }]
     },
     {
       "id": 131,
@@ -1564,10 +1631,18 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1911,
       "yearFrom": "EGWC bibliography EGWC 697.1: \"The 1911 edition has a few minor revisions for clarity, etc., with the pagination essentially retained, certain quotations from histories changed for others, and quotation marks added for any quotations not thus enclosed in the old edition,\"",
-      "evidence": "GC iv.3: \"Beginning with its first edition (1888), followed by an author’s revision (1911), this outstanding work has achieved worldwide circulation through many editions and translations. The reader will find that the author writes frankly and vigor\"; her own lifetime revision of the 1888 book (1911)"
+      "evidence": "GC iv.3: \"Beginning with its first edition (1888), followed by an author’s revision (1911), this outstanding work has achieved worldwide circulation through many editions and translations. The reader will find that the author writes frankly and vigor\"; her own lifetime revision of the 1888 book (1911); set apart and left out wherever the list is read: a study-guide notice (GC iv.5 to GC iv.5); the General Notes: \"Revisions adopted by the E. G. White Trustees in 1956, 1979, 1993\" (GC 679 to GC 694.8)",
+      "apparatus": [
+        { "from": "GC iv.5", "to": "GC iv.5", "what": "a study-guide notice" },
+        {
+          "from": "GC 679",
+          "to": "GC 694.8",
+          "what": "the General Notes: \"Revisions adopted by the E. G. White Trustees in 1956, 1979, 1993\""
+        }
+      ]
     },
     {
       "id": 133,
@@ -1588,10 +1663,11 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
+      "rule": "later printing, later apparatus set apart",
       "year": 1905,
       "yearFrom": "EGWC bibliography EGWC 700.9: \"The Ministry of Healing. Mountain View: Pacific Press, 1905. 541 pp.\"",
-      "evidence": "MH 8.1: \"The book is written in clear, simple, beautiful language, instructive to the learner, hopeful to the despondent, cheering to the sick, and restful to the weary. Through several decades it has conveyed its helpful message to hundreds of thou\""
+      "evidence": "MH 8.1: \"The book is written in clear, simple, beautiful language, instructive to the learner, hopeful to the despondent, cheering to the sick, and restful to the weary. Through several decades it has conveyed its helpful message to hundreds of thou\"; set apart and left out wherever the list is read: a study-guide notice (MH 8.3 to MH 8.3)",
+      "apparatus": [{ "from": "MH 8.3", "to": "MH 8.3", "what": "a study-guide notice" }]
     },
     {
       "id": 136,
@@ -1761,10 +1837,14 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, text attested unchanged",
+      "rule": "later printing, later apparatus set apart",
       "year": 1896,
       "yearFrom": "EGWC bibliography EGWC 699.6: \"Thoughts From the Mount of Blessing. Battle Creek: International Tract Society, 1896. 205 pp.\"",
-      "evidence": "MB v.2: \"In several former editions, in an endeavor to achieve a certain format, selections from verses of poetry were, with the consent of the author, inserted by the publishers in a number of places throughout the text. In this edition, only poetr\""
+      "evidence": "MB v.2: \"In several former editions, in an endeavor to achieve a certain format, selections from verses of poetry were, with the consent of the author, inserted by the publishers in a number of places throughout the text. In this edition, only poetr\"; set apart and left out wherever the list is read: the later Foreword (MB v to MB v.3); a study-guide notice (MB viii.2 to MB viii.2)",
+      "apparatus": [
+        { "from": "MB v", "to": "MB v.3", "what": "the later Foreword" },
+        { "from": "MB viii.2", "to": "MB viii.2", "what": "a study-guide notice" }
+      ]
     },
     {
       "id": 151,
@@ -2070,11 +2150,10 @@
       "title": "The Temperance Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1907,
-      "yearFrom": "the text's own latest date, PH093 6.3: \"rtant question of temperance.”—Unpublished Testimony, dated September 2, 1907.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1907, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "PH093 6: \"Extracts from the Writings of Mrs. E. G. White\"; PH093 6.5 ends \"—Tract on Drunkenness and Crime, issued November, 1907.\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 261,
@@ -2301,11 +2380,10 @@
       "title": "To Those in Charge of the Colored Orphanage Enterprise",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1905,
-      "yearFrom": "the text's own latest date, PH163 3.1: \"From letter of January 4, 1905:\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1905, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "PH163 3: \"Extracts from the Writings of Mrs. E. G. White, on the Institutions for Colored People at Nashville and Huntsville\"; PH163 3.1: \"From letter of January 4, 1905:\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 281,
@@ -2497,11 +2575,11 @@
       "title": "Extracts from Recent Letters from Sister White Relative to Medical Missionary Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "year": 1893,
       "yearFrom": ": \"October 2, 1893.\"",
-      "evidence": "a front-matter dateline in her lifetime"
+      "evidence": "title and PH165 1: \"Extracts from Recent Letters from Sister White Relative to Medical Missionary Work\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 298,
@@ -2532,11 +2610,10 @@
       "title": "Appeal To Our People in America in Behalf of the Nashville Publishing House",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1902,
-      "yearFrom": "the text's own latest date, PH127 8.1: \"many in Bible truth.”—From “Nashville as a Center,” written May 20, 1902.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1902, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "its paragraphs are quoted extracts: PH127 6.3 ends \"—Extracts from the Appeal to the Churches in America.\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 301,
@@ -2659,11 +2736,10 @@
       "title": "Words of Encouragement to Self-supporting Workers",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1909,
-      "yearFrom": "the text's own latest date, PH113 23.1: \"at others may be profited.—The General Conference Bulletin, May 17, 1909.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "its section headed \"Extracts from Talks Given by Mrs. E. G. White at the General Conference Meeting, Washington, D.C., May 1909.\" and PH113 28 \"Pointed Sentences From Older Testimonies\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 312,
@@ -3016,11 +3092,11 @@
       "title": "The $150,000 Fund",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "year": 1906,
       "yearFrom": "PH143 8.3: \"January 26, 1906.\"",
-      "evidence": "a front-matter dateline in her lifetime"
+      "evidence": "its paragraphs are quoted extracts, each credited: PH143 7.4 \"—Extracts from Testimony, written October 14, 1903.\", PH143 7.5 \"—Extract from Testimony, written December 2, 1903.\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 343,
@@ -3351,11 +3427,10 @@
       "title": "Testimonies Relating to Emmanuel Missionary College and Its Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1902,
-      "yearFrom": "the text's own latest date, PH158 10.1: \"neness of your success.—Extracts from Unpublished Testimony July 10, 1902.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1902, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "PH158 2: \"Extracts from Testimonies Relative to Emmanuel Missionary College\"; PH158 10.1 ends \"—Extracts from Unpublished Testimony July 10, 1902.\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 376,
@@ -3399,11 +3474,11 @@
       "title": "Appeal and Suggestions to Conference Officers",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "year": 1892,
       "yearFrom": ": \"November 23, 1892.\"",
-      "evidence": "a front-matter dateline in her lifetime"
+      "evidence": "PH002 13, its opening section: \"Selections from “Gospel Workers”\", quoted paragraphs from that book (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 380,
@@ -3757,11 +3832,10 @@
       "title": "Selections from Testimonies to the Managers and Workers in our Institutions",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1909,
-      "yearFrom": "the text's own latest date, unnumbered paragraph: \"November 30, 1909.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "title: \"Selections from Testimonies to the Managers and Workers in our Institutions\"; PH149 2.1, \"A Word From the Publishers\": \"The instruction in the following pages came from Mrs. E. G. White\" (selections or extracts put together by another hand: Amendment 5)"
     },
     {
       "id": 425,
@@ -5775,11 +5849,17 @@
       "author": "Uriah Smith",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
-      "year": 1887,
-      "yearFrom": "RWOI 1.1: \"In the Review of October 18, 1887, we took occasion to offer a few remarks concerning the course of those who are making a specialty of opposing Sister White and her work. Their stronghold is to place her in a false light, misrepresent our \"",
-      "evidence": "RWOI 1.13: \"June 19, 1961\" (the printing's date); front matter: the title and \"by Uriah Smith\" only; the text is his Review reply of 1887-88, no later change stated",
-      "printing": 1961
+      "rule": "later printing, later apparatus set apart",
+      "year": 1961,
+      "yearFrom": "RWOI 1.13: \"June 19, 1961\"",
+      "evidence": "RWOI 1.13: \"June 19, 1961\" (the printing's date); front matter: the title and \"by Uriah Smith\" only; the text is his Review reply of 1887-88, no later change stated; set apart and left out wherever the list is read: the 1961 imprint of Ellen G. White Publications (RWOI 1.11 to RWOI 1.13)",
+      "apparatus": [
+        {
+          "from": "727.14",
+          "to": "727.16",
+          "what": "the 1961 imprint of Ellen G. White Publications"
+        }
+      ]
     },
     {
       "id": 728,
@@ -9061,10 +9141,24 @@
       "title": "The Great Second Advent Movement: Its Rise and Progress",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "out",
-      "rule": "a later hand: text added after the author's death",
-      "yearFrom": "none in the book",
-      "evidence": "GSAM 12.7: \"The Adventist Pioneer Library Committee Loma Linda, California, March 1, 1992\"; GSAM 568: \"Appendix C — Some 1992 Observations on the Book\""
+      "ruling": "kept",
+      "rule": "later printing, later apparatus set apart",
+      "year": 1905,
+      "yearFrom": "GSAM 568.14: \"1905: The Great Second Advent Movement published\" (the 1992 appendix's key dates; Loughborough died 1924)",
+      "evidence": "GSAM 3.1, Loughborough's own preface; the 1992 Adventist Pioneer Library matter states no change to his text (GSAM 12.1: \"this new edition\"); set apart and left out wherever the list is read: the 1992 Biographical Sketch, \"Why Republish?\", notes and the Adventist Pioneer Library Committee's foreword (GSAM 5 to GSAM 12.7); Appendices B and C, the 1992 key dates and observations (GSAM 567 to GSAM 572)",
+      "apparatus": [
+        {
+          "from": "GSAM 5",
+          "to": "GSAM 12.7",
+          "what": "the 1992 Biographical Sketch, \"Why Republish?\", notes and the Adventist Pioneer Library Committee's foreword"
+        },
+        {
+          "from": "GSAM 567",
+          "to": "GSAM 572",
+          "what": "Appendices B and C, the 1992 key dates and observations"
+        }
+      ],
+      "printing": 1992
     },
     {
       "id": 1141,
@@ -9085,12 +9179,19 @@
       "title": "The Law of Moses",
       "author": "Owen Russel Loomies Crosier (Crozier)",
       "kind": "periodical",
-      "ruling": "doubtful-out",
-      "rule": "a later hand: the edition adds others' words",
+      "ruling": "kept",
+      "rule": "later printing, later apparatus set apart",
       "year": 1846,
-      "yearFrom": "LOM, page 36.2: \"...the Day-Star Extra dated February 7, 1846...\"",
-      "evidence": "1142.4: \"[CD-ROM Editor's Note: These \\\"Endorsements\\\" are from \\\"A Word to the Little Flock\\\" and \\\"The Ellen G. White Biography.\\\"]\" (A. L. White's 1985 biography quoted before the article)",
-      "until": "1913"
+      "yearFrom": "1142.13: \"Cincinnati, Saturday, February 7, 1846. by O.R.L. CROSIER\" (the Day-Star Extra's own dateline)",
+      "evidence": "Crosier's Day-Star Extra article (Crosier died 1913); the only later words, the CD-ROM edition's \"Endorsements\" (1142.4: \"[CD-ROM Editor's Note: These \\\"Endorsements\\\" are from ...]\"), stand before the article and are set apart: the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article (LOM, page 36 to LOM, page 36.4)",
+      "until": "1913",
+      "apparatus": [
+        {
+          "from": "1142.3",
+          "to": "1142.10",
+          "what": "the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article"
+        }
+      ]
     },
     {
       "id": 1143,
@@ -9175,10 +9276,10 @@
       "author": "John Nevins Andrews",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
-      "year": 1840,
-      "yearFrom": "the text's own latest date, JEO 55.2: \"of the sixth angel marks the conclusion of the second woe, August 11, 1840. Revelation 9:15.\" (the date the text carries, not a printing year)",
-      "evidence": "JEO 4.1, a later note \"THE AUTHOR\": \"John Nevins Andrews (1829-1883) became a minister at the age of 21\" (it gives his death year, so this printing is later); it says nothing of the text; the text's own latest date is 1840"
+      "rule": "later printing, later apparatus set apart",
+      "yearFrom": "none in the book",
+      "evidence": "JEO 4.1, a later note \"THE AUTHOR\": \"John Nevins Andrews (1829-1883) became a minister at the age of 21\" (it gives his death year, so this printing is later); it says nothing of the text; the text's own latest date is 1840; set apart and left out wherever the list is read: the later note \"THE AUTHOR\" (JEO 4 to JEO 4.3)",
+      "apparatus": [{ "from": "JEO 4", "to": "JEO 4.3", "what": "the later note \"THE AUTHOR\"" }]
     },
     {
       "id": 1150,
@@ -11829,10 +11930,16 @@
       "author": "William Warren Prescott",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
-      "year": 1919,
-      "yearFrom": "1387.4: \"[First edition: A Series of Bible Studies ... as Outlined and Recommended by the Bible and History Teachers' Council, held in Washington, D. C., from July 20 to August 9, 1919]\"",
-      "evidence": "1387.5: \"By W. W. PRESCOTT\"; its own introductory note; W. W. Prescott died 1944"
+      "rule": "later printing, later apparatus set apart",
+      "yearFrom": "none in the book",
+      "evidence": "1387.5: \"By W. W. PRESCOTT\"; its own introductory note; W. W. Prescott died 1944; set apart and left out wherever the list is read: the CD-ROM editor's note on the missing index (1387.3110 to 1387.3110)",
+      "apparatus": [
+        {
+          "from": "1387.3110",
+          "to": "1387.3110",
+          "what": "the CD-ROM editor's note on the missing index"
+        }
+      ]
     },
     {
       "id": 1388,
@@ -12325,10 +12432,13 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing, text attested unchanged",
+      "rule": "later printing, later apparatus set apart",
       "year": 1847,
       "yearFrom": "WLF 9.1: \"Seventh-day Adventist workers will welcome the appearance of this facsimile reproduction of A Word to the “Little Flock.” This remarkable document, issued during the critical four-year period between the great disappointment of October 22, \"",
-      "evidence": "WLF 9.1: \"Seventh-day Adventist workers will welcome the appearance of this facsimile reproduction of A Word to the “Little Flock.” This remarkable document, issued during the critical four-year period between the great disappointment of October 22, \""
+      "evidence": "WLF 9.1: \"Seventh-day Adventist workers will welcome the appearance of this facsimile reproduction of A Word to the “Little Flock.” This remarkable document, issued during the critical four-year period between the great disappointment of October 22, \"; set apart and left out wherever the list is read: the facsimile edition's introduction (WLF 9 to WLF 9.5)",
+      "apparatus": [
+        { "from": "WLF 9", "to": "WLF 9.5", "what": "the facsimile edition's introduction" }
+      ]
     },
     {
       "id": 1446,
@@ -12778,9 +12888,9 @@
       "author": "James Springer White",
       "kind": "book",
       "ruling": "out",
-      "rule": "a later hand: edited by others after the author's death",
+      "rule": "a reprint of a book the list keeps",
       "yearFrom": "none in the book",
-      "evidence": "LELJB 6.1, the editor's preface: \"THE body of this work is a reprint of the Autobiography of Elder Joseph Bates\" (kept as AJB), edited by James White after Bates died (19 March 1872)"
+      "evidence": "LELJB 6.1: \"THE body of this work is a reprint of the Autobiography of Elder Joseph Bates\" (kept as AJB, 1865); its own matter is the editor's (LELJB 6.2: \"his life sketches, with introduction and closing remarks\"), James White's after Bates died (19 March 1872)"
     },
     {
       "id": 1488,

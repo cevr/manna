@@ -44,9 +44,7 @@ describe('the committed pioneer list', () => {
       expect(ruled('PH048')[0]).toMatch(/^out: a compilation/u);
       expect(ruled('PH151')[0]).toMatch(/^out: a compilation/u);
       expect(ruled('LCFMC')).toEqual(['kept: lifetime edition']);
-      expect(ruled('RWOI')).toEqual([
-        'kept: later printing of a lifetime work, no later change stated',
-      ]);
+      expect(ruled('RWOI')).toEqual(['kept: later printing, later apparatus set apart']);
       for (const code of ['FP1889', 'HSFM', 'EGWARGC']) {
         expect(ruled(code)).toEqual(['kept: pioneer-era item (owner, q228)']);
       }
@@ -66,7 +64,22 @@ describe('the committed pioneer list', () => {
       expect(ruled('PH144')).toEqual([
         'out: a compilation, undated (a string of credited quotations)',
       ]);
-      expect(ruled('GSAM')).toEqual(["out: a later hand: text added after the author's death"]);
+    }),
+  );
+
+  it.effect("sets a later printing's apparatus apart only on a kept row that names it", () =>
+    Effect.sync(() => {
+      const books = pioneerLine().books;
+      const setApart = books.filter(
+        (book) => book.rule === 'later printing, later apparatus set apart',
+      );
+      expect(setApart.filter((book) => (book.apparatus ?? []).length === 0)).toEqual([]);
+      expect(books.filter((book) => 'apparatus' in book && book.ruling !== 'kept')).toEqual([]);
+      expect(ruled('EW')).toEqual(['kept: later printing, later apparatus set apart']);
+      expect(ruled('GSAM')).toEqual(['kept: later printing, later apparatus set apart']);
+      expect(ruled('PH149')).toEqual([
+        "out: a compilation in the author's lifetime (front matter states it)",
+      ]);
     }),
   );
 
