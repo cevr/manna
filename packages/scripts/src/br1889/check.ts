@@ -207,9 +207,10 @@ export const leftoversOf = (paragraphs: readonly StoredText[]): readonly Leftove
 const isQuestion = (paragraph: StoredText): boolean =>
   !paragraph.heading && /^\d{1,3}\.\s.*\?\s*$/.test(paragraph.text.trim());
 
-/** On a reading's first page, a question with two paragraphs under it and
- *  the next question with none: the drop capital's column read out of
- *  order, the next question's answer filed under this one (p.497). */
+/** A question with two paragraphs under it and the next question, on the
+ *  same page, with none before a third question: a column read out of
+ *  order, the next question's answer filed under this one (p.497). A
+ *  reading's last question, which may print no answer, is not one. */
 const answerAboveIn = (paragraphs: readonly StoredText[], index: number): readonly Found[] => {
   const run = paragraphs.slice(index, index + 4);
   const [question, first, second, next] = run;
@@ -220,8 +221,7 @@ const answerAboveIn = (paragraphs: readonly StoredText[], index: number): readon
     [first, second].every((entry) => !entry.heading && !isQuestion(entry)) &&
     isQuestion(next) &&
     next.page === question.page &&
-    after.every((entry) => entry.heading || isQuestion(entry)) &&
-    paragraphs.some((entry) => entry.heading && entry.page === question.page);
+    after.some(isQuestion);
   if (!filed) return [];
   return [['answer under the question before', next.text.slice(0, 40)]];
 };
@@ -246,7 +246,11 @@ const furnitureIn = (text: string, page: number): readonly Found[] => [
   ...[text]
     .filter((whole) => /^\[?\s?\d{1,3}\s?\]?[^A-Za-z0-9]{0,3}$/.test(whole))
     .map((whole): Found => ['page number', whole]),
-  ...[...text.matchAll(/\S+\s\|(?=\s+[^\d:\s]|\s*$)/g)]
+  ...[
+    ...text.matchAll(
+      /\S+\s\|(?=\s+[^\d:\s]|\s*$)|\S+,\s\|(?=\s)|\S+\s?\?\s?[=~>]\s?[—–]|\S+\s>\s?[—–]/g,
+    ),
+  ]
     .filter(() => !/[\t\n]/.test(text))
     .map((match): Found => ['stray mark', match[0]]),
   ...[...text.matchAll(CAPITALS)]

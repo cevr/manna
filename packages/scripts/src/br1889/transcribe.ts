@@ -281,7 +281,9 @@ export const joinLines = (lines: readonly string[]): string =>
 /** OCR's habits in this book, undone: quotes read as other marks, the italic
  *  J read as F, NOTE in small capitals, a space before a stop, a lone bar
  *  read from the page's edge or a rule (none before a number, where it may
- *  be a misread 1). */
+ *  be a misread 1, unless it follows a list's comma, "men, | 181,000"), and
+ *  a mark read between a question mark and its dash, or for the question
+ *  mark ("?=—", "?>—", " >—"). */
 export const cleanText = (text: string): string =>
   text
     .replace(/^[«©*¢‘'“"\s,]+(?=[A-Za-z])/u, '“')
@@ -295,6 +297,8 @@ export const cleanText = (text: string): string =>
     .replace(/\s+([?;!:,.])(?=\s|$)/g, '$1')
     .replace(/(?<=[.?!”])(?:\s+\d{1,2}\.){3,}\s*$/, '')
     .replace(/\s\|(?=\s+[^\d:\s]|\s*$)/g, '')
+    .replace(/(?<=,)\s\|(?=\s)/g, '')
+    .replace(/\s*(?:\?\s?[=~>]|\s>)\s?(?=[—–])/g, '?')
     .replace(/\s{2,}/g, ' ')
     .trim();
 

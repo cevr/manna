@@ -7,6 +7,7 @@ import { inPrintOrder } from './turns.ts';
 import { mendOpening, wordCountsOf } from './opening.ts';
 import {
   cleanCitations,
+  cleanText,
   linesOf,
   questionHints,
   transcribeReading,
@@ -285,5 +286,19 @@ describe("a reading's first page", () => {
     ]);
     const inOrder = read.slice(0, 3);
     expect(inPrintOrder(inOrder, placed)).toBe(inOrder);
+  });
+});
+
+describe('a mark OCR read from no ink', () => {
+  test.each([
+    ['Russia, 1,519,810 men, | 181,000 horses', 'Russia, 1,519,810 men, 181,000 horses'],
+    ['marked off by the Sabbath ?=— The week.', 'marked off by the Sabbath?— The week.'],
+    ['demand the best ?>— He gives everything.', 'demand the best?— He gives everything.'],
+    ['the Scriptures >—Object, intention', 'the Scriptures?—Object, intention'],
+    ['be? — Christ and his coming', 'be? — Christ and his coming'],
+    ['p. 118. | “Alexander', 'p. 118. “Alexander'],
+    ['| 483 Years.', '| 483 Years.'],
+  ])('%s', (read, printed) => {
+    expect(cleanText(read)).toBe(printed);
   });
 });

@@ -198,6 +198,18 @@ describe("the page's art and furniture the check finds left in the text", () => 
   });
 
   test.each([
+    ['Russia, 1,519,810 men, | 181,000 horses, 2,084 cannon', true],
+    ['2. What important division of time is marked off by the Sabbath ?=— The week.', true],
+    ['2. What important division of time is marked off by the Sabbath?— The week.', false],
+    ['14. For what other reason has God a right to demand the best ?>— He gives everything.', true],
+    ['Russia, 1,519,810 men, 181,000 horses', false],
+  ] as const)('a stray mark: %s', (text, named) => {
+    expect(leftoversOf([stored(45, text)]).some((leftover) => leftover.kind === 'stray mark')).toBe(
+      named,
+    );
+  });
+
+  test.each([
     [
       'the next question’s answer under the one before',
       [
@@ -231,11 +243,21 @@ describe("the page's art and furniture the check finds left in the text", () => 
       ],
       false,
     ],
-  ] as const)("on a reading's first page, names %s", (_, texts, named) => {
-    const found = leftoversOf([
-      stored(497, 'Unity of Believers', true),
-      ...texts.map((text) => stored(497, text)),
-    ]);
+    [
+      'a reading’s last question, which prints no answer, after a note',
+      [
+        '13. Where is God to be feared?',
+        '“God is greatly to be feared.” Ps. 89:7.',
+        'Note. — It is a solemn thing.',
+        '14. Should any performance be tolerated?',
+        'Reverence in Worship',
+      ],
+      false,
+    ],
+  ] as const)('on any page, names %s', (_, texts, named) => {
+    const found = leftoversOf(
+      texts.map((text) => ({ page: 475, text, heading: text === 'Reverence in Worship' })),
+    );
     expect(found.some((leftover) => leftover.kind === 'answer under the question before')).toBe(
       named,
     );
