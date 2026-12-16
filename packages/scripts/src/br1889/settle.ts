@@ -229,8 +229,10 @@ export const locate = (mine: string, other: string): Option.Option<string> => {
     );
     const next = other.slice(end + 1).split('\n')[0] ?? '';
     const carry =
-      /^\s*(?:(?:[1-3I]\s+)?[A-Z][a-z]{1,6}[.,]?\s*)?[\w§$&|]{1,4}\s*[:;]/.test(next) &&
-      next.length < 40;
+      (/^\s*(?:(?:[1-3I]\s+)?[A-Z][a-z]{1,6}[.,]?\s*)?[\w§$&|]{1,4}\s*[:;]/.test(next) &&
+        next.length < 40) ||
+      (/\d\s*[:;]\s*$/.test(other.slice(from, end)) &&
+        /^\s*[\w§$&|]{1,3}(?:\s*[,–-]\s*[\w§$&|]{1,3})*\s*[.;]?\s*$/.test(next));
     return other.slice(from, end + Number(carry) * (1 + next.length));
   });
 };
@@ -428,7 +430,7 @@ const NEXT_CITATION = /^\s+(?:[1-3]\s+)?[A-Z][a-z]+\.?\s*\d/;
 const digitsOf = (printed: string): string =>
   printed
     .replace(/^\s*(?:[1-3I]\s*)?[A-Za-z]+\.?/, '')
-    .replace(/[IlitT|]/g, '1')
+    .replace(/[IlitrT|]/g, '1')
     .replace(/[oO]/g, '0')
     .replace(/[zZ]/g, '2')
     .replace(/[sS§$]/g, '5')
@@ -471,6 +473,19 @@ const leftOver = (text: string, mine: Placed, chosen: string): string => {
   return rest.slice(0, rest.length * Number(same));
 };
 
+/** The list items OCR garbled after a citation the settling replaces
+ *  (", ZI" after "Eze. 18:39" set to "Eze. 18:30, 31"): items of a digit or
+ *  two of the letters OCR reads for digits, to a stop or the end, at least
+ *  one with a letter; empty when there are none or the citation stays. */
+const garbledTail = (text: string, mine: Placed, chosen: string): string => {
+  const rest =
+    /^(?:\s*[,;–-]\s*(?:\d{1,3}|[oOIlirtzZS§]{1,2}|\d[oOIlirtzZS§]|[oOIlirtzZS§]\d))+(?=\s*[.;,)]|\s*$)/.exec(
+      text.slice(mine.end),
+    )?.[0] ?? '';
+  if (chosen === mine.printed || chosen.length === 0 || !/[A-Za-z§]/.test(rest)) return '';
+  return rest;
+};
+
 /** The edit that makes the transcription print `chosen` at a slot. A
  *  citation the transcription already prints near the slot is left as it
  *  is; one it lost is put in, over its garbled print when one is there. */
@@ -483,7 +498,8 @@ const editFor = (
   Option.match(slot.mine, {
     onSome: (mine) => {
       const printed = valuePrinted(chosen);
-      const to = mine.end + leftOver(text, mine, printed).length;
+      const to =
+        mine.end + (leftOver(text, mine, printed) || garbledTail(text, mine, printed)).length;
       const close = ';'.repeat(Number(printed.length > 0 && NEXT_CITATION.test(text.slice(to))));
       return Option.some({ from: mine.start, to, text: `${printed}${close}` });
     },

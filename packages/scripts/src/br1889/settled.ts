@@ -63,8 +63,8 @@ export const CITATION_LOOKS: readonly Look[] = [
   },
   {
     page: 125,
-    read: '16:13; 18:1-4',
-    chosen: '16:13; 18:1-4',
+    read: '16:13; 18:1-4, 11',
+    chosen: '16:13; 18:1-4, 11',
     saw: '"Acts 13:14, 42, 44; 16:13; 18:1–4, 11." (crops/p125-acts1314.png)',
   },
   {
@@ -132,12 +132,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: '1 Thess. 5:16',
     chosen: '1 Thess. 5:16',
     saw: '"Phil. 4:4; 1 Thess. / 5:16."',
-  },
-  {
-    page: 413,
-    read: '22:18, 19',
-    chosen: '22:18, 19',
-    saw: '"(Rev. 1:4, 11, 19; 22:18, 19)"',
   },
   {
     page: 419,
@@ -244,12 +238,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"read also Heb. 9:10."; tesseract lost it',
   },
   {
-    page: 112,
-    read: 'Ex. 20:8-11',
-    chosen: 'Ex. 20:8-11',
-    saw: '"Creative power (Ex. 20:8–11)"',
-  },
-  {
     page: 125,
     read: '',
     chosen: 'Deut. 5:22',
@@ -260,12 +248,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Acts 13:14, 42, 443',
     chosen: 'Acts 13:14, 42, 44; 16:13; 18:1-4, 11',
     saw: '"see Acts 13:14, 42, 44; 16:13; 18:1–4, 11."',
-  },
-  {
-    page: 125,
-    read: 'Rev. 1:10',
-    chosen: 'Rev. 1:10',
-    saw: '"on the Lord\'s day." Rev. 1:10.',
   },
   {
     page: 130,
@@ -334,12 +316,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"Rom. 7:7; 3:20, last clause."',
   },
   {
-    page: 244,
-    read: 'Rev. 14:9, 10',
-    chosen: 'Rev. 14:9, 10',
-    saw: '"Rev. / 14:9, 10." across the line',
-  },
-  {
     page: 258,
     read: 'John 3:1',
     chosen: '1 John 3:1',
@@ -356,12 +332,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Mark 15:1',
     chosen: 'Mark 15:1',
     saw: '"before Pilate (Mark 15:1)"',
-  },
-  {
-    page: 263,
-    read: 'James 2:9, 1',
-    chosen: 'James 2:9, 11',
-    saw: '"transgressor of the law." James 2:9, 11.',
   },
   {
     page: 267,
@@ -502,12 +472,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"the period of 1,000 years of Rev. 20:4 will follow"',
   },
   {
-    page: 421,
-    read: 'Rev. 8:10, 11',
-    chosen: 'Rev. 8:10, 11',
-    saw: '"the third trumpet (Rev. 8: / 10, 11)" across the line',
-  },
-  {
     page: 422,
     read: '',
     chosen: 'Gen. 1:2',
@@ -574,12 +538,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"John 17:11; Prov. 3:26; Ps. 91"; tesseract lost it',
   },
   {
-    page: 486,
-    read: 'Mal. 3:10',
-    chosen: 'Mal. 3:10, 11',
-    saw: '"saith the Lord of hosts." Mal. / 3:10, 11.',
-  },
-  {
     page: 498,
     read: 'Cor. 12:25',
     chosen: '1 Cor. 12:25',
@@ -614,18 +572,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'I Cor. 10:24',
     chosen: '1 Cor. 10:24',
     saw: '"Let no man seek his own." 1 Cor. 10:24.',
-  },
-  {
-    page: 521,
-    read: 'Zech. 7:9, 10',
-    chosen: 'Zech. 7:9, 10',
-    saw: '"Read also Zech. 7:9, 10."',
-  },
-  {
-    page: 526,
-    read: '1 Tim. 6:10',
-    chosen: '1 Tim. 6:10',
-    saw: '"in 1 Tim. 6:10, the English translation reads"',
   },
   {
     page: 526,
@@ -713,12 +659,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '(p. 411) "that which St. John uses in the prophecy. [Rev. 6:13.]"',
   },
   {
-    page: 419,
-    read: 'verses 9, 10',
-    chosen: 'verses 9, 10',
-    saw: '"along the streams and rivers (verses 9, 10)."',
-  },
-  {
     page: 544,
     read: '1 Peter 2:14',
     chosen: '1 Peter 2:14',
@@ -779,12 +719,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"See also 1 Cor. 15:51–54; 2 Tim. 4:7, 8."',
   },
   {
-    page: 180,
-    read: 'Heb. 10:12, 13',
-    chosen: 'Heb. 10:12, 13',
-    saw: '"Ps. 110:1, 4; Heb. 10:12, 13."',
-  },
-  {
     page: 259,
     read: 'John 17:5',
     chosen: 'John 17:5',
@@ -831,12 +765,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Col. 2:16',
     chosen: 'Col. 2:16',
     saw: '(p. 128) "— Notes on Col. 2:16."',
-  },
-  {
-    page: 413,
-    read: 'Rev. 1:4',
-    chosen: 'Rev. 1:4, 11, 19; 22:18, 19',
-    saw: '"(Rev. 1:4, 11, 19; 22:18, 19)"',
   },
 ];
 
@@ -957,6 +885,96 @@ export const PLACE_LOOKS: readonly PlaceLook[] = [
 /** The corrections the page images show. A fix applies where its wrong
  *  text stands before settling, else in the settled text. */
 export const TEXT_FIXES: readonly TextFix[] = [
+  {
+    page: 476,
+    wrong: '1 John 2',
+    right: '',
+    saw: '"in him.” 1 John 2:15." ends the answer; this paragraph is a piece of it read twice',
+  },
+  {
+    page: 476,
+    wrong: 'If any man love 2 15.',
+    right: '',
+    saw: '"If any man love the world" is in the answer above; this paragraph is a piece of it read twice',
+  },
+  {
+    page: 145,
+    wrong: 'John 11:11 Ifso,',
+    right: 'John 11:11. If so,',
+    saw: '"sleepeth”? John 11:11. If so, calling him to life"',
+  },
+  {
+    page: 188,
+    wrong: 'corner-stone.”, Eph. 2:20; 1 Cor. 3:11',
+    right: 'corner-stone.” Eph. 2:20; 1 Cor. 3:11.',
+    saw: '"the chief corner-stone.” Eph. 2:20; 1 Cor. 3:11."',
+  },
+  {
+    page: 243,
+    wrong: 'Matt. 13:39 i 39-',
+    right: 'Matt. 13:39.',
+    saw: '"the reapers are the angels.” Matt. 13:39." (the colon broke the line; the rest is its repeat)',
+  },
+  {
+    page: 255,
+    wrong: 'seen > of angels',
+    right: 'seen of angels',
+    saw: '"seen of angels, preached unto the Gentiles" (the ">" and "J)" are the border ornament)',
+  },
+  {
+    page: 255,
+    wrong: 'on in the J) world',
+    right: 'on in the world',
+    saw: '"believed on in the world, received up into glory.”"',
+  },
+  {
+    page: 255,
+    wrong: 'glory.”* 1 Tim. 3:16',
+    right: 'glory.” 1 Tim. 3:16.',
+    saw: '"received up into glory.” 1 Tim. 3:16."',
+  },
+  {
+    page: 285,
+    wrong: '1 Peter 3:18 UeRever 3y:113.',
+    right: '1 Peter 3:18.',
+    saw: '"quickened by the Spirit.” 1 Peter 3:18." (crops of p.285 in the unit dir)',
+  },
+  {
+    page: 298,
+    wrong: '3 John 2.:',
+    right: '3 John 2.',
+    saw: '"as thy soul prospereth.” 3 John 2."',
+  },
+  {
+    page: 329,
+    wrong: 'Rom. 10:17. £329]',
+    right: 'Rom. 10:17.',
+    saw: '"by the word of God.” Rom. 10:17." ([329] is the folio)',
+  },
+  {
+    page: 404,
+    wrong: 'Matt. 21:40-44° 1 Peter',
+    right: 'Matt. 21:40-44; 1 Peter',
+    saw: '"See Matt. 21:40-44; 1 Peter 2:4-7."',
+  },
+  {
+    page: 433,
+    wrong: 'Verse 17. 28',
+    right: 'Verse 17.',
+    saw: '"thy life.” Verse 17." (28 is the signature mark at the foot)',
+  },
+  {
+    page: 477,
+    wrong: 'Mark 13:33-37? 33-37.',
+    right: 'Mark 13:33-37.',
+    saw: '"Watch.” Mark 13:33-37."',
+  },
+  {
+    page: 483,
+    wrong: '(§.) for the healing',
+    right: '(5.) for the healing',
+    saw: '"(5.) for the healing of the sick"',
+  },
   {
     page: 325,
     wrong: 'James 5:13 -',
@@ -1249,7 +1267,7 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: 'Earthly kingdoms given Wicked raised',
     whole: 'table',
     right:
-      'Diagram of the Seven Trumpets.\nFirst Trumpet: A. D. 395. Goths. Alaric. 33 years.\nSecond Trumpet: 428. Vandals. Genseric. 40 years.\nThird Trumpet: 468. Huns. Attila. 11 years.\nFourth Trumpet: 479. Heruli. Odoacer. 141 years.\nFifth Trumpet, or First Woe: 620. Saracens. Mohammed. 679 years. July 27, 1299. Othman. 150 years.\nSixth Trumpet, or Second Woe: July 27, 1449. Turks. Four Sultanies. 391 years and 15 days.\nMessage of Rev. 10: Aug. 11, 1840. “Time no longer.” ‘Quickly.’ 4 years.\nSeventh Trumpet, or Third Woe: 1844. Anger of Nations. Wrath of God. Investigative Judgment. Plagues. Indefinite.\nThe End: Earthly kingdoms given to Christ. Rev. 11:15. Righteous raised. 1 Thess. 4. Earth Desolate. Saints Judge the Wicked Dead. 1,000 years of Rev. 20.\nWicked raised and destroyed. Rev. 20:9. 2 Peter 3:13. New Earth. Saints’ Home. Eternity.',
+      'Diagram of the Seven Trumpets.\nFirst Trumpet\tA. D. 395.\tGoths.\tAlaric.\t33 years.\nSecond Trumpet\t428.\tVandals.\tGenseric.\t40 years.\nThird Trumpet\t468.\tHuns.\tAttila.\t11 years.\nFourth Trumpet\t479.\tHeruli.\tOdoacer.\t141 years.\nFifth Trumpet, or First Woe\t620.\tSaracens.\tMohammed.\t679 years.\tJuly 27, 1299.\tOthman.\t150 years.\nSixth Trumpet, or Second Woe\tJuly 27, 1449.\tTurks.\tFour Sultanies.\t391 years and 15 days.\nMessage of Rev. 10.\tAug. 11, 1840.\t“Time no longer.”\t‘Quickly.’\t4 years.\nSeventh Trumpet, or Third Woe\t1844.\tAnger of Nations.\tWrath of God.\tInvestigative Judgment.\tPlagues.\tIndefinite.\nThe End\tEarthly kingdoms given to Christ. Rev. 11:15.\tRighteous raised. 1 Thess. 4.\tEarth Desolate.\tSaints Judge the Wicked Dead.\t1,000 years of Rev. 20.\nWicked raised and destroyed. Rev. 20:9.\t2 Peter 3:13.\tNew Earth.\tSaints’ Home.\tEternity.',
     saw: 'the diagram of the seven trumpets (p. 418), read column by column from the image; OCR ran its columns together',
   },
   {
@@ -1283,12 +1301,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: 'under 1 Peter 214.',
     right: 'under 1 Peter 2:14.',
     saw: '"Commentary, under 1 Peter 2:14."',
-  },
-  {
-    page: 17,
-    wrong: 'Verses 10, Il.',
-    right: 'Verses 10, 11.',
-    saw: '"Verses 10, 11." (OCR read 11 as Il)',
   },
   {
     page: 547,
@@ -1957,7 +1969,7 @@ export const PAGE_READS: readonly PageRead[] = [
     paragraphs: [
       {
         kind: 'table',
-        text: 'Diagram of Eight Prominent Lines of Prophecy.\nKingdoms: Babylon, Dan. 2:38, B. C. 606. Medo-Persia, Dan. 2:39, 538. Grecia, Dan. 8:21, 331. Rome, Dan. 2:40; Luke 2:1, 161; A. D. 31. Ten Kingdoms of Western Europe, Dan. 2:41-43; 7:24, 351 and 483. The End: Christ comes. Earthly kingdoms cease. Dan. 2:44; 7:27.\n1260 Years Papal Supremacy: Dan. 7:25; Rev. 13:5, 538 to 1798. Body of Beast destroyed. Dan. 7:11.\nUnited States: Rev. 13:11-17, 1776.\n7 Trumpets, Rev. 8 and 9: First four trumpets, 225 years, 395 to 620. Fifth trumpet, 1st Woe, 679 years, to July 27, 1299, and 150 years, to July 27, 1449. Sixth trumpet, 2d Woe, 391 years and 15 days, to Aug. 11, 1840; 4 years, to 1844. Seventh trumpet, 3d Woe.\nThree Messages: Rev. 14:6-12.\n7 Seals, Rev. 6: 1 White, from 31; 2 Red, 100; 3 Black, 323; 4 Pale, 538; 5 Reformation, 1517; 6, 1755, 1780, 1833; 7th Seal, Rev. 8:1, 2.\n7 Churches, Rev. 2 and 3: 1 Ephesus, to 100; 2 Smyrna, to 323; 3 Pergamos, to 538; 4 Thyatira, to 1798; 5 Sardis, to 1833; 6 Philadelphia, to 1844; 7 Laodicea.\nThe 2300 Years and its Divisions, Dan. 8:14: from B. C. 457, 483 years, 69 weeks, Dan. 9:24-27, to A. D. 27; 7 yrs, 1 wk, A. D. 27 to A. D. 34, the cross at A. D. 31; 1810 years, to 1844. Investigative Judgment. Cleansing of Sanctuary.\nThe End: Righteous dead raised. 1 Thess. 4:16. Righteous living translated. Satan bound. Rev. 20:2. 1000 years. Earth desolate. Saints in heaven judge the wicked dead. Rev. 20:4. New Jerusalem descends. Satan loosed, wicked raised and destroyed. New Earth. Eternity.',
+        text: 'Diagram of Eight Prominent Lines of Prophecy.\nKingdoms\tBabylon. Dan. 2:38.\tB. C. 606.\tMedo-Persia. Dan. 2:39.\t538.\tGrecia. Dan. 8:21.\t331.\tRome. Dan. 2:40. Luke 2:1.\t161.\tA. D. 31.\tTen Kingdoms of Western Europe. Dan. 2:41-43; 7:24.\t351 and 483.\tThe End: Christ comes. Earthly kingdoms cease. Dan. 2:44; 7:27.\n1260 Years Papal Supremacy\tDan. 7:25; Rev. 13:5.\t538 to 1798.\tBody of Beast destroyed. Dan. 7:11.\nUnited States\tRev. 13:11-17.\t1776.\n7 Trumpets. Rev. 8 and 9.\tFirst four trumpets, 225 years, 395 to 620.\tFifth trumpet, 1st Woe, 679 years, to July 27, 1299, and 150 years, to July 27, 1449.\tSixth trumpet, 2d Woe, 391 years and 15 days, to Aug. 11, 1840; 4 years, to 1844.\tSeventh trumpet, 3d Woe.\nThree Messages. Rev. 14:6-12.\n7 Seals. Rev. 6.\t1 White, from 31\t2 Red, 100\t3 Black, 323\t4 Pale, 538\t5 Reformation, 1517\t6, 1755, 1780, 1833\t7th Seal. Rev. 8:1, 2.\n7 Churches. Rev. 2 and 3.\t1 Ephesus, to 100\t2 Smyrna, to 323\t3 Pergamos, to 538\t4 Thyatira, to 1798\t5 Sardis, to 1833\t6 Philadelphia, to 1844\t7 Laodicea.\nThe 2300 Years and its Divisions. Dan. 8:14.\tFrom B. C. 457, 483 years, 69 weeks. Dan. 9:24-27.\tTo A. D. 27; 7 yrs, 1 wk, A. D. 27 to A. D. 34, the cross at A. D. 31.\t1810 years, to 1844.\tInvestigative Judgment. Cleansing of Sanctuary.\nThe End\tRighteous dead raised. 1 Thess. 4:16.\tRighteous living translated.\tSatan bound. Rev. 20:2.\t1000 years. Earth desolate. Saints in heaven judge the wicked dead. Rev. 20:4.\tNew Jerusalem descends. Satan loosed, wicked raised and destroyed. New Earth. Eternity.',
       },
     ],
   },

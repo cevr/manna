@@ -84,7 +84,10 @@ export type FindingKind =
   | 'relative elsewhere'
   | 'relative with no anchor'
   | 'book named in words'
-  | 'relative unlinked';
+  | 'relative unlinked'
+  | 'garbled tail'
+  | 'link wider than the print'
+  | 'link narrower than the print';
 
 /** A place the check finds, with what it saw. */
 export interface Finding {
@@ -690,6 +693,71 @@ const placeFindings = (
   });
 };
 
+/** Letters OCR reads for a digit, alone where a number stands ("ro" for 10,
+ *  "I" for 1, "S" for 5). */
+const DIGIT_LETTERS = String.raw`(?:ro|to|io|II|ll|lI|Il|\d[oOIlz]|[oOIlz]\d|[lIOSBoiz§])`;
+const TAIL_COLON = new RegExp(String.raw`^\s?:\s*(?:$|[.,;]|${DIGIT_LETTERS}(?=\s*[,.;:\d]|\s*$))`);
+const TAIL_LETTERS = new RegExp(
+  String.raw`^\s?[,;–-]\s?(?:\d{1,3}\s?:\s?)?${DIGIT_LETTERS}(?=\s*[,.;)]|\s*$)`,
+);
+const TAIL_OPEN = /^(?:\s?[,:;°]\s*|(?:\s?[.,:;°]){2,}\s*|\.\s+\d{1,3}|)$/;
+const TAIL_INTO_WORD = /^ ?[A-Z][a-z]/;
+
+/** What stands right after each citation when OCR left part of it
+ *  unsettled: a chapter's colon with no verse after it ("Eze. 18:"), a
+ *  letter where a verse's digits stand ("Luke 2: to, 11.", "Jonah 3:8, 10,
+ *  ro.", "John 1:10, 11: ro, 11."), the paragraph ending on a comma or a colon or specks,
+ *  with no stop, or a stray number after its stop ("Verse 17. 28"), a number run
+ *  into the next word as a chart's cells are ("Rev. 6: 1 White"), or a
+ *  colon spaced from its verse, which no settled citation keeps. */
+const tailFindings = (text: string, printed: readonly Printed[]): [FindingKind, string][] =>
+  printed.flatMap((citation): [FindingKind, string][] => {
+    const after = text.slice(citation.end, citation.end + 16);
+    const shown = `${citation.printed}${after.slice(0, 10)}`;
+    const ends = /\d$/.test(citation.printed);
+    if (
+      TAIL_COLON.test(after) ||
+      TAIL_LETTERS.test(after) ||
+      TAIL_OPEN.test(text.slice(citation.end)) ||
+      (ends && !citation.relative && TAIL_INTO_WORD.test(after)) ||
+      /\d:\s\d/.test(citation.printed)
+    )
+      return [['garbled tail', shown]];
+    return [];
+  });
+
+/** A link whose text holds numbers beyond the citation the text prints
+ *  ("Dan. 2:39, 538" over "Dan. 2:39"), or a printed citation whose numbers
+ *  run past every link over it ("Rev. 8 and 9" linked as "Rev. 8"). */
+const spanFindings = (
+  text: string,
+  printed: readonly Printed[],
+  links: readonly Link[],
+): [FindingKind, string][] =>
+  links.flatMap((link): [FindingKind, string][] => {
+    const over = printed.filter((citation) => overlaps(citation, link));
+    if (over.length === 0) return [];
+    const findings: [FindingKind, string][] = [];
+    const last = Math.max(...over.map((citation) => citation.end));
+    if (link.end > last && /\d/.test(text.slice(last, link.end)))
+      findings.push([
+        'link wider than the print',
+        `${text.slice(link.start, link.end)} → ${link.titleText}`,
+      ]);
+    for (const citation of over) {
+      const rest = text.slice(link.end, citation.end);
+      const covered = links.some(
+        (other) => other !== link && overlaps(other, { start: link.end, end: citation.end }),
+      );
+      if (citation.end > link.end && /\d/.test(rest) && !covered)
+        findings.push([
+          'link narrower than the print',
+          `${citation.printed} → ${link.titleText} over "${text.slice(link.start, link.end)}"`,
+        ]);
+    }
+    return findings;
+  });
+
 /** The findings of one paragraph; `earlier` is the explicit citations of
  *  the paragraphs before it in its question. */
 const checkParagraph = (
@@ -716,6 +784,8 @@ const checkParagraph = (
     ...neighbourFindings(text, printed),
     ...nameFindings(text),
     ...placeFindings(text, printed, links, earlier, verseOf),
+    ...tailFindings(text, printed),
+    ...spanFindings(text, printed, links),
   ];
   const seen = new Set<string>();
   return all.flatMap(([kind, token]) => {
@@ -741,10 +811,6 @@ const OTHER_WORK = 'a chapter of another work, which the reader takes for a rela
 
 /** The findings the page explains: none of them is a fault of the transcription. */
 export const EXPLAINED: readonly Explained[] = [
-  {
-    page: 428,
-    why: 'the chart of the trumpets prints dates beside its citations ("Dan. 2:39, 538" is 538 B.C.); the reader reads each cell alone',
-  },
   { page: 320, token: '5:20', why: 'a clock time: "There is one at 5:20"' },
   {
     page: 513,
@@ -782,24 +848,6 @@ export const EXPLAINED: readonly Explained[] = [
   { page: 422, token: 'chap. 46', why: `${OTHER_WORK}: Gibbon's Rome, chap. 46` },
   { page: 423, token: 'chap. 57', why: `${OTHER_WORK}: Gibbon's Rome, chap. 57` },
   { page: 424, token: 'chap. 57', why: `${OTHER_WORK}: Gibbon's Rome, chap. 57` },
-  {
-    page: 392,
-    kind: 'verses differ',
-    token: 'missing 27:11:37',
-    why: 'the page prints "verses 36 and 37"; the reader links a relative "verses 36 and 37" as verse 36 alone',
-  },
-  {
-    page: 424,
-    kind: 'verses differ',
-    token: 'missing 66:9:13',
-    why: 'the page prints "verses 12 and 13"; the reader links a relative "verses 12 and 13" as verse 12 alone',
-  },
-  {
-    page: 522,
-    kind: 'verses differ',
-    token: 'missing 65:1:1',
-    why: 'the page prints "Jude 11-13"; the reader links a range in a book of one chapter as its first verse alone',
-  },
   {
     page: 22,
     kind: 'book named in words',
@@ -846,6 +894,54 @@ const explains = (entry: Explained, finding: Finding): boolean =>
   entry.page === finding.page &&
   (entry.kind ?? finding.kind) === finding.kind &&
   finding.token.startsWith(entry.token ?? '');
+
+/** A link the reader in packages/core narrows where the page prints a
+ *  citation right: its first verse is right and its span short ("verses 12
+ *  and 13" stored as verse 12). Each is keyed by its paragraph, the form the
+ *  page prints and the links stored over it today, so a changed text, a
+ *  changed link or a new case fails the point; the reader is to be fixed. */
+interface Narrowed {
+  readonly refcode: string;
+  readonly printed: string;
+  readonly stored: string;
+}
+
+/** The links the reader narrows, by printed shape: "X and Y" of verses, and
+ *  a range in a book of one chapter. */
+export const NARROWED: readonly Narrowed[] = [
+  {
+    refcode: 'BRHC89 392.6',
+    printed: 'verses 36 and 37',
+    stored: 'Daniel 11:36 over "36"; verses 27:11:36',
+  },
+  {
+    refcode: 'BRHC89 424.3',
+    printed: 'verses 12 and 13',
+    stored: 'Revelation 9:12 over "12"; verses 66:9:12',
+  },
+  {
+    refcode: 'BRHC89 522.4',
+    printed: 'Jude 11-13',
+    stored: 'Jude 1:11 over "Jude 11-13"; verses 65:1:11',
+  },
+];
+
+/** The links stored over the first place a paragraph prints `printed`, and
+ *  the verses it holds in their books, as one line. */
+export const storedOver = (paragraph: StoredParagraph, printed: string): string => {
+  const at = paragraph.text.indexOf(printed);
+  if (at < 0) return '';
+  const over = linksOf(paragraph.nodes, paragraph.text).filter((link) =>
+    overlaps(link, { start: at, end: at + printed.length }),
+  );
+  const books = new Set(over.map((link) => link.title.book));
+  const verses = paragraph.verses
+    .filter((verse) => books.has(verse.book))
+    .map((verse) => `${String(verse.book)}:${String(verse.chapter)}:${String(verse.verse)}`);
+  return `${over.map((link) => `${link.titleText} over "${paragraph.text.slice(link.start, link.end)}"`).join('; ')}; verses ${verses.join(', ')}`;
+};
+
+const NARROWING: readonly FindingKind[] = ['verses differ', 'link narrower than the print'];
 
 /** The explanation of a finding, if the page gives one. */
 export const explanationOf = (finding: Finding): Option.Option<string> =>
@@ -918,12 +1014,23 @@ export const citationPoint = (
   const why = (finding: Finding) => Option.getOrElse(explanationOf(finding), () => '');
   const owed = (finding: Finding) =>
     EXPLAINED.some((entry) => entry.owed === true && explains(entry, finding));
+  const byRef = new Map(paragraphs.map((paragraph) => [paragraph.refcode, paragraph]));
+  const narrows = (entry: Narrowed, finding: Finding) =>
+    entry.refcode === finding.refcode &&
+    NARROWING.includes(finding.kind) &&
+    Option.match(Option.fromNullishOr(byRef.get(finding.refcode)), {
+      onNone: () => false,
+      onSome: (paragraph) => storedOver(paragraph, entry.printed) === entry.stored,
+    });
+  const isNarrowed = (finding: Finding) => NARROWED.some((entry) => narrows(entry, finding));
   const left = findings.filter(
     (finding) => finding.kind === 'relative unlinked' && why(finding).length === 0,
   );
   const open = findings.filter(
-    (finding) => finding.kind !== 'relative unlinked' && why(finding).length === 0,
+    (finding) =>
+      finding.kind !== 'relative unlinked' && why(finding).length === 0 && !isNarrowed(finding),
   );
+  const narrowed = findings.filter(isNarrowed);
   const wrong = findings.filter(owed);
   const explained = findings.filter((finding) => why(finding).length > 0 && !owed(finding));
   const kinds = [...new Set(open.map((finding) => finding.kind))].map(
@@ -931,11 +1038,14 @@ export const citationPoint = (
   );
   const ordinals = ordinalsOf(paragraphs);
   const unused = EXPLAINED.filter((entry) => !findings.some((finding) => explains(entry, finding)));
+  const unusedNarrowed = NARROWED.filter(
+    (entry) => !narrowed.some((finding) => narrows(entry, finding)),
+  );
   return {
     title: 'citations, read apart from the reader and held against the stored links',
-    ok: open.length === 0 && unused.length === 0,
+    ok: open.length === 0 && unused.length === 0 && unusedNarrowed.length === 0,
     lines: [
-      `${String(paragraphs.length)} paragraphs; findings ${String(open.length)} unexplained (${kinds.join(', ') || 'none'}), ${String(explained.length)} explained by the page, ${String(wrong.length)} known wrong links owed to the reader, ${String(left.length)} relative citations left unlinked`,
+      `${String(paragraphs.length)} paragraphs; findings ${String(open.length)} unexplained (${kinds.join(', ') || 'none'}), ${String(explained.length)} explained by the page, ${String(wrong.length)} known wrong links owed to the reader, ${String(NARROWED.length - unusedNarrowed.length)} links narrowed by the reader, ${String(left.length)} relative citations left unlinked`,
       ...open.map((finding) => `  ${finding.refcode} ${finding.kind}: ${finding.token}`),
       ...explained.map(
         (finding) =>
@@ -948,6 +1058,13 @@ export const citationPoint = (
       `known wrong links owed to the reader (each one listed; a second one fails the point unless listed): ${String(wrong.length)}`,
       ...wrong.map(
         (finding) => `  ${finding.refcode} ${finding.kind}: ${finding.token}: ${why(finding)}`,
+      ),
+      `narrowed by the reader: first verse right, span short (each one keyed by its paragraph, its printed form and its stored links): ${String(NARROWED.length - unusedNarrowed.length)}`,
+      ...NARROWED.filter((entry) => !unusedNarrowed.includes(entry)).map(
+        (entry) => `  ${entry.refcode}: ${entry.printed} → ${entry.stored}`,
+      ),
+      ...unusedNarrowed.map(
+        (entry) => `  unused narrowing ${entry.refcode}: ${entry.printed} → ${entry.stored}`,
       ),
       `relative citations left unlinked, no evidence on the page placing them: ${String(left.length)}`,
       ...left.map((finding) => `  ${finding.refcode}: ${finding.token}`),

@@ -81,6 +81,63 @@ describe('the citation check', () => {
     ]);
   });
 
+  test('names a citation OCR left unsettled after it, and a link past or short of the print', () => {
+    expect(
+      kinds([
+        paragraph(
+          [text('“Turn ye.” '), link('Ezekiel 18:1', 'Eze. 18'), text(':')],
+          range(26, 18, 1),
+        ),
+        paragraph(
+          [text('“Tidings.” '), link('Luke 2:1', 'Luke 2'), text(': to, 11.')],
+          range(42, 2, 1),
+        ),
+        paragraph(
+          [text('“His own.” '), link('John 1:10', 'John 1:10'), text(', 11: ro, 11.')],
+          range(43, 1, 10),
+        ),
+        paragraph(
+          [text('“The rock.” '), link('1 Corinthians 10:2', '1 Cor. 10:2-4'), text('.,')],
+          range(46, 10, 2, 4),
+        ),
+        paragraph(
+          [text('Seals\t'), link('Revelation 6:1', 'Rev. 6: 1'), text(' White, from 31')],
+          range(66, 6, 1),
+        ),
+        paragraph(
+          [text('United States, '), link('Revelation 13:11', 'Rev. 13:11-17. 1776'), text('.')],
+          range(66, 13, 11, 17),
+        ),
+        paragraph(
+          [text('Is stated in verses '), link('Revelation 9:12', '12'), text(' and 13?')],
+          range(66, 9, 12),
+        ),
+      ])
+        .map(([kind]) => kind)
+        .filter((kind) => kind === 'garbled tail' || String(kind).startsWith('link ')),
+    ).toEqual([
+      'garbled tail',
+      'garbled tail',
+      'garbled tail',
+      'garbled tail',
+      'garbled tail',
+      'link wider than the print',
+      'link narrower than the print',
+    ]);
+    expect(
+      kinds([
+        paragraph(
+          [text('the year of jubilee (Num. '), link('Numbers 24:17', '24:17'), text(') to appear')],
+          range(4, 24, 17),
+        ),
+        paragraph(
+          [text('Christ said: '), link('Luke 17:34', 'Luke 17:34'), text(': “I tell you.”')],
+          range(42, 17, 34),
+        ),
+      ]).filter(([kind]) => kind === 'garbled tail'),
+    ).toEqual([]);
+  });
+
   test('reads a citation as the page prints it, apart from the reader', () => {
     expect(
       printedCitations('Rom. 8:11; Acts 2:24, and 1 Thess. 4:16, 17. Vol. 4:310').map((found) => [

@@ -4,7 +4,13 @@ import { Option } from 'effect';
 import fixture from './fixture/pages-162-164.json' with { type: 'json' };
 import type { BookPage } from './layout.ts';
 import { mendOpening, wordCountsOf } from './opening.ts';
-import { linesOf, transcribeReading, vocabularyOf, type PageLine } from './transcribe.ts';
+import {
+  cleanCitations,
+  linesOf,
+  transcribeReading,
+  vocabularyOf,
+  type PageLine,
+} from './transcribe.ts';
 
 const pages: readonly BookPage[] = fixture.pages.map((page) => ({
   page: page.page,
@@ -153,5 +159,15 @@ describe('mendOpening', () => {
         counts,
       ),
     ).toBe('1. When man had been created from the dust, what did he become?');
+  });
+});
+
+describe('a citation OCR misread', () => {
+  test('reads the letters OCR prints for a verse number as its digits', () => {
+    expect(cleanCitations('Christ the Lord.” Luke 2: to, 11.')).toBe(
+      'Christ the Lord.” Luke 2:10, 11.',
+    );
+    expect(cleanCitations('“With flesh.” Verses 10, Il.')).toBe('“With flesh.” Verses 10, 11.');
+    expect(cleanCitations('“Did sit.” Dan. 7:9, Io.')).toBe('“Did sit.” Dan. 7:9, 10.');
   });
 });

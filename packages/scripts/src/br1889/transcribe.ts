@@ -304,7 +304,7 @@ export const cleanCitations = (text: string): string =>
     .replace(/(?<![A-Za-z])([A-Z][a-z]{1,6})(\.?)(?=\d{1,3}:\d)/g, '$1$2 ')
     .replace(
       new RegExp(
-        `(${BOOK_NAME})\\s+(${NUMBER_TOKEN})\\s*([:;+])\\s*(${NUMBER_TOKEN})(?![A-Za-z])`,
+        `(${BOOK_NAME})\\s+(${NUMBER_TOKEN})\\s*([:;+])\\s*(${NUMBER_TOKEN}|[rt][oO](?=\\s*[,.;:\\-–]))(?![A-Za-z])`,
         'g',
       ),
       (
@@ -329,6 +329,14 @@ export const cleanCitations = (text: string): string =>
         const v = citationNumber(verse);
         if (Number.isNaN(v)) return whole;
         return `${word} ${String(v)}`;
+      },
+    )
+    .replace(
+      /((?:\d{1,3}\s?:\s?|[Vv]erses?\s)\d{1,3}(?:\s?[,–-]\s?\d{1,3})*\s?[,–-]\s?)([\d]?[oOIlirtz][\doOIlirtz]?)(?=\s*[.;,)]|\s*$)/g,
+      (whole, head: string, token: string) => {
+        const n = citationNumber(token);
+        if (Number.isNaN(n)) return whole;
+        return `${head}${String(n)}`;
       },
     )
     .replace(/(\d)\s*:\s+(?=\d)/g, '$1:')
@@ -673,6 +681,16 @@ const asked = (lines: readonly string[]): readonly string[] =>
     return line.replace(/\s+P\s*$/, '?').replace(/\?[,.]\s*$/, '?');
   });
 
+/** Whether `block` holds the verses of a citation the open paragraph's last
+ *  line breaks after its chapter ("Eze. 18 :" over "30, 31."): its first
+ *  line is numbers alone, which the sequence would take for a stray question
+ *  number. */
+const endsInBrokenCitation = (open: Pending, block: Block): boolean =>
+  /[A-Za-z]\.?\s*[\doOIlirtz]{1,3}\s*[:;]\s*$/.test(open.lines.at(-1) ?? '') &&
+  /^\s*[\doOIlirtzZS§]{1,3}(?:\s*[,–-]\s*[\doOIlirtzZS§]{1,3})*\s*[.;]?\s*$/.test(
+    block.lines[0] ?? '',
+  );
+
 /** Writes a numbered block as the next question when its number fits the
  *  sequence; false when it does not, a stray number noted. */
 const takeNumbered = (writer: Writer, at: number, block: Block, entry: Head): boolean => {
@@ -851,6 +869,10 @@ export const transcribeReading = (
   }
   for (const [at, block] of rest.entries()) {
     const entry = writer.heads[at] ?? headOf(block, hints);
+    if (Option.isSome(writer.previous) && endsInBrokenCitation(writer.previous.value, block)) {
+      writer.previous.value.lines.push(...block.lines);
+      continue;
+    }
     if (entry.isNumbered && takeNumbered(writer, at, block, entry)) continue;
     takeBlock(writer, block, entry.head);
   }

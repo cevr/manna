@@ -329,8 +329,13 @@ const applyFixes = <P extends LocalParagraph>(
   const out = [...paragraphs];
   const unused: TextFix[] = [];
   for (const fix of fixes) {
+    const whole =
+      fix.right.length === 0 &&
+      out.some((paragraph) => paragraph.page === fix.page && paragraph.text === fix.wrong);
     const at = out.findIndex(
-      (paragraph) => paragraph.page === fix.page && paragraph.text.includes(fix.wrong),
+      (paragraph) =>
+        paragraph.page === fix.page &&
+        (paragraph.text === fix.wrong || (!whole && paragraph.text.includes(fix.wrong))),
     );
     const found = out[at];
     if (!found) {
@@ -502,8 +507,10 @@ const settleAll = (
 /** A paragraph's text with the stray marks OCR leaves at a quotation's or a
  *  citation's end taken out: a question mark read after a closing quote
  *  ("far better.”? Verse 23"), a doubled stop or a stop and semicolon after
- *  a paragraph's last citation ("Dan. 1:6..;"), a comma after a question's
- *  mark; a book's number read as a Roman numeral (the face's old-style 1,
+ *  a paragraph's last citation ("Dan. 1:6..;"), specks after it set to the
+ *  stop the page prints ("Rom. 7:9.:", "Gal. 3:29, °"), the stop put back
+ *  after it ("Dan. 7:9, 10"), a signature mark read after the last stop
+ *  ("Verse 17. 28"), a comma after a question's mark; a book's number read as a Roman numeral (the face's old-style 1,
  *  "I Peter 1:5") set as the Arabic numeral. */
 const tidy = (text: string): string =>
   text
@@ -526,6 +533,12 @@ const tidy = (text: string): string =>
     .replace(/([.?!\]])[.,;:]*;$/, '$1')
     .replace(/(\d)[.,;:]*;[.,;:]*$/, '$1.')
     .replace(/(\d)\.\.(?=\s|$)/g, '$1.')
+    .replace(
+      /((?:\d{1,3}:\d{1,3}|[Vv]erses?\s\d{1,3})(?:\s?[-–,]\s?\d{1,3})*\)?)(?:\s?[.,:;°]){1,4}$/,
+      '$1.',
+    )
+    .replace(/((?:\d{1,3}:\d{1,3}|[Vv]erses?\s\d{1,3})(?:\s?[-–,]\s?\d{1,3})*)$/, '$1.')
+    .replace(/([.?!][”’]?)\s+\d{1,2}$/, '$1')
     .replace(/\?[,.]$/, '?')
     .replace(/(?<=\d)(,\s?|-)(\d{1,3})\1\2(?!\d)/g, '$1$2')
     .replace(
