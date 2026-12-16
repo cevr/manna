@@ -73,8 +73,16 @@ A chapter in Roman numerals after a book's name ("Dan. viii. 14", "Rev. xiv.
 with the book's full name, as the platform prints the same citations in the
 Present Truth volumes it linked ("Daniel 8:14", "Revelation 14:6-12", "Daniel
 8:13, 14; 9:24"; "Psalm 23:1" for one psalm); the report counts these
-conversions. Roman numerals anywhere else stay as printed; a Roman chapter with
-no book ("chap. xii. 5", "chap. lxii") goes to the unread report.
+conversions. A Roman chapter with no verse after the book ("Ps. xxiii.", "Isa.
+liii., liv.", "Acts ix., we") is the whole chapter, read as "Ps. 23" is and
+written "Psalm 23", "Isaiah 53, 54", "Acts 9, we"; its full stop stays when it
+ends the sentence ("Deut. xxx. There" is "Deuteronomy 30. There"). Only a
+well-formed numeral in lower case is a chapter: upper case after a word is the
+pronoun or a king's number ("Mark I said", "Job I am", "Charles I."), and
+"civil" is a word. A Roman chapter the book does not have ("Ps. cli.", "Mark
+xx.") and a range of Roman chapters ("Isa. xl.-xlvi.") go to the unread
+report. Roman numerals anywhere else stay as printed; a Roman chapter with no
+book ("chap. xii. 5", "chap. lxii") goes to the unread report.
 
 A citation is **relative** when it prints no book: "Verse 31", "ver. 9", "vs.
 3-5", "v.9", "Key-verse, 6" (a verse), "chap. 5:3", "Ch 15:7", "chapter 7" (a

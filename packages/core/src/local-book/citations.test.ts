@@ -340,6 +340,59 @@ describe('the forms the measurement taught', () => {
     expect(titles('the people.”-9:1, 2.')).toEqual([[], ['9:1, 2']]);
   });
 
+  it('reads a Roman chapter with no verse after a book as the whole chapter, written in Arabic', () => {
+    const read = (text: string) => {
+      const reading = readCitations(text, Option.none());
+      return [
+        reading.nodes
+          .map((node) => {
+            if (node._tag === 'Text') return node.text;
+            if (node._tag === 'ScriptureRef')
+              return `[${node.children.map((child) => Option.getOrElse(Option.liftPredicate(child, (at) => at._tag === 'Text').pipe(Option.map((at) => at.text)), () => '')).join('')}|${node.title}]`;
+            return '';
+          })
+          .join(''),
+        reading.unread,
+        reading.citations.filter((citation) => citation.converted).length,
+      ];
+    };
+    const table: readonly (readonly [string, string, readonly string[], number])[] = [
+      ['Read Ps. xxiii. and rest.', 'Read [Psalm 23|Psalms 23:1] and rest.', [], 1],
+      [
+        'Read the whole of Deut. xxx. There',
+        'Read the whole of [Deuteronomy 30|Deuteronomy 30:1]. There',
+        [],
+        1,
+      ],
+      ['in Acts ix., we are told', 'in [Acts 9|Acts 9:1], we are told', [], 1],
+      ['thy fellows. Ps. xlv.', 'thy fellows. [Psalm 45|Psalms 45:1].', [], 1],
+      ['(Lev. xvi.), an', '([Leviticus 16|Leviticus 16:1]), an', [], 1],
+      ['seen. 2 Chron. xxvi.', 'seen. [2 Chronicles 26|2 Chronicles 26:1].', [], 1],
+      ['Job xxiii. 10; John xiv. And', '[Job 23:10|Job 23:10]; [John 14|John 14:1]. And', [], 2],
+      [
+        'the mark. Eze. viii., ix. In',
+        'the mark. [Ezekiel 8|Ezekiel 8:1], [9|Ezekiel 9:1]. In',
+        [],
+        2,
+      ],
+      ['Isa. liii., liv., and more', '[Isaiah 53|Isaiah 53:1], [54|Isaiah 54:1], and more', [], 2],
+      ['Ps. 23 and', '[Ps. 23|Psalms 23:1] and', [], 0],
+      ['Isa. xl.-xlvi. tell', 'Isa. xl.-xlvi. tell', ['Isa. xl.-xlvi.'], 0],
+      ['Ps. cli. and', 'Ps. cli. and', ['Ps. cli.'], 0],
+      ['Mark xx. and', 'Mark xx. and', ['Mark xx.'], 0],
+      ['Mark I said', 'Mark I said', [], 0],
+      ['John C. Smith', 'John C. Smith', [], 0],
+      ['Job I am', 'Job I am', [], 0],
+      ['Acts I. Then', 'Acts I. Then', [], 0],
+      ['Charles I. reigned', 'Charles I. reigned', [], 0],
+      ['Job civil. no', 'Job civil. no', [], 0],
+      ['Book iii.) says', 'Book iii.) says', [], 0],
+    ];
+    expect(table.map(([text]) => read(text))).toEqual(
+      table.map(([, stored, unread, converted]) => [stored, unread, converted]),
+    );
+  });
+
   it('reports a relative citation that only follows an explicit one with the verse it suggests, and links it once its place is declared', () => {
     const candidates = (text: string) =>
       readCitations(text, Option.none()).unlinked.map((entry) => [

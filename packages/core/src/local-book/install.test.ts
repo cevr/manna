@@ -383,10 +383,11 @@ describe('local books', () => {
             text: 'Gen. 1:1. “And Enos lived ninety years, and begat Cainan.” v. 9.',
           },
           { page: 2, kind: 'paragraph', text: 'As before, verse 3.' },
+          { page: 2, kind: 'paragraph', text: 'Read Ps. xxiii. and rest.' },
         ],
       };
       const dry = yield* addLocalBook(book, { dryRun: true });
-      expect(dry.converted).toBe(1);
+      expect(dry.converted).toBe(2);
       expect(dry.unlinked.map((entry) => entry.printed)).toEqual(['verse 3']);
       yield* addLocalBook(book, { dryRun: false });
       const rows = yield* sql<{ content_text: string; nodes_json: string }>`
@@ -396,7 +397,9 @@ describe('local books', () => {
         ['Daniel 8:13'],
         ['Genesis 1:1', 'Genesis 5:9'],
         [],
+        ['Psalms 23:1'],
       ]);
+      expect(rows[3]?.content_text).toBe('Read Psalm 23 and rest.');
     }).pipe(Effect.provide(database())));
 
   test('a dry run, a refused remove and a list create no table', () =>

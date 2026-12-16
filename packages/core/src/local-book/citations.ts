@@ -147,6 +147,25 @@ const WHOLE_CHAPTER = new RegExp(
   String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?!\d|\s*:\s*\d)${COUNT_WORDS}(?<more>(?:\.?\s*(?:,\s*and\b|,|;|\band\b)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
   'g',
 );
+/** A Roman chapter that is a well-formed numeral in lower case, as older books print one
+ *  ("xxiii", not "civil"), and its full stop: kept as text when it ends the sentence ("…
+ *  Ps. xlv." or "Deut. xxx. There"), else taken with it ("Acts ix., we"). */
+const ROMAN_CHAPTER = String.raw`(?=[ivxlc])c{0,3}(?:xc|xl|l?x{0,3})(?:ix|iv|v?i{0,3})(?![a-z])(?:\.(?!\s*(?:$|[A-Z“"‘(\[]))|(?=\.))`;
+/** A chapter cited whole in Roman numerals after a book's name ("Ps. xxiii.", "Isa. liii.,
+ *  liv."), read as its Arabic form is and written in Arabic ("Psalm 23"); never one with a
+ *  verse after it (`ABSOLUTE`'s), nor a range of chapters, which is reported (`LOOKS_ROMAN_RANGE`).
+ *  Upper case is left alone: after a capitalised word it is the pronoun or a king's number
+ *  ("Mark I", "Job I am", "Charles I."), and no book prints a chapter so. */
+const ROMAN_WHOLE = new RegExp(
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<roman>${ROMAN_CHAPTER})(?!\.?\s*\d|\.?\s*[-–]\s*[ivxlc])(?<more>(?:\s*(?:,\s*and\b|,|;|\band\b)\s*${ROMAN_CHAPTER}(?!\.?\s*\d|\.?\s*[-–]\s*[ivxlc]))*)`,
+  'g',
+);
+/** A range of Roman chapters after a book's name ("Isa. xl.-xlvi."): its Arabic form is not
+ *  read as a range, so it is reported, not linked. */
+const LOOKS_ROMAN_RANGE = new RegExp(
+  String.raw`(?:(?<![A-Za-z\d])(?:[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?:${NAME_TOKENS.map(capitalised).join('|')})\.?\s+[ivxlc]+\.?\s*[-–]\s*[ivxlc]+\b\.?`,
+  'g',
+);
 /** A chapter named whole by its ordinal after the book ("Daniel 7th chapter", "2 Thessalonians
  *  2nd chap."), as one older book prints it. */
 const ORDINAL_WHOLE = new RegExp(
@@ -333,6 +352,20 @@ const matchesIn = (text: string): readonly Match[] => {
         ),
       );
       const relative = relativeKind(kind, groups);
+      for (const listed of more.matchAll(/([ivxlc]+)\.?/g)) {
+        const at = start + printed.length + listed.index;
+        found.push({
+          start: at,
+          end: at + listed[0].length,
+          printed: listed[0],
+          kind: 'listChapter',
+          groups: new Map([
+            ['chapter', String(romanValue(listed[1] ?? ''))],
+            ['roman', listed[1] ?? ''],
+          ]),
+          relative,
+        });
+      }
       for (const listed of more.matchAll(/\d+/g)) {
         const at = start + printed.length + listed.index;
         found.push({
@@ -356,6 +389,7 @@ const matchesIn = (text: string): readonly Match[] => {
   add(ONE_CHAPTER, 'absolute', (match) => Option.exists(chapters(match), (count) => count === 1));
   add(WHOLE_CHAPTER, 'whole', (match) => Option.exists(chapters(match), (count) => count > 1));
   add(ORDINAL_WHOLE, 'whole', (match) => Option.exists(chapters(match), (count) => count > 1));
+  add(ROMAN_WHOLE, 'whole');
   add(RELATIVE_CHAPTER, 'chapter');
   add(RELATIVE_WHOLE, 'chapterWhole', (match) => text.trim().length > match[0].length + 2);
   add(RELATIVE_VERSE, 'verse');
@@ -400,23 +434,37 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
   let book: Option.Option<number> = Option.none();
   let chapter = 0;
   if (match.kind === 'whole' || match.kind === 'chapterWhole' || match.kind === 'listChapter') {
-    const whole = Number(groups.get('chapter'));
+    const roman = Option.fromUndefinedOr(groups.get('roman'));
+    const whole = Option.match(roman, {
+      onNone: () => Number(groups.get('chapter')),
+      onSome: (printed) => romanValue(printed.replace(/\.$/, '')),
+    });
     let named = Option.map(place, (at) => at.book);
     if (match.kind === 'whole')
       named = bookOf(Option.fromUndefinedOr(groups.get('ordinal')), groups.get('name') ?? '');
     const word = groups.get('word') ?? '';
-    const linked = match.printed.slice(match.printed.indexOf(word) + word.length).trimStart();
+    const asPrinted = match.printed.slice(match.printed.indexOf(word) + word.length).trimStart();
     return Option.flatMap(
       Option.filter(named, (number) => inChapter(number, whole, 1)),
       (number) =>
         Option.some({
-          start: match.end - linked.length,
+          ...Option.match(roman, {
+            onNone: () => ({ start: match.end - asPrinted.length, linked: asPrinted }),
+            onSome: () => ({
+              start: match.start,
+              linked: [
+                ...Option.toArray(
+                  Option.liftPredicate(printedName(number), () => match.kind === 'whole'),
+                ),
+                String(whole),
+              ].join(' '),
+            }),
+          }),
           end: match.end,
           printed: match.printed,
-          linked,
           title: titleOf(number, whole, 1),
           book: number,
-          converted: false,
+          converted: Option.isSome(roman),
           verses: [],
           chapters: [whole],
           relative: match.kind !== 'whole',
@@ -1024,6 +1072,7 @@ const looksCited = (text: string, matches: readonly Match[]): readonly string[] 
       unread.push(looks[0]);
   }
   for (const looks of text.matchAll(LOOKS_ROMAN)) unread.push(looks[0]);
+  for (const looks of text.matchAll(LOOKS_ROMAN_RANGE)) unread.push(looks[0]);
   return unread;
 };
 
