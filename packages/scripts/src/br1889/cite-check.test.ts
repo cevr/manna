@@ -444,7 +444,7 @@ describe('the fix tables', () => {
       'unread looks': [1, '1c245e99f4fc7014'],
       'page reads': [8, '3b90fa9d26766ba4'],
       'turn keys': [0, 'f79406e351348da1'],
-      'structure keys': [8, '6055b5e67fd9727d'],
+      'structure keys': [9, 'ad4882f82223e18e'],
       explained: [25, '31aee0070f740e3c'],
       narrowed: [3, 'aeee2206653e693a'],
       misprints: [1, 'ff734dc034d61694'],

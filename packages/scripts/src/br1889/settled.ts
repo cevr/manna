@@ -2050,6 +2050,11 @@ export const STRUCTURE_KEYS: readonly StructureKey[] = [
   { page: 192, opening: '“for this zs', saw: 'crops7/p192.png: “For this is, italic F' },
   { page: 330, opening: '‘“} will therefore', saw: 'crops7/p330.png: “I will therefore' },
   { page: 397, opening: '‘“] was in the', saw: 'crops7/p397.png: “I was in the Spirit' },
+  {
+    page: 394,
+    opening: 'a The seat',
+    saw: 'crops7/q394.10.png: The seat of government, a speck above its e',
+  },
   { page: 436, opening: '“¥or the wicked', saw: 'crops7/p436.png: “For the wicked' },
   { page: 451, opening: '“immediately after', saw: 'crops7/p451.png: “Immediately after' },
 ];

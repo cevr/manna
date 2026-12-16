@@ -234,8 +234,10 @@ const answerAboveIn = (paragraphs: readonly StoredText[], index: number): readon
 };
 
 /** An opening a misread quotation mark leaves before a capital ("“sThe",
- *  "ss And", "x oof “Then"): one or two words of three letters at most. */
-const MISREAD_QUOTE = /^[^A-Za-z0-9]*(?:[a-z]{1,3}(?![a-z])[^A-Za-z]*){1,2}[A-Z]/;
+ *  "ss And", "x oof “Then"): one or two pieces of three letters at most,
+ *  none a word ("of the Lord" runs on). */
+const MISREAD_QUOTE =
+  /^[^A-Za-z0-9]*(?:(?!(?:a|an|and|as|at|be|but|by|do|for|he|his|i|if|in|is|it|me|my|no|not|of|on|or|our|so|the|to|up|us|was|we|who|ye)(?![a-z]))[a-z]{1,3}(?![a-z])[^A-Za-z]*){1,2}[A-Z]/;
 
 /** Whether a paragraph opens lower case, any marks before it aside, and not
  *  behind a misread quotation mark: the rest of the paragraph before. */
