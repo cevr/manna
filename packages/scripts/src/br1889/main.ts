@@ -320,8 +320,21 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       ].join('\n'),
     )
     .pipe(Effect.orDie);
+  yield* fs
+    .writeFileString(
+      `${input.report}/dropped.md`,
+      [
+        "# Paragraphs left out as the page's art and margins",
+        '',
+        ...input.book.dropped.map(
+          (entry) => `- p.${String(entry.page)} ${entry.kind}: ${entry.text.replace(/\s+/g, ' ')}`,
+        ),
+        '',
+      ].join('\n'),
+    )
+    .pipe(Effect.orDie);
   yield* Console.log(
-    `wrote ${input.report}/sample.md, ${input.report}/settled-sample.md and ${input.report}/alphabet.md`,
+    `wrote ${input.report}/sample.md, ${input.report}/settled-sample.md, ${input.report}/alphabet.md and ${input.report}/dropped.md`,
   );
   return (
     points.every((point) => point.ok) &&
@@ -404,7 +417,9 @@ const bookFlag = Flag.String('book').pipe(
   Flag.optional,
 );
 const reportFlag = Flag.String('report').pipe(
-  Flag.withDescription('Folder for sample.md and settled-sample.md (default: the work folder)'),
+  Flag.withDescription(
+    'Folder for sample.md, settled-sample.md, alphabet.md and dropped.md (default: the work folder)',
+  ),
   Flag.optional,
 );
 
