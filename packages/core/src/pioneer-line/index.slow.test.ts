@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
-import { type BookParagraph, pioneerBook, pioneerLine, readBook, shownYear } from './index.js';
+import {
+  type BookParagraph,
+  datedItems,
+  pioneerBook,
+  pioneerLine,
+  readBook,
+  shownYear,
+} from './index.js';
 
 const para = (order: number, ref: string, text: string, page = 0): BookParagraph => ({
   code: `${order}`,
@@ -188,6 +195,54 @@ describe('the committed pioneer list', () => {
             para(5, 'ADRE August 1850, page 1', 'THE ADVENT REVIEW'),
           ]),
         ).toEqual([{ kept: [4, 5], left: { 1: 'later-note', 2: 'later-note', 3: 'later-note' } }]);
+      }),
+  );
+
+  it.effect(
+    'gives a kept row a single text year only by a rule it records, and a text bound within the lifetime',
+    () =>
+      Effect.sync(() => {
+        const line = pioneerLine();
+        const kept = line.books.filter((book) => book.ruling === 'kept');
+        expect(
+          kept
+            .filter((book) => book.yearBasis === 'text')
+            .filter(
+              (book) =>
+                (book.year ?? 0) === 0 ||
+                (book.yearRule === 'item') !== datedItems(book) ||
+                (book.yearRule !== 'item' && (book.yearQuote ?? '') === ''),
+            )
+            .map((book) => `${book.code} ${book.yearRule ?? 'no rule'}`),
+        ).toEqual([]);
+        const died = (book: (typeof kept)[number]) =>
+          Number((book.until ?? line.lineAuthorsDied[book.author]?.date ?? '9999').slice(0, 4));
+        const bounds = kept.filter((book) => book.yearBasis === 'text-bound');
+        expect(bounds.length).toBeGreaterThan(100);
+        expect(
+          bounds
+            .filter((book) => (book.year ?? 9999) > died(book))
+            .map((book) => `${book.code} ${book.year ?? 'no year'}`),
+        ).toEqual([]);
+        const shown = (code: string) =>
+          line.books.filter((book) => book.code === code).map((book) => shownYear(book, ''));
+        expect(shown('ASLD')).toEqual([Option.some('1885 or later')]);
+        expect(shown('BEARF')).toEqual([Option.some('1851 or later')]);
+        expect(shown('BMDN')).toEqual([Option.none()]);
+        expect(shown('SpTB04')).toEqual([Option.some('1905')]);
+        expect(shown('SpTB09')).toEqual([Option.some('1907')]);
+        expect(shown('HSFD')).toEqual([Option.some('1873')]);
+        expect(shown('PBE')).toEqual([Option.some('1903')]);
+        expect(
+          line.books
+            .filter((book) => ['CGRRLL', 'PBE', 'S23D', 'PH116'].includes(book.code))
+            .map((book) => `${book.code} ${book.ruling} ${book.yearBasis}`),
+        ).toEqual([
+          'PH116 out text-bound',
+          'CGRRLL kept external',
+          'PBE kept external',
+          'S23D kept text',
+        ]);
       }),
   );
 

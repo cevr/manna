@@ -24,11 +24,24 @@ export const LaterApparatus = Schema.Struct({
 export type LaterApparatus = typeof LaterApparatus.Type;
 
 /** Where a row's year comes from: the book's own imprint (title page, copyright line, its own
- *  dateline), the latest date its text gives as its own present (a dateline, "at the present
- *  time", a signature date, a credit line naming where it was first printed), only a bound from
- *  the series it belongs to, a named outside source, or nowhere. */
-export const YearBasis = Schema.Literals(['imprint', 'text', 'series', 'external', 'none']);
+ *  dateline), its text dating itself by one of the four rules of `YearRule`, only the latest year
+ *  its text carries (a floor: the work is of that year or later), only a bound from the series it
+ *  belongs to, a named outside source, or nowhere. */
+export const YearBasis = Schema.Literals([
+  'imprint',
+  'text',
+  'text-bound',
+  'series',
+  'external',
+  'none',
+]);
 export type YearBasis = typeof YearBasis.Type;
+
+/** How a text dates itself: a dateline or signature date opening or closing the work or its
+ *  preface, words naming its present year ("at the present time"), a credit line of its first
+ *  printing or reading, or each item's own date in a row read item by item. */
+export const YearRule = Schema.Literals(['dateline', 'present', 'credit', 'item']);
+export type YearRule = typeof YearRule.Type;
 
 /** One corpus book's row in the list (`README.md`, "A row"). */
 export const PioneerBook = Schema.Struct({
@@ -42,6 +55,8 @@ export const PioneerBook = Schema.Struct({
   year: Schema.optionalKey(Schema.Int),
   yearFrom: Schema.String,
   yearBasis: YearBasis,
+  yearRule: Schema.optionalKey(YearRule),
+  yearQuote: Schema.optionalKey(Schema.String),
   yearRange: Schema.optionalKey(Schema.Tuple([Schema.Int, Schema.Int])),
   printing: Schema.optionalKey(Schema.Int),
   evidence: Schema.optionalKey(Schema.String),
@@ -133,6 +148,37 @@ export const itemDate = (ref: string): Option.Option<string> =>
     ),
   );
 
+const MONTH_FORMS = [
+  ...MONTHS,
+  ...MONTHS.map((month) => month.toUpperCase()),
+  ...['Jan', 'Feb', 'Mar', 'Apr', 'Jun', 'Jul', 'Aug', 'Sep', 'Sept', 'Oct', 'Nov', 'Dec'],
+];
+const DAY = String.raw`\[?\d{1,2}(?:st|nd|rd|th|d)?\]?(?:\s*\[[^\]]{0,12}\])?`;
+const A_YEAR = String.raw`(1[7-9]\d\d)(?!\d)`;
+const NOT_A_COUNT = String.raw`(?!\s*(?:years?|days?|pages?|verses?|miles?|men|persons|copies|souls)\b)`;
+
+/** The years a text carries as dates: a month, in capitals or not, with or without its day or days
+ *  and a year ("Sept. 11, 1844", "Nov. 22nd, 1851", "September 6 to 8, 1905", "March, 1885",
+ *  "May [31], 1896", "JULY 13, 1865"), or a year after "in", "of", "since", "during", "the year" or
+ *  "A. D.", from 1700 to 1999. A number that counts (1260 days, 2300 days), a verse or a page is
+ *  no year. */
+export const YEAR_PATTERNS: readonly RegExp[] = [
+  new RegExp(
+    String.raw`(?<![A-Za-z])(?:${MONTH_FORMS.join('|')})\.?,?\s+(?:${DAY}(?:\s*(?:to|-|–|and)\s*${DAY})?\.?,?\s+)?${A_YEAR}${NOT_A_COUNT}`,
+    'gu',
+  ),
+  new RegExp(
+    String.raw`\b(?:[Ii]n|[Oo]f|[Ss]ince|[Dd]uring|[Tt]he year|A\.\s?D\.)\s+(?:the\s+(?:year|spring|summer|autumn|fall|winter)\s+(?:of\s+)?)?${A_YEAR}${NOT_A_COUNT}`,
+    'gu',
+  ),
+];
+
+/** Each year a text carries as a date, by `YEAR_PATTERNS`, in no order. */
+export const textYears = (text: string): readonly number[] =>
+  YEAR_PATTERNS.flatMap((pattern) =>
+    Array.from(text.matchAll(pattern), (match) => Number(match[1] ?? 0)),
+  );
+
 /** A paragraph of a book as the corpus orders it: its ref code and its place. */
 export interface CorpusParagraph {
   readonly code: string;
@@ -186,10 +232,11 @@ const headingDate = (text: string): Option.Option<string> =>
     Option.flatMap(itemDate),
   );
 
-/** A bracketed note naming a later product: the CD-ROM, a compiled book, the White Estate, a
- *  collection's editors, or a retyping after 1944, when the last author of the line had died. */
+/** A bracketed note naming a later product: the CD-ROM, a compiled book, the White Estate or its
+ *  document files, a collection's editors, or a retyping after 1944, when the last author of the
+ *  line had died. */
 export const LATER_NOTE =
-  /CD-ROM|compiled book|White Estate|Not included in this collection|Retyped[^\]]*?\b(?:19[4-9]\d|20\d\d)\b/iu;
+  /CD-ROM|compiled book|White Estate|Document File|Not included in this collection|Retyped[^\]]*?\b(?:19[4-9]\d|20\d\d)\b/iu;
 
 interface Segment {
   readonly text: string;
@@ -220,11 +267,16 @@ const segments = (text: string, carried: boolean): readonly Segment[] => {
 };
 
 /** One paragraph read for later notes: its text with each later bracketed note cut, whether a
- *  later note was all it held, and whether a later note runs on into the next paragraph. */
-export const cutLaterNotes = (text: string, carried: boolean) => {
+ *  later note was all it held, and whether a later note runs on into the next paragraph. A note
+ *  left open at its end is later when `opensLater`: its whole bracket, read on to its close, names
+ *  a later product. */
+export const cutLaterNotes = (text: string, carried: boolean, opensLater = false) => {
   const runs = segments(text, carried);
   const later = (run: Segment, index: number) =>
-    run.bracketed && ((carried && index === 0) || LATER_NOTE.test(run.text));
+    run.bracketed &&
+    ((carried && index === 0) ||
+      (opensLater && index === runs.length - 1) ||
+      LATER_NOTE.test(run.text));
   const kept = runs
     .filter((run, index) => !later(run, index))
     .map((run) => run.text)
@@ -244,6 +296,43 @@ export const cutLaterNotes = (text: string, carried: boolean) => {
  *  ("3LtMs, Lt 64, 1876, par. 7" and "3LtMs, Lt 64, 1876" both name "3LtMs, Lt 64, 1876"): a
  *  later note left open ends with its item. */
 const ITEM = /^(.+, \d{4})(?:, par\. \d+)?$/u;
+
+/** The longest run of paragraphs one bracketed note is read over for its marker. */
+const NOTE_SPAN = 16;
+
+/** The places of the paragraphs that open a bracket a later paragraph of the same item closes,
+ *  within `NOTE_SPAN` paragraphs, when the whole bracket names a later product: a note whose
+ *  marker stands only in its last paragraph is later from its first. A bracket never closed is
+ *  read in its opening paragraph alone. */
+const laterOpenings = (paragraphs: readonly BookParagraph[]) => {
+  const openings = new Set<number>();
+  const open = { order: -1, text: '', span: 0 };
+  let item = '';
+  const drop = () => {
+    open.order = -1;
+    open.text = '';
+    open.span = 0;
+  };
+  for (const paragraph of paragraphs) {
+    const itemNow = ITEM.exec(paragraph.ref)?.[1] ?? item;
+    if (itemNow !== item || open.span >= NOTE_SPAN) drop();
+    item = itemNow;
+    const carried = open.order >= 0;
+    const runs = segments(paragraph.text, carried);
+    const last = runs[runs.length - 1] ?? { text: '', bracketed: false };
+    if (carried) {
+      open.text += ` ${runs[0]?.text ?? ''}`;
+      open.span += 1;
+    }
+    if (carried && runs.length > 1 && LATER_NOTE.test(open.text)) openings.add(open.order);
+    if (carried && runs.length > 1) drop();
+    if (last.bracketed && (runs.length > 1 || !carried)) {
+      open.order = paragraph.order;
+      open.text = last.text;
+    }
+  }
+  return openings;
+};
 
 /** A paragraph of a book as the reader reads it: its corpus ref code, the ref it is cited by, its
  *  place, its printed page (0 when the corpus gives none) and its text. */
@@ -271,7 +360,9 @@ export const readBook = (book: PioneerBook, paragraphs: readonly BookParagraph[]
   let date: Option.Option<string> = Option.none();
   let carried = false;
   let item = '';
-  for (const paragraph of paragraphs.toSorted((a, b) => a.order - b.order)) {
+  const ordered = paragraphs.toSorted((a, b) => a.order - b.order);
+  const openings = laterOpenings(ordered);
+  for (const paragraph of ordered) {
     const itemNow = ITEM.exec(paragraph.ref)?.[1] ?? item;
     carried = carried && itemNow === item;
     item = itemNow;
@@ -281,7 +372,7 @@ export const readBook = (book: PioneerBook, paragraphs: readonly BookParagraph[]
         () => byItem,
       ),
     );
-    const note = cutLaterNotes(paragraph.text, carried);
+    const note = cutLaterNotes(paragraph.text, carried, openings.has(paragraph.order));
     carried = note.runsOn;
     const afterDeath = Option.all([Option.fromUndefinedOr(book.until), date]).pipe(
       Option.exists(([until, day]) => day.slice(0, until.length) > until),
@@ -309,24 +400,33 @@ export const readBook = (book: PioneerBook, paragraphs: readonly BookParagraph[]
   return { kept, left };
 };
 
-/** The year a consumer may show beside a tie from a book's paragraph: the item's own year when
- *  the book is read item by item and the ref names one; else the row's year when it comes from
- *  the imprint, the text or a named outside source, the number's own year or the series' span
- *  when only the series bounds it, and nothing when the book shows no year. */
+const BOUND_WORDS: Partial<Record<YearBasis, string>> = { 'text-bound': ' or later' };
+
+/** The year a consumer may show beside a tie from a book's paragraph, in words it can print: the
+ *  item's own year when the book is read item by item and the ref names one; else the row's year
+ *  when it comes from the imprint, the text dating itself or a named outside source; the latest
+ *  year the text carries as a floor ("1885 or later") when that is all the text gives; the
+ *  number's own year or the series' span when only the series bounds it; and nothing when the
+ *  book shows no year. */
 export const shownYear = (book: PioneerBook, ref: string): Option.Option<string> =>
   Option.filter(itemDate(ref), () => datedItems(book)).pipe(
     Option.map((date) => date.slice(0, 4)),
     Option.orElse(() =>
       Option.filter(Option.some(book), (row) => row.yearBasis !== 'none').pipe(
         Option.flatMap((row) =>
-          Option.orElse(Option.map(Option.fromUndefinedOr(row.year), String), () =>
+          Option.orElse(
             Option.map(
-              Option.filter(
-                Option.fromUndefinedOr(row.yearRange),
-                () => row.yearBasis === 'series',
-              ),
-              ([first, last]) => `${first}–${last}`,
+              Option.fromUndefinedOr(row.year),
+              (year) => `${year}${BOUND_WORDS[row.yearBasis] ?? ''}`,
             ),
+            () =>
+              Option.map(
+                Option.filter(
+                  Option.fromUndefinedOr(row.yearRange),
+                  () => row.yearBasis === 'series',
+                ),
+                ([first, last]) => `${first}–${last}`,
+              ),
           ),
         ),
       ),

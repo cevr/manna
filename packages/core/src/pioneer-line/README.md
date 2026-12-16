@@ -4,7 +4,7 @@
 
 It lives in `@manna/core` (`@manna/core/pioneer-line`) because both the ties eval (`packages/scripts/src/ties-eval`) and the `manna` find and ties commands read it. The eval refuses to build its index when a corpus book has no row, or a row names a book the corpus lacks (`listCoverage`): that run is the check against the real corpus. The gate's test checks the same function on a fixture.
 
-Counts: 782 kept, 539 out, 165 doubtful-out.
+Counts: 781 kept, 540 out, 165 doubtful-out.
 
 ## A row
 
@@ -12,7 +12,7 @@ Counts: 782 kept, 539 out, 165 doubtful-out.
 - `code`, `title`, `author`, `kind`: as the corpus's books table gives them.
 - `year`: the work's year: its first publication, or the author's own revision (The Great Controversy 1911). `printing`: the printing's year, where the corpus's edition is a later printing and its year is known.
 - `yearFrom`: where the year was read: the quoted front-matter line and its ref code, the corpus's own record (Nichol's bibliography in Ellen G. White and Her Critics, EGWC 691–703), each item's dateline for a periodical, or "none in the book".
-- `yearBasis`: where the year comes from. `imprint`: the book's own title page, copyright line or dateline. `text`: the latest date the text gives as its own present (a dateline, "at the present time", a signature date, a credit line naming where it was first printed); a past event the text narrates is never its date. `series`: only a bound from the series it belongs to; `year` is then the number's own year where the corpus shows it (Special Testimonies Series B No. 1, 1903), else the row has `yearRange` [first, last] and no year. `external`: a named outside source (Nichol's bibliography, the Encyclopedia of Seventh-day Adventists, the corpus's title, a CD-ROM note). `none`: no year shown. `shownYear(book, ref)` is the year a consumer may show beside a tie: a dated item's own year, else the row's year for imprint, text and external, the span for a series, and nothing for none.
+- `yearBasis`: where the year comes from. `imprint`: the book's own title page, copyright line or dateline. `text`: the text dates itself, by the rule `yearRule` names, its words quoted with their ref in `yearQuote`: `dateline` (a dateline or signature date, place and date or a date alone on its own line, among the first or last three paragraphs the line keeps), `present` ("at the present time", "this present year", "up to this date" and their kin naming the year), `credit` (a credit line of the work's first printing or first reading: "—Editorial, The Review and Herald, March 13, 1888" closing the only piece, "read at the session … January 25 to 29, 1907 … have had them printed") or `item` (a row read item by item, each item dated by its ref; no quote). A past event the text narrates, a paper it cites and a later hand's note are never its date. `text-bound`: none of these holds, so `year` is only the latest year the paragraphs `readBook` keeps carry as dates (`textYears`: a month with or without its day or days and a year, "Nov. 22nd, 1851", "September 6 to 8, 1905", "March, 1885", or a year after in, of, since, during, the year or A. D., 1700 to 1999; a counted number such as 1260 days, a verse or a page is none): a floor, the work being of that year or later, and never past the author's death. `series`: only a bound from the series it belongs to; `year` is then the number's own year where the corpus shows it (Special Testimonies Series B No. 1, 1903), else the row has `yearRange` [first, last] and no year. `external`: a named outside source (Nichol's bibliography, the Encyclopedia of Seventh-day Adventists, the corpus's title, a CD-ROM note). `none`: no year shown. `shownYear(book, ref)` is the year a consumer may show beside a tie, in words it can print: a dated item's own year, else the row's year for imprint, text and external, "1885 or later" for text-bound, the span for a series, and nothing for none.
 - `ruling`: `kept`, `out` or `doubtful-out` (left out because the front matter does not settle it).
 - `rule`: the rule that decided it, one of the names below. Each is its own name so a class can be flipped as data.
 - `evidence`: the front-matter quote, with its ref code, that the ruling rests on; every kept row has one.
@@ -28,7 +28,7 @@ Counts: 782 kept, 539 out, 165 doubtful-out.
 - `overlap`: another kept book holds its page.
 - `after-death`: its date passes the row's `until`.
 - `apparatus`: it lies in one of the row's ranges.
-- `later-note`: it is wholly a bracketed later note: a note naming a later product (the CD-ROM, a compiled book, the White Estate, a collection's editors, a retyping after 1944), wherever it stands. A note that runs over several paragraphs is left out to its closing bracket, or to the end of its item when the bracket never closes (the Estate's 1973 note in 3LtMs). A paragraph that holds the author's text and such a note is kept, with the note cut from the text the line reads (ARSH 1680.2257 keeps James White's 1864 "—Ed." note; FRGC 942.27 and HST's page notes keep their text).
+- `later-note`: it is wholly a bracketed later note: a note naming a later product (the CD-ROM, a compiled book, the White Estate or its document files, a collection's editors, a retyping after 1944), wherever it stands. A note that runs over several paragraphs (16 at most) is read over its whole bracket for that mark, so a note naming the Estate only in its last paragraph is later from its first (19LtMs, Ms 7, 1904, par. 2–13), and is left out to its closing bracket, or to the end of its item when the bracket never closes (the Estate's 1973 note in 3LtMs). A paragraph that holds the author's text and such a note is kept, with the note cut from the text the line reads (ARSH 1680.2257 keeps James White's 1864 "—Ed." note; FRGC 942.27 and HST's page notes keep their text).
 - `undated`: a row read item by item (her periodical articles, her letters and manuscripts, an author's articles in a periodical, a paper of the line, a Millerite paper) cannot date it, by its ref or by the nearest dated heading or ref before it. A volume's title line, the White Estate's introductions to the Signs of the Times and Youth's Instructor volumes and a reprint's index before the first issue go this way. A row whose year is its imprint (Fundamental Principles 1872) is read whole.
 
 `lineAuthorsDied` gives each line author's death date and its source.
@@ -60,13 +60,14 @@ Added matter is ruled by where it stands (Amendment 5). A lifetime work whose la
 | kept         | lifetime edition                                                              | 194   |
 | kept         | paper of the pioneer line (owner, q227)                                       | 42    |
 | kept         | pioneer-era item (owner, q228)                                                | 3     |
-| kept         | text dated in the author's lifetime; printing year not shown                  | 118   |
+| kept         | text dated in the author's lifetime; printing year not shown                  | 117   |
 | kept         | the author's articles in a periodical, each dated                             | 242   |
 | kept         | the author's own preface; no year shown                                       | 4     |
 | out          | a CD-ROM editor's summary, not a writing of the line                          | 1     |
 | out          | a compilation in the author's lifetime (front matter states it)               | 30    |
 | out          | a compilation made after the author's death                                   | 144   |
 | out          | a compilation, undated (a string of credited quotations)                      | 11    |
+| out          | a compilation: another hand frames her words in its text                      | 1     |
 | out          | a devotional re-arrangement made after her death                              | 15    |
 | out          | a first printing after the author's death                                     | 5     |
 | out          | a later hand: completed by others after her death                             | 1     |
@@ -91,6 +92,7 @@ Added matter is ruled by where it stands (Amendment 5). A lifetime work whose la
 - "a reprint of a book the list keeps": the book's body is another kept book's text (LELJB is AJB), so its citations count once.
 - "lifetime first publication not shown": no year in the front matter, the corpus or the text; the EGW Writings API's book record, which carries a publication year, could not be read here (its client credentials were refused).
 - "a compilation in the author's lifetime (front matter states it)": the front matter says the book was gathered from other writings (Christian Education, Counsels to Teachers, Gospel Workers, Selections from the Testimonies); out until the owner rules on lifetime compilations.
+- "a compilation: another hand frames her words in its text": the front matter does not say so, but the text does: her letters and talks quoted and joined, with another hand's bracketed note and narration in the third person (PH116 12.4 "[She again connected with the work in 1911.]", 30.1 "“As the work advances,” she said June 6, 1914"); out by Amendment 5.
 - Ellen White's periodicals and letters and manuscripts are dated per item: a periodical item by the dateline in its ref code (`RH July 16, 1915, par. 3`), a letter or manuscript by its year (`Lt 12, 1915, par. 1`). Items after 16 July 1915 are dropped (the Review's 1939 and 1956–59 reprints, the Bible Training School to 1917). Paragraphs with no date in their ref code are each volume's own header paragraphs and stay; none of them cites a verse.
 
 ## Changing it

@@ -11,6 +11,7 @@ import {
   type PioneerBook,
   readBook,
   shownYear,
+  textYears,
 } from './index.js';
 
 const row = (id: number, code: string, extra: Partial<PioneerBook> = {}): PioneerBook => ({
@@ -176,28 +177,97 @@ describe('the pioneer line', () => {
       }),
   );
 
-  it.effect('shows a year by its basis: an item its own, a series its span, none none', () =>
+  it.effect(
+    'reads the years a text carries as dates, and no counted, prophetic or page number',
+    () =>
+      Effect.sync(() => {
+        expect(
+          textYears('The “Advent Herald” of Nov. 22nd, 1851, speaking of the advent cause'),
+        ).toEqual([1851]);
+        expect(textYears('the council called at College View, September 6 to 8, 1905.')).toEqual([
+          1905,
+        ]);
+        expect(textYears('Battle Creek, Mich., March, 1885.')).toEqual([1885]);
+        expect(
+          textYears('From the Herald April 19 [18 sic.], 1912; JULY 13, 1865; May [31], 1896'),
+        ).toEqual([1912, 1865, 1896]);
+        expect(
+          textYears('in 1844 the 2300 days ended, as during the year 1798 the 1260 days'),
+        ).toEqual([1844, 1798]);
+        expect(
+          textYears('the 2300 days, the 1260 years, of 1810 years, page 1844, Daniel 8:14'),
+        ).toEqual([]);
+        expect(textYears('7February 27, 1900, Washington correspondence')).toEqual([1900]);
+      }),
+  );
+
+  it.effect('reads a bracketed note over its whole bracket for its later marker', () =>
     Effect.sync(() => {
-      expect(shownYear(row(1, 'GC', { year: 1888, yearBasis: 'imprint' }), 'GC 1.1')).toEqual(
-        Option.some('1888'),
-      );
-      expect(shownYear(row(2, 'CIS', { year: 1848, yearBasis: 'none' }), 'CIS 363.2')).toEqual(
-        Option.none(),
-      );
-      expect(
-        shownYear(row(3, 'SpTB13', { yearBasis: 'series', yearRange: [1903, 1913] }), 'SpTB13 1'),
-      ).toEqual(Option.some('1903–1913'));
-      expect(
-        shownYear(
-          row(4, 'RH', {
-            rule: 'her periodical articles, each dated',
-            year: 1880,
-            yearBasis: 'text',
-          }),
-          'RH July 16, 1895, par. 3',
-        ),
-      ).toEqual(Option.some('1895'));
+      const para = (order: number, text: string): BookParagraph => ({
+        code: `${order}`,
+        ref: `Ms 7, 1904, par. ${order}`,
+        order,
+        page: 0,
+        text,
+      });
+      const letters = row(1, '19LtMs', {
+        rule: 'her letters and manuscripts, each dated',
+        until: '1915-07-16',
+      });
+      const { kept, left } = readBook(letters, [
+        para(1, 'Report of an Interview, January 14, 1904'),
+        para(2, '[Up to 1902 the needs of the children were met by the public school.'),
+        para(3, 'Iram James, chairman of the school board'),
+        para(4, 'The report has remained in the files (Document File #102).]'),
+        para(5, 'Sister White: [aside] The school is to be a family school.'),
+        para(6, '[An open aside the author never closes'),
+        para(7, 'The White Estate holds this letter.'),
+      ]);
+      expect([...kept.keys()]).toEqual([1, 5, 6, 7]);
+      expect(Object.fromEntries(left)).toEqual({
+        2: 'later-note',
+        3: 'later-note',
+        4: 'later-note',
+      });
     }),
+  );
+
+  it.effect(
+    'shows a year by its basis: an item its own, a bound as a floor, a series its span, none none',
+    () =>
+      Effect.sync(() => {
+        expect(
+          shownYear(row(5, 'ASLD', { year: 1885, yearBasis: 'text-bound' }), 'ASLD 7.1'),
+        ).toEqual(Option.some('1885 or later'));
+        expect(
+          shownYear(
+            row(6, 'TDOC', { year: 1920, yearBasis: 'text', yearRule: 'present' }),
+            'TDOC 1.1',
+          ),
+        ).toEqual(Option.some('1920'));
+        expect(shownYear(row(7, 'PBE', { year: 1903, yearBasis: 'external' }), 'PBE 1.1')).toEqual(
+          Option.some('1903'),
+        );
+        expect(shownYear(row(1, 'GC', { year: 1888, yearBasis: 'imprint' }), 'GC 1.1')).toEqual(
+          Option.some('1888'),
+        );
+        expect(shownYear(row(2, 'CIS', { year: 1848, yearBasis: 'none' }), 'CIS 363.2')).toEqual(
+          Option.none(),
+        );
+        expect(
+          shownYear(row(3, 'SpTB13', { yearBasis: 'series', yearRange: [1903, 1913] }), 'SpTB13 1'),
+        ).toEqual(Option.some('1903–1913'));
+        expect(
+          shownYear(
+            row(4, 'RH', {
+              rule: 'her periodical articles, each dated',
+              year: 1880,
+              yearBasis: 'text',
+            }),
+            'RH July 16, 1895, par. 3',
+          ),
+        ).toEqual(Option.some('1895'));
+      }),
   );
 
   it.effect(
