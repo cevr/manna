@@ -647,6 +647,22 @@ describe('a relative chapter is never a people’s or another work’s', () => {
       readCitations(malachi, Option.none(), [], bible).citations.map((citation) => citation.title),
     ).toEqual(['Malachi 4:1']);
     expect(relative(malachi)).toEqual([]);
+    const introduced =
+      'In the epistle to the Ephesians, chapter 4, we find the following:— “For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish.”';
+    const john = bibleOf([
+      {
+        book: 43,
+        chapter: 3,
+        verse: 16,
+        text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
+      },
+    ]);
+    expect(
+      readCitations(introduced, Option.none(), [], john).citations.map(
+        (citation) => citation.title,
+      ),
+    ).toEqual(['Ephesians 4:1']);
+    expect(relative(introduced)).toEqual([]);
   });
 
   it('takes a chapter after a volume of another work for that work’s', () => {
