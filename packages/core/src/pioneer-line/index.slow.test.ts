@@ -239,7 +239,7 @@ describe('the committed pioneer list', () => {
             .map((book) => `${book.code} ${book.ruling} ${book.yearBasis}`),
         ).toEqual([
           'PH116 out text-bound',
-          'CGRRLL kept external',
+          'CGRRLL kept text',
           'PBE kept external',
           'S23D kept text',
         ]);
