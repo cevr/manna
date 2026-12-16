@@ -164,8 +164,8 @@ const WORD = /^([“"‘'([]*)([A-Za-z][A-Za-z'’/]*[A-Za-z]|[A-Za-z])([.,;:!?�
  *  by the word the page's other readings print in its place, between the
  *  same two words on each side, when two or more and most of those that
  *  hold them agree on one, the book knows it (`known`), and it is a misreading's
- *  distance from it (two letters, or a third of the word); the words
- *  replaced. */
+ *  distance from it (two letters, or a third of the word), in the case the
+ *  readings print it; the words replaced. */
 export const settleWords = (
   text: string,
   readings: readonly string[],
@@ -191,10 +191,8 @@ export const settleWords = (
       !known(core)
     )
       return token;
-    const first = core.charAt(0);
-    const cased = `${(/^[A-Z]/.test(word) && first.toUpperCase()) || first}${core.slice(1)}`;
-    settled.push({ from: word, to: cased });
-    return `${parts[1] ?? ''}${cased}${parts[3] ?? ''}`;
+    settled.push({ from: word, to: core });
+    return `${parts[1] ?? ''}${core}${parts[3] ?? ''}`;
   });
   return { text: out.join(' '), settled };
 };
