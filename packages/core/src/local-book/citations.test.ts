@@ -594,4 +594,64 @@ describe('a relative chapter is never a people’s or another work’s', () => {
     for (const [text, titles] of rows)
       expect([text.slice(-60), relative(text)]).toEqual([text.slice(-60), titles]);
   });
+  it('takes "the" and words that describe the people as the people', () => {
+    for (const text of [
+      'The legions of the unwarlike Romans were driven back across the river; see chap. 3.',
+      'These were the faithful Hebrews of that age; see chap. 4.',
+    ])
+      expect([text, relative(text)]).toEqual([text, []]);
+    expect(relative('as he does in the book of Hebrews, he says in chapter 9:1')).toEqual([
+      'Hebrews 9:1',
+    ]);
+  });
+
+  it('takes an epistle to a people by another writer than a Bible writer for that writer’s', () => {
+    for (const text of [
+      '“He comes as the judge of the living and the dead. His blood will God require of those who do not believe in Him. But He who raised Him up from the dead wilt raise up us also, if we do His will and walk in His commandments, and love what He loved.” 4242) The Epistle of Polycarp to the Philippians, chap. 2, in ANF, vol. 1, p. 33. (Italics supplied.',
+      'In common with Polycarp, 32The Epistle of Polycarp to the Philippians, chap. 2, in ANF, vol. 1, p. 33; Eusebius, Church History, book 4, chap 15, in NPNF, d series, vol. 1, pp. 188-193. Justin believed that eternal life is obtained through Jesus Christ, for he set forth in his Dialogue a clear statement that the soul is not in its own nature immortal. 33Justin, Dialogue With Trypho, chaps. 5, 6 in ANF vol. 1, pp. 197 198. Immortality through Christ was clearly the animating hope of the primitive Christians and the goal of the martyrs. Justin placed the heavenly reward at the time of the resurrection, not considering as Christians those “who say there is no resurrection of the dead, and that their souls, when they die, are taken to heaven.” 34Justin, First Apology, chaps. 18, 20, in ANF, vol. 1, pp. 168-170; Dialogue With Trypho, chaps. 80, 81, in ANF, vol. 1, pp. 239, 240. The subsequent abandonment of this position became a contributing factor to the later repudiation of the advent hope.',
+    ])
+      expect([text.slice(0, 60), relative(text)]).toEqual([text.slice(0, 60), []]);
+    for (const text of [
+      'Paul’s Epistle to the Ephesians, chap. 4, speaks of one body.',
+      'Clement, in his letter, quotes Ephesians, chap. 4, on the one body.',
+    ])
+      expect([text, relative(text)]).toEqual([text, ['Ephesians 4:1']]);
+  });
+
+  it('takes a book named as a quotation’s source only when the quotation is in it', () => {
+    for (const text of [
+      'After these strong statements, the reader will doubtless have some curiosity to read a little of this “trash.” Accordingly, we give a few extracts from it. In the epistle to the Ephesians, chapter 1, we find the following:— “On hearing that I came bound from Syria for the common name and hope, trusting through your prayers to be permitted to fight with beasts at Rome, that so by martyrdom I may indeed become the disciple of him ‘who gave himself for us, an offering and sacrifice to God’ (ye hastened to see me).”',
+      '“It is manifest, therefore, that we should look upon the bishop even as we would upon the Lord himself.”—Epistle to the Ephesians, chap. 4, 5, 6.',
+      'The writer seems to have an idea that only by 109 martyrdom could he be a true disciple of the Lord, and he manifests an unseemly haste for it, which we are sure would not be the case with a holy man who was really expecting martyrdom. On this point we quote again:—“For it is not my desire to act towards you as a manpleaser, but as pleasing God, even as also ye please him. For neither shall I ever have such (another) opportunity of attaining to God; nor will ye, if ye shall now be silent, ever be entitled to the honor of a better work. For if ye are silent concerning me, I shall become God’s; but if you show your love to my flesh, I shall again have to run my race. Pray, then, do not seek to confer any greater favor upon me than that I be sacrificed to God while the alter is still prepared; that, being gathered together in love, ye may sing praise to the Father, through Christ Jesus, that God has deemed me, the bishop of Syria, worthy to be sent for from the East unto the West. It is good to set from the world unto God, that I may rise again to him.”—Epistle to the Romans, chap. 2.',
+    ])
+      expect([text.slice(-60), relative(text)]).toEqual([text.slice(-60), []]);
+    const ignatius = readCitations(
+      'The following “great mystery” which this pseudo-Ignatius reveals, shows that the writer was a fit companion for Hermas and the pseudo-Barnabas:— “Now the virginity of Mary was hidden from the prince of this world, as was also her offspring, and the death of the Lord; three mysteries of renown, which were wrought in silence by God. How, then, was he manifested to the world? A star shone forth in heaven above all the other stars, the light of which was inexpressible, while its novelty struck men with astonishment. And all the rest of the stars, with the sun and moon, formed a chorus to this star, and its light was exceedingly great above them all. And there was agitation felt as to whence this new spectacle came, so unlike to everything else (in the heavens). Hence every kind of magic was destroyed, and every bond of wickedness disappeared; ignorance was removed, and the old kingdom abolished, God himself being manifested in human form for the renewal of eternal life. And now that took a beginning which had been prepared by God. Henceforth all things 112 were in a state of tumult, because he meditated the abolition of death.”—Epistle to the Ephesians, chap. 1:9.',
+      Option.none(),
+    );
+    expect([ignatius.citations.map((citation) => citation.title), ignatius.unread]).toEqual([
+      [],
+      ['Ephesians, chap. 1:9'],
+    ]);
+    const malachi =
+      '“Behold I will send you Elijah the Prophet, before the coming of the great and dreadful day of the Lord.”—Malachi, ch. 4.';
+    const bible = bibleOf([
+      {
+        book: 39,
+        chapter: 4,
+        verse: 5,
+        text: 'Behold, I will send you Elijah the prophet before the coming of the great and dreadful day of the LORD:',
+      },
+    ]);
+    expect(
+      readCitations(malachi, Option.none(), [], bible).citations.map((citation) => citation.title),
+    ).toEqual(['Malachi 4:1']);
+    expect(relative(malachi)).toEqual([]);
+  });
+
+  it('takes a chapter after a volume of another work for that work’s', () => {
+    const text =
+      'The rabbis of Josephus’ time believed that Rome was the power which was to be superseded by the Messiah’s kingdom. They derived this from the book of Daniel, and also from the popular tradition of the sixth millennium of the world, as the kingdom of God, with the Messiah appearing in the fifth millennium. This expectation increased from the second quarter of the first century, and especially after the destruction of the temple in A.D. 70, and on into the second century. There was “a widespread tradition” that “Rome was the fourth and last empire that subdued Palestine,” that “salvation would come upon 203 the fall of Rome,” and “that the Messianic era would be ushered in at the beginning of the fifth chiliad or during that period.” 35Joseph Sarachek, The Doctrine o the Messiah in Medieval Jewish Literature, p 11, 13; see also Abba Hillel Silver, A History of Messianic Speculation in Israel, pp. 5, 6, 21-23, Two first-century rabbis are mentioned in the treatment of later Jewish interpretation in Volume II, chapter 8.';
+    expect(relative(text)).toEqual([]);
+  });
 });

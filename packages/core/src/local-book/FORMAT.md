@@ -97,14 +97,32 @@ one paragraph to the next. It is anchored, in this order, by:
    book ("“And Enos lived ninety years, and begat Cainan.” v. 9" is Gen. 5:9).
    Such a citation decides alone and anchors nothing after it;
 3. a book named in words just before a relative citation that prints its
-   chapter ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7"). A people
-   is no book: Romans, Hebrews, Galatians, Ephesians, Philippians and
-   Colossians name the people after "the" in a sentence that does not speak
-   of Paul or his letter ("the empire of the Romans", "the Galatians were"),
-   joined to another people ("the Jews and Romans", "the Ephesians and
-   Colossians") or after an adjective ("the unwarlike Romans"), and the book
-   in "in Romans", "the book of Hebrews", "the epistle to the Hebrews",
-   "Paul tells the Romans" and "See Ephesians";
+   chapter ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7"), but:
+   - Romans and Hebrews name the people, not the book, after "the" (or
+     "the" and up to two words that describe the people) in a sentence
+     that does not speak of Paul or his letter ("the empire of the
+     Romans", "the unwarlike Romans", "blessings upon the Hebrews"), and
+     when joined to another people ("the Jews and Romans", "the
+     Phoenicians and Romans"); "in Romans", "the book of Hebrews", "the
+     epistle to the Romans" and "Paul tells the Romans" name the book.
+   - Galatians, Ephesians, Philippians and Colossians always name the book:
+     in the corpus they are only ever Paul's readers ("the Galatians were
+     bewitched … chap. 3", "the Ephesians and Colossians alike …; see
+     chap. 2" is Colossians 2).
+   - "to the <people>" after a writer who is no Bible writer is that
+     writer's epistle ("The Epistle of Polycarp to the Philippians, chap.
+     2", "Ignatius’s epistle to the Ephesians"); "Paul’s Epistle to the
+     Ephesians, chap. 4" and "Clement … quotes Ephesians, chap. 4" are
+     Paul's.
+   - a book named as the source of a quotation of eight words or more
+     anchors only when the quotation is in that book (read from the
+     database's KJV book; with none, no quotation is): the quotation, a
+     dash, then the name and only its reference ("…the Lord himself.”—Epistle
+     to the Ephesians, chap. 4"), or a quotation the citation introduces
+     ("In the epistle to the Ephesians, chapter 1, we find the following:—
+     “On hearing …”"). A citation that prints such a name with its chapter
+     and verse ("…”—Epistle to the Ephesians, chap. 1:9") is left as text
+     and goes to the unread report;
 4. the paragraph's `place`, with nothing foreign between: no book named in
    words but that one ("Isaiah speaks of both (ver. 20)" is not of the
    chapter), and no quotation of eight words or more that is not of that
@@ -126,7 +144,8 @@ A relative citation that says it is of somewhere else ("verse 6 of Revelation
 than the Bible, by 3 or 4: one printed after that work's author, title or part
 with only the rest of its reference between and no Bible book named there
 ("Gibbon’s Decline and Fall of the Roman Empire, chap. 3", "Josephus, Ant.,
-B. 12, chap. 10", "“Ancient History,” book xix, chap 1", "Id., chap. 13"), or
+B. 12, chap. 10", "“Ancient History,” book xix, chap 1", "Id., chap. 13", "A History of
+Messianic Speculation …, Volume II, chapter 8"), or
 followed by a part only such a work has ("chap. 3, par. 37"). "Dr. Clarke on 2
 Thessalonians, chap 2" names the book after the work, so it reads from 2
 Thessalonians. Every relative citation

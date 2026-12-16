@@ -600,12 +600,18 @@ const sentenceOf = (before: string): string => {
   return before.slice(Math.max(0, ...ends.map((end) => end.index + end[0].length)));
 };
 
+/** "the" before a people's name, with up to two words that describe the people between
+ *  ("the Romans", "the unwarlike Romans"), not words that make it a book's name ("the book
+ *  of Hebrews", "the author of Hebrews"). */
+const THE_BEFORE =
+  /\b[Tt]he\s+(?:(?!(?:of|to|from|in|on|by|with|for|unto|and|or|book|epistles?|letters?|author|writer|text|passage|apostle)\s)[a-z][a-z-]*\s+){0,2}$/;
+
 /** Whether a people's name that is also a book's ("Romans"), printed after `before`, names
- *  the people: after "the" in a sentence that does not speak of Paul or his letter ("the
- *  empire of the Romans", "the command of the Romans"), or joined to another people ("the
- *  Jews and Romans", "the Phoenicians and Romans"). */
+ *  the people: after "the", or "the" and words that describe them, in a sentence that does
+ *  not speak of Paul or his letter ("the empire of the Romans", "the unwarlike Romans"), or
+ *  joined to another people ("the Jews and Romans", "the Phoenicians and Romans"). */
 const namedAsPeople = (before: string): boolean => {
-  if (/\bthe\s+$/i.test(before)) return !EPISTLE_CUE.test(sentenceOf(before));
+  if (THE_BEFORE.test(before)) return !EPISTLE_CUE.test(sentenceOf(before));
   return Option.match(
     Option.fromNullOr(/([A-Z][a-z]+)\s*(?:,\s*(?:and\s+|or\s+)?|and\s+|or\s+)$/.exec(before)),
     {
@@ -619,11 +625,85 @@ const namedAsPeople = (before: string): boolean => {
   );
 };
 
+/** Writers whose epistles the Bible holds, and words that stand where a writer's name would
+ *  ("The Epistle of the Apostle"). */
+const BIBLE_WRITERS: ReadonlySet<string> = new Set([
+  'Paul',
+  'Peter',
+  'James',
+  'John',
+  'Jude',
+  'Apostle',
+  'Saint',
+  'The',
+  'His',
+  'This',
+  'That',
+]);
+
+/** An epistle "to the <people>" whose writer the text names just before ("The Epistle of
+ *  Polycarp to the Philippians", "Clement’s first epistle to the Corinthians", "Ignatius,
+ *  To the Ephesians"). */
+const WRITER_BEFORE =
+  /(?:(?:[Ee]pistles?|[Ll]etters?)\s+of\s+(?:St\.\s+|Saint\s+)?(?<of>[A-Z][a-z]+)|(?<own>[A-Z][a-z]+)[’']s?\s+(?:(?:first|second|third)\s+)?(?:[Ee]pistle|[Ll]etter)|(?<comma>[A-Z][a-z]+),\s+(?:[Ee]pistle\s+)?)\s*[Tt]o\s+the\s+$/;
+
+/** Whether the book's name printed after `before` is the address of another writer's epistle
+ *  than a Bible writer's: Polycarp's, Ignatius's or Clement's "to the Philippians" is that
+ *  father's letter, not Paul's. */
+const byAnotherWriter = (before: string): boolean =>
+  Option.exists(Option.fromNullOr(WRITER_BEFORE.exec(before)), (found) => {
+    const writer = found.groups?.['of'] ?? found.groups?.['own'] ?? found.groups?.['comma'] ?? '';
+    return !BIBLE_WRITERS.has(writer) && Option.isNone(bookOf(Option.none(), writer));
+  });
+
+/** A source line after a quotation: the quotation, a dash, then the work's name ("…the Lord
+ *  himself.”—Epistle to the Ephesians, chap. 4"). */
+const ATTRIBUTED =
+  /[“"]([^“”"]+)[”"]\s*[.,;]?\s*[—–-]+\s*(?:[A-Z][\w’']*\s+|(?:of|to|the|on)\s+)*$/;
+/** An extract the citation introduces with a colon and a dash, as a book sets off a long
+ *  quotation ("In the epistle to the Ephesians, chapter 1, we find the following:— “On
+ *  hearing …”"). */
+const INTRODUCED = /^[^.!?“”"]{0,60}?:\s*[—–-]+\s*[“"]([^“”"]+)/;
+
+/** Whether a citation of `book`, its name in words printed before `between` and the citation,
+ *  is the source of a quotation of `QUOTED_WORDS` words or more that says the work is
+ *  another's: one printed before the name with a dash, the name then only a reference, that is
+ *  nowhere in that book ("…”—Epistle to the Romans, chap. 2" under Ignatius's words), or an
+ *  extract the citation introduces with a colon and a dash that is nowhere in the Bible ("…, chapter 1, we find
+ *  the following:— “On hearing …”"). With no Bible to read, no quotation is in it. */
+const quotesElsewhere = (
+  book: number,
+  beforeName: string,
+  between: string,
+  after: string,
+  bible: Bible,
+): boolean => {
+  const attributed = Option.filter(Option.fromUndefinedOr(ATTRIBUTED.exec(beforeName)?.[1]), () =>
+    REFERENCE_ONLY.test(between),
+  );
+  const long = (quotation: string) => wordsOf(quotation).length >= QUOTED_WORDS;
+  const fromSource = Option.exists(
+    Option.filter(attributed, long),
+    (quotation) => !bible.quotedIn(quotation).some((found) => found.book === book),
+  );
+  const introduced = Option.exists(
+    Option.filter(Option.fromUndefinedOr(INTRODUCED.exec(after)?.[1]), long),
+    (quotation) => bible.quotedIn(quotation).length === 0,
+  );
+  return fromSource || introduced;
+};
+
 /** The book a relative chapter's text before it names in words, when the citation names a
  *  chapter but no book; an ordinal's book needs its ordinal ("1Samuel", "2 Kings"), and a
  *  people's name is no book ("the empire of the Romans … chap. 3"). `preceding` is the whole
  *  text before the citation, `gap` its end since the citation before. */
-const namedBefore = (match: Match, preceding: string, gap: string): Option.Option<number> => {
+const namedBefore = (
+  match: Match,
+  preceding: string,
+  gap: string,
+  after: string,
+  bible: Bible,
+): Option.Option<number> => {
   if (
     match.kind !== 'bare' &&
     match.kind !== 'chapterWhole' &&
@@ -639,13 +719,21 @@ const namedBefore = (match: Match, preceding: string, gap: string): Option.Optio
       ['Samuel', 'Kings', 'Chronicles', 'Corinthians', 'Thessalonians', 'Timothy'].includes(name)
     )
       return Option.none();
-    if (
-      Option.isNone(ordinal) &&
-      PEOPLE_BOOKS.has(name) &&
-      namedAsPeople(preceding.slice(0, preceding.length - gap.length + found.index))
-    )
+    const beforeName = preceding.slice(0, preceding.length - gap.length + found.index);
+    if (Option.isNone(ordinal) && PEOPLE_BOOKS.has(name) && namedAsPeople(beforeName))
       return Option.none();
-    return bookOf(ordinal, name);
+    if (byAnotherWriter(beforeName)) return Option.none();
+    return Option.filter(
+      bookOf(ordinal, name),
+      (book) =>
+        !quotesElsewhere(
+          book,
+          beforeName,
+          preceding.slice(beforeName.length + found[0].length),
+          after,
+          bible,
+        ),
+    );
   });
 };
 
@@ -728,7 +816,7 @@ const ANOTHER_WORK = new RegExp(
     'Enoch',
     'Id\\.',
     'Ibid\\.?',
-    '(?:[Bb]ook|[Bb]\\.|[Pp]art|[Pp]t\\.|[Vv]ol\\.|cent\\.|lect\\.|lib\\.|tom\\.|tit\\.|title)\\s*(?:\\d+|[ivxlcIVXLC]+\\b)',
+    '(?:[Bb]ook|[Vv]olume|[Bb]\\.|[Pp]art|[Pp]t\\.|[Vv]ol\\.|cent\\.|lect\\.|lib\\.|tom\\.|tit\\.|title)\\s*(?:\\d+|[ivxlcIVXLC]+\\b)',
   ].join('|')})(?![A-Za-z])`,
   'g',
 );
@@ -960,7 +1048,7 @@ const anchorOf = (
   );
   if (Option.isSome(quoted) || ofAnotherWork(preceding, after)) return quoted;
   return Option.firstSomeOf([
-    Option.map(namedBefore(match, preceding, gap), (book) => ({
+    Option.map(namedBefore(match, preceding, gap, after, bible), (book) => ({
       place: { book, chapter: 0 },
       moves: true,
       declared: false,
@@ -1111,6 +1199,14 @@ export const readCitations = (
       continue;
     }
     const citation = read.value;
+    if (
+      !match.relative &&
+      match.kind === 'chapter' &&
+      quotesElsewhere(citation.book, text.slice(0, match.start), '', text.slice(match.end), bible)
+    ) {
+      unread.push(match.printed);
+      continue;
+    }
     if (citation.start > cursor)
       nodes.push({ _tag: 'Text', text: text.slice(cursor, citation.start) });
     nodes.push({
