@@ -2124,6 +2124,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "PH055 9.1: \"March 6, 1905.\"",
+      "textYear": 1905,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2135,8 +2136,11 @@
       "ruling": "kept",
       "rule": "lifetime edition",
       "year": 1898,
-      "yearFrom": "the latest year its kept text carries, PH146 1: \"Held November 8, 1898…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (dateline), PH146 1",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "PH146 1: \"Held November 8, 1898\"",
+      "textYear": 1898,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2189,6 +2193,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "SpTB04 2.2: \"The consideration of this question was to be a prominent feature of the council called at College View, September 6 to 8, 1905. At this meeting Elder Irwin read ... the following testimonies ... we now send them forth in this little tract.\"",
+      "textYear": 1905,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2216,6 +2221,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "(order 15): \"From a discourse by Mrs. E. G. White, General Conference of 1903, at Oakland, California.\"",
+      "textYear": 1903,
       "evidence": "its text states 1903; the front matter states no later hand"
     },
     {
@@ -2229,6 +2235,7 @@
       "year": 1905,
       "yearFrom": "the latest year its kept text carries, (order 227): \"November, 1905.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1905,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2280,6 +2287,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 60): \"February 2, 1874.\"",
+      "textYear": 1874,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1874, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2306,6 +2314,7 @@
       "year": 1872,
       "yearFrom": "the latest year its kept text carries, PH159 220.1: \"…ment with his family. After his increased labor during the Conference of 1872, his strength seemed to give…\"",
       "yearBasis": "text-bound",
+      "textYear": 1872,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1871, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2333,6 +2342,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 24): \"February 19, 1893.\"",
+      "textYear": 1893,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2346,6 +2356,7 @@
       "year": 1868,
       "yearFrom": "the latest year its kept text carries, PH101 3.2: \"At the time of the year Conference at Adams Center, N. Y., October 25, 1868, I was shown that the brethre…\"",
       "yearBasis": "text-bound",
+      "textYear": 1868,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2359,6 +2370,7 @@
       "year": 1905,
       "yearFrom": "the latest year its kept text carries, PH094 23.4: \"Another letter dated May 31, 1905, reads as follows:…\"",
       "yearBasis": "text-bound",
+      "textYear": 1905,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2454,9 +2466,10 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "year": 1905,
-      "yearFrom": "the latest year its kept text carries, (order 50): \"[From a letter written April 26, 1905, to a member of the Southern…\"",
+      "year": 1908,
+      "yearFrom": "the latest year its kept text carries, SpTB14 16.1: \"…East have lent their assistance. In this they have done well. At the August (1908) camp-meeting in Los Angeles,…\"",
       "yearBasis": "text-bound",
+      "textYear": 1908,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2483,6 +2496,7 @@
       "year": 1868,
       "yearFrom": "the latest year its kept text carries, PH097 1.1: \"When in your midst, June 12, 1868, I was shown that you are not…\"",
       "yearBasis": "text-bound",
+      "textYear": 1868,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2496,6 +2510,7 @@
       "year": 1914,
       "yearFrom": "the latest year its kept text carries, PH005 14.5: \"…vest field, and to help gather in the sheaves. The Review and Herald, December 10, 1914.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1914,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1914, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2509,6 +2524,7 @@
       "year": 1902,
       "yearFrom": "the latest year its kept text carries, PH050 10.2: \"…, now is the accepted time; behold, now is the day of salvation.”—MS. May 4, 1902.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1902,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1902, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2547,6 +2563,7 @@
       "year": 1903,
       "yearFrom": "the latest year its kept text carries, (order 20): \"Manuscript 121, October 14, 1903.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1903,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1903, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2572,6 +2589,7 @@
       "year": 1910,
       "yearFrom": "the latest year its kept text carries, PH020 10.3: \"August 3, 1910.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1910,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2647,6 +2665,7 @@
       "year": 1882,
       "yearFrom": "the latest year its kept text carries, PH117 66.1: \"…t has been shining clear and definite upon her pathway, and the light of 1882 calls her to an account. If h…\"",
       "yearBasis": "text-bound",
+      "textYear": 1882,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2697,6 +2716,7 @@
       "year": 1907,
       "yearFrom": "the latest year its kept text carries, PH095 10.4: \"Again, in a letter dated May 19, 1907, I read:…\"",
       "yearBasis": "text-bound",
+      "textYear": 1907,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2710,6 +2730,7 @@
       "year": 1909,
       "yearFrom": "the latest year its kept text carries, SpTB12x 2.7: \"…” the delay in publishing makes it possible to include the message of February 16, 1909, regarding the Orphanage.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1909,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2748,6 +2769,7 @@
       "year": 1891,
       "yearFrom": "the latest year its kept text carries, PH067 28.2: \"…f establishing there some memorial for God. The following was written March 12, 1891:…\"",
       "yearBasis": "text-bound",
+      "textYear": 1891,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2761,6 +2783,7 @@
       "year": 1908,
       "yearFrom": "the latest year its kept text carries, PH061 14.1: \"…addressed a letter to the physicians and manager at Loma Linda, dated February 20, 1908, in which she said:…\"",
       "yearBasis": "text-bound",
+      "textYear": 1908,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1908, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2822,6 +2845,7 @@
       "year": 1904,
       "yearFrom": "the latest year its kept text carries, PH090 16.4: \"…ssage of warning.”—Mrs. E. G. White, in a Letter of Instruction dated February 15, 1904.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1904,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1904, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2848,6 +2872,7 @@
       "year": 1897,
       "yearFrom": "the latest year its kept text carries, PH086 13.2: \"January 11, 1897.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1897,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2885,6 +2910,7 @@
       "year": 1875,
       "yearFrom": "the latest year its kept text carries, PH104 21.1: \"The following testimony was written Jan, 1875, and was acknowledged by Bro.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1875,
       "evidence": "its text states 1875; the front matter states no later hand"
     },
     {
@@ -2922,6 +2948,7 @@
       "year": 1907,
       "yearFrom": "the latest year its kept text carries, PH145 32.3: \"…his will open the way for successful teaching.—The Review and Herald, July 25, 1907.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1907,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1907, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -2932,9 +2959,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "year": 1887,
-      "yearFrom": "the latest year its kept text carries, PH039 11.1: \"…f the Great Light of the world. Christ is coming. We shall enter upon the year 1887 before this reaches you. Will…\"",
-      "yearBasis": "text-bound",
+      "year": 1886,
+      "yearFrom": "its text dates itself (dateline), (order 22)",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "(order 22): \"December 27, 1886.\"",
+      "textYear": 1886,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -2962,6 +2992,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "SpTB10 4.1: \"At the Southern California camp-meeting, held in Los Angeles August 15-31, 1907, several testimonies were read to the congregation assembled. In behalf of those not in attendance at the meeting and also in behalf of those who wished a better understanding of the counsels given than they could have f\"",
+      "textYear": 1907,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2977,6 +3008,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 52): \"December 3, 1900.\"",
+      "textYear": 1900,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3100,6 +3132,7 @@
       "year": 1898,
       "yearFrom": "the latest year its kept text carries, PH102 29.1: \"…o Occupy Responsible Positions in the Work,” written from Cooranbong, July 1, 1898.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1898,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1898, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3125,6 +3158,7 @@
       "year": 1901,
       "yearFrom": "the latest year its kept text carries, PH038 10.2: \"The foregoing testimony was received November 25, 1901, and read in the Churches.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1901,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1901, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3162,6 +3196,7 @@
       "year": 1879,
       "yearFrom": "the latest year its kept text carries, PH100 14.1: \"Nov. 23, 1879, some things were shown me in…\"",
       "yearBasis": "text-bound",
+      "textYear": 1879,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3187,6 +3222,7 @@
       "year": 1912,
       "yearFrom": "the latest year its kept text carries, (order 126): \"January 14, 1912.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1912,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3237,6 +3273,7 @@
       "year": 1912,
       "yearFrom": "the latest year its kept text carries, PH014 3.3: \"…ual meeting of the college of Medical Evangelists, Loma Linda Chapel, March 28, 1912. 4 our words and actions, whe…\"",
       "yearBasis": "text-bound",
+      "textYear": 1912,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1912, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3325,6 +3362,7 @@
       "year": 1898,
       "yearFrom": "the latest year its kept text carries, PH004 32.2: \"Note: This communication was received in Philadelphia, Pennsylvania, November 22, 1898, accompanied by a request “th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1898,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1898, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3338,6 +3376,7 @@
       "year": 1872,
       "yearFrom": "the latest year its kept text carries, PH123 116.1: \"…ment with his family. After his increased labor during the Conference of 1872, his strength seemed to give…\"",
       "yearBasis": "text-bound",
+      "textYear": 1872,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1871, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3426,6 +3465,7 @@
       "year": 1868,
       "yearFrom": "the latest year its kept text carries, PH011 1.1: \"I was shown, October 2, 1868, the state of God’s professed…\"",
       "yearBasis": "text-bound",
+      "textYear": 1868,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3441,6 +3481,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 132): \"June 18, 1907.\"",
+      "textYear": 1907,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3454,6 +3495,7 @@
       "year": 1903,
       "yearFrom": "the latest year its kept text carries, PH164 14.2: \"…their tears with the tears of their Redeemer?—The Review and Herald, September 10, 1903.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1903,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1903, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3467,6 +3509,7 @@
       "year": 1868,
       "yearFrom": "the latest year its kept text carries, PH107 3.3: \"At Adams Center, N. Y., October 25, 1868, I was shown that your intere…\"",
       "yearBasis": "text-bound",
+      "textYear": 1868,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3506,6 +3549,7 @@
       "year": 1904,
       "yearFrom": "the latest year its kept text carries, SpTB06 25.2: \"…been educated where the spiritual atmosphere is purer.—Letter written in 1904.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1904,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3557,6 +3601,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 136): \"May [31], 1896.\"",
+      "textYear": 1896,
       "evidence": "its text states 1896; the front matter states no later hand"
     },
     {
@@ -3582,6 +3627,7 @@
       "year": 1871,
       "yearFrom": "the latest year its kept text carries, PH138 1.1: \"December 10, 1871, I was again shown that the h…\"",
       "yearBasis": "text-bound",
+      "textYear": 1871,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1871, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3609,6 +3655,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 40): \"November 14, 1900.\"",
+      "textYear": 1900,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -3658,6 +3705,7 @@
       "year": 1890,
       "yearFrom": "the latest year its kept text carries, (order 140): \"…d answers at the summer meeting, lake goguac near Battle Creek Mich.. July 14, 1890.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1890,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1890, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3683,6 +3731,7 @@
       "year": 1879,
       "yearFrom": "the latest year its kept text carries, PH043 1.1: \"On the morning of October 23, 1879, about two o’clock, the Spiri…\"",
       "yearBasis": "text-bound",
+      "textYear": 1879,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3711,6 +3760,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 47): \"October 11, 1908.\"",
+      "textYear": 1908,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1908, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3726,6 +3776,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "SpTB09 2.1: \"...testimonies from Mrs. E. G. White, which were read at the session of the California Conference held at San Jose, January 25 to 29, 1907. In harmony with the request of that body, the conference committee have had them printed\"",
+      "textYear": 1907,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3789,6 +3840,7 @@
       "year": 1908,
       "yearFrom": "the latest year its kept text carries, PH114 11.3: \"…as freely to the Jews as to the Gentiles.”—From a Personal Testimony, January, 1908.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1908,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1903, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3802,6 +3854,7 @@
       "year": 1904,
       "yearFrom": "the latest year its kept text carries, SpTB12 6.3: \"Monday morning, July 20, 1904, I went from Graysville to Hu…\"",
       "yearBasis": "text-bound",
+      "textYear": 1904,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3817,6 +3870,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 5): \"April 21, 1907.\"",
+      "textYear": 1907,
       "evidence": "a front-matter dateline in her lifetime"
     },
     {
@@ -3853,10 +3907,9 @@
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1894,
-      "yearFrom": "its text dates itself (credit), PH084 23.2",
-      "yearBasis": "text",
-      "yearRule": "credit",
-      "yearQuote": "PH084 23.2: \"xalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ.”—From The Review and Herald, August 21, 1894.\"",
+      "yearFrom": "the latest year its kept text carries, PH084 23.2: \"…very thought to the obedience of Christ.”—From The Review and Herald, August 21, 1894.…\"",
+      "yearBasis": "text-bound",
+      "textYear": 1894,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1894, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3882,6 +3935,7 @@
       "year": 1900,
       "yearFrom": "the latest year its kept text carries, PH068 23.4: \"November 14, 1900.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1900,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -3985,6 +4039,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 74): \"February 18, 1892.\"",
+      "textYear": 1892,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3998,6 +4053,7 @@
       "year": 1892,
       "yearFrom": "the latest year its kept text carries, SpTA02a 26.1: \"From a letter from Sister White, dated September 1, 1892, I quote the following:—…\"",
       "yearBasis": "text-bound",
+      "textYear": 1892,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4013,6 +4069,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "(order 32): \"August 20, 1890.\"",
+      "textYear": 1890,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4026,6 +4083,7 @@
       "year": 1890,
       "yearFrom": "the latest year its kept text carries, SpTA02b 107.1: \"November 3, 1890, while laboring at Salamanca,…\"",
       "yearBasis": "text-bound",
+      "textYear": 1890,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4052,6 +4110,7 @@
       "year": 1896,
       "yearFrom": "the latest year its kept text carries, SpTA06 17.1: \"January 16, 1896.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1896,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4065,6 +4124,7 @@
       "year": 1895,
       "yearFrom": "the latest year its kept text carries, SpTA03 41.1: \"…iour, Jesus Christ. He was the light of the world then, just as he is in 1895. Those living then were not w…\"",
       "yearBasis": "text-bound",
+      "textYear": 1895,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4078,6 +4138,7 @@
       "year": 1895,
       "yearFrom": "the latest year its kept text carries, (order 61): \"September 13, 1895.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1895,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4114,9 +4175,10 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "year": 1897,
-      "yearFrom": "the latest year its kept text carries, SpTA08 16.1: \"…have words to speak to our brethren who shall assemble in conference in 1897. The present financial contro…\"",
+      "year": 1896,
+      "yearFrom": "the latest year its kept text carries, SpTA08 16.1: \"…ould not be deceived in the least degree upon this matter. But within the year 1896 matters have been presented t…\"",
       "yearBasis": "text-bound",
+      "textYear": 1896,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4130,6 +4192,7 @@
       "year": 1896,
       "yearFrom": "the latest year its kept text carries, SpTA07 21.3: \"…th God. Let those that have withheld their tithes send them in before the year 1896 shall close, that they may be…\"",
       "yearBasis": "text-bound",
+      "textYear": 1896,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -4156,6 +4219,7 @@
       "year": 1904,
       "yearFrom": "the latest year its kept text carries, SpTB03a 8.4: \"August 8, 1904.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1904,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -4195,6 +4259,7 @@
       "year": 1904,
       "yearFrom": "the latest year its kept text carries, SpTB03c 17.7: \"…inued, and the owners of this property were very much discouraged. In January, 1904, Dr. Whitelock 18 wrote me th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1904,
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -4259,6 +4324,7 @@
       "year": 1911,
       "yearFrom": "the latest year its kept text carries, PH078 14.1: \"…as many foreign-born men and women in the United States as there were in 1911.]...…\"",
       "yearBasis": "text-bound",
+      "textYear": 1911,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -5515,6 +5581,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "SpTA12 1: \"June 2, 1905\"",
+      "textYear": 1905,
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -6125,6 +6192,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "SPCR 1.10: \"and the future glory of the kingdom, patiently, cheerfully, joyfully unite and stand together in the work of preparation.—The Review and Herald, March 17, 1868.\"",
+      "textYear": 1868,
       "evidence": "the article's own credit line: The Review and Herald, March 17, 1868; SPCR 1.13 \"January 1969\" is the printing; no later change stated; set apart and left out wherever the list is read: the 1969 imprint of the Ellen G. White Estate (SPCR 1.11 to SPCR 1.13)",
       "printing": 1969,
       "apparatus": [
@@ -6509,6 +6577,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "RWOI 1.10: \"much reason, as those referred to above ask the same question with reference to the writings of Sister White.—Editorial, The Review and Herald, March 13, 1888.\"",
+      "textYear": 1888,
       "evidence": "RWOI 1.13: \"June 19, 1961\" (the printing's date); front matter: the title and \"by Uriah Smith\" only; the text is his Review reply of 1887-88, no later change stated; set apart and left out wherever the list is read: the 1961 imprint of Ellen G. White Publications (RWOI 1.11 to RWOI 1.13)",
       "printing": 1961,
       "apparatus": [
@@ -6553,6 +6622,7 @@
       "year": 1885,
       "yearFrom": "the latest year its kept text carries, 730.6: \"The Review and Herald, February 10, 1885, Advent Experience—No. 1…\"",
       "yearBasis": "text-bound",
+      "textYear": 1885,
       "evidence": "its text states 1885; Advent Experience No. 1, first printed in The Review and Herald, February 10, 1885; the front matter states no later hand; set apart and left out wherever the list is read: the White Estate's 1993 retyping line and its note on Butler (\"At the time of the writing of these articles Elder Butler was president\") (730.265 to 730.266)",
       "apparatus": [
         {
@@ -7754,9 +7824,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1843,
-      "yearFrom": "the latest year its kept text carries, FRGC 55.3: \"…first typical prophecy from the creation through 6,000 years, down to A. D. 1843, we have gained, to say the l…\"",
-      "yearBasis": "text-bound",
+      "year": 1840,
+      "yearFrom": "its text dates itself (present), FRGC 55.2",
+      "yearBasis": "text",
+      "yearRule": "present",
+      "yearQuote": "FRGC 55.2: \"The present is A. D. 1840. 4713, the year of the Julian period at Christ’s birth, added=6553 of the Julian period.\"",
+      "textYear": 1840,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1895-07-27); the front matter states no later hand"
     },
     {
@@ -7964,6 +8037,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "959.14: \"Boston, April 23, 1850.\"",
+      "textYear": 1850,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8002,6 +8076,7 @@
       "year": 1848,
       "yearFrom": "the latest year its kept text carries, EMTF 26.3: \"E. R. Pinney, in his “Exposition of Matthew Twenty-four,” published in the year 1848, says:—…\"",
       "yearBasis": "text-bound",
+      "textYear": 1848,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1833, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8040,6 +8115,7 @@
       "year": 1912,
       "yearFrom": "the latest year its kept text carries, ATAP 1.1: \"In Chicago, Ill., December 5, 1912, an assembly of three hundred…\"",
       "yearBasis": "text-bound",
+      "textYear": 1912,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1912, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8065,6 +8141,7 @@
       "year": 1851,
       "yearFrom": "the latest year its kept text carries, RRCS 2.1: \"…the report of a Bible class, written out by C., in the Harbinger for Dec. 6, 1851. In noticing it, we wish to t…\"",
       "yearBasis": "text-bound",
+      "textYear": 1851,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1851, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -8119,6 +8196,7 @@
       "year": 1846,
       "yearFrom": "the latest year its kept text carries, BP1 1.1: \"…” meaning of course, his spirit. But I submit the subject. Fairhaven, May 8, 1846. JOSEPH BATES.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1846,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1846, in the author's lifetime (died 1872-03-19); the front matter states no later hand"
     },
     {
@@ -8132,6 +8210,7 @@
       "year": 1847,
       "yearFrom": "the latest year its kept text carries, BP2 70.1: \"…corresponding views and opposed these messages. Look at the 309 No., April 6, 1847 - just read their article, Th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1847,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1872-03-19); the front matter states no later hand"
     },
     {
@@ -8157,6 +8236,7 @@
       "year": 1890,
       "yearFrom": "the latest year its kept text carries, 975.3: \"…lishing Company Oakland, California Bible Students’ Library No. 76 December 15, 1890…\"",
       "yearBasis": "text-bound",
+      "textYear": 1890,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8170,6 +8250,7 @@
       "year": 1844,
       "yearFrom": "the latest year its kept text carries, BHB 47.3: \"…70 weeks ended A.D. 34; 1810 added to A.D. 34 brings us to the autumn of 1844.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1844,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1922-10-09); the front matter states no later hand"
     },
     {
@@ -8183,6 +8264,7 @@
       "year": 1892,
       "yearFrom": "the latest year its kept text carries, CAOI 2.2: \"…al, 990. The tithe paid by these for the year amounted to $10,248.05. In 1892 the membership in twenty-thre…\"",
       "yearBasis": "text-bound",
+      "textYear": 1892,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1892, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
@@ -8196,6 +8278,7 @@
       "year": 1892,
       "yearFrom": "the latest year its kept text carries, CAP 26.1: \"…cept on conditions named in these resolutions.”—Congressional Record, May 25, 1892, p. 5144.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1892,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1892, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8236,6 +8319,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "984.13: \"Feb. 13, 1889.\"",
+      "textYear": 1889,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8251,6 +8335,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "CGRSL 985.11: \"A. T. J. Feb. 13, 1889\"",
+      "textYear": 1889,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8278,6 +8363,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "CGRRLL 4.1: \"en civil government and religion, according to the words of Christ and the American Constitution. A. T. J. Feb. 13, 1889\"",
+      "textYear": 1889,
       "evidence": "a notice of the published work dated in the author's life"
     },
     {
@@ -8302,8 +8388,11 @@
       "ruling": "kept",
       "rule": "lifetime edition",
       "year": 1891,
-      "yearFrom": "the latest year its kept text carries, 989.2: \"CONFERENCE ADDRESS: DECATUR, ILLINOIS September 8, 1891…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (dateline), 989.2",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "989.2: \"CONFERENCE ADDRESS: DECATUR, ILLINOIS September 8, 1891\"",
+      "textYear": 1891,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8356,6 +8445,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "KCMS 1: \"March 11, 1889\"",
+      "textYear": 1889,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8502,6 +8592,7 @@
       "yearBasis": "text",
       "yearRule": "present",
       "yearQuote": "HSFD 505.1: \"The Advent Review has at the present time (Nov., 1873) a circulation of about 5000 copies.\"",
+      "textYear": 1873,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1872, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -8517,6 +8608,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "MWM iv.4: \"iews, I here present to the Christian public as an act of justice to Mr. Miller. JOSHUA V. HIMES. BOSTON, January, 1853.\"",
+      "textYear": 1853,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1863); the front matter states no later hand"
     },
     {
@@ -8528,8 +8620,11 @@
       "ruling": "kept",
       "rule": "lifetime edition",
       "year": 1844,
-      "yearFrom": "the latest year its kept text carries, LCFMC 1: \"Cleveland, Ohio February 24, 1844…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (dateline), LCFMC 1",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "LCFMC 1: \"Cleveland, Ohio February 24, 1844\"",
+      "textYear": 1844,
       "evidence": "dated 24 February 1844, before Fitch died on 14 October 1844"
     },
     {
@@ -8545,6 +8640,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "1012.4: \"From The Midnight Cry, Vol. 5, Nos. 20, 21, Dec. 21, 1843\"",
+      "textYear": 1843,
       "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1012.14 to 1012.14)",
       "apparatus": [{ "from": "1012.14", "to": "1012.14", "what": "a CD-ROM editor's note" }]
     },
@@ -8556,9 +8652,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "a year its own text states, in the author's lifetime; printing year not shown",
-      "year": 1843,
-      "yearFrom": "the latest year its kept text carries, LJL 40.1: \"…to avoid the conviction, that it is mathematically demonstrated, that the year 1843 will be the winding-up of all…\"",
-      "yearBasis": "text-bound",
+      "year": 1841,
+      "yearFrom": "its text dates itself (dateline), LJL 63.1",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "LJL 63.1: \"Haverhill, November, 1841.\"",
+      "textYear": 1841,
       "evidence": "its text states 1841; the front matter states no later hand"
     },
     {
@@ -8572,6 +8671,7 @@
       "year": 1840,
       "yearFrom": "the latest year its kept text carries, 1014.3: \"…rles Fitch, Found in Guide to Christian Perfection, Vol. 1, No. 10, April, 1840, pp. 217-234.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1840,
       "evidence": "its text states 1840; first printed in the Guide to Christian Perfection, April 1840; the front matter states no later hand"
     },
     {
@@ -8609,6 +8709,7 @@
       "year": 1884,
       "yearFrom": "the latest year its kept text carries, NRA 5.2: \"…n, and exercise itself about religious affairs.”—Christian Statesman, February 28, 1884, p. 5.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1884,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1884, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8622,6 +8723,7 @@
       "year": 1885,
       "yearFrom": "the latest year its kept text carries, NRRC 6.4: \"…on held at York, Nebraska, and reported in the Christian Statesman of May 21, 1885:—…\"",
       "yearBasis": "text-bound",
+      "textYear": 1885,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8635,6 +8737,7 @@
       "year": 1886,
       "yearFrom": "the latest year its kept text carries, NRP 6.1: \"Eighth fact. The Reformed Presbyterian Synod of 1886, in its report on National Re…\"",
       "yearBasis": "text-bound",
+      "textYear": 1886,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1880, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8648,6 +8751,7 @@
       "year": 1904,
       "yearFrom": "the latest year its kept text carries, OMP 16.4: \"Cincinnati, July 10, 1904. To His Excellency, Theodore…\"",
       "yearBasis": "text-bound",
+      "textYear": 1904,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8661,6 +8765,7 @@
       "year": 1886,
       "yearFrom": "the latest year its kept text carries, NRCSB 3.1: \"…State. There should be religion but no church.”—Christian Statesman, November 1, 1886.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1886,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1886, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8674,6 +8779,7 @@
       "year": 1886,
       "yearFrom": "the latest year its kept text carries, NRCSS 3.6: \"…State. There should be religion but no church.”—Christian Statesman, November 1, 1886.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1886,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1886, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8754,9 +8860,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "year": 1843,
-      "yearFrom": "the latest year its kept text carries, PREX1 140.1: \"…t’s death. One year fills up 2300 years since the decree,-that occurs in 1843.…\"",
-      "yearBasis": "text-bound",
+      "year": 1842,
+      "yearFrom": "its text dates itself (dateline), PREX1 6.3",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "PREX1 6.3: \"Boston, Oct. 12, 1842.\"",
+      "textYear": 1842,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -8796,6 +8905,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, 1032.4: \"…es before the United States Senate Committee on Education and Labor, Feb. 22, 1889.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8821,6 +8931,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, RCASDA 178.1: \"…EXTRA, Nos. 1 and 2, No. 1 appearing in December, 1887, and No. 2, in February, 1888. Large numbers of these were…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1034.4 to 1034.4)",
       "apparatus": [{ "from": "1034.4", "to": "1034.4", "what": "a CD-ROM editor's note" }]
     },
@@ -8850,6 +8961,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "1036.16: \"Fairhaven, August 1846\"",
+      "textYear": 1846,
       "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1036.3 to 1036.3)",
       "apparatus": [{ "from": "1036.3", "to": "1036.3", "what": "a CD-ROM editor's note" }]
     },
@@ -8878,6 +8990,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "SC3 119.2: \"God has given you ability - will be needed. I trust that God’s true children are ready. J.B. Fairhaven, Mass. Jan. 1848.\"",
+      "textYear": 1848,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1872-03-19); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1038.3 to 1038.3)",
       "apparatus": [{ "from": "1038.3", "to": "1038.3", "what": "a CD-ROM editor's note" }]
     },
@@ -8917,6 +9030,7 @@
       "year": 1891,
       "yearFrom": "the latest year its kept text carries, RTPS 11.2: \"…use of the Bible in the public schools, the New York Independent, of Oct. 1, 1891 says:—…\"",
       "yearBasis": "text-bound",
+      "textYear": 1891,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -8955,6 +9069,7 @@
       "year": 1885,
       "yearFrom": "the latest year its kept text carries, ASLD 133.1: \"…of the Union; and the essay was printed and copyrighted by the Union in 1885. It makes a book of 418 pages…\"",
       "yearBasis": "text-bound",
+      "textYear": 1885,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1878, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -9282,6 +9397,7 @@
       "year": 1885,
       "yearFrom": "the latest year its kept text carries, TAMP 5.4: \"…Rev. M. A. Gault to be “the infidel theory of government.”—Statesman, December 24, 1885. The theory of government tau…\"",
       "yearBasis": "text-bound",
+      "textYear": 1885,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -9509,6 +9625,7 @@
       "year": 1865,
       "yearFrom": "the latest year its kept text carries, AJB 26.4: \"SOUTHOLD, L.I., September 9, 1865.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1865,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -9933,6 +10050,7 @@
       "year": 1890,
       "yearFrom": "the latest year its kept text carries, TCPT 9.1: \"…and $204,993 for schools of other denominations, for the year ending June 30, 1890, Senator Dawes, who had charg…\"",
       "yearBasis": "text-bound",
+      "textYear": 1890,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1890, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -9944,8 +10062,11 @@
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1892,
-      "yearFrom": "the latest year its kept text carries, CYMFC 15.3: \"…at the proceedings in Congress as they stand in the official Record, July 10 and 12, 1892:—…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (present), CYMFC 28.1",
+      "yearBasis": "text",
+      "yearRule": "present",
+      "yearQuote": "CYMFC 28.1: \"But they kept up their “protest” and succeeded in reducing the appropriations to themselves to the amount of $48,647, and to the Catholic Church to the amount of only $31,432, so that for the present year, 1892, the Catholic Church got $369,535, while all the others together got only $156,346—the Ca\"",
+      "textYear": 1892,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1892, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -9961,6 +10082,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "COOD 5.2: \"d the Lord’s “established” and “perfected” order be disregarded. J. N. LOUGHBOROUGH. Mountain View, Cal., April 1, 1906.\"",
+      "textYear": 1906,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1906, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
@@ -9986,6 +10108,7 @@
       "year": 1865,
       "yearFrom": "the latest year its kept text carries, CRBJ 55.4: \"Rochester, N.Y., July 18, 1865.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1865,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1865, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -10012,6 +10135,7 @@
       "year": 1879,
       "yearFrom": "the latest year its kept text carries, 1123.13: \"J. N. Andrews “Southampton, England, June 27, 1879.” Postscript of W. H. Little…\"",
       "yearBasis": "text-bound",
+      "textYear": 1879,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -10089,6 +10213,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, TER 6.4: \"…r Blair introduced his amendment the first time, and re-introduced it December 9, 1889.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -10168,6 +10293,7 @@
       "year": 1900,
       "yearFrom": "the latest year its kept text carries, GNT 96.4: \"In the month of June, 1900, the legations of the powers…\"",
       "yearBasis": "text-bound",
+      "textYear": 1900,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -10249,6 +10375,7 @@
       "year": 1846,
       "yearFrom": "the latest year its kept text carries, 1142.13: \"Cincinnati, Saturday, February 7, 1846. by O.R.L. CROSIER…\"",
       "yearBasis": "text-bound",
+      "textYear": 1846,
       "evidence": "Crosier's Day-Star Extra article (Crosier died 1913); the only later words, the CD-ROM edition's \"Endorsements\" (1142.4: \"[CD-ROM Editor's Note: These \\\"Endorsements\\\" are from ...]\"), stand before the article and are set apart: the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article (LOM, page 36 to LOM, page 36.4); set apart and left out wherever the list is read: the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article (LOM, page 36 to LOM, page 36.4); a CD-ROM editor's note (1142.4 to 1142.4)",
       "until": "1913",
       "apparatus": [
@@ -10429,6 +10556,7 @@
       "year": 1900,
       "yearFrom": "the latest year its kept text carries, MON 36.2: \"…comes in also the United States as one of these “kings of the East.” 7February 27, 1900, Washington correspondence of…\"",
       "yearBasis": "text-bound",
+      "textYear": 1900,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1923-05-12); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1156.84 to 1156.84); a CD-ROM editor's note (1156.90 to 1156.90); a CD-ROM editor's note (1156.99 to 1156.99)",
       "apparatus": [
         { "from": "1156.84", "to": "1156.84", "what": "a CD-ROM editor's note" },
@@ -10567,6 +10695,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, NSLS27 122.4: \"…on that was being carried on. 1Yet in the very next legislature, that of 1889, the church managers tried th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -10595,6 +10724,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, NRCAH 5.4: \"…The worst result will be to disfranchise them.”—Christian Statesman, February 21, 1888.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -10608,6 +10738,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, NSLRLL 122.4: \"…on that was being carried on. 1Yet in the very next legislature, that of 1889, the church managers tried th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -10621,6 +10752,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, NSLS18 122.4: \"…hat was being carried on. 1Page 123 Yet in the very legislature, that of 1889, the church managers tried th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -11021,6 +11153,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "the unnumbered note before S23D 3: \"This work was published in 1853 ... We have thought best to republish the work as first written\"",
+      "textYear": 1853,
       "evidence": "the same note: \"We have thought best to republish the work as first written\"; J. N. Andrews died 1883"
     },
     {
@@ -11043,9 +11176,10 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1847,
-      "yearFrom": "the latest year its kept text carries, TSAM 25.2: \"…till the true A. D. 37, and the 2300 days, or years, cannot end till A. D. 1847.” Now in determining the ques…\"",
+      "year": 1843,
+      "yearFrom": "the latest year its kept text carries, TSAM 20.1: \"…een correct, the world would have been destroyed.” Protestant Banner, July 19th, 1843.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1843,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1898); the front matter states no later hand"
     },
     {
@@ -11421,6 +11555,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, TTL 1.3: \"In the Senate of the United States, May 25, 1888, Mr. Blair introduced the fol…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -11464,6 +11599,7 @@
       "year": 1865,
       "yearFrom": "the latest year its kept text carries, SOC 16.5: \"SEYMOUR, CONN., JULY 13, 1865.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1865,
       "evidence": "its text states 1865; the front matter states no later hand"
     },
     {
@@ -11489,6 +11625,7 @@
       "year": 1848,
       "yearFrom": "the latest year its kept text carries, SSP 131.1: \"…all that some settlement must soon be reached. The climax came, when in 1848, mob violence again broke out…\"",
       "yearBasis": "text-bound",
+      "textYear": 1848,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1922-10-09); the front matter states no later hand"
     },
     {
@@ -11504,6 +11641,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "TMR 5.2: \"e to say, “Lo, this is our God, we have waited for him, and he will save us.”? J. N. A. Battle Creek, Mich., Jan., 1877.\"",
+      "textYear": 1877,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -11544,6 +11682,7 @@
       "year": 1865,
       "yearFrom": "the latest year its kept text carries, WDNP 16.9: \"…first time, the ungodly enter the furnace of fire. Rochester, N. Y., March 8, 1865. SEVENTH-DAY ADVENTIST PUBLIS…\"",
       "yearBasis": "text-bound",
+      "textYear": 1865,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1865, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -11594,6 +11733,7 @@
       "year": 1851,
       "yearFrom": "the latest year its kept text carries, 1248.115: \"Paris, Me., Feb., 10, 1851.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1851,
       "evidence": "its text states 1851; the front matter states no later hand"
     },
     {
@@ -11605,8 +11745,11 @@
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1891,
-      "yearFrom": "the latest year its kept text carries, TTR 660.13: \"…hop of the Protestant Episcopal Church of Iowa; New York Independent, March 5, 1891, pp. 5, 6.…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (present), TTR 722.1",
+      "yearBasis": "text",
+      "yearRule": "present",
+      "yearQuote": "TTR 722.1: \"The National Reform Sunday-school lessons for 1884, published in the Christian Statesman, were written by David Gregg, D. D., then of New York City, later pastor of Park Street Church, Boston, and now (1891), successor to Dr. T. L. Cuyler in his pastorate in Brooklyn.\"",
+      "textYear": 1891,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -11709,6 +11852,7 @@
       "yearBasis": "text",
       "yearRule": "credit",
       "yearQuote": "USCS 1.1: \"From Washington, (D. C.) ‘Herald’ April 19 [18 sic.], 1912.\"",
+      "textYear": 1912,
       "evidence": "its text states 1912; first printed in the Washington Herald, April 1912; the front matter states no later hand"
     },
     {
@@ -11722,6 +11866,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, VNR 5.4: \"…The worst result will be to disfranchise them.”—Christian Statesman, February 21, 1888.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1258.174 to 1258.174); a CD-ROM editor's note (1258.258 to 1258.258); a CD-ROM editor's note (1258.313 to 1258.313)",
       "apparatus": [
         { "from": "1258.174", "to": "1258.174", "what": "a CD-ROM editor's note" },
@@ -11808,6 +11953,7 @@
       "year": 1884,
       "yearFrom": "the latest year its kept text carries, GRFA 26.2: \"At a “Ministers’ Alliance” held in Sedalia, Mo., Feb. 25, 1884, a Mr. Fuller cited the fact…\"",
       "yearBasis": "text-bound",
+      "textYear": 1884,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1884, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -12010,6 +12156,7 @@
       "year": 1895,
       "yearFrom": "the latest year its kept text carries, AMCR 20.1: \"…his one end. At the convention of this organization held in Boston in July, 1895, W. H. McMillan said:—…\"",
       "yearBasis": "text-bound",
+      "textYear": 1895,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1864, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -12036,6 +12183,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, CSH 6.1: \"…separate from the religious features. Rev. W. F. Crafts (Washington, Dec. 12, 1888) said that a Sunday law canno…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -12176,6 +12324,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "FACC 5.3: \"the unerring word of God, which alone is able to make them wise unto salvation. E. J. W. Oakland, Cal., August 5, 1888.\"",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -12404,6 +12553,7 @@
       "year": 1899,
       "yearFrom": "the latest year its kept text carries, IMBG 2.1: \"…ah A. Bourdeau-Giguere held in the Tabernacle at Battle Creek, Mich., February 11, 1899, Elder Uriah Smith, officiati…\"",
       "yearBasis": "text-bound",
+      "textYear": 1899,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1899, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -12467,8 +12617,11 @@
       "ruling": "kept",
       "rule": "a year its own text states, in the author's lifetime; printing year not shown",
       "year": 1842,
-      "yearFrom": "the latest year its kept text carries, (order 27): \"Yours in the gospel faith WILLIAM MILLER. Low Hampton, Jan., 1842.…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (dateline), (order 27)",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "(order 27): \"Yours in the gospel faith WILLIAM MILLER. Low Hampton, Jan., 1842.\"",
+      "textYear": 1842,
       "evidence": "its text states 1842; the front matter states no later hand"
     },
     {
@@ -12482,6 +12635,7 @@
       "year": 1911,
       "yearFrom": "the latest year its kept text carries, LDT 202.3: \"…sts, according to statements made in the General Conference Year Book of 1911, now have twenty-seven publis…\"",
       "yearBasis": "text-bound",
+      "textYear": 1911,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
@@ -12518,9 +12672,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1843,
-      "yearFrom": "the latest year its kept text carries, MRSH 31.4: \"3. Say not in your heart Christ will not come in 1843, lest he come and find you sl…\"",
-      "yearBasis": "text-bound",
+      "year": 1842,
+      "yearFrom": "its text dates itself (dateline), (order 120)",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "(order 120): \"WILLIAM MILLER. Low Hampton, Dec. 12, 1842\"",
+      "textYear": 1842,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1842, in the author's lifetime (died 1849-12-20); the front matter states no later hand"
     },
     {
@@ -12607,6 +12764,7 @@
       "year": 1858,
       "yearFrom": "the latest year its kept text carries, POUS 134: \"…. and M.T. Lane, on the death of their little Child, Francis M. Lane, July 25, 1858…\"",
       "yearBasis": "text-bound",
+      "textYear": 1858,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1858, in the author's lifetime (died 1903-03-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1327.4 to 1327.4)",
       "apparatus": [{ "from": "1327.4", "to": "1327.4", "what": "a CD-ROM editor's note" }]
     },
@@ -12641,6 +12799,7 @@
       "year": 1868,
       "yearFrom": "the latest year its kept text carries, 1329.3: \"BEING instructed by the Michigan State Conference, at its session of May 22, 1868, to prepare a pamphlet for t…\"",
       "yearBasis": "text-bound",
+      "textYear": 1868,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
@@ -12651,9 +12810,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1895,
-      "yearFrom": "the latest year its kept text carries, SDAWK 11.1: \"…h membership and regular church contributions, has more than doubled. In 1895 statistics showed 583 public…\"",
-      "yearBasis": "text-bound",
+      "year": 1896,
+      "yearFrom": "its text dates itself (present), SDAWK 10.1",
+      "yearBasis": "text",
+      "yearRule": "present",
+      "yearQuote": "SDAWK 10.1: \"It has grown until at this writing, 1896, we have six colleges, or seminaries, and several academies and industrial schools, besides numerous church schools.\"",
+      "textYear": 1895,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -12680,6 +12842,7 @@
       "year": 1899,
       "yearFrom": "the latest year its kept text carries, EVCO 227.1: \"…will spread out before us the calendar for six weeks, beginning with Jan. 1, 1899. It will be noticed that ever…\"",
       "yearBasis": "text-bound",
+      "textYear": 1899,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1899, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -12731,6 +12894,7 @@
       "year": 1858,
       "yearFrom": "the latest year its kept text carries, 1336.9: \"Yours truly. Allegan, Mich., Jan. 18, 1858.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1858,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1858, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
@@ -12756,6 +12920,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, BSRB 35.1: \"…s attracting from other States. But an effort is even now being made (February, 1889) to stir the people up to enf…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -12820,6 +12985,7 @@
       "year": 1883,
       "yearFrom": "the latest year its kept text carries, SYNPT 228.2: \"…ns of wealth by the rich. James 5:1-5. The Religious Intelligencer of Jan. 26, 1883, says: “Fifteen Americans are…\"",
       "yearBasis": "text-bound",
+      "textYear": 1883,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1883, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -13043,6 +13209,7 @@
       "year": 1887,
       "yearFrom": "the latest year its kept text carries, ASUHR 5.2: \"In the Christian Statesman of July 7, 1887, it is positively denied that…\"",
       "yearBasis": "text-bound",
+      "textYear": 1887,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1887, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -13286,6 +13453,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, BEA 3.3: \"…any change whatever in that document. In the New York Independent of January 10, 1889, the Hon. George Bancroft, th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -13299,6 +13467,7 @@
       "year": 1877,
       "yearFrom": "the latest year its kept text carries, TBI i.1: \"…ute, held by Elders James White and U. Smith, in Oakland, California, April 1-17, 1877. The design in these pages ha…\"",
       "yearBasis": "text-bound",
+      "textYear": 1877,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1877, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -13378,6 +13547,7 @@
       "yearBasis": "text",
       "yearRule": "present",
       "yearQuote": "TDOC 172.1: \"It, has extended within a single generation until at the present time (January 1, 1920) it is conducting gospel work in 92 countries in 123 languages, and is producing, publications in 94 languages.\"",
+      "textYear": 1920,
       "evidence": "1387.5: \"By W. W. PRESCOTT\"; its own introductory note; W. W. Prescott died 1944; set apart and left out wherever the list is read: the CD-ROM editor's note on the missing index (1387.3110 to 1387.3110); a CD-ROM editor's note (1387.10 to 1387.10)",
       "apparatus": [
         {
@@ -13585,6 +13755,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "STTHD vi.4: \"important topics than any other subject to which our attention is called by the unfoldings of prophecy. U.S. July, 1877.\"",
+      "textYear": 1877,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1857, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -13612,6 +13783,7 @@
       "year": 1854,
       "yearFrom": "the latest year its kept text carries, THB 21.3: \"…ys alike. We make the following quotation from the Sandusky Register, Feb. 4th, 1854, which illustrates the manner…\"",
       "yearBasis": "text-bound",
+      "textYear": 1854,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1853, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
@@ -13689,8 +13861,11 @@
       "ruling": "kept",
       "rule": "a year its own text states, in the author's lifetime; printing year not shown",
       "year": 1857,
-      "yearFrom": "the latest year its kept text carries, (order 11): \"J. N. L. Round Grove, Ills, March 27th, 1857.…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (dateline), (order 11)",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "(order 11): \"J. N. L. Round Grove, Ills, March 27th, 1857.\"",
+      "textYear": 1857,
       "evidence": "its text states 1857; the front matter states no later hand"
     },
     {
@@ -13717,6 +13892,7 @@
       "year": 1885,
       "yearFrom": "the latest year its kept text carries, VEGW 92.1: \"…e vision given to change the time for commencing the Sabbath? Answer, November 20, 1885. Test. No. 1, page 7. When wa…\"",
       "yearBasis": "text-bound",
+      "textYear": 1885,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
@@ -13743,6 +13919,7 @@
       "year": 1896,
       "yearFrom": "the latest year its kept text carries, 1422.5: \"No.32. Oakland, Cal., January, 1896. 10c per year.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1896,
       "evidence": "its text states 1896; the front matter states no later hand"
     },
     {
@@ -13806,6 +13983,7 @@
       "year": 1845,
       "yearFrom": "the latest year its kept text carries, (order 112): \"WM. MILLER. Low Hampton, N. Y., August 1, 1845.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1845,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1845, in the author's lifetime (died 1849-12-20); the front matter states no later hand"
     },
     {
@@ -13832,6 +14010,7 @@
       "year": 1851,
       "yearFrom": "the latest year its kept text carries, BEARF 9.1: \"The “Advent Herald” of Nov. 22nd, 1851, speaking of the advent cause…\"",
       "yearBasis": "text-bound",
+      "textYear": 1851,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -13854,9 +14033,12 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1873,
-      "yearFrom": "the latest year its kept text carries, AWMW 135.5: \"…s shall come up to four hundred on the present truth Book Fund before January 1873.…\"",
-      "yearBasis": "text-bound",
+      "year": 1872,
+      "yearFrom": "its text dates itself (present), AWMW 94.1",
+      "yearBasis": "text",
+      "yearRule": "present",
+      "yearQuote": "AWMW 94.1: \"The Health Reformer now (June, 1872,) makes its monthly visits to not less than six thousand families.\"",
+      "textYear": 1872,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1872, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -13870,6 +14052,7 @@
       "year": 1875,
       "yearFrom": "the latest year its kept text carries, EAAP 29.2: \"…, making in all, $150,000. And the same amounts should also be raised during 1875.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1875,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1873, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -13962,6 +14145,7 @@
       "year": 1850,
       "yearFrom": "the latest year its kept text carries, BIAD 139.3: \"…n of the dates, which establishes them beyond dispute. It was written in the year 1850, and consequently cannot be s…\"",
       "yearBasis": "text-bound",
+      "textYear": 1850,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -13987,6 +14171,7 @@
       "year": 1850,
       "yearFrom": "the latest year its kept text carries, BMD 6.1: \"…ill shine with “ten times their former glory.” JAMES WHITE. Oswego, May, 1850. I thought they had been scou…\"",
       "yearBasis": "text-bound",
+      "textYear": 1850,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1849, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14131,6 +14316,7 @@
       "yearBasis": "text",
       "yearRule": "present",
       "yearQuote": "LIFIN 314.5: \"Up to this date, July 13, 1868, no one has responded in the way of furnishing proofs that anything of the kind ever took place.\"",
+      "textYear": 1868,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14181,6 +14367,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, NRSRP 4.1: \"The New York Observer of March 22, 1888, contained the fifth of a ser…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -14207,6 +14394,7 @@
       "year": 1850,
       "yearFrom": "the latest year its kept text carries, OFAH 18.5: \"J. Litch, in his lecture on Matthew 24, Advent Herald, Nov. 23, 1850, says:…\"",
       "yearBasis": "text-bound",
+      "textYear": 1850,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14220,6 +14408,7 @@
       "year": 1850,
       "yearFrom": "the latest year its kept text carries, OFH1 129.1: \"…n of the dates, which establishes them beyond dispute. It was written in the year 1850, and consequently cannot be s…\"",
       "yearBasis": "text-bound",
+      "textYear": 1850,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1469.4 to 1469.4)",
       "apparatus": [{ "from": "1469.4", "to": "1469.4", "what": "a CD-ROM editor's note" }]
     },
@@ -14258,6 +14447,7 @@
       "year": 1865,
       "yearFrom": "the latest year its kept text carries, POI 14.2: \"Burlington, Mich., March, 1865.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1865,
       "evidence": "its text states 1865; the front matter states no later hand"
     },
     {
@@ -14283,6 +14473,7 @@
       "year": 1888,
       "yearFrom": "the latest year its kept text carries, PROLI 103.1: \"The Christian Union (January 26, 1888) said that the presentation t…\"",
       "yearBasis": "text-bound",
+      "textYear": 1888,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -14374,6 +14565,7 @@
       "yearBasis": "text",
       "yearRule": "dateline",
       "yearQuote": "SLWM 12.3: \"n of Mr. Miller; and we heartily wish the same blessing upon the candid reader. JAMES WHITE. Battle Creek, January 1875.\"",
+      "textYear": 1875,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14400,6 +14592,7 @@
       "year": 1886,
       "yearFrom": "the latest year its kept text carries, SOOCC 14.2: \"…the forms of idolatry known to man.” In the Old Testament Student of January, 1886, under the heading “Sun Image…\"",
       "yearBasis": "text-bound",
+      "textYear": 1886,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -14462,6 +14655,7 @@
       "year": 1870,
       "yearFrom": "the latest year its kept text carries, 1489.19: \"J.W. August, 1870.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1870,
       "evidence": "its text states 1870; the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1489.8 to 1489.8)",
       "apparatus": [{ "from": "1489.8", "to": "1489.8", "what": "a CD-ROM editor's note" }]
     },
@@ -14488,6 +14682,7 @@
       "year": 1870,
       "yearFrom": "the latest year its kept text carries, JGMT 9.1: \"…them, and that, too, within a few years? Look at the Vatican Council of 1870. What can be more blasphemous…\"",
       "yearBasis": "text-bound",
+      "textYear": 1870,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1870, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14538,6 +14733,7 @@
       "year": 1864,
       "yearFrom": "the latest year its kept text carries, 1495.4: \"[The following was written in November, 1864 occasioned by an article in t…\"",
       "yearBasis": "text-bound",
+      "textYear": 1864,
       "evidence": "its text states 1864; the front matter states no later hand"
     },
     {
@@ -14782,6 +14978,7 @@
       "year": 1850,
       "yearFrom": "the latest year its kept text carries, PARA 12.5: \"…made clear in 1843, 1844, and has since been settled in the “Herald” of 1850 and 1851, beyond a doubt. It…\"",
       "yearBasis": "text-bound",
+      "textYear": 1850,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14965,6 +15162,7 @@
       "year": 1890,
       "yearFrom": "the latest year its kept text carries, SSW 6: \"JANUARY 11, 1890. Hebrews 8:2-6…\"",
       "yearBasis": "text-bound",
+      "textYear": 1890,
       "evidence": "its text states 1890; Sabbath-school lessons dated January to February 1890; the front matter states no later hand"
     },
     {
@@ -14976,8 +15174,11 @@
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1850,
-      "yearFrom": "the latest year its kept text carries, SATDSD 8.3: \"…important extract from a “Lecture on Chronology,” “Advent Herald” for March 2, 1850.…\"",
-      "yearBasis": "text-bound",
+      "yearFrom": "its text dates itself (dateline), (order 55)",
+      "yearBasis": "text",
+      "yearRule": "dateline",
+      "yearQuote": "(order 55): \"JAMES WHITE. Oswego, May, 1850.\"",
+      "textYear": 1850,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -14991,6 +15192,7 @@
       "year": 1833,
       "yearFrom": "the latest year its kept text carries, SEADV 21.4: \"…darkening of the sun and moon, May 19, 1780, and the falling stars of November 13, 1833, will be given in a discourse…\"",
       "yearBasis": "text-bound",
+      "textYear": 1833,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1833, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -15413,9 +15615,10 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1840,
-      "yearFrom": "the latest year its kept text carries in the author's lifetime, SSTR 61.3: \"official document, which appeared in the Moniteur Ottoman, Aug. 22, 1840\"; SSTR 61.1's \"In 1939 hostilities again commenced\" is a misprint for 1839 (Mehemet Ali's war), past the author's death",
+      "year": 1841,
+      "yearFrom": "the latest year its kept text carries, SSTR 58.1: \"…ssed to he Board, and by them published in the Missionary Herald, for April, 1841, p. 160:—…\"; SSTR 61.1's \"In 1939 hostilities again commenced\" is a misprint for 1839 and its sentence reads as no date (\"prosecuted, until\")",
       "yearBasis": "text-bound",
+      "textYear": 1841,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -15466,6 +15669,7 @@
       "year": 1844,
       "yearFrom": "the latest year its kept text carries, TTAM 1.1: \"…on of 1843, the fall of the churches or Babylon, and the midnight cry in 1844, were the work of God, and a…\"",
       "yearBasis": "text-bound",
+      "textYear": 1844,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -15504,6 +15708,7 @@
       "year": 1878,
       "yearFrom": "the latest year its kept text carries, 1567.52: \"J. H. W. Battle Creek, Mich., Sept. 1, 1878.…\"",
       "yearBasis": "text-bound",
+      "textYear": 1878,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1878, in the author's lifetime (died 1889-04-17); the front matter states no later hand"
     },
     {
@@ -15542,6 +15747,7 @@
       "year": 1889,
       "yearFrom": "the latest year its kept text carries, WWORL 4.4: \"…. J. H. Knowles, editor of the Pearl of Days, said in an editorial of January 25, 1889:—…\"",
       "yearBasis": "text-bound",
+      "textYear": 1889,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -15626,6 +15832,7 @@
       "year": 1896,
       "yearFrom": "the latest year its kept text carries, WOR 55: \"January 16, 1896…\"",
       "yearBasis": "text-bound",
+      "textYear": 1896,
       "evidence": "the front matter dates the edition in the author's life"
     },
     {
@@ -15639,6 +15846,7 @@
       "year": 1852,
       "yearFrom": "the latest year its kept text carries, TAR 92.1: \"…tending its dominion to the vast Pacific. A few facts from the census of 1852, as compared with that of 179…\"",
       "yearBasis": "text-bound",
+      "textYear": 1852,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1855, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
@@ -15787,6 +15995,7 @@
       "year": 1896,
       "yearFrom": "the latest year its kept text carries, (order 8): \"Faith: August 17, 1896 BEST [The Bible Echo and Aust…\"",
       "yearBasis": "text-bound",
+      "textYear": 1896,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1896, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
@@ -16885,6 +17094,7 @@
       "year": 1891,
       "yearFrom": "the latest year its kept text carries, DPL 6.2: \"…en solely by Judge Hammond, and was filed in Memphis the afternoon of August 1, 1891. It was printed in full in th…\"",
       "yearBasis": "text-bound",
+      "textYear": 1891,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
@@ -16997,6 +17207,7 @@
       "year": 1890,
       "yearFrom": "the latest year its kept text carries, PH133 1.1: \"November 3, 1890, while laboring at Salamanca,…\"",
       "yearBasis": "text-bound",
+      "textYear": 1890,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1890, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
@@ -18676,6 +18887,7 @@
       "year": 1873,
       "yearFrom": "the latest year its kept text carries, 14083.769: \"…Essay was adopted by the General Conference, at Battle Creek, Mich., Nov. 14, 1873.]…\"",
       "yearBasis": "text-bound",
+      "textYear": 1873,
       "evidence": "its text states 1873; the essay adopted by the General Conference, November 14, 1873; the front matter states no later hand"
     },
     {

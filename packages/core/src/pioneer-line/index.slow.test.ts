@@ -215,6 +215,31 @@ describe('the committed pioneer list', () => {
             )
             .map((book) => `${book.code} ${book.yearRule ?? 'no rule'}`),
         ).toEqual([]);
+        expect(
+          kept
+            .filter((book) => book.yearBasis === 'text' && (book.yearRule ?? 'none') === 'none')
+            .map((book) => book.code),
+        ).toEqual([]);
+        expect(
+          kept
+            .filter(
+              (book) =>
+                book.yearBasis === 'text-bound' ||
+                (book.yearBasis === 'text' && book.yearRule !== 'item'),
+            )
+            .filter(
+              (book) =>
+                (book.textYear ?? 0) === 0 ||
+                (book.year ?? 0) < (book.textYear ?? 0) ||
+                (book.yearBasis === 'text-bound' && book.year !== book.textYear) ||
+                (['dateline', 'present'].includes(book.yearRule ?? '') &&
+                  (book.textYear ?? 0) > (book.year ?? 0)),
+            )
+            .map(
+              (book) =>
+                `${book.code} ${book.yearBasis} ${book.year ?? 'no year'} text ${book.textYear ?? 'none'}`,
+            ),
+        ).toEqual([]);
         const died = (book: (typeof kept)[number]) =>
           Number((book.until ?? line.lineAuthorsDied[book.author]?.date ?? '9999').slice(0, 4));
         const bounds = kept.filter((book) => book.yearBasis === 'text-bound');
@@ -227,6 +252,11 @@ describe('the committed pioneer list', () => {
         const shown = (code: string) =>
           line.books.filter((book) => book.code === code).map((book) => shownYear(book, ''));
         expect(shown('ASLD')).toEqual([Option.some('1885 or later')]);
+        expect(shown('SSTR')).toEqual([Option.some('1841 or later')]);
+        expect(shown('SpTB14')).toEqual([Option.some('1908 or later')]);
+        expect(shown('MRSH')).toEqual([Option.some('1842')]);
+        expect(shown('FRGC')).toEqual([Option.some('1840')]);
+        expect(shown('AWMW')).toEqual([Option.some('1872')]);
         expect(shown('BEARF')).toEqual([Option.some('1851 or later')]);
         expect(shown('BMDN')).toEqual([Option.none()]);
         expect(shown('SpTB04')).toEqual([Option.some('1905')]);

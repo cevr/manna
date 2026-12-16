@@ -57,6 +57,7 @@ export const PioneerBook = Schema.Struct({
   yearBasis: YearBasis,
   yearRule: Schema.optionalKey(YearRule),
   yearQuote: Schema.optionalKey(Schema.String),
+  textYear: Schema.optionalKey(Schema.Int),
   yearRange: Schema.optionalKey(Schema.Tuple([Schema.Int, Schema.Int])),
   printing: Schema.optionalKey(Schema.Int),
   evidence: Schema.optionalKey(Schema.String),
@@ -158,13 +159,13 @@ const A_YEAR = String.raw`(1[7-9]\d\d)(?!\d)`;
 const NOT_A_COUNT = String.raw`(?!\s*(?:years?|days?|pages?|verses?|miles?|men|persons|copies|souls)\b)`;
 
 /** The years a text carries as dates: a month, in capitals or not, with or without its day or days
- *  and a year ("Sept. 11, 1844", "Nov. 22nd, 1851", "September 6 to 8, 1905", "March, 1885",
- *  "May [31], 1896", "JULY 13, 1865"), or a year after "in", "of", "since", "during", "the year" or
- *  "A. D.", from 1700 to 1999. A number that counts (1260 days, 2300 days), a verse or a page is
- *  no year. */
+ *  and a year, the year bare or in parentheses or brackets ("Sept. 11, 1844", "Nov. 22nd, 1851",
+ *  "September 6 to 8, 1905", "March, 1885", "May [31], 1896", "JULY 13, 1865", "August (1908)"), or
+ *  a year after "in", "of", "since", "during", "the year" or "A. D.", from 1700 to 1999. A number
+ *  that counts (1260 days, 2300 days), a verse or a page is no year. */
 export const YEAR_PATTERNS: readonly RegExp[] = [
   new RegExp(
-    String.raw`(?<![A-Za-z])(?:${MONTH_FORMS.join('|')})\.?,?\s+(?:${DAY}(?:\s*(?:to|-|–|and)\s*${DAY})?\.?,?\s+)?${A_YEAR}${NOT_A_COUNT}`,
+    String.raw`(?<![A-Za-z])(?:${MONTH_FORMS.join('|')})\.?,?\s+(?:${DAY}(?:\s*(?:to|-|–|and)\s*${DAY})?\.?,?\s+)?[([]?${A_YEAR}${NOT_A_COUNT}`,
     'gu',
   ),
   new RegExp(
@@ -173,10 +174,45 @@ export const YEAR_PATTERNS: readonly RegExp[] = [
   ),
 ];
 
-/** Each year a text carries as a date, by `YEAR_PATTERNS`, in no order. */
+/** Words that make a sentence a prediction or a target rather than a date the text carries as past
+ *  or present: "will", "shall", "would", "to come", "end", "terminate", "expire", "run out", "down
+ *  to", "until", "till", "before", "occurs", "fulfil", "expect", "look for". */
+export const PREDICTION =
+  /\b(?:will|shall|would|to come|ends?|ending|terminat\w*|expir\w*|run(?:s)? out|down to|until|till|before|occurs?|fulfil\w*|expect\w*|look(?:ing)? for)\b/iu;
+
+/** Words that, standing just before a full date, make it a target or the bound of a reckoning
+ *  ("before January 1873", "until March 21, 1844", "between March 21, 1843, and March 21, 1844"). */
+const TARGET =
+  /\b(?:before|until|till|by|between|and|to|end\w*|terminat\w*|expir\w*)\s+(?:the\s+)?$/iu;
+
+/** The sentence around a place in a text: from the end of the sentence before (a stop after a word
+ *  of two letters or more, so "A. D." and initials do not end one) to the end of its own. */
+const sentenceAt = (text: string, at: number) => {
+  const stops = Array.from(
+    text.matchAll(/(?<=[a-z]{2}[.!?]["”’)]?)\s+/gu),
+    (stop) => stop.index ?? 0,
+  );
+  const start = stops.filter((stop) => stop < at).at(-1) ?? 0;
+  const end = stops.find((stop) => stop > at) ?? text.length;
+  return text.slice(start, end);
+};
+
+/** Whether a date at a place is one the text carries as past or present: a full date unless a
+ *  target word stands just before it (`TARGET`), a bare year unless its sentence is a prediction
+ *  or a target (`PREDICTION`). In doubt a year does not count, which only lowers a floor. */
+const asPastOrPresent = [
+  (text: string, at: number) => !TARGET.test(text.slice(Math.max(0, at - 30), at)),
+  (text: string, at: number) => !PREDICTION.test(sentenceAt(text, at)),
+];
+
+/** Each year a text carries as a date it gives as past or present, by `YEAR_PATTERNS` and
+ *  `asPastOrPresent`, in no order, so a floor read from them is never later than the text's own
+ *  time. */
 export const textYears = (text: string): readonly number[] =>
-  YEAR_PATTERNS.flatMap((pattern) =>
-    Array.from(text.matchAll(pattern), (match) => Number(match[1] ?? 0)),
+  YEAR_PATTERNS.flatMap((pattern, kind) =>
+    Array.from(text.matchAll(pattern))
+      .filter((match) => asPastOrPresent[kind]?.(text, match.index ?? 0) ?? false)
+      .map((match) => Number(match[1] ?? 0)),
   );
 
 /** A paragraph of a book as the corpus orders it: its ref code and its place. */

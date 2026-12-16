@@ -182,6 +182,22 @@ describe('the pioneer line', () => {
     () =>
       Effect.sync(() => {
         expect(
+          textYears('At the August (1908) camp-meeting in Los Angeles, our brethren pledged'),
+        ).toEqual([1908]);
+        expect(textYears('published in the Missionary Herald, for April, 1841, p. 160')).toEqual([
+          1841,
+        ]);
+        expect(
+          textYears('Say not in your heart Christ will not come in 1843, lest he come'),
+        ).toEqual([]);
+        expect(textYears('the 2300 days, or years, cannot end till A. D. 1847.')).toEqual([]);
+        expect(
+          textYears('shall come up to four hundred on the Book Fund before January 1873.'),
+        ).toEqual([]);
+        expect(textYears('The Health Reformer now (June, 1872,) makes its monthly visits')).toEqual(
+          [1872],
+        );
+        expect(
           textYears('The “Advent Herald” of Nov. 22nd, 1851, speaking of the advent cause'),
         ).toEqual([1851]);
         expect(textYears('the council called at College View, September 6 to 8, 1905.')).toEqual([
