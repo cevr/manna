@@ -9,6 +9,7 @@
 import { settleAlphabet } from './alphabet.ts';
 import {
   placeOf,
+  type Bible,
   type CitationPlace,
   type LocalBookMeta,
   type LocalParagraph,
@@ -16,6 +17,7 @@ import {
 import { Option } from 'effect';
 
 import { CONTENTS, type ContentsEntry } from './contents.ts';
+import { declarePlaces, type Declared, type Unplaced } from './places.ts';
 import { prefaceOf, TITLE_PAGES } from './front.ts';
 import { bookPages, numberPages, type BookPage, type PageSource, type ScanPage } from './layout.ts';
 import {
@@ -33,6 +35,7 @@ import {
   CITATION_LOOKS,
   LINE_FIXES,
   MISMATCH_LOOKS,
+  PLACE_LOOKS,
   PAGE_FIXES,
   PAGE_READS,
   TEXT_FIXES,
@@ -74,6 +77,9 @@ export interface BookInput {
   readonly B: readonly OcrPage[];
   readonly abbyyB: string;
   readonly verseText: VerseText;
+  /** The KJV as the tool's reader asks it, so places are declared only for
+   *  the relative citations `manna egw add` would leave unlinked. */
+  readonly bible: Bible;
 }
 
 /** A reading of the contents as built: how many questions it has. */
@@ -107,6 +113,9 @@ export interface BuiltBook {
   readonly dropped: readonly DroppedCaption[];
   readonly settlements: readonly Settlement[];
   readonly mismatches: readonly ExplainedMismatch[];
+  /** Each relative citation's declared place, and those none could be given. */
+  readonly declared: readonly Declared[];
+  readonly unplaced: readonly Unplaced[];
 }
 
 /** A quotation whose words do not match its verse, and what the page shows
@@ -365,6 +374,32 @@ const trimTitle = (
   return own;
 };
 
+/** The paragraphs with each one OCR broke at a line that opens with a
+ *  number joined again: a citation's chapter and colon end one line and its
+ *  verses open the next ("(Rev. 20:" / "4, 5) during"), or a date or a
+ *  page list runs on ("Sept." / "27, 1540"). */
+export const joinBroken = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] =>
+  paragraphs.reduce<P[]>((out, paragraph) => {
+    const last = out.at(-1);
+    if (!last) {
+      out.push(paragraph);
+      return out;
+    }
+    const runsOn =
+      last.kind === paragraph.kind &&
+      last.kind !== 'question' &&
+      last.kind !== 'heading' &&
+      last.kind !== 'table' &&
+      /^\d/.test(paragraph.text) &&
+      /(?:\d[a-z]?\s?:|\d,|\b(?:Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.)$/.test(last.text);
+    if (!runsOn) {
+      out.push(paragraph);
+      return out;
+    }
+    out[out.length - 1] = { ...last, text: `${last.text} ${paragraph.text}` };
+    return out;
+  }, []);
+
 /** Every reading's paragraphs settled against the other readings, in order. */
 const settleAll = (
   input: BookInput,
@@ -415,7 +450,8 @@ const settleAll = (
  *  citation's end taken out: a question mark read after a closing quote
  *  ("far better.”? Verse 23"), a doubled stop or a stop and semicolon after
  *  a paragraph's last citation ("Dan. 1:6..;"), a comma after a question's
- *  mark. */
+ *  mark; a book's number read as a Roman numeral (the face's old-style 1,
+ *  "I Peter 1:5") set as the Arabic numeral. */
 const tidy = (text: string): string =>
   text
     .replace(/\?\s*[—–~*-]+[.,]?$/, '?')
@@ -437,7 +473,12 @@ const tidy = (text: string): string =>
     .replace(/([.?!\]])[.,;:]*;$/, '$1')
     .replace(/(\d)[.,;:]*;[.,;:]*$/, '$1.')
     .replace(/(\d)\.\.(?=\s|$)/g, '$1.')
-    .replace(/\?[,.]$/, '?');
+    .replace(/\?[,.]$/, '?')
+    .replace(/(?<=\d)(,\s?|-)(\d{1,3})\1\2(?!\d)/g, '$1$2')
+    .replace(
+      /\b(I{1,3}) (?=(?:John|Cor\.|Peter|Pet\.|Tim\.|Kings|Sam\.|Chron\.|Thess\.) ?\d)/g,
+      (_, numeral: string) => `${String(numeral.length)} `,
+    );
 
 /** Whether one letter added, dropped or changed turns `left` into `right`. */
 const oneEdit = (left: string, right: string): boolean => {
@@ -625,7 +666,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
   const reread = readPages(paragraphs, PAGE_READS);
   const fixed = applyFixes(reread.paragraphs, TEXT_FIXES);
   const captions = dropCaptions(fixed.paragraphs, vocabulary);
-  const settled = settleAll(input, places, captions.paragraphs);
+  const settled = settleAll(input, places, joinBroken(captions.paragraphs));
   const spelled = (paragraph: LocalParagraph): string => {
     if (paragraph.kind !== 'question') return paragraph.text;
     const readings = [paragraph.page, paragraph.page + 1].flatMap((page) =>
@@ -659,16 +700,25 @@ export const buildBook = (input: BookInput): BuiltBook => {
         ),
     ).map((look) => `quotation look p.${String(look.page)} ${look.cited}`),
   ];
+  const after = applyFixes(
+    mendNames(
+      settled.paragraphs.map((paragraph) => ({
+        ...paragraph,
+        text: endAsking(paragraph.kind, tidy(spelled(paragraph))),
+      })),
+    ),
+    fixed.unused,
+  );
+  const placed = declarePlaces(
+    [...front, ...after.paragraphs],
+    input.bible,
+    input.verseText,
+    PLACE_LOOKS,
+  );
   return {
-    paragraphs: [
-      ...front,
-      ...mendNames(
-        settled.paragraphs.map((paragraph) => ({
-          ...paragraph,
-          text: endAsking(paragraph.kind, tidy(spelled(paragraph))),
-        })),
-      ),
-    ],
+    paragraphs: placed.paragraphs,
+    declared: placed.declared,
+    unplaced: placed.unplaced,
     sources: laid.sources,
     readings: transcribed.map(({ reading, titled, text }) => ({
       title: reading.title,
@@ -678,7 +728,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
     })),
     breaks,
     fixes: transcribed.flatMap(({ text }) => text.fixes),
-    unusedFixes: fixed.unused,
+    unusedFixes: after.unused,
     unusedLines: lined.unused,
     unusedLooks,
     dropped: captions.dropped,

@@ -20,7 +20,6 @@ import {
   UNREAD_LOOKS,
 } from './settled.ts';
 import type { Rule, Settlement } from './settle.ts';
-import { faultsOf, printedNames, type VisibleRow } from './visible.ts';
 import { outsideAlphabet } from './alphabet.ts';
 
 /** `yes` when `holds`, else `no`: a line's word for a test. */
@@ -196,18 +195,7 @@ export const referencesPoint = (input: {
   }[];
   readonly verseExists: (book: number, chapter: number, verse: number) => boolean;
   readonly unread: readonly { readonly refCode: string; readonly printed: string }[];
-  readonly rows: readonly (VisibleRow & { readonly refcode_short: string })[];
 }): Point => {
-  const names = printedNames(input.rows);
-  const faults = input.rows.flatMap((row) =>
-    faultsOf(
-      row,
-      names,
-      input.unread
-        .filter((entry) => entry.refCode === row.refcode_short)
-        .map((entry) => entry.printed),
-    ),
-  );
   const missing = input.links.filter(
     (link) => !input.verseExists(link.book, link.chapter, link.verse),
   );
@@ -233,14 +221,8 @@ export const referencesPoint = (input: {
       open.length === 0 &&
       unexplained.length === 0 &&
       unreadOpen.length === 0 &&
-      unreadUnused.length === 0 &&
-      faults.length === 0,
+      unreadUnused.length === 0,
     lines: [
-      `visible citation text that is not exactly its links (a citation that read alone links another verse, a near-miss of a book name or of "Verse", a trailing number, a citation repeated, a stray mark before one): ${String(faults.length)}`,
-      ...faults.map(
-        (fault) =>
-          `  ${fault.kind} p.${String(fault.page)} "${fault.token}": ${fault.context.replaceAll('\n', ' ')}`,
-      ),
       `${String(input.links.length)} verse links; ${String(missing.length)} name no KJV verse in bible.db`,
       ...missing.map(
         (link) => `  missing ${String(link.book)} ${String(link.chapter)}:${String(link.verse)}`,
@@ -252,7 +234,7 @@ export const referencesPoint = (input: {
       ),
       ...unreadUnused.map((look) => `  unused unread look p.${String(look.page)}: ${look.printed}`),
       `citations settled, by rule: ${counts.join(', ')} (agreed: every reading the same; words: the quoted words fit that verse; vote: three or more readings, two ahead; look: the page image)`,
-      `settled by agreed alone, no quotation of four words or more before them to hold against the verse: ${String(input.book.settlements.filter((settled) => settled.rule === 'agreed' && !settled.quoted).length)}; tesseract lost and another reading put in (an edit over its garbled print, held by the visible-text count above): ${String(input.book.settlements.filter((settled) => settled.read === '' && settled.chosen !== '').length)}`,
+      `settled by agreed alone, no quotation of four words or more before them to hold against the verse: ${String(input.book.settlements.filter((settled) => settled.rule === 'agreed' && !settled.quoted).length)}; tesseract lost and another reading put in (an edit over its garbled print, held by the citation check, point 6): ${String(input.book.settlements.filter((settled) => settled.read === '' && settled.chosen !== '').length)}`,
       ...open.map(
         (settled) =>
           `  open p.${String(settled.page)} "${settled.read}": ${settled.readings.join(' ; ')}`,
@@ -271,7 +253,8 @@ export const referencesPoint = (input: {
 export const rowsPoint = (input: {
   readonly db: Database;
   readonly code: string;
-  readonly ownLinks: number;
+  /** The link rows the add wrote. */
+  readonly links: number;
   readonly relinked: number;
   readonly paragraphs: number;
 }): Point => {
@@ -332,7 +315,7 @@ export const rowsPoint = (input: {
     badRef.length === 0 &&
     badShort.length === 0 &&
     types.every((type) => ['h1', 'h2', 'h3', 'p', 'table'].includes(type)) &&
-    input.relinked === input.ownLinks;
+    input.relinked === input.links;
   return {
     title: 'shape',
     ok,
@@ -340,7 +323,7 @@ export const rowsPoint = (input: {
       `book ${input.code} id ${String(book.book_id)} (local range from 900,000,000), author "${book.book_author}", year ${String(local.year)}, type ${book.book_type}, shelf ${book.section}, ${String(book.paragraph_count)} paragraphs`,
       `ref_code = para_id = <id>.<order>: ${String(rows.length - badRef.length)}/${String(rows.length)}; refcode_short "${input.code} <page>[.<n>]": ${String(rows.length - badShort.length)}/${String(rows.length)}`,
       `element types ${types.join(', ')} (BRHC99: ${platform.join(', ') || 'not in this database'}); ${String(scripture)} paragraphs carry Scripture as linked nodes`,
-      `links: the importer ${String(input.ownLinks)}, manna egw relink ${String(input.relinked)}: ${said(input.relinked === input.ownLinks, 'equal', 'DIFFERENT')}`,
+      `link rows: the add ${String(input.links)}, manna egw relink ${String(input.relinked)}: ${said(input.relinked === input.links, 'equal', 'DIFFERENT')}`,
     ],
   };
 };

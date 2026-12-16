@@ -2,19 +2,16 @@
  * `bun run br1889 [--check]`: builds the 1889 Bible Readings for the Home
  * Circle as a local book folder from its two scans, and with `--check` adds
  * it to a scratch copy of the paragraph database through `manna egw add`
- * and prints the acceptance check's five points (exit 1 when one fails).
+ * and prints the acceptance check's six points (exit 1 when one fails);
+ * `--check --book <folder>` runs point 6, the citation check, on a folder
+ * built earlier.
  * The real corpus is only ever read, as a copy.
  */
 
 import { Database } from 'bun:sqlite';
 
 import { BunRuntime, BunServices, BunHttpClient } from '@effect/platform-bun';
-import {
-  planLocalBook,
-  readLocalBook,
-  writeLocalBook,
-  type LocalBookMeta,
-} from '@manna/core/local-book';
+import { bibleOf, writeLocalBook, type LocalBookMeta } from '@manna/core/local-book';
 import { Config, Console, Effect, FileSystem, Layer, Option, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
@@ -35,6 +32,7 @@ import {
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf } from './crop.ts';
+import { citationPoint } from './cite-check.ts';
 import {
   ABBYY_B,
   cachedText,
@@ -140,6 +138,7 @@ const pagesOf = Effect.fn('br1889.pages')(function* (
 const AddReport = Schema.Struct({
   paragraphs: Schema.Finite,
   ownLinks: Schema.Finite,
+  links: Schema.Finite,
   unread: Schema.Array(Schema.Struct({ refCode: Schema.String, printed: Schema.String })),
 });
 
@@ -169,17 +168,12 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
     Effect.flatMap(Schema.decodeUnknownEffect(Schema.fromJsonString(AddReport))),
     Effect.mapError((cause) => SourceError.make({ message: `manna egw add: ${String(cause)}` })),
   );
-  const written = yield* readLocalBook(input.folder).pipe(
-    Effect.mapError((cause) =>
-      SourceError.make({ message: `read ${input.folder}: ${String(cause)}` }),
-    ),
-  );
   const relinkOut = yield* run('bun', [...cli, 'relink', CODE], env);
   const relinked = Number(/(\d+) links/.exec(relinkOut)?.[1] ?? -1);
   const db = new Database(scratch, { readonly: true });
   const links = db
     .query<{ book: number; chapter: number; verse: number }, [string]>(
-      'SELECT bible_book AS book, bible_chapter AS chapter, bible_verse AS verse FROM paragraph_bible_refs WHERE para_book_id = (SELECT book_id FROM books WHERE book_code = ?)',
+      'SELECT bible_book AS book, bible_chapter AS chapter, IFNULL(bible_verse, 1) AS verse FROM paragraph_bible_refs WHERE para_book_id = (SELECT book_id FROM books WHERE book_code = ?)',
     )
     .all(CODE);
   const shorts = db
@@ -205,10 +199,10 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       links,
       verseExists: (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
       unread: added.unread,
-      rows: planLocalBook(written).rows,
     }),
-    rowsPoint({ db, code: CODE, ownLinks: added.ownLinks, relinked, paragraphs: added.paragraphs }),
+    rowsPoint({ db, code: CODE, links: added.links, relinked, paragraphs: added.paragraphs }),
     pioneerPoint(input.book.paragraphs),
+    citationPoint(db, (book, chapter, at) => Boolean(verse.get(book, chapter, at))),
   ];
   db.close();
   const pageLines = input.book.sources.map(
@@ -278,13 +272,49 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   );
 });
 
+/** Point 6 alone over a book folder built earlier: added to a scratch copy
+ *  of the paragraph database, its citations held against the stored links. */
+const checkFolder = Effect.fn('br1889.checkFolder')(function* (
+  folder: string,
+  work: string,
+  paragraphsDb: string,
+  home: string,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const scratch = `${work}/scratch/egw-paragraphs.db`;
+  yield* fs.makeDirectory(`${work}/scratch`, { recursive: true }).pipe(Effect.orDie);
+  yield* copyDatabase(paragraphsDb, scratch);
+  yield* copyDatabase(`${home}/.bible/bible.db`, `${work}/bible.db`);
+  yield* run('bun', ['packages/cli/src/main.ts', 'egw', 'add', folder, '--db', scratch, '--json'], {
+    EGW_PARAGRAPH_DB: scratch,
+    BIBLE_SEARCH_DAEMON: 'off',
+  });
+  const db = new Database(scratch, { readonly: true });
+  const bibleDb = new Database(`${work}/bible.db`, { readonly: true });
+  const verse = bibleDb.query<{ n: number }, [number, number, number]>(
+    "SELECT 1 AS n FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
+  );
+  const point = citationPoint(db, (book, chapter, at) => Boolean(verse.get(book, chapter, at)));
+  db.close();
+  bibleDb.close();
+  yield* Console.log(`6. ${point.title}: ${said(point.ok, 'ok', 'FAILED')}`);
+  for (const line of point.lines) yield* Console.log(`   ${line}`);
+  return point.ok;
+});
+
 const check = Flag.Boolean('check').pipe(
-  Flag.withDescription('Add the book to a scratch database copy and print the five checks'),
+  Flag.withDescription('Add the book to a scratch database copy and print the six checks'),
   Flag.withDefault(false),
 );
 const workFlag = Flag.String('work').pipe(
   Flag.withDescription(
     'Scratch folder: scans, OCR cache, the book, the scratch database (default tmp/br1889)',
+  ),
+  Flag.optional,
+);
+const bookFlag = Flag.String('book').pipe(
+  Flag.withDescription(
+    'With --check: check this built book folder alone by point 6, the citation check (an earlier build), without building',
   ),
   Flag.optional,
 );
@@ -345,7 +375,7 @@ const writeLooks = Effect.fn('br1889.looks')(function* (
 
 const command = Command.make(
   'br1889',
-  { check, looks, work: workFlag, report: reportFlag },
+  { check, looks, work: workFlag, report: reportFlag, book: bookFlag },
   (args) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
@@ -358,6 +388,11 @@ const command = Command.make(
       const cache = `${work}/cache`;
       yield* fs.makeDirectory(`${work}/scan`, { recursive: true }).pipe(Effect.orDie);
       yield* fs.makeDirectory(report, { recursive: true }).pipe(Effect.orDie);
+      if (args.check && Option.isSome(args.book)) {
+        const ok = yield* checkFolder(args.book.value, work, paragraphsDb, home);
+        if (!ok) return yield* SourceError.make({ message: 'the citation check failed' });
+        return;
+      }
       const scanA = yield* pinned(`${work}/scan`, SCAN_A);
       const pdfA = scanA.path;
       const pdfB = (yield* pinned(`${work}/scan`, SCAN_B)).path;
@@ -376,7 +411,15 @@ const command = Command.make(
       const verse = bibleDb.query<{ text: string }, [number, number, number]>(
         "SELECT text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
       );
+      const bible = bibleOf(
+        bibleDb
+          .query<{ book: number; chapter: number; verse: number; text: string }, []>(
+            "SELECT book, chapter, verse, text FROM verses WHERE version_code = 'KJV'",
+          )
+          .all(),
+      );
       const book = buildBook({
+        bible,
         meta: metaOf([], 0),
         A,
         B,

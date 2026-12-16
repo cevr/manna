@@ -21,9 +21,185 @@ export const PAGE_FIXES = {
 export const CITATION_LOOKS: readonly Look[] = [
   {
     page: 27,
-    read: 'Dan. 7:4',
-    chosen: 'Dan. 7:4',
-    saw: '"Dan. 7:4." closes the quotation',
+    read: 'Dan. 7:5',
+    chosen: 'Dan. 7:5',
+    saw: '"— A. Clarke, on Dan. 7:5."',
+  },
+  {
+    page: 28,
+    read: 'Dan. 7',
+    chosen: 'Dan. 7',
+    saw: '"— Barnes, on Dan. 7, p. 321."',
+  },
+  {
+    page: 58,
+    read: '22:21',
+    chosen: '22:21',
+    saw: '"Acts 9:15; 22:21; Rom. 1:5."',
+  },
+  {
+    page: 58,
+    read: 'Rom. 1:5',
+    chosen: 'Rom. 1:5',
+    saw: '"Acts 9:15; 22:21; Rom. 1:5."',
+  },
+  {
+    page: 76,
+    read: 'Matt. 12:36, 37',
+    chosen: 'Matt. 12:36, 37',
+    saw: '"Eccl. 12:14; Matt. 12:36, 37."',
+  },
+  {
+    page: 95,
+    read: 'Matt. 21:38-43; 23:32-38; 27:25',
+    chosen: 'Matt. 21:38-43; 23:32-38; 27:25',
+    saw: '"Read Matt. 21:38–43; 23:32–38; 27:25." (crops/p95-readmatt2138.png)',
+  },
+  {
+    page: 123,
+    read: '2:1',
+    chosen: '2:1',
+    saw: '"Gen. 1:31; 2:1." (crops/p123-gen131.png)',
+  },
+  {
+    page: 125,
+    read: '16:13; 18:1-4',
+    chosen: '16:13; 18:1-4',
+    saw: '"Acts 13:14, 42, 44; 16:13; 18:1–4, 11." (crops/p125-acts1314.png)',
+  },
+  {
+    page: 157,
+    read: 'Col. 3',
+    chosen: 'Col. 3',
+    saw: '"Col. / 3:3, 4." broken over the line; the line before\'s reading, which the text fix completes',
+  },
+  {
+    page: 191,
+    read: 'Matt. 5',
+    chosen: 'Matt. 5:18',
+    saw: '"be fulfilled.” Matt. 5:18."',
+  },
+  {
+    page: 231,
+    read: 'chap. 4',
+    chosen: 'chap. 4',
+    saw: '"— Maclaine\'s Mosheim, cent. 2, part 2, chap. 4, paragraphs 2, 5.": a chapter of another work',
+  },
+  {
+    page: 233,
+    read: 'chap. 5',
+    chosen: 'chap. 5',
+    saw: '"as Polydorus mentions in book 6, chap. 5.": a chapter of another work',
+  },
+  {
+    page: 273,
+    read: '13:13',
+    chosen: '13:13',
+    saw: '"Gen. 20:9; 4:7; 13:13." (crops/p273-gen209.png)',
+  },
+  {
+    page: 289,
+    read: 'Deut. 13',
+    chosen: 'Deut. 13:1-3',
+    saw: '"Deut. / 13:1–3." broken over the line',
+  },
+  {
+    page: 313,
+    read: 'Ex. 24:8',
+    chosen: 'Ex. 24:8',
+    saw: '"See Ex. 24:8."',
+  },
+  {
+    page: 361,
+    read: 'Jer. 31:31-34',
+    chosen: 'Jer. 31:31-34',
+    saw: '"Compare also verses 8–11 with Jer. / 31:31–34."',
+  },
+  {
+    page: 382,
+    read: '2 Thgss. 2:13',
+    chosen: '2 Thess. 2:13',
+    saw: '"belief of the truth.” 2 Thess. 2:13." (a speck over the e)',
+  },
+  {
+    page: 402,
+    read: '',
+    chosen: 'chap. 26',
+    saw: '"— Coleman\'s Ancient Christianity Exemplified, chap. 26, sec. 2.": a chapter of another work',
+  },
+  {
+    page: 404,
+    read: '1 Thess. 5:16',
+    chosen: '1 Thess. 5:16',
+    saw: '"Phil. 4:4; 1 Thess. / 5:16."',
+  },
+  {
+    page: 413,
+    read: '22:18, 19',
+    chosen: '22:18, 19',
+    saw: '"(Rev. 1:4, 11, 19; 22:18, 19)"',
+  },
+  {
+    page: 419,
+    read: 'Rev. 9:16, 17',
+    chosen: 'Rev. 9:16, 17',
+    saw: '"Under the sixth trumpet (Rev. 9:16, 17)"',
+  },
+  {
+    page: 422,
+    read: 'chap. 46',
+    chosen: 'chap. 46',
+    saw: '"— Milman\'s Gibbon\'s Rome, chap. 46.": a chapter of another work',
+  },
+  {
+    page: 429,
+    read: 'Rev. 13:10-17',
+    chosen: 'Rev. 13:10-17',
+    saw: '"going into captivity. Rev. 13: / 10–17."',
+  },
+  {
+    page: 430,
+    read: 'Heb. 4:13',
+    chosen: 'Heb. 4:13',
+    saw: '"Ps. 139:4; Heb. 4:13."',
+  },
+  {
+    page: 454,
+    read: '1:6, 7',
+    chosen: '1:6, 7',
+    saw: '"1 John 5:1; 1:6, 7." (crops/p454-1john51.png)',
+  },
+  {
+    page: 477,
+    read: 'Mark 13',
+    chosen: 'Mark 13:33-37',
+    saw: '"Mark / 13:33–37." broken over the line',
+  },
+  {
+    page: 497,
+    read: 'John 17:11',
+    chosen: 'John 17:11',
+    saw: '"that they may be one, as we are.” John 17:11."',
+  },
+  {
+    page: 521,
+    read: '9:19-23',
+    chosen: '9:19-23',
+    saw: '"1 Cor. 10:33; 9:19–23." (crops/p521-cor1033.png)',
+  },
+  {
+    page: 404,
+    read: '',
+    chosen: '',
+    about: 'I Thess. 5:16',
+    saw: 'the page prints "1 Thess. 5:16" once, held by the slot before; copy A\'s readings that put it here ("I Thess. 5:16") read "Phil. 4:4" as "4:4" in that slot',
+  },
+  {
+    page: 418,
+    read: '',
+    chosen: '',
+    about: '20:4',
+    saw: 'the page prints "Rev. 20:4" once ("the period of 1,000 years of Rev. 20:4"); copy B\'s Vision reading puts its "20:4" in a slot of its own',
   },
   {
     page: 31,
@@ -50,22 +226,10 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"the man of sin" (2 Thess. 2:3)',
   },
   {
-    page: 50,
-    read: '',
-    chosen: 'Gen. 2:3',
-    saw: '"no other passage than this of Gen. 2:3"; tesseract lost it',
-  },
-  {
     page: 77,
     read: '',
     chosen: 'Dan. 7:9, 10',
     saw: '"Dan. 7:9, 10." under the quotation; tesseract lost it',
-  },
-  {
-    page: 79,
-    read: '1 Cor. 6:1-3',
-    chosen: '1 Cor. 6:1-3',
-    saw: '"1 Cor. 6:1–3."',
   },
   {
     page: 95,
@@ -78,12 +242,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: '',
     chosen: 'Heb. 9:10',
     saw: '"read also Heb. 9:10."; tesseract lost it',
-  },
-  {
-    page: 97,
-    read: 'Ezra 6:14',
-    chosen: 'Ezra 6:14',
-    saw: '"— Notes on Ezra 6:14."',
   },
   {
     page: 112,
@@ -170,12 +328,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"See Rev. 20:13; 1 Cor. 15:55, margin"',
   },
   {
-    page: 171,
-    read: 'James 5:4',
-    chosen: 'James 5:4',
-    saw: '"kept back by fraud, crieth." James 5:4.',
-  },
-  {
     page: 196,
     read: 'Rom. 7:73; 3:20',
     chosen: 'Rom. 7:7; 3:20',
@@ -206,12 +358,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"before Pilate (Mark 15:1)"',
   },
   {
-    page: 261,
-    read: 'verses 17-19',
-    chosen: 'verses 17-19',
-    saw: '"mocked by the soldiers (verses 17–19)"',
-  },
-  {
     page: 263,
     read: 'James 2:9, 1',
     chosen: 'James 2:9, 11',
@@ -236,12 +382,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"see and hear." Acts 2:33; 1:4, 5.',
   },
   {
-    page: 288,
-    read: '',
-    chosen: 'Gen. 3:8, 9',
-    saw: '"— Dr. A. Clarke, on Gen. 3:8, 9."; tesseract lost it',
-  },
-  {
     page: 290,
     read: 'Verse 7',
     chosen: 'Verse 7',
@@ -252,12 +392,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: '1 Cor. 9:25',
     chosen: '1 Cor. 9:25',
     saw: '"temperate in all things." 1 Cor. 9:25.',
-  },
-  {
-    page: 315,
-    read: 'John 15:4',
-    chosen: 'John 15:4, 5',
-    saw: '"See John 15:4, 5; Phil. 2:13; …"',
   },
   {
     page: 317,
@@ -428,12 +562,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"saith the Lord of hosts." Mal. 1:11.',
   },
   {
-    page: 477,
-    read: '',
-    chosen: 'Ps. 104:34',
-    saw: '"My meditation of him shall be sweet." Ps. 104:34.; tesseract lost it',
-  },
-  {
     page: 483,
     read: 'John 17:11',
     chosen: 'John 17:11',
@@ -516,12 +644,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: '1 Cor. 3:13',
     chosen: '1 Cor. 3:13',
     saw: '"of what sort it is." 1 Cor. 3:13.',
-  },
-  {
-    page: 539,
-    read: 'Eph. 6:13-17',
-    chosen: 'Eph. 6:13-17',
-    saw: '"the sword of the spirit. Eph. 6: / 13–17."',
   },
   {
     page: 544,
@@ -681,12 +803,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"James 1:2, 3; 1 Peter 1:3–9."',
   },
   {
-    page: 337,
-    read: '1 Cor. 10:1-4',
-    chosen: '1 Cor. 10:1-4',
-    saw: '"Joshua 5:13, 14; 1 Cor. 10:1–4."',
-  },
-  {
     page: 453,
     read: '1 John 3:8',
     chosen: '1 John 3:8',
@@ -773,8 +889,310 @@ export interface TextFix {
   readonly saw: string;
 }
 
-/** The corrections the page images show. */
+/** A page whose relative citations no rule places, and the chapter the
+ *  page's text shows they read from; `printed` names one citation, else
+ *  every relative verse on the page left unplaced. */
+export interface PlaceLook {
+  readonly page: number;
+  readonly printed?: string;
+  readonly place: string;
+  readonly saw: string;
+}
+
+/** The places read from the pages' text. */
+export const PLACE_LOOKS: readonly PlaceLook[] = [
+  {
+    page: 27,
+    printed: 'chapter 2',
+    place: 'Daniel 2',
+    saw: 'a note on Daniel 7: "As in the great image of chapter 2"',
+  },
+  {
+    page: 95,
+    printed: 'chapter 8',
+    place: 'Daniel 8',
+    saw: 'a note on Daniel 9: "that vision was given in chapter 8"',
+  },
+  {
+    page: 99,
+    printed: 'chapter 10',
+    place: 'Revelation 10',
+    saw: 'the angel "seen by John, as recorded in chapter 10"',
+  },
+  {
+    page: 271,
+    printed: '19:30',
+    place: 'Leviticus 19',
+    saw: 'a note listing the laws of Leviticus: "adultery (Lev. 20:10) … breaking the Sabbath (19:30)"',
+  },
+  {
+    page: 337,
+    place: 'Revelation 12',
+    saw: '"And the dragon [Satan. Verse 9] was wroth with the woman": Rev. 12:17 quoted, its bracket naming 12:9',
+  },
+  {
+    page: 391,
+    place: 'Daniel 11',
+    saw: 'the reading on the Eastern Question goes through Daniel 11 verse by verse ("verses 30-33 … verse 35")',
+  },
+  { page: 392, place: 'Daniel 11', saw: 'the reading goes through Daniel 11, verses 35 to 40' },
+  {
+    page: 393,
+    place: 'Daniel 11',
+    saw: 'the reading goes through Daniel 11 ("king of the North", verses 5-15, 36-40)',
+  },
+  { page: 394, place: 'Daniel 11', saw: 'the reading goes through Daniel 11, verses 41-45' },
+  {
+    page: 419,
+    place: 'Revelation 8',
+    saw: '"The first was on land (Rev. 8:7); the second was on the sea (verses 8, 9)"',
+  },
+  {
+    page: 424,
+    place: 'Revelation 9',
+    saw: 'the trumpets reading on Revelation 9: "verses 12 and 13", "the four angels of verse 14"',
+  },
+];
+
+/** The corrections the page images show. A fix applies where its wrong
+ *  text stands before settling, else in the settled text. */
 export const TEXT_FIXES: readonly TextFix[] = [
+  {
+    page: 402,
+    wrong: 'Exemplified, chap. 26 set. 2.',
+    right: 'Exemplified, chap. 26, sec. 2.',
+    saw: '"— Coleman\'s Ancient Christianity Exemplified, chap. 26, sec. 2."',
+  },
+  {
+    page: 422,
+    wrong: 'Mfi/man’s Gibbon’s Rome',
+    right: 'Milman’s Gibbon’s Rome',
+    saw: '"— Milman\'s Gibbon\'s Rome, chap. 46."',
+  },
+  {
+    page: 231,
+    wrong: 'AMaclaine’s Moshetm',
+    right: 'Maclaine’s Mosheim',
+    saw: '"— Maclaine\'s Mosheim, cent. 2, part 2, chap. 4, paragraphs 2, 5."',
+  },
+  {
+    page: 250,
+    wrong: 'THE NATIONAL REFORM MOVEMENT.',
+    right: '',
+    saw: '"250 THE NATIONAL REFORM MOVEMENT." is the page\'s running head, its number read apart',
+  },
+  {
+    page: 440,
+    wrong: 'SECOND EVIDENCE,',
+    right: 'SECOND EVIDENCE.',
+    saw: 'the subhead "SECOND EVIDENCE." over question 6',
+  },
+  {
+    page: 270,
+    wrong: 'Gen. 4:10, 11, IL.',
+    right: 'Gen. 4:10, 11.',
+    saw: '"Gen. / 4 : 10, 11." (crops/p270-gen410.png): OCR read the 11 twice',
+  },
+  {
+    page: 236,
+    wrong: 'Excyclical of Pope Leo XIII, 18835.',
+    right: 'Encyclical of Pope Leo XIII., 1885.',
+    saw: '"— Encyclical of Pope Leo XIII., 1885." (crops/p236-leoxiii.png)',
+  },
+  {
+    page: 455,
+    wrong: 'LL hail the power of Jesus’ name! %',
+    right: 'All hail the power of Jesus’ name!',
+    saw: 'the hymn\'s drop cap "A" opens "ALL hail the power of Jesus\' name!", the % a flourish of its scroll (crops/p455-hailthepower.png)',
+  },
+  {
+    page: 90,
+    wrong: 'Heb. 9g: 28.',
+    right: 'Heb. 9:28.',
+    saw: '"Heb. 9: / 28." broken over the line',
+  },
+  {
+    page: 157,
+    wrong: 'Col. 3:3) 4-',
+    right: 'Col. 3:3, 4.',
+    saw: '"Col. / 3:3, 4." broken over the line',
+  },
+  {
+    page: 50,
+    wrong: 'Motes on Gen. 2-3, by',
+    right: 'Notes on Gen. 2:3, by',
+    saw: '"— Notes on Gen. 2:3, by Geo. Bush"',
+  },
+  {
+    page: 539,
+    wrong: 'the sword of the spirit. Eph. 6.',
+    right: 'the sword of the spirit. Eph. 6:13-17.',
+    saw: '"the sword of the spirit. Eph. 6: / 13–17." (the other readings lose the verses on the next line)',
+  },
+  {
+    page: 392,
+    wrong: 'verses 36, 37 and 37',
+    right: 'verses 36 and 37',
+    saw: '"compel us to apply verses 36 and 37 to the French nation" (tesseract and Vision read it so; settling set the list of question 3\'s "Verses 36, 37" into it)',
+  },
+  {
+    page: 95,
+    wrong: '23 :32-38; 27325.',
+    right: '23:32-38; 27:25.',
+    saw: '"Read Matt. 21:38-43; 23:32-38; 27:25." (OCR read 27:25 as 27325)',
+  },
+  {
+    page: 165,
+    wrong: 'Rom. Acts 2:24; 8:11.',
+    right: 'Rom. 8:11; Acts 2:24.',
+    saw: '"Rom. 8:11; Acts 2:24." (settling set Acts 2:24 inside "Rom. 8:11")',
+  },
+  {
+    page: 483,
+    wrong: 'John Prov. 3:26; 17:11; Prov..3:26; Ps. 91;',
+    right: 'John 17:11; Prov. 3:26; Ps. 91;',
+    saw: '"Matt. 6:13; John 17:11; Prov. 3:26; Ps. 91;"',
+  },
+  {
+    page: 255,
+    wrong: 'John‘17:11, 12.',
+    right: 'John 17:11, 12.',
+    saw: '"John 17:11, 12." (a speck before the chapter)',
+  },
+  {
+    page: 315,
+    wrong: 'Ileb. 13:20, 21',
+    right: 'Heb. 13:20, 21',
+    saw: '"Heb. 13:20, 21" with a broken H the type prints like "IIeb."',
+  },
+  {
+    page: 73,
+    wrong: "Dan. 12:1.° 74, WANNER OF CHRIST'S COMING,",
+    right: 'Dan. 12:1.',
+    saw: '"Dan. 12:1." ends the answer; "74 MANNER OF CHRIST\'S COMING" is the next page\'s running head',
+  },
+  {
+    page: 130,
+    wrong: 'Isa. 56:1, 2 BY SABBATH REFORM. 131',
+    right: 'Isa. 56:1, 2.',
+    saw: '"Isa. 56:1, 2." ends the answer; "BY SABBATH REFORM. 131" is the next page\'s running head',
+  },
+  {
+    page: 110,
+    wrong: 'Ps. 111:7, 8D: 7, 8.',
+    right: 'Ps. 111:7, 8.',
+    saw: '"Ps. 111:7, 8."',
+  },
+  {
+    page: 311,
+    wrong: '1 Peter 1:10, 11 I: fo, If.',
+    right: '1 Peter 1:10, 11.',
+    saw: '"1 Peter 1:10, 11." broken over two lines',
+  },
+  {
+    page: 350,
+    wrong: 'Matt. 25:35, 36 2 35, 36.',
+    right: 'Matt. 25:35, 36.',
+    saw: '"Matt. 25:35, 36." broken over two lines',
+  },
+  {
+    page: 361,
+    wrong: 'Jer. 31 231-34',
+    right: 'Jer. 31:31-34',
+    saw: '"Compare also verses 8-11 with Jer. 31:31-34."',
+  },
+  {
+    page: 407,
+    wrong: 'part chap. 3 2, chap. 3, par. I.',
+    right: 'part 2, chap. 3, par. 1.',
+    saw: '"Ecclesiastical History, cent. 4, part 2, chap. 3, par. 1."',
+  },
+  {
+    page: 457,
+    wrong: 'Ps. 139:4 34.',
+    right: 'Ps. 139:4.',
+    saw: '"Ps. 139:4."',
+  },
+  {
+    page: 477,
+    wrong: 'Ps.‘ Ps. 104:34104.: 34.',
+    right: 'Ps. 104:34.',
+    saw: '"Ps. 104:34." with a speck after "Ps."',
+  },
+  {
+    page: 339,
+    wrong: 'Col. 325.',
+    right: 'Col. 3:5.',
+    saw: '"Col. 3:5."',
+  },
+  {
+    page: 295,
+    wrong: 'Prov. 314, 5.',
+    right: 'Prov. 31:4, 5.',
+    saw: '"Prov. 31:4, 5." broken over two lines',
+  },
+  {
+    page: 436,
+    wrong: 'Vs. 10:3.',
+    right: 'Ps. 10:3.',
+    saw: '"Ps. 10:3." (a drawn initial beside the line)',
+  },
+  {
+    page: 288,
+    wrong: 'Gen. 3-8, 9.',
+    right: 'Gen. 3:8, 9.',
+    saw: '"Dr. A. Clarke, on Gen. 3:8, 9."',
+  },
+  {
+    page: 551,
+    wrong: 'ered also himself.” Prov.',
+    whole: 'answer',
+    right:
+      '“It is more blessed to give than to receive.” Acts 20:35. The liberal soul shall be made fat; and he that watereth shall be watered also himself.” Prov. 11:25. “He that hath a bountiful eye shall be blessed; for he giveth of his bread to the poor.” Prov. 22:9.',
+    saw: 'one answer: "… Acts 20:35. The liberal soul … watered also himself." Prov. 11:25. "He that hath a bountiful eye … to the poor." Prov. 22:9."; OCR broke it at "Prov." over the line',
+  },
+  {
+    page: 551,
+    wrong:
+      '11:25. ‘He that hath a bountiful eye shall be blessed; for he giveth of his bread to the poor.” Prov. 22:9.',
+    right: '',
+    saw: 'the second half of the answer above, OCR cut at the line',
+  },
+  {
+    page: 476,
+    wrong: '‘“1 am the vine, ye are the branches. 15:5.',
+    whole: 'answer',
+    right:
+      '“I am the vine, ye are the branches. He that abideth in me, and I in him, the same bringeth forth much fruit; for without me ye can do nothing.” John 15:5.',
+    saw: 'question 4\'s answer: "I am the vine, ye are the branches. He that abideth in me … do nothing." John 15:5.',
+  },
+  {
+    page: 476,
+    wrong:
+      'He that abideth in me, and I in him, the same bringeth forth much fruit; for wéthout me ye can do nothing.” John 15:5',
+    right: '',
+    saw: "the rest of question 4's answer, which OCR set after question 5",
+  },
+  {
+    page: 476,
+    wrong: 'John * Watch and pray',
+    whole: 'answer',
+    right:
+      '“Watch and pray, that ye enter not into temptation; the spirit indeed is willing, but the flesh is weak.” Matt. 26:41.',
+    saw: 'question 5\'s answer: "Watch and pray … the flesh is weak." Matt. 26:41.',
+  },
+  {
+    page: 476,
+    wrong: 'Matt. 26:41.',
+    right: '',
+    saw: "the citation of question 5's answer, read a second time as a paragraph of its own",
+  },
+  {
+    page: 445,
+    wrong: 'Ys ULES Cre F BURDEN EX 4 SHI Ae Tae Lone” a a Gomfort in Affliction. an',
+    right: '',
+    saw: 'the reading\'s drawn headpiece and its title; OCR read the drawing as words ("EX 4" was linked as Exodus 4)',
+  },
   {
     page: 283,
     wrong: 'Isa. 48:183',
@@ -1452,6 +1870,11 @@ export interface UnreadLook {
 
 /** The citations left as text, each a misprint the page image shows. */
 export const UNREAD_LOOKS: readonly UnreadLook[] = [
+  {
+    page: 422,
+    printed: 'chap. 46',
+    saw: '"— Milman\'s Gibbon\'s Rome, chap. 46.": a chapter of Gibbon, which the reader takes for a relative chapter of Revelation 9 and finds no such chapter',
+  },
   {
     page: 513,
     printed: '2 Peter 4:7',
