@@ -14,6 +14,7 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
+import type { Turn } from './turns.ts';
 import { Option } from 'effect';
 
 import type { BookPage } from './layout.ts';
@@ -41,6 +42,8 @@ export interface QuestionBreak {
 interface Block {
   readonly page: number;
   readonly lines: readonly string[];
+  /** How the block's page meets its turn, on a page's first block. */
+  readonly turn: Turn;
 }
 
 const DIGITS: ReadonlyMap<string, string> = new Map(
@@ -117,19 +120,31 @@ const hintOf = (line: string, hints: QuestionHints): Option.Option<number> =>
 export interface PageLine {
   readonly page: number;
   readonly text: string;
+  /** On a page's first line: how the page meets its turn. */
+  readonly turn?: Turn;
 }
 
 /** A run of pages as lines, each page opened by a blank. */
 export const linesOf = (pages: readonly BookPage[]): readonly PageLine[] =>
-  pages.flatMap((page) => [
-    { page: page.page, text: '' },
-    ...page.lines.map((text) => ({ page: page.page, text })),
-  ]);
+  pages.flatMap((page) => {
+    const first = page.lines.findIndex((line) => line.length > 0);
+    return [
+      { page: page.page, text: '' },
+      ...page.lines.map((text, index) => ({
+        page: page.page,
+        text,
+        turn: Option.match(
+          Option.liftPredicate(index, (at) => at === first),
+          { onNone: (): Turn => 'unread', onSome: (): Turn => page.turn ?? 'unread' },
+        ),
+      })),
+    ];
+  });
 
 /** The blocks of a run of lines: blank lines and question numbers start a
  *  block; a block keeps the page its first line stands on. */
 const blocksOf = (lines: readonly PageLine[], hints: QuestionHints): readonly Block[] => {
-  const blocks: { page: number; lines: string[] }[] = [];
+  const blocks: { page: number; lines: string[]; turn: Turn }[] = [];
   let open = false;
   for (const line of lines) {
     if (line.text.length === 0) {
@@ -138,7 +153,7 @@ const blocksOf = (lines: readonly PageLine[], hints: QuestionHints): readonly Bl
     }
     const last = blocks.at(-1);
     if (!open || !last || QUESTION.test(line.text) || Option.isSome(hintOf(line.text, hints))) {
-      blocks.push({ page: line.page, lines: [line.text] });
+      blocks.push({ page: line.page, lines: [line.text], turn: line.turn ?? 'unread' });
       open = true;
       continue;
     }
@@ -586,7 +601,7 @@ const withoutTitle = (blocks: readonly Block[], title: string): readonly Block[]
       (line, at) => at > 0 || line.length > 0,
     );
     if (restLines.length === 0) return [];
-    return [{ page: block.page, lines: restLines }];
+    return [{ page: block.page, lines: restLines, turn: block.turn }];
   });
 };
 
@@ -789,6 +804,17 @@ const closesOpenQuote = (open: Pending, block: Block): boolean =>
     block.lines[0] ?? '',
   );
 
+/** Whether a block runs on the open paragraph: a lower-case start, no
+ *  letters, or at a page turn the page's indent where its lines tell (a
+ *  flush first line runs on, a set-off one breaks), else the words (a line
+ *  that does not end what it says runs on). */
+const runsOn = (open: Pending, block: Block, head: string, joined: string): boolean => {
+  const end = open.lines.at(-1) ?? '';
+  if (/^[a-z]/.test(head) || joined.replace(/[^A-Za-z]/g, '').length === 0) return true;
+  if (open.page !== block.page && block.turn !== 'unread') return block.turn === 'flush';
+  return /[a-z]$/.test(end) || (open.page !== block.page && !ENDS_SENTENCE.test(end));
+};
+
 /** Writes a block that opens no question: the rest of a question cut by a
  *  page, more of the open paragraph, or a paragraph of its own. */
 const takeBlock = (writer: Writer, block: Block, head: string): void => {
@@ -824,13 +850,7 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   }
   if (Option.isSome(writer.previous)) {
     const open = writer.previous.value;
-    const end = open.lines.at(-1) ?? '';
-    if (
-      /^[a-z]/.test(head) ||
-      /[a-z]$/.test(end) ||
-      joined.replace(/[^A-Za-z]/g, '').length === 0 ||
-      (open.page !== block.page && !ENDS_SENTENCE.test(end))
-    ) {
+    if (runsOn(open, block, head, joined)) {
       open.lines.push(...block.lines);
       return;
     }

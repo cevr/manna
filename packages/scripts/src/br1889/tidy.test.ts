@@ -3,7 +3,13 @@ import { describe, expect, test } from 'bun:test';
 import { settleWords } from './alphabet.ts';
 import { dropLoneNames, headpieceOf, joinCitationLines, underFirstQuestion } from './book.ts';
 import { dropHeadpieces } from './captions.ts';
-import { joinedHeadpiecesOf, leftoversOf } from './check.ts';
+import {
+  furniturePoint,
+  joinedHeadpiecesOf,
+  leftoversOf,
+  pageTurnsOf,
+  settledRowsLeft,
+} from './check.ts';
 
 const answer = (text: string, page = 37) => ({ page, kind: 'answer' as const, text });
 
@@ -160,5 +166,82 @@ describe("the page's art and furniture the check finds left in the text", () => 
       ending('And time, eternity. pF SLE EN a YY This holy day Jehovah blesse1. were born'),
     ).toEqual([[47, 'headpiece joined']]);
     expect(ending('And time, eternity.')).toEqual([]);
+  });
+
+  test('names a page turn the book breaks where the page runs on, and runs on where the page sets a line off', () => {
+    const line = (text: string, left: number, top: number) => ({ text, left, top });
+    const lines = new Map([
+      [
+        370,
+        [
+          line('370 BIBLE READINGS.', 400, 100),
+          line('Num. 25:1-9. One notable case is brought', 255, 180),
+          line('to view in the history of the Israelites', 255, 220),
+        ],
+      ],
+      [
+        238,
+        [
+          line('“Among all religious persecutions with which', 255, 180),
+          line('modern history is stained, no victim ever', 306, 220),
+        ],
+      ],
+      [
+        393,
+        [
+          line('Who is the king of the South, now again', 300, 180),
+          line('brought to view in the prophecy?', 300, 220),
+        ],
+      ],
+      [
+        20,
+        [
+          line('God is here. . . . It is a manifest rule of', 255, 180),
+          line('look for nations to be noticed in prophecy', 255, 220),
+        ],
+      ],
+    ]);
+    const book = [
+      stored(369, 'Note. — God at one time destroyed 24,000 of the Israelites.'),
+      stored(
+        370,
+        'Num. 25:1-9. One notable case is brought to view in the history of the Israelites.',
+      ),
+      stored(
+        237,
+        'The report says in that State: — “Among all religious persecutions with which modern history is stained.',
+      ),
+      stored(392, 'See remarks on verse 35.'),
+      stored(393, '13. Who is the king of the South, now again brought to view in the prophecy?'),
+      stored(
+        19,
+        'The finger of God is here. . . . It is a manifest rule of look for nations to be noticed in prophecy.',
+      ),
+    ];
+    const read = (keys = [] as Parameters<typeof pageTurnsOf>[2]) =>
+      pageTurnsOf(book, (page) => lines.get(page) ?? [], keys).leftovers.map((found) => [
+        found.page,
+        found.kind,
+      ]);
+    expect(read()).toEqual([[370, 'break at a flush line']]);
+    expect(
+      read([
+        { page: 370, kind: 'break at a flush line', saw: 'seen' },
+        { page: 20, kind: 'break at a flush line', saw: 'gone' },
+      ]),
+    ).toEqual([[20, 'break at a flush line']]);
+  });
+
+  test('fails a check with nothing to read, and a listed settlement the page prints again', () => {
+    expect(furniturePoint([], { cache: '/nonexistent/cache', pages: 0, turns: 0 })).toMatchObject({
+      ok: false,
+    });
+    expect(furniturePoint([], { cache: '/c', pages: 9, turns: 4 }).ok).toBe(true);
+    expect(
+      settledRowsLeft(
+        [stored(16, 'even to the dime of the end')],
+        [{ page: 16, from: 'dime', to: 'time' }],
+      ).map((found) => found.kind),
+    ).toEqual(['misread word']);
   });
 });

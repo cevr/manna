@@ -7,6 +7,7 @@
  */
 
 import { settleAlphabet, settleWords, type SettledWord } from './alphabet.ts';
+import { turnOf, type PlacedLine } from './turns.ts';
 import type { ReadingsOf } from './cite-check.ts';
 import {
   placeOf,
@@ -21,7 +22,14 @@ import { CONTENTS, type ContentsEntry } from './contents.ts';
 import { correctQuotes, type QuoteFix } from './quotes.ts';
 import { declarePlaces, type Declared, type Unplaced } from './places.ts';
 import { prefaceOf, TITLE_PAGES } from './front.ts';
-import { bookPages, numberPages, type BookPage, type PageSource, type ScanPage } from './layout.ts';
+import {
+  bodyLines,
+  bookPages,
+  numberPages,
+  type BookPage,
+  type PageSource,
+  type ScanPage,
+} from './layout.ts';
 import {
   settleParagraph,
   type Look,
@@ -79,6 +87,9 @@ export interface BookInput {
   readonly A: readonly OcrPage[];
   readonly B: readonly OcrPage[];
   readonly abbyyB: string;
+  /** Each printed page's lines as tesseract's TSV places them: where the
+   *  page sets its first line off or runs it on. */
+  readonly placed: ReadonlyMap<number, readonly PlacedLine[]>;
   readonly verseText: VerseText;
   /** The KJV as the tool's reader asks it, so places are declared only for
    *  the relative citations `manna egw add` would leave unlinked. */
@@ -164,7 +175,7 @@ export const PROSE_READINGS: ReadonlyMap<string, string> = new Map([
   ],
 ]);
 
-const textOf = (
+const pageTextOf = (
   pages: ReadonlyMap<number, OcrPage>,
   pdfPage: number,
   kind: 'text' | 'vision' | 'omnipage',
@@ -180,8 +191,15 @@ const copyText = (places: Places, copy: BookPage['copy']): ReadonlyMap<number, O
   return places.b;
 };
 
-/** The other readings of the printed page `page` and the one after it. */
+/** The other readings of the printed page `page` and the one after it,
+ *  each page without its running head and folio, so a paragraph carried
+ *  over the turn reads on in them as in the book. */
 const othersFor = (input: BookInput, places: Places, page: number): readonly OtherReading[] => {
+  const textOf = (
+    pages: ReadonlyMap<number, OcrPage>,
+    pdfPage: number,
+    kind: 'text' | 'vision' | 'omnipage',
+  ) => bodyLines(pageTextOf(pages, pdfPage, kind)).join('\n');
   const here = [page, page + 1].flatMap((number) =>
     Option.toArray(Option.fromUndefinedOr(places.byPage.get(number))),
   );
@@ -237,7 +255,7 @@ interface Places {
 const visionOf = (places: Places, page: number): string =>
   Option.match(Option.fromUndefinedOr(places.byPage.get(page)), {
     onNone: () => '',
-    onSome: (at) => textOf(copyText(places, at.copy), at.pdfPage, 'vision'),
+    onSome: (at) => pageTextOf(copyText(places, at.copy), at.pdfPage, 'vision'),
   });
 
 /** Where each reading starts among the lines: after its title, found in a
@@ -801,6 +819,11 @@ const wordPagesIn = (
   return pages;
 };
 
+/** Where each printed page's text comes from, as the build lays it out:
+ *  a copy and its scanned page, or none. */
+export const pageSources = (A: readonly ScanPage[], B: readonly ScanPage[]) =>
+  bookPages({ A, B }, PAGE_FIXES, { first: 1, last: LAST_PAGE, minLetters: MIN_LETTERS }).sources;
+
 /** The book from its readings. */
 export const buildBook = (input: BookInput): BuiltBook => {
   const laid = bookPages({ A: input.A, B: input.B }, PAGE_FIXES, {
@@ -808,7 +831,17 @@ export const buildBook = (input: BookInput): BuiltBook => {
     last: LAST_PAGE,
     minLetters: MIN_LETTERS,
   });
-  const lined = fixLines(laid.pages, LINE_FIXES);
+  const lineFixed = fixLines(laid.pages, LINE_FIXES);
+  const lined = {
+    ...lineFixed,
+    pages: lineFixed.pages.map((page) => ({
+      ...page,
+      turn: turnOf(
+        input.placed.get(page.page) ?? [],
+        page.lines.find((line) => line.length > 0) ?? '',
+      ),
+    })),
+  };
   const bOf = new Map<number, number>();
   for (const [pdfPage, page] of numberPages(input.B, PAGE_FIXES.B))
     if (!bOf.has(page)) bOf.set(page, pdfPage);
@@ -895,7 +928,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
   const front = [
     ...TITLE_PAGES,
     ...prefaceOf(
-      [3, 4].map((pdfPage) => textOf(places.a, pdfPage, 'text')),
+      [3, 4].map((pdfPage) => pageTextOf(places.a, pdfPage, 'text')),
       vocabulary,
     ),
   ];

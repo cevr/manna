@@ -12,6 +12,7 @@ import { pageFile, run } from './sources.ts';
 
 interface Word {
   readonly line: string;
+  readonly left: number;
   readonly top: number;
   readonly height: number;
   readonly text: string;
@@ -19,7 +20,8 @@ interface Word {
 
 const lettersOf = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** The lines of a TSV page: each line's words joined, its top and bottom. */
+/** The lines of a TSV page: each line's words joined, its left edge, top
+ *  and bottom. */
 export const linesOfTsv = (tsv: string) => {
   const words: Word[] = tsv
     .split('\n')
@@ -28,19 +30,22 @@ export const linesOfTsv = (tsv: string) => {
     .filter((cells) => cells[0] === '5' && (cells[11] ?? '').trim().length > 0)
     .map((cells) => ({
       line: `${cells[2] ?? ''}.${cells[3] ?? ''}.${cells[4] ?? ''}`,
+      left: Number(cells[6]),
       top: Number(cells[7]),
       height: Number(cells[9]),
       text: cells[11] ?? '',
     }));
-  const lines = new Map<string, { text: string; top: number; bottom: number }>();
+  const lines = new Map<string, { text: string; left: number; top: number; bottom: number }>();
   for (const word of words) {
     const line = lines.get(word.line) ?? {
       text: '',
+      left: word.left,
       top: word.top,
       bottom: word.top + word.height,
     };
     lines.set(word.line, {
       text: `${line.text} ${word.text}`,
+      left: Math.min(line.left, word.left),
       top: Math.min(line.top, word.top),
       bottom: Math.max(line.bottom, word.top + word.height),
     });

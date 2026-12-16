@@ -12,6 +12,7 @@
  */
 
 import { Option } from 'effect';
+import type { Turn } from './turns.ts';
 
 /** One scanned page: which copy, its place in that copy's PDF, its OCR. */
 export interface ScanPage {
@@ -26,6 +27,8 @@ export interface BookPage {
   readonly copy: 'A' | 'B';
   readonly pdfPage: number;
   readonly lines: readonly string[];
+  /** How the page meets its turn, read from its TSV lines. */
+  readonly turn?: Turn;
 }
 
 const LAST_PAGE = 600;

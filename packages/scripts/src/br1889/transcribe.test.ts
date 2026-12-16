@@ -164,6 +164,30 @@ describe('the transcription of the fixture pages (pp. 162-164 of copy A)', () =>
       '“Among all religious persecutions no victim suffered.”',
     ]);
   });
+
+  test('follows the page where it tells: a first line set off breaks, a flush one runs on', () => {
+    const turned = (end: string, turn: 'set off' | 'flush') =>
+      transcribeReading(
+        { title: 'T', page: 1 },
+        [
+          { page: 1, text: '' },
+          { page: 1, text: '2. What was said?' },
+          { page: 1, text: `The note says${end}` },
+          { page: 2, text: '' },
+          { page: 2, text: 'Num. 25:1-9. One notable case is brought to view.', turn },
+        ],
+        vocabulary,
+      )
+        .paragraphs.slice(2)
+        .map((paragraph) => paragraph.text);
+    expect(turned(' in this respect.', 'flush')).toEqual([
+      'The note says in this respect. Num. 25:1-9. One notable case is brought to view.',
+    ]);
+    expect(turned(' in No. 11,', 'set off')).toEqual([
+      'The note says in No. 11,',
+      'Num. 25:1-9. One notable case is brought to view.',
+    ]);
+  });
 });
 
 describe('mendOpening', () => {

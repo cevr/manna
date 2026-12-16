@@ -6,6 +6,7 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
+import type { TurnKey } from './check.ts';
 
 import type { Look } from './settle.ts';
 
@@ -366,16 +367,10 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"to redeem us. 1 Peter 1:18, 19."',
   },
   {
-    page: 370,
+    page: 369,
     read: 'Gen. 39:7-12',
     chosen: 'Gen. 39:7-12',
-    saw: '"sorely tempted (Gen. 39:7–12)"',
-  },
-  {
-    page: 370,
-    read: 'Gen. 41:38-44',
-    chosen: 'Gen. 41:38-44',
-    saw: '"however (Gen. 41:38–44)"',
+    saw: '(p. 370, the note run on from p. 369) "sorely tempted (Gen. 39:7–12)"',
   },
   {
     page: 377,
@@ -540,12 +535,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"Read the connection from verse 12." (1 Cor. 12:12)',
   },
   {
-    page: 487,
-    read: 'Acts 19:18-20',
-    chosen: 'Acts 19:18-20',
-    saw: '"that recorded in Acts 19:18–20"',
-  },
-  {
     page: 521,
     read: 'I Cor. 10:24',
     chosen: '1 Cor. 10:24',
@@ -629,12 +618,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Verses 36, 37',
     chosen: 'Verses 36, 37',
     saw: '"profession of atheism. Verses 36, 37."',
-  },
-  {
-    page: 409,
-    read: 'Rev. 6:13',
-    chosen: 'Rev. 6:13',
-    saw: '(p. 411) "that which St. John uses in the prophecy. [Rev. 6:13.]"',
   },
   {
     page: 544,
@@ -1803,6 +1786,25 @@ export interface LineFix {
 /** The lines the page images correct. */
 export const LINE_FIXES: readonly LineFix[] = [
   {
+    page: 126,
+    wrong: '“Blotting out the handwriting',
+    right: '',
+    saw: "the answer's first line, set beside the drop capital, which tesseract put last on the page, after the folio",
+  },
+  {
+    page: 126,
+    wrong: 'es was contrary to us',
+    right:
+      '“Blotting out the handwriting of ordinances that was against us, which\nwas contrary to us, and took it out of the way, nailing it to his cross. . . . Let no man therefore judge you in meat, or in drink, or in respect of a holy-',
+    saw: '"“Blotting out the handwriting of ordinances that was against us, which / was contrary to us, and took it out of the way, nailing it to his cross. . . . / Let no man therefore judge you in meat, or in drink, or in respect of a holy-", one quotation',
+  },
+  {
+    page: 126,
+    wrong: 'Let no man therefore judge',
+    right: '',
+    saw: "the quotation's third line, set on the line before",
+  },
+  {
     page: 242,
     wrong: 'IS:t.',
     right: '15:1.',
@@ -2015,3 +2017,7 @@ export const PAGE_READS: readonly PageRead[] = [
     ],
   },
 ];
+
+/** Page turns the page prints otherwise than the indent rule reads them
+ *  (check.ts pageTurnsOf), each seen on the page's crop. */
+export const TURN_KEYS: readonly TurnKey[] = [];

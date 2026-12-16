@@ -29,12 +29,21 @@ import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-import { buildBook, NOT_READINGS, PROSE_READINGS, type BuiltBook, type OcrPage } from './book.ts';
+import {
+  buildBook,
+  NOT_READINGS,
+  pageSources,
+  PROSE_READINGS,
+  type BuiltBook,
+  type OcrPage,
+} from './book.ts';
 import type { Settlement } from './settle.ts';
 import {
-  leftoverLines,
+  furniturePoint,
   joinedHeadpiecesOf,
   leftoversOf,
+  pageTurnsOf,
+  settledRowsLeft,
   misreadWordsOf,
   pioneerPoint,
   questionSample,
@@ -47,13 +56,16 @@ import {
   type Point,
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
-import { cropOf } from './crop.ts';
+import { cropOf, linesOfTsv } from './crop.ts';
+import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
 import { numberPages } from './layout.ts';
-import { PAGE_FIXES } from './settled.ts';
+import { PAGE_FIXES, TURN_KEYS } from './settled.ts';
+import { SETTLED_WORDS } from './settled-words.ts';
 import {
   ABBYY_B,
   cachedText,
+  pageFile,
   omnipageOf,
   pinned,
   readScan,
@@ -151,6 +163,34 @@ const pagesOf = Effect.fn('br1889.pages')(function* (
         })),
       ),
   );
+});
+
+/** Each printed page's lines as tesseract's TSV places them, read from the
+ *  cache; a page whose TSV is missing has it made there first, one page at
+ *  a time at low priority. */
+const placedOf = Effect.fn('br1889.placed')(function* (
+  A: readonly OcrPage[],
+  B: readonly OcrPage[],
+  cache: string,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const placed = new Map<number, readonly PlacedLine[]>();
+  for (const source of pageSources(A, B)) {
+    if (source.copy === 'none' || source.art) continue;
+    const png = pageFile(cache, source.copy, 'png', source.pdfPage);
+    const tsv = pageFile(cache, source.copy, 'tsv', source.pdfPage);
+    if (!(yield* fs.exists(png).pipe(Effect.orElseSucceed(() => false)))) continue;
+    if (!(yield* fs.exists(tsv).pipe(Effect.orElseSucceed(() => false)))) {
+      yield* fs
+        .makeDirectory(tsv.slice(0, tsv.lastIndexOf('/')), { recursive: true })
+        .pipe(Effect.orDie);
+      yield* run('nice', ['-n', '15', 'tesseract', png, tsv.slice(0, -4), 'tsv'], {
+        OMP_THREAD_LIMIT: '1',
+      });
+    }
+    placed.set(source.page, linesOfTsv(yield* fs.readFileString(tsv).pipe(Effect.orDie)));
+  }
+  return placed;
 });
 
 /** The four readings the citation check holds the book's citations
@@ -373,10 +413,10 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   const verseOf = (book: number, chapter: number, at: number) =>
     kjvText.get(book, chapter, at)?.text ?? '';
   const cache = `${work}/cache`;
-  const readings = readingsOfPages(
-    yield* pagesOf(SCAN_A, cache, []),
-    yield* pagesOf(SCAN_B, cache, []),
-  );
+  const scansA = yield* pagesOf(SCAN_A, cache, []);
+  const scansB = yield* pagesOf(SCAN_B, cache, []);
+  const readings = readingsOfPages(scansA, scansB);
+  const placed = yield* placedOf(scansA, scansB, cache);
   const point = citationPoint(
     db,
     (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
@@ -390,20 +430,26 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
       .all()
       .flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? []),
   );
+  const turns = pageTurnsOf(stored, (page) => placed.get(page) ?? [], TURN_KEYS);
   const leftovers = [
     ...leftoversOf(stored),
     ...joinedHeadpiecesOf(stored, readings),
     ...misreadWordsOf(stored, readings, kjvWords),
+    ...settledRowsLeft(stored, SETTLED_WORDS),
+    ...turns.leftovers,
   ];
   db.close();
   bibleDb.close();
-  yield* Console.log(
-    `2. structure, the page's furniture: ${said(leftovers.length === 0, 'ok', 'FAILED')}`,
-  );
-  for (const line of leftoverLines(leftovers)) yield* Console.log(`   ${line}`);
+  const furniture = furniturePoint(leftovers, {
+    cache,
+    pages: [...scansA, ...scansB].filter((scan) => scan.text.length > 0).length,
+    turns: turns.turns,
+  });
+  yield* Console.log(`2. structure, the page's furniture: ${said(furniture.ok, 'ok', 'FAILED')}`);
+  for (const line of furniture.lines) yield* Console.log(`   ${line}`);
   yield* Console.log(`6. ${point.title}: ${said(point.ok, 'ok', 'FAILED')}`);
   for (const line of point.lines) yield* Console.log(`   ${line}`);
-  return point.ok && leftovers.length === 0;
+  return point.ok && furniture.ok;
 });
 
 const check = Flag.Boolean('check').pipe(
@@ -523,7 +569,9 @@ const command = Command.make(
         )
         .all();
       const bible = bibleOf(kjv);
+      const placed = yield* placedOf(A, B, cache);
       const book = buildBook({
+        placed,
         bible,
         kjvWords: new Set(kjv.flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? [])),
         readings: readingsOfPages(A, B),

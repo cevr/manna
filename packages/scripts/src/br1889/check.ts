@@ -23,6 +23,10 @@ import type { Rule, Settlement } from './settle.ts';
 import { outsideAlphabet, settleWords } from './alphabet.ts';
 import { CONTENTS } from './contents.ts';
 import { likeness } from './transcribe.ts';
+import { SETTLED_WORDS, type SettledRow } from './settled-words.ts';
+import { bodyOf, lettersLow, standsOff, type PlacedLine } from './turns.ts';
+
+export type { PlacedLine } from './turns.ts';
 
 /** `yes` when `holds`, else `no`: a line's word for a test. */
 export const said = (holds: boolean, yes: string, no: string): string => {
@@ -114,6 +118,8 @@ export type LeftoverKind =
   | 'lone book name'
   | 'headpiece'
   | 'headpiece joined'
+  | 'break at a flush line'
+  | 'run-on at a set-off line'
   | 'citation alone'
   | 'chart garble'
   | 'misread word';
@@ -291,6 +297,133 @@ export const joinedHeadpiecesOf = (
       .map((line) => ({ page: paragraph.page, kind: 'headpiece joined', text: line.slice(0, 60) }));
   });
 
+/** Each settlement settled-words.ts lists whose misread word its page
+ *  prints again: a correction the book no longer carries. */
+export const settledRowsLeft = (
+  paragraphs: readonly StoredText[],
+  rows: readonly SettledRow[],
+): readonly Leftover[] =>
+  rows
+    .filter((row) =>
+      paragraphs.some(
+        (paragraph) =>
+          paragraph.page === row.page &&
+          new RegExp(String.raw`(?<![A-Za-z])${row.from}(?![A-Za-z])`).test(paragraph.text),
+      ),
+    )
+    .map((row) => ({
+      page: row.page,
+      kind: 'misread word' as const,
+      text: `${row.from} → ${row.to}, a listed settlement the page prints unsettled`,
+    }));
+
+/** The furniture point over a book folder: no leftover, and the readings
+ *  read (the work folder's OCR pages and the TSV lines of its page turns),
+ *  a check with nothing to read failing with what it lacks. */
+export const furniturePoint = (
+  leftovers: readonly Leftover[],
+  read: { readonly cache: string; readonly pages: number; readonly turns: number },
+): Point => {
+  const lacking = [
+    ...[read.pages]
+      .filter((pages) => pages === 0)
+      .map(() => `cannot read: no OCR text under ${read.cache} (tess/*.txt, vision/*.txt)`),
+    ...[read.turns]
+      .filter((turns) => turns === 0)
+      .map(() => `cannot read: no page's lines under ${read.cache} (png/*.png for tsv/*.tsv)`),
+  ];
+  return {
+    title: "the page's furniture",
+    ok: leftovers.length === 0 && lacking.length === 0,
+    lines: [
+      ...lacking,
+      `pages read ${String(read.pages)}, page turns read from the page's lines ${String(read.turns)}`,
+      ...leftoverLines(leftovers),
+    ],
+  };
+};
+
+/** The page turns read from the page's lines, and what they find. */
+export interface PageTurns {
+  readonly turns: number;
+  readonly leftovers: readonly Leftover[];
+}
+
+/** A page turn the page prints otherwise than the book, which the page
+ *  keys as its own exception: the page, the kind, and what the look saw. */
+export interface TurnKey {
+  readonly page: number;
+  readonly kind: 'break at a flush line' | 'run-on at a set-off line';
+  readonly saw: string;
+}
+
+/** How the book meets each page turn against the page: a paragraph the
+ *  book breaks where the page's first body line stands flush with its
+ *  second (the page runs on), or runs on where the page sets the first line
+ *  off (hanging out or indented: a new paragraph). The page's first line is
+ *  found in the book by its letters: at the start of a paragraph on that
+ *  page (a break) or inside one begun before it (a run-on). Turns the page
+ *  cannot tell are passed by: a page opening on a reading's title or a
+ *  table, and a question whose number OCR read apart from its line (the
+ *  number in a column of its own, so the line's edge is the text's). A
+ *  keyed turn is the page's exception; a key that matches no finding is
+ *  itself one. */
+export const pageTurnsOf = (
+  paragraphs: readonly StoredText[],
+  linesOf: (page: number) => readonly PlacedLine[],
+  keys: readonly TurnKey[] = [],
+): PageTurns => {
+  const numbers = paragraphs.map((paragraph) => paragraph.page);
+  const pages = Array.from(
+    { length: Math.max(0, Math.max(...numbers) - Math.min(...numbers) + 1) },
+    (_, step) => Math.min(...numbers) + step,
+  );
+  const found = pages.flatMap((page): { page: number; kind: TurnKey['kind']; text: string }[] => {
+    const body = bodyOf(linesOf(page));
+    const [first, second] = body;
+    if (!first || !second) return [];
+    const at = paragraphs.findIndex((paragraph) => paragraph.page >= page);
+    const opening = paragraphs[at];
+    if (at < 1 || !opening || opening.heading || opening.text.includes('\t')) return [];
+    const key = lettersLow(first.text).slice(0, 14);
+    const own = paragraphs
+      .slice(at)
+      .filter((paragraph) => paragraph.page === page && !paragraph.heading)
+      .find((paragraph) =>
+        lettersLow(paragraph.text.replace(/^\d{1,3}\s?\.\s*/, '')).startsWith(key.slice(0, 10)),
+      );
+    const before = paragraphs
+      .slice(Math.max(0, at - 3), at)
+      .some((paragraph) => !paragraph.heading && lettersLow(paragraph.text).slice(1).includes(key));
+    const breaks = own === opening && !before;
+    const runs = !own && before;
+    if (!breaks && !runs) return [];
+    if (breaks && /^\d{1,3}\s?\./.test(opening.text) && !/^\W*\d{1,3}\s?[.,]/.test(first.text))
+      return [];
+    const setOff = standsOff(first, second);
+    const shown = first.text.trim().slice(0, 50);
+    if (breaks && !setOff) return [{ page, kind: 'break at a flush line', text: shown }];
+    if (runs && setOff) return [{ page, kind: 'run-on at a set-off line', text: shown }];
+    return [];
+  });
+  const keyed = (entry: { page: number; kind: TurnKey['kind'] }) =>
+    keys.some((key) => key.page === entry.page && key.kind === entry.kind);
+  const unused = keys.filter(
+    (key) => !found.some((entry) => entry.page === key.page && entry.kind === key.kind),
+  );
+  return {
+    turns: pages.filter((page) => bodyOf(linesOf(page)).length >= 2).length,
+    leftovers: [
+      ...found.filter((entry) => !keyed(entry)),
+      ...unused.map((key) => ({
+        page: key.page,
+        kind: key.kind,
+        text: `a key no turn matches: ${key.saw}`,
+      })),
+    ],
+  };
+};
+
 /** The words OCR misread that the page's other readings settle, left in
  *  the text: a word no English the book knows holds (on one page alone,
  *  none of the KJV's) that two or more and most of the readings print as a
@@ -327,7 +460,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'citation alone', 'chart garble', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'citation alone', 'chart garble', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 
@@ -443,6 +576,11 @@ export const referencesPoint = (input: {
       (look) => look.page === unreadPage(entry.refCode) && look.printed === entry.printed,
     );
   const unreadOpen = input.unread.filter((entry) => !lookOf(entry));
+  const rowKey = (row: SettledRow) => `p.${String(row.page)} ${row.from} → ${row.to}`;
+  const made = new Set(input.book.settledWords.map(rowKey));
+  const listed = new Set(SETTLED_WORDS.map(rowKey));
+  const unlisted = [...made].filter((key) => !listed.has(key));
+  const unmade = [...listed].filter((key) => !made.has(key));
   const unreadUnused = UNREAD_LOOKS.filter(
     (look) => !input.unread.some((entry) => lookOf(entry) === look),
   );
@@ -453,7 +591,9 @@ export const referencesPoint = (input: {
       open.length === 0 &&
       unexplained.length === 0 &&
       unreadOpen.length === 0 &&
-      unreadUnused.length === 0,
+      unreadUnused.length === 0 &&
+      unlisted.length === 0 &&
+      unmade.length === 0,
     lines: [
       `${String(input.links.length)} verse links; ${String(missing.length)} name no KJV verse in bible.db`,
       ...missing.map(
@@ -476,6 +616,8 @@ export const referencesPoint = (input: {
       ...input.book.settledWords.map(
         (word) => `  p.${String(word.page)} ${word.from} → ${word.to}`,
       ),
+      `settlements settled-words.ts, the furniture check's list, lacks: ${String(unlisted.length)}; lists and the build no longer makes: ${String(unmade.length)}`,
+      ...[...unlisted, ...unmade].map((key) => `  ${key}`),
       `quotations whose words do not match the cited verse: ${String(input.book.mismatches.length)}, unexplained ${String(unexplained.length)}`,
       ...input.book.mismatches.map(
         (mismatch) =>
