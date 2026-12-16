@@ -5,13 +5,14 @@
  * and prints the acceptance check's six points (exit 1 when one fails);
  * `--check --book <folder>` runs point 6, the citation check, and the
  * page's furniture and art left in the text on a folder built earlier.
- * The book is the page's text alone: each reading's headpiece (the plate
- * above its title, its lettering and the verse or epigraph set in it,
- * citation and all) is dropped, as are running heads, folios and specks;
+ * The book is the page's text alone: the head and tail pieces are dropped
+ * (each reading's headpiece, the plate above its title with its lettering
+ * and the verse or epigraph set in it, citation and all; and the tailpiece
+ * or mark some readings end with), as are running heads, folios and specks;
  * the charts (the seventy weeks, the seven seals, the seven churches, the
- * prophetic periods) are retyped as tables; the unnumbered plates with no
- * text of their own ("Religions of the World", "Comparative Cost of Liquor
- * and Tobacco") are not in the book.
+ * prophetic periods) are retyped as tables; the unnumbered plates
+ * ("Religions of the World", the diagram 45.11 points to, and "Comparative
+ * Cost of Liquor and Tobacco") are figures, not in the book.
  * Its work folder (scans, OCR cache, book, scratch database) defaults to
  * ~/.cache/manna/br1889, kept across reboots; `--work` moves it. A cold
  * cache takes about 20 minutes to rebuild (four pages at a time, local OCR
@@ -32,6 +33,7 @@ import { buildBook, NOT_READINGS, PROSE_READINGS, type BuiltBook, type OcrPage }
 import type { Settlement } from './settle.ts';
 import {
   leftoverLines,
+  joinedHeadpiecesOf,
   leftoversOf,
   misreadWordsOf,
   pioneerPoint,
@@ -388,7 +390,11 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
       .all()
       .flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? []),
   );
-  const leftovers = [...leftoversOf(stored), ...misreadWordsOf(stored, readings, kjvWords)];
+  const leftovers = [
+    ...leftoversOf(stored),
+    ...joinedHeadpiecesOf(stored, readings),
+    ...misreadWordsOf(stored, readings, kjvWords),
+  ];
   db.close();
   bibleDb.close();
   yield* Console.log(

@@ -116,8 +116,10 @@ export interface BuiltBook {
   /** Misread words of Scripture quotations set to the verse's word. */
   readonly quoteFixes: readonly QuoteFix[];
   /** Words no English the book knows holds, set to the word most of the
-   *  page's other readings print. */
-  readonly settledWords: readonly SettledWord[];
+   *  page's other readings print, each with its page: those the finished
+   *  book prints (a paragraph later dropped, or a word a later pass reset,
+   *  is not one). */
+  readonly settledWords: readonly (SettledWord & { readonly page: number })[];
   /** Text fixes whose wrong text no paragraph on their page holds. */
   readonly unusedFixes: readonly TextFix[];
   /** Line fixes whose wrong line no page holds. */
@@ -939,7 +941,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
   const kjv = (word: string) => input.kjvWords.has(word.toLowerCase());
   const misread = (word: string) => !kjv(word) && pagesOf.get(word.toLowerCase())?.size === 1;
   const known = (word: string) => kjv(word) || pagesOf.has(word.toLowerCase());
-  const words: SettledWord[] = [];
+  const words: (SettledWord & { readonly page: number })[] = [];
   const worded = (paragraph: LocalParagraph): string => {
     const text = spelled(paragraph);
     if (paragraph.kind === 'table' || paragraph.kind === 'heading') return text;
@@ -949,7 +951,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
       misread,
       known,
     );
-    words.push(...result.settled);
+    words.push(...result.settled.map((word) => ({ ...word, page: paragraph.page })));
     return result.text;
   };
   const after = applyFixes(
@@ -985,13 +987,19 @@ export const buildBook = (input: BookInput): BuiltBook => {
       (word) => !kjv(word) && finalPages.get(word.toLowerCase())?.size === 1,
       (word) => kjv(word) || finalPages.has(word.toLowerCase()),
     );
-    words.push(...result.settled);
+    words.push(...result.settled.map((word) => ({ ...word, page: paragraph.page })));
     return { ...paragraph, text: result.text };
   });
   return {
     paragraphs: settledLast,
     quoteFixes: quoted.flatMap((entry) => entry.fixes),
-    settledWords: words,
+    settledWords: words.filter((word) =>
+      settledLast.some(
+        (paragraph) =>
+          paragraph.page === word.page &&
+          new RegExp(String.raw`(?<![A-Za-z])${word.to}(?![A-Za-z])`).test(paragraph.text),
+      ),
+    ),
     declared: placed.declared,
     unplaced: placed.unplaced,
     sources: laid.sources,

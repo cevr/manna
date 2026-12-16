@@ -22,6 +22,7 @@ import {
 import type { Rule, Settlement } from './settle.ts';
 import { outsideAlphabet, settleWords } from './alphabet.ts';
 import { CONTENTS } from './contents.ts';
+import { likeness } from './transcribe.ts';
 
 /** `yes` when `holds`, else `no`: a line's word for a test. */
 export const said = (holds: boolean, yes: string, no: string): string => {
@@ -112,6 +113,7 @@ export type LeftoverKind =
   | 'doubled question number'
   | 'lone book name'
   | 'headpiece'
+  | 'headpiece joined'
   | 'citation alone'
   | 'chart garble'
   | 'misread word';
@@ -256,6 +258,39 @@ const artIn = (
   return checks.filter(([, holds]) => holds).map(([kind, , shown]): Found => [kind, shown]);
 };
 
+/** A title page's lines before its reading's title, as one reading prints
+ *  them, each by its letters (12 or more), case kept: the headpiece's
+ *  lettering and verse. */
+const headpieceLines = (page: string, title: string): readonly string[] => {
+  const lines = page.split('\n');
+  const at = lines.findIndex((line) => likeness(line, title) > 0.6);
+  return lines
+    .slice(0, Math.max(at, 0))
+    .map((line) => line.replace(/[^A-Za-z]/g, ''))
+    .filter((letters) => letters.length >= 12);
+};
+
+/** Each reading's last paragraph before the next reading's title page
+ *  that holds a line of that reading's
+ *  headpiece: a line any reading of the title page prints before the title
+ *  (head and tail pieces dropped whole, so none of it is the reading's
+ *  text); one on the title page itself is a 'headpiece'. */
+export const joinedHeadpiecesOf = (
+  paragraphs: readonly StoredText[],
+  readingsOf: (page: number) => readonly { readonly text: string }[],
+): readonly Leftover[] =>
+  paragraphs.flatMap((title, index): Leftover[] => {
+    if (!title.heading || !READING_TITLES.has(title.text)) return [];
+    const paragraph = paragraphs.slice(0, index).findLast((before) => before.page < title.page);
+    if (!paragraph || paragraph.heading) return [];
+    const letters = paragraph.text.replace(/[^A-Za-z]/g, '');
+    return readingsOf(title.page)
+      .flatMap((reading) => headpieceLines(reading.text, title.text))
+      .filter((line) => letters.includes(line))
+      .slice(0, 1)
+      .map((line) => ({ page: paragraph.page, kind: 'headpiece joined', text: line.slice(0, 60) }));
+  });
+
 /** The words OCR misread that the page's other readings settle, left in
  *  the text: a word no English the book knows holds (on one page alone,
  *  none of the KJV's) that two or more and most of the readings print as a
@@ -292,7 +327,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'citation alone', 'chart garble', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'citation alone', 'chart garble', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 
@@ -438,7 +473,9 @@ export const referencesPoint = (input: {
       ),
       `words of Scripture quotations OCR misread and set to the verse's word (no KJV word; the KJV word the cited verses print at its place, a letter or two from it, no shorter, that another reading prints, unless both readings print the token alike; in the page's case): ${String(input.book.quoteFixes.length)}`,
       `words no English the book knows holds (on one page of the book alone, none of the KJV's), set to the word two or more and most of the page's other readings print, a word the book knows: ${String(input.book.settledWords.length)}`,
-      ...input.book.settledWords.map((word) => `  ${word.from} → ${word.to}`),
+      ...input.book.settledWords.map(
+        (word) => `  p.${String(word.page)} ${word.from} → ${word.to}`,
+      ),
       `quotations whose words do not match the cited verse: ${String(input.book.mismatches.length)}, unexplained ${String(unexplained.length)}`,
       ...input.book.mismatches.map(
         (mismatch) =>

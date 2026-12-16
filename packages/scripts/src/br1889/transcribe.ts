@@ -250,7 +250,10 @@ export const titleLineFrom = (
   return found.index - 1;
 };
 
-const ENDS_SENTENCE = /[.?!:”"’')\]]\s*$/;
+/** A line that ends what it says: a stop, a mark closing a quotation, or a
+ *  colon with or without the dash the book prints after it before a
+ *  quotation set as its own paragraph ("in that State : —"). */
+const ENDS_SENTENCE = /(?:[.?!:”"’')\]]|:\s*[-—–~]+)\s*$/;
 
 /** OCR lines joined into one text, a word broken at a line's end mended. */
 export const joinLines = (lines: readonly string[]): string =>

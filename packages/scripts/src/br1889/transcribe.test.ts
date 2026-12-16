@@ -140,6 +140,30 @@ describe('the transcription of the fixture pages (pp. 162-164 of copy A)', () =>
       ['note', 'Note. — Cyaxares was king.'],
     ]);
   });
+
+  test('runs a paragraph on over a page unless its last line ends what it says, a colon with its dash included', () => {
+    const turned = (end: string) =>
+      transcribeReading(
+        { title: 'T', page: 1 },
+        [
+          { page: 1, text: '' },
+          { page: 1, text: '2. What was said?' },
+          { page: 1, text: `The report says${end}` },
+          { page: 2, text: '' },
+          { page: 2, text: '“Among all religious persecutions no victim suffered.”' },
+        ],
+        vocabulary,
+      )
+        .paragraphs.slice(2)
+        .map((paragraph) => paragraph.text);
+    expect(turned(' of')).toEqual([
+      'The report says of “Among all religious persecutions no victim suffered.”',
+    ]);
+    expect(turned(' in that State : —')).toEqual([
+      'The report says in that State: —',
+      '“Among all religious persecutions no victim suffered.”',
+    ]);
+  });
 });
 
 describe('mendOpening', () => {

@@ -22,6 +22,16 @@
  * moved alike (the reader and the check read the same text, so they agree),
  * an explicit citation before a relative one that the page itself does not
  * mean, and a relative citation left unlinked (counted apart, not failed).
+ * Its two blind spots in holding a relative link, with the paragraphs each
+ * can affect in the 1889 book (6977 paragraphs, 542 printing a relative
+ * citation): a parallel passage its quoted words confirm (Mark 13:8 for
+ * Matt. 24:8) is closed where an anchor's own verses hold the words, and
+ * open where the anchor's verses do not hold them or no anchor stands: the
+ * 462 paragraphs whose relative links words alone confirm; a look that
+ * explains a link into any chapter is closed, an explanation with a place
+ * explaining a link into that chapter alone: the 22 paragraphs whose
+ * relative links a look places (pp.391-394 Daniel 11, pp.422-424
+ * Revelation 9).
  *
  * Numbers stand for absence as the verse rows do: book 0 is a citation that
  * names no book (relative or bare) and -1 a name no book has; chapter 0 is

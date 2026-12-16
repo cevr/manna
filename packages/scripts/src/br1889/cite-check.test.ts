@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
+import { Option } from 'effect';
 
 import {
   checkCitations,
+  explanationOf,
   printedCitations,
   type StoredNode,
   type StoredParagraph,
@@ -367,5 +369,23 @@ describe('the citation check', () => {
       );
     expect(found('Mark 13:8', 41, 13)).toEqual(['relative elsewhere']);
     expect(found('Matthew 24:8', 40, 24)).toEqual([]);
+  });
+
+  test("explains a relative link a look places only in the look's chapter", () => {
+    const on392 = (title: string, book: number, chapter: number): StoredParagraph => ({
+      ...paragraph(
+        [text('The king of the north comes against him. See verse '), link(title, '40'), text('.')],
+        range(book, chapter, 40),
+      ),
+      refcode: 'BRHC89 392.17',
+      page: 392,
+    });
+    const explained = (title: string, book: number, chapter: number) =>
+      checkCitations([on392(title, book, chapter)], () => true).map((finding) => [
+        finding.kind,
+        Option.isSome(explanationOf(finding)),
+      ]);
+    expect(explained('Daniel 11:40', 27, 11)).toEqual([['relative with no anchor', true]]);
+    expect(explained('Daniel 2:40', 27, 2)).toEqual([['relative with no anchor', false]]);
   });
 });

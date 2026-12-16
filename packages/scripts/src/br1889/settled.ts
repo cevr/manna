@@ -910,6 +910,12 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: '"so iniquity shall not be your ruin" (Eze. 18:30), the "so" read as "50" (crops/p263-so.png)',
   },
   {
+    page: 53,
+    wrong: 'Peter, and Fames, and Fohn,',
+    right: 'Peter, and James, and John,',
+    saw: '"Peter, and James, and John" (Acts 1:13), the italic "J" read as "F" twice side by side, so neither word has the same neighbours in the readings to settle it (crops/p53-james.png)',
+  },
+  {
     page: 272,
     wrong: 'Christ the ford.',
     right: 'Christ the Lord.',

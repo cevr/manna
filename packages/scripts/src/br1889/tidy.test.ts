@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { settleWords } from './alphabet.ts';
 import { dropLoneNames, headpieceOf, joinCitationLines, underFirstQuestion } from './book.ts';
 import { dropHeadpieces } from './captions.ts';
-import { leftoversOf } from './check.ts';
+import { joinedHeadpiecesOf, leftoversOf } from './check.ts';
 
 const answer = (text: string, page = 37) => ({ page, kind: 'answer' as const, text });
 
@@ -140,5 +140,25 @@ describe("the page's art and furniture the check finds left in the text", () => 
       'chart garble',
       'chart garble',
     ]);
+  });
+
+  test("names a headpiece's line joined to the reading's last paragraph before the title page", () => {
+    const page48 =
+      'pF SLE EN a\n\nYY This holy day Jehovah blesse1 .\nwere born, yp\n\n[Institution of the Sabbath.\n\n1. In his mention of the little horn?';
+    const readings = (page: number) => [{ text: page48.repeat(Number(page === 48)) }];
+    const ending = (last: string) =>
+      joinedHeadpiecesOf(
+        [
+          stored(47, 'Then in the glorious earth made new'),
+          stored(47, last),
+          stored(48, 'Institution of the Sabbath', true),
+          stored(48, '1. In his mention of the little horn?'),
+        ],
+        readings,
+      ).map((leftover) => [leftover.page, leftover.kind]);
+    expect(
+      ending('And time, eternity. pF SLE EN a YY This holy day Jehovah blesse1. were born'),
+    ).toEqual([[47, 'headpiece joined']]);
+    expect(ending('And time, eternity.')).toEqual([]);
   });
 });
