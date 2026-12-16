@@ -213,7 +213,13 @@ describe('manna egw add and remove on a plain copy of a corpus database', () => 
       const home = `${dir}/home`;
       yield* fs.makeDirectory(home);
       const folder = `${dir}/book`;
-      yield* writeLocalBook(folder, book);
+      yield* writeLocalBook(folder, {
+        ...book,
+        paragraphs: [
+          ...book.paragraphs,
+          { page: 1, kind: 'note', text: 'Gen. 1:1. Verse 2. And verse 3.' },
+        ],
+      });
       const corpus = `${dir}/corpus.db`;
       yield* corpusAt(corpus, false);
       const plain = `${dir}/plain.db`;
@@ -223,6 +229,16 @@ describe('manna egw add and remove on a plain copy of a corpus database', () => 
       const dry = yield* runRecorded(home, ['add', folder, '--db', plain, '--dry-run']);
       expect(Exit.isSuccess(dry.exit)).toBe(true);
       expect(dry.out[0]).toContain('dry-run TEST89');
+      expect(dry.out.slice(1)).toEqual([
+        '2 relative citations left unlinked: nothing in their paragraph says which chapter',
+        '2 of them with a candidate from an explicit citation before them: declare its place (placed) to link it',
+        expect.stringMatching(
+          /^ {2}unlinked relative citation at .+: Verse 2, perhaps Genesis 1:2$/,
+        ),
+        expect.stringMatching(
+          /^ {2}unlinked relative citation at .+: verse 3, perhaps Genesis 1:3$/,
+        ),
+      ]);
       expect(yield* filesAt(plain)).toEqual(before);
     }).pipe(Effect.provide(BunServices.layer)),
   );

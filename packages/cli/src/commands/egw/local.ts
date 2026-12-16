@@ -133,9 +133,19 @@ const addLines = (report: LocalBookAddReport): readonly string[] => [
     (count) =>
       `${String(count)} relative citations left unlinked: nothing in their paragraph says which chapter`,
   ),
+  ...Option.toArray(
+    Option.liftPredicate(
+      report.unlinked.filter((entry) => Option.isSome(entry.candidate)).length,
+      (count) => count > 0,
+    ),
+  ).map(
+    (count) =>
+      `${String(count)} of them with a candidate from an explicit citation before them: declare its place (placed) to link it`,
+  ),
   ...report.unread.map((miss) => `  unread citation at ${miss.refCode}: ${miss.printed}`),
   ...report.unlinked.map(
-    (entry) => `  unlinked relative citation at ${entry.refCode}: ${entry.printed}`,
+    (entry) =>
+      `  unlinked relative citation at ${entry.refCode}: ${entry.printed}${Option.match(entry.candidate, { onNone: () => '', onSome: (candidate) => `, perhaps ${candidate}` })}`,
   ),
 ];
 
