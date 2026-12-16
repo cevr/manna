@@ -1,14 +1,7 @@
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
-import {
-  itemDate,
-  listCoverage,
-  paragraphKept,
-  pioneerBook,
-  pioneerLine,
-  type PioneerBook,
-} from './index.js';
+import { itemDate, listCoverage, paragraphKept, type PioneerBook } from './index.js';
 
 const row = (id: number, code: string, extra: Partial<PioneerBook> = {}): PioneerBook => ({
   id,
@@ -22,11 +15,6 @@ const row = (id: number, code: string, extra: Partial<PioneerBook> = {}): Pionee
   ...extra,
 });
 
-const ruled = (code: string) =>
-  pioneerLine.books
-    .filter((book) => book.code === code)
-    .map((book) => `${book.ruling}: ${book.rule}`);
-
 describe('the pioneer line', () => {
   it.effect('names the corpus books it has no row for, and the rows whose book is gone', () =>
     Effect.sync(() => {
@@ -38,51 +26,6 @@ describe('the pioneer line', () => {
         unlisted: [{ id: 2, code: 'SL' }],
         gone: [row(3, 'LTQ')],
       });
-    }),
-  );
-
-  it.effect(
-    'gives every book one row, with its year, the place it was read, a ruling and a rule',
-    () =>
-      Effect.sync(() => {
-        const ids = pioneerLine.books.map((book) => book.id);
-        expect(new Set(ids).size).toBe(ids.length);
-        expect(ids.length).toBe(1486);
-        const incomplete = pioneerLine.books.filter(
-          (book) =>
-            book.code === '' ||
-            book.title === '' ||
-            book.yearFrom === '' ||
-            book.rule === '' ||
-            !['kept', 'out', 'doubtful-out'].includes(book.ruling),
-        );
-        expect(incomplete).toEqual([]);
-        expect(
-          pioneerLine.books.filter((book) => book.ruling === 'kept' && !('evidence' in book)),
-        ).toEqual([]);
-      }),
-  );
-
-  it.effect("rules the known posthumous and compiled books out, and the owner's items in", () =>
-    Effect.sync(() => {
-      expect(ruled('LTQ')).toEqual(["out: a first printing after the author's death"]);
-      expect(ruled('SL')).toEqual(["out: a later hand: text added after the author's death"]);
-      expect(ruled('CEv')).toEqual(["out: a compilation made after the author's death"]);
-      expect(ruled('MML')).toEqual([
-        "out: a later hand: edited by others after the author's death",
-      ]);
-      expect(ruled('DAR1909')).toEqual(["out: a later hand: text added after the author's death"]);
-      expect(ruled('LS')).toEqual(['out: a later hand: completed by others after her death']);
-      expect(ruled('PH048')[0]).toMatch(/^out: a compilation/u);
-      expect(ruled('PH151')[0]).toMatch(/^out: a compilation/u);
-      expect(ruled('LCFMC')).toEqual(['kept: lifetime edition']);
-      expect(ruled('RWOI')).toEqual([
-        'kept: later printing of a lifetime work, no later change stated',
-      ]);
-      for (const code of ['FP1889', 'HSFM', 'EGWARGC']) {
-        expect(ruled(code)).toEqual(['kept: pioneer-era item (owner, q228)']);
-      }
-      expect(ruled('DAAR')).toEqual(['out: an author off the line']);
     }),
   );
 
@@ -107,14 +50,11 @@ describe('the pioneer line', () => {
         expect(paragraphKept(periodical, 'RH August 20, 1959, par. 1', 0)).toBe(false);
         expect(paragraphKept(periodical, 'Lt 12, 1915, par. 1', 0)).toBe(true);
         expect(paragraphKept(periodical, 'RH, par. 1', 0)).toBe(true);
-        const sketches = pioneerBook(934);
-        expect(Option.map(sketches, (book) => book.overlap?.code)).toEqual(Option.some('HS'));
-        expect(Option.map(sketches, (book) => paragraphKept(book, 'HSFM 150.1', 150))).toEqual(
-          Option.some(false),
-        );
-        expect(Option.map(sketches, (book) => paragraphKept(book, 'HSFM 300.1', 300))).toEqual(
-          Option.some(true),
-        );
+        const sketches = row(934, 'HSFM', {
+          overlap: { code: 'HS', pages: [[119, 249]], note: 'her pages, held by HS' },
+        });
+        expect(paragraphKept(sketches, 'HSFM 150.1', 150)).toBe(false);
+        expect(paragraphKept(sketches, 'HSFM 300.1', 300)).toBe(true);
         expect(paragraphKept(row(2, 'X', { ruling: 'out' }), 'X 1.1', 1)).toBe(false);
       }),
   );

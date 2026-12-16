@@ -50,14 +50,19 @@ export const PioneerLine = Schema.Struct({
 });
 export type PioneerLine = typeof PioneerLine.Type;
 
-/** The committed list. */
-export const pioneerLine: PioneerLine = Schema.decodeUnknownSync(PioneerLine)(data);
+const decodeLine = Schema.decodeUnknownSync(PioneerLine);
+const decoded: PioneerLine[] = [];
 
-const byId = new Map(pioneerLine.books.map((book) => [book.id, book]));
+/** The committed list, decoded once on first use, so a module that only imports this one pays nothing. */
+export const pioneerLine = (): PioneerLine => {
+  const line = decoded[0] ?? decodeLine(data);
+  if (decoded.length === 0) decoded.push(line);
+  return line;
+};
 
 /** A book's row by its corpus book id, if the list has one. */
 export const pioneerBook = (id: number): Option.Option<PioneerBook> =>
-  Option.fromUndefinedOr(byId.get(id));
+  Option.fromUndefinedOr(pioneerLine().books.find((book) => book.id === id));
 
 /** A corpus book as its books table gives it. */
 export interface CorpusBookRow {

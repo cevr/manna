@@ -69,7 +69,7 @@ interface BookRow {
 export const buildPioneer = (
   source: Database,
   target: Database,
-  list: readonly PioneerBook[] = pioneerLine.books,
+  list: readonly PioneerBook[] = pioneerLine().books,
 ) => {
   const rowOf = new Map(list.map((book) => [book.id, book]));
   const books = source
@@ -143,7 +143,7 @@ export const buildPioneer = (
  *  with no row and the rows whose book the corpus lacks; none when every book has its row. */
 export const listMismatch = (
   source: Database,
-  list: readonly PioneerBook[] = pioneerLine.books,
+  list: readonly PioneerBook[] = pioneerLine().books,
 ): Option.Option<string> => {
   const { unlisted, gone } = listCoverage(
     list,

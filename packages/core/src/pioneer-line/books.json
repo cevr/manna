@@ -1817,10 +1817,11 @@
       "title": "An Appeal to Seventh-day Adventists to Fulfil Their Duty to the South",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1909,
+      "yearFrom": "PH012 15.1: At the 1909 Session of the General Conference, at Washington, D.C., the General Conference made the following recommendation: (the text's own statement)",
+      "evidence": "its text states 1909; the front matter states no later hand"
     },
     {
       "id": 239,
@@ -1885,10 +1886,11 @@
       "title": "Home and Church School Manual",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1899 (PH140 39.4)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1899,
+      "yearFrom": "the text's own latest date, PH140 39.4: \"tle boys and girls need thorough discipline in study.”—P.C. June 6, 1899, “Review and Herald and Col\" (the date the text carries, not a printing year)",
+      "evidence": "49 of its 183 paragraphs end in a credit line, e.g. : ...stian Education; P. C.—Private Collection; Sp. T. on Ed.—Special Testimonies on Education."
     },
     {
       "id": 245,
@@ -1929,10 +1931,11 @@
       "title": "Do You Eat Flesh?",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1903,
+      "yearFrom": ": From a discourse by Mrs. E. G. White, General Conference of 1903, at Oakland, California. (the text's own statement)",
+      "evidence": "its text states 1903; the front matter states no later hand"
     },
     {
       "id": 249,
@@ -1951,10 +1954,10 @@
       "title": "Church Schools",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
       "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "evidence": "21 of its 73 paragraphs end in a credit line, e.g. PH131 8.4: ...f schools for the advancement of educational work.”—Special Testimonies on Education, 200."
     },
     {
       "id": 251,
@@ -1984,10 +1987,11 @@
       "title": "Appeal to the Young",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1874"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1874,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"February 2, 1874.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1874, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 254,
@@ -1995,10 +1999,11 @@
       "title": "What Shall We Teach?",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1909 (PH124 21.3)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1909,
+      "yearFrom": "the text's own latest date, PH124 21.3: \"be the chief study in our schools.”—The Review and Herald, November 11, 1909, art. “Counsel to Teac\" (the date the text carries, not a printing year)",
+      "evidence": "108 of its 257 paragraphs end in a credit line, e.g. PH124 1.1: ...to school, when they were mere babies, needing a mother’s care.”—Christian Education, 182."
     },
     {
       "id": 255,
@@ -2006,10 +2011,11 @@
       "title": "Testimony to the Church",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1871 (PH159 48.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1871,
+      "yearFrom": "the text's own latest date, PH159 48.1: \"December 10, 1871, I was shown that you\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1871, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 256,
@@ -2040,10 +2046,11 @@
       "title": "Testimony Relative to Marriage Duties, and Extremes in The Health Reform",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1868 (PH101 3.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1868,
+      "yearFrom": "the text's own latest date, PH101 3.2: \"At the time of the year Conference at Adams Center, N. Y., October 25, 1868, I was shown that the b\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 259,
@@ -2063,10 +2070,11 @@
       "title": "The Temperance Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1907 (PH093 6.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1907,
+      "yearFrom": "the text's own latest date, PH093 6.3: \"rtant question of temperance.”—Unpublished Testimony, dated September 2, 1907.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1907, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 261,
@@ -2074,10 +2082,11 @@
       "title": "The Writing and Sending Out of the Testimonies to the Church",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1914 (PH116 30.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1914,
+      "yearFrom": "the text's own latest date, PH116 30.1: \"“As the work advances,” she said June 6, 1914, “our brethren are to see a\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1914, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 262,
@@ -2163,10 +2172,11 @@
       "title": "Testimony for the Church at Battle Creek",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1868 (PH097 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1868,
+      "yearFrom": "the text's own latest date, PH097 1.1: \"When in your midst, June 12, 1868, I was shown that you are\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 270,
@@ -2174,10 +2184,11 @@
       "title": "An Appeal for Self-supporting Laborers to Enter Unworked Fields",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1914 (PH005 14.5)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1914,
+      "yearFrom": "the text's own latest date, PH005 14.5: \", and to help gather in the sheaves. The Review and Herald, December 10, 1914.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1914, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 271,
@@ -2185,10 +2196,11 @@
       "title": "Messages to Young People",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1902 (PH050 10.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1902,
+      "yearFrom": "the text's own latest date, PH050 10.2: \"he accepted time; behold, now is the day of salvation.”—MS. May 4, 1902.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1902, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 272,
@@ -2196,10 +2208,11 @@
       "title": "Special Testimonies on Church Schools",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1897 (PH081 14.1)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1897,
+      "yearFrom": "the text's own latest date, PH081 14.1: \"aw of God, rioting, and drunkenness prevail.—Private Test., May 6, 1897.\" (the date the text carries, not a printing year)",
+      "evidence": "39 of its 133 paragraphs end in a credit line, e.g. PH081 12.2: ...e most part, were profligate, and steeped in vice.—The Review and Herald, January 9, 1894."
     },
     {
       "id": 273,
@@ -2218,10 +2231,11 @@
       "title": "Perils Increase Till Jesus Comes",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1903"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1903,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"Manuscript 121, October 14, 1903.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1903, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 275,
@@ -2252,10 +2266,11 @@
       "title": "Health and Healing",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1908 (PH137 4.7)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1908,
+      "yearFrom": "the text's own latest date, PH137 4.7: \"be bound up with the gospel ministry.The Review and Herald, September 10, 1908.\" (the date the text carries, not a printing year)",
+      "evidence": "9 of its 24 paragraphs end in a credit line, e.g. PH137 5.1: ...ke that work a success by living in connection with the Great Worker.—Manuscript 96, 1898."
     },
     {
       "id": 278,
@@ -2286,10 +2301,11 @@
       "title": "To Those in Charge of the Colored Orphanage Enterprise",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1905 (PH163 3.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1905,
+      "yearFrom": "the text's own latest date, PH163 3.1: \"From letter of January 4, 1905:\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1905, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 281,
@@ -2308,10 +2324,11 @@
       "title": "Testimony for the Battle Creek Church",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1879 (PH117 43.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1879,
+      "yearFrom": "the text's own latest date, PH117 43.1: \"you. Again and again reproofs and warnings have been given. October 23, 1879, the Lord gave me a mos\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 283,
@@ -2388,10 +2405,11 @@
       "title": "Guiding Principles for the Young",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1902 (PH036 5.4)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1902,
+      "yearFrom": "the text's own latest date, PH036 5.4: \"be a learner as well as a teacher.—The Youth’s Instructor, December 11, 1902.\" (the date the text carries, not a printing year)",
+      "evidence": "41 of its 63 paragraphs end in a credit line, e.g. PH036 2.3: ...in life. Right principles are the only basis of true success.—The Review and Herald, 1883."
     },
     {
       "id": 290,
@@ -2399,10 +2417,11 @@
       "title": "The Removal to Washington",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1891 (PH067 28.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1891,
+      "yearFrom": "the text's own latest date, PH067 28.2: \"hing there some memorial for God. The following was written March 12, 1891:\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 291,
@@ -2410,10 +2429,11 @@
       "title": "Progress of Work at Loma Linda",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1908 (PH061 14.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1908,
+      "yearFrom": "the text's own latest date, PH061 14.1: \"a letter to the physicians and manager at Loma Linda, dated February 20, 1908, in which she said:\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1908, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 292,
@@ -2465,10 +2485,11 @@
       "title": "Statement and Appeal",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1904 (PH090 16.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1904,
+      "yearFrom": "the text's own latest date, PH090 16.4: \"arning.”—Mrs. E. G. White, in a Letter of Instruction dated February 15, 1904.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1904, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 297,
@@ -2511,10 +2532,11 @@
       "title": "Appeal To Our People in America in Behalf of the Nashville Publishing House",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1902 (PH127 8.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1902,
+      "yearFrom": "the text's own latest date, PH127 8.1: \"many in Bible truth.”—From “Nashville as a Center,” written May 20, 1902.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1902, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 301,
@@ -2522,10 +2544,11 @@
       "title": "Testimony To the Brethren in Western New York",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1875,
+      "yearFrom": "PH104 21.1: The following testimony was written Jan, 1875, and was acknowledged by Bro. Lindsay to be true, and that it gave him light and hope. (the text's own statement)",
+      "evidence": "its text states 1875; the front matter states no later hand"
     },
     {
       "id": 302,
@@ -2555,10 +2578,11 @@
       "title": "Recreation",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1907 (PH145 32.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1907,
+      "yearFrom": "the text's own latest date, PH145 32.3: \"pen the way for successful teaching.—The Review and Herald, July 25, 1907.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1907, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 305,
@@ -2601,10 +2625,11 @@
       "title": "An Appeal in Behalf of Our Work in Scandinavia",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1900"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1900,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"December 3, 1900.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 309,
@@ -2634,10 +2659,11 @@
       "title": "Words of Encouragement to Self-supporting Workers",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1909 (PH113 23.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1909,
+      "yearFrom": "the text's own latest date, PH113 23.1: \"at others may be profited.—The General Conference Bulletin, May 17, 1909.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 312,
@@ -2701,10 +2727,11 @@
       "title": "Gospel Temperance Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1906 (PH136 13.3)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1906,
+      "yearFrom": "the text's own latest date, PH136 13.3: \"o the saving of many precious souls.—The Review and Herald, October 25, 1906.\" (the date the text carries, not a printing year)",
+      "evidence": "21 of its 74 paragraphs end in a credit line, e.g. PH136 3.1: ...rinciples as one of our most important duties. It should be so today.—Gospel Workers, 384."
     },
     {
       "id": 318,
@@ -2712,10 +2739,11 @@
       "title": "Testimonies on Fair Dealing and Book Royalties",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1898 (PH102 29.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1898,
+      "yearFrom": "the text's own latest date, PH102 29.1: \"esponsible Positions in the Work,” written from Cooranbong, July 1, 1898.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1898, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 319,
@@ -2734,10 +2762,11 @@
       "title": "Important Testimony",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1901 (PH038 10.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1901,
+      "yearFrom": "the text's own latest date, PH038 10.2: \"The foregoing testimony was received November 25, 1901, and read in the Churc\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1901, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 321,
@@ -2767,10 +2796,11 @@
       "title": "Testimony for the Physicians and Helpers of the Sanitarium",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1879 (PH100 14.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1879,
+      "yearFrom": "the text's own latest date, PH100 14.1: \"Nov. 23, 1879, some things were shown me\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 324,
@@ -2824,10 +2854,11 @@
       "title": "Health, Philanthropic, and Medical Missionary Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1895,
+      "yearFrom": ": 1895. (the text's own statement)",
+      "evidence": "its text states 1895; the front matter states no later hand"
     },
     {
       "id": 329,
@@ -2835,10 +2866,11 @@
       "title": "Appeals for Unity",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1912 (PH014 3.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1912,
+      "yearFrom": "the text's own latest date, PH014 3.3: \"g of the college of Medical Evangelists, Loma Linda Chapel, March 28, 1912. 4 our words and actions,\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1912, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 330,
@@ -2868,10 +2900,11 @@
       "title": "The Time and The Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1913 (PH120 13.2)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1913,
+      "yearFrom": "the text's own latest date, PH120 13.2: \"rk than we have yet seen?”—The General Conference Bulletin, May 19, 1913.\" (the date the text carries, not a printing year)",
+      "evidence": "57 of its 112 paragraphs end in a credit line, e.g. PH120 3.2: ...ase their labors until they shall encircle the world.”—Testimonies for the Church 6:23-24."
     },
     {
       "id": 333,
@@ -2914,10 +2947,11 @@
       "title": "An Appeal for Missions",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1898 (PH004 32.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1898,
+      "yearFrom": "the text's own latest date, PH004 32.2: \"s communication was received in Philadelphia, Pennsylvania, November 22, 1898, accompanied by a requ\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1898, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 337,
@@ -2925,10 +2959,11 @@
       "title": "Testimony to the Church at Battle Creek",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1871 (PH123 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1871,
+      "yearFrom": "the text's own latest date, PH123 1.1: \"December 10, 1871, I was shown the case\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1871, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 338,
@@ -2993,10 +3028,11 @@
       "title": "The Place of Herbs in Rational Therapy",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1902 (PH144 15.2)"
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
+      "year": 1902,
+      "yearFrom": "the text's own latest date, PH144 15.2: \"le food without stimulation.”—Manuscript 115, 1903 (written September 4, 1902).\" (the date the text carries, not a printing year)",
+      "evidence": "22 of its 92 paragraphs end in a credit line, e.g. PH144 4.4: ...n, is in harmony with the exercise of faith,“—Manuscript 31, 1911 (written June 3, 1888)."
     },
     {
       "id": 344,
@@ -3004,10 +3040,11 @@
       "title": "Appeal to the Battle Creek Church",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1868 (PH011 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1868,
+      "yearFrom": "the text's own latest date, PH011 1.1: \"I was shown, October 2, 1868, the state of God’s prof\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 345,
@@ -3027,10 +3064,11 @@
       "title": "Words of Encouragement to Workers in the Home Missionary Field",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1903 (PH164 14.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1903,
+      "yearFrom": "the text's own latest date, PH164 14.2: \"rs with the tears of their Redeemer?—The Review and Herald, September 10, 1903.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1903, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 348,
@@ -3038,10 +3076,11 @@
       "title": "To Whom it May Concern",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1868 (PH107 3.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1868,
+      "yearFrom": "the text's own latest date, PH107 3.3: \"At Adams Center, N. Y., October 25, 1868, I was shown that your\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 350,
@@ -3118,10 +3157,11 @@
       "title": "Special Testimonies Concerning the Work and Workers in the Pacific Press",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1896,
+      "yearFrom": ": May [31], 1896. (the text's own statement)",
+      "evidence": "its text states 1896; the front matter states no later hand"
     },
     {
       "id": 357,
@@ -3140,10 +3180,11 @@
       "title": "The Health Reform and the Health Institute",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1871 (PH138 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1871,
+      "yearFrom": "the text's own latest date, PH138 1.1: \"December 10, 1871, I was again shown tha\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1871, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 359,
@@ -3207,10 +3248,11 @@
       "title": "Spiritual Advancement the Object of Camp-Meetings",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1890"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1890,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"at the summer meeting, lake goguac near Battle Creek Mich.. July 14, 1890.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1890, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 366,
@@ -3229,10 +3271,11 @@
       "title": "The Judgment",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1879 (PH043 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1879,
+      "yearFrom": "the text's own latest date, PH043 1.1: \"On the morning of October 23, 1879, about two o’clock, the\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 369,
@@ -3252,10 +3295,11 @@
       "title": "An Appeal to Ministers and Church Officers",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1908"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1908,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"October 11, 1908.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1908, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 371,
@@ -3307,10 +3351,11 @@
       "title": "Testimonies Relating to Emmanuel Missionary College and Its Work",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1902 (PH158 10.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1902,
+      "yearFrom": "the text's own latest date, PH158 10.1: \"neness of your success.—Extracts from Unpublished Testimony July 10, 1902.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1902, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 376,
@@ -3318,10 +3363,11 @@
       "title": "The Work Among the Jews",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1903 (PH114 10.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1903,
+      "yearFrom": "the text's own latest date, PH114 10.2: \"in the past, is my prayer.... .—From a Personal Testimony, March 28, 1903.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1903, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 377,
@@ -3376,10 +3422,11 @@
       "title": "Special Testimonies - Relating to Various Matters in Battle Creek",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1894 (PH084 23.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1894,
+      "yearFrom": "the text's own latest date, PH084 23.2: \"ht to the obedience of Christ.”—From The Review and Herald, August 21, 1894.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1894, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 382,
@@ -3398,10 +3445,11 @@
       "title": "Rolling Back the Reproach",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1900 (PH068 23.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1900,
+      "yearFrom": "the text's own latest date, PH068 23.4: \"November 14, 1900.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 384,
@@ -3709,10 +3757,11 @@
       "title": "Selections from Testimonies to the Managers and Workers in our Institutions",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1909"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1909,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"November 30, 1909.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 425,
@@ -3732,10 +3781,11 @@
       "title": "Sowing Beside All Waters",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1909 (PH078 76.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1909,
+      "yearFrom": "the text's own latest date, PH078 76.3: \"ence of 1909, published in The General Conference Bulletin, May 17, 1909.]\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 427,
@@ -4838,10 +4888,10 @@
       "title": "Selections from the Testimonies Setting forth Important Principles Relating to Our Work in General, the Publishing Work in Particular, and the Relatio",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
+      "ruling": "out",
+      "rule": "a compilation, undated (a string of credited quotations)",
       "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "evidence": "PH150 31.2: Below are given a couple of paragraphs from No. 21, first published in 1872:—“No selfish feelin; its text gathers earlier testimonies under their dates"
     },
     {
       "id": 640,
@@ -5381,10 +5431,11 @@
       "title": "The Spirit of Prophecy and the Cause of Reform",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "SPCR 1.13: \"January 1969\"",
-      "evidence": "695.3: \"by James White\"; SPCR 1.13: \"January 1969\" (the printing); the front matter names no first publication of the text",
+      "ruling": "kept",
+      "rule": "first publication stated in its text, in the author's lifetime",
+      "year": 1868,
+      "yearFrom": "SPCR 1.10: ly unite and stand together in the work of preparation.—The Review and Herald, March 17, 1868.",
+      "evidence": "the article's own credit line: The Review and Herald, March 17, 1868; SPCR 1.13 \"January 1969\" is the printing; no later change stated",
       "printing": 1969
     },
     {
@@ -5757,10 +5808,11 @@
       "title": "Advent Experience",
       "author": "George Ide Butler",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "first publication stated in its text, in the author's lifetime",
+      "year": 1885,
+      "yearFrom": "730.6: The Review and Herald, February 10, 1885, Advent Experience—No. 1 (the text's own statement)",
+      "evidence": "its text states 1885; Advent Experience No. 1, first printed in The Review and Herald, February 10, 1885; the front matter states no later hand"
     },
     {
       "id": 731,
@@ -6761,10 +6813,11 @@
       "title": "Leading Doctrines",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "first publication stated in its text, in the author's lifetime",
+      "year": 1854,
+      "yearFrom": "935.3: Note: This brief list of beliefs was in the masthead of the Review and Herald in 1854, Vol. VI, No. 1-18, (the text's own statement)",
+      "evidence": "its text states 1854; the beliefs printed in the Review and Herald masthead in 1854; the front matter states no later hand"
     },
     {
       "id": 936,
@@ -6841,10 +6894,11 @@
       "title": "The First Report of the General Conference of Christians Expecting the Advent of the Lord Jesus Christ",
       "author": "Joshua V. Himes",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1840 (FRGC 5.6)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1840,
+      "yearFrom": "the text's own latest date, FRGC 5.6: \"g for the advent near, to meet at Boston, Mass., Wednesday, Oct. 14, 1840, at 10 o’clock A. M., to c\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1895-07-27); the front matter states no later hand"
     },
     {
       "id": 943,
@@ -7040,11 +7094,11 @@
       "title": "An Examination of Seven Reasons for Sunday-Keeping",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
+      "ruling": "out",
+      "rule": "the only year shown is after the author's death",
+      "year": 1889,
       "yearFrom": "960.5: \"1889.\"",
-      "evidence": "960.5: \"1889.\" (the printing, Pacific Press, six years after J. N. Andrews died on 21 October 1883); no earlier edition named",
-      "printing": 1889
+      "evidence": "960.5: \"1889.\" (Pacific Press); J. N. Andrews died 21 October 1883; no earlier edition named in the book"
     },
     {
       "id": 961,
@@ -7063,10 +7117,11 @@
       "title": "An Exposition of Matthew Twenty-Four on the Second Coming of Christ",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1833 (EMTF 49.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1833,
+      "yearFrom": "the text's own latest date, EMTF 49.1: \"ey who were so fortunate as to witness the falling stars on November 13, 1833, probably beheld the g\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1833, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 963,
@@ -7097,10 +7152,11 @@
       "title": "Are There Any Protestants?",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1912 (ATAP 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1912,
+      "yearFrom": "the text's own latest date, ATAP 1.1: \"In Chicago, Ill., December 5, 1912, an assembly of three h\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1912, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 966,
@@ -7119,10 +7175,11 @@
       "title": "A Review of the Remarks of O.R.L. Crozier on the Institution, Design and Abolition of the Sabbath",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1851 (RRCS 2.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1851,
+      "yearFrom": "the text's own latest date, RRCS 2.1: \"t of a Bible class, written out by C., in the Harbinger for Dec. 6, 1851. In noticing it, we wish to\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1851, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 969,
@@ -7167,10 +7224,11 @@
       "title": "[Bates’ Pamphlet #1] The Opening Heavens",
       "author": "Joseph Bates",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1846 (BP1 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1846,
+      "yearFrom": "the text's own latest date, BP1 1.1: \"of course, his spirit. But I submit the subject. Fairhaven, May 8, 1846. JOSEPH BATES.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1846, in the author's lifetime (died 1872-03-19); the front matter states no later hand"
     },
     {
       "id": 973,
@@ -7178,10 +7236,11 @@
       "title": "[Bates’ Pamphlet #2] Second Advent Way Marks and High Heaps",
       "author": "Joseph Bates",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1847 (BP2 70.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1847,
+      "yearFrom": "the text's own latest date, BP2 70.1: \"ding views and opposed these messages. Look at the 309 No., April 6, 1847 - just read their article,\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1872-03-19); the front matter states no later hand"
     },
     {
       "id": 974,
@@ -7213,9 +7272,10 @@
       "author": "Stephen Nelson Haskell",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
-      "evidence": "BHB 3: Introduction, signed \"S. N. H\"; its text's latest dateline is 1840 (BHB 121.4); no later hand in the front matter"
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1840,
+      "yearFrom": "the text's own latest date, BHB 121.4: \"full power. July 27, 1449, plus 391 years, 15 days, equals Aug. 11, 1840. The Great Controversy, 33\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1922-10-09); the front matter states no later hand"
     },
     {
       "id": 979,
@@ -7223,10 +7283,11 @@
       "title": "Conference Address: Ottowa, Illinois",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1892 (CAOI 2.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1892,
+      "yearFrom": "the text's own latest date, CAOI 2.4: \"the year 1890. The first-day offerings for the year ending June 30, 1892 were $627.03.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1892, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
       "id": 981,
@@ -7234,10 +7295,11 @@
       "title": "Christ and the Pharisees",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1892 (CAP 26.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1892,
+      "yearFrom": "the text's own latest date, CAP 26.1: \"nditions named in these resolutions.”—Congressional Record, May 25, 1892, p. 5144.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1892, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 982,
@@ -7497,10 +7559,11 @@
       "title": "History of the Sabbath and First Day of the Week",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1872 (HSFD 503.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1872,
+      "yearFrom": "the text's own latest date, HSFD 503.3: \"from his teaching have apostatized from it. 1He fell asleep March 19, 1872, in the eightieth year of\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1872, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 1009,
@@ -7508,10 +7571,11 @@
       "title": "Memoirs of William Miller",
       "author": "Sylvester Bliss",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (MWM 152.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, MWM 152.2: \"“Montgomery, Vt., March 14, 1850.”\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1863); the front matter states no later hand"
     },
     {
       "id": 1011,
@@ -7543,10 +7607,11 @@
       "title": "Letter to Rev. J. Litch, on the Second Coming of Christ",
       "author": "Charles Fitch",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1841,
+      "yearFrom": "LJL 63.1: Haverhill, November, 1841. (the text's own statement)",
+      "evidence": "its text states 1841; the front matter states no later hand"
     },
     {
       "id": 1014,
@@ -7554,10 +7619,11 @@
       "title": "Letter to the Presbytery of Newark",
       "author": "Charles Fitch",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "first publication stated in its text, in the author's lifetime",
+      "year": 1840,
+      "yearFrom": "1014.3: by Charles Fitch, Found in Guide to Christian Perfection, Vol. 1, No. 10, April, 1840, pp. 217-234. (the text's own statement)",
+      "evidence": "its text states 1840; first printed in the Guide to Christian Perfection, April 1840; the front matter states no later hand"
     },
     {
       "id": 1015,
@@ -7587,10 +7653,11 @@
       "title": "National Reform an Absurdity",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1884 (NRA 5.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1884,
+      "yearFrom": "the text's own latest date, NRA 5.2: \"rcise itself about religious affairs.”—Christian Statesman, February 28, 1884, p. 5.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1884, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1018,
@@ -7598,10 +7665,11 @@
       "title": "National Reform and the Rights of Conscience",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1885 (NRRC 6.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1885,
+      "yearFrom": "the text's own latest date, NRRC 6.4: \"York, Nebraska, and reported in the Christian Statesman of May 21, 1885:—\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1019,
@@ -7609,10 +7677,11 @@
       "title": "National Reformed Presbyterianism",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1880 (NRP 10.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1880,
+      "yearFrom": "the text's own latest date, NRP 10.2: \"“A Presbyterian 11 Minister” in the New York Independent of November 11, 1880, entitled, “Is it Righ\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1880, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1020,
@@ -7632,10 +7701,11 @@
       "title": "National Reform is Church and State [BSL]",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1886 (NRCSB 3.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1886,
+      "yearFrom": "the text's own latest date, NRCSB 3.1: \"ere should be religion but no church.”—Christian Statesman, November 1, 1886.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1886, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1022,
@@ -7643,10 +7713,11 @@
       "title": "National Reform is Church and State [SL]",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1886 (NRCSS 3.6)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1886,
+      "yearFrom": "the text's own latest date, NRCSS 3.6: \"ere should be religion but no church.”—Christian Statesman, November 1, 1886.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1886, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1024,
@@ -7752,10 +7823,11 @@
       "title": "Religion and the Public Schools",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1889 (1032.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, 1032.4: \"the United States Senate Committee on Education and Labor, Feb. 22, 1889.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1033,
@@ -7774,10 +7846,11 @@
       "title": "Replies to Elder Canright’s Attacks on Seventh-day Adventists",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (1034.1168)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, 1034.1168: \"St. Charles, Mich., Feb. 6, 1888. Having recently had the o\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1035,
@@ -7820,10 +7893,11 @@
       "title": "[Sabbath Controversy #3] A Vindication of the Seventh-day Sabbath, and the Commandments of God",
       "author": "Joseph Bates",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1847 (SC3 126.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1847,
+      "yearFrom": "the text's own latest date, SC3 126.1: \"telligence is recorded in the same paper with D.B. Wyatt’s, Sept. 9, 1847 See also April 28, page 38\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1872-03-19); the front matter states no later hand"
     },
     {
       "id": 1039,
@@ -7854,10 +7928,11 @@
       "title": "Shall Religion Be Taught in the Public Schools?",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1891 (RTPS 11.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1891,
+      "yearFrom": "the text's own latest date, RTPS 11.2: \"e Bible in the public schools, the New York Independent, of Oct. 1, 1891 says:—\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1045,
@@ -7888,10 +7963,11 @@
       "title": "The “Abiding Sabbath” and the “Lord’s Day”",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1878 (ASLD 130.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1878,
+      "yearFrom": "the text's own latest date, ASLD 130.4: \"hat can’t be sustained in any other way.”—National Baptist, March 7, 1878.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1878, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1049,
@@ -8171,10 +8247,11 @@
       "title": "The American Papacy",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1885 (TAMP 5.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1885,
+      "yearFrom": "the text's own latest date, TAMP 5.4: \"Gault to be “the infidel theory of government.”—Statesman, December 24, 1885. The theory of governm\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1071,
@@ -8735,10 +8812,11 @@
       "title": "The Churches and the Public Treasury",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1890 (TCPT 9.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1890,
+      "yearFrom": "the text's own latest date, TCPT 9.1: \"993 for schools of other denominations, for the year ending June 30, 1890, Senator Dawes, who had ch\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1890, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1118,
@@ -8746,10 +8824,11 @@
       "title": "The Columbian Year and the Meaning of the Four Centuries",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1892 (CYMFC 15.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1892,
+      "yearFrom": "the text's own latest date, CYMFC 15.4: \"In the Congressional Record of July 10, 1892, page 6614, is the followi\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1892, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1119,
@@ -8757,10 +8836,11 @@
       "title": "The Church: Its Organization, Order and Discipline",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1906 (COOD 5.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1906,
+      "yearFrom": "the text's own latest date, COOD 5.2: \"er be disregarded. J. N. LOUGHBOROUGH. Mountain View, Cal., April 1, 1906.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1906, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
       "id": 1120,
@@ -8779,10 +8859,11 @@
       "title": "The Commandment to Restore and to Build Jerusalem",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1865 (CRBJ 55.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1865,
+      "yearFrom": "the text's own latest date, CRBJ 55.4: \"Rochester, N.Y., July 18, 1865.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1865, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 1122,
@@ -8802,10 +8883,11 @@
       "title": "The Crime at Pocasset",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1879 (1123.13)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1879,
+      "yearFrom": "the text's own latest date, 1123.13: \"J. N. Andrews “Southampton, England, June 27, 1879.” Postscript of W. H. Lit\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1879, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 1124,
@@ -8871,10 +8953,11 @@
       "title": "The Edmunds Resolution",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1889 (TER 6.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, TER 6.4: \"troduced his amendment the first time, and re-introduced it December 9, 1889.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1130,
@@ -8942,10 +9025,11 @@
       "title": "The Great Nations of To-day",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1900 (GNT 96.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1900,
+      "yearFrom": "the text's own latest date, GNT 96.4: \"estion. And in a circular note to all the Powers concerned, July 3, 1900, the United States announce\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1137,
@@ -8977,10 +9061,10 @@
       "title": "The Great Second Advent Movement: Its Rise and Progress",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
+      "ruling": "out",
+      "rule": "a later hand: text added after the author's death",
       "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1992 (GSAM 12.7)"
+      "evidence": "GSAM 12.7: \"The Adventist Pioneer Library Committee Loma Linda, California, March 1, 1992\"; GSAM 568: \"Appendix C — Some 1992 Observations on the Book\""
     },
     {
       "id": 1141,
@@ -9090,10 +9174,11 @@
       "title": "The Judgment. Its Events and Their Order",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1840 (JEO 55.2)"
+      "ruling": "kept",
+      "rule": "later printing, later foreword silent on the text",
+      "year": 1840,
+      "yearFrom": "the text's own latest date, JEO 55.2: \"of the sixth angel marks the conclusion of the second woe, August 11, 1840. Revelation 9:15.\" (the date the text carries, not a printing year)",
+      "evidence": "JEO 4.1, a later note \"THE AUTHOR\": \"John Nevins Andrews (1829-1883) became a minister at the age of 21\" (it gives his death year, so this printing is later); it says nothing of the text; the text's own latest date is 1840"
     },
     {
       "id": 1150,
@@ -9149,10 +9234,11 @@
       "title": "The Marshaling of the Nations",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1900 (MON 36.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1900,
+      "yearFrom": "the text's own latest date, MON 36.2: \"lso the United States as one of these “kings of the East.” 7February 27, 1900, Washington correspond\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1158,
@@ -9265,9 +9351,10 @@
       "author": "Alonzo Trevier Jones",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
-      "evidence": "NSLS27 iii: INTRODUCTION, signed 1167.26: \"A. T. J.\"; its text's latest dateline is 1889 (NSLS27 192.2); no later hand in the front matter"
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, NSLS27 192.2: \"DINAL’S RESIDENCE, 408 NORTH CHARLES ST., Baltimore, Md., Feb. 27, 1889.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1168,
@@ -9288,10 +9375,11 @@
       "title": "The National Reformed Constitution and the American Hierarchy",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (NRCAH 5.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, NRCAH 5.4: \"result will be to disfranchise them.”—Christian Statesman, February 21, 1888.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1170,
@@ -9300,9 +9388,10 @@
       "author": "Alonzo Trevier Jones",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
-      "evidence": "NSLRLL iii: INTRODUCTION, signed 1170.26: \"A. T. J.\"; its text's latest dateline is 1889 (NSLRLL 192.2); no later hand in the front matter"
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, NSLRLL 192.2: \"DINAL’S RESIDENCE, 408 NORTH CHARLES ST., Baltimore, Md., Feb. 27, 1889.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1171,
@@ -9685,10 +9774,11 @@
       "title": "The Second Advent Manual",
       "author": "Apollos Hale",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1844 (TSAM 100.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1844,
+      "yearFrom": "the text's own latest date, TSAM 100.4: \"with all his saints, some time between March 21, 1843, and March 21, 1844. I have never, for the sp\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1898); the front matter states no later hand"
     },
     {
       "id": 1204,
@@ -10008,10 +10098,11 @@
       "title": "Tremont Temple Lectures",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (TTL 1.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, TTL 1.3: \"In the Senate of the United States, May 25, 1888, Mr. Blair introduced the f\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1233,
@@ -10045,10 +10136,11 @@
       "title": "The State of the Churches",
       "author": "Merritt E. Cornell",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1865,
+      "yearFrom": "SOC 16.5: SEYMOUR, CONN., JULY 13, 1865. (the text's own statement)",
+      "evidence": "its text states 1865; the front matter states no later hand"
     },
     {
       "id": 1236,
@@ -10068,9 +10160,10 @@
       "author": "Stephen Nelson Haskell",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
-      "evidence": "SSP 3: \"AUTHOR’S PREFACE\"; its text's latest dateline is 1840 (SSP 78.2); no later hand in the front matter"
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1840,
+      "yearFrom": "the text's own latest date, SSP 78.2: \"uld fall in 1840. The exact fulfillment of this prophecy on August 11, 1840, when the Turkish govern\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1922-10-09); the front matter states no later hand"
     },
     {
       "id": 1240,
@@ -10078,10 +10171,11 @@
       "title": "The Three Messages of Revelation 14:6-12",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (TMR 27.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, TMR 27.3: \"its proximity, could fulfill this message. 1Advent Herald, Dec. 14, 1850.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 1241,
@@ -10113,10 +10207,11 @@
       "title": "The Wicked Dead: Are They Now Being Punished?",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1865 (WDNP 16.9)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1865,
+      "yearFrom": "the text's own latest date, WDNP 16.9: \"e, the ungodly enter the furnace of fire. Rochester, N. Y., March 8, 1865. SEVENTH-DAY ADVENTIST PUB\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1865, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 1245,
@@ -10158,10 +10253,11 @@
       "title": "Thoughts on the Sabbath & the Perpetuity of the Law of God",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1851,
+      "yearFrom": "1248.115: Paris, Me., Feb., 10, 1851. (the text's own statement)",
+      "evidence": "its text states 1851; the front matter states no later hand"
     },
     {
       "id": 1249,
@@ -10169,10 +10265,11 @@
       "title": "The Two Republics, or Rome and the United States of America",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1891 (TTR 660.13)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1891,
+      "yearFrom": "the text's own latest date, TTR 660.13: \"Protestant Episcopal Church of Iowa; New York Independent, March 5, 1891, pp. 5, 6.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1250,
@@ -10256,10 +10353,11 @@
       "title": "Urge Separation Church and State",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "first publication stated in its text, in the author's lifetime",
+      "year": 1912,
+      "yearFrom": "USCS 1.1: From Washington, (D. C.) ‘Herald’ April 19 [18 sic.], 1912. (the text's own statement)",
+      "evidence": "its text states 1912; first printed in the Washington Herald, April 1912; the front matter states no later hand"
     },
     {
       "id": 1258,
@@ -10267,10 +10365,11 @@
       "title": "Views of National Reform, Series One",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (VNR 5.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, VNR 5.4: \"result will be to disfranchise them.”—Christian Statesman, February 21, 1888.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1259,
@@ -10339,10 +10438,11 @@
       "title": "A Greek Falsehood",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1884 (GRFA 26.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1884,
+      "yearFrom": "the text's own latest date, GRFA 26.2: \"At a “Ministers’ Alliance” held in Sedalia, Mo., Feb. 25, 1884, a Mr. Fuller cited the fa\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1884, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1265,
@@ -10504,10 +10604,11 @@
       "title": "A Question Answered",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (QUAN 1.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, QUAN 1.3: \"e uninspired?” To this Elder Smith replied in the issue for March 13, 1888:\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1279,
@@ -10515,10 +10616,11 @@
       "title": "America’s Crisis",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1864 (AMCR 21.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1864,
+      "yearFrom": "the text's own latest date, AMCR 21.2: \"As long ago as July 30, 1864, the Banner of Light, a Sp\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1864, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1280,
@@ -10538,10 +10640,11 @@
       "title": "Civil Sunday Holiday",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (CSH 6.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, CSH 6.1: \"from the religious features. Rev. W. F. Crafts (Washington, Dec. 12, 1888) said that a Sunday law ca\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1282,
@@ -10549,10 +10652,11 @@
       "title": "A Study of the 144,000",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1897 (1282.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1897,
+      "yearFrom": "the text's own latest date, 1282.4: \"ates this material originated in the The Review and Herald, August 10, 1897. It is uncertain when it\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1897, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1283,
@@ -10583,10 +10687,11 @@
       "title": "A Word for The Sabbath",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "lifetime edition",
+      "year": 1875,
+      "yearFrom": "1285.6: BATTLE CREEK, MICH.: 1875.",
+      "evidence": "its imprint, Battle Creek 1875; Uriah Smith died 1903"
     },
     {
       "id": 1286,
@@ -10618,10 +10723,11 @@
       "title": "Brother Miller’s Dream",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1847"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1847,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"[CD-ROM Editor’s Note: Miller’s December 3, 1847 account of this dream c\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1289,
@@ -10662,10 +10768,11 @@
       "title": "Fathers of the Catholic Church",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (FACC 5.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, FACC 5.3: \"e to make them wise unto salvation. E. J. W. Oakland, Cal., August 5, 1888.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1293,
@@ -10753,10 +10860,11 @@
       "title": "In Memoriam [White]",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1881 (IMJW 24.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1881,
+      "yearFrom": "the text's own latest date, IMJW 24.3: \"born in Palmyra, Maine, August 4, 1821. His death occurring August 6, 1881, his age, as measured by\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1881, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1301,
@@ -10865,10 +10973,11 @@
       "title": "In Memoriam [Bourdeau]",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1899 (IMBG 2.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1899,
+      "yearFrom": "the text's own latest date, IMBG 2.1: \"deau-Giguere held in the Tabernacle at Battle Creek, Mich., February 11, 1899, Elder Uriah Smith, of\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1899, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1311,
@@ -10923,10 +11032,11 @@
       "title": "Letter to Joshua V. Himes, on the Cleansing of the Sanctuary",
       "author": "William Miller",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1842,
+      "yearFrom": ": Yours in the gospel faith WILLIAM MILLER. Low Hampton, Jan., 1842. (the text's own statement)",
+      "evidence": "its text states 1842; the front matter states no later hand"
     },
     {
       "id": 1316,
@@ -10934,10 +11044,11 @@
       "title": "Last Day Tokens",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1909 (LDT 31.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1909,
+      "yearFrom": "the text's own latest date, LDT 31.3: \"a 32 weekly paper entitled Every Saturday, in its issue of March 13, 1909. That paper entitled it “\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1909, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
       "id": 1317,
@@ -10969,10 +11080,11 @@
       "title": "Miller’s Reply to Stuart’s “Hints on the Interpretation of Prophecy”",
       "author": "William Miller",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1842"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1842,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"WILLIAM MILLER. Low Hampton, Dec. 12, 1842\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1842, in the author's lifetime (died 1849-12-20); the front matter states no later hand"
     },
     {
       "id": 1320,
@@ -11047,10 +11159,11 @@
       "title": "Poems, by Uriah Smith",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1858 (POUS 131)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1858,
+      "yearFrom": "the text's own latest date, POUS 131: \"Lane, on the death of their little Child, Francis M. Lane, July 25, 1858134 Passed Away135 Ode136 O\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1858, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1328,
@@ -11070,10 +11183,11 @@
       "title": "Religious Societies",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1868 (1329.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1868,
+      "yearFrom": "the text's own latest date, 1329.3: \"tructed by the Michigan State Conference, at its session of May 22, 1868, to prepare a pamphlet for\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
       "id": 1330,
@@ -11081,10 +11195,11 @@
       "title": "Seventh-day Adventists and Their Work",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1844 (SDAWK 2.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1844,
+      "yearFrom": "the text's own latest date, SDAWK 2.2: \"st before the passing of the time set for the Lord to come, Oct. 22, 1844.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1331,
@@ -11105,9 +11220,10 @@
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
-      "evidence": "EVCO 5: Preface, signed \"E.J.W.\"; its text's latest dateline is 1899 (EVCO 227.1); no later hand in the front matter"
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1899,
+      "yearFrom": "the text's own latest date, EVCO 227.1: \"ad out before us the calendar for six weeks, beginning with Jan. 1, 1899. It will be noticed that ev\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1899, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1333,
@@ -11150,10 +11266,11 @@
       "title": "Sabbath Controversy in Allegan, Mich.",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1858 (1336.9)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1858,
+      "yearFrom": "the text's own latest date, 1336.9: \"Yours truly. Allegan, Mich., Jan. 18, 1858.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1858, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
       "id": 1337,
@@ -11172,10 +11289,11 @@
       "title": "The Blair Sunday-Rest Bill",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1889 (BSRB 38.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, BSRB 38.2: \"We have before us a copy of Ideas of Reform, of Jan. 1, 1889, a paper published at Broke\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1340,
@@ -11206,10 +11324,11 @@
       "title": "Sunday in the Greek",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1898,
+      "yearFrom": "1342.6: [CD-ROM Editor’s Note: This 1898 work is a close revision of the 1896 work “Is Sunday Called the Sabbath in the New Testament?”] (the text's own statement)",
+      "evidence": "its text states 1898; a close revision of his 1896 work; the front matter states no later hand"
     },
     {
       "id": 1343,
@@ -11228,10 +11347,11 @@
       "title": "Synopsis of the Present Truth",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1883 (SYNPT 228.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1883,
+      "yearFrom": "the text's own latest date, SYNPT 228.2: \"th by the rich. James 5:1-5. The Religious Intelligencer of Jan. 26, 1883, says: “Fifteen Americans\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1883, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1347,
@@ -11421,10 +11541,11 @@
       "title": "The American Sabbath Union and Human Rights",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1887 (ASUHR 5.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1887,
+      "yearFrom": "the text's own latest date, ASUHR 5.2: \"In the Christian Statesman of July 7, 1887, it is positively denied th\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1887, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1363,
@@ -11626,10 +11747,11 @@
       "title": "The Blair Educational Amendment",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1889 (BEA 3.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, BEA 3.3: \"e whatever in that document. In the New York Independent of January 10, 1889, the Hon. George Bancro\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1381,
@@ -11637,10 +11759,11 @@
       "title": "The Biblical Institute",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1877 (TBI 121.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1877,
+      "yearFrom": "the text's own latest date, TBI 121.1: \"the month but not the day of the week. For instance to-day, May 24, 1877, is Thursday; if we should\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1877, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1382,
@@ -11873,10 +11996,11 @@
       "title": "The Saints’ Inheritance",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1893 (1407.25)"
+      "ruling": "kept",
+      "rule": "later printing, later foreword silent on the text",
+      "year": 1893,
+      "yearFrom": "the text's own latest date, 1407.25: \"J. N. LOUGHBOROUGH. 28 College Place, Chicago, Ill., Jan. 1, 1893.\" (the date the text carries, not a printing year)",
+      "evidence": "SAIN 2.1, a later note \"THE AUTHOR\": \"John Norton Loughborough (1832-1924) was converted to Seventh-day Adventism at the age of twenty\" (it gives his death year, so this printing is later); it says nothing of the text; the text's own latest date is 1893"
     },
     {
       "id": 1408,
@@ -11884,10 +12008,11 @@
       "title": "The Sanctuary and the Twenty-three Hundred Days of Daniel 8:14",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1857 (STTHD 79.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1857,
+      "yearFrom": "the text's own latest date, STTHD 79.2: \"is reign cannot be removed from that point.”—Advent Herald, Feb. 15, 1857.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1857, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1409,
@@ -11907,10 +12032,11 @@
       "title": "The Two-Horned Beast",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1853 (THB 46.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1853,
+      "yearFrom": "the text's own latest date, THB 46.2: \"see the article of Bro. J. M. Stephenson, in the Review of Nov. 29, 1853.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1853, in the author's lifetime (died 1924-04-07); the front matter states no later hand"
     },
     {
       "id": 1411,
@@ -11977,10 +12103,11 @@
       "title": "The Two-Horned Beast of Rev. XIII, a Symbol of the United States",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1857,
+      "yearFrom": ": J. N. L. Round Grove, Ills, March 27th, 1857. (the text's own statement)",
+      "evidence": "its text states 1857; the front matter states no later hand"
     },
     {
       "id": 1419,
@@ -12000,10 +12127,11 @@
       "title": "The Visions of Mrs. E.G. White",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1885 (VEGW 92.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1885,
+      "yearFrom": "the text's own latest date, VEGW 92.1: \"iven to change the time for commencing the Sabbath? Answer, November 20, 1885. Test. No. 1, page 7.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
     },
     {
       "id": 1421,
@@ -12023,10 +12151,11 @@
       "title": "Trine Immersion",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1896,
+      "yearFrom": "1422.5: No.32. Oakland, Cal., January, 1896. 10c per year. (the text's own statement)",
+      "evidence": "its text states 1896; the front matter states no later hand"
     },
     {
       "id": 1423,
@@ -12080,10 +12209,11 @@
       "title": "William Miller’s Apology and Defence, August 1",
       "author": "William Miller",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1845"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1845,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"WM. MILLER. Low Hampton, N. Y., August 1, 1845.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1845, in the author's lifetime (died 1849-12-20); the front matter states no later hand"
     },
     {
       "id": 1436,
@@ -12103,10 +12233,11 @@
       "title": "A Brief Exposition of the Angels of Revelation XIV",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1844 (BEARF 10.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1844,
+      "yearFrom": "the text's own latest date, BEARF 10.4: \"ew and Sabbath Herald.” taken from the “Voice of Truth” for Sept. 11, 1844. The “Review and Herald”\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1438,
@@ -12126,9 +12257,10 @@
       "author": "James Springer White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
-      "evidence": "AWMW 5: PREFACE, signed 1439.11: \"JAMES WHITE.\"; its text's latest dateline is 1872 (AWMW 11.7); no later hand in the front matter"
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1872,
+      "yearFrom": "the text's own latest date, AWMW 11.7: \"issionary Society during the time 12 from Oct. 29, 1871, to Feb. 4, 1872, we gather the following in\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1872, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1440,
@@ -12136,10 +12268,11 @@
       "title": "An Earnest Appeal",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1873 (EAAP 22.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1873,
+      "yearFrom": "the text's own latest date, EAAP 22.2: \"tled, Permanency of the Cause, which appeared in Review for July 8, 1873, that all that the numerous\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1873, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1441,
@@ -12217,10 +12350,11 @@
       "title": "Bible Adventism",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (BIAD 140.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, BIAD 140.1: \"imony which cannot be easily invalidated.” — Advent Herald, March 2, 1850.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1448,
@@ -12228,10 +12362,10 @@
       "title": "Bible Hygiene",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
+      "ruling": "out",
+      "rule": "a compilation made after the author's death",
       "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1892 (BHY 239.2)"
+      "evidence": "BHY 211.3:  written by Elder James White in a series of articles which appeared in the pages of the Health Reformer during the years 1870 and 1871. To these  ... BHY 237.1: sketches of the lives of Elder Bates and Elder Andrews were written by Elder James White in 1877, and appeared in th; BHY 268.1 tells of Andrews's death, Oct. 21, 1883, after James White died (6 August 1881)"
     },
     {
       "id": 1449,
@@ -12239,10 +12373,11 @@
       "title": "Brother Miller’s Dream",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1849 (BMD 6.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1849,
+      "yearFrom": "the text's own latest date, BMD 6.1: \"I closed my eyes 1Brother Miller closed his eyes in death, December 22, 1849, which fulfilled the f\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1849, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1450,
@@ -12365,10 +12500,11 @@
       "title": "Life Incidents",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1868 (LIFIN 272.5)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1868,
+      "yearFrom": "the text's own latest date, LIFIN 272.5: \"has been instantly prostrated in vision. This was the case June 12, 1868, in the presence of not le\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1868, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1463,
@@ -12410,10 +12546,11 @@
       "title": "National Reform Success Means Religious Persecution",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (NRSRP 4.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, NRSRP 4.1: \"The New York Observer of March 22, 1888, contained the fifth of a\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1467,
@@ -12433,10 +12570,11 @@
       "title": "Our Faith and Hope",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (OFAH 18.5)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, OFAH 18.5: \"J. Litch, in his lecture on Matthew 24, Advent Herald, Nov. 23, 1850, says:\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1469,
@@ -12444,10 +12582,11 @@
       "title": "Our Faith and Hope, No. 1",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (OFH1 129.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, OFH1 129.2: \"imony which cannot be easily invalidated.” - Advent Herald, March 2, 1850.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1470,
@@ -12477,10 +12616,11 @@
       "title": "Positive Institutions",
       "author": "Joseph Harvey Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1865,
+      "yearFrom": "POI 14.2: Burlington, Mich., March, 1865. (the text's own statement)",
+      "evidence": "its text states 1865; the front matter states no later hand"
     },
     {
       "id": 1473,
@@ -12499,10 +12639,11 @@
       "title": "Prophetic Lights",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1888 (PROLI 103.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1888,
+      "yearFrom": "the text's own latest date, PROLI 103.1: \"The Christian Union (January 26, 1888) said that the presenta\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1475,
@@ -12521,10 +12662,11 @@
       "title": "Refutation of the Doctrine Called The Age to Come",
       "author": "Joseph Harvey Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "lifetime edition",
+      "year": 1872,
+      "yearFrom": "1476.7: BATTLE CREEK, MICH.: 1872.",
+      "evidence": "its imprint, Battle Creek 1872, and its preface signed \"1476.19: J. H. W. Burlington, Mich., 1872.\"; J. H. Waggoner died 1889"
     },
     {
       "id": 1477,
@@ -12578,10 +12720,11 @@
       "title": "Sketches of the Christian Life and Public Labors of William Miller",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (SLWM 145.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, SLWM 145.1: \"asting kingdom of our Lord Jesus Christ.” ‘Montgomery, Vt., March 14, 1850.’\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1483,
@@ -12601,10 +12744,11 @@
       "title": "Sunday: The Origin of its Observance in the Christian Church",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1885 (SOOCC 11.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1885,
+      "yearFrom": "the text's own latest date, SOOCC 11.4: \"he first day of the week, rightly rest.”—Christian at Work, Jan. 8, 1885.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1885, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1485,
@@ -12657,10 +12801,11 @@
       "title": "The Game of Life",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1870,
+      "yearFrom": "1489.19: J.W. August, 1870. (the text's own statement)",
+      "evidence": "its text states 1870; the front matter states no later hand"
     },
     {
       "id": 1490,
@@ -12679,10 +12824,11 @@
       "title": "The Judgment",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1870 (JGMT 14.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1870,
+      "yearFrom": "the text's own latest date, JGMT 14.4: \"dogma of the Immaculate Conception was decreed by the pope. July 21, 1870, in the great Ecumenical C\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1870, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1492,
@@ -12724,10 +12870,11 @@
       "title": "The Mark of the Beast",
       "author": "Joseph Harvey Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1864,
+      "yearFrom": "1495.4: [The following was written in November, 1864 occasioned by an ar (the text's own statement)",
+      "evidence": "its text states 1864; the front matter states no later hand"
     },
     {
       "id": 1497,
@@ -12937,10 +13084,11 @@
       "title": "The Parable",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1844 (PARA 6.5)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1844,
+      "yearFrom": "the text's own latest date, PARA 6.5: \"lear in the following testimony from the “Advent Herald” of Nov. 13, 1844.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1844, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1515,
@@ -13098,10 +13246,11 @@
       "title": "The Sabbath-School Worker",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1890,
+      "yearFrom": "SSW 6: JANUARY 11, 1890. Hebrews 8:2-6 (the text's own statement)",
+      "evidence": "its text states 1890; Sabbath-school lessons dated January to February 1890; the front matter states no later hand"
     },
     {
       "id": 1529,
@@ -13109,10 +13258,11 @@
       "title": "The Sanctuary, the 2300 Days, and the Shut Door",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1850 (SATDSD 8.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1850,
+      "yearFrom": "the text's own latest date, SATDSD 8.3: \"extract from a “Lecture on Chronology,” “Advent Herald” for March 2, 1850.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1530,
@@ -13120,10 +13270,11 @@
       "title": "The Second Advent",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1833 (SEADV 21.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1833,
+      "yearFrom": "the text's own latest date, SEADV 21.4: \"of the sun and moon, May 19, 1780, and the falling stars of November 13, 1833, will be given in a di\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1833, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1531,
@@ -13489,10 +13640,11 @@
       "title": "The Sounding of the Seven Trumpets of Revelation 8 and 9",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1840 (SSTR 61.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1840,
+      "yearFrom": "the text's own latest date, SSTR 61.3: \"official document, which appeared in the Moniteur Ottoman, Aug. 22, 1840, will give an idea of the\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1561,
@@ -13534,10 +13686,11 @@
       "title": "The Third Angel’s Message",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1840 (TTAM 13.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1840,
+      "yearFrom": "the text's own latest date, TTAM 13.2: \"n the temple in heaven. Mark this: The second wo was past, (August 11, 1840,) and the seventh angel\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1840, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
       "id": 1565,
@@ -13568,10 +13721,11 @@
       "title": "Thoughts on Baptism",
       "author": "Joseph Harvey Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1878 (1567.52)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1878,
+      "yearFrom": "the text's own latest date, 1567.52: \"J. H. W. Battle Creek, Mich., Sept. 1, 1878.\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1878, in the author's lifetime (died 1889-04-17); the front matter states no later hand"
     },
     {
       "id": 1568,
@@ -13602,10 +13756,11 @@
       "title": "Why We Oppose Religious Legislation",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1889 (WWORL 4.4)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1889,
+      "yearFrom": "the text's own latest date, WWORL 4.4: \"owles, editor of the Pearl of Days, said in an editorial of January 25, 1889:—\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1889, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1572,
@@ -13690,10 +13845,11 @@
       "title": "The Three Angels of Revelation 14:6-12",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1855 (null)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1855,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"d Sabbath Herald, the more complete poem was located in the March 6, 1855 issue, just above an artic\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1855, in the author's lifetime (died 1883-10-21); the front matter states no later hand"
     },
     {
       "id": 1617,
@@ -13813,10 +13969,11 @@
       "title": "Lessons on Faith",
       "author": "Ellet Joseph Waggoner",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1896"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1896,
+      "yearFrom": "the text's own latest date, unnumbered paragraph: \"Faith: August 17, 1896 BEST [The Bible Echo and\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1896, in the author's lifetime (died 1916-05-28); the front matter states no later hand"
     },
     {
       "id": 1629,
@@ -14682,10 +14839,11 @@
       "title": "“Due Process of Law” and The Divine Right of Dissent",
       "author": "Alonzo Trevier Jones",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1891 (DPL 6.2)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1891,
+      "yearFrom": "the text's own latest date, DPL 6.2: \"by Judge Hammond, and was filed in Memphis the afternoon of August 1, 1891. It was printed in full i\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1891, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
     },
     {
       "id": 1998,
@@ -14694,9 +14852,9 @@
       "author": "James Springer White",
       "kind": "book",
       "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
+      "rule": "a later hand: the edition adds others' words",
       "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1861 (AWLF 28.14)"
+      "evidence": "AWLF 29.5: \"In relating my first vision, page 13 of Early Writings [1882 ed.; present ed., p. 17]\"; AWLF 29.4 cites \"1915 ed.\"; bracketed notes added after James White died (1881)"
     },
     {
       "id": 2003,
@@ -14784,10 +14942,11 @@
       "title": "Danger in Adopting Worldly Policy in the Work of God",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1890 (PH133 1.1)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1890,
+      "yearFrom": "the text's own latest date, PH133 1.1: \"November 3, 1890, while laboring at Sala\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1890, in the author's lifetime (died 1915-07-16); the front matter states no later hand"
     },
     {
       "id": 2715,
@@ -16273,10 +16432,11 @@
       "title": "Leadership",
       "author": "George Ide Butler",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "kept",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1873,
+      "yearFrom": "14083.769: [The following Essay was adopted by the General Conference, at Battle Creek, Mich., Nov. 14, 1873.] (the text's own statement)",
+      "evidence": "its text states 1873; the essay adopted by the General Conference, November 14, 1873; the front matter states no later hand"
     },
     {
       "id": 14086,
@@ -16845,10 +17005,11 @@
       "title": "The Divine-Human Family",
       "author": "William Warren Prescott",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown; its text dated in the author's lifetime",
-      "yearFrom": "none in the book",
-      "evidence": "its text's latest dateline is 1895 (DHF 8.3)"
+      "ruling": "kept",
+      "rule": "text dated in the author's lifetime; printing year not shown",
+      "year": 1895,
+      "yearFrom": "the text's own latest date, DHF 8.3: \"gifts for men (1888 Materials, p. 1455.2; Letter 86, 1895, September 25, 1895 to Edson White).\" (the date the text carries, not a printing year)",
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1895, in the author's lifetime (died 1944-01-21); the front matter states no later hand"
     },
     {
       "id": 14666,

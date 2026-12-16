@@ -68,8 +68,8 @@ const built = Effect.fn('tiesEval.built')(function* (
  *  so a changed list builds a new index. */
 const listDigest = () =>
   Bun.hash(
-    pioneerLine.books
-      .map((book) =>
+    pioneerLine()
+      .books.map((book) =>
         [book.id, book.ruling, book.until ?? '', (book.overlap?.pages ?? []).join(';')].join('|'),
       )
       .join('\n'),
