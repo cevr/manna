@@ -86,7 +86,7 @@ export const buildPioneer = (source: Database, target: Database) => {
   target.run('CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL)');
   target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
   target.run(
-    'CREATE TABLE books (code TEXT, title TEXT, author TEXT, verdict TEXT, reason TEXT, paragraphs INTEGER, refs INTEGER)',
+    'CREATE TABLE books (code TEXT, title TEXT, author TEXT, verdict TEXT, reason TEXT, detail TEXT, paragraphs INTEGER, refs INTEGER)',
   );
   target.run(
     `CREATE VIRTUAL TABLE paras_fts USING fts5(text, content=paras, content_rowid=id, tokenize='${TOKENIZER}')`,
@@ -96,7 +96,7 @@ export const buildPioneer = (source: Database, target: Database) => {
   );
   const insertPara = target.prepare('INSERT INTO paras (id, text) VALUES (?, ?)');
   const insertRef = target.prepare('INSERT INTO refs (para, verse) VALUES (?, ?)');
-  const insertBook = target.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?)');
+  const insertBook = target.prepare('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
   const ids = [...new Set(keptRefs.map((ref) => ref.id))];
   const paragraphsOf = new Map<number, Set<number>>();
   const refsOf = new Map<number, number>();
@@ -115,6 +115,7 @@ export const buildPioneer = (source: Database, target: Database) => {
         book.author,
         rule.verdict,
         rule.reason,
+        rule.detail ?? '',
         paragraphsOf.get(book.id)?.size ?? 0,
         refsOf.get(book.id) ?? 0,
       );
@@ -130,6 +131,7 @@ interface RuledRow {
   readonly code: string;
   readonly title: string;
   readonly verdict: string;
+  readonly detail: string;
   readonly reason: string;
   readonly paragraphs: number;
   readonly refs: number;
@@ -140,7 +142,7 @@ interface RuledRow {
 export const rulingLines = (db: Database): readonly string[] => {
   const rows = db
     .query<RuledRow, []>(
-      'SELECT code, title, verdict, reason, paragraphs, refs FROM books ORDER BY verdict, reason, code',
+      'SELECT code, title, verdict, reason, detail, paragraphs, refs FROM books ORDER BY verdict, reason, code',
     )
     .all();
   const groups = new Map<string, RuledRow[]>();
@@ -155,7 +157,11 @@ export const rulingLines = (db: Database): readonly string[] => {
     if (books[0]?.verdict === 'doubtful') {
       return [
         head,
-        ...books.map((book) => `    ${book.code} ${book.paragraphs}/${book.refs}: ${book.title}`),
+        ...books.map((book) =>
+          [`    ${book.code} ${book.paragraphs}/${book.refs}: ${book.title}`, book.detail]
+            .filter(Boolean)
+            .join('; '),
+        ),
       ];
     }
     return [

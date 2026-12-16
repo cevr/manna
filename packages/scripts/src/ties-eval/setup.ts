@@ -85,7 +85,7 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
     return `${count} verses`;
   });
   const pioneer = yield* built(
-    path.join(cache, 'pioneer-v2.db'),
+    path.join(cache, 'pioneer-v3.db'),
     'the pioneer co-citation index',
     (db) => {
       const source = openReadOnly(egw);

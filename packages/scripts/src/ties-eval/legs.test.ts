@@ -15,7 +15,7 @@ import {
   refsOf,
   rulingLines,
 } from './scratch.ts';
-import { ruling } from './pioneer-books.ts';
+import { DEATHS, LINE_AUTHORS, ruling } from './pioneer-books.ts';
 import { cell, interval, median, rate, reciprocal } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
 import { nearest } from './vectors.ts';
@@ -202,6 +202,41 @@ describe('the leg harness', () => {
           'DAR kept',
         ]);
       }),
+  );
+
+  it.effect("leaves out, as doubtful, every edition of its author's death year or later", () =>
+    Effect.sync(() => {
+      const book = (author: string, code: string, title = code) => ({
+        author,
+        code,
+        title,
+        type: 'book',
+        subtype: '',
+        section: 'egw-writings',
+      });
+      const rulings = [
+        book('Uriah Smith', 'DAR'),
+        book('Uriah Smith', 'DAR1909'),
+        book('Uriah Smith', 'FPSDA'),
+        book('Joseph Harvey Waggoner', 'FEE'),
+        book('Ellet Joseph Waggoner', 'BRHC99'),
+        book('Ellen Gould White', 'GW92', 'Gospel Workers (1892/1893 ed.)'),
+        book('Ellen Gould White', 'GW', 'Gospel Workers (1915 ed.)'),
+      ].map((b) => {
+        const rule = ruling(b);
+        return [`${b.code} ${rule.verdict}`, rule.detail].filter(Boolean).join(': ');
+      });
+      expect(rulings).toEqual([
+        'DAR kept',
+        'DAR1909 doubtful: edition 1909, its author died 1903',
+        'FPSDA doubtful: edition 1903, its author died 1903',
+        'FEE doubtful: edition 1890, its author died 1889',
+        'BRHC99 kept',
+        'GW92 kept',
+        'GW doubtful: edition 1915, its author died 1915',
+      ]);
+      expect(LINE_AUTHORS.filter((author) => !DEATHS.get(author)?.source)).toEqual([]);
+    }),
   );
 
   it.effect('finds the nearest rows by dot product, leaving one out', () =>
