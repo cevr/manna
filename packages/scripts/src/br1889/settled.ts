@@ -958,6 +958,12 @@ export const PLACE_LOOKS: readonly PlaceLook[] = [
  *  text stands before settling, else in the settled text. */
 export const TEXT_FIXES: readonly TextFix[] = [
   {
+    page: 325,
+    wrong: 'James 5:13 -',
+    right: 'James 5:13.',
+    saw: '"“Is any among you afflicted? let him pray.” James 5:13." ends the page; the "-" is a speck under the next page\'s running head',
+  },
+  {
     page: 402,
     wrong: 'Exemplified, chap. 26 set. 2.',
     right: 'Exemplified, chap. 26, sec. 2.',
@@ -1067,14 +1073,14 @@ export const TEXT_FIXES: readonly TextFix[] = [
   },
   {
     page: 73,
-    wrong: "Dan. 12:1.° 74, WANNER OF CHRIST'S COMING,",
+    wrong: 'Dan. 12:1.° 74,',
     right: 'Dan. 12:1.',
     saw: '"Dan. 12:1." ends the answer; "74 MANNER OF CHRIST\'S COMING" is the next page\'s running head',
   },
   {
     page: 130,
-    wrong: 'Isa. 56:1, 2 BY SABBATH REFORM. 131',
-    right: 'Isa. 56:1, 2.',
+    wrong: 'any evil.” Isa. 56:1, 2',
+    right: 'any evil.” Isa. 56:1, 2.',
     saw: '"Isa. 56:1, 2." ends the answer; "BY SABBATH REFORM. 131" is the next page\'s running head',
   },
   {

@@ -88,35 +88,55 @@ describe('the places of relative citations', () => {
     verses.get(`${String(book)}:${String(chapter)}:${String(verse)}`) ?? '';
   const answer = (text: string) => ({ page: 1, kind: 'answer' as const, text });
 
-  test('declare the chapter the reading cited last when the quoted words are its verse', () => {
-    const placed = declarePlaces(
-      [
-        answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
-        answer(
-          '“And the earth was without form, and void; and darkness was upon the face of the deep.” Verse 2.',
-        ),
-      ],
-      noBible,
-      verseText,
-      [],
-    );
-    expect(placed.paragraphs[1]?.placed).toEqual([{ printed: 'Verse 2', place: 'Genesis 1' }]);
-    expect(placed.declared.map((entry) => entry.rule)).toEqual(['carried']);
+  const question = (text: string) => ({ page: 1, kind: 'question' as const, text });
+  const declared = (paragraphs: Parameters<typeof declarePlaces>[0]) =>
+    declarePlaces(paragraphs, noBible, verseText, []);
+
+  test('declare the chapter cited before it in its question and answer when the quoted words are its verse', () => {
+    const placed = declared([
+      question('1. What did God create?'),
+      answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
+      answer(
+        '“And the earth was without form, and void; and darkness was upon the face of the deep.” Verse 2.',
+      ),
+    ]);
+    expect(placed.paragraphs[2]?.placed).toEqual([{ printed: 'Verse 2', place: 'Genesis 1' }]);
+    expect(placed.declared.map((entry) => entry.rule)).toEqual(['question']);
+  });
+
+  test('carry no chapter over into the next question, nor into a quotation that cites its own', () => {
+    const placed = declared([
+      question('1. What did God create?'),
+      answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
+      question('2. To what do the locusts of verse 3 refer?'),
+      answer(
+        'Gen. 1:1. “And when the dragon [Satan, see verse 9] saw that he was cast unto the earth.” Rev. 12:13.',
+      ),
+    ]);
+    expect(placed.declared).toEqual([]);
+    expect(placed.unplaced.map((entry) => entry.printed)).toEqual(['verse 3', 'verse 9']);
   });
 
   test('declare none when the quoted words are not that verse, and none for a chapter of another work', () => {
-    const placed = declarePlaces(
-      [
-        answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
-        answer('“Remember the sabbath day, to keep it holy.” Verse 8.'),
-        answer('“The myriads of Turkish horse.” — Gibbon’s Rome, chap. 57.'),
-      ],
-      noBible,
-      verseText,
-      [],
-    );
+    const placed = declared([
+      answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
+      answer('“Remember the sabbath day, to keep it holy.” Verse 8.'),
+      answer('“The myriads of Turkish horse.” — Gibbon’s Rome, chap. 57.'),
+    ]);
     expect(placed.paragraphs[1]?.placed).toBeUndefined();
     expect(placed.unplaced.map((entry) => entry.printed)).toEqual(['Verse 8', 'chap. 57']);
+  });
+
+  test('take no chapter from a list of sources before it', () => {
+    const note = (text: string) => ({ page: 1, kind: 'note' as const, text });
+    const placed = declared([
+      note('They were clean by the law (Num. 9; 2 Chron. 30; Gen. 1:2). See verse 1.'),
+      note('So it is written (Gen. 1:2). See verse 1.'),
+    ]);
+    expect(placed.unplaced.map((entry) => entry.printed)).toEqual(['verse 1']);
+    expect(placed.declared).toEqual([
+      { page: 1, printed: 'verse 1', place: 'Genesis 1', rule: 'before' },
+    ]);
   });
 });
 

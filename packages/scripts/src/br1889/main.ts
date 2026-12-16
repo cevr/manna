@@ -20,6 +20,8 @@ import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 import { buildBook, NOT_READINGS, PROSE_READINGS, type BuiltBook, type OcrPage } from './book.ts';
 import type { Settlement } from './settle.ts';
 import {
+  leftoverLines,
+  leftoversOf,
   pioneerPoint,
   questionSample,
   referencesPoint,
@@ -32,7 +34,7 @@ import {
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf } from './crop.ts';
-import { citationPoint } from './cite-check.ts';
+import { citationPoint, readStored } from './cite-check.ts';
 import {
   ABBYY_B,
   cachedText,
@@ -185,6 +187,11 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   const verse = input.bibleDb.query<{ n: number }, [number, number, number]>(
     "SELECT 1 AS n FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
   );
+  const kjvText = input.bibleDb.query<{ text: string }, [number, number, number]>(
+    "SELECT text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
+  );
+  const verseOf = (book: number, chapter: number, at: number) =>
+    kjvText.get(book, chapter, at)?.text ?? '';
   const points: readonly Point[] = [
     sourcePoint({
       sha256: input.scanSha,
@@ -202,7 +209,7 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
     }),
     rowsPoint({ db, code: CODE, links: added.links, relinked, paragraphs: added.paragraphs }),
     pioneerPoint(input.book.paragraphs),
-    citationPoint(db, (book, chapter, at) => Boolean(verse.get(book, chapter, at))),
+    citationPoint(db, (book, chapter, at) => Boolean(verse.get(book, chapter, at)), verseOf),
   ];
   db.close();
   const pageLines = input.book.sources.map(
@@ -272,8 +279,9 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   );
 });
 
-/** Point 6 alone over a book folder built earlier: added to a scratch copy
- *  of the paragraph database, its citations held against the stored links. */
+/** Points 6 and the furniture count of point 2 over a book folder built
+ *  earlier: added to a scratch copy of the paragraph database, its citations
+ *  held against the stored links. */
 const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   folder: string,
   work: string,
@@ -294,12 +302,26 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   const verse = bibleDb.query<{ n: number }, [number, number, number]>(
     "SELECT 1 AS n FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
   );
-  const point = citationPoint(db, (book, chapter, at) => Boolean(verse.get(book, chapter, at)));
+  const kjvText = bibleDb.query<{ text: string }, [number, number, number]>(
+    "SELECT text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
+  );
+  const verseOf = (book: number, chapter: number, at: number) =>
+    kjvText.get(book, chapter, at)?.text ?? '';
+  const point = citationPoint(
+    db,
+    (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
+    verseOf,
+  );
+  const leftovers = leftoversOf(readStored(db, CODE));
   db.close();
   bibleDb.close();
+  yield* Console.log(
+    `2. structure, the page's furniture: ${said(leftovers.length === 0, 'ok', 'FAILED')}`,
+  );
+  for (const line of leftoverLines(leftovers)) yield* Console.log(`   ${line}`);
   yield* Console.log(`6. ${point.title}: ${said(point.ok, 'ok', 'FAILED')}`);
   for (const line of point.lines) yield* Console.log(`   ${line}`);
-  return point.ok;
+  return point.ok && leftovers.length === 0;
 });
 
 const check = Flag.Boolean('check').pipe(

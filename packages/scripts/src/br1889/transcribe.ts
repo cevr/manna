@@ -733,7 +733,13 @@ const takeNumbered = (writer: Writer, at: number, block: Block, entry: Head): bo
     });
   }
   flush(writer);
-  const split = splitQuestion([bodyOf(entry, writer.hints), ...block.lines.slice(1)]);
+  const split = splitQuestion([
+    bodyOf(entry, writer.hints).replace(
+      new RegExp(String.raw`^[^A-Za-z0-9“"‘]*${String(number)}\s?\.[;,]?\s+`),
+      '',
+    ),
+    ...block.lines.slice(1),
+  ]);
   writer.out.push(
     ...paragraph(block.page, 'question', [`${String(number)}.`, ...asked(split.question)]),
   );

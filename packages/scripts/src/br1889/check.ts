@@ -21,6 +21,7 @@ import {
 } from './settled.ts';
 import type { Rule, Settlement } from './settle.ts';
 import { outsideAlphabet } from './alphabet.ts';
+import { CONTENTS } from './contents.ts';
 
 /** `yes` when `holds`, else `no`: a line's word for a test. */
 export const said = (holds: boolean, yes: string, no: string): string => {
@@ -104,6 +105,89 @@ export const cutQuestions = (paragraphs: readonly LocalParagraph[]) =>
     return [{ page: paragraph.page, question: paragraph.text, answer: next.text }];
   });
 
+/** What a page prints that is not the book's text, left in a paragraph. */
+export type LeftoverKind =
+  | 'page number'
+  | 'running head'
+  | 'doubled question number'
+  | 'lone book name';
+
+/** One such leftover: its page, its kind and the text that shows it. */
+export interface Leftover {
+  readonly page: number;
+  readonly kind: LeftoverKind;
+  readonly text: string;
+}
+
+const lettersOnly = (text: string): string => text.toUpperCase().replace(/[^A-Z]/g, '');
+
+/** How many letters added, dropped or changed turn one text into the other. */
+const editDistance = (left: string, right: string): number => {
+  let row = Array.from({ length: right.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= left.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= right.length; j += 1)
+      next.push(
+        Math.min(
+          (row[j] ?? 0) + 1,
+          (next[j - 1] ?? 0) + 1,
+          (row[j - 1] ?? 0) + Number(left[i - 1] !== right[j - 1]),
+        ),
+      );
+    row = next;
+  }
+  return row[right.length] ?? 0;
+};
+
+const TITLES = CONTENTS.map((entry) => lettersOnly(entry.title)).filter(
+  (title) => title.length >= 6,
+);
+const CAPITALS = /[A-Z\\][A-Z’'\\]+(?:\s+[A-Z’'.]{2,}){1,7}/g;
+
+/** Whether a run of capitals is a reading's title, as a running head prints it. */
+const isRunningHead = (run: string): boolean => {
+  const letters = lettersOnly(run);
+  return (
+    letters.length >= 6 &&
+    TITLES.some((title) => editDistance(letters, title) <= Math.floor(title.length * 0.25))
+  );
+};
+
+/** Every paragraph's leftovers of the page's furniture: a page number
+ *  (bracketed, or a paragraph that is only a number), a running head inside
+ *  a paragraph, a question that prints its number twice, and a paragraph
+ *  that is only a book's name. */
+export const leftoversOf = (
+  paragraphs: readonly {
+    readonly page: number;
+    readonly text: string;
+    readonly heading: boolean;
+  }[],
+): readonly Leftover[] =>
+  paragraphs.flatMap((paragraph): Leftover[] => {
+    if (paragraph.heading) return [];
+    const text = paragraph.text.trim();
+    const found: Leftover[] = [];
+    const at = (kind: LeftoverKind, shown: string) =>
+      found.push({ page: paragraph.page, kind, text: shown });
+    for (const match of text.matchAll(/\[\s?(\d{1,3})\s?\]/g))
+      if (Math.abs(Number(match[1]) - paragraph.page) <= 1) at('page number', match[0]);
+    if (/^\[?\s?\d{1,3}\s?\]?[^A-Za-z0-9]{0,3}$/.test(text)) at('page number', text);
+    for (const match of text.matchAll(CAPITALS))
+      if (isRunningHead(match[0])) at('running head', match[0]);
+    const doubled = /^(\d{1,3})\s?\.[;,]?\s+(\d{1,3})\.\s/.exec(text);
+    if (doubled && doubled[1] === doubled[2]) at('doubled question number', text.slice(0, 16));
+    const name = /^((?:[1-3] )?[A-Z][a-z]{1,12})\.?$/.exec(text)?.[1] ?? '';
+    if (name.length > 0 && Option.isSome(placeOf(`${name} 1`))) at('lone book name', text);
+    return found;
+  });
+
+/** The leftovers' lines: a count of each kind and every one with its page. */
+export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
+];
+
 /** Point 2: the readings, each with its title and questions, and every break
  *  in a reading's numbers with what explains it. */
 export const structurePoint = (
@@ -141,6 +225,9 @@ export const structurePoint = (
     })),
   );
   const oddInQuestions = odd.filter((found) => found.kind === 'question');
+  const leftovers = leftoversOf(
+    book.paragraphs.map((paragraph) => ({ ...paragraph, heading: paragraph.kind === 'heading' })),
+  );
   return {
     title: 'structure',
     ok:
@@ -150,7 +237,8 @@ export const structurePoint = (
       proseFound.length === prose.size &&
       open.length === 0 &&
       unused.length === 0 &&
-      cut.length === 0,
+      cut.length === 0 &&
+      leftovers.length === 0,
     lines: [
       `${String(readings.length)} readings (the title page: "one hundred and sixty-two readings"), each headed by its title from the contents; ${String(untitled.length)} without one`,
       `${String(questions)} questions (the title page: "over twenty-eight hundred"); ${String(noQuestions.length)} readings without a question but the prose ones (${String(proseFound.length)} of ${String(prose.size)})`,
@@ -178,6 +266,7 @@ export const structurePoint = (
       ),
       `tokens outside the book's alphabet (letters, digits and its punctuation; a quotation mark inside a word): ${String(odd.length)}, ${String(oddInQuestions.length)} of them in questions, each left after the other readings settled the rest (all listed in alphabet.md)`,
       ...oddInQuestions.map((found) => `  p.${String(found.page)} ${found.token}`),
+      ...leftoverLines(leftovers),
     ],
   };
 };
@@ -239,7 +328,7 @@ export const referencesPoint = (input: {
         (settled) =>
           `  open p.${String(settled.page)} "${settled.read}": ${settled.readings.join(' ; ')}`,
       ),
-      `words of Scripture quotations OCR misread and set to the verse's word (no KJV word, one verse word a letter or two from it that another reading prints): ${String(input.book.quoteFixes.length)}`,
+      `words of Scripture quotations OCR misread and set to the verse's word (no KJV word; the KJV word the cited verses print at its place, a letter or two from it, no shorter, that another reading prints; in the KJV's case): ${String(input.book.quoteFixes.length)}`,
       `quotations whose words do not match the cited verse: ${String(input.book.mismatches.length)}, unexplained ${String(unexplained.length)}`,
       ...input.book.mismatches.map(
         (mismatch) =>

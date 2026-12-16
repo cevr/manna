@@ -1,17 +1,21 @@
 /**
  * Where each relative citation of the book reads from, declared in the
- * book format (`placed`) so the tool's reader makes its link: the book
- * prints "Verse 31" under an answer whose reading cited the chapter before
- * it. The reader is asked as `manna egw add` asks it; each relative
- * verse it leaves unlinked is declared from the chapter the explicit
- * citation before it in its paragraph names, else from the chapter its
- * reading cited in the last three paragraphs, when the words it quotes, if
- * any, are that verse's; else from a chapter cited lately whose verse
- * those words are, else from a look at the page (`PLACE_LOOKS`). A relative chapter ("chap. 57") is declared only by a look: the
- * book prints it for other works (Gibbon's chapters) as often as for
- * Scripture. One no rule places stays unlinked and is reported.
+ * book format (`placed`) so the tool's reader makes its link. A place is
+ * declared only on evidence the page prints, never carried over from an
+ * earlier question: a look at the page (`PLACE_LOOKS`: the reading is on
+ * one chapter, or the page says which); else the nearest explicit citation
+ * before it in its paragraph, unless it stands in a list of sources ("Num. 9;
+ * 2 Chron. 30; John 18:28"); else the nearest one before it in its
+ * question and answer (the question, its answer and their notes); else the
+ * words it quotes, when they are a verse of exactly one chapter its reading
+ * cites. Words it quotes that the place's verse does not hold, or that
+ * another chapter holds better, are a second source that disagrees, and
+ * nothing is declared. Nothing is declared for a relative verse inside a
+ * quotation (its bracket speaks of the quoted chapter, not the one before),
+ * for one another work's name governs ("Gibbon's Rome, chap. 3"), or for a
+ * relative chapter but by a look. One not placed stays unlinked and is
+ * reported.
  */
-
 import {
   placeOf,
   readCitations,
@@ -25,7 +29,7 @@ import type { VerseText } from './settle.ts';
 import type { PlaceLook } from './settled.ts';
 
 /** How a relative citation's place was chosen. */
-export type PlaceRule = 'before' | 'carried' | 'words' | 'look';
+export type PlaceRule = 'before' | 'question' | 'words' | 'look';
 
 /** One relative citation declared: its paragraph's page, what it prints,
  *  the chapter it reads from and the rule that chose it. */
@@ -52,21 +56,16 @@ const heldBy = (quote: string, verse: string): number => {
   return words.filter((word) => held.has(word)).length / words.length;
 };
 
-/** The quotation that closes just before `at`, if one does. */
-const quoteBefore = (text: string, at: number): string => {
+/** The words quoted just before `at`: from `from` (the citation before,
+ *  or the paragraph's start) to a quotation mark that closes right before it. */
+const quoteBefore = (text: string, from: number, at: number): string => {
   const before = text.slice(0, at);
-  const close = /[”’"]['’”"?.!,;:\s]*$/.exec(before);
-  if (!close) return '';
-  const body = before.slice(0, close.index);
-  return body.slice(Math.max(body.lastIndexOf('“'), body.lastIndexOf('"')) + 1);
+  const close = /[”’"]['’”"?.!,;:\s-]*$/.exec(before);
+  if (!close || close.index < from) return '';
+  return before.slice(from, close.index);
 };
 
 const nameOf = (title: string): string => title.replace(/:\d+$/, '');
-
-interface Recent {
-  readonly chapter: string;
-  readonly at: number;
-}
 
 /** Where one unlinked relative citation is placed, and by which rule. */
 type Choice =
@@ -83,40 +82,85 @@ const numbersIn = (printed: string): readonly number[] =>
     return Array.from({ length: to - from + 1 }, (_, step) => from + step);
   });
 
-/** A place held against the words quoted before the citation: kept when they
- *  are its verses, moved to a recent chapter whose verses they are much more,
- *  else none. */
-const heldPlace = (
-  place: Option.Option<string>,
-  rule: PlaceRule,
-  quote: string,
-  recent: readonly Recent[],
-  verseOf: (chapter: string) => string,
-): Choice => {
-  const scored = [...Option.toArray(place), ...recent.map((last) => last.chapter)]
-    .map((chapter) => ({ chapter, score: heldBy(quote, verseOf(chapter)) }))
-    .toSorted((left, right) => right.score - left.score);
-  const best = scored[0];
-  const mine = scored.find((entry) => Option.contains(place, entry.chapter))?.score ?? 0;
-  if (best && best.score >= 0.6 && best.score - mine >= 0.25)
-    return { _tag: 'Placed', place: best.chapter, rule: 'words' };
-  if (mine < 0.5) return UNPLACED;
-  return Option.match(place, {
-    onNone: () => UNPLACED,
-    onSome: (found) => ({ _tag: 'Placed', place: found, rule }),
+/** Another work's name near a citation: its "chap." or "verse" is that work's. */
+const OTHER_WORK =
+  /\b(?:Gibbon|Josephus|Mosheim|Polydorus|Coleman|Neander|Eusebius|Antiquities|History|Histories|Creed|Confession|Catechism|Instructed|Encyclopedia|Encyclical|Decline and Fall)\b|\b(?:vol|par|sec|cent)\.\s?\d/;
+
+/** Whether another work's name stands in the sentence around `start`. */
+const otherWorkAt = (text: string, start: number, end: number): boolean =>
+  OTHER_WORK.test(text.slice(Math.max(0, start - 120), end + 40));
+
+/** Whether `at` lies inside a quotation opened after `from` (the citation
+ *  before it, or the paragraph's start) and not yet closed. */
+const insideQuote = (text: string, from: number, at: number): boolean => {
+  const between = text.slice(from, at);
+  const open = Math.max(between.lastIndexOf('“'), between.search(/(?<![A-Za-z])‘(?=[A-Za-z])/));
+  if (open < 0) return false;
+  return !/[”"]|’(?![A-Za-z])/.test(between.slice(open + 1));
+};
+
+/** The chapters a reading's explicit citations name, in order: a citation
+ *  that prints its book, or its chapter and verse ("19:30"). */
+const explicitChapters = (
+  citations: readonly {
+    readonly title: string;
+    readonly printed: string;
+    readonly relative: boolean;
+    readonly end: number;
+  }[],
+  before: number,
+): readonly string[] =>
+  citations
+    .filter(
+      (citation) =>
+        citation.end <= before && (!citation.relative || citation.printed.includes(':')),
+    )
+    .map((citation) => nameOf(citation.title));
+
+/** Whether the explicit citation before `at` stands in a list of citations
+ *  to several books ("Num. 9; 2 Chron. 30; John 18:28"): a list of sources,
+ *  not the chapter a relative citation after it reads from. */
+const listedBefore = (
+  text: string,
+  citations: readonly {
+    readonly book: number;
+    readonly printed: string;
+    readonly relative: boolean;
+    readonly start: number;
+    readonly end: number;
+  }[],
+  at: number,
+): boolean => {
+  const explicit = citations.filter(
+    (citation) => !citation.relative || citation.printed.includes(':'),
+  );
+  const index = explicit.findLastIndex((citation) => citation.end <= at);
+  const pair = Option.all([
+    Option.fromUndefinedOr(explicit[index - 1]),
+    Option.fromUndefinedOr(explicit[index]),
+  ]);
+  return Option.match(pair, {
+    onNone: () => false,
+    onSome: ([left, right]) =>
+      left.book !== right.book && /^[\s,]*;[\s,]*$/.test(text.slice(left.end, right.start)),
   });
 };
+
+/** What the paragraphs before a citation hold for it: the chapters cited in
+ *  its question and answer, and those its reading cites. */
+interface Around {
+  readonly question: readonly string[];
+  readonly reading: readonly string[];
+}
 
 /** The place of one relative citation the reader leaves unlinked. */
 const choose = (
   paragraph: LocalParagraph,
-  entry: {
-    readonly printed: string;
-    readonly start: number;
-    readonly candidate: Option.Option<string>;
-  },
-  index: number,
-  recent: readonly Recent[],
+  entry: { readonly printed: string; readonly start: number; readonly end: number },
+  cited: readonly string[],
+  listed: boolean,
+  from: number,
+  around: Around,
   looks: readonly PlaceLook[],
   verseText: VerseText,
 ): Choice => {
@@ -127,15 +171,11 @@ const choose = (
   );
   if (look) return { _tag: 'Placed', place: look.place, rule: 'look' };
   if (!/^v/i.test(entry.printed)) return UNPLACED;
-  const before = Option.map(entry.candidate, nameOf);
-  const carried = Option.map(
-    Option.filter(Option.fromUndefinedOr(recent[0]), (last) => index - last.at <= 3),
-    (last) => last.chapter,
-  );
-  const place = Option.firstSomeOf([before, carried]);
-  let rule: PlaceRule = 'carried';
-  if (Option.isSome(before)) rule = 'before';
-  const quote = quoteBefore(paragraph.text, entry.start);
+  if (
+    otherWorkAt(paragraph.text, entry.start, entry.end) ||
+    insideQuote(paragraph.text, from, entry.start)
+  )
+    return UNPLACED;
   const numbers = numbersIn(entry.printed);
   const verseOf = (chapter: string): string =>
     Option.match(placeOf(chapter), {
@@ -143,10 +183,34 @@ const choose = (
       onSome: (found: CitationPlace) =>
         numbers.map((number) => verseText(found.book, found.chapter, number)).join(' '),
     });
-  if (wordsOf(quote).length >= 4) return heldPlace(place, rule, quote, recent, verseOf);
+  const before = Option.filter(Option.fromUndefinedOr(cited.at(-1)), () => !listed);
+  const place = Option.orElse(before, () => Option.fromUndefinedOr(around.question.at(-1)));
+  const rule: PlaceRule = Option.match(before, {
+    onNone: () => 'question',
+    onSome: () => 'before',
+  });
+  const quote = quoteBefore(paragraph.text, from, entry.start);
+  if (wordsOf(quote).length < 4) {
+    return Option.match(place, {
+      onNone: () => UNPLACED,
+      onSome: (found): Choice => ({ _tag: 'Placed', place: found, rule }),
+    });
+  }
+  const holding = [...new Set([...cited, ...around.question, ...around.reading])]
+    .map((chapter) => ({ chapter, score: heldBy(quote, verseOf(chapter)) }))
+    .filter((entry) => entry.score >= 0.6);
   return Option.match(place, {
-    onNone: () => UNPLACED,
-    onSome: (found) => ({ _tag: 'Placed', place: found, rule }),
+    onNone: (): Choice => {
+      const only = holding[0];
+      if (holding.length !== 1 || !only) return UNPLACED;
+      return { _tag: 'Placed', place: only.chapter, rule: 'words' };
+    },
+    onSome: (found): Choice => {
+      const mine = heldBy(quote, verseOf(found));
+      const better = holding.some((entry) => entry.chapter !== found && entry.score - mine >= 0.25);
+      if (mine < 0.6 || better) return UNPLACED;
+      return { _tag: 'Placed', place: found, rule };
+    },
   });
 };
 
@@ -158,8 +222,8 @@ export interface Placing {
   readonly unplaced: readonly Unplaced[];
 }
 
-/** The book's paragraphs with `placed` declared for every relative
- *  citation the reader would leave unlinked, and what was declared. */
+/** The book's paragraphs with `placed` declared for each relative citation
+ *  the reader would leave unlinked that the page's evidence places. */
 export const declarePlaces = (
   paragraphs: readonly LocalParagraph[],
   bible: Bible,
@@ -168,44 +232,71 @@ export const declarePlaces = (
 ): Placing => {
   const declared: Declared[] = [];
   const unplaced: Unplaced[] = [];
-  let recent: Recent[] = [];
-  const out = paragraphs.map((paragraph, index): LocalParagraph => {
+  let question: string[] = [];
+  let reading: string[] = [];
+  const given = (entries: readonly { readonly printed: string; readonly place: string }[]) =>
+    entries.flatMap((entry) =>
+      Option.toArray(
+        Option.map(placeOf(entry.place), (at) => ({ printed: entry.printed, place: at })),
+      ),
+    );
+  const out = paragraphs.map((paragraph): LocalParagraph => {
     if (paragraph.kind === 'heading') {
-      if ((paragraph.level ?? 3) <= 2) recent = [];
+      question = [];
+      if ((paragraph.level ?? 3) <= 2) reading = [];
       return paragraph;
     }
     if (paragraph.kind === 'table') return paragraph;
+    if (paragraph.kind === 'question' || paragraph.kind === 'paragraph') question = [];
     const start = Option.flatMap(Option.fromUndefinedOr(paragraph.place), placeOf);
-    const given = (entries: readonly { readonly printed: string; readonly place: string }[]) =>
-      entries.flatMap((entry) =>
-        Option.toArray(
-          Option.map(placeOf(entry.place), (at) => ({ printed: entry.printed, place: at })),
-        ),
+    const placed = [...(paragraph.placed ?? [])];
+    const tried = new Set<number>();
+    const left = new Set<string>();
+    let found = readCitations(paragraph.text, start, given(placed), bible);
+    for (;;) {
+      const entry = found.unlinked.find((unlinked) => !tried.has(unlinked.start));
+      if (!entry) break;
+      tried.add(entry.start);
+      const choice = Option.match(
+        Option.liftPredicate(entry, (unlinked) => !left.has(unlinked.printed)),
+        {
+          onNone: () => UNPLACED,
+          onSome: (unlinked) =>
+            choose(
+              paragraph,
+              unlinked,
+              explicitChapters(found.citations, unlinked.start),
+              listedBefore(paragraph.text, found.citations, unlinked.start),
+              Math.max(
+                0,
+                ...found.citations
+                  .filter((citation) => citation.end <= unlinked.start)
+                  .map((citation) => citation.end),
+              ),
+              { question, reading },
+              looks,
+              verseText,
+            ),
+        },
       );
-    const first = readCitations(paragraph.text, start, given(paragraph.placed ?? []), bible);
-    const added: { printed: string; place: string }[] = [];
-    for (const entry of first.unlinked) {
-      const choice = choose(paragraph, entry, index, recent, looks, verseText);
       if (choice._tag === 'Unplaced') {
+        left.add(entry.printed);
         unplaced.push({ page: paragraph.page, printed: entry.printed });
         continue;
       }
-      added.push({ printed: entry.printed, place: choice.place });
+      placed.push({ printed: entry.printed, place: choice.place });
       declared.push({
         page: paragraph.page,
         printed: entry.printed,
         place: choice.place,
         rule: choice.rule,
       });
+      found = readCitations(paragraph.text, start, given(placed), bible);
     }
-    const placed = [...(paragraph.placed ?? []), ...added];
-    const reading = readCitations(paragraph.text, start, given(placed), bible);
-    for (const citation of reading.citations)
-      recent = [
-        { chapter: nameOf(citation.title), at: index },
-        ...recent.filter((last) => last.chapter !== nameOf(citation.title)),
-      ].slice(0, 6);
-    if (added.length === 0) return paragraph;
+    const chapters = explicitChapters(found.citations, paragraph.text.length);
+    question = [...question, ...chapters];
+    reading = [...reading, ...chapters];
+    if (placed.length === (paragraph.placed ?? []).length) return paragraph;
     return { ...paragraph, placed };
   });
   return { paragraphs: out, declared, unplaced };

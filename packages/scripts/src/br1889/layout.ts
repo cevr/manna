@@ -109,13 +109,20 @@ export const numberPages = (
 const letters = (lines: readonly string[]): number =>
   lines.join(' ').replace(/[^A-Za-z]/g, '').length;
 
+/** The page's number in brackets at the end of one of its last lines, OCR
+ *  having run it into the text or read a speck after it, and the printer's
+ *  signature number some pages print beside it ("free. [165]", "Rev. 17:6.:
+ *  [107] o", "cent. 20 [305]"). */
+const FOLIO_AT_END =
+  /(?:\s+\d{1,2})?\s*\[\s*\d{1,3}\s*[\]}|1l]\s*(?:[A-Za-z]{1,2})?[^A-Za-z0-9]{0,3}$/;
+
 /** A running head or a foot number: the lines a page's text drops. */
 const isFurniture = (line: string, index: number, count: number): boolean => {
   if (/^\[?\s*\d{1,3}\s*[\]}|1l]?\s*$/.test(line)) return true;
   if (index === 0 && /^\d{1,3}\s+\S/.test(line) && line === line.toUpperCase()) return true;
   if (
     index === 0 &&
-    /\S\s+\d{1,3}$/.test(line) &&
+    /\S\s+\d{1,3}[^A-Za-z0-9]{0,4}$/.test(line) &&
     line.replace(/[^A-Za-z]/g, '') === line.replace(/[^A-Za-z]/g, '').toUpperCase()
   )
     return true;
@@ -138,10 +145,25 @@ export const bodyLines = (text: string): readonly string[] => {
     .map((entry) => entry.index);
   const first = content[0] ?? -1;
   const last = content.at(-1) ?? -1;
-  return lines.filter((line, index) => {
+  const kept = lines.filter((line, index) => {
     if (index === first) return !isFurniture(line, 0, 2);
     if (index === last) return !isFurniture(line, 1, 2);
     return true;
+  });
+  const foot = kept
+    .map((line, index) => ({ line, index }))
+    .filter((entry) => entry.line.length > 0)
+    .slice(-3)
+    .map((entry) => entry.index);
+  const folio = foot.findIndex((index) => FOLIO_AT_END.test(kept[index] ?? ''));
+  if (folio < 0) return kept;
+  const at = foot[folio] ?? kept.length;
+  return kept.flatMap((line, index) => {
+    if (index < at || line.length === 0) return [line];
+    const text = line.replace(FOLIO_AT_END, '').trimEnd();
+    if (text.replace(/[^A-Za-z]/g, '').length <= 2) return [];
+    if (index === at) return [text];
+    return [line];
   });
 };
 

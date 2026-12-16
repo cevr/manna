@@ -44,8 +44,13 @@ describe('the citation check', () => {
           [...range(58, 11, 24, 26), ...range(60, 1, 5)],
         ),
         paragraph(
-          [text('“Blessed.” Verse '), link('Revelation 1:3', '3'), text('.')],
-          range(66, 1, 3),
+          [
+            link('Revelation 1:1', 'Rev. 1:1'),
+            text('. “Blessed.” Verse '),
+            link('Revelation 1:3', '3'),
+            text('.'),
+          ],
+          [...range(66, 1, 1), ...range(66, 1, 3)],
         ),
       ]),
     ).toEqual([]);
@@ -86,6 +91,85 @@ describe('the citation check', () => {
       [45, 1],
       [44, 1],
       [52, 2],
+    ]);
+  });
+
+  test('holds each relative link to the chapter the page gives it', () => {
+    const found = checkCitations(
+      [
+        paragraph([text('1. What is said of the abyss?')], []),
+        paragraph(
+          [text('“Darkness was upon the deep.” '), link('Genesis 1:2', 'Gen. 1:2'), text('.')],
+          range(1, 1, 2),
+        ),
+        paragraph(
+          [text('2. To what do the locusts of verse '), link('Genesis 1:3', '3'), text(' refer?')],
+          range(1, 1, 3),
+        ),
+        paragraph(
+          [
+            text('(Mark 14:53), spit upon (verse '),
+            link('Matthew 26:65', '65'),
+            text('). '),
+            link('Hebrews 4:9', 'Heb. 4:9'),
+            text('. “And when the dragon [Satan, see verse '),
+            link('Hebrews 4:9', '9'),
+            text('] saw.” '),
+            link('Revelation 12:13', 'Rev. 12:13'),
+            text('.'),
+          ],
+          [...range(40, 26, 65), ...range(58, 4, 9), ...range(66, 12, 13)],
+        ),
+        paragraph(
+          [
+            text('“The empire of the Romans filled the world.” — Gibbon, chap. '),
+            link('Romans 3:1', '3'),
+            text('.'),
+          ],
+          [{ book: 45, chapter: 3, verse: 0 }],
+        ),
+        paragraph([text('3. Was this really necessary?')], []),
+        paragraph(
+          [
+            text('Clean by the law ('),
+            link('Numbers 9:1', 'Num. 9'),
+            text('; '),
+            link('2 Chronicles 30:1', '2 Chron. 30'),
+            text('; '),
+            link('John 18:28', 'John 18:28'),
+            text('). See verse '),
+            link('John 18:8', '8'),
+            text('.'),
+          ],
+          [...range(4, 9, 0), ...range(14, 30, 0), ...range(43, 18, 28), ...range(43, 18, 8)],
+        ),
+        paragraph(
+          [
+            link('Mark 14:53', 'Mark 14:53'),
+            text('. “He that hath the Son hath life.” Verse '),
+            link('1 John 5:12', '12'),
+            text('.'),
+          ],
+          [...range(41, 14, 53), ...range(62, 5, 12)],
+        ),
+      ],
+      () => true,
+      (book, chapter, verse) =>
+        new Map([
+          [
+            '62:5:12',
+            'He that hath the Son hath life; and he that hath not the Son of God hath not life.',
+          ],
+        ]).get(`${String(book)}:${String(chapter)}:${String(verse)}`) ?? '',
+    ).filter(
+      (finding) => finding.kind.startsWith('relative') || finding.kind === 'book named in words',
+    );
+    expect(found.map((finding) => [finding.kind, finding.token.split(' (')[0]])).toEqual([
+      ['relative with no anchor', 'verse 3 → Genesis 1:3'],
+      ['relative elsewhere', 'verse 65 → Matthew 26:65'],
+      ['relative elsewhere', 'verse 9 → Hebrews 4:9'],
+      ['book named in words', 'chap. 3 → Romans 3:1'],
+      ['book named in words', 'verse 8 → John 18:8'],
     ]);
   });
 });

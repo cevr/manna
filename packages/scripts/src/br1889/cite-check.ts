@@ -6,6 +6,23 @@
  * rows). It shares no code with the transcription's settling or with the
  * local-book reader, so a fault in either shows here as a difference.
  *
+ * Each relative citation the add linked ("verse 3", "chap. 10:37") is held
+ * to the chapter the page's own text gives it, read here apart from the
+ * transcription's places: the citation that closes the quotation it stands
+ * in, else the nearest explicit citation before it in its paragraph (not one
+ * closing a list of sources to several books) or in
+ * the paragraphs of its question before it; words quoted before or after it
+ * that its linked verses hold confirm the link alone. A link to another
+ * book or chapter, and a link nothing on the page anchors, are findings; one
+ * the reader anchored on a book named in words ("the empire of the Romans …
+ * chap. 3") is a class apart.
+ *
+ * What it cannot see: a wrong verse in the right chapter ("verse 4" read as
+ * "verse 9"), a citation's text changed to another real verse with its link
+ * moved alike (the reader and the check read the same text, so they agree),
+ * an explicit citation before a relative one that the page itself does not
+ * mean, and a relative citation left unlinked (counted apart, not failed).
+ *
  * Numbers stand for absence as the verse rows do: book 0 is a citation that
  * names no book (relative or bare) and -1 a name no book has; chapter 0 is
  * no chapter known; verse 0 is a chapter whole.
@@ -64,7 +81,10 @@ export type FindingKind =
   | 'no such verse'
   | 'missing separator'
   | 'garbled numbers'
-  | 'relative from afar';
+  | 'relative elsewhere'
+  | 'relative with no anchor'
+  | 'book named in words'
+  | 'relative unlinked';
 
 /** A place the check finds, with what it saw. */
 export interface Finding {
@@ -390,16 +410,20 @@ const resolveOne = (citation: Printed, title: Verse, firstInLink: boolean, conte
   return { resolved, keys };
 };
 
-/** A citation's findings against its link: none there, another verse, a
- *  relative one far from any chapter cited near it. */
+/** An unlinked citation's kind: a relative one is a class apart. */
+const unlinkedKind = (relative: boolean): FindingKind => {
+  if (relative) return 'relative unlinked';
+  return 'unlinked';
+};
+
+/** A citation's findings against its link: none there, or another verse. */
 const linkFindings = (
   citation: Printed,
   found: Option.Option<Link>,
   first: Verse,
   firstInLink: boolean,
-  near: ReadonlySet<string>,
 ): [FindingKind, string][] => {
-  if (Option.isNone(found)) return [['unlinked', citation.printed]];
+  if (Option.isNone(found)) return [[unlinkedKind(citation.relative), citation.printed]];
   const link = found.value;
   const findings: [FindingKind, string][] = [];
   const title = link.title;
@@ -409,8 +433,6 @@ const linkFindings = (
     Math.max(first.verse, 1) === title.verse;
   if (firstInLink && !same)
     findings.push(['wrong link', `${citation.printed} → ${link.titleText}`]);
-  if (citation.relative && first.book > 0 && !near.has(chapterKey(first)))
-    findings.push(['relative from afar', `${citation.printed} → ${link.titleText}`]);
   return findings;
 };
 
@@ -419,7 +441,6 @@ const resolveAll = (
   printed: readonly Printed[],
   links: readonly Link[],
   hasVerse: HasVerse,
-  near: ReadonlySet<string>,
 ): Resolved => {
   const findings: [FindingKind, string][] = [];
   const mine: Verse[] = [];
@@ -441,13 +462,7 @@ const resolveAll = (
         mine.push(verse);
       }
     findings.push(
-      ...linkFindings(
-        citation,
-        Option.fromUndefinedOr(link),
-        resolved[0] ?? NO_VERSE,
-        firstInLink,
-        near,
-      ),
+      ...linkFindings(citation, Option.fromUndefinedOr(link), resolved[0] ?? NO_VERSE, firstInLink),
     );
   }
   return { findings, mine, sequence };
@@ -544,17 +559,149 @@ const nameFindings = (text: string): [FindingKind, string][] => {
   return findings;
 };
 
-/** The findings of one paragraph; `near` is the chapters cited in it and
- *  the paragraphs before it in its reading. */
+/** What the check reads a verse's words from: its KJV text, '' when none. */
+export type VerseOf = (book: number, chapter: number, verse: number) => string;
+
+/** The book a citation's chapter is in, and its chapter. */
+interface Anchor {
+  readonly book: number;
+  readonly chapter: number;
+}
+
+const BOOK_NAME_IN_WORDS = new RegExp(
+  String.raw`\b(?:${BOOKS.map((names) => names[0].replace(/^[1-3] /, '').replace(/s$/, '')).join('|')})s?\b`,
+  'g',
+);
+
+const longWords = (text: string): readonly string[] => text.toLowerCase().match(/[a-z]{4,}/g) ?? [];
+
+/** Whether a verse holds most of the last words quoted. */
+const quotedFrom = (quote: string, verse: string): boolean => {
+  const words = longWords(quote).slice(-16);
+  if (words.length < 3 || verse.length === 0) return false;
+  const held = new Set(longWords(verse));
+  return words.filter((word) => held.has(word)).length / words.length >= 0.6;
+};
+
+/** The explicit citations a paragraph prints, each with the book and
+ *  chapter it names: a book named, or a chapter and verse after one. */
+const anchorsOf = (
+  printed: readonly Printed[],
+): readonly (Anchor & { readonly end: number; readonly start: number })[] => {
+  const out: (Anchor & { end: number; start: number })[] = [];
+  let book = 0;
+  for (const citation of printed) {
+    if (citation.relative) continue;
+    if (citation.book > 0) book = citation.book;
+    const chapter = citation.items.at(-1)?.chapter ?? 0;
+    const named = firstSet(citation.book, either(chapter > 0, book, 0));
+    if (named > 0 && chapter > 0)
+      out.push({ book: named, chapter, start: citation.start, end: citation.end });
+  }
+  return out;
+};
+
+/** The chapter the page's own text gives a relative citation, apart from
+ *  the transcription and the reader: the citation that closes the quotation
+ *  it stands in; else the nearest explicit citation before it in its
+ *  paragraph, unless it closes a list of sources to several books ("Num. 9;
+ *  2 Chron. 30; John 18:28"); else the nearest in the paragraphs of its
+ *  question before it. */
+const expectedPlace = (
+  text: string,
+  citation: Printed,
+  anchors: ReturnType<typeof anchorsOf>,
+  earlier: readonly Anchor[],
+): Option.Option<Anchor> => {
+  const from = anchors.filter((anchor) => anchor.end <= citation.start).at(-1)?.end ?? 0;
+  const between = text.slice(from, citation.start);
+  const open = between.lastIndexOf('“');
+  if (open >= 0 && !/[”"]|’(?![A-Za-z])/.test(between.slice(open + 1))) {
+    const close = /[”"]|’(?![A-Za-z])/.exec(text.slice(citation.end));
+    const at = citation.end + (close?.index ?? text.length);
+    const closing = anchors.find((anchor) => anchor.start >= at && anchor.start - at <= 8);
+    if (closing) return Option.some(closing);
+  }
+  const before = anchors.filter((anchor) => anchor.end <= citation.start);
+  const listed = Option.match(
+    Option.all([Option.fromUndefinedOr(before.at(-2)), Option.fromUndefinedOr(before.at(-1))]),
+    {
+      onNone: () => false,
+      onSome: ([prior, last]) =>
+        prior.book !== last.book && /^[\s,]*;[\s,]*$/.test(text.slice(prior.end, last.start)),
+    },
+  );
+  return Option.orElse(
+    Option.filter(Option.fromUndefinedOr(before.at(-1)), () => !listed),
+    () => Option.fromUndefinedOr(earlier.at(-1)),
+  );
+};
+
+/** Each linked relative citation held against the chapter the page's text
+ *  gives it: a link elsewhere, or one nothing on the page anchors. A book
+ *  named in words before it ("the empire of the Romans … chap. 3") is told
+ *  apart, as the reader's own anchor. */
+const placeFindings = (
+  text: string,
+  printed: readonly Printed[],
+  links: readonly Link[],
+  earlier: readonly Anchor[],
+  verseOf: VerseOf,
+): [FindingKind, string][] => {
+  const anchors = anchorsOf(printed);
+  return printed.flatMap((citation): [FindingKind, string][] => {
+    const link = links.find((entry) => overlaps(entry, citation));
+    if (!citation.relative || !link || link.title.book <= 0) return [];
+    const title = link.title;
+    const words = citation.items
+      .slice(0, 12)
+      .map((item) => verseOf(title.book, title.chapter, item.verse))
+      .join(' ');
+    const from = anchors.filter((anchor) => anchor.end <= citation.start).at(-1)?.end ?? 0;
+    const quoteAfter = /^\s*[,:;.)]?\s*[“"]([^”"]+)/.exec(text.slice(citation.end));
+    if (
+      quotedFrom(text.slice(from, citation.start), words) ||
+      (quoteAfter && quotedFrom(quoteAfter[1] ?? '', words))
+    )
+      return [];
+    const expected = expectedPlace(text, citation, anchors, earlier);
+    const chapterOnly = /^c/i.test(citation.printed);
+    const namedBefore = [...text.slice(0, citation.start).matchAll(BOOK_NAME_IN_WORDS)].some(
+      (named) =>
+        Option.getOrElse(bookOf(named[0]), () =>
+          Option.getOrElse(bookOf(named[0].replace(/s$/, '')), () => 0),
+        ) === title.book,
+    );
+    const kind = (fallback: FindingKind): FindingKind => {
+      if (namedBefore) return 'book named in words';
+      return fallback;
+    };
+    const token = `${citation.printed} → ${link.titleText}`;
+    if (Option.isNone(expected)) return [[kind('relative with no anchor'), token]];
+    const want = expected.value;
+    const same = want.book === title.book && (chapterOnly || want.chapter === title.chapter);
+    if (same) return [];
+    return [
+      [
+        kind('relative elsewhere'),
+        `${token} (the page: ${String(want.book)}:${String(want.chapter)})`,
+      ],
+    ];
+  });
+};
+
+/** The findings of one paragraph; `earlier` is the explicit citations of
+ *  the paragraphs before it in its question. */
 const checkParagraph = (
   paragraph: StoredParagraph,
   hasVerse: HasVerse,
-  near: ReadonlySet<string>,
+  earlier: readonly Anchor[],
+  verseOf: VerseOf,
 ): Finding[] => {
   const text = paragraph.text;
   const printed = printedCitations(text);
   const links = linksOf(paragraph.nodes, text);
-  const resolved = resolveAll(printed, links, hasVerse, near);
+  const resolved = resolveAll(printed, links, hasVerse);
   const unmatched = links
     .filter((link) => !printed.some((citation) => overlaps(citation, link)))
     .map((link): [FindingKind, string] => [
@@ -568,6 +715,7 @@ const checkParagraph = (
     ...doubledFindings(text, printed, resolved.sequence),
     ...neighbourFindings(text, printed),
     ...nameFindings(text),
+    ...placeFindings(text, printed, links, earlier, verseOf),
   ];
   const seen = new Set<string>();
   return all.flatMap(([kind, token]) => {
@@ -582,6 +730,8 @@ const checkParagraph = (
  *  kind and the start of its token. */
 interface Explained {
   readonly page: number;
+  /** A wrong link the reader makes that the format cannot prevent: counted apart. */
+  readonly owed?: boolean;
   readonly kind?: FindingKind;
   readonly token?: string;
   readonly why: string;
@@ -650,6 +800,46 @@ export const EXPLAINED: readonly Explained[] = [
     token: 'missing 65:1:1',
     why: 'the page prints "Jude 11-13"; the reader links a range in a book of one chapter as its first verse alone',
   },
+  {
+    page: 22,
+    kind: 'book named in words',
+    token: 'chap. 3 → Romans 3:1',
+    owed: true,
+    why: 'WRONG: the page prints Gibbon\'s Decline and Fall, chap. 3, par. 37 (place-crops/p23-chap3par37.png); the reader anchors "chap. 3" to "the Romans" in the quotation\'s first words (its rule 3, a book named in words). The format cannot stop it; the reader is to be fixed (cite-named-book)',
+  },
+  {
+    page: 51,
+    kind: 'book named in words',
+    token: 'Chap. 7:25 → Daniel 7:25',
+    why: 'the page: "Daniel had reference when he said, He shall “think to change times and laws” Chap 7:25" (place-crops/p51-chap725.png)',
+  },
+  {
+    page: 95,
+    kind: 'book named in words',
+    token: 'chapter 8 → Daniel 8:1',
+    why: 'a look: "that vision was given in chapter 8", in the reading on Daniel 9 (place-crops/p95-chapter8.png)',
+  },
+  {
+    page: 99,
+    kind: 'relative with no anchor',
+    token: 'chapter 10 → Revelation 10:1',
+    why: 'a look: "an angel seen by John, as recorded in chapter 10", answered by Rev. 10:1 quoted (place-crops/p99-chapter10.png)',
+  },
+  {
+    page: 121,
+    kind: 'book named in words',
+    token: 'chap. 10:37 → Matthew 10:37',
+    why: 'the page: "Matthew, chap. 10:37" and "St. Matthew (chap. 10:37)" (place-crops/p121-matthewchap10.png, p121-stmatthew.png)',
+  },
+  ...[391, 392, 393, 394].map((page) => ({
+    page,
+    why: 'a look: the reading on the Eastern Question goes through Daniel 11 verse by verse ("The eleventh chapter of Daniel entire is a literal historical prophecy"; place-crops/p391-*.png, p392-*.png, p393-verses615.png, p394-verses4143.png)',
+  })),
+  {
+    page: 424,
+    kind: 'relative with no anchor',
+    why: 'a look: the trumpets reading on Revelation 9, "verses 12 and 13", "the four angels of verse 14" (place-crops/p424-verses12and13.png, p424-verse14.png)',
+  },
 ];
 
 const explains = (entry: Explained, finding: Finding): boolean =>
@@ -717,15 +907,27 @@ export const readStored = (db: Database, code: string): readonly StoredParagraph
 /** Point 6, the citation check: every finding with its paragraph, each the
  *  page explains with why, the ordinals counted apart; it holds when no
  *  finding is unexplained and every explanation still explains one. */
-export const citationPoint = (db: Database, hasVerse: HasVerse, code = 'BRHC89') => {
+export const citationPoint = (
+  db: Database,
+  hasVerse: HasVerse,
+  verseOf: VerseOf,
+  code = 'BRHC89',
+) => {
   const paragraphs = readStored(db, code);
-  const findings = checkCitations(paragraphs, hasVerse);
+  const findings = checkCitations(paragraphs, hasVerse, verseOf);
   const why = (finding: Finding) => Option.getOrElse(explanationOf(finding), () => '');
-  const open = findings.filter((finding) => why(finding).length === 0);
-  const explained = findings.filter((finding) => why(finding).length > 0);
-  const kinds = [...new Set(findings.map((finding) => finding.kind))].map(
-    (kind) =>
-      `${kind} ${String(open.filter((finding) => finding.kind === kind).length)} (+${String(explained.filter((finding) => finding.kind === kind).length)} explained)`,
+  const owed = (finding: Finding) =>
+    EXPLAINED.some((entry) => entry.owed === true && explains(entry, finding));
+  const left = findings.filter(
+    (finding) => finding.kind === 'relative unlinked' && why(finding).length === 0,
+  );
+  const open = findings.filter(
+    (finding) => finding.kind !== 'relative unlinked' && why(finding).length === 0,
+  );
+  const wrong = findings.filter(owed);
+  const explained = findings.filter((finding) => why(finding).length > 0 && !owed(finding));
+  const kinds = [...new Set(open.map((finding) => finding.kind))].map(
+    (kind) => `${kind} ${String(open.filter((finding) => finding.kind === kind).length)}`,
   );
   const ordinals = ordinalsOf(paragraphs);
   const unused = EXPLAINED.filter((entry) => !findings.some((finding) => explains(entry, finding)));
@@ -733,7 +935,7 @@ export const citationPoint = (db: Database, hasVerse: HasVerse, code = 'BRHC89')
     title: 'citations, read apart from the reader and held against the stored links',
     ok: open.length === 0 && unused.length === 0,
     lines: [
-      `${String(paragraphs.length)} paragraphs; findings ${String(open.length)} unexplained, ${String(explained.length)} explained by the page: ${kinds.join(', ') || 'none'}`,
+      `${String(paragraphs.length)} paragraphs; findings ${String(open.length)} unexplained (${kinds.join(', ') || 'none'}), ${String(explained.length)} explained by the page, ${String(wrong.length)} known wrong links owed to the reader, ${String(left.length)} relative citations left unlinked`,
       ...open.map((finding) => `  ${finding.refcode} ${finding.kind}: ${finding.token}`),
       ...explained.map(
         (finding) =>
@@ -743,45 +945,37 @@ export const citationPoint = (db: Database, hasVerse: HasVerse, code = 'BRHC89')
         (entry) =>
           `  unused explanation p.${String(entry.page)} ${entry.token ?? ''}: ${entry.why}`,
       ),
+      `known wrong links owed to the reader (each one listed; a second one fails the point unless listed): ${String(wrong.length)}`,
+      ...wrong.map(
+        (finding) => `  ${finding.refcode} ${finding.kind}: ${finding.token}: ${why(finding)}`,
+      ),
+      `relative citations left unlinked, no evidence on the page placing them: ${String(left.length)}`,
+      ...left.map((finding) => `  ${finding.refcode}: ${finding.token}`),
       `ordinal citations, a known class the format does not link: ${String(ordinals.length)}`,
       ...ordinals.map((ordinal) => `  ${ordinal.refcode}: ${ordinal.printed}`),
     ],
   };
 };
 
-/** The chapters a paragraph cites by name, and those its links to a named
- *  citation stand for. */
-const chaptersOf = (paragraph: StoredParagraph): readonly string[] => [
-  ...printedCitations(paragraph.text).flatMap((citation) =>
-    citation.items
-      .filter((item) => citation.book > 0 && item.chapter > 0)
-      .map((item) => chapterKey({ book: citation.book, chapter: item.chapter })),
-  ),
-  ...linksOf(paragraph.nodes, paragraph.text)
-    .filter(
-      (link) =>
-        link.title.book > 0 &&
-        !printedCitations(paragraph.text.slice(link.start, link.end)).some(
-          (citation) => citation.relative,
-        ),
-    )
-    .map((link) => chapterKey(link.title)),
-];
+/** A paragraph that opens a question ("14. What …"). */
+const QUESTION = /^\d{1,3}\.[;,]?\s/;
 
 /** Every finding over the whole book, in reading order. */
 export const checkCitations = (
   paragraphs: readonly StoredParagraph[],
   hasVerse: HasVerse,
+  verseOf: VerseOf = () => '',
 ): readonly Finding[] => {
   const findings: Finding[] = [];
-  let near = new Set<string>();
+  let earlier: Anchor[] = [];
   for (const paragraph of paragraphs) {
     if (paragraph.heading) {
-      near = new Set();
+      earlier = [];
       continue;
     }
-    for (const chapter of chaptersOf(paragraph)) near.add(chapter);
-    findings.push(...checkParagraph(paragraph, hasVerse, near));
+    if (QUESTION.test(paragraph.text)) earlier = [];
+    findings.push(...checkParagraph(paragraph, hasVerse, earlier, verseOf));
+    earlier = [...earlier, ...anchorsOf(printedCitations(paragraph.text))];
   }
   return findings;
 };

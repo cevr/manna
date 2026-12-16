@@ -406,6 +406,53 @@ export const joinBroken = <P extends LocalParagraph>(paragraphs: readonly P[]): 
     return out;
   }, []);
 
+/** A run of capitals with the page number and specks a running head prints
+ *  beside it ("\\WPORTANCE OF PRAYER. 89% -", "FOUR GREAT MONARCHIES. QT"). */
+const CAPITAL_RUN = /[A-Z\\][A-Z’'\\]+(?:\s+[A-Z’'.]{2,}){1,7}(?:\s+\d{1,3})?[^A-Za-z0-9“"‘(]*/g;
+
+/** The paragraphs with each running head OCR ran into their text taken out:
+ *  a run of capitals that is a reading's title, where a paragraph goes on
+ *  over a page and the page's head was read as a line of it (the head with
+ *  no number beside it is not page furniture to the layout). */
+export const stripRunningHeads = <P extends LocalParagraph>(
+  paragraphs: readonly P[],
+): readonly P[] =>
+  paragraphs.map((paragraph) => {
+    if (paragraph.kind === 'heading') return paragraph;
+    const text = paragraph.text.replace(CAPITAL_RUN, (run, at: number) => {
+      const before = paragraph.text.slice(Math.max(0, at - 24), at);
+      if (/reading|[“"‘]\s*$/i.test(before)) return run;
+      const head = CONTENTS.some((entry) => likeness(run, entry.title) >= 0.8);
+      if (!head) return run;
+      return ' '.repeat(Number(at + run.length < paragraph.text.length));
+    });
+    if (text === paragraph.text || text.replace(/[^A-Za-z]/g, '').length < 8) return paragraph;
+    return { ...paragraph, text: text.replace(/\s{2,}/g, ' ').trim() };
+  });
+
+/** The words the book prints with a capital inside a sentence (after a
+ *  lower-case word), lower-cased: "the Sabbath", "of the Devil". */
+const capitalisedIn = (paragraphs: readonly LocalParagraph[]): ReadonlySet<string> =>
+  new Set(
+    paragraphs.flatMap((paragraph) =>
+      [...paragraph.text.matchAll(/(?<=\b[a-z]+,? )([A-Z][a-z]{2,})\b/g)].map((found) =>
+        (found[1] ?? '').toLowerCase(),
+      ),
+    ),
+  );
+
+/** The paragraphs without one that is only a book's name the paragraph
+ *  before cites ("Prov." after "… troubles.” Prov. 21:23."): the name a
+ *  misread copy of the citation left on its own line once the citation was
+ *  settled. */
+export const dropLoneNames = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] =>
+  paragraphs.filter((paragraph, index) => {
+    const name = /^((?:[1-3] )?[A-Z][a-z]{1,12})\.?$/.exec(paragraph.text.trim())?.[1] ?? '';
+    if (paragraph.kind === 'heading' || name.length === 0) return true;
+    if (Option.isNone(placeOf(`${name} 1`))) return true;
+    return !(paragraphs[index - 1]?.text ?? '').includes(`${name}.`);
+  });
+
 /** Every reading's paragraphs settled against the other readings, in order. */
 const settleAll = (
   input: BookInput,
@@ -670,7 +717,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
     ),
   ];
   const reread = readPages(paragraphs, PAGE_READS);
-  const fixed = applyFixes(reread.paragraphs, TEXT_FIXES);
+  const fixed = applyFixes(stripRunningHeads(reread.paragraphs), TEXT_FIXES);
   const captions = dropCaptions(fixed.paragraphs, vocabulary);
   const settled = settleAll(input, places, joinBroken(captions.paragraphs));
   const spelled = (paragraph: LocalParagraph): string => {
@@ -716,16 +763,17 @@ export const buildBook = (input: BookInput): BuiltBook => {
     fixed.unused,
   );
   const placed = declarePlaces(
-    [...front, ...after.paragraphs],
+    [...front, ...dropLoneNames(after.paragraphs)],
     input.bible,
     input.verseText,
     PLACE_LOOKS,
   );
+  const sources = { ...input, capitalised: capitalisedIn(placed.paragraphs) };
   const quoted = placed.paragraphs.map((paragraph) =>
     correctQuotes(
       paragraph,
       othersFor(input, places, paragraph.page).map((other) => other.text),
-      input,
+      sources,
     ),
   );
   return {
