@@ -1,7 +1,14 @@
 import { Database } from 'bun:sqlite';
+import { Option } from 'effect';
+
+import {
+  listCoverage,
+  paragraphKept,
+  pioneerLine,
+  type PioneerBook,
+} from '@manna/core/pioneer-line';
 
 import { verseKey } from './cocite.ts';
-import { CANDIDATE_AUTHORS, ruling } from './pioneer-books.ts';
 import { anyOf, contentWords } from './words.ts';
 
 /** The tokenizer every scratch word index uses: Porter stemming over unicode61. */
@@ -41,6 +48,8 @@ export const buildVerses = (source: Database, target: Database): number => {
 interface RefRow {
   readonly id: number;
   readonly bookId: number;
+  readonly ref: string;
+  readonly page: number;
   readonly book: number;
   readonly chapter: number;
   readonly verse: number;
@@ -48,41 +57,44 @@ interface RefRow {
 
 interface BookRow {
   readonly id: number;
-  readonly author: string;
   readonly code: string;
   readonly title: string;
-  readonly type: string;
-  readonly subtype: string;
-  readonly section: string;
+  readonly author: string;
 }
 
-/** Copies every paragraph that cites a verse, in a book the pioneer-line ruling keeps, out of an
- *  egw-paragraphs.db into `target`: its text under a stemmed word index, and the verses it cites.
- *  Every candidate book's ruling and counts go into `books`, kept or not. */
-export const buildPioneer = (source: Database, target: Database) => {
-  const marks = CANDIDATE_AUTHORS.map(() => '?').join(', ');
+/** Copies every paragraph that cites a verse and that the pioneer line keeps (`@manna/core/pioneer-line`:
+ *  its book ruled kept, the paragraph not dated after its author's death, not a page another kept
+ *  book holds) out of an egw-paragraphs.db into `target`: its text under a stemmed word index, and
+ *  the verses it cites. Every corpus book's ruling and counts go into `books`, kept or not. */
+export const buildPioneer = (
+  source: Database,
+  target: Database,
+  list: readonly PioneerBook[] = pioneerLine.books,
+) => {
+  const rowOf = new Map(list.map((book) => [book.id, book]));
   const books = source
-    .query<BookRow, string[]>(
-      `SELECT book_id AS id, book_author AS author, book_code AS code, book_title AS title,
-         coalesce(book_type, '') AS type, coalesce(book_subtype, '') AS subtype,
-         coalesce(section, '') AS section
-       FROM books WHERE book_author IN (${marks})`,
+    .query<BookRow, []>(
+      'SELECT book_id AS id, book_code AS code, book_title AS title, book_author AS author FROM books',
     )
-    .all(...CANDIDATE_AUTHORS);
+    .all();
+  const keptIds = books
+    .filter((book) => rowOf.get(book.id)?.ruling === 'kept')
+    .map((book) => book.id);
   const refs = source
-    .query<RefRow, string[]>(
-      `SELECT p.rowid AS id, p.book_id AS bookId, r.bible_book AS book, r.bible_chapter AS chapter,
-         r.bible_verse AS verse
+    .query<RefRow, []>(
+      `SELECT p.rowid AS id, p.book_id AS bookId, coalesce(p.refcode_short, p.ref_code) AS ref,
+         coalesce(p.page_number, 0) AS page, r.bible_book AS book, r.bible_chapter AS chapter, r.bible_verse AS verse
        FROM paragraph_bible_refs r
        JOIN paragraphs p ON p.book_id = r.para_book_id AND p.ref_code = r.para_ref_code
-       JOIN books b ON b.book_id = p.book_id
-       WHERE b.book_author IN (${marks}) AND r.bible_verse IS NOT NULL`,
+       WHERE r.bible_verse IS NOT NULL`,
     )
-    .all(...CANDIDATE_AUTHORS);
-  const kept = new Set(
-    books.filter((book) => ruling(book).verdict === 'kept').map((book) => book.id),
+    .all();
+  const kept = new Set(keptIds);
+  const keptRefs = refs.filter((ref) =>
+    Option.fromUndefinedOr(rowOf.get(ref.bookId)).pipe(
+      Option.exists((row) => paragraphKept(row, ref.ref, ref.page)),
+    ),
   );
-  const keptRefs = refs.filter((ref) => kept.has(ref.bookId));
   target.run('CREATE TABLE paras (id INTEGER PRIMARY KEY, text TEXT NOT NULL)');
   target.run('CREATE TABLE refs (para INTEGER NOT NULL, verse INTEGER NOT NULL)');
   target.run(
@@ -108,14 +120,14 @@ export const buildPioneer = (source: Database, target: Database) => {
     for (const id of ids) insertPara.run(id, text.get(id)?.text ?? '');
     for (const ref of keptRefs) insertRef.run(ref.id, verseKey(ref.book, ref.chapter, ref.verse));
     for (const book of books) {
-      const rule = ruling(book);
+      const row = rowOf.get(book.id);
       insertBook.run(
         book.code,
         book.title,
         book.author,
-        rule.verdict,
-        rule.reason,
-        rule.detail ?? '',
+        row?.ruling ?? 'unlisted',
+        row?.rule ?? 'no row in the pioneer list',
+        String(row?.year ?? ''),
         paragraphsOf.get(book.id)?.size ?? 0,
         refsOf.get(book.id) ?? 0,
       );
@@ -125,6 +137,28 @@ export const buildPioneer = (source: Database, target: Database) => {
   target.run('CREATE INDEX refs_verse ON refs (verse)');
   target.run("INSERT INTO paras_fts (paras_fts) VALUES ('rebuild')");
   return { paragraphs: ids.length, refs: keptRefs.length, books: kept.size };
+};
+
+/** What is wrong between the pioneer list and an egw-paragraphs.db's books table: the books
+ *  with no row and the rows whose book the corpus lacks; none when every book has its row. */
+export const listMismatch = (
+  source: Database,
+  list: readonly PioneerBook[] = pioneerLine.books,
+): Option.Option<string> => {
+  const { unlisted, gone } = listCoverage(
+    list,
+    source
+      .query<BookRow, []>(
+        'SELECT book_id AS id, book_code AS code, book_title AS title, book_author AS author FROM books',
+      )
+      .all(),
+  );
+  const named = (books: readonly { readonly id: number; readonly code: string }[]) =>
+    books.map((book) => `${book.id} ${book.code}`).join(', ') || 'none';
+  return Option.liftPredicate(
+    `the pioneer list does not match the corpus: no row for ${named(unlisted)}; rows for books it lacks: ${named(gone)}`,
+    () => unlisted.length > 0 || gone.length > 0,
+  );
 };
 
 interface RuledRow {
@@ -154,7 +188,7 @@ export const rulingLines = (db: Database): readonly string[] => {
     const paragraphs = books.reduce((sum, book) => sum + book.paragraphs, 0);
     const refs = books.reduce((sum, book) => sum + book.refs, 0);
     const head = `  ${key} (${books.length} books, ${paragraphs} paragraphs, ${refs} citations)`;
-    if (books[0]?.verdict === 'doubtful') {
+    if (books[0]?.verdict === 'doubtful-out') {
       return [
         head,
         ...books.map((book) =>

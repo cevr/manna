@@ -5,7 +5,7 @@ import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { fail } from './freeze.ts';
-import { buildPioneer, buildVerses, openReadOnly } from './scratch.ts';
+import { buildPioneer, buildVerses, listMismatch, openReadOnly } from './scratch.ts';
 import type { Resolve } from './witness.ts';
 
 /** The scratch files the legs read, all under the cache dir, none in git or `~/.bible`. */
@@ -84,8 +84,12 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
     source.close();
     return `${count} verses`;
   });
+  const corpus = openReadOnly(egw);
+  const mismatch = listMismatch(corpus);
+  corpus.close();
+  if (Option.isSome(mismatch)) return yield* fail(mismatch.value);
   const pioneer = yield* built(
-    path.join(cache, 'pioneer-v3.db'),
+    path.join(cache, 'pioneer-v4.db'),
     'the pioneer co-citation index',
     (db) => {
       const source = openReadOnly(egw);

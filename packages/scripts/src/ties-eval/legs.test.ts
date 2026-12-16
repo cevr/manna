@@ -1,4 +1,5 @@
 import { Database } from 'bun:sqlite';
+import type { PioneerBook } from '@manna/core/pioneer-line';
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
@@ -9,13 +10,13 @@ import { findLines, fusion, rankOfKeys, type Listed } from './legs.ts';
 import {
   buildPioneer,
   buildVerses,
+  listMismatch,
   citingOf,
   looseParagraphs,
   looseVerses,
   refsOf,
   rulingLines,
 } from './scratch.ts';
-import { DEATHS, LINE_AUTHORS, ruling } from './pioneer-books.ts';
 import { cell, interval, median, rate, reciprocal } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
 import { nearest } from './vectors.ts';
@@ -46,18 +47,22 @@ const corpora = () => {
   egw.run(
     'CREATE TABLE books (book_id INT, book_author TEXT, book_code TEXT, book_title TEXT, book_type TEXT, book_subtype TEXT, section TEXT)',
   );
-  egw.run('CREATE TABLE paragraphs (book_id INT, ref_code TEXT, content_text TEXT)');
+  egw.run(
+    'CREATE TABLE paragraphs (book_id INT, ref_code TEXT, refcode_short TEXT, page_number INT, content_text TEXT)',
+  );
   egw.run(
     'CREATE TABLE paragraph_bible_refs (para_book_id INT, para_ref_code TEXT, bible_book INT, bible_chapter INT, bible_verse INT)',
   );
   egw.run(
     "INSERT INTO books VALUES (1, 'Uriah Smith', 'DAR', 'Daniel and the Revelation', 'book', '', ''), (2, 'LeRoy Edwin Froom', 'PFOF1', 'Prophetic Faith', 'book', '', ''), (3, 'Ellen G. White Estate', 'BR-ASI9', 'Bible Readings', 'book', '', 'reference')",
   );
-  const para = egw.prepare('INSERT INTO paragraphs VALUES (?, ?, ?)');
-  para.run(1, 'a', 'The gift of eternal life is free, as love gave the Son.');
-  para.run(1, 'b', 'Creation and the love of God.');
-  para.run(2, 'c', 'Love gave the Son, a later author says.');
-  para.run(3, 'd', 'Eternal life is the gift, says a later reading.');
+  const para = egw.prepare('INSERT INTO paragraphs VALUES (?, ?, ?, ?, ?)');
+  para.run(1, 'a', 'DAR 1.1', 1, 'The gift of eternal life is free, as love gave the Son.');
+  para.run(1, 'b', 'DAR 1.2', 1, 'Creation and the love of God.');
+  para.run(1, 'e', 'DAR July 2, 1904, page 9.1', 9, 'Eternal life, a note added after his death.');
+  para.run(1, 'f', 'DAR 120.1', 120, 'Eternal life, on a page another kept book holds.');
+  para.run(2, 'c', 'PFOF1 1.1', 1, 'Love gave the Son, a later author says.');
+  para.run(3, 'd', 'BR-ASI9 1.1', 1, 'Eternal life is the gift, says a later reading.');
   const ref = egw.prepare('INSERT INTO paragraph_bible_refs VALUES (?, ?, ?, ?, ?)');
   ref.run(1, 'a', 45, 6, 23);
   ref.run(1, 'a', 43, 3, 16);
@@ -66,6 +71,8 @@ const corpora = () => {
   egw.run(
     "INSERT INTO paragraph_bible_refs (para_book_id, para_ref_code, bible_book, bible_chapter) VALUES (1, 'b', 43, 3)",
   );
+  ref.run(1, 'e', 43, 3, 16);
+  ref.run(1, 'f', 43, 3, 16);
   ref.run(2, 'c', 43, 3, 16);
   ref.run(3, 'd', 45, 6, 23);
   return { bible, egw };
@@ -146,96 +153,44 @@ describe('the leg harness', () => {
       expect(looseVerses(verses)('the wages of sinning', 5)).toEqual([ROM_6_23]);
       expect(looseVerses(verses)('the and', 5)).toEqual([]);
       const pioneer = new Database(':memory:');
-      expect(buildPioneer(egw, pioneer)).toEqual({ paragraphs: 2, refs: 4, books: 1 });
+      const row = (id: number, code: string, ruling: PioneerBook['ruling'], rule: string) => ({
+        id,
+        code,
+        title: code,
+        author: '',
+        kind: 'book',
+        ruling,
+        rule,
+        yearFrom: 'none in the book',
+      });
+      const list: readonly PioneerBook[] = [
+        {
+          ...row(1, 'DAR', 'kept', 'lifetime edition'),
+          until: '1903-03-06',
+          overlap: { code: 'X', pages: [[100, 130]], note: 'held by X' },
+        },
+        row(2, 'PFOF1', 'out', 'later writer, off the line'),
+        row(3, 'BR-ASI9', 'doubtful-out', 'lifetime first publication not shown'),
+      ];
+      expect(buildPioneer(egw, pioneer, list)).toEqual({ paragraphs: 2, refs: 4, books: 1 });
       expect(rulingLines(pioneer)).toEqual([
-        '  excluded: by the White Estate (1 books, 1 paragraphs, 1 citations)',
-        '    BR-ASI9 1/1',
-        '  kept: an author on the line (1 books, 2 paragraphs, 4 citations)',
-        '    DAR 2/4',
+        '  doubtful-out: lifetime first publication not shown (1 books, 1 paragraphs, 1 citations)',
+        '    BR-ASI9 1/1: Bible Readings',
+        '  kept: lifetime edition (1 books, 4 paragraphs, 6 citations)',
+        '    DAR 4/6',
+        '  out: later writer, off the line (1 books, 1 paragraphs, 1 citations)',
+        '    PFOF1 1/1',
       ]);
+      expect(listMismatch(egw, list)).toEqual(Option.none());
+      expect(listMismatch(egw, [...list.slice(0, 2), row(4, 'GONE', 'out', 'gone')])).toEqual(
+        Option.some(
+          'the pioneer list does not match the corpus: no row for 3 BR-ASI9; rows for books it lacks: 4 GONE',
+        ),
+      );
       const found = looseParagraphs(pioneer)('eternal life', 5);
       expect(found.length).toBe(1);
       expect(refsOf(pioneer)(found[0] ?? '')).toEqual([JOHN_3_16, ROM_6_23]);
       expect(citingOf(pioneer)(JOHN_3_16).length).toBe(2);
-    }),
-  );
-
-  it.effect(
-    'keeps her lifetime books, articles and letters on the pioneer line, and no compilation',
-    () =>
-      Effect.sync(() => {
-        const book = (
-          author: string,
-          code: string,
-          type = 'book',
-          subtype = '',
-          section = 'egw-writings',
-        ) => ({ author, code, title: code, type, subtype, section });
-        const verdicts = [
-          book('Ellen Gould White', 'GC'),
-          book('Ellen Gould White', '5T'),
-          book('Ellen Gould White', 'PH026'),
-          book('Ellen Gould White', 'RH', 'periodical', 'no pagebreaks'),
-          book('Ellen Gould White', '10LtMs', 'manuscript', 'LtMs'),
-          book('Ellen Gould White', 'CD'),
-          book('Ellen Gould White', 'Mar', 'book', 'devotional'),
-          book('Ellen Gould White', 'LtsIdx'),
-          book('Ellen Gould White', '10MR'),
-          book('Ellen Gould White', 'LS'),
-          book('Ellen G. White Estate', '365D'),
-          book('LeRoy Edwin Froom', 'PFOF1'),
-          book('Uriah Smith', 'DAR'),
-        ].map((b) => `${b.code} ${ruling(b).verdict}`);
-        expect(verdicts).toEqual([
-          'GC kept',
-          '5T kept',
-          'PH026 kept',
-          'RH kept',
-          '10LtMs kept',
-          'CD excluded',
-          'Mar excluded',
-          'LtsIdx excluded',
-          '10MR doubtful',
-          'LS doubtful',
-          '365D excluded',
-          'PFOF1 excluded',
-          'DAR kept',
-        ]);
-      }),
-  );
-
-  it.effect("leaves out, as doubtful, every edition of its author's death year or later", () =>
-    Effect.sync(() => {
-      const book = (author: string, code: string, title = code) => ({
-        author,
-        code,
-        title,
-        type: 'book',
-        subtype: '',
-        section: 'egw-writings',
-      });
-      const rulings = [
-        book('Uriah Smith', 'DAR'),
-        book('Uriah Smith', 'DAR1909'),
-        book('Uriah Smith', 'FPSDA'),
-        book('Joseph Harvey Waggoner', 'FEE'),
-        book('Ellet Joseph Waggoner', 'BRHC99'),
-        book('Ellen Gould White', 'GW92', 'Gospel Workers (1892/1893 ed.)'),
-        book('Ellen Gould White', 'GW', 'Gospel Workers (1915 ed.)'),
-      ].map((b) => {
-        const rule = ruling(b);
-        return [`${b.code} ${rule.verdict}`, rule.detail].filter(Boolean).join(': ');
-      });
-      expect(rulings).toEqual([
-        'DAR kept',
-        'DAR1909 doubtful: edition 1909, its author died 1903',
-        'FPSDA doubtful: edition 1903, its author died 1903',
-        'FEE doubtful: edition 1890, its author died 1889',
-        'BRHC99 kept',
-        'GW92 kept',
-        'GW doubtful: edition 1915, its author died 1915',
-      ]);
-      expect(LINE_AUTHORS.filter((author) => !DEATHS.get(author)?.source)).toEqual([]);
     }),
   );
 

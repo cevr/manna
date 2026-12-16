@@ -538,7 +538,7 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
   const cocite = yield* cocitationLeg(inputs, items);
   if (wants('cocite') || combined) {
     yield* print([
-      '\npioneer line (provisional, by book: the authors of plan.md Decisions; for Ellen White her own lifetime books, periodical articles, letters and manuscripts), per book paragraphs/citations:',
+      '\npioneer line (@manna/core/pioneer-line: every corpus book ruled from its front matter), per ruling and rule, paragraphs/citations:',
       ...rulingLines(inputs.pioneerDb),
     ]);
   }
