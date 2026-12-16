@@ -663,6 +663,11 @@ describe('a relative chapter is never a people’s or another work’s', () => {
       ),
     ).toEqual(['Ephesians 4:1']);
     expect(relative(introduced)).toEqual([]);
+    for (const text of [
+      'In the epistle to the Ephesians, chapter 4, we read: “It is manifest, therefore, that we should look upon the bishop even as we would upon the Lord himself.”',
+      '“It is manifest, therefore, that we should look upon the bishop even as we would upon the Lord himself,” says the epistle to the Ephesians, chap. 4.',
+    ])
+      expect([text, relative(text)]).toEqual([text, ['Ephesians 4:1']]);
   });
 
   it('takes a chapter after a volume of another work for that work’s', () => {

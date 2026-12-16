@@ -114,15 +114,19 @@ one paragraph to the next. It is anchored, in this order, by:
      2", "Ignatius’s epistle to the Ephesians"); "Paul’s Epistle to the
      Ephesians, chap. 4" and "Clement … quotes Ephesians, chap. 4" are
      Paul's.
-   - a book named as the source of a quotation of eight words or more
-     (read against the database's KJV book; with none, no quotation is in
-     the Bible) anchors in two cases only. A quotation, a dash, then the
-     name and only its reference ("…the Lord himself.”—Epistle to the
-     Ephesians, chap. 4") anchors when the quotation is in that book. A
-     quotation the citation introduces with a colon and a dash ("In the
+   - a book named as the source of a quotation of eight words or more is
+     checked against the database's KJV book in two printed forms (with no
+     KJV book, no quotation is in the Bible). A quotation, a dash, then
+     the name and only its reference ("…the Lord himself.”—Epistle to the
+     Ephesians, chap. 4") anchors only when the quotation is in that book.
+     A quotation the citation introduces with a colon and a dash ("In the
      epistle to the Ephesians, chapter 1, we find the following:— “On
-     hearing …”") anchors when the quotation is anywhere in the Bible: one
-     from another Bible book still links the named chapter. A citation
+     hearing …”") anchors only when the quotation is anywhere in the
+     Bible: one from another Bible book still links the named chapter. In
+     any other form the quotation is not checked and the name anchors: a
+     colon with no dash ("In the epistle to the Ephesians, chapter 4, we
+     read: “…”"), or the name after the quotation with no dash ("“…,” says
+     the epistle to the Ephesians, chap. 4"). A citation
      that prints such a name with its chapter and verse ("…”—Epistle to
      the Ephesians, chap. 1:9") is left as text and goes to the unread
      report;
