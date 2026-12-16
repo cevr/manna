@@ -443,7 +443,7 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   const furniture = furniturePoint(leftovers, {
     cache,
     pages: [...scansA, ...scansB].filter((scan) => scan.text.length > 0).length,
-    turns: turns.turns,
+    turns,
   });
   yield* Console.log(`2. structure, the page's furniture: ${said(furniture.ok, 'ok', 'FAILED')}`);
   for (const line of furniture.lines) yield* Console.log(`   ${line}`);

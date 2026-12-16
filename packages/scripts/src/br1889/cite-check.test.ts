@@ -23,6 +23,7 @@ const paragraph = (nodes: readonly StoredNode[], verses: readonly Verse[]): Stor
   refcode: 'TEST89 1.1',
   page: 1,
   heading: false,
+  table: false,
   text: nodes.map((node) => node.text ?? node.children?.[0]?.text ?? '').join(''),
   nodes,
   verses,

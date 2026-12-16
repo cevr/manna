@@ -127,7 +127,7 @@ export interface PageLine {
 /** A run of pages as lines, each page opened by a blank. */
 export const linesOf = (pages: readonly BookPage[]): readonly PageLine[] =>
   pages.flatMap((page) => {
-    const first = page.lines.findIndex((line) => line.length > 0);
+    const first = page.lines.findIndex((line) => line.replace(/[^A-Za-z]/g, '').length >= 8);
     return [
       { page: page.page, text: '' },
       ...page.lines.map((text, index) => ({
@@ -279,7 +279,9 @@ export const joinLines = (lines: readonly string[]): string =>
   }, '');
 
 /** OCR's habits in this book, undone: quotes read as other marks, the italic
- *  J read as F, NOTE in small capitals, a space before a stop. */
+ *  J read as F, NOTE in small capitals, a space before a stop, a lone bar
+ *  read from the page's edge or a rule (none before a number, where it may
+ *  be a misread 1). */
 export const cleanText = (text: string): string =>
   text
     .replace(/^[«©*¢‘'“"\s,]+(?=[A-Za-z])/u, '“')
@@ -292,6 +294,7 @@ export const cleanText = (text: string): string =>
     )
     .replace(/\s+([?;!:,.])(?=\s|$)/g, '$1')
     .replace(/(?<=[.?!”])(?:\s+\d{1,2}\.){3,}\s*$/, '')
+    .replace(/\s\|(?=\s+[^\d:\s]|\s*$)/g, '')
     .replace(/\s{2,}/g, ' ')
     .trim();
 
@@ -620,14 +623,28 @@ const firstQuestionAt = (blocks: readonly Block[], hints: QuestionHints): number
   );
 };
 
-/** The blocks after question 1: all of them when the reading opens in prose. */
+/** The blocks after question 1: all of them when the reading opens in
+ *  prose. When question 1 comes from the page's second reading (`second`),
+ *  the first block is tesseract's garbled question 1 or what is left of
+ *  the title when it asks something, reads like the question or is short
+ *  (under 30 letters); else it is question 1's answer, kept. */
 const restAfter = (
   blocks: readonly Block[],
   first: number,
   opensWithProse: boolean,
+  second: Option.Option<string>,
 ): readonly Block[] => {
   if (opensWithProse) return blocks;
-  return blocks.slice(Math.max(first, 0) + 1);
+  const [lead] = blocks;
+  const asks = Option.match(second, {
+    onNone: () => true,
+    onSome: (question) =>
+      !lead ||
+      lead.lines.some((line) => line.includes('?')) ||
+      lead.lines.join('').replace(/[^A-Za-z]/g, '').length < 30 ||
+      likeness(joinLines(lead.lines).slice(0, question.length), question) >= 0.4,
+  });
+  return blocks.slice(Math.max(first, 0) + Number(asks));
 };
 
 /** The kind of text a reading opens with. */
@@ -662,6 +679,16 @@ const pendingOf = (
     Option.some({ page, lines: [...lines], kind }),
     (pending) => pending.lines.length > 0,
   );
+
+/** Where a note opens a line of a block that runs the open paragraph on
+ *  from an earlier page: the note starts on the block's page, its own
+ *  paragraph there; the block's length when none does. */
+const noteOnTurn = (open: Pending, block: Block): number => {
+  if (open.page === block.page) return block.lines.length;
+  const at = block.lines.findIndex((line, index) => index > 0 && isNote(line.trim()));
+  if (at < 0) return block.lines.length;
+  return at;
+};
 
 const flush = (writer: Writer): void => {
   if (Option.isSome(writer.previous)) {
@@ -804,20 +831,34 @@ const closesOpenQuote = (open: Pending, block: Block): boolean =>
     block.lines[0] ?? '',
   );
 
-/** Whether a block runs on the open paragraph: a lower-case start, no
- *  letters, or at a page turn the page's indent where its lines tell (a
+/** Whether a block runs on the open paragraph: never a block that opens
+ *  a note; a lower-case start, no letters, or at a page turn the page's indent where its lines tell (a
  *  flush first line runs on, a set-off one breaks), else the words (a line
  *  that does not end what it says runs on). */
 const runsOn = (open: Pending, block: Block, head: string, joined: string): boolean => {
   const end = open.lines.at(-1) ?? '';
   if (/^[a-z]/.test(head) || joined.replace(/[^A-Za-z]/g, '').length === 0) return true;
+  if (isNote(joined)) return false;
   if (open.page !== block.page && block.turn !== 'unread') return block.turn === 'flush';
   return /[a-z]$/.test(end) || (open.page !== block.page && !ENDS_SENTENCE.test(end));
 };
 
+/** A block of a few marks OCR read from a speck: at most four tokens, each
+ *  a letter or two or a mark, six letters at most and no digit ("ms",
+ *  "po ee", "I ? y y"). */
+const isSpeck = (block: Block): boolean => {
+  const text = block.lines.join(' ').trim();
+  return (
+    /^(?:[A-Za-z]{1,2}|[?!.,'’‘*]+)(?:\s+(?:[A-Za-z]{1,2}|[?!.,'’‘*]+)){0,3}$/.test(text) &&
+    text.replace(/[^A-Za-z]/g, '').length <= 6
+  );
+};
+
 /** Writes a block that opens no question: the rest of a question cut by a
- *  page, more of the open paragraph, or a paragraph of its own. */
+ *  page, more of the open paragraph, or a paragraph of its own; a speck
+ *  is dropped. */
 const takeBlock = (writer: Writer, block: Block, head: string): void => {
+  if (isSpeck(block)) return;
   const joined = cleanText(joinLines(block.lines));
   if (isNote(joined)) writer.kind = 'note';
   const last = writer.out.at(-1);
@@ -851,7 +892,12 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   if (Option.isSome(writer.previous)) {
     const open = writer.previous.value;
     if (runsOn(open, block, head, joined)) {
-      open.lines.push(...block.lines);
+      const note = noteOnTurn(open, block);
+      open.lines.push(...block.lines.slice(0, note));
+      if (note < block.lines.length) {
+        flush(writer);
+        writer.previous = pendingOf(block.page, block.lines.slice(note), 'note');
+      }
       return;
     }
   }
@@ -883,7 +929,7 @@ export const transcribeReading = (
     onNone: () => firstQuestionAt(blocks, hints),
   });
   const opensWithProse = first < 0 && Option.isNone(firstFromSecond);
-  const rest = restAfter(blocks, first, opensWithProse);
+  const rest = restAfter(blocks, first, opensWithProse, firstFromSecond);
   const writer: Writer = {
     reading,
     vocabulary,

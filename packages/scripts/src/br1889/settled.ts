@@ -863,8 +863,26 @@ export const PLACE_LOOKS: readonly PlaceLook[] = [
  *  text stands before settling, else in the settled text. */
 export const TEXT_FIXES: readonly TextFix[] = [
   {
+    page: 549,
+    wrong: 'bidden paszently to watt?',
+    right: 'bidden patiently to wait?',
+    saw: '"6. For what glorious event are the children of God bidden patiently to wait?", the last words in italic (crops/p549-patiently.png); copy B alone has the page, and its two readings split',
+  },
+  {
+    page: 198,
+    wrong: 'HE Son of God appeared',
+    right: 'THE Son of God appeared',
+    saw: 'the hymn after the ornament opens on a drawn initial "T": "THE Son of God appeared" (crops/p198-hymn.png)',
+  },
+  {
+    page: 28,
+    wrong: "Rollin's Ancient History, 6. 15, sec. 2.",
+    right: "Rollin's Ancient History, b. 15, sec. 2.",
+    saw: '"— Rollin\'s Ancient History, b. 15, sec. 2.", book 15 in italic (crops/p28-b15.png)',
+  },
+  {
     page: 292,
-    wrong: 'Er ~ alatene a ontda and ellyas of eavth',
+    wrong: '~ alatene a ontda and ellyas of eavth',
     right: '',
     saw: 'question 3, "Who claims the gold and silver of earth?", read a second time as specks; the page prints it once (crops/p292-tail.png)',
   },
@@ -925,7 +943,7 @@ export const TEXT_FIXES: readonly TextFix[] = [
   },
   {
     page: 96,
-    wrong: '| 483 Years. |',
+    wrong: '| 483 Years.',
     right: '',
     saw: 'the diagram\'s lower line, "483 Years.", read in its table (crops/p96-diagram.png)',
   },
@@ -988,12 +1006,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: '3 John 2.:',
     right: '3 John 2.',
     saw: '"as thy soul prospereth.” 3 John 2."',
-  },
-  {
-    page: 329,
-    wrong: 'Rom. 10:17. £329]',
-    right: 'Rom. 10:17.',
-    saw: '"by the word of God.” Rom. 10:17." ([329] is the folio)',
   },
   {
     page: 404,
@@ -1785,6 +1797,12 @@ export interface LineFix {
 
 /** The lines the page images correct. */
 export const LINE_FIXES: readonly LineFix[] = [
+  {
+    page: 550,
+    wrong: '‘ = ward, or with kind',
+    right: 'ward, or with kind and generous liberality.” — Webster.',
+    saw: '"without re- / ward, or with kind and generous liberality.” — Webster." beside the drawn initial (crops/p550-answer1.png)',
+  },
   {
     page: 126,
     wrong: '“Blotting out the handwriting',

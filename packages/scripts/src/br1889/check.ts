@@ -120,8 +120,11 @@ export type LeftoverKind =
   | 'headpiece joined'
   | 'break at a flush line'
   | 'run-on at a set-off line'
+  | 'break off its line'
+  | 'page turn not read'
   | 'citation alone'
   | 'chart garble'
+  | 'stray mark'
   | 'misread word';
 
 /** One such leftover: its page, its kind and the text that shows it. */
@@ -186,13 +189,16 @@ export const leftoversOf = (paragraphs: readonly StoredText[]): readonly Leftove
   paragraphs.flatMap((paragraph, index): Leftover[] => {
     if (paragraph.heading) return [];
     const text = paragraph.text.trim();
-    return [...furnitureIn(text, paragraph.page), ...artIn(paragraphs, index, text)].map(
-      ([kind, shown]) => ({
-        page: paragraph.page,
-        kind,
-        text: shown,
-      }),
-    );
+    return [
+      ...furnitureIn(text, paragraph.page).filter(
+        ([kind]) => kind !== 'stray mark' || paragraph.table !== true,
+      ),
+      ...artIn(paragraphs, index, text),
+    ].map(([kind, shown]) => ({
+      page: paragraph.page,
+      kind,
+      text: shown,
+    }));
   });
 
 /** A paragraph as stored: its page, its text, and whether it is a heading. */
@@ -200,6 +206,7 @@ interface StoredText {
   readonly page: number;
   readonly text: string;
   readonly heading: boolean;
+  readonly table?: boolean;
 }
 
 type Found = readonly [LeftoverKind, string];
@@ -207,12 +214,15 @@ type Found = readonly [LeftoverKind, string];
 /** A paragraph's page numbers, running heads, doubled question number and
  *  lone book name. */
 const furnitureIn = (text: string, page: number): readonly Found[] => [
-  ...[...text.matchAll(/\[\s?(\d{1,3})\s?\]/g)]
+  ...[...text.matchAll(/(?:\[|[({£]|-\s)\s?(\d{1,3})\s?[\]}]/g)]
     .filter((match) => Math.abs(Number(match[1]) - page) <= 1)
     .map((match): Found => ['page number', match[0]]),
   ...[text]
     .filter((whole) => /^\[?\s?\d{1,3}\s?\]?[^A-Za-z0-9]{0,3}$/.test(whole))
     .map((whole): Found => ['page number', whole]),
+  ...[...text.matchAll(/\S+\s\|(?=\s+[^\d:\s]|\s*$)/g)]
+    .filter(() => !/[\t\n]/.test(text))
+    .map((match): Found => ['stray mark', match[0]]),
   ...[...text.matchAll(CAPITALS)]
     .filter((match) => isRunningHead(match[0]))
     .map((match): Found => ['running head', match[0]]),
@@ -308,7 +318,9 @@ export const settledRowsLeft = (
       paragraphs.some(
         (paragraph) =>
           paragraph.page === row.page &&
-          new RegExp(String.raw`(?<![A-Za-z])${row.from}(?![A-Za-z])`).test(paragraph.text),
+          new RegExp(
+            String.raw`(?<![A-Za-z])${row.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z])`,
+          ).test(paragraph.text),
       ),
     )
     .map((row) => ({
@@ -322,13 +334,17 @@ export const settledRowsLeft = (
  *  a check with nothing to read failing with what it lacks. */
 export const furniturePoint = (
   leftovers: readonly Leftover[],
-  read: { readonly cache: string; readonly pages: number; readonly turns: number },
+  read: {
+    readonly cache: string;
+    readonly pages: number;
+    readonly turns: Omit<PageTurns, 'leftovers'>;
+  },
 ): Point => {
   const lacking = [
     ...[read.pages]
       .filter((pages) => pages === 0)
       .map(() => `cannot read: no OCR text under ${read.cache} (tess/*.txt, vision/*.txt)`),
-    ...[read.turns]
+    ...[read.turns.turns]
       .filter((turns) => turns === 0)
       .map(() => `cannot read: no page's lines under ${read.cache} (png/*.png for tsv/*.tsv)`),
   ];
@@ -337,7 +353,11 @@ export const furniturePoint = (
     ok: leftovers.length === 0 && lacking.length === 0,
     lines: [
       ...lacking,
-      `pages read ${String(read.pages)}, page turns read from the page's lines ${String(read.turns)}`,
+      `pages read ${String(read.pages)}; page turns with two body lines on the page ${String(read.turns.turns)}: compared ${String(read.turns.compared)}, passed by class ${read.turns.passed.map((entry) => `${entry.name} ${String(entry.pages.length)}`).join(', ')}, not read ${String(read.turns.notRead)}`,
+      ...read.turns.passed.map(
+        (entry) =>
+          `  passed, ${entry.name}: ${entry.pages.map((page) => `p.${String(page)}`).join(' ')}`,
+      ),
       ...leftoverLines(leftovers),
     ],
   };
@@ -346,6 +366,9 @@ export const furniturePoint = (
 /** The page turns read from the page's lines, and what they find. */
 export interface PageTurns {
   readonly turns: number;
+  readonly compared: number;
+  readonly passed: readonly { readonly name: TurnClass; readonly pages: readonly number[] }[];
+  readonly notRead: number;
   readonly leftovers: readonly Leftover[];
 }
 
@@ -353,21 +376,63 @@ export interface PageTurns {
  *  keys as its own exception: the page, the kind, and what the look saw. */
 export interface TurnKey {
   readonly page: number;
-  readonly kind: 'break at a flush line' | 'run-on at a set-off line';
+  readonly kind:
+    | 'break at a flush line'
+    | 'run-on at a set-off line'
+    | 'break off its line'
+    | 'page turn not read';
   readonly saw: string;
 }
 
+/** The kinds a page turn the check cannot compare is passed by: a page
+ *  opening on a reading's title, a table or a diagram, and a question
+ *  whose number OCR read apart from its line (the number in a column of
+ *  its own, so the line's edge is the text's). */
+export type TurnClass = 'heading' | 'table' | 'diagram' | 'number apart';
+
+const TURN_CLASSES: readonly TurnClass[] = ['heading', 'table', 'diagram', 'number apart'];
+
+/** The class a page's opening paragraph passes its turn by: a reading's
+ *  title, a diagram, a table; none for prose. */
+const classOf = (opening: StoredText, page: number): TurnClass | 'none' => {
+  if (opening.heading) return 'heading';
+  if (opening.page !== page) return 'none';
+  if (/^diagram of\b/i.test(opening.text)) return 'diagram';
+  if (opening.table === true || /[\t\n]/.test(opening.text)) return 'table';
+  return 'none';
+};
+
+/** Where a line's letters stand in a run of letters: the offset most of
+ *  its ten-letter pieces agree on (two at least), so a word OCR misread at
+ *  the line's start ("Nore." for "Note.", "to." for "10.") still places
+ *  it, the one nearest `near` among equals; none when no two pieces
+ *  agree. */
+const placeIn = (stream: string, line: string, near = 0): number => {
+  const votes = new Map<number, number>();
+  for (let from = 0; from + 10 <= line.length; from += 2) {
+    const piece = line.slice(from, from + 10);
+    for (let at = stream.indexOf(piece); at >= 0; at = stream.indexOf(piece, at + 1))
+      votes.set(at - from, (votes.get(at - from) ?? 0) + 1);
+  }
+  const best = [...votes.entries()]
+    .filter(([, count]) => count >= 2)
+    .toSorted(
+      (left, right) => right[1] - left[1] || Math.abs(left[0] - near) - Math.abs(right[0] - near),
+    )[0];
+  return best?.[0] ?? -1;
+};
+
 /** How the book meets each page turn against the page: a paragraph the
  *  book breaks where the page's first body line stands flush with its
- *  second (the page runs on), or runs on where the page sets the first line
- *  off (hanging out or indented: a new paragraph). The page's first line is
- *  found in the book by its letters: at the start of a paragraph on that
- *  page (a break) or inside one begun before it (a run-on). Turns the page
- *  cannot tell are passed by: a page opening on a reading's title or a
- *  table, and a question whose number OCR read apart from its line (the
- *  number in a column of its own, so the line's edge is the text's). A
- *  keyed turn is the page's exception; a key that matches no finding is
- *  itself one. */
+ *  second (the page runs on), runs on where the page sets the first line
+ *  off (hanging out or indented: a new paragraph), or breaks inside the
+ *  page's first line (a break off its place). The page's first line is
+ *  placed in the paragraphs of its page and the three before by its
+ *  letters; the book breaks there when a paragraph starts within three
+ *  letters of it. A turn passed by a class (`TurnClass`) is counted by
+ *  name; a turn whose line cannot be placed is a finding, "page turn not
+ *  read". A keyed turn is the page's exception; a key that matches no
+ *  finding is itself one. */
 export const pageTurnsOf = (
   paragraphs: readonly StoredText[],
   linesOf: (page: number) => readonly PlacedLine[],
@@ -378,33 +443,64 @@ export const pageTurnsOf = (
     { length: Math.max(0, Math.max(...numbers) - Math.min(...numbers) + 1) },
     (_, step) => Math.min(...numbers) + step,
   );
-  const found = pages.flatMap((page): { page: number; kind: TurnKey['kind']; text: string }[] => {
-    const body = bodyOf(linesOf(page));
-    const [first, second] = body;
-    if (!first || !second) return [];
-    const at = paragraphs.findIndex((paragraph) => paragraph.page >= page);
-    const opening = paragraphs[at];
-    if (at < 1 || !opening || opening.heading || opening.text.includes('\t')) return [];
-    const key = lettersLow(first.text).slice(0, 14);
-    const own = paragraphs
-      .slice(at)
-      .filter((paragraph) => paragraph.page === page && !paragraph.heading)
-      .find((paragraph) =>
-        lettersLow(paragraph.text.replace(/^\d{1,3}\s?\.\s*/, '')).startsWith(key.slice(0, 10)),
+  const read = pages.flatMap(
+    (
+      page,
+    ): { page: number; outcome: TurnClass | TurnKey['kind'] | 'as printed'; text: string }[] => {
+      const [first, second] = bodyOf(linesOf(page));
+      const at = paragraphs.findIndex((paragraph) => paragraph.page >= page);
+      const opening = paragraphs[at];
+      if (!first || !second || at < 1 || !opening) return [];
+      const shown = first.text.trim().slice(0, 50);
+      const passed = classOf(opening, page);
+      if (passed !== 'none') return [{ page, outcome: passed, text: shown }];
+      const from = Math.max(
+        0,
+        paragraphs.findIndex((paragraph) => paragraph.page >= page - 3),
       );
-    const before = paragraphs
-      .slice(Math.max(0, at - 3), at)
-      .some((paragraph) => !paragraph.heading && lettersLow(paragraph.text).slice(1).includes(key));
-    const breaks = own === opening && !before;
-    const runs = !own && before;
-    if (!breaks && !runs) return [];
-    if (breaks && /^\d{1,3}\s?\./.test(opening.text) && !/^\W*\d{1,3}\s?[.,]/.test(first.text))
-      return [];
-    const setOff = standsOff(first, second);
-    const shown = first.text.trim().slice(0, 50);
-    if (breaks && !setOff) return [{ page, kind: 'break at a flush line', text: shown }];
-    if (runs && setOff) return [{ page, kind: 'run-on at a set-off line', text: shown }];
-    return [];
+      const to = paragraphs.findLastIndex((paragraph) => paragraph.page <= page) + 1;
+      const window = paragraphs.slice(from, to);
+      const starts = window.map((_, index) =>
+        window
+          .slice(0, index)
+          .reduce((sum, paragraph) => sum + lettersLow(paragraph.text).length, 0),
+      );
+      const stream = window.map((paragraph) => lettersLow(paragraph.text)).join('');
+      const line = lettersLow(first.text);
+      const place = placeIn(stream, line);
+      if (place < 0) return [{ page, outcome: 'page turn not read', text: shown }];
+      const near = starts.findIndex((start) => Math.abs(start - place) <= 3);
+      const last = bodyOf(linesOf(page - 1)).at(-1);
+      const before = placeIn(
+        stream.slice(0, place),
+        lettersLow(last?.text ?? ''),
+        place - lettersLow(last?.text ?? '').length,
+      );
+      const inside = starts.findIndex(
+        (start) =>
+          (start - place > 3 && start - place < line.length - 3) ||
+          (before >= 0 && start - before > 3 && place - start > 3),
+      );
+      const setOff = standsOff(first, second);
+      const starting = window[near];
+      if (
+        starting &&
+        /^\d{1,3}\s?\./.test(starting.text) &&
+        !/^[\W_]*(?:\d{1,3}|[a-z\d]{1,3}[.,-])/.test(first.text)
+      )
+        return [{ page, outcome: 'number apart', text: shown }];
+      if (inside >= 0) return [{ page, outcome: 'break off its line', text: shown }];
+      if (starting && !setOff) return [{ page, outcome: 'break at a flush line', text: shown }];
+      if (!starting && setOff) return [{ page, outcome: 'run-on at a set-off line', text: shown }];
+      return [{ page, outcome: 'as printed', text: shown }];
+    },
+  );
+  const isClass = (outcome: string): outcome is TurnClass =>
+    TURN_CLASSES.some((name) => name === outcome);
+  const found = read.flatMap((entry): { page: number; kind: TurnKey['kind']; text: string }[] => {
+    const { outcome } = entry;
+    if (outcome === 'as printed' || isClass(outcome)) return [];
+    return [{ page: entry.page, kind: outcome, text: entry.text }];
   });
   const keyed = (entry: { page: number; kind: TurnKey['kind'] }) =>
     keys.some((key) => key.page === entry.page && key.kind === entry.kind);
@@ -412,7 +508,15 @@ export const pageTurnsOf = (
     (key) => !found.some((entry) => entry.page === key.page && entry.kind === key.kind),
   );
   return {
-    turns: pages.filter((page) => bodyOf(linesOf(page)).length >= 2).length,
+    turns: read.length,
+    compared: read.filter(
+      (entry) => !isClass(entry.outcome) && entry.outcome !== 'page turn not read',
+    ).length,
+    passed: TURN_CLASSES.map((name) => ({
+      name,
+      pages: read.filter((entry) => entry.outcome === name).map((entry) => entry.page),
+    })),
+    notRead: found.filter((entry) => entry.kind === 'page turn not read').length,
     leftovers: [
       ...found.filter((entry) => !keyed(entry)),
       ...unused.map((key) => ({
@@ -460,7 +564,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'citation alone', 'chart garble', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 

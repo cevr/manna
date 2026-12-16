@@ -168,15 +168,28 @@ describe("the page's art and furniture the check finds left in the text", () => 
     expect(ending('And time, eternity.')).toEqual([]);
   });
 
-  test('names a page turn the book breaks where the page runs on, and runs on where the page sets a line off', () => {
+  test('names a page turn the book breaks where the page runs on, runs on where the page sets a line off, or cannot place', () => {
     const line = (text: string, left: number, top: number) => ({ text, left, top });
     const lines = new Map([
       [
-        370,
+        20,
         [
-          line('370 BIBLE READINGS.', 400, 100),
-          line('Num. 25:1-9. One notable case is brought', 255, 180),
-          line('to view in the history of the Israelites', 255, 220),
+          line('God is here. . . . It is a manifest rule of', 255, 180),
+          line('look for nations to be noticed in prophecy', 255, 220),
+        ],
+      ],
+      [
+        24,
+        [
+          line('NoreEs. — It will be readily seen that this', 300, 180),
+          line('everlasting covenant was made with Abraham', 255, 220),
+        ],
+      ],
+      [
+        131,
+        [
+          line('to. Is this promise to be confined to the Jews', 255, 180),
+          line('at the time of the end of the age?', 306, 220),
         ],
       ],
       [
@@ -187,56 +200,132 @@ describe("the page's art and furniture the check finds left in the text", () => 
         ],
       ],
       [
+        300,
+        [
+          line('Zq xv wk zq xv wk zq xv wk zq xv wk', 255, 180),
+          line('Zq xv wk zq xv wk zq xv wk zq xv', 255, 220),
+        ],
+      ],
+      [
+        370,
+        [
+          line('370 BIBLE READINGS.', 400, 100),
+          line('Num. 25:1-9. One notable case is brought', 255, 180),
+          line('to view in the history of the Israelites', 255, 220),
+        ],
+      ],
+      [
         393,
         [
           line('Who is the king of the South, now again', 300, 180),
           line('brought to view in the prophecy?', 300, 220),
         ],
       ],
-      [
-        20,
-        [
-          line('God is here. . . . It is a manifest rule of', 255, 180),
-          line('look for nations to be noticed in prophecy', 255, 220),
-        ],
-      ],
     ]);
     const book = [
-      stored(369, 'Note. — God at one time destroyed 24,000 of the Israelites.'),
       stored(
-        370,
-        'Num. 25:1-9. One notable case is brought to view in the history of the Israelites.',
+        19,
+        'The finger of God is here. . . . It is a manifest rule of look for nations to be noticed in prophecy.',
+      ),
+      stored(23, 'The promise was sure.'),
+      stored(
+        24,
+        'Notes. — It will be readily seen that this everlasting covenant was made with Abraham.',
+      ),
+      stored(
+        130,
+        'He spoke of the promise. 10. Is this promise to be confined to the Jews at the time of the end of the age?',
       ),
       stored(
         237,
         'The report says in that State: — “Among all religious persecutions with which modern history is stained.',
       ),
+      stored(299, 'The page before.'),
+      stored(300, 'A page whose lines OCR could not read.'),
+      stored(369, 'Note. — God at one time destroyed 24,000 of the Israelites.'),
+      stored(
+        370,
+        'Num. 25:1-9. One notable case is brought to view in the history of the Israelites.',
+      ),
       stored(392, 'See remarks on verse 35.'),
       stored(393, '13. Who is the king of the South, now again brought to view in the prophecy?'),
-      stored(
-        19,
-        'The finger of God is here. . . . It is a manifest rule of look for nations to be noticed in prophecy.',
-      ),
     ];
+    const turns = (keys = [] as Parameters<typeof pageTurnsOf>[2]) =>
+      pageTurnsOf(book, (page) => lines.get(page) ?? [], keys);
     const read = (keys = [] as Parameters<typeof pageTurnsOf>[2]) =>
-      pageTurnsOf(book, (page) => lines.get(page) ?? [], keys).leftovers.map((found) => [
-        found.page,
-        found.kind,
-      ]);
-    expect(read()).toEqual([[370, 'break at a flush line']]);
+      turns(keys).leftovers.map((found) => [found.page, found.kind]);
+    expect(read()).toEqual([
+      [131, 'run-on at a set-off line'],
+      [238, 'run-on at a set-off line'],
+      [300, 'page turn not read'],
+      [370, 'break at a flush line'],
+    ]);
+    expect(turns()).toMatchObject({ turns: 7, compared: 5, notRead: 1 });
+    expect(turns().passed.find((entry) => entry.name === 'number apart')?.pages).toEqual([393]);
     expect(
       read([
         { page: 370, kind: 'break at a flush line', saw: 'seen' },
+        { page: 300, kind: 'page turn not read', saw: 'seen' },
         { page: 20, kind: 'break at a flush line', saw: 'gone' },
       ]),
-    ).toEqual([[20, 'break at a flush line']]);
+    ).toEqual([
+      [131, 'run-on at a set-off line'],
+      [238, 'run-on at a set-off line'],
+      [20, 'break at a flush line'],
+    ]);
+  });
+
+  test('names a break two words off the page turn', () => {
+    const line = (text: string, left: number, top: number) => ({ text, left, top });
+    const lines = new Map([
+      [
+        420,
+        [
+          line('The Vandal king took more than half of the Roman', 300, 180),
+          line('fleet, and more than 100,000 of his', 255, 220),
+        ],
+      ],
+      [
+        421,
+        [
+          line('men. See Milman’s Gibbon’s Rome, chap. 36. He', 255, 180),
+          line('is compared in the prophecy to a burning star.', 255, 220),
+        ],
+      ],
+    ]);
+    const rest =
+      'men. See Milman’s Gibbon’s Rome, chap. 36. He is compared in the prophecy to a burning star.';
+    const book = [
+      stored(419, 'The page before.'),
+      stored(
+        420,
+        `The Vandal king took more than half of the Roman fleet, and more than 100,000 of his ${rest}`,
+      ),
+    ];
+    const shifted = [
+      stored(419, 'The page before.'),
+      stored(420, 'The Vandal king took more than half of the Roman fleet, and more than'),
+      stored(421, `100,000 of his ${rest}`),
+    ];
+    const read = (paragraphs: typeof book) =>
+      pageTurnsOf(paragraphs, (page) => lines.get(page) ?? []).leftovers.map((found) => [
+        found.page,
+        found.kind,
+      ]);
+    expect(read(book)).toEqual([]);
+    expect(read(shifted)).toEqual([[421, 'break off its line']]);
   });
 
   test('fails a check with nothing to read, and a listed settlement the page prints again', () => {
-    expect(furniturePoint([], { cache: '/nonexistent/cache', pages: 0, turns: 0 })).toMatchObject({
+    const none = { turns: 0, compared: 0, passed: [], notRead: 0 };
+    expect(
+      furniturePoint([], { cache: '/nonexistent/cache', pages: 0, turns: none }),
+    ).toMatchObject({
       ok: false,
     });
-    expect(furniturePoint([], { cache: '/c', pages: 9, turns: 4 }).ok).toBe(true);
+    expect(
+      furniturePoint([], { cache: '/c', pages: 9, turns: { ...none, turns: 4, compared: 4 } }).ok,
+    ).toBe(true);
     expect(
       settledRowsLeft(
         [stored(16, 'even to the dime of the end')],

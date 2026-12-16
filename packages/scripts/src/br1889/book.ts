@@ -838,7 +838,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
       ...page,
       turn: turnOf(
         input.placed.get(page.page) ?? [],
-        page.lines.find((line) => line.length > 0) ?? '',
+        page.lines.find((line) => line.replace(/[^A-Za-z]/g, '').length >= 8) ?? '',
       ),
     })),
   };

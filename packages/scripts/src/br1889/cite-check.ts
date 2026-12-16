@@ -54,6 +54,8 @@ export interface StoredParagraph {
   readonly refcode: string;
   readonly page: number;
   readonly heading: boolean;
+  /** Stored as a table: a chart retyped. */
+  readonly table: boolean;
   readonly text: string;
   readonly nodes: readonly StoredNode[];
   readonly verses: readonly Verse[];
@@ -1447,6 +1449,7 @@ export const readStored = (db: Database, code: string): readonly StoredParagraph
       refcode: row.short,
       page: row.page,
       heading: row.element.startsWith('h'),
+      table: row.element === 'table',
       text: row.text,
       nodes: decode(row.nodes),
       verses: verses.get(row.ref) ?? [],

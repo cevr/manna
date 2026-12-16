@@ -113,11 +113,12 @@ const letters = (lines: readonly string[]): number =>
   lines.join(' ').replace(/[^A-Za-z]/g, '').length;
 
 /** The page's number in brackets at the end of one of its last lines, OCR
- *  having run it into the text or read a speck after it, and the printer's
+ *  having run it into the text, misread its opening bracket ("(75]",
+ *  "£117]", "{138}", "- 343]") or read a speck after it, and the printer's
  *  signature number some pages print beside it ("free. [165]", "Rev. 17:6.:
  *  [107] o", "cent. 20 [305]"). */
 const FOLIO_AT_END =
-  /(?:\s+\d{1,2})?\s*\[\s*\d{1,3}\s*[\]}|1l]\s*(?:[A-Za-z]{1,2})?[^A-Za-z0-9]{0,3}$/;
+  /(?:\s+\d{1,2})?\s*:?\s*(?:\[\s*\d{1,3}\s*[\]}|1l]|(?:[({£]|-\s)\s*\d{1,3}\s*[\]}])\s*(?:[A-Za-z]{1,2})?[^A-Za-z0-9]{0,3}$/;
 
 /** The even page's running head, the book's title, with its number or
  *  without it where OCR read the number as a line of its own ("30" /

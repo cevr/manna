@@ -74,21 +74,51 @@ const settledToken = (
   return [best[0]];
 };
 
+/** One side of a pattern: either of two texts. */
+const either = (holds: boolean, yes: string, no: string): string => {
+  if (holds) return yes;
+  return no;
+};
+
+/** A neighbour's anchor as a pattern: any word for a misread one. */
+const anchorPattern = (word: string, misread: (word: string) => boolean): string => {
+  if (word.length > 0 && misread(word)) return '[A-Za-z]+';
+  return escape(word);
+};
+
 /** The word most of the readings that hold a token's two neighbours on
- *  each side print in its place: two or more of them, and more than half. */
+ *  each side print in its place (two words, with `pair`): two or more of
+ *  them, and more than half. */
 const agreedToken = (
   tokens: readonly string[],
   index: number,
   readings: readonly string[],
+  pair = false,
+  misread: (word: string) => boolean = () => false,
 ): string => {
-  const side = (from: number, to: number) => tokens.slice(Math.max(0, from), to).map(anchorOf);
+  const side = (from: number, to: number) =>
+    tokens
+      .slice(Math.max(0, from), to)
+      .map(anchorOf)
+      .map((word) => anchorPattern(word, misread));
   const before = side(index - 2, index);
+  const ending = /[?!]$/.exec(tokens[index] ?? '')?.[0] ?? '';
   const after = side(index + 1, index + 3);
-  if (before.length < 2 || after.length < 2 || [...before, ...after].some((word) => !word))
+  const closed = after.length === 0 && ending.length > 0;
+  if (
+    before.length < 2 ||
+    (after.length < 2 && !closed) ||
+    [...before, ...after].some((word) => !word)
+  )
     return '';
   const gap = '[^A-Za-z]+';
+  const tail = either(
+    closed,
+    `\\s*\\${ending}`,
+    `[^A-Za-z]*${gap.replace('+', '*')}\\b${after.join(gap)}\\b`,
+  );
   const found = new RegExp(
-    `\\b${before.map(escape).join(gap)}${gap}([A-Za-z][^\\s]*?)[^A-Za-z]*${gap.replace('+', '*')}\\b${after.map(escape).join(gap)}\\b`,
+    `\\b${before.join(gap)}${gap}(${either(pair, '[A-Za-z]+\\s[A-Za-z]+', '[A-Za-z][^\\s?!]*?')})${tail}`,
   );
   const said = readings.flatMap((reading) => {
     const match = found.exec(reading);
@@ -145,6 +175,20 @@ export const settleAlphabet = (text: string, readings: readonly string[]): Spell
   return { text: joined, settled, left: outsideAlphabet(joined) };
 };
 
+/** Whether the readings' two words (`chosen`) are the misread `word` run
+ *  together, both words the book knows. */
+const ranTogether = (chosen: string, word: string, known: (word: string) => boolean): boolean => {
+  const [first = '', second = '', ...more] = chosen.split(' ');
+  return (
+    more.length === 0 &&
+    /^[A-Za-z]+$/.test(first + second) &&
+    second.length > 0 &&
+    first + second === word &&
+    known(first) &&
+    known(second)
+  );
+};
+
 /** One word OCR misread, and the word the other readings print. */
 export interface SettledWord {
   readonly from: string;
@@ -165,7 +209,10 @@ const WORD = /^([“"‘'([]*)([A-Za-z][A-Za-z'’/]*[A-Za-z]|[A-Za-z])([.,;:!?�
  *  same two words on each side, when two or more and most of those that
  *  hold them agree on one, the book knows it (`known`), and it is a misreading's
  *  distance from it (two letters, or a third of the word), in the case the
- *  readings print it; the words replaced. */
+ *  readings print it, or two words the book knows that the misread word
+ *  ran together ("proveit", "tocome"), printed as two on one line; each word settled before the next
+ *  is read, so two misread words side by side are each read between
+ *  settled neighbours; the words replaced. */
 export const settleWords = (
   text: string,
   readings: readonly string[],
@@ -173,13 +220,24 @@ export const settleWords = (
   known: (word: string) => boolean,
 ): SettledText => {
   const flat = readings.map((reading) => reading.replace(/-\n/g, '').replace(/\s+/g, ' '));
+  const lined = readings.map((reading) =>
+    reading
+      .replace(/-\n/g, '')
+      .replace(/\s*\n\s*/g, ' ¶ ')
+      .replace(/[ \t]+/g, ' '),
+  );
   const tokens = text.split(' ');
   const settled: SettledWord[] = [];
-  const out = tokens.map((token, index) => {
+  const settle = (token: string, index: number): string => {
     const parts = WORD.exec(token);
     const word = parts?.[2] ?? '';
     if (!parts || word.length < 3 || !misread(word)) return token;
-    const chosen = agreedToken(tokens, index, flat);
+    const chosen = agreedToken(tokens, index, flat, false, misread);
+    const two = agreedToken(tokens, index, lined, true, misread);
+    if (ranTogether(two, word, known)) {
+      settled.push({ from: word, to: two });
+      return `${parts[1] ?? ''}${two}${parts[3] ?? ''}`;
+    }
     const core = WORD.exec(chosen)?.[2] ?? '';
     const near =
       distance(core.toLowerCase(), word.toLowerCase()) <= Math.max(2, Math.floor(core.length / 3));
@@ -193,6 +251,12 @@ export const settleWords = (
       return token;
     settled.push({ from: word, to: core });
     return `${parts[1] ?? ''}${core}${parts[3] ?? ''}`;
-  });
-  return { text: out.join(' '), settled };
+  };
+  let index = 0;
+  while (index < tokens.length) {
+    const words = settle(tokens[index] ?? '', index).split(' ');
+    tokens.splice(index, 1, ...words);
+    index += words.length;
+  }
+  return { text: tokens.join(' '), settled };
 };
