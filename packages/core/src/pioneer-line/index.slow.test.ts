@@ -83,6 +83,27 @@ describe('the committed pioneer list', () => {
     }),
   );
 
+  it.effect(
+    "gives every kept row a year no later than its author's death, its printing beside it",
+    () =>
+      Effect.sync(() => {
+        const line = pioneerLine();
+        const itemByItem = /each dated|issues dated|paper of the pioneer line|Millerite paper/u;
+        const wrong = line.books.filter((book) => {
+          const died = Number((line.lineAuthorsDied[book.author]?.date ?? '').slice(0, 4));
+          const year = book.year ?? 0;
+          return (
+            book.ruling === 'kept' &&
+            (year === 0 ||
+              (died > 0 && year > died && !itemByItem.test(book.rule)) ||
+              (book.printing ?? year) < year)
+          );
+        });
+        expect(wrong.map((book) => `${book.code} ${book.year ?? 'no year'}`)).toEqual([]);
+        expect(ruled('JEO')).toEqual(['doubtful-out: lifetime first publication not shown']);
+      }),
+  );
+
   it.effect('counts the pages Historical Sketches shares with her book HS under HS only', () =>
     Effect.sync(() => {
       const sketches = pioneerBook(934);

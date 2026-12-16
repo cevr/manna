@@ -4,7 +4,7 @@
 
 It lives in `@manna/core` (`@manna/core/pioneer-line`) because both the ties eval (`packages/scripts/src/ties-eval`) and the `manna` find and ties commands read it. The eval refuses to build its index when a corpus book has no row, or a row names a book the corpus lacks (`listCoverage`): that run is the check against the real corpus. The gate's test checks the same function on a fixture.
 
-Counts: 786 kept, 539 out, 161 doubtful-out.
+Counts: 784 kept, 539 out, 163 doubtful-out.
 
 ## A row
 
@@ -18,7 +18,7 @@ Counts: 786 kept, 539 out, 161 doubtful-out.
 - `attribution`: an author the front matter does not give, with its source (Fundamental Principles 1872, Uriah Smith's).
 - `until`: for a book of dated items (periodicals, letters and manuscripts, papers), the last day an item may carry: the author's death, 16 July 1915 for Ellen White. `paragraphKept` drops a paragraph whose ref code is dated later; a ref that names only a year is compared by its year, and one that names no date stays.
 - `overlap`: pages another kept book holds. Historical Sketches of the Foreign Missions (HSFM) prints Ellen White's sections on pages 119–249 and 280–294; the corpus also holds them as her book HS, so `paragraphKept` counts those pages under HS only.
-- `apparatus`: a later printing's added matter, set apart (a foreword, prologue, biographical sketch, appendix, notes set apart at the end, an index, a study-guide notice). Each range names its first and last paragraph by the corpus `ref_code` and what it is; `apparatusSpans` places it in corpus order (`puborder`), and the eval's index holds none of its paragraphs. The eval refuses to build when a range's ref code is not in the book.
+- `apparatus`: a later printing's added matter, set apart (a foreword, prologue, biographical sketch, appendix, notes set apart at the end, an index, a study-guide notice). Each range names its first and last paragraph by the corpus `ref_code` and what it is; `apparatusSpans` places it in corpus order (`puborder`), and the eval's index holds none of its paragraphs. The eval refuses to build when a range's ref code is not in the book. Any kept row may carry ranges: a later printing's publisher's preface whose words do not tie it to the lifetime edition, an editor's or CD-ROM editor's note standing as its own paragraph, a later imprint. A note inside one of the author's paragraphs (a CD-ROM page-number correction) cannot be cut out by range and stays; a later note with no ref code can carry no citation and is never indexed.
 
 `lineAuthorsDied` gives each line author's death date and its source.
 
@@ -32,25 +32,24 @@ Added matter is ruled by where it stands (Amendment 5). A lifetime work whose la
 | ------------ | ----------------------------------------------------------------------------- | ----- |
 | doubtful-out | a committee's statement: the author's part not shown                          | 2     |
 | doubtful-out | a debate or hearing report: others' words are in its text                     | 9     |
-| doubtful-out | a later hand: the edition adds others' words                                  | 1     |
+| doubtful-out | a later hand: the edition adds others' words                                  | 2     |
 | doubtful-out | a revised edition: the reviser and its year not shown                         | 2     |
 | doubtful-out | authorship not shown in the front matter                                      | 1     |
 | doubtful-out | its front matter judges it printed after the author's death                   | 1     |
-| doubtful-out | lifetime first publication not shown                                          | 145   |
+| doubtful-out | lifetime first publication not shown                                          | 146   |
 | kept         | a Millerite paper, its issues dated                                           | 12    |
-| kept         | a year its own text states, in the author's lifetime; printing year not shown | 17    |
+| kept         | a year its own text states, in the author's lifetime; printing year not shown | 21    |
 | kept         | first publication stated in its text, in the author's lifetime                | 5     |
 | kept         | her letters and manuscripts, each dated                                       | 25    |
 | kept         | her periodical articles, each dated                                           | 78    |
-| kept         | later printing of a lifetime work, no later change stated                     | 16    |
+| kept         | later printing of a lifetime work, no later change stated                     | 15    |
 | kept         | later printing, later apparatus set apart                                     | 27    |
 | kept         | later printing, text attested unchanged                                       | 1     |
-| kept         | lifetime edition                                                              | 193   |
+| kept         | lifetime edition                                                              | 194   |
 | kept         | paper of the pioneer line (owner, q227)                                       | 42    |
 | kept         | pioneer-era item (owner, q228)                                                | 3     |
-| kept         | text dated in the author's lifetime; printing year not shown                  | 120   |
+| kept         | text dated in the author's lifetime; printing year not shown                  | 119   |
 | kept         | the author's articles in a periodical, each dated                             | 242   |
-| kept         | the author's own preface shows the author published it                        | 5     |
 | out          | a CD-ROM editor's summary, not a writing of the line                          | 1     |
 | out          | a compilation in the author's lifetime (front matter states it)               | 30    |
 | out          | a compilation made after the author's death                                   | 144   |

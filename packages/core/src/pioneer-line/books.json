@@ -1075,8 +1075,14 @@
       "rule": "later printing, later apparatus set apart",
       "year": 1890,
       "yearFrom": "EGWC bibliography EGWC 698.11: \"Patriarchs and Prophets. Battle Creek: Review and Herald; Oakland: Pacific Press, [1890]. 756 pp.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: a study-guide notice (PP 18.3 to PP 18.3)",
-      "apparatus": [{ "from": "PP 18.3", "to": "PP 18.3", "what": "a study-guide notice" }]
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: the publishers' Preface and the Introduction, which speak of \"this volume\" and its author in the third person, with the study-guide notice (PP 17 to PP 28.3)",
+      "apparatus": [
+        {
+          "from": "PP 17",
+          "to": "PP 28.3",
+          "what": "the publishers' Preface and the Introduction, which speak of \"this volume\" and its author in the third person, with the study-guide notice"
+        }
+      ]
     },
     {
       "id": 86,
@@ -1585,8 +1591,14 @@
       "rule": "later printing, later apparatus set apart",
       "year": 1911,
       "yearFrom": "EGWC bibliography EGWC 700.12: \"The Acts of the Apostles. Mountain View: Pacific Press Publishing Association, 1911. 630 pp.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: a study-guide notice (AA vi.3 to AA vi.3)",
-      "apparatus": [{ "from": "AA vi.3", "to": "AA vi.3", "what": "a study-guide notice" }]
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: the publishers' preface written after her death (AA vi.1: \"It was published a few years before her death\"), with its study-guide notice (AA v to AA vi.3)",
+      "apparatus": [
+        {
+          "from": "AA v",
+          "to": "AA vi.3",
+          "what": "the publishers' preface written after her death (AA vi.1: \"It was published a few years before her death\"), with its study-guide notice"
+        }
+      ]
     },
     {
       "id": 128,
@@ -1610,8 +1622,14 @@
       "rule": "later printing, later apparatus set apart",
       "year": 1898,
       "yearFrom": "EGWC bibliography EGWC 699.12: \"The Desire of Ages. Oakland: Pacific Press, [1898]. 866 pp.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: a study-guide notice (DA 17.9 to DA 17.9)",
-      "apparatus": [{ "from": "DA 17.9", "to": "DA 17.9", "what": "a study-guide notice" }]
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: the publishers' preface (\"the author, a woman of large and deep and long experience\"), with its study-guide notice (DA 17 to DA 17.9)",
+      "apparatus": [
+        {
+          "from": "DA 17",
+          "to": "DA 17.9",
+          "what": "the publishers' preface (\"the author, a woman of large and deep and long experience\"), with its study-guide notice"
+        }
+      ]
     },
     {
       "id": 131,
@@ -1634,13 +1652,17 @@
       "rule": "later printing, later apparatus set apart",
       "year": 1911,
       "yearFrom": "EGWC bibliography EGWC 697.1: \"The 1911 edition has a few minor revisions for clarity, etc., with the pagination essentially retained, certain quotations from histories changed for others, and quotation marks added for any quotations not thus enclosed in the old edition,\"",
-      "evidence": "GC iv.3: \"Beginning with its first edition (1888), followed by an author’s revision (1911), this outstanding work has achieved worldwide circulation through many editions and translations. The reader will find that the author writes frankly and vigor\"; her own lifetime revision of the 1888 book (1911); set apart and left out wherever the list is read: a study-guide notice (GC iv.5 to GC iv.5); the General Notes: \"Revisions adopted by the E. G. White Trustees in 1956, 1979, 1993\" (GC 679 to GC 694.8)",
+      "evidence": "GC iv.3: \"Beginning with its first edition (1888), followed by an author’s revision (1911), this outstanding work has achieved worldwide circulation through many editions and translations. The reader will find that the author writes frankly and vigor\"; her own lifetime revision of the 1888 book (1911); set apart and left out wherever the list is read: the General Notes: \"Revisions adopted by the E. G. White Trustees in 1956, 1979, 1993\" (GC 679 to GC 694.8); the publishers' preface (GC iv.3: \"Beginning with its first edition (1888), followed by an author's revision (1911) ... many editions\"), with its study-guide notice (GC iii to GC iv.5)",
       "apparatus": [
-        { "from": "GC iv.5", "to": "GC iv.5", "what": "a study-guide notice" },
         {
           "from": "GC 679",
           "to": "GC 694.8",
           "what": "the General Notes: \"Revisions adopted by the E. G. White Trustees in 1956, 1979, 1993\""
+        },
+        {
+          "from": "GC iii",
+          "to": "GC iv.5",
+          "what": "the publishers' preface (GC iv.3: \"Beginning with its first edition (1888), followed by an author's revision (1911) ... many editions\"), with its study-guide notice"
         }
       ]
     },
@@ -1666,8 +1688,14 @@
       "rule": "later printing, later apparatus set apart",
       "year": 1905,
       "yearFrom": "EGWC bibliography EGWC 700.9: \"The Ministry of Healing. Mountain View: Pacific Press, 1905. 541 pp.\"",
-      "evidence": "MH 8.1: \"The book is written in clear, simple, beautiful language, instructive to the learner, hopeful to the despondent, cheering to the sick, and restful to the weary. Through several decades it has conveyed its helpful message to hundreds of thou\"; set apart and left out wherever the list is read: a study-guide notice (MH 8.3 to MH 8.3)",
-      "apparatus": [{ "from": "MH 8.3", "to": "MH 8.3", "what": "a study-guide notice" }]
+      "evidence": "MH 8.1: \"The book is written in clear, simple, beautiful language, instructive to the learner, hopeful to the despondent, cheering to the sick, and restful to the weary. Through several decades it has conveyed its helpful message to hundreds of thou\"; set apart and left out wherever the list is read: the publishers' preface (MH 8.1: \"Through several decades ... issued and reissued\"), with its study-guide notice (MH 7 to MH 8.3)",
+      "apparatus": [
+        {
+          "from": "MH 7",
+          "to": "MH 8.3",
+          "what": "the publishers' preface (MH 8.1: \"Through several decades ... issued and reissued\"), with its study-guide notice"
+        }
+      ]
     },
     {
       "id": 136,
@@ -1747,10 +1775,17 @@
       "author": "Ellen Gould White",
       "kind": "book",
       "ruling": "kept",
-      "rule": "later printing of a lifetime work, no later change stated",
+      "rule": "later printing, later apparatus set apart",
       "year": 1878,
       "yearFrom": "EGWC bibliography EGWC 696.7: \"The Spirit of Prophecy. Battle Creek: Seventh-day Adventist Publishing Association, 1870-1884. 4 Vols.\"",
-      "evidence": "the front matter holds only the work's own matter, no later note"
+      "evidence": "the front matter holds only the work's own matter, no later note; set apart and left out wherever the list is read: \"A Word Of Explanation\": a later printing's note (\"In the next printing of Volume I...\", Mrs. White in the third person) (3SP 5 to 3SP 5.9)",
+      "apparatus": [
+        {
+          "from": "3SP 5",
+          "to": "3SP 5.9",
+          "what": "\"A Word Of Explanation\": a later printing's note (\"In the next printing of Volume I...\", Mrs. White in the third person)"
+        }
+      ]
     },
     {
       "id": 143,
@@ -1922,7 +1957,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -1991,7 +2027,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2025,7 +2062,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -2242,7 +2280,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3385,7 +3424,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3407,7 +3447,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3418,7 +3459,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3663,7 +3705,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1905,
+      "yearFrom": "EGWC 698.10, the series: \"The dates of letters are: from 1890 in No. 1, to 1905 in No. 12.\" (the latest date its letters carry; no printing year given)",
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3686,7 +3729,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1905,
+      "yearFrom": "EGWC 698.10, the series: \"The dates of letters are: from 1890 in No. 1, to 1905 in No. 12.\" (the latest date its letters carry; no printing year given)",
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3709,7 +3753,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1905,
+      "yearFrom": "EGWC 698.10, the series: \"The dates of letters are: from 1890 in No. 1, to 1905 in No. 12.\" (the latest date its letters carry; no printing year given)",
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3720,7 +3765,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1905,
+      "yearFrom": "EGWC 698.10, the series: \"The dates of letters are: from 1890 in No. 1, to 1905 in No. 12.\" (the latest date its letters carry; no printing year given)",
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3731,7 +3777,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1905,
+      "yearFrom": "EGWC 698.10, the series: \"The dates of letters are: from 1890 in No. 1, to 1905 in No. 12.\" (the latest date its letters carry; no printing year given)",
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3754,7 +3801,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1905,
+      "yearFrom": "EGWC 698.10, the series: \"The dates of letters are: from 1890 in No. 1, to 1905 in No. 12.\" (the latest date its letters carry; no printing year given)",
       "evidence": "EGWC bibliography EGWC 698.10: \"Title given to series of 12 pamphlets that consist largely of letters and portions of letters from Mrs. White to O. A. Olsen (president of the General Conference of Seventh-day Adventists, 1888-1897) and other messages from her to the minis\""
     },
     {
@@ -3777,7 +3825,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3788,7 +3837,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -3811,7 +3861,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "lifetime edition",
-      "yearFrom": "its text carries no dateline",
+      "year": 1913,
+      "yearFrom": "EGWC 700.6, the series: \"Most of the pamphlets are dated. No. 1, 1903. No. 19, 1913.\" (the series' latest year; this number's own year not shown)",
       "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
     },
     {
@@ -5509,8 +5560,15 @@
       "rule": "first publication stated in its text, in the author's lifetime",
       "year": 1868,
       "yearFrom": "SPCR 1.10: ly unite and stand together in the work of preparation.—The Review and Herald, March 17, 1868.",
-      "evidence": "the article's own credit line: The Review and Herald, March 17, 1868; SPCR 1.13 \"January 1969\" is the printing; no later change stated",
-      "printing": 1969
+      "evidence": "the article's own credit line: The Review and Herald, March 17, 1868; SPCR 1.13 \"January 1969\" is the printing; no later change stated; set apart and left out wherever the list is read: the 1969 imprint of the Ellen G. White Estate (SPCR 1.11 to SPCR 1.13)",
+      "printing": 1969,
+      "apparatus": [
+        {
+          "from": "695.14",
+          "to": "695.16",
+          "what": "the 1969 imprint of the Ellen G. White Estate"
+        }
+      ]
     },
     {
       "id": 696,
@@ -5850,9 +5908,10 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "later printing, later apparatus set apart",
-      "year": 1961,
-      "yearFrom": "RWOI 1.13: \"June 19, 1961\"",
+      "year": 1887,
+      "yearFrom": "the text's own date, RWOI 1.1: \"In the Review of October 18, 1887, we took occasion to offer a few remarks\" (the article answers that number; the printing's year, 1961, is RWOI 1.13 \"June 19, 1961\")",
       "evidence": "RWOI 1.13: \"June 19, 1961\" (the printing's date); front matter: the title and \"by Uriah Smith\" only; the text is his Review reply of 1887-88, no later change stated; set apart and left out wherever the list is read: the 1961 imprint of Ellen G. White Publications (RWOI 1.11 to RWOI 1.13)",
+      "printing": 1961,
       "apparatus": [
         {
           "from": "727.14",
@@ -6843,7 +6902,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "pioneer-era item (owner, q228)",
-      "yearFrom": "none in the book",
+      "year": 1889,
+      "yearFrom": "931.3: \"1889 Year Book\"",
       "evidence": "the Fundamental Principles as the 1889 Year Book printed them; the owner ruled it in (q228)"
     },
     {
@@ -6877,7 +6937,12 @@
       "rule": "pioneer-era item (owner, q228)",
       "year": 1886,
       "yearFrom": "934.4: \"1886.\"",
-      "evidence": "934.4: \"1886.\" (the title page, Imprimerie Polyglotte, Basle); HSFM 3.1: its preface tells of the European Council's request; the owner ruled it in (q228)",
+      "evidence": "934.4: \"1886.\" (the title page, Imprimerie Polyglotte, Basle); HSFM 3.1: its preface tells of the European Council's request; the owner ruled it in (q228); set apart and left out wherever the list is read: a CD-ROM editor's note (934.839 to 934.839); a CD-ROM editor's note (934.842 to 934.842); a CD-ROM editor's note (934.1067 to 934.1067)",
+      "apparatus": [
+        { "from": "934.839", "to": "934.839", "what": "a CD-ROM editor's note" },
+        { "from": "934.842", "to": "934.842", "what": "a CD-ROM editor's note" },
+        { "from": "934.1067", "to": "934.1067", "what": "a CD-ROM editor's note" }
+      ],
       "overlap": {
         "code": "HS",
         "pages": [
@@ -6897,7 +6962,8 @@
       "rule": "first publication stated in its text, in the author's lifetime",
       "year": 1854,
       "yearFrom": "935.3: Note: This brief list of beliefs was in the masthead of the Review and Herald in 1854, Vol. VI, No. 1-18, (the text's own statement)",
-      "evidence": "its text states 1854; the beliefs printed in the Review and Herald masthead in 1854; the front matter states no later hand"
+      "evidence": "its text states 1854; the beliefs printed in the Review and Herald masthead in 1854; the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (935.3 to 935.3)",
+      "apparatus": [{ "from": "935.3", "to": "935.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 936,
@@ -7531,8 +7597,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1893,
       "yearFrom": "GCB/GCDB: \"General Conference Bulletin Articles (1893-1903)\"",
-      "evidence": "items dated  to ",
-      "until": "1923-05-12"
+      "evidence": "items dated  to ; set apart and left out wherever the list is read: a CD-ROM editor's note (996.2 to 996.2)",
+      "until": "1923-05-12",
+      "apparatus": [{ "from": "996.2", "to": "996.2", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 998,
@@ -7596,7 +7663,11 @@
       "rule": "lifetime edition",
       "year": 1843,
       "yearFrom": "1003.6: \"SECOND ADVENT LIBRARY. NO. XXXIX. DECEMBER 1, 1843.\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1003.187 to 1003.187); a CD-ROM editor's note (1003.196 to 1003.196)",
+      "apparatus": [
+        { "from": "1003.187", "to": "1003.187", "what": "a CD-ROM editor's note" },
+        { "from": "1003.196", "to": "1003.196", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1005,
@@ -7679,7 +7750,8 @@
       "rule": "lifetime edition",
       "year": 1843,
       "yearFrom": "LBH 1.1: \"CLEVELAND, Dec. 5th, 1843\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1012.14 to 1012.14)",
+      "apparatus": [{ "from": "1012.14", "to": "1012.14", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1013,
@@ -7930,7 +8002,8 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1888,
       "yearFrom": "the text's own latest date, 1034.1168: \"St. Charles, Mich., Feb. 6, 1888. Having recently had the o\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1034.4 to 1034.4)",
+      "apparatus": [{ "from": "1034.4", "to": "1034.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1035,
@@ -7954,7 +8027,8 @@
       "rule": "lifetime edition",
       "year": 1846,
       "yearFrom": "1036.16: \"Fairhaven, August 1846\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1036.3 to 1036.3)",
+      "apparatus": [{ "from": "1036.3", "to": "1036.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1037,
@@ -7977,7 +8051,8 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1847,
       "yearFrom": "the text's own latest date, SC3 126.1: \"telligence is recorded in the same paper with D.B. Wyatt’s, Sept. 9, 1847 See also April 28, page 38\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1872-03-19); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1847, in the author's lifetime (died 1872-03-19); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1038.3 to 1038.3)",
+      "apparatus": [{ "from": "1038.3", "to": "1038.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1039,
@@ -8319,7 +8394,8 @@
       "rule": "lifetime edition",
       "year": 1855,
       "yearFrom": "1069.5: \"PUBLISHED AT THE ADVENT REVIEW OFFICE. 1855.\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1069.12 to 1069.12)",
+      "apparatus": [{ "from": "1069.12", "to": "1069.12", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1070,
@@ -8499,8 +8575,12 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1892,
       "yearFrom": "issues dated 1892-01-07 to 1892-12-22 (each item's dateline); volume header: AMS January 7,  1892, page 1: \"1892\"",
-      "evidence": "items dated 1892-01-07 to 1892-12-22",
-      "until": "1923-05-12"
+      "evidence": "items dated 1892-01-07 to 1892-12-22; set apart and left out wherever the list is read: a CD-ROM editor's note (1084.749 to 1084.749); a CD-ROM editor's note (1084.874 to 1084.874)",
+      "until": "1923-05-12",
+      "apparatus": [
+        { "from": "1084.749", "to": "1084.749", "what": "a CD-ROM editor's note" },
+        { "from": "1084.874", "to": "1084.874", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1085,
@@ -8559,8 +8639,9 @@
       "author": "George Ide Butler",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1887,
+      "yearFrom": "the latest year its text names, ChSa 114.1: \"Andrews' History of the Sabbath, pp. 347, 348, ed. 1887\" (the text's date, not a printing year; Butler died 1918)",
       "evidence": "ChSa 3: Preface, signed 1089.14: \"-George I. Butler.\"; its text carries no dateline; no later hand in the front matter"
     },
     {
@@ -9011,8 +9092,9 @@
       "author": "Stephen Nelson Haskell",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1848,
+      "yearFrom": "the latest year its text names, CIS 363.2: \"In 1848 occurred one of the greatest upheavals\" (the text's date, not a printing year; Haskell died 1922)",
       "evidence": "CIS 5: \"Author’s Preface\"; its text carries no dateline; no later hand in the front matter"
     },
     {
@@ -9146,6 +9228,7 @@
       "year": 1905,
       "yearFrom": "GSAM 568.14: \"1905: The Great Second Advent Movement published\" (the 1992 appendix's key dates; Loughborough died 1924)",
       "evidence": "GSAM 3.1, Loughborough's own preface; the 1992 Adventist Pioneer Library matter states no change to his text (GSAM 12.1: \"this new edition\"); set apart and left out wherever the list is read: the 1992 Biographical Sketch, \"Why Republish?\", notes and the Adventist Pioneer Library Committee's foreword (GSAM 5 to GSAM 12.7); Appendices B and C, the 1992 key dates and observations (GSAM 567 to GSAM 572)",
+      "printing": 1992,
       "apparatus": [
         {
           "from": "GSAM 5",
@@ -9157,8 +9240,7 @@
           "to": "GSAM 572",
           "what": "Appendices B and C, the 1992 key dates and observations"
         }
-      ],
-      "printing": 1992
+      ]
     },
     {
       "id": 1141,
@@ -9183,14 +9265,15 @@
       "rule": "later printing, later apparatus set apart",
       "year": 1846,
       "yearFrom": "1142.13: \"Cincinnati, Saturday, February 7, 1846. by O.R.L. CROSIER\" (the Day-Star Extra's own dateline)",
-      "evidence": "Crosier's Day-Star Extra article (Crosier died 1913); the only later words, the CD-ROM edition's \"Endorsements\" (1142.4: \"[CD-ROM Editor's Note: These \\\"Endorsements\\\" are from ...]\"), stand before the article and are set apart: the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article (LOM, page 36 to LOM, page 36.4)",
+      "evidence": "Crosier's Day-Star Extra article (Crosier died 1913); the only later words, the CD-ROM edition's \"Endorsements\" (1142.4: \"[CD-ROM Editor's Note: These \\\"Endorsements\\\" are from ...]\"), stand before the article and are set apart: the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article (LOM, page 36 to LOM, page 36.4); set apart and left out wherever the list is read: the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article (LOM, page 36 to LOM, page 36.4); a CD-ROM editor's note (1142.4 to 1142.4)",
       "until": "1913",
       "apparatus": [
         {
           "from": "1142.3",
           "to": "1142.10",
           "what": "the \"Endorsements\" quoted from A. L. White's 1985 biography and A Word to the Little Flock, before the article"
-        }
+        },
+        { "from": "1142.4", "to": "1142.4", "what": "a CD-ROM editor's note" }
       ]
     },
     {
@@ -9275,11 +9358,10 @@
       "title": "The Judgment. Its Events and Their Order",
       "author": "John Nevins Andrews",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "later printing, later apparatus set apart",
+      "ruling": "doubtful-out",
+      "rule": "lifetime first publication not shown",
       "yearFrom": "none in the book",
-      "evidence": "JEO 4.1, a later note \"THE AUTHOR\": \"John Nevins Andrews (1829-1883) became a minister at the age of 21\" (it gives his death year, so this printing is later); it says nothing of the text; the text's own latest date is 1840; set apart and left out wherever the list is read: the later note \"THE AUTHOR\" (JEO 4 to JEO 4.3)",
-      "apparatus": [{ "from": "JEO 4", "to": "JEO 4.3", "what": "the later note \"THE AUTHOR\"" }]
+      "evidence": "no year in its front matter; the only dates its text carries are historical (the latest, JEO 55.2, \"August 11, 1840\", the date a prophecy was fulfilled, not the writing); JEO 4.1, a later note \"THE AUTHOR\", gives Andrews's death (1829-1883), so this printing is later and no lifetime first publication is shown"
     },
     {
       "id": 1150,
@@ -9339,7 +9421,12 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1900,
       "yearFrom": "the text's own latest date, MON 36.2: \"lso the United States as one of these “kings of the East.” 7February 27, 1900, Washington correspond\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1900, in the author's lifetime (died 1923-05-12); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1156.84 to 1156.84); a CD-ROM editor's note (1156.90 to 1156.90); a CD-ROM editor's note (1156.99 to 1156.99)",
+      "apparatus": [
+        { "from": "1156.84", "to": "1156.84", "what": "a CD-ROM editor's note" },
+        { "from": "1156.90", "to": "1156.90", "what": "a CD-ROM editor's note" },
+        { "from": "1156.99", "to": "1156.99", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1158,
@@ -9516,7 +9603,8 @@
       "rule": "lifetime edition",
       "year": 1887,
       "yearFrom": "1172.10: \"Copyright, 1887, BY ALONZO T. JONES. ALL RIGHTS RESERVED.\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1172.8 to 1172.8)",
+      "apparatus": [{ "from": "1172.8", "to": "1172.8", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1173,
@@ -9917,8 +10005,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1886,
       "yearFrom": "issues dated 1886-01-07 to 1886-12-30 (each item's dateline); volume header: SITI January 7,  1886, page 4: \"1886\"",
-      "evidence": "items dated 1886-01-07 to 1886-12-30",
-      "until": "1923-05-12"
+      "evidence": "items dated 1886-01-07 to 1886-12-30; set apart and left out wherever the list is read: a CD-ROM editor's note (1206.1799 to 1206.1799)",
+      "until": "1923-05-12",
+      "apparatus": [{ "from": "1206.1799", "to": "1206.1799", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1207,
@@ -9956,8 +10045,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1888,
       "yearFrom": "issues dated 1888-01-06 to 1888-10-26 (each item's dateline); volume header: SITI January 6,  1888, page 7: \"1888\"",
-      "evidence": "items dated 1888-01-06 to 1888-10-26",
-      "until": "1923-05-12"
+      "evidence": "items dated 1888-01-06 to 1888-10-26; set apart and left out wherever the list is read: a CD-ROM editor's note (1209.631 to 1209.631)",
+      "until": "1923-05-12",
+      "apparatus": [{ "from": "1209.631", "to": "1209.631", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1210,
@@ -10250,8 +10340,9 @@
       "author": "Stephen Nelson Haskell",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1877,
+      "yearFrom": "the latest year its text names, SDP 247.3: \"In the Russo-Turkish war of 1877\" (the text's date, not a printing year; the index's numbers set aside; Haskell died 1922)",
       "evidence": "SDP 3: \"AUTHOR’S PREFACE\"; its text carries no dateline; no later hand in the front matter"
     },
     {
@@ -10470,7 +10561,12 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1888,
       "yearFrom": "the text's own latest date, VNR 5.4: \"result will be to disfranchise them.”—Christian Statesman, February 21, 1888.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1923-05-12); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1258.174 to 1258.174); a CD-ROM editor's note (1258.258 to 1258.258); a CD-ROM editor's note (1258.313 to 1258.313)",
+      "apparatus": [
+        { "from": "1258.174", "to": "1258.174", "what": "a CD-ROM editor's note" },
+        { "from": "1258.258", "to": "1258.258", "what": "a CD-ROM editor's note" },
+        { "from": "1258.313", "to": "1258.313", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1259,
@@ -10709,7 +10805,8 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1888,
       "yearFrom": "the text's own latest date, QUAN 1.3: \"e uninspired?” To this Elder Smith replied in the issue for March 13, 1888:\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1888, in the author's lifetime (died 1903-03-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1278.4 to 1278.4)",
+      "apparatus": [{ "from": "1278.4", "to": "1278.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1279,
@@ -10757,7 +10854,8 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1897,
       "yearFrom": "the text's own latest date, 1282.4: \"ates this material originated in the The Review and Herald, August 10, 1897. It is uncertain when it\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1897, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1897, in the author's lifetime (died 1903-03-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1282.4 to 1282.4)",
+      "apparatus": [{ "from": "1282.4", "to": "1282.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1283,
@@ -10916,8 +11014,9 @@
       "author": "William Miller",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
+      "rule": "a year its own text states, in the author's lifetime; printing year not shown",
+      "year": 1843,
+      "yearFrom": "the latest year its text names, ESH 17.1: \"by this calculation find that A. D. 1843 the vision will be accomplished\" (a year it looks forward to, so the text is older; Miller died 1849)",
       "evidence": "ESH 3: INTRODUCTION, signed ESH 6.3: \"William Miller.\"; its text carries no dateline; no later hand in the front matter"
     },
     {
@@ -10987,8 +11086,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1889,
       "yearFrom": "GCB/GCDB, page 1: \"General Conference Bulletin Articles (1889-1903)\"",
-      "evidence": "items dated  to ",
-      "until": "1916-05-28"
+      "evidence": "items dated  to ; set apart and left out wherever the list is read: a CD-ROM editor's note (1302.3 to 1302.3)",
+      "until": "1916-05-28",
+      "apparatus": [{ "from": "1302.3", "to": "1302.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1303,
@@ -11112,7 +11212,8 @@
       "rule": "lifetime edition",
       "year": 1881,
       "yearFrom": "KSDPR 2.3: \"Entered according to Act of Congress, in the year 1881, by Uriah Smith, in the Office of the Librarian of Congress, at Washington.\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1313.11 to 1313.11)",
+      "apparatus": [{ "from": "1313.11", "to": "1313.11", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1314,
@@ -11263,7 +11364,8 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1858,
       "yearFrom": "the text's own latest date, POUS 131: \"Lane, on the death of their little Child, Francis M. Lane, July 25, 1858134 Passed Away135 Ode136 O\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1858, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1858, in the author's lifetime (died 1903-03-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1327.4 to 1327.4)",
+      "apparatus": [{ "from": "1327.4", "to": "1327.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1328,
@@ -11275,7 +11377,14 @@
       "rule": "lifetime edition",
       "year": 1871,
       "yearFrom": "none in the book",
-      "evidence": "PSAS iii.1: her own preface, \"I have also been requested to publish in connection therewith, a collection of my own poetical efforts. This is the immediate occasion of the appearance of the present volume\"; the year 1871 is external (the Battle Creek printing named in Encyclopedia of Seventh-day Adventists, \"Smith, Annie Rebekah\")"
+      "evidence": "PSAS iii.1: her own preface, \"I have also been requested to publish in connection therewith, a collection of my own poetical efforts. This is the immediate occasion of the appearance of the present volume\"; the year 1871 is external (the Battle Creek printing named in Encyclopedia of Seventh-day Adventists, \"Smith, Annie Rebekah\"); set apart and left out wherever the list is read: a later biographical note on Uriah Smith (1832-1903) (PSAS 150.6 to 1328.1067)",
+      "apparatus": [
+        {
+          "from": "1328.1066",
+          "to": "1328.1067",
+          "what": "a later biographical note on Uriah Smith (1832-1903)"
+        }
+      ]
     },
     {
       "id": 1329,
@@ -11428,7 +11537,8 @@
       "rule": "a year its own text states, in the author's lifetime; printing year not shown",
       "year": 1898,
       "yearFrom": "1342.6: [CD-ROM Editor’s Note: This 1898 work is a close revision of the 1896 work “Is Sunday Called the Sabbath in the New Testament?”] (the text's own statement)",
-      "evidence": "its text states 1898; a close revision of his 1896 work; the front matter states no later hand"
+      "evidence": "its text states 1898; a close revision of his 1896 work; the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1342.6 to 1342.6)",
+      "apparatus": [{ "from": "1342.6", "to": "1342.6", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1343,
@@ -11931,14 +12041,16 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "later printing, later apparatus set apart",
-      "yearFrom": "none in the book",
-      "evidence": "1387.5: \"By W. W. PRESCOTT\"; its own introductory note; W. W. Prescott died 1944; set apart and left out wherever the list is read: the CD-ROM editor's note on the missing index (1387.3110 to 1387.3110)",
+      "year": 1919,
+      "yearFrom": "1387.4: \"[First edition: A Series of Bible Studies Covering the Doctrines of the Scriptures ... held in Washington, D. C., from July 20 to August 9, 1919]\" (W. W. Prescott died 1944)",
+      "evidence": "1387.5: \"By W. W. PRESCOTT\"; its own introductory note; W. W. Prescott died 1944; set apart and left out wherever the list is read: the CD-ROM editor's note on the missing index (1387.3110 to 1387.3110); a CD-ROM editor's note (1387.10 to 1387.10)",
       "apparatus": [
         {
           "from": "1387.3110",
           "to": "1387.3110",
           "what": "the CD-ROM editor's note on the missing index"
-        }
+        },
+        { "from": "1387.10", "to": "1387.10", "what": "a CD-ROM editor's note" }
       ]
     },
     {
@@ -12129,7 +12241,8 @@
       "rule": "lifetime edition",
       "year": 1929,
       "yearFrom": "1409.10: \"Copyright 1929, Review and Herald Publishing Association\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: the CD-ROM release note (1409.12 to 1409.12)",
+      "apparatus": [{ "from": "1409.12", "to": "1409.12", "what": "the CD-ROM release note" }]
     },
     {
       "id": 1410,
@@ -12566,7 +12679,11 @@
       "rule": "lifetime edition",
       "year": 1840,
       "yearFrom": "1456.10: \"Entered, according to Act of Congress, in the year 1840, By WILLIAM CLARK, In the Clerk’s Office of the District Court of Massachusetts.\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1456.5 to 1456.5); a CD-ROM editor's note (1456.16 to 1456.16)",
+      "apparatus": [
+        { "from": "1456.5", "to": "1456.5", "what": "a CD-ROM editor's note" },
+        { "from": "1456.16", "to": "1456.16", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1457,
@@ -12694,7 +12811,8 @@
       "rule": "text dated in the author's lifetime; printing year not shown",
       "year": 1850,
       "yearFrom": "the text's own latest date, OFH1 129.2: \"imony which cannot be easily invalidated.” - Advent Herald, March 2, 1850.\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
+      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1850, in the author's lifetime (died 1881-08-06); the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1469.4 to 1469.4)",
+      "apparatus": [{ "from": "1469.4", "to": "1469.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1470,
@@ -12807,8 +12925,9 @@
       "author": "Joseph Harvey Waggoner",
       "kind": "book",
       "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
-      "yearFrom": "none in the book",
+      "rule": "lifetime edition",
+      "year": 1875,
+      "yearFrom": "1479.6: \"BATTLE CREEK, MICH.; 1875.\" (its imprint; J. H. Waggoner died 1889)",
       "evidence": "RTSB 3: PREFACE, signed 1479.15: \"J. H. W.\"; its text carries no dateline; no later hand in the front matter"
     },
     {
@@ -12913,7 +13032,8 @@
       "rule": "a year its own text states, in the author's lifetime; printing year not shown",
       "year": 1870,
       "yearFrom": "1489.19: J.W. August, 1870. (the text's own statement)",
-      "evidence": "its text states 1870; the front matter states no later hand"
+      "evidence": "its text states 1870; the front matter states no later hand; set apart and left out wherever the list is read: a CD-ROM editor's note (1489.8 to 1489.8)",
+      "apparatus": [{ "from": "1489.8", "to": "1489.8", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1490,
@@ -13557,8 +13677,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1891,
       "yearFrom": "issues dated 1891-11-09 to 1892-10-24 (each item's dateline); volume header: SITI, page 5: \"The Signs of the Times, Vol. 18 (1891, 1892)\"",
-      "evidence": "items dated 1891-11-09 to 1892-10-24",
-      "until": "1916-05-28"
+      "evidence": "items dated 1891-11-09 to 1892-10-24; set apart and left out wherever the list is read: a CD-ROM editor's note (1545.3 to 1545.3)",
+      "until": "1916-05-28",
+      "apparatus": [{ "from": "1545.3", "to": "1545.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1546,
@@ -13570,8 +13691,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1892,
       "yearFrom": "issues dated 1892-11-21 to 1893-10-23 (each item's dateline); volume header: SITI, page 36: \"The Signs of the Times, Vol. 19 (1892, 1893)\"",
-      "evidence": "items dated 1892-11-21 to 1893-10-23",
-      "until": "1916-05-28"
+      "evidence": "items dated 1892-11-21 to 1893-10-23; set apart and left out wherever the list is read: a CD-ROM editor's note (1546.3 to 1546.3)",
+      "until": "1916-05-28",
+      "apparatus": [{ "from": "1546.3", "to": "1546.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1547,
@@ -13583,8 +13705,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1893,
       "yearFrom": "issues dated 1893-11-13 to 1894-12-24 (each item's dateline); volume header: SITI, page 21: \"The Signs of the Times, Vol. 20 (1893, 1894)\"",
-      "evidence": "items dated 1893-11-13 to 1894-12-24",
-      "until": "1916-05-28"
+      "evidence": "items dated 1893-11-13 to 1894-12-24; set apart and left out wherever the list is read: a CD-ROM editor's note (1547.3 to 1547.3)",
+      "until": "1916-05-28",
+      "apparatus": [{ "from": "1547.3", "to": "1547.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1548,
@@ -13981,8 +14104,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1900,
       "yearFrom": "PTUK: \"The Present Truth [UK] Articles (1900)\"",
-      "evidence": "items dated  to ",
-      "until": "1944-01-21"
+      "evidence": "items dated  to ; set apart and left out wherever the list is read: a CD-ROM editor's note (1618.3 to 1618.3)",
+      "until": "1944-01-21",
+      "apparatus": [{ "from": "1618.3", "to": "1618.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1619,
@@ -14018,7 +14142,8 @@
       "rule": "lifetime edition",
       "year": 1908,
       "yearFrom": "SLOC 3: \"Sunday Legislation (1908?)\"",
-      "evidence": "the front matter dates the edition in the author's life"
+      "evidence": "the front matter dates the edition in the author's life; set apart and left out wherever the list is read: a CD-ROM editor's note (1622.3 to 1622.3)",
+      "apparatus": [{ "from": "1622.3", "to": "1622.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1623,
@@ -14030,8 +14155,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1895,
       "yearFrom": "issues dated 1895-12-02 to 1896-06-01 (each item's dateline); volume header: BEST, page 372: \"The Bible Echo Articles (1895, 1896)\"",
-      "evidence": "items dated 1895-12-02 to 1896-06-01",
-      "until": "1944-01-21"
+      "evidence": "items dated 1895-12-02 to 1896-06-01; set apart and left out wherever the list is read: a CD-ROM editor's note (1623.4 to 1623.4)",
+      "until": "1944-01-21",
+      "apparatus": [{ "from": "1623.4", "to": "1623.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1624,
@@ -14151,8 +14277,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1849,
       "yearFrom": "1636.8: \"PUBLISHED SEMI-MONTHLY VOL. I.-MIDDLETOWN, CONN, JULY, 1849.-NO. 1.\"",
-      "evidence": "issues  to ; editor line 1636.3: \"[CD-ROM Editor’s Note: In the originals the editor at times used a “pointing han\"; the corpus files this whole volume under S.N. Haskell, Wm. Ings, J.H. Durland",
-      "until": "1915-07-16"
+      "evidence": "issues  to ; editor line 1636.3: \"[CD-ROM Editor’s Note: In the originals the editor at times used a “pointing han\"; the corpus files this whole volume under S.N. Haskell, Wm. Ings, J.H. Durland; set apart and left out wherever the list is read: a CD-ROM editor's note (1636.3 to 1636.3)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1636.3", "to": "1636.3", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1637,
@@ -14164,7 +14291,12 @@
       "rule": "a Millerite paper, its issues dated",
       "year": 1845,
       "yearFrom": "issues dated 1845-04-17 to 1845-08-07 (each item's dateline); volume header: JUBST April 17,  1845, page 44: \"1845\"",
-      "evidence": "Samuel S. Snow's paper; issues 1845-04-17 to 1845-08-07"
+      "evidence": "Samuel S. Snow's paper; issues 1845-04-17 to 1845-08-07; set apart and left out wherever the list is read: a CD-ROM editor's note (1637.3 to 1637.3); a CD-ROM editor's note (1637.242 to 1637.242); a CD-ROM editor's note (1637.1408 to 1637.1408)",
+      "apparatus": [
+        { "from": "1637.3", "to": "1637.3", "what": "a CD-ROM editor's note" },
+        { "from": "1637.242", "to": "1637.242", "what": "a CD-ROM editor's note" },
+        { "from": "1637.1408", "to": "1637.1408", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1638,
@@ -14199,8 +14331,14 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1850,
       "yearFrom": "ADRE August 1850, page 1: \"1850\"",
-      "evidence": "issues  to ; editor line 1640.4: \"[CD-ROM Editor’s Note: The Advent Review was published the latter part of 1850. \"",
-      "until": "1915-07-16"
+      "evidence": "issues  to ; editor line 1640.4: \"[CD-ROM Editor’s Note: The Advent Review was published the latter part of 1850. \"; set apart and left out wherever the list is read: a CD-ROM editor's note (1640.4 to 1640.4); a CD-ROM editor's note (1640.199 to 1640.199); a CD-ROM editor's note (1640.528 to 1640.528); a CD-ROM editor's note (1640.957 to 1640.957)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1640.4", "to": "1640.4", "what": "a CD-ROM editor's note" },
+        { "from": "1640.199", "to": "1640.199", "what": "a CD-ROM editor's note" },
+        { "from": "1640.528", "to": "1640.528", "what": "a CD-ROM editor's note" },
+        { "from": "1640.957", "to": "1640.957", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1641,
@@ -14212,8 +14350,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1855,
       "yearFrom": "issues dated 1855-07-10 to 1856-03-27 (each item's dateline); volume header: ARSH, page 1: \"The Advent Review, and Sabbath Herald, Vol. 7 (1855-1856)\"",
-      "evidence": "issues 1855-07-10 to 1856-03-27; editor line 1641.6: \"James White\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1855-07-10 to 1856-03-27; editor line 1641.6: \"James White\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1641.4244 to 1641.4244)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1641.4244", "to": "1641.4244", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1642,
@@ -14225,8 +14364,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1854,
       "yearFrom": "issues dated 1854-08-15 to 1855-06-26 (each item's dateline); volume header: ARSH, page 1: \"The Advent Review, and Sabbath Herald, Vol. 6 (1854-1855)\"",
-      "evidence": "issues 1854-08-15 to 1855-06-26; editor line 1642.6: \"James White\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1854-08-15 to 1855-06-26; editor line 1642.6: \"James White\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1642.9502 to 1642.9502)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1642.9502", "to": "1642.9502", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1643,
@@ -14251,8 +14391,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1853,
       "yearFrom": "issues dated 1853-05-26 to 1854-01-10 (each item's dateline); volume header: ARSH, page 1: \"The Advent Review, and Sabbath Herald, Vol. 4 (1853-1854)\"",
-      "evidence": "issues 1853-05-26 to 1854-01-10; editor line 1644.6: \"James White\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1853-05-26 to 1854-01-10; editor line 1644.6: \"James White\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1644.1568 to 1644.1568)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1644.1568", "to": "1644.1568", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1645,
@@ -14264,8 +14405,13 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1852,
       "yearFrom": "issues dated 1852-05-06 to 1853-05-12 (each item's dateline); volume header: ARSH, page 1: \"The Advent Review, and Sabbath Herald, Vol. 3 (1852-1853)\"",
-      "evidence": "issues 1852-05-06 to 1853-05-12; editor line 1645.6: \"James White\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1852-05-06 to 1853-05-12; editor line 1645.6: \"James White\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1645.794 to 1645.794); a CD-ROM editor's note (1645.5650 to 1645.5650); a CD-ROM editor's note (1645.6788 to 1645.6788)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1645.794", "to": "1645.794", "what": "a CD-ROM editor's note" },
+        { "from": "1645.5650", "to": "1645.5650", "what": "a CD-ROM editor's note" },
+        { "from": "1645.6788", "to": "1645.6788", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1646,
@@ -14277,8 +14423,13 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1851,
       "yearFrom": "issues dated 1851-07-21 to 1852-03-23 (each item's dateline); volume header: ARSH, page 1: \"The Advent Review, and Sabbath Herald, Vol. 2 (1851-1852)\"",
-      "evidence": "issues 1851-07-21 to 1852-03-23; editor line 1646.4: \"[CD-ROM Editor’s Note: The first issue here of Vol. II, which was marked EXTRA t\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1851-07-21 to 1852-03-23; editor line 1646.4: \"[CD-ROM Editor’s Note: The first issue here of Vol. II, which was marked EXTRA t\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1646.4 to 1646.4); a CD-ROM editor's note (1646.15 to 1646.15); a CD-ROM editor's note (1646.50 to 1646.50)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1646.4", "to": "1646.4", "what": "a CD-ROM editor's note" },
+        { "from": "1646.15", "to": "1646.15", "what": "a CD-ROM editor's note" },
+        { "from": "1646.50", "to": "1646.50", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1647,
@@ -14338,7 +14489,8 @@
       "rule": "a Millerite paper, its issues dated",
       "year": 1840,
       "yearFrom": "issues dated 1840-03-20 to 1840-12-15 (each item's dateline); volume header: HST March 20,  1840, page 1: \"1840\"",
-      "evidence": "Joshua V. Himes's paper; issues 1840-03-20 to 1840-12-15"
+      "evidence": "Joshua V. Himes's paper; issues 1840-03-20 to 1840-12-15; set apart and left out wherever the list is read: a CD-ROM editor's note (1653.3528 to 1653.3528)",
+      "apparatus": [{ "from": "1653.3528", "to": "1653.3528", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1654,
@@ -14350,7 +14502,8 @@
       "rule": "a Millerite paper, its issues dated",
       "year": 1843,
       "yearFrom": "issues dated 1843-08-23 to 1844-01-31 (each item's dateline); volume header: HST August 23,  1843, page 1: \"1843\"",
-      "evidence": "Joshua V. Himes's paper; issues 1843-08-23 to 1844-01-31"
+      "evidence": "Joshua V. Himes's paper; issues 1843-08-23 to 1844-01-31; set apart and left out wherever the list is read: a CD-ROM editor's note (1654.2251 to 1654.2251)",
+      "apparatus": [{ "from": "1654.2251", "to": "1654.2251", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1655,
@@ -14374,7 +14527,8 @@
       "rule": "a Millerite paper, its issues dated",
       "year": 1842,
       "yearFrom": "issues dated 1842-09-21 to 1843-03-01 (each item's dateline); volume header: HST September 21,  1842, page 1: \"1842\"",
-      "evidence": "Joshua V. Himes's paper; issues 1842-09-21 to 1843-03-01"
+      "evidence": "Joshua V. Himes's paper; issues 1842-09-21 to 1843-03-01; set apart and left out wherever the list is read: a CD-ROM editor's note (1656.3276 to 1656.3276)",
+      "apparatus": [{ "from": "1656.3276", "to": "1656.3276", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1657,
@@ -14398,7 +14552,8 @@
       "rule": "a Millerite paper, its issues dated",
       "year": 1841,
       "yearFrom": "issues dated 1841-04-01 to 1842-03-15 (each item's dateline); volume header: HST April 1,  1841, page 1.1: \"Evidence from Scripture and History of the Second Coming of Christ about the year 1843, and of his personal reign of 1000 years, first published in 1833. By Wm. Miller.\"",
-      "evidence": "Joshua V. Himes's paper; issues 1841-04-01 to 1842-03-15"
+      "evidence": "Joshua V. Himes's paper; issues 1841-04-01 to 1842-03-15; set apart and left out wherever the list is read: a CD-ROM editor's note (1658.533 to 1658.533)",
+      "apparatus": [{ "from": "1658.533", "to": "1658.533", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1659,
@@ -14423,8 +14578,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1899,
       "yearFrom": "issues dated 1899-02-16 to 1899-03-16 (each item's dateline); volume header: 1660.4: \"[CD-ROM Editor’s Note: See “Summary of Bulletins Published” at beginning of Bulletins for a note about the 1899 Bulletin’s being Vol. 8.]\"",
-      "evidence": "issues 1899-02-16 to 1899-03-16; editor line 1660.4: \"[CD-ROM Editor’s Note: See “Summary of Bulletins Published” at beginning of Bull\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1899-02-16 to 1899-03-16; editor line 1660.4: \"[CD-ROM Editor’s Note: See “Summary of Bulletins Published” at beginning of Bull\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1660.4 to 1660.4)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1660.4", "to": "1660.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1661,
@@ -14462,8 +14618,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1889,
       "yearFrom": "issues dated 1889-10-18 to 1889-11-22 (each item's dateline); volume header: GCDB, page 1: \"General Conference Daily Bulletin, Vol. 3 (1889)\"",
-      "evidence": "issues 1889-10-18 to 1889-11-22; editor line 1663.4: \"[CD-ROM Editor’s Note: The following “Index by Authors” and “Index of Topics” oc\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1889-10-18 to 1889-11-22; editor line 1663.4: \"[CD-ROM Editor’s Note: The following “Index by Authors” and “Index of Topics” oc\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1663.4 to 1663.4)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1663.4", "to": "1663.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1664,
@@ -14488,8 +14645,9 @@
       "rule": "the author's articles in a periodical, each dated",
       "year": 1897,
       "yearFrom": "issues dated 1897-02-12 to 1897-03-08 (each item's dateline); volume header: GCDB February 12,  1897, page 1: \"1897\"",
-      "evidence": "items dated 1897-02-12 to 1897-03-08",
-      "until": "1923-05-12"
+      "evidence": "items dated 1897-02-12 to 1897-03-08; set apart and left out wherever the list is read: a CD-ROM editor's note (1665.4 to 1665.4)",
+      "until": "1923-05-12",
+      "apparatus": [{ "from": "1665.4", "to": "1665.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1666,
@@ -14527,8 +14685,17 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1909,
       "yearFrom": "issues dated 1909-05-14 to 1909-06-07 (each item's dateline); volume header: 1668.4: \"GENERAL CONFERENCE OFFICES THIRTY-SEVENTH SESSION May 13 to June 6, 1909 TAKOMA PARK, WASHINGTON, D. C\"",
-      "evidence": "issues 1909-05-14 to 1909-06-07",
-      "until": "1915-07-16"
+      "evidence": "issues 1909-05-14 to 1909-06-07; set apart and left out wherever the list is read: a CD-ROM editor's note (1668.6517 to 1668.6517); a CD-ROM editor's note (1668.6520 to 1668.6520); a CD-ROM editor's note (1668.6523 to 1668.6523); a CD-ROM editor's note (1668.6526 to 1668.6526); a CD-ROM editor's note (1668.6529 to 1668.6529); a CD-ROM editor's note (1668.6532 to 1668.6532); a CD-ROM editor's note (1668.6537 to 1668.6537)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1668.6517", "to": "1668.6517", "what": "a CD-ROM editor's note" },
+        { "from": "1668.6520", "to": "1668.6520", "what": "a CD-ROM editor's note" },
+        { "from": "1668.6523", "to": "1668.6523", "what": "a CD-ROM editor's note" },
+        { "from": "1668.6526", "to": "1668.6526", "what": "a CD-ROM editor's note" },
+        { "from": "1668.6529", "to": "1668.6529", "what": "a CD-ROM editor's note" },
+        { "from": "1668.6532", "to": "1668.6532", "what": "a CD-ROM editor's note" },
+        { "from": "1668.6537", "to": "1668.6537", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1669,
@@ -14540,8 +14707,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1903,
       "yearFrom": "issues dated 1903-03-30 to 1903-04-14 (each item's dateline); volume header: GCB, page 1: \"General Conference Bulletin, Vol. 5 (1903) [1903 Session]\"",
-      "evidence": "issues 1903-03-30 to 1903-04-14; editor line 1669.4: \"[CD-ROM Editor’s Note: Index of Authors was added in the reprint used as the sou\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1903-03-30 to 1903-04-14; editor line 1669.4: \"[CD-ROM Editor’s Note: Index of Authors was added in the reprint used as the sou\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1669.4 to 1669.4)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1669.4", "to": "1669.4", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1670,
@@ -14553,8 +14721,13 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1901,
       "yearFrom": "issues dated 1901-04-01 to 1902-10-01 (each item's dateline); volume header: GCB, page i: \"General Conference Bulletin, Vol. 4 (1901-1902) [includes 1901 Session Extras]\"",
-      "evidence": "issues 1901-04-01 to 1902-10-01; editor line 1670.4: \"[CD-ROM Editor’s Note: The following “Index by Authors” and “Index by Title” occ\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1901-04-01 to 1902-10-01; editor line 1670.4: \"[CD-ROM Editor’s Note: The following “Index by Authors” and “Index by Title” occ\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1670.4 to 1670.4); a CD-ROM editor's note (1670.1222 to 1670.1222); a CD-ROM editor's note (1670.12137 to 1670.12137)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1670.4", "to": "1670.4", "what": "a CD-ROM editor's note" },
+        { "from": "1670.1222", "to": "1670.1222", "what": "a CD-ROM editor's note" },
+        { "from": "1670.12137", "to": "1670.12137", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1671,
@@ -14631,8 +14804,12 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1865,
       "yearFrom": "issues dated 1865-12-05 to 1866-05-29 (each item's dateline); volume header: ARSH, page 1: \"Advent Review, and Sabbath Herald, Vol. 27 (1865-1866)\"",
-      "evidence": "issues 1865-12-05 to 1866-05-29; editor line 1676.6: \"James White\"",
-      "until": "1915-07-16"
+      "evidence": "issues 1865-12-05 to 1866-05-29; editor line 1676.6: \"James White\"; set apart and left out wherever the list is read: a CD-ROM editor's note (1676.3424 to 1676.3424); a CD-ROM editor's note (ARSH February 27,  1866, page 97.10 to ARSH February 27,  1866, page 97.10)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1676.3424", "to": "1676.3424", "what": "a CD-ROM editor's note" },
+        { "from": "1676.3728", "to": "1676.3728", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1677,
@@ -14683,8 +14860,9 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1863,
       "yearFrom": "issues dated 1863-12-01 to 1864-05-24 (each item's dateline); volume header: ARSH, page 1: \"Advent Review, and Sabbath Herald, Vol. 23 (1863-1864)\"",
-      "evidence": "issues 1863-12-01 to 1864-05-24",
-      "until": "1915-07-16"
+      "evidence": "issues 1863-12-01 to 1864-05-24; set apart and left out wherever the list is read: a CD-ROM editor's note (ARSH January 19,  1864, page 62.1 to ARSH January 19,  1864, page 62.1)",
+      "until": "1915-07-16",
+      "apparatus": [{ "from": "1680.2257", "to": "1680.2257", "what": "a CD-ROM editor's note" }]
     },
     {
       "id": 1681,
@@ -14709,8 +14887,13 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1862,
       "yearFrom": "issues dated 1862-12-02 to 1863-05-26 (each item's dateline); volume header: ARSH, page 1: \"Advent Review, and Sabbath Herald, Vol. 21 (1862-1863)\"",
-      "evidence": "issues 1862-12-02 to 1863-05-26; editor line 1682.6: \"James White\"; the corpus files this whole volume under James Springer White",
-      "until": "1915-07-16"
+      "evidence": "issues 1862-12-02 to 1863-05-26; editor line 1682.6: \"James White\"; the corpus files this whole volume under James Springer White; set apart and left out wherever the list is read: a CD-ROM editor's note (1682.1914 to 1682.1914); a CD-ROM editor's note (1682.2208 to 1682.2208); a CD-ROM editor's note (1682.1613 to 1682.1613)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1682.1914", "to": "1682.1914", "what": "a CD-ROM editor's note" },
+        { "from": "1682.2208", "to": "1682.2208", "what": "a CD-ROM editor's note" },
+        { "from": "1682.1613", "to": "1682.1613", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1683,
@@ -14722,8 +14905,15 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1862,
       "yearFrom": "issues dated 1862-06-03 to 1862-11-25 (each item's dateline); volume header: ARSH, page 1: \"Advent Review, and Sabbath Herald, Vol. 20 (1862)\"",
-      "evidence": "issues 1862-06-03 to 1862-11-25; editor line 1683.6: \"James White\"; the corpus files this whole volume under James Springer White",
-      "until": "1915-07-16"
+      "evidence": "issues 1862-06-03 to 1862-11-25; editor line 1683.6: \"James White\"; the corpus files this whole volume under James Springer White; set apart and left out wherever the list is read: a CD-ROM editor's note (1683.3275 to 1683.3275); a CD-ROM editor's note (1683.3339 to 1683.3339); a CD-ROM editor's note (1683.3341 to 1683.3341); a CD-ROM editor's note (1683.4759 to 1683.4759); a CD-ROM editor's note (1683.5019 to 1683.5019)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1683.3275", "to": "1683.3275", "what": "a CD-ROM editor's note" },
+        { "from": "1683.3339", "to": "1683.3339", "what": "a CD-ROM editor's note" },
+        { "from": "1683.3341", "to": "1683.3341", "what": "a CD-ROM editor's note" },
+        { "from": "1683.4759", "to": "1683.4759", "what": "a CD-ROM editor's note" },
+        { "from": "1683.5019", "to": "1683.5019", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1684,
@@ -14735,8 +14925,16 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1861,
       "yearFrom": "issues dated 1861-12-03 to 1862-05-27 (each item's dateline); volume header: ARSH, page 1: \"Advent Review, and Sabbath Herald, Vol. 19 (1861-1862)\"",
-      "evidence": "issues 1861-12-03 to 1862-05-27; editor line 1684.6: \"James White\"; the corpus files this whole volume under James Springer White",
-      "until": "1915-07-16"
+      "evidence": "issues 1861-12-03 to 1862-05-27; editor line 1684.6: \"James White\"; the corpus files this whole volume under James Springer White; set apart and left out wherever the list is read: a CD-ROM editor's note (1684.3184 to 1684.3184); a CD-ROM editor's note (1684.5840 to 1684.5840); a CD-ROM editor's note (1684.6400 to 1684.6400); a CD-ROM editor's note (1684.6753 to 1684.6753); a CD-ROM editor's note (1684.7030 to 1684.7030); a CD-ROM editor's note (1684.7370 to 1684.7370)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1684.3184", "to": "1684.3184", "what": "a CD-ROM editor's note" },
+        { "from": "1684.5840", "to": "1684.5840", "what": "a CD-ROM editor's note" },
+        { "from": "1684.6400", "to": "1684.6400", "what": "a CD-ROM editor's note" },
+        { "from": "1684.6753", "to": "1684.6753", "what": "a CD-ROM editor's note" },
+        { "from": "1684.7030", "to": "1684.7030", "what": "a CD-ROM editor's note" },
+        { "from": "1684.7370", "to": "1684.7370", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1685,
@@ -14748,8 +14946,14 @@
       "rule": "paper of the pioneer line (owner, q227)",
       "year": 1861,
       "yearFrom": "issues dated 1861-05-21 to 1861-11-26 (each item's dateline); volume header: ARSH, page 1: \"Advent Review, and Sabbath Herald, Vol. 18 (1861)\"",
-      "evidence": "issues 1861-05-21 to 1861-11-26; editor line 1685.6: \"James White\"; the corpus files this whole volume under James Springer White",
-      "until": "1915-07-16"
+      "evidence": "issues 1861-05-21 to 1861-11-26; editor line 1685.6: \"James White\"; the corpus files this whole volume under James Springer White; set apart and left out wherever the list is read: a CD-ROM editor's note (1685.1333 to 1685.1333); a CD-ROM editor's note (1685.3589 to 1685.3589); a CD-ROM editor's note (1685.7128 to 1685.7128); a CD-ROM editor's note (1685.7369 to 1685.7369)",
+      "until": "1915-07-16",
+      "apparatus": [
+        { "from": "1685.1333", "to": "1685.1333", "what": "a CD-ROM editor's note" },
+        { "from": "1685.3589", "to": "1685.3589", "what": "a CD-ROM editor's note" },
+        { "from": "1685.7128", "to": "1685.7128", "what": "a CD-ROM editor's note" },
+        { "from": "1685.7369", "to": "1685.7369", "what": "a CD-ROM editor's note" }
+      ]
     },
     {
       "id": 1686,
@@ -17113,11 +17317,11 @@
       "title": "The Divine-Human Family",
       "author": "William Warren Prescott",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
+      "ruling": "doubtful-out",
+      "rule": "a later hand: the edition adds others' words",
       "year": 1895,
       "yearFrom": "the text's own latest date, DHF 8.3: \"gifts for men (1888 Materials, p. 1455.2; Letter 86, 1895, September 25, 1895 to Edson White).\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1895, in the author's lifetime (died 1944-01-21); the front matter states no later hand"
+      "evidence": "DHF 9.4: \"Quotes from Ellen White's writings are supplied with current references in brackets.\" and DHF 11.7 \"[begins at:] {February 15, 1895 N/A, GCB 158.1}\": a later editor's bracketed matter through Prescott's 1895 sermons, with its own preface DHF 3 to DHF 11.10"
     },
     {
       "id": 14666,
