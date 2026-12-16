@@ -81,18 +81,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"be fulfilled.” Matt. 5:18."',
   },
   {
-    page: 231,
-    read: 'chap. 4',
-    chosen: 'chap. 4',
-    saw: '"— Maclaine\'s Mosheim, cent. 2, part 2, chap. 4, paragraphs 2, 5.": a chapter of another work',
-  },
-  {
-    page: 233,
-    read: 'chap. 5',
-    chosen: 'chap. 5',
-    saw: '"as Polydorus mentions in book 6, chap. 5.": a chapter of another work',
-  },
-  {
     page: 273,
     read: '13:13',
     chosen: '13:13',
@@ -130,12 +118,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"belief of the truth.” 2 Thess. 2:13." (a speck over the e)',
   },
   {
-    page: 402,
-    read: '',
-    chosen: 'chap. 26',
-    saw: '"— Coleman\'s Ancient Christianity Exemplified, chap. 26, sec. 2.": a chapter of another work',
-  },
-  {
     page: 404,
     read: '1 Thess. 5:16',
     chosen: '1 Thess. 5:16',
@@ -146,12 +128,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Rev. 9:16, 17',
     chosen: 'Rev. 9:16, 17',
     saw: '"Under the sixth trumpet (Rev. 9:16, 17)"',
-  },
-  {
-    page: 422,
-    read: 'chap. 46',
-    chosen: 'chap. 46',
-    saw: '"— Milman\'s Gibbon\'s Rome, chap. 46.": a chapter of another work',
   },
   {
     page: 429,
@@ -226,12 +202,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: '2 Thess. 2:3',
     chosen: '2 Thess. 2:3',
     saw: '"the man of sin" (2 Thess. 2:3)',
-  },
-  {
-    page: 77,
-    read: '',
-    chosen: 'Dan. 7:9, 10',
-    saw: '"Dan. 7:9, 10." under the quotation; tesseract lost it',
   },
   {
     page: 95,
@@ -991,7 +961,7 @@ export const TEXT_FIXES: readonly TextFix[] = [
   },
   {
     page: 402,
-    wrong: 'Exemplified, chap. 26 set. 2.',
+    wrong: 'Exemplified, chap. 26, set. 2.',
     right: 'Exemplified, chap. 26, sec. 2.',
     saw: '"— Coleman\'s Ancient Christianity Exemplified, chap. 26, sec. 2."',
   },
@@ -1074,12 +1044,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: '"Read Matt. 21:38-43; 23:32-38; 27:25." (OCR read 27:25 as 27325)',
   },
   {
-    page: 165,
-    wrong: 'Rom. Acts 2:24; 8:11.',
-    right: 'Rom. 8:11; Acts 2:24.',
-    saw: '"Rom. 8:11; Acts 2:24." (settling set Acts 2:24 inside "Rom. 8:11")',
-  },
-  {
     page: 483,
     wrong: 'John Prov. 3:26; 17:11; Prov..3:26; Ps. 91;',
     right: 'John 17:11; Prov. 3:26; Ps. 91;',
@@ -1135,7 +1099,7 @@ export const TEXT_FIXES: readonly TextFix[] = [
   },
   {
     page: 407,
-    wrong: 'part chap. 3 2, chap. 3, par. I.',
+    wrong: 'part 2, chap. 3, par. I.',
     right: 'part 2, chap. 3, par. 1.',
     saw: '"Ecclesiastical History, cent. 4, part 2, chap. 3, par. 1."',
   },
@@ -1902,11 +1866,6 @@ export interface UnreadLook {
 
 /** The citations left as text, each a misprint the page image shows. */
 export const UNREAD_LOOKS: readonly UnreadLook[] = [
-  {
-    page: 422,
-    printed: 'chap. 46',
-    saw: '"— Milman\'s Gibbon\'s Rome, chap. 46.": a chapter of Gibbon, which the reader takes for a relative chapter of Revelation 9 and finds no such chapter',
-  },
   {
     page: 513,
     printed: '2 Peter 4:7',

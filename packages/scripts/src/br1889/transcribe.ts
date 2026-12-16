@@ -343,6 +343,14 @@ export const cleanCitations = (text: string): string =>
     .replace(/(\d)\s*~\s*(?=\d)/g, '$1-')
     .replace(/(^|[\s;(])z (?=(?:Sam|Kings|Chron|Cor|Thess|Tim|Peter|John)\.? \d)/g, '$12 ')
     .replace(
+      /(^|[\s;(”"’])[lTJt|\]] (?=[1-3] (?:Sam|Kings|Chron|Cor|Thess|Tim|Peter|John)\.? ?\d{1,3}\s?:)/gu,
+      '$1',
+    )
+    .replace(
+      /(^|[\s;(”"’])[lTJt|\]] (?=(?:Sam|Kings|Chron|Cor|Thess|Tim|Peter|John)\.? ?\d{1,3}\s?:)/gu,
+      '$11 ',
+    )
+    .replace(
       /(\d) [35] (?=(?!(?:Sam|Kings|Chron|Cor|Thess|Tim|Peter|John)\b)[A-Z][a-z]+\.? \d{1,3}\s*:)/g,
       '$1; ',
     )

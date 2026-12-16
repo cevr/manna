@@ -1217,13 +1217,7 @@ export const EXPLAINED: readonly Explained[] = [
   { page: 422, token: 'chap. 46', why: `${OTHER_WORK}: Gibbon's Rome, chap. 46` },
   { page: 423, token: 'chap. 57', why: `${OTHER_WORK}: Gibbon's Rome, chap. 57` },
   { page: 424, token: 'chap. 57', why: `${OTHER_WORK}: Gibbon's Rome, chap. 57` },
-  {
-    page: 22,
-    kind: 'book named in words',
-    token: 'chap. 3 → Romans 3:1',
-    owed: true,
-    why: 'WRONG: the page prints Gibbon\'s Decline and Fall, chap. 3, par. 37 (place-crops/p23-chap3par37.png); the reader anchors "chap. 3" to "the Romans" in the quotation\'s first words (its rule 3, a book named in words). The format cannot stop it; the reader is to be fixed (cite-named-book)',
-  },
+
   {
     page: 51,
     kind: 'book named in words',
