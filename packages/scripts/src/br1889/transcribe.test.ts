@@ -10,6 +10,7 @@ import {
   cleanText,
   linesOf,
   questionHints,
+  transcribeProse,
   transcribeReading,
   vocabularyOf,
   type PageLine,
@@ -300,5 +301,119 @@ describe('a mark OCR read from no ink', () => {
     ['| 483 Years.', '| 483 Years.'],
   ])('%s', (read, printed) => {
     expect(cleanText(read)).toBe(printed);
+  });
+});
+
+describe('a paragraph the page prints whole', () => {
+  const line = (text: string): PageLine => ({ page: 102, text, turn: 'unread' });
+  const read = (texts: readonly string[], second: Option.Option<string> = Option.none()) =>
+    transcribeReading(
+      { title: 'The Judgment', page: 102 },
+      texts.map(line),
+      new Map(),
+      new Map(),
+      second,
+    )
+      .paragraphs.slice(1)
+      .map((paragraph) => `${paragraph.kind}: ${paragraph.text}`);
+
+  test.each([
+    [
+      'a word cut by its hyphen, a stray mark before its end',
+      ['to test the faith of those en-', '', '‘gaged in it. It was so.'],
+    ],
+    [
+      'a line opening lower case after a stray mark',
+      ['On the whole,', '', '_ it is evident that the apostle.'],
+    ],
+    [
+      'a word cut by its hyphen, a dash read before its end',
+      ['thy memorial, O Lord, through-', '', '- out all generations.” Ps. 135:13.'],
+    ],
+  ] as const)('runs on: %s', (_, texts) => {
+    const found = read([
+      '1. What was the result?',
+      '“It was done.” Rev. 1:1.',
+      '',
+      'Note. — In every movement,',
+      ...texts,
+    ]);
+    expect(found).toHaveLength(3);
+    expect(found[2]).not.toMatch(/[‘_]\s?(?:gaged|it is)|- out/);
+  });
+
+  test('a question goes on across a line that opens "and" and asks', () => {
+    expect(
+      read([
+        '1. What was the result?',
+        '“It was done.” Rev. 1:1.',
+        '',
+        '2. When this building was completed, for what purpose was it used?',
+        'and who daily officiated in the first apartment?',
+        '“The priests went always into the first tabernacle.” Heb. 9:6.',
+      ]).slice(2),
+    ).toEqual([
+      'question: 2. When this building was completed, for what purpose was it used? and who daily officiated in the first apartment?',
+      'answer: “The priests went always into the first tabernacle.” Heb. 9:6.',
+    ]);
+  });
+
+  test('a piece of the title beside the drop capital goes, the drop capital line is not read twice', () => {
+    expect(
+      read(
+        [
+          'Judgment.',
+          '',
+          'HAT great event will take place?',
+          '',
+          '“For the Lord himself shall descend.” 1 Thess. 4:16.',
+        ],
+        Option.some('WHAT great event will take place?'),
+      ),
+    ).toEqual([
+      'question: 1. WHAT great event will take place?',
+      'answer: “For the Lord himself shall descend.” 1 Thess. 4:16.',
+    ]);
+  });
+
+  test("the first answer keeps words that are the title's, and loses the drop capital's art before its quotation", () => {
+    const opening = (texts: readonly string[], title: string) =>
+      transcribeReading(
+        { title, page: 102 },
+        texts.map(line),
+        new Map(),
+        new Map(),
+        Option.some('IN his creation, with whom is man compared?'),
+      ).paragraphs[2]?.text;
+    expect(
+      opening(
+        [
+          'N his creation, with whom is man compared?',
+          '',
+          '“What is man, that thou art mindful of him?” Heb. 2:6.',
+        ],
+        'What is Man?',
+      ),
+    ).toBe('“What is man, that thou art mindful of him?” Heb. 2:6.');
+    expect(
+      opening(
+        [
+          'N his creation, with whom is man compared?',
+          '',
+          'x oof “Then verily the first covenant.” Heb. 9:1.',
+        ],
+        'The Sanctuary',
+      ),
+    ).toBe('“Then verily the first covenant.” Heb. 9:1.');
+  });
+
+  test('prose runs on after a word cut by its hyphen', () => {
+    expect(
+      transcribeProse(
+        'The Game of Life',
+        589,
+        ['whose arch is em-', '', '» bellished by two monsters.'].map(line),
+      ).map((paragraph) => paragraph.text),
+    ).toEqual(['The Game of Life', 'whose arch is embellished by two monsters.']);
   });
 });

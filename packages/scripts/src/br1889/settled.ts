@@ -6,7 +6,7 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
-import type { TurnKey } from './check.ts';
+import type { StructureKey, TurnKey } from './check.ts';
 
 import type { Look } from './settle.ts';
 
@@ -2039,3 +2039,17 @@ export const PAGE_READS: readonly PageRead[] = [
 /** Page turns the page prints otherwise than the indent rule reads them
  *  (check.ts pageTurnsOf), each seen on the page's crop. */
 export const TURN_KEYS: readonly TurnKey[] = [];
+
+/** Paragraph openings the structure check names where the book is wrong by
+ *  a misread first letter, left to the words pass (br1889-words), each seen
+ *  on the page's crop. */
+export const STRUCTURE_KEYS: readonly StructureKey[] = [
+  { page: 138, opening: '“tell you, Nay', saw: 'crops7/p138.png: “I tell you, Nay' },
+  { page: 147, opening: '‘“ [will ransom', saw: 'crops7/p147.png: “I will ransom them' },
+  { page: 153, opening: '“or. it became', saw: 'crops7/p153.png: “For it became him' },
+  { page: 192, opening: '“for this zs', saw: 'crops7/p192.png: “For this is, italic F' },
+  { page: 330, opening: '‘“} will therefore', saw: 'crops7/p330.png: “I will therefore' },
+  { page: 397, opening: '‘“] was in the', saw: 'crops7/p397.png: “I was in the Spirit' },
+  { page: 436, opening: '“¥or the wicked', saw: 'crops7/p436.png: “For the wicked' },
+  { page: 451, opening: '“immediately after', saw: 'crops7/p451.png: “Immediately after' },
+];

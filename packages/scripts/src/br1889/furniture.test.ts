@@ -47,7 +47,7 @@ describe("the page's furniture", () => {
       [
         '“Riches.” Rev. 17:6.: [107] o',
         '7. 7. How was he manifested on the earth?',
-        'which may MODERN FORMS OF INTENMPERANOCE. be separated',
+        'Which may MODERN FORMS OF INTENMPERANOCE. be separated',
         'Prov.',
         '“Is any among you afflicted?” James 5:13.',
       ].map((text) => ({ page: 107, text, heading: false })),

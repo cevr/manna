@@ -5,10 +5,12 @@ import { dropLoneNames, headpieceOf, joinCitationLines, underFirstQuestion } fro
 import { dropHeadpieces } from './captions.ts';
 import {
   furniturePoint,
+  answerOpeningsLostOf,
   joinedHeadpiecesOf,
   leftoversOf,
   pageTurnsOf,
   settledRowsLeft,
+  structureKeyed,
 } from './check.ts';
 
 const answer = (text: string, page = 37) => ({ page, kind: 'answer' as const, text });
@@ -186,6 +188,9 @@ describe("the page's art and furniture the check finds left in the text", () => 
     ['18. 18 Why did God give the Sabbath?', true],
     ['13. 13. What was the price?', true],
     ['12. 13: What great contrast?', true],
+    ['8. 8, How was the sanctuary cleansed?', true],
+    ['8. 8; How was the sanctuary cleansed?', true],
+    ['7. Rev. 13, verse 1, shows what?', false],
     ['16. The 144,000 who are saved?', false],
     ['3, 10, says that not only was the world made', false],
     ['13. What does the Bible set forth?', false],
@@ -447,5 +452,90 @@ describe("the page's art and furniture the check finds left in the text", () => 
         [{ page: 16, from: 'dime', to: 'time' }],
       ).map((found) => found.kind),
     ).toEqual(['misread word']);
+  });
+});
+
+describe('the structure check', () => {
+  const kinds = (texts: readonly string[]) =>
+    leftoversOf(texts.map((text) => ({ page: 102, text, heading: text === 'The Judgment' }))).map(
+      (leftover) => leftover.kind,
+    );
+
+  test.each([
+    [
+      'a paragraph split at a word’s hyphen',
+      ['Note. — to test those en-', '“gaged in it.'],
+      ['ends unfinished', 'opens lower case'],
+    ],
+    [
+      'a paragraph split at a comma',
+      ['Note. — On the whole,', '_ it is evident.'],
+      ['ends unfinished', 'opens lower case'],
+    ],
+    [
+      'a question’s second line filed as its answer',
+      ['14. For what purpose was it used?', 'and who daily officiated?'],
+      ['opens lower case', 'answer that asks'],
+    ],
+    [
+      'an answer that asks and quotes nothing',
+      ['1. What is it?', 'Why is it so?'],
+      ['answer that asks'],
+    ],
+    [
+      'a drop capital’s line read twice',
+      [
+        '1. WHAT great event will take place at the coming?',
+        'HAT great event will take place at the coming?',
+      ],
+      ['answer that asks', 'repeats the paragraph before'],
+    ],
+    [
+      'a misread opening quotation mark',
+      ['1. What is it?', '“s Whosoever therefore shall break.', 'ss And we know.'],
+      [],
+    ],
+    [
+      'verse, a line to a paragraph',
+      ['Accept the glad tidings,', 'The warnings and chidings,'],
+      [],
+    ],
+    ['a question answered', ['1. What is it?', '“It is.” Gen. 1:1.'], []],
+  ] as const)('%s', (_, texts, named) => {
+    expect(kinds(texts)).toEqual([...named]);
+  });
+
+  test('names a first answer whose words beside the drop capital a reading prints and the book lacks', () => {
+    const book = [
+      { page: 157, text: 'What is Man?', heading: true },
+      { page: 157, text: '1. IN his creation, with whom is man compared?', heading: false },
+      { page: 157, text: 'that thou art mindful of him? or the son of man.', heading: false },
+    ];
+    const read = () => [
+      {
+        text: 'N his creation, with whom is man compared?\n‘¢What is man, that thou art mindful of him? or',
+      },
+    ];
+    expect(answerOpeningsLostOf(book, read).map((leftover) => leftover.text)).toEqual([
+      '‘¢What is man, | that thou art mindful of him? ',
+    ]);
+    const whole = [
+      ...book.slice(0, 2),
+      { page: 157, text: '“What is man, that thou art mindful of him?', heading: false },
+    ];
+    expect(answerOpeningsLostOf(whole, read)).toEqual([]);
+  });
+
+  test('a key passes the opening it names, and fails as unused when the book no longer opens so', () => {
+    const key = { page: 138, opening: '“tell you, Nay', saw: '“I tell you' };
+    const found = {
+      page: 138,
+      kind: 'opens lower case' as const,
+      text: '“tell you, Nay; but, except',
+    };
+    expect(structureKeyed([found], [key])).toEqual([]);
+    expect(structureKeyed([], [key]).map((leftover) => leftover.kind)).toEqual([
+      'structure key unused',
+    ]);
   });
 });

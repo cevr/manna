@@ -478,6 +478,11 @@ const inlineRun = (lines: readonly string[], from: number): number => {
   return quote;
 };
 
+/** A line that goes on asking the question above it: it opens "and", "or"
+ *  or "but" and asks before any quotation ("and who daily officiated in the
+ *  first apartment?"). */
+const ASKS_ON = /^\s*(?:and|or|but)\s[^“"‘?]*\?/;
+
 /** Splits a question block where its answer begins: after the first line
  *  that ends asking, or after the inline answer it runs on into, else before
  *  the first line that opens a quotation. */
@@ -489,19 +494,26 @@ const splitQuestion = (lines: readonly string[]): QuestionSplit => {
     const end = inlineRun(lines, asks);
     return { question: lines.slice(0, end), answer: lines.slice(end) };
   }
-  if (asks >= 0) return { question: lines.slice(0, asks + 1), answer: lines.slice(asks + 1) };
+  if (asks >= 0) {
+    let end = asks + 1;
+    while (end < lines.length && ASKS_ON.test(lines[end] ?? '')) end += 1;
+    return { question: lines.slice(0, end), answer: lines.slice(end) };
+  }
   const quotes = lines.findIndex((line, index) => index > 0 && /^[“"‘'«*©¢]/u.test(line));
   if (quotes > 0) return { question: lines.slice(0, quotes), answer: lines.slice(quotes) };
   return { question: lines, answer: [] };
 };
 
 /** The first question's block cut after its first question mark: the
- *  answer may follow on the same line ("ten parts? — Between the years"). */
+ *  answer may follow on the same line ("ten parts? — Between the years");
+ *  a second question joined by "and" ("precept? and what may be said of
+ *  them?") is the question's own. */
 const splitFirstQuestion = (lines: readonly string[]): QuestionSplit => {
   const at = lines.findIndex((line) => line.includes('?') || /\sP\s*$/.test(line));
   if (at < 0) return { question: lines, answer: [] };
   const line = (lines[at] ?? '').replace(/\sP\s*$/, '?');
-  const cut = line.indexOf('?') + 1;
+  const first = line.indexOf('?') + 1;
+  const cut = first + (/^\s*(?:and|or|but)\s[^“"‘?]*\?/.exec(line.slice(first))?.[0].length ?? 0);
   const tail = line.slice(cut).replace(/^[\s|}\]).,]+/, '');
   const answer = [tail, ...lines.slice(at + 1)].filter(
     (entry, index) => index > 0 || entry.length > 2,
@@ -591,12 +603,25 @@ interface Writer {
   previous: Option.Option<Pending>;
 }
 
-/** The reading's blocks with its title cut from the head of its first two. */
+/** The reading's blocks with its title cut from the head of its first two,
+ *  up to the first that asks: a block of one line that is a piece of the
+ *  title ("Millennium.") goes whole; an answer that opens with the title's
+ *  words ("What is man, that thou…") keeps them. */
 const withoutTitle = (blocks: readonly Block[], title: string): readonly Block[] => {
   const titleLetters = lettersOf(title);
+  const asked = blocks.findIndex((block) => block.lines.some((line) => line.includes('?')));
   return blocks.flatMap((block, index): readonly Block[] => {
-    if (index > 1) return [block];
     const head = block.lines[0] ?? '';
+    const own = lettersOf(head);
+    if (
+      index <= 3 &&
+      block.lines.length === 1 &&
+      !head.includes('?') &&
+      own.length >= 4 &&
+      titleLetters.includes(own)
+    )
+      return [];
+    if (index > 1 || (asked >= 0 && index > asked)) return [block];
     if (!lettersOf(head).startsWith(titleLetters) || titleLetters.length < 4) return [block];
     let taken = 0;
     const cut = [...head].findIndex((char) => {
@@ -835,15 +860,29 @@ const closesOpenQuote = (open: Pending, block: Block): boolean =>
     block.lines[0] ?? '',
   );
 
+/** A line that opens lower case, after at most two marks OCR read from no
+ *  ink ("‘gaged", "_ it", "- out", "& grams", "» bellished"). */
+const STRAY_LEAD = /^(?:[a-z]|[‘'_&»*•.,-]{1,2}\s?[a-z][a-z])/u;
+
+/** A run-on block's line with the stray marks before its first word cut,
+ *  on its first line only. */
+const unmarked = (line: string, index: number): string => {
+  if (index > 0) return line;
+  return line.replace(/^[‘'_&»*•.,-]{1,2}\s?(?=[a-z])/u, '');
+};
+
 /** Whether a block runs on the open paragraph: never a block that opens
- *  a note; a lower-case start, no letters, or at a page turn the page's indent where its lines tell (a
+ *  a note; a lower-case start (a stray mark or two before it), no letters,
+ *  a line before it ending in a word's hyphen (a set-off first line at a
+ *  page turn aside), or at a page turn the page's indent where its lines tell (a
  *  flush first line runs on, a set-off one breaks), else the words (a line
  *  that does not end what it says runs on). */
 const runsOn = (open: Pending, block: Block, head: string, joined: string): boolean => {
   const end = open.lines.at(-1) ?? '';
-  if (/^[a-z]/.test(head) || joined.replace(/[^A-Za-z]/g, '').length === 0) return true;
+  if (STRAY_LEAD.test(head) || joined.replace(/[^A-Za-z]/g, '').length === 0) return true;
   if (isNote(joined)) return false;
   if (open.page !== block.page && block.turn !== 'unread') return block.turn === 'flush';
+  if (/[a-z]-$/.test(end.trimEnd()) && !QUESTION.test(head)) return true;
   return /[a-z]$/.test(end) || (open.page !== block.page && !ENDS_SENTENCE.test(end));
 };
 
@@ -858,6 +897,12 @@ const isSpeck = (block: Block): boolean => {
   );
 };
 
+/** Whether a block goes on asking the question before it: a line that
+ *  opens "and", "or" or "but" and ends asking ("…was it used?" over "and
+ *  who daily officiated in the first apartment?"). */
+const asksOn = (head: string, joined: string): boolean =>
+  /^(?:and|or|but)\s/.test(head) && /^[^?“"]*\?\s*$/.test(joined);
+
 /** Writes a block that opens no question: the rest of a question cut by a
  *  page, more of the open paragraph, or a paragraph of its own; a speck
  *  is dropped. */
@@ -869,9 +914,10 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   if (
     Option.isNone(writer.previous) &&
     last?.kind === 'question' &&
-    !last.text.trimEnd().endsWith('?') &&
-    (/^[“"‘'«\-—–\s]*[a-z]/u.test(head) ||
-      (/^[^?]*\?\s*$/.test(joined) && !/^[“"‘'«*]/u.test(head)))
+    (asksOn(head, joined) ||
+      (!last.text.trimEnd().endsWith('?') &&
+        (/^[“"‘'«\-—–\s]*[a-z]/u.test(head) ||
+          (/^[^?]*\?\s*$/.test(joined) && !/^[“"‘'«*]/u.test(head)))))
   ) {
     const split = splitFirstQuestion(
       block.lines.map((line, index) =>
@@ -897,7 +943,7 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
     const open = writer.previous.value;
     if (runsOn(open, block, head, joined)) {
       const note = noteOnTurn(open, block);
-      open.lines.push(...block.lines.slice(0, note));
+      open.lines.push(...block.lines.slice(0, note).map((line, index) => unmarked(line, index)));
       if (note < block.lines.length) {
         flush(writer);
         writer.previous = pendingOf(block.page, block.lines.slice(note), 'note');
@@ -917,6 +963,12 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   );
   writer.previous = Option.some({ page: block.page, lines, kind: writer.kind });
 };
+
+/** Marks the drop capital's art left before the first answer's quotation
+ *  ("ve “Now", "x oof “Then", "(srow - K “ Walk"): a few short tokens, none a
+ *  capitalised word, then the opening quote. */
+const ART_LEAD =
+  /^(?:[a-z(){}°©¢§®-]{1,5}|[A-Z])(?:\s+(?:[a-z(){}°©¢§®-]{1,5}|[A-Z]))*\s*(?=[“‘"«])/u;
 
 /** One reading's pages as paragraphs: its title, then each question with
  *  the answer and notes under it. */
@@ -976,6 +1028,9 @@ export const transcribeReading = (
     takeBlock(writer, block, entry.head);
   }
   flush(writer);
+  const opening = writer.out[2];
+  if (opening?.kind === 'answer' && opening.page === reading.page)
+    writer.out[2] = { ...opening, text: opening.text.replace(ART_LEAD, '') };
   return {
     paragraphs: writer.out,
     breaks: writer.breaks,
@@ -988,8 +1043,9 @@ const SMALL_HEADING = /^[A-Z][A-Z ,.:;'’-]{3,60}$/;
 
 /** A run of prose pages as paragraphs under a heading: a part without
  *  questions (the chart's explanation, the Game of Life). A short line in
- *  capitals is a heading below it; a block that starts in lower case goes on
- *  the paragraph before. */
+ *  capitals is a heading below it; a block that starts in lower case (a
+ *  stray mark or two before it) or follows a word's hyphen goes on the
+ *  paragraph before. */
 export const transcribeProse = (
   title: string,
   page: number,
@@ -1014,8 +1070,11 @@ export const transcribeProse = (
       });
       continue;
     }
-    if (open.length > 0 && /^[a-z]/.test(head)) {
-      open.push(...block.lines);
+    if (
+      open.length > 0 &&
+      (STRAY_LEAD.test(head) || /[a-z]-$/.test(open.at(-1)?.trimEnd() ?? ''))
+    ) {
+      open.push(...block.lines.map((line, index) => unmarked(line, index)));
       continue;
     }
     flush();

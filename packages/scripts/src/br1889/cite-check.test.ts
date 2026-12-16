@@ -21,6 +21,7 @@ import {
   PAGE_READS,
   PLACE_LOOKS,
   TEXT_FIXES,
+  STRUCTURE_KEYS,
   TURN_KEYS,
   UNREAD_LOOKS,
 } from './settled.ts';
@@ -419,6 +420,7 @@ describe('the fix tables', () => {
       'unread looks': UNREAD_LOOKS,
       'page reads': PAGE_READS,
       'turn keys': TURN_KEYS,
+      'structure keys': STRUCTURE_KEYS,
       explained: EXPLAINED,
       narrowed: NARROWED,
       misprints: MISPRINTS,
@@ -432,7 +434,7 @@ describe('the fix tables', () => {
         ]),
       ),
     ).toEqual({
-      'settled words': [423, 'e69cc471e9a4135c'],
+      'settled words': [424, '9111b311522b2aa1'],
       'text fixes': [141, 'fc5e20f83d123c68'],
       'line fixes': [13, 'ac7bea9aed3499cf'],
       'citation looks': [117, 'c2696667bbcc23b2'],
@@ -442,6 +444,7 @@ describe('the fix tables', () => {
       'unread looks': [1, '1c245e99f4fc7014'],
       'page reads': [8, '3b90fa9d26766ba4'],
       'turn keys': [0, 'f79406e351348da1'],
+      'structure keys': [8, '6055b5e67fd9727d'],
       explained: [25, '31aee0070f740e3c'],
       narrowed: [3, 'aeee2206653e693a'],
       misprints: [1, 'ff734dc034d61694'],

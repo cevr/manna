@@ -254,6 +254,7 @@ export const SETTLED_WORDS: readonly SettledRow[] = [
   { page: 334, from: 'shrough', to: 'through' },
   { page: 334, from: 'partin', to: 'part in' },
   { page: 336, from: 'cat', to: 'eat' },
+  { page: 336, from: 'soz', to: 'son' },
   { page: 337, from: 'hrough', to: 'through' },
   { page: 337, from: 'dzt', to: 'but' },
   { page: 338, from: 'Joins', to: 'loins' },

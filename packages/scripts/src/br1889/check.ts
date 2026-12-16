@@ -126,7 +126,13 @@ export type LeftoverKind =
   | 'chart garble'
   | 'stray mark'
   | 'misread word'
-  | 'answer under the question before';
+  | 'answer under the question before'
+  | 'opens lower case'
+  | 'ends unfinished'
+  | 'answer that asks'
+  | 'repeats the paragraph before'
+  | 'answer opening lost'
+  | 'structure key unused';
 
 /** One such leftover: its page, its kind and the text that shows it. */
 export interface Leftover {
@@ -196,6 +202,7 @@ export const leftoversOf = (paragraphs: readonly StoredText[]): readonly Leftove
       ),
       ...artIn(paragraphs, index, text),
       ...answerAboveIn(paragraphs, index),
+      ...structureIn(paragraphs, index),
     ].map(([kind, shown]) => ({
       page: paragraph.page,
       kind,
@@ -226,6 +233,59 @@ const answerAboveIn = (paragraphs: readonly StoredText[], index: number): readon
   return [['answer under the question before', next.text.slice(0, 40)]];
 };
 
+/** An opening a misread quotation mark leaves before a capital ("“sThe",
+ *  "ss And", "x oof “Then"): one or two words of three letters at most. */
+const MISREAD_QUOTE = /^[^A-Za-z0-9]*(?:[a-z]{1,3}(?![a-z])[^A-Za-z]*){1,2}[A-Z]/;
+
+/** Whether a paragraph opens lower case, any marks before it aside, and not
+ *  behind a misread quotation mark: the rest of the paragraph before. */
+const opensLower = (text: string): boolean =>
+  /^[^A-Za-z0-9]*[a-z]/.test(text) && !MISREAD_QUOTE.test(text);
+
+/** A paragraph the page prints as part of another: one that opens lower
+ *  case; one that ends in a word's hyphen, or in a comma or a letter with
+ *  the next opening lower case; an answer under a question that asks itself
+ *  (it ends asking and quotes nothing) or opens lower case; and one that
+ *  repeats the paragraph before less its first letters (a drop capital's
+ *  line read twice). */
+const structureIn = (paragraphs: readonly StoredText[], index: number): readonly Found[] => {
+  const paragraph = paragraphs[index];
+  if (!paragraph || paragraph.heading || paragraph.table === true) return [];
+  const text = paragraph.text.trim();
+  const before = paragraphs[index - 1];
+  const after = paragraphs[index + 1];
+  const asked = Boolean(before && isQuestion(before)) && !isQuestion(paragraph);
+  const shown = text.slice(0, 40);
+  const was = lettersOnly(
+    [before]
+      .filter((entry) => entry?.heading === false)
+      .map((entry) => (entry?.text ?? '').replace(/^\d{1,3}\.\s*/, ''))
+      .join(''),
+  );
+  const own = lettersOnly(text);
+  return [
+    ...[shown].filter(() => opensLower(text)).map((): Found => ['opens lower case', shown]),
+    ...[text.slice(-40)]
+      .filter(
+        () =>
+          /[A-Za-z]-$/.test(text) ||
+          (/[,A-Za-z]$/.test(text) && after?.heading === false && opensLower(after.text.trim())),
+      )
+      .map((end): Found => ['ends unfinished', end]),
+    ...[shown]
+      .filter(() => asked && (opensLower(text) || (/\?\s*$/.test(text) && !/[“"‘']/.test(text))))
+      .map((): Found => ['answer that asks', shown]),
+    ...[shown]
+      .filter(
+        () =>
+          was.length > 15 &&
+          own.length > 15 &&
+          [1, 2, 3].some((cut) => own.startsWith(was.slice(cut, cut + 25))),
+      )
+      .map((): Found => ['repeats the paragraph before', shown]),
+  ];
+};
+
 /** A paragraph as stored: its page, its text, and whether it is a heading. */
 interface StoredText {
   readonly page: number;
@@ -237,8 +297,8 @@ interface StoredText {
 type Found = readonly [LeftoverKind, string];
 
 /** A paragraph's page numbers, running heads, doubled question number (its
- *  number again with any or no mark after it, or another number set as a
- *  question's, "12. 13:") and lone book name. */
+ *  number again with any or no mark after it, "8. 8, How", or another number
+ *  set as a question's, "12. 13:") and lone book name. */
 const furnitureIn = (text: string, page: number): readonly Found[] => [
   ...[...text.matchAll(/(?:\[|[({£]|-\s)\s?(\d{1,3})\s?[\]}]/g)]
     .filter((match) => Math.abs(Number(match[1]) - page) <= 1)
@@ -262,9 +322,9 @@ const furnitureIn = (text: string, page: number): readonly Found[] => [
   ...Option.toArray(
     Option.filter(
       Option.fromNullishOr(
-        /^(\d{1,3})\s?\.[;,]?\s+(?:\S{1,4}\s+)?(\d{1,3})(?![\d,])\s?([.:;]?)(?=\s)/.exec(text),
+        /^(\d{1,3})\s?\.[;,]?\s+(?:\S{1,4}\s+)?(\d{1,3})(?!\d)\s?([.:;,]?)(?=\s)/.exec(text),
       ),
-      (doubled) => doubled[1] === doubled[2] || (doubled[3] ?? '') !== '',
+      (doubled) => doubled[1] === doubled[2] || /^[.:;]$/.test(doubled[3] ?? ''),
     ),
   ).map((): Found => ['doubled question number', text.slice(0, 16)]),
   ...[/^((?:[1-3] )?[A-Z][a-z]{1,12})\.?$/.exec(text)?.[1] ?? '']
@@ -338,6 +398,73 @@ export const joinedHeadpiecesOf = (
       .slice(0, 1)
       .map((line) => ({ page: paragraph.page, kind: 'headpiece joined', text: line.slice(0, 60) }));
   });
+
+/** A reading's first answer, on its first page, that opens without a
+ *  quotation mark where a reading prints words before it on its line:
+ *  the words beside the drop capital the book lost ("that thou art
+ *  mindful" where the page prints "“What is man, that thou art mindful"). */
+export const answerOpeningsLostOf = (
+  paragraphs: readonly StoredText[],
+  readingsOf: (page: number) => readonly { readonly text: string }[],
+): readonly Leftover[] =>
+  paragraphs.flatMap((paragraph, index): Leftover[] => {
+    const [question, answer] = paragraphs.slice(index + 1, index + 3);
+    if (!paragraph.heading || !question || !answer || answer.heading) return [];
+    if (!/^1\.\s/.test(question.text) || isQuestion(answer) || answer.page !== paragraph.page)
+      return [];
+    if (/^[“"‘'«]/u.test(answer.text)) return [];
+    const key = lettersOnly(answer.text).slice(0, 16);
+    if (key.length < 16) return [];
+    const lost = readingsOf(answer.page)
+      .flatMap((reading) => reading.text.split('\n'))
+      .flatMap((line) => {
+        const at = lettersOnly(line).indexOf(key);
+        if (at < 2) return [];
+        let seen = 0;
+        const cut = [...line].findIndex((char) => /[A-Za-z]/.test(char) && seen++ === at);
+        const before = line.slice(0, cut);
+        return [before.trim()].filter(() => !/[?—]/.test(before));
+      });
+    return lost.slice(0, 1).map((words) => ({
+      page: answer.page,
+      kind: 'answer opening lost' as const,
+      text: `${words} | ${answer.text.slice(0, 30)}`,
+    }));
+  });
+
+/** The structure findings a key passes, and each key no finding matches:
+ *  a key that no longer matches fails as unused. */
+export const structureKeyed = (
+  leftovers: readonly Leftover[],
+  keys: readonly StructureKey[],
+): readonly Leftover[] => [
+  ...leftovers.filter(
+    (leftover) =>
+      !keys.some((key) => key.page === leftover.page && leftover.text.startsWith(key.opening)),
+  ),
+  ...keys
+    .filter(
+      (key) =>
+        !leftovers.some(
+          (leftover) => key.page === leftover.page && leftover.text.startsWith(key.opening),
+        ),
+    )
+    .map((key) => ({
+      page: key.page,
+      kind: 'structure key unused' as const,
+      text: `${key.opening} (${key.saw})`,
+    })),
+];
+
+/** A paragraph opening the page prints otherwise than the book, keyed
+ *  where the book is wrong by a misread letter left to the words pass
+ *  ("“tell you" where the page prints "“I tell you"): its page, the book's
+ *  opening as found, and what the look saw. */
+export interface StructureKey {
+  readonly page: number;
+  readonly opening: string;
+  readonly saw: string;
+}
 
 /** Each settlement settled-words.ts lists whose misread word its page
  *  prints again: a correction the book no longer carries. */
@@ -596,7 +723,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before', 'opens lower case', 'ends unfinished', 'answer that asks', 'repeats the paragraph before', 'answer opening lost', 'structure key unused'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 
@@ -606,6 +733,7 @@ export const structurePoint = (
   book: BuiltBook,
   notReadings: ReadonlySet<string>,
   prose: ReadonlyMap<string, string>,
+  keys: readonly StructureKey[] = [],
 ): Point => {
   const readings = book.readings.filter((reading) => !notReadings.has(reading.title));
   const headings = new Set(
@@ -637,8 +765,11 @@ export const structurePoint = (
     })),
   );
   const oddInQuestions = odd.filter((found) => found.kind === 'question');
-  const leftovers = leftoversOf(
-    book.paragraphs.map((paragraph) => ({ ...paragraph, heading: paragraph.kind === 'heading' })),
+  const leftovers = structureKeyed(
+    leftoversOf(
+      book.paragraphs.map((paragraph) => ({ ...paragraph, heading: paragraph.kind === 'heading' })),
+    ),
+    keys,
   );
   return {
     title: 'structure',

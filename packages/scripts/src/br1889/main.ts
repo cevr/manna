@@ -41,6 +41,8 @@ import type { Settlement } from './settle.ts';
 import {
   furniturePoint,
   joinedHeadpiecesOf,
+  answerOpeningsLostOf,
+  structureKeyed,
   leftoversOf,
   pageTurnsOf,
   settledRowsLeft,
@@ -60,7 +62,7 @@ import { cropOf, linesOfTsv } from './crop.ts';
 import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
 import { numberPages } from './layout.ts';
-import { PAGE_FIXES, TURN_KEYS } from './settled.ts';
+import { PAGE_FIXES, STRUCTURE_KEYS, TURN_KEYS } from './settled.ts';
 import { SETTLED_WORDS } from './settled-words.ts';
 import {
   ABBYY_B,
@@ -287,7 +289,7 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       backOcr: input.backOcr,
       paragraphs: input.book.paragraphs,
     }),
-    structurePoint(input.book, NOT_READINGS, PROSE_READINGS),
+    structurePoint(input.book, NOT_READINGS, PROSE_READINGS, STRUCTURE_KEYS),
     referencesPoint({
       book: input.book,
       links,
@@ -431,13 +433,17 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
       .flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? []),
   );
   const turns = pageTurnsOf(stored, (page) => placed.get(page) ?? [], TURN_KEYS);
-  const leftovers = [
-    ...leftoversOf(stored),
-    ...joinedHeadpiecesOf(stored, readings),
-    ...misreadWordsOf(stored, readings, kjvWords),
-    ...settledRowsLeft(stored, SETTLED_WORDS),
-    ...turns.leftovers,
-  ];
+  const leftovers = structureKeyed(
+    [
+      ...leftoversOf(stored),
+      ...answerOpeningsLostOf(stored, readings),
+      ...joinedHeadpiecesOf(stored, readings),
+      ...misreadWordsOf(stored, readings, kjvWords),
+      ...settledRowsLeft(stored, SETTLED_WORDS),
+      ...turns.leftovers,
+    ],
+    STRUCTURE_KEYS,
+  );
   db.close();
   bibleDb.close();
   const furniture = furniturePoint(leftovers, {
