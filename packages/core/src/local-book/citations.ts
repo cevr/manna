@@ -6,14 +6,14 @@
  * platform one.
  *
  * The printed shapes read (FORMAT.md lists them all):
- * - a citation with its book: "Heb. 11:26", "1 Cor. 10:2-4", "I Peter 1:9, 10",
- *   "Rom. 6:23; 5:12" (a later chapter of the same book), "Dan. viii. 14" (a
- *   Roman chapter, linked as "Daniel 8:14"), "Ps. 23" and "Daniel 2, 7 and 8"
- *   (chapters whole);
- * - a verse of the chapter last cited: "Verse 31", "ver. 9", "v.9";
- * - a chapter and verse, or a chapter, of the book last cited: "chap. 5:3",
- *   "Ch 15:7", "chapter 7", "25:34, 35", or of the book named in words just
- *   before it: "Matthew, chap. 10:37", "Luke informs us (3:1-3)".
+ * - an explicit citation, which prints its book: "Heb. 11:26", "1 Cor. 10:2-4",
+ *   "I Peter 1:9, 10", "Rom. 6:23; 5:12" (a later chapter of the same book),
+ *   "Dan. viii. 14" (a Roman chapter, linked as "Daniel 8:14"), "Ps. 23" and
+ *   "Daniel 2, 7 and 8" (chapters whole); always linked;
+ * - a relative citation, which prints none: a verse ("Verse 31", "ver. 9",
+ *   "v.9"), a chapter ("chap. 5:3", "chapter 7") or a bare chapter and verse
+ *   ("25:34, 35"); linked only when its paragraph anchors it (`anchorOf`),
+ *   else reported in `unlinked`.
  * A citation whose book or chapter the KJV lacks stays text, and is reported
  * in `unread` so a check can show it.
  */
@@ -25,7 +25,7 @@ import { kjvChapterEnds } from '../bible/chapter-ends.js';
 import { parseBibleQuery } from '../bible/parse.js';
 import type { Node } from '../egw/ast.js';
 
-/** Where a relative citation stands: the book and chapter cited last. */
+/** Where a relative citation stands: a book and chapter (0 when only the book is known). */
 export interface CitationPlace {
   readonly book: number;
   readonly chapter: number;
@@ -50,11 +50,21 @@ export interface Citation {
   readonly converted: boolean;
 }
 
+/** A relative citation left unlinked because nothing anchors it: where it lies and what it
+ *  printed. */
+export interface Unlinked {
+  readonly start: number;
+  readonly end: number;
+  readonly printed: string;
+}
+
 /** What reading one paragraph found: its citations, the printed ones it could
- *  not place, its nodes, and the place the next paragraph starts from. */
+ *  not read, the relative ones it would not guess (`unlinked`), its nodes, and the place
+ *  its last citation leaves. */
 export interface CitationReading {
   readonly citations: readonly Citation[];
   readonly unread: readonly string[];
+  readonly unlinked: readonly Unlinked[];
   readonly nodes: readonly Node[];
   readonly place: Option.Option<CitationPlace>;
 }
@@ -132,7 +142,13 @@ const ONE_CHAPTER = new RegExp(
 /** A chapter cited whole ("Ps. 23", "Numbers 6"): titled with its first
  *  verse, as the platform titles one ("Numbers 6:1"). */
 const WHOLE_CHAPTER = new RegExp(
-  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?![\d:])${COUNT_WORDS}(?<more>(?:\s*(?:,|;|\band\b)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?!\d|\s*:\s*\d)${COUNT_WORDS}(?<more>(?:\.?\s*(?:,\s*and\b|,|;|\band\b)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
+  'g',
+);
+/** A chapter named whole by its ordinal after the book ("Daniel 7th chapter", "2 Thessalonians
+ *  2nd chap."), as one older book prints it. */
+const ORDINAL_WHOLE = new RegExp(
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<chapter>${NUMBER})(?:st|nd|rd|th)\s+chap(?:ter)?\b\.?`,
   'g',
 );
 /** What looks like a citation (a capitalised word or abbreviation, an
@@ -164,23 +180,24 @@ const NOT_BIBLE: ReadonlySet<string> = new Set([
 ]);
 /** A capitalised word or a page's mark just before an "N:N": a book's name the reader does
  *  not know, or a volume and page ("Vol. 4:310", "p. 3:4"), so not a bare chapter and verse. */
-const WORD_BEFORE = /(?:\b(?!Do\b)[A-Z][A-Za-z]*|\b[Pp]p?|\b[Pp]age|\b[Vv]ols?)\.?\s*$/;
+const WORD_BEFORE =
+  /(?:\b(?!(?:Do|Cf|See|Comp|Compare|Also)\b)[A-Z][A-Za-z]*|\b[Pp]p?|\b[Pp]age|\b[Vv]ols?)\.?\s*$/;
 const RELATIVE_VERSE = new RegExp(
-  String.raw`(?<![A-Za-z])(?<word>[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?![\d:])(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
+  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
   'g',
 );
 const RELATIVE_CHAPTER = new RegExp(
   String.raw`(?<![A-Za-z])(?:(?:(?<ordinal>[1-3])\s+)?(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s*[,(]\s*)?(?<word>[Cc]h(?:ap(?:ter)?)?\.?)\s*(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?<rest>${REST})`,
   'g',
 );
-/** A chapter of the book cited last, named whole ("chapter 7", "Chap. 5"). */
+/** A chapter named whole with no book ("chapter 7", "Chap. 5"). */
 const RELATIVE_WHOLE = new RegExp(
   String.raw`(?<![A-Za-z])(?<word>[Cc]hap(?:ter)?\.?|[Cc]h\.)\s*(?<chapter>${NUMBER})(?![\d:])${COUNT_WORDS}(?<more>(?:\s*(?:,|;|\band\b)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])${COUNT_WORDS})*)`,
   'g',
 );
-/** A chapter and verse with no book ("8:35", "119:142, 151"), of the book cited last. */
+/** A chapter and verse with no book ("8:35", "119:142, 151"). */
 const BARE = new RegExp(
-  String.raw`(?<![A-Za-z\d:.\-–/$£])(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d|\s*[AaPp]\.?\s?[Mm]\b|\s*o'clock)(?<rest>${REST})`,
+  String.raw`(?<![A-Za-z\d:.–/$£])(?<![A-Za-z\d:.]-)(?<chapter>${NUMBER})\s*:\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d|\s*[AaPp]\.?\s?[Mm]\b|\s*o'clock)(?<rest>${REST})`,
   'g',
 );
 
@@ -273,7 +290,16 @@ interface Match {
     | 'listChapter'
     | 'bare';
   readonly groups: ReadonlyMap<string, string>;
+  /** Whether it prints no book: a verse, a chapter or a bare chapter and verse, or a chapter
+   *  listed after one ("chapter 7, 8"). */
+  readonly relative: boolean;
 }
+
+const relativeKind = (kind: Match['kind'], groups: ReadonlyMap<string, string>): boolean =>
+  kind === 'verse' ||
+  kind === 'chapterWhole' ||
+  kind === 'bare' ||
+  (kind === 'chapter' && !groups.has('name'));
 
 const matchesIn = (text: string): readonly Match[] => {
   const found: Match[] = [];
@@ -297,6 +323,14 @@ const matchesIn = (text: string): readonly Match[] => {
       const start = match.index;
       const more = match.groups?.['more'] ?? '';
       const printed = match[0].slice(0, match[0].length - more.length);
+      const groups = new Map(
+        Object.entries(match.groups ?? {}).flatMap(([key, value]) =>
+          Option.toArray(
+            Option.map(Option.fromUndefinedOr(value), (found) => [key, found] as const),
+          ),
+        ),
+      );
+      const relative = relativeKind(kind, groups);
       for (const listed of more.matchAll(/\d+/g)) {
         const at = start + printed.length + listed.index;
         found.push({
@@ -305,21 +339,10 @@ const matchesIn = (text: string): readonly Match[] => {
           printed: listed[0],
           kind: 'listChapter',
           groups: new Map([['chapter', listed[0]]]),
+          relative,
         });
       }
-      found.push({
-        start,
-        end: start + printed.length,
-        printed,
-        kind,
-        groups: new Map(
-          Object.entries(match.groups ?? {}).flatMap(([key, value]) =>
-            Option.toArray(
-              Option.map(Option.fromUndefinedOr(value), (found) => [key, found] as const),
-            ),
-          ),
-        ),
-      });
+      found.push({ start, end: start + printed.length, printed, kind, groups, relative });
     }
   };
   add(ABSOLUTE, 'absolute');
@@ -330,6 +353,7 @@ const matchesIn = (text: string): readonly Match[] => {
     );
   add(ONE_CHAPTER, 'absolute', (match) => Option.exists(chapters(match), (count) => count === 1));
   add(WHOLE_CHAPTER, 'whole', (match) => Option.exists(chapters(match), (count) => count > 1));
+  add(ORDINAL_WHOLE, 'whole', (match) => Option.exists(chapters(match), (count) => count > 1));
   add(RELATIVE_CHAPTER, 'chapter');
   add(RELATIVE_WHOLE, 'chapterWhole', (match) => text.trim().length > match[0].length + 2);
   add(RELATIVE_VERSE, 'verse');
@@ -499,12 +523,20 @@ const NAMED_IN_WORDS = new RegExp(
   'g',
 );
 
+/** Every book's name in words, the common ones too ("John says", "James"): any of them but
+ *  the anchor's between an anchor and a relative citation may have moved the text to it. */
+const ANY_BOOK_IN_WORDS = new RegExp(
+  String.raw`(?<![A-Za-z])(?:(?<ordinal>[1-3]|III|II|I)\s*)?(?<name>${BIBLE_BOOKS.map((book) =>
+    escape(book.name.replace(/^[1-3]\s*/, '')),
+  ).join('|')})(?![A-Za-z])`,
+  'g',
+);
+
 /** The book a relative chapter's text before it names in words, when the citation names a
  *  chapter but no book; an ordinal's book needs its ordinal ("1Samuel", "2 Kings"). */
 const namedBefore = (match: Match, before: string): Option.Option<number> => {
   if (
     match.kind !== 'bare' &&
-    match.kind !== 'verse' &&
     match.kind !== 'chapterWhole' &&
     !(match.kind === 'chapter' && !match.groups.has('name'))
   )
@@ -522,27 +554,45 @@ const namedBefore = (match: Match, before: string): Option.Option<number> => {
   });
 };
 
-/** A KJV verse's text by book, chapter and verse, none when there is no such verse or no
- *  Bible to read it from. */
-export type VerseText = (book: number, chapter: number, verse: number) => Option.Option<string>;
+/** One verse of the KJV by its canon number, chapter and verse. */
+export interface KjvVerse {
+  readonly book: number;
+  readonly chapter: number;
+  readonly verse: number;
+}
 
-const noVerseText: VerseText = () => Option.none();
+/** The KJV as the reader asks it: the verses a text quotes. */
+export interface Bible {
+  readonly quotedIn: (text: string) => readonly KjvVerse[];
+}
+
+/** No Bible to read: nothing is quoted, so every quotation is taken as from elsewhere. */
+export const noBible: Bible = { quotedIn: () => [] };
 
 const wordsOf = (text: string): readonly string[] => text.toLowerCase().match(/[a-z]+/g) ?? [];
 
-/** How many of a verse's words in a row a paragraph prints to quote it. */
+/** How many of a verse's words in a row a text prints to quote it. */
 const QUOTED_WORDS = 8;
+/** A verse shorter than this is never taken as quoted: its words are too common. */
+const SHORTEST_QUOTED = 4;
+
+const hashOf = (words: readonly string[]): number => {
+  let hash = 0x811c9dc5;
+  for (const char of words.join(' ')) {
+    hash ^= char.charCodeAt(0);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash;
+};
 
 /** Whether `text` quotes `verse`: `QUOTED_WORDS` of its words in a row, or the whole of a
  *  shorter verse. */
-const quotes = (text: string, verse: string): boolean => {
-  const left = wordsOf(text);
-  const right = wordsOf(verse);
-  const need = Math.min(QUOTED_WORDS, right.length);
-  let previous: readonly number[] = Array.from({ length: right.length + 1 }, () => 0);
-  for (const word of left) {
+const quotes = (text: readonly string[], verse: readonly string[]): boolean => {
+  const need = Math.min(QUOTED_WORDS, verse.length);
+  let previous: readonly number[] = Array.from({ length: verse.length + 1 }, () => 0);
+  for (const word of text) {
     const current = [0];
-    for (const [index, other] of right.entries()) {
+    for (const [index, other] of verse.entries()) {
       let run = 0;
       if (word === other) run = (previous[index] ?? 0) + 1;
       if (run >= need) return true;
@@ -553,100 +603,247 @@ const quotes = (text: string, verse: string): boolean => {
   return false;
 };
 
-/** Where a relative verse ("v. 9") reads from: the chapter cited last, unless the text
- *  since the citation before it quotes not that chapter's verse but the same verse of
- *  exactly one other chapter of the book ("Enos lived ninety years … v. 9" after Gen. 1 is Gen. 5:9). */
-const quotedPlace = (
-  match: Match,
-  place: Option.Option<CitationPlace>,
-  text: string,
-  verseText: VerseText,
-): Option.Option<CitationPlace> => {
-  if (match.kind !== 'verse') return place;
-  const verse = Number(match.groups.get('verse'));
-  return Option.flatMap(place, (at) => {
-    const said = (chapter: number) =>
-      Option.exists(verseText(at.book, chapter, verse), (found) => quotes(text, found));
-    if (said(at.chapter)) return place;
-    const count = Option.match(getBibleBook(at.book), {
-      onNone: () => 0,
-      onSome: (book) => book.chapters,
-    });
-    const quoted = Array.from({ length: count }, (_, index) => index + 1).filter(said);
-    if (quoted.length !== 1) return place;
-    return Option.some({ book: at.book, chapter: quoted[0] ?? at.chapter });
-  });
+/** The KJV's verses indexed by each run of `QUOTED_WORDS` words (a shorter verse by all its
+ *  words), so the verses a text quotes are found without reading every verse. */
+export const bibleOf = (verses: Iterable<KjvVerse & { readonly text: string }>): Bible => {
+  const kept: { readonly verse: KjvVerse; readonly words: readonly string[] }[] = [];
+  const index = new Map<number, number[]>();
+  const lengths = new Set<number>();
+  for (const { text, ...verse } of verses) {
+    const words = wordsOf(text.replace(/^\s*\d+\s*/, ''));
+    if (words.length < SHORTEST_QUOTED) continue;
+    const size = Math.min(QUOTED_WORDS, words.length);
+    lengths.add(size);
+    const at = kept.length;
+    kept.push({ verse, words });
+    for (let from = 0; from + size <= words.length; from += 1) {
+      const key = hashOf(words.slice(from, from + size));
+      const list = index.get(key) ?? [];
+      if (list.at(-1) !== at) list.push(at);
+      index.set(key, list);
+    }
+  }
+  return {
+    quotedIn: (text) => {
+      const words = wordsOf(text);
+      const hits = new Set<number>();
+      for (const size of lengths)
+        for (let from = 0; from + size <= words.length; from += 1)
+          for (const at of index.get(hashOf(words.slice(from, from + size))) ?? []) hits.add(at);
+      return [...hits].flatMap((at) =>
+        Option.toArray(
+          Option.filter(Option.fromUndefinedOr(kept[at]), (found) => quotes(words, found.words)),
+        ).map((found) => found.verse),
+      );
+    },
+  };
 };
 
-/** Where a citation reads from when a book is named in words before it: that book's chapter
- *  cited last when it is the place's book, else that book with no chapter known yet. */
-const placeFor = (
-  named: Option.Option<number>,
-  at: Option.Option<CitationPlace>,
-): Option.Option<CitationPlace> =>
-  Option.match(named, {
-    onNone: () => at,
-    onSome: (book) =>
-      Option.orElse(
-        Option.filter(at, (place) => place.book === book),
-        () => Option.some({ book, chapter: 0 }),
-      ),
-  });
+/** The verses a relative citation names, as numbers: its first and those its rest lists. */
+const citedVerses = (match: Match): readonly number[] => {
+  const first = Number(match.groups.get('verse'));
+  if (Number.isNaN(first)) return [];
+  return versesOf(0, first, match.groups.get('rest') ?? '').map((at) => at.verse);
+};
 
-/** A heading that is a book's name alone ("Galatians", "2 CORINTHIANS"): the place the
- *  paragraphs under it read a bare chapter and verse from ("Key-verse, 3:11"). */
-const headingBook = (text: string): Option.Option<CitationPlace> => {
-  const found = Option.fromNullOr(
-    /^(?:([1-3]|III|II|I)\s*)?([A-Za-z][A-Za-z ]*?)\.?$/.exec(text.trim()),
+/** Where a relative citation reads from by the words quoted just before it: the one book and
+ *  chapter whose verse, among those it names, the text quotes ("“And Enos lived ninety
+ *  years, and begat Cainan.” v. 9" is Gen. 5:9); none when no verse or more than one chapter
+ *  fits. */
+const quotedPlace = (match: Match, before: string, bible: Bible): Option.Option<CitationPlace> => {
+  const verses = citedVerses(match);
+  if (verses.length === 0) return Option.none();
+  const chapter = Option.map(Option.fromUndefinedOr(match.groups.get('chapter')), Number);
+  const places = new Map(
+    quotationsIn(before)
+      .flatMap((quotation) => bible.quotedIn(quotation))
+      .filter(
+        (found) =>
+          verses.includes(found.verse) &&
+          Option.match(chapter, { onNone: () => true, onSome: (at) => at === found.chapter }),
+      )
+      .map((found) => [`${String(found.book)}:${String(found.chapter)}`, found] as const),
   );
-  return Option.flatMap(found, (match) => {
-    const name = (match[2] ?? '').toLowerCase();
-    if (!BIBLE_BOOKS.some((book) => book.name.replace(/^[1-3]\s*/, '').toLowerCase() === name))
-      return Option.none();
-    return Option.map(bookOf(Option.fromUndefinedOr(match[1]), name), (book) => ({
-      book,
-      chapter: 0,
-    }));
-  });
+  if (places.size !== 1) return Option.none();
+  return Option.map(Option.fromUndefinedOr([...places.values()][0]), (found) => ({
+    book: found.book,
+    chapter: found.chapter,
+  }));
 };
 
-/** A paragraph's text read for citations, starting at `place` (the chapter
- *  the paragraphs before it cited last); a relative citation printed as one
- *  of `placed` reads from that entry's place instead, each entry once. A relative citation links only its
- *  numbers ("Verse " stays text, "31" is the link), so the link's printed
- *  text names the verses relink reads. */
+/** The words a text prints in quotation marks: each “…” or "…", and the end of one opened
+ *  before the text began. */
+const quotationsIn = (text: string): readonly string[] =>
+  [...text.matchAll(/“([^“”]*)(?:”|$)|"([^"]+)"|^([^“”]*)”/g)].map(
+    (found) => found[1] ?? found[2] ?? found[3] ?? '',
+  );
+
+/** Only a list's separators between two citations ("; ", ", ", ", and "): a bare chapter
+ *  and verse so joined to an explicit citation continues its list ("Acts 3:22 and 7:27"). */
+const LIST_GAP = /^[\s,;]*(?:and\s*)?$/;
+
+/** A quotation printed right after a citation ("verse 16, “Honor thy father …”"). */
+const QUOTED_AFTER = /^\s*[,:;.]?\s*[“"][^”"]+[”"]/;
+/** What after a relative verse says it is of somewhere else ("verse 6 of Revelation 12",
+ *  "verses 2-17 of that chapter", "verse 20, of chapter 17"): it is not guessed. */
+const OF_ELSEWHERE = /^,?\s+of\s/;
+
+/** A quotation long enough to say where it is from. */
+const QUOTATION = /[“"]([^”"]+)[”"]/g;
+
+/** Whether nothing foreign lies in `between`, the text from an anchor to a relative citation:
+ *  no book named in words but the anchor's, and no quotation of `QUOTED_WORDS` words or more
+ *  that is not of the anchor's chapter. */
+const nothingForeign = (anchor: CitationPlace, between: string, bible: Bible): boolean => {
+  const named = [...between.matchAll(ANY_BOOK_IN_WORDS)].some((found) =>
+    Option.exists(
+      bookOf(Option.fromUndefinedOr(found.groups?.['ordinal']), found.groups?.['name'] ?? ''),
+      (book) => book !== anchor.book,
+    ),
+  );
+  if (named) return false;
+  return [...between.matchAll(QUOTATION)].every(
+    (quotation) =>
+      wordsOf(quotation[1] ?? '').length < QUOTED_WORDS ||
+      bible
+        .quotedIn(quotation[1] ?? '')
+        .some(
+          (found) =>
+            found.book === anchor.book &&
+            (anchor.chapter === 0 || found.chapter === anchor.chapter),
+        ),
+  );
+};
+
+/** Where a relative citation reads from, when it is anchored: a place declared for its
+ *  printed text; else the one chapter the words quoted just before it are from; else a book
+ *  named in words just before a citation that prints its chapter ("Luke informs us
+ *  (3:1-3)"); else the paragraph's declared place or its explicit citation before it, with
+ *  nothing foreign between. */
+const anchorOf = (
+  match: Match,
+  gap: string,
+  after: string,
+  anchor: Option.Option<CitationPlace>,
+  between: string,
+  bible: Bible,
+): Option.Option<Anchored> =>
+  Option.firstSomeOf([
+    Option.map(
+      Option.orElse(quotedPlace(match, gap, bible), () =>
+        quotedPlace(match, QUOTED_AFTER.exec(after)?.[0] ?? '', bible),
+      ),
+      (place) => ({ place, moves: false }),
+    ),
+    Option.map(namedBefore(match, gap), (book) => ({ place: { book, chapter: 0 }, moves: true })),
+    Option.map(
+      Option.filter(anchor, (at) => nothingForeign(at, between, bible)),
+      (place) => ({ place, moves: true }),
+    ),
+  ]);
+
+/** Where a relative citation reads from, and whether the citations after it may read from
+ *  there too: not when only its quotation placed it. */
+interface Anchored {
+  readonly place: CitationPlace;
+  readonly moves: boolean;
+}
+
+/** Where a relative citation with no declared place reads from: the explicit citation whose
+ *  list it continues (a bare "7:27" after "Acts 3:22 and"); none when the text says it is of
+ *  somewhere else ("verse 6 of Revelation 12"); else where `anchorOf` anchors it. */
+const relativeFrom = (
+  match: Match,
+  context: {
+    readonly text: string;
+    readonly gap: string;
+    readonly after: string;
+    readonly anchor: Option.Option<CitationPlace>;
+    readonly between: string;
+    readonly listed: Option.Option<CitationPlace>;
+    readonly bible: Bible;
+  },
+): Option.Option<Anchored> => {
+  if (match.kind === 'bare' && Option.isSome(context.listed))
+    return Option.map(context.listed, (place) => ({ place, moves: true }));
+  if (OF_ELSEWHERE.test(context.text.slice(match.end))) return Option.none();
+  return anchorOf(
+    match,
+    context.gap,
+    context.after,
+    context.anchor,
+    context.between,
+    context.bible,
+  );
+};
+
+/** A paragraph's text read for citations. `place` is the paragraph's declared place, and a
+ *  relative citation printed as one of `placed` reads from that entry's place instead, each
+ *  entry once. A relative citation is linked only when anchored (`anchorOf`); any other is
+ *  left as text and reported in `unlinked`. A relative citation links only its numbers
+ *  ("Verse " stays text, "31" is the link), so the link's printed text names the verses
+ *  relink reads. */
 export const readCitations = (
   text: string,
   place: Option.Option<CitationPlace>,
   placed: readonly { readonly printed: string; readonly place: CitationPlace }[] = [],
-  verseText: VerseText = noVerseText,
+  bible: Bible = noBible,
 ): CitationReading => {
-  const heading = headingBook(text);
-  if (Option.isSome(heading))
-    return { citations: [], unread: [], nodes: [{ _tag: 'Text', text }], place: heading };
   const citations: Citation[] = [];
   const unread: string[] = [];
+  const unlinked: Unlinked[] = [];
   const nodes: Node[] = [];
   const open = [...placed];
-  let at = place;
+  let anchor = place;
+  let lastCited = place;
+  let since = 0;
   let cursor = 0;
   let previousEnd = 0;
-  const matches = matchesIn(text);
-  for (const match of matches) {
-    const override = Option.fromUndefinedOr(
-      open.find((entry) => match.kind !== 'absolute' && entry.printed === match.printed.trim()),
-    );
-    if (Option.isSome(override)) {
-      open.splice(open.indexOf(override.value), 1);
-      at = Option.some(override.value.place);
-    }
+  const ordinals = ordinalForms(text);
+  const matches = matchesIn(text).filter(
+    (match) =>
+      !match.relative || !ordinals.some((form) => form.start < match.end && match.start < form.end),
+  );
+  let previousExplicit = false;
+  for (const [index, match] of matches.entries()) {
     const gap = text.slice(previousEnd, match.start);
-    const named = namedBefore(match, gap);
     previousEnd = match.end;
-    const read = readMatch(match, quotedPlace(match, placeFor(named, at), gap, verseText));
+    let from = lastCited;
+    let moves = true;
+    if (match.relative) {
+      const override = Option.fromUndefinedOr(
+        open.find((entry) => entry.printed === match.printed.trim()),
+      );
+      let found: Option.Option<Anchored> = Option.none();
+      if (Option.isSome(override)) {
+        open.splice(open.indexOf(override.value), 1);
+        found = Option.some({ place: override.value.place, moves: true });
+      } else
+        found = relativeFrom(match, {
+          text,
+          gap,
+          after: text.slice(
+            match.end,
+            Option.match(Option.fromUndefinedOr(matches[index + 1]), {
+              onNone: () => text.length,
+              onSome: (next) => next.start,
+            }),
+          ),
+          anchor,
+          between: text.slice(since, match.start),
+          listed: Option.filter(lastCited, () => previousExplicit && LIST_GAP.test(gap)),
+          bible,
+        });
+      if (Option.isNone(found)) {
+        unlinked.push({ start: match.start, end: match.end, printed: match.printed });
+        continue;
+      }
+      from = Option.some(found.value.place);
+      moves = found.value.moves;
+    }
+    const read = readMatch(match, from);
     if (Option.isNone(read)) {
-      if (match.kind === 'absolute' || match.kind === 'whole' || Option.isSome(at))
-        unread.push(match.printed);
+      unread.push(match.printed);
       continue;
     }
     const citation = read.value;
@@ -660,26 +857,47 @@ export const readCitations = (
     });
     cursor = citation.end;
     citations.push(citation);
-    at = placeAfter(text, match, citation, at);
+    previousExplicit = !match.relative;
+    lastCited = placeAfter(text, match, citation, lastCited, false);
+    if (moves) {
+      anchor = placeAfter(text, match, citation, anchor, true);
+      since = match.end;
+    }
   }
   if (cursor < text.length) nodes.push({ _tag: 'Text', text: text.slice(cursor) });
   unread.push(...looksCited(text, matches));
-  return { citations, unread, nodes, place: at };
+  unlinked.push(...looksRelative(text, matches));
+  return {
+    citations,
+    unread,
+    unlinked: unlinked.toSorted((left, right) => left.start - right.start),
+    nodes,
+    place: anchor,
+  };
 };
 
-/** Where relative citations read from after `citation`: its book and last chapter, unless
- *  it is a relative chapter printed as a look back, which leaves the place as it was. */
+/** Whether `at` lies inside parentheses the text opened before it and has not closed. */
+const inParentheses = (text: string, at: number): boolean => {
+  const before = text.slice(0, at);
+  return before.lastIndexOf('(') > before.lastIndexOf(')');
+};
+
+/** Where relative citations read from after `citation`: its book and last chapter; but a
+ *  relative chapter printed as a look back leaves the place as it was, and an explicit
+ *  citation printed as an aside ("(See … Psalms 114.)", "compare Isa. 8:19") anchors nothing
+ *  after it, since the text goes on about what it was about before. */
 const placeAfter = (
   text: string,
   match: Match,
   citation: Citation,
   at: Option.Option<CitationPlace>,
+  anchoring: boolean,
 ): Option.Option<CitationPlace> => {
-  if (
-    (match.kind === 'chapter' || match.kind === 'chapterWhole') &&
-    ASIDE_BEFORE.test(text.slice(Math.max(0, match.start - 16), match.start))
-  )
-    return at;
+  const aside =
+    ASIDE_BEFORE.test(text.slice(Math.max(0, match.start - 16), match.start)) ||
+    inParentheses(text, match.start);
+  if ((match.kind === 'chapter' || match.kind === 'chapterWhole') && aside) return at;
+  if (anchoring && !match.relative && aside) return Option.none();
   const lastVerse = citation.verses.at(-1);
   return Option.some({
     book: citation.book,
@@ -687,9 +905,68 @@ const placeAfter = (
   });
 };
 
-/** A relative chapter in Roman numerals with no book ("chap. xii. 5"): left as printed,
+/** A relative chapter in Roman numerals with no book ("chap. xii. 5", "chap. lxii"): left as printed,
  *  and reported, since no book says what it cites. */
-const LOOKS_ROMAN = /(?<![A-Za-z])[Cc]h(?:ap(?:ter)?)?\.?\s*[ivxlc]+\.\s*\d{1,3}/g;
+const LOOKS_ROMAN = /(?<![A-Za-z])[Cc]h(?:ap(?:ter)?)?\.?\s*[ivxlc]+\b(?:\.\s*\d{1,3})?/g;
+
+/** Relative citations in forms the reader does not link, reported so none is missed
+ *  silently: an ordinal ("13th and 14th verses", "15th v.", "eighth chapter of 1 Kings"), a
+ *  chapter put after its number ("21 chap.", "14 Rev."), a range of chapters in words
+ *  ("chapters 53 to 59", "Chaps. 36 - 39"), numbered chapters ("13. 14. 15. and 16.
+ *  chapters"), chapters listed in prose after "Chapter 53." ("; 54. the New Jerusalem"), and
+ *  a chapter's number alone before a quotation ("flow. 22, “And he shewed"). */
+const ORDINAL_FORMS: readonly RegExp[] = [
+  /\b\d{1,3}(?:st|nd|rd|th)\b(?:\s*(?:,|and|&)\s*\d{1,3}(?:st|nd|rd|th)\b)*\s*(?:verses?\b|chapters?\b|chap\b\.?|ver\b\.?|v\b\.?)(?:\s+of\s+chapter\s+\d{1,3})?/g,
+  /\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth)\s+(?:verses?|chapters?)\s+of\s+(?:[1-3]\s+)?[A-Z][a-z]+/gi,
+];
+
+/** Where an ordinal form lies: no match inside one is read ("the 8th verse of chapter 3" is
+ *  not chapter 3). */
+const ordinalForms = (text: string): readonly Unlinked[] =>
+  ORDINAL_FORMS.flatMap((pattern) =>
+    [...text.matchAll(pattern)].map((found) => ({
+      start: found.index,
+      end: found.index + found[0].length,
+      printed: found[0],
+    })),
+  );
+
+const LOOKS_RELATIVE: readonly RegExp[] = [
+  ...ORDINAL_FORMS,
+  /(?<![\d:.,])\b\d{1,3}\s*chap(?:ter)?\b\.?/g,
+  new RegExp(
+    String.raw`(?<![\d:.,])\b(?:[4-9]|\d{2,3})\s+(?:${NAME_TOKENS.map(capitalised).join('|')})\b\.?(?!\s*\d)`,
+    'g',
+  ),
+  /\b[Cc]hap(?:ter)?s\.?\s*\d{1,3}\s*(?:to|-|–)\s*\d{1,3}/g,
+  /\b\d{1,3}\.?(?:\s*(?:,|and)?\s*\d{1,3}\.?)+\s+chapters\b/g,
+  /(?<=[.!?]\s)\d{1,3},(?=\s*[“"])/g,
+];
+const PROSE_CHAPTERS = /(?<=(?:;|—)\s*(?:and\s+)?)\d{1,3}\.(?=\s+[a-z])/g;
+
+/** The relative citations in `LOOKS_RELATIVE`'s forms that no match covers. */
+const looksRelative = (text: string, matches: readonly Match[]): readonly Unlinked[] => {
+  const patterns = [...LOOKS_RELATIVE];
+  if (/\b[Cc]hapter \d{1,3}\./.test(text)) patterns.push(PROSE_CHAPTERS);
+  const found = patterns.flatMap((pattern) =>
+    [...text.matchAll(pattern)].map((looks) => ({
+      start: looks.index,
+      end: looks.index + looks[0].length,
+      printed: looks[0],
+    })),
+  );
+  return found.filter(
+    (looks, index) =>
+      !matches.some((match) => match.start <= looks.start && looks.end <= match.end) &&
+      !found.some(
+        (other, at) =>
+          at !== index &&
+          other.start <= looks.start &&
+          looks.end <= other.end &&
+          (other.end - other.start > looks.end - looks.start || at < index),
+      ),
+  );
+};
 
 /** What looks cited but no match covers: a "Word N:N" whose word is no work's but the
  *  Bible's, and a Roman chapter with no book. */
@@ -713,11 +990,12 @@ const looksCited = (text: string, matches: readonly Match[]): readonly string[] 
  *  last in the rows above (columns counted from the row's end, so a row whose first cells
  *  are joined keeps its last ones in line), or the table cited last when its column has cited none; nothing carries into or out of the table. Each citation's span
  *  is where it lies in the whole table's text, and the nodes keep its line breaks and tabs. */
-export const readTable = (text: string, verseText: VerseText = noVerseText): CitationReading => {
+export const readTable = (text: string, bible: Bible = noBible): CitationReading => {
   const columns: Option.Option<CitationPlace>[] = [];
   let last: Option.Option<CitationPlace> = Option.none();
   const citations: Citation[] = [];
   const unread: string[] = [];
+  const unlinked: Unlinked[] = [];
   const nodes: Node[] = [];
   let offset = 0;
   text.split('\n').forEach((line, row) => {
@@ -730,7 +1008,7 @@ export const readTable = (text: string, verseText: VerseText = noVerseText): Cit
         cell,
         Option.orElse(columns[column] ?? Option.none(), () => last),
         [],
-        verseText,
+        bible,
       );
       if (reading.citations.length > 0) {
         columns[column] = reading.place;
@@ -745,9 +1023,16 @@ export const readTable = (text: string, verseText: VerseText = noVerseText): Cit
         })),
       );
       unread.push(...reading.unread);
+      unlinked.push(
+        ...reading.unlinked.map((entry) => ({
+          ...entry,
+          start: entry.start + at,
+          end: entry.end + at,
+        })),
+      );
       nodes.push(...reading.nodes);
       offset += cell.length + 1;
     });
   });
-  return { citations, unread, nodes, place: Option.none() };
+  return { citations, unread, unlinked, nodes, place: Option.none() };
 };

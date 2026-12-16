@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 import { BunCrypto, BunRuntime, BunServices } from '@effect/platform-bun';
-import type { CitationReading, VerseText } from '@manna/core/local-book';
+import { bibleOf, type Bible } from '@manna/core/local-book';
 import type { Database } from 'bun:sqlite';
 import { Config, Console, Effect, FileSystem, Layer, Option, Path, Runtime, Schema } from 'effect';
 import { Command, Flag } from 'effect/cli';
@@ -13,7 +13,6 @@ import {
   linkedParagraphs,
   paragraphAt,
   readOne,
-  readBook,
   withCorpus,
   type Paragraph,
 } from './corpus.ts';
@@ -290,24 +289,9 @@ interface Scored {
 
 const CODES = new Map<number, string>([...BOOKS, [ROMAN_BOOK, 'PTUK14']]);
 
-const books = new Map<number, ReadonlyMap<string, CitationReading>>();
-
-/** A book's readings, each book read once a run. */
-const readingIn = (
-  database: Database,
-  book: number,
-  textOf: (at: Paragraph) => string,
-  verseText: VerseText,
-) =>
-  Option.getOrElse(Option.fromUndefinedOr(books.get(book)), () => {
-    const read = readBook(database, book, textOf, verseText);
-    books.set(book, read);
-    return read;
-  });
-
 const scoreOne = (
   database: Database,
-  verseText: VerseText,
+  kjv: Bible,
   row: { readonly split: Split; readonly book: number; readonly ref: string; readonly sum: string },
   truthOf: (paragraph: Paragraph, text: string) => readonly TrueLink[],
   roman: boolean,
@@ -319,10 +303,8 @@ const scoreOne = (
   if (roman) textOf = (at: Paragraph) => at.text;
   const text = textOf(paragraph);
   if (fnvHex(text) !== row.sum) return fail(`${row.ref} text changed since the freeze`);
-  const reading =
-    readingIn(database, row.book, textOf, verseText).get(row.ref) ??
-    readOne(paragraph, Option.none(), textOf, verseText);
-  const scored = scoreParagraph(text, truthOf(paragraph, text), reading, unlinkedOf(reading));
+  const reading = readOne(paragraph, textOf, kjv);
+  const scored = scoreParagraph(text, truthOf(paragraph, text), reading, reading.unlinked);
   let blind: Scored['blind'] = [];
   if (roman) blind = blindTokens(text);
   return Effect.succeed({
@@ -333,14 +315,6 @@ const scoreOne = (
     blind,
     text,
   });
-};
-
-/** The relative citations a reading left unlinked and reported, where they lie. */
-const unlinkedOf = (
-  reading: CitationReading,
-): readonly { readonly start: number; readonly end: number; readonly printed: string }[] => {
-  if ('unlinked' in reading && Array.isArray(reading.unlinked)) return reading.unlinked;
-  return [];
 };
 
 /** What the verse text shows of one finding: a wrong link whose paragraph quotes the reader's
@@ -479,23 +453,21 @@ const measure = Effect.fn('citeForms.measure')(function* (
 ) {
   const sample = yield* loadSample();
   const verses = yield* withCorpus(bible, (database) => Effect.sync(() => kjvAll(database)));
-  const verseText: VerseText = (book, chapter, verse) =>
-    Option.fromUndefinedOr(verses.get(`${String(book)}|${String(chapter)}|${String(verse)}`));
+  const kjv = bibleOf(
+    [...verses].map(([key, text]) => {
+      const [book, chapter, verse] = key.split('|').map(Number);
+      return { book: book ?? 0, chapter: chapter ?? 0, verse: verse ?? 0, text };
+    }),
+  );
   const scored = yield* withCorpus(db, (database) =>
     Effect.all({
       linked: Effect.forEach(sample.linked, (row) =>
-        scoreOne(
-          database,
-          verseText,
-          row,
-          (paragraph) => platformLinks(paragraph.nodes).links,
-          false,
-        ),
+        scoreOne(database, kjv, row, (paragraph) => platformLinks(paragraph.nodes).links, false),
       ),
       roman: Effect.forEach(sample.roman, (row) =>
         scoreOne(
           database,
-          verseText,
+          kjv,
           row,
           (_paragraph, text) =>
             row.expected.map(([start, end, book, chapter, verse]) => ({

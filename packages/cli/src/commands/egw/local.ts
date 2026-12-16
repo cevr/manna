@@ -129,7 +129,14 @@ const addLines = (report: LocalBookAddReport): readonly string[] => [
   ...Option.toArray(Option.liftPredicate(report.converted, (count) => count > 0)).map(
     (count) => `${String(count)} Roman chapters written in Arabic`,
   ),
+  ...Option.toArray(Option.liftPredicate(report.unlinked.length, (count) => count > 0)).map(
+    (count) =>
+      `${String(count)} relative citations left unlinked: nothing in their paragraph says which chapter`,
+  ),
   ...report.unread.map((miss) => `  unread citation at ${miss.refCode}: ${miss.printed}`),
+  ...report.unlinked.map(
+    (entry) => `  unlinked relative citation at ${entry.refCode}: ${entry.printed}`,
+  ),
 ];
 
 const folder = Argument.Directory('folder').pipe(

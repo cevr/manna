@@ -53,14 +53,16 @@ above, columns counted from the row's end, else from the table's citation
 before it; nothing carries into or out of a table) and `note`. `page` is the
 printed page the paragraph starts on; pages never go back.
 
-Scripture stays in the text as printed, with one exception below: "Heb. 11:26",
-"1 Cor. 10:2-4", "I Peter 1:9, 10", "1 Jno. 3:2", "Song of Sol. 2:4", "Philem. 10",
-"Apoc. 14:6" (the canon's names and abbreviations, and the old forms in
-`citations.ts`), "Jude 14" (a book of one chapter, read as chapter 1), "Ps. 23"
-and "Daniel 2, 7 and 8" (chapters whole, each its own link titled with its first
-verse, "Psalms 23:1", as the platform titles one), "Verse 31", "ver. 9", "vs. 3-5",
-"v.9" (the chapter cited last), "chap. 5:3", "Ch 15:7", "chapter 7" (the book cited
-last), "25:34, 35" (a chapter and verse with no book: the book cited last). A
+Scripture stays in the text as printed, with one exception below. A citation is
+**explicit** when it prints its book, or continues a list or range that does:
+"Heb. 11:26", "1 Cor. 10:2-4", "I Peter 1:9, 10", "1 Jno. 3:2", "Song of Sol. 2:4",
+"Philem. 10", "Apoc. 14:6" (the canon's names and abbreviations, and the old forms
+in `citations.ts`), "Jude 14" (a book of one chapter, read as chapter 1), "Ps. 23",
+"Daniel 7th chapter", "Daniel 2, 7 and 8" and "Matthew 23. and 24." (chapters
+whole, each its own link titled with its first verse, "Psalms 23:1", as the
+platform titles one), "Leviticus 16: “And the Lord …" (a chapter before its
+quotation), "Acts 3:22 and 7:27" (a bare chapter and verse joined to an explicit
+citation by a list's separators). An explicit citation is always linked. A
 number after a book's name that a unit or count word follows ("John 7 years",
 "Mark 3 times") is no citation. "Vol. 4:310", "Church 5:120" and "p. 3:4" are
 pages of other works: neither linked nor reported. A range into another chapter
@@ -72,28 +74,48 @@ with the book's full name, as the platform prints the same citations in the
 Present Truth volumes it linked ("Daniel 8:14", "Revelation 14:6-12", "Daniel
 8:13, 14; 9:24"; "Psalm 23:1" for one psalm); the report counts these
 conversions. Roman numerals anywhere else stay as printed; a Roman chapter with
-no book ("chap. xii. 5") goes to the unread report.
+no book ("chap. xii. 5", "chap. lxii") goes to the unread report.
 
-The chapter cited last carries over from one paragraph to the next, and a
-relative citation reads from it, with four exceptions: a heading that is a
-book's name alone ("Galatians") is the book the paragraphs under it read a
-bare chapter and verse from; a book named in words just before a citation with
-no book ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7") is that citation's
-book, and a relative verse after a book so named that is not the place's
-("Isaiah speaks of both (ver. 20)") is reported, not guessed; a relative chapter
-printed as a look back ("as in chapter 1:8", "(see chap. 8:1)") is linked but
-leaves the chapter as it was; and a relative verse whose text before it quotes
-(eight words in a row) the same verse of exactly one other chapter of the book,
-and not the chapter cited last's, reads from that chapter ("“And Enos lived
-ninety years, and begat Cainan.” v. 9" after Gen. 1 is Gen. 5:9), the verses
-read from the database's KJV book. A `note` is an aside, so the chapter its own
-citations name carries on only through the notes that follow it, and the
-paragraph after them reads from the chapter cited before the note. Two optional
-fields say otherwise where the book means another chapter:
+A citation is **relative** when it prints no book: "Verse 31", "ver. 9", "vs.
+3-5", "v.9", "Key-verse, 6" (a verse), "chap. 5:3", "Ch 15:7", "chapter 7" (a
+chapter), "25:34, 35" (a bare chapter and verse). A relative citation is linked
+only when something in its own paragraph anchors it; nothing carries over from
+one paragraph to the next. It is anchored, in this order, by:
 
-- `place`, a chapter ("Exodus 16"), is where the paragraph's relative
-  citations start reading: a "Verse 27" that goes back past an aside's
-  citation.
+1. an entry of `placed` printed as it is (below);
+2. the words it quotes: a quotation printed just before or just after it whose
+   words (eight in a row, or the whole of a shorter verse) are those of exactly
+   one chapter's verse among the verses it names, read from the database's KJV
+   book ("“And Enos lived ninety years, and begat Cainan.” v. 9" is Gen. 5:9).
+   Such a citation decides alone and anchors nothing after it;
+3. a book named in words just before a relative citation that prints its
+   chapter ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7");
+4. the paragraph's `place`, or the explicit citation before it in the
+   paragraph, with nothing foreign between: no book named in words but that
+   one ("Isaiah speaks of both (ver. 20)" is not of the chapter before), and no
+   quotation of eight words or more that is not of that chapter. An explicit
+   citation printed as an aside ("(See Psalms 114.)", "compare Isa. 8:19")
+   anchors nothing after it, and a relative chapter printed as a look back
+   ("as in chapter 1:8", "(see chap. 8:1)") is linked but leaves the anchor as
+   it was.
+
+A relative citation that says it is of somewhere else ("verse 6 of Revelation
+12", "verses 2-17 of that chapter") is not anchored. Every relative citation
+not anchored stays text and goes to the add and dry-run reports as an
+**unlinked relative citation** with its paragraph, a class apart from the
+unread report, so none is missed silently. So do the relative forms the
+reader does not link: an ordinal ("13th and 14th verses", "15th v.", "the
+8th verse of chapter 3", "eighth chapter of 1 Kings"), a chapter after its
+number ("21 chap.", "14 Rev."), a range of chapters in words ("chapters 53 to
+59", "Chaps. 36 - 39"), numbered chapters ("13. 14. 15. and 16. chapters"),
+chapters listed in prose after "Chapter 53." ("; 54. the New Jerusalem") and a
+chapter's number alone before a quotation ("flow. 22, “And he shewed").
+
+Two optional fields declare where a paragraph's relative citations are:
+
+- `place`, a chapter ("Exodus 16"), anchors the paragraph's relative
+  citations before its first explicit one: a "Verse 27" in an answer whose
+  question cited the chapter.
 - `placed`, a list of `{"printed": "verse 35", "place": "Daniel 11"}`, reads
   one relative citation inside the paragraph, the first printed so and not
   yet taken, from that chapter: a "verse 35" after a citation of another

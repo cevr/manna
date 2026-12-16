@@ -1,10 +1,4 @@
-import {
-  readCitations,
-  readTable,
-  type CitationPlace,
-  type CitationReading,
-  type VerseText,
-} from '@manna/core/local-book';
+import { readCitations, readTable, type Bible, type CitationReading } from '@manna/core/local-book';
 import { Database } from 'bun:sqlite';
 import { Effect, Option, Schema } from 'effect';
 
@@ -96,34 +90,15 @@ export const paragraphAt = (
     )[0],
   );
 
-/** A whole book read as the local-book tool reads one, in order from its first paragraph, so
- *  a relative citation starts from the chapter the paragraphs before it cited last: each
- *  paragraph's reading by its ref code. */
-export const readBook = (
-  database: Database,
-  book: number,
-  textOf: (at: Paragraph) => string,
-  verseText: VerseText,
-): ReadonlyMap<string, CitationReading> => {
-  const readings = new Map<string, CitationReading>();
-  let place: Option.Option<CitationPlace> = Option.none();
-  for (const paragraph of allParagraphs(database, book)) {
-    const reading = readOne(paragraph, place, textOf, verseText);
-    readings.set(paragraph.ref, reading);
-    place = reading.place;
-  }
-  return readings;
-};
-
-/** One paragraph read as the tool reads it: a table by `readTable`, any other from `place`. */
+/** One paragraph read as the tool reads one with no declared place: a table by
+ *  `readTable`, any other by `readCitations`; nothing carries in from the paragraph before. */
 export const readOne = (
   paragraph: Paragraph,
-  place: Option.Option<CitationPlace>,
   textOf: (at: Paragraph) => string,
-  verseText: VerseText,
+  bible: Bible,
 ): CitationReading => {
-  if (paragraph.table) return { ...readTable(textOf(paragraph), verseText), place };
-  return readCitations(textOf(paragraph), place, [], verseText);
+  if (paragraph.table) return readTable(textOf(paragraph), bible);
+  return readCitations(textOf(paragraph), Option.none(), [], bible);
 };
 
 /** Whether the KJV in a bible.db holds a verse. */

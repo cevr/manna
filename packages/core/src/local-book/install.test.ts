@@ -174,23 +174,31 @@ describe('local books', () => {
       expect(yield* dump()).toBe(before);
     }).pipe(Effect.provide(Layer.merge(database(), library))));
 
-  plainTest('reads the paragraph after a note from the chapter cited before it', () => {
-    const plan = planLocalBook({
-      meta: generatedBook(1).meta,
-      paragraphs: [
-        { page: 1, kind: 'answer', text: '“Of brass.” Dan. 2:39.' },
-        { page: 1, kind: 'note', text: 'As in “all faint because of you.” Joshua 2:9. Verse 10.' },
-        { page: 1, kind: 'note', text: 'And verse 11.' },
-        { page: 1, kind: 'answer', text: '“Strong as iron.” Verse 40.' },
-      ],
-    });
-    expect(plan.rows.map((row) => refTitles(row.nodes))).toEqual([
-      ['Daniel 2:39'],
-      ['Joshua 2:9', 'Joshua 2:10'],
-      ['Joshua 2:11'],
-      ['Daniel 2:40'],
-    ]);
-  });
+  plainTest(
+    'links a relative citation only from its own paragraph, and reports the rest unlinked',
+    () => {
+      const plan = planLocalBook({
+        meta: generatedBook(1).meta,
+        paragraphs: [
+          { page: 1, kind: 'answer', text: '“Of brass.” Dan. 2:39.' },
+          {
+            page: 1,
+            kind: 'note',
+            text: 'As in “all faint because of you.” Joshua 2:9. Verse 10.',
+          },
+          { page: 1, kind: 'note', text: 'And verse 11.' },
+          { page: 1, kind: 'answer', text: '“Strong as iron.” Verse 40.' },
+        ],
+      });
+      expect(plan.rows.map((row) => refTitles(row.nodes))).toEqual([
+        ['Daniel 2:39'],
+        ['Joshua 2:9', 'Joshua 2:10'],
+        [],
+        [],
+      ]);
+      expect(plan.unlinked.map((entry) => entry.printed)).toEqual(['verse 11', 'Verse 40']);
+    },
+  );
 
   plainTest('links the citations in each row of a table, a line break between rows', () => {
     const plan = planLocalBook({
@@ -213,7 +221,8 @@ describe('local books', () => {
     ];
     const plan = planLocalBook({ meta: generatedBook(1).meta, paragraphs });
     const titles = plan.rows.map((row) => refTitles(row.nodes));
-    expect(titles).toEqual([['Exodus 16:4', 'Genesis 2:3'], ['Exodus 16:27'], ['Exodus 16:2']]);
+    expect(titles).toEqual([['Exodus 16:4', 'Genesis 2:3'], ['Exodus 16:27'], []]);
+    expect(plan.unlinked.map((entry) => entry.printed)).toEqual(['Verse 2']);
   });
 
   plainTest(
@@ -339,7 +348,7 @@ describe('local books', () => {
       expect(yield* tables).toEqual(before);
     }).pipe(Effect.provide(database())));
 
-  test('a Roman chapter is stored in Arabic, counted by the dry run, and a relative verse reads the chapter its quote is from', () =>
+  test('a Roman chapter is stored in Arabic and counted by the dry run, a relative verse reads the chapter its quote is from, and an unanchored one is reported unlinked', () =>
     Effect.gen(function* () {
       const sql = yield* SqlClient.SqlClient;
       for (const [order, ref, text] of [
@@ -367,10 +376,12 @@ describe('local books', () => {
             kind: 'paragraph',
             text: 'Gen. 1:1. “And Enos lived ninety years, and begat Cainan.” v. 9.',
           },
+          { page: 2, kind: 'paragraph', text: 'As before, verse 3.' },
         ],
       };
       const dry = yield* addLocalBook(book, { dryRun: true });
       expect(dry.converted).toBe(1);
+      expect(dry.unlinked.map((entry) => entry.printed)).toEqual(['verse 3']);
       yield* addLocalBook(book, { dryRun: false });
       const rows = yield* sql<{ content_text: string; nodes_json: string }>`
         SELECT content_text, nodes_json FROM paragraphs WHERE book_id = ${dry.bookId} ORDER BY puborder`;
@@ -378,6 +389,7 @@ describe('local books', () => {
       expect(rows.map((row) => refTitles(decodeNodes(row.nodes_json)))).toEqual([
         ['Daniel 8:13'],
         ['Genesis 1:1', 'Genesis 5:9'],
+        [],
       ]);
     }).pipe(Effect.provide(database())));
 

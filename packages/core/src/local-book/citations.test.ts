@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Option } from 'effect';
 
-import { placeOf, readCitations, readTable } from './citations.js';
+import { bibleOf, placeOf, readCitations, readTable } from './citations.js';
 
 const verses = (text: string, place = Option.none<{ book: number; chapter: number }>()) =>
   readCitations(text, place).citations.map((citation) => ({
@@ -316,12 +316,78 @@ describe('the forms the measurement taught', () => {
     ).toEqual(['chap. xii. 5']);
   });
 
-  it('takes a heading that names a book as the place a bare chapter and verse reads from', () => {
-    const heading = readCitations('GALATIANS', Option.none());
-    expect(heading.place).toEqual(at(48, 0));
+  it('links a relative citation only when anchored, and reports it unlinked otherwise', () => {
+    const titles = (text: string, start = Option.none<{ book: number; chapter: number }>()) => {
+      const reading = readCitations(text, start);
+      return [
+        reading.citations.map((citation) => citation.title),
+        reading.unlinked.map((entry) => entry.printed),
+      ];
+    };
+    expect(titles('Verse 3.', at(1, 1))).toEqual([['Genesis 1:3'], []]);
+    expect(titles('Verse 3.')).toEqual([[], ['Verse 3']]);
+    expect(titles('Rom. 5:1. Verse 3.')).toEqual([['Romans 5:1', 'Romans 5:3'], []]);
+    expect(titles('Rom. 5:1. Isaiah says the same. Verse 3.')).toEqual([
+      ['Romans 5:1'],
+      ['Verse 3'],
+    ]);
     expect(
-      readCitations('Key-verse, 3:11.', heading.place).citations.map((citation) => citation.title),
-    ).toEqual(['Galatians 3:11']);
+      titles('Rom. 5:1. “And the ten horns out of this kingdom are ten kings.” Verse 3.'),
+    ).toEqual([['Romans 5:1'], ['Verse 3']]);
+    expect(titles('Key-verse, 3:11.')).toEqual([[], ['3:11']]);
+    expect(titles('the people.”-9:1, 2.')).toEqual([[], ['9:1, 2']]);
+  });
+
+  it('reports each relative form it does not link, so none is missed silently', () => {
+    const reported = (text: string) =>
+      readCitations(text, Option.none()).unlinked.map((entry) => entry.printed);
+    expect(reported('between the 13th and 14th verses of Revelation 6')).toEqual([
+      '13th and 14th verses',
+    ]);
+    expect(reported('He translates the 5th verse of ch 1. thus')).toEqual(['5th verse']);
+    expect(reported('The 15th v. interprets the 1st v. and')).toEqual(['15th v.', '1st v.']);
+    expect(reported('In the eighth chapter of 1 Kings we')).toEqual(['eighth chapter of 1 Kings']);
+    expect(reported('Also 21 chap. and 34.')).toEqual(['21 chap.']);
+    expect(reported('John 14 to 16 chap. This')).toEqual(['16 chap.']);
+    expect(reported('in 14 Rev. Babylon must fall')).toEqual(['14 Rev.']);
+    expect(reported('show that chapters 53 to 59. are')).toEqual(['chapters 53 to 59']);
+    expect(reported('described in Chaps. 36 - 39. -')).toEqual(['Chaps. 36 - 39']);
+    expect(reported('in John 13. 14. 15. and 16. chapters, used')).toEqual([
+      '13. 14. 15. and 16. chapters',
+    ]);
+    expect(
+      reported('Chapter 53. the passion; 54. the New Jerusalem; and 57. the apostasy'),
+    ).toEqual(['Chapter 53', '54.', '57.']);
+    expect(reported('will flow. 22, “And he shewed me a pure river')).toEqual(['22,']);
+    expect(reported('Key-verse, 6.-Like Paul’s')).toEqual(['Key-verse, 6']);
+    expect(readCitations('in chap. lxii: “Thou shalt', Option.none()).unread).toEqual([
+      'chap. lxii',
+    ]);
+  });
+
+  it('reads a list of chapters joined by ", and", and a chapter before its quotation', () => {
+    expect(
+      readCitations('Daniel 7 and 12, and Revelation 9, 12, and 13.', Option.none()).citations.map(
+        (citation) => citation.title,
+      ),
+    ).toEqual([
+      'Daniel 7:1',
+      'Daniel 12:1',
+      'Revelation 9:1',
+      'Revelation 12:1',
+      'Revelation 13:1',
+    ]);
+    expect(
+      readCitations(
+        'speaks particularly in Leviticus 16: “And the Lord said',
+        Option.none(),
+      ).citations.map((citation) => citation.title),
+    ).toEqual(['Leviticus 16:1']);
+    expect(
+      readCitations('- Ver. 9: “I pray for them', at(43, 17)).citations.map(
+        (citation) => citation.title,
+      ),
+    ).toEqual(['John 17:9']);
   });
 
   it('reads a table by rows and cells, a ditto from its column above', () => {
@@ -334,24 +400,33 @@ describe('the forms the measurement taught', () => {
     ]);
   });
 
-  it('reads a relative verse from the chapter the text before it quotes', () => {
-    const verseText = (_book: number, chapter: number) =>
-      Option.some(
-        Option.getOrElse(
-          Option.liftPredicate(
-            'And Enos lived ninety years, and begat Cainan',
-            () => chapter === 5,
-          ),
-          () => 'other words',
-        ),
-      );
+  it('reads a relative verse from the one chapter the words before it quote', () => {
+    const bible = bibleOf([
+      { book: 1, chapter: 5, verse: 9, text: '9 And Enos lived ninety years, and begat Cainan:' },
+      {
+        book: 1,
+        chapter: 1,
+        verse: 9,
+        text: '9 And God said, Let the waters under the heaven be gathered',
+      },
+      {
+        book: 27,
+        chapter: 7,
+        verse: 24,
+        text: 'And the ten horns out of this kingdom are ten kings that shall arise',
+      },
+    ]);
+    const titles = (text: string) =>
+      readCitations(text, Option.none(), [], bible).citations.map((citation) => citation.title);
+    expect(titles('Gen. 1:1. “And Enos lived ninety years, and begat Cainan.” v. 9.')).toEqual([
+      'Genesis 1:1',
+      'Genesis 5:9',
+    ]);
+    expect(titles('“And the ten horns out of this kingdom are ten kings.” Verse 24.')).toEqual([
+      'Daniel 7:24',
+    ]);
     expect(
-      readCitations(
-        '“And Enos lived ninety years, and begat Cainan.” v. 9.',
-        at(1, 1),
-        [],
-        verseText,
-      ).citations.map((citation) => citation.title),
-    ).toEqual(['Genesis 5:9']);
+      titles('Dan. 7:1. “And the ten horns out of this kingdom are ten kings.” Verse 25.'),
+    ).toEqual(['Daniel 7:1', 'Daniel 7:25']);
   });
 });

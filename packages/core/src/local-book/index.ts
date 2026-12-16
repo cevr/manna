@@ -5,13 +5,17 @@
 
 export * from './format.js';
 export {
+  bibleOf,
+  noBible,
   placeOf,
   readCitations,
   readTable,
+  type Bible,
   type Citation,
   type CitationPlace,
   type CitationReading,
-  type VerseText,
+  type KjvVerse,
+  type Unlinked,
 } from './citations.js';
 export {
   addLocalBook,
