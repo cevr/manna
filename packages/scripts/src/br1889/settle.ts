@@ -39,6 +39,10 @@ export interface Look {
   /** The citation another reading names at the slot, when the look keeps
    *  none there (a citation a reading set a line away from its print). */
   readonly about?: string;
+  /** Words printed right before the citation, when the page has another
+   *  citation tesseract reads alike: the look settles only the one they
+   *  stand before. */
+  readonly near?: string;
   readonly saw: string;
 }
 
@@ -215,7 +219,8 @@ const span = (
 
 /** The stretch of another reading that holds a paragraph: from its first
  *  letters to the line its last letters end on, and the next line too when
- *  that line is only a citation's numbers. */
+ *  that line is only a citation's numbers (after a colon, or after a comma
+ *  that carries a list of verses over the line). */
 export const locate = (mine: string, other: string): Option.Option<string> => {
   const own = fold(mine).letters;
   const theirs = fold(other);
@@ -231,8 +236,8 @@ export const locate = (mine: string, other: string): Option.Option<string> => {
     const carry =
       (/^\s*(?:(?:[1-3I]\s+)?[A-Z][a-z]{1,6}[.,]?\s*)?[\w§$&|]{1,4}\s*[:;]/.test(next) &&
         next.length < 40) ||
-      (/\d\s*[:;]\s*$/.test(other.slice(from, end)) &&
-        /^\s*[\w§$&|]{1,3}(?:\s*[,–-]\s*[\w§$&|]{1,3})*\s*[.;]?\s*$/.test(next));
+      (/\d\s*[:;,]\s*$/.test(other.slice(from, end)) &&
+        /^\s*[\w§$&|]{1,3}(?:\s*[,–-]\s*[\w§$&|]{1,3})*\s*[.;?]?\s*$/.test(next));
     return other.slice(from, end + Number(carry) * (1 + next.length));
   });
 };
@@ -547,10 +552,17 @@ interface Decision {
   readonly evidence: string;
 }
 
+/** The readings that, with tesseract's, are the four the book settles on:
+ *  each copy read by tesseract and by Vision. When all four print one
+ *  citation, an extra reading (OmniPage, ABBYY, aligned over the whole
+ *  page) cannot outweigh them, nor can quoted words. */
+const FOUR = ['A-vision', 'B-tesseract', 'B-vision'] as const;
+
 /** One slot decided by the rules in order. */
 const decide = (
   input: ParagraphInput,
   slot: Slot,
+  before: string,
   quote: string,
   group: readonly { readonly book: number; readonly chapter: number; readonly verse: number }[],
 ): Decision => {
@@ -559,6 +571,19 @@ const decide = (
   const agreed = keys.every((key) => key === keys[0]);
   if (agreed && !keys.some((key) => key.startsWith('unread:')))
     return { rule: 'agreed', chosen: slot.mine, evidence: '' };
+  const fourKeys = [
+    valueKey(slot.mine),
+    ...FOUR.map((name) =>
+      Option.match(
+        Option.flatten(
+          Option.fromUndefinedOr(slot.others.find((other) => other.name === name)?.value),
+        ),
+        { onNone: () => '', onSome: valueKey },
+      ),
+    ),
+  ];
+  if (fourKeys.every((key) => key === fourKeys[0] && key !== '' && !key.startsWith('unread:')))
+    return { rule: 'vote', chosen: slot.mine, evidence: 'the four readings agree' };
   const candidates = [...new Map(values.map((value) => [valueKey(value), value])).values()].filter(
     (value) => !valueKey(value).startsWith('unread:'),
   );
@@ -606,10 +631,12 @@ const decide = (
       .toLowerCase()
       .replace(/[^a-z0-9]/g, '')
       .slice(0, 5);
+  const squeezed = before.toLowerCase().replace(/[^a-z0-9]/g, '');
   const look = input.looks.find(
     (entry) =>
       entry.page === input.page &&
       entry.read === read &&
+      squeezed.includes((entry.near ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')) &&
       (read.length > 0 ||
         candidates.some(
           (value) =>
@@ -822,7 +849,13 @@ export const settleParagraph = (given: ParagraphInput): SettledParagraph => {
       closeGroup();
       groupQuote = quoteBefore(own, start, groupFrom);
     }
-    const decision = decide(input, slot, groupQuote, group);
+    const decision = decide(
+      input,
+      slot,
+      own.slice(Math.max(0, start - 60), start),
+      groupQuote,
+      group,
+    );
     const readings = [
       `tesseract: ${valuePrinted(slot.mine) || '-'}`,
       ...slot.others.map(

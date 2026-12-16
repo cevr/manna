@@ -119,7 +119,9 @@ export const omnipageOf = Effect.fn('br1889.omnipage')(function* (pdf: string, c
 
 /** Renders and reads every page of `scan` not yet in the cache: `pdftoppm
  *  -r 300 -gray`, then tesseract, then the Vision reader, four pages at a
- *  time. */
+ *  time. Each file is written under a `.part` name and renamed when whole,
+ *  so a run stopped halfway leaves no cut image or empty reading that a
+ *  later run would take as read. */
 export const readScan = Effect.fn('br1889.readScan')(function* (
   scan: Scan,
   pdf: string,
@@ -143,7 +145,7 @@ export const readScan = Effect.fn('br1889.readScan')(function* (
         const vision = pageFile(cache, scan.copy, 'vision', pdfPage);
         if ((yield* exists(tess)) && (yield* exists(vision))) return;
         if (!(yield* exists(png))) {
-          const stem = png.slice(0, -4);
+          const stem = `${png.slice(0, -4)}.part`;
           yield* run('pdftoppm', [
             '-f',
             String(pdfPage),
@@ -157,9 +159,13 @@ export const readScan = Effect.fn('br1889.readScan')(function* (
             pdf,
             stem,
           ]);
+          yield* fs.rename(`${stem}.png`, png).pipe(Effect.orDie);
         }
-        if (!(yield* exists(tess)))
-          yield* run('tesseract', [png, tess.slice(0, -4)], { OMP_THREAD_LIMIT: '1' });
+        if (!(yield* exists(tess))) {
+          const stem = `${tess.slice(0, -4)}.part`;
+          yield* run('tesseract', [png, stem], { OMP_THREAD_LIMIT: '1' });
+          yield* fs.rename(`${stem}.txt`, tess).pipe(Effect.orDie);
+        }
         if (!(yield* exists(vision))) yield* run(visionReader, [path.dirname(vision), png]);
       }),
     { concurrency: 4, discard: true },
@@ -174,6 +180,7 @@ export const visionReaderOf = Effect.fn('br1889.visionReader')(function* (
 ) {
   const fs = yield* FileSystem.FileSystem;
   const binary = `${cache}/vision-ocr`;
+  yield* fs.makeDirectory(cache, { recursive: true }).pipe(Effect.orDie);
   if (!(yield* fs.exists(binary).pipe(Effect.orElseSucceed(() => false))))
     yield* run('swiftc', ['-O', source, '-o', binary]);
   return binary;

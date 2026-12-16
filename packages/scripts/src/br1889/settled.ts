@@ -28,8 +28,9 @@ export const CITATION_LOOKS: readonly Look[] = [
   {
     page: 28,
     read: 'Dan. 7',
-    chosen: 'Dan. 7',
-    saw: '"— Barnes, on Dan. 7, p. 321."',
+    chosen: 'Dan. 7:7',
+    near: 'Scott, on',
+    saw: '"— Scott, on Dan. 7:7." (tesseract read "7-7")',
   },
   {
     page: 58,
@@ -100,8 +101,15 @@ export const CITATION_LOOKS: readonly Look[] = [
   {
     page: 289,
     read: 'Deut. 13',
-    chosen: 'Deut. 13:1-3',
-    saw: '"Deut. / 13:1–3." broken over the line',
+    chosen: 'Deut. 13:3',
+    near: 'Clarke, on',
+    saw: '"— Dr. Clarke, on Deut. 13:3." (tesseract read "13° 3")',
+  },
+  {
+    page: 420,
+    read: 'Rev. 8:7, 8, 9, 12',
+    chosen: 'Rev. 8:7, 8, 9, 12',
+    saw: '"in Rev. 8 : 7, / 8, 9, 12?" broken over the line',
   },
   {
     page: 313,
@@ -1828,6 +1836,12 @@ export interface LineFix {
 /** The lines the page images correct. */
 export const LINE_FIXES: readonly LineFix[] = [
   {
+    page: 242,
+    wrong: 'IS:t.',
+    right: '15:1.',
+    saw: '"Rev. / 15 : 1." broken over the line',
+  },
+  {
     page: 257,
     wrong: 'su: How does Paul speak',
     right: '11. How does Paul speak of Christ’s relation to the Father ?',
@@ -1849,7 +1863,7 @@ export const LINE_FIXES: readonly LineFix[] = [
     page: 420,
     wrong: '4 What is represented by a',
     right: '7. What is represented by a third part of the earth in Rev. 8:7,',
-    saw: '"7. What is represented by a third part of the earth in Rev. 8:7,"',
+    saw: '"7. What is represented by a third part of the earth in Rev. 8:7, 8, 9, 12?"',
   },
   {
     page: 536,

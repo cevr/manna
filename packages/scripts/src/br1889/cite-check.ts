@@ -87,7 +87,10 @@ export type FindingKind =
   | 'relative unlinked'
   | 'garbled tail'
   | 'link wider than the print'
-  | 'link narrower than the print';
+  | 'link narrower than the print'
+  | 'unequal verses'
+  | 'garbled reference'
+  | 'the readings print otherwise';
 
 /** A place the check finds, with what it saw. */
 export interface Finding {
@@ -758,6 +761,270 @@ const spanFindings = (
     return findings;
   });
 
+/** One citation's verse set against the verse rows stored for it: the
+ *  verses it prints that no row holds, and the rows in its chapters (or, for
+ *  rows in no printed chapter, the paragraph's first linked citation's) that
+ *  it does not print. A chapter whole is its own row (verse 0), so "Dan. 7"
+ *  stored as Daniel 7:7 and "Rev. 14:9" stored as 14:8-10 both differ. */
+export interface Compared {
+  readonly printed: string;
+  readonly missing: readonly string[];
+  readonly extra: readonly string[];
+}
+
+/** Every citation of a paragraph that names its verses (explicit, or
+ *  relative and linked), each compared exactly with the stored rows. */
+export const compareParagraph = (paragraph: StoredParagraph): readonly Compared[] => {
+  const text = paragraph.text;
+  const printed = printedCitations(text);
+  const links = linksOf(paragraph.nodes, text);
+  const stored = new Set(paragraph.verses.map(keyOf));
+  let context: Context = { book: 0, chapter: 0 };
+  const own: { citation: Printed; keys: string[]; linked: boolean }[] = [];
+  for (const [index, citation] of printed.entries()) {
+    const link = links.find((entry) => overlaps(entry, citation));
+    const firstInLink =
+      Boolean(link) &&
+      !printed.slice(0, index).some((other) => Boolean(link) && overlaps(other, link ?? other));
+    const { resolved } = resolveOne(citation, link?.title ?? NO_VERSE, firstInLink, context);
+    const book = resolved[0]?.book ?? 0;
+    if (book > 0) context = { book, chapter: resolved.at(-1)?.chapter ?? 0 };
+    if (resolved.length === 0 || (citation.relative && !link)) continue;
+    own.push({ citation, keys: resolved.map(keyOf), linked: Boolean(link) });
+  }
+  const printedKeys = new Set(own.flatMap((entry) => entry.keys));
+  const homeless = [...stored].filter((key) => !printedKeys.has(key));
+  const chapterOfKey = (key: string) => key.split(':').slice(0, 2).join(':');
+  const firstLinked = own.findIndex((entry) => entry.linked);
+  return own.map((entry, index) => {
+    const chapters = new Set(entry.keys.map(chapterOfKey));
+    const mine = homeless.filter(
+      (key) =>
+        chapters.has(chapterOfKey(key)) ||
+        (index === firstLinked &&
+          !own.some((other) => other.keys.map(chapterOfKey).includes(chapterOfKey(key)))),
+    );
+    return {
+      printed: entry.citation.printed,
+      missing: entry.keys.filter((key) => !stored.has(key)),
+      extra: mine,
+    };
+  });
+};
+
+const unequalFindings = (paragraph: StoredParagraph): [FindingKind, string][] =>
+  compareParagraph(paragraph)
+    .filter((entry) => entry.missing.length > 0 || entry.extra.length > 0)
+    .map((entry) => [
+      'unequal verses',
+      `${entry.printed} (printed, not stored: ${entry.missing.join(' ') || '-'}; stored, not printed: ${entry.extra.join(' ') || '-'})`,
+    ]);
+
+/** A Bible reference whose chapter or verse has a letter for a digit or a
+ *  Roman numeral ("Heb. II:6.", "Matt. 5: l8"), which no settled citation
+ *  keeps and the reader cannot link. */
+const GARBLED_REFERENCE =
+  /(?<![A-Za-z])((?:[1-3]|I{1,3})\s?[A-Z][a-z]+|[A-Z][a-z]+)\.?\s?([\dIVXlOoSB]{1,4})\s?[:°]\s?([\dIlOoSBz]{1,3})(?![A-Za-z])/g;
+
+const garbledReferenceFindings = (text: string): [FindingKind, string][] =>
+  [...text.matchAll(GARBLED_REFERENCE)]
+    .filter(
+      (match) =>
+        Option.isSome(bookOf(match[1] ?? '')) && /[^\d]/.test(`${match[2] ?? ''}${match[3] ?? ''}`),
+    )
+    .map((match): [FindingKind, string] => ['garbled reference', match[0]]);
+
+/** One OCR reading of the page a paragraph starts on and of the next,
+ *  raw. */
+export interface Reading {
+  readonly name: string;
+  readonly text: string;
+  readonly next: string;
+}
+
+/** The readings of a page, by the book's page number. */
+export type ReadingsOf = (page: number) => readonly Reading[];
+
+interface Letters {
+  readonly letters: string;
+  readonly at: readonly number[];
+}
+
+/** A reading with the letters of its page and of the next. */
+interface ReadPage extends Reading {
+  readonly page: Letters;
+  readonly after: Letters;
+}
+
+export const lettersOf = (text: string): Letters => {
+  let letters = '';
+  const at: number[] = [];
+  for (const [index, char] of [...text].entries())
+    if (/[A-Za-z]/.test(char)) {
+      letters += char.toLowerCase();
+      at.push(index);
+    }
+  return { letters, at };
+};
+
+/** Where a citation's numbers start in a reading: right after the letters
+ *  before them in the paragraph (its book's name, the words before it),
+ *  found once in the reading of its page, else once in the next page's when
+ *  its page has none; none when the key is found twice. */
+export const windowIn = (
+  before: string,
+  pages: readonly { readonly letters: Letters; readonly raw: string }[],
+): Option.Option<string> => {
+  for (const size of [28, 20, 14, 10]) {
+    if (before.length < size) continue;
+    const key = before.slice(-size);
+    for (const page of pages) {
+      const first = page.letters.letters.indexOf(key);
+      if (first < 0) continue;
+      if (page.letters.letters.indexOf(key, first + 1) >= 0) return Option.none();
+      const end = (page.letters.at[first + size - 1] ?? -1) + 1;
+      return Option.some(page.raw.slice(end, end + 48));
+    }
+  }
+  return Option.none();
+};
+
+const AS_DIGITS = new Map([
+  ['ro', '10'],
+  ['to', '10'],
+  ['io', '10'],
+  ['II', '11'],
+  ['ll', '11'],
+  ['lI', '11'],
+  ['Il', '11'],
+  ['To', '10'],
+  ['Io', '10'],
+  ['Ro', '10'],
+  ['I', '1'],
+  ['l', '1'],
+  ['i', '1'],
+  ['|', '1'],
+  ['O', '0'],
+  ['o', '0'],
+  ['S', '5'],
+  ['B', '8'],
+  ['z', '2'],
+  ['§', '5'],
+]);
+
+const SEPARATOR = /^[,:;°–~-]$/;
+const BLANK = /^\s+$/;
+
+/** What one token of a window does to its numbers: adds a group, is passed
+ *  over, or ends them. */
+type Step =
+  | { readonly _tag: 'add'; readonly digits: string }
+  | { readonly _tag: 'pass' }
+  | { readonly _tag: 'end' };
+
+const ADD = (digits: string): Step => ({ _tag: 'add', digits });
+const PASS: Step = { _tag: 'pass' };
+const END: Step = { _tag: 'end' };
+
+/** A run of blanks ends the numbers before the next question's number. */
+const blankStep = (token: string, previous: string, after: string): Step => {
+  if (
+    /^(?:\d{1,3}|[IlO]{1,3}\d?)\.\s+[A-Z]/.test(after) &&
+    (/\n\s*\n/.test(token) || !SEPARATOR.test(previous))
+  )
+    return END;
+  return PASS;
+};
+
+/** Digits: a group, less a last 3 that is a semicolon OCR misread before the
+ *  next citation; a lone 1 to 3 naming the next book ends the numbers. */
+const digitStep = (token: string, after: string): Step => {
+  const named = /^\s+([A-Z][a-z]+)/.exec(after)?.[1] ?? '';
+  if (/^[1-3]$/.test(token) && Option.isSome(bookOf(`${token} ${named}`))) return END;
+  const semicolon =
+    /^\d+3$/.test(token) && /^\s+(?:(?:[1-3]\s)?[A-Z][a-z]+\.?\s?\d|\d{1,3}\s?:)/.test(after);
+  if (semicolon) return ADD(token.slice(0, -1));
+  return ADD(token);
+};
+
+const stepOf = (tokens: readonly string[], index: number, found: number): Step => {
+  const token = tokens[index] ?? '';
+  const previous = tokens.slice(0, index).findLast((entry) => !BLANK.test(entry)) ?? '';
+  const next = tokens.slice(index + 1).find((entry) => !BLANK.test(entry)) ?? '';
+  const after = tokens.slice(index + 1).join('');
+  if (/^\d+$/.test(token)) return digitStep(token, after);
+  if (BLANK.test(token)) return blankStep(token, previous, after);
+  if (SEPARATOR.test(token) || (token === 'and' && found > 0)) return PASS;
+  if (AS_DIGITS.has(token) && SEPARATOR.test(previous) && !/^[A-Za-z]/.test(next))
+    return ADD(AS_DIGITS.get(token) ?? '');
+  return END;
+};
+
+/** The digit groups of the numbers a window opens with: up to a word, a
+ *  quotation mark, a stop before a space or any other mark; a letter OCR
+ *  reads for a digit counts as the digit where it stands among numbers. */
+export const numbersOf = (window: string): string => {
+  const out: string[] = [];
+  const merged = window
+    .replace(/^\.?\s*/, '')
+    .replace(/(?<=\d)[IlOoSBz|]|[IlOoSBz|](?=\d)/g, (letter) => AS_DIGITS.get(letter) ?? letter);
+  const tokens = [...merged.matchAll(/\d+|[A-Za-z§|]+|\s+|./g)].map((match) => match[0]);
+  for (const index of tokens.keys()) {
+    const step = stepOf(tokens, index, out.length);
+    if (step._tag === 'end') break;
+    if (step._tag === 'add') out.push(step.digits);
+  }
+  return out.join(' ');
+};
+
+const NAME_PART = /^(?:(?:[1-3]|I{1,3})\s?)?[A-Za-z][A-Za-z. ]*?(?=\s?\d)/;
+
+/** A citation whose numbers the page readings print otherwise: most of the
+ *  readings that show numbers at its place show one same sequence, and none
+ *  shows the book's. The settled text and its link agree with each other
+ *  there, so only the readings can tell ("Dan. 7:7" set as "Dan. 7", "Rev.
+ *  14:9" as "Rev. 14:8-10"). */
+const readingFindings = (
+  text: string,
+  printed: readonly Printed[],
+  readings: readonly ReadPage[],
+): [FindingKind, string][] =>
+  printed.flatMap((citation): [FindingKind, string][] => {
+    const name = NAME_PART.exec(citation.printed)?.[0] ?? '';
+    const mine = (citation.printed.slice(name.length).match(/\d+/g) ?? []).join(' ');
+    const before = lettersOf(
+      `${text.slice(Math.max(0, citation.start - 60), citation.start)}${name}`,
+    ).letters;
+    const seen = readings
+      .map((reading) =>
+        Option.getOrElse(
+          Option.map(
+            windowIn(before, [
+              { letters: reading.page, raw: reading.text },
+              { letters: reading.after, raw: reading.next },
+            ]),
+            numbersOf,
+          ),
+          () => '',
+        ),
+      )
+      .filter((numbers) => numbers.length > 0);
+    if (seen.length < 2 || seen.includes(mine)) return [];
+    const counts = [...new Set(seen)].map((numbers) => ({
+      numbers,
+      count: seen.filter((other) => other === numbers).length,
+    }));
+    const best = counts.toSorted((left, right) => right.count - left.count);
+    const top = best[0];
+    if (!top || top.count < 2 || (best[1]?.count ?? 0) === top.count) return [];
+    return [
+      [
+        'the readings print otherwise',
+        `${citation.printed} (readings: ${top.numbers}; ${String(top.count)} of ${String(seen.length)})`,
+      ],
+    ];
+  });
+
 /** The findings of one paragraph; `earlier` is the explicit citations of
  *  the paragraphs before it in its question. */
 const checkParagraph = (
@@ -765,6 +1032,7 @@ const checkParagraph = (
   hasVerse: HasVerse,
   earlier: readonly Anchor[],
   verseOf: VerseOf,
+  readings: readonly ReadPage[],
 ): Finding[] => {
   const text = paragraph.text;
   const printed = printedCitations(text);
@@ -786,6 +1054,9 @@ const checkParagraph = (
     ...placeFindings(text, printed, links, earlier, verseOf),
     ...tailFindings(text, printed),
     ...spanFindings(text, printed, links),
+    ...unequalFindings(paragraph),
+    ...garbledReferenceFindings(text),
+    ...readingFindings(text, printed, readings),
   ];
   const seen = new Set<string>();
   return all.flatMap(([kind, token]) => {
@@ -811,9 +1082,22 @@ const OTHER_WORK = 'a chapter of another work, which the reader takes for a rela
 
 /** The findings the page explains: none of them is a fault of the transcription. */
 export const EXPLAINED: readonly Explained[] = [
+  {
+    page: 283,
+    kind: 'the readings print otherwise',
+    token: 'Num. 4:15',
+    why: 'the plate prints "Num. 4 : 15" with the 5 broken, which the readings take for "1"; the quoted words ("they shall not touch any holy thing, lest they die") are Num. 4:15\'s',
+  },
+  {
+    page: 428,
+    kind: 'the readings print otherwise',
+    token: 'Dan. 7:11',
+    why: 'the diagram prints "Body of Beast Destroyed. Dan. 7:11." beside "Dan. 7:25; Rev. 13:5" a column away; the readings\' window lands on the other label',
+  },
   { page: 320, token: '5:20', why: 'a clock time: "There is one at 5:20"' },
   {
     page: 513,
+    kind: 'unlinked',
     token: '2 Peter 4:7',
     why: 'the page prints "2 Peter 4:7" for 1 Peter 4:7 (crops/p513-2peter47.png); kept as printed, so it has no verse to link',
   },
@@ -941,7 +1225,29 @@ export const storedOver = (paragraph: StoredParagraph, printed: string): string 
   return `${over.map((link) => `${link.titleText} over "${paragraph.text.slice(link.start, link.end)}"`).join('; ')}; verses ${verses.join(', ')}`;
 };
 
-const NARROWING: readonly FindingKind[] = ['verses differ', 'link narrower than the print'];
+/** A citation the page misprints so that it names no verse ("2 Peter 4:7",
+ *  2 Peter having three chapters): the book keeps the print and links
+ *  nothing. Each is keyed by its paragraph and printed form, and holds only
+ *  while nothing is stored over it (orchestrator, round 2). */
+interface Misprint {
+  readonly refcode: string;
+  readonly printed: string;
+  readonly why: string;
+}
+
+export const MISPRINTS: readonly Misprint[] = [
+  {
+    refcode: 'BRHC89 513.8',
+    printed: '2 Peter 4:7',
+    why: 'the plate prints "2 Peter 4:7" after the words of 1 Peter 4:7 (crops/p513-2peter47.png)',
+  },
+];
+
+const NARROWING: readonly FindingKind[] = [
+  'verses differ',
+  'link narrower than the print',
+  'unequal verses',
+];
 
 /** The explanation of a finding, if the page gives one. */
 export const explanationOf = (finding: Finding): Option.Option<string> =>
@@ -1007,11 +1313,18 @@ export const citationPoint = (
   db: Database,
   hasVerse: HasVerse,
   verseOf: VerseOf,
+  readingsOf: ReadingsOf,
   code = 'BRHC89',
 ) => {
   const paragraphs = readStored(db, code);
-  const findings = checkCitations(paragraphs, hasVerse, verseOf);
-  const why = (finding: Finding) => Option.getOrElse(explanationOf(finding), () => '');
+  const findings = checkCitations(paragraphs, hasVerse, verseOf, readingsOf);
+  const compared = paragraphs.filter((paragraph) => !paragraph.heading).flatMap(compareParagraph);
+  const unequal = findings.filter((finding) => finding.kind === 'unequal verses');
+  const why = (finding: Finding) =>
+    Option.getOrElse(
+      Option.filter(explanationOf(finding), () => finding.kind !== 'unequal verses'),
+      () => '',
+    );
   const owed = (finding: Finding) =>
     EXPLAINED.some((entry) => entry.owed === true && explains(entry, finding));
   const byRef = new Map(paragraphs.map((paragraph) => [paragraph.refcode, paragraph]));
@@ -1023,16 +1336,32 @@ export const citationPoint = (
       onSome: (paragraph) => storedOver(paragraph, entry.printed) === entry.stored,
     });
   const isNarrowed = (finding: Finding) => NARROWED.some((entry) => narrows(entry, finding));
+  const misprints = (entry: Misprint, finding: Finding) =>
+    entry.refcode === finding.refcode &&
+    finding.kind === 'unequal verses' &&
+    finding.token.startsWith(entry.printed) &&
+    Option.match(Option.fromNullishOr(byRef.get(finding.refcode)), {
+      onNone: () => false,
+      onSome: (paragraph) => storedOver(paragraph, entry.printed) === '; verses ',
+    });
+  const isMisprint = (finding: Finding) => MISPRINTS.some((entry) => misprints(entry, finding));
   const left = findings.filter(
     (finding) => finding.kind === 'relative unlinked' && why(finding).length === 0,
   );
   const open = findings.filter(
     (finding) =>
-      finding.kind !== 'relative unlinked' && why(finding).length === 0 && !isNarrowed(finding),
+      finding.kind !== 'relative unlinked' &&
+      why(finding).length === 0 &&
+      !isNarrowed(finding) &&
+      !isMisprint(finding) &&
+      !owed(finding),
   );
   const narrowed = findings.filter(isNarrowed);
   const wrong = findings.filter(owed);
   const explained = findings.filter((finding) => why(finding).length > 0 && !owed(finding));
+  const misprinted = MISPRINTS.filter((entry) =>
+    findings.some((finding) => misprints(entry, finding)),
+  );
   const kinds = [...new Set(open.map((finding) => finding.kind))].map(
     (kind) => `${kind} ${String(open.filter((finding) => finding.kind === kind).length)}`,
   );
@@ -1043,7 +1372,11 @@ export const citationPoint = (
   );
   return {
     title: 'citations, read apart from the reader and held against the stored links',
-    ok: open.length === 0 && unused.length === 0 && unusedNarrowed.length === 0,
+    ok:
+      open.length === 0 &&
+      unused.length === 0 &&
+      unusedNarrowed.length === 0 &&
+      misprinted.length === MISPRINTS.length,
     lines: [
       `${String(paragraphs.length)} paragraphs; findings ${String(open.length)} unexplained (${kinds.join(', ') || 'none'}), ${String(explained.length)} explained by the page, ${String(wrong.length)} known wrong links owed to the reader, ${String(NARROWED.length - unusedNarrowed.length)} links narrowed by the reader, ${String(left.length)} relative citations left unlinked`,
       ...open.map((finding) => `  ${finding.refcode} ${finding.kind}: ${finding.token}`),
@@ -1054,6 +1387,13 @@ export const citationPoint = (
       ...unused.map(
         (entry) =>
           `  unused explanation p.${String(entry.page)} ${entry.token ?? ''}: ${entry.why}`,
+      ),
+      `every citation's printed verses against its stored verses, exactly: ${String(compared.length)} compared, ${String(unequal.length)} unequal (each one listed: unexplained above, or below as owed to the reader, narrowed by it or a misprint naming no verse)`,
+      ...unequal.map((finding) => `  ${finding.refcode}: ${finding.token}`),
+      `misprint on the page naming no verse: nothing linked (each one keyed by its paragraph and printed form): ${String(misprinted.length)}`,
+      ...MISPRINTS.map(
+        (entry) =>
+          `  ${'unused misprint '.repeat(Number(!misprinted.includes(entry)))}${entry.refcode}: ${entry.printed}: ${entry.why}`,
       ),
       `known wrong links owed to the reader (each one listed; a second one fails the point unless listed): ${String(wrong.length)}`,
       ...wrong.map(
@@ -1082,8 +1422,21 @@ export const checkCitations = (
   paragraphs: readonly StoredParagraph[],
   hasVerse: HasVerse,
   verseOf: VerseOf = () => '',
+  readingsOf: ReadingsOf = () => [],
 ): readonly Finding[] => {
   const findings: Finding[] = [];
+  const pages = new Map<number, readonly ReadPage[]>();
+  const readingsAt = (page: number) => {
+    const known = pages.get(page);
+    if (known) return known;
+    const read = readingsOf(page).map((reading) => ({
+      ...reading,
+      page: lettersOf(reading.text),
+      after: lettersOf(reading.next),
+    }));
+    pages.set(page, read);
+    return read;
+  };
   let earlier: Anchor[] = [];
   for (const paragraph of paragraphs) {
     if (paragraph.heading) {
@@ -1091,7 +1444,9 @@ export const checkCitations = (
       continue;
     }
     if (QUESTION.test(paragraph.text)) earlier = [];
-    findings.push(...checkParagraph(paragraph, hasVerse, earlier, verseOf));
+    findings.push(
+      ...checkParagraph(paragraph, hasVerse, earlier, verseOf, readingsAt(paragraph.page)),
+    );
     earlier = [...earlier, ...anchorsOf(printedCitations(paragraph.text))];
   }
   return findings;

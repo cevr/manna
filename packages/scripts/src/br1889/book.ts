@@ -23,6 +23,7 @@ import { prefaceOf, TITLE_PAGES } from './front.ts';
 import { bookPages, numberPages, type BookPage, type PageSource, type ScanPage } from './layout.ts';
 import {
   settleParagraph,
+  type Look,
   type Mismatch,
   type OtherReading,
   type Settlement,
@@ -743,14 +744,14 @@ export const buildBook = (input: BookInput): BuiltBook => {
   const breaks = transcribed
     .filter(({ reading }) => !NOT_READINGS.has(reading.title))
     .flatMap(({ text }) => text.breaks.map(explainBreak));
+  const usesOf = (look: Look) =>
+    settled.settlements.filter(
+      (entry) => entry.rule === 'look' && entry.page === look.page && entry.evidence === look.saw,
+    ).length;
   const unusedLooks = [
-    ...CITATION_LOOKS.filter(
-      (look) =>
-        !settled.settlements.some(
-          (entry) =>
-            entry.rule === 'look' && entry.page === look.page && entry.evidence === look.saw,
-        ),
-    ).map((look) => `citation look p.${String(look.page)} "${look.read}"`),
+    ...CITATION_LOOKS.filter((look) => usesOf(look) === 0).map(
+      (look) => `citation look p.${String(look.page)} "${look.read}"`,
+    ),
     ...BREAK_LOOKS.filter(
       (look) =>
         !breaks.some(

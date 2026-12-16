@@ -77,6 +77,7 @@ describe('the citation check', () => {
       'doubled',
       'missing separator',
       ...Array.from({ length: 14 }, () => 'verses differ'),
+      'unequal verses',
       'unlinked',
     ]);
   });
@@ -136,6 +137,83 @@ describe('the citation check', () => {
         ),
       ]).filter(([kind]) => kind === 'garbled tail'),
     ).toEqual([]);
+  });
+
+  test.each([
+    [
+      '"Ex. 20:ro." for Ex. 20:10',
+      [text('“The seventh day.” '), link('Exodus 20:1', 'Ex. 20'), text(':ro.')],
+      [{ book: 2, chapter: 20, verse: 0 }],
+    ],
+    [
+      '"1 Cor. 1:to." for 1 Cor. 1:10',
+      [text('“Speak the same.” '), link('1 Corinthians 1:1', '1 Cor. 1'), text(':to.')],
+      [{ book: 46, chapter: 1, verse: 0 }],
+    ],
+    [
+      '"Rev. 10:ll." for Rev. 10:11',
+      [text('“Prophesy again.” '), link('Revelation 10:1', 'Rev. 10'), text(':ll.')],
+      [{ book: 66, chapter: 10, verse: 0 }],
+    ],
+    [
+      '"Col. 1:." with its verse lost',
+      [text('“In whom we have.” '), link('Colossians 1:1', 'Col. 1'), text(':.')],
+      [{ book: 51, chapter: 1, verse: 0 }],
+    ],
+    [
+      '"James 1:27," ending the paragraph',
+      [text('“Pure religion.” '), link('James 1:27', 'James 1:27'), text(',')],
+      range(59, 1, 27),
+    ],
+    [
+      '"Rev. 22:11, 12: 11, 12." printed twice',
+      [
+        text('“He that is unjust.” '),
+        link('Revelation 22:11', 'Rev. 22:11, 12'),
+        text(': 11, 12.'),
+      ],
+      range(66, 22, 11, 12),
+    ],
+    [
+      'Isa. 56:1, 2 stored as 56:1',
+      [text('“Keep ye judgment.” '), link('Isaiah 56:1', 'Isa. 56:1, 2'), text('.')],
+      range(23, 56, 1),
+    ],
+    [
+      'Rev. 13:10-17 stored as 13:10',
+      [text('“Here is the patience.” '), link('Revelation 13:10', 'Rev. 13:10-17'), text('.')],
+      range(66, 13, 10),
+    ],
+    [
+      'Rev. 1:1 stored as all of Rev. 1',
+      [text('“The Revelation.” '), link('Revelation 1:1', 'Rev. 1:1'), text('.')],
+      [{ book: 66, chapter: 1, verse: 0 }],
+    ],
+    ['"Heb. II:6." left unlinked', [text('“Without faith.” Heb. II:6.')], []],
+  ] as const)('flags a seeded corruption: %s', (_, nodes, verses) => {
+    expect(kinds([paragraph(nodes, verses)]).length).toBeGreaterThan(0);
+  });
+
+  test('holds a citation against the page readings where its text and link agree', () => {
+    const readings = () => [
+      { name: 'A-tess', text: 'the wrath of God.” Rev. 14:9.\n2. Who', next: '' },
+      { name: 'A-vision', text: 'the wrath of God.” Rev. 14 : 9.\n2. Who', next: '' },
+      { name: 'B-tess', text: 'the wrath of God." Rev. 14: 9.', next: '' },
+      { name: 'B-vision', text: 'the wrath of God.” Rev. 14:9.', next: '' },
+    ];
+    const one = (printed: string, title: string, verses: readonly Verse[]) =>
+      checkCitations(
+        [paragraph([text('the wrath of God.” '), link(title, printed), text('.')], verses)],
+        () => true,
+        () => '',
+        readings,
+      )
+        .filter((finding) => finding.kind === 'the readings print otherwise')
+        .map((finding) => finding.token);
+    expect(one('Rev. 14:8-10', 'Revelation 14:8', range(66, 14, 8, 10))).toEqual([
+      'Rev. 14:8-10 (readings: 14 9; 4 of 4)',
+    ]);
+    expect(one('Rev. 14:9', 'Revelation 14:9', range(66, 14, 9))).toEqual([]);
   });
 
   test('reads a citation as the page prints it, apart from the reader', () => {

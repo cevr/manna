@@ -5,6 +5,10 @@
  * and prints the acceptance check's six points (exit 1 when one fails);
  * `--check --book <folder>` runs point 6, the citation check, on a folder
  * built earlier.
+ * Its work folder (scans, OCR cache, book, scratch database) defaults to
+ * ~/.cache/manna/br1889, kept across reboots; `--work` moves it. A cold
+ * cache takes about 20 minutes to rebuild (four pages at a time, local OCR
+ * only) and holds about 0.9 GB; a warm build and check take under a minute.
  * The real corpus is only ever read, as a copy.
  */
 
@@ -34,7 +38,9 @@ import {
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf } from './crop.ts';
-import { citationPoint, readStored } from './cite-check.ts';
+import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
+import { numberPages } from './layout.ts';
+import { PAGE_FIXES } from './settled.ts';
 import {
   ABBYY_B,
   cachedText,
@@ -137,6 +143,36 @@ const pagesOf = Effect.fn('br1889.pages')(function* (
   );
 });
 
+/** The four readings the citation check holds the book's citations
+ *  against: each copy's tesseract and Vision text of a printed page and of the
+ *  next, found by the copy's own running heads. */
+const readingsOfPages = (A: readonly OcrPage[], B: readonly OcrPage[]): ReadingsOf => {
+  const byPage = (pages: readonly OcrPage[], fixes: ReadonlyMap<number, number>) => {
+    const out = new Map<number, OcrPage>();
+    for (const [pdfPage, page] of numberPages(pages, fixes)) {
+      const scan = pages[pdfPage - 1];
+      if (scan && !out.has(page)) out.set(page, scan);
+    }
+    return out;
+  };
+  const a = byPage(A, PAGE_FIXES.A);
+  const b = byPage(B, PAGE_FIXES.B);
+  const of =
+    (name: string, pages: ReadonlyMap<number, OcrPage>, kind: 'text' | 'vision') =>
+    (page: number) => ({
+      name,
+      text: pages.get(page)?.[kind] ?? '',
+      next: pages.get(page + 1)?.[kind] ?? '',
+    });
+  const all = [
+    of('A-tess', a, 'text'),
+    of('A-vision', a, 'vision'),
+    of('B-tess', b, 'text'),
+    of('B-vision', b, 'vision'),
+  ];
+  return (page) => all.map((reading) => reading(page));
+};
+
 const AddReport = Schema.Struct({
   paragraphs: Schema.Finite,
   ownLinks: Schema.Finite,
@@ -155,6 +191,7 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   readonly titleOcr: string;
   readonly backOcr: string;
   readonly scanSha: string;
+  readonly readings: ReadingsOf;
 }) {
   const fs = yield* FileSystem.FileSystem;
   const scratch = `${input.work}/scratch/egw-paragraphs.db`;
@@ -209,7 +246,12 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
     }),
     rowsPoint({ db, code: CODE, links: added.links, relinked, paragraphs: added.paragraphs }),
     pioneerPoint(input.book.paragraphs),
-    citationPoint(db, (book, chapter, at) => Boolean(verse.get(book, chapter, at)), verseOf),
+    citationPoint(
+      db,
+      (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
+      verseOf,
+      input.readings,
+    ),
   ];
   db.close();
   const pageLines = input.book.sources.map(
@@ -307,10 +349,16 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   );
   const verseOf = (book: number, chapter: number, at: number) =>
     kjvText.get(book, chapter, at)?.text ?? '';
+  const cache = `${work}/cache`;
+  const readings = readingsOfPages(
+    yield* pagesOf(SCAN_A, cache, []),
+    yield* pagesOf(SCAN_B, cache, []),
+  );
   const point = citationPoint(
     db,
     (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
     verseOf,
+    readings,
   );
   const leftovers = leftoversOf(readStored(db, CODE));
   db.close();
@@ -330,7 +378,7 @@ const check = Flag.Boolean('check').pipe(
 );
 const workFlag = Flag.String('work').pipe(
   Flag.withDescription(
-    'Scratch folder: scans, OCR cache, the book, the scratch database (default tmp/br1889)',
+    'Work folder: scans, OCR cache, the book, the scratch database (default ~/.cache/manna/br1889, outside the repository and the temporary folder, so a reboot keeps it)',
   ),
   Flag.optional,
 );
@@ -405,7 +453,7 @@ const command = Command.make(
       const paragraphsDb = yield* Config.String('EGW_PARAGRAPH_DB').pipe(
         Config.withDefault(`${home}/.bible/egw-paragraphs.db`),
       );
-      const work = Option.getOrElse(args.work, () => `${repo}/tmp/br1889`);
+      const work = Option.getOrElse(args.work, () => `${home}/.cache/manna/br1889`);
       const report = Option.getOrElse(args.report, () => work);
       const cache = `${work}/cache`;
       yield* fs.makeDirectory(`${work}/scan`, { recursive: true }).pipe(Effect.orDie);
@@ -473,6 +521,7 @@ const command = Command.make(
         titleOcr: `${A[0]?.text ?? ''}\n${A[0]?.vision ?? ''}`,
         backOcr: `${A[1]?.text ?? ''}\n${A[1]?.vision ?? ''}`,
         scanSha: scanA.sha256,
+        readings: readingsOfPages(A, B),
       });
       bibleDb.close();
       if (!ok) return yield* SourceError.make({ message: 'a check failed' });
