@@ -14049,10 +14049,10 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1875,
-      "yearFrom": "the latest year its kept text carries, EAAP 29.2: \"…, making in all, $150,000. And the same amounts should also be raised during 1875.…\"",
+      "year": 1873,
+      "yearFrom": "the latest year its kept text carries, EAAP 22.2: \"…our article, entitled, Permanency of the Cause, which appeared in Review for July 8, 1873…\"; its 1874 and 1875 are plans (\"should also be raised during 1875\", \"before the first day of January, 1874\")",
       "yearBasis": "text-bound",
-      "textYear": 1875,
+      "textYear": 1873,
       "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1873, in the author's lifetime (died 1881-08-06); the front matter states no later hand"
     },
     {
@@ -15159,10 +15159,8 @@
       "kind": "book",
       "ruling": "kept",
       "rule": "a year its own text states, in the author's lifetime; printing year not shown",
-      "year": 1890,
-      "yearFrom": "the latest year its kept text carries, SSW 6: \"JANUARY 11, 1890. Hebrews 8:2-6…\"",
-      "yearBasis": "text-bound",
-      "textYear": 1890,
+      "yearFrom": "no year in its kept text outside its lesson headings (\"LESSON XV\", \"JANUARY 11, 1890. Hebrews 8:2-6\" to \"MARCH 15, 1890. Hebrews 10:1-9\"), the days its lessons are appointed for, printed before them",
+      "yearBasis": "none",
       "evidence": "its text states 1890; Sabbath-school lessons dated January to February 1890; the front matter states no later hand"
     },
     {

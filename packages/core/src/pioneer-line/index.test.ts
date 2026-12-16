@@ -181,6 +181,23 @@ describe('the pioneer line', () => {
     'reads the years a text carries as dates, and no counted, prophetic or page number',
     () =>
       Effect.sync(() => {
+        expect(textYears('And the same amounts should also be raised during 1875.')).toEqual([]);
+        expect(
+          textYears(
+            'not less than $300,000 must be raised for our School during the years 1874 and 1875.',
+          ),
+        ).toEqual([]);
+        expect(
+          textYears('we must have the sum in hand before the first day of January, 1874.'),
+        ).toEqual([]);
+        expect(textYears('LESSON XV / JANUARY 11, 1890')).toEqual([]);
+        expect(textYears('JANUARY 11, 1890. Hebrews 8:2-6')).toEqual([]);
+        expect(textYears('let God work upon your hearts.—Written in 1904.')).toEqual([1904]);
+        expect(
+          textYears(
+            'our article, Permanency of the Cause, which appeared in Review for July 8, 1873',
+          ),
+        ).toEqual([1873]);
         expect(
           textYears('At the August (1908) camp-meeting in Los Angeles, our brethren pledged'),
         ).toEqual([1908]);

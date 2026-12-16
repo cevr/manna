@@ -252,6 +252,8 @@ describe('the committed pioneer list', () => {
         const shown = (code: string) =>
           line.books.filter((book) => book.code === code).map((book) => shownYear(book, ''));
         expect(shown('ASLD')).toEqual([Option.some('1885 or later')]);
+        expect(shown('EAAP')).toEqual([Option.some('1873 or later')]);
+        expect(shown('SASW')).toEqual([Option.none()]);
         expect(shown('SSTR')).toEqual([Option.some('1841 or later')]);
         expect(shown('SpTB14')).toEqual([Option.some('1908 or later')]);
         expect(shown('MRSH')).toEqual([Option.some('1842')]);

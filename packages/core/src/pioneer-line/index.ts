@@ -174,22 +174,31 @@ export const YEAR_PATTERNS: readonly RegExp[] = [
   ),
 ];
 
-/** Words that make a sentence a prediction or a target rather than a date the text carries as past
- *  or present: "will", "shall", "would", "to come", "end", "terminate", "expire", "run out", "down
- *  to", "until", "till", "before", "occurs", "fulfil", "expect", "look for". */
+/** Words that make a sentence a prediction, a plan or a target rather than a date the text carries
+ *  as past or present: "will", "shall", "would", "should", "must", "let", "ought", "to come", "end",
+ *  "terminate", "expire", "run out", "down to", "until", "till", "before", "occurs", "fulfil",
+ *  "expect", "look for". */
 export const PREDICTION =
-  /\b(?:will|shall|would|to come|ends?|ending|terminat\w*|expir\w*|run(?:s)? out|down to|until|till|before|occurs?|fulfil\w*|expect\w*|look(?:ing)? for)\b/iu;
+  /\b(?:will|shall|would|should|must|let|ought|to come|ends?|ending|terminat\w*|expir\w*|run(?:s)? out|down to|until|till|before|occurs?|fulfil\w*|expect\w*|look(?:ing)? for)\b/iu;
 
-/** Words that, standing just before a full date, make it a target or the bound of a reckoning
- *  ("before January 1873", "until March 21, 1844", "between March 21, 1843, and March 21, 1844"). */
+/** Words that, governing a full date in its own phrase, make it a target or the bound of a
+ *  reckoning ("before January 1873", "until March 21, 1844", "before the first day of January,
+ *  1874", "by the first of May, 1875", "between March 21, 1843, and March 21, 1844"). */
 const TARGET =
-  /\b(?:before|until|till|by|between|and|to|end\w*|terminat\w*|expir\w*)\s+(?:the\s+)?$/iu;
+  /\b(?:before|until|till|by|between|and|to|end\w*|terminat\w*|expir\w*)(?:\s+(?:the|first|last|close|end|middle|beginning|day|days|week|month|part|of|on|or))*\s+$/iu;
+
+/** A lesson's heading: a "LESSON <numeral>" line, or a short paragraph of a date and the Scripture
+ *  it sets ("JANUARY 11, 1890. Hebrews 8:2-6"). Its date is the day the lesson is appointed for,
+ *  printed before it, so it is no date of the text. */
+const LESSON_HEADING =
+  /\bLESSON\s+[IVXLC\d]+\b|^[^.]{0,30}\d{4}[.,]?\s+(?:[1-3]\s?)?[A-Z][a-z]+\.?\s+\d+:\d+(?:\s*[-–,]\s*\d+)*\.?\s*$/u;
 
 /** The sentence around a place in a text: from the end of the sentence before (a stop after a word
- *  of two letters or more, so "A. D." and initials do not end one) to the end of its own. */
+ *  of two letters or more, so "A. D." and initials do not end one, or before the dash of a credit
+ *  line, "souls.—Written in 1904.") to the end of its own. */
 const sentenceAt = (text: string, at: number) => {
   const stops = Array.from(
-    text.matchAll(/(?<=[a-z]{2}[.!?]["”’)]?)\s+/gu),
+    text.matchAll(/(?<=[a-z]{2}[.!?]["”’)]?)(?:\s+|(?=[—–][A-Z]))/gu),
     (stop) => stop.index ?? 0,
   );
   const start = stops.filter((stop) => stop < at).at(-1) ?? 0;
@@ -198,10 +207,12 @@ const sentenceAt = (text: string, at: number) => {
 };
 
 /** Whether a date at a place is one the text carries as past or present: a full date unless a
- *  target word stands just before it (`TARGET`), a bare year unless its sentence is a prediction
+ *  target word governs it in its phrase (`TARGET`) or it heads a lesson (`LESSON_HEADING`), a bare year unless its sentence is a prediction
  *  or a target (`PREDICTION`). In doubt a year does not count, which only lowers a floor. */
 const asPastOrPresent = [
-  (text: string, at: number) => !TARGET.test(text.slice(Math.max(0, at - 30), at)),
+  (text: string, at: number) =>
+    !TARGET.test(text.slice(Math.max(0, at - 50), at)) &&
+    !(text.length <= 80 && LESSON_HEADING.test(text)),
   (text: string, at: number) => !PREDICTION.test(sentenceAt(text, at)),
 ];
 
