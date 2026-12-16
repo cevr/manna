@@ -582,16 +582,55 @@ const ANY_BOOK_IN_WORDS = new RegExp(
   'g',
 );
 
+/** Book names that are also the names of peoples a text tells history of ("the Romans
+ *  prevented it", "the Jews and Romans", "blessings upon the Hebrews"): such a people is
+ *  never the book a relative chapter reads from. The Galatians, Ephesians, Philippians and
+ *  Colossians are in the corpus only ever Paul's readers, and a chapter after them is his
+ *  letter's ("easy for the Galatians to understand the words of chapter 2:20"). */
+const PEOPLE_BOOKS: ReadonlySet<string> = new Set(['Romans', 'Hebrews']);
+
+/** Words in a sentence that make "the Romans" Paul's readers, so the epistle: "Paul tells the
+ *  Romans", "his letter to the Hebrews", "exhorts the Ephesians". */
+const EPISTLE_CUE =
+  /\b(?:Paul|[Aa]postle|[Ee]pistles?|[Ll]etters?|[Bb]ook|writ\w*|wrote|tells?|told|exhort\w*|saith|says?|said|remind\w*|warn\w*|admonish\w*|beseech\w*|assur\w*|instruct\w*|teach\w*|taught)\b/;
+
+/** The sentence `before` ends in: the text after its last full stop that ends a sentence. */
+const sentenceOf = (before: string): string => {
+  const ends = [...before.matchAll(/[.!?][”"’)]?\s+(?=[A-Z“"])/g)];
+  return before.slice(Math.max(0, ...ends.map((end) => end.index + end[0].length)));
+};
+
+/** Whether a people's name that is also a book's ("Romans"), printed after `before`, names
+ *  the people: after "the" in a sentence that does not speak of Paul or his letter ("the
+ *  empire of the Romans", "the command of the Romans"), or joined to another people ("the
+ *  Jews and Romans", "the Phoenicians and Romans"). */
+const namedAsPeople = (before: string): boolean => {
+  if (/\bthe\s+$/i.test(before)) return !EPISTLE_CUE.test(sentenceOf(before));
+  return Option.match(
+    Option.fromNullOr(/([A-Z][a-z]+)\s*(?:,\s*(?:and\s+|or\s+)?|and\s+|or\s+)$/.exec(before)),
+    {
+      onNone: () => false,
+      onSome: (joined) => {
+        const people = joined[1] ?? '';
+        if (!/(?:ans|ites|ews|eeks|ens)$/.test(people)) return false;
+        return !PEOPLE_BOOKS.has(people) || namedAsPeople(before.slice(0, joined.index));
+      },
+    },
+  );
+};
+
 /** The book a relative chapter's text before it names in words, when the citation names a
- *  chapter but no book; an ordinal's book needs its ordinal ("1Samuel", "2 Kings"). */
-const namedBefore = (match: Match, before: string): Option.Option<number> => {
+ *  chapter but no book; an ordinal's book needs its ordinal ("1Samuel", "2 Kings"), and a
+ *  people's name is no book ("the empire of the Romans … chap. 3"). `preceding` is the whole
+ *  text before the citation, `gap` its end since the citation before. */
+const namedBefore = (match: Match, preceding: string, gap: string): Option.Option<number> => {
   if (
     match.kind !== 'bare' &&
     match.kind !== 'chapterWhole' &&
     !(match.kind === 'chapter' && !match.groups.has('name'))
   )
     return Option.none();
-  const last = Option.fromUndefinedOr([...before.matchAll(NAMED_IN_WORDS)].at(-1));
+  const last = Option.fromUndefinedOr([...gap.matchAll(NAMED_IN_WORDS)].at(-1));
   return Option.flatMap(last, (found) => {
     const ordinal = Option.fromUndefinedOr(found.groups?.['ordinal']);
     const name = found.groups?.['name'] ?? '';
@@ -600,8 +639,143 @@ const namedBefore = (match: Match, before: string): Option.Option<number> => {
       ['Samuel', 'Kings', 'Chronicles', 'Corinthians', 'Thessalonians', 'Timothy'].includes(name)
     )
       return Option.none();
+    if (
+      Option.isNone(ordinal) &&
+      PEOPLE_BOOKS.has(name) &&
+      namedAsPeople(preceding.slice(0, preceding.length - gap.length + found.index))
+    )
+      return Option.none();
     return bookOf(ordinal, name);
   });
+};
+
+/** What names another work than the Bible: its author ("Gibbon", "Josephus’s"), a word of its
+ *  title ("Decline and Fall", "Antiquities", "History of …", "Commentary", a creed), "Id."
+ *  or "Ibid.", or a part only such a work has ("book xi", "B. 12", "part ii", "vol. 2",
+ *  "cent. xiii", "lect. 3"). */
+const ANOTHER_WORK = new RegExp(
+  String.raw`(?<![A-Za-z])(?:${[
+    'Gibbon',
+    'Josephus',
+    'Mosheim',
+    'Eusebius',
+    'Socrates',
+    'Sozomen',
+    'Prideaux',
+    'Rollin',
+    'Rol\\.',
+    'Mommsen',
+    'Merivale',
+    'Milman',
+    'Neander',
+    "D[’']Aubign[eé]",
+    'Hume',
+    'Macaulay',
+    'Plutarch',
+    'Tacitus',
+    'Livy',
+    'Herodotus',
+    'Thucydides',
+    'Strabo',
+    'Pliny',
+    'Polybius',
+    'Diodorus',
+    'Xenophon',
+    'Suetonius',
+    'Ignatius',
+    'Irenaeus',
+    'Tertullian',
+    'Origen',
+    'Cyprian',
+    'Chrysostom',
+    'Augustine',
+    'Bower',
+    'Heylyn',
+    'Whiston',
+    'Newton',
+    'Clarke',
+    'Barnes',
+    'Decline and Fall',
+    'Antiquities',
+    'Ant\\.',
+    'Wars',
+    'History',
+    'Histories',
+    'Hist\\.',
+    'Annals',
+    'Commentary',
+    'Comm\\.',
+    'Creed',
+    'Catechism',
+    'Confession',
+    'Encyclop(?:a|æ|e)dia',
+    'Cyclop(?:a|æ|e)dia',
+    'Dictionary',
+    'Observations',
+    'Dissertations?',
+    'Lectures',
+    'Institutes',
+    'Lives',
+    'Life of',
+    'Memoirs',
+    'Chronicle',
+    'Maccabees',
+    'Mac\\.',
+    'Esdras',
+    'Ecclesiasticus',
+    'Tobit',
+    'Judith',
+    'Enoch',
+    'Id\\.',
+    'Ibid\\.?',
+    '(?:[Bb]ook|[Bb]\\.|[Pp]art|[Pp]t\\.|[Vv]ol\\.|cent\\.|lect\\.|lib\\.|tom\\.|tit\\.|title)\\s*(?:\\d+|[ivxlcIVXLC]+\\b)',
+  ].join('|')})(?![A-Za-z])`,
+  'g',
+);
+
+/** A title printed in quotation marks before a comma ("“Ancient History,” book xix",
+ *  "“Epistle to the Ephesians,” chap"): its words of four letters or more capitalised, as a
+ *  title's are and a verse's are not. */
+const QUOTED_TITLE = /[“"]([^“”"]{1,80})[,.]?[”"]\s*,|[“"]([^“”"]{1,80}),[”"]/g;
+const isTitle = (words: string): boolean => {
+  const long = words.match(/[A-Za-z]{4,}/g) ?? [];
+  return long.length > 0 && long.length <= 10 && long.every((word) => /^[A-Z]/.test(word));
+};
+
+/** What may stand between a work's name and its chapter and still be that work's reference:
+ *  capitalised title words, a title's little words, its parts and numbers, and punctuation
+ *  ("’s Decline and Fall of the Roman Empire, chap", ", (Ant. b. 12. chap"). */
+const REFERENCE_ONLY =
+  /^(?:[A-Z][\w’'.-]*|(?:of|the|and|on|in|to|under|upon|an?|book|b|part|pt|vol|cent|lect|lib|tom|tit|title|cap|sect?|ch|chap|chapter|p|pp|par|art|ed|no|[ivxlc]+)(?![A-Za-z])\.?|[\d\s.,;:()[\]“”"'’—–-]+)*$/;
+
+/** What after a chapter says it is another work's: a paragraph, section or page of it
+ *  ("chap. 3, par. 37"); a chapter of the Bible is never so divided. */
+const PART_AFTER = /^\s*[.,]?\s*(?:par|sect?|p|pp|§)\.?\s*\d/;
+
+/** Whether a relative citation is a chapter of another work than the Bible: printed after that
+ *  work's author, title or part with nothing but the rest of its reference between and no
+ *  Bible book named as a book there ("Gibbon’s Decline and Fall of the Roman Empire, chap. 3",
+ *  "Josephus, Ant., B. 12, chap. 10", "Id., chap. 13"), or followed by a part only such a
+ *  work has ("chap. 3, par. 37"). "Clarke on 2 Thessalonians, chap 2" names the book after
+ *  the work, so it is of the book. */
+const ofAnotherWork = (preceding: string, after: string): boolean => {
+  if (PART_AFTER.test(after)) return true;
+  const titles = [...preceding.matchAll(QUOTED_TITLE)]
+    .filter((found) => isTitle(found[1] ?? found[2] ?? ''))
+    .map((found) => found.index + found[0].length);
+  const names = [...preceding.matchAll(ANOTHER_WORK)].map((found) => found.index + found[0].length);
+  const end = Math.max(-1, ...titles, ...names);
+  if (end < 0) return false;
+  const rest = preceding.slice(end);
+  if (!REFERENCE_ONLY.test(rest)) return false;
+  return ![...rest.matchAll(NAMED_IN_WORDS)].some(
+    (found) =>
+      !(
+        PEOPLE_BOOKS.has(found.groups?.['name'] ?? '') &&
+        Option.isNone(Option.fromUndefinedOr(found.groups?.['ordinal'])) &&
+        namedAsPeople(rest.slice(0, found.index))
+      ),
+  );
 };
 
 /** One verse of the KJV by its canon number, chapter and verse. */
@@ -771,20 +945,22 @@ const nothingForeign = (anchor: CitationPlace, between: string, bible: Bible): b
  *  between. */
 const anchorOf = (
   match: Match,
+  preceding: string,
   gap: string,
   after: string,
   anchor: Option.Option<CitationPlace>,
   between: string,
   bible: Bible,
-): Option.Option<Anchored> =>
-  Option.firstSomeOf([
-    Option.map(
-      Option.orElse(quotedPlace(match, gap, bible), () =>
-        quotedPlace(match, QUOTED_AFTER.exec(after)?.[0] ?? '', bible),
-      ),
-      (place) => ({ place, moves: false, declared: false }),
+): Option.Option<Anchored> => {
+  const quoted = Option.map(
+    Option.orElse(quotedPlace(match, gap, bible), () =>
+      quotedPlace(match, QUOTED_AFTER.exec(after)?.[0] ?? '', bible),
     ),
-    Option.map(namedBefore(match, gap), (book) => ({
+    (place) => ({ place, moves: false, declared: false }),
+  );
+  if (Option.isSome(quoted) || ofAnotherWork(preceding, after)) return quoted;
+  return Option.firstSomeOf([
+    Option.map(namedBefore(match, preceding, gap), (book) => ({
       place: { book, chapter: 0 },
       moves: true,
       declared: false,
@@ -794,6 +970,7 @@ const anchorOf = (
       (place) => ({ place, moves: true, declared: true }),
     ),
   ]);
+};
 
 /** Where a relative citation reads from, whether the citations after it may read from
  *  there too (not when only its quotation placed it), and whether the paragraph's declared
@@ -824,6 +1001,7 @@ const relativeFrom = (
   if (OF_ELSEWHERE.test(context.text.slice(match.end))) return Option.none();
   return anchorOf(
     match,
+    context.text.slice(0, match.start),
     context.gap,
     context.after,
     context.anchor,

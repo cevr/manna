@@ -97,7 +97,14 @@ one paragraph to the next. It is anchored, in this order, by:
    book ("“And Enos lived ninety years, and begat Cainan.” v. 9" is Gen. 5:9).
    Such a citation decides alone and anchors nothing after it;
 3. a book named in words just before a relative citation that prints its
-   chapter ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7");
+   chapter ("Luke informs us (3:1-3)", "In 1Samuel … Chap 1:7"). A people
+   is no book: Romans, Hebrews, Galatians, Ephesians, Philippians and
+   Colossians name the people after "the" in a sentence that does not speak
+   of Paul or his letter ("the empire of the Romans", "the Galatians were"),
+   joined to another people ("the Jews and Romans", "the Ephesians and
+   Colossians") or after an adjective ("the unwarlike Romans"), and the book
+   in "in Romans", "the book of Hebrews", "the epistle to the Hebrews",
+   "Paul tells the Romans" and "See Ephesians";
 4. the paragraph's `place`, with nothing foreign between: no book named in
    words but that one ("Isaiah speaks of both (ver. 20)" is not of the
    chapter), and no quotation of eight words or more that is not of that
@@ -115,7 +122,14 @@ accept it, declare the place with `placed`
 (`{"printed": "verse 14", "place": "Daniel 8"}`) and add the book again.
 
 A relative citation that says it is of somewhere else ("verse 6 of Revelation
-12", "verses 2-17 of that chapter") is not anchored. Every relative citation
+12", "verses 2-17 of that chapter") is not anchored. Nor is a chapter of another work
+than the Bible, by 3 or 4: one printed after that work's author, title or part
+with only the rest of its reference between and no Bible book named there
+("Gibbon’s Decline and Fall of the Roman Empire, chap. 3", "Josephus, Ant.,
+B. 12, chap. 10", "“Ancient History,” book xix, chap 1", "Id., chap. 13"), or
+followed by a part only such a work has ("chap. 3, par. 37"). "Dr. Clarke on 2
+Thessalonians, chap 2" names the book after the work, so it reads from 2
+Thessalonians. Every relative citation
 not anchored stays text and goes to the add and dry-run reports as an
 **unlinked relative citation** with its paragraph and its candidate when it
 has one, a class apart from the unread report, so none is missed silently; the

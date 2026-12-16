@@ -508,3 +508,90 @@ describe('the forms the measurement taught', () => {
     ).toEqual(['Daniel 7:1']);
   });
 });
+
+describe('a relative chapter is never a people’s or another work’s', () => {
+  const relative = (text: string) =>
+    readCitations(text, Option.none())
+      .citations.filter((citation) => citation.relative)
+      .map((citation) => citation.title);
+
+  /** BRHC89 22.11 as the page prints it: Gibbon’s note, which opens on "the Romans". */
+  const GIBBON =
+    '“The empire of the Romans filled the world; and when that empire fell into the hands of a single person, the world became a safe and dreary prison for his enemies. ‘Wherever you are,’ said Cicero to the exiled Marcellus, ‘remember that you are equally within the power of the conqueror.’”—Gibbon’s Decline and Fall of the Roman Empire, chap. 3, par. 37.';
+
+  it('takes no people for a book', () => {
+    for (const text of [
+      GIBBON,
+      'In this vision of Daniel’s we have brought into view, by the representation of four great beasts, four great kingdoms. Daniel 7:3: “And four great beasts came up from the sea, diverse from one another.” Now read Daniel 7:17: “These great beasts, which are four, are four kings, which shall arise out of the earth:” and verse 23: “Thus he said, The fourth beast shall be the fourth kingdom upon earth, which 34 shall be diverse from all kingdoms and shall devour the whole earth, and shall tread it down, and break it in pieces.” Can it be possible that this learned man can call this fourth beast Antiochus? How can the Syrian kingdom be called “diverse from all kingdoms?” It arose in the same manner as the other three, out of Alexander’s kingdom. Antiochus never added either of the other three kingdoms to his; although he calculated to unite Egypt with his own; yet the Romans prevented it. [Rol., Book 18, chap. 2, sec. 2.] “And shall devour the whole earth, and shall tread it down, and shall break it in pieces.”',
+      'The Latin kingdom, was the kingdom of Rome, or the Roman government in its pagan form. For, about the time paganism ceased in the Roman empire, the Latin language ceased to be spoken as a living language; and the Latin kingdom might be said to expire. When did the number of his name begin and end? I answer, it began when the Roman government first commenced its union with the church. The first league between the people of 184 God and the Latin government, took effect at the time when Bacchiades, a Grecian general, left off, at the command of the Romans, to trouble the Jews, B. C. one hundred and fifty-eight years. (See chapter 3. on Daniel 11:23, One hundred and fifty-eight years from six hundred and sixty-six, will leave, after Christ, five hundred and eight years. At the expiration of that time, the paganism of Rome disappeared, and the Roman government has from that year, been a professed Christian government.',
+      'We have see',
+      'It was the first league ever made between the Jews and Romans. See chap. 10.',
+      'He sent to the Phoenicians and Romans; see chap. 5.',
+      'The Hebrews of that age kept it; see chap. 4.',
+      'The Jews rejected him; chap. 3.',
+      'Paul preached to the Corinthians, chap. 2.',
+      'The kings of Judah did evil; chap. 21.',
+      'The Acts of the apostles were many; chap. 2.',
+    ])
+      expect([text.slice(0, 40), relative(text)]).toEqual([text.slice(0, 40), []]);
+  });
+
+  it('reads a book named as a book, and Paul’s readers as his letter', () => {
+    const rows: readonly (readonly [string, string[]])[] = [
+      ['Paul writes in the epistle to the Romans, chap. 3, that all have sinned.', ['Romans 3:1']],
+      ['This is shown in Romans, chapter 3.', ['Romans 3:1']],
+      ['So we read in the book of Hebrews, chap. 11.', ['Hebrews 11:1']],
+      ['Paul, in Hebrews, chap. 4, speaks of a rest.', ['Hebrews 4:1']],
+      ['The vision of Daniel, chap. 7, shows four beasts.', ['Daniel 7:1']],
+      ['The prophecy of Daniel speaks of the sanctuary in chap. 8.', ['Daniel 8:1']],
+      [
+        'This same Apostle tells the Romans “that Christ is the end of the law for righteousness to every one that believeth.” 10:4',
+        ['Romans 10:4'],
+      ],
+      [
+        'Christ having been set forth, crucified among them, it was easy for the Galatians to understand the words of chapter 2:20: “I am crucified with Christ.” When he was set forth, crucified among them, it was easy enough for all who were willing, to be crucified with him.',
+        ['Galatians 2:20'],
+      ],
+      ['Then the Galatians were bewitched, as we read in chap. 3.', ['Galatians 3:1']],
+      ['The Ephesians and Colossians alike heard it; see chap. 2.', ['Colossians 2:1']],
+    ];
+    for (const [text, titles] of rows) expect([text, relative(text)]).toEqual([text, titles]);
+  });
+
+  it('takes no chapter of another work for Scripture, and a book named after the work still reads', () => {
+    for (const text of [
+      GIBBON,
+      '2. “The empire of the Romans filled the world, and when that empire fell into the hands of a single person, the world became a safe and dreary prison for his enemies. The slave of imperial despotism, whether he was condemned to drag his gilded chain in Rome and the Senate, or to wear out a life of exile on the barren rock of Seriphus, or the frozen banks of the Danube, expected his fate in silent despair. To resist was fatal, and it was impossible to fly. On every side he was encompassed with a vast extent of sea and land, which he could never hope to traverse without being discovered, seized, and restored to his irritated master. Beyond the frontiers his anxious view could discover nothing except the ocean, inhospitable deserts, hostile tribes of barbarians, of fierce manners and unknown language, or dependent kings, who would gladly purchase the emperor’s protection by the sacrifice of an obnoxious fugitive. ‘Wherever you are,’ said Cicero to the exiled Marcellus, ‘remember that you are equally within the power of the conqueror.’”—Gibbon. 1[Page 320] “Decline and Fall of the Roman Empire,” chap 3, par. 37.',
+      'Having taken us down through the secular events of the empire to the end of the seventy weeks, the prophet, in verse 23, takes us back to the time when the Romans became directly connected with the people of God by the Jewish league, B. C. 161; from which point we are then taken down in a direct line of events to the final triumph of the church, and the setting up of God’s everlasting kingdom. The Jews, being grievously oppressed by the Syrian kings, sent an embassy to Rome, to solicit the aid of the Romans, and to join themselves in “a league of amity and confederacy with them.” 1 Mac. 8; Prideaux, II, 166; Josephus’s Antiquities, book 12, chap. 10, sec. 6. The Romans listened to the request of the Jews, and granted them a decree, couched in these words: —',
+      'As yet, but little reference has been made to the people of God, or the Jews, except the breaking of the prince of the covenant. The angel is now about to give their connection with the Romans, the power which was to continue, to the end, to oppress them. The first league ever made between the Jews and Romans, was that related by Josephus, (Ant. b. 12. chap. 10.) to which the reader is referred. The Grecians were at war with the Jews, and greatly oppressed and afflicted them. Bacchiades, a Grecian general, left off to trouble the Jews, at the command of the Romans, after this league. And, after this, the Grecians never more returned to vex and trouble the Jews. The time when Bacchiades thus left off to trouble them, was B. C. 158. From that time the Romans began to work deceitfully, and gradually to gain an ascendency over the Jews, until at length they became tributary to Rome, and were governed by high priests and: kings appointed by the Roman government. “For he shall come up, and become strong with a small people.” Rome was, in its beginning, a small republican people, 73 but about the time of this league, they had become the most formidable of any nation then in existence, and all kingdoms stood in fear of them.',
+      'Augsburg had been fixed upon as the place of trial, and the Reformer set out on foot to perform the journey thither. Serious fears were entertained in his behalf. Threats had been made openly that he would be seized and murdered on the way, and his friends begged him not to venture. They 135 even entreated him to leave Wittenberg for a time and find safety with those who would gladly protect him. But he would not leave the position where God had placed him. He must continue faithfully to maintain the truth, notwithstanding the storms that were beating upon him. His language was: “I am like Jeremiah, a man of strife and contention; but the more their threats increase, the more my joy is multiplied.... They have already destroyed my honor and my reputation. One single thing remains; it is my wretched body: let them take it; they will thus shorten my life by a few hours. But as for my soul, they cannot take that. He who desires to proclaim the word of Christ to the world, must expect death at every moment.”—Ibid., b. 4, ch. 4.',
+      'The trial was to take place at Augsburg, and the Reformer set out on foot. There had been threats that he would be murdered on the way, and his friends begged him not to go. But he said, “I am like Jeremiah, a man of strife and contention; but the more their threats increase, the more my joy is multiplied.... They have already destroyed my honor and my reputation.... As for my soul, they cannot take that. Whoever wants to proclaim the word of Christ to the world must expect death at every moment.”17J. H. Merle D’Aubigné, History of the Reformation of the Sixteenth Century, book 4, chapter 4.',
+      '“We have also gratifying intelligence to communicate to you relative to unity of judgment on the subject of the most holy feast of Easter; for this point also has been happily settled through your prayers; so that all the brethren in the East who have heretofore kept this festival when the Jews did, will henceforth conform to the Romans and to us, and to all who from the earliest time have observed our period of celebrating Easter.” 18[Page 484] Socrates’s “Ecclesiastical History,” book i. chap 9.',
+      '8. Diocletian and Maximian also established each a court and a ceremonial modeled upon that of the king of Persia. Whoever would address the emperor must pass a succession of guards and officers, and “when a subject was at last admitted to the imperial presence, he was required, whatever might be his rank, to fall prostrate on the ground, and to adore according to the Eastern fashion the divinity of his lord and master.” The two emperors assumed not exactly crowns, but diadems, the first that had been worn by Romans since the abolition of the kingly office. “The sumptuous robes of Diocletian and his successors were of silk and gold, and it is remarked with indignation that even their shoes were studded with precious stones.” 3[Page 411] Id., chap 13, par. 28.',
+      'Jerusalem, Fall of, Efforts of Titus to Save the Temple.—Why do you trample upon dead bodies in this temple? and why do you pollute this holy house with the blood of both foreigners and Jews themselves? I appeal to the gods of my own country, and to every god that ever had any regard to this place; (for I do not suppose it to be now regarded by any of them;) I also appeal to my own army, and to those Jews that are now with me, and even to yourselves, that I do not force you to defile this your sanctuary; and if you will but change the place whereon you will fight, no Roman shall either come near your sanctuary, or offer any affront to it; nay, I will endeavor to preserve you your holy house, whether you will or not.—Appeal of Titus to Jews, in “Wars of the Jews,” Josephus, book 6, chap. 2, par. 4.',
+      '“Among the historians, the first place is due to Matthew Paris, a writer of the highest merit, both in point of knowledge and prudence.” 3Maclaine’s Mosheim, cent. xiii, part ii, chap 1, sect. 5.',
+      'Advent, Second, Message of Revelation 14; Sir Isaac Newton on Last Reform Movement.—For as the few and obscure prophecies concerning Christ’s first coming were for setting up the Christian religion, which all nations have since corrupted; so the many and clear prophecies concerning the things to be done at Christ’s second coming, are not only for predicting but also for effecting a recovery and re-establishment of the long-lost truth, and setting up a kingdom wherein dwells righteousness.—“Observations upon the Prophecies of Daniel and the Apocalypse of St. John,” Sir Isaac Newton, part II, chap. 1, p. 252. London: J. Darby and T. Browne, 1733.',
+      '“It is manifest, therefore, that we should look upon the bishop even as we would upon the Lord himself.” “It is well to reverence both God and the bishop. He who honors the bishop has been honored of God; he who does anything without the knowledge of the bishop, does (in reality) serve the devil.”—Ignatius. 11[Page 401] “Epistle to the Ephesians,” chap 6, and “To the Smyrnaeans,” chap 9.',
+      '40. “The Roman ceremonial worship was very elaborate and minute, applying to every part of daily life. It consisted in sacrifices, prayers, festivals, and the investigations by auguries and haruspices, of the will of the gods and the course of future events. The Romans accounted themselves an exceedingly religious people, because their religion was so intimately connected with the affairs of home and State .... Thus religion everywhere met the public life of the Roman by its festivals, and laid an equal yoke on his private life by its requisition of sacrifices, prayers, and auguries. All pursuits must be conducted according to a system carefully laid down by the College Pontiffs .... If a man went out to walk, there was a form to be recited; if he mounted his chariot, another.”—James Freeman Clarke. 11[Page 357] “Ten Great Religions,” chap 7, sec. iii, pars. 1, 4.',
+      'Josephus justly takes notice in the cases of Samuel, Antiq. B. V. ch. 4. sect. 1, and Daniel, Antiq. B. X. ch. 11. sect. 3.',
+    ])
+      expect([text.slice(-60), relative(text)]).toEqual([text.slice(-60), []]);
+    const rows: readonly (readonly [string, string[]])[] = [
+      [
+        'That Popery is the power denoted by the “little horn” of Daniel 7. is clear, inasmuch as the description of it will apply to no other power. No Daguerreotype likeness can agree 84 better with the original than this description does with Popery. Nearly all Protestant writers on the prophecies (excepting a few who have recently written with the avowed design of opposing Mr. Miller’s calculations) agree in the opinion that Popery is intended by this power.-Set: Mr. Dowling’s note, p. 18: and Dr. Clarke on 2 Thessalonians, chap 2.',
+        ['2 Thessalonians 2:1'],
+      ],
+      [
+        'Twenty-Three Hundred Days, Apparently the Earliest Works Fixing Common Beginning with Seventy Weeks, b. c. 457.—I have lately seen a small pamphlet, which was first published in America, by the Rev. William E. Davis, South Carolina, and republished in 1818, at Workington in the north of England. This author asserts that the two thousand three hundred days commenced with Daniel’s seventy weeks which are mentioned in chap. 9:24. In this opinion I am constrained to concur.... Having mentioned my obligation to this author, I shall now endeavor to avail myself of the ideas which he has suggested.—“Two Essays on Daniel’s Prophetic Number of Two Thousand Three Hundred Days, and on the Christian’s Duty to Inquire into the Church’s Deliverance,” Archibald Mason (minister of the gospel, Wishawton, Scotland), p. 9. Newburgh: printed from the Glasgow edition, Ward M. Gazlay, 1820. (British Museum Library.)',
+        ['Daniel 9:24'],
+      ],
+      [
+        'We now enter upon a prophecy of future events, clothed not in figures and symbols, as in the visions of chapters 2, 7, and 8, but given mostly in plain language. Many of the signal events of the world’s history, from the days of Daniel to the end of the world, are here brought to view. This prophecy, says Bishop Newton, may not improperly be said to be a comment and explanation of the vision of chapter 8; a statement showing how clearly he perceived the connection between that vision and the remainder of the book.',
+        ['Daniel 8:1'],
+      ],
+      ['See Mosheim, cent. xiii, part ii, chap 1. Daniel, chap. 7, agrees.', ['Daniel 7:1']],
+    ];
+    for (const [text, titles] of rows)
+      expect([text.slice(-60), relative(text)]).toEqual([text.slice(-60), titles]);
+  });
+});
