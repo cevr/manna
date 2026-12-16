@@ -768,6 +768,16 @@ const takeNumbered = (writer: Writer, at: number, block: Block, entry: Head): bo
   return true;
 };
 
+/** Whether `block` is a citation's line alone that OCR set apart from the
+ *  quotation or citation list it closes (a blank read between "…glad.”" and
+ *  "John 8: 56."): the book prints it as the paragraph's last line. */
+const closesOpenQuote = (open: Pending, block: Block): boolean =>
+  block.lines.length === 1 &&
+  /[”"’'»]\s*[.,]?\s*$|[;,]\s*$/u.test(open.lines.at(-1) ?? '') &&
+  /^\s*(?:[^\sA-Za-z\d]{0,2}\s*)?(?:[1-3IlTJti|\]]\s?)?[A-Z][a-z]+\.?\s?[\doOIlirtz]{1,3}\s*[:;]\s*[\doOIlirtz]{1,3}[\doOIlirtz\s,;:–-]*[.;]?\s*(?:[[(]\d+[\])])?\s*$/.test(
+    block.lines[0] ?? '',
+  );
+
 /** Writes a block that opens no question: the rest of a question cut by a
  *  page, more of the open paragraph, or a paragraph of its own. */
 const takeBlock = (writer: Writer, block: Block, head: string): void => {
@@ -791,6 +801,14 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
       text: cleanCitations(cleanText(joinLines([last.text, ...split.question]))),
     };
     writer.previous = pendingOf(block.page, split.answer, 'answer');
+    return;
+  }
+  if (Option.isSome(writer.previous) && closesOpenQuote(writer.previous.value, block)) {
+    writer.previous.value.lines.push(
+      ...block.lines.map((line) =>
+        line.replace(/^\s*[^\sA-Za-z\d]{1,2}\s*/, '').replace(/,\s*$/, '.'),
+      ),
+    );
     return;
   }
   if (Option.isSome(writer.previous)) {

@@ -90,7 +90,9 @@ export type FindingKind =
   | 'link narrower than the print'
   | 'unequal verses'
   | 'garbled reference'
-  | 'the readings print otherwise';
+  | 'the readings print otherwise'
+  | 'numbered book misread'
+  | 'citation alone';
 
 /** A place the check finds, with what it saw. */
 export interface Finding {
@@ -1025,6 +1027,87 @@ const readingFindings = (
     ];
   });
 
+/** The books printed with a number before their name ("1 John"), by the
+ *  forms the book prints. */
+const NUMBERED = String.raw`(?:Samuel|Sam\.|Kings|Chronicles|Chron\.|Corinthians|Cor\.|Thessalonians|Thess\.|Timothy|Tim\.|Peter|Pet\.|John)`;
+
+/** A letter or mark standing alone where a numbered book's number stands
+ *  ("T John 3:12."), or before the number ("J 1 Peter 3:18"). */
+const STRAY_NUMBER = new RegExp(
+  String.raw`(?<![A-Za-z\d])[A-Za-z|\]\[{}\\!](?: [1-3])? ?(?=${NUMBERED} ?\d{1,3} ?:)`,
+  'g',
+);
+
+/** The number a reading prints before a numbered book's name in `window`
+ *  (the reading right after the words before the citation): "1" to "3", or
+ *  "I" to "III" read for it; none when it prints none or a mark glued to a
+ *  word; none at all when the name is not there. */
+const numberBefore = (window: string, stem: string): Option.Option<string> => {
+  const at = window.toLowerCase().indexOf(stem);
+  if (at < 0 || at > 24) return Option.none();
+  const last = window.slice(0, at).trim().split(/\s+/).at(-1) ?? '';
+  const numeral = /^[“"'‘’”(]*([1-3]|I{1,3})$/.exec(last)?.[1] ?? '';
+  return Option.some(numeral.replace(/^I+$/, (letters) => String(letters.length)));
+};
+
+/** A numbered book's number misread: a stray letter or mark where it
+ *  stands, a number the page's readings do not print there (at least two
+ *  of them reading the name), or none where a reading prints one ("John"
+ *  for "1 John" is a real book and verse, so no other rule sees it). */
+const numberedFindings = (
+  text: string,
+  printed: readonly Printed[],
+  readings: readonly ReadPage[],
+): [FindingKind, string][] => [
+  ...[...text.matchAll(STRAY_NUMBER)].map((match): [FindingKind, string] => [
+    'numbered book misread',
+    `${text.slice(match.index, match.index + 16).trim()} (a stray "${match[0].trim().slice(0, 1)}" where the number stands)`,
+  ]),
+  ...printed.flatMap((citation): [FindingKind, string][] => {
+    const named = new RegExp(String.raw`^(?:([1-3]) ?)?(${NUMBERED})`).exec(citation.printed);
+    if (!named) return [];
+    const mine = named[1] ?? '';
+    const stem = (named[2] ?? '').slice(0, 3).toLowerCase();
+    const before = lettersOf(text.slice(Math.max(0, citation.start - 60), citation.start)).letters;
+    const seen = readings.flatMap((reading) =>
+      Option.match(
+        windowIn(before, [
+          { letters: reading.page, raw: reading.text },
+          { letters: reading.after, raw: reading.next },
+        ]),
+        {
+          onNone: () => [],
+          onSome: (window) => Option.toArray(numberBefore(window, stem)),
+        },
+      ),
+    );
+    const numbers = seen.filter((number) => number.length > 0);
+    const unsupported = mine.length > 0 && seen.length >= 2 && !seen.includes(mine);
+    const dropped = mine.length === 0 && numbers.length > 0;
+    if (!unsupported && !dropped) return [];
+    return [
+      [
+        'numbered book misread',
+        `${citation.printed} (readings: ${seen.map((number) => number || '-').join(' ')})`,
+      ],
+    ];
+  }),
+];
+
+/** A paragraph that is a citation and nothing else: OCR set a quotation's
+ *  citation line apart, and the book printed it twice. */
+const aloneFindings = (text: string, printed: readonly Printed[]): [FindingKind, string][] =>
+  [text.trim()]
+    .filter(
+      (alone) =>
+        printed.length > 0 &&
+        alone.replace(/[^A-Za-z]/g, '').length <= 14 &&
+        /^\W*[A-Za-z|\]]?\s?(?:[1-3]\s)?[A-Z][a-z]+\.?\s?\d{1,3}\s?:\s?\d[\d\s,;:–-]*\.?$/.test(
+          alone,
+        ),
+    )
+    .map((alone): [FindingKind, string] => ['citation alone', alone]);
+
 /** The findings of one paragraph; `earlier` is the explicit citations of
  *  the paragraphs before it in its question. */
 const checkParagraph = (
@@ -1057,6 +1140,8 @@ const checkParagraph = (
     ...unequalFindings(paragraph),
     ...garbledReferenceFindings(text),
     ...readingFindings(text, printed, readings),
+    ...numberedFindings(text, printed, readings),
+    ...aloneFindings(text, printed),
   ];
   const seen = new Set<string>();
   return all.flatMap(([kind, token]) => {

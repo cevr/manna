@@ -190,6 +190,17 @@ describe('the citation check', () => {
       [{ book: 66, chapter: 1, verse: 0 }],
     ],
     ['"Heb. II:6." left unlinked', [text('“Without faith.” Heb. II:6.')], []],
+    [
+      '"T John 3:12." for 1 John 3:12, linked to John 3:12',
+      [text('“Not as Cain.” T '), link('John 3:12', 'John 3:12'), text('.')],
+      range(43, 3, 12),
+    ],
+    [
+      '"J 1 Peter 3:18." with a stray mark before the number',
+      [text('“To God.” J '), link('1 Peter 3:18', '1 Peter 3:18'), text('.')],
+      range(60, 3, 18),
+    ],
+    ['"John 8:56." standing alone', [link('John 8:56', 'John 8:56'), text('.')], range(43, 8, 56)],
   ] as const)('flags a seeded corruption: %s', (_, nodes, verses) => {
     expect(kinds([paragraph(nodes, verses)]).length).toBeGreaterThan(0);
   });
@@ -214,6 +225,31 @@ describe('the citation check', () => {
       'Rev. 14:8-10 (readings: 14 9; 4 of 4)',
     ]);
     expect(one('Rev. 14:9', 'Revelation 14:9', range(66, 14, 9))).toEqual([]);
+  });
+
+  test('holds the number before a numbered book against the page readings', () => {
+    const readings = (cited: string) => () => [
+      { name: 'A-tess', text: `brother's righteous.” ${cited} 3:12.\n4. Can`, next: '' },
+      { name: 'A-vision', text: `brother's righteous.i\nI John 3: 12.`, next: '' },
+      { name: 'B-tess', text: `brother’s righteous.”\n\n1 John 3: 12. (523)`, next: '' },
+      { name: 'B-vision', text: `brother's righteous."\nI John 3 : 12.`, next: '' },
+    ];
+    const one = (cited: string, printed: string, title: string, verses: readonly Verse[]) =>
+      checkCitations(
+        [paragraph([text('his brother’s righteous.” '), link(title, printed), text('.')], verses)],
+        () => true,
+        () => '',
+        readings(cited),
+      )
+        .filter((finding) => finding.kind === 'numbered book misread')
+        .map((finding) => finding.token);
+    expect(one('John', 'John 3:12', 'John 3:12', range(43, 3, 12))).toEqual([
+      'John 3:12 (readings: - 1 1 1)',
+    ]);
+    expect(one('1 John', '2 John 3:12', '2 John 1:12', range(63, 1, 12))).toEqual([
+      '2 John 3:12 (readings: 1 1 1 1)',
+    ]);
+    expect(one('T John', '1 John 3:12', '1 John 3:12', range(62, 3, 12))).toEqual([]);
   });
 
   test('reads a citation as the page prints it, apart from the reader', () => {

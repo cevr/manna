@@ -512,7 +512,9 @@ const settleAll = (
  *  stop the page prints ("Rom. 7:9.:", "Gal. 3:29, °"), the stop put back
  *  after it ("Dan. 7:9, 10"), a signature mark read after the last stop
  *  ("Verse 17. 28"), a comma after a question's mark; a book's number read as a Roman numeral (the face's old-style 1,
- *  "I Peter 1:5") set as the Arabic numeral. */
+ *  "I Peter 1:5") set as the Arabic numeral, and the old-style 1 read as a
+ *  letter or mark ("T John 3:12", the page's "1 John 3:12") set as 1, or
+ *  dropped where the 1 was read too ("J 1 Peter 3:18"). */
 const tidy = (text: string): string =>
   text
     .replace(/\?\s*[—–~*-]+[.,]?$/, '?')
@@ -545,6 +547,14 @@ const tidy = (text: string): string =>
     .replace(
       /\b(I{1,3}) (?=(?:John|Cor\.|Peter|Pet\.|Tim\.|Kings|Sam\.|Chron\.|Thess\.) ?\d)/g,
       (_, numeral: string) => `${String(numeral.length)} `,
+    )
+    .replace(
+      /(?<![A-Za-z\d,;:])[lTJti|\]] ?(?=(?:John|Cor\.|Peter|Pet\.|Tim\.|Kings|Sam\.|Chron\.|Thess\.) ?\d{1,3}:)/g,
+      '1 ',
+    )
+    .replace(
+      /(?<![A-Za-z\d,;:])[lTJti|\]] (?=[1-3] (?:John|Cor\.|Peter|Pet\.|Tim\.|Kings|Sam\.|Chron\.|Thess\.) ?\d{1,3}:)/g,
+      '',
     );
 
 /** Whether one letter added, dropped or changed turns `left` into `right`. */

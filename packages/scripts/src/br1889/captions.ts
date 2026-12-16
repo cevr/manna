@@ -44,7 +44,7 @@ const knownShare = (text: string, vocabulary: ReadonlyMap<string, number>): numb
  *  it ("JAMES MONTGOMERY. a Ss Oe “WE RECEIVED HIS SIGHT"): the name, else
  *  nothing. */
 const authorBefore = (text: string): string => {
-  const quote = text.search(/[“"]/);
+  const quote = text.search(/[“"](?=\s*[A-Za-z])/);
   if (quote <= 0) return '';
   const words = text.slice(0, quote).trim().split(/\s+/);
   while (words.length > 0 && (words.at(-1)?.replace(/[^A-Za-z]/g, '').length ?? 0) <= 2)
