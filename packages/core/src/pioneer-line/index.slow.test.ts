@@ -77,6 +77,21 @@ describe('the committed pioneer list', () => {
       expect(books.filter((book) => 'apparatus' in book && book.ruling !== 'kept')).toEqual([]);
       expect(ruled('EW')).toEqual(['kept: later printing, later apparatus set apart']);
       expect(ruled('GSAM')).toEqual(['kept: later printing, later apparatus set apart']);
+      const opening = (code: string) =>
+        books
+          .filter((book) => book.code === code)
+          .flatMap((book) => (book.apparatus ?? []).map((range) => `${range.from}..${range.to}`));
+      expect(
+        [
+          ['AA', 'AA v..AA vi.3'],
+          ['GC', 'GC iii..GC iv.5'],
+          ['MH', 'MH 7..MH 8.3'],
+          ['PP', 'PP 17..PP 28.3'],
+          ['DA', 'DA 17..DA 17.9'],
+          ['TDOC', '1387.10..1387.10'],
+        ].filter(([code = '', range = '']) => !opening(code).includes(range)),
+      ).toEqual([]);
+      expect(ruled('DHF')).toEqual(["doubtful-out: a later hand: the edition adds others' words"]);
       expect(ruled('PH149')).toEqual([
         "out: a compilation in the author's lifetime (front matter states it)",
       ]);
