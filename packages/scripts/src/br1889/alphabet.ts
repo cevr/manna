@@ -80,9 +80,12 @@ const either = (holds: boolean, yes: string, no: string): string => {
   return no;
 };
 
-/** A neighbour's anchor as a pattern: any word for a misread one. */
+/** A neighbour's anchor as a pattern: for a misread one, any word within
+ *  two letters of its length (a hyphen or stray stop inside it allowed,
+ *  "sec-,nd"), so a garbled reading holds no anchor. */
 const anchorPattern = (word: string, misread: (word: string) => boolean): string => {
-  if (word.length > 0 && misread(word)) return '[A-Za-z]+';
+  if (word.length > 0 && misread(word))
+    return `[A-Za-z][A-Za-z,.-]{${String(Math.max(0, word.length - 3))},${String(word.length + 1)}}`;
   return escape(word);
 };
 

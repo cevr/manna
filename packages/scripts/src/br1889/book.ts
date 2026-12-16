@@ -7,7 +7,7 @@
  */
 
 import { settleAlphabet, settleWords, type SettledWord } from './alphabet.ts';
-import { turnOf, type PlacedLine } from './turns.ts';
+import { inPrintOrder, turnOf, type PlacedLine } from './turns.ts';
 import type { ReadingsOf } from './cite-check.ts';
 import {
   placeOf,
@@ -831,7 +831,20 @@ export const buildBook = (input: BookInput): BuiltBook => {
     last: LAST_PAGE,
     minLetters: MIN_LETTERS,
   });
-  const lineFixed = fixLines(laid.pages, LINE_FIXES);
+  const firsts = new Set(CONTENTS.map((entry) => entry.page));
+  const lineFixed = fixLines(
+    laid.pages.map((page) => ({
+      ...page,
+      lines: Option.match(
+        Option.liftPredicate(page.page, (at) => firsts.has(at)),
+        {
+          onNone: () => page.lines,
+          onSome: (at) => inPrintOrder(page.lines, input.placed.get(at) ?? []),
+        },
+      ),
+    })),
+    LINE_FIXES,
+  );
   const lined = {
     ...lineFixed,
     pages: lineFixed.pages.map((page) => ({

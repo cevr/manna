@@ -806,7 +806,7 @@ const takeNumbered = (writer: Writer, at: number, block: Block, entry: Head): bo
   flush(writer);
   const split = splitQuestion([
     bodyOf(entry, writer.hints).replace(
-      new RegExp(String.raw`^[^A-Za-z0-9“"‘]*${String(number)}\s?\.[;,]?\s+`),
+      new RegExp(String.raw`^[^A-Za-z0-9“"‘]*(?:${String(number)}(?!\d)\s?[.,:;]?[;,]?\s+){1,2}`),
       '',
     ),
     ...block.lines.slice(1),

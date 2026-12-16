@@ -125,7 +125,8 @@ export type LeftoverKind =
   | 'citation alone'
   | 'chart garble'
   | 'stray mark'
-  | 'misread word';
+  | 'misread word'
+  | 'answer under the question before';
 
 /** One such leftover: its page, its kind and the text that shows it. */
 export interface Leftover {
@@ -194,12 +195,36 @@ export const leftoversOf = (paragraphs: readonly StoredText[]): readonly Leftove
         ([kind]) => kind !== 'stray mark' || paragraph.table !== true,
       ),
       ...artIn(paragraphs, index, text),
+      ...answerAboveIn(paragraphs, index),
     ].map(([kind, shown]) => ({
       page: paragraph.page,
       kind,
       text: shown,
     }));
   });
+
+/** Whether a paragraph is a numbered question. */
+const isQuestion = (paragraph: StoredText): boolean =>
+  !paragraph.heading && /^\d{1,3}\.\s.*\?\s*$/.test(paragraph.text.trim());
+
+/** On a reading's first page, a question with two paragraphs under it and
+ *  the next question with none: the drop capital's column read out of
+ *  order, the next question's answer filed under this one (p.497). */
+const answerAboveIn = (paragraphs: readonly StoredText[], index: number): readonly Found[] => {
+  const run = paragraphs.slice(index, index + 4);
+  const [question, first, second, next] = run;
+  if (run.length < 4 || !question || !first || !second || !next) return [];
+  const after = paragraphs.slice(index + 4, index + 5);
+  const filed =
+    isQuestion(question) &&
+    [first, second].every((entry) => !entry.heading && !isQuestion(entry)) &&
+    isQuestion(next) &&
+    next.page === question.page &&
+    after.every((entry) => entry.heading || isQuestion(entry)) &&
+    paragraphs.some((entry) => entry.heading && entry.page === question.page);
+  if (!filed) return [];
+  return [['answer under the question before', next.text.slice(0, 40)]];
+};
 
 /** A paragraph as stored: its page, its text, and whether it is a heading. */
 interface StoredText {
@@ -211,8 +236,9 @@ interface StoredText {
 
 type Found = readonly [LeftoverKind, string];
 
-/** A paragraph's page numbers, running heads, doubled question number and
- *  lone book name. */
+/** A paragraph's page numbers, running heads, doubled question number (its
+ *  number again with any or no mark after it, or another number set as a
+ *  question's, "12. 13:") and lone book name. */
 const furnitureIn = (text: string, page: number): readonly Found[] => [
   ...[...text.matchAll(/(?:\[|[({£]|-\s)\s?(\d{1,3})\s?[\]}]/g)]
     .filter((match) => Math.abs(Number(match[1]) - page) <= 1)
@@ -231,8 +257,10 @@ const furnitureIn = (text: string, page: number): readonly Found[] => [
     .map((): Found => ['running head', 'BIBLE READINGS']),
   ...Option.toArray(
     Option.filter(
-      Option.fromNullishOr(/^(\d{1,3})\s?\.[;,]?\s+(?:\S{1,4}\s+)?(\d{1,3})\s?\.\S?\s?/.exec(text)),
-      (doubled) => doubled[1] === doubled[2],
+      Option.fromNullishOr(
+        /^(\d{1,3})\s?\.[;,]?\s+(?:\S{1,4}\s+)?(\d{1,3})(?![\d,])\s?([.:;]?)(?=\s)/.exec(text),
+      ),
+      (doubled) => doubled[1] === doubled[2] || (doubled[3] ?? '') !== '',
     ),
   ).map((): Found => ['doubled question number', text.slice(0, 16)]),
   ...[/^((?:[1-3] )?[A-Z][a-z]{1,12})\.?$/.exec(text)?.[1] ?? '']
@@ -564,7 +592,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 

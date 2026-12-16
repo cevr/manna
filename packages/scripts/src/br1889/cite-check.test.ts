@@ -2,6 +2,9 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import {
+  EXPLAINED,
+  MISPRINTS,
+  NARROWED,
   checkCitations,
   explanationOf,
   printedCitations,
@@ -9,6 +12,18 @@ import {
   type StoredParagraph,
   type Verse,
 } from './cite-check.ts';
+import { SETTLED_WORDS } from './settled-words.ts';
+import {
+  BREAK_LOOKS,
+  CITATION_LOOKS,
+  LINE_FIXES,
+  MISMATCH_LOOKS,
+  PAGE_READS,
+  PLACE_LOOKS,
+  TEXT_FIXES,
+  TURN_KEYS,
+  UNREAD_LOOKS,
+} from './settled.ts';
 
 const text = (value: string): StoredNode => ({ _tag: 'Text', text: value });
 const link = (title: string, printed: string): StoredNode => ({
@@ -388,5 +403,48 @@ describe('the citation check', () => {
       ]);
     expect(explained('Daniel 11:40', 27, 11)).toEqual([['relative with no anchor', true]]);
     expect(explained('Daniel 2:40', 27, 2)).toEqual([['relative with no anchor', false]]);
+  });
+});
+
+describe('the fix tables', () => {
+  test('hold the rows their committed snapshot pins: a row dropped or changed shows here, in the same commit', () => {
+    const tables = {
+      'settled words': SETTLED_WORDS,
+      'text fixes': TEXT_FIXES,
+      'line fixes': LINE_FIXES,
+      'citation looks': CITATION_LOOKS,
+      'break looks': BREAK_LOOKS,
+      'mismatch looks': MISMATCH_LOOKS,
+      'place looks': PLACE_LOOKS,
+      'unread looks': UNREAD_LOOKS,
+      'page reads': PAGE_READS,
+      'turn keys': TURN_KEYS,
+      explained: EXPLAINED,
+      narrowed: NARROWED,
+      misprints: MISPRINTS,
+    };
+    expect(
+      Object.fromEntries(
+        Object.entries(tables).map(([name, rows]) => [
+          name,
+          // oxlint-disable-next-line effect/noGlobals -- a hash of the rows as written, no codec
+          [rows.length, Bun.hash(JSON.stringify(rows)).toString(16)],
+        ]),
+      ),
+    ).toEqual({
+      'settled words': [423, 'e69cc471e9a4135c'],
+      'text fixes': [141, 'fc5e20f83d123c68'],
+      'line fixes': [13, 'ac7bea9aed3499cf'],
+      'citation looks': [117, 'c2696667bbcc23b2'],
+      'break looks': [1, '925ffb01ecdf55f4'],
+      'mismatch looks': [0, 'f79406e351348da1'],
+      'place looks': [14, '601e4e0923ec31eb'],
+      'unread looks': [1, '1c245e99f4fc7014'],
+      'page reads': [8, '3b90fa9d26766ba4'],
+      'turn keys': [0, 'f79406e351348da1'],
+      explained: [25, '31aee0070f740e3c'],
+      narrowed: [3, 'aeee2206653e693a'],
+      misprints: [1, 'ff734dc034d61694'],
+    });
   });
 });

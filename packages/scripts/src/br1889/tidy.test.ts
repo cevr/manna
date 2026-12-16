@@ -56,6 +56,39 @@ describe('a word OCR misread', () => {
   });
 });
 
+describe('a word OCR misread beside misread neighbours', () => {
+  test('is settled when a garbled reading holds no word of its neighbours’ length', () => {
+    const vision = 'or all his children suffer here.\nWILLIAM CULLEN BRYANT.\n';
+    const garbled = 'or all his children suffer here.\nC\\1l‘_EN BRY MAT .\n';
+    const tess = 'or all his children suffer here.\nWALLIAN CULLEN BRYANT.';
+    const names = new Set(['WALLIAN', 'CULLEN', 'BRYANT']);
+    expect(
+      settleWords(
+        'For all his children suffer here. WALLIAN CULLEN BRYANT.',
+        [vision, garbled, vision, tess],
+        (word) => names.has(word),
+        () => true,
+      ).settled,
+    ).toEqual([{ from: 'WALLIAN', to: 'WILLIAM' }]);
+  });
+
+  test('settles two misread words side by side, the last closed by its question mark', () => {
+    const reading =
+      'For what glorious event are the children of God bidden patiently to wait?\n7. Next';
+    expect(
+      settleWords(
+        'For what glorious event are the children of God bidden paszently to watt?',
+        [reading, reading],
+        (word) => word === 'paszently' || word === 'watt',
+        () => true,
+      ).settled,
+    ).toEqual([
+      { from: 'paszently', to: 'patiently' },
+      { from: 'watt', to: 'wait' },
+    ]);
+  });
+});
+
 describe("the next reading's headpiece", () => {
   const line = (page: number, text: string) => ({ page, text });
 
@@ -146,6 +179,66 @@ describe("the page's art and furniture the check finds left in the text", () => 
       'chart garble',
       'chart garble',
     ]);
+  });
+
+  test.each([
+    ['13. 13: To whom do people really pay homage?', true],
+    ['18. 18 Why did God give the Sabbath?', true],
+    ['13. 13. What was the price?', true],
+    ['12. 13: What great contrast?', true],
+    ['16. The 144,000 who are saved?', false],
+    ['3, 10, says that not only was the world made', false],
+    ['13. What does the Bible set forth?', false],
+  ] as const)('a question number printed twice or with another after it: %s', (text, named) => {
+    expect(
+      leftoversOf([stored(63, text)]).some(
+        (leftover) => leftover.kind === 'doubled question number',
+      ),
+    ).toBe(named);
+  });
+
+  test.each([
+    [
+      'the next question’s answer under the one before',
+      [
+        '1. What relation?',
+        '“I and my Father are one.” John 10:30.',
+        '“I can of mine own self do nothing.” John 5:30.',
+        '2. In what does this oneness consist?',
+        '3. What did Christ ask?',
+      ],
+      true,
+    ],
+    [
+      'each question with its answer',
+      [
+        '1. What relation?',
+        '“I and my Father are one.” John 10:30.',
+        '2. In what does this oneness consist?',
+        '“I can of mine own self do nothing.” John 5:30.',
+        '3. What did Christ ask?',
+      ],
+      false,
+    ],
+    [
+      'a note under the answer, the next question answered',
+      [
+        '1. What relation?',
+        '“I and my Father are one.” John 10:30.',
+        'Note. — One in purpose.',
+        '2. In what does this oneness consist?',
+        '“I can.” John 5:30.',
+      ],
+      false,
+    ],
+  ] as const)("on a reading's first page, names %s", (_, texts, named) => {
+    const found = leftoversOf([
+      stored(497, 'Unity of Believers', true),
+      ...texts.map((text) => stored(497, text)),
+    ]);
+    expect(found.some((leftover) => leftover.kind === 'answer under the question before')).toBe(
+      named,
+    );
   });
 
   test("names a headpiece's line joined to the reading's last paragraph before the title page", () => {

@@ -3,10 +3,12 @@ import { Option } from 'effect';
 
 import fixture from './fixture/pages-162-164.json' with { type: 'json' };
 import type { BookPage } from './layout.ts';
+import { inPrintOrder } from './turns.ts';
 import { mendOpening, wordCountsOf } from './opening.ts';
 import {
   cleanCitations,
   linesOf,
+  questionHints,
   transcribeReading,
   vocabularyOf,
   type PageLine,
@@ -217,5 +219,71 @@ describe('a citation OCR misread', () => {
     );
     expect(cleanCitations('“With flesh.” Verses 10, Il.')).toBe('“With flesh.” Verses 10, 11.');
     expect(cleanCitations('“Did sit.” Dan. 7:9, Io.')).toBe('“Did sit.” Dan. 7:9, 10.');
+  });
+});
+
+describe('a question number', () => {
+  test.each([
+    ['2: To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+    ['2 To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+    ['2 2. To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+    ['2. 2: To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+  ])('is printed once when OCR read it with another mark or twice: %s', (head, question) => {
+    const line = (text: string): PageLine => ({ page: 63, text, turn: 'unread' });
+    const read = transcribeReading(
+      { title: 'T', page: 63 },
+      [
+        '1. What did this council decree?',
+        '“That Christians shall not Judaize.” Canon 29.',
+        '',
+        head,
+        '“To whom ye yield yourselves servants.” Rom. 6:16.',
+        '',
+        '3. What next?',
+        '“Next.” Gen. 1:1.',
+      ].map(line),
+      new Map(),
+      questionHints(['2. To whom do people really pay homage?']),
+    );
+    expect(read.paragraphs.filter((found) => found.kind === 'question')[1]?.text).toBe(question);
+  });
+});
+
+describe("a reading's first page", () => {
+  test('reads its blocks in the order the page prints them, a question tesseract read after the answer under it put back', () => {
+    const placed = [
+      { text: 'Unity of Believers.', left: 600, top: 1534 },
+      {
+        text: 'HAT relation do the Father and the Son sustain to each other?',
+        left: 300,
+        top: 1623,
+      },
+      { text: '“I and my Father are one.” John 10:30.', left: 300, top: 1684 },
+      { text: '2. In what does this oneness consist?', left: 200, top: 1749 },
+      { text: '“I can of mine own self do nothing:', left: 200, top: 1804 },
+      { text: '3. What did Christ ask the Father?', left: 200, top: 1952 },
+    ];
+    const read = [
+      'Unity of Believers.',
+      'HAT relation do the Father and the Son sustain to each other?',
+      '“I and my Father are one.” John 10:30.',
+      '',
+      '“I can of mine own self do nothing:',
+      '',
+      '2. In what does this oneness consist?',
+      '3. What did Christ ask the Father?',
+    ];
+    expect(inPrintOrder(read, placed)).toEqual([
+      'Unity of Believers.',
+      'HAT relation do the Father and the Son sustain to each other?',
+      '“I and my Father are one.” John 10:30.',
+      '',
+      '2. In what does this oneness consist?',
+      '“I can of mine own self do nothing:',
+      '',
+      '3. What did Christ ask the Father?',
+    ]);
+    const inOrder = read.slice(0, 3);
+    expect(inPrintOrder(inOrder, placed)).toBe(inOrder);
   });
 });
