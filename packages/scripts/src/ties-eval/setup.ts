@@ -1,3 +1,4 @@
+import { pioneerLine } from '@manna/core/pioneer-line';
 import { EGW_SCOPE_AUTHORS } from '@manna/core/writings';
 import { Database } from 'bun:sqlite';
 import { Clock, Config, Console, Effect, FileSystem, Option, Path, Stream } from 'effect';
@@ -63,6 +64,17 @@ const built = Effect.fn('tiesEval.built')(function* (
   return file;
 });
 
+/** A digest of what the pioneer index reads from the list (each book's ruling, until and overlap),
+ *  so a changed list builds a new index. */
+const listDigest = () =>
+  Bun.hash(
+    pioneerLine.books
+      .map((book) =>
+        [book.id, book.ruling, book.until ?? '', (book.overlap?.pages ?? []).join(';')].join('|'),
+      )
+      .join('\n'),
+  ).toString(16);
+
 /** Clones the corpora into the cache and builds the scratch word indexes once. */
 export const prepare = Effect.fn('tiesEval.prepare')(function* () {
   const path = yield* Path.Path;
@@ -89,7 +101,7 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
   corpus.close();
   if (Option.isSome(mismatch)) return yield* fail(mismatch.value);
   const pioneer = yield* built(
-    path.join(cache, 'pioneer-v4.db'),
+    path.join(cache, `pioneer-${listDigest()}.db`),
     'the pioneer co-citation index',
     (db) => {
       const source = openReadOnly(egw);

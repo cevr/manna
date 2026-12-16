@@ -2319,11 +2319,11 @@
       "title": "Selections from the Testimonies for Students and Workers of our Sanitariums",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "year": 1900,
       "yearFrom": "its text's latest dateline is 1900 (SpTB16 19)",
-      "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
+      "evidence": "SpTB16 1: \"Selections from the Testimonies for Students and Workers of our Sanitariums\" (a Special Testimonies, Series B pamphlet, EGWC 700.6)"
     },
     {
       "id": 284,
@@ -2500,10 +2500,10 @@
       "title": "The Unwise Use of Money and the Spirit of Speculation",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "yearFrom": "its text carries no dateline",
-      "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
+      "evidence": "SpTB17a 3: \"Chapter 1—Selections Regarding The Unwise Use of Money\" after an unsigned \"Introductory Note\" (SpTB17a 2)"
     },
     {
       "id": 300,
@@ -2969,11 +2969,11 @@
       "title": "The Purchase of Land at Loma Linda and Letters from Mrs. E. G. White",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "year": 1911,
       "yearFrom": "its text's latest dateline is 1911 (SpTB17b 8.1)",
-      "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
+      "evidence": "SpTB17b 2.1, a note to the reader: \"we have compiled this leaflet from the numerous testimonies and documents on file in the business office\""
     },
     {
       "id": 342,
@@ -3697,11 +3697,11 @@
       "title": "Testimonies to the Church Regarding The Strengthening of Our Institutions and Training Centers",
       "author": "Ellen Gould White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "lifetime edition",
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
       "year": 1905,
       "yearFrom": "its text's latest dateline is 1905 (SpTB08 12.3)",
-      "evidence": "EGWC bibliography EGWC 700.6: \"Title given to a consecutively numbered series of 19 pamphlets to ministers, physicians, and other denominational workers on a wide range of subjects having to do chiefly with the ideals of the work, the dangers besetting it, and the advanc\""
+      "evidence": "SpTB08 2.2: \"A study of the following pages containing selections from the many messages of encouragement and counsel sent to individuals, churches, and conferences\""
     },
     {
       "id": 424,
@@ -12634,10 +12634,10 @@
       "title": "The Early Life and Later Experience and Labors of Elder Joseph Bates",
       "author": "James Springer White",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
+      "ruling": "out",
+      "rule": "a later hand: edited by others after the author's death",
       "yearFrom": "none in the book",
-      "evidence": "LELJB 5: \"Author’s Preface\"; its text's latest dateline is 1872; no later hand in the front matter"
+      "evidence": "LELJB 6.1, the editor's preface: \"THE body of this work is a reprint of the Autobiography of Elder Joseph Bates\" (kept as AJB), edited by James White after Bates died (19 March 1872)"
     },
     {
       "id": 1488,
@@ -12903,10 +12903,10 @@
       "title": "The Nature and Tendency of Modern Spiritualism",
       "author": "Joseph Harvey Waggoner",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "the author's own preface shows the author published it",
+      "ruling": "doubtful-out",
+      "rule": "a revised edition: the reviser and its year not shown",
       "yearFrom": "none in the book",
-      "evidence": "NTMS 3: PREFACE, signed 1511.13: \"J. H. W.\"; its text's latest dateline is 1876 (NTMS 161.1); no later hand in the front matter"
+      "evidence": "1511.5: \"Fifth Edition, Revised.\" with no year; J. H. Waggoner's own preface (NTMS 3); he died 17 April 1889"
     },
     {
       "id": 1512,
