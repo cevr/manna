@@ -17,6 +17,7 @@ import {
 import { Option } from 'effect';
 
 import { CONTENTS, type ContentsEntry } from './contents.ts';
+import { correctQuotes, type QuoteFix } from './quotes.ts';
 import { declarePlaces, type Declared, type Unplaced } from './places.ts';
 import { prefaceOf, TITLE_PAGES } from './front.ts';
 import { bookPages, numberPages, type BookPage, type PageSource, type ScanPage } from './layout.ts';
@@ -80,6 +81,9 @@ export interface BookInput {
   /** The KJV as the tool's reader asks it, so places are declared only for
    *  the relative citations `manna egw add` would leave unlinked. */
   readonly bible: Bible;
+  /** Every word of the KJV, lower-cased: the words a Scripture quotation's
+   *  misread word is corrected to only when it is none of them. */
+  readonly kjvWords: ReadonlySet<string>;
 }
 
 /** A reading of the contents as built: how many questions it has. */
@@ -103,6 +107,8 @@ export interface BuiltBook {
   readonly readings: readonly ReadingReport[];
   readonly breaks: readonly ExplainedBreak[];
   readonly fixes: readonly NumberFix[];
+  /** Misread words of Scripture quotations set to the verse's word. */
+  readonly quoteFixes: readonly QuoteFix[];
   /** Text fixes whose wrong text no paragraph on their page holds. */
   readonly unusedFixes: readonly TextFix[];
   /** Line fixes whose wrong line no page holds. */
@@ -715,8 +721,16 @@ export const buildBook = (input: BookInput): BuiltBook => {
     input.verseText,
     PLACE_LOOKS,
   );
+  const quoted = placed.paragraphs.map((paragraph) =>
+    correctQuotes(
+      paragraph,
+      othersFor(input, places, paragraph.page).map((other) => other.text),
+      input,
+    ),
+  );
   return {
-    paragraphs: placed.paragraphs,
+    paragraphs: quoted.map((entry) => entry.paragraph),
+    quoteFixes: quoted.flatMap((entry) => entry.fixes),
     declared: placed.declared,
     unplaced: placed.unplaced,
     sources: laid.sources,

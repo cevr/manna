@@ -411,15 +411,15 @@ const command = Command.make(
       const verse = bibleDb.query<{ text: string }, [number, number, number]>(
         "SELECT text FROM verses WHERE version_code = 'KJV' AND book = ? AND chapter = ? AND verse = ?",
       );
-      const bible = bibleOf(
-        bibleDb
-          .query<{ book: number; chapter: number; verse: number; text: string }, []>(
-            "SELECT book, chapter, verse, text FROM verses WHERE version_code = 'KJV'",
-          )
-          .all(),
-      );
+      const kjv = bibleDb
+        .query<{ book: number; chapter: number; verse: number; text: string }, []>(
+          "SELECT book, chapter, verse, text FROM verses WHERE version_code = 'KJV'",
+        )
+        .all();
+      const bible = bibleOf(kjv);
       const book = buildBook({
         bible,
+        kjvWords: new Set(kjv.flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? [])),
         meta: metaOf([], 0),
         A,
         B,

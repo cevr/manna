@@ -239,6 +239,7 @@ export const referencesPoint = (input: {
         (settled) =>
           `  open p.${String(settled.page)} "${settled.read}": ${settled.readings.join(' ; ')}`,
       ),
+      `words of Scripture quotations OCR misread and set to the verse's word (no KJV word, one verse word a letter or two from it that another reading prints): ${String(input.book.quoteFixes.length)}`,
       `quotations whose words do not match the cited verse: ${String(input.book.mismatches.length)}, unexplained ${String(unexplained.length)}`,
       ...input.book.mismatches.map(
         (mismatch) =>
