@@ -10860,11 +10860,10 @@
       "title": "In Memoriam [White]",
       "author": "Uriah Smith",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "text dated in the author's lifetime; printing year not shown",
-      "year": 1881,
-      "yearFrom": "the text's own latest date, IMJW 24.3: \"born in Palmyra, Maine, August 4, 1821. His death occurring August 6, 1881, his age, as measured by\" (the date the text carries, not a printing year)",
-      "evidence": "every full date in its paragraphs read (Month day, year); the latest is 1881, in the author's lifetime (died 1903-03-06); the front matter states no later hand"
+      "ruling": "out",
+      "rule": "a compilation in the author's lifetime (front matter states it)",
+      "yearFrom": "none in the book",
+      "evidence": "IMJW 4.3: \"the principal part of which is a compilation of such current notices, editorials and correspondence\"; 1300.21 signed by U. Smith, W. C. Gage and J. H. Kellogg, a committee"
     },
     {
       "id": 1301,
@@ -11996,11 +11995,10 @@
       "title": "The Saints’ Inheritance",
       "author": "John Norton Loughborough",
       "kind": "book",
-      "ruling": "kept",
-      "rule": "later printing, later foreword silent on the text",
-      "year": 1893,
-      "yearFrom": "the text's own latest date, 1407.25: \"J. N. LOUGHBOROUGH. 28 College Place, Chicago, Ill., Jan. 1, 1893.\" (the date the text carries, not a printing year)",
-      "evidence": "SAIN 2.1, a later note \"THE AUTHOR\": \"John Norton Loughborough (1832-1924) was converted to Seventh-day Adventism at the age of twenty\" (it gives his death year, so this printing is later); it says nothing of the text; the text's own latest date is 1893"
+      "ruling": "doubtful-out",
+      "rule": "a revised edition: the reviser and its year not shown",
+      "yearFrom": "none in the book",
+      "evidence": "1407.6: \"FIFTH EDITION.-REVISED\" with no year or reviser; SAIN 2.1, a later note \"John Norton Loughborough (1832-1924)...\""
     },
     {
       "id": 1408,
