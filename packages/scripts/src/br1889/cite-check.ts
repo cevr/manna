@@ -648,32 +648,63 @@ const expectedPlace = (
 /** Each linked relative citation held against the chapter the page's text
  *  gives it: a link elsewhere, or one nothing on the page anchors. A book
  *  named in words before it ("the empire of the Romans … chap. 3") is told
- *  apart, as the reader's own anchor. */
+ *  apart, as the reader's own anchor. Words quoted before or after it that
+ *  its linked verses hold confirm the link where nothing anchors it, or
+ *  where the anchor's own verses do not hold them (a parallel passage, Mark
+ *  13:8 for Matt. 24:8, is not confirmed by the words both print). A
+ *  question's relative verse with no anchor in its question reads from the
+ *  one chapter the question and answer before it cite when three or more of
+ *  the question's words are that verse's. Each relative citation held right
+ *  is pushed to `accepted`, an anchor for the citations after it. */
 const placeFindings = (
   text: string,
   printed: readonly Printed[],
   links: readonly Link[],
   earlier: readonly Anchor[],
   verseOf: VerseOf,
+  previous: readonly Anchor[] = [],
+  accepted: (Anchor & { readonly start: number; readonly end: number })[] = [],
 ): [FindingKind, string][] => {
-  const anchors = anchorsOf(printed);
+  const explicit = anchorsOf(printed);
   return printed.flatMap((citation): [FindingKind, string][] => {
     const link = links.find((entry) => overlaps(entry, citation));
     if (!citation.relative || !link || link.title.book <= 0) return [];
+    const anchors = [...explicit, ...accepted].toSorted((left, right) => left.end - right.end);
     const title = link.title;
-    const words = citation.items
-      .slice(0, 12)
-      .map((item) => verseOf(title.book, title.chapter, item.verse))
-      .join(' ');
+    const versesIn = (book: number, chapter: number) =>
+      citation.items
+        .slice(0, 12)
+        .map((item) => verseOf(book, chapter, item.verse))
+        .join(' ');
+    const words = versesIn(title.book, title.chapter);
     const from = anchors.filter((anchor) => anchor.end <= citation.start).at(-1)?.end ?? 0;
     const quoteAfter = /^\s*[,:;.)]?\s*[“"]([^”"]+)/.exec(text.slice(citation.end));
-    if (
-      quotedFrom(text.slice(from, citation.start), words) ||
-      (quoteAfter && quotedFrom(quoteAfter[1] ?? '', words))
-    )
-      return [];
+    const holds = (verses: string) =>
+      quotedFrom(text.slice(from, citation.start), verses) ||
+      quotedFrom(quoteAfter?.[1] ?? '', verses);
     const expected = expectedPlace(text, citation, anchors, earlier);
     const chapterOnly = /^c/i.test(citation.printed);
+    const right = {
+      book: title.book,
+      chapter: title.chapter,
+      start: citation.start,
+      end: citation.end,
+    };
+    const same = Option.match(expected, {
+      onNone: () => false,
+      onSome: (want) => want.book === title.book && (chapterOnly || want.chapter === title.chapter),
+    });
+    const confirmed =
+      holds(words) &&
+      Option.match(expected, {
+        onNone: () => true,
+        onSome: (want) => !holds(versesIn(want.book, want.chapter)),
+      });
+    const bare = earlier.length === 0 && !anchors.some((anchor) => anchor.end <= citation.start);
+    if (same || confirmed || (bare && carried(text, previous, title, words))) {
+      accepted.push(right);
+      return [];
+    }
     const namedBefore = [...text.slice(0, citation.start).matchAll(BOOK_NAME_IN_WORDS)].some(
       (named) =>
         Option.getOrElse(bookOf(named[0]), () =>
@@ -687,8 +718,6 @@ const placeFindings = (
     const token = `${citation.printed} → ${link.titleText}`;
     if (Option.isNone(expected)) return [[kind('relative with no anchor'), token]];
     const want = expected.value;
-    const same = want.book === title.book && (chapterOnly || want.chapter === title.chapter);
-    if (same) return [];
     return [
       [
         kind('relative elsewhere'),
@@ -696,6 +725,24 @@ const placeFindings = (
       ],
     ];
   });
+};
+
+/** Whether a relative verse in a question and answer that cite nothing
+ *  before it reads from the one chapter the question and answer before them
+ *  cite: three or more of its paragraph's words are the linked verse's. */
+const carried = (
+  text: string,
+  previous: readonly Anchor[],
+  title: { readonly book: number; readonly chapter: number },
+  verses: string,
+): boolean => {
+  const chapters = new Set(
+    previous.map((anchor) => `${String(anchor.book)}:${String(anchor.chapter)}`),
+  );
+  if (chapters.size !== 1) return false;
+  if (!chapters.has(`${String(title.book)}:${String(title.chapter)}`)) return false;
+  const held = new Set(longWords(verses));
+  return new Set(longWords(text).filter((word) => held.has(word))).size >= 3;
 };
 
 /** Letters OCR reads for a digit, alone where a number stands ("ro" for 10,
@@ -1116,6 +1163,8 @@ const checkParagraph = (
   earlier: readonly Anchor[],
   verseOf: VerseOf,
   readings: readonly ReadPage[],
+  previous: readonly Anchor[] = [],
+  accepted: (Anchor & { readonly start: number; readonly end: number })[] = [],
 ): Finding[] => {
   const text = paragraph.text;
   const printed = printedCitations(text);
@@ -1134,7 +1183,7 @@ const checkParagraph = (
     ...doubledFindings(text, printed, resolved.sequence),
     ...neighbourFindings(text, printed),
     ...nameFindings(text),
-    ...placeFindings(text, printed, links, earlier, verseOf),
+    ...placeFindings(text, printed, links, earlier, verseOf, previous, accepted),
     ...tailFindings(text, printed),
     ...spanFindings(text, printed, links),
     ...unequalFindings(paragraph),
@@ -1160,6 +1209,9 @@ interface Explained {
   readonly owed?: boolean;
   readonly kind?: FindingKind;
   readonly token?: string;
+  /** The chapter a look places a page's relative citations in ("Daniel
+   *  11"): it explains a link into that chapter alone. */
+  readonly place?: string;
   readonly why: string;
 }
 
@@ -1225,12 +1277,6 @@ export const EXPLAINED: readonly Explained[] = [
     why: 'the page: "Daniel had reference when he said, He shall “think to change times and laws” Chap 7:25" (place-crops/p51-chap725.png)',
   },
   {
-    page: 95,
-    kind: 'book named in words',
-    token: 'chapter 8 → Daniel 8:1',
-    why: 'a look: "that vision was given in chapter 8", in the reading on Daniel 9 (place-crops/p95-chapter8.png)',
-  },
-  {
     page: 99,
     kind: 'relative with no anchor',
     token: 'chapter 10 → Revelation 10:1',
@@ -1244,11 +1290,19 @@ export const EXPLAINED: readonly Explained[] = [
   },
   ...[391, 392, 393, 394].map((page) => ({
     page,
+    place: 'Daniel 11',
     why: 'a look: the reading on the Eastern Question goes through Daniel 11 verse by verse ("The eleventh chapter of Daniel entire is a literal historical prophecy"; place-crops/p391-*.png, p392-*.png, p393-verses615.png, p394-verses4143.png)',
+  })),
+  ...[422, 423].map((page) => ({
+    page,
+    kind: 'relative with no anchor' as const,
+    place: 'Revelation 9',
+    why: 'a look: the trumpets reading on Revelation 9, "Rev. 9:1, 2" in question 16, "the locusts of verse 3", "verse 4 — that they should not hurt grass", "verses 6-9", "verse 9 says, The sound of their wings", "Verse 11 states that they had a king over them" (crops/p422-top.jpg, p423-verses69.png)',
   })),
   {
     page: 424,
     kind: 'relative with no anchor',
+    place: 'Revelation 9',
     why: 'a look: the trumpets reading on Revelation 9, "verses 12 and 13", "the four angels of verse 14" (place-crops/p424-verses12and13.png, p424-verse14.png)',
   },
 ];
@@ -1256,7 +1310,11 @@ export const EXPLAINED: readonly Explained[] = [
 const explains = (entry: Explained, finding: Finding): boolean =>
   entry.page === finding.page &&
   (entry.kind ?? finding.kind) === finding.kind &&
-  finding.token.startsWith(entry.token ?? '');
+  finding.token.startsWith(entry.token ?? '') &&
+  Option.match(Option.fromUndefinedOr(entry.place), {
+    onNone: () => true,
+    onSome: (place) => finding.token.includes(`→ ${place}:`),
+  });
 
 /** A link the reader in packages/core narrows where the page prints a
  *  citation right: its first verse is right and its span short ("verses 12
@@ -1427,6 +1485,7 @@ export const citationPoint = (
   const left = findings.filter(
     (finding) => finding.kind === 'relative unlinked' && why(finding).length === 0,
   );
+  const leftVerses = left.filter((finding) => /^[Vv]erses?\s/.test(finding.token));
   const open = findings.filter(
     (finding) =>
       finding.kind !== 'relative unlinked' &&
@@ -1453,6 +1512,7 @@ export const citationPoint = (
     title: 'citations, read apart from the reader and held against the stored links',
     ok:
       open.length === 0 &&
+      leftVerses.length === 0 &&
       unused.length === 0 &&
       unusedNarrowed.length === 0 &&
       misprinted.length === MISPRINTS.length,
@@ -1487,6 +1547,7 @@ export const citationPoint = (
       ),
       `relative citations left unlinked, no evidence on the page placing them: ${String(left.length)}`,
       ...left.map((finding) => `  ${finding.refcode}: ${finding.token}`),
+      `relative verses among them, which the page's text places (the citation closing their quotation, the one before them, the words they quote, the question before): ${String(leftVerses.length)}`,
       `ordinal citations, a known class the format does not link: ${String(ordinals.length)}`,
       ...ordinals.map((ordinal) => `  ${ordinal.refcode}: ${ordinal.printed}`),
     ],
@@ -1517,16 +1578,35 @@ export const checkCitations = (
     return read;
   };
   let earlier: Anchor[] = [];
+  let previous: Anchor[] = [];
   for (const paragraph of paragraphs) {
     if (paragraph.heading) {
       earlier = [];
+      previous = [];
       continue;
     }
-    if (QUESTION.test(paragraph.text)) earlier = [];
+    if (QUESTION.test(paragraph.text)) {
+      previous = earlier;
+      earlier = [];
+    }
+    const accepted: (Anchor & { readonly start: number; readonly end: number })[] = [];
     findings.push(
-      ...checkParagraph(paragraph, hasVerse, earlier, verseOf, readingsAt(paragraph.page)),
+      ...checkParagraph(
+        paragraph,
+        hasVerse,
+        earlier,
+        verseOf,
+        readingsAt(paragraph.page),
+        previous,
+        accepted,
+      ),
     );
-    earlier = [...earlier, ...anchorsOf(printedCitations(paragraph.text))];
+    earlier = [
+      ...earlier,
+      ...[...anchorsOf(printedCitations(paragraph.text)), ...accepted].toSorted(
+        (left, right) => left.end - right.end,
+      ),
+    ];
   }
   return findings;
 };

@@ -808,6 +808,22 @@ export interface PlaceLook {
 /** The places read from the pages' text. */
 export const PLACE_LOOKS: readonly PlaceLook[] = [
   {
+    page: 95,
+    printed: 'verse 21',
+    place: 'Daniel 9',
+    saw: 'a note on Daniel 9:23 ("Consider the vision"): "the same vision referred to in verse 21, the one in which he says Gabriel appeared to him", the words of Dan. 9:21 (crops/p95-verse21.png)',
+  },
+  {
+    page: 422,
+    place: 'Revelation 9',
+    saw: 'the trumpets reading on Revelation 9: question 16 asks of "Rev. 9:1, 2", then "the locusts of verse 3" and "the command of verse 4 — that they should not hurt grass of the earth", the words of Rev. 9:4 (crops/p422-top.jpg)',
+  },
+  {
+    page: 423,
+    place: 'Revelation 9',
+    saw: 'the trumpets reading on Revelation 9 goes on: "verses 6-9", "verse 9 says, The sound of their wings was as the sound of chariots", "verse 8" (hair as women), "Verse 11 states that they had a king over them", all words of Rev. 9 (crops/p423-verses69.png)',
+  },
+  {
     page: 27,
     printed: 'chapter 2',
     place: 'Daniel 2',
@@ -863,6 +879,67 @@ export const PLACE_LOOKS: readonly PlaceLook[] = [
 /** The corrections the page images show. A fix applies where its wrong
  *  text stands before settling, else in the settled text. */
 export const TEXT_FIXES: readonly TextFix[] = [
+  {
+    page: 292,
+    wrong: 'Er ~ alatene a ontda and ellyas of eavth',
+    right: '',
+    saw: 'question 3, "Who claims the gold and silver of earth?", read a second time as specks; the page prints it once (crops/p292-tail.png)',
+  },
+  {
+    page: 239,
+    wrong: 'ATHER, whate’er',
+    right: 'FATHER, whate’er',
+    saw: 'the hymn opens with a drawn initial "F": "FATHER, whate\'er of earthly bliss" (crops/p239-father.png)',
+  },
+  {
+    page: 328,
+    wrong: 'Ne, —_ te RAYER is',
+    right: 'PRAYER is',
+    saw: 'the hymn opens with a drawn initial "P": "PRAYER is the soul\'s sincere desire" (crops/p328-prayer.png)',
+  },
+  {
+    page: 450,
+    wrong: 'EE Israel’s gentle',
+    right: 'SEE Israel’s gentle',
+    saw: 'the hymn opens with a drawn initial "S": "SEE Israel\'s gentle Shepherd stand" (crops/p450-see.png)',
+  },
+  {
+    page: 263,
+    wrong: 'transgressions; 50 iniquity',
+    right: 'transgressions; so iniquity',
+    saw: '"so iniquity shall not be your ruin" (Eze. 18:30), the "so" read as "50" (crops/p263-so.png)',
+  },
+  {
+    page: 272,
+    wrong: 'Christ the ford.',
+    right: 'Christ the Lord.',
+    saw: '"which is Christ the Lord" (Luke 2:11), its "L" read as "f" (crops/p272-lord.png)',
+  },
+  {
+    page: 117,
+    wrong: 'unjust, “hat he might',
+    right: 'unjust, that he might',
+    saw: '"the just for the unjust, that he might bring us to God" (1 Peter 3:18) in italics, its "t" read as a quotation mark (crops/p117-that.png)',
+  },
+  {
+    page: 342,
+    wrong: 'JONN NEWTON.',
+    right: 'JOHN NEWTON.',
+    saw: 'the hymn signed "JOHN NEWTON." (crops/p342-hymn.png)',
+  },
+  {
+    page: 96,
+    wrong: '457. t A.D. 26.',
+    whole: 'table',
+    right: 'B. C. 457. to A. D. 26.\t457 Years.\t26 Years.\tA. D. 27.\n483 Years.',
+    saw: 'the diagram after "illustrated by the following diagram": "B. C. 457." to "A. D. 26.", 457 Years and 26 Years, "A. D. 27.", 483 Years under them (crops/p96-diagram.png)',
+  },
+  {
+    page: 96,
+    wrong: '| 483 Years. |',
+    right: '',
+    saw: 'the diagram\'s lower line, "483 Years.", read in its table (crops/p96-diagram.png)',
+  },
   {
     page: 476,
     wrong: '1 John 2',
@@ -1184,12 +1261,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: "the citation of question 5's answer, read a second time as a paragraph of its own",
   },
   {
-    page: 445,
-    wrong: 'Ys ULES Cre F BURDEN EX 4 SHI Ae Tae Lone” a a Gomfort in Affliction. an',
-    right: '',
-    saw: 'the reading\'s drawn headpiece and its title; OCR read the drawing as words ("EX 4" was linked as Exodus 4)',
-  },
-  {
     page: 283,
     wrong: 'Isa. 48:183',
     right: 'Isa. 48:18;',
@@ -1221,13 +1292,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'the book\'s first question under the headpiece and its drawn initial: "WHAT did Christ say to the people of his day concerning the Scriptures?" and its answer "Search the Scriptures; ... testify of me." John 5:39.; OCR took the question for the headpiece and the answer for question 1',
   },
   {
-    page: 577,
-    wrong: 'SHALL BE EVIL SPOKEN OF',
-    whole: 'paragraph',
-    right: '“By reason of whom the way of truth shall be evil spoken of.” 2 Peter 2:2.',
-    saw: 'the caption under the full-page picture: "BY REASON OF WHOM THE WAY OF TRUTH SHALL BE EVIL SPOKEN OF." 2 Peter 2:2; OCR read the picture around it as letters',
-  },
-  {
     page: 391,
     wrong: 'The eleventh chapter of Daniel',
     right: 'The eleventh chapter of Daniel',
@@ -1247,12 +1311,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: 'Jude g; 1 Thess.',
     right: 'Jude 9; 1 Thess.',
     saw: '"Christ. Jude 9; 1 Thess. 4:16; John 5:25, 28."',
-  },
-  {
-    page: 526,
-    wrong: "“SIN. WHEN (TIS FINISHED BRINGETH FORTH DLATH.' gression of the law.” 1 John 3:4.",
-    right: '',
-    saw: 'the illustration\'s caption ("Sin, when it is finished, bringeth forth death.") and the end of the first answer, which OCR read before the title',
   },
   {
     page: 526,
@@ -1542,12 +1600,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'the hymn\'s author signed under it: "ANNIE R. SMITH."',
   },
   {
-    page: 75,
-    wrong: '{Za wp JAND THE BOOKS 7 Ya J NERE OPENED”',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
     page: 77,
     wrong: 'THE JUDGMENT. vid',
     right: '',
@@ -1566,45 +1618,14 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
   {
-    page: 133,
-    wrong: 'AR e WHOSOEVER DRIRKETH OF THE WATER THAT A SHALL GIVE AMA. SHALL NEVER THIRST.',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
     page: 140,
     wrong: 'CUED',
     right: '',
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
   {
-    page: 144,
-    wrong: 'AND TAEIR WORKS DO FOLLOW THE',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 159,
-    wrong: 'REMEMBER MEWHENg ei THOUCOMEST = Ze INTo THY KINGDOM,',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 235,
-    wrong: 'FVRST BEAST."',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
     page: 277,
     wrong: "GOD'S MEMORIAL. QI7",
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 311,
-    wrong:
-      '00 Se SE ee BEROLD, THE DAYS COME, SAITH THE LORD, THAT V WILL MAKE A NEW GCOVE- NANT WITH THE ROUSE OF ISRAEL, AND WITH THE ROUSE OF JUDAR.”',
     right: '',
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
@@ -1617,30 +1638,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
   {
     page: 382,
     wrong: 'ND SO DOING.”',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 413,
-    wrong: 'OOOO re SSN',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 413,
-    wrong: 'WHAT THE SPIRIT SAITY. 5',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 435,
-    wrong: 'Sy 4? SSK aS ee THIS Poor WIDOW © HATH CAST INMORE THANTHEYALES. 4',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 481,
-    wrong: 'RISE PHARISEE "AND PUBLICAN',
     right: '',
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
@@ -1879,7 +1876,16 @@ export const UNREAD_LOOKS: readonly UnreadLook[] = [
 export interface PageRead {
   readonly page: number;
   readonly saw: string;
-  readonly paragraphs: readonly { readonly kind: LocalParagraph['kind']; readonly text: string }[];
+  /** Where the page's print begins inside the paragraph before it, for a
+   *  page OCR ran into that paragraph (a chart turned on its side): that
+   *  paragraph ends there and the page's paragraphs follow it. */
+  readonly from?: string;
+  readonly paragraphs: readonly {
+    readonly kind: LocalParagraph['kind'];
+    readonly text: string;
+    /** The page it stands on, when not `page` (the line before the cut). */
+    readonly page?: number;
+  }[];
 }
 
 /** The pages read again from their images. */
@@ -1943,6 +1949,32 @@ export const PAGE_READS: readonly PageRead[] = [
       {
         kind: 'table',
         text: 'Diagram of Eight Prominent Lines of Prophecy.\nKingdoms\tBabylon. Dan. 2:38.\tB. C. 606.\tMedo-Persia. Dan. 2:39.\t538.\tGrecia. Dan. 8:21.\t331.\tRome. Dan. 2:40. Luke 2:1.\t161.\tA. D. 31.\tTen Kingdoms of Western Europe. Dan. 2:41-43; 7:24.\t351 and 483.\tThe End: Christ comes. Earthly kingdoms cease. Dan. 2:44; 7:27.\n1260 Years Papal Supremacy\tDan. 7:25; Rev. 13:5.\t538 to 1798.\tBody of Beast destroyed. Dan. 7:11.\nUnited States\tRev. 13:11-17.\t1776.\n7 Trumpets. Rev. 8 and 9.\tFirst four trumpets, 225 years, 395 to 620.\tFifth trumpet, 1st Woe, 679 years, to July 27, 1299, and 150 years, to July 27, 1449.\tSixth trumpet, 2d Woe, 391 years and 15 days, to Aug. 11, 1840; 4 years, to 1844.\tSeventh trumpet, 3d Woe.\nThree Messages. Rev. 14:6-12.\n7 Seals. Rev. 6.\t1 White, from 31\t2 Red, 100\t3 Black, 323\t4 Pale, 538\t5 Reformation, 1517\t6, 1755, 1780, 1833\t7th Seal. Rev. 8:1, 2.\n7 Churches. Rev. 2 and 3.\t1 Ephesus, to 100\t2 Smyrna, to 323\t3 Pergamos, to 538\t4 Thyatira, to 1798\t5 Sardis, to 1833\t6 Philadelphia, to 1844\t7 Laodicea.\nThe 2300 Years and its Divisions. Dan. 8:14.\tFrom B. C. 457, 483 years, 69 weeks. Dan. 9:24-27.\tTo A. D. 27; 7 yrs, 1 wk, A. D. 27 to A. D. 34, the cross at A. D. 31.\t1810 years, to 1844.\tInvestigative Judgment. Cleansing of Sanctuary.\nThe End\tRighteous dead raised. 1 Thess. 4:16.\tRighteous living translated.\tSatan bound. Rev. 20:2.\t1000 years. Earth desolate. Saints in heaven judge the wicked dead. Rev. 20:4.\tNew Jerusalem descends. Satan loosed, wicked raised and destroyed. New Earth. Eternity.',
+      },
+    ],
+  },
+  {
+    page: 406,
+    saw: 'the plate "The Seven Seals. Revelation 6." (crops/p406-chart.jpg): a scroll of seven cells, each seal\'s years beside it',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'The Seven Seals. Revelation 6.\nFirst Seal\tA. D. 31 to 100.\t69 years.\tThe white horse symbolizes the purity of the faith in the first century. The rider with a crown, going forth to conquer, is emblematical of the zeal and success of the earliest ministers of Christ.\nSecond Seal\t100 to 323.\t223 years.\tThe red horse indicates that the original purity of faith had become corrupted. The mystery of iniquity had begun to work (2 Thess. 2:7); errors arose; worldliness came in; the church sought the alliance of the state; and trouble and commotion were the result. The time of this seal extended to the conversion of Constantine.\nThird Seal\t323 to 538.\t215 years.\tThe corruption of this period is denoted by the black horse. Between 323 and 538 the darkest errors sprang up in the church, and the greatest worldliness prevailed. The celibacy of priests, the worship of images and relics, and a long train of superstitions, were substituted for true religion and genuine piety.\nFourth Seal\t538 to 1517.\t979 years.\tA pale horse, or one of a sickly, yellowish hue, well symbolizes the state of the professed church from 538 to the opening of the Reformation. Death sat on the horse, and power was given to him to kill, etc. This was just what the papacy did during those long years of her supremacy, as the blood of more than 50,000,000 martyrs testifies.\nFifth Seal\t1517 to 1755.\t238 years.\tThis covers the time of the Reformation. The souls slain under the preceding seal here cry for vengeance on their persecutors. White robes were given them, that is, righteousness (Rev. 19:8) was ascribed to them, and they were bidden to rest a little longer.\nSixth Seal\t1755 to the end.\tIndefinite.\tUnder this occurred the great earthquake of 1755, followed by the dark day and night of May 19, 1780. Then came the meteoric shower of Nov. 13, 1833, — the last sign given in this line of prophecy before the heavens depart “as a scroll when it is rolled together.”\nSeventh Seal\tThe End.\tThis brings the Lord’s coming and eternity.',
+      },
+    ],
+  },
+  {
+    page: 412,
+    from: 'W.L. TURNER,',
+    saw: 'the plate "Diagram of the Seven Churches." (crops/p412-chart.jpg), turned on its side, and its note; the hymn\'s author, "H. L. TURNER.", closes p.411 (crops/p411-turner2.png)',
+    paragraphs: [
+      { kind: 'paragraph', page: 411, text: 'H. L. TURNER.' },
+      {
+        kind: 'table',
+        text: 'Diagram of the Seven Churches.\nEphesus.\tA. D. 27 to 100.\t73 years.\tDesirable.\tPure.\nSmyrna.\t100 to 323.\t223 years.\tMyrrh, or sweet-smelling savor.\tPersecuted.\nPergamos.\t323 to 538.\t215 years.\tHight, or elevation.\tPopular.\nThyatira.\t538 to 1798.\t1260 years.\tSavor of labor, or sacrifice of contrition.\tWorldly Policy.\nSardis.\t1798 to 1833.\t35 years.\tSong of joy, or that which remains.\tLack of Zeal.\nPhiladelphia.\t1833 to 1844.\t11 years.\tBrotherly love.\tLove.\nLaodicea.\t1844 to the end.\tTo the End.\tA just people, or judging the people.\tLukewarm.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The messages to the seven churches are prophetical, and cover the entire Christian age. The diagram is designed to show the probable time covered by each. Beginning with A. D. 27, the time of the Saviour’s baptism and the opening of his earthly ministry, the first church, “Ephesus,” meaning desirable, began its history. This covered the lives of the early apostles, and gave way to the next state of the church about the beginning of the second century. This church was called “Smyrna,” meaning myrrh, or sweet-smelling savor, because of the pagan persecutions that beset them. About the year 323 the church was elevated, or lifted above its persecutions, and became popular by the conversion of the emperor Constantine to Christianity. In 538, another change took place, when the bishop of Rome was made head over the churches, and constituted the corrector of heretics. For 1260 years that power bore sway over God’s people, condemning whom it would, and during this time millions were put to death for their adherence to the Bible. The Thyatira church was censured for its worldly policy in suffering some of the Romish teachers to officiate among them. Passing the time when the power of Rome over the church of God was broken, in 1798, the church then entered its time of rejoicing, and received a name signifying song of joy. After the sign of the falling stars appeared (1833), which was to mark the time of the Lord’s coming near, the church passed into that expectant period; and while waiting for the Lord they distributed their goods to the needy, in a brotherly way, as did the apostles of old. Coming to 1844, when the great High Priest in heaven passed into the most holy place for the cleansing of the sanctuary, the investigative judgment opened, and this state of the church is to continue till the Lord comes to gather the faithful of all ages.',
       },
     ],
   },

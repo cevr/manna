@@ -343,4 +343,29 @@ describe('the citation check', () => {
       ['book named in words', 'verse 8 → John 18:8'],
     ]);
   });
+
+  test("holds a relative link its quoted words confirm only where the anchor's verses do not hold them", () => {
+    const verses = new Map([
+      ['40:24:8', 'All these are the beginning of sorrows.'],
+      ['41:13:8', 'For nation shall rise against nation: these are the beginnings of sorrows.'],
+    ]);
+    const verseOf = (book: number, chapter: number, verse: number) =>
+      verses.get(`${String(book)}:${String(chapter)}:${String(verse)}`) ?? '';
+    const question = paragraph([text('5. What did he say these would be?')], []);
+    const anchor = paragraph(
+      [text('“Tell us.” '), link('Matthew 24:3', 'Matt. 24:3'), text('.')],
+      range(40, 24, 3),
+    );
+    const answer = (title: string, book: number, chapter: number) =>
+      paragraph(
+        [text('“All these are the beginning of sorrows.” Verse '), link(title, '8'), text('.')],
+        range(book, chapter, 8),
+      );
+    const found = (title: string, book: number, chapter: number) =>
+      checkCitations([question, anchor, answer(title, book, chapter)], () => true, verseOf).map(
+        (finding) => finding.kind,
+      );
+    expect(found('Mark 13:8', 41, 13)).toEqual(['relative elsewhere']);
+    expect(found('Matthew 24:8', 40, 24)).toEqual([]);
+  });
 });
