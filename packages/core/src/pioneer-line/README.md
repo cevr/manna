@@ -4,7 +4,7 @@
 
 It lives in `@manna/core` (`@manna/core/pioneer-line`) because both the ties eval (`packages/scripts/src/ties-eval`) and the `manna` find and ties commands read it. The eval refuses to build its index when a corpus book has no row, or a row names a book the corpus lacks (`listCoverage`): that run is the check against the real corpus. The gate's test checks the same function on a fixture.
 
-Counts: 654 kept, 511 out, 321 doubtful-out.
+Counts: 648 kept, 517 out, 321 doubtful-out.
 
 ## A row
 
@@ -30,9 +30,10 @@ A work first published in its author's lifetime under the author's name is kept,
 | doubtful-out | a committee's statement: the author's part not shown                          | 2     |
 | doubtful-out | a debate or hearing report: others' words are in its text                     | 9     |
 | doubtful-out | a later hand: the edition adds others' words                                  | 1     |
+| doubtful-out | a revised edition: the reviser and its year not shown                         | 1     |
 | doubtful-out | authorship not shown in the front matter                                      | 1     |
 | doubtful-out | its front matter judges it printed after the author's death                   | 1     |
-| doubtful-out | lifetime first publication not shown                                          | 175   |
+| doubtful-out | lifetime first publication not shown                                          | 174   |
 | doubtful-out | lifetime first publication not shown; its text dated in the author's lifetime | 132   |
 | kept         | a Millerite paper, its issues dated                                           | 12    |
 | kept         | her letters and manuscripts, each dated                                       | 25    |
@@ -40,19 +41,19 @@ A work first published in its author's lifetime under the author's name is kept,
 | kept         | later printing of a lifetime work, no later change stated                     | 22    |
 | kept         | later printing, later foreword silent on the text                             | 13    |
 | kept         | later printing, text attested unchanged                                       | 6     |
-| kept         | lifetime edition                                                              | 198   |
+| kept         | lifetime edition                                                              | 194   |
 | kept         | paper of the pioneer line (owner, q227)                                       | 42    |
 | kept         | pioneer-era item (owner, q228)                                                | 3     |
 | kept         | the author's articles in a periodical, each dated                             | 242   |
-| kept         | the author's own preface shows the author published it                        | 13    |
+| kept         | the author's own preface shows the author published it                        | 11    |
 | out          | a CD-ROM editor's summary, not a writing of the line                          | 1     |
-| out          | a compilation in the author's lifetime (front matter states it)               | 16    |
+| out          | a compilation in the author's lifetime (front matter states it)               | 20    |
 | out          | a compilation made after the author's death                                   | 143   |
 | out          | a compilation, undated (a string of credited quotations)                      | 1     |
 | out          | a devotional re-arrangement made after her death                              | 15    |
-| out          | a first printing after the author's death                                     | 4     |
+| out          | a first printing after the author's death                                     | 5     |
 | out          | a later hand: completed by others after her death                             | 1     |
-| out          | a later hand: edited by others after the author's death                       | 2     |
+| out          | a later hand: edited by others after the author's death                       | 3     |
 | out          | a later hand: text added after her death                                      | 1     |
 | out          | a later hand: text added after the author's death                             | 2     |
 | out          | an adaptation by others                                                       | 1     |

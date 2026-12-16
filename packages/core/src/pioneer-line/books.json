@@ -10853,10 +10853,11 @@
       "title": "Home Here, and Home in Heaven; With Other Poems",
       "author": "Annie Rebekah Smith",
       "kind": "book",
-      "ruling": "doubtful-out",
-      "rule": "lifetime first publication not shown",
-      "yearFrom": "none in the book",
-      "evidence": "its text carries no dateline"
+      "ruling": "out",
+      "rule": "a first printing after the author's death",
+      "year": 1855,
+      "yearFrom": "PSAS iii.1 (her mother's preface, in the corpus): \"A small volume of poems entitled, \\\"Home Here and Home in Heaven,\\\" by Annie R. Smith, appeared shortly after her death, in 1855.\"",
+      "evidence": "the corpus's own record, PSAS iii.1: first printed after she died on 26 July 1855"
     },
     {
       "id": 1310,
