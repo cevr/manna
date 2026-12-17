@@ -14,7 +14,15 @@ import {
 } from '../pioneer-line/index.js';
 import { excerptOf, isBare } from './excerpt.js';
 import { tiesReaderOf } from './index-bun.js';
-import { rankedTies, TIES_SHOWN, tiesIn, type Tie, type TieSource } from './rank.js';
+import {
+  inPassage,
+  PASSAGE_SPAN,
+  rankedTies,
+  TIES_SHOWN,
+  tiesIn,
+  type Tie,
+  type TieSource,
+} from './rank.js';
 
 const WORDS = ['grace', 'law', 'faith', 'judgment', 'sanctuary', 'rest', 'sabbath', 'light'];
 
@@ -96,9 +104,12 @@ const written = (
   if (prose && rand.next() < 0.5) {
     return {
       ref,
-      text: `${rand.words(5)}. The ${rand.words(4)} of ${cited.map(printed).join(' is the ')} shows the ${rand.words(3)}.`,
+      text: `${rand.words(5)}. ${cited.map((key) => `The ${rand.words(3)} of ${printed(key)} shows the ${rand.words(2)}.`).join(' ')}`,
       cited,
     };
+  }
+  if (prose) {
+    return { ref, text: `${rand.words(5)}. Read ${cited.map(printed).join('; ')}.`, cited };
   }
   return {
     ref,
@@ -222,7 +233,9 @@ const checkSource = (
 const sameChapterNear = (asked: number, key: number) => {
   const [book, chapter, verse] = keyVerse(asked);
   const [otherBook, otherChapter, otherVerse] = keyVerse(key);
-  return book === otherBook && chapter === otherChapter && Math.abs(verse - otherVerse) <= 9;
+  return (
+    book === otherBook && chapter === otherChapter && Math.abs(verse - otherVerse) <= PASSAGE_SPAN
+  );
 };
 
 const tierOf = (tie: Tie) =>
@@ -389,6 +402,67 @@ describe('manna ties', () => {
       expect(ranked[1]?.vote).toBeCloseTo(0.25 / 3 + 1 / 3);
       expect(ranked[0]?.vote).toBeCloseTo(2 / 3);
     }),
+  );
+
+  it.effect('ranks a tie more authors make above one with more paragraphs from fewer', () =>
+    Effect.sync(() => {
+      const asked = verseKey(27, 8, 14);
+      const many = verseKey(66, 14, 7);
+      const agreed = verseKey(58, 9, 24);
+      const unit = (author: string, verses: readonly number[]) => ({
+        text: '',
+        verses: new Set([asked, ...verses]),
+        books: [{ author }],
+      });
+      const ranked = rankedTies(
+        [asked],
+        [
+          unit('Andrews', [many]),
+          unit('Andrews', [many]),
+          unit('Andrews', [many]),
+          unit('Smith', [many]),
+          unit('White', [agreed]),
+          unit('Bates', [agreed]),
+          unit('Loughborough', [agreed]),
+        ],
+      );
+      expect(ranked.map((tie) => [tie.key, tie.paragraphs, tie.authors])).toEqual([
+        [agreed, 3, 3],
+        [many, 4, 2],
+      ]);
+      expect((ranked[1]?.vote ?? 0) > (ranked[0]?.vote ?? 0)).toBe(true);
+    }),
+  );
+
+  it.effect(
+    "holds a tie 9 verses away in the asked chapter as its passage, not 10 or the next chapter's",
+    () =>
+      Effect.sync(() => {
+        const asked = verseKey(27, 8, 5);
+        const nine = verseKey(27, 8, 14);
+        const ten = verseKey(27, 8, 15);
+        const nextChapter = verseKey(27, 9, 14);
+        expect([nine, ten, nextChapter].map((key) => inPassage([asked], key))).toEqual([
+          true,
+          false,
+          false,
+        ]);
+        const ranked = rankedTies(
+          [asked],
+          ['Andrews', 'Smith'].map((author) => ({
+            text: '',
+            verses: new Set([asked, nine, ten, nextChapter]),
+            books: [{ author }],
+          })),
+        );
+        expect(new Map(ranked.map((tie) => [tie.key, tie.passage]))).toEqual(
+          new Map([
+            [ten, false],
+            [nextChapter, false],
+            [nine, true],
+          ]),
+        );
+      }),
   );
 
   it.effect('calls an excerpt bare when only citations and pointers are left', () =>
