@@ -35,6 +35,8 @@
     "./pioneer-line": "./src/pioneer-line/index.ts",
     "./find": "./src/find/index.ts",
     "./find/bun": "./src/find/index-bun.ts",
+    "./ties": "./src/ties/index.ts",
+    "./ties/bun": "./src/ties/index-bun.ts",
     "./hymnal/bun": "./src/hymnal/service-bun.ts",
     "./assets/kjv.json": "./assets/kjv.json",
     "./assets/kjv-strongs.json": "./assets/kjv-strongs.json",

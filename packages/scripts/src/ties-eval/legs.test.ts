@@ -3,15 +3,7 @@ import type { PioneerBook } from '@manna/core/pioneer-line';
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
-import {
-  anyOf,
-  citedVerses,
-  coCited,
-  contentWords,
-  keyVerse,
-  nearest,
-  verseKey,
-} from '@manna/core/find';
+import { anyOf, citedVerses, contentWords, keyVerse, nearest, verseKey } from '@manna/core/find';
 import {
   buildPioneer,
   buildVerses,
@@ -20,10 +12,12 @@ import {
   looseVerses,
   refsOf,
 } from '@manna/core/find/bun';
+import { rankedTies } from '@manna/core/ties';
+import { tiesReaderOf } from '@manna/core/ties/bun';
 import { pooled } from './embed.ts';
 import type { FindItem } from './extract.ts';
 import { findLines, fusion, rankOfKeys, type Listed } from './legs.ts';
-import { citingOf, rulingLines } from './scratch.ts';
+import { rulingLines } from './scratch.ts';
 import { cell, interval, median, rate, reciprocal } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
 import { bareId } from './witness-score.ts';
@@ -161,10 +155,12 @@ describe('the leg harness', () => {
         ROM_6_23,
       ]);
       expect(
-        coCited(ROM_6_23, [
-          [ROM_6_23, JOHN_3_16],
-          [ROM_6_23, GEN_1_1, JOHN_3_16],
-        ]),
+        rankedTies(
+          [ROM_6_23],
+          [new Set([ROM_6_23, JOHN_3_16]), new Set([ROM_6_23, GEN_1_1, JOHN_3_16])].map(
+            (verses) => ({ verses }),
+          ),
+        ).map((tie) => tie.key),
       ).toEqual([JOHN_3_16, GEN_1_1]);
       expect(keyVerse(JOHN_3_16)).toEqual([43, 3, 16]);
     }),
@@ -245,7 +241,7 @@ describe('the leg harness', () => {
       const found = looseParagraphs(pioneer)('eternal life', 5);
       expect(found.length).toBe(1);
       expect(refsOf(pioneer)(found[0] ?? 0)).toEqual([JOHN_3_16, ROM_6_23]);
-      expect(citingOf(pioneer)(JOHN_3_16).length).toBe(3);
+      expect(tiesReaderOf(verses, pioneer).citing([JOHN_3_16]).length).toBe(3);
     }),
   );
 

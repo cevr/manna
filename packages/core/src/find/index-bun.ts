@@ -595,9 +595,9 @@ export const buildFind = Effect.fn('Find.build')(function* (
   return [verses, pioneer] as const;
 });
 
-/** Opens the built indexes, failing when one is missing or was built from something that has
- *  changed; the reader the search runs over. */
-export const openFind = Effect.fn('Find.open')(function* (paths: FindPaths) {
+/** Opens the built verse and pioneer indexes read-only, failing when one is missing or was built
+ *  from something that has changed; `manna find` and `manna ties` read through it. */
+export const openIndexes = Effect.fn('Find.openIndexes')(function* (paths: FindPaths) {
   const files = indexFiles(paths.dir);
   const check = (file: string, wanted: Effect.Effect<Stamp, FindBuildFailed>) =>
     Effect.gen(function* () {
@@ -611,8 +611,13 @@ export const openFind = Effect.fn('Find.open')(function* (paths: FindPaths) {
     });
   yield* check(files.verses, versesWanted(paths));
   yield* check(files.pioneer, pioneerWanted(paths));
-  return readerOf(openReadOnly(files.verses), openReadOnly(files.pioneer));
+  return { verses: openReadOnly(files.verses), pioneer: openReadOnly(files.pioneer) };
 });
+
+/** Opens the built indexes, failing when one is missing or stale; the reader the search runs
+ *  over. */
+export const openFind = (paths: FindPaths) =>
+  Effect.map(openIndexes(paths), (indexes) => readerOf(indexes.verses, indexes.pioneer));
 
 /** The search's reader over an opened verse index and pioneer index. */
 export const readerOf = (verses: Database, pioneer: Database): FindReader => {

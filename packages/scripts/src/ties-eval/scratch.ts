@@ -1,5 +1,4 @@
 import type { Database } from 'bun:sqlite';
-import { refsOf } from '@manna/core/find/bun';
 
 interface RuledRow {
   readonly code: string;
@@ -43,13 +42,4 @@ export const rulingLines = (db: Database): readonly string[] => {
       `    ${books.map((book) => `${book.code} ${book.paragraphs}/${book.refs}`).join('; ')}`,
     ];
   });
-};
-
-/** The cited verses of each pioneer paragraph that cites `verse`. */
-export const citingOf = (db: Database): ((verse: number) => readonly (readonly number[])[]) => {
-  const paras = db.prepare<{ readonly para: number }, [number]>(
-    'SELECT DISTINCT para FROM refs WHERE verse = ?',
-  );
-  const refs = refsOf(db);
-  return (verse) => paras.all(verse).map((row) => refs(row.para));
 };

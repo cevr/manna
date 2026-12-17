@@ -65,21 +65,6 @@ export const citedVerses = <P>(input: {
   return [...scores].toSorted((a, b) => b[1] - a[1] || a[0] - b[0]).map(([verse]) => verse);
 };
 
-/** The verses cited beside `verse` in the paragraphs that cite it, most shared first, ties in
- *  canonical order; the verse itself left out. */
-export const coCited = (
-  verse: number,
-  citing: readonly (readonly number[])[],
-): readonly number[] => {
-  const counts = new Map<number, number>();
-  for (const refs of citing) {
-    for (const other of new Set(refs)) {
-      if (other !== verse) counts.set(other, (counts.get(other) ?? 0) + 1);
-    }
-  }
-  return [...counts].toSorted((a, b) => b[1] - a[1] || a[0] - b[0]).map(([key]) => key);
-};
-
 /** The repo's reciprocal-rank fusion (core `fuse`, k 60) of verse lists at the given weights,
  *  best first, each verse with its fused score. */
 export const fusedKeys = (

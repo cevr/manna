@@ -1,7 +1,6 @@
 import { BibleDatabase } from '@manna/core/bible-db';
 import {
   citedVerses,
-  coCited,
   Find,
   FIND_WEIGHTS,
   findGeometry,
@@ -11,6 +10,9 @@ import {
   type Weighing,
 } from '@manna/core/find';
 import { looseParagraphs, looseVerses, refsOf, TOKENIZER } from '@manna/core/find/bun';
+import { pioneerBook } from '@manna/core/pioneer-line';
+import { tiesIn } from '@manna/core/ties';
+import { tiesReaderOf } from '@manna/core/ties/bun';
 import type { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
 
@@ -26,7 +28,7 @@ import type { FindGroup, FindItem, TiePair } from './extract.ts';
 import type { Span } from './refs.ts';
 import { fnv } from './sample.ts';
 import { findToday, rankIn, tiesToday } from './score.ts';
-import { citingOf, rulingLines } from './scratch.ts';
+import { rulingLines } from './scratch.ts';
 import { cell, median } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
 import { geometryMatrix, rowOf, verseVectors, type VerseVectors } from './vectors.ts';
@@ -495,20 +497,24 @@ const cociteTies = Effect.fn('tiesEval.cociteTies')(function* (
   inputs: Inputs,
   pairs: readonly TiePair[],
 ) {
-  const citing = citingOf(inputs.pioneerDb);
+  const reader = tiesReaderOf(inputs.versesDb, inputs.pioneerDb);
   const ranks = new Map<string, number>();
   const ms = new Map<string, number>();
   for (const pair of pairs) {
     const started = yield* now;
     const key = verseKey(...pair.fromVerse);
-    const near = coCited(key, citing(key)).slice(0, 10);
+    const near = tiesIn(
+      reader,
+      { verses: [key], limit: 10, author: Option.none() },
+      pioneerBook,
+    ).map((tie) => tie.key);
     ms.set(pair.id, yield* since(started));
     ranks.set(pair.id, rankOfKeys(near, pair.toSpans));
   }
   return {
     name: 'cocite',
     about:
-      'the 10 verses most often cited in one paragraph with the from-verse by a pioneer-line author',
+      'manna ties as shipped (@manna/core/ties): the 10 verses most often cited in one paragraph with the from-verse by a pioneer-line author, a page filed under two books once',
     ranks,
     ms,
   } satisfies Scored;

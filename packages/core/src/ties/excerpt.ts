@@ -1,0 +1,155 @@
+import { Option } from 'effect';
+
+import { BIBLE_BOOK_ALIASES } from '../bible/canon.js';
+import { keyVerse } from '../find/rank.js';
+
+/** The longest excerpt a source shows, in characters. */
+export const EXCERPT_LENGTH = 320;
+
+const CITATION =
+  /(\d{1,3})\s*:\s*(\d{1,3})((?:\s*[-–]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?)*)/gu;
+
+const BOOK_BEFORE = /((?:[1-3]\s?)?[A-Za-z][A-Za-z]*)\.?\s*$/u;
+
+const ABBREVIATIONS = new Set([
+  'mr',
+  'mrs',
+  'dr',
+  'eld',
+  'st',
+  'bro',
+  'sr',
+  'prof',
+  'vs',
+  'viz',
+  'cf',
+  'vol',
+  'no',
+  'p',
+  'pp',
+  'ch',
+  'chap',
+  'ver',
+]);
+
+/** The verse numbers a citation's tail names after its first verse: ranges and comma lists. */
+const versesNamed = (first: number, tail: string): readonly number[] => {
+  const named = [first];
+  const parts = tail.split(',');
+  const [opening = '', ...rest] = parts;
+  const runTo = /[-–]\s*(\d+)/u.exec(opening);
+  if (runTo) for (let verse = first + 1; verse <= Number(runTo[1]); verse += 1) named.push(verse);
+  for (const part of rest) {
+    const [from = 0, to = from] = part.split(/[-–]/u).map((digits) => Number(digits.trim()));
+    for (let verse = from; verse <= to && verse - from < 200; verse += 1) named.push(verse);
+  }
+  return named;
+};
+
+/** The book a citation's preceding words name, when they name one. */
+const bookBefore = (text: string, at: number): Option.Option<number> =>
+  Option.flatMap(
+    Option.fromNullishOr(BOOK_BEFORE.exec(text.slice(Math.max(0, at - 24), at))?.[1]),
+    (word) =>
+      Option.fromUndefinedOr(BIBLE_BOOK_ALIASES.get(word.replace(/\s+/gu, ' ').toLowerCase())),
+  );
+
+/** Where the paragraph cites one of `keys`: the offset of each printed `chapter:verse` that
+ *  names one of them, a citation whose words name another book left out. */
+export const citationsOf = (text: string, keys: readonly number[]): readonly number[] => {
+  const wanted = keys.map(keyVerse);
+  const places: number[] = [];
+  for (const match of text.matchAll(CITATION)) {
+    const chapter = Number(match[1]);
+    const verses = versesNamed(Number(match[2]), match[3] ?? '');
+    const book = bookBefore(text, match.index);
+    const hit = wanted.some(
+      ([wantBook, wantChapter, wantVerse]) =>
+        wantChapter === chapter &&
+        verses.includes(wantVerse) &&
+        Option.match(book, { onNone: () => true, onSome: (named) => named === wantBook }),
+    );
+    if (hit) places.push(match.index);
+  }
+  return places;
+};
+
+/** The offsets where the paragraph's sentences start, the first at 0; a full stop after a known
+ *  abbreviation, an initial or a book's short name ends no sentence. */
+export const sentenceStarts = (text: string): readonly number[] => {
+  const starts = [0];
+  for (const match of text.matchAll(/[.!?]["'”’)\]]*\s+(?=["'“‘([]?[A-Z])/gu)) {
+    const word =
+      /([A-Za-z]+)$/u.exec(text.slice(Math.max(0, match.index - 12), match.index))?.[1] ?? '';
+    const lower = word.toLowerCase();
+    const short = word.length === 1 || ABBREVIATIONS.has(lower) || BIBLE_BOOK_ALIASES.has(lower);
+    if (text[match.index] === '.' && short) continue;
+    starts.push(match.index + match[0].length);
+  }
+  return starts;
+};
+
+const sentenceAround = (text: string, starts: readonly number[], at: number) => {
+  const index = starts.findLastIndex((start) => start <= at);
+  return { from: starts[index] ?? 0, to: starts[index + 1] ?? text.length };
+};
+
+const clip = (text: string, from: number, to: number, at: number, room: number): string => {
+  if (to - from <= room) return text.slice(from, to).trim();
+  const start = Math.max(from, Math.min(at - Math.floor(room / 3), to - room));
+  const end = Math.min(to, start + room);
+  let head = text.slice(start, end);
+  let before = '';
+  let after = '';
+  if (start > from) {
+    head = head.slice(head.indexOf(' ') + 1);
+    before = '…';
+  }
+  if (end < to) {
+    head = head.slice(0, head.lastIndexOf(' '));
+    after = '…';
+  }
+  return `${before}${head.trim()}${after}`;
+};
+
+/** A source's words: the excerpt, and how many sentences apart its two citations sit. */
+export interface Excerpt {
+  readonly text: string;
+  readonly gap: Option.Option<number>;
+}
+
+/** The sentences of a paragraph that hold its citation of one of `asked` and of `other`, the
+ *  closest pair, trimmed to `EXCERPT_LENGTH` around the citations; its opening when neither is
+ *  printed. `gap` is how many sentences apart the two citations sit (none when one is not
+ *  printed). */
+export const excerptOf = (text: string, asked: readonly number[], other: number): Excerpt => {
+  const starts = sentenceStarts(text);
+  const here = citationsOf(text, asked);
+  const there = citationsOf(text, [other]);
+  const sentenceOf = (at: number) => starts.findLastIndex((start) => start <= at);
+  const pairs = here.flatMap((a) => there.map((b) => [a, b] as const));
+  const best = pairs.toSorted(
+    ([a1, b1], [a2, b2]) =>
+      Math.abs(sentenceOf(a1) - sentenceOf(b1)) - Math.abs(sentenceOf(a2) - sentenceOf(b2)) ||
+      Math.abs(a1 - b1) - Math.abs(a2 - b2),
+  )[0];
+  if (best) {
+    const [first, last] = [Math.min(...best), Math.max(...best)];
+    const gap = Math.abs(sentenceOf(first) - sentenceOf(last));
+    const from = sentenceAround(text, starts, first).from;
+    const to = sentenceAround(text, starts, last).to;
+    if (to - from <= EXCERPT_LENGTH || last - first < EXCERPT_LENGTH / 2) {
+      return { text: clip(text, from, to, first, EXCERPT_LENGTH), gap: Option.some(gap) };
+    }
+    const one = sentenceAround(text, starts, first);
+    const two = sentenceAround(text, starts, last);
+    const half = Math.floor(EXCERPT_LENGTH / 2);
+    return {
+      text: `${clip(text, one.from, one.to, first, half)} … ${clip(text, two.from, two.to, last, half)}`,
+      gap: Option.some(gap),
+    };
+  }
+  const at = [...here, ...there][0] ?? 0;
+  const around = sentenceAround(text, starts, at);
+  return { text: clip(text, around.from, around.to, at, EXCERPT_LENGTH), gap: Option.none() };
+};
