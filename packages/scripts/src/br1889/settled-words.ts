@@ -339,6 +339,7 @@ export const SETTLED_WORDS: readonly SettledRow[] = [
   { page: 434, from: 'redentptior', to: 'redemption' },
   { page: 434, from: 'zez', to: 'new' },
   { page: 436, from: 'deware', to: 'beware' },
+  { page: 436, from: 'whon', to: 'whom' },
   { page: 438, from: 'toit', to: 'to it' },
   { page: 438, from: 'Tts', to: 'Its' },
   { page: 438, from: 'sce', to: 'see' },

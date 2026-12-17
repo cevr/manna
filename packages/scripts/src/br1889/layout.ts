@@ -12,6 +12,7 @@
  */
 
 import { Option } from 'effect';
+import type { At } from './indent.ts';
 import type { Turn } from './turns.ts';
 
 /** One scanned page: which copy, its place in that copy's PDF, its OCR. */
@@ -29,6 +30,10 @@ export interface BookPage {
   readonly lines: readonly string[];
   /** How the page meets its turn, read from its TSV lines. */
   readonly turn?: Turn;
+  /** Where each line sits on the page, by its index, as its TSV places it. */
+  readonly at?: ReadonlyMap<number, At>;
+  /** The page's continuation indent, where its TSV lines tell. */
+  readonly continuation?: number;
 }
 
 const LAST_PAGE = 600;

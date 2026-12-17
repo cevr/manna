@@ -19,6 +19,7 @@ import {
   TEXT_FIXES,
   UNREAD_LOOKS,
 } from './settled.ts';
+import type { PageFindings } from './page-check.ts';
 import type { Rule, Settlement } from './settle.ts';
 import { outsideAlphabet, settleWords } from './alphabet.ts';
 import { CONTENTS } from './contents.ts';
@@ -132,6 +133,10 @@ export type LeftoverKind =
   | 'answer that asks'
   | 'repeats the paragraph before'
   | 'answer opening lost'
+  | 'break at the indent'
+  | 'ornament before the first answer'
+  | 'repeats the question before'
+  | 'question number repeats or goes back'
   | 'structure key unused';
 
 /** One such leftover: its page, its kind and the text that shows it. */
@@ -725,7 +730,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before', 'opens lower case', 'ends unfinished', 'answer that asks', 'repeats the paragraph before', 'answer opening lost', 'structure key unused'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before', 'opens lower case', 'ends unfinished', 'answer that asks', 'repeats the paragraph before', 'answer opening lost', 'break at the indent', 'ornament before the first answer', 'repeats the question before', 'question number repeats or goes back', 'structure key unused'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 
@@ -736,6 +741,7 @@ export const structurePoint = (
   notReadings: ReadonlySet<string>,
   prose: ReadonlyMap<string, string>,
   keys: readonly StructureKey[] = [],
+  page: PageFindings = { leftovers: [], lines: [] },
 ): Point => {
   const readings = book.readings.filter((reading) => !notReadings.has(reading.title));
   const headings = new Set(
@@ -768,9 +774,15 @@ export const structurePoint = (
   );
   const oddInQuestions = odd.filter((found) => found.kind === 'question');
   const leftovers = structureKeyed(
-    leftoversOf(
-      book.paragraphs.map((paragraph) => ({ ...paragraph, heading: paragraph.kind === 'heading' })),
-    ),
+    [
+      ...leftoversOf(
+        book.paragraphs.map((paragraph) => ({
+          ...paragraph,
+          heading: paragraph.kind === 'heading',
+        })),
+      ),
+      ...page.leftovers,
+    ],
     keys,
   );
   return {
@@ -811,6 +823,7 @@ export const structurePoint = (
       ),
       `tokens outside the book's alphabet (letters, digits and its punctuation; a quotation mark inside a word): ${String(odd.length)}, ${String(oddInQuestions.length)} of them in questions, each left after the other readings settled the rest (all listed in alphabet.md)`,
       ...oddInQuestions.map((found) => `  p.${String(found.page)} ${found.token}`),
+      ...page.lines,
       ...leftoverLines(leftovers),
     ],
   };

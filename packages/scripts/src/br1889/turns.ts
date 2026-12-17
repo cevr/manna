@@ -1,9 +1,11 @@
-/** A line of a page as tesseract's TSV places it: its text, left edge and
- *  top. */
+/** A line of a page as tesseract's TSV places it: its text, left edge,
+ *  lead and top. */
 export interface PlacedLine {
   readonly text: string;
   readonly left: number;
   readonly top: number;
+  /** The left edge of its first word that is not a speck. */
+  readonly lead?: number;
 }
 
 /** How far, in the scan's pixels, a page's first line stands from its

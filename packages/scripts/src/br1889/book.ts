@@ -7,6 +7,7 @@
  */
 
 import { settleAlphabet, settleWords, type SettledWord } from './alphabet.ts';
+import { continuationOf, inkLinesOf, placeLines } from './indent.ts';
 import { inPrintOrder, turnOf, type PlacedLine } from './turns.ts';
 import type { ReadingsOf } from './cite-check.ts';
 import {
@@ -824,6 +825,25 @@ const wordPagesIn = (
 export const pageSources = (A: readonly ScanPage[], B: readonly ScanPage[]) =>
   bookPages({ A, B }, PAGE_FIXES, { first: 1, last: LAST_PAGE, minLetters: MIN_LETTERS }).sources;
 
+/** Where a page's lines sit, and its continuation indent: read from the
+ *  lines that open no block (none after a blank line) and hold a long
+ *  run of letters. */
+const placedPage = (lines: readonly string[], placed: readonly PlacedLine[]) => {
+  const at = placeLines(lines, inkLinesOf(placed));
+  const lefts = [...at]
+    .filter(
+      ([index]) =>
+        index > 0 &&
+        (lines[index - 1] ?? '').length > 0 &&
+        (lines[index] ?? '').replace(/[^A-Za-z]/g, '').length >= 25,
+    )
+    .map(([, place]) => place.left);
+  return Option.match(continuationOf(lefts), {
+    onNone: () => ({ at }),
+    onSome: (continuation) => ({ at, continuation }),
+  });
+};
+
 /** The book from its readings. */
 export const buildBook = (input: BookInput): BuiltBook => {
   const laid = bookPages({ A: input.A, B: input.B }, PAGE_FIXES, {
@@ -853,6 +873,7 @@ export const buildBook = (input: BookInput): BuiltBook => {
         input.placed.get(page.page) ?? [],
         page.lines.find((line) => line.replace(/[^A-Za-z]/g, '').length >= 8) ?? '',
       ),
+      ...placedPage(page.lines, input.placed.get(page.page) ?? []),
     })),
   };
   const bOf = new Map<number, number>();

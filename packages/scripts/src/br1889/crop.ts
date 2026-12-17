@@ -8,20 +8,22 @@
 import { Effect, FileSystem, Option } from 'effect';
 
 import type { PageSource } from './layout.ts';
+import { SPECK } from './indent.ts';
 import { pageFile, run } from './sources.ts';
 
 interface Word {
   readonly line: string;
   readonly left: number;
   readonly top: number;
+  readonly width: number;
   readonly height: number;
   readonly text: string;
 }
 
 const lettersOf = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** The lines of a TSV page: each line's words joined, its left edge, top
- *  and bottom. */
+/** The lines of a TSV page: each line's words joined, its left edge, the
+ *  left edge of its first word of text (its lead), top and bottom. */
 export const linesOfTsv = (tsv: string) => {
   const words: Word[] = tsv
     .split('\n')
@@ -32,26 +34,40 @@ export const linesOfTsv = (tsv: string) => {
       line: `${cells[2] ?? ''}.${cells[3] ?? ''}.${cells[4] ?? ''}`,
       left: Number(cells[6]),
       top: Number(cells[7]),
+      width: Number(cells[8]),
       height: Number(cells[9]),
       text: cells[11] ?? '',
     }));
-  const lines = new Map<string, { text: string; left: number; top: number; bottom: number }>();
-  for (const word of words) {
-    const line = lines.get(word.line) ?? {
-      text: '',
-      left: word.left,
-      top: word.top,
-      bottom: word.top + word.height,
+  const groups = new Map<string, Word[]>();
+  for (const word of words) groups.set(word.line, [...(groups.get(word.line) ?? []), word]);
+  return [...groups.values()].map((group) => {
+    const left = Math.min(...group.map((word) => word.left));
+    const top = Math.min(...group.map((word) => word.top));
+    return {
+      text: group.map((word) => ` ${word.text}`).join(''),
+      left,
+      lead: leadOf(group.toSorted((one, other) => one.left - other.left)),
+      top,
+      bottom: Math.max(...group.map((word) => word.top + word.height)),
     };
-    lines.set(word.line, {
-      text: `${line.text} ${word.text}`,
-      left: Math.min(line.left, word.left),
-      top: Math.min(line.top, word.top),
-      bottom: Math.max(line.bottom, word.top + word.height),
-    });
-  }
-  return [...lines.values()];
+  });
 };
+
+/** Where a line's ink of words starts: its first word that is no speck
+ *  and no ornament (a token of one or two characters standing apart from the next word by a
+ *  gap no justified line holds). */
+const leadOf = (sorted: readonly Word[]): number => {
+  const opening = sorted.findIndex((word, index) => {
+    const next = sorted[index + 1];
+    if (SPECK.test(word.text)) return false;
+    return !(next && word.text.length <= 2 && next.left - (word.left + word.width) > ORNAMENT_GAP);
+  });
+  return (sorted[opening] ?? sorted[0])?.left ?? 0;
+};
+
+/** The widest gap, in the scan's pixels, between two words of one line;
+ *  a wider one sets an ornament apart from the text. */
+const ORNAMENT_GAP = 60;
 
 /** The PNG of the band around the first of `needles` found on printed page `page` (or the page
  *  after), written under `out`; its path. */

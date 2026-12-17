@@ -58,6 +58,12 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"Read Matt. 21:38–43; 23:32–38; 27:25." (crops/p95-readmatt2138.png)',
   },
   {
+    page: 112,
+    read: 'Ex. 20:8-11',
+    chosen: 'Ex. 20:8-11',
+    saw: '"9. Creative power (Ex. 20 : 8-11) ; etc." (crops8/n112b.png); the A readings lose it once the list joins its note',
+  },
+  {
     page: 123,
     read: '2:1',
     chosen: '2:1',
@@ -1086,10 +1092,28 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'the hymn\'s drop cap "A" opens "ALL hail the power of Jesus\' name!", the % a flourish of its scroll (crops/p455-hailthepower.png)',
   },
   {
+    page: 123,
+    wrong: 'Johnti: 3, 10,',
+    right: 'John 1:3, 10,',
+    saw: '"Gen. 2:3. John 1: / 3, 10, says" broken over the line (verify-r7-crops/i123.png)',
+  },
+  {
+    page: 399,
+    wrong: 'Matt. 24:20, This',
+    right: 'Matt. 24:20. This',
+    saw: '"day." / Matt. 24 : 20. This shows" (verify-r7-crops/e399c.png)',
+  },
+  {
+    page: 505,
+    wrong: 'Eph. 1:12, They',
+    right: 'Eph. 1:12. They',
+    saw: '"Christ." Eph. / 1 : 12. They became" (verify-r7-crops/e505.png)',
+  },
+  {
     page: 90,
-    wrong: 'Heb. 9g: 28.',
+    wrong: 'Heb. 99:28.',
     right: 'Heb. 9:28.',
-    saw: '"Heb. 9: / 28." broken over the line',
+    saw: '"Heb. 9: / 28." broken over the line, OCR\'s "9g:" read as 99 once the indent joins its lines',
   },
   {
     page: 157,
@@ -1224,13 +1248,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     right:
       '“It is more blessed to give than to receive.” Acts 20:35. The liberal soul shall be made fat; and he that watereth shall be watered also himself.” Prov. 11:25. “He that hath a bountiful eye shall be blessed; for he giveth of his bread to the poor.” Prov. 22:9.',
     saw: 'one answer: "… Acts 20:35. The liberal soul … watered also himself." Prov. 11:25. "He that hath a bountiful eye … to the poor." Prov. 22:9."; OCR broke it at "Prov." over the line',
-  },
-  {
-    page: 551,
-    wrong:
-      '11:25. ‘He that hath a bountiful eye shall be blessed; for he giveth of his bread to the poor.” Prov. 22:9.',
-    right: '',
-    saw: 'the second half of the answer above, OCR cut at the line',
   },
   {
     page: 476,
@@ -2055,6 +2072,5 @@ export const STRUCTURE_KEYS: readonly StructureKey[] = [
     opening: 'a The seat',
     saw: 'crops7/q394.10.png: The seat of government, a speck above its e',
   },
-  { page: 436, opening: '“¥or the wicked', saw: 'crops7/p436.png: “For the wicked' },
   { page: 451, opening: '“immediately after', saw: 'crops7/p451.png: “Immediately after' },
 ];

@@ -59,6 +59,8 @@ import {
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf, linesOfTsv } from './crop.ts';
+import { inkLinesOf } from './indent.ts';
+import { pageFindings } from './page-check.ts';
 import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
 import { numberPages } from './layout.ts';
@@ -244,6 +246,7 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   readonly backOcr: string;
   readonly scanSha: string;
   readonly readings: ReadingsOf;
+  readonly placed: ReadonlyMap<number, readonly PlacedLine[]>;
 }) {
   const fs = yield* FileSystem.FileSystem;
   const scratch = `${input.work}/scratch/egw-paragraphs.db`;
@@ -289,7 +292,13 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       backOcr: input.backOcr,
       paragraphs: input.book.paragraphs,
     }),
-    structurePoint(input.book, NOT_READINGS, PROSE_READINGS, STRUCTURE_KEYS),
+    structurePoint(
+      input.book,
+      NOT_READINGS,
+      PROSE_READINGS,
+      STRUCTURE_KEYS,
+      pageFindings(input.book.paragraphs, (page) => inkLinesOf(input.placed.get(page) ?? [])),
+    ),
     referencesPoint({
       book: input.book,
       links,
@@ -386,6 +395,19 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   );
 });
 
+/** A paragraph of a book folder's paragraphs.jsonl, as the page checks
+ *  read it. */
+const decodeHeld = Schema.decodeUnknownSync(
+  Schema.fromJsonString(
+    Schema.Struct({
+      page: Schema.Finite,
+      kind: Schema.String,
+      text: Schema.String,
+      level: Schema.optional(Schema.Finite),
+    }),
+  ),
+);
+
 /** Points 6 and the furniture count of point 2 over a book folder built
  *  earlier: added to a scratch copy of the paragraph database, its citations
  *  held against the stored links. */
@@ -433,8 +455,14 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
       .flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? []),
   );
   const turns = pageTurnsOf(stored, (page) => placed.get(page) ?? [], TURN_KEYS);
+  const held = (yield* fs.readFileString(`${folder}/paragraphs.jsonl`).pipe(Effect.orDie))
+    .split('\n')
+    .filter((line) => line.trim().length > 0)
+    .map((line) => decodeHeld(line));
+  const page = pageFindings(held, (at) => inkLinesOf(placed.get(at) ?? []));
   const leftovers = structureKeyed(
     [
+      ...page.leftovers,
       ...leftoversOf(stored),
       ...answerOpeningsLostOf(stored, readings),
       ...joinedHeadpiecesOf(stored, readings),
@@ -453,6 +481,7 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   });
   yield* Console.log(`2. structure, the page's furniture: ${said(furniture.ok, 'ok', 'FAILED')}`);
   for (const line of furniture.lines) yield* Console.log(`   ${line}`);
+  for (const line of page.lines) yield* Console.log(`   ${line}`);
   yield* Console.log(`6. ${point.title}: ${said(point.ok, 'ok', 'FAILED')}`);
   for (const line of point.lines) yield* Console.log(`   ${line}`);
   return point.ok && furniture.ok;
@@ -613,6 +642,7 @@ const command = Command.make(
         backOcr: `${A[1]?.text ?? ''}\n${A[1]?.vision ?? ''}`,
         scanSha: scanA.sha256,
         readings: readingsOfPages(A, B),
+        placed,
       });
       bibleDb.close();
       if (!ok) return yield* SourceError.make({ message: 'a check failed' });

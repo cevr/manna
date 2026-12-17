@@ -14,6 +14,7 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
+import { ornamentOf, seamOf, twiceOf, type At, type Seam } from './indent.ts';
 import type { Turn } from './turns.ts';
 import { Option } from 'effect';
 
@@ -44,6 +45,8 @@ interface Block {
   readonly lines: readonly string[];
   /** How the block's page meets its turn, on a page's first block. */
   readonly turn: Turn;
+  /** Why the page's indent runs it on the block above, on the same page. */
+  readonly seam: Option.Option<Seam>;
 }
 
 const DIGITS: ReadonlyMap<string, string> = new Map(
@@ -122,7 +125,22 @@ export interface PageLine {
   readonly text: string;
   /** On a page's first line: how the page meets its turn. */
   readonly turn?: Turn;
+  /** Where the line sits on its page, as its TSV places it. */
+  readonly at?: At;
+  /** The page's continuation indent, where its TSV lines tell. */
+  readonly continuation?: number;
 }
+
+/** Where a page's line sits and the page's continuation indent, where
+ *  its TSV lines tell. */
+const placeOfLine = (page: BookPage, index: number) => {
+  const at = page.at?.get(index);
+  if (!at) return {};
+  return Option.match(Option.fromNullishOr(page.continuation), {
+    onNone: () => ({ at }),
+    onSome: (continuation) => ({ at, continuation }),
+  });
+};
 
 /** A run of pages as lines, each page opened by a blank. */
 export const linesOf = (pages: readonly BookPage[]): readonly PageLine[] =>
@@ -137,6 +155,7 @@ export const linesOf = (pages: readonly BookPage[]): readonly PageLine[] =>
           Option.liftPredicate(index, (at) => at === first),
           { onNone: (): Turn => 'unread', onSome: (): Turn => page.turn ?? 'unread' },
         ),
+        ...placeOfLine(page, index),
       })),
     ];
   });
@@ -144,7 +163,8 @@ export const linesOf = (pages: readonly BookPage[]): readonly PageLine[] =>
 /** The blocks of a run of lines: blank lines and question numbers start a
  *  block; a block keeps the page its first line stands on. */
 const blocksOf = (lines: readonly PageLine[], hints: QuestionHints): readonly Block[] => {
-  const blocks: { page: number; lines: string[]; turn: Turn }[] = [];
+  const blocks: { page: number; lines: string[]; turn: Turn; seam: Option.Option<Seam> }[] = [];
+  const members: PageLine[][] = [];
   let open = false;
   for (const line of lines) {
     if (line.text.length === 0) {
@@ -152,14 +172,38 @@ const blocksOf = (lines: readonly PageLine[], hints: QuestionHints): readonly Bl
       continue;
     }
     const last = blocks.at(-1);
-    if (!open || !last || QUESTION.test(line.text) || Option.isSome(hintOf(line.text, hints))) {
-      blocks.push({ page: line.page, lines: [line.text], turn: line.turn ?? 'unread' });
+    const asks = QUESTION.test(line.text) || Option.isSome(hintOf(line.text, hints));
+    if (!open || !last || asks) {
+      blocks.push({
+        page: line.page,
+        lines: [line.text],
+        turn: line.turn ?? 'unread',
+        seam: seamAbove(members.at(-1) ?? [], line),
+      });
+      members.push([line]);
       open = true;
       continue;
     }
     last.lines.push(line.text);
+    members.at(-1)?.push(line);
   }
   return blocks;
+};
+
+/** Why the page's indent runs a block's first line on the block above it,
+ *  on the same page, where the TSV places both. */
+const seamAbove = (above: readonly PageLine[], line: PageLine): Option.Option<Seam> => {
+  const last = above.at(-1);
+  const opening = above[0];
+  if (!last?.at || !line.at || !opening || last.page !== line.page) return Option.none();
+  return seamOf({
+    before: last.text,
+    after: line.text,
+    last: last.at,
+    first: Option.filter(Option.fromNullishOr(opening.at), () => above.length > 1),
+    next: line.at,
+    continuation: Option.fromNullishOr(line.continuation),
+  });
 };
 
 const bigrams = (text: string): readonly string[] => {
@@ -633,7 +677,7 @@ const withoutTitle = (blocks: readonly Block[], title: string): readonly Block[]
       (line, at) => at > 0 || line.length > 0,
     );
     if (restLines.length === 0) return [];
-    return [{ page: block.page, lines: restLines, turn: block.turn }];
+    return [{ ...block, lines: restLines }];
   });
 };
 
@@ -864,6 +908,30 @@ const closesOpenQuote = (open: Pending, block: Block): boolean =>
  *  ink ("‘gaged", "_ it", "- out", "& grams", "» bellished"). */
 const STRAY_LEAD = /^(?:[a-z]|[‘'_&»*•.,-]{1,2}\s?[a-z][a-z])/u;
 
+/** A run-on block's first line without the number the split printed
+ *  twice ("7. .More" under "Verse 7."), its seam's marks read. */
+const once = (open: Pending, block: Block, line: string, index: number): string => {
+  if (index > 0 || Option.isNone(block.seam)) return line;
+  const kept = Option.match(twiceOf(open.lines.at(-1) ?? '', line), {
+    onNone: () => line,
+    onSome: (twice) => line.slice(twice.length).replace(/^[\s.]+/, ''),
+  });
+  return seamless(kept, Option.contains(block.seam, 'beside the drop capital'));
+};
+
+/** The first line of a block the indent runs on, its seam's marks read:
+ *  the drop capital's ornament beside it cut, a speck before its first
+ *  word cut (`- And`, `; Soul`), and an ellipsis whose dots the scan lost
+ *  but one (`. Because`, `.. And`) printed whole. */
+const seamless = (line: string, beside: boolean): string => {
+  const bare = line
+    .replace(/^\S{1,2}\s+/u, (token) => token.repeat(Number(!beside)))
+    .replace(/^[-;_~|•»]{1,2}\s+(?=\S)/u, '');
+  return bare
+    .replace(/^\.[.\s]*(?=[A-Za-z“‘"])/u, '... ')
+    .replace(/^(\d{1,3}\.)\s*\.\s*(?=[A-Z])/u, '$1 ');
+};
+
 /** A run-on block's line with the stray marks before its first word cut,
  *  on its first line only. */
 const unmarked = (line: string, index: number): string => {
@@ -881,6 +949,7 @@ const runsOn = (open: Pending, block: Block, head: string, joined: string): bool
   const end = open.lines.at(-1) ?? '';
   if (STRAY_LEAD.test(head) || joined.replace(/[^A-Za-z]/g, '').length === 0) return true;
   if (isNote(joined)) return false;
+  if (Option.isSome(block.seam) && open.page === block.page) return true;
   if (open.page !== block.page && block.turn !== 'unread') return block.turn === 'flush';
   if (/[a-z]-$/.test(end.trimEnd()) && !QUESTION.test(head)) return true;
   return /[a-z]$/.test(end) || (open.page !== block.page && !ENDS_SENTENCE.test(end));
@@ -943,7 +1012,11 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
     const open = writer.previous.value;
     if (runsOn(open, block, head, joined)) {
       const note = noteOnTurn(open, block);
-      open.lines.push(...block.lines.slice(0, note).map((line, index) => unmarked(line, index)));
+      open.lines.push(
+        ...block.lines
+          .slice(0, note)
+          .map((line, index) => unmarked(once(open, block, line, index), index)),
+      );
       if (note < block.lines.length) {
         flush(writer);
         writer.previous = pendingOf(block.page, block.lines.slice(note), 'note');
@@ -964,11 +1037,17 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   writer.previous = Option.some({ page: block.page, lines, kind: writer.kind });
 };
 
-/** Marks the drop capital's art left before the first answer's quotation
- *  ("ve “Now", "x oof “Then", "(srow - K “ Walk"): a few short tokens, none a
- *  capitalised word, then the opening quote. */
-const ART_LEAD =
-  /^(?:[a-z(){}°©¢§®-]{1,5}|[A-Z])(?:\s+(?:[a-z(){}°©¢§®-]{1,5}|[A-Z]))*\s*(?=[“‘"«])/u;
+/** Whether the page's indent runs a block on the paragraph open above it
+ *  on its page, whatever it opens with: a number the split printed twice
+ *  or read from a citation ("626, people's edition", "3, 10, says"), not
+ *  the question the reading expects next. */
+const runsOnByIndent = (writer: Writer, block: Block, entry: Head): boolean =>
+  Option.isSome(block.seam) &&
+  Option.exists(writer.previous, (open) => open.page === block.page) &&
+  (Option.contains(block.seam, 'opens with the number the paragraph before ends with') ||
+    Option.contains(block.seam, 'a citation broken over the line') ||
+    (!QUESTION.test(entry.head) &&
+      (!entry.isNumbered || !entry.candidates.includes(writer.expected))));
 
 /** One reading's pages as paragraphs: its title, then each question with
  *  the answer and notes under it. */
@@ -1024,13 +1103,23 @@ export const transcribeReading = (
       writer.previous.value.lines.push(...block.lines);
       continue;
     }
+    if (runsOnByIndent(writer, block, entry)) {
+      takeBlock(writer, block, entry.head);
+      continue;
+    }
     if (entry.isNumbered && takeNumbered(writer, at, block, entry)) continue;
     takeBlock(writer, block, entry.head);
   }
   flush(writer);
   const opening = writer.out[2];
   if (opening?.kind === 'answer' && opening.page === reading.page)
-    writer.out[2] = { ...opening, text: opening.text.replace(ART_LEAD, '') };
+    writer.out[2] = {
+      ...opening,
+      text: opening.text
+        .trim()
+        .slice(ornamentOf(opening.text, (word) => (writer.vocabulary.get(word) ?? 0) >= 20).length)
+        .trim(),
+    };
   return {
     paragraphs: writer.out,
     breaks: writer.breaks,
@@ -1072,7 +1161,9 @@ export const transcribeProse = (
     }
     if (
       open.length > 0 &&
-      (STRAY_LEAD.test(head) || /[a-z]-$/.test(open.at(-1)?.trimEnd() ?? ''))
+      (Option.exists(block.seam, () => openPage === block.page) ||
+        STRAY_LEAD.test(head) ||
+        /[a-z]-$/.test(open.at(-1)?.trimEnd() ?? ''))
     ) {
       open.push(...block.lines.map((line, index) => unmarked(line, index)));
       continue;
