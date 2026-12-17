@@ -154,7 +154,7 @@ export const excerptOf = (text: string, asked: readonly number[], other: number)
     const two = sentenceAround(text, starts, last);
     const half = Math.floor(EXCERPT_LENGTH / 2);
     return {
-      text: `${clip(text, one.from, one.to, first, half)} … ${clip(text, two.from, two.to, last, half)}`,
+      text: `${clip(text, one.from, one.to, first, half).replace(/…$/u, '')} … ${clip(text, two.from, two.to, last, half).replace(/^…/u, '')}`,
       gap: Option.some(gap),
       oneCitation: first === last,
     };
