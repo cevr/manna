@@ -42,6 +42,20 @@ const page = (opening: string): readonly VerseInk[] => [
   line(AUTHOR, 800, 640, 1000),
 ];
 
+/** The book's words: every word of the verse and prose above, and the
+ *  one signature the pages print. */
+const WORDS = {
+  isWord: (word: string) =>
+    [...PROSE, ...VERSE].some((text) =>
+      text
+        .toLowerCase()
+        .split(/[^a-z]+/)
+        .includes(word),
+    ),
+  looked: () => false,
+  signatures: new Set([AUTHOR]),
+};
+
 /** The page's lines on page 7, none on any other. */
 const onPage = (opening: string) => (at: number) => (at === 7 && page(opening)) || [];
 
@@ -61,7 +75,9 @@ describe('a block of verse set as its page sets it', () => {
     expect(
       blocks.map((block) => [block.lines.length, block.stanzas, Option.isSome(block.author)]),
     ).toEqual([[8, [0, 4], true]]);
-    expect(verseFindings(paragraphs, blocks).findings.map((finding) => finding.fault)).toEqual([
+    expect(
+      verseFindings(paragraphs, blocks, WORDS).findings.map((finding) => finding.fault),
+    ).toEqual([
       'a hymn opening joined to prose',
       'a stanza gap inside a paragraph',
       'an author joined to a stanza',
@@ -73,7 +89,7 @@ describe('a block of verse set as its page sets it', () => {
       ['answer', VERSE.slice(4).join(' ')],
       ['paragraph', AUTHOR],
     ]);
-    expect(verseFindings(versed, verseBlocksOf(versed, placed)).findings).toEqual([]);
+    expect(verseFindings(versed, verseBlocksOf(versed, placed), WORDS).findings).toEqual([]);
   });
 
   test('a drop capital read as more letters than the book holds leaves the citation with the prose', () => {
@@ -87,6 +103,22 @@ describe('a block of verse set as its page sets it', () => {
       AUTHOR,
     ]);
     expect(versed[0]?.text.endsWith('Heb. 4:15, 16.')).toBe(true);
+  });
+
+  test('an opening on no word, a missing author and a signature misread are named', () => {
+    const misread = joined('OW vain are all things here below!').map((paragraph) => ({
+      ...paragraph,
+      text: paragraph.text.replace(AUTHOR, 'ISAAG WATTS.'),
+    }));
+    const placed = onPage('OW vain are all things here below!');
+    const versed = byStanzas(misread, verseBlocksOf(misread, placed));
+    expect(
+      verseFindings(versed, verseBlocksOf(versed, placed), WORDS).findings.map((f) => f.fault),
+    ).toEqual(['a hymn opening on no word', 'a signature the pages do not print']);
+    const unsigned = versed.slice(0, -1);
+    expect(
+      verseFindings(unsigned, verseBlocksOf(unsigned, placed), WORDS).findings.map((f) => f.fault),
+    ).toEqual(['a hymn opening on no word', 'an author missing from the book']);
   });
 
   test("the drop capital's word in capitals goes with the hymn, not the prose", () => {

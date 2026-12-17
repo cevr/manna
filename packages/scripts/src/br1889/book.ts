@@ -978,8 +978,12 @@ export const buildBook = (input: BookInput): BuiltBook => {
   ];
   const reread = readPages(paragraphs, PAGE_READS);
   const fixed = applyFixes(stripRunningHeads(reread.paragraphs), TEXT_FIXES);
-  const captions = dropCaptions(fixed.paragraphs, vocabulary);
-  const plates = dropHeadpieces(captions.paragraphs, vocabulary);
+  const looked = (paragraph: LocalParagraph) =>
+    TEXT_FIXES.some(
+      (fix) => Boolean(fix.whole) && fix.page === paragraph.page && fix.right === paragraph.text,
+    );
+  const captions = dropCaptions(fixed.paragraphs, vocabulary, looked);
+  const plates = dropHeadpieces(captions.paragraphs, vocabulary, looked);
   const settled = settleAll(input, places, joinBroken(plates.paragraphs));
   const spelled = (paragraph: LocalParagraph): string => {
     if (paragraph.kind !== 'question') return paragraph.text;

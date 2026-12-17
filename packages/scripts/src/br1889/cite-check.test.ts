@@ -437,7 +437,7 @@ describe('the fix tables', () => {
       ),
     ).toEqual({
       'settled words': [427, 'b67c478e12333c1a'],
-      'text fixes': [152, '29072b667b844098'],
+      'text fixes': [230, 'ddddd7e3b20ca2ae'],
       'line fixes': [13, 'ac7bea9aed3499cf'],
       'citation looks': [118, 'b1c28635deaffabc'],
       'break looks': [1, '925ffb01ecdf55f4'],

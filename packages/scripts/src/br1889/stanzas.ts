@@ -434,41 +434,36 @@ const authorAt = (
 /** A signature as the book prints one under a hymn: up to five words of
  *  capitals and initials, ending in a stop or a comma ("SIDNEY DYER.",
  *  "W. H. BELLAMY.", "Annie R. SMITH."). */
-const SIGNATURE = /^[\\“"—–-]?\s*(?:[A-ZŒÆ][A-Za-zŒÆœæ'’]*\.?,?\s*){1,5}$/u;
+const SIGNATURE = /^[\\“"—–-]?\s*(?:[A-ZŒÆ][A-Za-zŒÆœæ'’]*[.,]{0,2}\s*){1,5}$/u;
 
-/** A signature ending a paragraph, after a line's stop. */
-const SIGNED_TAIL = /(?<=[.!?;,:’”'"—–-]\s)(?:[A-ZŒÆ][A-Za-zŒÆœæ'’]*\.?\s*){1,5}[.,]?$/u;
+/** A signature ending a paragraph, after a line's stop, a mark OCR read
+ *  for its first letter's swash kept with it ("\SAKG WATTS."). */
+const SIGNED_TAIL =
+  /(?<=[.!?;,:’”'"—–-]\s)[\\“"]?(?:[A-ZŒÆ][A-Za-zŒÆœæ'’]*\.?\s*){1,5}(?:,\.|[.,])?$/u;
 
 /** A text before a block's first line in its paragraph that is prose run
  *  on above the verse, not a drop capital's specks: fifteen letters or more. */
 const PROSE_BEFORE = 15;
 
-/** Where a block's paragraphs are cut: at each stanza's first line and at
- *  the signature, and at the first line only where prose stands before it. */
+/** Where a block's paragraphs are cut: at each stanza's first line (the
+ *  first at its opening word) and at the signature; `proseTo` is where the
+ *  text run on above the hymn ends, and `prose` whether it holds letters. */
 const cutsOf = (block: VerseBlock, paragraphs: readonly Held[]) => {
   const placed = Option.all(block.lines.map((line) => line.at));
   return Option.map(placed, (at) => {
-    const first = at[0];
-    const prose = Boolean(
-      first &&
-      lettersLow((paragraphs[first.index]?.text ?? '').slice(0, first.offset)).length >=
-        PROSE_BEFORE,
-    );
+    const first = at[0] ?? { index: 0, offset: 0 };
+    const text = paragraphs[first.index]?.text ?? '';
+    const start = openingStart(text, first.offset);
+    const proseTo = proseEnd(text, start);
     const stanzaCuts = block.stanzas.flatMap((line, order) => {
       const where = at[line];
       if (!where) return [];
       if (order > 0) return [where];
-      if (prose)
-        return [
-          {
-            index: where.index,
-            offset: proseEnd(paragraphs[where.index]?.text ?? '', where.offset),
-          },
-        ];
-      return [{ index: where.index, offset: 0 }];
+      return [{ index: where.index, offset: start }];
     });
     return {
-      prose,
+      prose: /[A-Za-z]/.test(text.slice(0, proseTo)),
+      proseTo,
       lines: at,
       stanzas: stanzaCuts,
       author: Option.flatMap(block.author, (line) => line.at),
@@ -476,18 +471,31 @@ const cutsOf = (block: VerseBlock, paragraphs: readonly Held[]) => {
   });
 };
 
-/** Where the prose above a hymn's first line ends: after its last stop
- *  where only the drop capital's specks (fewer than five letters or
- *  figures) or its word in capitals ("CHEWING", read "e ie" on the line)
- *  stand between it and the line, else at the line. */
-const proseEnd = (text: string, offset: number): number => {
-  const stops = [...text.slice(0, offset).matchAll(/[.?!][”’"']*\s/gu)];
-  const last = stops.at(-1);
-  if (!last) return offset;
-  const between = text.slice(last.index + last[0].length, offset).trim();
-  const specks = between.replace(/[^A-Za-z0-9]/g, '').length < SPECKS;
-  if (specks || /^[A-Z’']{2,}[,.]?$/u.test(between)) return last.index + last[0].length;
+/** Where a hymn's first line opens in its paragraph: at the line, or at
+ *  the drawn initial's word right before it that the scan's line lost (a
+ *  lone "O", "I" or "A", or a word in capitals: "O FOR", "CHEWING in"). */
+const openingStart = (text: string, offset: number): number => {
+  const before = text.slice(0, offset);
+  const word = /(\S+)\s+$/u.exec(before);
+  if (word && /^(?:[OIA]|[A-Z’'][A-Z’']+[,.]?)$/u.test(word[1] ?? '')) return word.index;
   return offset;
+};
+
+/** Where the text above a hymn's first line ends: after its last stop
+ *  where only the drop capital's specks (fewer than five letters or
+ *  figures) stand between it and the hymn, which go; at the paragraph's
+ *  start where specks alone (fewer than fifteen letters) stand before it;
+ *  else at the hymn. */
+const proseEnd = (text: string, start: number): number => {
+  const before = text.slice(0, start);
+  const last = [...before.matchAll(/[.?!][”’"']*\s/gu)].at(-1);
+  if (
+    last &&
+    before.slice(last.index + last[0].length).replace(/[^A-Za-z0-9]/g, '').length < SPECKS
+  )
+    return last.index + last[0].length;
+  if (lettersLow(before).length < PROSE_BEFORE) return 0;
+  return start;
 };
 
 /** The most letters or figures a drop capital's specks hold. */
@@ -549,8 +557,8 @@ export const byStanzas = (
     };
     const head = paragraphs[span.from];
     const firstStart = starts[0];
-    if (head && firstStart && firstStart.at.offset > 0 && firstStart.at.index === span.from) {
-      const before = head.text.slice(0, firstStart.at.offset).trim().replace(TRAILING_MARK, '');
+    if (head && firstStart && span.cuts.proseTo > 0 && firstStart.at.index === span.from) {
+      const before = head.text.slice(0, span.cuts.proseTo).trim().replace(TRAILING_MARK, '');
       if (before.length > 0) out.push({ ...head, text: before });
     }
     starts.forEach((start, order) => {
@@ -581,12 +589,42 @@ const TRAILING_MARK = /\s[^\p{L}\d\s“”‘’"'()[\].?!,;:—–-]{1,2}$|\s[,
 
 /** What the check names in a block of verse: a stanza gap inside a
  *  paragraph, a paragraph break inside a stanza, the hymn's opening run on
- *  prose, the signature run on its last stanza. */
+ *  prose or opening on no word, the signature run on its last stanza,
+ *  missing from the book or not as the pages print one. */
 export type VerseFault =
   | 'a stanza gap inside a paragraph'
   | 'a paragraph break inside a stanza'
   | 'a hymn opening joined to prose'
-  | 'an author joined to a stanza';
+  | 'a hymn opening on no word'
+  | 'an author joined to a stanza'
+  | 'an author missing from the book'
+  | 'a signature the pages do not print';
+
+/** What a hymn's opening and signature are read against: a word the
+ *  book's text uses often, the first word a look at the page set a hymn on
+ *  that page to open with, and every signature the pages print. */
+export interface VerseWords {
+  readonly isWord: (word: string) => boolean;
+  readonly looked: (page: number, word: string) => boolean;
+  readonly signatures: ReadonlySet<string>;
+}
+
+/** The lower-case letters of a text's first word ("’TIS" → "tis"). */
+export const firstWordOf = (text: string): string => lettersLow(text.trim().split(/\s+/u)[0] ?? '');
+
+/** Whether a hymn opens on a word: a lone "O", "I" or "A" before its next
+ *  word, a word the book uses often, a word another line of the block
+ *  prints ("’Tis" under "’TIS"), or the word a look set it to open with. */
+const opensOnWord = (block: VerseBlock, opening: string, words: VerseWords): boolean => {
+  const token = opening.trim().split(/\s+/u)[0] ?? '';
+  const word = firstWordOf(opening);
+  if (/^[OIA]$/u.test(token)) return true;
+  if (word.length < 2) return false;
+  const others = new Set(
+    block.lines.slice(1).flatMap((line) => line.text.split(/\s+/u).map(lettersLow)),
+  );
+  return words.isWord(word) || others.has(word) || words.looked(block.page, word);
+};
 
 /** One fault the check names, at a line of a block. */
 export interface VerseFinding {
@@ -601,7 +639,11 @@ export interface VerseFinding {
  *  first stanza stands apart from prose above, the signature apart from the
  *  last stanza. A block some line of which the book does not hold is not
  *  read, and counted. */
-export const verseFindings = (paragraphs: readonly Held[], blocks: readonly VerseBlock[]) => {
+export const verseFindings = (
+  paragraphs: readonly Held[],
+  blocks: readonly VerseBlock[],
+  words: VerseWords,
+) => {
   const refs = refsOf(paragraphs);
   const findings: VerseFinding[] = [];
   let unread = 0;
@@ -626,8 +668,20 @@ export const verseFindings = (paragraphs: readonly Held[], blocks: readonly Vers
           else if (starts && !opens) name('a stanza gap inside a paragraph', text, at);
           else if (!starts && opens) name('a paragraph break inside a stanza', text, at);
         });
-        Option.map(Option.all([block.author, cuts.author]), ([line, at]) => {
-          if (at.offset > 0) name('an author joined to a stanza', line.text, at);
+        const opening = cuts.stanzas[0] ?? { index: 0, offset: 0 };
+        const openingText = (paragraphs[opening.index]?.text ?? '').slice(opening.offset);
+        if (!opensOnWord(block, openingText, words))
+          name('a hymn opening on no word', openingText.slice(0, 40), opening);
+        Option.map(block.author, (line) => {
+          Option.match(cuts.author, {
+            onNone: () => name('an author missing from the book', line.text, opening),
+            onSome: (at) => {
+              if (at.offset > 0) name('an author joined to a stanza', line.text, at);
+              const signed = (paragraphs[at.index]?.text ?? '').slice(at.offset).trim();
+              if (!words.signatures.has(signed))
+                name('a signature the pages do not print', signed, at);
+            },
+          });
         });
       },
     });

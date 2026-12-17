@@ -142,7 +142,10 @@ export type LeftoverKind =
   | 'a stanza gap inside a paragraph'
   | 'a paragraph break inside a stanza'
   | 'a hymn opening joined to prose'
-  | 'an author joined to a stanza';
+  | 'a hymn opening on no word'
+  | 'an author joined to a stanza'
+  | 'an author missing from the book'
+  | 'a signature the pages do not print';
 
 /** One such leftover: its page, its kind and the text that shows it. */
 export interface Leftover {
