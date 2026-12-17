@@ -1,0 +1,265 @@
+import { Database } from 'bun:sqlite';
+
+import { BunServices } from '@effect/platform-bun';
+import { describe, expect, it } from 'effect-bun-test';
+import { Effect, Exit, FileSystem, Option, Path } from 'effect';
+
+import {
+  readBook,
+  shownYear,
+  type BookParagraph,
+  type PioneerBook,
+} from '../pioneer-line/index.js';
+import type { Encode } from './encoder-transformers.js';
+import { buildFind, buildPioneer, buildVerses, openFind, readerOf } from './index-bun.js';
+import { FIND_WIDTH, findIn, keyVerse, verseKey } from './rank.js';
+
+const VOCAB = [
+  'grace',
+  'law',
+  'faith',
+  'judgment',
+  'sanctuary',
+  'rest',
+  'sabbath',
+  'light',
+  'mercy',
+  'kingdom',
+  'cleansed',
+  'covenant',
+];
+
+const RULES = [
+  'lifetime edition',
+  'her periodical articles, each dated',
+  'a Millerite paper, its issues dated',
+];
+
+const random = (seed: number) => {
+  let state = seed;
+  const next = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+  const int = (below: number) => Math.floor(next() * below);
+  const pick = <A>(values: readonly A[]): A => values[int(values.length)] as A;
+  const words = (count: number) => Array.from({ length: count }, () => pick(VOCAB)).join(' ');
+  return { next, int, pick, words };
+};
+
+const when = <A extends object>(hit: boolean, value: A): Partial<A> => {
+  if (hit) return value;
+  return {};
+};
+
+const either = <A>(hit: boolean, yes: A, no: A): A => {
+  if (hit) return yes;
+  return no;
+};
+
+interface Fixture {
+  readonly bible: Database;
+  readonly egw: Database;
+  readonly list: readonly PioneerBook[];
+  readonly paragraphs: ReadonlyMap<number, readonly BookParagraph[]>;
+}
+
+const BOOKS = [1, 19, 23, 45, 66];
+
+const fixture = (seed: number): Fixture => {
+  const rand = random(seed);
+  const bible = new Database(':memory:');
+  bible.run('CREATE TABLE verses (book INT, chapter INT, verse INT, version_code TEXT, text TEXT)');
+  bible.run('CREATE TABLE meta (key TEXT, value TEXT)');
+  bible.run("INSERT INTO meta VALUES ('created_at', 'fixture')");
+  const verse = bible.prepare('INSERT INTO verses VALUES (?, ?, ?, ?, ?)');
+  const keys: number[] = [];
+  for (const book of BOOKS) {
+    for (let at = 1; at <= 8; at += 1) {
+      verse.run(book, 1 + (at % 3), at, 'KJV', `And ${rand.words(5)} for ever.`);
+      keys.push(verseKey(book, 1 + (at % 3), at));
+    }
+  }
+  const egw = new Database(':memory:');
+  egw.run('CREATE TABLE books (book_id INT, book_author TEXT, book_code TEXT, book_title TEXT)');
+  egw.run(
+    'CREATE TABLE paragraphs (book_id INT, ref_code TEXT, refcode_short TEXT, page_number INT, puborder INT, content_text TEXT)',
+  );
+  egw.run(
+    'CREATE TABLE paragraph_bible_refs (para_book_id INT, para_ref_code TEXT, bible_book INT, bible_chapter INT, bible_verse INT)',
+  );
+  const insertBook = egw.prepare('INSERT INTO books VALUES (?, ?, ?, ?)');
+  const insertPara = egw.prepare('INSERT INTO paragraphs VALUES (?, ?, ?, ?, ?, ?)');
+  const insertRef = egw.prepare('INSERT INTO paragraph_bible_refs VALUES (?, ?, ?, ?, ?)');
+  const list: PioneerBook[] = [];
+  const paragraphs = new Map<number, BookParagraph[]>();
+  for (let id = 1; id <= 6; id += 1) {
+    const code = `B${id}`;
+    const rule = rand.pick(RULES);
+    const basis = rand.pick(['imprint', 'text-bound', 'series', 'none'] as const);
+    const row: PioneerBook = {
+      id,
+      code,
+      title: `Book ${id}`,
+      author: rand.pick(['Uriah Smith', 'James White', 'Ellen G. White']),
+      kind: 'book',
+      ruling: rand.pick(['kept', 'kept', 'out', 'doubtful-out'] as const),
+      rule,
+      yearFrom: 'fixture',
+      yearBasis: basis,
+      ...when(basis === 'series', { yearRange: [1880, 1890] as const }),
+      ...when(basis !== 'series', { year: 1850 + id }),
+      ...when(rand.next() < 0.5, { until: '1888-06-30' }),
+      ...when(rand.next() < 0.4, {
+        overlap: { code: 'X', pages: [[3, 4] as const], note: 'held by X' },
+      }),
+      ...when(rand.next() < 0.4, {
+        apparatus: [{ from: 'p1', to: 'p2', what: 'a later preface' }],
+      }),
+    };
+    list.push(row);
+    insertBook.run(id, row.author, code, row.title);
+    const own: BookParagraph[] = [];
+    for (let order = 1; order <= 12; order += 1) {
+      const dated = rand.next() < 0.6;
+      const ref = either(
+        dated,
+        `${code} ${rand.pick(['March', 'July'])} ${1 + rand.int(27)}, ${1880 + rand.int(15)}, page ${order}.1`,
+        `${code} ${order}.1`,
+      );
+      const later = rand.next() < 0.1;
+      const text = either(
+        later,
+        `[CD-ROM Editor's Note: ${rand.words(3)}.]`,
+        `${rand.words(6)}${either(rand.next() < 0.2, ' [Compiled book note: added.]', '')}`,
+      );
+      const paragraph = { code: `p${order}`, ref, order, page: order, text };
+      own.push(paragraph);
+      insertPara.run(id, paragraph.code, ref, order, order, text);
+      for (let cite = 0; cite < 1 + rand.int(3); cite += 1) {
+        const [book, chapter, number] = keyVerse(rand.pick(keys));
+        insertRef.run(id, paragraph.code, book, chapter, number);
+      }
+    }
+    paragraphs.set(id, own);
+  }
+  return { bible, egw, list, paragraphs };
+};
+
+const vectorsOf = (db: Database, seed: number) => {
+  const rand = random(seed);
+  const count =
+    db.query<{ readonly n: number }, []>('SELECT count(*) AS n FROM verses').get()?.n ?? 0;
+  const matrix = Int8Array.from({ length: count * FIND_WIDTH }, () => rand.int(255) - 127);
+  db.run('CREATE TABLE vectors (width INTEGER NOT NULL, data BLOB NOT NULL)');
+  db.prepare('INSERT INTO vectors (width, data) VALUES (?, ?)').run(FIND_WIDTH, matrix);
+};
+
+describe('manna find', () => {
+  it.effect(
+    'shows only kept paragraphs, each with its shownYear, best first and no more than asked',
+    () =>
+      Effect.sync(() => {
+        let shownCount = 0;
+        let wordCount = 0;
+        for (let seed = 1; seed <= 12; seed += 1) {
+          const { bible, egw, list, paragraphs } = fixture(seed);
+          const verses = new Database(':memory:');
+          buildVerses(bible, verses);
+          vectorsOf(verses, seed);
+          const pioneer = new Database(':memory:');
+          buildPioneer(egw, pioneer, list);
+          const reader = readerOf(verses, pioneer);
+          const bookOf = (id: number) => Option.fromUndefinedOr(list.find((row) => row.id === id));
+          const keptRefs = new Map(
+            list.map((row) => {
+              const own = paragraphs.get(row.id) ?? [];
+              const read = readBook(row, own);
+              return [
+                row.code,
+                new Set(own.filter((p) => read.kept.has(p.order)).map((p) => p.ref)),
+              ] as const;
+            }),
+          );
+          const rand = random(seed * 7919);
+          for (let ask = 0; ask < 15; ask += 1) {
+            const limit = 1 + rand.int(15);
+            const book = Option.liftPredicate(rand.pick(BOOKS), () => rand.next() < 0.3);
+            const vector = Int8Array.from({ length: FIND_WIDTH }, () => rand.int(255) - 127);
+            const results = findIn(
+              reader,
+              { query: rand.words(1 + rand.int(3)), vector, limit, book },
+              bookOf,
+            );
+            expect(results.length <= limit).toBe(true);
+            results.forEach((result, at) => {
+              shownCount += result.pioneers.length;
+              wordCount += result.words.length;
+              expect(at === 0 || (results[at - 1]?.score ?? 0) >= result.score).toBe(true);
+              if (Option.isSome(book)) expect(keyVerse(result.key)[0]).toBe(book.value);
+              expect(result.pioneers.length <= 3).toBe(true);
+              for (const shown of result.pioneers) {
+                const row = list.find((candidate) => candidate.code === shown.code);
+                expect(row?.ruling).toBe('kept');
+                expect(keptRefs.get(shown.code)?.has(shown.ref)).toBe(true);
+                expect(shown.year).toEqual(
+                  Option.flatMap(Option.fromUndefinedOr(row), (found) =>
+                    shownYear(found, shown.ref),
+                  ),
+                );
+              }
+            });
+          }
+        }
+        expect(shownCount > 50 && wordCount > 50).toBe(true);
+      }),
+  );
+
+  it.effect('builds once, then does no work; a changed source makes the index stale', () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const { join } = yield* Path.Path;
+      const dir = yield* fs.makeTempDirectoryScoped({ prefix: 'find-test-' });
+      const { bible, egw, list } = fixture(3);
+      egw.run(
+        'CREATE TABLE sync_status (book_id INT, revision TEXT, digest TEXT, paragraph_count INT, last_attempt TEXT)',
+      );
+      egw.run('CREATE TABLE schema_versions (name TEXT, version INT)');
+      const paths = {
+        dir: join(dir, 'data'),
+        bible: join(dir, 'bible.db'),
+        writings: join(dir, 'egw.db'),
+        models: join(dir, 'models'),
+      };
+      bible.run(`VACUUM INTO '${paths.bible}'`);
+      egw.run(`VACUUM INTO '${paths.writings}'`);
+      const encode: Encode = (texts) =>
+        Effect.succeed(
+          texts.map((text) =>
+            Float32Array.from({ length: 768 }, (_, at) => ((text.length + at) % 7) - 3),
+          ),
+        );
+      const missing = yield* Effect.exit(openFind(paths));
+      expect(Exit.isFailure(missing) && String(missing.cause).includes('manna find --build')).toBe(
+        true,
+      );
+      const first = yield* buildFind(paths, Effect.succeed(encode), list);
+      expect(first.map((one) => one.built)).toEqual([true, true]);
+      const second = yield* buildFind(paths, Effect.succeed(encode), list);
+      expect(second.map((one) => one.built)).toEqual([false, false]);
+      expect(second[0]?.said).toContain('nothing to do');
+      yield* openFind(paths);
+      const changed = new Database(paths.bible);
+      changed.run("UPDATE meta SET value = 'rebuilt'");
+      changed.close();
+      const stale = yield* Effect.exit(openFind(paths));
+      expect(
+        Exit.isFailure(stale) &&
+          String(stale.cause).includes('bible.db changed') &&
+          String(stale.cause).includes('manna find --build'),
+      ).toBe(true);
+    }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
+  );
+});
