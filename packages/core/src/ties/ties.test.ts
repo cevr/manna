@@ -664,4 +664,153 @@ describe('manna ties', () => {
         ).toEqual([['A', 1]]);
       }),
   );
+
+  it.effect(
+    'holds the order of sources the shipped terms set, and the author case-insensitive',
+    () =>
+      Effect.sync(() => {
+        const dan13 = verseKey(27, 8, 13);
+        const dan14 = verseKey(27, 8, 14);
+        const gen = verseKey(1, 2, 3);
+        const SAME =
+          'The question of Daniel 8:13 has its answer in Daniel 8:14, the cleansing of the sanctuary.';
+        const RANGE =
+          'The saint asked how long, Daniel 8:13, 14, and the answer was the cleansing of the sanctuary.';
+        const stub = (
+          paragraphs: readonly {
+            ref: string;
+            text: string;
+            author: string;
+            year?: number;
+            book: number;
+            verses?: readonly number[];
+          }[],
+        ) => {
+          const books = paragraphs.map((one): PioneerBook => ({
+            id: one.book,
+            code: `K${one.book}`,
+            title: 'Kept',
+            author: one.author,
+            kind: 'book',
+            ruling: 'kept',
+            rule: 'lifetime edition',
+            yearFrom: 'fixture',
+            yearBasis: (['none', 'imprint'] as const)[Number('year' in one)] ?? 'none',
+            year: one.year,
+          }));
+          const reader: TiesReader = {
+            citing: () =>
+              paragraphs.map((one, at) => ({
+                id: at + 1,
+                book: one.book,
+                ref: one.ref,
+                text: one.text,
+                verses: one.verses ?? [dan13, dan14],
+              })),
+            verseText: () => 'verse',
+          };
+          return (limit: number, author: Option.Option<string> = Option.none()) =>
+            tiesIn(reader, { verses: [dan14], limit, author }, (id) =>
+              Option.fromUndefinedOr(books.find((row) => row.id === id)),
+            );
+        };
+        const refs = (ties: readonly Tie[]) =>
+          ties[0]?.sources.map((source) => [source.ref, source.filed.length]) ?? [];
+        expect(
+          refs(
+            stub([
+              {
+                ref: 'A',
+                text: 'Read Daniel 8:13; Daniel 8:14.',
+                author: 'X',
+                year: 1840,
+                book: 1,
+              },
+              { ref: 'B', text: RANGE, author: 'Y', year: 1860, book: 2 },
+            ])(1),
+          ),
+        ).toEqual([
+          ['B', 1],
+          ['A', 1],
+        ]);
+        expect(
+          refs(
+            stub([
+              { ref: 'A', text: SAME, author: 'X', book: 1 },
+              { ref: 'B', text: SAME, author: 'Y', year: 1860, book: 2 },
+            ])(1),
+          ),
+        ).toEqual([
+          ['B', 1],
+          ['A', 1],
+        ]);
+        expect(
+          refs(
+            stub([
+              { ref: 'A', text: SAME, author: 'X', year: 1840, book: 1 },
+              { ref: 'B', text: SAME, author: 'X', year: 1841, book: 2 },
+              { ref: 'B', text: SAME, author: 'Y', year: 1841, book: 3 },
+              { ref: 'C', text: SAME, author: 'Z', year: 1850, book: 4 },
+            ])(1),
+          ),
+        ).toEqual([
+          ['A', 1],
+          ['B', 2],
+          ['C', 1],
+        ]);
+        const andrews = stub([
+          { ref: 'A', text: SAME, author: 'J. N. Andrews', year: 1853, book: 1 },
+          { ref: 'B', text: SAME, author: 'Uriah Smith', year: 1854, book: 2 },
+          {
+            ref: 'C',
+            text: SAME,
+            author: 'James White',
+            year: 1855,
+            book: 3,
+            verses: [dan14, gen],
+          },
+        ]);
+        expect(andrews(10, Option.some('ANDREWS')).map((tie) => refs([tie]))).toEqual([[['A', 1]]]);
+        expect(andrews(10).map((tie) => tie.key)).toEqual([dan13, gen]);
+        expect(andrews(-1)).toEqual([]);
+      }),
+  );
+
+  it.effect(
+    'reads a range: a citation holding one asked verse discounts, a thin tie under the passage',
+    () =>
+      Effect.sync(() => {
+        const lev = (verse: number) => verseKey(3, 16, verse);
+        const [ranged] = rankedTies(
+          [lev(15), lev(16)],
+          [
+            {
+              text: 'The atonement of Leviticus 16:15, 17 is made in the holy place.',
+              verses: new Set([lev(15), lev(17)]),
+              books: [{ author: 'Smith' }],
+            },
+          ],
+        );
+        expect(ranged?.vote).toBeCloseTo(0.125);
+        const dan14 = verseKey(27, 8, 14);
+        const dan13 = verseKey(27, 8, 13);
+        const gen = verseKey(1, 2, 3);
+        const ranked = rankedTies(
+          [dan14],
+          [
+            { text: '', verses: new Set([dan14, dan13]), books: [{ author: 'Smith' }] },
+            { text: '', verses: new Set([dan14, dan13]), books: [{ author: 'White' }] },
+            {
+              text: '',
+              verses: new Set([dan14, gen]),
+              books: [{ author: 'Jones' }, { author: 'Waggoner' }, { author: 'Haskell' }],
+            },
+          ],
+        );
+        expect(ranked.map((tie) => [tie.key, tie.passage, tie.thin, tie.authors])).toEqual([
+          [dan13, true, false, 2],
+          [gen, false, true, 3],
+        ]);
+      }),
+  );
 });
