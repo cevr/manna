@@ -6,6 +6,9 @@ export interface PlacedLine {
   readonly top: number;
   /** The left edge of its first word that is not a speck. */
   readonly lead?: number;
+  /** Its right edge and its bottom. */
+  readonly right?: number;
+  readonly bottom?: number;
 }
 
 /** How far, in the scan's pixels, a page's first line stands from its

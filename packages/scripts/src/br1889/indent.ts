@@ -19,6 +19,8 @@ export interface InkLine {
   /** How far right of the line's first mark its text starts: wide where
    *  a drop capital's ornament stands before it. */
   readonly apart: number;
+  /** Whether the line is one of a block of verse (`stanzas.ts`). */
+  readonly verse?: boolean;
 }
 
 /** Where a line sits on its page. */
@@ -26,7 +28,12 @@ export interface At {
   readonly left: number;
   readonly top: number;
   readonly apart: number;
+  readonly verse?: boolean;
 }
+
+/** Whether a line stands in the verse column or is centred: a line of a
+ *  block of verse, or one past the prose column. */
+export const inVerseColumn = (at: At): boolean => at.verse === true || at.left >= VERSE_EDGE;
 
 /** A word OCR read from a speck, not ink of a word: a mark alone. */
 export const SPECK = /^[_&»*•,|~;:+=°-]+$/u;
@@ -187,11 +194,12 @@ export const opensNote = (text: string): boolean => /^No[a-zA-Z]{1,4}\s*[.,]/u.t
  *  question's edge left of it. */
 export const seamOf = (meeting: Meeting): Option.Option<Seam> => {
   const { last, next } = meeting;
+  if (last.verse === true || next.verse === true) return Option.none();
   if (Math.abs(last.top - next.top) < 12 && last.left < VERSE_EDGE)
     return Option.some('one printed line');
   if (next.apart > BESIDE && next.left - last.left >= 15 && next.top - last.top < 60)
     return Option.some('beside the drop capital');
-  if (last.left >= VERSE_EDGE || next.left >= VERSE_EDGE) return Option.none();
+  if (inVerseColumn(last) || inVerseColumn(next)) return Option.none();
   if (LIST_ROW.test(meeting.after.trim())) return Option.none();
   const inside = Option.exists(meeting.continuation, (edge) => next.left >= edge - HANG);
   if (inside && Option.isSome(twiceOf(meeting.before, meeting.after)))
@@ -237,7 +245,7 @@ export const placeLines = (
     if (Option.isNone(found)) return;
     const line = lines[found.value];
     if (!line) return;
-    at.set(index, { left: line.left, top: line.top, apart: line.apart });
+    at.set(index, { left: line.left, top: line.top, apart: line.apart, verse: line.verse });
     cursor = found.value + 1;
   });
   return at;
@@ -372,7 +380,7 @@ const openingLine = (
  *  column or centred), or apart. */
 const exceptionOf = (meeting: Meeting, below: string): Outcome => {
   if (LIST_ROW.test(below.trim())) return ['passed', 'a list row'];
-  if (meeting.last.left >= VERSE_EDGE || meeting.next.left >= VERSE_EDGE)
+  if (inVerseColumn(meeting.last) || inVerseColumn(meeting.next))
     return ['passed', 'the verse column or a centred line'];
   return ['apart', ''];
 };
@@ -784,8 +792,8 @@ export const setOff = (meeting: Meeting): boolean =>
   Option.isSome(meeting.continuation) &&
   Option.isNone(seamOf(meeting)) &&
   !LIST_ROW.test(meeting.after.trim()) &&
-  meeting.last.left < VERSE_EDGE &&
-  meeting.next.left < VERSE_EDGE;
+  !inVerseColumn(meeting.last) &&
+  !inVerseColumn(meeting.next);
 
 /** A paragraph's opening marks as one opening quotation mark: the marks OCR
  *  reads for “ before its first word ("‘¢ Therefore", "'“ Some", "“ Blessed")

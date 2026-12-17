@@ -138,7 +138,11 @@ export type LeftoverKind =
   | 'ornament before the first answer'
   | 'repeats the question before'
   | 'question number repeats or goes back'
-  | 'structure key unused';
+  | 'structure key unused'
+  | 'a stanza gap inside a paragraph'
+  | 'a paragraph break inside a stanza'
+  | 'a hymn opening joined to prose'
+  | 'an author joined to a stanza';
 
 /** One such leftover: its page, its kind and the text that shows it. */
 export interface Leftover {

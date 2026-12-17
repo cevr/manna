@@ -49,6 +49,7 @@ export const linesOfTsv = (tsv: string) => {
       lead: leadOf(group.toSorted((one, other) => one.left - other.left)),
       top,
       bottom: Math.max(...group.map((word) => word.top + word.height)),
+      right: Math.max(...group.map((word) => word.left + word.width)),
     };
   });
 };
