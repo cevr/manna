@@ -34,7 +34,7 @@ const RUNNING_HEAD = /B[IA]BLE READINGS|\d{2,4}\.?$|^\d{3}[°.]?\s/;
 
 /** A name as a hymn's author is signed: up to four words, ending in a stop
  *  or a comma. */
-const AUTHOR = /^[\\“"]?[A-ZŒÆ][A-Za-zŒÆœæ.]*(?:\s+[A-Za-zŒÆœæ][A-Za-zŒÆœæ.]*){0,3}[.,]?$/;
+const AUTHOR = /^[\\“"]?[A-ZŒÆ][A-Za-zŒÆœæ.]*(?:\s+[A-Za-zŒÆœæ][A-Za-zŒÆœæ.]*){0,3}(?:,\.|[.,])?$/;
 
 /** How many of the paragraph's words of three letters or more the book
  *  prints often elsewhere, of all of them. */
@@ -67,8 +67,9 @@ const piecesOf = (text: string): readonly string[] =>
   text.split(/(?<=[.?!][”’"'*]*)\s+(?!\d)|\s+(?=[“"])/).filter((piece) => piece.length > 0);
 
 /** A hymn's author as signed, every word capitalised: "ISAAC WATTS.",
- *  "Annie R. SMITH.", "Tsauc Watts." (OCR's), ending in a stop or comma. */
-const SIGNED = /^[\\“"]?(?:[A-ZŒÆ][A-Za-zŒÆœæ]*\.?\s*){1,4}[.,]$/;
+ *  "Annie R. SMITH.", "Tsauc Watts." (OCR's), ending in a stop or comma,
+ *  or both as OCR reads a stop with a speck ("PHILIP DODDRIDGE,."). */
+const SIGNED = /^[\\“"]?(?:[A-ZŒÆ][A-Za-zŒÆœæ]*\.?\s*){1,4}(?:,\.|[.,])$/;
 
 /** A quotation's source: a dash before it ("— Thoughts on Daniel"), or a
  *  page cited ("p. 172"). */
@@ -140,16 +141,18 @@ const quoted = (piece: string): boolean => /^[“"‘]/.test(piece) && /[”"’
  *  title taken off: from the title back, every piece of lettering, specks,
  *  the title in ornamental letters and a verse set inside the plate, up to
  *  the reading's own last words (a stop, a citation, a hymn's author). A
- *  question, a heading or a table ends the walk. */
+ *  question, a heading, a table or a paragraph a look at the page set
+ *  (`looked`: a hymn's author signed with no stop) ends the walk. */
 export const dropHeadpieces = <P extends LocalParagraph>(
   paragraphs: readonly P[],
   vocabulary: ReadonlyMap<string, number>,
+  looked: (paragraph: P) => boolean = () => false,
 ) => {
   const out: Option.Option<P>[] = paragraphs.map((paragraph) => Option.some(paragraph));
   const dropped: DroppedCaption[] = [];
   paragraphs.forEach((heading, at) => {
     if (heading.kind === 'heading' && (heading.level ?? 3) <= 2)
-      dropped.push(...walkBack(out, at - 1, heading.text, vocabulary));
+      dropped.push(...walkBack(out, at - 1, heading.text, vocabulary, looked));
   });
   return { paragraphs: out.flatMap((paragraph) => Option.toArray(paragraph)), dropped };
 };
@@ -163,12 +166,14 @@ const walkBack = <P extends LocalParagraph>(
   from: number,
   title: string,
   vocabulary: ReadonlyMap<string, number>,
+  looked: (paragraph: P) => boolean,
 ): readonly DroppedCaption[] => {
   const dropped: DroppedCaption[] = [];
   let last = true;
   for (let index = from; index >= 0; index -= 1) {
-    const found = Option.filter(out[index] ?? Option.none<P>(), (paragraph) =>
-      WALKED.has(paragraph.kind),
+    const found = Option.filter(
+      out[index] ?? Option.none<P>(),
+      (paragraph) => WALKED.has(paragraph.kind) && !looked(paragraph),
     );
     if (Option.isNone(found)) break;
     const paragraph = found.value;
@@ -260,15 +265,17 @@ const kindOf = <P extends LocalParagraph>(
 };
 
 /** The paragraphs without the lines OCR read from art and margins, those in
- *  capitals that stay set as paragraphs, and what went. */
+ *  capitals that stay set as paragraphs, and what went; a paragraph a look
+ *  at the page set (`looked`) stays as it is. */
 export const dropCaptions = <P extends LocalParagraph>(
   paragraphs: readonly P[],
   vocabulary: ReadonlyMap<string, number>,
+  looked: (paragraph: P) => boolean = () => false,
 ) => {
   const kept: P[] = [];
   const dropped: DroppedCaption[] = [];
   paragraphs.forEach((paragraph, at) => {
-    if (!inCapitals(paragraph)) {
+    if (!inCapitals(paragraph) || looked(paragraph)) {
       kept.push(paragraph);
       return;
     }

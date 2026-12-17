@@ -14,7 +14,9 @@ import {
   placeLines,
   runOnsOf,
   splitAtIndent,
+  type InkLine,
 } from './indent.ts';
+import { byStanzas, markVerse, verseBlocksOf } from './stanzas.ts';
 import { inPrintOrder, turnOf, type PlacedLine } from './turns.ts';
 import type { ReadingsOf } from './cite-check.ts';
 import {
@@ -976,8 +978,12 @@ export const buildBook = (input: BookInput): BuiltBook => {
   ];
   const reread = readPages(paragraphs, PAGE_READS);
   const fixed = applyFixes(stripRunningHeads(reread.paragraphs), TEXT_FIXES);
-  const captions = dropCaptions(fixed.paragraphs, vocabulary);
-  const plates = dropHeadpieces(captions.paragraphs, vocabulary);
+  const looked = (paragraph: LocalParagraph) =>
+    TEXT_FIXES.some(
+      (fix) => Boolean(fix.whole) && fix.page === paragraph.page && fix.right === paragraph.text,
+    );
+  const captions = dropCaptions(fixed.paragraphs, vocabulary, looked);
+  const plates = dropHeadpieces(captions.paragraphs, vocabulary, looked);
   const settled = settleAll(input, places, joinBroken(plates.paragraphs));
   const spelled = (paragraph: LocalParagraph): string => {
     if (paragraph.kind !== 'question') return paragraph.text;
@@ -1038,10 +1044,13 @@ export const buildBook = (input: BookInput): BuiltBook => {
     ),
     fixed.unused,
   );
-  const inkOf = (page: number) => inkLinesOf(input.placed.get(page) ?? []);
+  const placedOn = (page: number) => input.placed.get(page) ?? [];
+  const versed = byStanzas(after.paragraphs, verseBlocksOf(after.paragraphs, placedOn));
+  const marked = markVerse<InkLine>(verseBlocksOf(versed, placedOn));
+  const inkOf = (page: number) => marked(page, inkLinesOf(placedOn(page)));
   const parted = splitAtIndent(
-    after.paragraphs,
-    runOnsOf(after.paragraphs, insideLines(after.paragraphs, inkOf), INDENT_KEYS),
+    versed,
+    runOnsOf(versed, insideLines(versed, inkOf), INDENT_KEYS),
     'note',
   );
   const placed = declarePlaces(

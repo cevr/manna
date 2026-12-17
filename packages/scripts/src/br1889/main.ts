@@ -13,6 +13,11 @@
  * prophetic periods) are retyped as tables; the unnumbered plates
  * ("Religions of the World", the diagram 45.11 points to, and "Comparative
  * Cost of Liquor and Tobacco") are figures, not in the book.
+ * A hymn or poem is set as its page sets it (stanzas.ts): each stanza a
+ * paragraph, the stanza gap on the page's lines deciding every break, its
+ * first stanza cut from the prose above and its author a paragraph; the
+ * check names a stanza gap inside a paragraph, a break inside a stanza, a
+ * hymn opening run on prose and an author run on a stanza.
  * Its work folder (scans, OCR cache, book, scratch database) defaults to
  * ~/.cache/manna/br1889, kept across reboots; `--work` moves it. A cold
  * cache takes about 20 minutes to rebuild (four pages at a time, local OCR
@@ -59,7 +64,6 @@ import {
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf, linesOfTsv } from './crop.ts';
-import { inkLinesOf } from './indent.ts';
 import { pageFindings } from './page-check.ts';
 import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
@@ -297,11 +301,7 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       NOT_READINGS,
       PROSE_READINGS,
       STRUCTURE_KEYS,
-      pageFindings(
-        input.book.paragraphs,
-        (page) => inkLinesOf(input.placed.get(page) ?? []),
-        INDENT_KEYS,
-      ),
+      pageFindings(input.book.paragraphs, (page) => input.placed.get(page) ?? [], INDENT_KEYS),
     ),
     referencesPoint({
       book: input.book,
@@ -463,7 +463,7 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
     .split('\n')
     .filter((line) => line.trim().length > 0)
     .map((line) => decodeHeld(line));
-  const page = pageFindings(held, (at) => inkLinesOf(placed.get(at) ?? []), INDENT_KEYS);
+  const page = pageFindings(held, (at) => placed.get(at) ?? [], INDENT_KEYS);
   const leftovers = structureKeyed(
     [
       ...page.leftovers,

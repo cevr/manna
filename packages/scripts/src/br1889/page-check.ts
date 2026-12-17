@@ -11,18 +11,28 @@ import { Option } from 'effect';
 import type { Leftover } from './check.ts';
 import {
   indentAudit,
+  inkLinesOf,
   insideLines,
+  inVerseColumn,
   LIST_ROW,
   ornamentOf,
   placeOf,
   runOnsOf,
   seamOf,
-  VERSE_EDGE,
   type Held,
   type IndentKey,
   type InkLine,
   type InsideAudit,
 } from './indent.ts';
+import { HYMN_SIGNATURES, TEXT_FIXES } from './settled.ts';
+import {
+  firstWordOf,
+  markVerse,
+  verseBlocksOf,
+  verseFindings,
+  type VerseInk,
+  type VerseWords,
+} from './stanzas.ts';
 
 /** What the page checks find and what they read. */
 export interface PageFindings {
@@ -234,7 +244,7 @@ export const insideFindings = (
   );
   const listRows = unexcused.filter((line) => LIST_ROW.test(line.meeting.after.trim())).length;
   const verse = unexcused.filter(
-    (line) => line.meeting.last.left >= VERSE_EDGE || line.meeting.next.left >= VERSE_EDGE,
+    (line) => inVerseColumn(line.meeting.last) || inVerseColumn(line.meeting.next),
   ).length;
   const marks = audit.lines.flatMap((line) =>
     Option.match(gluedMark(line.meeting.before), {
@@ -270,17 +280,51 @@ export const insideFindings = (
   };
 };
 
-/** Every page check over a book's paragraphs. */
+/** What the book's hymns are read against: its words used often, the
+ *  first words a look at a page set, and the signatures the pages print. */
+export const verseWordsOf = (held: readonly Held[]): VerseWords => ({
+  isWord: wordsOf(held),
+  looked: (page, word) =>
+    TEXT_FIXES.some((fix) => fix.page === page && firstWordOf(fix.right) === word),
+  signatures: new Set(HYMN_SIGNATURES),
+});
+
+/** The book's blocks of verse read against the page: each fault named,
+ *  and what the reading found and cannot see. */
+export const stanzaFindings = (
+  held: readonly Held[],
+  blocks: ReturnType<typeof verseBlocksOf>,
+): PageFindings => {
+  const read = verseFindings(held, blocks, verseWordsOf(held));
+  const by = (fault: string) => read.findings.filter((finding) => finding.fault === fault).length;
+  return {
+    leftovers: read.findings.map((finding) => ({
+      page: finding.page,
+      kind: finding.fault,
+      text: `${finding.line.slice(0, 40)} (${finding.ref})`,
+    })),
+    lines: [
+      `blocks of verse on the page's lines ${String(blocks.length)}, stanzas ${String(blocks.reduce((sum, block) => sum + block.stanzas.length, 0))}, signed ${String(blocks.filter((block) => Option.isSome(block.author)).length)}; a stanza gap inside a paragraph ${String(by('a stanza gap inside a paragraph'))}, a paragraph break inside a stanza ${String(by('a paragraph break inside a stanza'))}, a hymn opening joined to prose ${String(by('a hymn opening joined to prose'))}, a hymn opening on no word ${String(by('a hymn opening on no word'))}, an author joined to a stanza ${String(by('an author joined to a stanza'))}, an author missing from the book ${String(by('an author missing from the book'))}, a signature the pages do not print ${String(by('a signature the pages do not print'))}; not read (a line the book does not hold) ${String(read.unread)}`,
+    ],
+  };
+};
+
+/** Every page check over a book's paragraphs, each line of a block of
+ *  verse marked so the indent's rules pass it as verse. */
 export const pageFindings = (
   held: readonly Held[],
-  placedOf: (page: number) => readonly InkLine[],
+  placedOf: (page: number) => readonly VerseInk[],
   keys: readonly IndentKey[],
 ): PageFindings => {
+  const blocks = verseBlocksOf(held, placedOf);
+  const marked = markVerse<InkLine>(blocks);
+  const inkOf = (page: number) => marked(page, inkLinesOf(placedOf(page)));
   const parts = [
-    indentFindings(held, placedOf),
-    insideFindings(held, insideLines(held, placedOf), keys),
-    ornamentFindings(held, placedOf, wordsOf(held)),
+    indentFindings(held, inkOf),
+    insideFindings(held, insideLines(held, inkOf), keys),
+    ornamentFindings(held, inkOf, wordsOf(held)),
     questionFindings(held),
+    stanzaFindings(held, blocks),
   ];
   return {
     leftovers: parts.flatMap((part) => part.leftovers),
