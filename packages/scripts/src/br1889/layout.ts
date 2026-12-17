@@ -12,6 +12,8 @@
  */
 
 import { Option } from 'effect';
+import type { At } from './indent.ts';
+import type { Turn } from './turns.ts';
 
 /** One scanned page: which copy, its place in that copy's PDF, its OCR. */
 export interface ScanPage {
@@ -26,6 +28,12 @@ export interface BookPage {
   readonly copy: 'A' | 'B';
   readonly pdfPage: number;
   readonly lines: readonly string[];
+  /** How the page meets its turn, read from its TSV lines. */
+  readonly turn?: Turn;
+  /** Where each line sits on the page, by its index, as its TSV places it. */
+  readonly at?: ReadonlyMap<number, At>;
+  /** The page's continuation indent, where its TSV lines tell. */
+  readonly continuation?: number;
 }
 
 const LAST_PAGE = 600;
@@ -110,15 +118,22 @@ const letters = (lines: readonly string[]): number =>
   lines.join(' ').replace(/[^A-Za-z]/g, '').length;
 
 /** The page's number in brackets at the end of one of its last lines, OCR
- *  having run it into the text or read a speck after it, and the printer's
+ *  having run it into the text, misread its opening bracket ("(75]",
+ *  "£117]", "{138}", "- 343]") or read a speck after it, and the printer's
  *  signature number some pages print beside it ("free. [165]", "Rev. 17:6.:
  *  [107] o", "cent. 20 [305]"). */
 const FOLIO_AT_END =
-  /(?:\s+\d{1,2})?\s*\[\s*\d{1,3}\s*[\]}|1l]\s*(?:[A-Za-z]{1,2})?[^A-Za-z0-9]{0,3}$/;
+  /(?:\s+\d{1,2})?\s*:?\s*(?:\[\s*\d{1,3}\s*[\]}|1l]|(?:[({£]|-\s)\s*\d{1,3}\s*[\]}])\s*(?:[A-Za-z]{1,2})?[^A-Za-z0-9]{0,3}$/;
+
+/** The even page's running head, the book's title, with its number or
+ *  without it where OCR read the number as a line of its own ("30" /
+ *  "BIBLE READINGS.") or lost it. */
+const BOOK_HEAD = /^(?:\d{1,3}°?\s+)?B[IA]BLE\s+READINGS\.?(?:\s+\d{1,3}°?)?$/;
 
 /** A running head or a foot number: the lines a page's text drops. */
 const isFurniture = (line: string, index: number, count: number): boolean => {
   if (/^\[?\s*\d{1,3}\s*[\]}|1l]?\s*$/.test(line)) return true;
+  if (index === 0 && BOOK_HEAD.test(line)) return true;
   if (index === 0 && /^\d{1,3}\s+\S/.test(line) && line === line.toUpperCase()) return true;
   if (
     index === 0 &&
@@ -136,7 +151,9 @@ const isFurniture = (line: string, index: number, count: number): boolean => {
 };
 
 /** A page's text lines with its running head and foot number dropped, blank
- *  lines kept as paragraph breaks. */
+ *  lines kept as paragraph breaks; question numbers OCR read apart from their
+ *  questions in a column of their own right under the head ("14.", "16.")
+ *  go with it, the questions printing their own. */
 export const bodyLines = (text: string): readonly string[] => {
   const lines = text.split('\n').map((line) => line.trim());
   const content = lines
@@ -144,9 +161,25 @@ export const bodyLines = (text: string): readonly string[] => {
     .filter((entry) => entry.line.length > 0)
     .map((entry) => entry.index);
   const first = content[0] ?? -1;
+  const second = content[1] ?? -1;
   const last = content.at(-1) ?? -1;
+  const numberFirst = /^\d{1,3}$/.test(lines[first] ?? '');
+  const headAt = [first, second].findLastIndex(
+    (index, at) =>
+      index >= 0 &&
+      ((at === 0 && isFurniture(lines[index] ?? '', 0, 2)) ||
+        (at === 1 && numberFirst && BOOK_HEAD.test(lines[index] ?? ''))),
+  );
+  const headLine = [first, second][headAt] ?? -1;
+  const strays = new Set<number>();
+  for (const index of content.filter((at) => headAt >= 0 && at > headLine)) {
+    if (!/^\d{1,3}\.$/.test(lines[index] ?? '')) break;
+    strays.add(index);
+  }
   const kept = lines.filter((line, index) => {
+    if (strays.has(index)) return false;
     if (index === first) return !isFurniture(line, 0, 2);
+    if (index === second && numberFirst && BOOK_HEAD.test(line)) return false;
     if (index === last) return !isFurniture(line, 1, 2);
     return true;
   });

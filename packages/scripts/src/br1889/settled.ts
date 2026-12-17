@@ -6,7 +6,9 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
+import type { StructureKey, TurnKey } from './check.ts';
 
+import type { IndentKey } from './indent.ts';
 import type { Look } from './settle.ts';
 
 /** Scanned pages whose printed number no running head gives: copy A's
@@ -55,6 +57,12 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Matt. 21:38-43; 23:32-38; 27:25',
     chosen: 'Matt. 21:38-43; 23:32-38; 27:25',
     saw: '"Read Matt. 21:38–43; 23:32–38; 27:25." (crops/p95-readmatt2138.png)',
+  },
+  {
+    page: 112,
+    read: 'Ex. 20:8-11',
+    chosen: 'Ex. 20:8-11',
+    saw: '"9. Creative power (Ex. 20 : 8-11) ; etc." (crops8/n112b.png); the A readings lose it once the list joins its note',
   },
   {
     page: 123,
@@ -366,16 +374,10 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"to redeem us. 1 Peter 1:18, 19."',
   },
   {
-    page: 370,
+    page: 369,
     read: 'Gen. 39:7-12',
     chosen: 'Gen. 39:7-12',
-    saw: '"sorely tempted (Gen. 39:7–12)"',
-  },
-  {
-    page: 370,
-    read: 'Gen. 41:38-44',
-    chosen: 'Gen. 41:38-44',
-    saw: '"however (Gen. 41:38–44)"',
+    saw: '(p. 370, the note run on from p. 369) "sorely tempted (Gen. 39:7–12)"',
   },
   {
     page: 377,
@@ -540,12 +542,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     saw: '"Read the connection from verse 12." (1 Cor. 12:12)',
   },
   {
-    page: 487,
-    read: 'Acts 19:18-20',
-    chosen: 'Acts 19:18-20',
-    saw: '"that recorded in Acts 19:18–20"',
-  },
-  {
     page: 521,
     read: 'I Cor. 10:24',
     chosen: '1 Cor. 10:24',
@@ -629,12 +625,6 @@ export const CITATION_LOOKS: readonly Look[] = [
     read: 'Verses 36, 37',
     chosen: 'Verses 36, 37',
     saw: '"profession of atheism. Verses 36, 37."',
-  },
-  {
-    page: 409,
-    read: 'Rev. 6:13',
-    chosen: 'Rev. 6:13',
-    saw: '(p. 411) "that which St. John uses in the prophecy. [Rev. 6:13.]"',
   },
   {
     page: 544,
@@ -808,6 +798,22 @@ export interface PlaceLook {
 /** The places read from the pages' text. */
 export const PLACE_LOOKS: readonly PlaceLook[] = [
   {
+    page: 95,
+    printed: 'verse 21',
+    place: 'Daniel 9',
+    saw: 'a note on Daniel 9:23 ("Consider the vision"): "the same vision referred to in verse 21, the one in which he says Gabriel appeared to him", the words of Dan. 9:21 (crops/p95-verse21.png)',
+  },
+  {
+    page: 422,
+    place: 'Revelation 9',
+    saw: 'the trumpets reading on Revelation 9: question 16 asks of "Rev. 9:1, 2", then "the locusts of verse 3" and "the command of verse 4 — that they should not hurt grass of the earth", the words of Rev. 9:4 (crops/p422-top.jpg)',
+  },
+  {
+    page: 423,
+    place: 'Revelation 9',
+    saw: 'the trumpets reading on Revelation 9 goes on: "verses 6-9", "verse 9 says, The sound of their wings was as the sound of chariots", "verse 8" (hair as women), "Verse 11 states that they had a king over them", all words of Rev. 9 (crops/p423-verses69.png)',
+  },
+  {
     page: 27,
     printed: 'chapter 2',
     place: 'Daniel 2',
@@ -863,6 +869,91 @@ export const PLACE_LOOKS: readonly PlaceLook[] = [
 /** The corrections the page images show. A fix applies where its wrong
  *  text stands before settling, else in the settled text. */
 export const TEXT_FIXES: readonly TextFix[] = [
+  {
+    page: 549,
+    wrong: 'bidden paszently to watt?',
+    right: 'bidden patiently to wait?',
+    saw: '"6. For what glorious event are the children of God bidden patiently to wait?", the last words in italic (crops/p549-patiently.png); copy B alone has the page, and its two readings split',
+  },
+  {
+    page: 198,
+    wrong: 'HE Son of God appeared',
+    right: 'THE Son of God appeared',
+    saw: 'the hymn after the ornament opens on a drawn initial "T": "THE Son of God appeared" (crops/p198-hymn.png)',
+  },
+  {
+    page: 28,
+    wrong: "Rollin's Ancient History, 6. 15, sec. 2.",
+    right: "Rollin's Ancient History, b. 15, sec. 2.",
+    saw: '"— Rollin\'s Ancient History, b. 15, sec. 2.", book 15 in italic (crops/p28-b15.png)',
+  },
+  {
+    page: 292,
+    wrong: '~ alatene a ontda and ellyas of eavth',
+    right: '',
+    saw: 'question 3, "Who claims the gold and silver of earth?", read a second time as specks; the page prints it once (crops/p292-tail.png)',
+  },
+  {
+    page: 239,
+    wrong: 'ATHER, whate’er',
+    right: 'FATHER, whate’er',
+    saw: 'the hymn opens with a drawn initial "F": "FATHER, whate\'er of earthly bliss" (crops/p239-father.png)',
+  },
+  {
+    page: 328,
+    wrong: 'Ne, —_ te RAYER is',
+    right: 'PRAYER is',
+    saw: 'the hymn opens with a drawn initial "P": "PRAYER is the soul\'s sincere desire" (crops/p328-prayer.png)',
+  },
+  {
+    page: 450,
+    wrong: 'EE Israel’s gentle',
+    right: 'SEE Israel’s gentle',
+    saw: 'the hymn opens with a drawn initial "S": "SEE Israel\'s gentle Shepherd stand" (crops/p450-see.png)',
+  },
+  {
+    page: 263,
+    wrong: 'transgressions; 50 iniquity',
+    right: 'transgressions; so iniquity',
+    saw: '"so iniquity shall not be your ruin" (Eze. 18:30), the "so" read as "50" (crops/p263-so.png)',
+  },
+  {
+    page: 53,
+    wrong: 'Peter, and Fames, and Fohn,',
+    right: 'Peter, and James, and John,',
+    saw: '"Peter, and James, and John" (Acts 1:13), the italic "J" read as "F" twice side by side, so neither word has the same neighbours in the readings to settle it (crops/p53-james.png)',
+  },
+  {
+    page: 272,
+    wrong: 'Christ the ford.',
+    right: 'Christ the Lord.',
+    saw: '"which is Christ the Lord" (Luke 2:11), its "L" read as "f" (crops/p272-lord.png)',
+  },
+  {
+    page: 117,
+    wrong: 'unjust, “hat he might',
+    right: 'unjust, that he might',
+    saw: '"the just for the unjust, that he might bring us to God" (1 Peter 3:18) in italics, its "t" read as a quotation mark (crops/p117-that.png)',
+  },
+  {
+    page: 342,
+    wrong: 'JONN NEWTON.',
+    right: 'JOHN NEWTON.',
+    saw: 'the hymn signed "JOHN NEWTON." (crops/p342-hymn.png)',
+  },
+  {
+    page: 96,
+    wrong: '457. t A.D. 26.',
+    whole: 'table',
+    right: 'B. C. 457. to A. D. 26.\t457 Years.\t26 Years.\tA. D. 27.\n483 Years.',
+    saw: 'the diagram after "illustrated by the following diagram": "B. C. 457." to "A. D. 26.", 457 Years and 26 Years, "A. D. 27.", 483 Years under them (crops/p96-diagram.png)',
+  },
+  {
+    page: 96,
+    wrong: '| 483 Years.',
+    right: '',
+    saw: 'the diagram\'s lower line, "483 Years.", read in its table (crops/p96-diagram.png)',
+  },
   {
     page: 476,
     wrong: '1 John 2',
@@ -922,12 +1013,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: '3 John 2.:',
     right: '3 John 2.',
     saw: '"as thy soul prospereth.” 3 John 2."',
-  },
-  {
-    page: 329,
-    wrong: 'Rom. 10:17. £329]',
-    right: 'Rom. 10:17.',
-    saw: '"by the word of God.” Rom. 10:17." ([329] is the folio)',
   },
   {
     page: 404,
@@ -1008,10 +1093,28 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'the hymn\'s drop cap "A" opens "ALL hail the power of Jesus\' name!", the % a flourish of its scroll (crops/p455-hailthepower.png)',
   },
   {
+    page: 123,
+    wrong: 'Johnti: 3, 10,',
+    right: 'John 1:3, 10,',
+    saw: '"Gen. 2:3. John 1: / 3, 10, says" broken over the line (verify-r7-crops/i123.png)',
+  },
+  {
+    page: 399,
+    wrong: 'Matt. 24:20, This',
+    right: 'Matt. 24:20. This',
+    saw: '"day." / Matt. 24 : 20. This shows" (verify-r7-crops/e399c.png)',
+  },
+  {
+    page: 505,
+    wrong: 'Eph. 1:12, They',
+    right: 'Eph. 1:12. They',
+    saw: '"Christ." Eph. / 1 : 12. They became" (verify-r7-crops/e505.png)',
+  },
+  {
     page: 90,
-    wrong: 'Heb. 9g: 28.',
+    wrong: 'Heb. 99:28.',
     right: 'Heb. 9:28.',
-    saw: '"Heb. 9: / 28." broken over the line',
+    saw: '"Heb. 9: / 28." broken over the line, OCR\'s "9g:" read as 99 once the indent joins its lines',
   },
   {
     page: 157,
@@ -1148,13 +1251,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'one answer: "… Acts 20:35. The liberal soul … watered also himself." Prov. 11:25. "He that hath a bountiful eye … to the poor." Prov. 22:9."; OCR broke it at "Prov." over the line',
   },
   {
-    page: 551,
-    wrong:
-      '11:25. ‘He that hath a bountiful eye shall be blessed; for he giveth of his bread to the poor.” Prov. 22:9.',
-    right: '',
-    saw: 'the second half of the answer above, OCR cut at the line',
-  },
-  {
     page: 476,
     wrong: '‘“1 am the vine, ye are the branches. 15:5.',
     whole: 'answer',
@@ -1182,12 +1278,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: 'Matt. 26:41.',
     right: '',
     saw: "the citation of question 5's answer, read a second time as a paragraph of its own",
-  },
-  {
-    page: 445,
-    wrong: 'Ys ULES Cre F BURDEN EX 4 SHI Ae Tae Lone” a a Gomfort in Affliction. an',
-    right: '',
-    saw: 'the reading\'s drawn headpiece and its title; OCR read the drawing as words ("EX 4" was linked as Exodus 4)',
   },
   {
     page: 283,
@@ -1221,13 +1311,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'the book\'s first question under the headpiece and its drawn initial: "WHAT did Christ say to the people of his day concerning the Scriptures?" and its answer "Search the Scriptures; ... testify of me." John 5:39.; OCR took the question for the headpiece and the answer for question 1',
   },
   {
-    page: 577,
-    wrong: 'SHALL BE EVIL SPOKEN OF',
-    whole: 'paragraph',
-    right: '“By reason of whom the way of truth shall be evil spoken of.” 2 Peter 2:2.',
-    saw: 'the caption under the full-page picture: "BY REASON OF WHOM THE WAY OF TRUTH SHALL BE EVIL SPOKEN OF." 2 Peter 2:2; OCR read the picture around it as letters',
-  },
-  {
     page: 391,
     wrong: 'The eleventh chapter of Daniel',
     right: 'The eleventh chapter of Daniel',
@@ -1247,12 +1330,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     wrong: 'Jude g; 1 Thess.',
     right: 'Jude 9; 1 Thess.',
     saw: '"Christ. Jude 9; 1 Thess. 4:16; John 5:25, 28."',
-  },
-  {
-    page: 526,
-    wrong: "“SIN. WHEN (TIS FINISHED BRINGETH FORTH DLATH.' gression of the law.” 1 John 3:4.",
-    right: '',
-    saw: 'the illustration\'s caption ("Sin, when it is finished, bringeth forth death.") and the end of the first answer, which OCR read before the title',
   },
   {
     page: 526,
@@ -1542,12 +1619,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: 'the hymn\'s author signed under it: "ANNIE R. SMITH."',
   },
   {
-    page: 75,
-    wrong: '{Za wp JAND THE BOOKS 7 Ya J NERE OPENED”',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
     page: 77,
     wrong: 'THE JUDGMENT. vid',
     right: '',
@@ -1566,45 +1637,14 @@ export const TEXT_FIXES: readonly TextFix[] = [
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
   {
-    page: 133,
-    wrong: 'AR e WHOSOEVER DRIRKETH OF THE WATER THAT A SHALL GIVE AMA. SHALL NEVER THIRST.',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
     page: 140,
     wrong: 'CUED',
     right: '',
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
   {
-    page: 144,
-    wrong: 'AND TAEIR WORKS DO FOLLOW THE',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 159,
-    wrong: 'REMEMBER MEWHENg ei THOUCOMEST = Ze INTo THY KINGDOM,',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 235,
-    wrong: 'FVRST BEAST."',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
     page: 277,
     wrong: "GOD'S MEMORIAL. QI7",
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 311,
-    wrong:
-      '00 Se SE ee BEROLD, THE DAYS COME, SAITH THE LORD, THAT V WILL MAKE A NEW GCOVE- NANT WITH THE ROUSE OF ISRAEL, AND WITH THE ROUSE OF JUDAR.”',
     right: '',
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
@@ -1617,30 +1657,6 @@ export const TEXT_FIXES: readonly TextFix[] = [
   {
     page: 382,
     wrong: 'ND SO DOING.”',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 413,
-    wrong: 'OOOO re SSN',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 413,
-    wrong: 'WHAT THE SPIRIT SAITY. 5',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 435,
-    wrong: 'Sy 4? SSK aS ee THIS Poor WIDOW © HATH CAST INMORE THANTHEYALES. 4',
-    right: '',
-    saw: "lettering from the page's art, its running head or specks, not the book's text",
-  },
-  {
-    page: 481,
-    wrong: 'RISE PHARISEE "AND PUBLICAN',
     right: '',
     saw: "lettering from the page's art, its running head or specks, not the book's text",
   },
@@ -1800,6 +1816,31 @@ export interface LineFix {
 /** The lines the page images correct. */
 export const LINE_FIXES: readonly LineFix[] = [
   {
+    page: 550,
+    wrong: '‘ = ward, or with kind',
+    right: 'ward, or with kind and generous liberality.” — Webster.',
+    saw: '"without re- / ward, or with kind and generous liberality.” — Webster." beside the drawn initial (crops/p550-answer1.png)',
+  },
+  {
+    page: 126,
+    wrong: '“Blotting out the handwriting',
+    right: '',
+    saw: "the answer's first line, set beside the drop capital, which tesseract put last on the page, after the folio",
+  },
+  {
+    page: 126,
+    wrong: 'es was contrary to us',
+    right:
+      '“Blotting out the handwriting of ordinances that was against us, which\nwas contrary to us, and took it out of the way, nailing it to his cross. . . . Let no man therefore judge you in meat, or in drink, or in respect of a holy-',
+    saw: '"“Blotting out the handwriting of ordinances that was against us, which / was contrary to us, and took it out of the way, nailing it to his cross. . . . / Let no man therefore judge you in meat, or in drink, or in respect of a holy-", one quotation',
+  },
+  {
+    page: 126,
+    wrong: 'Let no man therefore judge',
+    right: '',
+    saw: "the quotation's third line, set on the line before",
+  },
+  {
     page: 242,
     wrong: 'IS:t.',
     right: '15:1.',
@@ -1879,7 +1920,16 @@ export const UNREAD_LOOKS: readonly UnreadLook[] = [
 export interface PageRead {
   readonly page: number;
   readonly saw: string;
-  readonly paragraphs: readonly { readonly kind: LocalParagraph['kind']; readonly text: string }[];
+  /** Where the page's print begins inside the paragraph before it, for a
+   *  page OCR ran into that paragraph (a chart turned on its side): that
+   *  paragraph ends there and the page's paragraphs follow it. */
+  readonly from?: string;
+  readonly paragraphs: readonly {
+    readonly kind: LocalParagraph['kind'];
+    readonly text: string;
+    /** The page it stands on, when not `page` (the line before the cut). */
+    readonly page?: number;
+  }[];
 }
 
 /** The pages read again from their images. */
@@ -1947,6 +1997,32 @@ export const PAGE_READS: readonly PageRead[] = [
     ],
   },
   {
+    page: 406,
+    saw: 'the plate "The Seven Seals. Revelation 6." (crops/p406-chart.jpg): a scroll of seven cells, each seal\'s years beside it',
+    paragraphs: [
+      {
+        kind: 'table',
+        text: 'The Seven Seals. Revelation 6.\nFirst Seal\tA. D. 31 to 100.\t69 years.\tThe white horse symbolizes the purity of the faith in the first century. The rider with a crown, going forth to conquer, is emblematical of the zeal and success of the earliest ministers of Christ.\nSecond Seal\t100 to 323.\t223 years.\tThe red horse indicates that the original purity of faith had become corrupted. The mystery of iniquity had begun to work (2 Thess. 2:7); errors arose; worldliness came in; the church sought the alliance of the state; and trouble and commotion were the result. The time of this seal extended to the conversion of Constantine.\nThird Seal\t323 to 538.\t215 years.\tThe corruption of this period is denoted by the black horse. Between 323 and 538 the darkest errors sprang up in the church, and the greatest worldliness prevailed. The celibacy of priests, the worship of images and relics, and a long train of superstitions, were substituted for true religion and genuine piety.\nFourth Seal\t538 to 1517.\t979 years.\tA pale horse, or one of a sickly, yellowish hue, well symbolizes the state of the professed church from 538 to the opening of the Reformation. Death sat on the horse, and power was given to him to kill, etc. This was just what the papacy did during those long years of her supremacy, as the blood of more than 50,000,000 martyrs testifies.\nFifth Seal\t1517 to 1755.\t238 years.\tThis covers the time of the Reformation. The souls slain under the preceding seal here cry for vengeance on their persecutors. White robes were given them, that is, righteousness (Rev. 19:8) was ascribed to them, and they were bidden to rest a little longer.\nSixth Seal\t1755 to the end.\tIndefinite.\tUnder this occurred the great earthquake of 1755, followed by the dark day and night of May 19, 1780. Then came the meteoric shower of Nov. 13, 1833, — the last sign given in this line of prophecy before the heavens depart “as a scroll when it is rolled together.”\nSeventh Seal\tThe End.\tThis brings the Lord’s coming and eternity.',
+      },
+    ],
+  },
+  {
+    page: 412,
+    from: 'W.L. TURNER,',
+    saw: 'the plate "Diagram of the Seven Churches." (crops/p412-chart.jpg), turned on its side, and its note; the hymn\'s author, "H. L. TURNER.", closes p.411 (crops/p411-turner2.png)',
+    paragraphs: [
+      { kind: 'paragraph', page: 411, text: 'H. L. TURNER.' },
+      {
+        kind: 'table',
+        text: 'Diagram of the Seven Churches.\nEphesus.\tA. D. 27 to 100.\t73 years.\tDesirable.\tPure.\nSmyrna.\t100 to 323.\t223 years.\tMyrrh, or sweet-smelling savor.\tPersecuted.\nPergamos.\t323 to 538.\t215 years.\tHight, or elevation.\tPopular.\nThyatira.\t538 to 1798.\t1260 years.\tSavor of labor, or sacrifice of contrition.\tWorldly Policy.\nSardis.\t1798 to 1833.\t35 years.\tSong of joy, or that which remains.\tLack of Zeal.\nPhiladelphia.\t1833 to 1844.\t11 years.\tBrotherly love.\tLove.\nLaodicea.\t1844 to the end.\tTo the End.\tA just people, or judging the people.\tLukewarm.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The messages to the seven churches are prophetical, and cover the entire Christian age. The diagram is designed to show the probable time covered by each. Beginning with A. D. 27, the time of the Saviour’s baptism and the opening of his earthly ministry, the first church, “Ephesus,” meaning desirable, began its history. This covered the lives of the early apostles, and gave way to the next state of the church about the beginning of the second century. This church was called “Smyrna,” meaning myrrh, or sweet-smelling savor, because of the pagan persecutions that beset them. About the year 323 the church was elevated, or lifted above its persecutions, and became popular by the conversion of the emperor Constantine to Christianity. In 538, another change took place, when the bishop of Rome was made head over the churches, and constituted the corrector of heretics. For 1260 years that power bore sway over God’s people, condemning whom it would, and during this time millions were put to death for their adherence to the Bible. The Thyatira church was censured for its worldly policy in suffering some of the Romish teachers to officiate among them. Passing the time when the power of Rome over the church of God was broken, in 1798, the church then entered its time of rejoicing, and received a name signifying song of joy. After the sign of the falling stars appeared (1833), which was to mark the time of the Lord’s coming near, the church passed into that expectant period; and while waiting for the Lord they distributed their goods to the needy, in a brotherly way, as did the apostles of old. Coming to 1844, when the great High Priest in heaven passed into the most holy place for the cleansing of the sanctuary, the investigative judgment opened, and this state of the church is to continue till the Lord comes to gather the faithful of all ages.',
+      },
+    ],
+  },
+  {
     page: 579,
     saw: 'the end of "False Shepherds" (question 14) and the poem under it, "Ask for the Guide Book"',
     paragraphs: [
@@ -1975,5 +2051,95 @@ export const PAGE_READS: readonly PageRead[] = [
         text: 'Though you may teach that the Saviour has died, Claim to be just and appear sanctified,— Still, if the law of the Lord you deny, “Vain your profession,” the Lord will reply.',
       },
     ],
+  },
+];
+
+/** Page turns the page prints otherwise than the indent rule reads them
+ *  (check.ts pageTurnsOf), each seen on the page's crop. */
+export const TURN_KEYS: readonly TurnKey[] = [];
+
+/** Lines inside a paragraph the indent rule reads as set off where the
+ *  page sets them as the paragraph's own, each seen on its crop: the TSV
+ *  lost a line's ellipsis or misplaced its first word, a drop capital's
+ *  tail, or a hymn's lines run on an answer (verse paragraphing, held for
+ *  its own unit). */
+export const INDENT_KEYS: readonly IndentKey[] = [
+  {
+    page: 45,
+    opening: 'and he shall judge among',
+    saw: "crops9/x45.2.png: “. . and he shall judge”, the ellipsis's dots the TSV lost, at the continuation",
+  },
+  {
+    page: 57,
+    opening: '‘any work.',
+    saw: 'crops9/x57.6.png: “any work.”, a mark in the margin read glued to the word',
+  },
+  {
+    page: 70,
+    opening: 'When he shall return',
+    saw: "crops9/x70.10.png: a hymn's line beside its drop capital, run on the answer above (verse paragraphing)",
+  },
+  {
+    page: 70,
+    opening: "We'll work and we’ll wait",
+    saw: "crops9/x70.14.png: a hymn's stanza, run on the answer above (verse paragraphing)",
+  },
+  {
+    page: 203,
+    opening: '"and the people shall',
+    saw: 'crops9/x203.16.png: “and the people”, a mark in the margin read glued to the word',
+  },
+  {
+    page: 362,
+    opening: 'able to graft them',
+    saw: "crops9/x362.6.png: the answer's continuation; the TSV boxes its first word right",
+  },
+  {
+    page: 411,
+    opening: 'When sunlight thro',
+    saw: "crops9/x411.6.png: a hymn's line beside its drop capital, run on the note above (verse paragraphing)",
+  },
+  {
+    page: 411,
+    opening: 'No sickness, no sadness',
+    saw: "crops9/x411.8.png: a hymn's stanza, run on the note above (verse paragraphing)",
+  },
+  {
+    page: 499,
+    opening: 'eg OW blest',
+    saw: 'crops9/x499.8.png: a hymn beside its drop capital, run on the answer above (verse paragraphing)',
+  },
+  {
+    page: 529,
+    opening: 'heaven given among men',
+    saw: "crops9/x529.4.png: the answer's continuation beside the drop capital's tail",
+  },
+  {
+    page: 531,
+    opening: 'e MAZING grace',
+    saw: 'crops9/x531.5.png: a hymn beside its drop capital, run on the answer above (verse paragraphing)',
+  },
+];
+
+/** Paragraph openings the structure check names where the book is wrong by
+ *  a misread first letter, left to the words pass (br1889-words), each seen
+ *  on the page's crop. */
+export const STRUCTURE_KEYS: readonly StructureKey[] = [
+  { page: 138, opening: '“tell you, Nay', saw: 'crops7/p138.png: “I tell you, Nay' },
+  { page: 147, opening: '‘“ [will ransom', saw: 'crops7/p147.png: “I will ransom them' },
+  { page: 153, opening: '“or. it became', saw: 'crops7/p153.png: “For it became him' },
+  { page: 192, opening: '“for this zs', saw: 'crops7/p192.png: “For this is, italic F' },
+  { page: 330, opening: '‘“} will therefore', saw: 'crops7/p330.png: “I will therefore' },
+  { page: 397, opening: '‘“] was in the', saw: 'crops7/p397.png: “I was in the Spirit' },
+  {
+    page: 394,
+    opening: 'a The seat',
+    saw: 'crops7/q394.10.png: The seat of government, a speck above its e',
+  },
+  { page: 451, opening: '“immediately after', saw: 'crops7/p451.png: “Immediately after' },
+  {
+    page: 493,
+    opening: '‘“ Him that',
+    saw: 'crops9/x493.4.png: “Him that hath, the page’s “ read ‘“ (br1889-words)',
   },
 ];

@@ -187,7 +187,8 @@ const OFFSETS = [0, 8, 16, 24, 32, 48, 64];
 
 /** The letters of another reading that hold a paragraph: the pair of a hit
  *  of its first letters and a hit of its last whose span is nearest its
- *  own length. */
+ *  own length; a reading that ends before the paragraph would (a copy
+ *  that lacks the page the paragraph runs on to) holds none of it. */
 const span = (
   own: string,
   other: string,
@@ -207,7 +208,7 @@ const span = (
   );
   const best = pairs.toSorted((left, right) => left.off - right.off)[0];
   if (best) return Option.some({ first: Math.max(0, best.first), last: best.last });
-  if (starts.length === 1)
+  if (starts.length === 1 && (starts[0] ?? 0) + own.length <= other.length + slack)
     return Option.some({
       first: Math.max(0, starts[0] ?? 0),
       last: Math.min(other.length, (starts[0] ?? 0) + own.length),

@@ -104,7 +104,7 @@ describe('the places of relative citations', () => {
     expect(placed.declared.map((entry) => entry.rule)).toEqual(['question']);
   });
 
-  test('carry no chapter over into the next question, nor into a quotation that cites its own', () => {
+  test('carry no chapter over into the next question; a bracket inside a quotation reads from the citation closing it', () => {
     const placed = declared([
       question('1. What did God create?'),
       answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
@@ -113,8 +113,23 @@ describe('the places of relative citations', () => {
         'Gen. 1:1. “And when the dragon [Satan, see verse 9] saw that he was cast unto the earth.” Rev. 12:13.',
       ),
     ]);
-    expect(placed.declared).toEqual([]);
-    expect(placed.unplaced.map((entry) => entry.printed)).toEqual(['verse 3', 'verse 9']);
+    expect(placed.declared).toEqual([
+      { page: 1, printed: 'verse 9', place: 'Revelation 12', rule: 'quoted' },
+    ]);
+    expect(placed.unplaced.map((entry) => entry.printed)).toEqual(['verse 3']);
+  });
+
+  test("place a question's verse by the one chapter the question before cites, when the question holds its words", () => {
+    const placed = declared([
+      question('1. What did God create?'),
+      answer('“In the beginning God created the heaven and the earth.” Gen. 1:1.'),
+      question('2. Was the earth without form and void (verse 2) at first?'),
+      question('3. What did he say of the sabbath (verse 8)?'),
+    ]);
+    expect(placed.declared).toEqual([
+      { page: 1, printed: 'verse 2', place: 'Genesis 1', rule: 'carried' },
+    ]);
+    expect(placed.unplaced.map((entry) => entry.printed)).toEqual(['verse 8']);
   });
 
   test('declare none when the quoted words are not that verse, and none for a chapter of another work', () => {

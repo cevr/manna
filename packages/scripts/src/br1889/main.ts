@@ -3,8 +3,16 @@
  * Circle as a local book folder from its two scans, and with `--check` adds
  * it to a scratch copy of the paragraph database through `manna egw add`
  * and prints the acceptance check's six points (exit 1 when one fails);
- * `--check --book <folder>` runs point 6, the citation check, on a folder
- * built earlier.
+ * `--check --book <folder>` runs point 6, the citation check, and the
+ * page's furniture and art left in the text on a folder built earlier.
+ * The book is the page's text alone: the head and tail pieces are dropped
+ * (each reading's headpiece, the plate above its title with its lettering
+ * and the verse or epigraph set in it, citation and all; and the tailpiece
+ * or mark some readings end with), as are running heads, folios and specks;
+ * the charts (the seventy weeks, the seven seals, the seven churches, the
+ * prophetic periods) are retyped as tables; the unnumbered plates
+ * ("Religions of the World", the diagram 45.11 points to, and "Comparative
+ * Cost of Liquor and Tobacco") are figures, not in the book.
  * Its work folder (scans, OCR cache, book, scratch database) defaults to
  * ~/.cache/manna/br1889, kept across reboots; `--work` moves it. A cold
  * cache takes about 20 minutes to rebuild (four pages at a time, local OCR
@@ -21,11 +29,24 @@ import { Command, Flag } from 'effect/cli';
 import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
-import { buildBook, NOT_READINGS, PROSE_READINGS, type BuiltBook, type OcrPage } from './book.ts';
+import {
+  buildBook,
+  NOT_READINGS,
+  pageSources,
+  PROSE_READINGS,
+  type BuiltBook,
+  type OcrPage,
+} from './book.ts';
 import type { Settlement } from './settle.ts';
 import {
-  leftoverLines,
+  furniturePoint,
+  joinedHeadpiecesOf,
+  answerOpeningsLostOf,
+  structureKeyed,
   leftoversOf,
+  pageTurnsOf,
+  settledRowsLeft,
+  misreadWordsOf,
   pioneerPoint,
   questionSample,
   referencesPoint,
@@ -37,13 +58,18 @@ import {
   type Point,
 } from './check.ts';
 import { outsideAlphabet } from './alphabet.ts';
-import { cropOf } from './crop.ts';
+import { cropOf, linesOfTsv } from './crop.ts';
+import { inkLinesOf } from './indent.ts';
+import { pageFindings } from './page-check.ts';
+import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
 import { numberPages } from './layout.ts';
-import { PAGE_FIXES } from './settled.ts';
+import { INDENT_KEYS, PAGE_FIXES, STRUCTURE_KEYS, TURN_KEYS } from './settled.ts';
+import { SETTLED_WORDS } from './settled-words.ts';
 import {
   ABBYY_B,
   cachedText,
+  pageFile,
   omnipageOf,
   pinned,
   readScan,
@@ -143,6 +169,34 @@ const pagesOf = Effect.fn('br1889.pages')(function* (
   );
 });
 
+/** Each printed page's lines as tesseract's TSV places them, read from the
+ *  cache; a page whose TSV is missing has it made there first, one page at
+ *  a time at low priority. */
+const placedOf = Effect.fn('br1889.placed')(function* (
+  A: readonly OcrPage[],
+  B: readonly OcrPage[],
+  cache: string,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const placed = new Map<number, readonly PlacedLine[]>();
+  for (const source of pageSources(A, B)) {
+    if (source.copy === 'none' || source.art) continue;
+    const png = pageFile(cache, source.copy, 'png', source.pdfPage);
+    const tsv = pageFile(cache, source.copy, 'tsv', source.pdfPage);
+    if (!(yield* fs.exists(png).pipe(Effect.orElseSucceed(() => false)))) continue;
+    if (!(yield* fs.exists(tsv).pipe(Effect.orElseSucceed(() => false)))) {
+      yield* fs
+        .makeDirectory(tsv.slice(0, tsv.lastIndexOf('/')), { recursive: true })
+        .pipe(Effect.orDie);
+      yield* run('nice', ['-n', '15', 'tesseract', png, tsv.slice(0, -4), 'tsv'], {
+        OMP_THREAD_LIMIT: '1',
+      });
+    }
+    placed.set(source.page, linesOfTsv(yield* fs.readFileString(tsv).pipe(Effect.orDie)));
+  }
+  return placed;
+});
+
 /** The four readings the citation check holds the book's citations
  *  against: each copy's tesseract and Vision text of a printed page and of the
  *  next, found by the copy's own running heads. */
@@ -192,6 +246,7 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
   readonly backOcr: string;
   readonly scanSha: string;
   readonly readings: ReadingsOf;
+  readonly placed: ReadonlyMap<number, readonly PlacedLine[]>;
 }) {
   const fs = yield* FileSystem.FileSystem;
   const scratch = `${input.work}/scratch/egw-paragraphs.db`;
@@ -237,7 +292,17 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       backOcr: input.backOcr,
       paragraphs: input.book.paragraphs,
     }),
-    structurePoint(input.book, NOT_READINGS, PROSE_READINGS),
+    structurePoint(
+      input.book,
+      NOT_READINGS,
+      PROSE_READINGS,
+      STRUCTURE_KEYS,
+      pageFindings(
+        input.book.paragraphs,
+        (page) => inkLinesOf(input.placed.get(page) ?? []),
+        INDENT_KEYS,
+      ),
+    ),
     referencesPoint({
       book: input.book,
       links,
@@ -312,14 +377,40 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       ].join('\n'),
     )
     .pipe(Effect.orDie);
+  yield* fs
+    .writeFileString(
+      `${input.report}/dropped.md`,
+      [
+        "# Paragraphs left out as the page's art and margins",
+        '',
+        ...input.book.dropped.map(
+          (entry) => `- p.${String(entry.page)} ${entry.kind}: ${entry.text.replace(/\s+/g, ' ')}`,
+        ),
+        '',
+      ].join('\n'),
+    )
+    .pipe(Effect.orDie);
   yield* Console.log(
-    `wrote ${input.report}/sample.md, ${input.report}/settled-sample.md and ${input.report}/alphabet.md`,
+    `wrote ${input.report}/sample.md, ${input.report}/settled-sample.md, ${input.report}/alphabet.md and ${input.report}/dropped.md`,
   );
   return (
     points.every((point) => point.ok) &&
     input.book.sources.every((source) => source.copy !== 'none')
   );
 });
+
+/** A paragraph of a book folder's paragraphs.jsonl, as the page checks
+ *  read it. */
+const decodeHeld = Schema.decodeUnknownSync(
+  Schema.fromJsonString(
+    Schema.Struct({
+      page: Schema.Finite,
+      kind: Schema.String,
+      text: Schema.String,
+      level: Schema.optional(Schema.Finite),
+    }),
+  ),
+);
 
 /** Points 6 and the furniture count of point 2 over a book folder built
  *  earlier: added to a scratch copy of the paragraph database, its citations
@@ -350,26 +441,54 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
   const verseOf = (book: number, chapter: number, at: number) =>
     kjvText.get(book, chapter, at)?.text ?? '';
   const cache = `${work}/cache`;
-  const readings = readingsOfPages(
-    yield* pagesOf(SCAN_A, cache, []),
-    yield* pagesOf(SCAN_B, cache, []),
-  );
+  const scansA = yield* pagesOf(SCAN_A, cache, []);
+  const scansB = yield* pagesOf(SCAN_B, cache, []);
+  const readings = readingsOfPages(scansA, scansB);
+  const placed = yield* placedOf(scansA, scansB, cache);
   const point = citationPoint(
     db,
     (book, chapter, at) => Boolean(verse.get(book, chapter, at)),
     verseOf,
     readings,
   );
-  const leftovers = leftoversOf(readStored(db, CODE));
+  const stored = readStored(db, CODE);
+  const kjvWords = new Set(
+    bibleDb
+      .query<{ text: string }, []>("SELECT text FROM verses WHERE version_code = 'KJV'")
+      .all()
+      .flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? []),
+  );
+  const turns = pageTurnsOf(stored, (page) => placed.get(page) ?? [], TURN_KEYS);
+  const held = (yield* fs.readFileString(`${folder}/paragraphs.jsonl`).pipe(Effect.orDie))
+    .split('\n')
+    .filter((line) => line.trim().length > 0)
+    .map((line) => decodeHeld(line));
+  const page = pageFindings(held, (at) => inkLinesOf(placed.get(at) ?? []), INDENT_KEYS);
+  const leftovers = structureKeyed(
+    [
+      ...page.leftovers,
+      ...leftoversOf(stored),
+      ...answerOpeningsLostOf(stored, readings),
+      ...joinedHeadpiecesOf(stored, readings),
+      ...misreadWordsOf(stored, readings, kjvWords),
+      ...settledRowsLeft(stored, SETTLED_WORDS),
+      ...turns.leftovers,
+    ],
+    STRUCTURE_KEYS,
+  );
   db.close();
   bibleDb.close();
-  yield* Console.log(
-    `2. structure, the page's furniture: ${said(leftovers.length === 0, 'ok', 'FAILED')}`,
-  );
-  for (const line of leftoverLines(leftovers)) yield* Console.log(`   ${line}`);
+  const furniture = furniturePoint(leftovers, {
+    cache,
+    pages: [...scansA, ...scansB].filter((scan) => scan.text.length > 0).length,
+    turns,
+  });
+  yield* Console.log(`2. structure, the page's furniture: ${said(furniture.ok, 'ok', 'FAILED')}`);
+  for (const line of furniture.lines) yield* Console.log(`   ${line}`);
+  for (const line of page.lines) yield* Console.log(`   ${line}`);
   yield* Console.log(`6. ${point.title}: ${said(point.ok, 'ok', 'FAILED')}`);
   for (const line of point.lines) yield* Console.log(`   ${line}`);
-  return point.ok && leftovers.length === 0;
+  return point.ok && furniture.ok;
 });
 
 const check = Flag.Boolean('check').pipe(
@@ -389,7 +508,9 @@ const bookFlag = Flag.String('book').pipe(
   Flag.optional,
 );
 const reportFlag = Flag.String('report').pipe(
-  Flag.withDescription('Folder for sample.md and settled-sample.md (default: the work folder)'),
+  Flag.withDescription(
+    'Folder for sample.md, settled-sample.md, alphabet.md and dropped.md (default: the work folder)',
+  ),
   Flag.optional,
 );
 
@@ -487,9 +608,12 @@ const command = Command.make(
         )
         .all();
       const bible = bibleOf(kjv);
+      const placed = yield* placedOf(A, B, cache);
       const book = buildBook({
+        placed,
         bible,
         kjvWords: new Set(kjv.flatMap((row) => row.text.toLowerCase().match(/[a-z]+/g) ?? [])),
+        readings: readingsOfPages(A, B),
         meta: metaOf([], 0),
         A,
         B,
@@ -522,6 +646,7 @@ const command = Command.make(
         backOcr: `${A[1]?.text ?? ''}\n${A[1]?.vision ?? ''}`,
         scanSha: scanA.sha256,
         readings: readingsOfPages(A, B),
+        placed,
       });
       bibleDb.close();
       if (!ok) return yield* SourceError.make({ message: 'a check failed' });

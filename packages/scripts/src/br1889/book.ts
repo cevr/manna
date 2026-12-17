@@ -6,7 +6,17 @@
  * (`@manna/core/local-book`) and the report the check prints.
  */
 
-import { settleAlphabet } from './alphabet.ts';
+import { settleAlphabet, settleWords, type SettledWord } from './alphabet.ts';
+import {
+  continuationOf,
+  inkLinesOf,
+  insideLines,
+  placeLines,
+  runOnsOf,
+  splitAtIndent,
+} from './indent.ts';
+import { inPrintOrder, turnOf, type PlacedLine } from './turns.ts';
+import type { ReadingsOf } from './cite-check.ts';
 import {
   placeOf,
   type Bible,
@@ -20,7 +30,14 @@ import { CONTENTS, type ContentsEntry } from './contents.ts';
 import { correctQuotes, type QuoteFix } from './quotes.ts';
 import { declarePlaces, type Declared, type Unplaced } from './places.ts';
 import { prefaceOf, TITLE_PAGES } from './front.ts';
-import { bookPages, numberPages, type BookPage, type PageSource, type ScanPage } from './layout.ts';
+import {
+  bodyLines,
+  bookPages,
+  numberPages,
+  type BookPage,
+  type PageSource,
+  type ScanPage,
+} from './layout.ts';
 import {
   settleParagraph,
   type Look,
@@ -29,12 +46,13 @@ import {
   type Settlement,
   type VerseText,
 } from './settle.ts';
-import { dropCaptions, type DroppedCaption } from './captions.ts';
+import { dropCaptions, dropHeadpieces, type DroppedCaption } from './captions.ts';
 import { mendOpening, wordCountsOf, type WordCounts } from './opening.ts';
 import { said } from './check.ts';
 import {
   BREAK_LOOKS,
   CITATION_LOOKS,
+  INDENT_KEYS,
   LINE_FIXES,
   MISMATCH_LOOKS,
   PLACE_LOOKS,
@@ -78,6 +96,9 @@ export interface BookInput {
   readonly A: readonly OcrPage[];
   readonly B: readonly OcrPage[];
   readonly abbyyB: string;
+  /** Each printed page's lines as tesseract's TSV places them: where the
+   *  page sets its first line off or runs it on. */
+  readonly placed: ReadonlyMap<number, readonly PlacedLine[]>;
   readonly verseText: VerseText;
   /** The KJV as the tool's reader asks it, so places are declared only for
    *  the relative citations `manna egw add` would leave unlinked. */
@@ -85,6 +106,10 @@ export interface BookInput {
   /** Every word of the KJV, lower-cased: the words a Scripture quotation's
    *  misread word is corrected to only when it is none of them. */
   readonly kjvWords: ReadonlySet<string>;
+  /** Each copy's tesseract and Vision text of a printed page and the next:
+   *  a misread word left in the finished text is settled by them, as the
+   *  check holds it (the other readings of the page settle it first). */
+  readonly readings: ReadingsOf;
 }
 
 /** A reading of the contents as built: how many questions it has. */
@@ -110,6 +135,11 @@ export interface BuiltBook {
   readonly fixes: readonly NumberFix[];
   /** Misread words of Scripture quotations set to the verse's word. */
   readonly quoteFixes: readonly QuoteFix[];
+  /** Words no English the book knows holds, set to the word most of the
+   *  page's other readings print, each with its page: those the finished
+   *  book prints (a paragraph later dropped, or a word a later pass reset,
+   *  is not one). */
+  readonly settledWords: readonly (SettledWord & { readonly page: number })[];
   /** Text fixes whose wrong text no paragraph on their page holds. */
   readonly unusedFixes: readonly TextFix[];
   /** Line fixes whose wrong line no page holds. */
@@ -154,7 +184,7 @@ export const PROSE_READINGS: ReadonlyMap<string, string> = new Map([
   ],
 ]);
 
-const textOf = (
+const pageTextOf = (
   pages: ReadonlyMap<number, OcrPage>,
   pdfPage: number,
   kind: 'text' | 'vision' | 'omnipage',
@@ -170,8 +200,15 @@ const copyText = (places: Places, copy: BookPage['copy']): ReadonlyMap<number, O
   return places.b;
 };
 
-/** The other readings of the printed page `page` and the one after it. */
+/** The other readings of the printed page `page` and the one after it,
+ *  each page without its running head and folio, so a paragraph carried
+ *  over the turn reads on in them as in the book. */
 const othersFor = (input: BookInput, places: Places, page: number): readonly OtherReading[] => {
+  const textOf = (
+    pages: ReadonlyMap<number, OcrPage>,
+    pdfPage: number,
+    kind: 'text' | 'vision' | 'omnipage',
+  ) => bodyLines(pageTextOf(pages, pdfPage, kind)).join('\n');
   const here = [page, page + 1].flatMap((number) =>
     Option.toArray(Option.fromUndefinedOr(places.byPage.get(number))),
   );
@@ -227,7 +264,7 @@ interface Places {
 const visionOf = (places: Places, page: number): string =>
   Option.match(Option.fromUndefinedOr(places.byPage.get(page)), {
     onNone: () => '',
-    onSome: (at) => textOf(copyText(places, at.copy), at.pdfPage, 'vision'),
+    onSome: (at) => pageTextOf(copyText(places, at.copy), at.pdfPage, 'vision'),
   });
 
 /** Where each reading starts among the lines: after its title, found in a
@@ -270,7 +307,9 @@ const explainBreak = (found: QuestionBreak): ExplainedBreak => {
 };
 
 /** The transcription with each page read again in its place; a read no
- *  paragraph's page takes is returned. */
+ *  paragraph's page takes is returned. A page with no paragraph of its own
+ *  whose print OCR ran into the paragraph before (`from`) cuts that
+ *  paragraph there and follows it. */
 const readPages = <P extends LocalParagraph & { readonly reading: string }>(
   paragraphs: readonly P[],
   reads: readonly PageRead[],
@@ -278,20 +317,32 @@ const readPages = <P extends LocalParagraph & { readonly reading: string }>(
   let out: (LocalParagraph & { readonly reading: string })[] = [...paragraphs];
   const unused: PageRead[] = [];
   for (const read of reads) {
-    const at = out.findIndex((paragraph) => paragraph.page === read.page);
-    const first = out[at];
-    if (!first) {
+    const own = out.findIndex((paragraph) => paragraph.page === read.page);
+    const cut = Option.match(Option.fromUndefinedOr(read.from), {
+      onNone: () => -1,
+      onSome: (from) =>
+        out.findLastIndex(
+          (paragraph) => paragraph.page < read.page && paragraph.text.includes(from),
+        ),
+    });
+    const at = Math.max(own, cut + 1);
+    const first = out[own] ?? out[cut];
+    if (!first || (own < 0 && cut < 0)) {
       unused.push(read);
       continue;
     }
     const fresh = read.paragraphs.map((paragraph) => ({
-      page: read.page,
+      page: paragraph.page ?? read.page,
       kind: paragraph.kind,
       text: paragraph.text,
       reading: first.reading,
     }));
+    const before = out.slice(0, at);
+    const held = out[cut];
+    if (own < 0 && held && read.from)
+      before[cut] = { ...held, text: held.text.slice(0, held.text.indexOf(read.from)).trimEnd() };
     out = [
-      ...out.slice(0, at),
+      ...before,
       ...fresh,
       ...out.slice(at).filter((paragraph) => paragraph.page !== read.page),
     ];
@@ -365,6 +416,50 @@ const applyFixes = <P extends LocalParagraph>(
     out[here] = { ...found, ...placed, ...place, text };
   }
   return { paragraphs: out, unused };
+};
+
+/** A reading's lines with the next reading's headpiece taken off: every
+ *  line on the page the next reading's title stands on, before the title
+ *  (the plate's lettering, picture and verse, the next reading's first
+ *  page opening under its plate), save a quotation and its citation OCR
+ *  read above the title (`carried`), which the next reading prints under
+ *  its first question. */
+export const headpieceOf = (own: readonly PageLine[], titlePage: number, page: number) => {
+  const at = own.findIndex((line) => line.page === titlePage && line.page > page);
+  if (at < 0) return { kept: own, plate: [], carried: [] };
+  const tail = own.slice(at);
+  const open = tail.findIndex((line) => /^\W{0,3}[“"‘]{1,2}\s?[A-Z]/.test(line.text));
+  const run = quotationFrom(tail, open);
+  const carried = run.filter(() => run.some((line) => CITED.test(line.text)));
+  return {
+    kept: own.slice(0, at),
+    plate: tail.filter((line) => !carried.includes(line) && line.text.trim().length > 0),
+    carried,
+  };
+};
+
+/** The lines from `open` to the blank line after it, none when `open`
+ *  is -1. */
+const quotationFrom = (lines: readonly PageLine[], open: number): readonly PageLine[] => {
+  if (open < 0) return [];
+  const blank = lines.findIndex((line, index) => index > open && line.text.trim().length === 0);
+  if (blank < 0) return lines.slice(open);
+  return lines.slice(open, blank);
+};
+
+/** A line that cites a chapter and verse ("joy.’? Eccl.2:10, …"). */
+const CITED = /\b(?:[1-3I] )?[A-Z][a-z]+\.?\s?\d{1,3}\s?:\s?\d{1,3}/;
+
+/** A reading's lines with the lines carried from before its title set
+ *  after its first question. */
+export const underFirstQuestion = (
+  own: readonly PageLine[],
+  carried: readonly PageLine[],
+): readonly PageLine[] => {
+  if (carried.length === 0) return own;
+  const asked = own.findIndex((line) => /\?\s*$/.test(line.text));
+  if (asked < 0) return [...carried, ...own];
+  return [...own.slice(0, asked + 1), ...carried, ...own.slice(asked + 1)];
 };
 
 /** A reading's lines without the next reading's title at their end: the
@@ -447,17 +542,83 @@ const capitalisedIn = (paragraphs: readonly LocalParagraph[]): ReadonlySet<strin
     ),
   );
 
-/** The paragraphs without one that is only a book's name the paragraph
- *  before cites ("Prov." after "… troubles.” Prov. 21:23."): the name a
+/** The paragraphs without a speck standing alone (".", no letter or
+ *  digit), nor one that is only a book's name the paragraph before cites ("Prov." after "… troubles.” Prov. 21:23."): the name a
  *  misread copy of the citation left on its own line once the citation was
  *  settled. */
 export const dropLoneNames = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] =>
   paragraphs.filter((paragraph, index) => {
+    if (!/[A-Za-z0-9]/.test(paragraph.text)) return false;
     const name = /^((?:[1-3] )?[A-Z][a-z]{1,12})\.?$/.exec(paragraph.text.trim())?.[1] ?? '';
     if (paragraph.kind === 'heading' || name.length === 0) return true;
     if (Option.isNone(placeOf(`${name} 1`))) return true;
     return !(paragraphs[index - 1]?.text ?? '').includes(`${name}.`);
   });
+
+/** A paragraph's opening citation and its stop ("Verse 17. The reader …"). */
+const CITATION_OPENING =
+  /^((?:(?:[1-3] )?[A-Z][a-z]+\.?\s+\d{1,3}(?::\d{1,3})?|[Vv]erses?\s+\d{1,3})(?:\s?[-–,]\s?\d{1,3})*)\.+(?=\s|$)/;
+
+/** A citation standing alone as a paragraph ("Verse 3."). */
+const LONE_CITATION =
+  /^((?:(?:[1-3] )?[A-Z][a-z]+\.?\s+)?(?:[Vv]erses?\s+)?\d{1,3}(?::\d{1,3})?(?:\s?[-–,]\s?\d{1,3})*)\.?$/;
+
+/** The paragraphs without a citation printed once that OCR read twice: a
+ *  paragraph that is only a citation the paragraph before already ends
+ *  with, specks and all ("… the Lamb.” Verse 3 y sing Ss S" / "Verse 3."),
+ *  the specks after it in the paragraph before taken off. */
+export const dropRepeatedCitations = <P extends LocalParagraph>(
+  paragraphs: readonly P[],
+): readonly P[] =>
+  paragraphs.reduce<P[]>((out, paragraph) => {
+    const cited = LONE_CITATION.exec(paragraph.text.trim())?.[1] ?? '';
+    const last = out.at(-1);
+    const at = (last?.text ?? '').lastIndexOf(cited);
+    const rest = last?.text.slice(at + cited.length) ?? '';
+    if (
+      !last ||
+      cited.length === 0 ||
+      at < 0 ||
+      paragraph.kind === 'heading' ||
+      !/^\.?(?:\s+\S{1,4}){0,4}$/.test(rest)
+    ) {
+      out.push(paragraph);
+      return out;
+    }
+    out[out.length - 1] = { ...last, text: `${last.text.slice(0, at + cited.length)}.` };
+    return out;
+  }, []);
+
+/** The paragraphs with a citation OCR set apart joined to the quotation it
+ *  closes: a paragraph that opens with a citation and its stop ("Verse 6.",
+ *  "Verse 17. The reader will notice …") after one of its kind that ends on
+ *  its quotation's closing mark with no citation; specks after a citation
+ *  standing alone ("Verse 21... oan") go. */
+export const joinCitationLines = <P extends LocalParagraph>(
+  paragraphs: readonly P[],
+): readonly P[] =>
+  paragraphs.reduce<P[]>((out, paragraph) => {
+    const last = out.at(-1);
+    const opening = CITATION_OPENING.exec(paragraph.text);
+    if (
+      !last ||
+      !opening ||
+      last.kind !== paragraph.kind ||
+      (last.kind !== 'answer' && last.kind !== 'note') ||
+      !/[”’"]$/.test(last.text)
+    ) {
+      out.push(paragraph);
+      return out;
+    }
+    const rest = paragraph.text.slice(opening[0].length).trim();
+    const text = said(
+      /^[^\sA-Za-z]*[a-z]{0,3}$/.test(rest),
+      `${opening[1] ?? ''}.`,
+      paragraph.text.trim(),
+    );
+    out[out.length - 1] = { ...last, text: `${last.text} ${text}` };
+    return out;
+  }, []);
 
 /** Every reading's paragraphs settled against the other readings, in order. */
 const settleAll = (
@@ -518,11 +679,13 @@ const settleAll = (
 const tidy = (text: string): string =>
   text
     .replace(/\?\s*[—–~*-]+[.,]?$/, '?')
+    .replace(/(\d\.)\s+[a-z]$/, '$1')
     .replace(
       /([”’"'.?!:])\s+(?:[{}\\%+»_|]+|1[%'])\s*(?=(?:[1-3I]\s?)?[A-Z][a-z]+\.?\s?\d)/g,
       '$1 ',
     )
     .replace(/\s\?\*[’?](?=\s+(?:[1-3I]\s)?[A-Z][a-z]+\.?\s?\d)/g, '?”')
+    .replace(/([”’][.,]?)\s+[“"‘]\s?(?=(?:[1-3I]\s)?[A-Z][a-z]+\.?\s?\d)/g, '$1 ')
     .replace(/(?<![A-Za-z])([A-Z][a-z]{1,6}\.)(?=\d{1,3}:\d)/g, '$1 ')
     .replace(/\s?\?\?\?(?=\s|$)/g, '?”')
     .replace(/\.[’”]?\?\?(?=\s)/g, '.”')
@@ -612,7 +775,7 @@ const mendNames = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly
 const endAsking = (kind: LocalParagraph['kind'], text: string): string => {
   if (kind !== 'question') return text;
   return text
-    .replace(/^(\d{1,2})\.\s+[^\w\s]{1,2}\s+\1\.\s/, '$1. ')
+    .replace(/^(\d{1,3})\s?\.[^\s\w]?\s+(?:\S{1,4}\s+)?\1\s?\.[^\s\w]*\s*/, '$1. ')
     .replace(/(?<=\s)[|_}{#~<>@=+]+\s/g, '')
     .replace(/([a-z])[_‘“]([a-z])/g, '$1 $2')
     .replace(/\?(?:P|[^\w\s]|\s)+$/, (found) => {
@@ -652,6 +815,43 @@ const mendFirst = (
       return out;
     }, []);
 
+/** The pages each word of the book's paragraphs stands on, lower-cased: a
+ *  word a misreading made stands on one page and is none of the KJV's; the
+ *  word it is set to is printed elsewhere or is the KJV's. */
+const wordPagesIn = (
+  paragraphs: readonly LocalParagraph[],
+): ReadonlyMap<string, ReadonlySet<number>> => {
+  const pages = new Map<string, Set<number>>();
+  for (const paragraph of paragraphs)
+    for (const word of paragraph.text.toLowerCase().match(/[a-z]+/g) ?? [])
+      pages.set(word, (pages.get(word) ?? new Set<number>()).add(paragraph.page));
+  return pages;
+};
+
+/** Where each printed page's text comes from, as the build lays it out:
+ *  a copy and its scanned page, or none. */
+export const pageSources = (A: readonly ScanPage[], B: readonly ScanPage[]) =>
+  bookPages({ A, B }, PAGE_FIXES, { first: 1, last: LAST_PAGE, minLetters: MIN_LETTERS }).sources;
+
+/** Where a page's lines sit, and its continuation indent: read from the
+ *  lines that open no block (none after a blank line) and hold a long
+ *  run of letters. */
+const placedPage = (lines: readonly string[], placed: readonly PlacedLine[]) => {
+  const at = placeLines(lines, inkLinesOf(placed));
+  const lefts = [...at]
+    .filter(
+      ([index]) =>
+        index > 0 &&
+        (lines[index - 1] ?? '').length > 0 &&
+        (lines[index] ?? '').replace(/[^A-Za-z]/g, '').length >= 25,
+    )
+    .map(([, place]) => place.left);
+  return Option.match(continuationOf(lefts), {
+    onNone: () => ({ at }),
+    onSome: (continuation) => ({ at, continuation }),
+  });
+};
+
 /** The book from its readings. */
 export const buildBook = (input: BookInput): BuiltBook => {
   const laid = bookPages({ A: input.A, B: input.B }, PAGE_FIXES, {
@@ -659,7 +859,31 @@ export const buildBook = (input: BookInput): BuiltBook => {
     last: LAST_PAGE,
     minLetters: MIN_LETTERS,
   });
-  const lined = fixLines(laid.pages, LINE_FIXES);
+  const firsts = new Set(CONTENTS.map((entry) => entry.page));
+  const lineFixed = fixLines(
+    laid.pages.map((page) => ({
+      ...page,
+      lines: Option.match(
+        Option.liftPredicate(page.page, (at) => firsts.has(at)),
+        {
+          onNone: () => page.lines,
+          onSome: (at) => inPrintOrder(page.lines, input.placed.get(at) ?? []),
+        },
+      ),
+    })),
+    LINE_FIXES,
+  );
+  const lined = {
+    ...lineFixed,
+    pages: lineFixed.pages.map((page) => ({
+      ...page,
+      turn: turnOf(
+        input.placed.get(page.page) ?? [],
+        page.lines.find((line) => line.replace(/[^A-Za-z]/g, '').length >= 8) ?? '',
+      ),
+      ...placedPage(page.lines, input.placed.get(page.page) ?? []),
+    })),
+  };
   const bOf = new Map<number, number>();
   for (const [pdfPage, page] of numberPages(input.B, PAGE_FIXES.B))
     if (!bOf.has(page)) bOf.set(page, pdfPage);
@@ -679,11 +903,21 @@ export const buildBook = (input: BookInput): BuiltBook => {
     lined.pages.filter((page) => page.page >= FIRST_READING_PAGE && page.page < 585),
   );
   const starts = startsOf(lines, body, places);
+  const split = body.map((reading, index) =>
+    headpieceOf(
+      trimTitle(
+        lines.slice(starts[index]?.start ?? 0, starts[index + 1]?.start ?? lines.length),
+        Option.fromUndefinedOr(body[index + 1]),
+      ),
+      Option.match(Option.fromUndefinedOr(starts[index + 1]), {
+        onNone: () => 0,
+        onSome: (next) => Number(next.titled) * (lines[next.start - 1]?.page ?? 0),
+      }),
+      reading.page,
+    ),
+  );
   const transcribed = body.map((reading, index) => {
-    const own = trimTitle(
-      lines.slice(starts[index]?.start ?? 0, starts[index + 1]?.start ?? lines.length),
-      Option.fromUndefinedOr(body[index + 1]),
-    );
+    const own = underFirstQuestion(split[index]?.kept ?? [], split[index - 1]?.carried ?? []);
     const pages = [...new Set(own.map((line) => line.page))];
     const hints = questionHints(
       pages.flatMap((page) =>
@@ -736,14 +970,15 @@ export const buildBook = (input: BookInput): BuiltBook => {
   const front = [
     ...TITLE_PAGES,
     ...prefaceOf(
-      [3, 4].map((pdfPage) => textOf(places.a, pdfPage, 'text')),
+      [3, 4].map((pdfPage) => pageTextOf(places.a, pdfPage, 'text')),
       vocabulary,
     ),
   ];
   const reread = readPages(paragraphs, PAGE_READS);
   const fixed = applyFixes(stripRunningHeads(reread.paragraphs), TEXT_FIXES);
   const captions = dropCaptions(fixed.paragraphs, vocabulary);
-  const settled = settleAll(input, places, joinBroken(captions.paragraphs));
+  const plates = dropHeadpieces(captions.paragraphs, vocabulary);
+  const settled = settleAll(input, places, joinBroken(plates.paragraphs));
   const spelled = (paragraph: LocalParagraph): string => {
     if (paragraph.kind !== 'question') return paragraph.text;
     const readings = [paragraph.page, paragraph.page + 1].flatMap((page) =>
@@ -777,17 +1012,40 @@ export const buildBook = (input: BookInput): BuiltBook => {
         ),
     ).map((look) => `quotation look p.${String(look.page)} ${look.cited}`),
   ];
+  const pagesOf = wordPagesIn(settled.paragraphs);
+  const kjv = (word: string) => input.kjvWords.has(word.toLowerCase());
+  const misread = (word: string) => !kjv(word) && pagesOf.get(word.toLowerCase())?.size === 1;
+  const known = (word: string) => kjv(word) || pagesOf.has(word.toLowerCase());
+  const words: (SettledWord & { readonly page: number })[] = [];
+  const worded = (paragraph: LocalParagraph): string => {
+    const text = spelled(paragraph);
+    if (paragraph.kind === 'table' || paragraph.kind === 'heading') return text;
+    const result = settleWords(
+      text,
+      othersFor(input, places, paragraph.page).map((other) => other.text),
+      misread,
+      known,
+    );
+    words.push(...result.settled.map((word) => ({ ...word, page: paragraph.page })));
+    return result.text;
+  };
   const after = applyFixes(
     mendNames(
       settled.paragraphs.map((paragraph) => ({
         ...paragraph,
-        text: endAsking(paragraph.kind, tidy(spelled(paragraph))),
+        text: endAsking(paragraph.kind, tidy(worded(paragraph))),
       })),
     ),
     fixed.unused,
   );
+  const inkOf = (page: number) => inkLinesOf(input.placed.get(page) ?? []);
+  const parted = splitAtIndent(
+    after.paragraphs,
+    runOnsOf(after.paragraphs, insideLines(after.paragraphs, inkOf), INDENT_KEYS),
+    'note',
+  );
   const placed = declarePlaces(
-    [...front, ...dropLoneNames(after.paragraphs)],
+    [...front, ...joinCitationLines(dropRepeatedCitations(dropLoneNames(parted)))],
     input.bible,
     input.verseText,
     PLACE_LOOKS,
@@ -800,9 +1058,29 @@ export const buildBook = (input: BookInput): BuiltBook => {
       sources,
     ),
   );
+  const quotedParagraphs = quoted.map((entry) => entry.paragraph);
+  const finalPages = wordPagesIn(quotedParagraphs);
+  const settledLast = quotedParagraphs.map((paragraph) => {
+    if (paragraph.kind === 'table' || paragraph.kind === 'heading') return paragraph;
+    const result = settleWords(
+      paragraph.text,
+      input.readings(paragraph.page).map((reading) => `${reading.text}\n${reading.next}`),
+      (word) => !kjv(word) && finalPages.get(word.toLowerCase())?.size === 1,
+      (word) => kjv(word) || finalPages.has(word.toLowerCase()),
+    );
+    words.push(...result.settled.map((word) => ({ ...word, page: paragraph.page })));
+    return { ...paragraph, text: result.text };
+  });
   return {
-    paragraphs: quoted.map((entry) => entry.paragraph),
+    paragraphs: settledLast,
     quoteFixes: quoted.flatMap((entry) => entry.fixes),
+    settledWords: words.filter((word) =>
+      settledLast.some(
+        (paragraph) =>
+          paragraph.page === word.page &&
+          new RegExp(String.raw`(?<![A-Za-z])${word.to}(?![A-Za-z])`).test(paragraph.text),
+      ),
+    ),
     declared: placed.declared,
     unplaced: placed.unplaced,
     sources: laid.sources,
@@ -817,7 +1095,19 @@ export const buildBook = (input: BookInput): BuiltBook => {
     unusedFixes: after.unused,
     unusedLines: lined.unused,
     unusedLooks,
-    dropped: captions.dropped,
+    dropped: [
+      ...split.flatMap((entry) =>
+        Option.toArray(
+          Option.map(Option.fromUndefinedOr(entry.plate[0]), (first) => ({
+            page: first.page,
+            text: entry.plate.map((line) => line.text.trim()).join(' '),
+            kind: 'headpiece' as const,
+          })),
+        ),
+      ),
+      ...captions.dropped,
+      ...plates.dropped,
+    ],
     settlements: settled.settlements,
     mismatches: settled.mismatches.map((mismatch) => ({
       ...mismatch,
