@@ -7,9 +7,7 @@ import { expect, it } from 'effect-bun-test';
 import { compileDefines, compilePlugins, onnxNativeDir } from '../../scripts/compile.js';
 
 const cli = new URL('../../', import.meta.url).pathname.replace(/\/$/u, '');
-const models = Config.String('BIBLE_MODEL_CACHE').pipe(
-  Config.orElse(() => Config.String('HOME').pipe(Config.map((home) => `${home}/.bible/models`))),
-);
+const models = Config.String('HOME').pipe(Config.map((home) => `${home}/.bible/models`));
 
 it.scoped(
   'a compiled binary loads the embedding model and embeds a text, as find and search do',
