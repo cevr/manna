@@ -53,6 +53,7 @@ export const TiesJson = Schema.Struct({
       ...VerseJson,
       text: Schema.String,
       kind: Schema.Literal('together'),
+      passage: Schema.Boolean,
       paragraphs: Schema.Int,
       authors: Schema.Array(Schema.String),
       sources: Schema.Array(SourceJson),
@@ -72,6 +73,7 @@ const tieJson = (tie: Tie) => ({
   ...verseJson(tie.key),
   text: tie.text,
   kind: tie.kind,
+  passage: tie.passage,
   paragraphs: tie.paragraphs,
   authors: tie.authors,
   sources: tie.sources,
@@ -92,21 +94,28 @@ export const sourceLines = (source: TieSource): readonly string[] => [
   `     "${source.excerpt}"`,
 ];
 
+const passageMark = (tie: Tie) => {
+  if (tie.passage) return ', same passage';
+  return '';
+};
+
 /** One tie as a block of plain lines: its place and reference, the paragraphs and authors that
- *  make it, the verse, then its sources. */
+ *  make it (marked when it is in the asked verse's own passage), the verse, then its sources. */
 export const tieLines = (tie: Tie, at: number): readonly string[] => [
-  `${at + 1}. ${tie.reference}  (${tie.kind}: ${plural(tie.paragraphs, 'paragraph')}, ${plural(tie.authors.length, 'author')})`,
+  `${at + 1}. ${tie.reference}  (${tie.kind}${passageMark(tie)}: ${plural(tie.paragraphs, 'paragraph')}, ${plural(tie.authors.length, 'author')})`,
   `   ${tie.text}`,
   ...tie.sources.flatMap(sourceLines),
 ];
 
-const HELP = `The verses the pioneers cite beside a verse: two verses cited in one paragraph of a book the pioneer line keeps (packages/core/src/pioneer-line/books.json), most paragraphs first. The Bible's own cross-references are not read.
+const HELP = `The verses the pioneers cite beside a verse: two verses cited in one paragraph of a book the pioneer line keeps (packages/core/src/pioneer-line/books.json). The Bible's own cross-references are not read.
 
-A range ("Hebrews 8:1-2") is read as its verses: a paragraph citing any of them counts once, and no tie points inside the range. Each tie shows how many paragraphs and distinct authors make it, and up to three sources, best first: the ref code, the book and its author, the year, and the sentences that hold the two citations. A periodical page filed under two authors' books is one source.
+The order: ties many pioneers agree on first, those more distinct authors make before fewer, and among equals the larger vote. A paragraph's vote is one over how many verses it cites, and a quarter of that when it names the pair only inside one citation such as "14:6-12". Ties in the asked verse's own passage (its chapter, at most 9 verses away) come after the others and are marked "same passage"; ties one author or one paragraph makes come last. Each counts within --limit.
+
+A range ("Hebrews 8:1-2") is read as its verses: a paragraph citing any of them counts once, and no tie points inside the range. Each tie shows how many paragraphs and distinct authors make it, and up to three sources, best first (a source that is more than a citation list before one that is only that): the ref code, the book and its author, the year, and the sentences that hold the two citations. A periodical page filed under two authors' books is one source.
 
 It reads the pioneer index \`manna find --build\` builds and never builds it.
 
---json prints {"reference": "Daniel 8:14", "verses": [{"book": 27, "chapter": 8, "verse": 14}], "ties": [{"reference": "Revelation 14:12", "book": 66, "chapter": 14, "verse": 12, "text": string, "kind": "together", "paragraphs": number, "authors": [string], "sources": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null, "excerpt": string}]}]}, best first.`;
+--json prints {"reference": "Daniel 8:14", "verses": [{"book": 27, "chapter": 8, "verse": 14}], "ties": [{"reference": "Revelation 14:12", "book": 66, "chapter": 14, "verse": 12, "text": string, "kind": "together", "passage": boolean, "paragraphs": number, "authors": [string], "sources": [{"ref": string, "filed": [{"code": string, "title": string, "author": string}], "year": string | null, "excerpt": string}]}]}, best first.`;
 
 const failWith = (message: string) =>
   Effect.gen(function* () {

@@ -158,7 +158,7 @@ describe('the leg harness', () => {
         rankedTies(
           [ROM_6_23],
           [new Set([ROM_6_23, JOHN_3_16]), new Set([ROM_6_23, GEN_1_1, JOHN_3_16])].map(
-            (verses) => ({ verses }),
+            (verses, at) => ({ verses, text: '', books: [{ author: `author ${at}` }] }),
           ),
         ).map((tie) => tie.key),
       ).toEqual([JOHN_3_16, GEN_1_1]);
