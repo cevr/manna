@@ -6,7 +6,13 @@ import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 import { fail } from './freeze.ts';
-import { buildPioneer, buildVerses, listMismatch, openReadOnly } from './scratch.ts';
+import {
+  buildPioneer,
+  buildVerses,
+  type FindPaths,
+  listMismatch,
+  openReadOnly,
+} from '@manna/core/find/bun';
 import type { Resolve } from './witness.ts';
 
 /** The scratch files the legs read, all under the cache dir, none in git or `~/.bible`. */
@@ -125,6 +131,23 @@ export const prepare = Effect.fn('tiesEval.prepare')(function* () {
     },
   );
   return { cache, bible, egw, search, index, verses, pioneer, bibleHome } satisfies Scratch;
+});
+
+/** Where the find leg's shipped build writes (`BIBLE_DATA_DIR`, else the cache's `find`) and what
+ *  it reads: the corpus clones `prepare` makes and the current model in `~/.bible/models`. */
+export const findScratch = Effect.gen(function* () {
+  const path = yield* Path.Path;
+  const home = yield* Config.String('HOME');
+  const cache = path.join(home, '.cache', 'manna', 'ties-eval');
+  const dir = yield* Config.String('BIBLE_DATA_DIR').pipe(
+    Config.withDefault(path.join(cache, 'find')),
+  );
+  return {
+    dir,
+    bible: path.join(cache, 'bible.db'),
+    writings: path.join(cache, 'egw.db'),
+    models: path.join(home, '.bible', 'models'),
+  } satisfies FindPaths;
 });
 
 /** Finds a refcode's paragraph in the Ellen White scope of the corpus clone; a refcode two

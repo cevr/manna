@@ -1,6 +1,8 @@
-import { Clock, Console, Effect, FileSystem, Option, Path, Schema } from 'effect';
+import { Clock, Console, Effect, FileSystem, Path, Schema } from 'effect';
 
-import { currentGeometry, loadEncoder, type ModelHomes, type ModelSpec } from './embed.ts';
+import { findGeometry } from '@manna/core/find';
+
+import { loadEncoder, type ModelHomes, type ModelSpec } from './embed.ts';
 
 /** How many texts go through the model at once. */
 const BATCH = 16;
@@ -25,33 +27,6 @@ const Meta = Schema.fromJsonString(
   }),
 );
 
-/** The rows of the `k` best dot products with `query`, best first; row `skip` left out. */
-export const nearest = (input: {
-  readonly matrix: Float32Array | Int8Array;
-  readonly dims: number;
-  readonly query: Float32Array | Int8Array;
-  readonly k: number;
-  readonly skip?: number;
-}): readonly number[] => {
-  const { matrix, dims, query, k } = input;
-  const best: Array<{ readonly row: number; readonly score: number }> = [];
-  const count = matrix.length / dims;
-  for (let row = 0; row < count; row += 1) {
-    if (row === input.skip) continue;
-    let score = 0;
-    const base = row * dims;
-    for (let axis = 0; axis < dims; axis += 1) {
-      score += (matrix[base + axis] ?? 0) * (query[axis] ?? 0);
-    }
-    if (best.length === k && score <= (best.at(-1)?.score ?? 0)) continue;
-    const at = best.findIndex((entry) => entry.score < score);
-    if (at === -1) best.push({ row, score });
-    else best.splice(at, 0, { row, score });
-    if (best.length > k) best.pop();
-  }
-  return best.map((entry) => entry.row);
-};
-
 /** One row of a matrix. */
 export const rowOf = (matrix: Float32Array, dims: number, row: number): Float32Array =>
   matrix.subarray(row * dims, (row + 1) * dims);
@@ -61,8 +36,7 @@ export const geometryMatrix = (vectors: VerseVectors): Int8Array => {
   const count = vectors.matrix.length / vectors.dims;
   const out = new Int8Array(count * 256);
   for (let row = 0; row < count; row += 1) {
-    const small = currentGeometry(rowOf(vectors.matrix, vectors.dims, row));
-    if (Option.isSome(small)) out.set(small.value, row * 256);
+    out.set(findGeometry(rowOf(vectors.matrix, vectors.dims, row)), row * 256);
   }
   return out;
 };

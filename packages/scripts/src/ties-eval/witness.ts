@@ -4,7 +4,7 @@ import { isTeaching, logicalLines, splitOf, type Split, type TeachingFile } from
 import { EVAL_DIR, fail, git, readText, rowsOf } from './freeze.ts';
 import { sha256Of } from './lock.ts';
 import { drawn, fnvHex } from './sample.ts';
-import { contentWords } from './words.ts';
+import { contentWords } from '@manna/core/find';
 
 /** A witness item: the claim a line of his makes, and the Ellen White paragraph it cites. */
 export interface WitnessItem {

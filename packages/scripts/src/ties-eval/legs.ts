@@ -1,10 +1,20 @@
 import { BibleDatabase } from '@manna/core/bible-db';
+import {
+  citedVerses,
+  coCited,
+  Find,
+  FIND_WEIGHTS,
+  findGeometry,
+  keyVerse,
+  nearest,
+  verseKey,
+  type Weighing,
+} from '@manna/core/find';
+import { looseParagraphs, looseVerses, refsOf, TOKENIZER } from '@manna/core/find/bun';
 import type { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
 
-import { citedVerses, coCited, keyVerse, verseKey, type Weighing } from './cocite.ts';
 import {
-  currentGeometry,
   loadEncoder,
   loadReranker,
   MODELS,
@@ -16,17 +26,10 @@ import type { FindGroup, FindItem, TiePair } from './extract.ts';
 import type { Span } from './refs.ts';
 import { fnv } from './sample.ts';
 import { findToday, rankIn, tiesToday } from './score.ts';
-import {
-  citingOf,
-  looseParagraphs,
-  looseVerses,
-  rulingLines,
-  refsOf,
-  TOKENIZER,
-} from './scratch.ts';
+import { citingOf, rulingLines } from './scratch.ts';
 import { cell, median } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
-import { geometryMatrix, nearest, rowOf, verseVectors, type VerseVectors } from './vectors.ts';
+import { geometryMatrix, rowOf, verseVectors, type VerseVectors } from './vectors.ts';
 import { WITNESS_DEPTH, type Answer } from './witness-score.ts';
 import type { WitnessItem } from './witness.ts';
 
@@ -36,6 +39,7 @@ const POOL = 50;
 /** One leg's answer per item: where the meant verse came (0 for not at all) and how long it took. */
 interface Scored {
   readonly name: string;
+  readonly seed?: string;
   readonly about: string;
   readonly ranks: ReadonlyMap<string, number>;
   readonly ms: ReadonlyMap<string, number>;
@@ -97,7 +101,7 @@ export const findLines = (leg: Scored, items: readonly FindItem[]): readonly str
       const rows = items.filter((item) => item.group === group && item.split === split);
       const ranks = rows.map((item) => leg.ranks.get(item.id) ?? 0);
       const ms = median(rows.map((item) => leg.ms.get(item.id) ?? 0));
-      const seed = (k: number) => fnv(`${leg.name}:${group}:${split}:${k}`);
+      const seed = (k: number) => fnv(`${leg.seed ?? leg.name}:${group}:${split}:${k}`);
       return `  ${pad(group, 8)} ${pad(split, 9)} ${pad(rows.length, 4)} ${pad(cell(ranks, 1, seed(1)), 13)} ${pad(cell(ranks, 3, seed(3)), 13)} ${pad(cell(ranks, 10, seed(10)), 13)} ${ms.toFixed(1)}`;
     }),
   ),
@@ -216,7 +220,7 @@ const vectorLegs = Effect.fn('tiesEval.vectorLegs')(function* (
     fullMs.set(item.id, embedded + (yield* since(scan)));
     if (Option.isSome(geometry)) {
       const scanSmall = yield* now;
-      const q = Option.getOrElse(currentGeometry(query), () => new Int8Array(256));
+      const q = findGeometry(query);
       small.set(
         item.id,
         nearest({ matrix: geometry.value, dims: 256, query: q, k: POOL }).map(
@@ -298,7 +302,7 @@ const cocitationLeg = Effect.fn('tiesEval.cocitationLeg')(function* (
 ) {
   const search = looseParagraphs(inputs.pioneerDb);
   const refs = refsOf(inputs.pioneerDb);
-  const paragraphs = new Map<string, readonly string[]>();
+  const paragraphs = new Map<string, readonly number[]>();
   const ms = new Map<string, number>();
   for (const item of items) {
     const started = yield* now;
@@ -398,7 +402,38 @@ const ranksJson = (legs: readonly Scored[], items: readonly FindItem[]): string 
   );
 
 /** Which legs a run prints. */
-export type LegName = 'loose' | 'vectors' | 'cocite' | 'fusion' | 'rerank' | 'ties' | 'today';
+export type LegName =
+  | 'loose'
+  | 'vectors'
+  | 'cocite'
+  | 'fusion'
+  | 'rerank'
+  | 'ties'
+  | 'today'
+  | 'find';
+
+/** The find leg: core's shipped `manna find` (the function the CLI calls) over every item, its
+ *  indexes made by the shipped build; its intervals seeded as the three-way fusion's, so the same
+ *  ranks print the same cells. */
+export const findLeg = Effect.fn('tiesEval.findLeg')(function* (
+  dir: string,
+  items: readonly FindItem[],
+) {
+  const find = yield* Find;
+  const built = yield* find.build;
+  yield* print(built.map((one) => `find build: ${one.said} (${one.file})`));
+  const leg = yield* listed({
+    name: 'find',
+    about: `manna find as shipped (@manna/core/find: loose ${FIND_WEIGHTS.loose}, vectors ${FIND_WEIGHTS.vectors}, co-citation ${FIND_WEIGHTS.cocite}) over the indexes its build made in ${dir}; intervals seeded as loose+gemma+cocite`,
+    items,
+    search: (query) =>
+      find.search(query, { limit: POOL, book: Option.none() }).pipe(
+        Effect.map((results) => results.map((result) => result.key)),
+        Effect.orDie,
+      ),
+  });
+  return { ...leg, seed: 'loose+gemma+cocite' };
+});
 
 const todayLeg = Effect.fn('tiesEval.todayLeg')(function* (items: readonly FindItem[]) {
   const ranks = new Map<string, number>();

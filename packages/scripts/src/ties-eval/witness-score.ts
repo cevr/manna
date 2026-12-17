@@ -18,7 +18,7 @@ import { EGW_SCOPE_AUTHORS } from '@manna/core/writings';
 import type { Database } from 'bun:sqlite';
 import { Clock, Effect, Layer, Option } from 'effect';
 
-import { anyOf, contentWords } from './words.ts';
+import { anyOf, contentWords } from '@manna/core/find';
 
 /** How deep the witness test looks. */
 export const WITNESS_DEPTH = 20;

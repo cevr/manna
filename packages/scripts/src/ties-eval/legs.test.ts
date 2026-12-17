@@ -3,26 +3,31 @@ import type { PioneerBook } from '@manna/core/pioneer-line';
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect, Option } from 'effect';
 
-import { citedVerses, coCited, keyVerse, verseKey } from './cocite.ts';
-import { pooled } from './embed.ts';
-import type { FindItem } from './extract.ts';
-import { findLines, fusion, rankOfKeys, type Listed } from './legs.ts';
+import {
+  anyOf,
+  citedVerses,
+  coCited,
+  contentWords,
+  keyVerse,
+  nearest,
+  verseKey,
+} from '@manna/core/find';
 import {
   buildPioneer,
   buildVerses,
   listMismatch,
-  citingOf,
   looseParagraphs,
   looseVerses,
   refsOf,
-  rulingLines,
-} from './scratch.ts';
+} from '@manna/core/find/bun';
+import { pooled } from './embed.ts';
+import type { FindItem } from './extract.ts';
+import { findLines, fusion, rankOfKeys, type Listed } from './legs.ts';
+import { citingOf, rulingLines } from './scratch.ts';
 import { cell, interval, median, rate, reciprocal } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
-import { nearest } from './vectors.ts';
 import { bareId } from './witness-score.ts';
 import { claimOf, quotes, witnessPool } from './witness.ts';
-import { anyOf, contentWords } from './words.ts';
 
 const GEN_1_1 = verseKey(1, 1, 1);
 const JOHN_3_16 = verseKey(43, 3, 16);
@@ -239,7 +244,7 @@ describe('the leg harness', () => {
       );
       const found = looseParagraphs(pioneer)('eternal life', 5);
       expect(found.length).toBe(1);
-      expect(refsOf(pioneer)(found[0] ?? '')).toEqual([JOHN_3_16, ROM_6_23]);
+      expect(refsOf(pioneer)(found[0] ?? 0)).toEqual([JOHN_3_16, ROM_6_23]);
       expect(citingOf(pioneer)(JOHN_3_16).length).toBe(3);
     }),
   );

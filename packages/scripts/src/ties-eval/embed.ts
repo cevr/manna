@@ -5,8 +5,9 @@ import {
   env,
   type Tensor,
 } from '@huggingface/transformers';
-import { DOCUMENT_PREFIX, QUERY_PREFIX, quantize, truncateToMrl } from '@manna/core/search';
-import { Effect, Option } from 'effect';
+import { loadFindEncoder } from '@manna/core/find';
+import { DOCUMENT_PREFIX, QUERY_PREFIX } from '@manna/core/search';
+import { Effect } from 'effect';
 
 /** A local embedding model a vector leg runs: where it lives, its licence, and the prompts its
  *  model card asks for. */
@@ -104,22 +105,19 @@ export const pooled = (input: {
   return out.map((value) => value / Math.max(count, 1));
 };
 
-const rows = (tensor: Tensor): readonly Float32Array[] => {
-  const [count = 0, width = 0] = tensor.dims;
-  const data = Float32Array.from(tensor.data, Number);
-  return Array.from({ length: count }, (_, row) =>
-    normalized(data.slice(row * width, (row + 1) * width)),
-  );
-};
-
 /** Encodes texts with a model, prompts already applied: each a unit vector at full width. */
 type Encode = (texts: readonly string[]) => Effect.Effect<readonly Float32Array[]>;
 
-/** Loads a model once and returns its encoder. */
+/** Loads a model once and returns its encoder; the current model through core's find encoder. */
 export const loadEncoder = Effect.fn('tiesEval.loadEncoder')(function* (
   spec: ModelSpec,
   homes: ModelHomes,
 ) {
+  if (spec.pooling === 'sentence') {
+    const find = yield* Effect.orDie(loadFindEncoder(homes[spec.home]));
+    const encode: Encode = (texts) => Effect.orDie(find(texts));
+    return encode;
+  }
   yield* placeModel(spec.home, homes);
   const tokenizer = yield* Effect.promise(() => AutoTokenizer.from_pretrained(spec.id));
   const model = yield* Effect.promise(() =>
@@ -137,8 +135,6 @@ export const loadEncoder = Effect.fn('tiesEval.loadEncoder')(function* (
       const output = yield* Effect.promise((): Promise<Readonly<Record<string, Tensor>>> =>
         model(inputs),
       );
-      const sentence = output['sentence_embedding'];
-      if (spec.pooling === 'sentence' && sentence) return rows(sentence);
       const hidden = output['last_hidden_state'];
       if (!hidden) return [];
       const [count = 0, tokens = 0, width = 0] = hidden.dims;
@@ -185,7 +181,3 @@ export const loadReranker = Effect.fn('tiesEval.loadReranker')(function* (homes:
     });
   return rerank;
 });
-
-/** The index geometry the current search uses: the first 256 dimensions re-normalized, as int8. */
-export const currentGeometry = (vector: Float32Array): Option.Option<Int8Array> =>
-  Option.map(truncateToMrl(vector), quantize);

@@ -21,10 +21,10 @@ import {
   TieRow,
 } from './freeze.ts';
 import { checkLock, parseLock } from './lock.ts';
-import { runLegs, printWitness, type LegName } from './legs.ts';
+import { findLeg, findLines, runLegs, printWitness, type LegName } from './legs.ts';
 import { reviewText } from './review.ts';
-import { openReadOnly, versesOf } from './scratch.ts';
-import { prepare, resolverOf, type Scratch } from './setup.ts';
+import { layerBunFind, openReadOnly, versesOf } from '@manna/core/find/bun';
+import { findScratch, prepare, resolverOf, type Scratch } from './setup.ts';
 import { witnessLegs } from './witness-score.ts';
 import { freezeWitness, loadWitness } from './witness.ts';
 import { findToday, hitRate, tiesToday, type Ranked } from './score.ts';
@@ -166,6 +166,7 @@ const LEGS: readonly LegName[] = [
   'fusion',
   'rerank',
   'ties',
+  'find',
 ];
 
 const isLeg = (name: string): name is LegName => LEGS.some((known) => known === name);
@@ -197,7 +198,7 @@ const legs = Effect.fn('tiesEval.legs')(
     const names = new Set<LegName>(
       LEGS.filter((known) => name === 'all' || (known !== 'today' && asked.includes(known))),
     );
-    if (names.size > 0) {
+    if ([...names].some((known) => known !== 'find')) {
       const versesDb = openReadOnly(scratch.verses);
       const pioneerDb = openReadOnly(scratch.pioneer);
       yield* runLegs(
@@ -216,9 +217,19 @@ const legs = Effect.fn('tiesEval.legs')(
       versesDb.close();
       pioneerDb.close();
     }
+    if (names.has('find')) {
+      const leg = yield* findLeg((yield* findScratch).dir, test.find);
+      yield* Effect.forEach(findLines(leg, test.find), (line) => Console.log(line));
+    }
     if (name === 'all' || asked.includes('witness')) yield* witness(scratch);
   },
-  Effect.provide(Layer.merge(BibleLive, layerBunEmbedder)),
+  Effect.provide(
+    Layer.mergeAll(
+      BibleLive,
+      layerBunEmbedder,
+      Layer.unwrap(Effect.map(findScratch, layerBunFind)),
+    ),
+  ),
 );
 const freezeFlag = Flag.Boolean('freeze').pipe(
   Flag.withDefault(false),

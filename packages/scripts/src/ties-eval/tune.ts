@@ -1,4 +1,4 @@
-import { fuse } from '@manna/core/search';
+import { fusedKeys } from '@manna/core/find';
 
 import { reciprocal } from './stats.ts';
 
@@ -6,10 +6,7 @@ import { reciprocal } from './stats.ts';
 export const fused = (
   lists: readonly (readonly number[])[],
   weights: readonly number[],
-): readonly number[] =>
-  fuse(lists.map((ids, at) => ({ ids: ids.map(String), weight: weights[at] ?? 1 }))).map((hit) =>
-    Number(hit.id),
-  );
+): readonly number[] => fusedKeys(lists, weights).map((hit) => hit.key);
 
 /** Every weight vector over `legs` legs from `grid`, the first leg held at 1 (RRF is scale-free). */
 export const weightGrid = (legs: number, grid: readonly number[]): readonly (readonly number[])[] =>
