@@ -14,6 +14,8 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
+import { openingMarks, ornamentOf, seamOf, twiceOf, type At, type Seam } from './indent.ts';
+import type { Turn } from './turns.ts';
 import { Option } from 'effect';
 
 import type { BookPage } from './layout.ts';
@@ -41,6 +43,10 @@ export interface QuestionBreak {
 interface Block {
   readonly page: number;
   readonly lines: readonly string[];
+  /** How the block's page meets its turn, on a page's first block. */
+  readonly turn: Turn;
+  /** Why the page's indent runs it on the block above, on the same page. */
+  readonly seam: Option.Option<Seam>;
 }
 
 const DIGITS: ReadonlyMap<string, string> = new Map(
@@ -117,19 +123,48 @@ const hintOf = (line: string, hints: QuestionHints): Option.Option<number> =>
 export interface PageLine {
   readonly page: number;
   readonly text: string;
+  /** On a page's first line: how the page meets its turn. */
+  readonly turn?: Turn;
+  /** Where the line sits on its page, as its TSV places it. */
+  readonly at?: At;
+  /** The page's continuation indent, where its TSV lines tell. */
+  readonly continuation?: number;
 }
+
+/** Where a page's line sits and the page's continuation indent, where
+ *  its TSV lines tell. */
+const placeOfLine = (page: BookPage, index: number) => {
+  const at = page.at?.get(index);
+  if (!at) return {};
+  return Option.match(Option.fromNullishOr(page.continuation), {
+    onNone: () => ({ at }),
+    onSome: (continuation) => ({ at, continuation }),
+  });
+};
 
 /** A run of pages as lines, each page opened by a blank. */
 export const linesOf = (pages: readonly BookPage[]): readonly PageLine[] =>
-  pages.flatMap((page) => [
-    { page: page.page, text: '' },
-    ...page.lines.map((text) => ({ page: page.page, text })),
-  ]);
+  pages.flatMap((page) => {
+    const first = page.lines.findIndex((line) => line.replace(/[^A-Za-z]/g, '').length >= 8);
+    return [
+      { page: page.page, text: '' },
+      ...page.lines.map((text, index) => ({
+        page: page.page,
+        text,
+        turn: Option.match(
+          Option.liftPredicate(index, (at) => at === first),
+          { onNone: (): Turn => 'unread', onSome: (): Turn => page.turn ?? 'unread' },
+        ),
+        ...placeOfLine(page, index),
+      })),
+    ];
+  });
 
 /** The blocks of a run of lines: blank lines and question numbers start a
  *  block; a block keeps the page its first line stands on. */
 const blocksOf = (lines: readonly PageLine[], hints: QuestionHints): readonly Block[] => {
-  const blocks: { page: number; lines: string[] }[] = [];
+  const blocks: { page: number; lines: string[]; turn: Turn; seam: Option.Option<Seam> }[] = [];
+  const members: PageLine[][] = [];
   let open = false;
   for (const line of lines) {
     if (line.text.length === 0) {
@@ -137,14 +172,38 @@ const blocksOf = (lines: readonly PageLine[], hints: QuestionHints): readonly Bl
       continue;
     }
     const last = blocks.at(-1);
-    if (!open || !last || QUESTION.test(line.text) || Option.isSome(hintOf(line.text, hints))) {
-      blocks.push({ page: line.page, lines: [line.text] });
+    const asks = QUESTION.test(line.text) || Option.isSome(hintOf(line.text, hints));
+    if (!open || !last || asks) {
+      blocks.push({
+        page: line.page,
+        lines: [line.text],
+        turn: line.turn ?? 'unread',
+        seam: seamAbove(members.at(-1) ?? [], line),
+      });
+      members.push([line]);
       open = true;
       continue;
     }
     last.lines.push(line.text);
+    members.at(-1)?.push(line);
   }
   return blocks;
+};
+
+/** Why the page's indent runs a block's first line on the block above it,
+ *  on the same page, where the TSV places both. */
+const seamAbove = (above: readonly PageLine[], line: PageLine): Option.Option<Seam> => {
+  const last = above.at(-1);
+  const opening = above[0];
+  if (!last?.at || !line.at || !opening || last.page !== line.page) return Option.none();
+  return seamOf({
+    before: last.text,
+    after: line.text,
+    last: last.at,
+    first: Option.filter(Option.fromNullishOr(opening.at), () => above.length > 1),
+    next: line.at,
+    continuation: Option.fromNullishOr(line.continuation),
+  });
 };
 
 const bigrams = (text: string): readonly string[] => {
@@ -250,7 +309,10 @@ export const titleLineFrom = (
   return found.index - 1;
 };
 
-const ENDS_SENTENCE = /[.?!:”"’')\]]\s*$/;
+/** A line that ends what it says: a stop, a mark closing a quotation, or a
+ *  colon with or without the dash the book prints after it before a
+ *  quotation set as its own paragraph ("in that State : —"). */
+const ENDS_SENTENCE = /(?:[.?!:”"’')\]]|:\s*[-—–~]+)\s*$/;
 
 /** OCR lines joined into one text, a word broken at a line's end mended. */
 export const joinLines = (lines: readonly string[]): string =>
@@ -261,10 +323,13 @@ export const joinLines = (lines: readonly string[]): string =>
   }, '');
 
 /** OCR's habits in this book, undone: quotes read as other marks, the italic
- *  J read as F, NOTE in small capitals, a space before a stop. */
+ *  J read as F, NOTE in small capitals, a space before a stop, a lone bar
+ *  read from the page's edge or a rule (none before a number, where it may
+ *  be a misread 1, unless it follows a list's comma, "men, | 181,000"), and
+ *  a mark read between a question mark and its dash, or for the question
+ *  mark ("?=—", "?>—", " >—"). */
 export const cleanText = (text: string): string =>
-  text
-    .replace(/^[«©*¢‘'“"\s,]+(?=[A-Za-z])/u, '“')
+  openingMarks(text)
     .replace(/(?:‘‘|““|«\*|\*\*|«‘|‘\*|«|¢)/gu, '“')
     .replace(/(?:’’|””|”’|’”|”\?(?=\s)|’\?(?=\s))/gu, '”')
     .replace(/\bFesus\b/g, 'Jesus')
@@ -274,6 +339,9 @@ export const cleanText = (text: string): string =>
     )
     .replace(/\s+([?;!:,.])(?=\s|$)/g, '$1')
     .replace(/(?<=[.?!”])(?:\s+\d{1,2}\.){3,}\s*$/, '')
+    .replace(/\s\|(?=\s+[^\d:\s]|\s*$)/g, '')
+    .replace(/(?<=,)\s\|(?=\s)/g, '')
+    .replace(/\s*(?:\?\s?[=~>]|\s>)\s?(?=[—–])/g, '?')
     .replace(/\s{2,}/g, ' ')
     .trim();
 
@@ -453,6 +521,11 @@ const inlineRun = (lines: readonly string[], from: number): number => {
   return quote;
 };
 
+/** A line that goes on asking the question above it: it opens "and", "or"
+ *  or "but" and asks before any quotation ("and who daily officiated in the
+ *  first apartment?"). */
+const ASKS_ON = /^\s*(?:and|or|but)\s[^“"‘?]*\?/;
+
 /** Splits a question block where its answer begins: after the first line
  *  that ends asking, or after the inline answer it runs on into, else before
  *  the first line that opens a quotation. */
@@ -464,19 +537,26 @@ const splitQuestion = (lines: readonly string[]): QuestionSplit => {
     const end = inlineRun(lines, asks);
     return { question: lines.slice(0, end), answer: lines.slice(end) };
   }
-  if (asks >= 0) return { question: lines.slice(0, asks + 1), answer: lines.slice(asks + 1) };
+  if (asks >= 0) {
+    let end = asks + 1;
+    while (end < lines.length && ASKS_ON.test(lines[end] ?? '')) end += 1;
+    return { question: lines.slice(0, end), answer: lines.slice(end) };
+  }
   const quotes = lines.findIndex((line, index) => index > 0 && /^[“"‘'«*©¢]/u.test(line));
   if (quotes > 0) return { question: lines.slice(0, quotes), answer: lines.slice(quotes) };
   return { question: lines, answer: [] };
 };
 
 /** The first question's block cut after its first question mark: the
- *  answer may follow on the same line ("ten parts? — Between the years"). */
+ *  answer may follow on the same line ("ten parts? — Between the years");
+ *  a second question joined by "and" ("precept? and what may be said of
+ *  them?") is the question's own. */
 const splitFirstQuestion = (lines: readonly string[]): QuestionSplit => {
   const at = lines.findIndex((line) => line.includes('?') || /\sP\s*$/.test(line));
   if (at < 0) return { question: lines, answer: [] };
   const line = (lines[at] ?? '').replace(/\sP\s*$/, '?');
-  const cut = line.indexOf('?') + 1;
+  const first = line.indexOf('?') + 1;
+  const cut = first + (/^\s*(?:and|or|but)\s[^“"‘?]*\?/.exec(line.slice(first))?.[0].length ?? 0);
   const tail = line.slice(cut).replace(/^[\s|}\]).,]+/, '');
   const answer = [tail, ...lines.slice(at + 1)].filter(
     (entry, index) => index > 0 || entry.length > 2,
@@ -566,12 +646,25 @@ interface Writer {
   previous: Option.Option<Pending>;
 }
 
-/** The reading's blocks with its title cut from the head of its first two. */
+/** The reading's blocks with its title cut from the head of its first two,
+ *  up to the first that asks: a block of one line that is a piece of the
+ *  title ("Millennium.") goes whole; an answer that opens with the title's
+ *  words ("What is man, that thou…") keeps them. */
 const withoutTitle = (blocks: readonly Block[], title: string): readonly Block[] => {
   const titleLetters = lettersOf(title);
+  const asked = blocks.findIndex((block) => block.lines.some((line) => line.includes('?')));
   return blocks.flatMap((block, index): readonly Block[] => {
-    if (index > 1) return [block];
     const head = block.lines[0] ?? '';
+    const own = lettersOf(head);
+    if (
+      index <= 3 &&
+      block.lines.length === 1 &&
+      !head.includes('?') &&
+      own.length >= 4 &&
+      titleLetters.includes(own)
+    )
+      return [];
+    if (index > 1 || (asked >= 0 && index > asked)) return [block];
     if (!lettersOf(head).startsWith(titleLetters) || titleLetters.length < 4) return [block];
     let taken = 0;
     const cut = [...head].findIndex((char) => {
@@ -583,7 +676,7 @@ const withoutTitle = (blocks: readonly Block[], title: string): readonly Block[]
       (line, at) => at > 0 || line.length > 0,
     );
     if (restLines.length === 0) return [];
-    return [{ page: block.page, lines: restLines }];
+    return [{ ...block, lines: restLines }];
   });
 };
 
@@ -602,14 +695,28 @@ const firstQuestionAt = (blocks: readonly Block[], hints: QuestionHints): number
   );
 };
 
-/** The blocks after question 1: all of them when the reading opens in prose. */
+/** The blocks after question 1: all of them when the reading opens in
+ *  prose. When question 1 comes from the page's second reading (`second`),
+ *  the first block is tesseract's garbled question 1 or what is left of
+ *  the title when it asks something, reads like the question or is short
+ *  (under 30 letters); else it is question 1's answer, kept. */
 const restAfter = (
   blocks: readonly Block[],
   first: number,
   opensWithProse: boolean,
+  second: Option.Option<string>,
 ): readonly Block[] => {
   if (opensWithProse) return blocks;
-  return blocks.slice(Math.max(first, 0) + 1);
+  const [lead] = blocks;
+  const asks = Option.match(second, {
+    onNone: () => true,
+    onSome: (question) =>
+      !lead ||
+      lead.lines.some((line) => line.includes('?')) ||
+      lead.lines.join('').replace(/[^A-Za-z]/g, '').length < 30 ||
+      likeness(joinLines(lead.lines).slice(0, question.length), question) >= 0.4,
+  });
+  return blocks.slice(Math.max(first, 0) + Number(asks));
 };
 
 /** The kind of text a reading opens with. */
@@ -644,6 +751,16 @@ const pendingOf = (
     Option.some({ page, lines: [...lines], kind }),
     (pending) => pending.lines.length > 0,
   );
+
+/** Where a note opens a line of a block that runs the open paragraph on
+ *  from an earlier page: the note starts on the block's page, its own
+ *  paragraph there; the block's length when none does. */
+const noteOnTurn = (open: Pending, block: Block): number => {
+  if (open.page === block.page) return block.lines.length;
+  const at = block.lines.findIndex((line, index) => index > 0 && isNote(line.trim()));
+  if (at < 0) return block.lines.length;
+  return at;
+};
 
 const flush = (writer: Writer): void => {
   if (Option.isSome(writer.previous)) {
@@ -761,7 +878,7 @@ const takeNumbered = (writer: Writer, at: number, block: Block, entry: Head): bo
   flush(writer);
   const split = splitQuestion([
     bodyOf(entry, writer.hints).replace(
-      new RegExp(String.raw`^[^A-Za-z0-9“"‘]*${String(number)}\s?\.[;,]?\s+`),
+      new RegExp(String.raw`^[^A-Za-z0-9“"‘]*(?:${String(number)}(?!\d)\s?[.,:;]?[;,]?\s+){1,2}`),
       '',
     ),
     ...block.lines.slice(1),
@@ -786,18 +903,93 @@ const closesOpenQuote = (open: Pending, block: Block): boolean =>
     block.lines[0] ?? '',
   );
 
+/** A line that opens lower case, after at most two marks OCR read from no
+ *  ink ("‘gaged", "_ it", "- out", "& grams", "» bellished"). */
+const STRAY_LEAD = /^(?:[a-z]|[‘'_&»*•.,-]{1,2}\s?[a-z][a-z])/u;
+
+/** A run-on block's first line without the number the split printed
+ *  twice ("7. .More" under "Verse 7."), its seam's marks read. */
+const once = (open: Pending, block: Block, line: string, index: number): string => {
+  if (index > 0 || Option.isNone(block.seam)) return line;
+  const kept = Option.match(twiceOf(open.lines.at(-1) ?? '', line), {
+    onNone: () => line,
+    onSome: (twice) => line.slice(twice.length).replace(/^[\s.]+/, ''),
+  });
+  return seamless(kept, Option.contains(block.seam, 'beside the drop capital'));
+};
+
+/** The first line of a block the indent runs on, its seam's marks read:
+ *  the drop capital's ornament beside it cut, a speck before its first
+ *  word cut (`- And`, `; Soul`), an ellipsis whose dots the scan lost
+ *  but one (`. Because`, `.. And`) printed whole, and the marks before a
+ *  capital read as a paragraph's opening reads them (`openingMarks`); a
+ *  mark before a lower-case word is a speck `unmarked` cuts. */
+const seamless = (line: string, beside: boolean): string => {
+  const bare = line
+    .replace(/^\S{1,2}\s+/u, (token) => token.repeat(Number(!beside)))
+    .replace(/^[-;_~|•»]{1,2}\s+(?=\S)/u, '');
+  const read = bare
+    .replace(/^\.[.\s]*(?=[A-Z“‘"])/u, '... ')
+    .replace(/^(\d{1,3}\.)\s*\.\s*(?=[A-Z])/u, '$1 ');
+  if (!/^[^A-Za-z]*[A-Z]/u.test(read)) return read;
+  return openingMarks(read);
+};
+
+/** A run-on block's line with the stray marks before its first word cut,
+ *  on its first line only. */
+const unmarked = (line: string, index: number): string => {
+  if (index > 0) return line;
+  return line.replace(/^[‘'_&»*•.,-]{1,2}\s?(?=[a-z])/u, '');
+};
+
+/** Whether a block runs on the open paragraph: never a block that opens
+ *  a note; a lower-case start (a stray mark or two before it), no letters,
+ *  a line before it ending in a word's hyphen (a set-off first line at a
+ *  page turn aside), or at a page turn the page's indent where its lines tell (a
+ *  flush first line runs on, a set-off one breaks), else the words (a line
+ *  that does not end what it says runs on). */
+const runsOn = (open: Pending, block: Block, head: string, joined: string): boolean => {
+  const end = open.lines.at(-1) ?? '';
+  if (STRAY_LEAD.test(head) || joined.replace(/[^A-Za-z]/g, '').length === 0) return true;
+  if (isNote(joined)) return false;
+  if (Option.isSome(block.seam) && open.page === block.page) return true;
+  if (open.page !== block.page && block.turn !== 'unread') return block.turn === 'flush';
+  if (/[a-z]-$/.test(end.trimEnd()) && !QUESTION.test(head)) return true;
+  return /[a-z]$/.test(end) || (open.page !== block.page && !ENDS_SENTENCE.test(end));
+};
+
+/** A block of a few marks OCR read from a speck: at most four tokens, each
+ *  a letter or two or a mark, six letters at most and no digit ("ms",
+ *  "po ee", "I ? y y"). */
+const isSpeck = (block: Block): boolean => {
+  const text = block.lines.join(' ').trim();
+  return (
+    /^(?:[A-Za-z]{1,2}|[?!.,'’‘*]+)(?:\s+(?:[A-Za-z]{1,2}|[?!.,'’‘*]+)){0,3}$/.test(text) &&
+    text.replace(/[^A-Za-z]/g, '').length <= 6
+  );
+};
+
+/** Whether a block goes on asking the question before it: a line that
+ *  opens "and", "or" or "but" and ends asking ("…was it used?" over "and
+ *  who daily officiated in the first apartment?"). */
+const asksOn = (head: string, joined: string): boolean =>
+  /^(?:and|or|but)\s/.test(head) && /^[^?“"]*\?\s*$/.test(joined);
+
 /** Writes a block that opens no question: the rest of a question cut by a
- *  page, more of the open paragraph, or a paragraph of its own. */
+ *  page, more of the open paragraph, or a paragraph of its own; a speck
+ *  is dropped. */
 const takeBlock = (writer: Writer, block: Block, head: string): void => {
+  if (isSpeck(block)) return;
   const joined = cleanText(joinLines(block.lines));
   if (isNote(joined)) writer.kind = 'note';
   const last = writer.out.at(-1);
   if (
     Option.isNone(writer.previous) &&
     last?.kind === 'question' &&
-    !last.text.trimEnd().endsWith('?') &&
-    (/^[“"‘'«\-—–\s]*[a-z]/u.test(head) ||
-      (/^[^?]*\?\s*$/.test(joined) && !/^[“"‘'«*]/u.test(head)))
+    (asksOn(head, joined) ||
+      (!last.text.trimEnd().endsWith('?') &&
+        (/^[“"‘'«\-—–\s]*[a-z]/u.test(head) ||
+          (/^[^?]*\?\s*$/.test(joined) && !/^[“"‘'«*]/u.test(head)))))
   ) {
     const split = splitFirstQuestion(
       block.lines.map((line, index) =>
@@ -821,14 +1013,17 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   }
   if (Option.isSome(writer.previous)) {
     const open = writer.previous.value;
-    const end = open.lines.at(-1) ?? '';
-    if (
-      /^[a-z]/.test(head) ||
-      /[a-z]$/.test(end) ||
-      joined.replace(/[^A-Za-z]/g, '').length === 0 ||
-      (open.page !== block.page && !ENDS_SENTENCE.test(end))
-    ) {
-      open.lines.push(...block.lines);
+    if (runsOn(open, block, head, joined)) {
+      const note = noteOnTurn(open, block);
+      open.lines.push(
+        ...block.lines
+          .slice(0, note)
+          .map((line, index) => unmarked(once(open, block, line, index), index)),
+      );
+      if (note < block.lines.length) {
+        flush(writer);
+        writer.previous = pendingOf(block.page, block.lines.slice(note), 'note');
+      }
       return;
     }
   }
@@ -845,6 +1040,18 @@ const takeBlock = (writer: Writer, block: Block, head: string): void => {
   writer.previous = Option.some({ page: block.page, lines, kind: writer.kind });
 };
 
+/** Whether the page's indent runs a block on the paragraph open above it
+ *  on its page, whatever it opens with: a number the split printed twice
+ *  or read from a citation ("626, people's edition", "3, 10, says"), not
+ *  the question the reading expects next. */
+const runsOnByIndent = (writer: Writer, block: Block, entry: Head): boolean =>
+  Option.isSome(block.seam) &&
+  Option.exists(writer.previous, (open) => open.page === block.page) &&
+  (Option.contains(block.seam, 'opens with the number the paragraph before ends with') ||
+    Option.contains(block.seam, 'a citation broken over the line') ||
+    (!QUESTION.test(entry.head) &&
+      (!entry.isNumbered || !entry.candidates.includes(writer.expected))));
+
 /** One reading's pages as paragraphs: its title, then each question with
  *  the answer and notes under it. */
 export const transcribeReading = (
@@ -860,7 +1067,7 @@ export const transcribeReading = (
     onNone: () => firstQuestionAt(blocks, hints),
   });
   const opensWithProse = first < 0 && Option.isNone(firstFromSecond);
-  const rest = restAfter(blocks, first, opensWithProse);
+  const rest = restAfter(blocks, first, opensWithProse, firstFromSecond);
   const writer: Writer = {
     reading,
     vocabulary,
@@ -899,10 +1106,23 @@ export const transcribeReading = (
       writer.previous.value.lines.push(...block.lines);
       continue;
     }
+    if (runsOnByIndent(writer, block, entry)) {
+      takeBlock(writer, block, entry.head);
+      continue;
+    }
     if (entry.isNumbered && takeNumbered(writer, at, block, entry)) continue;
     takeBlock(writer, block, entry.head);
   }
   flush(writer);
+  const opening = writer.out[2];
+  if (opening?.kind === 'answer' && opening.page === reading.page)
+    writer.out[2] = {
+      ...opening,
+      text: opening.text
+        .trim()
+        .slice(ornamentOf(opening.text, (word) => (writer.vocabulary.get(word) ?? 0) >= 20).length)
+        .trim(),
+    };
   return {
     paragraphs: writer.out,
     breaks: writer.breaks,
@@ -915,8 +1135,9 @@ const SMALL_HEADING = /^[A-Z][A-Z ,.:;'’-]{3,60}$/;
 
 /** A run of prose pages as paragraphs under a heading: a part without
  *  questions (the chart's explanation, the Game of Life). A short line in
- *  capitals is a heading below it; a block that starts in lower case goes on
- *  the paragraph before. */
+ *  capitals is a heading below it; a block that starts in lower case (a
+ *  stray mark or two before it) or follows a word's hyphen goes on the
+ *  paragraph before. */
 export const transcribeProse = (
   title: string,
   page: number,
@@ -941,8 +1162,13 @@ export const transcribeProse = (
       });
       continue;
     }
-    if (open.length > 0 && /^[a-z]/.test(head)) {
-      open.push(...block.lines);
+    if (
+      open.length > 0 &&
+      (Option.exists(block.seam, () => openPage === block.page) ||
+        STRAY_LEAD.test(head) ||
+        /[a-z]-$/.test(open.at(-1)?.trimEnd() ?? ''))
+    ) {
+      open.push(...block.lines.map((line, index) => unmarked(line, index)));
       continue;
     }
     flush();

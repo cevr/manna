@@ -1,12 +1,31 @@
 import { describe, expect, test } from 'bun:test';
+import { Option } from 'effect';
 
 import {
+  EXPLAINED,
+  MISPRINTS,
+  NARROWED,
   checkCitations,
+  explanationOf,
   printedCitations,
   type StoredNode,
   type StoredParagraph,
   type Verse,
 } from './cite-check.ts';
+import { SETTLED_WORDS } from './settled-words.ts';
+import {
+  BREAK_LOOKS,
+  CITATION_LOOKS,
+  INDENT_KEYS,
+  LINE_FIXES,
+  MISMATCH_LOOKS,
+  PAGE_READS,
+  PLACE_LOOKS,
+  TEXT_FIXES,
+  STRUCTURE_KEYS,
+  TURN_KEYS,
+  UNREAD_LOOKS,
+} from './settled.ts';
 
 const text = (value: string): StoredNode => ({ _tag: 'Text', text: value });
 const link = (title: string, printed: string): StoredNode => ({
@@ -21,6 +40,7 @@ const paragraph = (nodes: readonly StoredNode[], verses: readonly Verse[]): Stor
   refcode: 'TEST89 1.1',
   page: 1,
   heading: false,
+  table: false,
   text: nodes.map((node) => node.text ?? node.children?.[0]?.text ?? '').join(''),
   nodes,
   verses,
@@ -342,5 +362,95 @@ describe('the citation check', () => {
       ['book named in words', 'chap. 3 → Romans 3:1'],
       ['book named in words', 'verse 8 → John 18:8'],
     ]);
+  });
+
+  test("holds a relative link its quoted words confirm only where the anchor's verses do not hold them", () => {
+    const verses = new Map([
+      ['40:24:8', 'All these are the beginning of sorrows.'],
+      ['41:13:8', 'For nation shall rise against nation: these are the beginnings of sorrows.'],
+    ]);
+    const verseOf = (book: number, chapter: number, verse: number) =>
+      verses.get(`${String(book)}:${String(chapter)}:${String(verse)}`) ?? '';
+    const question = paragraph([text('5. What did he say these would be?')], []);
+    const anchor = paragraph(
+      [text('“Tell us.” '), link('Matthew 24:3', 'Matt. 24:3'), text('.')],
+      range(40, 24, 3),
+    );
+    const answer = (title: string, book: number, chapter: number) =>
+      paragraph(
+        [text('“All these are the beginning of sorrows.” Verse '), link(title, '8'), text('.')],
+        range(book, chapter, 8),
+      );
+    const found = (title: string, book: number, chapter: number) =>
+      checkCitations([question, anchor, answer(title, book, chapter)], () => true, verseOf).map(
+        (finding) => finding.kind,
+      );
+    expect(found('Mark 13:8', 41, 13)).toEqual(['relative elsewhere']);
+    expect(found('Matthew 24:8', 40, 24)).toEqual([]);
+  });
+
+  test("explains a relative link a look places only in the look's chapter", () => {
+    const on392 = (title: string, book: number, chapter: number): StoredParagraph => ({
+      ...paragraph(
+        [text('The king of the north comes against him. See verse '), link(title, '40'), text('.')],
+        range(book, chapter, 40),
+      ),
+      refcode: 'BRHC89 392.17',
+      page: 392,
+    });
+    const explained = (title: string, book: number, chapter: number) =>
+      checkCitations([on392(title, book, chapter)], () => true).map((finding) => [
+        finding.kind,
+        Option.isSome(explanationOf(finding)),
+      ]);
+    expect(explained('Daniel 11:40', 27, 11)).toEqual([['relative with no anchor', true]]);
+    expect(explained('Daniel 2:40', 27, 2)).toEqual([['relative with no anchor', false]]);
+  });
+});
+
+describe('the fix tables', () => {
+  test('hold the rows their committed snapshot pins: a row dropped or changed shows here, in the same commit', () => {
+    const tables = {
+      'settled words': SETTLED_WORDS,
+      'text fixes': TEXT_FIXES,
+      'line fixes': LINE_FIXES,
+      'citation looks': CITATION_LOOKS,
+      'break looks': BREAK_LOOKS,
+      'mismatch looks': MISMATCH_LOOKS,
+      'place looks': PLACE_LOOKS,
+      'unread looks': UNREAD_LOOKS,
+      'page reads': PAGE_READS,
+      'turn keys': TURN_KEYS,
+      'structure keys': STRUCTURE_KEYS,
+      'indent keys': INDENT_KEYS,
+      explained: EXPLAINED,
+      narrowed: NARROWED,
+      misprints: MISPRINTS,
+    };
+    expect(
+      Object.fromEntries(
+        Object.entries(tables).map(([name, rows]) => [
+          name,
+          // oxlint-disable-next-line effect/noGlobals -- a hash of the rows as written, no codec
+          [rows.length, Bun.hash(JSON.stringify(rows)).toString(16)],
+        ]),
+      ),
+    ).toEqual({
+      'settled words': [425, 'bd567b988bcfa2ea'],
+      'text fixes': [143, '64333cf2eb252bc8'],
+      'line fixes': [13, 'ac7bea9aed3499cf'],
+      'citation looks': [118, 'b1c28635deaffabc'],
+      'break looks': [1, '925ffb01ecdf55f4'],
+      'mismatch looks': [0, 'f79406e351348da1'],
+      'place looks': [14, '601e4e0923ec31eb'],
+      'unread looks': [1, '1c245e99f4fc7014'],
+      'page reads': [8, '3b90fa9d26766ba4'],
+      'turn keys': [0, 'f79406e351348da1'],
+      'structure keys': [9, '7e7440369326956b'],
+      'indent keys': [11, 'ccdf39d35029e621'],
+      explained: [25, '31aee0070f740e3c'],
+      narrowed: [3, 'aeee2206653e693a'],
+      misprints: [1, 'ff734dc034d61694'],
+    });
   });
 });

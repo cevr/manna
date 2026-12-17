@@ -3,10 +3,14 @@ import { Option } from 'effect';
 
 import fixture from './fixture/pages-162-164.json' with { type: 'json' };
 import type { BookPage } from './layout.ts';
+import { inPrintOrder } from './turns.ts';
 import { mendOpening, wordCountsOf } from './opening.ts';
 import {
   cleanCitations,
+  cleanText,
   linesOf,
+  questionHints,
+  transcribeProse,
   transcribeReading,
   vocabularyOf,
   type PageLine,
@@ -140,6 +144,54 @@ describe('the transcription of the fixture pages (pp. 162-164 of copy A)', () =>
       ['note', 'Note. — Cyaxares was king.'],
     ]);
   });
+
+  test('runs a paragraph on over a page unless its last line ends what it says, a colon with its dash included', () => {
+    const turned = (end: string) =>
+      transcribeReading(
+        { title: 'T', page: 1 },
+        [
+          { page: 1, text: '' },
+          { page: 1, text: '2. What was said?' },
+          { page: 1, text: `The report says${end}` },
+          { page: 2, text: '' },
+          { page: 2, text: '“Among all religious persecutions no victim suffered.”' },
+        ],
+        vocabulary,
+      )
+        .paragraphs.slice(2)
+        .map((paragraph) => paragraph.text);
+    expect(turned(' of')).toEqual([
+      'The report says of “Among all religious persecutions no victim suffered.”',
+    ]);
+    expect(turned(' in that State : —')).toEqual([
+      'The report says in that State: —',
+      '“Among all religious persecutions no victim suffered.”',
+    ]);
+  });
+
+  test('follows the page where it tells: a first line set off breaks, a flush one runs on', () => {
+    const turned = (end: string, turn: 'set off' | 'flush') =>
+      transcribeReading(
+        { title: 'T', page: 1 },
+        [
+          { page: 1, text: '' },
+          { page: 1, text: '2. What was said?' },
+          { page: 1, text: `The note says${end}` },
+          { page: 2, text: '' },
+          { page: 2, text: 'Num. 25:1-9. One notable case is brought to view.', turn },
+        ],
+        vocabulary,
+      )
+        .paragraphs.slice(2)
+        .map((paragraph) => paragraph.text);
+    expect(turned(' in this respect.', 'flush')).toEqual([
+      'The note says in this respect. Num. 25:1-9. One notable case is brought to view.',
+    ]);
+    expect(turned(' in No. 11,', 'set off')).toEqual([
+      'The note says in No. 11,',
+      'Num. 25:1-9. One notable case is brought to view.',
+    ]);
+  });
 });
 
 describe('mendOpening', () => {
@@ -169,5 +221,199 @@ describe('a citation OCR misread', () => {
     );
     expect(cleanCitations('“With flesh.” Verses 10, Il.')).toBe('“With flesh.” Verses 10, 11.');
     expect(cleanCitations('“Did sit.” Dan. 7:9, Io.')).toBe('“Did sit.” Dan. 7:9, 10.');
+  });
+});
+
+describe('a question number', () => {
+  test.each([
+    ['2: To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+    ['2 To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+    ['2 2. To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+    ['2. 2: To whom do people really pay homage?', '2. To whom do people really pay homage?'],
+  ])('is printed once when OCR read it with another mark or twice: %s', (head, question) => {
+    const line = (text: string): PageLine => ({ page: 63, text, turn: 'unread' });
+    const read = transcribeReading(
+      { title: 'T', page: 63 },
+      [
+        '1. What did this council decree?',
+        '“That Christians shall not Judaize.” Canon 29.',
+        '',
+        head,
+        '“To whom ye yield yourselves servants.” Rom. 6:16.',
+        '',
+        '3. What next?',
+        '“Next.” Gen. 1:1.',
+      ].map(line),
+      new Map(),
+      questionHints(['2. To whom do people really pay homage?']),
+    );
+    expect(read.paragraphs.filter((found) => found.kind === 'question')[1]?.text).toBe(question);
+  });
+});
+
+describe("a reading's first page", () => {
+  test('reads its blocks in the order the page prints them, a question tesseract read after the answer under it put back', () => {
+    const placed = [
+      { text: 'Unity of Believers.', left: 600, top: 1534 },
+      {
+        text: 'HAT relation do the Father and the Son sustain to each other?',
+        left: 300,
+        top: 1623,
+      },
+      { text: '“I and my Father are one.” John 10:30.', left: 300, top: 1684 },
+      { text: '2. In what does this oneness consist?', left: 200, top: 1749 },
+      { text: '“I can of mine own self do nothing:', left: 200, top: 1804 },
+      { text: '3. What did Christ ask the Father?', left: 200, top: 1952 },
+    ];
+    const read = [
+      'Unity of Believers.',
+      'HAT relation do the Father and the Son sustain to each other?',
+      '“I and my Father are one.” John 10:30.',
+      '',
+      '“I can of mine own self do nothing:',
+      '',
+      '2. In what does this oneness consist?',
+      '3. What did Christ ask the Father?',
+    ];
+    expect(inPrintOrder(read, placed)).toEqual([
+      'Unity of Believers.',
+      'HAT relation do the Father and the Son sustain to each other?',
+      '“I and my Father are one.” John 10:30.',
+      '',
+      '2. In what does this oneness consist?',
+      '“I can of mine own self do nothing:',
+      '',
+      '3. What did Christ ask the Father?',
+    ]);
+    const inOrder = read.slice(0, 3);
+    expect(inPrintOrder(inOrder, placed)).toBe(inOrder);
+  });
+});
+
+describe('a mark OCR read from no ink', () => {
+  test.each([
+    ['Russia, 1,519,810 men, | 181,000 horses', 'Russia, 1,519,810 men, 181,000 horses'],
+    ['marked off by the Sabbath ?=— The week.', 'marked off by the Sabbath?— The week.'],
+    ['demand the best ?>— He gives everything.', 'demand the best?— He gives everything.'],
+    ['the Scriptures >—Object, intention', 'the Scriptures?—Object, intention'],
+    ['be? — Christ and his coming', 'be? — Christ and his coming'],
+    ['p. 118. | “Alexander', 'p. 118. “Alexander'],
+    ['| 483 Years.', '| 483 Years.'],
+  ])('%s', (read, printed) => {
+    expect(cleanText(read)).toBe(printed);
+  });
+});
+
+describe('a paragraph the page prints whole', () => {
+  const line = (text: string): PageLine => ({ page: 102, text, turn: 'unread' });
+  const read = (texts: readonly string[], second: Option.Option<string> = Option.none()) =>
+    transcribeReading(
+      { title: 'The Judgment', page: 102 },
+      texts.map(line),
+      new Map(),
+      new Map(),
+      second,
+    )
+      .paragraphs.slice(1)
+      .map((paragraph) => `${paragraph.kind}: ${paragraph.text}`);
+
+  test.each([
+    [
+      'a word cut by its hyphen, a stray mark before its end',
+      ['to test the faith of those en-', '', '‘gaged in it. It was so.'],
+    ],
+    [
+      'a line opening lower case after a stray mark',
+      ['On the whole,', '', '_ it is evident that the apostle.'],
+    ],
+    [
+      'a word cut by its hyphen, a dash read before its end',
+      ['thy memorial, O Lord, through-', '', '- out all generations.” Ps. 135:13.'],
+    ],
+  ] as const)('runs on: %s', (_, texts) => {
+    const found = read([
+      '1. What was the result?',
+      '“It was done.” Rev. 1:1.',
+      '',
+      'Note. — In every movement,',
+      ...texts,
+    ]);
+    expect(found).toHaveLength(3);
+    expect(found[2]).not.toMatch(/[‘_]\s?(?:gaged|it is)|- out/);
+  });
+
+  test('a question goes on across a line that opens "and" and asks', () => {
+    expect(
+      read([
+        '1. What was the result?',
+        '“It was done.” Rev. 1:1.',
+        '',
+        '2. When this building was completed, for what purpose was it used?',
+        'and who daily officiated in the first apartment?',
+        '“The priests went always into the first tabernacle.” Heb. 9:6.',
+      ]).slice(2),
+    ).toEqual([
+      'question: 2. When this building was completed, for what purpose was it used? and who daily officiated in the first apartment?',
+      'answer: “The priests went always into the first tabernacle.” Heb. 9:6.',
+    ]);
+  });
+
+  test('a piece of the title beside the drop capital goes, the drop capital line is not read twice', () => {
+    expect(
+      read(
+        [
+          'Judgment.',
+          '',
+          'HAT great event will take place?',
+          '',
+          '“For the Lord himself shall descend.” 1 Thess. 4:16.',
+        ],
+        Option.some('WHAT great event will take place?'),
+      ),
+    ).toEqual([
+      'question: 1. WHAT great event will take place?',
+      'answer: “For the Lord himself shall descend.” 1 Thess. 4:16.',
+    ]);
+  });
+
+  test("the first answer keeps words that are the title's, and loses the drop capital's art before its quotation", () => {
+    const opening = (texts: readonly string[], title: string) =>
+      transcribeReading(
+        { title, page: 102 },
+        texts.map(line),
+        new Map(),
+        new Map(),
+        Option.some('IN his creation, with whom is man compared?'),
+      ).paragraphs[2]?.text;
+    expect(
+      opening(
+        [
+          'N his creation, with whom is man compared?',
+          '',
+          '“What is man, that thou art mindful of him?” Heb. 2:6.',
+        ],
+        'What is Man?',
+      ),
+    ).toBe('“What is man, that thou art mindful of him?” Heb. 2:6.');
+    expect(
+      opening(
+        [
+          'N his creation, with whom is man compared?',
+          '',
+          'x oof “Then verily the first covenant.” Heb. 9:1.',
+        ],
+        'The Sanctuary',
+      ),
+    ).toBe('“Then verily the first covenant.” Heb. 9:1.');
+  });
+
+  test('prose runs on after a word cut by its hyphen', () => {
+    expect(
+      transcribeProse(
+        'The Game of Life',
+        589,
+        ['whose arch is em-', '', '» bellished by two monsters.'].map(line),
+      ).map((paragraph) => paragraph.text),
+    ).toEqual(['The Game of Life', 'whose arch is embellished by two monsters.']);
   });
 });
