@@ -15,6 +15,8 @@ pull, then generate, citing the actual data.
 | ------------------------------------- | ----------------------------------------------------- |
 | Fetch a verse / chapter / book        | `manna verse <ref> --json`                            |
 | Text-search the Bible                 | `manna verse "<query>" --json [--limit N]`            |
+| Find a verse from an idea or wording  | `manna find "<what you remember>" --json`             |
+| Build find's indexes (once)           | `manna find --build`                                  |
 | Strong's lookup (definition + verses) | `manna concordance H<n> --json [--limit N]`           |
 | Search Strong's by English word       | `manna concordance <word> --json [--limit N]`         |
 | **Find an EGW reference (FTS)**       | `manna egw search "<query>" --json`                   |

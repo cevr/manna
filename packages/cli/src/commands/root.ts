@@ -7,6 +7,7 @@ import { concordance, verse } from './bible.js';
 import { check } from './check.js';
 import { egwWithSubcommands } from './egw.js';
 import { exportOutput } from './export.js';
+import { find } from './find.js';
 import { handbook } from './handbook.js';
 import { hymns } from './hymns.js';
 import { init } from './init.js';
@@ -30,6 +31,7 @@ Usage: manna <command> [options]
 
 Commands:
   verse             Read or search Bible text
+  find              Find verses from an idea or half-remembered wording
   concordance       Search Strong's concordance entries
   egw               Read or search Ellen G. White writings
   check             Verify a document's quotations against the corpus
@@ -56,6 +58,7 @@ export const rootCommand = Command.make('manna', cliOptions, () => Console.log(r
   Command.withSubcommands([
     concordance,
     verse,
+    find,
     egwWithSubcommands,
     check,
     slides,

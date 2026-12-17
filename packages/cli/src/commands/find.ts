@@ -1,0 +1,153 @@
+import { BunServices } from '@effect/platform-bun';
+import { getBibleBookByName } from '@manna/core/bible';
+import { Find, keyVerse, type FindResult } from '@manna/core/find';
+import { findPaths, layerBunFind } from '@manna/core/find/bun';
+import { Console, Effect, Layer, Option, Schema } from 'effect';
+import { Argument, Command, Flag } from 'effect/cli';
+
+import { CliProcess } from '../services/process.js';
+
+const query = Argument.String('query').pipe(
+  Argument.withDescription('What you remember: an idea, a headline, or half a wording'),
+  Argument.variadic(),
+);
+
+const limit = Flag.Int('limit').pipe(
+  Flag.withDescription('How many verses to show (default 10)'),
+  Flag.withDefault(10),
+);
+
+const book = Flag.String('book').pipe(
+  Flag.withDescription('Only verses of this Bible book, e.g. "Romans" or "rom"'),
+  Flag.optional,
+);
+
+const json = Flag.Boolean('json').pipe(
+  Flag.withDescription('Emit stable JSON (its shape is in this help)'),
+  Flag.withDefault(false),
+);
+
+const build = Flag.Boolean('build').pipe(
+  Flag.withDescription(
+    'Build the indexes find reads, in the data directory (BIBLE_DATA_DIR, else ~/.bible); does nothing when they are current',
+  ),
+  Flag.withDefault(false),
+);
+
+const PioneerJson = Schema.Struct({
+  ref: Schema.String,
+  code: Schema.String,
+  title: Schema.String,
+  author: Schema.String,
+  year: Schema.OptionFromNullOr(Schema.String),
+});
+
+/** `manna find --json`'s output. */
+export const FindJson = Schema.Struct({
+  query: Schema.String,
+  results: Schema.Array(
+    Schema.Struct({
+      reference: Schema.String,
+      book: Schema.Int,
+      chapter: Schema.Int,
+      verse: Schema.Int,
+      text: Schema.String,
+      score: Schema.Finite,
+      words: Schema.Array(Schema.String),
+      pioneers: Schema.Array(PioneerJson),
+    }),
+  ),
+});
+
+const encodeFind = Schema.encodeEffect(Schema.fromJsonString(FindJson, { space: 2 }));
+
+const resultJson = (result: FindResult) => {
+  const [bookNumber, chapter, verse] = keyVerse(result.key);
+  return {
+    reference: result.reference,
+    book: bookNumber,
+    chapter,
+    verse,
+    text: result.text,
+    score: result.score,
+    words: result.words,
+    pioneers: result.pioneers,
+  };
+};
+
+/** One result as a block of plain lines: the reference and score, the verse, then why. */
+export const resultLines = (result: FindResult): readonly string[] => [
+  `${result.reference}  (score ${result.score.toFixed(4)})`,
+  result.text,
+  ...Option.toArray(
+    Option.liftPredicate(result.words, (words) => words.length > 0).pipe(
+      Option.map((words) => `  words: ${words.join(', ')}`),
+    ),
+  ),
+  ...result.pioneers.map(
+    (pioneer) =>
+      `  pioneer: ${pioneer.ref}, ${pioneer.author}, ${pioneer.title}${Option.match(pioneer.year, {
+        onNone: () => '',
+        onSome: (year) => `, ${year}`,
+      })}`,
+  ),
+];
+
+const HELP = `Find verses from an idea or half-remembered wording: loose words (BM25), the verse vectors and pioneer co-citation, fused.
+
+Each result shows why: the query words it matched, and up to three pioneer paragraphs that use the query's words beside it (ref, author, book, year).
+
+Run \`manna find --build\` once (and after the corpora or the pioneer list change) before searching.
+
+--json prints {"query": string, "results": [{"reference": "John 3:16", "book": 43, "chapter": 3, "verse": 16, "text": string, "score": number, "words": [string], "pioneers": [{"ref": string, "code": string, "title": string, "author": string, "year": string | null}]}]}, best first.`;
+
+const failWith = (message: string) =>
+  Effect.gen(function* () {
+    const cli = yield* CliProcess;
+    yield* Console.error(`manna find: ${message}`);
+    return yield* cli.exitFailure;
+  });
+
+const findLayer = Layer.unwrap(
+  Effect.map(findPaths, layerBunFind).pipe(Effect.provide(BunServices.layer), Effect.orDie),
+).pipe(Layer.provide(BunServices.layer));
+
+export const find = Command.make('find', { query, limit, book, json, build }, (args) =>
+  Effect.gen(function* () {
+    const service = yield* Find;
+    if (args.build) {
+      const built = yield* service.build;
+      for (const one of built) yield* Console.log(`${one.said} (${one.file})`);
+      return;
+    }
+    const text = args.query.join(' ').trim();
+    if (text.length === 0) return yield* failWith('give what you remember: manna find "<query>"');
+    if (args.limit < 1) return yield* failWith('--limit must be 1 or more');
+    const narrowed = Option.map(args.book, (name) =>
+      Option.map(getBibleBookByName(name), (row) => row.number),
+    );
+    if (Option.exists(narrowed, Option.isNone)) {
+      return yield* failWith(`no Bible book named "${Option.getOrElse(args.book, () => '')}"`);
+    }
+    const results = yield* service.search(text, {
+      limit: args.limit,
+      book: Option.flatten(narrowed),
+    });
+    if (args.json) {
+      return yield* Console.log(
+        yield* encodeFind({ query: text, results: results.map(resultJson) }),
+      );
+    }
+    if (results.length === 0) return yield* Console.log(`No verses found for "${text}".`);
+    yield* Console.log(results.map((result) => resultLines(result).join('\n')).join('\n\n'));
+  }).pipe(
+    Effect.catchTags({
+      FindIndexMissing: (error) => failWith(error.message),
+      FindIndexStale: (error) => failWith(error.message),
+      FindEncoderUnavailable: (error) => failWith(error.message),
+      FindBuildFailed: (error) => failWith(error.message),
+      SchemaError: (error) => failWith(error.message),
+    }),
+    Effect.provide(findLayer),
+  ),
+).pipe(Command.withDescription(HELP));
