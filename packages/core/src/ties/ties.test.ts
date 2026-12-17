@@ -21,6 +21,7 @@ import {
   TIES_SHOWN,
   tiesIn,
   type Tie,
+  type TiesReader,
   type TieSource,
 } from './rank.js';
 
@@ -476,5 +477,191 @@ describe('manna ties', () => {
         ),
       ).toBe(false);
     }),
+  );
+
+  it.effect('orders equal-author ties by vote, a long list voting less, then canonically', () =>
+    Effect.sync(() => {
+      const asked = verseKey(27, 8, 14);
+      const rev = verseKey(66, 14, 12);
+      const gen = verseKey(1, 2, 3);
+      const list = [verseKey(2, 20, 8), verseKey(2, 20, 9), verseKey(2, 20, 10)];
+      const unit = (author: string, verses: readonly number[]) => ({
+        text: '',
+        verses: new Set([asked, ...verses]),
+        books: [{ author }],
+      });
+      const byVote = rankedTies(
+        [asked],
+        [
+          unit('Smith', [rev]),
+          unit('White', [rev]),
+          unit('Bates', [gen, ...list]),
+          unit('Andrews', [gen, ...list]),
+        ],
+      );
+      expect(byVote.slice(0, 2).map((tie) => [tie.key, tie.authors])).toEqual([
+        [rev, 2],
+        [gen, 2],
+      ]);
+      expect(byVote[0]?.vote).toBeCloseTo(1);
+      expect(byVote[1]?.vote).toBeCloseTo(0.4);
+      const canonical = rankedTies([asked], [unit('Smith', [rev, gen]), unit('White', [rev, gen])]);
+      expect(canonical.map((tie) => tie.key)).toEqual([gen, rev]);
+    }),
+  );
+
+  it.effect(
+    'discounts a vote only when every printed citation of the verse holds an asked one',
+    () =>
+      Effect.sync(() => {
+        const asked = verseKey(27, 8, 14);
+        const dan13 = verseKey(27, 8, 13);
+        const [ranked] = rankedTies(
+          [asked],
+          [
+            {
+              text: 'The question of Daniel 8:13, 14 is asked twice; Daniel 8:13 asks it alone.',
+              verses: new Set([asked, dan13]),
+              books: [{ author: 'Smith' }],
+            },
+          ],
+        );
+        expect(ranked?.vote).toBeCloseTo(0.5);
+      }),
+  );
+
+  it.effect('calls a tie thin when one author makes it, or one paragraph', () =>
+    Effect.sync(() => {
+      const asked = verseKey(27, 8, 14);
+      const oneAuthor = verseKey(19, 1, 1);
+      const oneParagraph = verseKey(19, 1, 2);
+      const agreed = verseKey(19, 1, 3);
+      const thin = new Map(
+        rankedTies(
+          [asked],
+          [
+            { text: '', verses: new Set([asked, oneAuthor]), books: [{ author: 'Andrews' }] },
+            { text: '', verses: new Set([asked, oneAuthor]), books: [{ author: 'Andrews' }] },
+            {
+              text: '',
+              verses: new Set([asked, oneParagraph]),
+              books: [{ author: 'Jones' }, { author: 'Waggoner' }],
+            },
+            { text: '', verses: new Set([asked, agreed]), books: [{ author: 'Smith' }] },
+            { text: '', verses: new Set([asked, agreed]), books: [{ author: 'White' }] },
+          ],
+        ).map((tie) => [tie.key, tie.thin]),
+      );
+      expect(thin).toEqual(
+        new Map([
+          [agreed, false],
+          [oneAuthor, true],
+          [oneParagraph, true],
+        ]),
+      );
+    }),
+  );
+
+  it.effect('holds the passage in its own book, on both sides, beside any asked verse', () =>
+    Effect.sync(() => {
+      expect(inPassage([verseKey(27, 8, 5)], verseKey(66, 8, 7))).toBe(false);
+      expect(
+        [verseKey(27, 8, 6), verseKey(27, 8, 5)].map((key) =>
+          inPassage([verseKey(27, 8, 15)], key),
+        ),
+      ).toEqual([true, false]);
+      expect(inPassage([verseKey(27, 8, 1), verseKey(27, 8, 2)], verseKey(27, 8, 11))).toBe(true);
+    }),
+  );
+
+  it.effect(
+    'orders sources prose first, then tighter citations, earlier years, ref, new authors',
+    () =>
+      Effect.sync(() => {
+        const dan13 = verseKey(27, 8, 13);
+        const dan14 = verseKey(27, 8, 14);
+        const SAME =
+          'The question of Daniel 8:13 has its answer in Daniel 8:14, the cleansing of the sanctuary.';
+        const RANGE =
+          'The saint asked how long, Daniel 8:13, 14, and the answer was the cleansing of the sanctuary.';
+        const APART =
+          'The question of Daniel 8:13 is asked by a saint in the vision. The answer of Daniel 8:14 is the cleansing of the sanctuary.';
+        const ONE =
+          'The cleansing of the sanctuary at Daniel 8:14 is the hour of the judgment of God.';
+        const sources = (
+          paragraphs: readonly {
+            ref: string;
+            text: string;
+            author: string;
+            year: number;
+            book?: number;
+            ruling?: PioneerBook['ruling'];
+          }[],
+        ) => {
+          const books = paragraphs.map((one, at): PioneerBook => ({
+            id: one.book ?? at + 1,
+            code: `K${one.book ?? at + 1}`,
+            title: 'Kept',
+            author: one.author,
+            kind: 'book',
+            ruling: one.ruling ?? 'kept',
+            rule: 'lifetime edition',
+            yearFrom: 'fixture',
+            yearBasis: 'imprint',
+            year: one.year,
+          }));
+          const reader: TiesReader = {
+            citing: () =>
+              paragraphs.map((one, at) => ({
+                id: at + 1,
+                book: one.book ?? at + 1,
+                ref: one.ref,
+                text: one.text,
+                verses: [dan13, dan14],
+              })),
+            verseText: () => 'verse',
+          };
+          const [tie] = tiesIn(reader, { verses: [dan14], limit: 1, author: Option.none() }, (id) =>
+            Option.fromUndefinedOr(books.find((row) => row.id === id)),
+          );
+          return tie?.sources.map((source) => [source.ref, source.filed.length]) ?? [];
+        };
+        const first = (a: string, aYear: number, b: string, bYear: number) =>
+          sources([
+            { ref: 'A', text: a, author: 'X', year: aYear },
+            { ref: 'B', text: b, author: 'Y', year: bYear },
+          ]).map(([ref]) => ref);
+        expect(first('Read Daniel 8:13; Daniel 8:14.', 1840, APART, 1860)).toEqual(['B', 'A']);
+        expect(first(ONE, 1840, RANGE, 1860)).toEqual(['B', 'A']);
+        expect(first(RANGE, 1840, SAME, 1860)).toEqual(['B', 'A']);
+        expect(first(APART, 1840, SAME, 1860)).toEqual(['B', 'A']);
+        expect(first(SAME, 1860, SAME, 1840)).toEqual(['B', 'A']);
+        expect(
+          sources([
+            { ref: 'B', text: SAME, author: 'X', year: 1850 },
+            { ref: 'A', text: SAME, author: 'Y', year: 1850 },
+          ]).map(([ref]) => ref),
+        ).toEqual(['A', 'B']);
+        expect(
+          sources([
+            { ref: 'A', text: SAME, author: 'X', year: 1840 },
+            { ref: 'B', text: SAME, author: 'X', year: 1841 },
+            { ref: 'C', text: SAME, author: 'Y', year: 1850 },
+            { ref: 'D', text: SAME, author: 'Z', year: 1851 },
+          ]).map(([ref]) => ref),
+        ).toEqual(['A', 'C', 'D']);
+        expect(
+          sources([
+            { ref: 'A', text: SAME, author: 'X', year: 1840, book: 1 },
+            { ref: 'A', text: SAME, author: 'X', year: 1840, book: 1 },
+          ]),
+        ).toEqual([['A', 1]]);
+        expect(
+          sources([
+            { ref: 'A', text: SAME, author: 'X', year: 1850 },
+            { ref: 'B', text: SAME, author: 'Y', year: 1840, ruling: 'out' },
+          ]),
+        ).toEqual([['A', 1]]);
+      }),
   );
 });
