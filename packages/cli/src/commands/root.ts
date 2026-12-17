@@ -19,6 +19,7 @@ import { slides } from './slides.js';
 import { studies } from './studies.js';
 import { study } from './study.js';
 import { sync } from './sync.js';
+import { ties } from './ties.js';
 import { topics } from './topics.js';
 import { wiki } from './wiki.js';
 import { webster } from './webster.js';
@@ -32,6 +33,7 @@ Usage: manna <command> [options]
 Commands:
   verse             Read or search Bible text
   find              Find verses from an idea or half-remembered wording
+  ties              The verses the pioneers cite beside a verse, with their sources
   concordance       Search Strong's concordance entries
   egw               Read or search Ellen G. White writings
   check             Verify a document's quotations against the corpus
@@ -59,6 +61,7 @@ export const rootCommand = Command.make('manna', cliOptions, () => Console.log(r
     concordance,
     verse,
     find,
+    ties,
     egwWithSubcommands,
     check,
     slides,

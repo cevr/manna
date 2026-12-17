@@ -148,6 +148,7 @@ before pulling source material.
 | Fetch verses       | `manna verse "<ref>" --json`                                                        |
 | Find a verse       | `manna find "<idea or half-remembered wording>" --json [--book <name>]`             |
 | Build find indexes | `manna find --build` (once, and again when find says its index is stale)            |
+| Pioneer ties       | `manna ties "<verse or range>" --json [--author <name>] [--limit N]`                |
 | Find EGW reference | `manna egw search "<query>" [--book CODE] [--remote] --json`                        |
 | Fetch EGW          | `manna egw lookup "<refcode>" --json` / `manna egw commentary "<verse>" --json`     |
 | Fetch hymn         | `manna hymns search "<query>" --json` / `manna hymns get <n> --json`                |

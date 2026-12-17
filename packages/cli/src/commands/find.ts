@@ -156,4 +156,7 @@ export const find = Command.make('find', { query, limit, book, json, build }, (a
     }),
     Effect.provide(findLayer),
   ),
-).pipe(Command.withDescription(HELP));
+).pipe(
+  Command.withDescription(HELP),
+  Command.withShortDescription('Find verses from an idea or half-remembered wording'),
+);
