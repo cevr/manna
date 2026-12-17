@@ -1,6 +1,7 @@
 import type { Tensor } from '@huggingface/transformers';
 import { Effect, Option, Schema } from 'effect';
 
+import { loadTransformers } from '../search/embedder-transformers.js';
 import { DOCUMENT_PREFIX, QUERY_PREFIX, truncateToMrl } from '../search/embedding.js';
 import { quantize } from '../search/vector-index.js';
 import { FIND_WIDTH } from './rank.js';
@@ -32,8 +33,6 @@ const normalized = (values: Float32Array): Float32Array => {
   const norm = Math.sqrt(sum) || 1;
   return values.map((value) => value / norm);
 };
-
-const loadTransformers = () => import('@huggingface/transformers');
 
 const unavailable = (cause: unknown) =>
   FindEncoderUnavailable.make({

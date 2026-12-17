@@ -5,6 +5,7 @@ import { findPaths, layerBunFind } from '@manna/core/find/bun';
 import { Console, Effect, Layer, Option, Schema } from 'effect';
 import { Argument, Command, Flag } from 'effect/cli';
 
+import { ensureOnnxDylibs } from '../lib/onnx-dylibs.js';
 import { CliProcess } from '../services/process.js';
 
 const query = Argument.String('query').pipe(
@@ -109,7 +110,12 @@ const failWith = (message: string) =>
   });
 
 const findLayer = Layer.unwrap(
-  Effect.map(findPaths, layerBunFind).pipe(Effect.provide(BunServices.layer), Effect.orDie),
+  ensureOnnxDylibs.pipe(
+    Effect.andThen(findPaths),
+    Effect.map(layerBunFind),
+    Effect.provide(BunServices.layer),
+    Effect.orDie,
+  ),
 ).pipe(Layer.provide(BunServices.layer));
 
 export const find = Command.make('find', { query, limit, book, json, build }, (args) =>

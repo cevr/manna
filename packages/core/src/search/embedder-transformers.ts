@@ -93,7 +93,10 @@ interface LoadedModel {
 const unavailable = (adapter: string, reason: string): QueryEmbedderUnavailable =>
   QueryEmbedderUnavailable.make({ adapter, reason });
 
-const loadTransformers = () => import('@huggingface/transformers');
+/** The one import of transformers.js, shared by search's embedder and find's encoder: loaded
+ *  lazily so only commands that embed pay for the runtime, and loaded in one place so the compiled
+ *  binary's onnxruntime-node rewrite (`packages/cli/scripts/build.ts`) covers every model. */
+export const loadTransformers = () => import('@huggingface/transformers');
 
 /** Loads the tokenizer and model once, on the given device.
  *

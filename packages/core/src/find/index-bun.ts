@@ -374,9 +374,17 @@ const FORMAT = '1';
 export const listStamp = (): string =>
   sha256(Schema.encodeSync(Schema.fromJsonString(PioneerLine))(pioneerLine()));
 
-/** A hash of the pioneer reader: the source of every function and pattern `readBook` and
- *  `shownYear` read a book by. */
-export const readerStamp = (): string =>
+declare global {
+  /** Set by the CLI's compile through a `globalThis.__MANNA_FIND_READER_STAMP__` define; absent
+   *  from source. */
+  var __MANNA_FIND_READER_STAMP__: unknown;
+}
+
+/** A hash of the pioneer reader as Bun's transpiler prints it from source: the source of every
+ *  function and pattern `readBook` and `shownYear` read a book by. The bundler prints the same
+ *  functions differently, so a compiled binary carries this value as computed from source at its
+ *  build, and an index built by either reads current in the other. */
+export const sourceReaderStamp = (): string =>
   sha256(
     [
       readBook,
@@ -393,6 +401,13 @@ export const readerStamp = (): string =>
     ]
       .map(String)
       .join('\n'),
+  );
+
+/** The pioneer reader's stamp: the compiled binary's baked value, else computed from source. */
+export const readerStamp = (): string =>
+  Option.getOrElse(
+    Schema.decodeUnknownOption(Schema.String)(globalThis.__MANNA_FIND_READER_STAMP__),
+    sourceReaderStamp,
   );
 
 const tableStamp = (db: Database, sql: string): string =>

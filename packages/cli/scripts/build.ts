@@ -3,7 +3,7 @@ import { BunRuntime, BunServices } from '@effect/platform-bun';
 import { Effect, FileSystem, Inspectable, Path, Schema, SchemaGetter } from 'effect';
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
-import { cliDefines } from './cli-defines.js';
+import { compileDefines, compilePlugins, onnxNativeDir } from './compile.js';
 import { envDefineTarget } from './env-define-target.js';
 
 class BuildError extends Schema.TaggedError<BuildError>()('BuildError', {
@@ -132,21 +132,7 @@ const stageOnnxDylibs = Effect.fn('stageOnnxDylibs')(function* (input: {
   readonly rootDir: string;
   readonly binDir: string;
 }) {
-  const transformers = Bun.resolveSync(
-    '@huggingface/transformers/package.json',
-    input.path.resolve(input.rootDir, '..', 'core'),
-  );
-  const resolved = Bun.resolveSync(
-    'onnxruntime-node/package.json',
-    input.path.dirname(transformers),
-  );
-  const nativeDir = input.path.join(
-    input.path.dirname(resolved),
-    'bin',
-    'napi-v6',
-    'darwin',
-    'arm64',
-  );
+  const nativeDir = onnxNativeDir(input.rootDir);
   const entries = yield* input.fs.readDirectory(nativeDir);
   const dylibs = entries.filter((entry) => entry.endsWith('.dylib'));
   if (dylibs.length === 0) {
@@ -182,7 +168,7 @@ const program = Effect.gen(function* () {
 
   const commit = yield* headCommit(rootDir);
   yield* Effect.log(`Stamping commit ${commit}`);
-  const defines = { ...envDefines, ...cliDefines(commit) };
+  const defines = { ...envDefines, ...compileDefines(commit) };
   const binaryPath = path.join(binDir, 'manna');
   const buildResult = yield* Effect.tryPromise({
     try: () =>
@@ -196,16 +182,7 @@ const program = Effect.gen(function* () {
           outfile: binaryPath,
           autoloadBunfig: false,
         },
-        plugins: [
-          {
-            name: 'stub-sharp',
-            setup(builder) {
-              builder.onResolve({ filter: /^sharp$/ }, () => ({
-                path: path.join(rootDir, 'scripts', 'sharp-stub.ts'),
-              }));
-            },
-          },
-        ],
+        plugins: compilePlugins(rootDir),
       }),
     catch: (cause) => {
       if (cause instanceof AggregateError) {
