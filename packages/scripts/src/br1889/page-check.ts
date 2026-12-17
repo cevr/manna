@@ -9,7 +9,20 @@
 import { Option } from 'effect';
 
 import type { Leftover } from './check.ts';
-import { indentAudit, ornamentOf, placeOf, type Held, type InkLine } from './indent.ts';
+import {
+  indentAudit,
+  insideLines,
+  LIST_ROW,
+  ornamentOf,
+  placeOf,
+  runOnsOf,
+  seamOf,
+  VERSE_EDGE,
+  type Held,
+  type IndentKey,
+  type InkLine,
+  type InsideAudit,
+} from './indent.ts';
 
 /** What the page checks find and what they read. */
 export interface PageFindings {
@@ -195,13 +208,77 @@ export const questionFindings = (held: readonly Held[]): PageFindings => {
   return { leftovers: [...copies, ...numbers], lines: [] };
 };
 
+/** The last token of a paragraph's text before a line inside it, where it
+ *  is an opening quotation mark with another mark glued to it ("‘“", "'“")
+ *  after a sentence's end: a seam's stray mark. */
+const gluedMark = (before: string): Option.Option<string> =>
+  Option.filter(
+    Option.fromNullishOr(/(?<=[.?!”’]\s)(?:[‘'’`,.*«]+“|“[‘'’`]+)$/u.exec(before.trimEnd())?.[0]),
+    (mark) => mark.length > 1,
+  );
+
+/** The lines inside paragraphs as findings: a line the page sets off as a
+ *  paragraph's first (`setOff`, save a key), a note's opening inside a
+ *  paragraph, and a stray mark glued to the opening quote at a line inside
+ *  one; each key no line matches is unused. */
+export const insideFindings = (
+  held: readonly Held[],
+  audit: InsideAudit,
+  keys: readonly IndentKey[],
+): PageFindings => {
+  const runOns = runOnsOf(held, audit, keys);
+  const keyed = (key: IndentKey) =>
+    audit.lines.some((line) => key.page === line.page && line.from.startsWith(key.opening));
+  const unexcused = audit.lines.filter(
+    (line) => Option.isSome(line.meeting.continuation) && Option.isNone(seamOf(line.meeting)),
+  );
+  const listRows = unexcused.filter((line) => LIST_ROW.test(line.meeting.after.trim())).length;
+  const verse = unexcused.filter(
+    (line) => line.meeting.last.left >= VERSE_EDGE || line.meeting.next.left >= VERSE_EDGE,
+  ).length;
+  const marks = audit.lines.flatMap((line) =>
+    Option.match(gluedMark(line.meeting.before), {
+      onNone: () => [],
+      onSome: (mark) => [
+        {
+          page: line.page,
+          kind: 'stray mark' as const,
+          text: `${mark} ${line.from.slice(0, 24)} (${line.ref}): a mark glued to the opening quote at a line inside the paragraph`,
+        },
+      ],
+    }),
+  );
+  return {
+    leftovers: [
+      ...runOns.map((runOn) => ({
+        page: runOn.page,
+        kind: 'run-on at the indent' as const,
+        text: `${(held[runOn.index]?.text ?? '').slice(runOn.at, runOn.at + 40)} | after "${(held[runOn.index]?.text ?? '').slice(Math.max(0, runOn.at - 30), runOn.at).trim()}" (${runOn.ref}): ${runOn.why}`,
+      })),
+      ...marks,
+      ...keys
+        .filter((key) => !keyed(key))
+        .map((key) => ({
+          page: key.page,
+          kind: 'structure key unused' as const,
+          text: `${key.opening} (${key.saw})`,
+        })),
+    ],
+    lines: [
+      `the lines inside paragraphs: prose paragraphs placed on their page's lines ${String(audit.placed)}, lines inside them read ${String(audit.lines.length)}; run on where the page opens a paragraph ${String(runOns.length)} (set off at the indent ${String(runOns.filter((runOn) => runOn.why === 'set off at the indent').length)}, a note opens inside ${String(runOns.filter((runOn) => runOn.why === 'a note opens inside').length)}); kept by a key ${String(keys.length)}; passed by an exception: a list row ${String(listRows)}, the verse column or a centred line ${String(verse)}; not placed (paragraphs of more than 80 letters) ${String(audit.unplaced)}; not read: a reading's opening lines beside its drop capital`,
+    ],
+  };
+};
+
 /** Every page check over a book's paragraphs. */
 export const pageFindings = (
   held: readonly Held[],
   placedOf: (page: number) => readonly InkLine[],
+  keys: readonly IndentKey[],
 ): PageFindings => {
   const parts = [
     indentFindings(held, placedOf),
+    insideFindings(held, insideLines(held, placedOf), keys),
     ornamentFindings(held, placedOf, wordsOf(held)),
     questionFindings(held),
   ];

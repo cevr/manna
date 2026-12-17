@@ -29,7 +29,7 @@ export interface At {
 }
 
 /** A word OCR read from a speck, not ink of a word: a mark alone. */
-export const SPECK = /^[_&»*•,|~;:-]+$/u;
+export const SPECK = /^[_&»*•,|~;:+=°-]+$/u;
 
 /** The left edge, in the scan's pixels, past which a line stands in the
  *  verse column or is centred; the prose column's lines lie left of it. */
@@ -37,12 +37,12 @@ export const VERSE_EDGE = 420;
 
 /** How far, in the scan's pixels, a line may lie from an edge and still
  *  stand at it. */
-const AT_EDGE = 10;
+const AT_EDGE = 20;
 
 /** How far left of the continuation edge a line's first mark may hang (an
  *  opening quotation mark set in the margin) and the line still stand at
  *  it. */
-const HANG = 15;
+const HANG = 25;
 
 /** How far right of an ornament, in the scan's pixels, the text of a line
  *  beside a drop capital starts. */
@@ -108,13 +108,15 @@ export const inkLinesOf = (
 
 /** The left edge most lines stand at, give or take eight pixels: the
  *  page's continuation indent, read from its long lines that open no
- *  paragraph. */
-export const continuationOf = (lefts: readonly number[]): Option.Option<number> => {
+ *  paragraph and stand in the prose column; of two edges as common, the
+ *  left one (lines beside a drop capital or a centred line stand right). */
+export const continuationOf = (all: readonly number[]): Option.Option<number> => {
+  const lefts = all.filter((left) => left < VERSE_EDGE);
   let best = Option.none<number>();
   let most = 2;
   for (const left of lefts) {
     const near = lefts.filter((other) => Math.abs(other - left) <= 8).length;
-    if (near > most) {
+    if (near > most || (near === most && Option.exists(best, (edge) => left < edge))) {
       most = near;
       best = Option.some(left);
     }
@@ -207,13 +209,9 @@ export const seamOf = (meeting: Meeting): Option.Option<Seam> => {
     )
   )
     return Option.some('at the continuation indent');
-  if (
-    Option.isSome(meeting.first) &&
-    last.left - meeting.first.value.left >= 15 &&
-    Math.abs(next.left - last.left) <= AT_EDGE
-  )
+  if (Option.isSome(meeting.first) && Math.abs(next.left - last.left) <= AT_EDGE)
     return Option.some("at the paragraph's continuation");
-  if (/^\.[.\s]*[A-Z]/u.test(meeting.after.trim())) return Option.some('opens with an ellipsis');
+  if (/^\.[.\s]*[A-Za-z]/u.test(meeting.after.trim())) return Option.some('opens with an ellipsis');
   return Option.none();
 };
 
@@ -305,10 +303,16 @@ const openingOf = (text: string): string =>
   lettersLow(text.replace(/^\d{1,3}\.\s*/u, '')).slice(0, 30);
 
 /** Where a page's paragraphs stand on its lines: each one's first and last
- *  line, where its letters place them; its last line, failing that, one
+ *  line, where its letters place them (its first line holds its first
+ *  eight letters where one does); its last line, failing that, one
  *  that holds its last eight letters, read up to them, for a paragraph
- *  that ends mid-line. */
-const placesOf = (lines: readonly Lettered[], texts: ReadonlyMap<number, string>) => {
+ *  that ends mid-line; each searched from its floor (below a reading's
+ *  title for the paragraphs under it). */
+const placesOf = (
+  lines: readonly Lettered[],
+  texts: ReadonlyMap<number, string>,
+  floorOf: (index: number) => number = () => 0,
+) => {
   const head = (line: number) =>
     `${lines[line]?.letters ?? ''}${lines[line + 1]?.letters ?? ''}`.slice(0, 45);
   const tail = (line: number) =>
@@ -321,8 +325,15 @@ const placesOf = (lines: readonly Lettered[], texts: ReadonlyMap<number, string>
   };
   const firstAt = new Map<number, number>();
   const lastAt = new Map<number, number>();
+  const opens = (key: string) => (line: number) => {
+    if (!(lines[line]?.letters ?? '').includes(key.slice(0, 8))) return '';
+    return head(line);
+  };
   for (const [index, text] of texts) {
-    const first = placeOf(lines.length, 0, openingOf(text), head);
+    const first = Option.orElse(
+      placeOf(lines.length, floorOf(index), openingOf(text), opens(openingOf(text))),
+      () => placeOf(lines.length, floorOf(index), openingOf(text), head),
+    );
     const from = Option.getOrElse(first, () => 0);
     Option.map(first, (line) => firstAt.set(index, line));
     const ending = lettersLow(text).slice(-30);
@@ -405,7 +416,7 @@ const pageOutcomes = (
   const firsts = new Set(firstAt.values());
   const continuation = continuationOf(
     lines
-      .filter((line, at) => !firsts.has(at) && line.letters.length >= 25)
+      .filter((line, at) => !firsts.has(at) && line.letters.length >= 12)
       .map((line) => line.left),
   );
   return pairs.map((index) => {
@@ -508,4 +519,382 @@ export const ornamentOf = (text: string, isWord: (word: string) => boolean): str
   )
     return '';
   return lead.join(' ');
+};
+
+/** Where in a paragraph's text a placed line starts: the start of the word
+ *  holding the line's first twelve letters, searched from `from`; none
+ *  where the text does not hold them. */
+const lineStartIn = (text: string, letters: string, from: number): Option.Option<number> => {
+  const key = letters.slice(0, 12);
+  if (key.length < 6) return Option.none();
+  let seen = 0;
+  const wanted = lettersLow(text).indexOf(key, from);
+  if (wanted < 0) return Option.none();
+  const at = [...text].findIndex((char) => {
+    if (!/[A-Za-z]/u.test(char)) return false;
+    seen += 1;
+    return seen === wanted + 1;
+  });
+  if (at < 0) return Option.none();
+  return Option.some(text.lastIndexOf(' ', at) + 1);
+};
+
+/** How many tokens holding a number and no letter a line opens with
+ *  ("15." of "15. One should"); a mark read before a word ("‘*") is
+ *  not the text's. */
+const leadingMarks = (text: string): number => {
+  const tokens = text.trim().split(/\s+/u);
+  const first = Math.max(
+    0,
+    tokens.findIndex((token) => /[A-Za-z]/u.test(token)),
+  );
+  return tokens.slice(0, first).filter((token) => /\d/u.test(token)).length;
+};
+
+/** A text position moved back over `count` tokens. */
+const backBy = (text: string, at: number, count: number): number => {
+  let begin = at;
+  for (let step = 0; step < count; step += 1) {
+    const before = text.slice(0, begin).trimEnd();
+    begin = before.lastIndexOf(' ') + 1;
+  }
+  return begin;
+};
+
+/** The dot a line opens with in the TSV, where the text lost it: the
+ *  last dot of an ellipsis the page sets at the line's start. */
+const dotsOf = (line: string): string => {
+  if (!/^\.\s/u.test(line.trim())) return '';
+  return '. ';
+};
+
+/** A line's start moved back over the ellipsis the build printed at a
+ *  seam for the dots the TSV drops ("night. ... Because"), or the
+ *  page's own dots before the line ("commandments... And"). */
+const overEllipsis = (text: string, at: number): number => {
+  const before = text.slice(0, at).trimEnd();
+  if (!before.endsWith('...')) return at;
+  return before.length - 3;
+};
+
+/** A line inside a paragraph, where the page places it: the line above
+ *  it and the paragraph's text before and from it. */
+export interface Inside {
+  readonly page: number;
+  readonly ref: string;
+  /** The paragraph's index in the book. */
+  readonly index: number;
+  readonly meeting: Meeting;
+  /** The paragraph's text from the line's start. */
+  readonly from: string;
+}
+
+/** What the audit of the lines inside paragraphs read. */
+export interface InsideAudit {
+  /** Paragraphs of more than one line placed on their page. */
+  readonly placed: number;
+  /** Paragraphs whose first or last line the page's TSV cannot place. */
+  readonly unplaced: number;
+  readonly lines: readonly Inside[];
+}
+
+/** Whether a paragraph opens its reading on the reading's first page,
+ *  beside the drop capital, whose lines the capital pushes right. */
+const besideCapital = (paragraphs: readonly Held[], index: number): boolean =>
+  [1, 2].some((back) => {
+    const heading = paragraphs[index - back];
+    return (
+      heading?.kind === 'heading' && heading.level === 2 && heading.page === paragraphs[index]?.page
+    );
+  });
+
+/** The lines of one placed paragraph below its first, each with the
+ *  paragraph's text from it and the line above it. */
+const linesInside = (
+  text: string,
+  lines: readonly Lettered[],
+  span: { readonly first: number; readonly last: number; readonly edge: Option.Option<number> },
+): readonly Omit<Inside, 'page' | 'ref' | 'index'>[] => {
+  const found: Omit<Inside, 'page' | 'ref' | 'index'>[] = [];
+  let cursor = 0;
+  for (let at = span.first + 1; at <= span.last; at += 1) {
+    const line = lines[at];
+    const above = lines[at - 1];
+    const start = lineStartIn(text, line?.letters ?? '', cursor);
+    if (!line || !above || Option.isNone(start) || start.value === 0) continue;
+    const begin = overEllipsis(text, backBy(text, start.value, leadingMarks(line.text)));
+    if (lettersLow(text.slice(0, begin)).length < 3) continue;
+    cursor = lettersLow(text.slice(0, start.value)).length;
+    const from = text.slice(begin);
+    found.push({
+      from,
+      meeting: {
+        before: text.slice(0, begin).trim(),
+        after: `${dotsOf(line.text)}${from}`,
+        last: above,
+        first: Option.filter(Option.fromUndefinedOr(lines[span.first]), () => at - 1 > span.first),
+        next: line,
+        continuation: span.edge,
+      },
+    });
+  }
+  return found;
+};
+
+/** The band of a reading's first page the drop capital stands beside:
+ *  from the title's line (six of its first letters) down to the first
+ *  numbered question (art read before its number aside) set at the
+ *  page's question edge (the questions beside the capital stand right of
+ *  it). */
+const titleIndexOf = (lines: readonly Lettered[], title: string): number => {
+  const opening = lettersLow(title).slice(0, 14);
+  const keys = [0, 4, 8].map((at) => opening.slice(at, at + 6)).filter((key) => key.length === 6);
+  return lines.findIndex((line) => keys.some((key) => line.letters.includes(key)));
+};
+
+const capitalBand = (
+  lines: readonly Lettered[],
+  title: string,
+): Option.Option<readonly [number, number]> => {
+  const titleAt = lines[titleIndexOf(lines, title)];
+  if (!titleAt) return Option.none();
+  const questions = lines.filter(
+    (line) => line.top > titleAt.top && /^(?:\S{1,4}\s){0,2}\d{1,2}\s?[.,]\s+\S/u.test(line.text),
+  );
+  const edge = Math.min(...questions.map((line) => line.left));
+  const foot = questions.find((line) => line.left <= edge + 15);
+  return Option.some([titleAt.top, foot?.top ?? Number.POSITIVE_INFINITY] as const);
+};
+
+/** A page's prose paragraphs' inside lines, against the continuation
+ *  edge of those paragraphs' own lines below their first (a question's
+ *  hang and a plate's lettering aside): each paragraph placed from
+ *  its first line to its last, or to the page's foot where it is the
+ *  page's last and runs over the page. */
+const pageInside = (
+  paragraphs: readonly Held[],
+  indexes: readonly number[],
+  lines: readonly Lettered[],
+  title: Option.Option<readonly [number, string]>,
+) => {
+  const band = Option.flatMap(title, ([, text]) => capitalBand(lines, text));
+  const floor = Option.match(title, {
+    onNone: () => () => 0,
+    onSome:
+      ([heading, text]) =>
+      (index: number) =>
+        Number(index > heading) * Math.max(0, titleIndexOf(lines, text)),
+  });
+  const { firstAt, lastAt } = placesOf(
+    lines,
+    new Map(indexes.map((index) => [index, paragraphs[index]?.text ?? ''])),
+    floor,
+  );
+  const spans = indexes
+    .filter((index) => PROSE_KINDS.has(paragraphs[index]?.kind ?? ''))
+    .flatMap((index) => {
+      const first = firstAt.get(index) ?? lines.length;
+      const last = lastAt.get(index) ?? first;
+      return lines.slice(first + 1, last + 1);
+    });
+  const continuation = continuationOf(
+    spans.filter((line) => line.letters.length >= 12).map((line) => line.left),
+  );
+  const finalIndex = indexes.at(-1);
+  let placed = 0;
+  let unplaced = 0;
+  const found: (readonly [number, Omit<Inside, 'page' | 'ref' | 'index'>])[] = [];
+  for (const index of indexes) {
+    const paragraph = paragraphs[index];
+    if (!paragraph || !PROSE_KINDS.has(paragraph.kind) || besideCapital(paragraphs, index))
+      continue;
+    const first = Option.fromUndefinedOr(firstAt.get(index));
+    const last = Option.orElse(Option.fromUndefinedOr(lastAt.get(index)), () =>
+      Option.liftPredicate(lines.length - 1, () => index === finalIndex),
+    );
+    if (Option.isNone(first) || Option.isNone(last)) {
+      unplaced += Number(lettersLow(paragraph.text).length > 80);
+      continue;
+    }
+    if (last.value <= first.value) continue;
+    placed += 1;
+    const edge = Option.orElse(
+      continuationOf(lines.slice(first.value + 1, last.value + 1).map((line) => line.left)),
+      () => continuation,
+    );
+    const beside = (top: number) => Option.exists(band, ([from, to]) => top > from && top < to);
+    for (const inside of linesInside(paragraph.text, lines, {
+      first: first.value,
+      last: last.value,
+      edge,
+    }))
+      if (!beside(inside.meeting.next.top)) found.push([index, inside]);
+  }
+  return { placed, unplaced, found };
+};
+
+/** Every line inside an answer, note or paragraph of prose, below its
+ *  first, where the page's TSV places the paragraph's first and last
+ *  lines and the text holds the line's opening letters; not a reading's
+ *  opening paragraphs, nor a line, beside its drop capital. */
+export const insideLines = (
+  paragraphs: readonly Held[],
+  placedOf: (page: number) => readonly InkLine[],
+): InsideAudit => {
+  const refs = refsOf(paragraphs);
+  const byPage = new Map<number, number[]>();
+  paragraphs.forEach((paragraph, index) => {
+    if (paragraph.kind !== 'heading')
+      byPage.set(paragraph.page, [...(byPage.get(paragraph.page) ?? []), index]);
+  });
+  let placed = 0;
+  let unplaced = 0;
+  const found: Inside[] = [];
+  const titles = new Map(
+    paragraphs.flatMap((paragraph, index) => {
+      if (paragraph.kind !== 'heading' || paragraph.level !== 2) return [];
+      return [[paragraph.page, [index, paragraph.text] as const] as const];
+    }),
+  );
+  for (const [page, indexes] of byPage) {
+    const lines = placedOf(page).map((line) => ({ ...line, letters: lettersLow(line.text) }));
+    const read = pageInside(paragraphs, indexes, lines, Option.fromUndefinedOr(titles.get(page)));
+    placed += read.placed;
+    unplaced += read.unplaced;
+    for (const [index, inside] of read.found)
+      found.push({ ...inside, page, index, ref: refs[index] ?? '' });
+  }
+  return { placed, unplaced, lines: found };
+};
+
+/** A note's opening ("Note. —", "Notes. —") inside a prose paragraph,
+ *  after its first words: a note always opens its own paragraph, by the
+ *  text that keeps a note apart in the break rule. */
+export const noteInside = (text: string): Option.Option<string> =>
+  Option.map(
+    Option.fromNullishOr(/(?<=\S\s+)N[oO][a-zA-Z]{1,4}\s*[.,]?\s*[—–-].*$/u.exec(text)),
+    (found) => found[0],
+  );
+
+/** Whether the page sets a line off as a paragraph's first line, by the
+ *  test that decides a break: no seam runs it on, it is no bracket-numbered
+ *  list row and stands in no verse column or centred, and the page's
+ *  continuation indent is read. */
+export const setOff = (meeting: Meeting): boolean =>
+  Option.isSome(meeting.continuation) &&
+  Option.isNone(seamOf(meeting)) &&
+  !LIST_ROW.test(meeting.after.trim()) &&
+  meeting.last.left < VERSE_EDGE &&
+  meeting.next.left < VERSE_EDGE;
+
+/** A paragraph's opening marks as one opening quotation mark: the marks OCR
+ *  reads for “ before its first word ("‘¢ Therefore", "'“ Some", "“ Blessed")
+ *  or a stray comma. The one rule for a paragraph's opening and for the
+ *  first line of a piece run on or split off at the indent. */
+export const openingMarks = (text: string): string =>
+  text.replace(/^[«©*¢‘'“"\s,]+(?=[A-Za-z])/u, '“');
+
+/** A line or a note's opening inside a prose paragraph where the page opens
+ *  a paragraph: the line the indent sets off, or the note's opening. */
+export interface RunOn {
+  readonly index: number;
+  readonly page: number;
+  readonly ref: string;
+  /** Where in the paragraph's text the new paragraph starts. */
+  readonly at: number;
+  readonly why: 'set off at the indent' | 'a note opens inside';
+  readonly inside: Option.Option<Inside>;
+}
+
+/** A line the indent reads as set off that the page sets as the
+ *  paragraph's own, each seen on its crop: its page and opening. */
+export interface IndentKey {
+  readonly page: number;
+  readonly opening: string;
+  readonly saw: string;
+}
+
+/** A cut moved back over the opening quotation marks the line opens with
+ *  ("Christ. ‘“ There"), so they open the new paragraph. */
+const overOpening = (text: string, at: number): number => {
+  const before = text.slice(0, at).trimEnd();
+  const mark = /\s([^\p{L}\d\s]*[“‘'"«¢*][^\p{L}\d\s]*)$/u.exec(before);
+  if (!mark?.[1]) return at;
+  return before.length - mark[1].length;
+};
+
+/** Every place inside a book's prose paragraphs where the page opens a
+ *  paragraph, by the rule that decides a break (`setOff`) or a note's
+ *  opening, save the lines a key keeps in their paragraph. */
+export const runOnsOf = (
+  paragraphs: readonly Held[],
+  audit: InsideAudit,
+  keys: readonly IndentKey[],
+): readonly RunOn[] => {
+  const refs = refsOf(paragraphs);
+  const set = audit.lines
+    .filter(
+      (line) =>
+        setOff(line.meeting) &&
+        !keys.some((key) => key.page === line.page && line.from.startsWith(key.opening)),
+    )
+    .map((line): RunOn => ({
+      index: line.index,
+      page: line.page,
+      ref: line.ref,
+      at: overOpening(
+        paragraphs[line.index]?.text ?? '',
+        (paragraphs[line.index]?.text.length ?? 0) - line.from.length,
+      ),
+      why: 'set off at the indent',
+      inside: Option.some(line),
+    }));
+  const notes = paragraphs.flatMap((paragraph, index) => {
+    if (!PROSE_KINDS.has(paragraph.kind)) return [];
+    return Option.match(noteInside(paragraph.text), {
+      onNone: (): RunOn[] => [],
+      onSome: (note): RunOn[] => [
+        {
+          index,
+          page: paragraph.page,
+          ref: refs[index] ?? '',
+          at: paragraph.text.length - note.length,
+          why: 'a note opens inside',
+          inside: Option.none(),
+        },
+      ],
+    });
+  });
+  return [...set, ...notes];
+};
+
+/** The book's paragraphs with each run-on cut where the page opens a
+ *  paragraph, a mark left at the cut ("Verse 57. °") dropped: each piece
+ *  after the first opens by `openingMarks` and is a
+ *  note where it opens one, else the paragraph's kind. */
+export const splitAtIndent = <T extends Held>(
+  paragraphs: readonly T[],
+  runOns: readonly RunOn[],
+  noteKind: T['kind'],
+): readonly T[] =>
+  paragraphs.flatMap((paragraph, index) => {
+    const cuts = [
+      ...new Set(runOns.filter((runOn) => runOn.index === index).map((runOn) => runOn.at)),
+    ].toSorted((left, right) => left - right);
+    if (cuts.length === 0) return [paragraph];
+    return [0, ...cuts].map((from, at) => {
+      const piece = paragraph.text
+        .slice(from, cuts[at] ?? paragraph.text.length)
+        .trim()
+        .replace(/\s[^\p{L}\d\s“”‘’"'()[\].?!,;:—–-]{1,2}$/u, '');
+      if (at === 0) return { ...paragraph, text: piece };
+      const text = openingMarks(piece);
+      return { ...paragraph, text, kind: kindOfPiece(text, paragraph.kind, noteKind) };
+    });
+  });
+
+/** A piece split off a paragraph: a note where it opens one. */
+const kindOfPiece = <K extends string>(text: string, kind: K, noteKind: K): K => {
+  if (opensNote(text)) return noteKind;
+  return kind;
 };

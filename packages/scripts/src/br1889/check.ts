@@ -134,6 +134,7 @@ export type LeftoverKind =
   | 'repeats the paragraph before'
   | 'answer opening lost'
   | 'break at the indent'
+  | 'run-on at the indent'
   | 'ornament before the first answer'
   | 'repeats the question before'
   | 'question number repeats or goes back'
@@ -730,7 +731,7 @@ export const misreadWordsOf = (
 
 /** The leftovers' lines: a count of each kind and every one with its page. */
 export const leftoverLines = (leftovers: readonly Leftover[]): readonly string[] => [
-  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before', 'opens lower case', 'ends unfinished', 'answer that asks', 'repeats the paragraph before', 'answer opening lost', 'break at the indent', 'ornament before the first answer', 'repeats the question before', 'question number repeats or goes back', 'structure key unused'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
+  `the page's furniture left in the text: ${String(leftovers.length)} (${(['page number', 'running head', 'doubled question number', 'lone book name', 'headpiece', 'headpiece joined', 'break at a flush line', 'run-on at a set-off line', 'break off its line', 'page turn not read', 'citation alone', 'chart garble', 'stray mark', 'misread word', 'answer under the question before', 'opens lower case', 'ends unfinished', 'answer that asks', 'repeats the paragraph before', 'answer opening lost', 'break at the indent', 'run-on at the indent', 'ornament before the first answer', 'repeats the question before', 'question number repeats or goes back', 'structure key unused'] as const).map((kind) => `${kind} ${String(leftovers.filter((found) => found.kind === kind).length)}`).join(', ')})`,
   ...leftovers.map((found) => `  p.${String(found.page)} ${found.kind}: ${found.text}`),
 ];
 

@@ -14,7 +14,7 @@
  */
 
 import type { LocalParagraph } from '@manna/core/local-book';
-import { ornamentOf, seamOf, twiceOf, type At, type Seam } from './indent.ts';
+import { openingMarks, ornamentOf, seamOf, twiceOf, type At, type Seam } from './indent.ts';
 import type { Turn } from './turns.ts';
 import { Option } from 'effect';
 
@@ -329,8 +329,7 @@ export const joinLines = (lines: readonly string[]): string =>
  *  a mark read between a question mark and its dash, or for the question
  *  mark ("?=—", "?>—", " >—"). */
 export const cleanText = (text: string): string =>
-  text
-    .replace(/^[«©*¢‘'“"\s,]+(?=[A-Za-z])/u, '“')
+  openingMarks(text)
     .replace(/(?:‘‘|““|«\*|\*\*|«‘|‘\*|«|¢)/gu, '“')
     .replace(/(?:’’|””|”’|’”|”\?(?=\s)|’\?(?=\s))/gu, '”')
     .replace(/\bFesus\b/g, 'Jesus')
@@ -921,15 +920,19 @@ const once = (open: Pending, block: Block, line: string, index: number): string 
 
 /** The first line of a block the indent runs on, its seam's marks read:
  *  the drop capital's ornament beside it cut, a speck before its first
- *  word cut (`- And`, `; Soul`), and an ellipsis whose dots the scan lost
- *  but one (`. Because`, `.. And`) printed whole. */
+ *  word cut (`- And`, `; Soul`), an ellipsis whose dots the scan lost
+ *  but one (`. Because`, `.. And`) printed whole, and the marks before a
+ *  capital read as a paragraph's opening reads them (`openingMarks`); a
+ *  mark before a lower-case word is a speck `unmarked` cuts. */
 const seamless = (line: string, beside: boolean): string => {
   const bare = line
     .replace(/^\S{1,2}\s+/u, (token) => token.repeat(Number(!beside)))
     .replace(/^[-;_~|•»]{1,2}\s+(?=\S)/u, '');
-  return bare
-    .replace(/^\.[.\s]*(?=[A-Za-z“‘"])/u, '... ')
+  const read = bare
+    .replace(/^\.[.\s]*(?=[A-Z“‘"])/u, '... ')
     .replace(/^(\d{1,3}\.)\s*\.\s*(?=[A-Z])/u, '$1 ');
+  if (!/^[^A-Za-z]*[A-Z]/u.test(read)) return read;
+  return openingMarks(read);
 };
 
 /** A run-on block's line with the stray marks before its first word cut,

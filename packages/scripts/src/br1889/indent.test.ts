@@ -1,8 +1,20 @@
 import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
-import { indentAudit, ornamentOf, seamOf, twiceOf, type InkLine } from './indent.ts';
-import { firstOutcome, questionFindings } from './page-check.ts';
+import { linesOfTsv } from './crop.ts';
+import {
+  indentAudit,
+  insideLines,
+  noteInside,
+  openingMarks,
+  ornamentOf,
+  runOnsOf,
+  seamOf,
+  splitAtIndent,
+  twiceOf,
+  type InkLine,
+} from './indent.ts';
+import { firstOutcome, insideFindings, questionFindings } from './page-check.ts';
 
 const at = (left: number, top: number, apart = 0) => ({ left, top, apart });
 const meeting = (
@@ -235,5 +247,189 @@ describe('a question copied or numbered again', () => {
     ],
   ] as const)('%s', (_, held, kinds) => {
     expect(questionFindings(held).leftovers.map((found) => found.kind)).toEqual([...kinds]);
+  });
+});
+
+describe("a line inside a paragraph the page sets off as a paragraph's first", () => {
+  const line = (text: string, left: number, top: number): InkLine => ({
+    text,
+    left,
+    top,
+    apart: 0,
+  });
+  const lines = [
+    line('NOTES. — A woman, in prophecy, denotes a church. Eze. 23:2-4;', 234, 100),
+    line('Jer. 3:1, 14, 20; Rom. 7:4; Rev. 14:4, 5, as the note shows.', 283, 140),
+    line('The word Babylon comes from Babel, and signifies mixture or', 333, 180),
+    line('confusion, which may be the result of idolatrous worship here.', 283, 220),
+    line('Bush, in his Notes on Gen. 11:9, says the same of the name.', 284, 260),
+    line('When thy soul is dark and cloudy, filled with doubt and grief,', 589, 300),
+    line('Call on me in humble prayer, and I will hear thee then.', 622, 340),
+  ];
+  const book = [
+    {
+      page: 103,
+      kind: 'note',
+      text: 'NOTES. — A woman, in prophecy, denotes a church. Eze. 23:2-4; Jer. 3:1, 14, 20; Rom. 7:4; Rev. 14:4, 5, as the note shows. The word Babylon comes from Babel, and signifies mixture or confusion, which may be the result of idolatrous worship here. Bush, in his Notes on Gen. 11:9, says the same of the name.',
+    },
+    {
+      page: 103,
+      kind: 'answer',
+      text: 'When thy soul is dark and cloudy, filled with doubt and grief, Call on me in humble prayer, and I will hear thee then.',
+    },
+  ];
+  const audit = insideLines(book, () => lines);
+
+  test('names the indented line, not the lines at the edge nor the verse column', () => {
+    const runOns = runOnsOf(book, audit, []);
+    expect(runOns.map((runOn) => [runOn.ref, runOn.why])).toEqual([
+      ['103.1', 'set off at the indent'],
+    ]);
+    expect(book[0]?.text.slice(runOns[0]?.at ?? 0)).toStartWith('The word Babylon');
+  });
+
+  test('a key keeps the line in its paragraph', () => {
+    expect(runOnsOf(book, audit, [{ page: 103, opening: 'The word Babylon', saw: 'x' }])).toEqual(
+      [],
+    );
+  });
+
+  test('the build cuts the paragraph where the page opens one', () => {
+    expect(
+      splitAtIndent(book, runOnsOf(book, audit, []), 'note').map((paragraph) =>
+        paragraph.text.slice(0, 16),
+      ),
+    ).toEqual(['NOTES. — A woman', 'The word Babylon', 'When thy soul is']);
+  });
+
+  test("a note's opening inside a paragraph runs on, and is cut as a note", () => {
+    const glued = [
+      {
+        page: 40,
+        kind: 'answer',
+        text: '“Search the scriptures.” John 5:39. Note. — When this was spoken.',
+      },
+    ];
+    expect(noteInside(glued[0]?.text ?? '')).toEqual(Option.some('Note. — When this was spoken.'));
+    expect(noteInside('Note. — It is not necessary.')).toEqual(Option.none());
+    const cut = splitAtIndent(
+      glued,
+      runOnsOf(
+        glued,
+        insideLines(glued, () => []),
+        [],
+      ),
+      'note',
+    );
+    expect(cut.map((paragraph) => [paragraph.kind, paragraph.text])).toEqual([
+      ['answer', '“Search the scriptures.” John 5:39.'],
+      ['note', 'Note. — When this was spoken.'],
+    ]);
+  });
+
+  test('a cut takes the opening marks to the new paragraph and drops a mark left at the cut', () => {
+    const runOn = (text: string, from: string) => ({
+      index: 0,
+      page: 1,
+      ref: '1.1',
+      at: text.indexOf(from),
+      why: 'set off at the indent' as const,
+      inside: Option.none(),
+    });
+    const text = 'with God and with Christ. ‘“ There is evidently an allusion.';
+    expect(
+      splitAtIndent([{ page: 1, kind: 'note', text }], [runOn(text, '‘“ There')], 'note').map(
+        (paragraph) => paragraph.text,
+      ),
+    ).toEqual(['with God and with Christ.', '“There is evidently an allusion.']);
+    const summary = 'through our Lord Jesus Christ.” Verse 57. ° SUMMARY. — We have found';
+    expect(
+      splitAtIndent(
+        [{ page: 1, kind: 'answer', text: summary }],
+        [runOn(summary, 'SUMMARY')],
+        'note',
+      ).map((paragraph) => paragraph.text),
+    ).toEqual(['through our Lord Jesus Christ.” Verse 57.', 'SUMMARY. — We have found']);
+  });
+
+  test("a mark glued to an opening quote at a line inside a paragraph is a seam's stray mark", () => {
+    const held = [
+      {
+        page: 141,
+        kind: 'answer',
+        text: '“For this child I prayed; and the Lord hath given me my petition, that he may appear before the Lord, and there abide forever.” ‘“ Therefore also I have lent him to the Lord.',
+      },
+    ];
+    const page = [
+      line('“For this child I prayed; and the Lord hath given me my petition,', 232, 60),
+      line('that he may appear before the Lord, and there abide forever.”', 290, 100),
+      line('‘“ Therefore also I have lent him to the Lord.', 290, 140),
+    ];
+    expect(
+      insideFindings(
+        held,
+        insideLines(held, () => page),
+        [],
+      ).leftovers.map((found) => found.kind),
+    ).toEqual(['stray mark']);
+  });
+});
+
+describe('a paragraph opening and a seam read alike', () => {
+  test.each([
+    ['‘¢ Therefore also', '“Therefore also'],
+    ["'“ Some of them", '“Some of them'],
+    ['“ Blessed are they', '“Blessed are they'],
+    ['And the evening', 'And the evening'],
+  ] as const)('%s', (text, read) => {
+    expect(openingMarks(text)).toBe(read);
+  });
+});
+
+describe("a line's lead in the TSV", () => {
+  const tsv = (words: readonly (readonly [string, number, number])[]) =>
+    [
+      'level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext',
+      ...words.map(
+        ([text, left, width]) =>
+          `5\t1\t1\t1\t1\t1\t${String(left)}\t100\t${String(width)}\t30\t90\t${text}`,
+      ),
+    ].join('\n');
+
+  test.each([
+    [
+      'a speck in the margin',
+      [
+        ["'", 318, 2],
+        ['give', 345, 57],
+      ],
+      345,
+    ],
+    [
+      'a mark a word space and more apart',
+      [
+        ['«', 276, 13],
+        ['of', 332, 29],
+      ],
+      332,
+    ],
+    [
+      'a quotation mark read as two stars',
+      [
+        ['**', 294, 17],
+        ['David', 320, 84],
+      ],
+      294,
+    ],
+    [
+      'an ellipsis whose dots open the line',
+      [
+        ['.', 383, 5],
+        ['the', 415, 43],
+      ],
+      383,
+    ],
+  ] as const)('%s', (_, words, lead) => {
+    expect(linesOfTsv(tsv(words))[0]?.lead).toBe(lead);
   });
 });

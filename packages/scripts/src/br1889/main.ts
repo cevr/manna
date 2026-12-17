@@ -64,7 +64,7 @@ import { pageFindings } from './page-check.ts';
 import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
 import { numberPages } from './layout.ts';
-import { PAGE_FIXES, STRUCTURE_KEYS, TURN_KEYS } from './settled.ts';
+import { INDENT_KEYS, PAGE_FIXES, STRUCTURE_KEYS, TURN_KEYS } from './settled.ts';
 import { SETTLED_WORDS } from './settled-words.ts';
 import {
   ABBYY_B,
@@ -297,7 +297,11 @@ const checkBook = Effect.fn('br1889.check')(function* (input: {
       NOT_READINGS,
       PROSE_READINGS,
       STRUCTURE_KEYS,
-      pageFindings(input.book.paragraphs, (page) => inkLinesOf(input.placed.get(page) ?? [])),
+      pageFindings(
+        input.book.paragraphs,
+        (page) => inkLinesOf(input.placed.get(page) ?? []),
+        INDENT_KEYS,
+      ),
     ),
     referencesPoint({
       book: input.book,
@@ -459,7 +463,7 @@ const checkFolder = Effect.fn('br1889.checkFolder')(function* (
     .split('\n')
     .filter((line) => line.trim().length > 0)
     .map((line) => decodeHeld(line));
-  const page = pageFindings(held, (at) => inkLinesOf(placed.get(at) ?? []));
+  const page = pageFindings(held, (at) => inkLinesOf(placed.get(at) ?? []), INDENT_KEYS);
   const leftovers = structureKeyed(
     [
       ...page.leftovers,

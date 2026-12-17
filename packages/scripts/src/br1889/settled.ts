@@ -8,6 +8,7 @@
 import type { LocalParagraph } from '@manna/core/local-book';
 import type { StructureKey, TurnKey } from './check.ts';
 
+import type { IndentKey } from './indent.ts';
 import type { Look } from './settle.ts';
 
 /** Scanned pages whose printed number no running head gives: copy A's
@@ -2057,6 +2058,69 @@ export const PAGE_READS: readonly PageRead[] = [
  *  (check.ts pageTurnsOf), each seen on the page's crop. */
 export const TURN_KEYS: readonly TurnKey[] = [];
 
+/** Lines inside a paragraph the indent rule reads as set off where the
+ *  page sets them as the paragraph's own, each seen on its crop: the TSV
+ *  lost a line's ellipsis or misplaced its first word, a drop capital's
+ *  tail, or a hymn's lines run on an answer (verse paragraphing, held for
+ *  its own unit). */
+export const INDENT_KEYS: readonly IndentKey[] = [
+  {
+    page: 45,
+    opening: 'and he shall judge among',
+    saw: "crops9/x45.2.png: “. . and he shall judge”, the ellipsis's dots the TSV lost, at the continuation",
+  },
+  {
+    page: 57,
+    opening: '‘any work.',
+    saw: 'crops9/x57.6.png: “any work.”, a mark in the margin read glued to the word',
+  },
+  {
+    page: 70,
+    opening: 'When he shall return',
+    saw: "crops9/x70.10.png: a hymn's line beside its drop capital, run on the answer above (verse paragraphing)",
+  },
+  {
+    page: 70,
+    opening: "We'll work and we’ll wait",
+    saw: "crops9/x70.14.png: a hymn's stanza, run on the answer above (verse paragraphing)",
+  },
+  {
+    page: 203,
+    opening: '"and the people shall',
+    saw: 'crops9/x203.16.png: “and the people”, a mark in the margin read glued to the word',
+  },
+  {
+    page: 362,
+    opening: 'able to graft them',
+    saw: "crops9/x362.6.png: the answer's continuation; the TSV boxes its first word right",
+  },
+  {
+    page: 411,
+    opening: 'When sunlight thro',
+    saw: "crops9/x411.6.png: a hymn's line beside its drop capital, run on the note above (verse paragraphing)",
+  },
+  {
+    page: 411,
+    opening: 'No sickness, no sadness',
+    saw: "crops9/x411.8.png: a hymn's stanza, run on the note above (verse paragraphing)",
+  },
+  {
+    page: 499,
+    opening: 'eg OW blest',
+    saw: 'crops9/x499.8.png: a hymn beside its drop capital, run on the answer above (verse paragraphing)',
+  },
+  {
+    page: 529,
+    opening: 'heaven given among men',
+    saw: "crops9/x529.4.png: the answer's continuation beside the drop capital's tail",
+  },
+  {
+    page: 531,
+    opening: 'e MAZING grace',
+    saw: 'crops9/x531.5.png: a hymn beside its drop capital, run on the answer above (verse paragraphing)',
+  },
+];
+
 /** Paragraph openings the structure check names where the book is wrong by
  *  a misread first letter, left to the words pass (br1889-words), each seen
  *  on the page's crop. */
@@ -2073,4 +2137,9 @@ export const STRUCTURE_KEYS: readonly StructureKey[] = [
     saw: 'crops7/q394.10.png: The seat of government, a speck above its e',
   },
   { page: 451, opening: '“immediately after', saw: 'crops7/p451.png: “Immediately after' },
+  {
+    page: 493,
+    opening: '‘“ Him that',
+    saw: 'crops9/x493.4.png: “Him that hath, the page’s “ read ‘“ (br1889-words)',
+  },
 ];

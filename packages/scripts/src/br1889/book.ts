@@ -7,7 +7,14 @@
  */
 
 import { settleAlphabet, settleWords, type SettledWord } from './alphabet.ts';
-import { continuationOf, inkLinesOf, placeLines } from './indent.ts';
+import {
+  continuationOf,
+  inkLinesOf,
+  insideLines,
+  placeLines,
+  runOnsOf,
+  splitAtIndent,
+} from './indent.ts';
 import { inPrintOrder, turnOf, type PlacedLine } from './turns.ts';
 import type { ReadingsOf } from './cite-check.ts';
 import {
@@ -45,6 +52,7 @@ import { said } from './check.ts';
 import {
   BREAK_LOOKS,
   CITATION_LOOKS,
+  INDENT_KEYS,
   LINE_FIXES,
   MISMATCH_LOOKS,
   PLACE_LOOKS,
@@ -1030,8 +1038,14 @@ export const buildBook = (input: BookInput): BuiltBook => {
     ),
     fixed.unused,
   );
+  const inkOf = (page: number) => inkLinesOf(input.placed.get(page) ?? []);
+  const parted = splitAtIndent(
+    after.paragraphs,
+    runOnsOf(after.paragraphs, insideLines(after.paragraphs, inkOf), INDENT_KEYS),
+    'note',
+  );
   const placed = declarePlaces(
-    [...front, ...joinCitationLines(dropRepeatedCitations(dropLoneNames(after.paragraphs)))],
+    [...front, ...joinCitationLines(dropRepeatedCitations(dropLoneNames(parted)))],
     input.bible,
     input.verseText,
     PLACE_LOOKS,

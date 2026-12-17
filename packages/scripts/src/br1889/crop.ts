@@ -53,17 +53,36 @@ export const linesOfTsv = (tsv: string) => {
   });
 };
 
-/** Where a line's ink of words starts: its first word that is no speck
- *  and no ornament (a token of one or two characters standing apart from the next word by a
- *  gap no justified line holds). */
+/** Where a line's ink of words starts: its first word that is no speck,
+ *  no ornament (a token of one or two characters standing apart from the next word by a
+ *  gap no justified line holds) and no mark in the margin (a token holding no letter, a
+ *  dot's width, or a quote's width standing twice a word space apart; an
+ *  ellipsis's dots stay, which open the line). */
 const leadOf = (sorted: readonly Word[]): number => {
   const opening = sorted.findIndex((word, index) => {
     const next = sorted[index + 1];
-    if (SPECK.test(word.text)) return false;
-    return !(next && word.text.length <= 2 && next.left - (word.left + word.width) > ORNAMENT_GAP);
+    if (SPECK.test(word.text) && !(/^\*+$/u.test(word.text) && word.width >= QUOTE_WIDTH))
+      return false;
+    if (!next) return true;
+    const gap = next.left - (word.left + word.width);
+    if (
+      !/\p{L}/u.test(word.text) &&
+      !/^\.+$/u.test(word.text) &&
+      (word.width <= MARK_WIDTH || (word.width <= 13 && gap > 40))
+    )
+      return false;
+    return !(word.text.length <= 2 && gap > ORNAMENT_GAP);
   });
   return (sorted[opening] ?? sorted[0])?.left ?? 0;
 };
+
+/** The narrowest a quotation mark OCR read as specks stands ("**" for
+ *  “), in the scan's pixels; a speck is narrower. */
+const QUOTE_WIDTH = 15;
+
+/** The widest a mark in the margin stands, in the scan's pixels: a dot or
+ *  a speck, narrower than any letter or figure. */
+const MARK_WIDTH = 6;
 
 /** The widest gap, in the scan's pixels, between two words of one line;
  *  a wider one sets an ornament apart from the text. */
