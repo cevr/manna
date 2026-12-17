@@ -54,25 +54,67 @@ const bookBefore = (text: string, at: number): Option.Option<number> =>
       Option.fromUndefinedOr(BIBLE_BOOK_ALIASES.get(word.replace(/\s+/gu, ' ').toLowerCase())),
   );
 
+/** One printed `chapter:verse` citation: its offset, the book its preceding words name (none when
+ *  they name none), its chapter and every verse it names. */
+export interface Citation {
+  readonly at: number;
+  readonly book: Option.Option<number>;
+  readonly chapter: number;
+  readonly verses: readonly number[];
+}
+
+/** Every printed `chapter:verse` citation of the paragraph, in order. */
+export const citationsIn = (text: string): readonly Citation[] =>
+  [...text.matchAll(CITATION)].map((match) => ({
+    at: match.index,
+    book: bookBefore(text, match.index),
+    chapter: Number(match[1]),
+    verses: versesNamed(Number(match[2]), match[3] ?? ''),
+  }));
+
+/** Whether a citation names the verse: its chapter and verse, and its book when it names one. */
+export const names = (citation: Citation, key: number): boolean => {
+  const [book, chapter, verse] = keyVerse(key);
+  return (
+    citation.chapter === chapter &&
+    citation.verses.includes(verse) &&
+    Option.match(citation.book, { onNone: () => true, onSome: (named) => named === book })
+  );
+};
+
 /** Where the paragraph cites one of `keys`: the offset of each printed `chapter:verse` that
  *  names one of them, a citation whose words name another book left out. */
-export const citationsOf = (text: string, keys: readonly number[]): readonly number[] => {
-  const wanted = keys.map(keyVerse);
-  const places: number[] = [];
-  for (const match of text.matchAll(CITATION)) {
-    const chapter = Number(match[1]);
-    const verses = versesNamed(Number(match[2]), match[3] ?? '');
-    const book = bookBefore(text, match.index);
-    const hit = wanted.some(
-      ([wantBook, wantChapter, wantVerse]) =>
-        wantChapter === chapter &&
-        verses.includes(wantVerse) &&
-        Option.match(book, { onNone: () => true, onSome: (named) => named === wantBook }),
-    );
-    if (hit) places.push(match.index);
-  }
-  return places;
-};
+export const citationsOf = (text: string, keys: readonly number[]): readonly number[] =>
+  citationsIn(text)
+    .filter((citation) => keys.some((key) => names(citation, key)))
+    .map((citation) => citation.at);
+
+/** Fewer words than this left in an excerpt once its citations are taken out make it bare. */
+export const BARE_WORDS = 6;
+
+const BOOK_NAMES = new RegExp(
+  `\\b(?:${[...BIBLE_BOOK_ALIASES.keys()]
+    .filter((name) => /^[a-z0-9 ]+$/u.test(name))
+    .toSorted((a, b) => b.length - a.length)
+    .map((name) => name.replaceAll(' ', '\\s?'))
+    .join('|')})\\b\\.?`,
+  'giu',
+);
+
+const NUMBERS = /\d+(?:\s*[:.,;–-]\s*\d+)*/gu;
+
+const POINTERS =
+  /\b(?:see|also|read|compare|cf|chap|chapter|ch|ib|ibid|verse|verses|ver|etc|and|with|margin)\b\.?/giu;
+
+/** Whether an excerpt is bare: a citation list, a pointer ("See …", "Read …") or an outline line,
+ *  fewer than `BARE_WORDS` words of two or more letters left once Bible book names, numbers and
+ *  pointer words are taken out. */
+export const isBare = (excerpt: string): boolean =>
+  (excerpt
+    .replace(BOOK_NAMES, ' ')
+    .replace(NUMBERS, ' ')
+    .replace(POINTERS, ' ')
+    .match(/\p{L}{2,}/gu)?.length ?? 0) < BARE_WORDS;
 
 /** The offsets where the paragraph's sentences start, the first at 0; a full stop after a known
  *  abbreviation, an initial or a book's short name ends no sentence. */

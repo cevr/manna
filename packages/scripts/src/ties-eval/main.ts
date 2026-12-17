@@ -146,7 +146,7 @@ const today = Effect.fn('tiesEval.today')(function* (test: Test) {
 const leg = Flag.String('leg').pipe(
   Flag.withDefault('today'),
   Flag.withDescription(
-    'The leg to score: today, loose, vectors, cocite, fusion, rerank, ties, witness, or all',
+    'The leg to score: today, loose, vectors, cocite, fusion, rerank, ties, ties-candidates (every ties ranking tried, dev only), witness, or all',
   ),
 );
 const ranks = Flag.String('ranks').pipe(
@@ -166,6 +166,7 @@ const LEGS: readonly LegName[] = [
   'fusion',
   'rerank',
   'ties',
+  'ties-candidates',
   'find',
 ];
 
@@ -196,7 +197,11 @@ const legs = Effect.fn('tiesEval.legs')(
     const scratch = yield* prepare();
     const asked = name.split(',');
     const names = new Set<LegName>(
-      LEGS.filter((known) => name === 'all' || (known !== 'today' && asked.includes(known))),
+      LEGS.filter(
+        (known) =>
+          (name === 'all' && known !== 'ties-candidates') ||
+          (known !== 'today' && asked.includes(known)),
+      ),
     );
     if ([...names].some((known) => known !== 'find')) {
       const versesDb = openReadOnly(scratch.verses);

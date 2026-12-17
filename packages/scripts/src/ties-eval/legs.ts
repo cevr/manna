@@ -11,7 +11,7 @@ import {
 } from '@manna/core/find';
 import { looseParagraphs, looseVerses, refsOf, TOKENIZER } from '@manna/core/find/bun';
 import { pioneerBook } from '@manna/core/pioneer-line';
-import { tiesIn } from '@manna/core/ties';
+import { foldedParagraphs, inPassage, isBare, isThin, tiesIn } from '@manna/core/ties';
 import { tiesReaderOf } from '@manna/core/ties/bun';
 import type { Database } from 'bun:sqlite';
 import { Clock, Console, Effect, FileSystem, Option, Schema } from 'effect';
@@ -27,9 +27,19 @@ import {
 import type { FindGroup, FindItem, TiePair } from './extract.ts';
 import type { Span } from './refs.ts';
 import { fnv } from './sample.ts';
-import { findToday, rankIn, tiesToday } from './score.ts';
+import { DEPTH, findToday, rankIn, tiesToday } from './score.ts';
 import { rulingLines } from './scratch.ts';
-import { cell, median } from './stats.ts';
+import {
+  CANDIDATES,
+  candidateTies,
+  paragraphOf,
+  rankOfTie,
+  readingOf,
+  TODAY,
+  type Candidate,
+  type Read,
+} from './reading.ts';
+import { cell, median, rate } from './stats.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
 import { geometryMatrix, rowOf, verseVectors, type VerseVectors } from './vectors.ts';
 import { WITNESS_DEPTH, type Answer } from './witness-score.ts';
@@ -411,6 +421,7 @@ export type LegName =
   | 'fusion'
   | 'rerank'
   | 'ties'
+  | 'ties-candidates'
   | 'today'
   | 'find';
 
@@ -493,6 +504,14 @@ const crossRefTies = Effect.fn('tiesEval.crossRefTies')(function* (pairs: readon
   ] satisfies ReadonlyArray<{ readonly leg: Scored; readonly k: number }>;
 });
 
+/** One ties ranking over the pairs: where the to-verse came in each pair's top 10, how long the
+ *  query took, and each shown tie as a reader reads it. */
+interface TiesRead {
+  readonly ranks: ReadonlyMap<string, number>;
+  readonly ms: ReadonlyMap<string, number>;
+  readonly reads: ReadonlyMap<string, readonly Read[]>;
+}
+
 const cociteTies = Effect.fn('tiesEval.cociteTies')(function* (
   inputs: Inputs,
   pairs: readonly TiePair[],
@@ -500,25 +519,100 @@ const cociteTies = Effect.fn('tiesEval.cociteTies')(function* (
   const reader = tiesReaderOf(inputs.versesDb, inputs.pioneerDb);
   const ranks = new Map<string, number>();
   const ms = new Map<string, number>();
+  const reads = new Map<string, readonly Read[]>();
   for (const pair of pairs) {
     const started = yield* now;
     const key = verseKey(...pair.fromVerse);
     const near = tiesIn(
       reader,
-      { verses: [key], limit: 10, author: Option.none() },
+      { verses: [key], limit: DEPTH, author: Option.none() },
       pioneerBook,
-    ).map((tie) => tie.key);
+    );
     ms.set(pair.id, yield* since(started));
-    ranks.set(pair.id, rankOfKeys(near, pair.toSpans));
+    ranks.set(
+      pair.id,
+      rankOfKeys(
+        near.map((tie) => tie.key),
+        pair.toSpans,
+      ),
+    );
+    reads.set(
+      pair.id,
+      near.map((tie) => ({
+        key: tie.key,
+        passage: inPassage([key], tie.key),
+        thin: isThin({ paragraphs: tie.paragraphs, authors: tie.authors.length }),
+        bare: isBare(tie.sources[0]?.excerpt ?? ''),
+      })),
+    );
   }
-  return {
-    name: 'cocite',
-    about:
-      'manna ties as shipped (@manna/core/ties): the 10 verses most often cited in one paragraph with the from-verse by a pioneer-line author, a page filed under two books once',
-    ranks,
-    ms,
-  } satisfies Scored;
+  return { ranks, ms, reads } satisfies TiesRead;
 });
+
+/** Each pair's folded paragraphs, read once for every candidate. */
+const candidateInputs = (inputs: Inputs, pairs: readonly TiePair[]) => {
+  const reader = tiesReaderOf(inputs.versesDb, inputs.pioneerDb);
+  return pairs.map((pair) => {
+    const key = verseKey(...pair.fromVerse);
+    const units = foldedParagraphs(reader.citing([key]), pioneerBook, Option.none()).map((unit) =>
+      paragraphOf([key], unit),
+    );
+    return { pair, key, units };
+  });
+};
+
+const candidateRead = (
+  candidate: Candidate,
+  prepared: ReturnType<typeof candidateInputs>,
+): TiesRead => {
+  const ranks = new Map<string, number>();
+  const reads = new Map<string, readonly Read[]>();
+  for (const { pair, key, units } of prepared) {
+    const shown = candidateTies(candidate, [key], units, DEPTH);
+    ranks.set(pair.id, rankOfTie(shown, pair));
+    reads.set(pair.id, shown);
+  }
+  return { ranks, ms: new Map(), reads };
+};
+
+const share = (value: number) => (100 * value).toFixed(1);
+
+/** The ties table of a ranking with the reading measures: per split, top 1, 3 and 10 with their
+ *  intervals (seeded alike for every ranking, so equal ranks print equal cells), then the passage, thin and bare-source shares of the shown ties. */
+const readLines = (
+  name: string,
+  about: string,
+  read: TiesRead,
+  pairs: readonly TiePair[],
+): readonly string[] => [
+  `\nties, leg ${name}: ${about}`,
+  `  ${pad('split', 9)} ${pad('n', 4)} ${pad('top1', 13)} ${pad('top3', 13)} ${pad('top10', 13)} ${pad('passage', 8)} ${pad('thin', 8)} ${pad('bare', 8)} ms`,
+  ...(['all', ...SPLITS] as const).map((split) => {
+    const rows = pairs.filter((pair) => split === 'all' || pair.split === split);
+    const ranks = rows.map((pair) => read.ranks.get(pair.id) ?? 0);
+    const seed = (k: number) =>
+      fnv([`cocite:${split}:${k}`, `cocite:${split}`][Number(k === DEPTH)] ?? '');
+    const measures = readingOf(rows.flatMap((pair) => read.reads.get(pair.id) ?? []));
+    const ms = median(rows.map((pair) => read.ms.get(pair.id) ?? 0));
+    return `  ${pad(split, 9)} ${pad(rows.length, 4)} ${pad(cell(ranks, 1, seed(1)), 13)} ${pad(cell(ranks, 3, seed(3)), 13)} ${pad(cell(ranks, 10, seed(10)), 13)} ${pad(share(measures.passage), 8)} ${pad(share(measures.thin), 8)} ${pad(share(measures.bare), 8)} ${ms.toFixed(1)}`;
+  }),
+];
+
+/** Every candidate ranking on the dev pairs alone: top 1, 3 and 10 and the three reading
+ *  measures, in percent; held-out is never read here. */
+const candidateLines = (inputs: Inputs, pairs: readonly TiePair[]): readonly string[] => {
+  const dev = pairs.filter((pair) => pair.split === 'dev');
+  const prepared = candidateInputs(inputs, dev);
+  return [
+    `\nties candidates, dev only (${dev.length} pairs): top1, top3, top10, passage, thin, bare (percent)`,
+    ...CANDIDATES.map((candidate) => {
+      const read = candidateRead(candidate, prepared);
+      const ranks = dev.map((pair) => read.ranks.get(pair.id) ?? 0);
+      const measures = readingOf(dev.flatMap((pair) => read.reads.get(pair.id) ?? []));
+      return `| ${candidate.name} | ${[1, 3, 10].map((k) => share(rate(ranks, k))).join(' | ')} | ${share(measures.passage)} | ${share(measures.thin)} | ${share(measures.bare)} |`;
+    }),
+  ];
+};
 
 const devHits = (leg: Listed, items: readonly FindItem[]) =>
   items.filter((item) => item.split === 'dev' && hit(leg.ranks.get(item.id) ?? 0)).length;
@@ -593,14 +687,25 @@ export const runLegs = Effect.fn('tiesEval.runLegs')(function* (
     const fs = yield* FileSystem.FileSystem;
     yield* fs.writeFileString(ranksFile.value, ranksJson(find, items));
   }
+  if (wants('ties-candidates')) yield* print(candidateLines(inputs, pairs));
   if (!wants('ties')) return;
   yield* print(
-    [
-      ...(yield* crossRefTies(pairs)),
-      ...ties,
-      { leg: yield* cociteTies(inputs, pairs), k: 10 },
-    ].flatMap(({ leg, k }) => tieLines(leg, pairs, k)),
+    [...(yield* crossRefTies(pairs)), ...ties].flatMap(({ leg, k }) => tieLines(leg, pairs, k)),
   );
+  yield* print([
+    ...readLines(
+      'cocite',
+      'manna ties as shipped (@manna/core/ties tiesIn, the call the CLI makes): its top 10 for the from-verse',
+      yield* cociteTies(inputs, pairs),
+      pairs,
+    ),
+    ...readLines(
+      'cocite-today',
+      'the ranking f7a1987b8 shipped, rebuilt here: most paragraphs first, the source order of that commit',
+      candidateRead(TODAY, candidateInputs(inputs, pairs)),
+      pairs,
+    ),
+  ]);
 });
 
 /** Prints the witness tables. */
