@@ -128,4 +128,23 @@ describe('a block of verse set as its page sets it', () => {
     expect(versed[0]?.text.endsWith('Heb. 4:15, 16.')).toBe(true);
     expect(versed[1]?.text.startsWith('CHEWING vain')).toBe(true);
   });
+
+  test('blank verse on a page of nothing else is verse; one-line answers apart are not', () => {
+    const lines = VERSE.map((text, index) => line(text, 384, 100 + 33 * index, 900 + 37 * index));
+    const blank: readonly LocalParagraph[] = [
+      { page: 9, kind: 'paragraph', text: VERSE.join(' ') },
+    ];
+    const blocks = verseBlocksOf(blank, (at) => (at === 9 && lines) || []);
+    expect(blocks.map((block) => [block.page, block.lines.length, block.stanzas])).toEqual([
+      [9, 8, [0]],
+    ]);
+    const prose = PROSE.map((text, index) => line(text, 384, 40 * index, 1400));
+    const answers = VERSE.map((text, index) => line(text, 384, 200 + 60 * index, 900 + 37 * index));
+    const apart = [
+      ...prose,
+      ...[700, 860, 1020].flatMap((down) => prose.map((at) => ({ ...at, top: at.top + down }))),
+      ...answers,
+    ];
+    expect(verseBlocksOf(blank, (at) => (at === 9 && apart) || [])).toEqual([]);
+  });
 });

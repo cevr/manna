@@ -230,6 +230,54 @@ interface Run {
   readonly after: Option.Option<VerseInk>;
 }
 
+/** How near, in the scan's pixels, the justifier sets two lines' right
+ *  ends: a line of prose ends where the line above or below it ends. */
+const JUSTIFIED = 4;
+
+/** A line opening on a capital, after any quote, bracket or dash: each
+ *  line of verse does; most lines of prose run on from the line above. */
+const OPENS_CAPITAL = /^[\s‘’“”"'(—–-]*[A-Z]/u;
+
+/** The page's runs of ragged lines, verse set at any lead, the page's own
+ *  edge included (blank verse on a page of nothing else, 593): each line
+ *  opening on a capital, not in capitals, and ending more than JUSTIFIED
+ *  px from where each line within 1.6 pitch above and below it ends, its
+ *  break the poet's and not the justifier's; each line within the stanza
+ *  gap of the one above, as lines of verse stand at the page's pitch where
+ *  a run of one-line questions and answers stands apart. A line of fewer
+ *  than three letters neither joins nor ends a run. */
+const raggedRunsOf = (lines: readonly VerseInk[]): readonly Run[] => {
+  const read = lines.filter((line) => lettersLow(line.text).length >= 3);
+  const pitch = median(read.slice(1).map((line, index) => line.top - (read[index]?.top ?? 0)));
+  const set = (line: VerseInk, near: number) =>
+    Option.exists(
+      Option.fromUndefinedOr(read[near]),
+      (other) =>
+        Math.abs(other.top - line.top) <= 1.6 * pitch &&
+        Math.abs(rightOf(other) - rightOf(line)) <= JUSTIFIED,
+    );
+  const runs: { lines: VerseInk[]; after: Option.Option<VerseInk> }[] = [];
+  let open = false;
+  read.forEach((line, index) => {
+    const verse =
+      OPENS_CAPITAL.test(line.text) &&
+      !capitals(line.text) &&
+      !set(line, index - 1) &&
+      !set(line, index + 1);
+    const last = runs.at(-1);
+    if (!verse) {
+      if (open && last) last.after = Option.some(line);
+      open = false;
+      return;
+    }
+    const above = last?.lines.at(-1);
+    if (open && last && above && line.top - above.top <= STANZA_GAP * pitch) last.lines.push(line);
+    else runs.push({ lines: [line], after: Option.none() });
+    open = true;
+  });
+  return runs;
+};
+
 /** The page's runs of lines in the verse column: lines right of the
  *  continuation edge, ending short of the margin, not in capitals; a line
  *  of fewer than three letters (a speck, a folio) neither joins nor ends
@@ -313,7 +361,7 @@ export const verseBlocksOf = (
       .map((line, order) => ({ ...line, order }))
       .toSorted((left, right) => left.top - right.top);
     const candidates = [...(byPage.get(page - 1) ?? []).slice(-1), ...(byPage.get(page) ?? [])];
-    return runsOf(lines).flatMap((run): readonly VerseBlock[] => {
+    const blockOf = (run: Run): readonly VerseBlock[] => {
       const lines = run.lines.toSorted((left, right) => orderOf(left) - orderOf(right));
       const holds = lines.map((line) => Option.isSome(holderOf(line.text, candidates, letters)));
       const verse = lines.slice(holds.indexOf(true), holds.lastIndexOf(true) + 1);
@@ -367,7 +415,15 @@ export const verseBlocksOf = (
           pitch,
         },
       ];
-    });
+    };
+    const set = runsOf(lines).flatMap(blockOf);
+    const taken = new Set(set.flatMap((block) => block.lines.map((line) => line.top)));
+    const ragged = raggedRunsOf(lines)
+      .flatMap(blockOf)
+      .filter((block) => !block.lines.some((line) => taken.has(line.top)));
+    return [...set, ...ragged].toSorted(
+      (left, right) => (left.lines[0]?.top ?? 0) - (right.lines[0]?.top ?? 0),
+    );
   });
 };
 
