@@ -2,7 +2,7 @@ import { Option } from 'effect';
 
 import { referenceOf } from '../find/rank.js';
 import { shownYear, type PioneerBook } from '../pioneer-line/index.js';
-import { excerptOf } from './excerpt.js';
+import { excerptOf, type Excerpt } from './excerpt.js';
 
 /** How many sources a tie shows. */
 export const TIES_SHOWN = 3;
@@ -126,8 +126,9 @@ const authorsOf = (books: readonly PioneerBook[]): readonly string[] => [
   ...new Set(books.map((row) => row.author)),
 ];
 
-/** A tie's sources, best first: the two citations closest (in one sentence before sentences
- *  apart, before one not printed), earlier years first, then by ref code; a new author taken
+/** A tie's sources, best first: both verses printed as two citations, then as one citation
+ *  naming both, then not both printed; the two citations closest (in one sentence before
+ *  sentences apart), earlier years first, then by ref code; a new author taken
  *  before a second paragraph of one already shown. */
 const bestSources = (
   asked: readonly number[],
@@ -140,8 +141,11 @@ const bestSources = (
     const year = Option.flatMap(Option.fromUndefinedOr(first), (row) => shownYear(row, unit.ref));
     return { unit, excerpt, year };
   });
+  const tier = (excerpt: Excerpt) =>
+    2 * Number(Option.isNone(excerpt.gap)) + Number(excerpt.oneCitation);
   const ordered = read.toSorted(
     (a, b) =>
+      tier(a.excerpt) - tier(b.excerpt) ||
       Option.getOrElse(a.excerpt.gap, () => Number.MAX_SAFE_INTEGER) -
         Option.getOrElse(b.excerpt.gap, () => Number.MAX_SAFE_INTEGER) ||
       Option.getOrElse(a.year, () => '9999').localeCompare(

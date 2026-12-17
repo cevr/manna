@@ -280,7 +280,11 @@ describe('manna ties', () => {
       expect(excerptOf(text, [dan], rev)).toEqual({
         text: 'The 2300 days of Dan. 8:14 end in 1844. Then came the message of Revelation 14:6-12, the third angel.',
         gap: Option.some(1),
+        oneCitation: false,
       });
+      expect(excerptOf('A list:\nDaniel 8:14,\n Revelation 14:12.', [dan], rev).text).toBe(
+        'A list: Daniel 8:14, Revelation 14:12.',
+      );
       expect(excerptOf('See John 8:14 and Rev. 14:12.', [dan], rev).text).toBe(
         'See John 8:14 and Rev. 14:12.',
       );

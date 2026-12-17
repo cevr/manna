@@ -94,8 +94,10 @@ const sentenceAround = (text: string, starts: readonly number[], at: number) => 
   return { from: starts[index] ?? 0, to: starts[index + 1] ?? text.length };
 };
 
+const oneLine = (text: string) => text.replace(/\s+/gu, ' ').trim();
+
 const clip = (text: string, from: number, to: number, at: number, room: number): string => {
-  if (to - from <= room) return text.slice(from, to).trim();
+  if (to - from <= room) return oneLine(text.slice(from, to));
   const start = Math.max(from, Math.min(at - Math.floor(room / 3), to - room));
   const end = Math.min(to, start + room);
   let head = text.slice(start, end);
@@ -109,17 +111,19 @@ const clip = (text: string, from: number, to: number, at: number, room: number):
     head = head.slice(0, head.lastIndexOf(' '));
     after = '…';
   }
-  return `${before}${head.trim()}${after}`;
+  return `${before}${oneLine(head)}${after}`;
 };
 
-/** A source's words: the excerpt, and how many sentences apart its two citations sit. */
+/** A source's words: the excerpt, how many sentences apart its two citations sit, and whether
+ *  one printed citation (a range such as "14:6-12") names both verses. */
 export interface Excerpt {
   readonly text: string;
   readonly gap: Option.Option<number>;
+  readonly oneCitation: boolean;
 }
 
 /** The sentences of a paragraph that hold its citation of one of `asked` and of `other`, the
- *  closest pair, trimmed to `EXCERPT_LENGTH` around the citations; its opening when neither is
+ *  closest pair of two separate citations before one citation naming both, trimmed to `EXCERPT_LENGTH` around the citations; its opening when neither is
  *  printed. `gap` is how many sentences apart the two citations sit (none when one is not
  *  printed). */
 export const excerptOf = (text: string, asked: readonly number[], other: number): Excerpt => {
@@ -130,6 +134,7 @@ export const excerptOf = (text: string, asked: readonly number[], other: number)
   const pairs = here.flatMap((a) => there.map((b) => [a, b] as const));
   const best = pairs.toSorted(
     ([a1, b1], [a2, b2]) =>
+      Number(a1 === b1) - Number(a2 === b2) ||
       Math.abs(sentenceOf(a1) - sentenceOf(b1)) - Math.abs(sentenceOf(a2) - sentenceOf(b2)) ||
       Math.abs(a1 - b1) - Math.abs(a2 - b2),
   )[0];
@@ -139,7 +144,11 @@ export const excerptOf = (text: string, asked: readonly number[], other: number)
     const from = sentenceAround(text, starts, first).from;
     const to = sentenceAround(text, starts, last).to;
     if (to - from <= EXCERPT_LENGTH || last - first < EXCERPT_LENGTH / 2) {
-      return { text: clip(text, from, to, first, EXCERPT_LENGTH), gap: Option.some(gap) };
+      return {
+        text: clip(text, from, to, first, EXCERPT_LENGTH),
+        gap: Option.some(gap),
+        oneCitation: first === last,
+      };
     }
     const one = sentenceAround(text, starts, first);
     const two = sentenceAround(text, starts, last);
@@ -147,9 +156,14 @@ export const excerptOf = (text: string, asked: readonly number[], other: number)
     return {
       text: `${clip(text, one.from, one.to, first, half)} … ${clip(text, two.from, two.to, last, half)}`,
       gap: Option.some(gap),
+      oneCitation: first === last,
     };
   }
   const at = [...here, ...there][0] ?? 0;
   const around = sentenceAround(text, starts, at);
-  return { text: clip(text, around.from, around.to, at, EXCERPT_LENGTH), gap: Option.none() };
+  return {
+    text: clip(text, around.from, around.to, at, EXCERPT_LENGTH),
+    gap: Option.none(),
+    oneCitation: false,
+  };
 };
