@@ -10,7 +10,6 @@ import { createEffect, createMemo, createSignal, onSettled, untrack } from 'soli
 
 import scanUrl from '../../sources/charts/1843.jpg?url';
 import { chartElements } from '../data/charts/index.ts';
-import { witnesses } from '../data/index.ts';
 import type { Box, ChartElement } from '../schema.ts';
 import { Actor } from './actor.tsx';
 import type { View as Axis } from './layout.ts';
@@ -19,13 +18,32 @@ import { spawnView, ViewEvent, viewOf, type ViewActor } from './machine.ts';
 import { mountPlate, type Plate } from './plate.ts';
 import { EndMargin } from './epilogue.tsx';
 import { Cite, Reader, Verse } from './reader.tsx';
-import { entries, entryById, HANDS, type Depth, type Entry, type Hand } from './records.ts';
+import {
+  entries,
+  entryById,
+  HANDS,
+  shortName,
+  type Depth,
+  type Entry,
+  type Hand,
+} from './records.ts';
 import { Redrawn1850 } from './redrawn.tsx';
 import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from './sheet.ts';
 import { mountStage, type Focus, type Stage } from './stage.ts';
 import { roam } from './table.ts';
 import { CREATION, END } from './time.ts';
-import { answer, detailOf, pastTheRule, tour, type Block, type Calc, type Step } from './tour.ts';
+import { answer, detailOf, pastTheRule, type Block, type Calc, type Step } from './tour.ts';
+import {
+  eraAt,
+  journey,
+  nowAt,
+  placeAt,
+  readout,
+  stationAt,
+  TO_COME,
+  type Station,
+} from './journey.ts';
+import { Procession } from './to-come.tsx';
 import { Chart, SHEETS, START, type ChartState } from './url.ts';
 
 const place = UrlAtom.place(Chart);
@@ -54,6 +72,19 @@ const axisFor = (view: ChartState['view']): Axis => {
   return shown;
 };
 
+/** Keys that travel the journey station by station, and to its ends. */
+const TRAVEL_KEYS = new Map([
+  ['ArrowDown', 1],
+  ['ArrowRight', 1],
+  ['PageDown', 1],
+  [' ', 1],
+  ['ArrowUp', -1],
+  ['ArrowLeft', -1],
+  ['PageUp', -1],
+  ['Home', -Infinity],
+  ['End', Infinity],
+]);
+
 /** A yes or no as a data attribute states it. */
 const yesNo = (on: boolean) => choose(on, 'yes', 'no');
 const trueFalse = (on: boolean): 'true' | 'false' => choose(on, 'true', 'false');
@@ -66,14 +97,34 @@ const drawnWith = (kind: string) =>
   Option.getOrElse(Option.fromUndefinedOr(DRAWN.get(kind)), () => 'the 2D canvas');
 
 const WHOLE: Focus = { from: CREATION, to: END, highlight: [] };
-const focusOf = (step: Option.Option<Step>): Focus =>
-  Option.match(step, {
-    onNone: () => WHOLE,
-    onSome: (each) => ({ from: each.from, to: each.to, highlight: each.highlight }),
-  });
-const stepAt = (index: number) => Arr.get(tour, index);
-const smooth = (k: number) => k * k * (3 - 2 * k);
-const isLast = (index: number) => index === tour.length - 1;
+const stations = journey.stations;
+const LAST = stations.length - 1;
+const stationOf = (index: number): Station =>
+  Option.getOrThrow(Arr.get(stations, Math.min(LAST, Math.max(0, index))));
+const focusOf = (station: Station): Focus => ({
+  from: station.frame.from,
+  to: station.frame.to,
+  highlight: station.highlight,
+});
+const isEnd = (index: number) => Option.exists(stationOf(index).step, (step) => step.end);
+const isBeyond = (index: number) => stationOf(index).kind === TO_COME;
+/** Where a station lies on the scroll, in screens: the events to come once their procession has risen over the axis. */
+const offsetOf = (index: number) => stationOf(index).at + Number(isBeyond(index));
+/** The stations a reader can skip to: the whole, each step of the reckoning, and the events to come. */
+const SKIPS = stations.flatMap((station, index) =>
+  [
+    {
+      index,
+      name: Option.match(station.step, { onNone: () => '', onSome: (step) => step.heading }),
+    },
+  ]
+    .filter(() => station.kind !== 'begins')
+    .map((each) => {
+      if (station.kind === 'whole') return { ...each, name: 'The whole span' };
+      if (station.kind === TO_COME) return { ...each, name: 'What is to come' };
+      return each;
+    }),
+);
 
 /** The record a scene's leaders run to: its own record when the axis draws it, else the first it lights. */
 const leaderOf = (step: Step): string => {
@@ -86,7 +137,7 @@ export const App = () => {
   const url = useAtomValue(() => place);
   const first = Option.match(untrack(url), { onNone: () => START, onSome: (value) => value.query });
   const spawn = spawnView({
-    steps: tour.length,
+    steps: LAST,
     view: resolve(first.view),
     step: first.step,
     axis: axisFor(first.view),
@@ -116,6 +167,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const [indexOpen, setIndexOpen] = createSignal(false);
   const [drawn, setDrawn] = createSignal('');
   const [scene, setScene] = createSignal(0);
+  const [now, setNow] = createSignal(CREATION);
+  const [skipOpen, setSkipOpen] = createSignal(false);
   const [axis, setAxis] = createSignal<Axis>(axisFor(untrack(query).view));
   let host = Option.none<HTMLDivElement>();
   let scroller = Option.none<HTMLDivElement>();
@@ -124,7 +177,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
   let leaderLayer = Option.none<SVGSVGElement>();
   let threadLayer = Option.none<SVGSVGElement>();
   let leaders = Option.none<Leaders>();
-  const scenes: HTMLElement[] = [];
+  let card = Option.none<HTMLElement>();
   const bodies = new ResizeObserver(() => requestAnimationFrame(insets));
   let dragged = () => false;
   const scrollTop = () => Option.match(scroller, { onNone: () => 0, onSome: (el) => el.scrollTop });
@@ -148,8 +201,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
     if (now._tag === 'Turning') return 'turning';
     return viewOf(now);
   };
-  const onTable = () => !scanLost() && (mode() === 'Opening' || view() === 'chart');
-  const sheet = (): Sheets => choose<Sheets>(mode() === 'Opening', '1843', query().sheet);
+  const onTable = () => !scanLost() && view() === 'chart';
+  const sheet = (): Sheets => query().sheet;
+  const journeying = () => mode() !== 'Exploring' && view() !== 'chart';
   const motion = (): ScrollBehavior => choose<ScrollBehavior>(reduced(), 'auto', 'smooth');
   const depthOnOpening = (id: string): Depth => {
     if (untrack(query).at === id) return untrack(query).depth;
@@ -160,12 +214,13 @@ const Page = (props: { readonly actor: ViewActor }) => {
     return now;
   };
   const open = createMemo(() => entryById(query().at));
-  const atEnd = () => mode() === 'Touring' && isLast(scene());
+  const atEnd = () => mode() === 'Touring' && isEnd(scene());
+  const beyond = () => mode() === 'Touring' && isBeyond(scene());
 
   onSettled(() => {
     if (Option.isNone(host)) return;
     const into = host.value;
-    if (untrack(query).at !== '' && untrack(state)._tag === 'Opening') send(ViewEvent.Explore);
+    if (untrack(view) === 'chart' && untrack(state)._tag === 'Opening') send(ViewEvent.Explore);
     let gone = false;
     void mountStage(
       into,
@@ -210,7 +265,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
       const roaming = roam(
         tableHost,
         () => Option.getOrUndefined(untrack(plate)),
-        () => untrack(view) === 'chart' && untrack(mode) !== 'Opening',
+        () => untrack(view) === 'chart',
       );
       dragged = roaming.moved;
       void mountPlate(tableHost, layer, {
@@ -232,6 +287,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
       );
     }
     const onScroll = () => tourScroll();
+    window.addEventListener('keydown', onTravelKey);
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      for (const el of Option.toArray(scroller)) el.scrollTop += event.deltaX;
+    };
     const measure = new ResizeObserver(() => {
       height = Option.match(scroller, { onNone: () => 1, onSome: (el) => el.clientHeight });
       tourScroll();
@@ -241,11 +301,16 @@ const Page = (props: { readonly actor: ViewActor }) => {
       height = el.clientHeight;
       measure.observe(el);
       el.addEventListener('scroll', onScroll, { passive: true });
+      el.addEventListener('wheel', onWheel, { passive: true });
     }
     return () => {
       gone = true;
+      window.removeEventListener('keydown', onTravelKey);
       measure.disconnect();
-      for (const el of Option.toArray(scroller)) el.removeEventListener('scroll', onScroll);
+      for (const el of Option.toArray(scroller)) {
+        el.removeEventListener('scroll', onScroll);
+        el.removeEventListener('wheel', onWheel);
+      }
       for (const made of Option.toArray(untrack(stage))) made.destroy();
       for (const made of Option.toArray(untrack(plate))) made.destroy();
       for (const each of Option.toArray(leaders)) each.destroy();
@@ -281,14 +346,13 @@ const Page = (props: { readonly actor: ViewActor }) => {
   createEffect(
     () => ({
       shown: plate(),
-      opening: mode() === 'Opening',
       chart: view() === 'chart',
       laid: sheet(),
     }),
-    ({ shown, opening, chart, laid }) => {
+    ({ shown, chart, laid }) => {
       for (const made of Option.toArray(shown)) {
-        made.drift(opening);
-        if ((opening || chart) && laid !== laidOut) {
+        made.drift(false);
+        if (chart && laid !== laidOut) {
           made.sheets(laid);
           laidOut = laid;
         }
@@ -301,17 +365,19 @@ const Page = (props: { readonly actor: ViewActor }) => {
     ({ shown, now, step }) => {
       if (Option.isNone(shown)) return;
       const made = shown.value;
-      if (now !== 'Touring') {
+      if (now === 'Exploring') {
         if (untrack(query).at === '') made.focus(WHOLE);
         return;
       }
       if (fromScroll === step) return;
-      const top = (step - 1) * height;
-      setScene(step - 1);
+      fromScroll = step;
+      const top = offsetOf(step) * height;
+      setScene(step);
+      setNow(stationOf(step).t);
       requestAnimationFrame(() => {
         for (const el of Option.toArray(scroller)) el.scrollTo({ top, behavior: motion() });
       });
-      made.focus(focusOf(stepAt(step - 1)));
+      made.focus(focusOf(stationOf(step)));
     },
   );
 
@@ -327,9 +393,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
     () => ({ made: stage(), now: mode(), index: scene() }),
     ({ now, index }) => {
       for (const each of Option.toArray(leaders)) {
-        const step = Option.filter(stepAt(index), () => now === 'Touring');
+        const step = Option.filter(stationOf(index).step, () => now === 'Touring');
         each.tie(
-          Option.getOrUndefined(Option.flatMap(step, () => Arr.get(scenes, index))),
+          Option.getOrUndefined(Option.flatMap(step, () => card)),
           Option.match(step, { onNone: () => '', onSome: leaderOf }),
         );
       }
@@ -342,13 +408,13 @@ const Page = (props: { readonly actor: ViewActor }) => {
     for (const made of Option.toArray(untrack(plate))) made.inset(Number(reading) * 440, 0);
     const shown = untrack(stage);
     if (Option.isNone(shown)) return;
-    const touring = untrack(mode) === 'Touring';
-    const end = touring && isLast(untrack(scene));
+    const touring = untrack(mode) !== 'Exploring' && untrack(view) !== 'chart';
+    const end = touring && (isEnd(untrack(scene)) || isBeyond(untrack(scene)));
     const scrollAxis = untrack(axis) === 'scroll';
     const room = Option.match(host, { onNone: () => 0, onSome: (el) => el.clientHeight });
     const roomW = Option.match(host, { onNone: () => 0, onSome: (el) => el.clientWidth });
     const body = Option.match(
-      Option.flatMap(Arr.get(scenes, untrack(scene)), (el) =>
+      Option.flatMap(card, (el) =>
         Option.fromNullishOr(el.querySelector<HTMLElement>('.scene-body')),
       ),
       { onNone: () => 0, onSome: (el) => el.offsetHeight },
@@ -379,22 +445,18 @@ const Page = (props: { readonly actor: ViewActor }) => {
 
   const tourScroll = () => {
     const shown = untrack(stage);
-    if (untrack(mode) !== 'Touring' || Option.isNone(shown)) return;
-    const p = Math.min(tour.length - 1, Math.max(0, scrollTop() / Math.max(1, height)));
-    const index = Math.floor(p);
-    const k = smooth(p - index);
-    shown.value.focus(
-      focusOf(stepAt(index)),
-      focusOf(Option.orElse(stepAt(index + 1), () => stepAt(index))),
-      k,
-    );
-    const nearest = Math.round(p);
+    if (untrack(mode) === 'Exploring' || untrack(view) === 'chart' || Option.isNone(shown)) return;
+    const p = Math.max(0, scrollTop() / Math.max(1, height));
+    const calm = reduced();
+    const place = placeAt(p, calm);
+    shown.value.focus(focusOf(stationOf(place.index)), focusOf(stationOf(place.next)), place.k);
+    setNow(nowAt(p, calm));
+    const nearest = stationAt(p, calm);
     if (nearest !== untrack(scene)) setScene(nearest);
-    const step = nearest + 1;
-    if (step !== untrack(stepNo)) {
-      fromScroll = step;
-      send(ViewEvent.Goto({ step }));
-    }
+    if (nearest === untrack(stepNo)) return;
+    fromScroll = nearest;
+    if (nearest === 0) send(ViewEvent.Whole);
+    else send(ViewEvent.Goto({ step: nearest }));
   };
 
   createEffect(
@@ -421,7 +483,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
       if (shown !== now.view) send(ViewEvent.Show({ view: shown }));
       if (q.step > 0 && (now._tag !== 'Touring' || now.step !== q.step))
         send(ViewEvent.Goto({ step: q.step }));
-      if (q.step === 0 && now._tag === 'Touring') send(ViewEvent.Explore);
+      if (q.step === 0 && now._tag === 'Touring') send(ViewEvent.Whole);
     },
   );
 
@@ -436,9 +498,15 @@ const Page = (props: { readonly actor: ViewActor }) => {
     send(ViewEvent.Toggle);
   };
   const go = (event: ViewEvent) => {
-    fromScroll = 0;
+    fromScroll = -1;
     send(event);
   };
+  const skip = (index: number) => {
+    setSkipOpen(false);
+    if (index === 0) go(ViewEvent.Whole);
+    else go(ViewEvent.Goto({ step: index }));
+  };
+  const travel = (by: number) => skip(Math.min(LAST, Math.max(0, untrack(scene) + by)));
 
   /** A thread drawn from a point on the chart to where its element's span begins on the axis. */
   const thread = (from: { readonly x: number; readonly y: number }, id: string, t: number) => {
@@ -500,7 +568,28 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
       if (untrack(indexOpen)) setIndexOpen(false);
+      else if (untrack(skipOpen)) setSkipOpen(false);
       else if (Option.isSome(untrack(open))) write({ at: '', depth: 'line' });
+    }
+  };
+
+  const onTravelKey = (event: KeyboardEvent) => {
+    const target = event.target;
+    const free =
+      target instanceof Element &&
+      Option.isNone(
+        Option.fromNullishOr(
+          target.closest(
+            '.masthead, .reader-panel, .index, .end-margin, .procession, input, textarea',
+          ),
+        ),
+      );
+    if (!free || !untrack(journeying) || event.altKey || event.metaKey) return;
+    for (const by of Option.toArray(Option.fromUndefinedOr(TRAVEL_KEYS.get(event.key)))) {
+      event.preventDefault();
+      if (by === -Infinity) skip(0);
+      else if (by === Infinity) skip(LAST);
+      else travel(by);
     }
   };
 
@@ -512,6 +601,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
       data-table={yesNo(onTable())}
       data-reading={yesNo(Option.isSome(open()))}
       data-end={yesNo(atEnd())}
+      data-beyond={yesNo(beyond())}
+      data-station={stationOf(scene()).kind}
       onKeyDown={onKey}
     >
       <header class="masthead">
@@ -550,8 +641,22 @@ const Page = (props: { readonly actor: ViewActor }) => {
           <button
             type="button"
             class="ctl"
+            aria-expanded={trueFalse(skipOpen())}
+            onClick={() => {
+              setIndexOpen(false);
+              setSkipOpen(!skipOpen());
+            }}
+          >
+            Skip<span class="long"> to</span>
+          </button>
+          <button
+            type="button"
+            class="ctl"
             aria-expanded={trueFalse(indexOpen())}
-            onClick={() => setIndexOpen(!indexOpen())}
+            onClick={() => {
+              setSkipOpen(false);
+              setIndexOpen(!indexOpen());
+            }}
           >
             Index
           </button>
@@ -563,8 +668,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
               </button>
             }
           >
-            <button type="button" class="ctl ctl-strong" onClick={() => go(ViewEvent.Begin)}>
-              Follow<span class="long"> the reckoning</span>
+            <button type="button" class="ctl ctl-strong" onClick={() => go(ViewEvent.Whole)}>
+              Travel<span class="long"> the years</span>
             </button>
           </Show>
         </nav>
@@ -577,29 +682,49 @@ const Page = (props: { readonly actor: ViewActor }) => {
           role="group"
           aria-label="The chart of the prophetic periods, creation to 1844"
         />
-        <Show when={mode() === 'Touring'}>
-          <div class="track">
-            <For each={tour}>
-              {(step, index) => (
-                <SceneView
-                  step={step}
-                  index={index()}
-                  active={() => index() === scene()}
+        <Show when={journeying() && !beyond()}>
+          <div class="journey">
+            <Show when={scene() + 1} keyed>
+              {(at) => (
+                <StationView
+                  station={stationOf(at - 1)}
+                  index={at - 1}
+                  now={now}
                   ref={(el) => {
-                    scenes[index()] = el;
+                    card = Option.some(el);
                     for (const body of Option.toArray(
                       Option.fromNullishOr(el.querySelector('.scene-body')),
                     ))
                       bodies.observe(body);
+                    requestAnimationFrame(insets);
                   }}
-                  back={() => go(ViewEvent.Back)}
-                  next={() => go(ViewEvent.Next)}
+                  read={(id) => write({ at: id, depth: 'line' })}
+                  back={() => travel(-1)}
+                  next={() => travel(1)}
                   explore={() => go(ViewEvent.Explore)}
-                  read={() => write({ at: step.record, depth: 'paragraph' })}
+                />
+              )}
+            </Show>
+          </div>
+        </Show>
+
+        <Show when={journeying()}>
+          <div
+            class="track"
+            aria-hidden="true"
+            style={{ height: `calc(var(--room) * ${String(offsetOf(LAST))})` }}
+          >
+            <For each={stations}>
+              {(station, index) => (
+                <span
+                  class="stop"
+                  style={{ top: `calc(var(--room) * ${String(offsetOf(index()))})` }}
+                  data-kind={station.kind}
                 />
               )}
             </For>
           </div>
+          <Procession open={query().at} read={(id) => write({ at: id, depth: 'line' })} />
         </Show>
       </div>
 
@@ -608,7 +733,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
         data-shown={yesNo(onTable())}
         data-drawn={Option.match(plate(), { onNone: () => '', onSome: (shown) => shown.kind })}
         ref={(el) => (table = Option.some(el))}
-        tabindex={choose(view() === 'chart' && mode() !== 'Opening', 0, -1)}
+        tabindex={choose(view() === 'chart', 0, -1)}
         role="group"
         aria-label="The 1843 chart, and the 1850 chart redrawn"
       >
@@ -616,11 +741,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
           <For each={Option.toArray(sheetRects(sheet())['1850'])}>
             {(rect) => <Redrawn1850 sheet={rect} />}
           </For>
-          <Show when={view() === 'chart' && mode() !== 'Opening'}>
+          <Show when={view() === 'chart'}>
             <Hotspots sheets={sheet()} open={query().at} pick={flyInto} />
           </Show>
         </div>
-        <Show when={view() === 'chart' && mode() !== 'Opening'}>
+        <Show when={view() === 'chart'}>
           <TableTools
             sheets={query().sheet}
             lay={(next) => write({ sheet: next })}
@@ -638,16 +763,39 @@ const Page = (props: { readonly actor: ViewActor }) => {
         <EndMargin />
       </Show>
 
-      <Show when={mode() === 'Opening'}>
-        <Opening
-          begin={() => go(ViewEvent.Begin)}
-          explore={() => go(ViewEvent.Explore)}
-          scan={!scanLost()}
-          roam={() => {
-            go(ViewEvent.Explore);
-            write({ view: 'chart', step: 0 });
-          }}
-        />
+      <Show when={skipOpen()}>
+        <aside class="index skip" aria-label="Skip to">
+          <header class="index-head">
+            <h2>Skip to</h2>
+            <button
+              type="button"
+              class="close"
+              aria-label="Close the list"
+              onClick={() => setSkipOpen(false)}
+            >
+              ×
+            </button>
+          </header>
+          <ol class="skips">
+            <For each={SKIPS}>
+              {(each) => (
+                <li>
+                  <button
+                    type="button"
+                    class="index-item"
+                    data-station={String(each.index)}
+                    onClick={() => skip(each.index)}
+                  >
+                    <span class="skip-year">
+                      {choose(isBeyond(each.index), '', readout(stationOf(each.index).t))}
+                    </span>
+                    <span class="index-title">{each.name}</span>
+                  </button>
+                </li>
+              )}
+            </For>
+          </ol>
+        </aside>
       </Show>
 
       <Show when={Option.getOrUndefined(open())}>
@@ -668,7 +816,6 @@ const Page = (props: { readonly actor: ViewActor }) => {
           drawn={drawn()}
           pick={(id) => {
             setIndexOpen(false);
-            if (untrack(mode) === 'Opening') go(ViewEvent.Explore);
             write({ at: id, depth: 'line' });
           }}
           close={() => setIndexOpen(false)}
@@ -780,104 +927,165 @@ const Detail = (props: { readonly box: Box; readonly title: string }) => {
   );
 };
 
-/** One scene of the guided reckoning: one idea, its sum set large, tied to the axis and the chart. */
-const SceneView = (props: {
-  readonly step: Step;
+/** The 1843 chart's box for the first record a station names that the chart prints. */
+const cropOf = (ids: ReadonlyArray<string>) =>
+  Arr.findFirst(ids, (id) => Option.isSome(boxOn1843(id))).pipe(
+    Option.flatMap((id) =>
+      Option.zipWith(boxOn1843(id), entryById(id), (box, entry) => ({ box, title: entry.title })),
+    ),
+  );
+const boxOn1843 = (id: string): Option.Option<Box> =>
+  Option.flatMap(
+    Option.flatMap(entryById(id), (entry) => entry.element),
+    (element) =>
+      Option.map(
+        Arr.findFirst(element.placements, (placement) => placement.chart === '1843'),
+        (placement) => placement.box,
+      ),
+  );
+
+/** Who a record is in a word: the reckoner's name for a period, the charts for an element. */
+const whoseOf = (entry: Entry) => choose(entry.kind === 'period', shortName(entry.who), entry.mark);
+
+/** Where time stands: the year, and the kingdom of the charts it lies in. */
+const Readout = (props: { readonly now: () => number; readonly whole: boolean }) => (
+  <p class="readout" aria-live="off">
+    <span class="readout-year">
+      {choose(props.whole, `${readout(CREATION)} to ${readout(END)}`, readout(props.now()))}
+    </span>
+    <Show when={Option.getOrUndefined(eraAt(props.now()))}>
+      {(era) => <span class="readout-era">{era()}</span>}
+    </Show>
+  </p>
+);
+
+/** The records a station announces as their start passes: each by name, whose reckoning, and its scripture. */
+const Begins = (props: {
+  readonly ids: ReadonlyArray<string>;
+  readonly read: (id: string) => void;
+}) => {
+  const shown = props.ids.flatMap((id) => Option.toArray(entryById(id)));
+  const verse = Arr.findFirst(shown, (entry) => entry.scriptures.length > 0).pipe(
+    Option.flatMap((entry) => Arr.head(entry.scriptures)),
+  );
+  return (
+    <>
+      <ul class="begins">
+        <For each={shown}>
+          {(entry, index) => (
+            <li style={{ '--i': String(index()) }}>
+              <button
+                type="button"
+                class="begin"
+                data-id={entry.id}
+                data-hand={entry.hand}
+                onClick={() => props.read(entry.id)}
+              >
+                <span class="hand-mark" data-hand={entry.hand} aria-hidden="true" />
+                <span class="begin-title">{entry.title}</span>
+                <span class="begin-who">
+                  {whoseOf(entry)}
+                  <Show when={Option.getOrUndefined(Arr.head(entry.scriptures))}>
+                    {(first) => <span class="begin-ref"> · {first().ref}</span>}
+                  </Show>
+                </span>
+              </button>
+            </li>
+          )}
+        </For>
+      </ul>
+      <Show when={Option.getOrUndefined(verse)}>{(first) => <Verse scripture={first()} />}</Show>
+    </>
+  );
+};
+
+/** One station of the journey, held at the top of the stage while time stands there. */
+const StationView = (props: {
+  readonly station: Station;
   readonly index: number;
-  readonly active: () => boolean;
+  readonly now: () => number;
   readonly ref: (el: HTMLElement) => void;
+  readonly read: (id: string) => void;
   readonly back: () => void;
   readonly next: () => void;
   readonly explore: () => void;
-  readonly read: () => void;
 }) => {
-  const step = props.step;
-  const detail = detailOf(step);
+  const station = props.station;
+  const step = Option.getOrUndefined(station.step);
+  const crop = Option.orElse(Option.flatMap(station.step, detailOf), () =>
+    Option.map(cropOf(station.ids), (found) => ({ ...found, element: '' })),
+  );
   return (
     <section
       class="scene"
       ref={props.ref}
-      data-active={yesNo(props.active())}
-      data-end={yesNo(step.end)}
-      aria-labelledby={`scene-${step.id}`}
+      data-active="yes"
+      data-kind={station.kind}
+      data-end={yesNo(step?.end === true)}
+      aria-label={readout(station.t)}
     >
       <div class="scene-body" aria-live="polite">
         <div class="scene-words">
-          <p class="scene-count">
-            {String(props.index + 1)} of {String(tour.length)}
-          </p>
-          <h2 class="scene-heading" id={`scene-${step.id}`}>
-            {step.heading}
-          </h2>
-          <For each={step.blocks.filter((block) => block.kind !== 'calc')}>
-            {(block) => <BlockView block={block} />}
-          </For>
+          <Readout now={props.now} whole={station.kind === 'whole'} />
+          <Show when={station.kind === 'whole'}>
+            <h2 class="scene-heading opening-q">How long?</h2>
+            <Verse scripture={answer} />
+            <p class="hint">
+              Scroll, and the six thousand years pass. Every line opens its record.
+            </p>
+          </Show>
+          <Show when={station.kind === 'begins'}>
+            <Begins ids={station.ids} read={props.read} />
+          </Show>
+          <Show when={step}>
+            {(shown) => (
+              <>
+                <h2 class="scene-heading">{shown().heading}</h2>
+                <For each={shown().blocks.filter((block) => block.kind !== 'calc')}>
+                  {(block) => <BlockView block={block} />}
+                </For>
+              </>
+            )}
+          </Show>
         </div>
         <div class="scene-sum">
-          <For each={step.blocks.filter((block) => block.kind === 'calc')}>
-            {(block) => <BlockView block={block} />}
-          </For>
-          <Show when={Option.getOrUndefined(detail)}>
+          <Show when={step}>
+            {(shown) => (
+              <For each={shown().blocks.filter((block) => block.kind === 'calc')}>
+                {(block) => <BlockView block={block} />}
+              </For>
+            )}
+          </Show>
+          <Show when={Option.getOrUndefined(crop)}>
             {(found) => <Detail box={found().box} title={found().title} />}
           </Show>
         </div>
         <div class="scene-actions">
-          <button type="button" class="ctl" onClick={() => props.back()}>
-            Back
-          </button>
-          <button type="button" class="ctl" onClick={() => props.read()}>
-            Read the record
-          </button>
+          <Show when={props.index > 0}>
+            <button type="button" class="ctl" onClick={() => props.back()}>
+              Back
+            </button>
+          </Show>
+          <Show when={step}>
+            {(shown) => (
+              <button type="button" class="ctl" onClick={() => props.read(shown().record)}>
+                Read the record
+              </button>
+            )}
+          </Show>
           <Show
-            when={!step.end}
+            when={step?.end !== true}
             fallback={
-              <button type="button" class="ctl ctl-strong" onClick={() => props.explore()}>
-                Explore the chart
+              <button type="button" class="ctl ctl-strong" onClick={() => props.next()}>
+                What is to come
               </button>
             }
           >
             <button type="button" class="ctl ctl-strong" onClick={() => props.next()}>
-              Next
+              Onward
             </button>
           </Show>
         </div>
-      </div>
-    </section>
-  );
-};
-
-/** The stop: past the rule, in the blank margin, the witnesses after 1844 and nothing else. */
-const chart1843 = witnesses.find((witness) => witness.id === 'chart-1843');
-
-const Opening = (props: {
-  readonly begin: () => void;
-  readonly explore: () => void;
-  readonly roam: () => void;
-  /** Whether the 1843 scan is in hand to roam. */
-  readonly scan: boolean;
-}) => {
-  const onWheel = (event: WheelEvent) => {
-    if (event.deltaY > 20) props.begin();
-  };
-  return (
-    <section class="opening" aria-labelledby="opening-q" data-cover onWheel={onWheel}>
-      <h2 id="opening-q" class="opening-q">
-        How long?
-      </h2>
-      <Verse scripture={answer} />
-      <Show when={chart1843}>{(chart) => <p class="opening-chart">{chart().depth.line}</p>}</Show>
-      <div class="opening-actions">
-        <button type="button" class="ctl ctl-strong" onClick={() => props.begin()}>
-          Follow the reckoning
-        </button>
-        <button type="button" class="ctl" onClick={() => props.explore()}>
-          Explore the chart
-        </button>
-        <Show when={props.scan}>
-          <button type="button" class="ctl" onClick={() => props.roam()}>
-            Roam the 1843 chart
-          </button>
-        </Show>
       </div>
     </section>
   );
@@ -954,6 +1162,8 @@ const GROUP_ORDER: ReadonlyArray<{
     name: 'On neither chart',
     of: (entry) => Option.exists(entry.element, (element) => element.charts.length === 0),
   },
+  { name: 'Still to come', of: (entry) => entry.kind === 'event' },
+  { name: 'Questions', of: (entry) => entry.kind === 'question' },
 ];
 
 const Legend = () => (

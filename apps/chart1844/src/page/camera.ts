@@ -52,7 +52,7 @@ export const zoomFor = (base: Layout, frame: Frame, port: Viewport): number => {
     return Math.min(4000, Math.max(0.2, strip / (frame.span * base.axisPx)));
   }
   const length = Math.max(200, port.height - port.top - port.bottom - 60);
-  return Math.min(4000, Math.max(1, length / (frame.span * base.axisPx)));
+  return Math.min(4000, Math.max(0.2, length / (frame.span * base.axisPx)));
 };
 
 /** How far along and across the camera has moved the content. */
