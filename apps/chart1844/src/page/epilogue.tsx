@@ -21,6 +21,15 @@ const TURNS = new Map([
   ['ArrowLeft', -1],
 ]);
 
+/** How far one gesture of the wheel must sweep, in pixels, to turn a leaf. */
+const WHEEL_TURN = 40;
+
+/**
+ * How long the wheel rests before its next sweep is a new gesture, in milliseconds: a burst of
+ * notches, or a trackpad's glide, turns one leaf.
+ */
+const GESTURE_QUIET = 220;
+
 interface Press {
   readonly x: number;
   readonly y: number;
@@ -37,6 +46,10 @@ export const EndMargin = () => {
   const [leaf, setLeaf] = createSignal(0);
   const [count, setCount] = createSignal(1);
   let offset = 0;
+  let swept = 0;
+  let turned = false;
+  let lastWheel = Number.NEGATIVE_INFINITY;
+  const [wheelAt, setWheelAt] = createSignal(Number.NEGATIVE_INFINITY);
   let pressed: Option.Option<Press> = Option.none();
 
   const metrics = () =>
@@ -85,18 +98,22 @@ export const EndMargin = () => {
   const onWheel = (event: WheelEvent) => {
     event.preventDefault();
     event.stopPropagation();
-    const m = metrics();
-    const scale = [1, 16, m.height][event.deltaMode] ?? 1;
+    const scale = [1, 16, metrics().height][event.deltaMode] ?? 1;
     const along = choose(
       Math.abs(event.deltaY) >= Math.abs(event.deltaX),
       event.deltaY,
       event.deltaX,
     );
-    const now = untrack(leaf);
-    const moved = Math.max(0, Math.min(limit(), offset + along * scale));
-    const next = Math.max(now - 1, Math.min(now + 1, leafOf(moved, m.height, untrack(count))));
-    offset = Math.max((next - 0.49) * m.height, Math.min((next + 0.49) * m.height, moved));
-    setLeaf(next);
+    const fresh = event.timeStamp - lastWheel > GESTURE_QUIET;
+    lastWheel = event.timeStamp;
+    setWheelAt(event.timeStamp);
+    swept = choose(fresh, 0, swept);
+    turned = turned && !fresh;
+    if (turned) return;
+    swept += along * scale;
+    if (Math.abs(swept) < WHEEL_TURN) return;
+    turned = true;
+    turnTo(untrack(leaf) + Math.sign(swept));
   };
 
   const onKey = (event: KeyboardEvent) => {
@@ -146,6 +163,7 @@ export const EndMargin = () => {
       class="end-margin"
       aria-label="After 1844"
       tabindex="0"
+      data-wheel-at={String(wheelAt())}
       onWheel={onWheel}
       onKeyDown={onKey}
       onPointerDown={onDown}

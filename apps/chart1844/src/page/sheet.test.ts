@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import { chartElements } from '../data/charts/index.ts';
+import { entryById } from './records.ts';
 import {
   between,
   fit,
@@ -121,4 +122,32 @@ describe('the sheets on the table', () => {
       expect(Option.map(hitAt(boxes, 5, 4.5), (hit) => hit.id)).toEqual(Option.some('small'));
     expect(Option.map(hitAt([big, small], 1, 1), (hit) => hit.id)).toEqual(Option.some('big'));
   });
+
+  test.each(['1843', '1850', 'both'] as const)(
+    'every point inside a box on %s opens a record: a grid of points, each tap hits a box with its record',
+    (sheets) => {
+      const boxes = shareOut(
+        chartElements.flatMap((element) =>
+          placesOf(element, sheets).map(({ rect }) => ({ id: element.id, rect })),
+        ),
+      );
+      const table = tableOf(sheets);
+      const steps = Array.from({ length: 241 }, (_, index) => index / 240);
+      const lost = steps.flatMap((u) =>
+        steps.flatMap((v) => {
+          const x = table.x + table.w * u;
+          const y = table.y + table.h * v;
+          const inside = boxes.some(
+            ({ rect }) =>
+              x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h,
+          );
+          const opens = Option.exists(hitAt(boxes, x, y), (hit) =>
+            Option.isSome(entryById(hit.id)),
+          );
+          return [`${x.toFixed(3)},${y.toFixed(3)}`].filter(() => inside && !opens);
+        }),
+      );
+      expect(lost).toEqual([]);
+    },
+  );
 });

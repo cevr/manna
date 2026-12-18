@@ -769,6 +769,13 @@ const swipeUp = async (
 const nextFrame = (page: Page) =>
   page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(true))));
 
+/** Waits until the wheel has rested long enough that its next notch starts a new gesture. */
+const wheelAtRest = (page: Page) =>
+  page.waitForFunction(() => {
+    const at = Number(document.querySelector('.end-margin')?.getAttribute('data-wheel-at'));
+    return !Number.isFinite(at) || performance.now() - at > 260;
+  });
+
 const ENDINGS = [
   { width: 1440, height: 900 },
   { width: 1280, height: 720 },
@@ -810,7 +817,7 @@ describe.each(ENDINGS)('the epilogue in the $view view at $width by $height', (s
       if (await quoteInSight(page, -1)) break;
       await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
       await page.mouse.wheel(0, 240);
-      await nextFrame(page);
+      await wheelAtRest(page);
     }
     for (const index of await quotesInSight(page)) seen.add(index);
     const count = await page.locator('.end-margin .epilogue > li').count();
@@ -818,6 +825,17 @@ describe.each(ENDINGS)('the epilogue in the $view view at $width by $height', (s
     expect([...seen].toSorted((a, b) => a - b)).toEqual(
       Array.from({ length: count }, (_, index) => index),
     );
+  });
+
+  test('a burst of wheel notches turns one leaf, never skipping one', async () => {
+    const box = await atTheEnd();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    const before = await quotesInSight(page);
+    for (const _notch of Array.from({ length: 8 })) await page.mouse.wheel(0, 120);
+    await wheelAtRest(page);
+    const after = await quotesInSight(page);
+    const first = Math.max(-1, ...before) + 1;
+    expect(after[0]).toBe(first);
   });
 
   test('the keyboard reaches the last quote', async () => {
@@ -863,5 +881,99 @@ describe.each(ENDINGS)('the epilogue in the $view view at $width by $height', (s
       });
     });
     expect(covered).toEqual([]);
+  });
+});
+
+describe.each([
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+] as const)('every point over a box on the chart at $width wide opens a record', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    page = await context.newPage();
+    await page.goto(`${server.url.href}?view=chart&draw=webgl2`);
+    await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+    await settled(page);
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('a grid of points: each over a box hands the tap to the smallest box under it', async () => {
+    const wrong = await page.evaluate(() => {
+      const boxes = [...document.querySelectorAll('.hotspot')].map((node) => ({
+        node,
+        r: node.getBoundingClientRect(),
+      }));
+      const out: string[] = [];
+      for (let x = 2; x < innerWidth; x += 9)
+        for (let y = 2; y < innerHeight; y += 9) {
+          const edge =
+            boxes.some(
+              ({ r }) =>
+                (Math.abs(x - r.left) < 1.5 || Math.abs(x - r.right) < 1.5) &&
+                y > r.top - 1.5 &&
+                y < r.bottom + 1.5,
+            ) ||
+            boxes.some(
+              ({ r }) =>
+                (Math.abs(y - r.top) < 1.5 || Math.abs(y - r.bottom) < 1.5) &&
+                x > r.left - 1.5 &&
+                x < r.right + 1.5,
+            );
+          const under = boxes
+            .filter(({ r }) => x > r.left && x < r.right && y > r.top && y < r.bottom)
+            .toSorted((a, b) => a.r.width * a.r.height - b.r.width * b.r.height);
+          const hit = document.elementFromPoint(x, y);
+          const smallest = under[0];
+          if (edge || smallest === undefined || hit === null || !hit.classList.contains('hotspot'))
+            continue;
+          const ids = under
+            .filter(
+              ({ r }) => Math.abs(r.width * r.height - smallest.r.width * smallest.r.height) < 1,
+            )
+            .map(({ node }) => node.getAttribute('data-id'));
+          if (!ids.includes(hit.getAttribute('data-id')))
+            out.push(
+              `${String(x)},${String(y)}: ${hit.getAttribute('data-id') ?? ''} for ${smallest.node.getAttribute('data-id') ?? ''}`,
+            );
+        }
+      return out;
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  test('after the table is dragged, a tap on a box still opens it', async () => {
+    const table = await page.locator('.plate').boundingBox();
+    expect(table).not.toBeNull();
+    const t = table ?? { x: 0, y: 0, width: 0, height: 0 };
+    await page.mouse.move(t.x + t.width / 2, t.y + t.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(t.x + t.width / 2 + 40, t.y + t.height / 2 + 10, { steps: 4 });
+    await page.mouse.up();
+    await page.locator('.table-tools .ctl', { hasText: 'Whole chart' }).tap();
+    const point = await page
+      .locator('.hotspot[data-id="ten-kingdoms"]')
+      .nth(1)
+      .evaluate((node) => {
+        const r = node.getBoundingClientRect();
+        return { x: r.x + r.width * 0.75, y: r.y + r.height / 2 };
+      });
+    await page.touchscreen.tap(point.x, point.y);
+    await page.waitForFunction(
+      () => (new URL(location.href).searchParams.get('at') ?? '') !== '',
+      undefined,
+      {
+        timeout: 3000,
+      },
+    );
   });
 });

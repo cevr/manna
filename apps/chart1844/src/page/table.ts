@@ -12,9 +12,9 @@ export const roam = (host: HTMLElement, plate: () => Plate | undefined, on: () =
   let pinch = 0;
   let travelled = 0;
   const down = (event: PointerEvent) => {
+    if (pointers.size === 0) travelled = 0;
     if (!on()) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    travelled = 0;
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       pinch = a !== undefined && b !== undefined ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
