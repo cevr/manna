@@ -2,7 +2,9 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect, Equivalence, Option, Schema } from 'effect';
 import { describe, expect, test } from 'bun:test';
 
+import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
+import { EDSON } from './data/cite.ts';
 import { chartElements, periods, witnesses, works } from './data/index.ts';
 import { astronomical, endOf, lengthIn } from './reckon.ts';
 import {
@@ -120,6 +122,62 @@ describe('the data', () => {
       [...works.map((work) => `corpus/${work.id}.txt`), 'kjv.txt'].toSorted(),
     );
   });
+});
+
+const periodById = new Map(periods.map((period) => [period.id, period]));
+const basisById = new Map(bases.map((basis) => [basis.id, basis]));
+
+describe('who wrote it and when, by the paragraph that shows it', () => {
+  law('every basis is a paragraph in hand that carries its words', ({ paragraph }) => {
+    const problems = bases.flatMap((basis) =>
+      Option.match(paragraph(basis.work, basis.ref), {
+        onNone: () => [`${basis.id}: no one paragraph ${basis.ref} of ${basis.work}`],
+        onSome: (found) =>
+          [`${basis.id}: ${basis.words}`].filter(() => !quotedIn(found.text, basis.words)),
+      }),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  test('the round of jubilees to 1844 is signed C. S., in the article its basis closes', () => {
+    const period = periodById.get('jubilee-1844');
+    const basis = basisById.get('signed-c-s');
+    expect(period?.firstPrinted.by).toBe('C. S.');
+    expect(period?.firstPrinted.work).toBe(basis?.work);
+    expect(period?.firstPrinted.ref.replace(/\.\d+$/, '')).toBe(basis?.ref.replace(/\.\d+$/, ''));
+  });
+
+  test("the 2520 years from 723 B.C. to 1798 are Hiram Edson's, of January 10, 1856", () => {
+    const period = periodById.get('2520-edson');
+    expect(period?.firstPrinted).toMatchObject({
+      by: EDSON,
+      work: basisById.get('by-h-edson')?.work,
+      year: 1856,
+    });
+    expect(period?.firstPrinted.ref.startsWith('ARSH January 10,  1856, page 11')).toBe(true);
+    expect(period?.start).toMatchObject({ year: 723, era: 'BC' });
+    expect(period?.end).toMatchObject({ year: 1798, era: 'AD' });
+  });
+
+  law(
+    "Miller's Evidences from Scripture and History is of 1833, by its title page",
+    ({ paragraph }) => {
+      expect(workById.get('esh')).toMatchObject({ author: 'William Miller', year: 1833 });
+      const page = Option.flatMap(Option.fromUndefinedOr(basisById.get('esh-1833')), (basis) =>
+        paragraph(basis.work, basis.ref),
+      );
+      expect(
+        Option.map(page, (found) =>
+          found.text.endsWith('Brandon, Vermont, Telegraph Office, 1833.\u201D'),
+        ),
+      ).toEqual(Option.some(true));
+      const fromEsh = periods.filter((each) => each.firstPrinted.work === 'esh');
+      expect(fromEsh.length).toBeGreaterThan(0);
+      expect(
+        fromEsh.filter((each) => each.firstPrinted.year !== 1833).map((each) => each.id),
+      ).toEqual([]);
+    },
+  );
 });
 
 describe.each(periods.map((period) => [period.id, period] as const))('%s', (_, period) => {

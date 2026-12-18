@@ -5,6 +5,7 @@ import { Console, Data, DateTime, Effect, FileSystem, Path, Schema, Stdio } from
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
 import { Manifest, sourcesDir, type ManifestEntry } from '../src/corpus.ts';
+import { bases } from '../src/basis.ts';
 import { chartElements, periods, witnesses, works } from '../src/data/index.ts';
 import type { Work } from '../src/schema.ts';
 
@@ -26,7 +27,7 @@ const Verses = Schema.fromJsonString(
 
 const Row = Schema.Struct({ ref: Schema.String, id: Schema.String, text: Schema.String });
 
-/** Every refcode the data cites from a work: its quotations and where a period was first printed. */
+/** Every refcode the data cites from a work: its quotations, where a period was first printed and the bases. */
 const refsOf = (work: Work) =>
   [
     ...new Set(
@@ -39,6 +40,7 @@ const refsOf = (work: Work) =>
         ]),
         ...witnesses.flatMap((witness) => witness.quotes),
         ...chartElements.flatMap((element) => element.quotes),
+        ...bases,
       ]
         .filter((cited) => cited.work === work.id)
         .map((cited) => cited.ref),
