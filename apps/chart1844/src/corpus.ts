@@ -43,14 +43,13 @@ export const loadSources = Effect.gen(function* () {
   return { byWork: new Map(byWork), verses, manifest } satisfies Sources;
 });
 
-/** A committed chart image as its manifest gives it, with its transcription checklist's items and whether the image is in hand. */
+/** A chart image as its manifest gives it, with its transcription checklist's items. */
 export interface ChartSource {
   readonly image: ChartImage;
   readonly items: ReadonlyArray<string>;
-  readonly bytes: number;
 }
 
-/** Reads `sources/charts`: its manifest, each chart's transcription checklist, and the size of each image. */
+/** Reads `sources/charts`: its manifest and each chart's transcription checklist; never the images. */
 export const loadCharts = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -61,8 +60,7 @@ export const loadCharts = Effect.gen(function* () {
   return yield* Effect.forEach(manifest, (image) =>
     Effect.gen(function* () {
       const items = checklistItems(yield* fs.readFileString(path.join(dir, image.transcription)));
-      const { size } = yield* fs.stat(path.join(dir, image.file));
-      return { image, items, bytes: Number(size) } satisfies ChartSource;
+      return { image, items } satisfies ChartSource;
     }),
   );
 });

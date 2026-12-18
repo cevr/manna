@@ -11,6 +11,7 @@ import {
   Witness,
   Work,
   type Box,
+  type ChartImage,
   type ChartSum,
   type Quote,
   type Scripture,
@@ -198,12 +199,18 @@ describe('the law itself', () => {
   });
 });
 
-/** What is wrong with a box: any part of it outside its chart image. */
-const boxProblems = (box: Box): ReadonlyArray<string> => {
-  const inside = box.x >= 0 && box.y >= 0 && box.x + box.w <= 1 && box.y + box.h <= 1;
+/** What is wrong with a box: any part of it outside its chart image, in pixels of the size the manifest records. */
+const boxProblems = (box: Box, image: ChartImage): ReadonlyArray<string> => {
+  const left = Math.round(box.x * image.width);
+  const top = Math.round(box.y * image.height);
+  const right = Math.round((box.x + box.w) * image.width);
+  const bottom = Math.round((box.y + box.h) * image.height);
+  const inside = left >= 0 && top >= 0 && right <= image.width && bottom <= image.height;
   if (inside) return [];
-  return [`box ${box.x},${box.y} ${box.w}x${box.h} is outside its chart`];
+  return [`box ${left},${top} to ${right},${bottom} is outside ${image.width}x${image.height}`];
 };
+
+const imageOf = new Map(charts.map((chart) => [chart.image.chart, chart.image]));
 
 /** What differs between a printed sum and what its reckoning makes of its start and length. */
 const sumProblems = (printed: ChartSum): ReadonlyArray<string> => {
@@ -274,10 +281,13 @@ describe('the charts', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  test('both charts are committed, each with its URL, holder, date, basis and transcription', () => {
-    expect(charts.map((chart) => chart.image.chart)).toEqual(['1843', '1850']);
+  test('both charts have a manifest entry and a transcription; only an open image is committed, a protected view is kept local', () => {
+    expect(charts.map((chart) => [chart.image.chart, chart.image.access])).toEqual([
+      ['1843', 'open'],
+      ['1850', 'protected view'],
+    ]);
     for (const chart of charts) {
-      expect(chart.bytes).toBeGreaterThan(0);
+      expect(chart.image.file.startsWith('local/')).toBe(chart.image.access === 'protected view');
       expect(chart.items.length).toBeGreaterThan(0);
       expect(new Set(chart.items).size).toBe(chart.items.length);
     }
@@ -297,7 +307,13 @@ describe.each(chartElements.map((element) => [element.id, element] as const))(
     test('it has a box inside the image of each chart it is on, and none on another', () => {
       const drawn = new Set(element.placements.map((placement) => placement.chart));
       expect([...drawn].toSorted()).toEqual([...element.charts].toSorted());
-      expect(element.placements.flatMap((placement) => boxProblems(placement.box))).toEqual([]);
+      expect(
+        element.placements.flatMap((placement) => {
+          const image = imageOf.get(placement.chart);
+          if (!image) return [`no image of the ${placement.chart} chart`];
+          return boxProblems(placement.box, image);
+        }),
+      ).toEqual([]);
     });
 
     test('its span runs forward, and every sum it prints comes out by its reckoning', () => {
@@ -342,9 +358,12 @@ describe('the law over the charts', () => {
     },
   );
 
-  test('a box off the image is caught', () => {
-    expect(boxProblems({ x: 0.9, y: 0.5, w: 0.2, h: 0.1 })).toHaveLength(1);
-  });
+  test.each(charts.map((chart) => [chart.image.chart, chart.image] as const))(
+    'a box off the image of the %s chart is caught',
+    (_, image) => {
+      expect(boxProblems({ x: 0.9, y: 0.5, w: 0.2, h: 0.1 }, image)).toHaveLength(1);
+    },
+  );
 
   test.each(charts.map((chart) => [chart.image.chart, chart] as const))(
     'an item of the %s chart with no element is caught',

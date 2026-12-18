@@ -244,10 +244,15 @@ export const ChartElement = Schema.Struct({
 });
 export type ChartElement = typeof ChartElement.Type;
 
-/** A chart image committed under `sources/charts`, with where it came from and on what basis it is kept. */
+/**
+ * A chart image, with where it came from and on what basis it is kept. An `open` image is committed under
+ * `sources/charts`; a `protected view` image is not committed: `scripts/fetch-charts.ts` fetches it from its URL into
+ * the gitignored `sources/charts/local/`. `width` and `height` are the pixel size of the image the boxes are read on.
+ */
 export const ChartImage = Schema.Struct({
   chart: ChartId,
   file: Schema.String,
+  access: Schema.Literals(['open', 'protected view']),
   transcription: Schema.String,
   title: Schema.String,
   published: Schema.String,
@@ -261,5 +266,5 @@ export const ChartImage = Schema.Struct({
 });
 export type ChartImage = typeof ChartImage.Type;
 
-/** `sources/charts/manifest.json`: every committed chart image. */
+/** `sources/charts/manifest.json`: every chart image the elements are placed on. */
 export const ChartManifest = Schema.fromJsonString(Schema.Array(ChartImage));
