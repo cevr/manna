@@ -1,15 +1,17 @@
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Effect, Equivalence, Option, Schema } from 'effect';
+import { Effect, Equivalence, Exit, Option, Schema } from 'effect';
 import { describe, expect, test } from 'bun:test';
 
 import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
 import { EDSON } from './data/cite.ts';
-import { chartElements, periods, witnesses, works } from './data/index.ts';
+import { chartElements, periods, questions, toCome, witnesses, works } from './data/index.ts';
 import { astronomical, endOf, lengthIn } from './reckon.ts';
 import {
   ChartElement,
   Period,
+  Question,
+  ToComeEvent,
   Witness,
   Work,
   type Box,
@@ -438,4 +440,218 @@ describe('the law over the charts', () => {
   test('the law runs on the element it alters', () => {
     expect(sums.length).toBe(1);
   });
+});
+
+/** Every quotation an event to come carries: its own, its bearings' and its standing's. */
+const eventQuotes = (event: ToComeEvent): ReadonlyArray<Quote> => [
+  ...event.quotes,
+  ...event.bearings.flatMap((bearing) => bearing.quotes),
+  ...(event.standing?.quotes ?? []),
+];
+
+/** Every quotation a question's findings carry. */
+const questionQuotes = (question: Question): ReadonlyArray<Quote> =>
+  question.findings.flatMap((finding) => [...finding.for, ...finding.against, ...finding.beside]);
+
+const datingKeys = new Set(['year', 'date', 'span', 'start', 'end', 'era', 'season']);
+
+/** The keys of an event that would date it: a year, a date or a span. Its nested records are held to their schemas by the strict decode. */
+const datingKeysIn = (event: ToComeEvent): ReadonlyArray<string> =>
+  Object.keys(event).filter((key) => datingKeys.has(key));
+
+/** A year after 1844 written in an event's own words: its title, depth and bearing notes. */
+const laterYears = (event: ToComeEvent): ReadonlyArray<string> =>
+  [
+    event.title,
+    event.depth.line,
+    event.depth.paragraph,
+    ...event.depth.argument,
+    ...event.bearings.map((bearing) => bearing.note),
+  ].flatMap((text) =>
+    [...text.matchAll(/\b(18\d\d|19\d\d|20\d\d)\b/g)]
+      .map((found) => found[1] ?? '')
+      .filter((year) => Number(year) > 1844),
+  );
+
+const decodeStrict = Schema.decodeUnknownExit(ToComeEvent, { onExcessProperty: 'error' });
+
+/** The before and after edges of the bearings, each from the earlier event to the later. */
+const edgesOf = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<readonly [string, string]> =>
+  events.flatMap((event) =>
+    event.bearings.flatMap((bearing): ReadonlyArray<readonly [string, string]> => {
+      if (bearing.relation === 'before') return [[event.id, bearing.event]];
+      if (bearing.relation === 'after') return [[bearing.event, event.id]];
+      return [];
+    }),
+  );
+
+/** A bearing on no event, on itself, or one the order contradicts. */
+const bearingProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> => {
+  const orderOf = new Map(events.map((event) => [event.id, event.order]));
+  return events.flatMap((event) =>
+    event.bearings.flatMap((bearing) =>
+      Option.match(Option.fromUndefinedOr(orderOf.get(bearing.event)), {
+        onNone: () => [`${event.id} ${bearing.relation} ${bearing.event}: no such event`],
+        onSome: (other) => {
+          const name = `${event.id} ${bearing.relation} ${bearing.event}`;
+          if (bearing.event === event.id) return [`${event.id}: bears on itself`];
+          if (bearing.relation === 'before' && event.order >= other)
+            return [`${name}: the order has it after`];
+          if (bearing.relation === 'after' && event.order <= other)
+            return [`${name}: the order has it before`];
+          return [];
+        },
+      }),
+    ),
+  );
+};
+
+/** The events a cycle of before and after runs through. */
+const cycles = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> => {
+  const next = new Map<string, string[]>(events.map((event) => [event.id, []]));
+  for (const [from, to] of edgesOf(events)) next.get(from)?.push(to);
+  const done = new Set<string>();
+  const visiting = new Set<string>();
+  const cycleFrom = (id: string): boolean => {
+    if (visiting.has(id)) return true;
+    if (done.has(id)) return false;
+    visiting.add(id);
+    const found = (next.get(id) ?? []).some(cycleFrom);
+    visiting.delete(id);
+    done.add(id);
+    return found;
+  };
+  return events
+    .filter((event) => cycleFrom(event.id))
+    .map((event) => `a cycle runs through ${event.id}`);
+};
+
+/** What is wrong with the order: a bearing on no event, one the order contradicts, or a cycle of before and after. */
+const orderProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> => [
+  ...bearingProblems(events),
+  ...cycles(events),
+];
+
+const linkable = new Set([...periods, ...witnesses, ...chartElements].map((record) => record.id));
+
+describe('the events to come after 1844', () => {
+  test('every event and question is what its schema says, with no key the schema does not declare', () => {
+    expect(
+      toCome.filter((event) => Exit.isFailure(decodeStrict(event))).map((event) => event.id),
+    ).toEqual([]);
+    for (const question of questions) expect(Schema.is(Question)(question)).toBe(true);
+  });
+
+  test('no event carries a year, a date or a span, by key or in its own words after 1844', () => {
+    expect(
+      toCome.flatMap((event) => datingKeysIn(event).map((key) => `${event.id}: ${key}`)),
+    ).toEqual([]);
+    expect(
+      toCome.flatMap((event) => laterYears(event).map((year) => `${event.id}: ${year}`)),
+    ).toEqual([]);
+  });
+
+  test('a year or a span put on an event is caught', () => {
+    const [first] = toCome;
+    expect(first && Exit.isFailure(decodeStrict({ ...first, year: 1900 }))).toBe(true);
+    expect(
+      first && Exit.isFailure(decodeStrict({ ...first, depth: { ...first.depth, span: 3 } })),
+    ).toBe(true);
+    const dated = first && { ...first, year: 1900, span: { start: 1, end: 2 } };
+    expect(dated && datingKeysIn(dated)).toEqual(['year', 'span']);
+    expect(first && laterYears({ ...first, title: 'In 1901' })).toEqual(['1901']);
+  });
+
+  test('ids are unique beside every other record, and the order runs one by one from the first', () => {
+    const ids = [...periods, ...witnesses, ...chartElements, ...toCome].map((record) => record.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(new Set(questions.map((question) => question.id)).size).toBe(questions.length);
+    expect(toCome.map((event) => event.order)).toEqual(toCome.map((_, index) => index + 1));
+  });
+
+  test('every bearing names an event, agrees with the order, and no before and after runs in a cycle', () => {
+    expect(orderProblems(toCome)).toEqual([]);
+  });
+
+  test('a bearing against the order, on no event, or in a cycle is caught', () => {
+    const [first, next] = toCome;
+    expect(first && next).toBeTruthy();
+    if (!first || !next) return;
+    const second = { ...next, bearings: [] };
+    const bearing = { by: 'probe', note: 'probe', quotes: [] };
+    const late = {
+      ...first,
+      bearings: [{ ...bearing, relation: 'after' as const, event: second.id }],
+    };
+    expect(orderProblems([late, second])).toEqual([
+      `${first.id} after ${second.id}: the order has it before`,
+    ]);
+    const lost = {
+      ...first,
+      bearings: [{ ...bearing, relation: 'before' as const, event: 'no-such' }],
+    };
+    expect(orderProblems([lost])).toEqual([`${first.id} before no-such: no such event`]);
+    const loop = [
+      { ...first, bearings: [{ ...bearing, relation: 'before' as const, event: second.id }] },
+      { ...second, bearings: [{ ...bearing, relation: 'before' as const, event: first.id }] },
+    ];
+    expect(orderProblems(loop)).toContain(`a cycle runs through ${first.id}`);
+  });
+
+  test('every event grows out of periods, witnesses or chart elements that exist', () => {
+    expect(
+      toCome.flatMap((event) =>
+        event.growsFrom.filter((id) => !linkable.has(id)).map((id) => `${event.id} -> ${id}`),
+      ),
+    ).toEqual([]);
+  });
+
+  test('every event the owner named is in the order', () => {
+    const ids = new Set(toCome.map((event) => event.id));
+    expect(
+      [
+        'king-of-the-north',
+        'sunday-law',
+        'michael-stands-up',
+        'seven-last-plagues',
+        'second-advent',
+      ].filter((id) => !ids.has(id)),
+    ).toEqual([]);
+  });
+
+  test.each(toCome.map((event) => [event.id, event] as const))(
+    '%s: every quotation and Scripture is word for word in its source',
+    (_, event) => {
+      expect([
+        ...eventQuotes(event).flatMap(over.quoteProblems),
+        ...event.scriptures.flatMap(over.scriptureProblems),
+      ]).toEqual([]);
+    },
+  );
+
+  test.each(questions.map((question) => [question.id, question] as const))(
+    '%s: every quotation and Scripture is word for word, and each verdict carries its evidence',
+    (_, question) => {
+      expect([
+        ...questionQuotes(question).flatMap(over.quoteProblems),
+        ...question.scriptures.flatMap(over.scriptureProblems),
+      ]).toEqual([]);
+      expect(
+        question.findings.flatMap((finding) => {
+          if (finding.verdict === 'supported' && finding.for.length === 0)
+            return [`${finding.by}: supported with no words for`];
+          if (finding.verdict === 'contradicted' && finding.against.length === 0)
+            return [`${finding.by}: contradicted with no words against`];
+          if (
+            finding.verdict === 'not found' &&
+            (finding.for.length + finding.against.length > 0 || !finding.searched)
+          )
+            return [
+              `${finding.by}: not found must say what was searched and carry no words for or against`,
+            ];
+          return [];
+        }),
+      ).toEqual([]);
+    },
+  );
 });
