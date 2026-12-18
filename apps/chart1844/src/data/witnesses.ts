@@ -193,7 +193,10 @@ export const chart1843: Witness = {
     line: 'Charles Fitch and Apollos Hale painted the visions and their numbers on cloth in 1842; Ellen White wrote in 1850 that God directed the chart and hid a mistake in some figures.',
     paragraph:
       "At the Boston conference of May 1842, Fitch and Hale showed the visions of Daniel and John painted on cloth with the prophetic numbers, and the conference voted to lithograph three hundred (Bates, BP2 52.3). Bates saw in it the fulfilment of Habakkuk 2:2. In 1850 Ellen White wrote that the chart was directed by God's hand, that its figures were as he wanted them, and that his hand hid a mistake in some of them until it was removed (PT November 1, 1850). Which figure, she does not say; in 1856 Edson read it as the 677 B.C. of the seven times.",
-    argument: ["The chart's own figures are not in the sources in hand (see UNFOUND.md)."],
+    argument: [
+      "The chart's figures are in hand: the Commons scan is committed and transcribed (sources/charts/1843.transcription.md), and each figure is a chart element.",
+      'Every period it prints ends in 1843: 2520 less 677 (seven-times), 2300 less 457 (twenty-three-hundred), 508 + 1335 and 1798 + 45 (daniel-twelve); it prints no 1840 (woe-2).',
+    ],
   },
 };
 
@@ -222,7 +225,11 @@ export const chart1850: Witness = {
     line: 'In 1850 Ellen White wrote that a new chart was needed; in 1853, that God was in the chart Otis Nichols published.',
     paragraph:
       'In a letter of 1850 Ellen White wrote of a vision at Brother Nichols\' house in Dorchester showing "the necessity of getting out a chart", the truth made plain upon tables. In 1853 she wrote that God was in the chart Brother Nichols published.',
-    argument: ["The 1850 chart's own figures are not in the sources in hand (see UNFOUND.md)."],
+    argument: [
+      "The chart's figures are in hand from the holder's protected view, fetched locally and transcribed (sources/charts/1850.transcription.md), and each figure is a chart element.",
+      'It ends the 2300 days in 1844 as 965 + 30 + 1260 + 45, the 45 years from 1798-9 to 1844 (twenty-three-hundred, daniel-twelve), and prints August 11, 1840 (woe-2).',
+      'It still prints the seven times as 677 + 1843 = 2520 (seven-times), and adds the three angels and the sanctuary (first-angel, most-holy).',
+    ],
   },
 };
 
