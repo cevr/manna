@@ -20,6 +20,8 @@ export const ViewEvent = Event({
   Back: {},
   Goto: { step: Schema.Int },
   Explore: {},
+  /** Back to the whole span, the journey's start. */
+  Whole: {},
   /** The view toggle: the axis starts to turn. */
   Toggle: {},
   /** The turn's motion is over. */
@@ -96,6 +98,10 @@ export const viewMachine = (options: ViewOptions) => {
     )
     .on(ViewState.Touring, ViewEvent.Explore, ({ state }) =>
       ViewState.Exploring({ view: state.view }),
+    )
+    .on(ViewState.Touring, ViewEvent.Whole, ({ state }) => ViewState.Opening({ view: state.view }))
+    .on(ViewState.Exploring, ViewEvent.Whole, ({ state }) =>
+      ViewState.Opening({ view: toured(state.view) }),
     )
     .on(ViewState.Touring, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Touring', state.step))
     .on(ViewState.Touring, ViewEvent.Show, ({ state, event }) =>

@@ -44,4 +44,9 @@ describe('the chart URL', () => {
   test('a link to a record the chart does not hold opens nothing', () => {
     expect(parseChart('?at=2300-nobody').at).toBe('');
   });
+
+  test('an event to come and a question open by their links', () => {
+    expect(parseChart('?at=second-advent&depth=argument').at).toBe('second-advent');
+    expect(parseChart('?at=plagues-length').at).toBe('plagues-length');
+  });
 });
