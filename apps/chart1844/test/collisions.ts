@@ -1,0 +1,178 @@
+/* oxlint-disable effect/noAsyncFunction, effect/noTernary, effect/noNullish, effect/noGlobals, effect/noNewPromise -- a browser harness, a host boundary: it reads the boxes Chromium lays out, which answer with null, through Playwright's promises. */
+
+import type { Page } from '@playwright/test';
+
+/** Waits until the drawing has stopped moving and every finite animation and transition is done. */
+export const quiet = async (page: Page) => {
+  const still = () =>
+    page.waitForFunction(() =>
+      (window as unknown as { __chart1844: { still: () => boolean } }).__chart1844.still(),
+    );
+  await still();
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? 0))
+        .map((animation) => animation.finished.catch(() => animation)),
+    );
+  });
+  await still();
+};
+
+/**
+ * Every collision on the screen: two boxes of text or controls that cross, neither holding the
+ * other (line by line, so words that wrap meet only where their lines do; a line turned a
+ * quarter is as thick as its line height across), and every piece of
+ * text cut by the screen or by an ancestor that clips it (a box that scrolls cuts nothing: its
+ * words are a scroll away). A box its
+ * clipping ancestor hides whole (a leaf not turned to, a line scrolled out of the drawing) is not
+ * on the screen. A line of
+ * text is as tall as its line height (the type's own box can stand taller than the line it sets);
+ * the chart's tap areas are left out, unseen over the scan.
+ */
+export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
+  page.evaluate(() => {
+    const SLACK = 1;
+    const seen = (el: Element) => {
+      let shown = 1;
+      for (let node: Element | null = el; node !== null; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+        shown *= Number(style.opacity);
+      }
+      return shown >= 0.15;
+    };
+    const name = (el: Element) => {
+      const text = (el.textContent ?? '').trim().replaceAll(/\s+/g, ' ').slice(0, 28);
+      const label = el.getAttribute('aria-label') ?? '';
+      const kind = String(el.className).split(' ')[0] ?? '';
+      return `${el.tagName.toLowerCase()}.${kind} "${text || label}"`;
+    };
+    const onScreen = (r: DOMRect) =>
+      r.width > 0.5 &&
+      r.height > 0.5 &&
+      r.right > 0 &&
+      r.bottom > 0 &&
+      r.left < innerWidth &&
+      r.top < innerHeight;
+    const turned = (el: Element) => {
+      for (let node: Element | null = el; node !== null; node = node.parentElement) {
+        const transform = getComputedStyle(node).transform;
+        if (transform !== 'none' && Math.abs(new DOMMatrix(transform).b) > 0.5) return true;
+      }
+      return false;
+    };
+    const lineOf = (owner: Element, r: DOMRect) => {
+      const style = getComputedStyle(owner);
+      const size = Number.parseFloat(style.fontSize);
+      const line = Number.parseFloat(style.lineHeight) || size * 1.2;
+      if (turned(owner)) {
+        const across = Math.max(0, (r.width - line) / 2);
+        return DOMRect.fromRect({
+          x: r.x + across,
+          y: r.y,
+          width: r.width - across * 2,
+          height: r.height,
+        });
+      }
+      const trim = Math.max(0, (r.height - line) / 2);
+      return DOMRect.fromRect({
+        x: r.x,
+        y: r.y + trim,
+        width: r.width,
+        height: r.height - trim * 2,
+      });
+    };
+    const union = (a: DOMRect, b: DOMRect) =>
+      DOMRect.fromRect({
+        x: Math.min(a.left, b.left),
+        y: Math.min(a.top, b.top),
+        width: Math.max(a.right, b.right) - Math.min(a.left, b.left),
+        height: Math.max(a.bottom, b.bottom) - Math.min(a.top, b.top),
+      });
+    const clipperOf = (el: Element) => {
+      for (
+        let node = el.parentElement;
+        node !== null && node !== document.body;
+        node = node.parentElement
+      ) {
+        const style = getComputedStyle(node);
+        if (style.overflowX !== 'visible' || style.overflowY !== 'visible') return node;
+      }
+      return null;
+    };
+    const shownIn = (el: Element, r: DOMRect) => {
+      const clipper = clipperOf(el);
+      if (clipper === null) return true;
+      const c = clipper.getBoundingClientRect();
+      return r.right > c.left && r.left < c.right && r.bottom > c.top && r.top < c.bottom;
+    };
+    const texts = () => {
+      const owners = new Map<Element, DOMRect[]>();
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node !== null; node = walk.nextNode()) {
+        const owner = node.parentElement;
+        if (owner === null || (node.textContent ?? '').trim() === '') continue;
+        if (owner.closest('script, style, [hidden]') !== null || !seen(owner)) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const r of [...range.getClientRects()].filter(
+          (each) => onScreen(each) && shownIn(owner, each),
+        )) {
+          owners.set(owner, [...(owners.get(owner) ?? []), lineOf(owner, r)]);
+        }
+      }
+      return [...owners].map(([el, lines]) => ({
+        el,
+        lines,
+        r: lines.reduce((all, line) => union(all, line)),
+        text: true,
+      }));
+    };
+    const controls = () =>
+      [...document.querySelectorAll('button, a[href], input, select, summary, [role="button"]')]
+        .filter((el) => !el.classList.contains('hotspot') && seen(el))
+        .map((el) => ({ el, r: el.getBoundingClientRect(), text: false }))
+        .map((piece) => ({ ...piece, lines: [piece.r] }))
+        .filter(({ el, r }) => onScreen(r) && shownIn(el, r));
+    const outside = (r: DOMRect, c: { left: number; top: number; right: number; bottom: number }) =>
+      r.left < c.left - SLACK ||
+      r.top < c.top - SLACK ||
+      r.right > c.right + SLACK ||
+      r.bottom > c.bottom + SLACK;
+    const cuts = (piece: { el: Element; r: DOMRect }) => {
+      const screen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      const out = outside(piece.r, screen) ? [`cut by the screen: ${name(piece.el)}`] : [];
+      const clipper = clipperOf(piece.el);
+      const scrolls = (node: Element) =>
+        ['auto', 'scroll'].includes(getComputedStyle(node).overflowY) ||
+        ['auto', 'scroll'].includes(getComputedStyle(node).overflowX);
+      if (
+        clipper !== null &&
+        !scrolls(clipper) &&
+        outside(piece.r, clipper.getBoundingClientRect())
+      )
+        out.push(`cut by ${name(clipper)}: ${name(piece.el)}`);
+      return out;
+    };
+    const meet = (a: DOMRect, b: DOMRect) =>
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > SLACK &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > SLACK;
+    const cross = (
+      a: { el: Element; lines: ReadonlyArray<DOMRect> },
+      b: { el: Element; lines: ReadonlyArray<DOMRect> },
+    ) => {
+      if (a.el.contains(b.el) || b.el.contains(a.el)) return false;
+      return a.lines.some((line) => b.lines.some((other) => meet(line, other)));
+    };
+    const pieces = [...texts(), ...controls()];
+    const crossings = pieces.flatMap((a, index) =>
+      pieces
+        .slice(index + 1)
+        .filter((b) => cross(a, b))
+        .map((b) => `${name(a.el)} on ${name(b.el)}`),
+    );
+    return [...new Set([...pieces.filter((piece) => piece.text).flatMap(cuts), ...crossings])];
+  });

@@ -414,7 +414,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
       const now = untrack(state);
       if (now._tag === 'Turning') return;
       const shown = choose<View>(
-        resolve(q.view) === 'chart' && untrack(scanLost),
+        resolve(q.view) === 'chart' && (untrack(scanLost) || q.step > 0),
         untrack(axis),
         resolve(q.view),
       );

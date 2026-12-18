@@ -13,6 +13,7 @@ import {
   TERMINAL,
   tickMarks,
   slideOf,
+  slideRoomOf,
   tickWidth,
   type Stroke,
 } from './scene.ts';
@@ -203,6 +204,33 @@ describe('the curves to the knot', () => {
         });
       });
       expect(ambiguous).toEqual([]);
+    },
+  );
+
+  test.each(stages)(
+    'a name slid as far as it goes meets no other name on its row: $view at $width',
+    (stage) => {
+      const placed = layout(entries, stage);
+      const met = placed.lines.flatMap((line) => {
+        const by = slideRoomOf(placed, line);
+        const a0 = line.labelBox.a0 + by;
+        const a1 = line.labelBox.a1 + by;
+        return placed.lines
+          .filter((other) => other !== line && other.lane === line.lane)
+          .filter((other) => {
+            const b0 = Math.min(
+              other.labelBox.a0,
+              ...other.members.map((member) => member.chip.a0),
+            );
+            const b1 = Math.max(
+              other.labelBox.a1,
+              ...other.members.map((member) => member.chip.a1),
+            );
+            return a0 < b1 && b0 < a1;
+          })
+          .map((other) => `${line.family} on ${other.family}`);
+      });
+      expect(met).toEqual([]);
     },
   );
 });

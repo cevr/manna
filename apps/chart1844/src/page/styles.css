@@ -282,6 +282,17 @@ button {
   pointer-events: none;
 }
 
+.chart[data-view='chart'] .stage-labels {
+  visibility: hidden;
+}
+
+@media (max-width: 759px) {
+  .chart[data-reading='yes'] .stage-labels,
+  .chart[data-reading='yes'] .table-tools {
+    visibility: hidden;
+  }
+}
+
 .lbl {
   position: absolute;
   left: 0;
@@ -933,6 +944,11 @@ button {
     line-height: 13px;
   }
 
+  .chart[data-view='plumb'] .lbl,
+  .chart[data-view='plumb'] .lbl-chip {
+    line-height: 11px;
+  }
+
   .lbl-tick {
     font-size: 10px;
   }
@@ -1374,7 +1390,7 @@ button {
 }
 
 .chart[data-view='plumb'] .end-margin {
-  top: calc(var(--head) + (100svh - var(--head)) * 0.44 + 44px);
+  top: calc(var(--head) + (100svh - var(--head)) * 0.44 + 14px);
   bottom: 72px;
   left: max(28px, 4vw);
   right: max(28px, 4vw);
@@ -1419,6 +1435,15 @@ button {
 }
 
 .end-verse {
+  display: none;
+}
+
+.chart[data-view='plumb'] .end-verse {
+  display: block;
+  color: var(--ink-rule);
+}
+
+.chart[data-end='yes'][data-view='plumb'] .lbl-past {
   display: none;
 }
 

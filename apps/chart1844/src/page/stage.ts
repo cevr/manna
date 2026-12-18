@@ -86,6 +86,25 @@ const readPalette = (host: HTMLElement): Palette => {
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
+/**
+ * The box a label of `size` takes on the stage where `transformOf` puts it: across then along
+ * in the scroll view, turned a quarter in the plumb view (its years and the verse stand upright).
+ */
+const boxOf = (
+  label: Label,
+  of: View,
+  along: number,
+  across: number,
+  font: number,
+  size: { readonly w: number; readonly h: number },
+) => {
+  if (of === 'scroll') return { x0: along, x1: along + size.w, y0: across, y1: across + size.h };
+  if (label.kind === 'past' || label.kind === 'year')
+    return { x0: across, x1: across + size.w, y0: along, y1: along + size.h };
+  const x = across + font + 3;
+  return { x0: x - size.h, x1: x, y0: along, y1: along + size.w };
+};
+
 /** Where a label stands on the stage: along x in the scroll; in the plumb lines turned to run down beside its line. */
 const transformOf = (label: Label, of: View, along: number, across: number, font: number) => {
   if (of === 'scroll') return `translate(${String(along)}px, ${String(across)}px)`;
@@ -367,6 +386,16 @@ export const mountStage = async (
     return node;
   };
 
+  const sizes = new Map<string, { readonly w: number; readonly h: number }>();
+  /** A label's laid-out size, read once: its words never change. */
+  const sizeOf = (key: string, node: HTMLElement) => {
+    const known = sizes.get(key);
+    if (known !== undefined && known.w > 0) return known;
+    const measured = { w: node.offsetWidth, h: node.offsetHeight };
+    sizes.set(key, measured);
+    return measured;
+  };
+
   const ensureVisible = (id: string) => {
     if (!interactive) return;
     const entry = entries.find((each) => each.id === id);
@@ -412,6 +441,13 @@ export const mountStage = async (
     const to = clamp01((cam.a + (of === 'scroll' ? width : height)) / placed.axisPx + 0.02);
     const total = placed.rule;
     const all = labelsOf(placed, from, to);
+    const safe = {
+      x0: 0,
+      x1: width - port.right,
+      y0: port.top,
+      y1: height - port.bottom,
+    };
+    const lead = of === 'plumb' ? port.top : 0;
     const familyStart = new Map(
       all
         .filter((label) => label.kind === 'family')
@@ -425,16 +461,22 @@ export const mountStage = async (
           ? 0
           : Math.min(
               label.room,
-              Math.max(0, cam.a + 10 - (familyStart.get(label.family) ?? label.a)),
+              Math.max(0, cam.a + lead + 10 - (familyStart.get(label.family) ?? label.a)),
             );
       const along = label.a + slide - cam.a;
       const top = topOf(of);
       const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
       const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2 + top;
+      const box = boxOf(label, of, along, across, placed.font, sizeOf(`${of}:${label.key}`, node));
+      const inside =
+        box.x0 >= safe.x0 - 1 &&
+        box.x1 <= safe.x1 + 1 &&
+        box.y0 >= safe.y0 - 1 &&
+        box.y1 <= safe.y1 + 1;
       paintLabel(
         node,
         label,
-        clear && visible && reveal >= clamp01(label.a / Math.max(1, total)) * 0.85,
+        inside && clear && visible && reveal >= clamp01(label.a / Math.max(1, total)) * 0.85,
       );
       node.style.transform = transformOf(label, of, along, across, placed.font);
     }
