@@ -3,7 +3,7 @@ import { Effect, FileSystem, Match, Path, Stream } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
-import { periods, witnesses, works } from './data/index.ts';
+import { chartElements, periods, witnesses, works } from './data/index.ts';
 import type { Quote, Scripture } from './schema.ts';
 
 const voice = new Map(works.map((work) => [work.id, work.voice]));
@@ -28,10 +28,12 @@ const quotes = [
     ...period.standing.quotes,
   ]),
   ...witnesses.flatMap((witness) => witness.quotes),
+  ...chartElements.flatMap((element) => element.quotes),
 ];
 const scriptures = [
   ...periods.flatMap((period) => period.scriptures),
   ...witnesses.flatMap((witness) => witness.scriptures),
+  ...chartElements.flatMap((element) => element.scriptures),
 ];
 
 describe('the live corpus', () => {

@@ -2,14 +2,25 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect, Equivalence, Option, Schema } from 'effect';
 import { describe, expect, test } from 'bun:test';
 
-import { loadSources, type Sources } from './corpus.ts';
-import { periods, witnesses, works } from './data/index.ts';
-import { endOf, lengthIn } from './reckon.ts';
-import { Period, Witness, Work, type Quote, type Scripture } from './schema.ts';
+import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
+import { chartElements, periods, witnesses, works } from './data/index.ts';
+import { astronomical, endOf, lengthIn } from './reckon.ts';
+import {
+  ChartElement,
+  Period,
+  Witness,
+  Work,
+  type Box,
+  type ChartSum,
+  type Quote,
+  type Scripture,
+} from './schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from './sources.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
 const sources = await Effect.runPromise(loadSources.pipe(Effect.provide(BunServices.layer)));
+// oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
+const charts = await Effect.runPromise(loadCharts.pipe(Effect.provide(BunServices.layer)));
 
 const workById = new Map(works.map((work) => [work.id, work]));
 
@@ -184,5 +195,170 @@ describe('the law itself', () => {
 
   test('the law runs on the period it alters', () => {
     expect(snow.length).toBe(1);
+  });
+});
+
+/** What is wrong with a box: any part of it outside its chart image. */
+const boxProblems = (box: Box): ReadonlyArray<string> => {
+  const inside = box.x >= 0 && box.y >= 0 && box.x + box.w <= 1 && box.y + box.h <= 1;
+  if (inside) return [];
+  return [`box ${box.x},${box.y} ${box.w}x${box.h} is outside its chart`];
+};
+
+/** What differs between a printed sum and what its reckoning makes of its start and length. */
+const sumProblems = (printed: ChartSum): ReadonlyArray<string> => {
+  const reckoned = endOf({
+    reckoning: printed.reckoning,
+    start: { ...printed.start, event: printed.printed },
+    length: {
+      stated: printed.printed,
+      unit: 'years',
+      count: printed.years,
+      years: printed.years,
+      days: printed.days,
+    },
+  });
+  if ('invalid' in reckoned) return [`${printed.id}: ${reckoned.invalid}`];
+  const problems: string[] = [];
+  if (reckoned.year !== printed.end.year || reckoned.era !== printed.end.era) {
+    problems.push(
+      `${printed.id}: reckoned ${reckoned.year} ${reckoned.era}, printed ${printed.end.year} ${printed.end.era}`,
+    );
+  }
+  const date = Option.getOrUndefined(reckoned.date);
+  if (date !== printed.end.date) problems.push(`${printed.id}: reckoned date ${date ?? 'none'}`);
+  return problems;
+};
+
+/** What is wrong with the sums of an element: parts that do not add up, or a sum outside its span or its charts. */
+const sumsProblems = (element: ChartElement): ReadonlyArray<string> => {
+  const byId = new Map(element.sums.map((each) => [each.id, each]));
+  const line = (year: { readonly year: number; readonly era: 'BC' | 'AD' }) =>
+    astronomical(year.year, year.era);
+  return element.sums.flatMap((each) => {
+    const problems = [...sumProblems(each)];
+    if (!element.charts.includes(each.chart)) problems.push(`${each.id}: not on its charts`);
+    const parts = each.parts.flatMap((id) => byId.get(id) ?? []);
+    if (parts.length < each.parts.length) problems.push(`${each.id}: a part is missing`);
+    const added = parts.reduce((total, part) => total + part.years, 0);
+    if (each.parts.length > 0 && added !== each.years) {
+      problems.push(`${each.id}: parts add to ${added}`);
+    }
+    const { span } = element;
+    if (span && (line(each.start) < line(span.start) || line(each.end) > line(span.end))) {
+      problems.push(`${each.id}: outside the element's span`);
+    }
+    return problems;
+  });
+};
+
+/** The items of a chart's transcription that no element covers, and the items elements name that it lacks. */
+const coverage = (chart: ChartSource, elements: ReadonlyArray<ChartElement>) => {
+  const named = elements.flatMap((element) =>
+    element.placements
+      .filter((placement) => placement.chart === chart.image.chart)
+      .flatMap((placement) => placement.items),
+  );
+  return {
+    uncovered: chart.items.filter((item) => !named.includes(item)),
+    unknown: named.filter((item) => !chart.items.includes(item)),
+  };
+};
+
+const periodIds = new Set(periods.map((period) => period.id));
+
+describe('the charts', () => {
+  test('every chart element is what its schema says, under an id no other record has', () => {
+    for (const element of chartElements) expect(Schema.is(ChartElement)(element)).toBe(true);
+    const ids = [...periods, ...witnesses, ...chartElements].map((record) => record.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test('both charts are committed, each with its URL, holder, date, basis and transcription', () => {
+    expect(charts.map((chart) => chart.image.chart)).toEqual(['1843', '1850']);
+    for (const chart of charts) {
+      expect(chart.bytes).toBeGreaterThan(0);
+      expect(chart.items.length).toBeGreaterThan(0);
+      expect(new Set(chart.items).size).toBe(chart.items.length);
+    }
+  });
+
+  test.each(charts.map((chart) => [chart.image.chart, chart] as const))(
+    'every printed item of the %s chart has an element, and every item an element names is printed there',
+    (_, chart) => {
+      expect(coverage(chart, chartElements)).toEqual({ uncovered: [], unknown: [] });
+    },
+  );
+});
+
+describe.each(chartElements.map((element) => [element.id, element] as const))(
+  '%s',
+  (_, element) => {
+    test('it has a box inside the image of each chart it is on, and none on another', () => {
+      const drawn = new Set(element.placements.map((placement) => placement.chart));
+      expect([...drawn].toSorted()).toEqual([...element.charts].toSorted());
+      expect(element.placements.flatMap((placement) => boxProblems(placement.box))).toEqual([]);
+    });
+
+    test('its span runs forward, and every sum it prints comes out by its reckoning', () => {
+      const { span } = element;
+      if (span) {
+        expect(astronomical(span.start.year, span.start.era)).toBeLessThanOrEqual(
+          astronomical(span.end.year, span.end.era),
+        );
+      }
+      expect(sumsProblems(element)).toEqual([]);
+    });
+
+    test('every period it links is a period of the data', () => {
+      expect(element.periods.filter((id) => !periodIds.has(id))).toEqual([]);
+    });
+
+    law(
+      'every quotation and Scripture is word for word in its source',
+      ({ quoteProblems, scriptureProblems }) => {
+        expect([
+          ...element.quotes.flatMap(quoteProblems),
+          ...element.scriptures.flatMap(scriptureProblems),
+        ]).toEqual([]);
+      },
+    );
+  },
+);
+
+describe('the law over the charts', () => {
+  const sums = chartElements.filter((element) => element.id === 'twenty-three-hundred');
+
+  test.each(sums.map((element) => [element]))(
+    'a printed sum that does not come out is caught',
+    (element) => {
+      const [first] = element.sums;
+      expect(first && sumProblems({ ...first, years: 2299 })).toEqual([
+        '2300-1843: reckoned 1842 AD, printed 1843 AD',
+      ]);
+      expect(
+        sumsProblems({ ...element, sums: element.sums.filter((each) => each.id !== '30-1850') }),
+      ).toEqual(['2300-1850: a part is missing', '2300-1850: parts add to 2270']);
+    },
+  );
+
+  test('a box off the image is caught', () => {
+    expect(boxProblems({ x: 0.9, y: 0.5, w: 0.2, h: 0.1 })).toHaveLength(1);
+  });
+
+  test.each(charts.map((chart) => [chart.image.chart, chart] as const))(
+    'an item of the %s chart with no element is caught',
+    (_, chart) => {
+      const first = chart.items[0] ?? '';
+      const without = chartElements.map((element) => ({
+        ...element,
+        placements: element.placements.filter((placement) => !placement.items.includes(first)),
+      }));
+      expect(coverage(chart, without).uncovered).toContain(first);
+    },
+  );
+
+  test('the law runs on the element it alters', () => {
+    expect(sums.length).toBe(1);
   });
 });
