@@ -1,6 +1,6 @@
 import type { ToComeEvent } from '../../schema.ts';
 import { cite, EGW } from '../cite.ts';
-import { ANDREWS, HASKELL, JAMES_WHITE_IN_FROOM, SMITH } from './names.ts';
+import { ANDREWS, HASKELL, SMITH } from './names.ts';
 
 /** The judgment that opened when the 2300 days ended, and runs until probation closes. */
 export const investigativeJudgment: ToComeEvent = {
@@ -507,7 +507,7 @@ export const satanPersonatesChrist: ToComeEvent = {
   },
 };
 
-/** Daniel 11:45 read as Turkey moving its seat to Jerusalem, and its standing. */
+/** Daniel 11:45 read as Turkey moving its seat to Jerusalem. */
 export const kingOfTheNorth: ToComeEvent = {
   id: 'king-of-the-north',
   title: 'The king of the north plants his palace in the glorious holy mountain',
@@ -540,13 +540,6 @@ export const kingOfTheNorth: ToComeEvent = {
           'No man knows when Turkey will take its departure from Europe, but when that move is made, earth’s history will be short.',
         ),
       ],
-    },
-    {
-      relation: 'order not stated',
-      event: 'close-of-probation',
-      by: EGW,
-      note: 'Ellen White, in the passages searched, does not name Turkey or the king of the north.',
-      quotes: [],
     },
   ],
   scriptures: [
@@ -588,46 +581,13 @@ export const kingOfTheNorth: ToComeEvent = {
     ),
   ],
   growsFrom: ['sixth-trumpet', 'trumpet-6', 'woe-2'],
-  standing: {
-    verdict: 'disputed',
-    summary:
-      'Uriah Smith (Daniel and the Revelation, edition of 1897) reads the king of the north of Daniel 11:45 as Turkey, driven from Europe to make Jerusalem its seat; Haskell (The Story of Daniel the Prophet) agrees. James White argued against it as positiveness on unfulfilled prophecy (Review and Herald, November 29, 1877) and held that the last power of Daniel 11 is Rome (Review and Herald, October 3, 1878); these words are quoted from Froom, Prophetic Faith of Our Fathers, vol. 4, and the 1877 words match the Review page scanned at the Adventist archives. Turkey’s seat was never moved to Jerusalem.',
-    quotes: [
-      cite(
-        'pff4',
-        'PFF4 1066.8',
-        JAMES_WHITE_IN_FROOM,
-        'Here we should tread lightly, and take positions carefully, lest we be found removing the landmarks fully established in the advent movement.',
-      ),
-      cite(
-        'pff4',
-        'PFF4 1066.6',
-        JAMES_WHITE_IN_FROOM,
-        'the student should put forth his propositions with not too much positiveness, lest he find himself straying in the field of fancy.',
-      ),
-      cite(
-        'pff4',
-        'PFF4 1067.3',
-        JAMES_WHITE_IN_FROOM,
-        'If so, then the last power mentioned in that chapter is Rome.',
-      ),
-      cite(
-        'pff4',
-        'PFF4 1067.5',
-        JAMES_WHITE_IN_FROOM,
-        'True, Turkey is bad enough off; but its waning power and its end is the subject of the prophecy of John and not of Daniel.',
-      ),
-    ],
-  },
   depth: {
     line: 'Smith and Haskell taught that Turkey would leave Constantinople and make Jerusalem its seat; then Michael stands up.',
     paragraph:
-      'Daniel 11:45: “he shall plant the tabernacles of his palace between the seas in the glorious holy mountain; yet he shall come to his end.” Smith: the Turk, driven from Europe, makes Jerusalem his temporary seat of government, and the standing up of Michael follows. Haskell: Turkey will remove from Constantinople to Palestine, and no man knows when. James White resisted: tread lightly on unfulfilled prophecy; the last power of Daniel 11 is Rome.',
+      'Daniel 11:45: “he shall plant the tabernacles of his palace between the seas in the glorious holy mountain; yet he shall come to his end.” Smith: the Turk, driven from Europe, makes Jerusalem his temporary seat of government, and the standing up of Michael follows. Haskell: Turkey will remove from Constantinople to Palestine, and no man knows when.',
     argument: [
       'Uriah Smith: the time of Daniel 12:1 is fixed not by figures but by an event, when the Turk makes Jerusalem his seat (DAR 293.2), the most probable point (DAR 292.1).',
       'Haskell: Turkey will remove from Constantinople and take up its abode in Palestine (SDP 247.3); when it leaves Europe earth’s history will be short (SDP 248.2).',
-      'James White: positions on the Eastern question rest on prophecies not yet fulfilled; tread lightly (Review and Herald, as quoted in PFF4 1066.8); Turkey’s end belongs to John’s prophecy, not Daniel’s (PFF4 1067.5).',
-      'Ellen White: not found on Turkey or the king of the north in the passages searched.',
     ],
   },
 };

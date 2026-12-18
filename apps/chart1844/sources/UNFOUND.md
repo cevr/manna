@@ -18,7 +18,6 @@ Each claim below was looked for and not found in the committed sources or the ma
 
 ## The events to come and the questions
 
-- **James White's editorials "Unfulfilled Prophecy" (Review and Herald, November 29, 1877, page 172) and "Where Are We?" (October 3, 1878, page 116).** The corpus holds no Review of those years. The data quotes both from Froom (PFF4 1066.6-1067.5). The 1877 words were compared with the scanned page at documents.adventistarchives.org (RH18771129-V50-22.pdf) and agree; the scan's OCR is not committed.
 - **Imprint years of Haskell's The Story of Daniel the Prophet, The Story of the Seer of Patmos and The Cross and Its Shadow.** The corpus copies print none; the years usually given (1901, 1905, 1914) are not shown by the sources in hand, so the works carry no year.
 - **That the "Bro. Nichols" of the Review letter of September 2, 1851 is Otis Nichols.** The letter is headed only "[From Bro. Nichols.]".
 - **Ellen White on Turkey or the king of the north of Daniel 11:45.** None found by full-text search of her books.

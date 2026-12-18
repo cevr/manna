@@ -94,15 +94,4 @@ export const toComeWorks: ReadonlyArray<Work> = [
     yearBasis:
       'The editorial "Shadows of Things to Come" of August 12, 1858, which the corpus marks UrSe (Uriah Smith).',
   },
-  {
-    id: 'pff4',
-    code: 'PFF4',
-    bookId: 1583,
-    title: 'The Prophetic Faith of Our Fathers, vol. 4',
-    author: 'LeRoy Edwin Froom',
-    voice: 'SECONDARY',
-    year: 1954,
-    yearBasis:
-      'Copyright 1954, Review and Herald Publishing Association (PFF4 1583.9). A history; quoted only for James White’s editorials of 1877 and 1878, which the corpus does not hold.',
-  },
 ];

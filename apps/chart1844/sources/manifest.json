@@ -414,15 +414,6 @@
     "paragraphs": 1
   },
   {
-    "file": "corpus/pff4.txt",
-    "work": "pff4",
-    "title": "The Prophetic Faith of Our Fathers, vol. 4",
-    "url": "https://egwwritings.org/read?panels=p1583",
-    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 4
-  },
-  {
     "file": "kjv.txt",
     "work": "kjv",
     "title": "The Holy Bible, King James Version",
