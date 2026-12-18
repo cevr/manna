@@ -1,4 +1,4 @@
-import { Option } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
 import type { Box, ChartElement, ChartId } from '../schema.ts';
 
@@ -101,3 +101,62 @@ export const between = (a: Camera, b: Camera, k: number): Camera => {
   const share = shareOf(a.s, b.s, s, k);
   return { x: a.x + (b.x - a.x) * share, y: a.y + (b.y - a.y) * share, s };
 };
+
+/** Something laid on the table that a tap can land on. */
+export interface Boxed {
+  readonly rect: Rect;
+}
+
+const contains = (rect: Rect, x: number, y: number) =>
+  x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
+
+/** The boxes in the order they take a tap: the smallest first, and of two the same size, the one listed first. */
+export const tapOrder = <B extends Boxed>(boxes: ReadonlyArray<B>): ReadonlyArray<B> =>
+  boxes
+    .map((box, index) => ({ box, index }))
+    .toSorted(
+      (a, b) => a.box.rect.w * a.box.rect.h - b.box.rect.w * b.box.rect.h || a.index - b.index,
+    )
+    .map(({ box }) => box);
+
+/** The box a tap at (`x`, `y`) goes to: the smallest of those under it. */
+export const hitAt = <B extends Boxed>(
+  boxes: ReadonlyArray<B>,
+  x: number,
+  y: number,
+): Option.Option<B> => Arr.findFirst(tapOrder(boxes), (box) => contains(box.rect, x, y));
+
+/** The point of `rect` nearest its centre that a tap takes to it, if any; `boxes` are all those on the table. */
+export const freePoint = <B extends Boxed>(
+  rect: Rect,
+  boxes: ReadonlyArray<B>,
+): Option.Option<{ readonly x: number; readonly y: number }> => {
+  const steps = Array.from({ length: 13 }, (_, index) => (index + 0.5) / 13);
+  const cx = rect.x + rect.w / 2;
+  const cy = rect.y + rect.h / 2;
+  return Arr.head(
+    steps
+      .flatMap((u) => steps.map((v) => ({ x: rect.x + rect.w * u, y: rect.y + rect.h * v })))
+      .filter((point) => Option.exists(hitAt(boxes, point.x, point.y), (hit) => hit.rect === rect))
+      .toSorted((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy)),
+  );
+};
+
+const same = (a: Rect, b: Rect) =>
+  Math.abs(a.x - b.x) < 1e-9 &&
+  Math.abs(a.y - b.y) < 1e-9 &&
+  Math.abs(a.w - b.w) < 1e-9 &&
+  Math.abs(a.h - b.h) < 1e-9;
+
+/**
+ * The boxes as taps take them: where the charts give two elements one and the same box (a figure
+ * that belongs to both), the box is cut side by side into a strip for each, in the order listed.
+ */
+export const shareOut = <B extends Boxed>(boxes: ReadonlyArray<B>): ReadonlyArray<B> =>
+  boxes.map((box) => {
+    const sharing = boxes.filter((other) => same(other.rect, box.rect));
+    if (sharing.length < 2) return box;
+    const at = sharing.indexOf(box);
+    const w = box.rect.w / sharing.length;
+    return { ...box, rect: { ...box.rect, x: box.rect.x + w * at, w } };
+  });

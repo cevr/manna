@@ -2,7 +2,18 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import { chartElements } from '../data/charts/index.ts';
-import { between, fit, placesOf, sheetRects, tableOf, toScreen, toTable } from './sheet.ts';
+import {
+  between,
+  fit,
+  freePoint,
+  hitAt,
+  placesOf,
+  sheetRects,
+  shareOut,
+  tableOf,
+  toScreen,
+  toTable,
+} from './sheet.ts';
 
 describe('the sheets on the table', () => {
   test('both sheets lie side by side, one unit high, the 1843 first', () => {
@@ -73,5 +84,41 @@ describe('the sheets on the table', () => {
       expect(mid.s).toBeGreaterThan(a.s);
       expect(mid.s).toBeLessThan(b.s);
     }
+  });
+
+  test('a tap goes to the smallest box under it, and every box has a point that is its own', () => {
+    const lost = (['1843', '1850', 'both'] as const).flatMap((sheets) => {
+      const boxes = shareOut(
+        chartElements.flatMap((element) =>
+          placesOf(element, sheets).map(({ chart, rect }) => ({
+            id: `${element.id} on ${chart}`,
+            rect,
+          })),
+        ),
+      );
+      return boxes.flatMap((box) =>
+        Option.match(freePoint(box.rect, boxes), {
+          onNone: () => [`${sheets}: ${box.id}`],
+          onSome: (point) =>
+            Option.match(hitAt(boxes, point.x, point.y), {
+              onNone: () => [`${sheets}: ${box.id} hit nothing`],
+              onSome: (hit) =>
+                [`${sheets}: ${box.id} hit ${hit.id}`].filter(() => hit.id !== box.id),
+            }),
+        }),
+      );
+    });
+    expect(lost).toEqual([]);
+  });
+
+  test('of two boxes under a point, the smaller takes the tap', () => {
+    const big = { id: 'big', rect: { x: 0, y: 0, w: 10, h: 10 } };
+    const small = { id: 'small', rect: { x: 4, y: 4, w: 2, h: 1 } };
+    for (const boxes of [
+      [big, small],
+      [small, big],
+    ])
+      expect(Option.map(hitAt(boxes, 5, 4.5), (hit) => hit.id)).toEqual(Option.some('small'));
+    expect(Option.map(hitAt([big, small], 1, 1), (hit) => hit.id)).toEqual(Option.some('big'));
   });
 });
