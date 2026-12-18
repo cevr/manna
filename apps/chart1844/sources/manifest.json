@@ -69,7 +69,7 @@
     "url": "https://egwwritings.org/read?panels=p1321",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 4
+    "paragraphs": 26
   },
   {
     "file": "corpus/ltsgj.txt",
@@ -114,7 +114,7 @@
     "url": "https://egwwritings.org/read?panels=p958",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 2
+    "paragraphs": 3
   },
   {
     "file": "corpus/bp2.txt",
@@ -141,7 +141,7 @@
     "url": "https://egwwritings.org/read?panels=p1203",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 12
   },
   {
     "file": "corpus/review-1856-vol7.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 5
   },
   {
     "file": "corpus/pff3.txt",
@@ -258,7 +258,7 @@
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 6
+    "paragraphs": 14
   },
   {
     "file": "corpus/present-truth.txt",
@@ -285,7 +285,7 @@
     "url": "https://egwwritings.org/read?panels=p13961",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 2
+    "paragraphs": 3
   },
   {
     "file": "corpus/ltms-15.txt",
@@ -297,12 +297,48 @@
     "paragraphs": 1
   },
   {
+    "file": "corpus/ew.txt",
+    "work": "ew",
+    "title": "Early Writings",
+    "url": "https://egwwritings.org/read?panels=p28",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/review-1850.txt",
+    "work": "review-1850",
+    "title": "Second Advent Review, and Sabbath Herald, vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1659",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 9
+  },
+  {
+    "file": "corpus/bp3.txt",
+    "work": "bp3",
+    "title": "[Bates' Pamphlet #3] An Explanation of the Typical and Anti-typical Sanctuary by the Scriptures",
+    "url": "https://egwwritings.org/read?panels=p974",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/sstr.txt",
+    "work": "sstr",
+    "title": "The Sounding of the Seven Trumpets of Revelation 8 and 9",
+    "url": "https://egwwritings.org/read?panels=p1560",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
     "file": "kjv.txt",
     "work": "kjv",
     "title": "The Holy Bible, King James Version",
     "url": "manna:verse",
     "via": "manna verse --json, the KJV of manna's bible.db",
     "retrieved": "2026-12-18",
-    "paragraphs": 35
+    "paragraphs": 91
   }
 ]

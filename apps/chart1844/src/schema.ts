@@ -139,3 +139,127 @@ export const Work = Schema.Struct({
   yearBasis: Schema.String,
 });
 export type Work = typeof Work.Type;
+
+/** One of the two charts: the 1843 chart of Fitch and Hale, or the 1850 chart of Otis Nichols. */
+export const ChartId = Schema.Literals(['1843', '1850']);
+export type ChartId = typeof ChartId.Type;
+
+/** A band of the charts a chart element belongs to. */
+export const ElementGroup = Schema.Literals([
+  'empires',
+  'beasts',
+  'churches',
+  'seals',
+  'trumpets',
+  'woes',
+  'periods',
+  'sanctuary',
+  'angels',
+  'other',
+]);
+export type ElementGroup = typeof ElementGroup.Type;
+
+/** A year as a chart element gives it. */
+export const ElementYear = Schema.Struct({
+  year: Schema.Int.check(Schema.isGreaterThan(0)),
+  era: Era,
+});
+export type ElementYear = typeof ElementYear.Type;
+
+/** A part of a chart image, as fractions of its width and height from its top left corner. */
+export const Box = Schema.Struct({
+  x: Schema.Finite,
+  y: Schema.Finite,
+  w: Schema.Finite.check(Schema.isGreaterThan(0)),
+  h: Schema.Finite.check(Schema.isGreaterThan(0)),
+});
+export type Box = typeof Box.Type;
+
+/** Where an element is drawn on one chart, and the items of that chart's transcription checklist it covers. */
+export const Placement = Schema.Struct({
+  chart: ChartId,
+  box: Box,
+  items: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+});
+export type Placement = typeof Placement.Type;
+
+/**
+ * A sum printed on a chart, a start and a length to an end, held to the reckoning that
+ * makes it come out as printed. `parts` names the sums of the same element that add up to it; it is empty for a sum printed whole.
+ */
+export const ChartSum = Schema.Struct({
+  id: Schema.String,
+  chart: ChartId,
+  printed: Schema.String,
+  reckoning: Reckoning,
+  start: Schema.Struct({
+    year: Schema.Int.check(Schema.isGreaterThan(0)),
+    era: Era,
+    date: Schema.optional(Schema.String.check(Schema.isPattern(/^\d{2}-\d{2}$/))),
+  }),
+  years: Schema.Int.check(Schema.isGreaterThan(0)),
+  days: Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
+  end: Schema.Struct({
+    year: Schema.Int.check(Schema.isGreaterThan(0)),
+    era: Era,
+    date: Schema.optional(Schema.String.check(Schema.isPattern(/^\d{2}-\d{2}$/))),
+  }),
+  parts: Schema.Array(Schema.String),
+});
+export type ChartSum = typeof ChartSum.Type;
+
+/**
+ * A note on an element: where a chart's figure differs from Miller's or Snow's text
+ * (`differs`), what the 1850 chart changed from the 1843 (`changed`), a dating made later
+ * than the charts (`later`), or what the sources in hand do not settle (`unfound`).
+ */
+export const ElementNote = Schema.Struct({
+  kind: Schema.Literals(['differs', 'changed', 'later', 'unfound']),
+  text: Schema.String,
+});
+export type ElementNote = typeof ElementNote.Type;
+
+/**
+ * One figure of the 1843 or the 1850 chart: what is drawn (`symbol`), where (`position` in
+ * words, `placements` as boxes), over which years (`span`), the verses and the pioneers'
+ * words that explain it, the sums the chart prints, and the periods of the data it is.
+ * An element on neither chart (`charts` empty) is one the owner asked for that the charts
+ * do not draw, kept to say so.
+ */
+export const ChartElement = Schema.Struct({
+  id: Schema.String,
+  charts: Schema.Array(ChartId),
+  group: ElementGroup,
+  title: Schema.String,
+  scriptures: Schema.Array(Scripture),
+  span: Schema.optional(Schema.Struct({ start: ElementYear, end: ElementYear })),
+  symbol: Schema.String,
+  position: Schema.String,
+  quotes: Schema.Array(Quote),
+  depth: Depth,
+  placements: Schema.Array(Placement),
+  sums: Schema.Array(ChartSum),
+  periods: Schema.Array(Schema.String),
+  notes: Schema.Array(ElementNote),
+});
+export type ChartElement = typeof ChartElement.Type;
+
+/** A chart image committed under `sources/charts`, with where it came from and on what basis it is kept. */
+export const ChartImage = Schema.Struct({
+  chart: ChartId,
+  file: Schema.String,
+  transcription: Schema.String,
+  title: Schema.String,
+  published: Schema.String,
+  url: Schema.String.check(Schema.isNonEmpty()),
+  holder: Schema.String,
+  retrieved: Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/)),
+  basis: Schema.String,
+  width: Schema.Int.check(Schema.isGreaterThan(0)),
+  height: Schema.Int.check(Schema.isGreaterThan(0)),
+  original: Schema.Struct({ width: Schema.Int, height: Schema.Int }),
+});
+export type ChartImage = typeof ChartImage.Type;
+
+/** `sources/charts/manifest.json`: every committed chart image. */
+export const ChartManifest = Schema.fromJsonString(Schema.Array(ChartImage));

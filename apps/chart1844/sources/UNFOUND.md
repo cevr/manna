@@ -4,9 +4,13 @@ Each claim below was looked for and not found in the committed sources or the ma
 
 - **A 723 B.C. to 1798 seven times in Miller or Snow.** Neither has a separate 2520 for the northern kingdom. Both end the ten tribes in 677 B.C., in the same year as Manasseh's captivity (LTSGJ 18.1; TRMC August 22, 1844, page 2.1). The earliest 723 B.C. to 1798 reckoning in hand is Hiram Edson's, Review and Herald, January 10, 1856 (`2520-edson`).
 - **William Digby's own text (1831).** Only Froom's report of it is in hand (PFF3 590.1), so the data quotes it as Froom's.
-- **The figures of the 1843 chart (Fitch and Hale) and the 1850 chart (Nichols).** No plain text or transcription of either chart is in hand. The data cites only what Bates, Ellen White and Edson wrote about them.
 - **The Midnight Cry issue that first printed Snow's letter of February 16, 1844.** The data quotes it from the Advent Herald's reprint of April 3, 1844, which credits "From the Midnight Cry".
 - **An Ellen White statement on the 2520, the seven times of Leviticus 26, or a year for the end of the 6000 years.** None was found by `manna egw` search of the corpus.
 - **J. N. Andrews on the 2520 or on the 6000 years.** None found.
 - **James White on a year for the end of the 6000 years.** Only "nearly six thousand years" (LIFIN 372.1), with no year given.
 - **The printing years of Miller's Works, vols. 1 and 2 (MWV1, MWV2), Andrews' Three Angels (TAR) and his Judgment (JEO).** The corpus copies give no imprint year, so no period counts any of them as where it was first printed.
+- **Who wrote "Thoughts on Revelation XIII and XIV" (Review and Herald, May 19, 1851).** It is unsigned in the copy in hand; its ascription to J. N. Andrews is not in the sources in hand, so the data cites it as the Review's.
+- **Fitch's, Nichols' or Bliss's own words on either chart.** None was found in the corpus. The data quotes Hale's Second Advent Manual for the 1843 chart, and Ellen White, James White and the Review for the 1850 chart.
+- **The words of the 1850 chart under the holder's watermark.** The scan in hand (Center for Adventist Research) is watermarked over its lower right; those words are read from the 2015 reprint's text (sundaylaw.com, not committed) and marked "(reprint)" in `sources/charts/1850.transcription.md`.
+- **The basis of the year 1837 printed beside the first angel on the 1850 chart.** The chart gives none; the nearest source in hand is Bates's "winter of 1837-8" (ARSH December 1850, page 21.9).
+- **The seven churches, the seven seals, the 6000 years, the jubilee and the two witnesses on either chart.** Neither chart draws them; the data gives the churches and seals Miller's and Uriah Smith's dates with `charts: []`.

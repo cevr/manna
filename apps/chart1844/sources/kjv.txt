@@ -15,6 +15,12 @@ In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel
 @ Acts 13:20 | kjv.44.13.20 | manna:verse
 And after that he gave [unto them] judges about the space of four hundred and fifty years, until Samuel the prophet.
 
+@ Daniel 11:23 | kjv.27.11.23 | manna:verse
+And after the league [made] with him he shall work deceitfully: for he shall come up, and shall become strong with a small people.
+
+@ Daniel 11:31 | kjv.27.11.31 | manna:verse
+And arms shall stand on his part, and they shall pollute the sanctuary of strength, and shall take away the daily [sacrifice], and they shall place the abomination that maketh desolate.
+
 @ Daniel 12:11 | kjv.27.12.11 | manna:verse
 And from the time [that] the daily [sacrifice] shall be taken away, and the abomination that maketh desolate set up, [there shall be] a thousand two hundred and ninety days.
 
@@ -27,11 +33,68 @@ But go thou thy way till the end [be]: for thou shalt rest, and stand in thy lot
 @ Daniel 12:7 | kjv.27.12.7 | manna:verse
 And I heard the man clothed in linen, which [was] upon the waters of the river, when he held up his right hand and his left hand unto heaven, and sware by him that liveth for ever that [it shall be] for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these [things] shall be finished.
 
+@ Daniel 2:38 | kjv.27.2.38 | manna:verse
+And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou [art] this head of gold.
+
+@ Daniel 2:39 | kjv.27.2.39 | manna:verse
+And after thee shall arise another kingdom inferior to thee, and another third kingdom of brass, which shall bear rule over all the earth.
+
+@ Daniel 2:40 | kjv.27.2.40 | manna:verse
+And the fourth kingdom shall be strong as iron: forasmuch as iron breaketh in pieces and subdueth all [things]: and as iron that breaketh all these, shall it break in pieces and bruise.
+
+@ Daniel 2:41 | kjv.27.2.41 | manna:verse
+And whereas thou sawest the feet and toes, part of potters' clay, and part of iron, the kingdom shall be divided; but there shall be in it of the strength of the iron, forasmuch as thou sawest the iron mixed with miry clay.
+
+@ Daniel 2:43 | kjv.27.2.43 | manna:verse
+And whereas thou sawest iron mixed with miry clay, they shall mingle themselves with the seed of men: but they shall not cleave one to another, even as iron is not mixed with clay.
+
+@ Daniel 2:44 | kjv.27.2.44 | manna:verse
+And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, [but] it shall break in pieces and consume all these kingdoms, and it shall stand for ever.
+
+@ Daniel 5:30 | kjv.27.5.30 | manna:verse
+¶ In that night was Belshazzar the king of the Chaldeans slain.
+
+@ Daniel 7:22 | kjv.27.7.22 | manna:verse
+Until the Ancient of days came, and judgment was given to the saints of the most High; and the time came that the saints possessed the kingdom.
+
 @ Daniel 7:25 | kjv.27.7.25 | manna:verse
 And he shall speak [great] words against the most High, and shall wear out the saints of the most High, and think to change times and laws: and they shall be given into his hand until a time and times and the dividing of time.
 
+@ Daniel 7:26 | kjv.27.7.26 | manna:verse
+But the judgment shall sit, and they shall take away his dominion, to consume and to destroy [it] unto the end.
+
+@ Daniel 7:4 | kjv.27.7.4 | manna:verse
+The first [was] like a lion, and had eagle's wings: I beheld till the wings thereof were plucked, and it was lifted up from the earth, and made stand upon the feet as a man, and a man's heart was given to it.
+
+@ Daniel 7:5 | kjv.27.7.5 | manna:verse
+And behold another beast, a second, like to a bear, and it raised up itself on one side, and [it had] three ribs in the mouth of it between the teeth of it: and they said thus unto it, Arise, devour much flesh.
+
+@ Daniel 7:6 | kjv.27.7.6 | manna:verse
+After this I beheld, and lo another, like a leopard, which had upon the back of it four wings of a fowl; the beast had also four heads; and dominion was given to it.
+
+@ Daniel 7:7 | kjv.27.7.7 | manna:verse
+After this I saw in the night visions, and behold a fourth beast, dreadful and terrible, and strong exceedingly; and it had great iron teeth: it devoured and brake in pieces, and stamped the residue with the feet of it: and it [was] diverse from all the beasts that [were] before it; and it had ten horns.
+
+@ Daniel 7:8 | kjv.27.7.8 | manna:verse
+I considered the horns, and, behold, there came up among them another little horn, before whom there were three of the first horns plucked up by the roots: and, behold, in this horn [were] eyes like the eyes of man, and a mouth speaking great things.
+
 @ Daniel 8:14 | kjv.27.8.14 | manna:verse
 And he said unto me, Unto two thousand and three hundred days; then shall the sanctuary be cleansed.
+
+@ Daniel 8:20 | kjv.27.8.20 | manna:verse
+The ram which thou sawest having [two] horns [are] the kings of Media and Persia.
+
+@ Daniel 8:21 | kjv.27.8.21 | manna:verse
+And the rough goat [is] the king of Grecia: and the great horn that [is] between his eyes [is] the first king.
+
+@ Daniel 8:25 | kjv.27.8.25 | manna:verse
+And through his policy also he shall cause craft to prosper in his hand; and he shall magnify [himself] in his heart, and by peace shall destroy many: he shall also stand up against the Prince of princes; but he shall be broken without hand.
+
+@ Daniel 8:8 | kjv.27.8.8 | manna:verse
+Therefore the he goat waxed very great: and when he was strong, the great horn was broken; and for it came up four notable ones toward the four winds of heaven.
+
+@ Daniel 8:9 | kjv.27.8.9 | manna:verse
+And out of one of them came forth a little horn, which waxed exceeding great, toward the south, and toward the east, and toward the pleasant [land].
 
 @ Daniel 9:24 | kjv.27.9.24 | manna:verse
 Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and to make reconciliation for iniquity, and to bring in everlasting righteousness, and to seal up the vision and prophecy, and to anoint the most Holy.
@@ -45,6 +108,12 @@ And he shall confirm the covenant with many for one week: and in the midst of th
 @ Exodus 12:2 | kjv.2.12.2 | manna:verse
 This month [shall be] unto you the beginning of months: it [shall be] the first month of the year to you.
 
+@ Exodus 25:18 | kjv.2.25.18 | manna:verse
+And thou shalt make two cherubims [of] gold, [of] beaten work shalt thou make them, in the two ends of the mercy seat.
+
+@ Exodus 26:36 | kjv.2.26.36 | manna:verse
+And thou shalt make an hanging for the door of the tent, [of] blue, and purple, and scarlet, and fine twined linen, wrought with needlework.
+
 @ Ezekiel 4:6 | kjv.26.4.6 | manna:verse
 And when thou hast accomplished them, lie again on thy right side, and thou shalt bear the iniquity of the house of Judah forty days: I have appointed thee each day for a year.
 
@@ -57,6 +126,15 @@ And the LORD answered me, and said, Write the vision, and make [it] plain upon t
 @ Habakkuk 2:3 | kjv.35.2.3 | manna:verse
 For the vision [is] yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry.
 
+@ Hebrews 8:5 | kjv.58.8.5 | manna:verse
+Who serve unto the example and shadow of heavenly things, as Moses was admonished of God when he was about to make the tabernacle: for, See, saith he, [that] thou make all things according to the pattern shewed to thee in the mount.
+
+@ Hebrews 9:3 | kjv.58.9.3 | manna:verse
+And after the second veil, the tabernacle which is called the Holiest of all;
+
+@ Hebrews 9:7 | kjv.58.9.7 | manna:verse
+But into the second [went] the high priest alone once every year, not without blood, which he offered for himself, and [for] the errors of the people:
+
 @ Hosea 6:2 | kjv.28.6.2 | manna:verse
 After two days will he revive us: in the third day he will raise us up, and we shall live in his sight.
 
@@ -65,6 +143,9 @@ For the head of Syria [is] Damascus, and the head of Damascus [is] Rezin; and wi
 
 @ Jeremiah 15:4 | kjv.24.15.4 | manna:verse
 And I will cause them to be removed into all kingdoms of the earth, because of Manasseh the son of Hezekiah king of Judah, for [that] which he did in Jerusalem.
+
+@ Leviticus 16:30 | kjv.3.16.30 | manna:verse
+For on that day shall [the priest] make an atonement for you, to cleanse you, [that] ye may be clean from all your sins before the LORD.
 
 @ Leviticus 23:27 | kjv.3.23.27 | manna:verse
 Also on the tenth [day] of this seventh month [there shall be] a day of atonement: it shall be an holy convocation unto you; and ye shall afflict your souls, and offer an offering made by fire unto the LORD.
@@ -81,17 +162,50 @@ Then shalt thou cause the trumpet of the jubile to sound on the tenth [day] of t
 @ Leviticus 26:18 | kjv.3.26.18 | manna:verse
 And if ye will not yet for all this hearken unto me, then I will punish you seven times more for your sins.
 
+@ Leviticus 26:28 | kjv.3.26.28 | manna:verse
+Then I will walk contrary unto you also in fury; and I, even I, will chastise you seven times for your sins.
+
 @ Mark 1:15 | kjv.41.1.15 | manna:verse
 And saying, ‹The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel.›
+
+@ Matthew 2:16 | kjv.40.2.16 | manna:verse
+¶ Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently enquired of the wise men.
 
 @ Revelation 10:6 | kjv.66.10.6 | manna:verse
 And sware by him that liveth for ever and ever, who created heaven, and the things that therein are, and the earth, and the things that therein are, and the sea, and the things which are therein, that there should be time no longer:
 
+@ Revelation 10:7 | kjv.66.10.7 | manna:verse
+But in the days of the voice of the seventh angel, when he shall begin to sound, the mystery of God should be finished, as he hath declared to his servants the prophets.
+
+@ Revelation 11:14 | kjv.66.11.14 | manna:verse
+¶ The second woe is past; [and], behold, the third woe cometh quickly.
+
+@ Revelation 11:15 | kjv.66.11.15 | manna:verse
+And the seventh angel sounded; and there were great voices in heaven, saying, The kingdoms of this world are become [the kingdoms] of our Lord, and of his Christ; and he shall reign for ever and ever.
+
+@ Revelation 11:19 | kjv.66.11.19 | manna:verse
+And the temple of God was opened in heaven, and there was seen in his temple the ark of his testament: and there were lightnings, and voices, and thunderings, and an earthquake, and great hail.
+
 @ Revelation 12:14 | kjv.66.12.14 | manna:verse
 And to the woman were given two wings of a great eagle, that she might fly into the wilderness, into her place, where she is nourished for a time, and times, and half a time, from the face of the serpent.
 
+@ Revelation 12:3 | kjv.66.12.3 | manna:verse
+And there appeared another wonder in heaven; and behold a great red dragon, having seven heads and ten horns, and seven crowns upon his heads.
+
+@ Revelation 12:4 | kjv.66.12.4 | manna:verse
+And his tail drew the third part of the stars of heaven, and did cast them to the earth: and the dragon stood before the woman which was ready to be delivered, for to devour her child as soon as it was born.
+
 @ Revelation 12:6 | kjv.66.12.6 | manna:verse
 And the woman fled into the wilderness, where she hath a place prepared of God, that they should feed her there a thousand two hundred [and] threescore days.
+
+@ Revelation 13:1 | kjv.66.13.1 | manna:verse
+¶ And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy.
+
+@ Revelation 13:11 | kjv.66.13.11 | manna:verse
+¶ And I beheld another beast coming up out of the earth; and he had two horns like a lamb, and he spake as a dragon.
+
+@ Revelation 13:14 | kjv.66.13.14 | manna:verse
+And deceiveth them that dwell on the earth by [the means of] those miracles which he had power to do in the sight of the beast; saying to them that dwell on the earth, that they should make an image to the beast, which had the wound by a sword, and did live.
 
 @ Revelation 13:18 | kjv.66.13.18 | manna:verse
 Here is wisdom. Let him that hath understanding count the number of the beast: for it is the number of a man; and his number [is] Six hundred threescore [and] six.
@@ -99,8 +213,62 @@ Here is wisdom. Let him that hath understanding count the number of the beast: f
 @ Revelation 13:5 | kjv.66.13.5 | manna:verse
 And there was given unto him a mouth speaking great things and blasphemies; and power was given unto him to continue forty [and] two months.
 
+@ Revelation 14:12 | kjv.66.14.12 | manna:verse
+Here is the patience of the saints: here [are] they that keep the commandments of God, and the faith of Jesus.
+
+@ Revelation 14:14 | kjv.66.14.14 | manna:verse
+And I looked, and behold a white cloud, and upon the cloud [one] sat like unto the Son of man, having on his head a golden crown, and in his hand a sharp sickle.
+
+@ Revelation 14:15 | kjv.66.14.15 | manna:verse
+And another angel came out of the temple, crying with a loud voice to him that sat on the cloud, Thrust in thy sickle, and reap: for the time is come for thee to reap; for the harvest of the earth is ripe.
+
+@ Revelation 14:18 | kjv.66.14.18 | manna:verse
+And another angel came out from the altar, which had power over fire; and cried with a loud cry to him that had the sharp sickle, saying, Thrust in thy sharp sickle, and gather the clusters of the vine of the earth; for her grapes are fully ripe.
+
+@ Revelation 14:19 | kjv.66.14.19 | manna:verse
+And the angel thrust in his sickle into the earth, and gathered the vine of the earth, and cast [it] into the great winepress of the wrath of God.
+
+@ Revelation 14:6 | kjv.66.14.6 | manna:verse
+¶ And I saw another angel fly in the midst of heaven, having the everlasting gospel to preach unto them that dwell on the earth, and to every nation, and kindred, and tongue, and people,
+
+@ Revelation 14:7 | kjv.66.14.7 | manna:verse
+Saying with a loud voice, Fear God, and give glory to him; for the hour of his judgment is come: and worship him that made heaven, and earth, and the sea, and the fountains of waters.
+
+@ Revelation 14:8 | kjv.66.14.8 | manna:verse
+And there followed another angel, saying, Babylon is fallen, is fallen, that great city, because she made all nations drink of the wine of the wrath of her fornication.
+
+@ Revelation 14:9 | kjv.66.14.9 | manna:verse
+And the third angel followed them, saying with a loud voice, If any man worship the beast and his image, and receive [his] mark in his forehead, or in his hand,
+
+@ Revelation 15:1 | kjv.66.15.1 | manna:verse
+¶ And I saw another sign in heaven, great and marvellous, seven angels having the seven last plagues; for in them is filled up the wrath of God.
+
+@ Revelation 17:13 | kjv.66.17.13 | manna:verse
+These have one mind, and shall give their power and strength unto the beast.
+
+@ Revelation 17:3 | kjv.66.17.3 | manna:verse
+So he carried me away in the spirit into the wilderness: and I saw a woman sit upon a scarlet coloured beast, full of names of blasphemy, having seven heads and ten horns.
+
+@ Revelation 1:20 | kjv.66.1.20 | manna:verse
+‹The mystery of the seven stars which thou sawest in my right hand, and the seven golden candlesticks. The seven stars are the angels of the seven churches: and the seven candlesticks which thou sawest are the seven churches.›
+
+@ Revelation 6:12 | kjv.66.6.12 | manna:verse
+And I beheld when he had opened the sixth seal, and, lo, there was a great earthquake; and the sun became black as sackcloth of hair, and the moon became as blood;
+
+@ Revelation 6:2 | kjv.66.6.2 | manna:verse
+And I saw, and behold a white horse: and he that sat on him had a bow; and a crown was given unto him: and he went forth conquering, and to conquer.
+
+@ Revelation 8:13 | kjv.66.8.13 | manna:verse
+And I beheld, and heard an angel flying through the midst of heaven, saying with a loud voice, Woe, woe, woe, to the inhabiters of the earth by reason of the other voices of the trumpet of the three angels, which are yet to sound!
+
+@ Revelation 9:1 | kjv.66.9.1 | manna:verse
+¶ And the fifth angel sounded, and I saw a star fall from heaven unto the earth: and to him was given the key of the bottomless pit.
+
 @ Revelation 9:15 | kjv.66.9.15 | manna:verse
 And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, for to slay the third part of men.
 
 @ Revelation 9:5 | kjv.66.9.5 | manna:verse
 And to them it was given that they should not kill them, but that they should be tormented five months: and their torment [was] as the torment of a scorpion, when he striketh a man.
+
+@ Revelation 9:7 | kjv.66.9.7 | manna:verse
+And the shapes of the locusts [were] like unto horses prepared unto battle; and on their heads [were] as it were crowns like gold, and their faces [were] as the faces of men.

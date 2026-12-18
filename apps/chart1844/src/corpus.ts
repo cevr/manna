@@ -1,7 +1,8 @@
 import { Effect, FileSystem, Path, Schema } from 'effect';
 
-import { works } from './data/works.ts';
-import { paragraphsOf, type Paragraph } from './sources.ts';
+import { works } from './data/index.ts';
+import { ChartManifest, type ChartImage } from './schema.ts';
+import { checklistItems, paragraphsOf, type Paragraph } from './sources.ts';
 
 /** One committed source file: the work it holds, where it came from and when it was taken. */
 export const ManifestEntry = Schema.Struct({
@@ -40,4 +41,28 @@ export const loadSources = Effect.gen(function* () {
   const verses = paragraphsOf(yield* read('kjv.txt'));
   const manifest = yield* Schema.decodeEffect(Manifest)(yield* read('manifest.json'));
   return { byWork: new Map(byWork), verses, manifest } satisfies Sources;
+});
+
+/** A committed chart image as its manifest gives it, with its transcription checklist's items and whether the image is in hand. */
+export interface ChartSource {
+  readonly image: ChartImage;
+  readonly items: ReadonlyArray<string>;
+  readonly bytes: number;
+}
+
+/** Reads `sources/charts`: its manifest, each chart's transcription checklist, and the size of each image. */
+export const loadCharts = Effect.gen(function* () {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const dir = path.join(sourcesDir(path), 'charts');
+  const manifest = yield* Schema.decodeEffect(ChartManifest)(
+    yield* fs.readFileString(path.join(dir, 'manifest.json')),
+  );
+  return yield* Effect.forEach(manifest, (image) =>
+    Effect.gen(function* () {
+      const items = checklistItems(yield* fs.readFileString(path.join(dir, image.transcription)));
+      const { size } = yield* fs.stat(path.join(dir, image.file));
+      return { image, items, bytes: Number(size) } satisfies ChartSource;
+    }),
+  );
 });

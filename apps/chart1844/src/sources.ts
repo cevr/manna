@@ -56,3 +56,11 @@ export const paragraphNamed = (
   if (found.length !== 1) return Option.none();
   return Option.fromUndefinedOr(found[0]);
 };
+
+/** The item ids of a chart's transcription checklist, in reading order: each line `- <id> | <as printed>`. */
+export const checklistItems = (file: string): ReadonlyArray<string> =>
+  file.split('\n').flatMap((line) => {
+    const item = /^- (c\d{2}-[\w-]+) \| /.exec(line);
+    if (!item) return [];
+    return [item[1] ?? ''];
+  });

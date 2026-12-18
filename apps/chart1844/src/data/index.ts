@@ -1,4 +1,4 @@
-import type { Period, Witness } from '../schema.ts';
+import type { Period, Witness, Work } from '../schema.ts';
 import { jubilee1844, jubileeMiller } from './jubilee.ts';
 import { fifthTrumpet, sixthTrumpet } from './trumpets.ts';
 import { hoseaTwoDays, romeSixSixSix } from './rome.ts';
@@ -19,8 +19,13 @@ import {
   twentyThreeHundredSnow,
 } from './twenty-three-hundred.ts';
 import { afterTime, chart1843, chart1850, snowMoves } from './witnesses.ts';
+import { chartWorks } from './charts/works.ts';
+import { works as periodWorks } from './works.ts';
 
-export { works } from './works.ts';
+export { chartElements } from './charts/index.ts';
+
+/** Every work the data quotes: the periods' and witnesses', then the chart elements'. */
+export const works: ReadonlyArray<Work> = [...periodWorks, ...chartWorks];
 
 /** Every prophetic period Miller and Snow reckoned to 1843 and 1844, and the later revisions of them. */
 export const periods: ReadonlyArray<Period> = [
