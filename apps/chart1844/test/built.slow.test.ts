@@ -34,10 +34,10 @@ describe('the built page', () => {
     ).toEqual([true]);
   });
 
-  test('names no host of the 1850 scan and inlines no image', () => {
+  test('names no host or path of the 1850 scan and inlines no image', () => {
     const named = files.filter((file) => {
       const text = readFileSync(file, 'latin1');
-      return /centerforadventistresearch|full-image\.php|data:image\/(?:jpe?g|png|webp)/i.test(
+      return /centerforadventistresearch|full-image\.php|local\/1850|1850\.jpg|data:image\/(?:jpe?g|png|webp)/i.test(
         text,
       );
     });

@@ -1,4 +1,4 @@
-import transcription from '../../sources/charts/1850.transcription.md?raw';
+import printed from '../../sources/charts/1850.transcription.md?items';
 import { For } from '@solidjs/web';
 
 import { chartElements } from '../data/charts/index.ts';
@@ -6,8 +6,8 @@ import type { Rect } from './sheet.ts';
 
 /** Each printed item of the 1850 chart by its id, its words as the transcription gives them. */
 const items: ReadonlyMap<string, string> = new Map(
-  [...transcription.matchAll(/^- (c50-[a-z0-9-]+) \| (.+)$/gm)].map(
-    ([, id = '', words = '']) =>
+  printed.map(
+    ([id, words]) =>
       [id, words.replaceAll(' (reprint, in part)', '').replaceAll(' (reprint)', '')] as const,
   ),
 );
