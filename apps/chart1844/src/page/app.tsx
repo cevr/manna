@@ -17,6 +17,7 @@ import type { View as Axis } from './layout.ts';
 import { drawThread, mountLeaders, type Leaders } from './leaders.ts';
 import { spawnView, ViewEvent, viewOf, type ViewActor } from './machine.ts';
 import { mountPlate, type Plate } from './plate.ts';
+import { EndMargin } from './epilogue.tsx';
 import { Cite, Reader, Verse } from './reader.tsx';
 import { entries, entryById, HANDS, type Depth, type Entry, type Hand } from './records.ts';
 import { Redrawn1850 } from './redrawn.tsx';
@@ -24,16 +25,7 @@ import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from
 import { mountStage, type Focus, type Stage } from './stage.ts';
 import { roam } from './table.ts';
 import { CREATION, END } from './time.ts';
-import {
-  answer,
-  detailOf,
-  epilogue,
-  pastTheRule,
-  tour,
-  type Block,
-  type Calc,
-  type Step,
-} from './tour.ts';
+import { answer, detailOf, pastTheRule, tour, type Block, type Calc, type Step } from './tour.ts';
 import { Chart, SHEETS, START, type ChartState } from './url.ts';
 
 const place = UrlAtom.place(Chart);
@@ -364,7 +356,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
     const top = Number(touring && !end) * (body + choose(wide, 30, 22));
     const aside = end && scrollAxis && wide;
     const right = Math.max(Number(reading) * 440, Number(aside) * roomW * 0.42);
-    const bottom = Number(end && !aside) * room * 0.46;
+    const bottom = choose(
+      end && !aside,
+      room * choose(wide, 0.56, 0.46),
+      Number(end) * (body + 30),
+    );
     shown.value.inset(right, bottom, top);
   };
   createEffect(
@@ -851,15 +847,6 @@ const SceneView = (props: {
 };
 
 /** The stop: past the rule, in the blank margin, the witnesses after 1844 and nothing else. */
-const EndMargin = () => (
-  <aside class="end-margin" aria-label="After 1844">
-    <div class="end-verse">
-      <Verse scripture={pastTheRule} />
-    </div>
-    <Epilogue />
-  </aside>
-);
-
 const chart1843 = witnesses.find((witness) => witness.id === 'chart-1843');
 
 const Opening = (props: {
@@ -950,18 +937,6 @@ const BlockView = (props: { readonly block: Block }) => {
   if (block.kind === 'calc') return <CalcView calc={block.calc} />;
   return <Ends ids={block.ids} />;
 };
-
-const Epilogue = () => (
-  <ol class="epilogue">
-    <For each={epilogue}>
-      {(quote, index) => (
-        <li style={{ '--i': String(index()) }}>
-          <Cite quote={quote} />
-        </li>
-      )}
-    </For>
-  </ol>
-);
 
 const GROUP_ORDER: ReadonlyArray<{
   readonly name: string;

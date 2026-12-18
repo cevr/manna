@@ -718,3 +718,150 @@ describe('a scan that cannot be had', () => {
     await context.close();
   });
 });
+
+/** Whether the epilogue's quote at `index` (the last when negative) stands whole in sight: on the screen, and not hidden by its box. */
+const quoteInSight = (page: Page, index: number) =>
+  page.evaluate((at) => {
+    const quote = [...document.querySelectorAll('.end-margin .epilogue > li')].at(at);
+    if (quote === undefined) return false;
+    const r = quote.getBoundingClientRect();
+    if (r.width < 4 || r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth)
+      return false;
+    return [
+      [r.left + 3, r.top + 3],
+      [r.right - 3, r.top + 3],
+      [r.left + 3, r.bottom - 3],
+      [r.right - 3, r.bottom - 3],
+    ].every(([x, y]) => quote.contains(document.elementFromPoint(x ?? 0, y ?? 0)));
+  }, index);
+
+/** The places of the epilogue's quotes that stand whole in sight. */
+const quotesInSight = async (page: Page) => {
+  const count = await page.locator('.end-margin .epilogue > li').count();
+  const shown = await Promise.all(
+    Array.from({ length: count }, (_, index) => quoteInSight(page, index)),
+  );
+  return shown.flatMap((whole, index) => [index].filter(() => whole));
+};
+
+/** A finger drawn up across the epilogue, as a phone's touch screen sends it. */
+const swipeUp = async (
+  page: Page,
+  box: { x: number; y: number; width: number; height: number },
+) => {
+  const session = await page.context().newCDPSession(page);
+  const x = box.x + box.width / 2;
+  const from = box.y + box.height * 0.8;
+  const to = box.y + box.height * 0.2;
+  await session.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x, y: from }],
+  });
+  for (const u of [0.25, 0.5, 0.75, 1])
+    await session.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [{ x, y: from + (to - from) * u }],
+    });
+  await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await session.detach();
+};
+
+const nextFrame = (page: Page) =>
+  page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(true))));
+
+const ENDINGS = [
+  { width: 1440, height: 900 },
+  { width: 1280, height: 720 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+].flatMap((size) => (['scroll', 'plumb'] as const).map((view) => ({ ...size, view })));
+
+describe.each(ENDINGS)('the epilogue in the $view view at $width by $height', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    page = await context.newPage();
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  const atTheEnd = async () => {
+    await page.goto(`${server.url.href}?view=${size.view}&step=${String(tour.length)}&draw=webgl2`);
+    await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 3000 });
+    await page.evaluate(() => document.fonts.ready);
+    const box = await page.locator('.end-margin').boundingBox();
+    expect(box).not.toBeNull();
+    return box ?? { x: 0, y: 0, width: 0, height: 0 };
+  };
+
+  test('the wheel brings every quote into sight, the last one last', async () => {
+    const box = await atTheEnd();
+    const seen = new Set<number>();
+    for (const _turn of Array.from({ length: 16 })) {
+      for (const index of await quotesInSight(page)) seen.add(index);
+      if (await quoteInSight(page, -1)) break;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.wheel(0, 240);
+      await nextFrame(page);
+    }
+    for (const index of await quotesInSight(page)) seen.add(index);
+    const count = await page.locator('.end-margin .epilogue > li').count();
+    expect(await quoteInSight(page, -1)).toBe(true);
+    expect([...seen].toSorted((a, b) => a - b)).toEqual(
+      Array.from({ length: count }, (_, index) => index),
+    );
+  });
+
+  test('the keyboard reaches the last quote', async () => {
+    await atTheEnd();
+    await page.locator('.end-margin').focus();
+    for (const _turn of Array.from({ length: 16 })) {
+      if (await quoteInSight(page, -1)) break;
+      await page.keyboard.press('PageDown');
+      await nextFrame(page);
+    }
+    expect(await quoteInSight(page, -1)).toBe(true);
+  });
+
+  test('a finger reaches the last quote', async () => {
+    const box = await atTheEnd();
+    for (const _turn of Array.from({ length: 16 })) {
+      if (await quoteInSight(page, -1)) break;
+      await swipeUp(page, box);
+      await nextFrame(page);
+    }
+    expect(await quoteInSight(page, -1)).toBe(true);
+  });
+
+  test("the scene's buttons cover no name on the drawing", async () => {
+    await atTheEnd();
+    await settled(page);
+    const covered = await page.evaluate(() => {
+      const shown = (node: Element) =>
+        getComputedStyle(node).visibility !== 'hidden' && getComputedStyle(node).opacity !== '0';
+      const labels = [...document.querySelectorAll('.lbl')]
+        .filter(shown)
+        .map((node) => ({ text: node.textContent ?? '', r: node.getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 0);
+      return [
+        ...document.querySelectorAll('.scene[data-active="yes"] .scene-actions .ctl'),
+      ].flatMap((button) => {
+        const b = button.getBoundingClientRect();
+        return labels
+          .filter(
+            ({ r }) => r.left < b.right && b.left < r.right && r.top < b.bottom && b.top < r.bottom,
+          )
+          .map(({ text }) => `${button.textContent ?? ''} on ${text}`);
+      });
+    });
+    expect(covered).toEqual([]);
+  });
+});

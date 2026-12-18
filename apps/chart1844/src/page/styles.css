@@ -1354,39 +1354,68 @@ button {
 }
 
 .end-margin {
+  --per: 1;
   position: absolute;
   z-index: 18;
   top: calc(var(--head) + 9svh);
+  bottom: 28px;
   right: max(28px, 4vw);
   width: min(38vw, 520px);
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+  outline: none;
   animation: ink-in 2.4s ease 1.6s both;
 }
 
+.end-margin:focus-visible {
+  outline: 1px dotted var(--ink-rule);
+  outline-offset: 8px;
+}
+
 .chart[data-view='plumb'] .end-margin {
-  top: calc(var(--head) + (100svh - var(--head)) * 0.54 + 44px);
+  top: calc(var(--head) + (100svh - var(--head)) * 0.44 + 44px);
   bottom: 72px;
   left: max(28px, 4vw);
   right: max(28px, 4vw);
   width: auto;
-  overflow: auto;
-  overscroll-behavior: contain;
 }
 
 @media (min-width: 760px) {
-  .chart[data-view='plumb'] .end-margin .epilogue {
-    column-count: 2;
-    column-gap: max(32px, 4vw);
-  }
-
-  .chart[data-view='plumb'] .end-margin .epilogue > * {
-    break-inside: avoid;
+  .chart[data-view='plumb'] .end-margin {
+    --per: 2;
   }
 }
 
 @media (min-width: 1200px) {
-  .chart[data-view='plumb'] .end-margin .epilogue {
-    column-count: 3;
+  .chart[data-view='plumb'] .end-margin {
+    --per: 3;
   }
+}
+
+.leaf-pager {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.leaf-turn {
+  min-width: 44px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.leaf-turn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.leaf-count {
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--ink-later);
 }
 
 .end-verse {
@@ -1394,9 +1423,28 @@ button {
 }
 
 .end-margin .epilogue {
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  column-count: var(--per);
+  column-gap: max(32px, 3vw);
+  column-fill: auto;
+  overflow: hidden;
+}
+
+.end-margin .epilogue > li {
+  break-inside: avoid;
+}
+
+.end-margin .epilogue > li[data-finale='yes'] {
+  break-before: column;
+}
+
+.end-margin li[data-finale='yes'] blockquote {
+  font-size: clamp(22px, 2.4vw, 38px);
+  line-height: 1.18;
 }
 
 .end-margin .cite {
@@ -1475,14 +1523,14 @@ button {
     max-width: none;
   }
 
-  .end-margin {
-    top: calc(var(--head) + 56svh);
+  .end-margin,
+  .chart[data-view='plumb'] .end-margin {
+    --per: 1;
+    top: calc(var(--head) + (100svh - var(--head)) * 0.54 + 14px);
     bottom: 72px;
     left: 16px;
     right: 16px;
     width: auto;
-    overflow: auto;
-    overscroll-behavior: contain;
   }
 
   .chart[data-end='yes'] .lbl-past {
