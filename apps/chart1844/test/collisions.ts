@@ -5,8 +5,10 @@ import type { Page } from '@playwright/test';
 /** Waits until the drawing has stopped moving and every finite animation and transition is done. */
 export const quiet = async (page: Page) => {
   const still = () =>
-    page.waitForFunction(() =>
-      (window as unknown as { __chart1844: { still: () => boolean } }).__chart1844.still(),
+    page.waitForFunction(
+      () =>
+        (window as unknown as { __chart1844?: { still: () => boolean } }).__chart1844?.still() ===
+        true,
     );
   await still();
   await page.evaluate(async () => {

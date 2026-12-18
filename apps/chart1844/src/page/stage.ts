@@ -454,8 +454,9 @@ export const mountStage = async (
       y1: height - port.bottom,
     };
     const lead = of === 'plumb' ? port.top : 0;
-    const frame = host.getBoundingClientRect();
-    const covers = [...document.querySelectorAll('[data-cover]')].map((cover) => {
+    const covering = [...document.querySelectorAll('[data-cover]')];
+    const frame = covering.length > 0 ? host.getBoundingClientRect() : new DOMRect();
+    const covers = covering.map((cover) => {
       const r = cover.getBoundingClientRect();
       return {
         x0: r.left - frame.left,

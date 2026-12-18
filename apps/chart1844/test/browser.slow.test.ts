@@ -84,7 +84,9 @@ interface Chart {
 
 /** Waits until the stage has stopped moving. */
 const settled = (page: Page) =>
-  page.waitForFunction(() => (window as unknown as { __chart1844: Chart }).__chart1844.still());
+  page.waitForFunction(
+    () => (window as unknown as { __chart1844?: Chart }).__chart1844?.still() === true,
+  );
 
 const nothingPastTheRule = async (page: Page) => {
   const { farthest, rule } = await page.evaluate(() =>
