@@ -9,6 +9,7 @@ explainer films.
 manna/
 ├── apps/
 │   ├── animations/     # Narrated storybook explainer films (@manna/animations, built on @manna/film)
+│   ├── chart1844/      # The source-checked data of the 1843/1844 reckonings: periods, quotes and their law (@manna/chart1844)
 │   ├── egw-search/     # EGW search: Solid 2 page over an Effect HttpApi server (@manna/egw-search; Alchemy → Cloudflare, egw.cvr.im)
 │   ├── firsttheblade/  # The First the Blade site: Solid 2 prerender behind an Effect Worker (@manna/firsttheblade; Alchemy → Cloudflare)
 │   ├── heartseed/      # Heartseed: Scripture memory on One (React 19.3, React Native 0.88) for iOS first (@manna/heartseed)

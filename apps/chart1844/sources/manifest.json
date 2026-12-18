@@ -1,0 +1,308 @@
+[
+  {
+    "file": "corpus/trmc.txt",
+    "work": "trmc",
+    "title": "The True Midnight Cry, vol. 1, no. 1",
+    "url": "https://egwwritings.org/read?panels=p1635",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 8
+  },
+  {
+    "file": "corpus/herald-1844-spring.txt",
+    "work": "herald-1844-spring",
+    "title": "The Advent Herald, and Signs of the Times Reporter [Himes], vol. 7",
+    "url": "https://egwwritings.org/read?panels=p1652",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 8
+  },
+  {
+    "file": "corpus/herald-1844-autumn.txt",
+    "work": "herald-1844-autumn",
+    "title": "The Advent Herald, and Signs of the Times Reporter [Himes], vol. 8",
+    "url": "https://egwwritings.org/read?panels=p1648",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 9
+  },
+  {
+    "file": "corpus/signs-1843.txt",
+    "work": "signs-1843",
+    "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 5",
+    "url": "https://egwwritings.org/read?panels=p1655",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/signs-1840.txt",
+    "work": "signs-1840",
+    "title": "Signs of the Times [Himes], vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1653",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/esh.txt",
+    "work": "esh",
+    "title": "Evidences from Scripture and History of the Second Coming of Christ About the Year A. D. 1843, and of His Personal Reign of 1000 Years",
+    "url": "https://egwwritings.org/read?panels=p1296",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/mwv1.txt",
+    "work": "mwv1",
+    "title": "Miller’s Works, vol. 1. Views of the Prophecies and Prophetic Chronology",
+    "url": "https://egwwritings.org/read?panels=p1320",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/mwv2.txt",
+    "work": "mwv2",
+    "title": "Miller’s Works, vol. 2. Evidence from Scripture and History of the Second Coming of Christ about the Year",
+    "url": "https://egwwritings.org/read?panels=p1321",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 4
+  },
+  {
+    "file": "corpus/ltsgj.txt",
+    "work": "ltsgj",
+    "title": "A Lecture on the Typical Sabbaths and Great Jubilee",
+    "url": "https://egwwritings.org/read?panels=p1265",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 5
+  },
+  {
+    "file": "corpus/wmad.txt",
+    "work": "wmad",
+    "title": "William Miller’s Apology and Defence, August 1",
+    "url": "https://egwwritings.org/read?panels=p1427",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/mwm.txt",
+    "work": "mwm",
+    "title": "Memoirs of William Miller",
+    "url": "https://egwwritings.org/read?panels=p1009",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/psc.txt",
+    "work": "psc",
+    "title": "The Probability of the Second Coming of Christ About A.D. 1843",
+    "url": "https://egwwritings.org/read?panels=p1194",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/apec.txt",
+    "work": "apec",
+    "title": "An Address to the Public, and Especially the Clergy",
+    "url": "https://egwwritings.org/read?panels=p958",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/bp2.txt",
+    "work": "bp2",
+    "title": "[Bates’ Pamphlet #2] Second Advent Way Marks and High Heaps",
+    "url": "https://egwwritings.org/read?panels=p973",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ajb.txt",
+    "work": "ajb",
+    "title": "The Autobiography of Elder Joseph Bates",
+    "url": "https://egwwritings.org/read?panels=p1086",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/tsam.txt",
+    "work": "tsam",
+    "title": "The Second Advent Manual",
+    "url": "https://egwwritings.org/read?panels=p1203",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1856-vol7.txt",
+    "work": "review-1856-vol7",
+    "title": "The Advent Review, and Sabbath Herald, vol. 7",
+    "url": "https://egwwritings.org/read?panels=p1641",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 5
+  },
+  {
+    "file": "corpus/review-1856-smith.txt",
+    "work": "review-1856-smith",
+    "title": "Advent Review, and Sabbath Herald, vol. 8",
+    "url": "https://egwwritings.org/read?panels=p1675",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1857-smith.txt",
+    "work": "review-1857-smith",
+    "title": "Advent Review, and Sabbath Herald, vol. 10",
+    "url": "https://egwwritings.org/read?panels=p1693",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1859-smith.txt",
+    "work": "review-1859-smith",
+    "title": "Advent Review, and Sabbath Herald, vol. 14",
+    "url": "https://egwwritings.org/read?panels=p1689",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1863-white.txt",
+    "work": "review-1863-white",
+    "title": "Advent Review, and Sabbath Herald, vol. 22",
+    "url": "https://egwwritings.org/read?panels=p1681",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1864.txt",
+    "work": "review-1864",
+    "title": "Advent Review, and Sabbath Herald, vol. 23",
+    "url": "https://egwwritings.org/read?panels=p1680",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1866.txt",
+    "work": "review-1866",
+    "title": "Advent Review, and Sabbath Herald, vol. 27",
+    "url": "https://egwwritings.org/read?panels=p1676",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/tar.txt",
+    "work": "tar",
+    "title": "The Three Angels of Revelation 14:6-12",
+    "url": "https://egwwritings.org/read?panels=p1615",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/jeo.txt",
+    "work": "jeo",
+    "title": "The Judgment. Its Events and Their Order",
+    "url": "https://egwwritings.org/read?panels=p1149",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/lifin.txt",
+    "work": "lifin",
+    "title": "Life Incidents",
+    "url": "https://egwwritings.org/read?panels=p1462",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/dar.txt",
+    "work": "dar",
+    "title": "Daniel and The Revelation",
+    "url": "https://egwwritings.org/read?panels=p12861",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/pff3.txt",
+    "work": "pff3",
+    "title": "The Prophetic Faith of Our Fathers, vol. 3",
+    "url": "https://egwwritings.org/read?panels=p1582",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/gc88.txt",
+    "work": "gc88",
+    "title": "The Great Controversy (1888 ed.)",
+    "url": "https://egwwritings.org/read?panels=p133",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 6
+  },
+  {
+    "file": "corpus/present-truth.txt",
+    "work": "present-truth",
+    "title": "The Present Truth",
+    "url": "https://egwwritings.org/read?panels=p517",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-egw.txt",
+    "work": "review-egw",
+    "title": "The Review and Herald",
+    "url": "https://egwwritings.org/read?panels=p821",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ltms-1.txt",
+    "work": "ltms-1",
+    "title": "Letters and Manuscripts — Volume 1 (1844 - 1868)",
+    "url": "https://egwwritings.org/read?panels=p13961",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/ltms-15.txt",
+    "work": "ltms-15",
+    "title": "Letters and Manuscripts — Volume 15 (1900)",
+    "url": "https://egwwritings.org/read?panels=p14065",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "kjv.txt",
+    "work": "kjv",
+    "title": "The Holy Bible, King James Version",
+    "url": "manna:verse",
+    "via": "manna verse --json, the KJV of manna's bible.db",
+    "retrieved": "2026-12-18",
+    "paragraphs": 35
+  }
+]

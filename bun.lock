@@ -39,6 +39,17 @@
         "effect-bun-test": "catalog:",
       },
     },
+    "apps/chart1844": {
+      "name": "@manna/chart1844",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect/platform-bun": "catalog:",
+        "effect": "catalog:",
+      },
+      "devDependencies": {
+        "effect-bun-test": "catalog:",
+      },
+    },
     "apps/egw-search": {
       "name": "@manna/egw-search",
       "version": "0.1.0",
@@ -777,6 +788,8 @@
     "@manna/atom-solid": ["@manna/atom-solid@workspace:packages/atom-solid"],
 
     "@manna/brand": ["@manna/brand@workspace:packages/brand"],
+
+    "@manna/chart1844": ["@manna/chart1844@workspace:apps/chart1844"],
 
     "@manna/cli": ["@manna/cli@workspace:packages/cli"],
 
