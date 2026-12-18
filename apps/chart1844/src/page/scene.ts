@@ -1,9 +1,11 @@
+import { Option } from 'effect';
+
 import type { Hand } from './records.ts';
-import { BREAK, END, ticks, type Tick } from './time.ts';
+import { BREAK, END, instant, ticks, type Tick } from './time.ts';
 import type { Layout, View } from './layout.ts';
 
-/** How a stroke is inked: solid, hatched (a band's fill), dashed (a later hand), dotted. */
-export const STYLE = { solid: 0, hatched: 1, dashed: 2, dotted: 3 } as const;
+/** How a stroke is inked: solid, hatched (a band's fill), dashed (a later hand), dotted, or joined (solid with square ends, one piece of a bent line, so its pieces meet without overlapping). */
+export const STYLE = { solid: 0, hatched: 1, dashed: 2, dotted: 3, joined: 4 } as const;
 export type Style = (typeof STYLE)[keyof typeof STYLE];
 
 /** The inks of the chart, each read from the page's theme. */
@@ -30,6 +32,38 @@ const HAND_STYLE: Record<Hand, Style> = {
 };
 const HAND_WIDTH = { miller: 2, snow: 1.8, later: 1.8 } satisfies Record<Hand, number>;
 
+/** The start of 1843: a line that ends from here on is one of the reckonings to 1843 or 1844, and gathers at the knot. */
+export const TERMINAL = instant({ year: 1843, era: 'AD', date: '01-01' });
+
+const BEND = 14;
+const KNOT_SIDES = 18;
+
+/** How the pieces of a line that bends are inked: a solid line in joined pieces, any other as it is. */
+const pieceOf = (style: Style, bends: boolean): Style => {
+  if (bends && style === STYLE.solid) return STYLE.joined;
+  return style;
+};
+
+const smoothstep = (u: number) => u * u * (3 - 2 * u);
+
+/** A point on the axis: `a` along it, `c` across it. */
+export interface Knot {
+  readonly a: number;
+  readonly c: number;
+}
+
+/** Where the reckonings to 1843 and 1844 gather on the rule: across, the middle of the lines' lanes. */
+export const knotOf = (placed: Layout): Knot => {
+  const tops = placed.lines.map((line) => line.box.c0);
+  const bottoms = placed.lines.map((line) => line.box.c1);
+  if (tops.length === 0) return { a: placed.rule, c: placed.across / 2 };
+  return { a: placed.rule, c: (Math.min(...tops) + Math.max(...bottoms)) / 2 };
+};
+
+/** How far before its end a reckoning to 1843 or 1844 starts to bend toward the knot. */
+export const funnelOf = (placed: Layout): number =>
+  Math.max(48, (placed.rule - placed.start) * 0.13);
+
 /** The width of the red double rule's two lines and the space between them. */
 export const RULE = { width: 1.6, apart: 4 } as const;
 
@@ -38,7 +72,7 @@ export const RULE = { width: 1.6, apart: 4 } as const;
  * serifs, and the red double rule at 1844. The frame and the ruler close at the rule; nothing
  * is drawn past it.
  */
-export const strokes = (placed: Layout, from = 0, to = 1): ReadonlyArray<Stroke> => {
+export const strokes = (placed: Layout, from = 0, to = 1, gather = 1): ReadonlyArray<Stroke> => {
   const out: Stroke[] = [];
   const add = (stroke: Omit<Stroke, 'alpha'> & { readonly alpha?: number }) =>
     out.push({ alpha: 1, ...stroke });
@@ -227,20 +261,43 @@ export const strokes = (placed: Layout, from = 0, to = 1): ReadonlyArray<Stroke>
     });
   }
 
+  const knot = knotOf(placed);
+  const terminal = placed.along(TERMINAL);
   for (const line of placed.lines) {
     for (const member of line.members) {
       const width = HAND_WIDTH[member.hand];
+      const a1 = Math.max(member.s0 + width / 2, member.s1 - width / 2);
+      const bends = gather > 0 && member.s1 >= terminal;
+      const funnel = Math.min(a1 - member.s0, funnelOf(placed)) * Number(bends);
+      const straight = a1 - funnel;
+      const piece = pieceOf(HAND_STYLE[member.hand], bends);
       add({
         key: member.id,
         owner: member.id,
         a0: member.s0 + width / 2,
         c0: member.across,
-        a1: Math.max(member.s0 + width / 2, member.s1 - width / 2),
+        a1: straight,
         c1: member.across,
         width,
-        style: HAND_STYLE[member.hand],
+        style: piece,
         ink: member.hand,
       });
+      const toward = member.across + (knot.c - member.across) * gather * Number(bends);
+      for (let index = 0; index < BEND * Number(bends); index += 1) {
+        const u0 = index / BEND;
+        const u1 = (index + 1) / BEND;
+        add({
+          key: `${member.id}-bend-${String(index)}`,
+          owner: member.id,
+          a0: straight + funnel * u0,
+          c0: member.across + (toward - member.across) * smoothstep(u0),
+          a1: straight + funnel * u1,
+          c1: member.across + (toward - member.across) * smoothstep(u1),
+          width,
+          style: piece,
+          ink: member.hand,
+        });
+      }
       add({
         key: `${member.id}-from`,
         owner: member.id,
@@ -256,9 +313,9 @@ export const strokes = (placed: Layout, from = 0, to = 1): ReadonlyArray<Stroke>
         key: `${member.id}-to`,
         owner: member.id,
         a0: member.s1,
-        c0: member.across - 3.5,
+        c0: toward - 3.5 * Number(!bends),
         a1: member.s1,
-        c1: member.across + 3.5,
+        c1: toward + 3.5 * Number(!bends),
         width: 1.2,
         style: STYLE.solid,
         ink: member.hand,
@@ -266,6 +323,23 @@ export const strokes = (placed: Layout, from = 0, to = 1): ReadonlyArray<Stroke>
     }
   }
 
+  for (let index = 0; index < KNOT_SIDES * Number(gather > 0); index += 1) {
+    const turn0 = (index / KNOT_SIDES) * Math.PI * 2;
+    const turn1 = ((index + 1) / KNOT_SIDES) * Math.PI * 2;
+    const r = 3 + 4 * gather;
+    add({
+      key: `knot-${String(index)}`,
+      owner: 'rule',
+      a0: Math.min(end - RULE.apart / 2 + Math.cos(turn0) * r, end),
+      c0: knot.c + Math.sin(turn0) * r,
+      a1: Math.min(end - RULE.apart / 2 + Math.cos(turn1) * r, end),
+      c1: knot.c + Math.sin(turn1) * r,
+      width: 1.4,
+      style: STYLE.solid,
+      ink: 'rule',
+      alpha: gather,
+    });
+  }
   add({
     key: 'rule-1',
     owner: 'rule',
@@ -292,14 +366,32 @@ export const strokes = (placed: Layout, from = 0, to = 1): ReadonlyArray<Stroke>
 };
 
 /** The ticks the ruler shows for the part of the axis in view (shares `from`..`to`). */
-export const tickMarks = (placed: Layout, from = 0, to = 1): ReadonlyArray<Tick> =>
-  ticks(placed.scale, placed.axisPx, from, to).filter(
-    (tick) => tick.t <= END && placed.along(tick.t) <= placed.rule - 44,
-  );
+export const tickMarks = (placed: Layout, from = 0, to = 1): ReadonlyArray<Tick> => {
+  const kept: Tick[] = [];
+  for (const tick of ticks(placed.scale, placed.axisPx, 0, 1, 0)) {
+    const at = placed.along(tick.t);
+    const clear = Option.match(Option.fromUndefinedOr(kept.at(-1)), {
+      onNone: () => true,
+      onSome: (before) =>
+        at - placed.along(before.t) >= Math.max(TICK_GAP, tickWidth(placed, before.label) + 10),
+    });
+    if (tick.t <= END && clear && at + tickWidth(placed, tick.label) <= placed.rule - 10)
+      kept.push(tick);
+  }
+  const lo = placed.scale.t(from);
+  const hi = placed.scale.t(to);
+  return kept.filter((tick) => tick.t >= lo && tick.t <= hi);
+};
+
+const TICK_GAP = 52;
+
+/** How long a year's name runs along the ruler. */
+export const tickWidth = (placed: Layout, label: string): number =>
+  3 + label.length * placed.font * 0.56;
 
 /** How far a stroke's ink reaches past its end points: a round cap, or none for a hatched band's square end. */
 export const capOf = (stroke: Stroke): number => {
-  if (stroke.style === STYLE.hatched) return 0;
+  if (stroke.style === STYLE.hatched || stroke.style === STYLE.joined) return 0;
   return stroke.width / 2;
 };
 

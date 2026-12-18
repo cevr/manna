@@ -1,6 +1,6 @@
 import { Option } from 'effect';
 
-import type { ElementGroup } from './elements.ts';
+import type { ElementGroup } from '../schema.ts';
 import type { Entry, Hand } from './records.ts';
 import { scale, yearLabel, type Scale } from './time.ts';
 
@@ -44,6 +44,7 @@ export interface Band {
   readonly label: string;
   readonly hand: Hand;
   readonly box: Box;
+  readonly labelBox: Box;
 }
 
 /** A row (or column) of bands of one group. */
@@ -118,15 +119,16 @@ const measures = (options: LayoutOptions) => {
   const font = choose(phone, 11, 13);
   return {
     phone,
+    tight,
     font,
     charW: font * 0.58,
-    labelH: font + choose(tight, 1, 3),
-    sub: choose(phone, 5, 6),
-    gap: choose(phone, 3, 10),
+    labelH: font + choose(tight, 0, 3),
+    sub: choose(tight, 4, choose(phone, 5, 6)),
+    gap: choose(tight, 2, choose(phone, 3, 10)),
     chipGap: choose(phone, 8, 12),
     alongGap: choose(phone, 10, 16),
-    band: choose(tight, 13, choose(phone, 15, 22)),
-    ruler: choose(options.view === 'scroll', choose(phone, 26, 32), choose(phone, 28, 52)),
+    band: choose(tight, 11, choose(phone, 15, 22)),
+    ruler: choose(options.view === 'scroll', choose(phone, 26, 32), choose(phone, 24, 52)),
   };
 };
 
@@ -167,10 +169,23 @@ const flowChips = (labelLen: number, lens: ReadonlyArray<number>, gap: number, r
   return { chips, rows: row + 1, width };
 };
 
+/** A band's name on the axis: its title up to the colon. */
+const bandLabel = (title: string): string => title.split(':')[0] ?? title;
+
+/**
+ * Where a band's name starts: inside the band when it fits, else before it, else after it,
+ * never before creation's edge or past the rule.
+ */
+const bandLabelAt = (s0: number, s1: number, len: number, start: number, rule: number): number => {
+  if (s1 - s0 >= len) return s0;
+  if (s0 - len - 4 >= start) return s0 - len - 4;
+  return Math.max(start, Math.min(s1 + 4, rule - len));
+};
+
 /** The chart laid out for one view at one size: bands, then the period lines packed into lanes. */
 export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): Layout => {
   const m = measures(options);
-  const zoom = Math.max(1, options.zoom ?? 1);
+  const zoom = Math.max(0.2, options.zoom ?? 1);
   const axis = scale();
   const scroll = options.view === 'scroll';
   const start = choose(scroll && m.phone, 12, 28);
@@ -192,21 +207,35 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
   let cursor = m.ruler + 4;
   const rows: GroupRow[] = [];
   const bands: Band[] = [];
-  for (const group of GROUPS) {
+  const sets = choose<ReadonlyArray<ReadonlyArray<ElementGroup>>>(
+    m.tight,
+    [GROUPS],
+    GROUPS.map((group) => [group]),
+  );
+  for (const set of sets) {
+    const group = set[0] ?? 'other';
     const inGroup = spanned
-      .filter(({ entry }) => Option.contains(entry.group, group))
-      .map(({ entry, span }) => ({ entry, a0: along(span.start), a1: along(span.end) }));
+      .filter(({ entry }) => Option.exists(entry.group, (of) => set.includes(of)))
+      .map(({ entry, span }) => {
+        const s0 = Math.min(along(span.start), rule - 2);
+        const s1 = Math.max(along(span.end), s0 + 2);
+        const label = bandLabel(entry.title);
+        const len = label.length * m.font * 0.6 + 8;
+        const l0 = bandLabelAt(s0, s1, len, start, rule);
+        return { entry, label, s0, s1, l0, len, a0: Math.min(s0, l0), a1: Math.max(s1, l0 + len) };
+      });
     if (inGroup.length === 0) continue;
-    const packed = pack(inGroup, 2);
+    const packed = pack(inGroup, m.alongGap);
     const depth = Math.max(...packed.map(({ lane }) => lane)) + 1;
     for (const { item, lane } of packed) {
       const c0 = cursor + lane * m.band;
       bands.push({
         id: item.entry.id,
         group,
-        label: item.entry.title,
+        label: item.label,
         hand: item.entry.hand,
-        box: { a0: item.a0, a1: Math.max(item.a1, item.a0 + 2), c0, c1: c0 + m.band - 2 },
+        box: { a0: item.s0, a1: item.s1, c0, c1: c0 + m.band - 2 },
+        labelBox: { a0: item.l0, a1: item.l0 + item.len, c0, c1: c0 + m.band - 2 },
       });
     }
     rows.push({ group, c0: cursor, c1: cursor + depth * m.band });
@@ -328,7 +357,10 @@ export const onStage = (view: View, box: Box, owner: string, kind: Rect['kind'])
 
 /** Every line, label and band of a layout as a rect on the stage. */
 export const rectsOf = (placed: Layout): ReadonlyArray<Rect> => [
-  ...placed.bands.map((band) => onStage(placed.view, band.box, band.id, 'band')),
+  ...placed.bands.flatMap((band) => [
+    onStage(placed.view, band.box, band.id, 'band'),
+    onStage(placed.view, band.labelBox, band.id, 'label'),
+  ]),
   ...placed.lines.flatMap((line) => [
     onStage(placed.view, line.labelBox, line.family, 'label'),
     ...line.members.map((member) =>

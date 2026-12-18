@@ -17,6 +17,8 @@ import {
   angleOf,
   eased,
   farthest,
+  funnelOf,
+  knotOf,
   project,
   strokes,
   tickMarks,
@@ -47,7 +49,9 @@ export interface Stage {
   readonly focus: (from: Focus, to?: Focus, k?: number) => void;
   readonly select: (id: string) => void;
   readonly interactive: (on: boolean) => void;
-  readonly inset: (right: number, bottom: number) => void;
+  readonly inset: (right: number, bottom: number, top?: number) => void;
+  readonly trace: (id: string) => void;
+  readonly locate: (t: number, id?: string) => { readonly x: number; readonly y: number };
   readonly reveal: (on: boolean) => void;
   readonly reach: () => { readonly farthest: number; readonly rule: number; readonly view: View };
   /** Whether the stage has stopped moving: no frame is waiting to be drawn. */
@@ -143,7 +147,9 @@ export const mountStage = async (
   let dpr = 1;
   let view: View = options.view;
   let turning: { from: View; to: View; started: number } | undefined;
-  const port = { right: 0, bottom: 0 };
+  const port = { top: 0, right: 0, bottom: 0 };
+  let trace = { id: '', from: 0 };
+  let lastPose: { placed: Layout; cam: Pose; of: View } | undefined;
   const frames: Record<View, Frame> = {
     scroll: { u0: 0, span: 1, c: 0 },
     plumb: { u0: 0, span: 1, c: 0 },
@@ -156,7 +162,7 @@ export const mountStage = async (
   let selected = '';
   let interactive = false;
   let revealFrom = options.reduced ? -10 : performance.now();
-  let revealOn = true;
+  let revealOn = !options.reduced;
   let last = performance.now();
   let dirty = true;
   let lastReach = { farthest: 0, rule: 0, view };
@@ -164,7 +170,14 @@ export const mountStage = async (
   const nodes = new Map<string, HTMLElement>();
   const bases: Partial<Record<View, Layout>> = {};
 
-  const viewport = (): Viewport => ({ width, height, right: port.right, bottom: port.bottom });
+  const viewport = (): Viewport => ({
+    width,
+    height,
+    top: port.top,
+    right: port.right,
+    bottom: port.bottom,
+  });
+  const topOf = (of: View) => (of === 'scroll' ? port.top : 0);
   const base = (of: View): Layout => {
     const cached = bases[of];
     if (cached !== undefined) return cached;
@@ -268,12 +281,12 @@ export const mountStage = async (
       out.push({
         key: `band-${band.id}`,
         text: band.label,
-        a: band.box.a0,
-        c: band.box.c0,
+        a: band.labelBox.a0,
+        c: band.labelBox.c0,
         kind: 'band',
         id: band.id,
         hand: band.hand,
-        long: band.box.a1 - band.box.a0,
+        long: band.labelBox.a1 - band.labelBox.a0,
         title: band.label,
         family: '',
         room: 0,
@@ -414,8 +427,9 @@ export const mountStage = async (
               Math.max(0, cam.a + 10 - (familyStart.get(label.family) ?? label.a)),
             );
       const along = label.a + slide - cam.a;
-      const across = PINNED.has(label.kind) ? label.c : label.c - cam.c;
-      const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2;
+      const top = topOf(of);
+      const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
+      const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2 + top;
       paintLabel(
         node,
         label,
@@ -460,26 +474,77 @@ export const mountStage = async (
   type Placed = ReadonlyMap<View, Layout>;
   type Posed = ReadonlyMap<View, Pose>;
 
-  const drawStill = (placedBy: Placed, camBy: Posed, reveal: number) => {
+  const spanOf = (placed: Layout, owner: string) => {
+    for (const line of placed.lines)
+      for (const member of line.members)
+        if (member.id === owner) return { a0: member.s0, a1: member.s1 };
+    const band = placed.bands.find((each) => each.id === owner);
+    return band === undefined ? undefined : { a0: band.box.a0, a1: band.box.a1 };
+  };
+
+  const traced = (placed: Layout, stroke: Stroke, now: number) => {
+    if (stroke.owner !== trace.id || options.reduced) return 1;
+    const span = spanOf(placed, stroke.owner);
+    if (span === undefined) return 1;
+    const head = span.a0 + (span.a1 - span.a0) * eased(clamp01((now - trace.from) / 1400));
+    const a0 = Math.min(stroke.a0, stroke.a1);
+    const a1 = Math.max(stroke.a0, stroke.a1);
+    if (a1 - a0 < 0.5) return head >= a0 ? 1 : 0;
+    return clamp01((head - a0) / (a1 - a0));
+  };
+
+  const gatherOf = (placed: Layout, cam: Pose, of: View) => {
+    const seen = cam.a + (of === 'scroll' ? width - port.right : height - port.bottom);
+    const funnel = funnelOf(placed);
+    return eased(clamp01((seen - (placed.rule - funnel)) / funnel));
+  };
+
+  const drawStill = (placedBy: Placed, camBy: Posed, reveal: number, now: number) => {
     const placed = placedBy.get(view) ?? base(view);
     const cam = camBy.get(view) ?? { a: 0, c: 0 };
+    lastPose = { placed, cam, of: view };
     const angle = view === 'plumb' ? Math.PI : 0;
     const from = clamp01(cam.a / placed.axisPx - 0.02);
     const to = clamp01((cam.a + Math.max(width, height)) / placed.axisPx + 0.02);
+    const top = topOf(view);
     let count = 0;
     const drawnStrokes: Stroke[] = [];
-    for (const stroke of strokes(placed, from, to)) {
-      const grow = growth(stroke, placed.rule, reveal);
+    for (const stroke of strokes(placed, from, to, gatherOf(placed, cam, view))) {
+      const grow = Math.min(growth(stroke, placed.rule, reveal), traced(placed, stroke, now));
       if (grow <= 0) continue;
-      const a1 = lerp(stroke.a0, stroke.a1, grow);
-      const c1 = lerp(stroke.c0, stroke.c1, grow);
-      const cc = pinned(stroke) ? 0 : cam.c;
-      if (!pinned(stroke) && Math.max(stroke.c0, stroke.c1) - cc < placed.ruler.c1 + 2) continue;
-      const p0 = project({ a: stroke.a0 - cam.a, c: stroke.c0 - cc }, angle, width, height);
+      let a1 = lerp(stroke.a0, stroke.a1, grow);
+      let c1 = lerp(stroke.c0, stroke.c1, grow);
+      let a0 = stroke.a0;
+      let c0 = stroke.c0;
+      const cc = pinned(stroke) ? -top : cam.c;
+      const limit = placed.ruler.c1 + 2 + top + cc;
+      if (!pinned(stroke)) {
+        if (Math.max(c0, c1) < limit) continue;
+        if (c0 < limit) {
+          a0 = lerp(a0, a1, (limit - c0) / (c1 - c0));
+          c0 = limit;
+        } else if (c1 < limit) {
+          a1 = lerp(a0, a1, (limit - c0) / (c1 - c0));
+          c1 = limit;
+        }
+      }
+      const p0 = project({ a: a0 - cam.a, c: c0 - cc }, angle, width, height);
       const p1 = project({ a: a1 - cam.a, c: c1 - cc }, angle, width, height);
       write(count, p0.x, p0.y, p1.x, p1.y, stroke, strokeAlpha(stroke));
       drawnStrokes.push({ ...stroke, a1, c1 });
       count += 1;
+      if (grow < 1 && grow > 0 && stroke.width >= 1.5 && stroke.style !== 1) {
+        write(
+          count,
+          p1.x,
+          p1.y,
+          p1.x + 0.01,
+          p1.y,
+          { ...stroke, width: stroke.width * 2.4 },
+          strokeAlpha(stroke),
+        );
+        count += 1;
+      }
     }
     placeLabels(placed, cam, view, true, reveal);
     lastReach = { farthest: farthest(drawnStrokes), rule: placed.rule, view };
@@ -508,8 +573,8 @@ export const mountStage = async (
       if (alpha <= 0.01) continue;
       const end = other ?? stroke;
       const endCam = other === undefined ? fromCam : toCam;
-      const fc = pinned(stroke) ? 0 : fromCam.c;
-      const ec = pinned(stroke) ? 0 : endCam.c;
+      const fc = pinned(stroke) ? -topOf(from) : fromCam.c;
+      const ec = pinned(stroke) ? -topOf(other === undefined ? from : to) : endCam.c;
       const p0 = project(
         {
           a: lerp(stroke.a0 - fromCam.a, end.a0 - endCam.a, k),
@@ -566,8 +631,8 @@ export const mountStage = async (
       ),
     );
     if (turning === undefined) {
-      surface.draw(buffer.data, drawStill(placedBy, camBy, reveal), width, height, dpr);
-      return moving;
+      surface.draw(buffer.data, drawStill(placedBy, camBy, reveal, now), width, height, dpr);
+      return moving || (trace.id !== '' && now - trace.from < 1500);
     }
     const progress = options.reduced ? 1 : clamp01((now - turning.started) / 1500);
     surface.draw(buffer.data, drawTurn(turning, placedBy, camBy, progress), width, height, dpr);
@@ -747,10 +812,29 @@ export const mountStage = async (
       interactive = on;
       host.tabIndex = on ? 0 : -1;
     },
-    inset: (right, bottom) => {
+    inset: (right, bottom, top = 0) => {
       port.right = right;
       port.bottom = bottom;
+      port.top = top;
       schedule();
+    },
+    trace: (id) => {
+      trace = { id, from: performance.now() };
+      schedule();
+    },
+    locate: (t, id = '') => {
+      if (lastPose === undefined) return { x: 0, y: 0 };
+      const { placed, cam, of } = lastPose;
+      const knot = knotOf(placed);
+      const member = placed.lines.flatMap((line) => line.members).find((each) => each.id === id);
+      const band = placed.bands.find((each) => each.id === id);
+      const across =
+        member?.across ?? (band === undefined ? undefined : (band.box.c0 + band.box.c1) / 2);
+      const a = Math.min(placed.along(t), placed.rule) - cam.a;
+      const c = across === undefined ? placed.ruler.c1 - 6 + topOf(of) : across - cam.c;
+      const ending = t >= END - 1e-9 && member !== undefined ? knot.c - cam.c : c;
+      const point = project({ a, c: ending }, of === 'plumb' ? Math.PI : 0, width, height);
+      return { x: point.x, y: point.y };
     },
     reveal: (on) => {
       revealOn = on && !options.reduced;

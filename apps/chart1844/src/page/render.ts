@@ -1,5 +1,5 @@
 /// <reference types="@webgpu/types" />
-/* oxlint-disable effect/noTernary, effect/noNullish, effect/noAsyncFunction, effect/noGlobals -- the draw path's host adapter: the browser's GPU, WebGL2 and canvas calls answer with promises, null and undefined, and a frame's arithmetic keeps plain ternaries, as the film's draw path does (.oxlintrc.json). */
+/* oxlint-disable effect/noTernary, effect/noNullish, effect/noAsyncFunction, effect/noGlobals, effect/noNewPromise -- the draw path's host adapter: the browser's GPU, WebGL2 and canvas calls answer with promises, null and undefined, and a frame's arithmetic keeps plain ternaries, as the film's draw path does (.oxlintrc.json). */
 
 /** How the chart is drawn on this device. */
 export type DrawKind = 'webgpu' | 'webgl2' | '2d';
@@ -39,7 +39,7 @@ struct O {
   let n = vec2f(-dir.y, dir.x);
   let r = b.x * 0.5 + 1.5 / u.dpr;
   var cap = r;
-  if (b.y > 0.5 && b.y < 1.5) { cap = 0.0; }
+  if ((b.y > 0.5 && b.y < 1.5) || b.y > 3.5) { cap = 0.0; }
   var cs = array<vec2f, 6>(vec2f(0.0, -1.0), vec2f(1.0, -1.0), vec2f(1.0, 1.0), vec2f(0.0, -1.0), vec2f(1.0, 1.0), vec2f(0.0, 1.0));
   let k = cs[vi];
   let along = mix(-cap, L + cap, k.x);
@@ -58,17 +58,21 @@ struct O {
 fn hash(p: vec2f) -> f32 { return fract(sin(dot(p, vec2f(12.9898, 78.233))) * 43758.5453); }
 @fragment fn fs(o: O) -> @location(0) vec4f {
   var x = clamp(o.lp.x, 0.0, o.len);
-  if (o.st > 0.5 && o.st < 1.5) { x = o.lp.x; }
-  let dd = length(vec2f(o.lp.x - x, o.lp.y));
-  let we = max(o.w, 1.0 / u.dpr);
-  var a = clamp((we * 0.5 - dd) * u.dpr + 0.5, 0.0, 1.0) * (o.w / we);
+  if ((o.st > 0.5 && o.st < 1.5) || o.st > 3.5) { x = o.lp.x; }
+  let rough = (hash(floor(o.sp * 0.8)) - 0.5) * 0.3;
+  let dd = length(vec2f(o.lp.x - x, o.lp.y)) + rough * step(1.2, o.w);
+  var sw = 1.0;
+  if (o.st < 0.5 && o.len > 90.0) { sw = 0.5 + 0.5 * smoothstep(0.0, 46.0, x); }
+  let ww = o.w * sw;
+  let we = max(ww, 1.0 / u.dpr);
+  var a = clamp((we * 0.5 - dd) * u.dpr + 0.5, 0.0, 1.0) * (ww / we);
   if (o.st > 0.5 && o.st < 1.5) {
     let v = (o.sp.x - o.sp.y) / 4.0;
     let dist = abs(fract(v) - 0.5) * 4.0 * u.dpr;
     a = a * clamp(0.7 * u.dpr - dist + 0.5, 0.0, 1.0);
   }
   if (o.st > 1.5 && o.st < 2.5) { a = a * step(fract(o.lp.x / 7.0), 0.55); }
-  if (o.st > 2.5) { a = a * step(fract(o.lp.x / 4.0), 0.4); }
+  if (o.st > 2.5 && o.st < 3.5) { a = a * step(fract(o.lp.x / 4.0), 0.4); }
   let grain = 0.82 + 0.18 * hash(floor(o.sp * u.dpr));
   a = a * grain;
   return vec4f(o.col.rgb * o.col.a * a, o.col.a * a);
@@ -87,7 +91,7 @@ void main() {
   vec2 dir = L > 0.0001 ? d / L : vec2(1.0, 0.0);
   vec2 n = vec2(-dir.y, dir.x);
   float r = b.x * 0.5 + 1.5 / u.z;
-  float cap = (b.y > 0.5 && b.y < 1.5) ? 0.0 : r;
+  float cap = ((b.y > 0.5 && b.y < 1.5) || b.y > 3.5) ? 0.0 : r;
   int vi = gl_VertexID;
   vec2 k = vi == 0 ? vec2(0.0, -1.0) : vi == 1 ? vec2(1.0, -1.0) : vi == 2 ? vec2(1.0, 1.0) : vi == 3 ? vec2(0.0, -1.0) : vi == 4 ? vec2(1.0, 1.0) : vec2(0.0, 1.0);
   float along = mix(-cap, L + cap, k.x);
@@ -104,22 +108,90 @@ in vec2 lp; in float len; in float w; in vec4 col; in float st; in vec2 sp;
 out vec4 o;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main() {
-  float x = (st > 0.5 && st < 1.5) ? lp.x : clamp(lp.x, 0.0, len);
-  float dd = length(vec2(lp.x - x, lp.y));
-  float we = max(w, 1.0 / u.z);
-  float a = clamp((we * 0.5 - dd) * u.z + 0.5, 0.0, 1.0) * (w / we);
+  float x = ((st > 0.5 && st < 1.5) || st > 3.5) ? lp.x : clamp(lp.x, 0.0, len);
+  float rough = (hash(floor(sp * 0.8)) - 0.5) * 0.3;
+  float dd = length(vec2(lp.x - x, lp.y)) + rough * step(1.2, w);
+  float sw = (st < 0.5 && len > 90.0) ? 0.5 + 0.5 * smoothstep(0.0, 46.0, x) : 1.0;
+  float ww = w * sw;
+  float we = max(ww, 1.0 / u.z);
+  float a = clamp((we * 0.5 - dd) * u.z + 0.5, 0.0, 1.0) * (ww / we);
   if (st > 0.5 && st < 1.5) {
     float v = (sp.x - sp.y) / 4.0;
     float dist = abs(fract(v) - 0.5) * 4.0 * u.z;
     a *= clamp(0.7 * u.z - dist + 0.5, 0.0, 1.0);
   }
   if (st > 1.5 && st < 2.5) { a *= step(fract(lp.x / 7.0), 0.55); }
-  if (st > 2.5) { a *= step(fract(lp.x / 4.0), 0.4); }
+  if (st > 2.5 && st < 3.5) { a *= step(fract(lp.x / 4.0), 0.4); }
   a *= 0.82 + 0.18 * hash(floor(sp * u.z));
   o = vec4(col.rgb * col.a * a, col.a * a);
 }`;
 
-/** WebGPU's surface, or nothing when the device offers no adapter. */
+/** Settles false when `work` has not settled within `ms`. */
+const within = (work: Promise<boolean>, ms: number): Promise<boolean> =>
+  Promise.race([work, new Promise<boolean>((done) => setTimeout(() => done(false), ms))]);
+
+/**
+ * Whether the device really inks: one segment drawn into a small texture and read back. A
+ * device can hand out an adapter and take every call and still draw nothing (a lost GPU
+ * process); such a device is refused, so the page falls to WebGL2.
+ */
+const gpuDraws = async (
+  device: GPUDevice,
+  pipeline: GPURenderPipeline,
+  bind: GPUBindGroup,
+  uniforms: GPUBuffer,
+  context: GPUCanvasContext,
+): Promise<boolean> => {
+  const side = 8;
+  device.pushErrorScope('validation');
+  const target = context.getCurrentTexture();
+  const segment = new Float32Array(STRIDE);
+  segment.set([0, side / 2, side, side / 2, 4, 0, 0, 0, 0, 1]);
+  const vertices = device.createBuffer({
+    size: segment.byteLength,
+    usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST,
+  });
+  const read = device.createBuffer({
+    size: 256 * side,
+    usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
+  });
+  device.queue.writeBuffer(vertices, 0, segment);
+  device.queue.writeBuffer(uniforms, 0, new Float32Array([target.width, target.height, 1, 0]));
+  const encoder = device.createCommandEncoder();
+  const pass = encoder.beginRenderPass({
+    colorAttachments: [
+      {
+        view: target.createView(),
+        loadOp: 'clear',
+        clearValue: { r: 0, g: 0, b: 0, a: 0 },
+        storeOp: 'store',
+      },
+    ],
+  });
+  pass.setPipeline(pipeline);
+  pass.setBindGroup(0, bind);
+  pass.setVertexBuffer(0, vertices);
+  pass.draw(6, 1);
+  pass.end();
+  encoder.copyTextureToBuffer({ texture: target }, { buffer: read, bytesPerRow: 256 }, [
+    side,
+    side,
+  ]);
+  device.queue.submit([encoder.finish()]);
+  const invalid = await device.popErrorScope();
+  if (invalid !== null) return false;
+  const inked = await within(
+    read.mapAsync(GPUMapMode.READ).then(
+      () =>
+        new Uint8Array(read.getMappedRange()).some((byte, index) => index % 4 === 3 && byte > 0),
+      () => false,
+    ),
+    1500,
+  );
+  vertices.destroy();
+  return inked;
+};
+
 const gpuSurface = async (canvas: HTMLCanvasElement): Promise<Surface | undefined> => {
   const gpu = navigator.gpu;
   if (gpu === undefined) return undefined;
@@ -132,7 +204,12 @@ const gpuSurface = async (canvas: HTMLCanvasElement): Promise<Surface | undefine
   const context = canvas.getContext('webgpu');
   if (context === null) return undefined;
   const format = gpu.getPreferredCanvasFormat();
-  context.configure({ device, format, alphaMode: 'premultiplied' });
+  context.configure({
+    device,
+    format,
+    alphaMode: 'premultiplied',
+    usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
+  });
   const module = device.createShaderModule({ code: WGSL });
   const blend: GPUBlendComponent = {
     srcFactor: 'one',
@@ -171,6 +248,10 @@ const gpuSurface = async (canvas: HTMLCanvasElement): Promise<Surface | undefine
     layout: pipeline.getBindGroupLayout(0),
     entries: [{ binding: 0, resource: { buffer: uniforms } }],
   });
+  if (!(await gpuDraws(device, pipeline, bind, uniforms, context))) {
+    device.destroy();
+    return undefined;
+  }
   let vertices: GPUBuffer | undefined;
   let capacity = 0;
   return {
@@ -240,7 +321,7 @@ const glSurface = (canvas: HTMLCanvasElement): Surface | undefined => {
     gl.vertexAttribPointer(index, 4, gl.FLOAT, false, STRIDE * 4, index * 16);
     gl.vertexAttribDivisor(index, 1);
   }
-  return {
+  const surface: Surface = {
     kind: 'webgl2',
     draw: (data, count, width, height, dpr) => {
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -257,6 +338,15 @@ const glSurface = (canvas: HTMLCanvasElement): Surface | undefined => {
       gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, count);
     },
   };
+  const side = 8;
+  const segment = new Float32Array(STRIDE);
+  segment.set([0, canvas.height - side / 2, side, canvas.height - side / 2, 4, 0, 0, 0, 0, 1]);
+  surface.draw(segment, 1, canvas.width, canvas.height, 1);
+  const read = new Uint8Array(side * side * 4);
+  gl.readPixels(0, 0, side, side, gl.RGBA, gl.UNSIGNED_BYTE, read);
+  if (gl.isContextLost() || !read.some((byte, index) => index % 4 === 3 && byte > 0))
+    return undefined;
+  return surface;
 };
 
 const rgba = (data: Float32Array, at: number) =>
@@ -284,7 +374,7 @@ const flatSurface = (canvas: HTMLCanvasElement): Surface => {
         context.lineWidth = data[at + 4] ?? 1;
         context.strokeStyle = rgba(data, at + 6);
         context.globalAlpha = style === 1 ? 0.35 : 1;
-        context.lineCap = style === 1 ? 'butt' : 'round';
+        context.lineCap = style === 1 || style === 4 ? 'butt' : 'round';
         context.setLineDash(style === 2 ? [4, 3] : style === 3 ? [1.5, 2.5] : []);
         context.stroke();
       }

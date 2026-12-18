@@ -33,6 +33,22 @@ describe.each(['scroll', 'plumb'] as const)('the %s view', (view) => {
     ).toEqual(drawn.filter((id) => !placed.bands.some((band) => band.id === id)).toSorted());
   });
 
+  test.each(sizes)(
+    'every band is named whole, between creation and the rule, at $width wide',
+    (size) => {
+      const placed = layout(entries, { view, ...size });
+      const cut = placed.bands
+        .filter(
+          (band) =>
+            band.labelBox.a1 - band.labelBox.a0 < band.label.length * placed.font * 0.6 ||
+            band.labelBox.a0 < placed.start - 1e-6 ||
+            band.labelBox.a1 > placed.rule + 1e-6,
+        )
+        .map((band) => band.id);
+      expect(cut).toEqual([]);
+    },
+  );
+
   test.each(sizes)('no label or chip runs past the 1844 rule at $width wide', (size) => {
     const placed = layout(entries, { view, ...size });
     const past = placed.lines.flatMap((line) =>

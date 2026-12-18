@@ -12,6 +12,7 @@ export interface Frame {
 export interface Viewport {
   readonly width: number;
   readonly height: number;
+  readonly top: number;
   readonly right: number;
   readonly bottom: number;
 }
@@ -46,8 +47,11 @@ export const approach = (from: Frame, to: Frame, dt: number): Frame => {
 
 /** How far a view must be drawn out for a frame, given its layout at zoom 1. */
 export const zoomFor = (base: Layout, frame: Frame, port: Viewport): number => {
-  if (base.view === 'scroll') return Math.min(4000, Math.max(1, 1 / frame.span));
-  const length = Math.max(200, port.height - port.bottom - 60);
+  if (base.view === 'scroll') {
+    const strip = Math.max(160, base.axisPx - port.right);
+    return Math.min(4000, Math.max(0.2, strip / (frame.span * base.axisPx)));
+  }
+  const length = Math.max(200, port.height - port.top - port.bottom - 60);
   return Math.min(4000, Math.max(1, length / (frame.span * base.axisPx)));
 };
 
@@ -61,11 +65,14 @@ export interface Pose {
 export const poseFor = (placed: Layout, frame: Frame, port: Viewport): Pose => {
   const along = frame.u0 * placed.axisPx;
   if (placed.view === 'scroll') {
-    const room = port.height - port.bottom;
-    const c = Math.min(Math.max(0, frame.c - room / 2), Math.max(0, placed.across + 24 - room));
-    return { a: Math.min(along, placed.axisPx * (1 - frame.span)), c };
+    const room = port.height - port.top - port.bottom - placed.ruler.c1;
+    const c = Math.min(
+      Math.max(0, frame.c - placed.ruler.c1 - room / 2),
+      Math.max(0, placed.across + 24 - room - placed.ruler.c1),
+    );
+    return { a: along, c: c - port.top };
   }
   const room = port.width - port.right;
   const c = Math.min(Math.max(0, frame.c - room / 2), Math.max(0, placed.across + 12 - room));
-  return { a: Math.max(0, along), c };
+  return { a: Math.max(0, along) - port.top, c };
 };
