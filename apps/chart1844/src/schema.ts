@@ -268,3 +268,67 @@ export type ChartImage = typeof ChartImage.Type;
 
 /** `sources/charts/manifest.json`: every chart image the elements are placed on. */
 export const ChartManifest = Schema.fromJsonString(Schema.Array(ChartImage));
+
+/**
+ * How a pioneer places one event to come against another: `before` or `after` it, `during`
+ * it, or the two told with no order between them (`order not stated`).
+ */
+export const Relation = Schema.Literals(['before', 'after', 'during', 'order not stated']);
+export type Relation = typeof Relation.Type;
+
+/** What a pioneer says of where an event stands to another, held to the words that say it. */
+export const Bearing = Schema.Struct({
+  relation: Relation,
+  event: Schema.String,
+  by: Schema.String,
+  note: Schema.String,
+  quotes: Schema.Array(Quote),
+});
+export type Bearing = typeof Bearing.Type;
+
+/**
+ * An event the pioneers taught was still to come after 1844. It carries no year, date or
+ * span: the page reckons no time after 1844. `order` is its place in the page's reading
+ * order; only its bearings say what a pioneer stated of the order. `growsFrom` names the
+ * periods, witnesses and chart elements it grows out of.
+ */
+export const ToComeEvent = Schema.Struct({
+  id: Schema.String,
+  title: Schema.String,
+  order: Schema.Int.check(Schema.isGreaterThan(0)),
+  bearings: Schema.Array(Bearing),
+  scriptures: Schema.Array(Scripture),
+  quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
+  growsFrom: Schema.Array(Schema.String),
+  standing: Schema.optional(Standing),
+  depth: Depth,
+});
+export type ToComeEvent = typeof ToComeEvent.Type;
+
+/**
+ * What one source says to a question: it bears the premise out (`supported`), says
+ * otherwise (`contradicted`), or was searched and says nothing to it (`not found`).
+ * `beside` holds words near the question that neither bear it out nor deny it.
+ */
+export const Finding = Schema.Struct({
+  by: Schema.String,
+  verdict: Schema.Literals(['supported', 'contradicted', 'not found']),
+  summary: Schema.String,
+  for: Schema.Array(Quote),
+  against: Schema.Array(Quote),
+  beside: Schema.Array(Quote),
+  searched: Schema.optional(Schema.String),
+});
+export type Finding = typeof Finding.Type;
+
+/** A question the owner put about the events to come, answered from the sources alone. */
+export const Question = Schema.Struct({
+  id: Schema.String,
+  question: Schema.String,
+  premise: Schema.String,
+  answer: Schema.String,
+  scriptures: Schema.Array(Scripture),
+  findings: Schema.Array(Finding).check(Schema.isMinLength(1)),
+  depth: Depth,
+});
+export type Question = typeof Question.Type;

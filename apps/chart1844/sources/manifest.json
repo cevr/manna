@@ -24,7 +24,7 @@
     "url": "https://egwwritings.org/read?panels=p1648",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 10
+    "paragraphs": 12
   },
   {
     "file": "corpus/signs-1843.txt",
@@ -123,7 +123,7 @@
     "url": "https://egwwritings.org/read?panels=p973",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "corpus/ajb.txt",
@@ -150,7 +150,7 @@
     "url": "https://egwwritings.org/read?panels=p1641",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 6
+    "paragraphs": 7
   },
   {
     "file": "corpus/review-1856-smith.txt",
@@ -213,7 +213,7 @@
     "url": "https://egwwritings.org/read?panels=p1615",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "corpus/jeo.txt",
@@ -222,7 +222,7 @@
     "url": "https://egwwritings.org/read?panels=p1149",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 3
   },
   {
     "file": "corpus/lifin.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 5
+    "paragraphs": 21
   },
   {
     "file": "corpus/pff3.txt",
@@ -258,7 +258,7 @@
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 14
+    "paragraphs": 46
   },
   {
     "file": "corpus/present-truth.txt",
@@ -267,7 +267,7 @@
     "url": "https://egwwritings.org/read?panels=p517",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "corpus/review-egw.txt",
@@ -303,7 +303,7 @@
     "url": "https://egwwritings.org/read?panels=p28",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 2
+    "paragraphs": 8
   },
   {
     "file": "corpus/review-1850.txt",
@@ -333,12 +333,102 @@
     "paragraphs": 1
   },
   {
+    "file": "corpus/sdp.txt",
+    "work": "sdp",
+    "title": "The Story of Daniel the Prophet",
+    "url": "https://egwwritings.org/read?panels=p1236",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 7
+  },
+  {
+    "file": "corpus/ssp.txt",
+    "work": "ssp",
+    "title": "The Story of the Seer of Patmos",
+    "url": "https://egwwritings.org/read?panels=p1237",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 4
+  },
+  {
+    "file": "corpus/cis.txt",
+    "work": "cis",
+    "title": "The Cross and its Shadow",
+    "url": "https://egwwritings.org/read?panels=p1127",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 4
+  },
+  {
+    "file": "corpus/slh.txt",
+    "work": "slh",
+    "title": "Sanctification: or, Living Holiness",
+    "url": "https://egwwritings.org/read?panels=p1024",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/awlf.txt",
+    "work": "awlf",
+    "title": "A Word to the “Little Flock”",
+    "url": "https://egwwritings.org/read?panels=p1998",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/pp.txt",
+    "work": "pp",
+    "title": "Patriarchs and Prophets",
+    "url": "https://egwwritings.org/read?panels=p84",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ltms-5.txt",
+    "work": "ltms-5",
+    "title": "Letters and Manuscripts — Volume 5 (1887-1888)",
+    "url": "https://egwwritings.org/read?panels=p14055",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/review-1851.txt",
+    "work": "review-1851",
+    "title": "The Advent Review, and Sabbath Herald, vol. 2",
+    "url": "https://egwwritings.org/read?panels=p1646",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1858-smith.txt",
+    "work": "review-1858-smith",
+    "title": "Advent Review, and Sabbath Herald, vol. 12",
+    "url": "https://egwwritings.org/read?panels=p1691",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/pff4.txt",
+    "work": "pff4",
+    "title": "The Prophetic Faith of Our Fathers, vol. 4",
+    "url": "https://egwwritings.org/read?panels=p1583",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-18",
+    "paragraphs": 4
+  },
+  {
     "file": "kjv.txt",
     "work": "kjv",
     "title": "The Holy Bible, King James Version",
     "url": "manna:verse",
     "via": "manna verse --json, the KJV of manna's bible.db",
     "retrieved": "2026-12-18",
-    "paragraphs": 91
+    "paragraphs": 136
   }
 ]

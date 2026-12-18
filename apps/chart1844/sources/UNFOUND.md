@@ -15,3 +15,14 @@ Each claim below was looked for and not found in the committed sources or the ma
 - **The words of the 1850 chart under the holder's watermark.** The scan in hand (Center for Adventist Research) is watermarked over its lower right; those words are read from the 2015 reprint's text (sundaylaw.com, not committed) and marked "(reprint)" in `sources/charts/1850.transcription.md`.
 - **The basis of the year 1837 printed beside the first angel on the 1850 chart.** The chart gives none; the nearest source in hand is Bates's "winter of 1837-8" (ARSH December 1850, page 21.9).
 - **The seven churches, the seven seals, the 6000 years, the jubilee and the two witnesses on either chart.** Neither chart draws them; the data gives the churches and seals Miller's and Uriah Smith's dates with `charts: []`.
+
+## The events to come and the questions
+
+- **James White's editorials "Unfulfilled Prophecy" (Review and Herald, November 29, 1877, page 172) and "Where Are We?" (October 3, 1878, page 116).** The corpus holds no Review of those years. The data quotes both from Froom (PFF4 1066.6-1067.5). The 1877 words were compared with the scanned page at documents.adventistarchives.org (RH18771129-V50-22.pdf) and agree; the scan's OCR is not committed.
+- **Imprint years of Haskell's The Story of Daniel the Prophet, The Story of the Seer of Patmos and The Cross and Its Shadow.** The corpus copies print none; the years usually given (1901, 1905, 1914) are not shown by the sources in hand, so the works carry no year.
+- **That the "Bro. Nichols" of the Review letter of September 2, 1851 is Otis Nichols.** The letter is headed only "[From Bro. Nichols.]".
+- **Ellen White on Turkey or the king of the north of Daniel 11:45.** None found by full-text search of her books.
+- **A length of the seven last plagues in Ellen White, Andrews, Bates or Loughborough.** Ellen White says the time of trouble will be shortened (GC88 630.2); Andrews repeats "in one day" (TAR 17.2); Bates in 1847 took the plagues to be already falling (BP2 93.4); Loughborough's Great Second Advent Movement gives none.
+- **Any pioneer after 1844 setting the coming on the fifteenth day of the seventh month.** None found. The fifteenth day is named for the advent only in Miller's letter of October 1844 (HST October 16, 1844, page 88.17); Snow set the tenth day (TRMC August 22, 1844, page 4.3).
+- **Smith or Haskell on Satan personating Christ, the shaking, the death decree or Jacob's trouble.** Not found in the passages searched; those events rest on Ellen White.
+- **The author of the Review serial "The Day of the Lord" (September 11, 1856), which makes the feast of tabernacles follow the third angel's message.** No byline in the corpus copy, so the data does not quote it.
