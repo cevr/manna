@@ -371,9 +371,15 @@ const glPlate = (canvas: HTMLCanvasElement, image: ImageBitmap): PlateSurface | 
   };
 };
 
-/** The 2D canvas's plate: the scan drawn under the camera, a shadow under each sheet and a pool of light. */
-const flatPlate = (canvas: HTMLCanvasElement, image: ImageBitmap): PlateSurface => {
+/**
+ * The 2D canvas's plate: the scan drawn under the camera from the smallest of its halvings that
+ * still fills the sheet, a shadow under each sheet (cast by a plain rectangle, which is cheap) and a
+ * pool of light.
+ */
+const flatPlate = (canvas: HTMLCanvasElement, levels: ReadonlyArray<ImageBitmap>): PlateSurface => {
   const context = canvas.getContext('2d');
+  const levelFor = (pixels: number) =>
+    levels.findLast((level) => level.width >= pixels) ?? levels[0];
   return {
     kind: '2d',
     draw: (frame) => {
@@ -390,17 +396,19 @@ const flatPlate = (canvas: HTMLCanvasElement, image: ImageBitmap): PlateSurface 
       context.shadowColor = 'rgba(40, 28, 12, 0.45)';
       context.shadowBlur = 24;
       context.shadowOffsetY = 10;
-      for (const rect of Option.toArray(frame.second)) {
+      for (const rect of [...Option.toArray(frame.second), ...Option.toArray(frame.first)]) {
         const r = at(rect);
         context.fillStyle = '#ede2c9';
         context.fillRect(r.x, r.y, r.w, r.h);
       }
+      context.restore();
       for (const rect of Option.toArray(frame.first)) {
         const r = at(rect);
+        const level = levelFor(r.w * dpr);
+        if (level === undefined) continue;
         context.imageSmoothingQuality = 'high';
-        context.drawImage(image, r.x, r.y, r.w, r.h);
+        context.drawImage(level, r.x, r.y, r.w, r.h);
       }
-      context.restore();
       const light = context.createRadialGradient(
         width * 0.35,
         height * 0.2,
@@ -437,7 +445,8 @@ const darkNow = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
 const easeInOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 
 /**
- * Mounts the plate on `host`: a canvas the sheets are drawn on, and `world`, the layer the
+ * Mounts the plate on `host`, the scan loaded as an image (so a page that may show images but not
+ * fetch them still has it): a canvas the sheets are drawn on, and `world`, the layer the
  * boxes and the 1850 redrawing ride on, moved with the camera (1000 CSS pixels to a sheet's height).
  */
 export const mountPlate = async (
@@ -445,8 +454,11 @@ export const mountPlate = async (
   world: HTMLElement,
   options: { readonly draw: DrawKind | 'auto'; readonly reduced: boolean; readonly sheets: Sheets },
 ): Promise<Plate> => {
-  const response = await fetch(scanUrl);
-  const image = await createImageBitmap(await response.blob());
+  const scan = new Image();
+  scan.decoding = 'async';
+  scan.src = scanUrl;
+  await scan.decode();
+  const image = await createImageBitmap(scan);
   const made = (): HTMLCanvasElement => {
     host.querySelector('canvas')?.remove();
     const canvas = document.createElement('canvas');
@@ -464,7 +476,7 @@ export const mountPlate = async (
   }
   if (surface === undefined) {
     canvas = made();
-    surface = flatPlate(canvas, image);
+    surface = flatPlate(canvas, await levelsOf(image));
   }
   const drawn: PlateSurface = surface;
   let sheets = options.sheets;
