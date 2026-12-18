@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noAsyncFunction, eslint/no-await-in-loop, effect/noTestLifecycleHooks -- a browser harness, a host boundary: it serves the built page and reads every box Chromium lays out through Playwright's promises, one browser for the file and one page for each size, as test/browser.slow.test.ts does. */
+/* oxlint-disable effect/noAsyncFunction, effect/noTestLifecycleHooks -- a browser harness, a host boundary: it serves the built page and reads every box Chromium lays out through Playwright's promises, one browser for the file and one page for each size, as test/browser.slow.test.ts does. */
 
 /**
  * No two things on the screen lie on each other. In every scene of the guided reckoning and in

@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noAsyncFunction, effect/noTernary, effect/noNullish, effect/noGlobals, effect/noNewPromise -- a browser harness, a host boundary: it reads the boxes Chromium lays out, which answer with null, through Playwright's promises. */
+/* oxlint-disable effect/noAsyncFunction, effect/noTernary, effect/noNullish, effect/noNewPromise -- a browser harness, a host boundary: it reads the boxes Chromium lays out, which answer with null, through Playwright's promises. */
 
 import type { Page } from '@playwright/test';
 
