@@ -14,11 +14,11 @@
  * chords off it turns chords on. A hold (`HOLD`, 350 ms, within `SLOP`
  * points) with chords on, on a hymn with a printed key, opens the KEY wheel
  * out of the button (`KeyWheel`), the button ringed as its hub; the finger
- * slides to Key ♭, Key ♯, Reset or Chords off and lets go to do it, a
- * `choose` tick as it enters each; otherwise a hold turns chords on or off.
- * At the hold the button springs back out (`SPRING_OUT`), or with Reduce
- * Motion lets go on `LET_GO`. The Tuner, offered only on a device with the
- * tuner's ear, is one3-hy-native's: no ear is offered here yet (`EAR`).
+ * slides to the Tuner (on a device with the tuner's ear, `available`), Key
+ * ♭, Key ♯, Reset or Chords off and lets go to do it, a `choose` tick as it
+ * enters each; otherwise a hold turns chords on or off. At the hold the
+ * button springs back out (`SPRING_OUT`), or with Reduce Motion lets go on
+ * `LET_GO`. The Tuner closes the dials and opens the tuner over the page.
  *
  * Over the bar (`KeyOverlay`): while the dials are open a press on the page
  * over the bar closes them (a backdrop hidden from assistive technology),
@@ -30,6 +30,7 @@
  */
 
 import { Option } from 'effect';
+import { useRouter } from 'one';
 import { Gestures, useGesture } from 'one/gestures';
 import { useDerive, useValue, type Value, Values } from 'one/values';
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -52,6 +53,7 @@ import {
 } from '~/player/wheel';
 import { drawnAfter, type Shown, type WheelDrawn } from '~/player/wheeldrawn';
 import { FADE } from '~/player/wheelmotion';
+import { available } from '~/tuner/native';
 
 import { KeyButton, LET_GO, type Press } from '../player/KeyButton';
 import { useReducedMotion } from '../player/motion';
@@ -69,9 +71,6 @@ const NO_PAGE = 0;
 /** The dials' panel's inset from the screen's sides, and its gap over the bar's top, in points. */
 const SIDE = 12;
 const PANEL_GAP = 10;
-
-/** Whether the device has the tuner's ear, so the wheel offers the Tuner: the tuner is one3-hy-native's. */
-export const EAR = false;
 
 /**
  * The spring-out at the hold: 0.35 s, bounce 0.3, from the press's depth at
@@ -139,6 +138,7 @@ export function KeyControl({
   const { printed, state } = bound;
   const reduced = useReducedMotion();
   const cue = useCue();
+  const router = useRouter();
   const scale = useValue(1);
   const held = useRef(false);
   const press: Press = { scale, held };
@@ -159,7 +159,10 @@ export function KeyControl({
       pick(now.current.reduced, Values.timing(1, LET_GO), Values.spring(1, SPRING_OUT)),
     );
   };
-  const choose = (item: Item) => now.current.bound.send(eventOf(item));
+  const choose = (item: Item) => {
+    now.current.bound.send(eventOf(item));
+    if (item === 'tuner') router.push('/tuner');
+  };
   const run = (out: Out) =>
     Out.$match(out, {
       Tap: () => now.current.bound.send(ThumbEvent.Tap()),
@@ -196,7 +199,7 @@ export function KeyControl({
   const clock = () => performance.now();
   const setup = () => ({
     wheel: now.current.bound.state.chords && Option.isSome(now.current.bound.printed),
-    ear: EAR,
+    ear: available,
     origin: { x: ORIGIN_X, y: now.current.room.key.screenY },
   });
   const hold = useGesture(
@@ -249,7 +252,7 @@ export function KeyControl({
     <div ref={box} style={{ display: 'flex' }}>
       {keyActions({
         offered: state.chords && Option.isSome(printed),
-        ear: EAR,
+        ear: available,
         chords: state.chords,
         run: choose,
         children: (

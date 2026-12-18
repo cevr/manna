@@ -17,6 +17,7 @@ import { Stack, useSystemScheme } from 'one';
 
 import { theme } from '~/theme';
 
+import { Feel } from '../feel/Feel';
 import { Finding } from '../find/Finding';
 import { LivePlayer } from '../player/live';
 import { BarRoom, PlayerBar } from '../player/Bar';
@@ -26,6 +27,7 @@ import { hymnOptions } from './hymnOptions';
 import { schemeShowing } from './scheme';
 import { Shell } from './Shell';
 import { aboutScreen, chordScreen, settingsScreen } from '../settings/screens';
+import { tunerScreen } from '../tuner/screen';
 
 function Screens() {
   const roles = theme[schemeShowing(useAtomValue(settings.appearance), useSystemScheme())];
@@ -40,6 +42,7 @@ function Screens() {
       <Stack.Screen name="settings" options={settingsScreen} />
       <Stack.Screen name="about" options={aboutScreen} />
       <Stack.Screen name="chord" options={chordScreen} />
+      <Stack.Screen name="tuner" options={tunerScreen} />
     </Stack>
   );
 }
@@ -57,22 +60,24 @@ export function App() {
   return (
     <RegistryProvider>
       <Shell>
-        <LivePlayer>
-          <div style={column}>
-            <Finding
-              bar={
-                <>
-                  <BarRoom />
-                  <PlayerBar />
-                </>
-              }
-            >
-              <div style={column}>
-                <Screens />
-              </div>
-            </Finding>
-          </div>
-        </LivePlayer>
+        <Feel>
+          <LivePlayer>
+            <div style={column}>
+              <Finding
+                bar={
+                  <>
+                    <BarRoom />
+                    <PlayerBar />
+                  </>
+                }
+              >
+                <div style={column}>
+                  <Screens />
+                </div>
+              </Finding>
+            </div>
+          </LivePlayer>
+        </Feel>
       </Shell>
     </RegistryProvider>
   );

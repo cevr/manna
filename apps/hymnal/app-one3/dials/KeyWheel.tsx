@@ -27,6 +27,7 @@ import { poseOn, type WheelDrawn } from '~/player/wheeldrawn';
 import { backdropAt, enterEnd, exitEnd } from '~/player/wheelmotion';
 
 import { pick } from '../player/pick';
+import { TunerMark } from '../tuner/TunerMark';
 import { useCappedTextSize } from '../ui/textSize';
 
 /** How far a word may grow with the reader's text size and stay on one line in its pill. */
@@ -255,6 +256,7 @@ function Pill({ item, lit }: { readonly item: Item; readonly lit: boolean }) {
         ),
       }}
     >
+      {item === 'tuner' && <TunerMark tint={pick(lit, 'var(--onButton)', 'var(--ink)')} />}
       <span
         style={{
           fontSize: size,

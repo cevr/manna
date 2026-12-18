@@ -49,7 +49,10 @@ export default {
     reactNative: false,
     app: {
       ios: { bundleId, deploymentTarget: '17.0' },
-      audio: { background: true },
+      audio: {
+        background: true,
+        microphone: 'Hymnal listens to your guitar to tune it. Nothing is recorded or kept.',
+      },
     },
   },
 } satisfies OneProjectOptions;

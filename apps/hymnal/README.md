@@ -33,6 +33,23 @@ development profile at the run (`HYMNAL_DEVICE`, `HYMNAL_TEAM_ID`,
 `HYMNAL_PROFILE` override each); the build number is the commit count. The
 phone must be unlocked for the install.
 
+Its Swift (`native/tuner`, `native/feel`) compiles only with the Xcode
+whose compilers One 3.2.1's runtime names, 27.2 (One 3.2.1 to 3.10 refuse
+any other; 3.11 fails on any Swift). `build:app-one3:ios` and
+`build:app-one3:device` run under `scripts/one3-xcode.sh`, which sets
+`DEVELOPER_DIR` to `/Applications/Xcode-27.2.0.app` when that Xcode is
+installed and no `DEVELOPER_DIR` is set, else leaves the selected Xcode;
+once 27.2 is the selected Xcode it changes nothing.
+
+On One 3 the tuner is `app-one3/tuner/Tuner.tsx` at `/tuner`, a
+full-screen modal over the shared session, focus and pitch
+(`src/tuner`), opened from the KEY wheel's Tuner, Settings' `Tuner` row and
+the chord sheet's `Tuner` button where the device has the ear. A
+`?feed=A2:-12` link feeds it a tone only where the app's documents hold
+`hymnal-tuner-feed` (`tuner/feed.ios.ts`), which only the simulator drive
+writes (`tools/ios-steps/one3-hy-native.ts`, `IOS_PILOT_STEPS=tuner`). The
+Feel (haptics, and the voice through `Voice.swift`) is `app-one3/feel/Feel.tsx`.
+
 ## The reader
 
 One screen and a stack: the home screen lists all 695 hymns, number and
