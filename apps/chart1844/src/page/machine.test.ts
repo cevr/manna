@@ -79,7 +79,7 @@ describe('the view machine', () => {
         ViewEvent.Show({ view: 'chart' }),
         ViewEvent.Show({ view: 'plumb' }),
       ]);
-      expect(left.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 1 }));
+      expect(left.finalState).toEqual(ViewState.Exploring({ view: 'plumb' }));
     }),
   );
 
@@ -88,5 +88,33 @@ describe('the view machine', () => {
       const result = yield* simulate(viewMachine({ steps: 5, view: 'plumb', step: 3 }), []);
       expect(result.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 3 }));
     }),
+  );
+
+  it.effect(
+    'leaving the tour for the chart leaves its scene: the chart is explored, never toured',
+    () =>
+      Effect.gen(function* () {
+        const shown = yield* simulate(chart, [
+          ViewEvent.Goto({ step: 5 }),
+          ViewEvent.Show({ view: 'chart' }),
+        ]);
+        expect(shown.finalState).toEqual(ViewState.Exploring({ view: 'chart' }));
+        const turning = yield* simulate(chart, [
+          ViewEvent.Goto({ step: 5 }),
+          ViewEvent.Toggle,
+          ViewEvent.Show({ view: 'chart' }),
+        ]);
+        expect(turning.finalState).toEqual(ViewState.Exploring({ view: 'chart' }));
+        const opened = yield* simulate(
+          viewMachine({ steps: 5, view: 'chart', step: 5, axis: 'plumb' }),
+          [],
+        );
+        expect(opened.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 5 }));
+        const begun = yield* simulate(viewMachine({ steps: 5, view: 'chart', axis: 'plumb' }), [
+          ViewEvent.Explore,
+          ViewEvent.Begin,
+        ]);
+        expect(begun.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 1 }));
+      }),
   );
 });

@@ -44,6 +44,8 @@ export interface ViewOptions {
   readonly steps: number;
   readonly view: View;
   readonly step?: number;
+  /** The axis view a tour asked from the chart is followed on. */
+  readonly axis?: View;
 }
 
 /** The page's view machine: the opening, the tour's steps 1..`steps`, free exploring, and the turn between views. */
@@ -51,13 +53,18 @@ export const viewMachine = (options: ViewOptions) => {
   const last = Math.max(1, options.steps);
   const clampStep = (step: number) => Math.min(last, Math.max(1, step));
   const first = options.step ?? 0;
+  const toured = (view: View): View => {
+    if (onTheAxis(view)) return view;
+    return options.axis ?? 'scroll';
+  };
   const opening = (): ViewState => {
-    if (first > 0) return ViewState.Touring({ view: options.view, step: clampStep(first) });
+    if (first > 0) return ViewState.Touring({ view: toured(options.view), step: clampStep(first) });
     return ViewState.Opening({ view: options.view });
   };
   const initial = opening();
   const land = (mode: typeof Mode.Type, view: View, step: number): ViewState => {
-    if (mode === 'Touring') return ViewState.Touring({ view, step });
+    if (mode === 'Touring' && onTheAxis(view)) return ViewState.Touring({ view, step });
+    if (mode === 'Touring') return ViewState.Exploring({ view });
     if (mode === 'Exploring') return ViewState.Exploring({ view });
     return ViewState.Opening({ view });
   };
@@ -67,13 +74,13 @@ export const viewMachine = (options: ViewOptions) => {
   };
   return Machine.make({ state: ViewState, event: ViewEvent, initial })
     .on(ViewState.Opening, ViewEvent.Begin, ({ state }) =>
-      ViewState.Touring({ view: state.view, step: 1 }),
+      ViewState.Touring({ view: toured(state.view), step: 1 }),
     )
     .on(ViewState.Opening, ViewEvent.Explore, ({ state }) =>
       ViewState.Exploring({ view: state.view }),
     )
     .on(ViewState.Opening, ViewEvent.Goto, ({ state, event }) =>
-      ViewState.Touring({ view: state.view, step: clampStep(event.step) }),
+      ViewState.Touring({ view: toured(state.view), step: clampStep(event.step) }),
     )
     .on(ViewState.Opening, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Opening', 0))
     .on(ViewState.Opening, ViewEvent.Show, ({ event }) => ViewState.Opening({ view: event.view }))
@@ -85,20 +92,20 @@ export const viewMachine = (options: ViewOptions) => {
       return ViewState.Touring({ view: state.view, step: state.step - 1 });
     })
     .on(ViewState.Touring, ViewEvent.Goto, ({ state, event }) =>
-      ViewState.Touring({ view: state.view, step: clampStep(event.step) }),
+      ViewState.Touring({ view: toured(state.view), step: clampStep(event.step) }),
     )
     .on(ViewState.Touring, ViewEvent.Explore, ({ state }) =>
       ViewState.Exploring({ view: state.view }),
     )
     .on(ViewState.Touring, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Touring', state.step))
     .on(ViewState.Touring, ViewEvent.Show, ({ state, event }) =>
-      ViewState.Touring({ view: event.view, step: state.step }),
+      land('Touring', event.view, state.step),
     )
     .on(ViewState.Exploring, ViewEvent.Begin, ({ state }) =>
-      ViewState.Touring({ view: state.view, step: 1 }),
+      ViewState.Touring({ view: toured(state.view), step: 1 }),
     )
     .on(ViewState.Exploring, ViewEvent.Goto, ({ state, event }) =>
-      ViewState.Touring({ view: state.view, step: clampStep(event.step) }),
+      ViewState.Touring({ view: toured(state.view), step: clampStep(event.step) }),
     )
     .on(ViewState.Exploring, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Exploring', 0))
     .on(ViewState.Exploring, ViewEvent.Show, ({ event }) =>
