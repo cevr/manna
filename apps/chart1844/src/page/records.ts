@@ -1,8 +1,16 @@
-import { Option } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
 import { periods, witnesses, works } from '../data/index.ts';
-import type { Period, Quote, Scripture, Witness } from '../schema.ts';
-import { chartElements, type ChartElement, type ElementGroup } from './elements.ts';
+import { chartElements } from '../data/charts/index.ts';
+import type {
+  ChartElement,
+  ElementGroup,
+  ElementNote,
+  Period,
+  Quote,
+  Scripture,
+  Witness,
+} from '../schema.ts';
 import { END, instant, yearLabel } from './time.ts';
 
 /**
@@ -54,7 +62,8 @@ export interface Entry {
   readonly arithmetic: Option.Option<Period['arithmetic']>;
   readonly period: Option.Option<Period>;
   readonly cited: ReadonlyArray<Cited>;
-  readonly draft: boolean;
+  readonly element: Option.Option<ChartElement>;
+  readonly notes: ReadonlyArray<ElementNote>;
 }
 
 /** The name a reckoner goes by on the chart: a surname, or initials signed as initials. */
@@ -146,7 +155,8 @@ const fromPeriod = (period: Period): Entry => {
     arithmetic: Option.some(period.arithmetic),
     period: Option.some(period),
     cited: citedOf(quotes, Option.some(printed)),
-    draft: false,
+    element: Option.none(),
+    notes: [],
   };
 };
 
@@ -173,54 +183,68 @@ const fromWitness = (witness: Witness): Entry => ({
   arithmetic: Option.none(),
   period: Option.none(),
   cited: citedOf(witness.quotes, Option.none()),
-  draft: false,
+  element: Option.none(),
+  notes: [],
 });
 
-const fromElement =
-  (draft: boolean) =>
-  (element: ChartElement): Entry => {
-    const span = Option.map(Option.fromUndefinedOr(element.span), ({ start, end }) => ({
-      start: instant(start),
-      end: Math.min(END, instant(end)),
-    }));
-    return {
-      id: element.id,
-      kind: 'element',
-      title: element.title,
-      hand: handOfCharts(element.charts),
-      family: element.id,
-      familyLabel: element.title,
-      mark: element.charts.map((chart) => `the ${chart} chart`).join(', '),
-      group: Option.some(element.group),
-      span,
-      from: Option.match(span, { onNone: () => '', onSome: (s) => yearLabel(s.start) }),
-      to: Option.match(span, { onNone: () => '', onSome: (s) => yearLabel(s.end) }),
-      line: element.depth.line,
-      paragraph: element.depth.paragraph,
-      argument: element.depth.argument,
-      quotes: element.quotes,
-      scriptures: element.scriptures,
-      who: element.charts.map((chart) => `the ${chart} chart`).join(', '),
-      printed: Option.none(),
-      standing: Option.none(),
-      arithmetic: Option.none(),
-      period: Option.none(),
-      cited: citedOf(element.quotes, Option.none()),
-      draft,
-    };
-  };
+/** Who an element is: the charts that draw it, or, on neither chart, whose dating it gives. */
+const whoOf = (element: ChartElement): string => {
+  if (element.charts.length > 0)
+    return element.charts.map((chart) => `the ${chart} chart`).join(' and ');
+  return Option.match(
+    Arr.findFirst(element.notes, (note) => note.kind === 'later'),
+    {
+      onSome: (later) => `On neither chart. ${later.text}`,
+      onNone: () =>
+        `On neither chart; dated by ${[...new Set(element.quotes.map((quote) => quote.by))].join('; ')}`,
+    },
+  );
+};
 
-const elements = chartElements();
+const markOf = (element: ChartElement): string => {
+  if (element.charts.length === 0) return 'on neither chart';
+  return element.charts.join(' · ');
+};
+
+const fromElement = (element: ChartElement): Entry => {
+  const span = Option.map(Option.fromUndefinedOr(element.span), ({ start, end }) => ({
+    start: instant(start),
+    end: Math.min(END, instant(end)),
+  }));
+  return {
+    id: element.id,
+    kind: 'element',
+    title: element.title,
+    hand: handOfCharts(element.charts),
+    family: element.id,
+    familyLabel: element.title,
+    mark: markOf(element),
+    group: Option.some(element.group),
+    span,
+    from: Option.match(span, { onNone: () => '', onSome: (s) => yearLabel(s.start) }),
+    to: Option.match(span, { onNone: () => '', onSome: (s) => yearLabel(s.end) }),
+    line: element.depth.line,
+    paragraph: element.depth.paragraph,
+    argument: element.depth.argument,
+    quotes: element.quotes,
+    scriptures: element.scriptures,
+    who: whoOf(element),
+    printed: Option.none(),
+    standing: Option.none(),
+    arithmetic: Option.none(),
+    period: Option.none(),
+    cited: citedOf(element.quotes, Option.none()),
+    element: Option.some(element),
+    notes: element.notes,
+  };
+};
 
 /** Every record the page shows: the periods, the witnesses and the chart elements. */
 export const entries: ReadonlyArray<Entry> = [
   ...periods.map(fromPeriod),
   ...witnesses.map(fromWitness),
-  ...elements.elements.map(fromElement(elements.draft)),
+  ...chartElements.map(fromElement),
 ];
-
-/** Whether the chart elements on the page are draft placeholders. */
-export const elementsAreDraft = elements.draft;
 
 /** A record by its id. */
 export const entryById = (id: string): Option.Option<Entry> =>

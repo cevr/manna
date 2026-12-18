@@ -4,7 +4,7 @@ import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
 import type { Accessor } from 'solid-js';
 
-import type { Quote, Scripture } from '../schema.ts';
+import type { ChartElement, ElementNote, Quote, Scripture } from '../schema.ts';
 import { HANDS, workOf, type Depth, type Entry } from './records.ts';
 import { paragraphUrl, sourceParagraph } from './sources-browser.ts';
 import { DEPTHS } from './url.ts';
@@ -23,6 +23,35 @@ const VERDICT = {
   dropped: 'Dropped',
   unrevisited: 'Not taken up again',
 } as const satisfies Record<string, string>;
+
+const NOTE_KIND = {
+  differs: 'The chart differs.',
+  changed: 'Changed in 1850.',
+  later: 'A later dating.',
+  unfound: 'Not settled.',
+} as const satisfies Record<ElementNote['kind'], string>;
+
+/** Where an element is drawn on each chart, and the sums the chart prints with it. */
+const OnTheCharts = (props: { readonly element: ChartElement }) => (
+  <section class="on-charts" aria-label="On the charts">
+    <h3>On the charts</h3>
+    <p>{props.element.symbol}</p>
+    <Show when={props.element.charts.length > 0} fallback={<p>On neither chart.</p>}>
+      <p class="position">{props.element.position}</p>
+    </Show>
+    <Show when={props.element.sums.length > 0}>
+      <ul class="sums">
+        <For each={props.element.sums}>
+          {(sum) => (
+            <li>
+              <span class="sum-chart">{sum.chart}</span> <span class="sum">{sum.printed}</span>
+            </li>
+          )}
+        </For>
+      </ul>
+    </Show>
+  </section>
+);
 
 const deeper = (depth: Depth): Option.Option<Depth> =>
   Option.fromUndefinedOr(DEPTHS[DEPTHS.indexOf(depth) + 1]);
@@ -63,12 +92,7 @@ export const Reader = (props: {
       <header class="reader-head">
         <span class="hand-mark" data-hand={entry().hand} aria-hidden="true" />
         <div class="reader-titles">
-          <p class="reader-hand">
-            {HANDS[entry().hand].name}
-            <Show when={entry().draft}>
-              <span class="draft-stamp">draft placeholder</span>
-            </Show>
-          </p>
+          <p class="reader-hand">{HANDS[entry().hand].name}</p>
           <h2 id="reader-title">{entry().title}</h2>
         </div>
         <button
@@ -145,6 +169,23 @@ export const Reader = (props: {
                   <Cite quote={arithmetic().quote} />
                 </div>
               )}
+            </Show>
+            <Show when={Option.getOrUndefined(entry().element)}>
+              {(element) => <OnTheCharts element={element()} />}
+            </Show>
+            <Show when={entry().notes.length > 0}>
+              <section class="notes" aria-label="Where the charts and the sources differ">
+                <h3>Where they differ</h3>
+                <ul>
+                  <For each={entry().notes}>
+                    {(note) => (
+                      <li data-kind={note.kind}>
+                        <span class="note-kind">{NOTE_KIND[note.kind]}</span> {note.text}
+                      </li>
+                    )}
+                  </For>
+                </ul>
+              </section>
             </Show>
             <Show when={entry().scriptures.length > 0}>
               <h3>Scripture</h3>
