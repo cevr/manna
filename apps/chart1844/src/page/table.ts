@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noTernary, effect/noNullish, effect/noGlobals -- a host adapter: the browser's pointer, wheel and key events moving the plate's camera, as stage.ts handles the axis's (.oxlintrc.json). */
+/* oxlint-disable effect/noTernary, effect/noNullish -- a host adapter: the browser's pointer, wheel and key events moving the plate's camera, as stage.ts handles the axis's (.oxlintrc.json). */
 
 import type { Plate } from './plate.ts';
 

@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noNodeBuiltinImport -- a check of the built files on disk, a host boundary: it reads dist/ and the sources with node:fs, as the browser test serves them. */
+/* oxlint-disable effect/noNodeBuiltinImport -- a check of the built files on disk, a host boundary: it reads dist/ and the sources with node:fs, as the browser test serves them. */
 
 /**
  * The built page carries no byte of the 1850 scan. The holder labels its scan a protected view, so
