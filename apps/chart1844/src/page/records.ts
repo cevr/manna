@@ -1,0 +1,240 @@
+import { Option } from 'effect';
+
+import { periods, witnesses, works } from '../data/index.ts';
+import type { Period, Quote, Scripture, Witness } from '../schema.ts';
+import { chartElements, type ChartElement, type ElementGroup } from './elements.ts';
+import { END, instant, yearLabel } from './time.ts';
+
+/**
+ * Whose hand a record is drawn in, by the year it was first printed: Miller's reckoning and
+ * those who counted with him before 1844, the seventh-month reckoning printed in 1844, or a
+ * hand after 1844.
+ */
+export type Hand = 'miller' | 'snow' | 'later';
+
+/** How deep a record is read: its line, its paragraph, its whole argument, its source paragraphs. */
+export type Depth = 'line' | 'paragraph' | 'argument' | 'source';
+
+/** Where a reckoning was first printed. */
+export interface Printed {
+  readonly by: string;
+  readonly work: string;
+  readonly ref: string;
+  readonly year: number;
+  readonly note: Option.Option<string>;
+}
+
+/** A source paragraph a record cites: the work and its refcode. */
+export interface Cited {
+  readonly work: string;
+  readonly ref: string;
+}
+
+/** Any record the page shows, read the same way at every depth. */
+export interface Entry {
+  readonly id: string;
+  readonly kind: 'period' | 'witness' | 'element';
+  readonly title: string;
+  readonly hand: Hand;
+  readonly family: string;
+  readonly familyLabel: string;
+  readonly mark: string;
+  readonly group: Option.Option<ElementGroup>;
+  readonly span: Option.Option<{ readonly start: number; readonly end: number }>;
+  readonly from: string;
+  readonly to: string;
+  readonly line: string;
+  readonly paragraph: string;
+  readonly argument: ReadonlyArray<string>;
+  readonly quotes: ReadonlyArray<Quote>;
+  readonly scriptures: ReadonlyArray<Scripture>;
+  readonly who: string;
+  readonly printed: Option.Option<Printed>;
+  readonly standing: Option.Option<Period['standing']>;
+  readonly arithmetic: Option.Option<Period['arithmetic']>;
+  readonly period: Option.Option<Period>;
+  readonly cited: ReadonlyArray<Cited>;
+  readonly draft: boolean;
+}
+
+/** The name a reckoner goes by on the chart: a surname, or initials signed as initials. */
+export const shortName = (who: string): string => {
+  const name = who.split(' (')[0] ?? who;
+  if (/^([A-Z]\. ?)+$/.test(name)) return name;
+  return name.split(' ').at(-1) ?? name;
+};
+
+/** An element on the 1843 chart is drawn in Miller's hand; one only on the 1850 chart in a later hand. */
+const handOfCharts = (charts: ChartElement['charts']): Hand => {
+  if (charts.includes('1843')) return 'miller';
+  return 'later';
+};
+
+const handOfYear = (year: number): Hand => {
+  if (year > 1844) return 'later';
+  if (year === 1844) return 'snow';
+  return 'miller';
+};
+
+const UNIT: Record<Period['length']['unit'], string> = {
+  days: 'days',
+  weeks: 'weeks',
+  months: 'months',
+  times: 'times',
+  jubilees: 'jubilees',
+  'thousand-year-days': 'days',
+  'hour-day-month-year': '',
+  years: 'years',
+};
+
+/** A period's length as the chart heads its line: the count and unit, and the years when they differ. */
+const lengthLabel = (period: Period): string => {
+  const { count, unit, years, days } = period.length;
+  if (unit === 'hour-day-month-year')
+    return `hour, day, month, year · ${String(years)} y. ${String(days)} d.`;
+  const stated = `${String(count)} ${UNIT[unit]}`;
+  if (years === count) return stated;
+  return `${stated} · ${String(years)} years`;
+};
+
+/** Every source paragraph a set of quotes and a first printing cite, once each, in order. */
+const citedOf = (
+  quotes: ReadonlyArray<Quote>,
+  printed: Option.Option<Printed>,
+): ReadonlyArray<Cited> => {
+  const all = [
+    ...Option.match(printed, { onNone: () => [], onSome: (p) => [{ work: p.work, ref: p.ref }] }),
+    ...quotes.map((quote) => ({ work: quote.work, ref: quote.ref })),
+  ];
+  return all.filter(
+    (each, index) =>
+      all.findIndex((other) => other.work === each.work && other.ref === each.ref) === index,
+  );
+};
+
+const fromPeriod = (period: Period): Entry => {
+  const printed: Printed = {
+    by: period.firstPrinted.by,
+    work: period.firstPrinted.work,
+    ref: period.firstPrinted.ref,
+    year: period.firstPrinted.year,
+    note: Option.fromUndefinedOr(period.firstPrinted.note),
+  };
+  const quotes = [period.arithmetic.quote, ...period.quotes, ...period.standing.quotes];
+  const start = instant(period.start);
+  const end = instant(period.end);
+  return {
+    id: period.id,
+    kind: 'period',
+    title: period.title,
+    hand: handOfYear(period.firstPrinted.year),
+    family: period.id.replace(/-(miller|snow|edson|1844)$/, ''),
+    familyLabel: lengthLabel(period),
+    mark: `${shortName(period.reckonedBy)} ${String(period.firstPrinted.year)}`,
+    group: Option.none(),
+    span: Option.some({ start, end }),
+    from: yearLabel(start),
+    to: yearLabel(end),
+    line: period.depth.line,
+    paragraph: period.depth.paragraph,
+    argument: period.depth.argument,
+    quotes,
+    scriptures: period.scriptures,
+    who: period.reckonedBy,
+    printed: Option.some(printed),
+    standing: Option.some(period.standing),
+    arithmetic: Option.some(period.arithmetic),
+    period: Option.some(period),
+    cited: citedOf(quotes, Option.some(printed)),
+    draft: false,
+  };
+};
+
+const fromWitness = (witness: Witness): Entry => ({
+  id: witness.id,
+  kind: 'witness',
+  title: witness.title,
+  hand: handOfYear(witness.year),
+  family: witness.id,
+  familyLabel: witness.title,
+  mark: String(witness.year),
+  group: Option.none(),
+  span: Option.none(),
+  from: String(witness.year),
+  to: String(witness.year),
+  line: witness.depth.line,
+  paragraph: witness.depth.paragraph,
+  argument: witness.depth.argument,
+  quotes: witness.quotes,
+  scriptures: witness.scriptures,
+  who: [...new Set(witness.quotes.map((quote) => quote.by))].join('; '),
+  printed: Option.none(),
+  standing: Option.none(),
+  arithmetic: Option.none(),
+  period: Option.none(),
+  cited: citedOf(witness.quotes, Option.none()),
+  draft: false,
+});
+
+const fromElement =
+  (draft: boolean) =>
+  (element: ChartElement): Entry => {
+    const span = Option.map(Option.fromUndefinedOr(element.span), ({ start, end }) => ({
+      start: instant(start),
+      end: Math.min(END, instant(end)),
+    }));
+    return {
+      id: element.id,
+      kind: 'element',
+      title: element.title,
+      hand: handOfCharts(element.charts),
+      family: element.id,
+      familyLabel: element.title,
+      mark: element.charts.map((chart) => `the ${chart} chart`).join(', '),
+      group: Option.some(element.group),
+      span,
+      from: Option.match(span, { onNone: () => '', onSome: (s) => yearLabel(s.start) }),
+      to: Option.match(span, { onNone: () => '', onSome: (s) => yearLabel(s.end) }),
+      line: element.depth.line,
+      paragraph: element.depth.paragraph,
+      argument: element.depth.argument,
+      quotes: element.quotes,
+      scriptures: element.scriptures,
+      who: element.charts.map((chart) => `the ${chart} chart`).join(', '),
+      printed: Option.none(),
+      standing: Option.none(),
+      arithmetic: Option.none(),
+      period: Option.none(),
+      cited: citedOf(element.quotes, Option.none()),
+      draft,
+    };
+  };
+
+const elements = chartElements();
+
+/** Every record the page shows: the periods, the witnesses and the chart elements. */
+export const entries: ReadonlyArray<Entry> = [
+  ...periods.map(fromPeriod),
+  ...witnesses.map(fromWitness),
+  ...elements.elements.map(fromElement(elements.draft)),
+];
+
+/** Whether the chart elements on the page are draft placeholders. */
+export const elementsAreDraft = elements.draft;
+
+/** A record by its id. */
+export const entryById = (id: string): Option.Option<Entry> =>
+  Option.fromUndefinedOr(entries.find((entry) => entry.id === id));
+
+/** A work's code and author, for a citation line. */
+export const workOf = (id: string) => Option.fromUndefinedOr(works.find((work) => work.id === id));
+
+/** The names of the hands, as the legend gives them. */
+export const HANDS: Record<Hand, { readonly name: string; readonly note: string }> = {
+  miller: {
+    name: 'Miller, 1843',
+    note: 'reckoned to 1843 by Miller and those who counted with him',
+  },
+  snow: { name: 'Snow, 1844', note: 'counted in whole years to the seventh month of 1844' },
+  later: { name: 'A later hand', note: 'first printed after 1844' },
+};

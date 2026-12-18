@@ -1,0 +1,121 @@
+import { Effect, Schema } from 'effect';
+import { Event, Machine, State } from 'effect-machine';
+
+const View = Schema.Literals(['scroll', 'plumb']);
+const Mode = Schema.Literals(['Opening', 'Touring', 'Exploring']);
+
+/** Where the reader is: at the opening, on a step of the tour, exploring freely, or turning the axis between views. */
+export const ViewState = State({
+  Opening: { view: View },
+  Touring: { view: View, step: Schema.Int },
+  Exploring: { view: View },
+  /** The axis turning from one view to the other; it lands in `mode` at `step`. */
+  Turning: { from: View, to: View, mode: Mode, step: Schema.Int },
+});
+export type ViewState = typeof ViewState.Type;
+
+export const ViewEvent = Event({
+  Begin: {},
+  Next: {},
+  Back: {},
+  Goto: { step: Schema.Int },
+  Explore: {},
+  /** The view toggle: the axis starts to turn. */
+  Toggle: {},
+  /** The turn's motion is over. */
+  Turned: {},
+  /** A link or the back button names a view: shown at once. */
+  Show: { view: View },
+});
+export type ViewEvent = typeof ViewEvent.Type;
+
+type View = typeof View.Type;
+
+const other = (view: View): View => {
+  if (view === 'scroll') return 'plumb';
+  return 'scroll';
+};
+
+/** The tour's length, the view it opens in, and the step a link opens on (0 for the opening). */
+export interface ViewOptions {
+  readonly steps: number;
+  readonly view: View;
+  readonly step?: number;
+}
+
+/** The page's view machine: the opening, the tour's steps 1..`steps`, free exploring, and the turn between views. */
+export const viewMachine = (options: ViewOptions) => {
+  const last = Math.max(1, options.steps);
+  const clampStep = (step: number) => Math.min(last, Math.max(1, step));
+  const first = options.step ?? 0;
+  const opening = (): ViewState => {
+    if (first > 0) return ViewState.Touring({ view: options.view, step: clampStep(first) });
+    return ViewState.Opening({ view: options.view });
+  };
+  const initial = opening();
+  const turn = (view: View, mode: typeof Mode.Type, step: number) =>
+    ViewState.Turning({ from: view, to: other(view), mode, step });
+  const land = (mode: typeof Mode.Type, view: View, step: number): ViewState => {
+    if (mode === 'Touring') return ViewState.Touring({ view, step });
+    if (mode === 'Exploring') return ViewState.Exploring({ view });
+    return ViewState.Opening({ view });
+  };
+  return Machine.make({ state: ViewState, event: ViewEvent, initial })
+    .on(ViewState.Opening, ViewEvent.Begin, ({ state }) =>
+      ViewState.Touring({ view: state.view, step: 1 }),
+    )
+    .on(ViewState.Opening, ViewEvent.Explore, ({ state }) =>
+      ViewState.Exploring({ view: state.view }),
+    )
+    .on(ViewState.Opening, ViewEvent.Goto, ({ state, event }) =>
+      ViewState.Touring({ view: state.view, step: clampStep(event.step) }),
+    )
+    .on(ViewState.Opening, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Opening', 0))
+    .on(ViewState.Opening, ViewEvent.Show, ({ event }) => ViewState.Opening({ view: event.view }))
+    .on(ViewState.Touring, ViewEvent.Next, ({ state }) =>
+      ViewState.Touring({ view: state.view, step: clampStep(state.step + 1) }),
+    )
+    .on(ViewState.Touring, ViewEvent.Back, ({ state }): ViewState => {
+      if (state.step <= 1) return ViewState.Opening({ view: state.view });
+      return ViewState.Touring({ view: state.view, step: state.step - 1 });
+    })
+    .on(ViewState.Touring, ViewEvent.Goto, ({ state, event }) =>
+      ViewState.Touring({ view: state.view, step: clampStep(event.step) }),
+    )
+    .on(ViewState.Touring, ViewEvent.Explore, ({ state }) =>
+      ViewState.Exploring({ view: state.view }),
+    )
+    .on(ViewState.Touring, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Touring', state.step))
+    .on(ViewState.Touring, ViewEvent.Show, ({ state, event }) =>
+      ViewState.Touring({ view: event.view, step: state.step }),
+    )
+    .on(ViewState.Exploring, ViewEvent.Begin, ({ state }) =>
+      ViewState.Touring({ view: state.view, step: 1 }),
+    )
+    .on(ViewState.Exploring, ViewEvent.Goto, ({ state, event }) =>
+      ViewState.Touring({ view: state.view, step: clampStep(event.step) }),
+    )
+    .on(ViewState.Exploring, ViewEvent.Toggle, ({ state }) => turn(state.view, 'Exploring', 0))
+    .on(ViewState.Exploring, ViewEvent.Show, ({ event }) =>
+      ViewState.Exploring({ view: event.view }),
+    )
+    .on(ViewState.Turning, ViewEvent.Toggle, ({ state }) =>
+      ViewState.Turning({ ...state, from: state.to, to: state.from }),
+    )
+    .on(ViewState.Turning, ViewEvent.Turned, ({ state }) => land(state.mode, state.to, state.step))
+    .on(ViewState.Turning, ViewEvent.Show, ({ state, event }) =>
+      land(state.mode, event.view, state.step),
+    );
+};
+
+/** The view a state shows, or the one it lands in while turning. */
+export const viewOf = (state: ViewState): View => {
+  if (state._tag === 'Turning') return state.to;
+  return state.view;
+};
+
+/** The page's view actor, started. */
+export const spawnView = (options: ViewOptions) =>
+  Machine.spawn(viewMachine(options)).pipe(Effect.tap((actor) => actor.start));
+
+export type ViewActor = Effect.Success<ReturnType<typeof spawnView>>;

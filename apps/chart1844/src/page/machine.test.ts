@@ -1,0 +1,75 @@
+import { Effect } from 'effect';
+import { describe, expect, it } from 'effect-bun-test';
+import { assertPath, simulate } from 'effect-machine';
+
+import { ViewEvent, ViewState, viewMachine } from './machine.ts';
+
+const chart = viewMachine({ steps: 5, view: 'scroll' });
+
+describe('the view machine', () => {
+  it.effect('opens, then follows the reckoning step by step and lets go to explore', () =>
+    Effect.gen(function* () {
+      yield* assertPath(
+        chart,
+        [ViewEvent.Begin, ViewEvent.Next, ViewEvent.Next, ViewEvent.Back, ViewEvent.Explore],
+        ['Opening', 'Touring', 'Touring', 'Touring', 'Touring', 'Exploring'],
+      );
+    }),
+  );
+
+  it.effect('the tour never steps past its last step nor before its first', () =>
+    Effect.gen(function* () {
+      const late = yield* simulate(chart, [
+        ViewEvent.Goto({ step: 5 }),
+        ViewEvent.Next,
+        ViewEvent.Goto({ step: 99 }),
+      ]);
+      expect(late.finalState).toEqual(ViewState.Touring({ view: 'scroll', step: 5 }));
+      const early = yield* simulate(chart, [ViewEvent.Begin, ViewEvent.Back]);
+      expect(early.finalState).toEqual(ViewState.Opening({ view: 'scroll' }));
+    }),
+  );
+
+  it.effect('the toggle turns the axis, and lands in the other view where it was', () =>
+    Effect.gen(function* () {
+      const result = yield* simulate(chart, [ViewEvent.Begin, ViewEvent.Next, ViewEvent.Toggle]);
+      expect(result.finalState).toEqual(
+        ViewState.Turning({ from: 'scroll', to: 'plumb', mode: 'Touring', step: 2 }),
+      );
+      const landed = yield* simulate(chart, [
+        ViewEvent.Begin,
+        ViewEvent.Next,
+        ViewEvent.Toggle,
+        ViewEvent.Turned,
+      ]);
+      expect(landed.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 2 }));
+    }),
+  );
+
+  it.effect('a second toggle mid-turn turns back; other events wait for the landing', () =>
+    Effect.gen(function* () {
+      const result = yield* simulate(chart, [
+        ViewEvent.Explore,
+        ViewEvent.Toggle,
+        ViewEvent.Next,
+        ViewEvent.Toggle,
+        ViewEvent.Turned,
+      ]);
+      expect(result.finalState).toEqual(ViewState.Exploring({ view: 'scroll' }));
+    }),
+  );
+
+  it.effect('a link or the back button shows a view at once, with no turn', () =>
+    Effect.gen(function* () {
+      const result = yield* simulate(chart, [ViewEvent.Explore, ViewEvent.Show({ view: 'plumb' })]);
+      expect(result.finalState).toEqual(ViewState.Exploring({ view: 'plumb' }));
+    }),
+  );
+
+  it.effect('a deep link to a step opens the tour there', () =>
+    Effect.gen(function* () {
+      const result = yield* simulate(viewMachine({ steps: 5, view: 'plumb', step: 3 }), []);
+      expect(result.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 3 }));
+    }),
+  );
+});

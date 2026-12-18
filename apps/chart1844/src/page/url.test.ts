@@ -1,0 +1,38 @@
+import { describe, expect, test } from 'bun:test';
+
+import { entries } from './records.ts';
+import { DEPTHS, VIEWS, chartHref, parseChart, START, type ChartState } from './url.ts';
+
+describe('the chart URL', () => {
+  test('a bare address is the opening, its view chosen by the screen', () => {
+    expect(parseChart('')).toEqual(START);
+    expect(chartHref(START)).toBe('/');
+  });
+
+  test('every record at every depth in every view reads back as written', () => {
+    const states: ChartState[] = entries.flatMap((entry) =>
+      DEPTHS.flatMap((depth) => VIEWS.map((view) => ({ ...START, at: entry.id, depth, view }))),
+    );
+    expect(states.length).toBe(entries.length * DEPTHS.length * VIEWS.length);
+    for (const state of states) {
+      const href = chartHref(state);
+      expect(parseChart(href.replace(/^\/\??/, ''))).toEqual(state);
+    }
+  });
+
+  test('a tour step and a drawing mode survive the round trip', () => {
+    const state = { ...START, step: 4, draw: 'webgl2' as const, view: 'plumb' as const };
+    expect(parseChart(chartHref(state).slice(2))).toEqual(state);
+  });
+
+  test('a hand-edited link degrades key by key to the defaults', () => {
+    expect(parseChart('?view=sideways&depth=deepest&at=2300-snow&step=-3&draw=vulkan')).toEqual({
+      ...START,
+      at: '2300-snow',
+    });
+  });
+
+  test('a link to a record the chart does not hold opens nothing', () => {
+    expect(parseChart('?at=2300-nobody').at).toBe('');
+  });
+});

@@ -2,22 +2,35 @@
   "name": "@manna/chart1844",
   "version": "0.1.0",
   "private": true,
-  "description": "The facts of the 1844 chart: every period Miller and Snow reckoned to 1843 and 1844, with its primary sources quoted word for word",
+  "description": "The facts of the 1843 and 1844 charts and the page that draws them: every period Miller and Snow reckoned to 1843 and 1844, with its primary sources quoted word for word",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
     "test": "bun test --path-ignore-patterns='**/*.slow.test.*' src",
-    "test:slow": "bun run typecheck && bun run test && bun test --pass-with-no-tests .slow.test.",
+    "test:slow": "bun run typecheck && bun run test && bun run build && bun test --pass-with-no-tests .slow.test.",
     "pull": "bun scripts/pull.ts"
   },
   "dependencies": {
     "@effect/platform-bun": "catalog:",
-    "effect": "catalog:"
+    "@manna/atom-solid": "workspace:*",
+    "@manna/ui": "workspace:*",
+    "@manna/url-state": "workspace:*",
+    "@solidjs/web": "catalog:",
+    "effect": "catalog:",
+    "effect-machine": "catalog:",
+    "solid-js": "catalog:"
   },
   "devDependencies": {
-    "effect-bun-test": "catalog:"
+    "@playwright/test": "1.65.1",
+    "@webgpu/types": "0.1.74",
+    "effect-bun-test": "catalog:",
+    "vite": "^8.3.8",
+    "vite-plugin-solid": "catalog:"
   }
 }
