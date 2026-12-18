@@ -25,10 +25,12 @@ const TURNS = new Map([
 const WHEEL_TURN = 40;
 
 /**
- * How long the wheel rests before its next sweep is a new gesture, in milliseconds: a burst of
- * notches, or a trackpad's glide, turns one leaf.
+ * How long the wheel rests before its next sweep is a new gesture, in milliseconds and in frames
+ * drawn: a burst of notches, or a trackpad's glide, turns one leaf, and a page busy drawing (the
+ * arrival at 1844) draws few frames in a long pause, so the pause does not end the burst.
  */
 const GESTURE_QUIET = 220;
+const QUIET_FRAMES = 8;
 
 interface Press {
   readonly x: number;
@@ -49,7 +51,10 @@ export const EndMargin = () => {
   let swept = 0;
   let turned = false;
   let lastWheel = Number.NEGATIVE_INFINITY;
-  const [wheelAt, setWheelAt] = createSignal(Number.NEGATIVE_INFINITY);
+  let gesture = false;
+  let quietFrames = 0;
+  let quietWatch = 0;
+  const [resting, setResting] = createSignal(true);
   let pressed: Option.Option<Press> = Option.none();
 
   const metrics = () =>
@@ -92,8 +97,22 @@ export const EndMargin = () => {
     const watch = new ResizeObserver(measure);
     for (const el of Option.toArray(leaves)) watch.observe(el);
     measure();
-    return () => watch.disconnect();
+    return () => {
+      watch.disconnect();
+      cancelAnimationFrame(quietWatch);
+    };
   });
+
+  const rest = (now: number) => {
+    quietFrames += 1;
+    if (quietFrames >= QUIET_FRAMES && now - lastWheel > GESTURE_QUIET) {
+      gesture = false;
+      quietWatch = 0;
+      setResting(true);
+      return;
+    }
+    quietWatch = requestAnimationFrame(rest);
+  };
 
   const onWheel = (event: WheelEvent) => {
     event.preventDefault();
@@ -104,9 +123,12 @@ export const EndMargin = () => {
       event.deltaY,
       event.deltaX,
     );
-    const fresh = event.timeStamp - lastWheel > GESTURE_QUIET;
+    const fresh = !gesture;
+    gesture = true;
+    quietFrames = 0;
     lastWheel = event.timeStamp;
-    setWheelAt(event.timeStamp);
+    setResting(false);
+    if (quietWatch === 0) quietWatch = requestAnimationFrame(rest);
     swept = choose(fresh, 0, swept);
     turned = turned && !fresh;
     if (turned) return;
@@ -163,7 +185,7 @@ export const EndMargin = () => {
       class="end-margin"
       aria-label="After 1844"
       tabindex="0"
-      data-wheel-at={String(wheelAt())}
+      data-wheel-rest={choose(resting(), 'yes', 'no')}
       onWheel={onWheel}
       onKeyDown={onKey}
       onPointerDown={onDown}

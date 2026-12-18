@@ -12,7 +12,7 @@
  * Playwright's Chromium.
  */
 
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
 import { chartElements } from '../src/data/charts/index.ts';
@@ -772,9 +772,65 @@ const nextFrame = (page: Page) =>
 /** Waits until the wheel has rested long enough that its next notch starts a new gesture. */
 const wheelAtRest = (page: Page) =>
   page.waitForFunction(() => {
-    const at = Number(document.querySelector('.end-margin')?.getAttribute('data-wheel-at'));
+    const margin = document.querySelector('.end-margin');
+    const rest = margin?.getAttribute('data-wheel-rest');
+    if (rest !== null && rest !== undefined) return rest === 'yes';
+    const at = Number(margin?.getAttribute('data-wheel-at'));
     return !Number.isFinite(at) || performance.now() - at > 260;
   });
+
+/** Each width and moment after the arrival at 1844 a burst is sent, in milliseconds. */
+const BURSTS = [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+].flatMap((size) => [300, 600, 1000, 3500].map((after) => ({ ...size, after })));
+
+describe.each(BURSTS)(
+  'a wheel burst with motion on at $width wide, $after ms after arriving at 1844',
+  (at) => {
+    let context: BrowserContext;
+    let page: Page;
+
+    beforeAll(async () => {
+      context = await browser.newContext({
+        viewport: { width: at.width, height: at.height },
+        reducedMotion: 'no-preference',
+      });
+      page = await context.newPage();
+    });
+
+    afterAll(async () => {
+      await context.close();
+    });
+
+    let arrived = 0;
+
+    beforeEach(async () => {
+      await page.goto(`${server.url.href}?view=scroll&step=15`);
+      await page.locator('.end-margin').waitFor({ state: 'visible' });
+      arrived = await page.evaluate(() => performance.now());
+    });
+
+    beforeEach(async () => {
+      await page.waitForFunction(({ from, wait }) => performance.now() - from >= wait, {
+        from: arrived,
+        wait: at.after,
+      });
+    });
+
+    test.each([1, 2, 3, 4, 5])('8 notches turn one leaf (round %d)', async () => {
+      const box = await page.locator('.end-margin').boundingBox();
+      expect(box).not.toBeNull();
+      const b = box ?? { x: 0, y: 0, width: 0, height: 0 };
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      const before = await page.locator('.leaf-count').textContent();
+      for (const _notch of Array.from({ length: 8 })) await page.mouse.wheel(0, 120);
+      await wheelAtRest(page);
+      expect(before?.startsWith('1 of')).toBe(true);
+      expect(await page.locator('.leaf-count').textContent()).toStartWith('2 of');
+    });
+  },
+);
 
 const ENDINGS = [
   { width: 1440, height: 900 },
