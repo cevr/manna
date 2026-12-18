@@ -169,6 +169,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const [scene, setScene] = createSignal(0);
   const [now, setNow] = createSignal(CREATION);
   const [skipOpen, setSkipOpen] = createSignal(false);
+  const [resting, setResting] = createSignal(true);
+  const [hushed, setHushed] = createSignal(false);
   const [axis, setAxis] = createSignal<Axis>(axisFor(untrack(query).view));
   let host = Option.none<HTMLDivElement>();
   let scroller = Option.none<HTMLDivElement>();
@@ -390,10 +392,10 @@ const Page = (props: { readonly actor: ViewActor }) => {
   );
 
   createEffect(
-    () => ({ made: stage(), now: mode(), index: scene() }),
-    ({ now, index }) => {
+    () => ({ made: stage(), now: mode(), index: scene(), still: resting() }),
+    ({ now, index, still }) => {
       for (const each of Option.toArray(leaders)) {
-        const step = Option.filter(stationOf(index).step, () => now === 'Touring');
+        const step = Option.filter(stationOf(index).step, () => now === 'Touring' && still);
         each.tie(
           Option.getOrUndefined(Option.flatMap(step, () => card)),
           Option.match(step, { onNone: () => '', onSome: leaderOf }),
@@ -451,6 +453,10 @@ const Page = (props: { readonly actor: ViewActor }) => {
     const place = placeAt(p, calm);
     shown.value.focus(focusOf(stationOf(place.index)), focusOf(stationOf(place.next)), place.k);
     setNow(nowAt(p, calm));
+    setResting(place.k === 0 || place.k === 1);
+    setHushed(
+      place.k > 0 && Option.exists(stationOf(place.next).step, (step) => step.id === '1844'),
+    );
     const nearest = stationAt(p, calm);
     if (nearest !== untrack(scene)) setScene(nearest);
     if (nearest === untrack(stepNo)) return;
@@ -602,6 +608,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
       data-reading={yesNo(Option.isSome(open()))}
       data-end={yesNo(atEnd())}
       data-beyond={yesNo(beyond())}
+      data-hush={yesNo(hushed())}
       data-station={stationOf(scene()).kind}
       onKeyDown={onKey}
     >
@@ -1021,6 +1028,7 @@ const StationView = (props: {
       ref={props.ref}
       data-active="yes"
       data-kind={station.kind}
+      data-station={station.id}
       data-end={yesNo(step?.end === true)}
       aria-label={readout(station.t)}
     >

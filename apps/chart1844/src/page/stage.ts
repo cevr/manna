@@ -484,12 +484,16 @@ export const mountStage = async (
       const top = topOf(of);
       const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
       const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2 + top;
+      if (label.kind === 'band') {
+        node.style.setProperty('--long', `${String(Math.max(18, label.long))}px`);
+        sizes.delete(`${of}:${label.key}`);
+      }
       const box = boxOf(label, of, along, across, placed.font, sizeOf(`${of}:${label.key}`, node));
       const inside =
-        box.x0 >= safe.x0 - 1 &&
-        box.x1 <= safe.x1 + 1 &&
-        box.y0 >= safe.y0 - 1 &&
-        box.y1 <= safe.y1 + 1 &&
+        box.x0 >= safe.x0 &&
+        box.x1 <= safe.x1 &&
+        box.y0 >= safe.y0 &&
+        box.y1 <= safe.y1 &&
         !covers.some((c) => box.x0 < c.x1 && box.x1 > c.x0 && box.y0 < c.y1 && box.y1 > c.y0);
       paintLabel(
         node,

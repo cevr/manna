@@ -47,4 +47,13 @@ describe('the procession of the events to come', () => {
     const asked = toCome.flatMap((event) => questionsAt(event.id));
     expect(asked.toSorted()).toEqual(questions.map((question) => question.id).toSorted());
   });
+
+  test('past the rule nothing is measured: no phase or event names a year, a date or a length', () => {
+    const named = [...procession.map((phase) => phase.name), ...toCome.map((event) => event.title)];
+    for (const name of named) expect(name).not.toMatch(/\d|B\.C\.|A\.D\./);
+    for (const event of toCome) {
+      expect(Object.keys(event)).not.toContain('span');
+      expect(Object.keys(event)).not.toContain('year');
+    }
+  });
 });

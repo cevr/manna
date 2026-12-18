@@ -28,7 +28,8 @@ export const quiet = async (page: Page) => {
  * other (line by line, so words that wrap meet only where their lines do; a line turned a
  * quarter is as thick as its line height across), and every piece of
  * text cut by the screen or by an ancestor that clips it (a box that scrolls cuts nothing: its
- * words are a scroll away). A box its
+ * words are a scroll away; so too the screen's top or bottom edge cuts nothing that the page
+ * scrolls past it, unless it is held in place, sticky or fixed, over the scroll). A box its
  * clipping ancestor hides whole (a leaf not turned to, a line scrolled out of the drawing) is not
  * on the screen. A line of
  * text is as tall as its line height (the type's own box can stand taller than the line it sets);
@@ -148,7 +149,17 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       r.bottom > c.bottom + SLACK;
     const cuts = (piece: { el: Element; r: DOMRect }) => {
       const screen = { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
-      const out = outside(piece.r, screen) ? [`cut by the screen: ${name(piece.el)}`] : [];
+      const scrolledAway = (() => {
+        if (piece.r.left < -SLACK || piece.r.right > innerWidth + SLACK) return false;
+        for (let node = piece.el.parentElement; node !== null; node = node.parentElement) {
+          const style = getComputedStyle(node);
+          if (style.position === 'sticky' || style.position === 'fixed') return false;
+          if (['auto', 'scroll'].includes(style.overflowY)) return true;
+        }
+        return false;
+      })();
+      const out =
+        outside(piece.r, screen) && !scrolledAway ? [`cut by the screen: ${name(piece.el)}`] : [];
       const clipper = clipperOf(piece.el);
       const scrolls = (node: Element) =>
         ['auto', 'scroll'].includes(getComputedStyle(node).overflowY) ||

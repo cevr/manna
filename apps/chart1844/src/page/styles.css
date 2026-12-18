@@ -1607,6 +1607,14 @@ button {
   }
 }
 
+.journey .scene-body {
+  transition: opacity 900ms ease;
+}
+
+.chart[data-hush='yes'] .journey .scene-body {
+  opacity: 0.3;
+}
+
 .chart[data-station='whole'] .journey .scene-body {
   background: none;
   animation-duration: 1.6s;
@@ -1944,5 +1952,22 @@ button {
 
   .station {
     flex: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .chart[data-reading='yes'] .journey .scene-body {
+    right: 450px;
+  }
+
+  .chart[data-reading='yes'] .procession {
+    padding-right: 470px;
+  }
+}
+
+@media (max-width: 759px) {
+  .chart[data-reading='yes'] .journey,
+  .chart[data-reading='yes'] .procession {
+    visibility: hidden;
   }
 }

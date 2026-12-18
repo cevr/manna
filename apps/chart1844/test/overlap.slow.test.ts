@@ -1,19 +1,22 @@
-/* oxlint-disable effect/noAsyncFunction, effect/noTestLifecycleHooks -- a browser harness, a host boundary: it serves the built page and reads every box Chromium lays out through Playwright's promises, one browser for the file and one page for each size, as test/browser.slow.test.ts does. */
+/* oxlint-disable effect/noAsyncFunction, effect/noTestLifecycleHooks, eslint/no-await-in-loop, effect/noNullish, effect/noNewPromise -- a browser harness, a host boundary: it serves the built page and reads every box Chromium lays out through Playwright's promises, one browser for the file and one page for each size, as test/browser.slow.test.ts does. */
 
 /**
- * No two things on the screen lie on each other. In every scene of the guided reckoning and in
- * free exploration, in every view, at a desk's sizes and a phone's (and on the phone with a record
- * open at each depth), the on-screen box of every piece of text and every control is collected,
- * the drawing's names among them, and none may cross another unless one holds the other, nor be
- * cut by the screen or by a box that clips it, nor have a drawn leader run through it. Each
- * scene is measured once its arrival has settled; the opening is measured with its card up. The chart's tap areas are left out: they lie
- * unseen over the scan, nested as the chart's own boxes are, and the tap tests hold them.
+ * No two things on the screen lie on each other. Along the whole journey (the opening on the
+ * whole span, every station and the camera half way between each two, and the procession of the
+ * events to come screen by screen as it rises over the axis and is read down), in free
+ * exploration in every view, at a desk's sizes and a phone's (and on the phone with a record, an
+ * event to come and a question open at each depth), the on-screen box of every piece of text and
+ * every control is collected, the drawing's names among them, and none may cross another unless
+ * one holds the other, nor be cut by the screen or by a box that clips it, nor have a drawn leader
+ * run through it. Each place is measured once the camera has settled there. The chart's tap
+ * areas are left out: they lie unseen over the scan, nested as the chart's own boxes are, and the
+ * tap tests hold them.
  */
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
-import { tour } from '../src/page/tour.ts';
+import { journey, TO_COME } from '../src/page/journey.ts';
 import { collisions, quiet } from './collisions.ts';
 import { serveDist } from '../scripts/serve.ts';
 
@@ -26,6 +29,21 @@ const SIZES = [
   { width: 390, height: 844 },
 ] as const;
 const DEPTHS = ['line', 'paragraph', 'argument', 'source'] as const;
+const AXES = ['scroll', 'plumb'] as const;
+const OPENED = ['2300-miller', 'seven-last-plagues', 'tabernacles-antitype'] as const;
+
+/** Where the journey is measured, in screens of scroll: each station, and half way between each two. */
+const places = journey.stations.flatMap((station, index) => {
+  const at = station.at + Number(station.kind === TO_COME);
+  const between = journey.stations.slice(index + 1, index + 2).map((next) => ({
+    name: `between ${station.id} and ${next.id}`,
+    p: (station.at + station.hold + next.at) / 2,
+  }));
+  return [{ name: `at ${station.id}`, p: at + 0.001 }, ...between];
+});
+const rising = journey.stations
+  .filter((station) => station.kind === TO_COME)
+  .map((station) => ({ name: 'the procession rising over the axis', p: station.at + 0.5 }));
 
 let browser: Browser;
 let server: ReturnType<typeof serveDist>;
@@ -43,13 +61,10 @@ afterAll(async () => {
 });
 
 const states = [
-  ...tour.map((step, index) => ({
-    name: `scene ${String(index + 1)}, ${step.heading}`,
-    step: index + 1,
-  })),
-  { name: 'free exploration', step: 0 },
-  { name: 'the opening', step: -1 },
-];
+  { name: 'free exploration', view: 'scroll' },
+  { name: 'free exploration', view: 'plumb' },
+  { name: 'free exploration', view: 'chart' },
+] as const;
 
 describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => {
   let context: BrowserContext;
@@ -68,42 +83,85 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     await context.close();
   });
 
-  test.each(VIEWS.flatMap((view) => states.map((state) => ({ ...state, view }))))(
-    '$view view, $name',
-    async (state) => {
-      if (state.step > 0) {
-        await page.goto(
-          `${server.url.href}?view=${state.view}&step=${String(state.step)}&draw=webgl2`,
-        );
-        await page.waitForFunction(
-          (step) =>
-            document.querySelectorAll('.scene')[step - 1]?.getAttribute('data-active') === 'yes',
-          state.step,
-        );
-        await quiet(page);
-        await page.waitForFunction(
-          (step) => new URL(location.href).searchParams.get('step') === String(step),
-          state.step,
-        );
-      } else if (state.step < 0) {
-        await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
-        await page.locator('.opening').waitFor({ state: 'visible' });
-      } else {
-        await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
-        await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
-      }
+  test.each(states)('$view view, $name', async (state) => {
+    await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
+    await quiet(page);
+    if (state.view !== 'chart') await page.locator('.masthead .ctl', { hasText: 'Explore' }).tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor();
+    await quiet(page);
+    expect(await collisions(page)).toEqual([]);
+  });
+
+  test.each(OPENED)('%s open beside the journey and the procession', async (at) => {
+    for (const step of [0, 12, journey.stations.length - 1]) {
+      await page.goto(`${server.url.href}?step=${String(step)}&at=${at}&draw=webgl2`);
+      await page.locator('.reader').waitFor({ state: 'visible', timeout: 3000 });
       await quiet(page);
       expect(await collisions(page)).toEqual([]);
-    },
-  );
+    }
+  });
+
+  describe.each(AXES)('the journey in the %s view', (view) => {
+    let journeyPage: Page;
+    let journeyContext: BrowserContext;
+
+    beforeAll(async () => {
+      journeyContext = await browser.newContext({
+        viewport: { width: size.width, height: size.height },
+        hasTouch: true,
+        reducedMotion: 'no-preference',
+      });
+      journeyPage = await journeyContext.newPage();
+      await journeyPage.goto(`${server.url.href}?view=${view}&draw=webgl2`);
+      await quiet(journeyPage);
+    });
+
+    afterAll(async () => {
+      await journeyContext.close();
+    });
+
+    const scrollTo = async (p: number) => {
+      await journeyPage.evaluate((to) => {
+        const el = document.querySelector('.scroller');
+        if (el !== null) el.scrollTop = to * el.clientHeight;
+      }, p);
+      await journeyPage.evaluate(
+        () =>
+          new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(0)))),
+      );
+      await quiet(journeyPage);
+    };
+
+    test.each([...places, ...rising])('$name', async (place) => {
+      await scrollTo(place.p);
+      expect(await collisions(journeyPage)).toEqual([]);
+    });
+
+    test('the procession, read down screen by screen', async () => {
+      const last = journey.stations.at(-1);
+      const from = (last?.at ?? 0) + 1;
+      const screens = await journeyPage.evaluate(() => {
+        const el = document.querySelector('.scroller');
+        if (el === null) return 0;
+        return (el.scrollHeight - el.clientHeight) / el.clientHeight;
+      });
+      expect(screens).toBeGreaterThan(from);
+      const seen: string[] = [];
+      for (let p = from; p <= screens + 0.01; p += 0.75) {
+        await scrollTo(Math.min(p, screens));
+        seen.push(...(await collisions(journeyPage)).map((hit) => `at ${p.toFixed(2)}: ${hit}`));
+      }
+      expect(seen).toEqual([]);
+    });
+  });
 
   test.each(
-    VIEWS.flatMap((view) => DEPTHS.map((depth) => ({ view, depth }))).filter(
-      () => size.width < 760,
-    ),
-  )('a record open in the $view view at $depth depth', async (open) => {
+    VIEWS.flatMap((view) =>
+      OPENED.flatMap((at) => DEPTHS.map((depth) => ({ view, at, depth }))),
+    ).filter(() => size.width < 760),
+  )('$at open in the $view view at $depth depth', async (open) => {
     await page.goto(
-      `${server.url.href}?view=${open.view}&at=2300-miller&depth=${open.depth}&draw=webgl2`,
+      `${server.url.href}?view=${open.view}&at=${open.at}&depth=${open.depth}&draw=webgl2`,
     );
     await page.locator('.reader').waitFor({ state: 'visible', timeout: 3000 });
     await quiet(page);
