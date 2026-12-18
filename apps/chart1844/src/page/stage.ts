@@ -18,6 +18,7 @@ import {
   eased,
   farthest,
   funnelOf,
+  slideRoomOf,
   knotOf,
   project,
   strokes,
@@ -246,7 +247,7 @@ export const mountStage = async (
   const labelsOf = (placed: Layout, from: number, to: number): ReadonlyArray<Label> => {
     const out: Label[] = [];
     for (const line of placed.lines) {
-      const room = Math.max(0, line.box.a1 - line.labelBox.a1 - 8);
+      const room = slideRoomOf(placed, line);
       out.push({
         key: `fam-${line.family}`,
         text: line.label,

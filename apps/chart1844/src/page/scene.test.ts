@@ -12,7 +12,9 @@ import {
   strokes,
   TERMINAL,
   tickMarks,
+  slideOf,
   tickWidth,
+  type Stroke,
 } from './scene.ts';
 
 describe('the drawing', () => {
@@ -122,4 +124,85 @@ describe('the drawing', () => {
     expect(turned.x).toBeCloseTo(120, 6);
     expect(turned.y).toBeCloseTo(300, 6);
   });
+});
+
+/** Whether a stroke's line passes through `box`, grown by half the stroke's width and a pixel. */
+const crosses = (stroke: Stroke, box: { a0: number; a1: number; c0: number; c1: number }) => {
+  const pad = stroke.width / 2 + 1;
+  return Array.from({ length: 25 }, (_, index) => index / 24).some((u) => {
+    const a = stroke.a0 + (stroke.a1 - stroke.a0) * u;
+    const c = stroke.c0 + (stroke.c1 - stroke.c0) * u;
+    return a > box.a0 - pad && a < box.a1 + pad && c > box.c0 - pad && c < box.c1 + pad;
+  });
+};
+
+describe('the curves to the knot', () => {
+  const stages = [
+    { view: 'scroll', width: 1440, height: 848 },
+    { view: 'scroll', width: 835, height: 848 },
+    { view: 'plumb', width: 1440, height: 466 },
+    { view: 'scroll', width: 390, height: 792 },
+    { view: 'plumb', width: 390, height: 428 },
+    { view: 'plumb', width: 390, height: 792 },
+  ] as const;
+  const cases = stages.flatMap((stage) =>
+    [0.6, 1, 1.5, 2, 3, 5, 8, 12, 40]
+      .filter((zoom) => zoom >= 1 || stage.width > 640)
+      .map((zoom) => ({ ...stage, zoom })),
+  );
+
+  test.each(cases)('cross no label: $view at $width by $height, zoom $zoom', (stage) => {
+    const placed = layout(entries, stage);
+    const labels = [
+      ...placed.lines.flatMap((line) => [
+        { id: line.family, box: line.labelBox },
+        ...line.members.map((member) => ({ id: member.id, box: member.chip })),
+      ]),
+      ...placed.bands.map((band) => ({ id: band.id, box: band.labelBox })),
+    ];
+    const slid = [0, 0.2, 0.4, 0.6, 0.8, 0.95, 1].flatMap((at) =>
+      placed.lines.flatMap((line) => {
+        const by = slideOf(placed, line, placed.rule * at);
+        const moved = (box: typeof line.labelBox) => ({ ...box, a0: box.a0 + by, a1: box.a1 + by });
+        return [
+          { id: `${line.family} slid`, box: moved(line.labelBox) },
+          ...line.members.map((member) => ({ id: `${member.id} slid`, box: moved(member.chip) })),
+        ];
+      }),
+    );
+    const crossed = strokes(placed)
+      .filter((stroke) => stroke.key.includes('-bend-'))
+      .flatMap((stroke) =>
+        [...labels, ...slid]
+          .filter(({ box }) => crosses(stroke, box))
+          .map(({ id }) => `${stroke.owner} x ${id}`),
+      );
+    expect([...new Set(crossed)]).toEqual([]);
+  });
+
+  test.each(stages)(
+    'two reckonings on one row stand apart, each named over its own start: $view at $width',
+    (stage) => {
+      const placed = layout(entries, stage);
+      const lanes = [...new Set(placed.lines.map((line) => line.lane))];
+      const ambiguous = lanes.flatMap((lane) => {
+        const sorted = placed.lines
+          .filter((line) => line.lane === lane)
+          .toSorted((x, y) => x.box.a0 - y.box.a0);
+        return Arr.zip(sorted, sorted.slice(1)).flatMap(([before, line]) => {
+          const end = Math.max(
+            before.box.a1,
+            before.labelBox.a1,
+            ...before.members.map((m) => m.chip.a1),
+          );
+          const start = Math.min(line.box.a0, line.labelBox.a0);
+          const apart = start - end >= placed.font * 2;
+          const ownStart =
+            line.labelBox.a0 >= line.box.a0 - 1e-6 || line.box.a0 <= line.labelBox.a1 + placed.font;
+          return [`${before.family} | ${line.family}`].filter(() => !(apart && ownStart));
+        });
+      });
+      expect(ambiguous).toEqual([]);
+    },
+  );
 });

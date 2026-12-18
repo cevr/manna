@@ -61,8 +61,18 @@ export const knotOf = (placed: Layout): Knot => {
 };
 
 /** How far before its end a reckoning to 1843 or 1844 starts to bend toward the knot. */
-export const funnelOf = (placed: Layout): number =>
-  Math.max(48, (placed.rule - placed.start) * 0.13);
+export const funnelOf = (placed: Layout): number => placed.funnel;
+
+/**
+ * How far a line's name and chips may slide along it to stay in sight as the camera moves on:
+ * to the line's end, but never into the bends before the rule.
+ */
+export const slideRoomOf = (placed: Layout, line: Layout['lines'][number]): number =>
+  Math.max(0, Math.min(line.box.a1 - 8, placed.labelLimit) - line.labelBox.a1);
+
+/** How far a line's name slides when the camera's left edge stands at `camA`. */
+export const slideOf = (placed: Layout, line: Layout['lines'][number], camA: number): number =>
+  Math.min(slideRoomOf(placed, line), Math.max(0, camA + 10 - line.labelBox.a0));
 
 /** The width of the red double rule's two lines and the space between them. */
 export const RULE = { width: 1.6, apart: 4 } as const;

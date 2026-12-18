@@ -72,6 +72,10 @@ export interface Layout {
   readonly axisPx: number;
   readonly rule: number;
   readonly endZone: number;
+  /** How far before the rule the reckonings to 1843 and 1844 bend toward their knot, in pixels on the screen. */
+  readonly funnel: number;
+  /** The farthest along a line's name or chip may reach: short of the bends, so no curve strikes it. */
+  readonly labelLimit: number;
   readonly ruler: Box;
   readonly across: number;
   readonly font: number;
@@ -198,6 +202,8 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     choose(scroll, options.width - start - endZone, Math.max(options.height * 3.4, 2600)) * zoom;
   const along = (t: number) => start + axis.u(t) * axisPx;
   const rule = along(Number.POSITIVE_INFINITY);
+  const funnel = Math.max(48, Math.min(axisPx, axisPx / zoom) * 0.1);
+  const labelLimit = rule - funnel - m.alongGap;
   const ruler: Box = { a0: 0, a1: rule + endZone, c0: 0, c1: m.ruler };
 
   const spanned = entries.flatMap((entry) =>
@@ -254,14 +260,13 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     const label = members[0]?.entry.familyLabel ?? family;
     const s0 = Math.min(...members.map(({ span }) => along(span.start)));
     const s1 = Math.max(...members.map(({ span }) => along(span.end)));
-    const flow = flowChips(
-      label.length * m.charW,
-      members.map(({ entry }) => entry.mark.length * m.charW),
-      m.chipGap,
-      rule - start,
-    );
+    const lens = members.map(({ entry }) => entry.mark.length * m.charW);
+    const labelW = label.length * m.charW;
+    const widest = Math.max(labelW, ...lens);
+    const from = Math.max(start, Math.min(s0, labelLimit - widest));
+    const flow = flowChips(labelW, lens, m.chipGap, Math.max(widest, labelLimit - from));
     const labelLen = flow.width;
-    const l0 = Math.max(start, Math.min(s0, rule - labelLen));
+    const l0 = Math.max(start, Math.min(s0, labelLimit - labelLen));
     return {
       family,
       label,
@@ -276,7 +281,7 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     };
   });
 
-  const packed = pack(families, m.alongGap);
+  const packed = pack(families, Math.max(m.alongGap, m.font * 2 + 1));
   const laneCount = Math.max(0, ...packed.map(({ lane }) => lane + 1));
   const laneDepth = Array.from({ length: laneCount }, (_, lane) =>
     Math.max(
@@ -338,6 +343,8 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     axisPx,
     rule,
     endZone,
+    funnel,
+    labelLimit,
     ruler,
     across: laneTop[laneCount] ?? cursor,
     font: m.font,
