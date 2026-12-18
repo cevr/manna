@@ -241,6 +241,7 @@ button {
 .scroller {
   position: absolute;
   inset: var(--head) 0 0 0;
+  overflow-anchor: none;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -1704,14 +1705,9 @@ button {
   left: 0;
   width: 1px;
   height: 1px;
-  scroll-snap-align: start;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroller {
-    scroll-snap-type: y proximity;
-  }
-
   .journey .scene-body,
   .begins li {
     animation: none;
@@ -1968,6 +1964,24 @@ button {
 @media (max-width: 759px) {
   .chart[data-reading='yes'] .journey,
   .chart[data-reading='yes'] .procession {
+    visibility: hidden;
+  }
+}
+
+.begins[data-many='yes'] .begin {
+  padding: 1px 0;
+}
+
+.begins[data-many='yes'] .begin-title {
+  font-size: clamp(15px, 1.3vw, 18px);
+}
+
+.begins[data-many='yes'] .begin-who {
+  font-size: 13px;
+}
+
+@media (max-width: 759px) {
+  .chart[data-reading='yes'] .leaders {
     visibility: hidden;
   }
 }

@@ -167,6 +167,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const [indexOpen, setIndexOpen] = createSignal(false);
   const [drawn, setDrawn] = createSignal('');
   const [scene, setScene] = createSignal(0);
+  const [arrived, setArrived] = createSignal(0);
   const [now, setNow] = createSignal(CREATION);
   const [skipOpen, setSkipOpen] = createSignal(false);
   const [resting, setResting] = createSignal(true);
@@ -185,6 +186,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const scrollTop = () => Option.match(scroller, { onNone: () => 0, onSome: (el) => el.scrollTop });
   let height = 1;
   let fromScroll = 0;
+  const echoes = new Set<number>();
+  let bound = -1;
+  const loose = () => {
+    bound = -1;
+  };
 
   const mode = createMemo(() => {
     const now = state();
@@ -304,6 +310,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
       measure.observe(el);
       el.addEventListener('scroll', onScroll, { passive: true });
       el.addEventListener('wheel', onWheel, { passive: true });
+      el.addEventListener('wheel', loose, { passive: true });
+      el.addEventListener('touchmove', loose, { passive: true });
     }
     return () => {
       gone = true;
@@ -312,6 +320,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
       for (const el of Option.toArray(scroller)) {
         el.removeEventListener('scroll', onScroll);
         el.removeEventListener('wheel', onWheel);
+        el.removeEventListener('wheel', loose);
+        el.removeEventListener('touchmove', loose);
       }
       for (const made of Option.toArray(untrack(stage))) made.destroy();
       for (const made of Option.toArray(untrack(plate))) made.destroy();
@@ -376,8 +386,12 @@ const Page = (props: { readonly actor: ViewActor }) => {
       const top = offsetOf(step) * height;
       setScene(step);
       setNow(stationOf(step).t);
+      bound = step;
       requestAnimationFrame(() => {
-        for (const el of Option.toArray(scroller)) el.scrollTo({ top, behavior: motion() });
+        for (const el of Option.toArray(scroller)) {
+          if (Math.abs(el.scrollTop - top) < 1) setArrived(step);
+          el.scrollTo({ top, behavior: motion() });
+        }
       });
       made.focus(focusOf(stationOf(step)));
     },
@@ -452,12 +466,15 @@ const Page = (props: { readonly actor: ViewActor }) => {
     const calm = reduced();
     const place = placeAt(p, calm);
     shown.value.focus(focusOf(stationOf(place.index)), focusOf(stationOf(place.next)), place.k);
-    setNow(nowAt(p, calm));
     setResting(place.k === 0 || place.k === 1);
     setHushed(
       place.k > 0 && Option.exists(stationOf(place.next).step, (step) => step.id === '1844'),
     );
     const nearest = stationAt(p, calm);
+    if (bound >= 0 && nearest !== bound) return;
+    bound = -1;
+    setArrived(nearest);
+    setNow(nowAt(p, calm));
     if (nearest !== untrack(scene)) setScene(nearest);
     if (nearest === untrack(stepNo)) return;
     fromScroll = nearest;
@@ -472,7 +489,10 @@ const Page = (props: { readonly actor: ViewActor }) => {
       const step = choose(now._tag === 'Touring', stepNo(), 0);
       const q = untrack(query);
       const shown = keptView(q.view, now.view);
-      if (q.step !== step || q.view !== shown) write({ step, view: shown });
+      if (q.step !== step || q.view !== shown) {
+        echoes.add(step);
+        write({ step, view: shown });
+      }
     },
   );
 
@@ -487,6 +507,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
         resolve(q.view),
       );
       if (shown !== now.view) send(ViewEvent.Show({ view: shown }));
+      if (echoes.delete(q.step)) return;
       if (q.step > 0 && (now._tag !== 'Touring' || now.step !== q.step))
         send(ViewEvent.Goto({ step: q.step }));
       if (q.step === 0 && now._tag === 'Touring') send(ViewEvent.Whole);
@@ -610,6 +631,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
       data-beyond={yesNo(beyond())}
       data-hush={yesNo(hushed())}
       data-station={stationOf(scene()).kind}
+      data-at={stationOf(arrived()).id}
       onKeyDown={onKey}
     >
       <header class="masthead">
@@ -977,7 +999,7 @@ const Begins = (props: {
   );
   return (
     <>
-      <ul class="begins">
+      <ul class="begins" data-many={yesNo(shown.length > 3)}>
         <For each={shown}>
           {(entry, index) => (
             <li style={{ '--i': String(index()) }}>
@@ -1001,7 +1023,9 @@ const Begins = (props: {
           )}
         </For>
       </ul>
-      <Show when={Option.getOrUndefined(verse)}>{(first) => <Verse scripture={first()} />}</Show>
+      <Show when={shown.length <= 3}>
+        <Show when={Option.getOrUndefined(verse)}>{(first) => <Verse scripture={first()} />}</Show>
+      </Show>
     </>
   );
 };

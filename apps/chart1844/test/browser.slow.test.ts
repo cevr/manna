@@ -90,6 +90,13 @@ interface Chart {
   readonly plate: () => string;
 }
 
+/** Taps a control of the journey's card where it stands, as a finger does, without first scrolling it into view: the card stands sticky over the scroll, so scrolling to its place in the flow would travel time. */
+const tapWhere = async (page: Page, target: ReturnType<Page['locator']>) => {
+  const box = await target.boundingBox();
+  expect(box).not.toBeNull();
+  if (box !== null) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
+
 /** Waits until the stage has stopped moving. */
 const settled = (page: Page) =>
   page.waitForFunction(
@@ -347,6 +354,7 @@ describe.each([
     'station %i, %s, stands alone, its sums tied to the axis, and goes on by keyboard or tap',
     async (index, id, station) => {
       await page.locator(`.journey .scene[data-station="${id}"]`).waitFor({ timeout: 3000 });
+      await page.locator(`.chart[data-at="${id}"]`).waitFor({ state: 'attached', timeout: 3000 });
       expect(await page.locator('.scene[data-active="yes"]').count()).toBe(1);
       expect(await page.evaluate(() => new URL(location.href).searchParams.get('step'))).toBe(
         index === 0 ? null : String(index),
@@ -362,10 +370,10 @@ describe.each([
         hasText: 'Onward',
       });
       if (index % 2 === 0) {
-        await next.focus();
+        await next.evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
         await page.keyboard.press('Enter');
       } else {
-        await next.tap();
+        await tapWhere(page, next);
       }
     },
   );
@@ -379,9 +387,10 @@ describe.each([
   });
 
   test('then the events to come, past the rule: an order with no years', async () => {
-    await page
-      .locator('.scene[data-active="yes"] .scene-actions .ctl', { hasText: 'What is to come' })
-      .tap();
+    await tapWhere(
+      page,
+      page.locator('.scene[data-active="yes"] .scene-actions .ctl', { hasText: 'What is to come' }),
+    );
     await page.locator('.procession').waitFor({ state: 'visible', timeout: 3000 });
     await page.waitForFunction(
       (last) => new URL(location.href).searchParams.get('step') === String(last),
@@ -425,7 +434,9 @@ describe.each([
     expect(await page.locator('.chart').getAttribute('data-view')).toBe(size.view);
     expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
-    expect(await page.locator('[data-cover]:visible').count()).toBe(0);
+    expect(await page.locator('.opening').count()).toBe(0);
+    const below = await page.locator('.procession').boundingBox();
+    expect(below?.y ?? 0).toBeGreaterThanOrEqual(size.height);
     expect(await page.locator('.readout-year').textContent()).toBe('4157 B.C. to 1844');
     expect(await ink(page, size.view)).toBeGreaterThan(0.005);
     const chip = page.locator('.lbl-chip:not([style*="opacity: 0"])').first();
@@ -479,8 +490,10 @@ describe.each([
       (station) => station.ids.includes('2300-miller') && station.kind === 'begins',
     );
     await page.goto(`${server.url.href}?step=${String(at)}&draw=webgl2`);
+    await page
+      .locator(`.journey .scene[data-station="${journey.stations[at]?.id ?? ''}"]`)
+      .waitFor({ timeout: 5000 });
     const shown = page.locator('.journey .begins .begin');
-    await shown.first().waitFor({ timeout: 3000 });
     const ids = await shown.evaluateAll((els) => els.map((el) => el.getAttribute('data-id')));
     expect(ids).toEqual([...(journey.stations[at]?.ids ?? [])]);
     expect(

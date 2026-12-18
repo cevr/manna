@@ -224,9 +224,9 @@ export const Reader = (props: {
         <p class="line">{entry().line}</p>
         <Show when={reaches(props.depth(), 'paragraph')}>
           <p class="paragraph">{entry().paragraph}</p>
-          <Show when={entry().findings.length > 0}>
-            <Findings findings={entry().findings} words={reaches(props.depth(), 'argument')} />
-          </Show>
+        </Show>
+        <Show when={entry().findings.length > 0}>
+          <Findings findings={entry().findings} words={reaches(props.depth(), 'argument')} />
         </Show>
         <Show when={reaches(props.depth(), 'argument')}>
           <section class="argument" aria-label="The argument">
