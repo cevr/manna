@@ -18,7 +18,7 @@
  * and leaves that simulator shut down at its default text size and light
  * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
- * `follow`, `pager`, `reader-head`, `press`) runs only those checks.
+ * `follow`, `pager`, `reader-head`, `press`, `tuner`) runs only those checks.
  * `AGENT_DEVICE` names the agent-device binary (default `agent-device`).
  */
 
@@ -37,6 +37,7 @@ import { playerChecks } from './ios-steps/one3-hy-player';
 import { readerHeadChecks } from './ios-steps/one3-hy-reader-head';
 import { rowPressChecks } from './ios-steps/one3-hy-row-press';
 import { settingsChecks } from './ios-steps/one3-hy-settings';
+import { tunerChecks } from './ios-steps/one3-hy-native';
 
 const hymnal = new URL('..', import.meta.url).pathname;
 const app = 'im.cvr.hymnal.one3';
@@ -356,6 +357,7 @@ try {
   if (runs('pager')) await pagerChecks(d);
   if (runs('reader-head')) await readerHeadChecks(d);
   if (runs('press')) await rowPressChecks(d);
+  if (runs('tuner')) await tunerChecks(d);
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();

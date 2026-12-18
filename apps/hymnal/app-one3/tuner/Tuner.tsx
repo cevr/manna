@@ -462,7 +462,7 @@ function Tuner({
     tell(Event.Sounding({ sounding }));
   }, [sounding]);
 
-  const swing = useDerive(() => (needle.get() / NEEDLE_CENTS) * SWING, [needle]);
+  const swing = useDerive(() => ((needle.get() / NEEDLE_CENTS) * SWING * Math.PI) / 180, [needle]);
   const plain = useDerive(() => 1 - inTune.get(), [inTune]);
 
   const name = nameOf(phase, target, shown.heard);
