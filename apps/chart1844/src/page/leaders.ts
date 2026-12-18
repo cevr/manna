@@ -79,7 +79,54 @@ export const mountLeaders = (
     return made;
   };
 
+  /**
+   * The column, at `from` or left of it, a leader runs down from `top` to `bottom` beside the
+   * scene's words: the first that meets no word or control of `shown` on the way.
+   */
+  const gutterOf = (shown: HTMLElement, from: number, top: number, bottom: number) => {
+    const words = [
+      ...shown.querySelectorAll<HTMLElement>(
+        'p, li, dd, dt, td, th, h2, h3, button, figcaption, blockquote, span',
+      ),
+    ]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.bottom > top && r.top < bottom);
+    const tries = Array.from(
+      { length: Math.max(1, Math.ceil((from - 2) / 3)) },
+      (_, step) => from - step * 3,
+    );
+    return (
+      tries.find((x) => !words.some((r) => r.left < x + 1.5 && r.right > x - 1.5)) ??
+      Math.max(2, from)
+    );
+  };
+
+  /** The boxes of the names the drawing shows, which a leader's run down to its point passes beside. */
+  const namesShown = () =>
+    [...stage.querySelectorAll<HTMLElement>('.lbl')]
+      .filter((el) => el.style.opacity !== '0' && getComputedStyle(el).visibility !== 'hidden')
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width > 0);
+
+  /**
+   * The column a leader runs down from `rail` to its point (`x1`, `y1`): the nearest to `x1` whose
+   * run, and whose last level step along the line to the point, meets none of `names`.
+   */
+  const descentOf = (names: ReadonlyArray<DOMRect>, x1: number, y1: number, rail: number) => {
+    const meets = (left: number, right: number, top: number, bottom: number) =>
+      names.some((r) => r.right > left && r.left < right && r.bottom > top && r.top < bottom);
+    const clear = (x: number) =>
+      !meets(x - 1.5, x + 1.5, Math.min(rail, y1), Math.max(rail, y1) - 3) &&
+      !meets(Math.min(x, x1), Math.max(x, x1), y1 - 1.5, y1 + 1.5);
+    const tries = Array.from(
+      { length: 121 },
+      (_, step) => x1 + Math.ceil(step / 2) * 3 * (step % 2 === 0 ? 1 : -1),
+    );
+    return tries.find(clear) ?? x1;
+  };
+
   const tieFigures = (shown: HTMLElement, at: Locate, origin: DOMRect, seen: Set<string>) => {
+    const names = namesShown();
     const column = shown.querySelector<HTMLElement>('.scene-sum')?.getBoundingClientRect();
     const body = shown.querySelector<HTMLElement>('.scene-body')?.getBoundingClientRect();
     if (column === undefined || body === undefined) return;
@@ -90,11 +137,14 @@ export const mountLeaders = (
       const point = at(t, record);
       const x1 = origin.left + point.x;
       const y1 = origin.top + point.y;
-      const glyphs = figure.textContent?.trim().length ?? 1;
-      const x0 = box.right - Math.min(box.width, glyphs * box.height * 0.34) - 8;
+      const x0 = box.left - 4;
       const y0 = box.top + box.height * 0.56;
-      const gutter = column.left - 14 - index * 6;
+      const gutter = gutterOf(shown, column.left - 8 - index * 4, y0, body.bottom + 5 + index * 5);
       const rail = body.bottom + 5 + index * 5;
+      const inDrawing =
+        x1 >= origin.left && x1 <= origin.right && y1 > rail + 4 && y1 <= origin.bottom;
+      if (!inDrawing) return;
+      const down = descentOf(names, x1, y1, rail);
       const key = `axis-${String(index)}`;
       seen.add(key);
       const path = pathFor(key, 'axis');
@@ -104,7 +154,8 @@ export const mountLeaders = (
           [x0, y0],
           [gutter, y0],
           [gutter, rail],
-          [x1, rail],
+          [down, rail],
+          [down, y1],
           [x1, y1],
         ]),
       );

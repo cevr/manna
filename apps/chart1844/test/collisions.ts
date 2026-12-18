@@ -30,7 +30,9 @@ export const quiet = async (page: Page) => {
  * clipping ancestor hides whole (a leaf not turned to, a line scrolled out of the drawing) is not
  * on the screen. A line of
  * text is as tall as its line height (the type's own box can stand taller than the line it sets);
- * the chart's tap areas are left out, unseen over the scan.
+ * the chart's tap areas are left out, unseen over the scan. What stands wholly behind a card drawn
+ * over the page (`data-cover`, the opening's) is not on the screen. A drawn leader or thread may
+ * run through no box of text or control.
  */
 export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
   page.evaluate(() => {
@@ -167,12 +169,60 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       if (a.el.contains(b.el) || b.el.contains(a.el)) return false;
       return a.lines.some((line) => b.lines.some((other) => meet(line, other)));
     };
-    const pieces = [...texts(), ...controls()];
+    const covers = [...document.querySelectorAll('[data-cover]')]
+      .filter((el) => seen(el))
+      .map((el) => ({ el, r: el.getBoundingClientRect() }));
+    const behind = (piece: { el: Element; r: DOMRect }) =>
+      covers.some(
+        (cover) =>
+          !cover.el.contains(piece.el) &&
+          piece.r.left >= cover.r.left &&
+          piece.r.right <= cover.r.right &&
+          piece.r.top >= cover.r.top &&
+          piece.r.bottom <= cover.r.bottom,
+      );
+    const pieces = [...texts(), ...controls()].filter((piece) => !behind(piece));
     const crossings = pieces.flatMap((a, index) =>
       pieces
         .slice(index + 1)
         .filter((b) => cross(a, b))
         .map((b) => `${name(a.el)} on ${name(b.el)}`),
     );
-    return [...new Set([...pieces.filter((piece) => piece.text).flatMap(cuts), ...crossings])];
+    const through = [
+      ...document.querySelectorAll<SVGPathElement>('svg.leaders path, svg.threads path'),
+    ]
+      .filter((path) => seen(path))
+      .flatMap((path) => {
+        const matrix = path.getScreenCTM();
+        if (matrix === null) return [];
+        const length = path.getTotalLength();
+        const points = Array.from(
+          { length: Math.min(4000, Math.ceil(length / 2) + 1) },
+          (_, index) => {
+            const along = path.getPointAtLength(
+              Math.min(length, (index * length) / Math.min(3999, Math.ceil(length / 2))),
+            );
+            return new DOMPoint(along.x, along.y).matrixTransform(matrix);
+          },
+        ).filter(
+          (point) =>
+            point.x >= 0 && point.y >= 0 && point.x <= innerWidth && point.y <= innerHeight,
+        );
+        return pieces
+          .filter((piece) =>
+            piece.lines.some((line) =>
+              points.some(
+                (point) =>
+                  point.x > line.left + SLACK &&
+                  point.x < line.right - SLACK &&
+                  point.y > line.top + SLACK &&
+                  point.y < line.bottom - SLACK,
+              ),
+            ),
+          )
+          .map((piece) => `${path.getAttribute('class') ?? 'line'} through ${name(piece.el)}`);
+      });
+    return [
+      ...new Set([...pieces.filter((piece) => piece.text).flatMap(cuts), ...crossings, ...through]),
+    ];
   });

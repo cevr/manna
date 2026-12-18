@@ -860,7 +860,7 @@ const Opening = (props: {
     if (event.deltaY > 20) props.begin();
   };
   return (
-    <section class="opening" aria-labelledby="opening-q" onWheel={onWheel}>
+    <section class="opening" aria-labelledby="opening-q" data-cover onWheel={onWheel}>
       <h2 id="opening-q" class="opening-q">
         How long?
       </h2>

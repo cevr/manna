@@ -454,6 +454,16 @@ export const mountStage = async (
       y1: height - port.bottom,
     };
     const lead = of === 'plumb' ? port.top : 0;
+    const frame = host.getBoundingClientRect();
+    const covers = [...document.querySelectorAll('[data-cover]')].map((cover) => {
+      const r = cover.getBoundingClientRect();
+      return {
+        x0: r.left - frame.left,
+        x1: r.right - frame.left,
+        y0: r.top - frame.top,
+        y1: r.bottom - frame.top,
+      };
+    });
     const familyStart = new Map(
       all
         .filter((label) => label.kind === 'family')
@@ -478,7 +488,8 @@ export const mountStage = async (
         box.x0 >= safe.x0 - 1 &&
         box.x1 <= safe.x1 + 1 &&
         box.y0 >= safe.y0 - 1 &&
-        box.y1 <= safe.y1 + 1;
+        box.y1 <= safe.y1 + 1 &&
+        !covers.some((c) => box.x0 < c.x1 && box.x1 > c.x0 && box.y0 < c.y1 && box.y1 > c.y0);
       paintLabel(
         node,
         label,

@@ -5,7 +5,8 @@
  * free exploration, in every view, at a desk's sizes and a phone's (and on the phone with a record
  * open at each depth), the on-screen box of every piece of text and every control is collected,
  * the drawing's names among them, and none may cross another unless one holds the other, nor be
- * cut by the screen or by a box that clips it. The chart's tap areas are left out: they lie
+ * cut by the screen or by a box that clips it, nor have a drawn leader run through it. Each
+ * scene is measured once its arrival has settled; the opening is measured with its card up. The chart's tap areas are left out: they lie
  * unseen over the scan, nested as the chart's own boxes are, and the tap tests hold them.
  */
 
@@ -47,6 +48,7 @@ const states = [
     step: index + 1,
   })),
   { name: 'free exploration', step: 0 },
+  { name: 'the opening', step: -1 },
 ];
 
 describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => {
@@ -74,8 +76,18 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
           `${server.url.href}?view=${state.view}&step=${String(state.step)}&draw=webgl2`,
         );
         await page.waitForFunction(
-          () => document.querySelectorAll('.scene[data-active="yes"]').length > 0,
+          (step) =>
+            document.querySelectorAll('.scene')[step - 1]?.getAttribute('data-active') === 'yes',
+          state.step,
         );
+        await quiet(page);
+        await page.waitForFunction(
+          (step) => new URL(location.href).searchParams.get('step') === String(step),
+          state.step,
+        );
+      } else if (state.step < 0) {
+        await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
+        await page.locator('.opening').waitFor({ state: 'visible' });
       } else {
         await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
         await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
