@@ -211,7 +211,7 @@ describe.each(every)('$width wide, $draw, $view, $scheme, reduced motion $reduce
     await context.close();
   });
 
-  test('draws as asked, in the view asked, with ink on its canvas, and lists every record', async () => {
+  test('draws as asked, in the view asked, with ink on its canvas', async () => {
     const kinds = await page.evaluate(() => {
       const chart = (window as unknown as { __chart1844: Chart }).__chart1844;
       return [chart.kind, chart.plate()];
@@ -219,6 +219,9 @@ describe.each(every)('$width wide, $draw, $view, $scheme, reduced motion $reduce
     expect(kinds).toEqual([setting.draw, setting.draw]);
     expect(await page.locator('.chart').getAttribute('data-view')).toBe(setting.view);
     expect(await ink(page, setting.view)).toBeGreaterThan(0.005);
+  });
+
+  test('lists every record, and nothing is drawn past 1844', async () => {
     await page.locator('.masthead .ctl', { hasText: 'Index' }).tap();
     const listed = await page
       .locator('.index-item')
