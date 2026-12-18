@@ -15,7 +15,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
+import { chartElements } from '../src/data/charts/index.ts';
 import { entries } from '../src/page/records.ts';
+import { placesOf, shareOut } from '../src/page/sheet.ts';
 import { tour } from '../src/page/tour.ts';
 import { serveDist } from '../scripts/serve.ts';
 
@@ -97,12 +99,16 @@ const nothingPastTheRule = async (page: Page) => {
  * pixels sampled, and each compared with its top-left corner's (the paper, or the desk the plate
  * lies on), so a canvas filled with one colour, or with none, carries none.
  */
-const ink = async (page: Page, view: Setting['view']) => {
+const ink = async (
+  page: Page,
+  view: Setting['view'],
+  within?: { x: number; y: number; width: number; height: number },
+) => {
   const canvas = view === 'chart' ? '.plate canvas' : '.stage-ink canvas';
   const probe = await page.addStyleTag({
     content: `body * { visibility: hidden !important; } ${canvas} { visibility: visible !important; }`,
   });
-  const box = await page.locator(canvas).first().boundingBox();
+  const box = within ?? (await page.locator(canvas).first().boundingBox());
   const shot = await page.screenshot({ type: 'png', clip: box ?? undefined });
   await probe.evaluate((node) => node.parentNode?.removeChild(node));
   return page.evaluate(async (png) => {
@@ -113,15 +119,16 @@ const ink = async (page: Page, view: Setting['view']) => {
     board.drawImage(image, 0, 0);
     const pixels = board.getImageData(0, 0, image.width, image.height).data;
     const paper = [pixels[0] ?? 0, pixels[1] ?? 0, pixels[2] ?? 0];
+    const step = Math.min(16, Math.max(4, Math.floor(pixels.length / 4 / 400) * 4));
     let inked = 0;
-    for (let index = 0; index < pixels.length; index += 16) {
+    for (let index = 0; index < pixels.length; index += step) {
       const off =
         Math.abs((pixels[index] ?? 0) - (paper[0] ?? 0)) +
         Math.abs((pixels[index + 1] ?? 0) - (paper[1] ?? 0)) +
         Math.abs((pixels[index + 2] ?? 0) - (paper[2] ?? 0));
       if (off > 60) inked += 1;
     }
-    return inked / (pixels.length / 16);
+    return inked / (pixels.length / step);
   }, shot.toString('base64'));
 };
 
@@ -358,5 +365,356 @@ describe.each([
     expect(await ink(page, setting.view)).toBeGreaterThan(0.005);
     await nothingPastTheRule(page);
     expect(errors).toEqual([]);
+  });
+});
+
+/** Whatever of the active scene is hidden: a part that would scroll, or text outside the scene or the screen. */
+const sceneHides = (page: Page) =>
+  page.evaluate(() => {
+    const body = document.querySelector('.scene[data-active="yes"] .scene-body');
+    if (body === null) return ['no active scene'];
+    const frame = body.getBoundingClientRect();
+    const out: string[] = [];
+    for (const el of [body, ...body.querySelectorAll('*')]) {
+      const style = getComputedStyle(el);
+      if (style.display === 'none') continue;
+      if (style.overflowY !== 'visible' && el.scrollHeight > el.clientHeight + 1)
+        out.push(`${el.className} ${String(el.scrollHeight)}/${String(el.clientHeight)}`);
+    }
+    const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node !== null; node = walk.nextNode()) {
+      const text = (node.textContent ?? '').trim();
+      if (text === '') continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const r = range.getBoundingClientRect();
+      if (r.width === 0) continue;
+      if (r.bottom > frame.bottom + 1 || r.top < frame.top - 1 || r.bottom > innerHeight + 1)
+        out.push(`"${text.slice(0, 32)}" at ${String(Math.round(r.bottom))}`);
+    }
+    return out;
+  });
+
+describe.each([
+  { width: 1440, height: 900, view: 'scroll' },
+  { width: 1280, height: 720, view: 'scroll' },
+  { width: 390, height: 844, view: 'plumb' },
+] as const)('every scene shows all its words at $width by $height', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    page = await context.newPage();
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test.each(tour.map((step, index) => [index + 1, step.heading] as const))(
+    'scene %i, %s, hides nothing',
+    async (step, heading) => {
+      await page.goto(`${server.url.href}?view=${size.view}&step=${String(step)}&draw=webgl2`);
+      await page.waitForFunction((named) => {
+        const body = document.querySelector('.scene[data-active="yes"] .scene-body');
+        const top = body?.getBoundingClientRect().top ?? -1;
+        return (
+          body?.querySelector('.scene-heading')?.textContent === named &&
+          top >= 0 &&
+          top < innerHeight - 40
+        );
+      }, heading);
+      await page.evaluate(() => document.fonts.ready);
+      expect(await sceneHides(page)).toEqual([]);
+    },
+  );
+});
+
+describe.each([
+  { width: 1440, height: 900, from: 'scroll', to: 'plumb' },
+  { width: 390, height: 844, from: 'plumb', to: 'scroll' },
+] as const)('the epilogue at $width wide belongs to the last scene', (size) => {
+  test('turned to another axis it lies clear of the drawing, and the chart leaves it behind', async () => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?view=${size.from}&step=${String(tour.length)}`);
+    const margin = page.locator('.end-margin');
+    await margin.waitFor({ state: 'visible', timeout: 3000 });
+    await turnTo(page, size.to);
+    await margin.waitFor({ state: 'visible', timeout: 2000 });
+    const box = await margin.boundingBox();
+    expect(box).not.toBeNull();
+    if (box !== null) expect(await ink(page, size.to, box)).toBeLessThan(0.002);
+    const covered = await page.evaluate(() => {
+      const margin = document.querySelector('.end-margin')?.getBoundingClientRect();
+      if (margin === undefined) return ['no margin'];
+      return [...document.querySelectorAll('.lbl')]
+        .filter(
+          (node) =>
+            getComputedStyle(node).visibility !== 'hidden' &&
+            getComputedStyle(node).opacity !== '0',
+        )
+        .filter((node) => {
+          const r = node.getBoundingClientRect();
+          return (
+            r.width > 0 &&
+            r.left < margin.right &&
+            margin.left < r.right &&
+            r.top < margin.bottom &&
+            margin.top < r.bottom
+          );
+        })
+        .map((node) => node.textContent ?? '');
+    });
+    expect(covered).toEqual([]);
+    await page.locator('.view-btn[data-view=chart]').tap();
+    await page.waitForFunction(
+      () => document.querySelector('.chart')?.getAttribute('data-view') === 'chart',
+    );
+    expect(await margin.count()).toBe(0);
+    await context.close();
+  });
+});
+
+/** Each shown line name whose box the drawing inks, read from one shot of the drawing alone. */
+const inkUnderLabels = async (page: Page, view: Setting['view']) => {
+  const boxes = await page.locator('.lbl-family, .lbl-chip').evaluateAll((nodes) =>
+    nodes
+      .filter(
+        (node) =>
+          getComputedStyle(node).opacity !== '0' && getComputedStyle(node).visibility !== 'hidden',
+      )
+      .map((node) => {
+        const r = node.getBoundingClientRect();
+        return {
+          text: node.textContent ?? '',
+          x: r.x + 1,
+          y: r.y + 1,
+          width: r.width - 2,
+          height: r.height - 2,
+        };
+      })
+      .filter(
+        (r) =>
+          r.width > 4 &&
+          r.height > 4 &&
+          r.x >= 0 &&
+          r.y >= 0 &&
+          r.x + r.width <= innerWidth &&
+          r.y + r.height <= innerHeight,
+      ),
+  );
+  const canvas = view === 'chart' ? '.plate canvas' : '.stage-ink canvas';
+  const probe = await page.addStyleTag({
+    content: `body * { visibility: hidden !important; } ${canvas} { visibility: visible !important; }`,
+  });
+  const frame = await page.locator(canvas).first().boundingBox();
+  const shot = await page.screenshot({ type: 'png' });
+  await probe.evaluate((node) => node.parentNode?.removeChild(node));
+  return page.evaluate(
+    async ({ png, boxes, frame }) => {
+      const bytes = Uint8Array.from(atob(png), (glyph) => glyph.charCodeAt(0));
+      const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+      const board = new OffscreenCanvas(image.width, image.height).getContext('2d');
+      if (board === null) return ['no board'];
+      board.drawImage(image, 0, 0);
+      const scale = image.width / innerWidth;
+      const corner = board.getImageData(
+        Math.round((frame?.x ?? 0) * scale) + 1,
+        Math.round((frame?.y ?? 0) * scale) + 1,
+        1,
+        1,
+      ).data;
+      const struck: string[] = [];
+      for (const box of boxes) {
+        const pixels = board.getImageData(
+          Math.round(box.x * scale),
+          Math.round(box.y * scale),
+          Math.max(1, Math.round(box.width * scale)),
+          Math.max(1, Math.round(box.height * scale)),
+        ).data;
+        let inked = 0;
+        for (let index = 0; index < pixels.length; index += 4) {
+          const off =
+            Math.abs((pixels[index] ?? 0) - (corner[0] ?? 0)) +
+            Math.abs((pixels[index + 1] ?? 0) - (corner[1] ?? 0)) +
+            Math.abs((pixels[index + 2] ?? 0) - (corner[2] ?? 0));
+          if (off > 60) inked += 1;
+        }
+        const share = inked / (pixels.length / 4);
+        if (share > 0.04) struck.push(`${box.text} ${share.toFixed(2)}`);
+      }
+      return struck;
+    },
+    { png: shot.toString('base64'), boxes, frame },
+  );
+};
+
+describe.each([
+  { width: 1440, height: 900, view: 'scroll' },
+  { width: 390, height: 844, view: 'plumb' },
+] as const)('no curve strikes a name at $width wide', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    page = await context.newPage();
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('in the last scene', async () => {
+    await page.goto(`${server.url.href}?view=${size.view}&step=${String(tour.length)}`);
+    await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 3000 });
+    await settled(page);
+    expect(await inkUnderLabels(page, size.view)).toEqual([]);
+  });
+
+  test('after a box on the chart is tapped', async () => {
+    await page.goto(`${server.url.href}?view=chart`);
+    await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+    await settled(page);
+    await page.locator('.hotspot[data-id="ten-kingdoms"]').first().tap();
+    await page.waitForFunction(
+      () => document.querySelector('.chart')?.getAttribute('data-view') !== 'chart',
+    );
+    await settled(page);
+    expect(await inkUnderLabels(page, size.view)).toEqual([]);
+  });
+});
+
+/** The point of a box nearest its centre that the page hands a tap to that box, found by the browser's own hit test. */
+const freePointOf = async (page: Page, index: number) => {
+  const found = await page
+    .waitForFunction(
+      (at) => {
+        const node = document.querySelectorAll('.hotspot[data-chart="1843"]')[at];
+        const memory = window as unknown as { __lastFree?: string };
+        if (node === undefined) return false;
+        const pick = () => {
+          const r = node.getBoundingClientRect();
+          const points = Array.from({ length: 15 }, (_, i) => (i + 0.5) / 15).flatMap((u) =>
+            Array.from({ length: 15 }, (_, j) => (j + 0.5) / 15).map((v) => ({
+              x: r.x + r.width * u,
+              y: r.y + r.height * v,
+            })),
+          );
+          const cx = r.x + r.width / 2;
+          const cy = r.y + r.height / 2;
+          return points
+            .filter((p) => document.elementFromPoint(p.x, p.y) === node)
+            .toSorted((a, b) => Math.hypot(a.x - cx, a.y - cy) - Math.hypot(b.x - cx, b.y - cy))[0];
+        };
+        const now = pick();
+        const seen = `${String(at)} ${JSON.stringify(now)}`;
+        const steady = memory.__lastFree === seen;
+        memory.__lastFree = seen;
+        return now !== undefined && steady && now;
+      },
+      index,
+      { polling: 150, timeout: 3000 },
+    )
+    .catch(() => null);
+  return found === null ? null : ((await found.jsonValue()) as { x: number; y: number });
+};
+
+const boxes1843 = shareOut(
+  chartElements.flatMap((element) =>
+    placesOf(element, '1843').map((place) => ({ id: element.id, rect: place.rect })),
+  ),
+);
+
+describe.each([
+  { width: 1440, height: 900, tap: true },
+  { width: 390, height: 844, tap: false },
+] as const)('every box on the 1843 chart at $width wide takes its own tap', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    page = await context.newPage();
+    await page.goto(`${server.url.href}?view=chart&draw=webgl2`);
+    await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+    await settled(page);
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('every box is a button the keyboard reaches, in reading order', async () => {
+    const order = await page
+      .locator('.hotspot[data-chart="1843"]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => [node.getAttribute('data-id'), (node as HTMLButtonElement).tabIndex]),
+      );
+    expect(order.map(([id]) => id)).toEqual(boxes1843.map((box) => box.id));
+    expect(order.every(([, tab]) => Number(tab) >= 0)).toBe(true);
+  });
+
+  test.each(boxes1843.map((box, index) => [box.id, index] as const))('%s', async (id, index) => {
+    if ((await page.locator('.chart').getAttribute('data-view')) !== 'chart')
+      await turnTo(page, 'chart');
+    await page.locator('.table-tools .ctl', { hasText: 'Whole chart' }).tap();
+    await settled(page);
+    const point = await freePointOf(page, index);
+    expect(point).not.toBeNull();
+    if (point === null || !size.tap) return;
+    await page.touchscreen.tap(point.x, point.y);
+    await page.waitForFunction(
+      (named) => new URL(location.href).searchParams.get('at') === named,
+      id,
+    );
+    await page.locator('[aria-label="Close the reading"]').tap();
+    await page.waitForFunction(
+      () =>
+        new URL(location.href).searchParams.get('at') === null ||
+        new URL(location.href).searchParams.get('at') === '',
+    );
+  });
+});
+
+describe('a scan that cannot be had', () => {
+  test('opens on the engraved timeline, and the chart is not offered', async () => {
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      hasTouch: true,
+    });
+    await context.route('**/*.jpg', (route) => route.abort());
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(String(error)));
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.opening').waitFor({ state: 'visible', timeout: 3000 });
+    await settled(page);
+    expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
+    expect(await ink(page, 'scroll')).toBeGreaterThan(0.005);
+    expect(await page.locator('.opening .ctl', { hasText: 'Roam' }).count()).toBe(0);
+    expect(await page.locator('.view-btn[data-view=chart]').getAttribute('aria-disabled')).toBe(
+      'true',
+    );
+    expect(errors).toEqual([]);
+    await context.close();
   });
 });

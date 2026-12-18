@@ -20,7 +20,7 @@ import { mountPlate, type Plate } from './plate.ts';
 import { Cite, Reader, Verse } from './reader.tsx';
 import { entries, entryById, HANDS, type Depth, type Entry, type Hand } from './records.ts';
 import { Redrawn1850 } from './redrawn.tsx';
-import { placesOf, sheetRects, type Rect, type Sheets } from './sheet.ts';
+import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from './sheet.ts';
 import { mountStage, type Focus, type Stage } from './stage.ts';
 import { roam } from './table.ts';
 import { CREATION, END } from './time.ts';
@@ -93,7 +93,12 @@ const leaderOf = (step: Step): string => {
 export const App = () => {
   const url = useAtomValue(() => place);
   const first = Option.match(untrack(url), { onNone: () => START, onSome: (value) => value.query });
-  const spawn = spawnView({ steps: tour.length, view: resolve(first.view), step: first.step });
+  const spawn = spawnView({
+    steps: tour.length,
+    view: resolve(first.view),
+    step: first.step,
+    axis: axisFor(first.view),
+  });
   return (
     <Actor runtime={runtime} spawn={spawn}>
       {(actor) => <Page actor={actor} />}
@@ -115,6 +120,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
 
   const [stage, setStage] = createSignal<Option.Option<Stage>>(Option.none());
   const [plate, setPlate] = createSignal<Option.Option<Plate>>(Option.none());
+  const [scanLost, setScanLost] = createSignal(false);
   const [indexOpen, setIndexOpen] = createSignal(false);
   const [drawn, setDrawn] = createSignal('');
   const [scene, setScene] = createSignal(0);
@@ -127,6 +133,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
   let threadLayer = Option.none<SVGSVGElement>();
   let leaders = Option.none<Leaders>();
   const scenes: HTMLElement[] = [];
+  const bodies = new ResizeObserver(() => requestAnimationFrame(insets));
   let dragged = () => false;
   const scrollTop = () => Option.match(scroller, { onNone: () => 0, onSome: (el) => el.scrollTop });
   let height = 1;
@@ -149,7 +156,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
     if (now._tag === 'Turning') return 'turning';
     return viewOf(now);
   };
-  const onTable = () => mode() === 'Opening' || view() === 'chart';
+  const onTable = () => !scanLost() && (mode() === 'Opening' || view() === 'chart');
   const sheet = (): Sheets => choose<Sheets>(mode() === 'Opening', '1843', query().sheet);
   const motion = (): ScrollBehavior => choose<ScrollBehavior>(reduced(), 'auto', 'smooth');
   const depthOnOpening = (id: string): Depth => {
@@ -196,7 +203,10 @@ const Page = (props: { readonly actor: ViewActor }) => {
           reach: () => made.reach(),
           still: () =>
             (untrack(view) === 'chart' || made.still()) &&
-            Option.match(untrack(plate), { onNone: () => false, onSome: (shown) => shown.still() }),
+            Option.match(untrack(plate), {
+              onNone: () => untrack(scanLost),
+              onSome: (shown) => shown.still(),
+            }),
           plate: () =>
             Option.match(untrack(plate), { onNone: () => '', onSome: (shown) => shown.kind }),
         },
@@ -215,13 +225,19 @@ const Page = (props: { readonly actor: ViewActor }) => {
         draw: untrack(query).draw,
         reduced: reduced(),
         sheets: untrack(sheet),
-      }).then((made) => {
-        if (gone) {
-          made.destroy();
-          return;
-        }
-        setPlate(Option.some(made));
-      });
+      }).then(
+        (made) => {
+          if (gone) {
+            made.destroy();
+            return;
+          }
+          setPlate(Option.some(made));
+        },
+        () => {
+          setScanLost(true);
+          if (untrack(view) === 'chart') send(ViewEvent.Show({ view: untrack(axis) }));
+        },
+      );
     }
     const onScroll = () => tourScroll();
     const measure = new ResizeObserver(() => {
@@ -339,9 +355,16 @@ const Page = (props: { readonly actor: ViewActor }) => {
     const scrollAxis = untrack(axis) === 'scroll';
     const room = Option.match(host, { onNone: () => 0, onSome: (el) => el.clientHeight });
     const roomW = Option.match(host, { onNone: () => 0, onSome: (el) => el.clientWidth });
-    const top = Number(touring && !end) * (room * choose(wide, 0.42, 0.46) + choose(wide, 30, 22));
-    const right = Math.max(Number(reading) * 440, Number(end && scrollAxis) * roomW * 0.42);
-    const bottom = Number(end && !scrollAxis) * room * 0.46;
+    const body = Option.match(
+      Option.flatMap(Arr.get(scenes, untrack(scene)), (el) =>
+        Option.fromNullishOr(el.querySelector<HTMLElement>('.scene-body')),
+      ),
+      { onNone: () => 0, onSome: (el) => el.offsetHeight },
+    );
+    const top = Number(touring && !end) * (body + choose(wide, 30, 22));
+    const aside = end && scrollAxis && wide;
+    const right = Math.max(Number(reading) * 440, Number(aside) * roomW * 0.42);
+    const bottom = Number(end && !aside) * room * 0.46;
     shown.value.inset(right, bottom, top);
   };
   createEffect(
@@ -394,7 +417,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
     (q) => {
       const now = untrack(state);
       if (now._tag === 'Turning') return;
-      const shown = resolve(q.view);
+      const shown = choose<View>(
+        resolve(q.view) === 'chart' && untrack(scanLost),
+        untrack(axis),
+        resolve(q.view),
+      );
       if (shown !== now.view) send(ViewEvent.Show({ view: shown }));
       if (q.step > 0 && (now._tag !== 'Touring' || now.step !== q.step))
         send(ViewEvent.Goto({ step: q.step }));
@@ -403,6 +430,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
   );
 
   const choosing = (next: View) => {
+    if (next === 'chart' && untrack(scanLost)) return;
     const now = untrack(state);
     if (next === viewOf(now) && now._tag !== 'Turning') return;
     if (next === 'chart' || viewOf(now) === 'chart') {
@@ -512,7 +540,13 @@ const Page = (props: { readonly actor: ViewActor }) => {
               <span class="glyph glyph-plumb" aria-hidden="true" />
               <span class="long">Plumb lines</span>
             </Toggle>
-            <Toggle<View> class="view-btn" value="chart" data-view="chart" aria-label="The chart">
+            <Toggle<View>
+              class="view-btn"
+              value="chart"
+              data-view="chart"
+              aria-label="The chart"
+              aria-disabled={trueFalse(scanLost())}
+            >
               <span class="glyph glyph-chart" aria-hidden="true" />
               <span class="long">The chart</span>
             </Toggle>
@@ -555,7 +589,13 @@ const Page = (props: { readonly actor: ViewActor }) => {
                   step={step}
                   index={index()}
                   active={() => index() === scene()}
-                  ref={(el) => (scenes[index()] = el)}
+                  ref={(el) => {
+                    scenes[index()] = el;
+                    for (const body of Option.toArray(
+                      Option.fromNullishOr(el.querySelector('.scene-body')),
+                    ))
+                      bodies.observe(body);
+                  }}
                   back={() => go(ViewEvent.Back)}
                   next={() => go(ViewEvent.Next)}
                   explore={() => go(ViewEvent.Explore)}
@@ -606,6 +646,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
         <Opening
           begin={() => go(ViewEvent.Begin)}
           explore={() => go(ViewEvent.Explore)}
+          scan={!scanLost()}
           roam={() => {
             go(ViewEvent.Explore);
             write({ view: 'chart', step: 0 });
@@ -641,17 +682,36 @@ const Page = (props: { readonly actor: ViewActor }) => {
   );
 };
 
+/**
+ * Every box of every element on the sheets laid out, in reading order for the keyboard, each
+ * stacked so a tap goes to the smallest box under it (a box two elements share cut between them).
+ */
+const hotspotsOf = (sheets: Sheets) => {
+  const boxes = shareOut(
+    chartElements.flatMap((element) =>
+      placesOf(element, sheets).map((place, index) => ({
+        element,
+        place,
+        index,
+        rect: place.rect,
+      })),
+    ),
+  );
+  const order = tapOrder(boxes);
+  return boxes.map((box) => ({
+    ...box,
+    place: { ...box.place, rect: box.rect },
+    z: boxes.length - order.indexOf(box),
+  }));
+};
+
 /** Every box of every element on the sheets laid out, each a button that flies into its element. */
 const Hotspots = (props: {
   readonly sheets: Sheets;
   readonly open: string;
   readonly pick: (element: ChartElement, rect: Rect) => void;
 }) => (
-  <For
-    each={chartElements.flatMap((element) =>
-      placesOf(element, props.sheets).map((place, index) => ({ element, place, index })),
-    )}
-  >
+  <For each={hotspotsOf(props.sheets)}>
     {(each) => (
       <button
         type="button"
@@ -661,6 +721,7 @@ const Hotspots = (props: {
         data-open={yesNo(props.open === each.element.id)}
         aria-label={`${each.element.title}, on the ${each.place.chart} chart`}
         style={{
+          'z-index': String(each.z),
           left: `${String(each.place.rect.x * 1000)}px`,
           top: `${String(each.place.rect.y * 1000)}px`,
           width: `${String(each.place.rect.w * 1000)}px`,
@@ -805,6 +866,8 @@ const Opening = (props: {
   readonly begin: () => void;
   readonly explore: () => void;
   readonly roam: () => void;
+  /** Whether the 1843 scan is in hand to roam. */
+  readonly scan: boolean;
 }) => {
   const onWheel = (event: WheelEvent) => {
     if (event.deltaY > 20) props.begin();
@@ -823,9 +886,11 @@ const Opening = (props: {
         <button type="button" class="ctl" onClick={() => props.explore()}>
           Explore the chart
         </button>
-        <button type="button" class="ctl" onClick={() => props.roam()}>
-          Roam the 1843 chart
-        </button>
+        <Show when={props.scan}>
+          <button type="button" class="ctl" onClick={() => props.roam()}>
+            Roam the 1843 chart
+          </button>
+        </Show>
       </div>
     </section>
   );

@@ -1140,10 +1140,9 @@ button {
   left: 0;
   right: 0;
   top: 0;
-  height: calc(var(--room) * 0.42);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
   column-gap: max(32px, 4vw);
   padding: 22px max(28px, 4vw) 12px;
   pointer-events: auto;
@@ -1164,8 +1163,24 @@ button {
 .scene-words {
   grid-column: 1;
   grid-row: 1;
-  min-height: 0;
-  overflow: hidden;
+}
+
+.scene-body:not(:has(.calc)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.scene-body:not(:has(.calc)) .scene-words {
+  column-count: 2;
+  column-gap: max(32px, 3vw);
+}
+
+.scene-body:not(:has(.calc)) .scene-words > * {
+  break-inside: avoid;
+}
+
+.scene-body:not(:has(.calc)) .scene-count,
+.scene-body:not(:has(.calc)) .scene-heading {
+  column-span: all;
 }
 
 .scene-sum {
@@ -1347,6 +1362,33 @@ button {
   animation: ink-in 2.4s ease 1.6s both;
 }
 
+.chart[data-view='plumb'] .end-margin {
+  top: calc(var(--head) + (100svh - var(--head)) * 0.54 + 44px);
+  bottom: 72px;
+  left: max(28px, 4vw);
+  right: max(28px, 4vw);
+  width: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 760px) {
+  .chart[data-view='plumb'] .end-margin .epilogue {
+    column-count: 2;
+    column-gap: max(32px, 4vw);
+  }
+
+  .chart[data-view='plumb'] .end-margin .epilogue > * {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 1200px) {
+  .chart[data-view='plumb'] .end-margin .epilogue {
+    column-count: 3;
+  }
+}
+
 .end-verse {
   display: none;
 }
@@ -1371,18 +1413,15 @@ button {
 
 @media (max-width: 759px) {
   .scene-body {
-    height: calc(var(--room) * 0.46);
     display: flex;
     flex-direction: column;
     padding: 12px 16px 8px;
   }
 
-  .scene-words {
-    flex: 0 1 auto;
-    min-height: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent);
+  .scene-words,
+  .scene-body:not(:has(.calc)) .scene-words {
+    flex: none;
+    column-count: auto;
   }
 
   .scene-words > .cite,
