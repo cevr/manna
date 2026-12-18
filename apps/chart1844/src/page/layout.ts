@@ -60,6 +60,8 @@ export interface LayoutOptions {
   readonly width: number;
   readonly height: number;
   readonly zoom?: number;
+  /** How long the drawing shows along the axis, the stage less its bands; the funnel takes at most a third of it. */
+  readonly room?: number;
 }
 
 /** Where everything of one view sits, in content pixels along and across the axis. */
@@ -202,7 +204,10 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     choose(scroll, options.width - start - endZone, Math.max(options.height * 3.4, 2600)) * zoom;
   const along = (t: number) => start + axis.u(t) * axisPx;
   const rule = along(Number.POSITIVE_INFINITY);
-  const funnel = Math.max(48, Math.min(axisPx, axisPx / zoom) * 0.1);
+  const funnel = Math.max(
+    48,
+    Math.min(Math.min(axisPx, axisPx / zoom) * 0.1, (options.room ?? Number.POSITIVE_INFINITY) / 3),
+  );
   const labelLimit = rule - funnel - m.alongGap;
   const ruler: Box = { a0: 0, a1: rule + endZone, c0: 0, c1: m.ruler };
 

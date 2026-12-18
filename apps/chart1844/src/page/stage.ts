@@ -205,9 +205,15 @@ export const mountStage = async (
     bases[of] = made;
     return made;
   };
+  const roomOf = (of: View) =>
+    of === 'scroll' ? width - port.right : height - port.top - port.bottom;
   const placedFor = (of: View, frame: Frame): Layout => {
     const zoom = zoomFor(base(of), frame, viewport());
-    return zoom === 1 ? base(of) : layout(entries, { view: of, width, height, zoom });
+    const room = roomOf(of);
+    const full = of === 'scroll' ? width : height;
+    return zoom === 1 && room >= full
+      ? base(of)
+      : layout(entries, { view: of, width, height, zoom, room });
   };
 
   const acrossOf = (of: View, ids: ReadonlyArray<string>): number => {
