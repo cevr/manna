@@ -66,6 +66,23 @@ describe('the view machine', () => {
     }),
   );
 
+  it.effect('the chart is shown and left at once; the toggle does not turn it', () =>
+    Effect.gen(function* () {
+      const shown = yield* simulate(chart, [
+        ViewEvent.Explore,
+        ViewEvent.Show({ view: 'chart' }),
+        ViewEvent.Toggle,
+      ]);
+      expect(shown.finalState).toEqual(ViewState.Exploring({ view: 'chart' }));
+      const left = yield* simulate(chart, [
+        ViewEvent.Begin,
+        ViewEvent.Show({ view: 'chart' }),
+        ViewEvent.Show({ view: 'plumb' }),
+      ]);
+      expect(left.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 1 }));
+    }),
+  );
+
   it.effect('a deep link to a step opens the tour there', () =>
     Effect.gen(function* () {
       const result = yield* simulate(viewMachine({ steps: 5, view: 'plumb', step: 3 }), []);

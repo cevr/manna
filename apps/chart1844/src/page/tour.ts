@@ -1,13 +1,15 @@
 import { Array as Arr, Option } from 'effect';
 
+import { chartElements } from '../data/charts/index.ts';
 import { periods, witnesses } from '../data/index.ts';
-import type { Period, Quote, Scripture, Witness } from '../schema.ts';
+import type { Box, Period, Quote, Scripture, Witness } from '../schema.ts';
 import { CREATION, END, instant, yearLabel } from './time.ts';
 
 /** A row of arithmetic as the page performs it: the figure, and what it counts. */
 export interface CalcRow {
   readonly figure: string;
   readonly says: string;
+  readonly at: Option.Option<number>;
 }
 
 /** A sum performed on screen, row by row, then its result. */
@@ -57,13 +59,18 @@ export const calcOf = (of: Period): ReadonlyArray<Calc> => {
     return [
       {
         rows: [
-          { figure: String(length.years), says: `years, ${length.stated}` },
+          { figure: String(length.years), says: `years, ${length.stated}`, at: Option.none() },
           {
             figure: `− ${String(start.year)}`,
             says: `years before Christ, from ${era(start.year, start.era)}`,
+            at: Option.some(instant(start)),
           },
         ],
-        result: { figure: `= ${String(end.year)}`, says: era(end.year, end.era) },
+        result: {
+          figure: `= ${String(end.year)}`,
+          says: era(end.year, end.era),
+          at: Option.some(instant(end)),
+        },
       },
     ];
   }
@@ -71,10 +78,18 @@ export const calcOf = (of: Period): ReadonlyArray<Calc> => {
     return [
       {
         rows: [
-          { figure: String(start.year), says: era(start.year, start.era) },
-          { figure: `+ ${String(length.years)}`, says: length.stated },
+          {
+            figure: String(start.year),
+            says: era(start.year, start.era),
+            at: Option.some(instant(start)),
+          },
+          { figure: `+ ${String(length.years)}`, says: length.stated, at: Option.none() },
         ],
-        result: { figure: `= ${String(end.year)}`, says: era(end.year, end.era) },
+        result: {
+          figure: `= ${String(end.year)}`,
+          says: era(end.year, end.era),
+          at: Option.some(instant(end)),
+        },
       },
     ];
   }
@@ -91,21 +106,35 @@ export const calcOf = (of: Period): ReadonlyArray<Calc> => {
           {
             figure: `${String(before)} and a part`,
             says: `${at(Option.fromUndefinedOr(start.season))}${era(start.year, start.era)} to the end of 1 B.C.`,
+            at: Option.some(from),
           },
-          { figure: '0', says: 'no year 0: 1 B.C. is followed by A.D. 1' },
+          {
+            figure: '0',
+            says: 'no year 0: 1 B.C. is followed by A.D. 1',
+            at: Option.some(instant({ year: 1, era: 'AD', date: '01-01' })),
+          },
           {
             figure: `+ ${String(after)} and the same part`,
             says: `A.D. 1 to ${at(Option.fromUndefinedOr(end.season))}${era(end.year, end.era)}`,
+            at: Option.some(to),
           },
         ],
-        result: { figure: `= ${String(length.years)}`, says: `whole years, ${length.stated}` },
+        result: {
+          figure: `= ${String(length.years)}`,
+          says: `whole years, ${length.stated}`,
+          at: Option.some(to),
+        },
       },
     ];
   }
   return [
     {
-      rows: [{ figure: of.arithmetic.shown, says: '' }],
-      result: { figure: `= ${yearLabel(instant(end))}`, says: end.event },
+      rows: [{ figure: of.arithmetic.shown, says: '', at: Option.some(instant(start)) }],
+      result: {
+        figure: `= ${yearLabel(instant(end))}`,
+        says: end.event,
+        at: Option.some(instant(end)),
+      },
     },
   ];
 };
@@ -239,16 +268,6 @@ export const tour: ReadonlyArray<Step> = [
     end: false,
   },
   {
-    id: 'no-year-zero',
-    heading: 'Whole years, and no year zero',
-    record: snow2300.id,
-    from: at(4, 'BC'),
-    to: at(4, 'AD'),
-    highlight: ['2300-snow'],
-    blocks: [text(snow2300.depth.line), ...calcs(snow2300), quote(snow2300.arithmetic.quote)],
-    end: false,
-  },
-  {
     id: 'autumn-decree',
     heading: 'The decree in the autumn',
     record: snow2300.id,
@@ -266,6 +285,16 @@ export const tour: ReadonlyArray<Step> = [
     end: false,
   },
   {
+    id: 'no-year-zero',
+    heading: 'Whole years, and no year zero',
+    record: snow2300.id,
+    from: at(4, 'BC'),
+    to: at(4, 'AD'),
+    highlight: ['2300-snow'],
+    blocks: [text(snow2300.depth.line), ...calcs(snow2300), quote(snow2300.arithmetic.quote)],
+    end: false,
+  },
+  {
     id: 'types',
     heading: 'The types of the first and seventh months',
     record: snow70.id,
@@ -277,16 +306,6 @@ export const tour: ReadonlyArray<Step> = [
       ...moves.quotes.filter((each) => each.ref.includes('85.20')).map(quote),
       ...moves.quotes.filter((each) => each.ref.endsWith('page 4.1')).map(quote),
     ],
-    end: false,
-  },
-  {
-    id: '1844',
-    heading: 'Every reckoning carried to the autumn of 1844',
-    record: moves.id,
-    from: CREATION,
-    to: END,
-    highlight: endingIn(1844),
-    blocks: [{ kind: 'ends', ids: endingIn(1844) }, text(moves.depth.paragraph)],
     end: false,
   },
   {
@@ -306,6 +325,16 @@ export const tour: ReadonlyArray<Step> = [
     end: false,
   },
   {
+    id: '1844',
+    heading: 'Every reckoning carried to the autumn of 1844',
+    record: moves.id,
+    from: CREATION,
+    to: END,
+    highlight: endingIn(1844),
+    blocks: [{ kind: 'ends', ids: endingIn(1844) }, text(moves.depth.paragraph)],
+    end: false,
+  },
+  {
     id: 'later-hand',
     heading: 'A later hand: Edson, 1856',
     record: edson.id,
@@ -319,9 +348,9 @@ export const tour: ReadonlyArray<Step> = [
     id: 'time-no-longer',
     heading: 'Time no longer',
     record: after.id,
-    from: at(1830, 'AD'),
+    from: at(1560, 'AD'),
     to: END,
-    highlight: endingIn(1844),
+    highlight: [...endingIn(1843), ...endingIn(1844)],
     blocks: [...after.scriptures.slice(0, 1).map(scripture), text(after.depth.line)],
     end: true,
   },
@@ -335,3 +364,25 @@ export const pastTheRule: Scripture = after.scriptures[0] ?? { ref: 'Revelation 
 
 /** The question the chart answers, and its answer in Daniel 8:14. */
 export const answer: Scripture = miller2300.scriptures[0] ?? { ref: 'Daniel 8:14', text: '' };
+
+/** Where a step's reckoning is printed on the 1843 chart: the element and its box there, if the chart prints it. */
+export const detailOf = (
+  step: Step,
+): Option.Option<{ readonly element: string; readonly title: string; readonly box: Box }> => {
+  const on1843 = chartElements
+    .filter((element) => element.placements.some((placement) => placement.chart === '1843'))
+    .toSorted((a, b) => a.periods.length - b.periods.length);
+  const ids = [step.record, ...step.highlight];
+  if (step.end) return Option.none();
+  return Option.flatMap(
+    Arr.findFirst(
+      ids.flatMap((id) => on1843.filter((element) => element.periods.includes(id))),
+      () => true,
+    ),
+    (element) =>
+      Option.map(
+        Arr.findFirst(element.placements, (placement) => placement.chart === '1843'),
+        (placement) => ({ element: element.id, title: element.title, box: placement.box }),
+      ),
+  );
+};

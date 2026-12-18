@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { entries } from './records.ts';
-import { DEPTHS, VIEWS, chartHref, parseChart, START, type ChartState } from './url.ts';
+import { DEPTHS, SHEETS, VIEWS, chartHref, parseChart, START, type ChartState } from './url.ts';
 
 describe('the chart URL', () => {
   test('a bare address is the opening, its view chosen by the screen', () => {
@@ -20,13 +20,22 @@ describe('the chart URL', () => {
     }
   });
 
+  test('the chart view with each layout of its sheets survives the round trip', () => {
+    for (const sheet of SHEETS) {
+      const state = { ...START, view: 'chart' as const, sheet, at: 'goat' };
+      expect(parseChart(chartHref(state).slice(2))).toEqual(state);
+    }
+  });
+
   test('a tour step and a drawing mode survive the round trip', () => {
     const state = { ...START, step: 4, draw: 'webgl2' as const, view: 'plumb' as const };
     expect(parseChart(chartHref(state).slice(2))).toEqual(state);
   });
 
   test('a hand-edited link degrades key by key to the defaults', () => {
-    expect(parseChart('?view=sideways&depth=deepest&at=2300-snow&step=-3&draw=vulkan')).toEqual({
+    expect(
+      parseChart('?view=sideways&depth=deepest&at=2300-snow&step=-3&draw=vulkan&sheet=1849'),
+    ).toEqual({
       ...START,
       at: '2300-snow',
     });

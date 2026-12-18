@@ -1,7 +1,7 @@
 import { Effect, Schema } from 'effect';
 import { Event, Machine, State } from 'effect-machine';
 
-const View = Schema.Literals(['scroll', 'plumb']);
+const View = Schema.Literals(['scroll', 'plumb', 'chart']);
 const Mode = Schema.Literals(['Opening', 'Touring', 'Exploring']);
 
 /** Where the reader is: at the opening, on a step of the tour, exploring freely, or turning the axis between views. */
@@ -36,6 +36,9 @@ const other = (view: View): View => {
   return 'scroll';
 };
 
+/** Whether a view is drawn on the time axis, and so turns: the chart's own sheet does not. */
+const onTheAxis = (view: View) => view !== 'chart';
+
 /** The tour's length, the view it opens in, and the step a link opens on (0 for the opening). */
 export interface ViewOptions {
   readonly steps: number;
@@ -53,12 +56,14 @@ export const viewMachine = (options: ViewOptions) => {
     return ViewState.Opening({ view: options.view });
   };
   const initial = opening();
-  const turn = (view: View, mode: typeof Mode.Type, step: number) =>
-    ViewState.Turning({ from: view, to: other(view), mode, step });
   const land = (mode: typeof Mode.Type, view: View, step: number): ViewState => {
     if (mode === 'Touring') return ViewState.Touring({ view, step });
     if (mode === 'Exploring') return ViewState.Exploring({ view });
     return ViewState.Opening({ view });
+  };
+  const turn = (view: View, mode: typeof Mode.Type, step: number): ViewState => {
+    if (!onTheAxis(view)) return land(mode, view, step);
+    return ViewState.Turning({ from: view, to: other(view), mode, step });
   };
   return Machine.make({ state: ViewState, event: ViewEvent, initial })
     .on(ViewState.Opening, ViewEvent.Begin, ({ state }) =>
