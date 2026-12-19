@@ -62,6 +62,8 @@ export interface LayoutOptions {
   readonly zoom?: number;
   /** How long the drawing shows along the axis, the stage less its bands; the funnel takes at most a third of it. */
   readonly room?: number;
+  /** How closely the lines and bands are set across the axis, from 0 (the roomiest) to `DENSEST`. */
+  readonly density?: number;
 }
 
 /** Where everything of one view sits, in content pixels along and across the axis. */
@@ -80,7 +82,12 @@ export interface Layout {
   readonly labelLimit: number;
   readonly ruler: Box;
   readonly across: number;
+  readonly density: number;
   readonly font: number;
+  /** How tall a name's line stands across the axis. */
+  readonly line: number;
+  /** How tall a band's name stands across the axis: its band's breadth. */
+  readonly bandLine: number;
   readonly lines: ReadonlyArray<Line>;
   readonly bands: ReadonlyArray<Band>;
   readonly rows: ReadonlyArray<GroupRow>;
@@ -118,23 +125,40 @@ const choose = <A>(on: boolean, yes: A, no: A): A => {
   return no;
 };
 
-/** The measures of a view at a width. */
+/** The densest setting of the lines and bands across the axis. */
+export const DENSEST = 3;
+
+/**
+ * The measures of a view at a width and a density: from 1 the bands of every group share rows,
+ * from 2 the lanes and rows close up, at 3 a name's line is no taller than its letters.
+ */
 const measures = (options: LayoutOptions) => {
   const phone = options.width < 640;
   const tight = phone && options.view === 'plumb';
-  const font = choose(phone, 11, 13);
+  const density = Math.min(DENSEST, Math.max(0, Math.round(options.density ?? 0)));
+  const close = density >= 2;
+  const flat = density >= 3;
+  const least = phone && flat;
+  const font = choose(phone, choose(least, 10, 11), 13);
   return {
     phone,
     tight,
+    merged: tight || density >= 1,
     font,
     charW: font * 0.58,
-    labelH: font + choose(tight, 0, 3),
-    sub: choose(tight, 4, choose(phone, 5, 6)),
-    gap: choose(tight, 2, choose(phone, 3, 10)),
+    labelH: font + choose(tight || flat, 0, 3),
+    lead: choose(least, 1, 3),
+    sub: choose(least, 3, choose(tight || close, 4, choose(phone, 5, 6))),
+    gap: choose(
+      least || (tight && close),
+      1,
+      choose(tight, 2, choose(close, choose(phone, 2, 4), choose(phone, 3, 10))),
+    ),
     chipGap: choose(phone, 8, 12),
     alongGap: choose(phone, 10, 16),
-    band: choose(tight, 11, choose(phone, 15, 22)),
+    band: choose(least || tight, 11, choose(flat, font + 3, choose(close || phone, 15, 22))),
     ruler: choose(options.view === 'scroll', choose(phone, 26, 32), choose(phone, 24, 52)),
+    density,
   };
 };
 
@@ -188,6 +212,39 @@ const bandLabelAt = (s0: number, s1: number, len: number, start: number, rule: n
   return Math.max(start, Math.min(s1 + 4, rule - len));
 };
 
+/**
+ * Bands set in rows: each, in the order of its start, takes the first row where it and its name
+ * fit, its name inside it, before it or after it, whichever lets it stand in the earliest row.
+ */
+const packBands = <A extends { readonly s0: number; readonly s1: number; readonly len: number }>(
+  items: ReadonlyArray<A>,
+  gap: number,
+  start: number,
+  rule: number,
+): ReadonlyArray<{ readonly item: A; readonly lane: number; readonly l0: number }> => {
+  const lanes: Array<Array<{ readonly a0: number; readonly a1: number }>> = [];
+  const free = (lane: number, a0: number, a1: number) =>
+    (lanes[lane] ?? []).every((held) => held.a1 + gap <= a0 || a1 + gap <= held.a0);
+  return items
+    .toSorted((x, y) => x.s0 - y.s0)
+    .map((item) => {
+      const preferred = bandLabelAt(item.s0, item.s1, item.len, start, rule);
+      const candidates = [preferred, item.s0, item.s0 - item.len - 4, item.s1 + 4].filter(
+        (l0) => l0 >= start && l0 + item.len <= rule,
+      );
+      const placed = choose(candidates.length > 0, candidates, [preferred]).map((l0) => {
+        const a0 = Math.min(item.s0, l0);
+        const a1 = Math.max(item.s1, l0 + item.len);
+        let lane = 0;
+        while (!free(lane, a0, a1)) lane += 1;
+        return { l0, a0, a1, lane };
+      });
+      const best = placed.reduce((a, b) => choose(b.lane < a.lane, b, a));
+      lanes[best.lane] = [...(lanes[best.lane] ?? []), { a0: best.a0, a1: best.a1 }];
+      return { item, lane: best.lane, l0: best.l0 };
+    });
+};
+
 /** The chart laid out for one view at one size: bands, then the period lines packed into lanes. */
 export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): Layout => {
   const m = measures(options);
@@ -219,7 +276,7 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
   const rows: GroupRow[] = [];
   const bands: Band[] = [];
   const sets = choose<ReadonlyArray<ReadonlyArray<ElementGroup>>>(
-    m.tight,
+    m.merged,
     [GROUPS],
     GROUPS.map((group) => [group]),
   );
@@ -232,13 +289,12 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
         const s1 = Math.max(along(span.end), s0 + 2);
         const label = bandLabel(entry.title);
         const len = label.length * m.font * 0.6 + 8;
-        const l0 = bandLabelAt(s0, s1, len, start, rule);
-        return { entry, label, s0, s1, l0, len, a0: Math.min(s0, l0), a1: Math.max(s1, l0 + len) };
+        return { entry, label, s0, s1, len };
       });
     if (inGroup.length === 0) continue;
-    const packed = pack(inGroup, m.alongGap);
+    const packed = packBands(inGroup, m.alongGap, start, rule);
     const depth = Math.max(...packed.map(({ lane }) => lane)) + 1;
-    for (const { item, lane } of packed) {
+    for (const { item, lane, l0 } of packed) {
       const c0 = cursor + lane * m.band;
       bands.push({
         id: item.entry.id,
@@ -246,7 +302,7 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
         label: item.label,
         hand: item.entry.hand,
         box: { a0: item.s0, a1: item.s1, c0, c1: c0 + m.band - 2 },
-        labelBox: { a0: item.l0, a1: item.l0 + item.len, c0, c1: c0 + m.band - 2 },
+        labelBox: { a0: l0, a1: l0 + item.len, c0, c1: c0 + m.band - 2 },
       });
     }
     rows.push({ group, c0: cursor, c1: cursor + depth * m.band });
@@ -292,7 +348,7 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     Math.max(
       ...packed
         .filter((p) => p.lane === lane)
-        .map((p) => p.item.flow.rows * m.labelH + 3 + p.item.members.length * m.sub),
+        .map((p) => p.item.flow.rows * m.labelH + m.lead + p.item.members.length * m.sub),
     ),
   );
   const natural = laneDepth.reduce((sum, depth) => sum + depth + m.gap, cursor);
@@ -322,13 +378,13 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
         hand: entry.hand,
         s0: along(span.start),
         s1: along(span.end),
-        across: top + head + 3 + index * m.sub + m.sub / 2,
+        across: top + head + m.lead + index * m.sub + m.sub / 2,
         endYear: yearLabel(span.end),
         mark: entry.mark,
         chip,
       };
     });
-    const depth = head + 3 + item.members.length * m.sub;
+    const depth = head + m.lead + item.members.length * m.sub;
     return {
       family: item.family,
       label: item.label,
@@ -352,7 +408,10 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     labelLimit,
     ruler,
     across: laneTop[laneCount] ?? cursor,
+    density: m.density,
     font: m.font,
+    line: m.labelH,
+    bandLine: m.band - 2,
     lines,
     bands,
     rows,
@@ -385,3 +444,21 @@ export const rectsOf = (placed: Layout): ReadonlyArray<Rect> => [
     ),
   ]),
 ];
+
+/** How much room across the opening leaves the drawing: the stage's height under the opening's card in the scroll, its width in the plumb lines. */
+export const openingRoom = (view: View, width: number, height: number): number =>
+  choose(view === 'scroll', height - OPENING_CARD, width - 8);
+
+/** How tall the opening's card stands over the scroll, with its margin. */
+export const OPENING_CARD = 92;
+
+/** The roomiest density at which the whole layout fits `room` across the axis, else the densest. */
+export const densityFor = (
+  entries: ReadonlyArray<Entry>,
+  options: LayoutOptions,
+  room: number,
+): number => {
+  for (let density = 0; density < DENSEST; density += 1)
+    if (layout(entries, { ...options, density }).across <= room) return density;
+  return DENSEST;
+};

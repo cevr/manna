@@ -1,5 +1,6 @@
-import type { Layout } from './layout.ts';
-import type { Scale } from './time.ts';
+import { densityFor, layout, openingRoom, OPENING_CARD, type Layout, type View } from './layout.ts';
+import type { Entry } from './records.ts';
+import { CREATION, END, type Scale } from './time.ts';
 
 /** What the camera frames: the stretch of the axis from `u0` for `span` (shares of its length), and the across centre `c`. */
 export interface Frame {
@@ -75,4 +76,26 @@ export const poseFor = (placed: Layout, frame: Frame, port: Viewport): Pose => {
   const room = port.width - port.right;
   const c = Math.min(Math.max(0, frame.c - room / 2), Math.max(0, placed.across + 12 - room));
   return { a: Math.max(0, along) - port.top, c };
+};
+
+/**
+ * The chart as the opening shows it on a stage of `width` by `height`: the whole span drawn
+ * under the opening's card, at the roomiest density that sets every line and band within the
+ * stage across the axis.
+ */
+export const openingOf = (
+  entries: ReadonlyArray<Entry>,
+  view: View,
+  width: number,
+  height: number,
+): Layout => {
+  const roomy = layout(entries, { view, width, height });
+  const port = { width, height, top: OPENING_CARD, right: 0, bottom: 0 };
+  const zoom = zoomFor(roomy, frameFor(roomy.scale, CREATION, END, 0), port);
+  const density = densityFor(
+    entries,
+    { view, width, height, zoom },
+    openingRoom(view, width, height),
+  );
+  return layout(entries, { view, width, height, zoom, density });
 };

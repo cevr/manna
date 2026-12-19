@@ -300,8 +300,8 @@ button {
   top: 0;
   transform-origin: 0 0;
   white-space: nowrap;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--lbl-font, 13px);
+  line-height: var(--lbl-line, 16px);
   transition: opacity 0.4s ease;
 }
 
@@ -320,15 +320,23 @@ button {
   background: transparent;
   cursor: pointer;
   font-style: italic;
-  font-size: 13px;
-  line-height: 16px;
+  font-size: var(--lbl-font, 13px);
+  line-height: var(--lbl-line, 16px);
 }
 
 .lbl-chip::after,
 .lbl-band::after {
   content: '';
   position: absolute;
-  inset: -8px -3px;
+  inset: -2px -3px;
+}
+
+.lbl-band::after {
+  inset: 0 -3px;
+}
+
+.chart[data-view='plumb'] .lbl-chip::after {
+  inset: -2px -6px;
 }
 
 .lbl-chip[data-hand='miller'],
@@ -363,13 +371,15 @@ button {
   min-width: var(--long);
   font-style: normal;
   font-family: var(--caps);
-  font-size: 12px;
+  font-size: calc(var(--lbl-font, 13px) - 1px);
+  line-height: var(--band-line, 16px);
   text-align: left;
   padding: 0 4px;
 }
 
 .lbl-tick {
   font-size: 12px;
+  line-height: 16px;
   color: var(--text-2);
   padding-left: 3px;
 }
@@ -938,20 +948,12 @@ button {
     gap: 5px;
   }
 
-  .lbl,
-  .lbl-chip,
-  .lbl-band {
-    font-size: 11px;
-    line-height: 13px;
-  }
-
-  .chart[data-view='plumb'] .lbl,
-  .chart[data-view='plumb'] .lbl-chip {
-    line-height: 11px;
-  }
-
   .lbl-tick {
     font-size: 10px;
+  }
+
+  .chart[data-view='plumb'] .lbl-tick {
+    line-height: 11px;
   }
 
   .opening {
@@ -1643,16 +1645,79 @@ button {
   color: var(--text-2);
 }
 
-.chart[data-station='whole'] .opening-q {
-  font-size: clamp(40px, 5vw, 64px);
-  margin: 2px 0 6px;
+.chart[data-station='whole'] .journey .scene-body {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 10px max(28px, 4vw) 8px;
 }
 
-.hint {
-  margin: 8px 0 0;
+.chart[data-station='whole'] .scene-words {
+  display: flex;
+  align-items: center;
+  gap: 4px 24px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.chart[data-station='whole'] .readout {
+  margin: 0;
+  flex: none;
+}
+
+.chart[data-station='whole'] .opening-q {
+  flex: none;
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 36px);
+  white-space: nowrap;
+}
+
+.chart[data-station='whole'] .verse {
+  margin: 0;
+  max-width: 470px;
   font-size: 14px;
-  color: var(--text-3);
-  font-style: italic;
+  line-height: 1.3;
+}
+
+.chart[data-station='whole'] .verse figcaption {
+  margin-top: 1px;
+  font-size: 12px;
+}
+
+.chart[data-station='whole'] .scene-sum {
+  display: none;
+}
+
+.chart[data-station='whole'] .scene-actions {
+  flex: none;
+  margin: 0;
+}
+
+@media (max-width: 1179px) {
+  .chart[data-station='whole'] .verse {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .chart[data-station='whole'] .journey .scene-body {
+    flex-direction: row;
+    padding: 8px 12px 6px;
+    gap: 8px 12px;
+  }
+
+  .chart[data-station='whole'] .scene-words {
+    flex-wrap: wrap;
+    gap: 0 12px;
+  }
+
+  .chart[data-station='whole'] .readout-year {
+    font-size: 16px;
+  }
+
+  .chart[data-station='whole'] .opening-q {
+    font-size: 22px;
+  }
 }
 
 .begins {
@@ -1791,6 +1856,18 @@ button {
 
 .row[data-unordered='true'] .row-stations {
   justify-content: space-between;
+  align-items: center;
+}
+
+.lane {
+  flex: 0 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lane .station {
+  flex: none;
 }
 
 .unordered {
@@ -1942,12 +2019,21 @@ button {
   }
 
   .row-stations {
-    flex-direction: column;
-    align-items: stretch;
+    gap: 10px;
   }
 
-  .station {
-    flex: none;
+  .lane {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .row[data-unordered='true'] .station-btn {
+    padding: 8px 8px;
+  }
+
+  .row[data-unordered='true'] .station-title {
+    font-size: 15px;
   }
 }
 

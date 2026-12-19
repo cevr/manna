@@ -333,6 +333,48 @@ describe.each([
 });
 
 describe.each([
+  { width: 1440, height: 900, view: 'scroll' },
+  { width: 1280, height: 720, view: 'scroll' },
+  { width: 1024, height: 768, view: 'scroll' },
+  { width: 390, height: 844, view: 'plumb' },
+] as const)('the opening at $width by $height, $view', (size) => {
+  const drawn = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
+
+  test('every line, chip and band opens its record from where the opening shows it', async () => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
+    await page.locator('.chart[data-mode="Opening"]').waitFor();
+    await settled(page);
+    const missed: string[] = [];
+    for (const id of drawn) {
+      const label = page.locator(`.stage-labels button[data-id="${id}"]`).first();
+      await label.waitFor({ state: 'visible', timeout: 3000 });
+      await tapWhere(page, label);
+      const opened = await page
+        .waitForFunction((want) => new URL(location.href).searchParams.get('at') === want, id, {
+          timeout: 3000,
+        })
+        .then(
+          () => true,
+          () => false,
+        );
+      if (!opened) missed.push(id);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => new URL(location.href).searchParams.get('at') === null);
+      await page.locator('.reader').waitFor({ state: 'hidden', timeout: 3000 });
+      await settled(page);
+    }
+    expect(missed).toEqual([]);
+    await context.close();
+  });
+});
+
+describe.each([
   { ...WIDTHS[1], draw: 'webgpu', view: 'scroll', scheme: 'light', reduced: true },
   { ...WIDTHS[0], draw: '2d', view: 'plumb', scheme: 'dark', reduced: true },
 ] as const)('the journey at $width wide, $view', (setting) => {
@@ -507,7 +549,25 @@ describe.each([
     await page.locator('.procession').waitFor({ state: 'visible', timeout: 3000 });
     const unordered = page.locator('.procession .row[data-unordered="true"]');
     expect(await unordered.count()).toBeGreaterThan(0);
-    expect(await unordered.first().locator('.station').count()).toBe(2);
+    const lanes = await unordered
+      .first()
+      .locator('.lane')
+      .evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        }),
+      );
+    expect(lanes.length).toBe(2);
+    const [left, right] = lanes;
+    expect((left?.right ?? 0) <= (right?.left ?? 0)).toBe(true);
+    expect((left?.top ?? 0) < (right?.bottom ?? 0) && (right?.top ?? 0) < (left?.bottom ?? 0)).toBe(
+      true,
+    );
+    const shownOrder = await page
+      .locator('.procession .station-btn')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('data-id')));
+    expect(shownOrder).toEqual(toCome.toSorted((x, y) => x.order - y.order).map((e) => e.id));
     expect(await unordered.first().locator('.unordered').textContent()).toContain(
       'order not stated',
     );

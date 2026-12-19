@@ -2,9 +2,14 @@ import { Array as Arr, Option } from 'effect';
 
 import { questions, toCome } from '../data/index.ts';
 
-/** A row of the procession: one event, or events the sources set with no order between them, side by side. */
+/**
+ * A row of the procession: one event, or, where the sources state no order between two events,
+ * lanes side by side: the first event alone, beside the events that follow it in the data's order
+ * up to its partner. Read lane by lane, the ids keep the data's order.
+ */
 export interface Row {
   readonly ids: ReadonlyArray<string>;
+  readonly lanes: ReadonlyArray<ReadonlyArray<string>>;
   readonly unordered: boolean;
 }
 
@@ -23,35 +28,40 @@ const PHASES: ReadonlyArray<{ readonly name: string; readonly opens: string }> =
   { name: 'The end of sin and the earth made new', opens: 'second-resurrection' },
 ];
 
-/** Each event joined to the latest event it has no stated order with, itself if none. */
-const joined = (): ReadonlyMap<string, string> => {
-  const orderOf = (id: string) => toCome.find((event) => event.id === id)?.order ?? 0;
-  const pairs = toCome.flatMap((event) =>
-    event.bearings
-      .filter((bearing) => bearing.relation === 'order not stated')
-      .map((bearing) => [event.id, bearing.event] as const),
+const orderOf = (id: string) => toCome.find((event) => event.id === id)?.order ?? 0;
+
+/** The partner after an event that the sources set with no order to it, if any. */
+const partnerAfter = (id: string): Option.Option<string> =>
+  Arr.head(
+    toCome
+      .flatMap((event) =>
+        event.bearings
+          .filter((bearing) => bearing.relation === 'order not stated')
+          .flatMap((bearing) => [
+            [event.id, bearing.event] as const,
+            [bearing.event, event.id] as const,
+          ]),
+      )
+      .filter(([a, b]) => a === id && orderOf(b) > orderOf(id))
+      .map(([, b]) => b),
   );
-  return new Map(
-    toCome.map((event) => {
-      const partners = pairs.flatMap(([a, b]) => {
-        if (a === event.id) return [b];
-        if (b === event.id) return [a];
-        return [];
-      });
-      const latest = [event.id, ...partners].toSorted((a, b) => orderOf(b) - orderOf(a))[0];
-      return [event.id, latest ?? event.id] as const;
-    }),
-  );
-};
 
 const rowsOf = (events: typeof toCome): ReadonlyArray<Row> => {
-  const anchor = joined();
-  return events
-    .filter((event) => anchor.get(event.id) === event.id)
-    .map((event) => {
-      const ids = toCome.filter((each) => anchor.get(each.id) === event.id).map((each) => each.id);
-      return { ids, unordered: ids.length > 1 };
+  const rows: Row[] = [];
+  let next = 0;
+  for (const [index, event] of events.entries()) {
+    if (index < next) continue;
+    const reach = Option.match(partnerAfter(event.id), {
+      onNone: () => index,
+      onSome: (partner) => events.findIndex((each) => each.id === partner),
     });
+    const lanes = [[event.id], events.slice(index + 1, reach + 1).map((each) => each.id)].filter(
+      (lane) => lane.length > 0,
+    );
+    rows.push({ ids: lanes.flat(), lanes, unordered: lanes.length > 1 });
+    next = Math.max(index, reach) + 1;
+  }
+  return rows;
 };
 
 /** The events to come as a procession: an order, not a timeline, in phases, and side by side where no order is stated. */

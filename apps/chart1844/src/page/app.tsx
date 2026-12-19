@@ -1062,9 +1062,6 @@ const StationView = (props: {
           <Show when={station.kind === 'whole'}>
             <h2 class="scene-heading opening-q">How long?</h2>
             <Verse scripture={answer} />
-            <p class="hint">
-              Scroll, and the six thousand years pass. Every line opens its record.
-            </p>
           </Show>
           <Show when={station.kind === 'begins'}>
             <Begins ids={station.ids} read={props.read} />

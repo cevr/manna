@@ -17,7 +17,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
 import { journey, TO_COME } from '../src/page/journey.ts';
-import { collisions, quiet } from './collisions.ts';
+import { collisions, openingFaults, quiet } from './collisions.ts';
+import { entries } from '../src/page/records.ts';
 import { serveDist } from '../scripts/serve.ts';
 
 const SAFE = ['--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu'] as const;
@@ -31,6 +32,7 @@ const SIZES = [
 const DEPTHS = ['line', 'paragraph', 'argument', 'source'] as const;
 const AXES = ['scroll', 'plumb'] as const;
 const OPENED = ['2300-miller', 'seven-last-plagues', 'tabernacles-antitype'] as const;
+const DRAWN = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
 
 /** Where the journey is measured, in screens of scroll: each station, and half way between each two. */
 const places = journey.stations.flatMap((station, index) => {
@@ -131,6 +133,11 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       );
       await quiet(journeyPage);
     };
+
+    test('the opening shows every line, chip and band at once, each shown whole and its own under a tap', async () => {
+      await scrollTo(0);
+      expect(await openingFaults(journeyPage, DRAWN)).toEqual([]);
+    });
 
     test.each([...places, ...rising])('$name', async (place) => {
       await scrollTo(place.p);

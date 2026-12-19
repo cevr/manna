@@ -239,3 +239,40 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       ...new Set([...pieces.filter((piece) => piece.text).flatMap(cuts), ...crossings, ...through]),
     ];
   });
+
+/**
+ * What keeps the opening from showing every line, chip and band at once: a named record with no
+ * label on the stage (`ids`, every record the chart draws), a label not fully shown, one outside
+ * the screen under the masthead, or a label whose centre a tap would not reach (another lies over it).
+ */
+export const openingFaults = (
+  page: Page,
+  ids: ReadonlyArray<string>,
+): Promise<ReadonlyArray<string>> =>
+  page.evaluate((drawn) => {
+    const head = document.querySelector('.masthead')?.getBoundingClientRect().bottom ?? 0;
+    const faults: string[] = [];
+    const shown = new Set<string>();
+    for (const el of document.querySelectorAll<HTMLElement>('.lbl-chip, .lbl-band, .lbl-family')) {
+      const name = el.dataset['id'] ?? el.textContent ?? '';
+      const opacity = getComputedStyle(el).opacity;
+      if (opacity !== '1') {
+        faults.push(`not shown (opacity ${opacity}): ${name}`);
+        continue;
+      }
+      const r = el.getBoundingClientRect();
+      if (r.left < 0 || r.right > innerWidth || r.top < head || r.bottom > innerHeight)
+        faults.push(`off the screen: ${name}`);
+      if (el.tagName !== 'BUTTON') continue;
+      shown.add(name);
+      const hit = document
+        .elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)
+        ?.closest<HTMLElement>('.lbl');
+      if (hit !== el)
+        faults.push(
+          `a tap on ${name} reaches ${hit?.dataset['id'] ?? hit?.className ?? 'nothing'}`,
+        );
+    }
+    for (const id of drawn) if (!shown.has(id)) faults.push(`no label on the stage: ${id}`);
+    return faults;
+  }, ids);

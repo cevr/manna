@@ -15,10 +15,14 @@ describe('the procession of the events to come', () => {
       'The thousand years',
       'The end of sin and the earth made new',
     ]);
-    const orderOf = (id: string) => toCome.find((event) => event.id === id)?.order ?? 0;
-    const rows = procession.flatMap((phase) => phase.rows);
-    const lasts = rows.map((row) => Math.max(...row.ids.map(orderOf)));
-    expect(lasts).toEqual(lasts.toSorted((a, b) => a - b));
+  });
+
+  test("the procession keeps the data's order for every event: read row by row and lane by lane", () => {
+    const byOrder = toCome.toSorted((a, b) => a.order - b.order).map((event) => event.id);
+    expect(ids).toEqual(byOrder);
+    const lanes = procession.flatMap((phase) => phase.rows.flatMap((row) => row.lanes.flat()));
+    expect(lanes).toEqual(byOrder);
+    expect(ids.indexOf('satan-personates-christ')).toBeLessThan(ids.indexOf('king-of-the-north'));
   });
 
   test('two events with no order stated between them stand side by side', () => {
@@ -33,6 +37,8 @@ describe('the procession of the events to come', () => {
       const row = rows.find((each) => each.ids.includes(a));
       expect(row?.ids).toContain(b);
       expect(row?.unordered).toBe(true);
+      const laneOf = (id: string) => row?.lanes.findIndex((lane) => lane.includes(id));
+      expect(laneOf(a)).not.toBe(laneOf(b));
     }
     for (const row of rows.filter((each) => each.ids.length === 1))
       expect(row.unordered).toBe(false);

@@ -101,8 +101,14 @@ export const Procession = (props: {
                     )}
                   </Show>
                   <div class="row-stations">
-                    <For each={row.ids}>
-                      {(id) => <StationOf id={id} open={props.open} read={props.read} />}
+                    <For each={row.lanes}>
+                      {(lane) => (
+                        <div class="lane">
+                          <For each={lane}>
+                            {(id) => <StationOf id={id} open={props.open} read={props.read} />}
+                          </For>
+                        </div>
+                      )}
                     </For>
                   </div>
                 </li>
