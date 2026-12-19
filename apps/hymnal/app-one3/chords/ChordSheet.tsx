@@ -19,6 +19,8 @@ import { useParams, useRouter } from 'one';
 
 import { describe, fingeringOf } from '~/hymns/shapes';
 
+import { available } from '~/tuner/native';
+
 import { useGivesWay } from '../player/givesWay';
 import { ChordBox } from './ChordBox';
 import { type ChordParams, type Shown, shownOf } from './href';
@@ -34,6 +36,16 @@ function ChordSheet({ shown }: { readonly shown: Option.Option<Shown> }) {
   return (
     <div data-testid="chord-sheet" className="chord-sheet">
       <div className="chord-head">
+        {available && (
+          <button
+            type="button"
+            aria-label="Tuner"
+            className="chord-done"
+            onClick={() => router.push('/tuner')}
+          >
+            Tuner
+          </button>
+        )}
         <button
           type="button"
           aria-label="Done"

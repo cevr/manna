@@ -5,12 +5,14 @@
  * `Chords`, its switch felt as the player's (`chordsCue`), and while
  * chords are on `Chord style` and, under its own heading, `Chord
  * placement`; `Sounds and haptics`, felt at once when turned on and
- * silent when turned off; then `About`. The downloads and the tuner's row
- * join with their units (one3-hy-offline, one3-hy-native). A card opened
+ * silent when turned off; with chords on, where the device has the tuner's
+ * ear, `Tuner`, opening the tuner; then `About`. The downloads join with
+ * their unit (one3-hy-offline). A card opened
  * while the sheet is up takes its place (`useGivesWay`).
  */
 
 import { useAtom, useAtomValue } from '@effect/atom-react';
+import { useRouter } from 'one';
 import { Scroll } from 'one/ui';
 
 import { chordStyles, placements } from '~/chord-choices';
@@ -18,7 +20,10 @@ import { plain, useCue } from '~/feel/cue';
 import { chordsCue } from '~/player/thumb';
 import type { Appearance } from '~/settings';
 
+import { available } from '~/tuner/native';
+
 import { useGivesWay } from '../player/givesWay';
+import { PressArea } from '../ui/Press';
 import { settings } from '../state/store';
 import { About } from './About';
 import { type Choice, Choices, Heading, SwitchRow } from './Choices';
@@ -48,9 +53,31 @@ export function Settings() {
           </>
         )}
         <FeelSwitch />
+        {chords && available && <TunerRow />}
         <About />
       </div>
     </Scroll>
+  );
+}
+
+/** `Tuner`: opens the guitar tuner over Settings; its `›` hidden from VoiceOver. */
+function TunerRow() {
+  const router = useRouter();
+  return (
+    <div className="settings-group" style={{ marginTop: 16 }}>
+      <button
+        type="button"
+        aria-label="Tuner"
+        className="settings-row"
+        onClick={() => router.push('/tuner')}
+      >
+        <span className="settings-label">Tuner</span>
+        <span aria-hidden className="settings-chevron">
+          ›
+        </span>
+        <PressArea />
+      </button>
+    </div>
   );
 }
 
