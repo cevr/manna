@@ -7,8 +7,10 @@
  * (its pixels sampled), lists every record, opens a line (or a box on the chart) by keyboard and
  * by tap through every depth, turns to another view, throws no page error, and draws nothing past
  * 1844. A browser whose GPU hands out an adapter and draws nothing still gets ink. In four
- * settings every record is opened from the Index by keyboard and by tap; in two the guided
- * reckoning is followed scene by scene to its stop. It needs `bun run build` first, and
+ * settings every record is opened from the Index by keyboard and by tap; in two the journey is
+ * travelled station by station to its stop at 1844 and on to the events to come. The opening is
+ * the whole span with every line a target; the wheel and the keys travel time forward and back;
+ * past the rule the events to come stand as an order with no years. It needs `bun run build` first, and
  * Playwright's Chromium.
  */
 
@@ -18,7 +20,8 @@ import { chromium, type Browser, type BrowserContext, type Page } from '@playwri
 import { chartElements } from '../src/data/charts/index.ts';
 import { entries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
-import { tour } from '../src/page/tour.ts';
+import { toCome } from '../src/data/index.ts';
+import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
@@ -31,6 +34,11 @@ const DEPTHS = ['line', 'paragraph', 'argument', 'source'] as const;
 const OTHER = { scroll: 'plumb', plumb: 'chart', chart: 'scroll' } as const;
 const SAFE = ['--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu'] as const;
 const MOTION = ['no-preference', 'reduce'] as const;
+const LAST = journey.stations.length - 1;
+const END_STEP = journey.stations.findIndex((station) =>
+  station.step.pipe((step) => step._tag === 'Some' && step.value.end),
+);
+const onAxis = journey.stations.slice(0, END_STEP + 1);
 
 interface Setting {
   readonly width: number;
@@ -81,6 +89,13 @@ interface Chart {
   readonly still: () => boolean;
   readonly plate: () => string;
 }
+
+/** Taps a control of the journey's card where it stands, as a finger does, without first scrolling it into view: the card stands sticky over the scroll, so scrolling to its place in the flow would travel time. */
+const tapWhere = async (page: Page, target: ReturnType<Page['locator']>) => {
+  const box = await target.boundingBox();
+  expect(box).not.toBeNull();
+  if (box !== null) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+};
 
 /** Waits until the stage has stopped moving. */
 const settled = (page: Page) =>
@@ -155,7 +170,8 @@ const opened = async (setting: Setting, from: Browser = browser) => {
   await page.waitForFunction(
     () => 'still' in ((window as unknown as { __chart1844?: object }).__chart1844 ?? {}),
   );
-  await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+  if (setting.view !== 'chart') await page.locator('.masthead .ctl', { hasText: 'Explore' }).tap();
+  await page.locator('.chart[data-mode="Exploring"]').waitFor();
   await settled(page);
   return { context, page, errors };
 };
@@ -317,46 +333,89 @@ describe.each([
 });
 
 describe.each([
+  { width: 1440, height: 900, view: 'scroll' },
+  { width: 1280, height: 720, view: 'scroll' },
+  { width: 1024, height: 768, view: 'scroll' },
+  { width: 390, height: 844, view: 'plumb' },
+] as const)('the opening at $width by $height, $view', (size) => {
+  const drawn = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
+
+  test('every line, chip and band opens its record from where the opening shows it', async () => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
+    await page.locator('.chart[data-mode="Opening"]').waitFor();
+    await settled(page);
+    const missed: string[] = [];
+    for (const id of drawn) {
+      const label = page.locator(`.stage-labels button[data-id="${id}"]`).first();
+      await label.waitFor({ state: 'visible', timeout: 3000 });
+      await tapWhere(page, label);
+      const opened = await page
+        .waitForFunction((want) => new URL(location.href).searchParams.get('at') === want, id, {
+          timeout: 3000,
+        })
+        .then(
+          () => true,
+          () => false,
+        );
+      if (!opened) missed.push(id);
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(() => new URL(location.href).searchParams.get('at') === null);
+      await page.locator('.reader').waitFor({ state: 'hidden', timeout: 3000 });
+      await settled(page);
+    }
+    expect(missed).toEqual([]);
+    await context.close();
+  });
+});
+
+describe.each([
   { ...WIDTHS[1], draw: 'webgpu', view: 'scroll', scheme: 'light', reduced: true },
   { ...WIDTHS[0], draw: '2d', view: 'plumb', scheme: 'dark', reduced: true },
-] as const)('the guided reckoning at $width wide, $view', (setting) => {
+] as const)('the journey at $width wide, $view', (setting) => {
   let context: BrowserContext;
   let page: Page;
   let errors: string[];
 
   beforeAll(async () => {
     ({ context, page, errors } = await opened(setting));
-    await page.locator('.masthead .ctl', { hasText: 'Follow' }).tap();
+    await page.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
+    await page.locator('.chart[data-mode="Opening"]').waitFor();
   });
 
   afterAll(async () => {
     await context.close();
   });
 
-  test.each(tour.map((step, index) => [index, step] as const))(
-    'scene %i stands alone, its sums tied to the axis, and goes on by keyboard or tap',
-    async (index, step) => {
-      await page.waitForFunction(
-        (heading) =>
-          document.querySelector('.scene[data-active="yes"] .scene-heading')?.textContent ===
-          heading,
-        step.heading,
-      );
+  test.each(onAxis.map((station, index) => [index, station.id, station] as const))(
+    'station %i, %s, stands alone, its sums tied to the axis, and goes on by keyboard or tap',
+    async (index, id, station) => {
+      await page.locator(`.journey .scene[data-station="${id}"]`).waitFor({ timeout: 3000 });
+      await page.locator(`.chart[data-at="${id}"]`).waitFor({ state: 'attached', timeout: 3000 });
       expect(await page.locator('.scene[data-active="yes"]').count()).toBe(1);
-      if (step.blocks.some((block) => block.kind === 'calc'))
+      expect(await page.evaluate(() => new URL(location.href).searchParams.get('step'))).toBe(
+        index === 0 ? null : String(index),
+      );
+      const step = station.step.pipe((each) => (each._tag === 'Some' ? [each.value] : []));
+      if (step.some((each) => each.blocks.some((block) => block.kind === 'calc')))
         await page
           .locator('.leaders .leader')
           .first()
           .waitFor({ state: 'attached', timeout: 2000 });
-      if (step.end) return;
+      if (index === END_STEP) return;
       const next = page.locator('.scene[data-active="yes"] .scene-actions .ctl', {
-        hasText: 'Next',
+        hasText: 'Onward',
       });
       if (index % 2 === 0) {
-        await next.focus();
+        await next.evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
         await page.keyboard.press('Enter');
       } else {
-        await next.tap();
+        await tapWhere(page, next);
       }
     },
   );
@@ -365,6 +424,170 @@ describe.each([
     await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 2000 });
     await settled(page);
     expect(await ink(page, setting.view)).toBeGreaterThan(0.005);
+    await nothingPastTheRule(page);
+    expect(errors).toEqual([]);
+  });
+
+  test('then the events to come, past the rule: an order with no years', async () => {
+    await tapWhere(
+      page,
+      page.locator('.scene[data-active="yes"] .scene-actions .ctl', { hasText: 'What is to come' }),
+    );
+    await page.locator('.procession').waitFor({ state: 'visible', timeout: 3000 });
+    await page.waitForFunction(
+      (last) => new URL(location.href).searchParams.get('step') === String(last),
+      LAST,
+    );
+    expect(await page.locator('.procession .station-btn').count()).toBe(toCome.length);
+    const words = (await page.locator('.procession').textContent()) ?? '';
+    expect(words).not.toMatch(/\d{3,4}|B\.C\.|A\.D\./);
+    expect(await page.locator('.journey').count()).toBe(0);
+    await nothingPastTheRule(page);
+    expect(errors).toEqual([]);
+  });
+});
+
+describe.each([
+  { width: 1440, height: 900, view: 'scroll' },
+  { width: 390, height: 844, view: 'plumb' },
+] as const)('the journey by wheel and keys at $width wide, $view', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+  const errors: string[] = [];
+  const step = () =>
+    page.evaluate(() => Number(new URL(location.href).searchParams.get('step') ?? '0'));
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+    });
+    page = await context.newPage();
+    page.on('pageerror', (error) => errors.push(String(error)));
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await settled(page);
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('opens on the whole span with no card or scan over it, and every line opens its record there', async () => {
+    expect(await page.locator('.chart').getAttribute('data-view')).toBe(size.view);
+    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
+    expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
+    expect(await page.locator('.opening').count()).toBe(0);
+    const below = await page.locator('.procession').boundingBox();
+    expect(below?.y ?? 0).toBeGreaterThanOrEqual(size.height);
+    expect(await page.locator('.readout-year').textContent()).toBe('4157 B.C. to 1844');
+    expect(await ink(page, size.view)).toBeGreaterThan(0.005);
+    const chip = page.locator('.lbl-chip:not([style*="opacity: 0"])').first();
+    const id = (await chip.getAttribute('data-id')) ?? '';
+    await chip.tap();
+    await page.locator('.reader').waitFor({ state: 'visible', timeout: 2000 });
+    expect(await page.evaluate(() => new URL(location.href).searchParams.get('at'))).toBe(id);
+    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
+    await page.locator('.reader .close').tap();
+  });
+
+  test('the wheel travels time forward, the year rising, each start announced as it passes', async () => {
+    const box = await page.locator('.stage').boundingBox();
+    await page.mouse.move(
+      (box?.x ?? 0) + (box?.width ?? 0) / 2,
+      (box?.y ?? 0) + (box?.height ?? 0) - 40,
+    );
+    const seen: number[] = [];
+    for (let turn = 0; turn < 12; turn += 1) {
+      await page.mouse.wheel(0, 500);
+      await page.evaluate(
+        () =>
+          new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(0)))),
+      );
+      seen.push(await step());
+    }
+    expect(seen.at(-1) ?? 0).toBeGreaterThan(2);
+    expect(seen).toEqual(seen.toSorted((a, b) => a - b));
+    const begins = journey.stations.findIndex((station) => station.kind === 'begins');
+    expect(seen.some((each) => each >= begins)).toBe(true);
+  });
+
+  test('the keys step station by station, to the events to come and back to the whole', async () => {
+    const from = await step();
+    await page.keyboard.press('ArrowDown');
+    await page.waitForFunction(
+      (was) => new URL(location.href).searchParams.get('step') === String(was + 1),
+      from,
+    );
+    await page.keyboard.press('End');
+    await page.locator('.procession').waitFor({ state: 'visible', timeout: 3000 });
+    expect(await step()).toBe(LAST);
+    await page.keyboard.press('Home');
+    await page.locator('.chart[data-mode="Opening"]').waitFor({ timeout: 3000 });
+    await page.locator('.journey .scene[data-station="whole"]').waitFor({ timeout: 3000 });
+    expect(errors).toEqual([]);
+  });
+
+  test('a station announces each start with its name, whose reckoning and its scripture', async () => {
+    const at = journey.stations.findIndex(
+      (station) => station.ids.includes('2300-miller') && station.kind === 'begins',
+    );
+    await page.goto(`${server.url.href}?step=${String(at)}&draw=webgl2`);
+    await page
+      .locator(`.journey .scene[data-station="${journey.stations[at]?.id ?? ''}"]`)
+      .waitFor({ timeout: 5000 });
+    const shown = page.locator('.journey .begins .begin');
+    const ids = await shown.evaluateAll((els) => els.map((el) => el.getAttribute('data-id')));
+    expect(ids).toEqual([...(journey.stations[at]?.ids ?? [])]);
+    expect(
+      await page.locator('.journey .begin[data-id="2300-miller"] .begin-who').textContent(),
+    ).toContain('Daniel 8:14');
+    expect(await page.locator('.journey .readout-year').textContent()).toBe('457 B.C.');
+  });
+
+  test('past the rule, an order: side by side where no order is stated, and the questions with their findings', async () => {
+    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=webgl2`);
+    await page.locator('.procession').waitFor({ state: 'visible', timeout: 3000 });
+    const unordered = page.locator('.procession .row[data-unordered="true"]');
+    expect(await unordered.count()).toBeGreaterThan(0);
+    const lanes = await unordered
+      .first()
+      .locator('.lane')
+      .evaluateAll((els) =>
+        els.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+        }),
+      );
+    expect(lanes.length).toBe(2);
+    const [left, right] = lanes;
+    expect((left?.right ?? 0) <= (right?.left ?? 0)).toBe(true);
+    expect((left?.top ?? 0) < (right?.bottom ?? 0) && (right?.top ?? 0) < (left?.bottom ?? 0)).toBe(
+      true,
+    );
+    const shownOrder = await page
+      .locator('.procession .station-btn')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('data-id')));
+    expect(shownOrder).toEqual(toCome.toSorted((x, y) => x.order - y.order).map((e) => e.id));
+    expect(await unordered.first().locator('.unordered').textContent()).toContain(
+      'order not stated',
+    );
+    for (const [at, id] of [
+      ['seven-last-plagues', 'plagues-length'],
+      ['second-advent', 'tabernacles-antitype'],
+      ['second-advent', 'day-reckoned'],
+    ] as const) {
+      const asked = page.locator(`.station:has([data-id="${at}"]) .asked-btn[data-id="${id}"]`);
+      await asked.tap();
+      await page.locator('.reader .findings').waitFor({ state: 'visible', timeout: 2000 });
+      const verdicts = await page
+        .locator('.reader .findings li')
+        .evaluateAll((els) => els.map((el) => el.getAttribute('data-verdict')));
+      expect(verdicts.length).toBeGreaterThan(0);
+      expect(
+        verdicts.every((each) => ['supported', 'contradicted', 'not found'].includes(each ?? '')),
+      ).toBe(true);
+      await page.locator('.reader .close').tap();
+    }
     await nothingPastTheRule(page);
     expect(errors).toEqual([]);
   });
@@ -401,7 +624,7 @@ describe.each([
   { width: 1440, height: 900, view: 'scroll' },
   { width: 1280, height: 720, view: 'scroll' },
   { width: 390, height: 844, view: 'plumb' },
-] as const)('every scene shows all its words at $width by $height', (size) => {
+] as const)('every station shows all its words at $width by $height', (size) => {
   let context: BrowserContext;
   let page: Page;
 
@@ -418,19 +641,17 @@ describe.each([
     await context.close();
   });
 
-  test.each(tour.map((step, index) => [index + 1, step.heading] as const))(
-    'scene %i, %s, hides nothing',
-    async (step, heading) => {
+  test.each(onAxis.map((station, index) => [index, station.id] as const))(
+    'station %i, %s, hides nothing',
+    async (step, id) => {
       await page.goto(`${server.url.href}?view=${size.view}&step=${String(step)}&draw=webgl2`);
       await page.waitForFunction((named) => {
-        const body = document.querySelector('.scene[data-active="yes"] .scene-body');
-        const top = body?.getBoundingClientRect().top ?? -1;
-        return (
-          body?.querySelector('.scene-heading')?.textContent === named &&
-          top >= 0 &&
-          top < innerHeight - 40
+        const body = document.querySelector(
+          `.scene[data-active="yes"][data-station="${named}"] .scene-body`,
         );
-      }, heading);
+        const top = body?.getBoundingClientRect().top ?? -1;
+        return top >= 0 && top < innerHeight - 40;
+      }, id);
       await page.evaluate(() => document.fonts.ready);
       expect(await sceneHides(page)).toEqual([]);
     },
@@ -448,7 +669,7 @@ describe.each([
       reducedMotion: 'reduce',
     });
     const page = await context.newPage();
-    await page.goto(`${server.url.href}?view=${size.from}&step=${String(tour.length)}`);
+    await page.goto(`${server.url.href}?view=${size.from}&step=${String(END_STEP)}`);
     const margin = page.locator('.end-margin');
     await margin.waitFor({ state: 'visible', timeout: 3000 });
     await turnTo(page, size.to);
@@ -582,7 +803,7 @@ describe.each([
   });
 
   test('in the last scene', async () => {
-    await page.goto(`${server.url.href}?view=${size.view}&step=${String(tour.length)}`);
+    await page.goto(`${server.url.href}?view=${size.view}&step=${String(END_STEP)}`);
     await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 3000 });
     await settled(page);
     expect(await inkUnderLabels(page, size.view)).toEqual([]);
@@ -590,7 +811,7 @@ describe.each([
 
   test('after a box on the chart is tapped', async () => {
     await page.goto(`${server.url.href}?view=chart`);
-    await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
     await page.locator('.hotspot[data-id="ten-kingdoms"]').first().tap();
     await page.waitForFunction(
@@ -657,7 +878,7 @@ describe.each([
     });
     page = await context.newPage();
     await page.goto(`${server.url.href}?view=chart&draw=webgl2`);
-    await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
   });
 
@@ -698,7 +919,7 @@ describe.each([
 });
 
 describe('a scan that cannot be had', () => {
-  test('opens on the engraved timeline, and the chart is not offered', async () => {
+  test('opens on the whole span drawn, and the chart is not offered', async () => {
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       hasTouch: true,
@@ -708,11 +929,13 @@ describe('a scan that cannot be had', () => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
     await page.goto(`${server.url.href}?draw=webgl2`);
-    await page.locator('.opening').waitFor({ state: 'visible', timeout: 3000 });
+    await page
+      .locator('.journey .scene[data-station="whole"]')
+      .waitFor({ state: 'visible', timeout: 3000 });
     await settled(page);
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
     expect(await ink(page, 'scroll')).toBeGreaterThan(0.005);
-    expect(await page.locator('.opening .ctl', { hasText: 'Roam' }).count()).toBe(0);
+    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
     expect(await page.locator('.view-btn[data-view=chart]').getAttribute('aria-disabled')).toBe(
       'true',
     );
@@ -808,7 +1031,7 @@ describe.each(BURSTS)(
     let arrived = 0;
 
     beforeEach(async () => {
-      await page.goto(`${server.url.href}?view=scroll&step=15`);
+      await page.goto(`${server.url.href}?view=scroll&step=${String(END_STEP)}`);
       await page.locator('.end-margin').waitFor({ state: 'visible' });
       arrived = await page.evaluate(() => performance.now());
     });
@@ -859,7 +1082,7 @@ describe.each(ENDINGS)('the epilogue in the $view view at $width by $height', (s
   });
 
   const atTheEnd = async () => {
-    await page.goto(`${server.url.href}?view=${size.view}&step=${String(tour.length)}&draw=webgl2`);
+    await page.goto(`${server.url.href}?view=${size.view}&step=${String(END_STEP)}&draw=webgl2`);
     await page.locator('.end-margin').waitFor({ state: 'visible', timeout: 3000 });
     await page.evaluate(() => document.fonts.ready);
     const box = await page.locator('.end-margin').boundingBox();
@@ -957,7 +1180,7 @@ describe.each([
     });
     page = await context.newPage();
     await page.goto(`${server.url.href}?view=chart&draw=webgl2`);
-    await page.locator('.opening .ctl', { hasText: 'Explore the chart' }).tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
   });
 

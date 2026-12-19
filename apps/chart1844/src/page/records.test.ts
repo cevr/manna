@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { Option } from 'effect';
 
 import { chartElements } from '../data/charts/index.ts';
-import { periods } from '../data/index.ts';
+import { periods, questions, toCome } from '../data/index.ts';
 import { entries, entryById } from './records.ts';
 
 describe('the records', () => {
@@ -31,5 +31,27 @@ describe('the records', () => {
       (period) => !Option.exists(entryById(period.id), (entry) => entry.hand === 'snow'),
     );
     expect(other.map((period) => period.id)).toEqual([]);
+  });
+
+  test('every event to come is a record with no span and no year, read with who taught it', () => {
+    for (const event of toCome) {
+      const entry = Option.getOrThrow(entryById(event.id));
+      expect(entry.kind).toBe('event');
+      expect(Option.isNone(entry.span)).toBe(true);
+      expect(entry.from).toBe('');
+      expect(entry.line).toBe(event.depth.line);
+      expect(entry.bearings).toEqual(event.bearings);
+      for (const quote of event.quotes) expect(entry.who).toContain(quote.by);
+    }
+  });
+
+  test('every question is a record carrying its findings as the data states them', () => {
+    for (const question of questions) {
+      const entry = Option.getOrThrow(entryById(question.id));
+      expect(entry.kind).toBe('question');
+      expect(entry.title).toBe(question.question);
+      expect(entry.findings).toEqual(question.findings);
+      expect(Option.isNone(entry.span)).toBe(true);
+    }
   });
 });

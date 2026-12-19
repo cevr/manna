@@ -117,4 +117,18 @@ describe('the view machine', () => {
         expect(begun.finalState).toEqual(ViewState.Touring({ view: 'plumb', step: 1 }));
       }),
   );
+
+  it.effect('the whole span is one press away from the journey and from exploring', () =>
+    Effect.gen(function* () {
+      yield* assertPath(
+        chart,
+        [ViewEvent.Goto({ step: 3 }), ViewEvent.Whole, ViewEvent.Explore, ViewEvent.Whole],
+        ['Opening', 'Touring', 'Opening', 'Exploring', 'Opening'],
+      );
+      const turned = yield* simulate(chart, [ViewEvent.Begin, ViewEvent.Toggle, ViewEvent.Whole]);
+      expect(turned.finalState).toEqual(
+        ViewState.Turning({ from: 'scroll', to: 'plumb', mode: 'Touring', step: 1 }),
+      );
+    }),
+  );
 });

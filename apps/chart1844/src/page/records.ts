@@ -1,9 +1,13 @@
 import { Array as Arr, Option } from 'effect';
 
-import { periods, witnesses, works } from '../data/index.ts';
+import { periods, questions, toCome, witnesses, works } from '../data/index.ts';
 import { chartElements } from '../data/charts/index.ts';
 import type {
+  Bearing,
   ChartElement,
+  Finding,
+  Question,
+  ToComeEvent,
   ElementGroup,
   ElementNote,
   Period,
@@ -41,7 +45,7 @@ export interface Cited {
 /** Any record the page shows, read the same way at every depth. */
 export interface Entry {
   readonly id: string;
-  readonly kind: 'period' | 'witness' | 'element';
+  readonly kind: 'period' | 'witness' | 'element' | 'event' | 'question';
   readonly title: string;
   readonly hand: Hand;
   readonly family: string;
@@ -64,6 +68,10 @@ export interface Entry {
   readonly cited: ReadonlyArray<Cited>;
   readonly element: Option.Option<ChartElement>;
   readonly notes: ReadonlyArray<ElementNote>;
+  /** Where the pioneers place an event to come against another. */
+  readonly bearings: ReadonlyArray<Bearing>;
+  /** What each source says to a question. */
+  readonly findings: ReadonlyArray<Finding>;
 }
 
 /** The name a reckoner goes by on the chart: a surname, or initials signed as initials. */
@@ -157,6 +165,8 @@ const fromPeriod = (period: Period): Entry => {
     cited: citedOf(quotes, Option.some(printed)),
     element: Option.none(),
     notes: [],
+    bearings: [],
+    findings: [],
   };
 };
 
@@ -185,6 +195,8 @@ const fromWitness = (witness: Witness): Entry => ({
   cited: citedOf(witness.quotes, Option.none()),
   element: Option.none(),
   notes: [],
+  bearings: [],
+  findings: [],
 });
 
 /** Who an element is: the charts that draw it, or, on neither chart, whose dating it gives. */
@@ -236,6 +248,78 @@ const fromElement = (element: ChartElement): Entry => {
     cited: citedOf(element.quotes, Option.none()),
     element: Option.some(element),
     notes: element.notes,
+    bearings: [],
+    findings: [],
+  };
+};
+
+const named = (names: ReadonlyArray<string>) => [...new Set(names)].join('; ');
+
+const fromEvent = (event: ToComeEvent): Entry => ({
+  id: event.id,
+  kind: 'event',
+  title: event.title,
+  hand: 'later',
+  family: event.id,
+  familyLabel: event.title,
+  mark: '',
+  group: Option.none(),
+  span: Option.none(),
+  from: '',
+  to: '',
+  line: event.depth.line,
+  paragraph: event.depth.paragraph,
+  argument: event.depth.argument,
+  quotes: event.quotes,
+  scriptures: event.scriptures,
+  who: named([...event.quotes.map((quote) => quote.by), ...event.bearings.map((b) => b.by)]),
+  printed: Option.none(),
+  standing: Option.fromUndefinedOr(event.standing),
+  arithmetic: Option.none(),
+  period: Option.none(),
+  cited: citedOf(
+    [...event.quotes, ...event.bearings.flatMap((bearing) => bearing.quotes)],
+    Option.none(),
+  ),
+  element: Option.none(),
+  notes: [],
+  bearings: event.bearings,
+  findings: [],
+});
+
+const fromQuestion = (question: Question): Entry => {
+  const quotes = question.findings.flatMap((finding) => [
+    ...finding.for,
+    ...finding.against,
+    ...finding.beside,
+  ]);
+  return {
+    id: question.id,
+    kind: 'question',
+    title: question.question,
+    hand: 'later',
+    family: question.id,
+    familyLabel: question.question,
+    mark: '',
+    group: Option.none(),
+    span: Option.none(),
+    from: '',
+    to: '',
+    line: question.depth.line,
+    paragraph: question.depth.paragraph,
+    argument: question.depth.argument,
+    quotes: [],
+    scriptures: question.scriptures,
+    who: named(question.findings.map((finding) => finding.by)),
+    printed: Option.none(),
+    standing: Option.none(),
+    arithmetic: Option.none(),
+    period: Option.none(),
+    cited: citedOf(quotes, Option.none()),
+    element: Option.none(),
+    notes: [],
+    bearings: [],
+    findings: question.findings,
   };
 };
 
@@ -244,6 +328,8 @@ export const entries: ReadonlyArray<Entry> = [
   ...periods.map(fromPeriod),
   ...witnesses.map(fromWitness),
   ...chartElements.map(fromElement),
+  ...toCome.map(fromEvent),
+  ...questions.map(fromQuestion),
 ];
 
 /** A record by its id. */

@@ -4,8 +4,8 @@ import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
 import type { Accessor } from 'solid-js';
 
-import type { ChartElement, ElementNote, Quote, Scripture } from '../schema.ts';
-import { HANDS, workOf, type Depth, type Entry } from './records.ts';
+import type { Bearing, ChartElement, ElementNote, Finding, Quote, Scripture } from '../schema.ts';
+import { entryById, HANDS, workOf, type Depth, type Entry } from './records.ts';
 import { paragraphUrl, sourceParagraph } from './sources-browser.ts';
 import { DEPTHS } from './url.ts';
 
@@ -23,6 +23,67 @@ const VERDICT = {
   dropped: 'Dropped',
   unrevisited: 'Not taken up again',
 } as const satisfies Record<string, string>;
+
+const FINDING = {
+  supported: 'Supported',
+  contradicted: 'Contradicted',
+  'not found': 'Not found',
+} as const satisfies Record<Finding['verdict'], string>;
+
+/** What a pioneer says of where an event stands to another: before, after, during, or no order stated. */
+const Bearings = (props: { readonly bearings: ReadonlyArray<Bearing> }) => (
+  <section class="bearings" aria-label="Its place in the order">
+    <h3>Its place in the order</h3>
+    <ul>
+      <For each={props.bearings}>
+        {(bearing) => (
+          <li data-relation={bearing.relation}>
+            <p>
+              <span class="relation">{bearing.relation}</span>{' '}
+              {Option.getOrElse(
+                Option.map(entryById(bearing.event), (entry) => entry.title),
+                () => bearing.event,
+              )}
+              <span class="by"> · {bearing.by}</span>
+            </p>
+            <p class="note">{bearing.note}</p>
+            <For each={bearing.quotes}>{(quote) => <Cite quote={quote} />}</For>
+          </li>
+        )}
+      </For>
+    </ul>
+  </section>
+);
+
+/** Each source's answer to a question: its verdict as the data states it, and at the argument depth its own words. */
+const Findings = (props: {
+  readonly findings: ReadonlyArray<Finding>;
+  readonly words: boolean;
+}) => (
+  <section class="findings" aria-label="What each source says">
+    <h3>What each source says</h3>
+    <ul>
+      <For each={props.findings}>
+        {(finding) => (
+          <li data-verdict={finding.verdict}>
+            <p>
+              <span class="verdict">{FINDING[finding.verdict]}</span>
+              <span class="by"> {finding.by}</span>
+            </p>
+            <p class="note">{finding.summary}</p>
+            <Show when={props.words}>
+              <For each={[...finding.for, ...finding.against, ...finding.beside]}>
+                {(quote) => <Cite quote={quote} />}
+              </For>
+            </Show>
+          </li>
+        )}
+      </For>
+    </ul>
+  </section>
+);
+
+const KIND_NAME = { event: 'Still to come', question: 'A question' } as const;
 
 const NOTE_KIND = {
   differs: 'The chart differs.',
@@ -92,7 +153,14 @@ export const Reader = (props: {
       <header class="reader-head">
         <span class="hand-mark" data-hand={entry().hand} aria-hidden="true" />
         <div class="reader-titles">
-          <p class="reader-hand">{HANDS[entry().hand].name}</p>
+          <p class="reader-hand">
+            {Option.getOrElse(
+              Option.fromUndefinedOr(
+                Object.entries(KIND_NAME).find(([kind]) => kind === entry().kind)?.[1],
+              ),
+              () => HANDS[entry().hand].name,
+            )}
+          </p>
           <h2 id="reader-title">{entry().title}</h2>
         </div>
         <button
@@ -157,6 +225,9 @@ export const Reader = (props: {
         <Show when={reaches(props.depth(), 'paragraph')}>
           <p class="paragraph">{entry().paragraph}</p>
         </Show>
+        <Show when={entry().findings.length > 0}>
+          <Findings findings={entry().findings} words={reaches(props.depth(), 'argument')} />
+        </Show>
         <Show when={reaches(props.depth(), 'argument')}>
           <section class="argument" aria-label="The argument">
             <ol>
@@ -172,6 +243,9 @@ export const Reader = (props: {
             </Show>
             <Show when={Option.getOrUndefined(entry().element)}>
               {(element) => <OnTheCharts element={element()} />}
+            </Show>
+            <Show when={entry().bearings.length > 0}>
+              <Bearings bearings={entry().bearings} />
             </Show>
             <Show when={entry().notes.length > 0}>
               <section class="notes" aria-label="Where the charts and the sources differ">

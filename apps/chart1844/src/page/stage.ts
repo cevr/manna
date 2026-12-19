@@ -4,6 +4,7 @@ import {
   approach,
   between,
   frameFor,
+  openingOf,
   poseFor,
   zoomFor,
   type Frame,
@@ -86,6 +87,19 @@ const readPalette = (host: HTMLElement): Palette => {
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
+/** How far across a turned label's foot stands from where it is placed: a name fills its line's height, a year on the ruler stands clear of the ticks. */
+const offsetOf = (label: { readonly kind: string }, font: number, line: Lines) => {
+  if (label.kind === 'tick') return font + 3;
+  if (label.kind === 'band') return line.band;
+  return line.name;
+};
+
+/** How tall a name and a band's name stand across the axis. */
+interface Lines {
+  readonly name: number;
+  readonly band: number;
+}
+
 /**
  * The box a label of `size` takes on the stage where `transformOf` puts it: across then along
  * in the scroll view, turned a quarter in the plumb view (its years and the verse stand upright).
@@ -96,21 +110,29 @@ const boxOf = (
   along: number,
   across: number,
   font: number,
+  line: Lines,
   size: { readonly w: number; readonly h: number },
 ) => {
   if (of === 'scroll') return { x0: along, x1: along + size.w, y0: across, y1: across + size.h };
   if (label.kind === 'past' || label.kind === 'year')
     return { x0: across, x1: across + size.w, y0: along, y1: along + size.h };
-  const x = across + font + 3;
+  const x = across + offsetOf(label, font, line);
   return { x0: x - size.h, x1: x, y0: along, y1: along + size.w };
 };
 
 /** Where a label stands on the stage: along x in the scroll; in the plumb lines turned to run down beside its line. */
-const transformOf = (label: Label, of: View, along: number, across: number, font: number) => {
+const transformOf = (
+  label: Label,
+  of: View,
+  along: number,
+  across: number,
+  font: number,
+  line: Lines,
+) => {
   if (of === 'scroll') return `translate(${String(along)}px, ${String(across)}px)`;
   if (label.kind === 'past' || label.kind === 'year')
     return `translate(${String(across)}px, ${String(along)}px)`;
-  return `translate(${String(across + font + 3)}px, ${String(along)}px) rotate(90deg)`;
+  return `translate(${String(across + offsetOf(label, font, line))}px, ${String(along)}px) rotate(90deg)`;
 };
 
 /** The year ruler stays at the edge of the stage when the camera moves across the lanes. */
@@ -201,7 +223,8 @@ export const mountStage = async (
   const base = (of: View): Layout => {
     const cached = bases[of];
     if (cached !== undefined) return cached;
-    const made = layout(entries, { view: of, width, height });
+    const { density } = openingOf(entries, of, width, height);
+    const made = layout(entries, { view: of, width, height, density });
     bases[of] = made;
     return made;
   };
@@ -213,7 +236,7 @@ export const mountStage = async (
     const full = of === 'scroll' ? width : height;
     return zoom === 1 && room >= full
       ? base(of)
-      : layout(entries, { view: of, width, height, zoom, room });
+      : layout(entries, { view: of, width, height, zoom, room, density: base(of).density });
   };
 
   const acrossOf = (of: View, ids: ReadonlyArray<string>): number => {
@@ -443,6 +466,15 @@ export const mountStage = async (
     reveal: number,
   ) => {
     const seen = new Set<string>();
+    const lines: Lines = { name: placed.line, band: placed.bandLine };
+    const type = [placed.font, placed.line, placed.bandLine].join('/');
+    if (labels.dataset['type'] !== type) {
+      labels.dataset['type'] = type;
+      labels.style.setProperty('--lbl-font', `${String(placed.font)}px`);
+      labels.style.setProperty('--lbl-line', `${String(placed.line)}px`);
+      labels.style.setProperty('--band-line', `${String(placed.bandLine)}px`);
+      sizes.clear();
+    }
     const from = clamp01(cam.a / placed.axisPx - 0.02);
     const to = clamp01((cam.a + (of === 'scroll' ? width : height)) / placed.axisPx + 0.02);
     const total = placed.rule;
@@ -484,19 +516,31 @@ export const mountStage = async (
       const top = topOf(of);
       const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
       const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2 + top;
-      const box = boxOf(label, of, along, across, placed.font, sizeOf(`${of}:${label.key}`, node));
+      if (label.kind === 'band') {
+        node.style.setProperty('--long', `${String(Math.max(18, label.long))}px`);
+        sizes.delete(`${of}:${label.key}`);
+      }
+      const box = boxOf(
+        label,
+        of,
+        along,
+        across,
+        placed.font,
+        lines,
+        sizeOf(`${of}:${label.key}`, node),
+      );
       const inside =
-        box.x0 >= safe.x0 - 1 &&
-        box.x1 <= safe.x1 + 1 &&
-        box.y0 >= safe.y0 - 1 &&
-        box.y1 <= safe.y1 + 1 &&
+        box.x0 >= safe.x0 &&
+        box.x1 <= safe.x1 &&
+        box.y0 >= safe.y0 &&
+        box.y1 <= safe.y1 &&
         !covers.some((c) => box.x0 < c.x1 && box.x1 > c.x0 && box.y0 < c.y1 && box.y1 > c.y0);
       paintLabel(
         node,
         label,
         inside && clear && visible && reveal >= clamp01(label.a / Math.max(1, total)) * 0.85,
       );
-      node.style.transform = transformOf(label, of, along, across, placed.font);
+      node.style.transform = transformOf(label, of, along, across, placed.font, lines);
     }
     for (const [key, node] of nodes) {
       if (!seen.has(key)) {
