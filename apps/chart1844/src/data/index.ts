@@ -25,6 +25,7 @@ import { toComeWorks } from './to-come/index.ts';
 
 export { chartElements } from './charts/index.ts';
 export { questions, toCome } from './to-come/index.ts';
+export { story } from './story/index.ts';
 
 /** Every work the data quotes: the periods' and witnesses', the chart elements', then the events to come's. */
 export const works: ReadonlyArray<Work> = [...periodWorks, ...chartWorks, ...toComeWorks];

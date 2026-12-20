@@ -6,7 +6,15 @@ import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
 import { Manifest, sourcesDir, type ManifestEntry } from '../src/corpus.ts';
 import { bases } from '../src/basis.ts';
-import { chartElements, periods, questions, toCome, witnesses, works } from '../src/data/index.ts';
+import {
+  chartElements,
+  periods,
+  questions,
+  story,
+  toCome,
+  witnesses,
+  works,
+} from '../src/data/index.ts';
 import type { Work } from '../src/schema.ts';
 
 /** Why the sources could not be pulled. */
@@ -52,6 +60,7 @@ const refsOf = (work: Work) =>
             ...finding.beside,
           ]),
         ),
+        ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.quotes)),
         ...bases,
       ]
         .filter((cited) => cited.work === work.id)
@@ -127,6 +136,7 @@ const pull = Effect.gen(function* () {
         ...chartElements.flatMap((element) => element.scriptures),
         ...toCome.flatMap((event) => event.scriptures),
         ...questions.flatMap((question) => question.scriptures),
+        ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.scriptures)),
       ].map((scripture) => scripture.ref),
     ),
   ].toSorted();

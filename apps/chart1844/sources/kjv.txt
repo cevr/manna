@@ -63,8 +63,14 @@ But go thou thy way till the end [be]: for thou shalt rest, and stand in thy lot
 @ Daniel 12:2 | kjv.27.12.2 | manna:verse
 And many of them that sleep in the dust of the earth shall awake, some to everlasting life, and some to shame [and] everlasting contempt.
 
+@ Daniel 12:4 | kjv.27.12.4 | manna:verse
+But thou, O Daniel, shut up the words, and seal the book, [even] to the time of the end: many shall run to and fro, and knowledge shall be increased.
+
 @ Daniel 12:7 | kjv.27.12.7 | manna:verse
 And I heard the man clothed in linen, which [was] upon the waters of the river, when he held up his right hand and his left hand unto heaven, and sware by him that liveth for ever that [it shall be] for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these [things] shall be finished.
+
+@ Daniel 2:28 | kjv.27.2.28 | manna:verse
+But there is a God in heaven that revealeth secrets, and maketh known to the king Nebuchadnezzar what shall be in the latter days. Thy dream, and the visions of thy head upon thy bed, are these;
 
 @ Daniel 2:38 | kjv.27.2.38 | manna:verse
 And wheresoever the children of men dwell, the beasts of the field and the fowls of the heaven hath he given into thine hand, and hath made thee ruler over them all. Thou [art] this head of gold.
@@ -90,6 +96,9 @@ And in the days of these kings shall the God of heaven set up a kingdom, which s
 @ Daniel 7:10 | kjv.27.7.10 | manna:verse
 A fiery stream issued and came forth from before him: thousand thousands ministered unto him, and ten thousand times ten thousand stood before him: the judgment was set, and the books were opened.
 
+@ Daniel 7:17 | kjv.27.7.17 | manna:verse
+These great beasts, which are four, [are] four kings, [which] shall arise out of the earth.
+
 @ Daniel 7:22 | kjv.27.7.22 | manna:verse
 Until the Ancient of days came, and judgment was given to the saints of the most High; and the time came that the saints possessed the kingdom.
 
@@ -98,6 +107,9 @@ And he shall speak [great] words against the most High, and shall wear out the s
 
 @ Daniel 7:26 | kjv.27.7.26 | manna:verse
 But the judgment shall sit, and they shall take away his dominion, to consume and to destroy [it] unto the end.
+
+@ Daniel 7:27 | kjv.27.7.27 | manna:verse
+And the kingdom and dominion, and the greatness of the kingdom under the whole heaven, shall be given to the people of the saints of the most High, whose kingdom [is] an everlasting kingdom, and all dominions shall serve and obey him.
 
 @ Daniel 7:4 | kjv.27.7.4 | manna:verse
 The first [was] like a lion, and had eagle's wings: I beheld till the wings thereof were plucked, and it was lifted up from the earth, and made stand upon the feet as a man, and a man's heart was given to it.
@@ -156,8 +168,17 @@ And when thou hast accomplished them, lie again on thy right side, and thou shal
 @ Ezekiel 9:4 | kjv.26.9.4 | manna:verse
 And the LORD said unto him, Go through the midst of the city, through the midst of Jerusalem, and set a mark upon the foreheads of the men that sigh and that cry for all the abominations that be done in the midst thereof.
 
+@ Genesis 1:1 | kjv.1.1.1 | manna:verse
+¶ In the beginning God created the heaven and the earth.
+
 @ Genesis 1:29 | kjv.1.1.29 | manna:verse
 ¶ And God said, Behold, I have given you every herb bearing seed, which [is] upon the face of all the earth, and every tree, in the which [is] the fruit of a tree yielding seed; to you it shall be for meat.
+
+@ Genesis 2:2 | kjv.1.2.2 | manna:verse
+And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made.
+
+@ Genesis 3:15 | kjv.1.3.15 | manna:verse
+And I will put enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel.
 
 @ Habakkuk 2:2 | kjv.35.2.2 | manna:verse
 And the LORD answered me, and said, Write the vision, and make [it] plain upon tables, that he may run that readeth it.
@@ -176,6 +197,9 @@ But into the second [went] the high priest alone once every year, not without bl
 
 @ Hosea 6:2 | kjv.28.6.2 | manna:verse
 After two days will he revive us: in the third day he will raise us up, and we shall live in his sight.
+
+@ Isaiah 14:14 | kjv.23.14.14 | manna:verse
+I will ascend above the heights of the clouds; I will be like the most High.
 
 @ Isaiah 34:8 | kjv.23.34.8 | manna:verse
 For [it is] the day of the LORD'S vengeance, [and] the year of recompences for the controversy of Zion.
@@ -209,6 +233,9 @@ Speak unto the children of Israel, saying, The fifteenth day of this seventh mon
 
 @ Leviticus 23:5 | kjv.3.23.5 | manna:verse
 In the fourteenth [day] of the first month at even [is] the LORD'S passover.
+
+@ Leviticus 25:10 | kjv.3.25.10 | manna:verse
+And ye shall hallow the fiftieth year, and proclaim liberty throughout [all] the land unto all the inhabitants thereof: it shall be a jubile unto you; and ye shall return every man unto his possession, and ye shall return every man unto his family.
 
 @ Leviticus 25:8 | kjv.3.25.8 | manna:verse
 ¶ And thou shalt number seven sabbaths of years unto thee, seven times seven years; and the space of the seven sabbaths of years shall be unto thee forty and nine years.
@@ -263,6 +290,12 @@ And his tail drew the third part of the stars of heaven, and did cast them to th
 
 @ Revelation 12:6 | kjv.66.12.6 | manna:verse
 And the woman fled into the wilderness, where she hath a place prepared of God, that they should feed her there a thousand two hundred [and] threescore days.
+
+@ Revelation 12:7 | kjv.66.12.7 | manna:verse
+And there was war in heaven: Michael and his angels fought against the dragon; and the dragon fought and his angels,
+
+@ Revelation 12:9 | kjv.66.12.9 | manna:verse
+And the great dragon was cast out, that old serpent, called the Devil, and Satan, which deceiveth the whole world: he was cast out into the earth, and his angels were cast out with him.
 
 @ Revelation 13:1 | kjv.66.13.1 | manna:verse
 ¶ And I stood upon the sand of the sea, and saw a beast rise up out of the sea, having seven heads and ten horns, and upon his horns ten crowns, and upon his heads the name of blasphemy.
@@ -344,6 +377,9 @@ And I heard another voice from heaven, saying, Come out of her, my people, that 
 
 @ Revelation 18:8 | kjv.66.18.8 | manna:verse
 Therefore shall her plagues come in one day, death, and mourning, and famine; and she shall be utterly burned with fire: for strong [is] the Lord God who judgeth her.
+
+@ Revelation 1:1 | kjv.66.1.1 | manna:verse
+¶ The Revelation of Jesus Christ, which God gave unto him, to shew unto his servants things which must shortly come to pass; and he sent and signified [it] by his angel unto his servant John:
 
 @ Revelation 1:20 | kjv.66.1.20 | manna:verse
 ‹The mystery of the seven stars which thou sawest in my right hand, and the seven golden candlesticks. The seven stars are the angels of the seven churches: and the seven candlesticks which thou sawest are the seven churches.›
