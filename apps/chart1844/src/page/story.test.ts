@@ -7,14 +7,22 @@ import type { StoryChapter } from '../schema.ts';
 import { instant } from './time.ts';
 import {
   chapterModel,
+  dragOf,
+  GESTURE_REST,
   inkOf,
   NAV,
   offAxis,
+  PULL_TURN,
+  RESTING,
+  restsOf,
   stationAtScroll,
   stations,
   storyLayout,
   storyMotion,
+  sweepOf,
   TO_COME_ID,
+  TURN_SWEEP,
+  type Sweep,
   type StoryRect,
 } from './story.ts';
 
@@ -208,5 +216,80 @@ describe('the story under reduced motion', () => {
         /(?:transition|animation)(?:-[a-z]+)?:(?!\s*none)/.test(match[2] ?? ''),
     );
     expect(moving.map((match) => (match[1] ?? '').trim())).toEqual([]);
+  });
+});
+
+/** Runs wheel events of `delta` px at the times `at` through `sweepOf`, the chapter's own text having `room` px left before each, and sums what they turn and scroll. */
+const wheel = (
+  events: ReadonlyArray<{ at: number; delta: number }>,
+  room: (index: number) => number,
+) => {
+  let sweep: Sweep = RESTING;
+  let turned = 0;
+  let scrolled = 0;
+  for (const [index, event] of events.entries()) {
+    const step = sweepOf(sweep, event.at, event.delta, room(index));
+    sweep = step.sweep;
+    turned += step.turn;
+    scrolled += step.scroll;
+  }
+  return { turned, scrolled };
+};
+
+describe('a wheel gesture in the story', () => {
+  test('one notch turns one chapter, either way', () => {
+    expect(wheel([{ at: 0, delta: 100 }], () => 0)).toEqual({ turned: 1, scrolled: 0 });
+    expect(wheel([{ at: 0, delta: -100 }], () => 0)).toEqual({ turned: -1, scrolled: 0 });
+  });
+
+  test('a glide of many small sweeps with its momentum turns one chapter, however far it runs', () => {
+    const glide = Array.from({ length: 90 }, (_, k) => ({ at: k * 16, delta: 60 * 0.95 ** k }));
+    expect(wheel(glide, () => 0).turned).toBe(1);
+  });
+
+  test('a sweep too small to mean a turn turns nothing', () => {
+    expect(wheel([{ at: 0, delta: TURN_SWEEP / 2 }], () => 0).turned).toBe(0);
+  });
+
+  test('notches apart by more than the rest each turn one chapter', () => {
+    const notches = Array.from({ length: 5 }, (_, k) => ({
+      at: k * (GESTURE_REST + 40),
+      delta: 100,
+    }));
+    expect(wheel(notches, () => 0).turned).toBe(5);
+  });
+
+  test('in a chapter taller than the window the gesture reads on through its text and does not turn', () => {
+    const glide = Array.from({ length: 30 }, (_, k) => ({ at: k * 16, delta: 40 }));
+    let room = 300;
+    const result = wheel(glide, () => {
+      const left = room;
+      room = Math.max(0, room - 40);
+      return left;
+    });
+    expect(result).toEqual({ turned: 0, scrolled: 300 });
+    expect(wheel([{ at: 0, delta: 100 }], () => 30)).toEqual({ turned: 0, scrolled: 30 });
+  });
+});
+
+describe('a finger in the story', () => {
+  test('a drag inside a tall chapter scrolls its text and stops at its ends', () => {
+    expect(dragOf(100, 50, 0, 400)).toEqual({ scroll: 150, turn: 0 });
+    expect(dragOf(380, 50, 0, 400)).toEqual({ scroll: 400, turn: 0 });
+  });
+
+  test('a pull past a chapter end turns one chapter, however long or fast the pull', () => {
+    expect(dragOf(0, PULL_TURN, 0, 0).turn).toBe(1);
+    expect(dragOf(0, 5000, 0, 0).turn).toBe(1);
+    expect(dragOf(0, -5000, 0, 0).turn).toBe(-1);
+    expect(dragOf(0, PULL_TURN / 2, 0, 0).turn).toBe(0);
+  });
+
+  test('a chapter rests from its top to where its last line meets the window, a short one at its top', () => {
+    expect(restsOf([0, 800, 1600], [800, 1400, 800], 800)).toEqual([
+      { top: 0, bottom: 0 },
+      { top: 800, bottom: 1400 },
+      { top: 1600, bottom: 1600 },
+    ]);
   });
 });

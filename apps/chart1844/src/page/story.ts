@@ -154,6 +154,86 @@ export const stationAtScroll = (
   );
 };
 
+/**
+ * How long the wheel rests, in milliseconds, before its next event starts a new gesture: a notch,
+ * or a trackpad's glide with its momentum, is one gesture.
+ */
+export const GESTURE_REST = 220;
+
+/** How far one gesture must sweep, in pixels, to turn a chapter. */
+export const TURN_SWEEP = 40;
+
+/** How far a finger must pull past a chapter's end to turn it, in pixels. */
+export const PULL_TURN = 40;
+
+/** One gesture of the wheel so far: when it last moved, how far it swept, and whether it has spent itself. */
+export interface Sweep {
+  readonly at: number;
+  readonly swept: number;
+  readonly spent: boolean;
+}
+
+/** No gesture yet. */
+export const RESTING: Sweep = { at: Number.NEGATIVE_INFINITY, swept: 0, spent: false };
+
+/** What a wheel event does: the gesture so far, how far it scrolls the chapter's text, and the chapters it turns (-1, 0 or 1). */
+export interface SweepStep {
+  readonly sweep: Sweep;
+  readonly scroll: number;
+  readonly turn: number;
+}
+
+/** Where a finger's drag leaves the words: the scroll inside the chapter, and the chapters it turns (-1, 0 or 1). */
+export interface DragStep {
+  readonly scroll: number;
+  readonly turn: number;
+}
+
+/**
+ * What one wheel event of `delta` pixels at `at` ms does in the story, given how far the chapter's
+ * own text may still scroll its way (`room`, signed like `delta`): it scrolls the text while there
+ * is room, else it turns one chapter. A gesture does one or the other, once: what it sweeps after
+ * scrolling to the text's end, or after turning, does nothing, so a flick never turns two chapters.
+ */
+export const sweepOf = (before: Sweep, at: number, delta: number, room: number): SweepStep => {
+  const fresh = at - before.at > GESTURE_REST;
+  const swept = Number(!fresh) * before.swept + delta;
+  const spent = !fresh && before.spent;
+  const inside = Math.sign(room) === Math.sign(delta) && Math.abs(room) > 0.5;
+  if (inside)
+    return {
+      sweep: { at, swept: 0, spent: true },
+      scroll: Math.sign(delta) * Math.min(Math.abs(delta), Math.abs(room)),
+      turn: 0,
+    };
+  if (spent || Math.abs(swept) < TURN_SWEEP)
+    return { sweep: { at, swept, spent }, scroll: 0, turn: 0 };
+  return { sweep: { at, swept, spent: true }, scroll: 0, turn: Math.sign(swept) };
+};
+
+/**
+ * Where a finger's drag of `drag` pixels (positive toward later text) leaves a chapter whose text
+ * starts at scroll `top` and may scroll to `bottom`, from `from`: the scroll inside it, and how
+ * far the drag pulled past its ends. A pull of `PULL_TURN` or more turns one chapter, however fast.
+ */
+export const dragOf = (from: number, drag: number, top: number, bottom: number): DragStep => {
+  const want = from + drag;
+  const scroll = Math.min(Math.max(want, top), Math.max(top, bottom));
+  const past = want - scroll;
+  return { scroll, turn: Number(Math.abs(past) >= PULL_TURN) * Math.sign(past) };
+};
+
+/**
+ * The scroll positions a chapter may rest at: from its top to where its last line meets the
+ * bottom of the window (`height`), so a tall chapter reads through and a short one rests at its top.
+ */
+export const restsOf = (
+  tops: ReadonlyArray<number>,
+  heights: ReadonlyArray<number>,
+  height: number,
+) =>
+  tops.map((top, index) => ({ top, bottom: Math.max(top, top + (heights[index] ?? 0) - height) }));
+
 /** One proof of a sentence: a quotation with its author and reference, or Scripture with its reference. */
 export type Proof =
   | {

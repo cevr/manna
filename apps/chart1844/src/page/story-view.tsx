@@ -19,8 +19,12 @@ import {
   inkOf,
   NAV,
   offAxis,
+  dragOf,
+  restsOf,
+  RESTING,
   stationAtScroll,
   stripTop,
+  sweepOf,
   stationIndex,
   stationOf,
   stations,
@@ -156,6 +160,7 @@ export const Story = (props: {
     return { ...box, y: Option.getOrElse(shift(), () => box.y) };
   });
   let host = Option.none<HTMLDivElement>();
+  let root = Option.none<HTMLDivElement>();
   let scroller = Option.none<HTMLDivElement>();
   let mark = Option.none<HTMLDivElement>();
   const sections: Array<HTMLElement> = [];
@@ -171,9 +176,18 @@ export const Story = (props: {
     if (untrack(props.query).chapter !== id) props.write({ chapter: id });
   };
 
+  let sweep = RESTING;
+  let turning = false;
+  let press = Option.none<{
+    readonly y: number;
+    readonly from: number;
+    readonly drag: boolean;
+  }>();
+
   const goTo = (index: number, behavior: ScrollBehavior = motion.scroll) => {
     const to = Math.min(LAST, Math.max(0, index));
     aimed = to;
+    turning = behavior === 'smooth' && to !== untrack(current);
     setCurrent(to);
     record(to);
     for (const el of Option.toArray(scroller)) {
@@ -239,8 +253,96 @@ export const Story = (props: {
     });
   };
 
-  const loose = () => {
-    aimed = -1;
+  /** Where the current chapter may rest: from its top to where its last line meets the window's foot. */
+  const restOf = (el: HTMLElement) =>
+    Option.getOrElse(
+      Arr.get(
+        restsOf(
+          sections.map((section) => section.offsetTop),
+          sections.map((section) => section.offsetHeight),
+          el.clientHeight,
+        ),
+        untrack(current),
+      ),
+      () => ({ top: 0, bottom: 0 }),
+    );
+
+  /** Whether an event belongs to a part that scrolls on its own: the contents. */
+  const ownScroll = (event: Event) =>
+    event.target instanceof Element &&
+    Option.isSome(Option.fromNullishOr(event.target.closest('.contents')));
+
+  /** The one finger of a touch event, if one alone is down. */
+  const oneFinger = (touches: TouchList) =>
+    Option.fromNullishOr(touches.item(0)).pipe(Option.filter(() => touches.length === 1));
+
+  const onWheel = (event: WheelEvent) => {
+    if (ownScroll(event) || event.ctrlKey || event.metaKey) return;
+    for (const el of Option.toArray(scroller)) {
+      event.preventDefault();
+      const scale = Option.getOrElse(Arr.get([1, 16, el.clientHeight], event.deltaMode), () => 1);
+      const delta =
+        pick(Math.abs(event.deltaY) >= Math.abs(event.deltaX), event.deltaY, event.deltaX) * scale;
+      const rest = restOf(el);
+      const room = Number(!turning) * (pick(delta > 0, rest.bottom, rest.top) - el.scrollTop);
+      const next = sweepOf(sweep, event.timeStamp, delta, room);
+      sweep = next.sweep;
+      if (next.scroll !== 0) {
+        aimed = -1;
+        el.scrollTop += next.scroll;
+      }
+      if (next.turn !== 0) goTo(untrack(current) + next.turn);
+    }
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    press = Option.none();
+    if (ownScroll(event)) return;
+    for (const touch of Option.toArray(oneFinger(event.touches)))
+      for (const el of Option.toArray(scroller))
+        press = Option.some({ y: touch.clientY, from: el.scrollTop, drag: false });
+  };
+
+  const onTouchMove = (event: TouchEvent) => {
+    for (const from of Option.toArray(press)) {
+      const finger = oneFinger(event.touches);
+      if (Option.isNone(finger)) press = Option.none();
+      for (const touch of Option.toArray(finger)) {
+        event.preventDefault();
+        const dy = from.y - touch.clientY;
+        if (!from.drag && Math.abs(dy) < 6) return;
+        press = Option.some({ ...from, drag: true });
+        for (const el of Option.toArray(scroller).filter(() => !turning)) {
+          const rest = restOf(el);
+          aimed = -1;
+          el.scrollTop = dragOf(from.from, dy, rest.top, rest.bottom).scroll;
+        }
+      }
+    }
+  };
+
+  const onTouchEnd = (event: TouchEvent) => {
+    for (const from of Option.toArray(press)) {
+      press = Option.none();
+      if (!from.drag || turning) return;
+      for (const touch of Option.toArray(Option.fromNullishOr(event.changedTouches.item(0))))
+        for (const el of Option.toArray(scroller)) {
+          const rest = restOf(el);
+          const turn = dragOf(from.from, from.y - touch.clientY, rest.top, rest.bottom).turn;
+          if (turn !== 0) goTo(untrack(current) + turn);
+        }
+    }
+  };
+
+  /** A scroll that comes to rest between two chapters (a dragged scrollbar) settles on the nearer. */
+  const onScrollEnd = () => {
+    turning = false;
+    for (const el of Option.toArray(scroller)) {
+      if (aimed >= 0) return;
+      const rest = restOf(el);
+      if (el.scrollTop >= rest.top - 2 && el.scrollTop <= rest.bottom + 2) return;
+      goTo(untrack(current));
+    }
   };
 
   const onKey = (event: KeyboardEvent) => {
@@ -273,8 +375,14 @@ export const Story = (props: {
     for (const el of Option.toArray(scroller)) {
       el.scrollTop = topOf(untrack(current));
       el.addEventListener('scroll', onScroll, { passive: true });
-      el.addEventListener('wheel', loose, { passive: true });
-      el.addEventListener('touchmove', loose, { passive: true });
+      el.addEventListener('scrollend', onScrollEnd);
+    }
+    for (const el of Option.toArray(root)) {
+      el.addEventListener('wheel', onWheel, { passive: false, capture: true });
+      el.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
+      el.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+      el.addEventListener('touchend', onTouchEnd, { capture: true });
+      el.addEventListener('touchcancel', onTouchEnd, { capture: true });
     }
     const watch = new ResizeObserver(() => {
       for (const made of Option.toArray(untrack(stage))) follow(made);
@@ -305,6 +413,7 @@ export const Story = (props: {
           __chart1844: {
             kind: made.kind,
             reach: () => made.reach(),
+            ground: () => made.ground(),
             still: () => made.still(),
             plate: () => '',
           },
@@ -320,8 +429,14 @@ export const Story = (props: {
       window.removeEventListener('keydown', onKey);
       for (const el of Option.toArray(scroller)) {
         el.removeEventListener('scroll', onScroll);
-        el.removeEventListener('wheel', loose);
-        el.removeEventListener('touchmove', loose);
+        el.removeEventListener('scrollend', onScrollEnd);
+      }
+      for (const el of Option.toArray(root)) {
+        el.removeEventListener('wheel', onWheel, { capture: true });
+        el.removeEventListener('touchstart', onTouchStart, { capture: true });
+        el.removeEventListener('touchmove', onTouchMove, { capture: true });
+        el.removeEventListener('touchend', onTouchEnd, { capture: true });
+        el.removeEventListener('touchcancel', onTouchEnd, { capture: true });
       }
       for (const made of Option.toArray(untrack(stage))) made.destroy();
     };
@@ -349,6 +464,7 @@ export const Story = (props: {
   return (
     <div
       class="story"
+      ref={(el) => (root = Option.some(el))}
       data-station={station().id || 'title'}
       data-kind={station().kind}
       data-layout={laid().kind}

@@ -116,7 +116,6 @@ button {
   align-items: baseline;
   gap: 12px;
   font-weight: 400;
-  min-width: 0;
   padding: 2px 14px 3px;
   border: 1px solid var(--ink-ink);
   border-radius: 3px;
@@ -126,9 +125,11 @@ button {
 }
 
 .title-q {
+  flex: none;
   font-family: var(--caps);
   font-size: 24px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .title-sub {
@@ -141,6 +142,7 @@ button {
 }
 
 .controls {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -153,6 +155,8 @@ button {
 }
 
 .view-btn {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -283,110 +287,30 @@ button {
   color: var(--ink-ink);
 }
 
-.stage-ground svg {
-  display: block;
-}
-
 .chart[data-view='chart'] .stage-ground {
   visibility: hidden;
 }
 
-.g-fox {
-  fill: color-mix(in srgb, var(--ink-later) 9%, transparent);
-  filter: blur(14px);
+.stage-paper,
+.stage-ornaments {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
-.g-rhumb {
-  stroke: color-mix(in srgb, currentColor 13%, transparent);
-  stroke-width: 0.6;
+.stage-ornaments {
+  opacity: 0;
 }
 
-.g-rhumb.g-minor {
-  stroke-dasharray: 3 5;
+.stage-ornaments[data-still='yes'] {
+  opacity: 1;
+  transition: opacity 0.4s ease-out;
 }
 
-.g-band {
-  fill: url(#ground-hatch);
-  fill-rule: evenodd;
-}
-
-.g-hatch {
-  stroke: color-mix(in srgb, currentColor 34%, transparent);
-  stroke-width: 0.7;
-}
-
-.g-rule {
-  fill: none;
-  stroke: color-mix(in srgb, currentColor 55%, transparent);
-  stroke-width: 0.8;
-}
-
-.g-outer {
-  stroke-width: 1.4;
-}
-
-.g-tick {
-  stroke: color-mix(in srgb, currentColor 55%, transparent);
-  stroke-width: 0.8;
-}
-
-.g-ink {
-  fill: color-mix(in srgb, currentColor 42%, transparent);
-}
-
-.g-paper {
-  fill: var(--paper);
-  stroke: color-mix(in srgb, currentColor 42%, transparent);
-  stroke-width: 0.6;
-}
-
-.g-rose .g-rule {
-  stroke: color-mix(in srgb, currentColor 40%, transparent);
-}
-
-.g-north,
-.g-title,
-.g-subtitle,
-.g-scale-text {
-  font-family: var(--serif);
-  fill: var(--text-2);
-  text-anchor: middle;
-}
-
-.g-north {
-  font-size: 14px;
-}
-
-.g-title {
-  font-size: 19px;
-  fill: var(--text);
-}
-
-@media (width < 640px) {
-  .g-title {
-    font-size: 15px;
+@media (prefers-reduced-motion: reduce) {
+  .stage-ornaments[data-still='yes'] {
+    transition: none;
   }
-
-  .g-subtitle {
-    font-size: 12px;
-  }
-}
-
-.g-subtitle {
-  font-size: 13px;
-  font-style: italic;
-}
-
-.g-scale-text {
-  font-size: 12px;
-  font-style: italic;
-  text-anchor: start;
-}
-
-.g-card {
-  fill: color-mix(in srgb, var(--paper-2) 82%, transparent);
-  stroke: color-mix(in srgb, currentColor 55%, transparent);
-  stroke-width: 1.2;
 }
 
 .chart[data-mode='Exploring'] .stage {
@@ -1069,6 +993,12 @@ button {
   from {
     opacity: 0;
     transform: translateX(-24px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .views .long {
+    display: none;
   }
 }
 
@@ -2300,7 +2230,6 @@ button {
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-snap-type: y mandatory;
   font-size: var(--read, 19px);
   line-height: 1.5;
   outline: none;
@@ -2312,7 +2241,6 @@ button {
   justify-content: center;
   min-height: 100%;
   padding: 44px 40px 40px;
-  scroll-snap-align: start;
 }
 
 .story[data-layout='strip'] .story-text .story-station {
@@ -2489,7 +2417,7 @@ button {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  min-width: 0;
+  min-width: 100%;
   padding: 0;
   border: 0;
   background: none;
@@ -2502,4 +2430,37 @@ button {
   content: '\2039';
   margin-right: 4px;
   color: var(--text-2);
+}
+
+@media (max-width: 479px) {
+  .masthead {
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .title {
+    padding: 1px 6px 2px;
+  }
+
+  .title-q {
+    font-size: 17px;
+    letter-spacing: 0;
+  }
+
+  .title-back .title-q::before {
+    margin-right: 2px;
+  }
+
+  .controls {
+    gap: 4px;
+  }
+
+  .view-btn {
+    padding: 0 6px;
+  }
+
+  .ctl {
+    padding: 0 6px;
+    font-size: 13px;
+  }
 }
