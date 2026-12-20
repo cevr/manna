@@ -12,19 +12,19 @@ import {
   type Viewport,
 } from './camera.ts';
 import { layout, type Layout, type View } from './layout.ts';
-import { entries, type Hand } from './records.ts';
+import { entries } from './records.ts';
 import { surfaceFor, STRIDE, type DrawKind, type Surface } from './render.ts';
 import {
   angleOf,
   eased,
   farthest,
   funnelOf,
-  slideRoomOf,
   knotOf,
+  labelsOf,
   project,
   strokes,
-  tickMarks,
   type Ink,
+  type Label,
   type Stroke,
 } from './scene.ts';
 import { CREATION, END } from './time.ts';
@@ -87,10 +87,14 @@ const readPalette = (host: HTMLElement): Palette => {
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-/** How far across a turned label's foot stands from where it is placed: a name fills its line's height, a year on the ruler stands clear of the ticks. */
-const offsetOf = (label: { readonly kind: string }, font: number, line: Lines) => {
+/** Whose strokes and label a record lights: a period's one line, else the record itself. */
+const ownerOf = (id: string): string => entries.find((entry) => entry.id === id)?.family ?? id;
+
+/** How far across a turned label's foot stands from where it is placed: a name fills its rows, a year on the ruler stands clear of the ticks. */
+const offsetOf = (label: Label, font: number, line: Lines) => {
   if (label.kind === 'tick') return font + 3;
   if (label.kind === 'band') return line.band;
+  if (label.kind === 'line') return label.thick;
   return line.name;
 };
 
@@ -139,20 +143,6 @@ const transformOf = (
 const pinned = (stroke: Stroke) => stroke.owner === 'ruler';
 const PINNED = new Set(['tick', 'past', 'year']);
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-
-interface Label {
-  readonly key: string;
-  readonly text: string;
-  readonly a: number;
-  readonly c: number;
-  readonly kind: 'family' | 'chip' | 'band' | 'tick' | 'past' | 'year';
-  readonly id: string;
-  readonly hand: Hand | '';
-  readonly long: number;
-  readonly title: string;
-  readonly family: string;
-  readonly room: number;
-}
 
 /** Mounts the stage in `host`, drawing with `draw` (or the best the device has). */
 export const mountStage = async (
@@ -241,9 +231,10 @@ export const mountStage = async (
 
   const acrossOf = (of: View, ids: ReadonlyArray<string>): number => {
     const placed = base(of);
-    const hits = placed.lines.flatMap((line) =>
-      line.members.filter((m) => ids.includes(m.id)).map((m) => m.across),
-    );
+    const owners = ids.map(ownerOf);
+    const hits = placed.lines
+      .filter((line) => owners.includes(line.family))
+      .map((line) => line.across);
     const bandHits = placed.bands
       .filter((band) => ids.includes(band.id))
       .map((band) => (band.box.c0 + band.box.c1) / 2);
@@ -292,108 +283,22 @@ export const mountStage = async (
     return lit.has(stroke.owner) || stroke.owner === selected ? stroke.alpha : stroke.alpha * 0.22;
   };
 
-  const labelsOf = (placed: Layout, from: number, to: number): ReadonlyArray<Label> => {
-    const out: Label[] = [];
-    for (const line of placed.lines) {
-      const room = slideRoomOf(placed, line);
-      out.push({
-        key: `fam-${line.family}`,
-        text: line.label,
-        a: line.labelBox.a0,
-        c: line.labelBox.c0,
-        kind: 'family',
-        id: '',
-        hand: '',
-        long: 0,
-        title: '',
-        family: line.family,
-        room,
-      });
-      for (const member of line.members) {
-        const entry = entries.find((each) => each.id === member.id);
-        out.push({
-          key: `chip-${member.id}`,
-          text: member.mark,
-          a: member.chip.a0,
-          c: member.chip.c0,
-          kind: 'chip',
-          id: member.id,
-          hand: member.hand,
-          long: 0,
-          title: entry?.title ?? member.id,
-          family: line.family,
-          room,
-        });
-      }
-    }
-    for (const band of placed.bands) {
-      out.push({
-        key: `band-${band.id}`,
-        text: band.label,
-        a: band.labelBox.a0,
-        c: band.labelBox.c0,
-        kind: 'band',
-        id: band.id,
-        hand: band.hand,
-        long: band.labelBox.a1 - band.labelBox.a0,
-        title: band.label,
-        family: '',
-        room: 0,
-      });
-    }
-    for (const tick of tickMarks(placed, from, to)) {
-      out.push({
-        key: `tick-${tick.label}`,
-        text: tick.label,
-        a: placed.along(tick.t),
-        c: 2,
-        kind: 'tick',
-        id: '',
-        hand: '',
-        long: 0,
-        title: '',
-        family: '',
-        room: 0,
-      });
-    }
-    out.push({
-      key: 'year',
-      text: '1844',
-      a: placed.rule + 8,
-      c: 2,
-      kind: 'year',
-      id: '',
-      hand: '',
-      long: 0,
-      title: '',
-      family: '',
-      room: 0,
-    });
-    out.push({
-      key: 'past',
-      text: `\u201C${options.past}\u201D`,
-      a: placed.rule + 14,
-      c: placed.ruler.c1 + 6,
-      kind: 'past',
-      id: '',
-      hand: '',
-      long: placed.endZone - 24,
-      title: '',
-      family: '',
-      room: 0,
-    });
-    return out;
-  };
-
   const nodeFor = (label: Label): HTMLElement => {
     const found = nodes.get(label.key);
     if (found !== undefined) return found;
     const node =
-      label.kind === 'chip' || label.kind === 'band'
-        ? document.createElement('button')
-        : document.createElement('span');
+      label.id === '' ? document.createElement('span') : document.createElement('button');
     node.className = `lbl lbl-${label.kind}`;
-    node.textContent = label.text;
+    if (label.kind === 'line')
+      node.replaceChildren(
+        ...label.rows.map((row) => {
+          const each = document.createElement('span');
+          each.className = 'lbl-row';
+          each.textContent = row;
+          return each;
+        }),
+      );
+    else node.textContent = label.text;
     if (label.kind === 'past') {
       const ref = document.createElement('span');
       ref.className = 'past-ref';
@@ -447,10 +352,10 @@ export const mountStage = async (
   const paintLabel = (node: HTMLElement, label: Label, shown: boolean) => {
     node.style.opacity = shown ? '' : '0';
     node.style.pointerEvents = shown ? '' : 'none';
-    if (label.id !== '') {
+    if (label.owner !== '') {
       node.dataset['lit'] =
-        lit.size === 0 || lit.has(label.id) || label.id === selected ? 'yes' : 'no';
-      node.dataset['selected'] = label.id === selected ? 'yes' : 'no';
+        lit.size === 0 || lit.has(label.owner) || label.owner === selected ? 'yes' : 'no';
+      node.dataset['selected'] = label.owner === selected ? 'yes' : 'no';
     }
     if (label.kind === 'band')
       node.style.setProperty('--long', `${String(Math.max(18, label.long))}px`);
@@ -478,7 +383,7 @@ export const mountStage = async (
     const from = clamp01(cam.a / placed.axisPx - 0.02);
     const to = clamp01((cam.a + (of === 'scroll' ? width : height)) / placed.axisPx + 0.02);
     const total = placed.rule;
-    const all = labelsOf(placed, from, to);
+    const all = labelsOf(placed, from, to, { text: options.past, ref: options.pastRef });
     const safe = {
       x0: 0,
       x1: width - port.right,
@@ -497,21 +402,10 @@ export const mountStage = async (
         y1: r.bottom - frame.top,
       };
     });
-    const familyStart = new Map(
-      all
-        .filter((label) => label.kind === 'family')
-        .map((label) => [label.family, label.a] as const),
-    );
     for (const label of all) {
       seen.add(label.key);
       const node = nodeFor(label);
-      const slide =
-        label.family === ''
-          ? 0
-          : Math.min(
-              label.room,
-              Math.max(0, cam.a + lead + 10 - (familyStart.get(label.family) ?? label.a)),
-            );
+      const slide = Math.min(label.room, Math.max(0, cam.a + lead + 10 - label.a));
       const along = label.a + slide - cam.a;
       const top = topOf(of);
       const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
@@ -579,17 +473,18 @@ export const mountStage = async (
   type Placed = ReadonlyMap<View, Layout>;
   type Posed = ReadonlyMap<View, Pose>;
 
-  const spanOf = (placed: Layout, owner: string) => {
-    for (const line of placed.lines)
-      for (const member of line.members)
-        if (member.id === owner) return { a0: member.s0, a1: member.s1 };
-    const band = placed.bands.find((each) => each.id === owner);
-    return band === undefined ? undefined : { a0: band.box.a0, a1: band.box.a1 };
+  const spanOf = (placed: Layout, id: string) => {
+    const entry = entries.find((each) => each.id === id);
+    if (entry === undefined || entry.span._tag === 'None') return undefined;
+    return {
+      a0: placed.along(entry.span.value.start),
+      a1: Math.min(placed.along(entry.span.value.end), placed.rule),
+    };
   };
 
   const traced = (placed: Layout, stroke: Stroke, now: number) => {
-    if (stroke.owner !== trace.id || options.reduced) return 1;
-    const span = spanOf(placed, stroke.owner);
+    if (stroke.owner !== ownerOf(trace.id) || options.reduced) return 1;
+    const span = spanOf(placed, trace.id);
     if (span === undefined) return 1;
     const head = span.a0 + (span.a1 - span.a0) * eased(clamp01((now - trace.from) / 1400));
     const a0 = Math.min(stroke.a0, stroke.a1);
@@ -900,8 +795,7 @@ export const mountStage = async (
       schedule();
     },
     focus: (from, to, k = 0) => {
-      const set = new Set(k < 0.5 || to === undefined ? from.highlight : to.highlight);
-      lit = set;
+      lit = new Set((k < 0.5 || to === undefined ? from.highlight : to.highlight).map(ownerOf));
       for (const of of ['scroll', 'plumb'] as const) {
         const a = frameOf(of, from);
         targets[of] = to === undefined ? a : between(a, frameOf(of, to), k);
@@ -909,7 +803,7 @@ export const mountStage = async (
       schedule();
     },
     select: (id) => {
-      selected = id;
+      selected = id === '' ? '' : ownerOf(id);
       dirty = true;
       schedule();
     },
@@ -931,7 +825,7 @@ export const mountStage = async (
       if (lastPose === undefined) return { x: 0, y: 0 };
       const { placed, cam, of } = lastPose;
       const knot = knotOf(placed);
-      const member = placed.lines.flatMap((line) => line.members).find((each) => each.id === id);
+      const member = placed.lines.find((line) => line.family === ownerOf(id));
       const band = placed.bands.find((each) => each.id === id);
       const across =
         member?.across ?? (band === undefined ? undefined : (band.box.c0 + band.box.c1) / 2);

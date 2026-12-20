@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test';
-import { Array as Arr } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
 import { layout } from './layout.ts';
-import { entries } from './records.ts';
+import { entries, entryById } from './records.ts';
 import {
   angleOf,
   farthest,
@@ -65,17 +65,21 @@ describe('the drawing', () => {
     },
   );
 
-  test("Miller's 1843 lines stop short of the rule; Snow's land on it", () => {
+  test("the 2300 days run to the rule at Snow's 1844, with a tick where Miller's 1843 ends", () => {
     const placed = layout(entries, { view: 'scroll', width: 1440, height: 900, zoom: 40 });
-    const drawn = strokes(placed);
-    const reach = (id: string) =>
-      Math.max(
-        ...drawn
-          .filter((each) => each.owner === id && !/-(from|to)$/.test(each.key))
-          .map((stroke) => stroke.a1 + stroke.width / 2),
-      );
-    expect(reach('2300-miller')).toBeLessThan(placed.rule - 10);
-    expect(reach('2300-snow')).toBeCloseTo(placed.rule, 6);
+    const drawn = strokes(placed).filter((each) => each.owner === '2300');
+    const reach = Math.max(
+      ...drawn
+        .filter((each) => !/-(from|to|tick-\d+)$/.test(each.key))
+        .map((stroke) => stroke.a1 + stroke.width / 2),
+    );
+    expect(reach).toBeCloseTo(placed.rule, 6);
+    const end = Option.getOrThrow(
+      Option.flatMap(entryById('2300-miller'), (entry) => entry.span),
+    ).end;
+    const ticks = drawn.filter((each) => /-tick-\d+$/.test(each.key)).map((each) => each.a0);
+    expect(ticks.some((at) => Math.abs(at - placed.along(end)) < 1e-6)).toBe(true);
+    expect(placed.along(end)).toBeLessThan(placed.rule - 10);
   });
 
   test.each(['scroll', 'plumb'] as const)(
@@ -85,31 +89,31 @@ describe('the drawing', () => {
       const knot = knotOf(placed);
       const endsOf = (gather: number) => {
         const drawn = strokes(placed, 0, 1, gather);
-        return placed.lines.flatMap((line) =>
-          line.members.map((member) => {
-            const last = drawn
-              .filter((each) => each.owner === member.id && !/-(from|to)$/.test(each.key))
-              .at(-1);
-            return {
-              id: member.id,
-              s1: member.s1,
-              across: member.across,
-              c: last?.c1 ?? Number.NaN,
-            };
-          }),
-        );
+        return placed.lines.map((line) => {
+          const last = drawn
+            .filter((each) => each.owner === line.family && !/-(from|to|tick-\d+)$/.test(each.key))
+            .at(-1);
+          return {
+            id: line.family,
+            s1: line.s1,
+            across: line.across,
+            c: last?.c1 ?? Number.NaN,
+          };
+        });
       };
       const terminal = placed.along(TERMINAL);
       const far = endsOf(0);
       expect(far.every((end) => Math.abs(end.c - end.across) < 1e-6)).toBe(true);
       const near = endsOf(1);
       const gathered = near.filter((end) => end.s1 >= terminal);
-      expect(gathered.length).toBeGreaterThan(8);
+      expect(gathered.map((end) => end.id).toSorted()).toEqual(
+        ['1335', '2300', '2520', '6000', 'jubilee'].toSorted(),
+      );
       expect(
         gathered.filter((end) => Math.abs(end.c - knot.c) > 1e-6).map((end) => end.id),
       ).toEqual([]);
       const kept = near.filter((end) => end.s1 < terminal);
-      expect(kept.map((end) => end.id)).toContain('2520-edson');
+      expect(kept.map((end) => end.id)).toContain('1290');
       expect(
         kept.filter((end) => Math.abs(end.c - end.across) > 1e-6).map((end) => end.id),
       ).toEqual([]);
@@ -155,20 +159,14 @@ describe('the curves to the knot', () => {
   test.each(cases)('cross no label: $view at $width by $height, zoom $zoom', (stage) => {
     const placed = layout(entries, stage);
     const labels = [
-      ...placed.lines.flatMap((line) => [
-        { id: line.family, box: line.labelBox },
-        ...line.members.map((member) => ({ id: member.id, box: member.chip })),
-      ]),
+      ...placed.lines.map((line) => ({ id: line.family, box: line.labelBox })),
       ...placed.bands.map((band) => ({ id: band.id, box: band.labelBox })),
     ];
     const slid = [0, 0.2, 0.4, 0.6, 0.8, 0.95, 1].flatMap((at) =>
       placed.lines.flatMap((line) => {
         const by = slideOf(placed, line, placed.rule * at);
         const moved = (box: typeof line.labelBox) => ({ ...box, a0: box.a0 + by, a1: box.a1 + by });
-        return [
-          { id: `${line.family} slid`, box: moved(line.labelBox) },
-          ...line.members.map((member) => ({ id: `${member.id} slid`, box: moved(member.chip) })),
-        ];
+        return [{ id: `${line.family} slid`, box: moved(line.labelBox) }];
       }),
     );
     const crossed = strokes(placed)
@@ -185,17 +183,13 @@ describe('the curves to the knot', () => {
     'two reckonings on one row stand apart, each named over its own start: $view at $width',
     (stage) => {
       const placed = layout(entries, stage);
-      const lanes = [...new Set(placed.lines.map((line) => line.lane))];
-      const ambiguous = lanes.flatMap((lane) => {
+      const rows = [...new Set(placed.lines.map((line) => line.row))];
+      const ambiguous = rows.flatMap((row) => {
         const sorted = placed.lines
-          .filter((line) => line.lane === lane)
+          .filter((line) => line.row === row)
           .toSorted((x, y) => x.box.a0 - y.box.a0);
         return Arr.zip(sorted, sorted.slice(1)).flatMap(([before, line]) => {
-          const end = Math.max(
-            before.box.a1,
-            before.labelBox.a1,
-            ...before.members.map((m) => m.chip.a1),
-          );
+          const end = Math.max(before.box.a1, before.labelBox.a1);
           const start = Math.min(line.box.a0, line.labelBox.a0);
           const apart = start - end >= placed.font * 2;
           const ownStart =
@@ -215,20 +209,20 @@ describe('the curves to the knot', () => {
         const by = slideRoomOf(placed, line);
         const a0 = line.labelBox.a0 + by;
         const a1 = line.labelBox.a1 + by;
-        return placed.lines
-          .filter((other) => other !== line && other.lane === line.lane)
-          .filter((other) => {
-            const b0 = Math.min(
-              other.labelBox.a0,
-              ...other.members.map((member) => member.chip.a0),
-            );
-            const b1 = Math.max(
-              other.labelBox.a1,
-              ...other.members.map((member) => member.chip.a1),
-            );
-            return a0 < b1 && b0 < a1;
-          })
-          .map((other) => `${line.family} on ${other.family}`);
+        const others = [
+          ...placed.lines
+            .filter((other) => other !== line && other.row === line.row)
+            .map((other) => ({ id: other.family, box: other.labelBox })),
+          ...placed.bands
+            .filter((band) => band.row === line.row)
+            .flatMap((band) => [
+              { id: band.id, box: band.labelBox },
+              { id: band.id, box: band.box },
+            ]),
+        ];
+        return others
+          .filter(({ box }) => a0 < box.a1 && box.a0 < a1)
+          .map((other) => `${line.family} on ${other.id}`);
       });
       expect(met).toEqual([]);
     },

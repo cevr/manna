@@ -108,7 +108,7 @@ const UNIT: Record<Period['length']['unit'], string> = {
 const lengthLabel = (period: Period): string => {
   const { count, unit, years, days } = period.length;
   if (unit === 'hour-day-month-year')
-    return `hour, day, month, year · ${String(years)} y. ${String(days)} d.`;
+    return `an hour, a day, a month and a year · ${String(years)} years ${String(days)} days`;
   const stated = `${String(count)} ${UNIT[unit]}`;
   if (years === count) return stated;
   return `${stated} · ${String(years)} years`;
@@ -345,6 +345,43 @@ export const HANDS: Record<Hand, { readonly name: string; readonly note: string 
     name: 'Miller, 1843',
     note: 'reckoned to 1843 by Miller and those who counted with him',
   },
-  snow: { name: 'Snow, 1844', note: 'counted in whole years to the seventh month of 1844' },
-  later: { name: 'A later hand', note: 'first printed after 1844' },
+  snow: { name: 'Snow, 1844', note: 'counted in whole years to the autumn of 1844' },
+  later: { name: 'After 1844', note: 'first printed after 1844' },
+};
+
+const HAND_ORDER: Record<Hand, number> = { miller: 0, snow: 1, later: 2 };
+
+/** One reckoner's count of a period, as the reader compares them. */
+export interface Reckoning {
+  readonly id: string;
+  readonly who: string;
+  readonly hand: Hand;
+  readonly from: string;
+  readonly to: string;
+  readonly printed: string;
+  readonly sum: string;
+}
+
+/**
+ * Every reckoning of the period a record belongs to, Miller's first, then Snow's, then those
+ * printed after 1844: the one line on the chart opens them all. Nothing for a record that is
+ * not a period.
+ */
+export const reckoningsOf = (entry: Entry): ReadonlyArray<Reckoning> => {
+  if (entry.kind !== 'period') return [];
+  return entries
+    .filter((each) => each.kind === 'period' && each.family === entry.family)
+    .toSorted((a, b) => HAND_ORDER[a.hand] - HAND_ORDER[b.hand])
+    .map((each) => ({
+      id: each.id,
+      who: each.who,
+      hand: each.hand,
+      from: each.from,
+      to: each.to,
+      printed: Option.match(each.printed, {
+        onNone: () => '',
+        onSome: (printed) => String(printed.year),
+      }),
+      sum: Option.match(each.arithmetic, { onNone: () => '', onSome: (sum) => sum.shown }),
+    }));
 };

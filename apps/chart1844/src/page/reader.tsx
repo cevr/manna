@@ -5,15 +5,23 @@ import { Option } from 'effect';
 import type { Accessor } from 'solid-js';
 
 import type { Bearing, ChartElement, ElementNote, Finding, Quote, Scripture } from '../schema.ts';
-import { entryById, HANDS, workOf, type Depth, type Entry } from './records.ts';
+import {
+  entryById,
+  HANDS,
+  reckoningsOf,
+  workOf,
+  type Depth,
+  type Entry,
+  type Reckoning,
+} from './records.ts';
 import { paragraphUrl, sourceParagraph } from './sources-browser.ts';
 import { DEPTHS } from './url.ts';
 
 const DEPTH_NAME: Record<Depth, string> = {
-  line: 'Line',
-  paragraph: 'Paragraph',
-  argument: 'Argument',
-  source: 'Sources',
+  line: 'In short',
+  paragraph: 'More',
+  argument: 'The whole case',
+  source: 'The sources',
 };
 
 const VERDICT = {
@@ -114,10 +122,58 @@ const OnTheCharts = (props: { readonly element: ChartElement }) => (
   </section>
 );
 
-const deeper = (depth: Depth): Option.Option<Depth> =>
-  Option.fromUndefinedOr(DEPTHS[DEPTHS.indexOf(depth) + 1]);
-
 const reaches = (depth: Depth, at: Depth) => DEPTHS.indexOf(depth) >= DEPTHS.indexOf(at);
+
+/** Whether a reckoning is the one being read, as `aria-current` says it. */
+const currentOf = (on: boolean): 'true' | 'false' =>
+  (['false', 'true'] as const)[Number(on)] ?? 'false';
+
+/**
+ * Each reckoner's count of one period side by side: who, from when, to when, and the sum; the
+ * one being read is marked, and a press reads another.
+ */
+const Reckonings = (props: {
+  readonly rows: ReadonlyArray<Reckoning>;
+  readonly at: string;
+  readonly open: (id: string) => void;
+}) => (
+  <section class="reckonings" aria-label="How each reckoner counted it">
+    <h3>How each counted it</h3>
+    <ul>
+      <For each={props.rows}>
+        {(row) => (
+          <li>
+            <button
+              type="button"
+              class="reckon"
+              data-hand={row.hand}
+              aria-current={currentOf(row.id === props.at)}
+              onClick={() => props.open(row.id)}
+            >
+              <span class="reckon-who">
+                {row.who}
+                <Show when={row.printed !== ''}>
+                  <span class="reckon-printed">, {row.printed}</span>
+                </Show>
+              </span>
+              <span class="reckon-years">
+                {row.from} to {row.to}
+              </span>
+              <Show when={row.sum !== ''}>
+                <span class="reckon-sum">{row.sum}</span>
+              </Show>
+            </button>
+          </li>
+        )}
+      </For>
+    </ul>
+    <Show when={new Set(props.rows.map((row) => `${row.from}|${row.to}`)).size > 1}>
+      <p class="reckon-note">
+        Where their years differ, the line on the chart carries a tick at each other start or end.
+      </p>
+    </Show>
+  </section>
+);
 
 /** A quotation with who said it and where. */
 export const Cite = (props: { readonly quote: Quote }) => (
@@ -145,6 +201,7 @@ export const Reader = (props: {
   readonly entry: Accessor<Entry>;
   readonly depth: Accessor<Depth>;
   readonly setDepth: (depth: Depth) => void;
+  readonly open: (id: string) => void;
   readonly close: () => void;
 }) => {
   const entry = props.entry;
@@ -176,7 +233,7 @@ export const Reader = (props: {
         <div>
           <dt>
             <Show when={entry().kind === 'period'} fallback="Who">
-              Reckoned by
+              Counted by
             </Show>
           </dt>
           <dd>{entry().who}</dd>
@@ -196,7 +253,7 @@ export const Reader = (props: {
         </Show>
         <Show when={entry().from !== ''}>
           <div>
-            <dt>Span</dt>
+            <dt>Years</dt>
             <dd>
               {entry().from}
               <Show when={entry().to !== entry().from}>{` to ${entry().to}`}</Show>
@@ -204,6 +261,9 @@ export const Reader = (props: {
           </div>
         </Show>
       </dl>
+      <Show when={reckoningsOf(entry()).length > 1}>
+        <Reckonings rows={reckoningsOf(entry())} at={entry().id} open={props.open} />
+      </Show>
       <ToggleGroup<Depth>
         class="depths"
         aria-label="How deep to read"
@@ -309,13 +369,6 @@ export const Reader = (props: {
               )}
             </For>
           </section>
-        </Show>
-        <Show when={Option.getOrUndefined(deeper(props.depth()))}>
-          {(next) => (
-            <button type="button" class="deeper" onClick={() => props.setDepth(next())}>
-              Read deeper: {DEPTH_NAME[next()].toLowerCase()}
-            </button>
-          )}
         </Show>
       </div>
     </section>

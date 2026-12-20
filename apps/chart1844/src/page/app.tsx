@@ -648,23 +648,28 @@ const Page = (props: { readonly actor: ViewActor }) => {
               for (const next of values.slice(0, 1)) choosing(next);
             }}
           >
-            <Toggle<View> class="view-btn" value="scroll" data-view="scroll" aria-label="Scroll">
+            <Toggle<View>
+              class="view-btn"
+              value="scroll"
+              data-view="scroll"
+              aria-label="Years across"
+            >
               <span class="glyph glyph-scroll" aria-hidden="true" />
-              <span class="long">Scroll</span>
+              <span class="long">Across</span>
             </Toggle>
-            <Toggle<View> class="view-btn" value="plumb" data-view="plumb" aria-label="Plumb lines">
+            <Toggle<View> class="view-btn" value="plumb" data-view="plumb" aria-label="Years down">
               <span class="glyph glyph-plumb" aria-hidden="true" />
-              <span class="long">Plumb lines</span>
+              <span class="long">Down</span>
             </Toggle>
             <Toggle<View>
               class="view-btn"
               value="chart"
               data-view="chart"
-              aria-label="The chart"
+              aria-label="The 1843 chart"
               aria-disabled={trueFalse(scanLost())}
             >
               <span class="glyph glyph-chart" aria-hidden="true" />
-              <span class="long">The chart</span>
+              <span class="long">The 1843 chart</span>
             </Toggle>
           </ToggleGroup>
           <button
@@ -834,6 +839,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
               entry={entry}
               depth={() => query().depth}
               setDepth={(depth: Depth) => write({ depth })}
+              open={(id) => write({ at: id })}
               close={() => write({ at: '', depth: 'line' })}
             />
           </aside>
@@ -1181,7 +1187,7 @@ const GROUP_ORDER: ReadonlyArray<{
 }> = [
   { name: 'Miller, 1843', of: (entry) => entry.kind === 'period' && entry.hand === 'miller' },
   { name: 'Snow, 1844', of: (entry) => entry.kind === 'period' && entry.hand === 'snow' },
-  { name: 'A later hand', of: (entry) => entry.kind === 'period' && entry.hand === 'later' },
+  { name: 'After 1844', of: (entry) => entry.kind === 'period' && entry.hand === 'later' },
   { name: 'Turns, charts and testimonies', of: (entry) => entry.kind === 'witness' },
   {
     name: 'On the charts',
