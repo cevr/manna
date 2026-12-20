@@ -81,7 +81,7 @@ describe('the theme', () => {
     },
   );
 
-  test('no running label is set in small capitals, smaller than its floor, or faded', () => {
+  test('no running label is set in small capitals, smaller than its floor, faded or turned', () => {
     const found = running.flatMap((rule) => {
       const sizes = [...rule.body.matchAll(/font-size:\s*([^;]+);/g)].map((m) =>
         (m[1] ?? '').trim(),
@@ -91,6 +91,7 @@ describe('the theme', () => {
           !/^var\(--lbl-font/.test(size) && !(size.endsWith('px') && Number.parseFloat(size) >= 13),
       );
       const caps = /var\(--caps\)|small-caps/.test(rule.body);
+      const turned = /rotate\(|writing-mode/.test(rule.body);
       const faded = [...rule.body.matchAll(/opacity:\s*([\d.]+)/g)].some((m) => {
         const value = Number(m[1]);
         return value > 0 && value < 1;
@@ -99,6 +100,7 @@ describe('the theme', () => {
         ...small.map((size) => `${rule.selector}: font-size ${size}`),
         ...[`${rule.selector}: small capitals`].filter(() => caps),
         ...[`${rule.selector}: faded`].filter(() => faded),
+        ...[`${rule.selector}: turned`].filter(() => turned),
       ];
     });
     expect(found).toEqual([]);

@@ -6,6 +6,7 @@ import type { Accessor } from 'solid-js';
 
 import type { Bearing, ChartElement, ElementNote, Finding, Quote, Scripture } from '../schema.ts';
 import {
+  elementsOf,
   entryById,
   HANDS,
   reckoningsOf,
@@ -175,6 +176,45 @@ const Reckonings = (props: {
   </section>
 );
 
+/** The chart elements that stand for a period, each with the sums the charts print for it; a press reads one. */
+const OnChartsOf = (props: {
+  readonly elements: ReadonlyArray<Entry>;
+  readonly open: (id: string) => void;
+}) => (
+  <section class="period-charts" aria-label="What the charts print for it">
+    <h3>What the charts print for it</h3>
+    <ul>
+      <For each={props.elements}>
+        {(each) => (
+          <li>
+            <button
+              type="button"
+              class="reckon"
+              data-hand={each.hand}
+              onClick={() => props.open(each.id)}
+            >
+              <span class="reckon-who">{each.title}</span>
+              <span class="reckon-years">{each.mark}</span>
+              <For
+                each={Option.match(each.element, {
+                  onNone: () => [],
+                  onSome: (element) => element.sums,
+                })}
+              >
+                {(sum) => (
+                  <span class="reckon-sum">
+                    {sum.chart}: {sum.printed}
+                  </span>
+                )}
+              </For>
+            </button>
+          </li>
+        )}
+      </For>
+    </ul>
+  </section>
+);
+
 /** A quotation with who said it and where. */
 export const Cite = (props: { readonly quote: Quote }) => (
   <figure class="cite">
@@ -263,6 +303,9 @@ export const Reader = (props: {
       </dl>
       <Show when={reckoningsOf(entry()).length > 1}>
         <Reckonings rows={reckoningsOf(entry())} at={entry().id} open={props.open} />
+      </Show>
+      <Show when={elementsOf(entry()).length > 0}>
+        <OnChartsOf elements={elementsOf(entry())} open={props.open} />
       </Show>
       <ToggleGroup<Depth>
         class="depths"

@@ -54,7 +54,6 @@ type View = Axis | 'chart';
 
 const WIDE = 760;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const narrow = () => window.innerWidth < WIDE;
 
 /** One of two values: the first when `on`, else the second. */
 const choose = <A,>(on: boolean, yes: A, no: A): A => {
@@ -62,13 +61,14 @@ const choose = <A,>(on: boolean, yes: A, no: A): A => {
   return no;
 };
 
+/** The view a link names, or Across, which every width opens on: its names read left to right. */
 const resolve = (view: ChartState['view']): View => {
   if (view !== 'auto') return view;
-  return choose<View>(narrow(), 'plumb', 'scroll');
+  return 'scroll';
 };
 const axisFor = (view: ChartState['view']): Axis => {
   const shown = resolve(view);
-  if (shown === 'chart') return choose<Axis>(narrow(), 'plumb', 'scroll');
+  if (shown === 'chart') return 'scroll';
   return shown;
 };
 
@@ -389,7 +389,10 @@ const Page = (props: { readonly actor: ViewActor }) => {
       bound = step;
       requestAnimationFrame(() => {
         for (const el of Option.toArray(scroller)) {
-          if (Math.abs(el.scrollTop - top) < 1) setArrived(step);
+          if (Math.abs(el.scrollTop - top) < 1) {
+            setArrived(step);
+            bound = -1;
+          }
           el.scrollTo({ top, behavior: motion() });
         }
       });

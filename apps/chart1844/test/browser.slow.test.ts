@@ -18,6 +18,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:tes
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
 import { chartElements } from '../src/data/charts/index.ts';
+import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
 import { toCome } from '../src/data/index.ts';
@@ -152,7 +153,7 @@ const ink = async (
 /** Messages a browser whose GPU process is gone prints, which the page answers by falling back. */
 const LOST_GPU = /external Instance reference|GPU process|WebGPU/;
 
-/** A page in one setting, opened past the opening for free exploration, and the errors it throws. */
+/** A page in one setting, arrived in free exploration, and the errors it throws. */
 const opened = async (setting: Setting, from: Browser = browser) => {
   const context = await from.newContext({
     viewport: { width: setting.width, height: setting.height },
@@ -170,7 +171,6 @@ const opened = async (setting: Setting, from: Browser = browser) => {
   await page.waitForFunction(
     () => 'still' in ((window as unknown as { __chart1844?: object }).__chart1844 ?? {}),
   );
-  if (setting.view !== 'chart') await page.locator('.masthead .ctl', { hasText: 'Explore' }).tap();
   await page.locator('.chart[data-mode="Exploring"]').waitFor();
   await settled(page);
   return { context, page, errors };
@@ -260,7 +260,7 @@ describe.each(every)('$width wide, $draw, $view, $scheme, reduced motion $reduce
     'a line on the chart (a box, on the chart view) opens by %s, through every depth',
     async (by) => {
       const target = page
-        .locator(setting.view === 'chart' ? '.hotspot[data-chart="1843"]' : '.lbl-chip')
+        .locator(setting.view === 'chart' ? '.hotspot[data-chart="1843"]' : '.lbl-line')
         .first();
       const id = (await target.getAttribute('data-id')) ?? '';
       if (by === 'keyboard') {
@@ -336,11 +336,12 @@ describe.each([
   { width: 1440, height: 900, view: 'scroll' },
   { width: 1280, height: 720, view: 'scroll' },
   { width: 1024, height: 768, view: 'scroll' },
-  { width: 390, height: 844, view: 'plumb' },
+  { width: 390, height: 844, view: 'scroll' },
 ] as const)('the opening at $width by $height, $view', (size) => {
-  const drawn = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
+  const placed = layout(entries, { view: size.view, width: size.width, height: size.height });
+  const drawn = [...placed.lines.map((line) => line.id), ...placed.bands.map((band) => band.id)];
 
-  test('every line, chip and band opens its record from where the opening shows it', async () => {
+  test('every line and band opens its record from where the arrival shows it', async () => {
     const context = await browser.newContext({
       viewport: { width: size.width, height: size.height },
       hasTouch: true,
@@ -348,7 +349,7 @@ describe.each([
     });
     const page = await context.newPage();
     await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
-    await page.locator('.chart[data-mode="Opening"]').waitFor();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await settled(page);
     const missed: string[] = [];
     for (const id of drawn) {
@@ -449,7 +450,7 @@ describe.each([
 
 describe.each([
   { width: 1440, height: 900, view: 'scroll' },
-  { width: 390, height: 844, view: 'plumb' },
+  { width: 390, height: 844, view: 'scroll' },
 ] as const)('the journey by wheel and keys at $width wide, $view', (size) => {
   let context: BrowserContext;
   let page: Page;
@@ -474,23 +475,27 @@ describe.each([
 
   test('opens on the whole span with no card or scan over it, and every line opens its record there', async () => {
     expect(await page.locator('.chart').getAttribute('data-view')).toBe(size.view);
-    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
+    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Exploring');
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
     expect(await page.locator('.opening').count()).toBe(0);
-    const below = await page.locator('.procession').boundingBox();
-    expect(below?.y ?? 0).toBeGreaterThanOrEqual(size.height);
-    expect(await page.locator('.readout-year').textContent()).toBe('4157 B.C. to 1844');
+    for (const below of await page.locator('.procession').all())
+      expect((await below.boundingBox())?.y ?? size.height).toBeGreaterThanOrEqual(size.height);
+    expect(await page.locator('.journey').count()).toBe(0);
+    for (const end of ['4000 B.C.', '1844'])
+      expect(await page.locator('.stage-labels .lbl', { hasText: end }).count()).toBeGreaterThan(0);
     expect(await ink(page, size.view)).toBeGreaterThan(0.005);
-    const chip = page.locator('.lbl-chip:not([style*="opacity: 0"])').first();
+    const chip = page.locator('.lbl-line:not([style*="opacity: 0"])').first();
     const id = (await chip.getAttribute('data-id')) ?? '';
     await chip.tap();
     await page.locator('.reader').waitFor({ state: 'visible', timeout: 2000 });
     expect(await page.evaluate(() => new URL(location.href).searchParams.get('at'))).toBe(id);
-    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
+    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Exploring');
     await page.locator('.reader .close').tap();
   });
 
   test('the wheel travels time forward, the year rising, each start announced as it passes', async () => {
+    await page.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
+    await page.locator('.chart[data-mode="Opening"]').waitFor();
     const box = await page.locator('.stage').boundingBox();
     await page.mouse.move(
       (box?.x ?? 0) + (box?.width ?? 0) / 2,
@@ -645,6 +650,7 @@ describe.each([
     'station %i, %s, hides nothing',
     async (step, id) => {
       await page.goto(`${server.url.href}?view=${size.view}&step=${String(step)}&draw=webgl2`);
+      if (step === 0) await page.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
       await page.waitForFunction((named) => {
         const body = document.querySelector(
           `.scene[data-active="yes"][data-station="${named}"] .scene-body`,
@@ -710,7 +716,7 @@ describe.each([
 
 /** Each shown line name whose box the drawing inks, read from one shot of the drawing alone. */
 const inkUnderLabels = async (page: Page, view: Setting['view']) => {
-  const boxes = await page.locator('.lbl-family, .lbl-chip').evaluateAll((nodes) =>
+  const boxes = await page.locator('.lbl-line').evaluateAll((nodes) =>
     nodes
       .filter(
         (node) =>
@@ -929,13 +935,10 @@ describe('a scan that cannot be had', () => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
     await page.goto(`${server.url.href}?draw=webgl2`);
-    await page
-      .locator('.journey .scene[data-station="whole"]')
-      .waitFor({ state: 'visible', timeout: 3000 });
+    await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
     await settled(page);
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
     expect(await ink(page, 'scroll')).toBeGreaterThan(0.005);
-    expect(await page.locator('.chart').getAttribute('data-mode')).toBe('Opening');
     expect(await page.locator('.view-btn[data-view=chart]').getAttribute('aria-disabled')).toBe(
       'true',
     );

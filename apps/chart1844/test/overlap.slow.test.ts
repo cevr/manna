@@ -18,6 +18,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from '@playwri
 
 import { journey, TO_COME } from '../src/page/journey.ts';
 import { collisions, openingFaults, quiet } from './collisions.ts';
+import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { serveDist } from '../scripts/serve.ts';
 
@@ -32,7 +33,11 @@ const SIZES = [
 const DEPTHS = ['line', 'paragraph', 'argument', 'source'] as const;
 const AXES = ['scroll', 'plumb'] as const;
 const OPENED = ['2300-miller', 'seven-last-plagues', 'tabernacles-antitype'] as const;
-const DRAWN = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
+/** The id each label the stage draws carries: a period's one line, and each band drawn apart from the lines. */
+const drawnIn = (view: (typeof AXES)[number]) => {
+  const placed = layout(entries, { view, width: 1440, height: 900 });
+  return [...placed.lines.map((line) => line.id), ...placed.bands.map((band) => band.id)];
+};
 
 /** Where the journey is measured, in screens of scroll: each station, and half way between each two. */
 const places = journey.stations.flatMap((station, index) => {
@@ -88,7 +93,6 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
   test.each(states)('$view view, $name', async (state) => {
     await page.goto(`${server.url.href}?view=${state.view}&draw=webgl2`);
     await quiet(page);
-    if (state.view !== 'chart') await page.locator('.masthead .ctl', { hasText: 'Explore' }).tap();
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await quiet(page);
     expect(await collisions(page)).toEqual([]);
@@ -103,6 +107,13 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     }
   });
 
+  test('the arrival, Across, shows every line and band at once, each shown whole and its own under a tap', async () => {
+    await page.goto(`${server.url.href}?view=scroll&draw=webgl2`);
+    await page.locator('.chart[data-mode="Exploring"]').waitFor();
+    await quiet(page);
+    expect(await openingFaults(page, drawnIn('scroll'))).toEqual([]);
+  });
+
   describe.each(AXES)('the journey in the %s view', (view) => {
     let journeyPage: Page;
     let journeyContext: BrowserContext;
@@ -115,6 +126,8 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       });
       journeyPage = await journeyContext.newPage();
       await journeyPage.goto(`${server.url.href}?view=${view}&draw=webgl2`);
+      await journeyPage.locator('.masthead .ctl', { hasText: 'Travel' }).tap();
+      await journeyPage.locator('.chart[data-mode="Opening"]').waitFor();
       await quiet(journeyPage);
     });
 
@@ -133,11 +146,6 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       );
       await quiet(journeyPage);
     };
-
-    test('the opening shows every line, chip and band at once, each shown whole and its own under a tap', async () => {
-      await scrollTo(0);
-      expect(await openingFaults(journeyPage, DRAWN)).toEqual([]);
-    });
 
     test.each([...places, ...rising])('$name', async (place) => {
       await scrollTo(place.p);

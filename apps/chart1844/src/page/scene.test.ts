@@ -70,7 +70,7 @@ describe('the drawing', () => {
     const drawn = strokes(placed).filter((each) => each.owner === '2300');
     const reach = Math.max(
       ...drawn
-        .filter((each) => !/-(from|to|tick-\d+)$/.test(each.key))
+        .filter((each) => !/-(from|to|tick-\d+|reach-\d+)$/.test(each.key))
         .map((stroke) => stroke.a1 + stroke.width / 2),
     );
     expect(reach).toBeCloseTo(placed.rule, 6);
@@ -91,7 +91,10 @@ describe('the drawing', () => {
         const drawn = strokes(placed, 0, 1, gather);
         return placed.lines.map((line) => {
           const last = drawn
-            .filter((each) => each.owner === line.family && !/-(from|to|tick-\d+)$/.test(each.key))
+            .filter(
+              (each) =>
+                each.owner === line.family && !/-(from|to|tick-\d+|reach-\d+)$/.test(each.key),
+            )
             .at(-1);
           return {
             id: line.family,

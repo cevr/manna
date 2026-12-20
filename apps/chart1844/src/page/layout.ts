@@ -1,7 +1,7 @@
 import { Array as Arr, Option } from 'effect';
 
 import type { ElementGroup } from '../schema.ts';
-import type { Entry, Hand } from './records.ts';
+import { drawnApart, type Entry, type Hand } from './records.ts';
 import { scale, yearLabel, type Scale } from './time.ts';
 
 /** The two views of the chart: the horizontal engraved scroll and the vertical plumb lines. */
@@ -40,6 +40,8 @@ export interface Band {
   readonly id: string;
   readonly group: ElementGroup;
   readonly label: string;
+  /** Its name broken into the rows it stands in over the band, when it fits nowhere beside it. */
+  readonly labelRows: ReadonlyArray<string>;
   readonly hand: Hand;
   readonly row: number;
   readonly box: Box;
@@ -121,16 +123,14 @@ export const DENSEST = 3;
  */
 const measures = (options: LayoutOptions) => {
   const phone = options.width < 640;
-  const density = choose(
-    phone && options.view === 'plumb',
-    DENSEST,
-    Math.min(DENSEST, Math.max(0, Math.round(options.density ?? 0))),
-  );
+  const plumb = options.view === 'plumb';
+  const density = Math.min(DENSEST, Math.max(0, Math.round(options.density ?? 0)));
   const close = density >= 1;
   const flat = density >= 3;
   const font = choose(phone, 12, 13);
   return {
     phone,
+    plumb,
     font,
     charW: font * 0.56,
     labelH: font + choose(flat, 0, 3),
@@ -138,25 +138,31 @@ const measures = (options: LayoutOptions) => {
     sub: choose(close, 6, 8),
     gap: choose(close, choose(flat, choose(phone, 1, 2), 3), choose(phone, 6, 10)),
     alongGap: choose(phone, 10, 16),
-    band: font + choose(flat, choose(phone, 2, 3), 6),
-    ruler: choose(options.view === 'scroll', choose(phone, 26, 32), choose(phone, 24, 52)),
-    fill: density >= 2,
-    /** At the densest a period's name is set on its own line, as the 1843 chart prints its sums, rather than over it. */
+    band: choose(plumb, choose(phone, 8, 12), font + choose(flat, choose(phone, 2, 3), 6)),
+    ruler: choose(plumb, choose(phone, 72, 80), choose(phone, 26, 32)),
+    fill: density >= 2 && !plumb,
+    /** At the densest a period's name is set right on its line, as the 1843 chart prints its sums, with no lead between. */
     onLine: flat,
     density,
   };
 };
 
 /**
- * Where a band's name starts: inside the band when it fits, else before it, else after it, and
- * always short of the bends before the rule, so no curve strikes it.
+ * Where a band's name starts on the scroll beside its band: inside it when it fits short of the
+ * bends before the rule, else just after it, else just before it; none when none fits, and the
+ * name stands over the band from its start.
  */
-const bandLabelAt = (s0: number, s1: number, len: number, start: number, limit: number) => {
-  if (s0 + len <= Math.min(s1, limit)) return s0;
-  const before = Math.min(s0 - len - 4, limit - len);
-  if (before >= start) return before;
-  if (s1 + 4 + len <= limit) return s1 + 4;
-  return Math.max(start, limit - len);
+const bandLabelAt = (
+  s0: number,
+  s1: number,
+  len: number,
+  start: number,
+  limit: number,
+): Option.Option<number> => {
+  if (s0 + len <= Math.min(s1, limit)) return Option.some(s0);
+  if (s1 + 4 + len <= limit) return Option.some(s1 + 4);
+  if (s0 - 4 - len >= start) return Option.some(s0 - 4 - len);
+  return Option.none();
 };
 
 /** A band's name on the axis: its title up to the colon. */
@@ -178,10 +184,16 @@ interface Part {
   readonly text: string;
 }
 
-/** A phrase's parts set in rows no longer than `room`: each part joins the row before it while it fits. */
+/** A phrase's parts set in rows no longer than `room`: each part joins the row before it while it fits; a part longer than a row is broken between its words. */
 const flowParts = (parts: ReadonlyArray<Part>, room: number, charW: number) => {
+  const pieces = parts.flatMap((part): ReadonlyArray<Part> => {
+    if (part.text.length * charW <= room) return [part];
+    return part.text
+      .split(' ')
+      .map((text, index) => ({ join: choose(index === 0, part.join, ' '), text }));
+  });
   const rows: string[] = [];
-  for (const part of parts) {
+  for (const part of pieces) {
     const joined = Option.filter(
       Option.map(Arr.last(rows), (last) => `${last}${part.join}${part.text}`),
       (phrase) => phrase.length * charW <= room,
@@ -234,7 +246,40 @@ const setInRows = (items: ReadonlyArray<Item>, gap: number, fill: boolean) => {
   return { rows, placed };
 };
 
-/** The chart laid out for one view at one size: every line and band in rows, oldest first. */
+/** A name to set upright in the plumb lines: where its column starts, and how much room it takes. */
+interface Upright {
+  readonly s0: number;
+  readonly c0: number;
+  readonly len: number;
+  readonly h: number;
+  readonly set: (box: Box) => void;
+}
+
+/**
+ * The plumb lines' names, upright: each stands just above its column's start and runs to the
+ * right, over columns that start later; one that would stand on a name already set climbs above it.
+ */
+const staircase = (names: ReadonlyArray<Upright>) => {
+  const placed: Box[] = [];
+  for (const name of names.toSorted((x, y) => x.s0 - y.s0 || x.c0 - y.c0)) {
+    let a1 = name.s0 - 3;
+    let box: Box = { a0: a1 - name.h, a1, c0: name.c0, c1: name.c0 + name.len };
+    for (;;) {
+      const at = box;
+      const hit = Arr.findFirst(
+        placed,
+        (b) => b.a0 < at.a1 + 1 && at.a0 < b.a1 + 1 && b.c0 < at.c1 && at.c0 < b.c1,
+      );
+      if (Option.isNone(hit)) break;
+      a1 = hit.value.a0 - 2;
+      box = { ...box, a0: a1 - name.h, a1 };
+    }
+    placed.push(box);
+    name.set(box);
+  }
+};
+
+/** The chart laid out for one view at one size: every period's line and every band the charts draw apart from them, in rows, oldest first. */
 export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): Layout => {
   const m = measures(options);
   const zoom = Math.max(0.2, options.zoom ?? 1);
@@ -263,41 +308,80 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
 
   const bands: Band[] = [];
   const lines: Line[] = [];
+  const uprights: Upright[] = [];
+  const nameRoom = (c0: number) => Math.max(110, options.width - c0 - 8);
 
-  const bandItems = spanned.flatMap(({ entry, span }) =>
-    Option.match(entry.group, {
-      onNone: () => [],
-      onSome: (group): ReadonlyArray<Item> => {
-        const s0 = Math.min(along(span.start), rule - 2);
-        const s1 = Math.max(along(span.end), s0 + 2);
-        const label = bandLabel(entry.title);
-        const len = label.length * m.font * 0.6 + 8;
-        const l0 = bandLabelAt(s0, s1, len, start, labelLimit);
-        return [
-          {
-            key: entry.id,
-            t0: span.start,
-            t1: span.end,
-            a0: Math.min(s0, l0),
-            a1: Math.max(s1, l0 + len),
-            depth: m.band,
-            place: (top, row) => {
-              const c1 = top + m.band - 2;
-              bands.push({
-                id: entry.id,
-                group,
-                label,
-                hand: entry.hand,
-                row,
-                box: { a0: s0, a1: s1, c0: top, c1 },
-                labelBox: { a0: l0, a1: l0 + len, c0: top, c1 },
-              });
+  const bandItems = spanned
+    .filter(({ entry }) => drawnApart(entry))
+    .flatMap(({ entry, span }) =>
+      Option.match(entry.group, {
+        onNone: () => [],
+        onSome: (group): ReadonlyArray<Item> => {
+          const s0 = Math.min(along(span.start), rule - 2);
+          const s1 = Math.max(along(span.end), s0 + 2);
+          const label = bandLabel(entry.title);
+          const len = label.length * m.font * 0.6 + 8;
+          const beside = bandLabelAt(s0, s1, len, start, labelLimit);
+          const over = scroll && Option.isNone(beside);
+          const labelRows = choose(
+            over,
+            flowParts(
+              [{ join: '', text: label }],
+              Math.max(labelLimit - s0, m.charW * 10),
+              m.font * 0.6,
+            ),
+            [label],
+          );
+          const rowsLen = Math.max(...labelRows.map((each) => each.length * m.font * 0.6)) + 8;
+          const l0 = choose(
+            scroll,
+            Option.getOrElse(beside, () => s0),
+            s0,
+          );
+          const head = choose(over, labelRows.length * m.labelH, 0);
+          const depth = choose(scroll, m.band + head, m.band + 2);
+          return [
+            {
+              key: entry.id,
+              t0: span.start,
+              t1: span.end,
+              a0: choose(scroll, Math.min(s0, l0), s0),
+              a1: choose(scroll, Math.max(s1, l0 + rowsLen), s1),
+              depth,
+              place: (top, row) => {
+                const c1 = top + depth - 2;
+                const band: Band = {
+                  id: entry.id,
+                  group,
+                  label,
+                  labelRows,
+                  hand: entry.hand,
+                  row,
+                  box: { a0: s0, a1: s1, c0: top + head, c1 },
+                  labelBox: {
+                    a0: l0,
+                    a1: l0 + rowsLen,
+                    c0: top,
+                    c1: choose(over, top + head, c1),
+                  },
+                };
+                bands.push(band);
+                if (!scroll)
+                  uprights.push({
+                    s0,
+                    c0: top,
+                    len,
+                    h: m.labelH,
+                    set: (box) => {
+                      bands[bands.indexOf(band)] = { ...band, labelBox: box };
+                    },
+                  });
+              },
             },
-          },
-        ];
-      },
-    }),
-  );
+          ];
+        },
+      }),
+    );
 
   const families = [
     ...new Set(
@@ -308,50 +392,79 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     const members = spanned
       .filter(({ entry }) => entry.kind === 'period' && entry.family === family)
       .toSorted((x, y) => HAND_ORDER[x.entry.hand] - HAND_ORDER[y.entry.hand]);
-    const first = members[0];
-    const t0 = Math.min(...members.map(({ span }) => span.start));
-    const t1 = Math.max(...members.map(({ span }) => span.end));
+    const standing = members.find(({ entry }) => entry.hand === 'snow') ?? members[0];
+    const t0 = standing?.span.start ?? 0;
+    const t1 = standing?.span.end ?? 0;
     const s0 = along(t0);
     const s1 = along(t1);
     const parts: ReadonlyArray<Part> = [
-      ...(first?.entry.familyLabel ?? family)
+      ...(standing?.entry.familyLabel ?? family)
         .split(' · ')
         .map((text, index) => ({ join: choose(index === 0, '', ' · '), text })),
-      { join: ' · ', text: yearsOf(members.map(({ span }) => span.start)) },
-      { join: ' ', text: `to ${yearsOf(members.map(({ span }) => span.end))}` },
+      { join: ' · ', text: yearsOf([t0]) },
+      { join: ' ', text: `to ${yearsOf([t1])}` },
     ];
     const label = parts.map((part) => part.join + part.text).join('');
-    const room = Math.max(labelLimit - start, m.charW * 8);
-    const labelRows = flowParts(parts, room, m.charW);
-    const len = Math.max(...labelRows.map((row) => row.length * m.charW));
-    const l0 = Math.max(start, Math.min(s0, labelLimit - len));
-    const head = labelRows.length * m.labelH;
+    const after = labelLimit - s0;
+    const before = s0 - 4 - start;
+    const widest = Math.max(...parts.map((part) => part.text.length * m.charW));
+    const beside = scroll && after < Math.min(widest, before);
+    const room = choose(scroll, choose(beside, before, Math.max(after, m.charW * 8)), 1e9);
+    const scrollRows = flowParts(parts, room, m.charW);
     const ticks = [
       ...new Set(members.flatMap(({ span }) => [along(span.start), along(span.end)])),
-    ].filter((a) => a > s0 + 2 && a < s1 - 2);
+    ].filter((a) => Math.abs(a - s0) > 2 && Math.abs(a - s1) > 2);
+    const head = choose(scroll, scrollRows.length * m.labelH, 0);
+    const lineDepth = choose(scroll, choose(m.onLine, head + 4, head + m.lead + m.sub), m.sub + 2);
+    const scrollLen = Math.max(...scrollRows.map((row) => row.length * m.charW));
+    /** A name stands a little after its start when a later count's tick stands just before it, so the tick and a leader to it stay clear of the words. */
+    const from = s0 + 4 * Number(ticks.some((a) => a < s0));
+    const l0 = choose(
+      beside,
+      s0 - 4 - scrollLen,
+      Math.max(start, Math.min(from, labelLimit - scrollLen)),
+    );
     return {
       key: family,
       t0,
       t1,
-      a0: Math.min(s0, l0),
-      a1: Math.max(s1, l0 + len),
-      depth: choose(m.onLine, head, head + m.lead + m.sub),
+      a0: choose(scroll, Math.min(s0, l0, ...ticks), Math.min(s0, ...ticks)),
+      a1: choose(scroll, Math.max(s1, l0 + scrollLen), s1),
+      depth: lineDepth,
       place: (top, row) => {
-        const across = choose(m.onLine, top + head / 2, top + head + m.lead + m.sub / 2);
-        lines.push({
-          id: first?.entry.id ?? family,
+        const across = choose(
+          scroll,
+          choose(m.onLine, top + head + 2, top + head + m.lead + m.sub / 2),
+          top + lineDepth / 2,
+        );
+        const line: Line = {
+          id: standing?.entry.id ?? family,
           family,
           label,
-          labelRows,
-          hand: first?.entry.hand ?? 'miller',
+          labelRows: scrollRows,
+          hand: standing?.entry.hand ?? 'miller',
           row,
           s0,
           s1,
           across,
           ticks,
-          box: { a0: s0, a1: s1, c0: top, c1: top + choose(m.onLine, head, head + m.lead + m.sub) },
-          labelBox: { a0: l0, a1: l0 + len, c0: top, c1: top + head },
-        });
+          box: { a0: s0, a1: s1, c0: top, c1: top + lineDepth },
+          labelBox: { a0: l0, a1: l0 + scrollLen, c0: top, c1: top + head },
+        };
+        lines.push(line);
+        if (!scroll) {
+          const rows = flowParts(parts, nameRoom(top), m.charW);
+          const len = Math.max(...rows.map((each) => each.length * m.charW)) + 4;
+          uprights.push({
+            s0: Math.min(s0, ...ticks),
+            c0: top,
+            len,
+            h: rows.length * m.labelH,
+            set: (box) => {
+              lines[lines.indexOf(line)] = { ...line, labelRows: rows, labelBox: box };
+            },
+          });
+        }
       },
     };
   });
@@ -364,15 +477,16 @@ export const layout = (entries: ReadonlyArray<Entry>, options: LayoutOptions): L
     0,
     Math.max(
       0,
-      options.width - 24 - set.rows.reduce((sum, row) => sum + row.depth + m.gap, cursor),
+      options.width * 0.6 - set.rows.reduce((sum, row) => sum + row.depth + m.gap, cursor),
     ) / Math.max(1, set.rows.length),
   );
-  const gap = m.gap + Math.min(choose(m.phone, 10, 60), slack);
+  const gap = m.gap + Math.min(choose(m.phone, 6, 24), slack);
   for (const row of set.rows) {
     tops.push(cursor);
     cursor += row.depth + gap;
   }
   for (const { item, index } of set.placed) item.place(tops[index] ?? cursor, index);
+  staircase(uprights);
   const rows: Row[] = set.rows.map((row, index) => {
     const c0 = tops[index] ?? cursor;
     return { c0, c1: c0 + row.depth };

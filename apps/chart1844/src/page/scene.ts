@@ -68,6 +68,7 @@ export const funnelOf = (placed: Layout): number => placed.funnel;
  * to the line's end, but never into the bends before the rule.
  */
 export const slideRoomOf = (placed: Layout, line: Layout['lines'][number]): number =>
+  Number(placed.view === 'scroll') *
   Math.max(
     0,
     Math.min(line.box.a1 - 8, placed.labelLimit, line.s1 - placed.funnel - 12) - line.labelBox.a1,
@@ -168,6 +169,26 @@ export const labelsOf = (
       long: placed.endZone - 24,
     },
   ];
+};
+
+/**
+ * The box a label of `size` takes on the stage where `transformOf` puts it: along then across in
+ * the scroll view, across then along in the plumb lines. Every word stands upright in both.
+ */
+export const boxOf = (
+  of: View,
+  along: number,
+  across: number,
+  size: { readonly w: number; readonly h: number },
+) => {
+  if (of === 'scroll') return { x0: along, x1: along + size.w, y0: across, y1: across + size.h };
+  return { x0: across, x1: across + size.w, y0: along, y1: along + size.h };
+};
+
+/** Where a label stands on the stage: along x in the scroll, along y in the plumb lines, never turned. */
+export const transformOf = (of: View, along: number, across: number) => {
+  if (of === 'scroll') return `translate(${String(along)}px, ${String(across)}px)`;
+  return `translate(${String(across)}px, ${String(along)}px)`;
 };
 
 /** The width of the red double rule's two lines and the space between them. */
@@ -412,6 +433,18 @@ export const strokes = (placed: Layout, from = 0, to = 1, gather = 1): ReadonlyA
       style: STYLE.solid,
       ink: line.hand,
     });
+    for (const [index, at] of line.ticks.filter((a) => a < line.s0).entries())
+      add({
+        key: `line-${owner}-reach-${String(index)}`,
+        owner,
+        a0: at,
+        c0: line.across,
+        a1: line.s0,
+        c1: line.across,
+        width: 1,
+        style: STYLE.dotted,
+        ink: line.hand,
+      });
     for (const [index, at] of line.ticks.entries()) {
       const u = Math.min(1, Math.max(0, (at - straight) / Math.max(1e-9, funnel)));
       const c = line.across + (toward - line.across) * smoothstep(u);

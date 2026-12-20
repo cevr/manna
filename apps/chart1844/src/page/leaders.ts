@@ -116,7 +116,7 @@ export const mountLeaders = (
     const meets = (left: number, right: number, top: number, bottom: number) =>
       names.some((r) => r.right > left && r.left < right && r.bottom > top && r.top < bottom);
     const clear = (x: number) =>
-      !meets(x - 1.5, x + 1.5, Math.min(rail, y1), Math.max(rail, y1) - 3) &&
+      !meets(x - 3, x + 3, Math.min(rail, y1), Math.max(rail, y1) - 3) &&
       !meets(Math.min(x, x1), Math.max(x, x1), y1 - 1.5, y1 + 1.5);
     const tries = Array.from(
       { length: 121 },

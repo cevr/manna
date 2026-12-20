@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { Option } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
 import { openingOf } from './camera.ts';
 import { layout, rectsOf, type Layout, type Rect } from './layout.ts';
-import { entries } from './records.ts';
-import { labelsOf, tickMarks } from './scene.ts';
+import { entries, twinOf } from './records.ts';
+import { labelsOf, tickMarks, transformOf } from './scene.ts';
 import { instant, yearLabel } from './time.ts';
 
 const SIZES = [
@@ -16,14 +16,25 @@ const SIZES = [
 const periods = entries.filter((entry) => entry.kind === 'period');
 const families = [...new Set(periods.map((entry) => entry.family))];
 
-/** The spans of the records a row item stands for: a period family's reckonings, or a band's element. */
-const spansOf = (id: string) =>
-  entries
-    .filter((entry) => entry.id === id || (entry.kind === 'period' && entry.family === id))
-    .flatMap((entry) => Option.toArray(entry.span));
+/**
+ * The span a row item stands for: a band's element's, or for a period the reckoning the page
+ * stands on: Snow's seventh-month count where there is one, else the first.
+ */
+const spanOf = (id: string) => {
+  const reckonings = periods.filter((entry) => entry.family === id);
+  const standing = [
+    ...reckonings.filter((entry) => entry.hand === 'snow'),
+    ...reckonings.filter((entry) => entry.hand === 'miller'),
+    ...reckonings,
+  ];
+  const own = entries.filter((entry) => entry.id === id);
+  return Option.getOrThrow(
+    Arr.head([...standing, ...own].flatMap((entry) => Option.toArray(entry.span))),
+  );
+};
 
-const startOf = (id: string) => Math.min(...spansOf(id).map((span) => span.start));
-const endOf = (id: string) => Math.max(...spansOf(id).map((span) => span.end));
+const startOf = (id: string) => spanOf(id).start;
+const endOf = (id: string) => spanOf(id).end;
 
 /** The layouts a reader meets in each view at each width: the roomy one and the opening's. */
 const layouts = (['scroll', 'plumb'] as const).flatMap((view) =>
@@ -85,6 +96,61 @@ describe.each(layouts)('the chart, $name', ({ placed }) => {
       periods.filter((entry) => entry.id === label.id).map((entry) => entry.family),
     );
     expect(opened.toSorted()).toEqual(families.toSorted());
+  });
+
+  test('draws no chart element twice: none that the data ties to a period line, and not the chart itself', () => {
+    const ids = placed.bands.map((band) => band.id);
+    for (const twice of [
+      'seven-times',
+      'twenty-three-hundred',
+      'seventy-weeks',
+      'daniel-twelve',
+      'league-158',
+      'chart-1843-title',
+    ])
+      expect(ids).not.toContain(twice);
+    const twins = entries
+      .filter((entry) => ids.includes(entry.id))
+      .filter(
+        (entry) =>
+          Option.isSome(twinOf(entry)) || Option.exists(entry.group, (group) => group === 'other'),
+      )
+      .map((entry) => entry.id);
+    expect(twins).toEqual([]);
+  });
+
+  test('every name stands at its own start: from it, or just before it when nothing fits after', () => {
+    const items = [
+      ...placed.lines.map((line) => ({
+        id: line.family,
+        s0: line.s0,
+        box: line.box,
+        label: line.labelBox,
+      })),
+      ...placed.bands.map((band) => ({
+        id: band.id,
+        s0: band.box.a0,
+        box: band.box,
+        label: band.labelBox,
+      })),
+    ];
+    const astray = items
+      .filter(({ s0, box, label }) => {
+        if (placed.view === 'plumb')
+          return Math.abs(label.c0 - box.c0) > 0.5 || label.a1 > s0 + 1e-6;
+        const from = label.a0 >= s0 - 1;
+        const before = label.a1 <= s0 + 1e-6 && label.a1 >= s0 - 8;
+        return !from && !before;
+      })
+      .map(({ id }) => id);
+    expect(astray).toEqual([]);
+  });
+
+  test('no word is turned on its side', () => {
+    const turned = labelsOf(placed, 0, 1)
+      .filter((label) => transformOf(placed.view, label.a, label.c).includes('rotate'))
+      .map((label) => label.key);
+    expect(turned).toEqual([]);
   });
 
   test('no label stands on another label, a foreign line or a band', () => {

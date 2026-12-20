@@ -12,10 +12,15 @@ import {
   type Viewport,
 } from './camera.ts';
 import { layout, type Layout, type View } from './layout.ts';
-import { entries } from './records.ts';
+import { Option } from 'effect';
+
+import { groundSvg } from './ground.ts';
+
+import { entries, entryById, twinOf } from './records.ts';
 import { surfaceFor, STRIDE, type DrawKind, type Surface } from './render.ts';
 import {
   angleOf,
+  boxOf,
   eased,
   farthest,
   funnelOf,
@@ -23,6 +28,7 @@ import {
   labelsOf,
   project,
   strokes,
+  transformOf,
   type Ink,
   type Label,
   type Stroke,
@@ -87,57 +93,12 @@ const readPalette = (host: HTMLElement): Palette => {
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-/** Whose strokes and label a record lights: a period's one line, else the record itself. */
-const ownerOf = (id: string): string => entries.find((entry) => entry.id === id)?.family ?? id;
-
-/** How far across a turned label's foot stands from where it is placed: a name fills its rows, a year on the ruler stands clear of the ticks. */
-const offsetOf = (label: Label, font: number, line: Lines) => {
-  if (label.kind === 'tick') return font + 3;
-  if (label.kind === 'band') return line.band;
-  if (label.kind === 'line') return label.thick;
-  return line.name;
-};
-
-/** How tall a name and a band's name stand across the axis. */
-interface Lines {
-  readonly name: number;
-  readonly band: number;
-}
-
-/**
- * The box a label of `size` takes on the stage where `transformOf` puts it: across then along
- * in the scroll view, turned a quarter in the plumb view (its years and the verse stand upright).
- */
-const boxOf = (
-  label: Label,
-  of: View,
-  along: number,
-  across: number,
-  font: number,
-  line: Lines,
-  size: { readonly w: number; readonly h: number },
-) => {
-  if (of === 'scroll') return { x0: along, x1: along + size.w, y0: across, y1: across + size.h };
-  if (label.kind === 'past' || label.kind === 'year')
-    return { x0: across, x1: across + size.w, y0: along, y1: along + size.h };
-  const x = across + offsetOf(label, font, line);
-  return { x0: x - size.h, x1: x, y0: along, y1: along + size.w };
-};
-
-/** Where a label stands on the stage: along x in the scroll; in the plumb lines turned to run down beside its line. */
-const transformOf = (
-  label: Label,
-  of: View,
-  along: number,
-  across: number,
-  font: number,
-  line: Lines,
-) => {
-  if (of === 'scroll') return `translate(${String(along)}px, ${String(across)}px)`;
-  if (label.kind === 'past' || label.kind === 'year')
-    return `translate(${String(across)}px, ${String(along)}px)`;
-  return `translate(${String(across + offsetOf(label, font, line))}px, ${String(along)}px) rotate(90deg)`;
-};
+/** Whose strokes and label a record lights: a period's one line (its own, or the one a chart element draws again), else the record itself. */
+const ownerOf = (id: string): string =>
+  Option.match(entryById(id), {
+    onNone: () => id,
+    onSome: (entry) => Option.getOrElse(twinOf(entry), () => entry.family),
+  });
 
 /** The year ruler stays at the edge of the stage when the camera moves across the lanes. */
 const pinned = (stroke: Stroke) => stroke.owner === 'ruler';
@@ -156,6 +117,10 @@ export const mountStage = async (
   },
   events: StageEvents,
 ): Promise<Stage> => {
+  const ground = document.createElement('div');
+  ground.className = 'stage-ground';
+  ground.setAttribute('aria-hidden', 'true');
+  host.append(ground);
   const layer = document.createElement('div');
   layer.className = 'stage-ink';
   host.append(layer);
@@ -258,6 +223,7 @@ export const mountStage = async (
     canvas.height = Math.round(h * dpr);
     canvas.style.width = `${String(w)}px`;
     canvas.style.height = `${String(h)}px`;
+    ground.innerHTML = groundSvg(w, h);
     delete bases.scroll;
     delete bases.plumb;
     dirty = true;
@@ -283,13 +249,12 @@ export const mountStage = async (
     return lit.has(stroke.owner) || stroke.owner === selected ? stroke.alpha : stroke.alpha * 0.22;
   };
 
-  const nodeFor = (label: Label): HTMLElement => {
-    const found = nodes.get(label.key);
-    if (found !== undefined) return found;
-    const node =
-      label.id === '' ? document.createElement('span') : document.createElement('button');
-    node.className = `lbl lbl-${label.kind}`;
-    if (label.kind === 'line')
+  /** Sets a label's words in its rows; a name set again in other rows (the layout drawn out) is set anew. */
+  const setRows = (node: HTMLElement, label: Label) => {
+    const rows = label.rows.join('\n');
+    if (node.dataset['rows'] === rows) return;
+    node.dataset['rows'] = rows;
+    if (label.rows.length > 1 || label.kind === 'line')
       node.replaceChildren(
         ...label.rows.map((row) => {
           const each = document.createElement('span');
@@ -305,6 +270,18 @@ export const mountStage = async (
       ref.textContent = options.pastRef;
       node.append(ref);
     }
+  };
+
+  const nodeFor = (label: Label): HTMLElement => {
+    const found = nodes.get(label.key);
+    if (found !== undefined) {
+      setRows(found, label);
+      return found;
+    }
+    const node =
+      label.id === '' ? document.createElement('span') : document.createElement('button');
+    node.className = `lbl lbl-${label.kind}`;
+    setRows(node, label);
     if (node instanceof HTMLButtonElement) {
       node.type = 'button';
       node.dataset['id'] = label.id;
@@ -371,7 +348,6 @@ export const mountStage = async (
     reveal: number,
   ) => {
     const seen = new Set<string>();
-    const lines: Lines = { name: placed.line, band: placed.bandLine };
     const type = [placed.font, placed.line, placed.bandLine].join('/');
     if (labels.dataset['type'] !== type) {
       labels.dataset['type'] = type;
@@ -415,13 +391,10 @@ export const mountStage = async (
         sizes.delete(`${of}:${label.key}`);
       }
       const box = boxOf(
-        label,
         of,
         along,
         across,
-        placed.font,
-        lines,
-        sizeOf(`${of}:${label.key}`, node),
+        sizeOf(`${of}:${label.key}:${label.rows.join('|')}`, node),
       );
       const inside =
         box.x0 >= safe.x0 &&
@@ -434,7 +407,7 @@ export const mountStage = async (
         label,
         inside && clear && visible && reveal >= clamp01(label.a / Math.max(1, total)) * 0.85,
       );
-      node.style.transform = transformOf(label, of, along, across, placed.font, lines);
+      node.style.transform = transformOf(of, along, across);
     }
     for (const [key, node] of nodes) {
       if (!seen.has(key)) {
