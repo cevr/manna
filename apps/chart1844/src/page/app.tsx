@@ -672,8 +672,15 @@ const Page = (props: { readonly actor: ViewActor }) => {
     >
       <header class="masthead">
         <h1 class="title">
-          <span class="title-q">How long?</span>
-          <span class="title-sub">The prophetic periods to 1844</span>
+          <button
+            type="button"
+            class="title-back story-back"
+            aria-label={NAV.backLabel}
+            onClick={toStory}
+          >
+            <span class="title-q">How long?</span>
+            <span class="title-sub">The prophetic periods to 1844</span>
+          </button>
         </h1>
         <nav class="controls" aria-label="The chart">
           <ToggleGroup<View>
@@ -708,9 +715,6 @@ const Page = (props: { readonly actor: ViewActor }) => {
               <span class="long">The 1843 chart</span>
             </Toggle>
           </ToggleGroup>
-          <button type="button" class="ctl story-back" aria-label={NAV.backLabel} onClick={toStory}>
-            {NAV.back}
-          </button>
           <button
             type="button"
             class="ctl"

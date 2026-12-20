@@ -32,7 +32,6 @@ export const NAV = {
   proof: 'The proof',
   before: 'Before the earth',
   explore: 'Explore the chart',
-  back: 'Story',
   backLabel: 'Back to the story',
   contents: 'Contents',
   close: 'Close the list',

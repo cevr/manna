@@ -2484,3 +2484,22 @@ button {
     transition: opacity 0.6s var(--ease);
   }
 }
+
+.title-back {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.title-back .title-q::before {
+  content: '\2039';
+  margin-right: 4px;
+  color: var(--text-2);
+}
