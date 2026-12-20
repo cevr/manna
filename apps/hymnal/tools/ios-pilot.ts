@@ -18,7 +18,8 @@
  * and leaves that simulator shut down at its default text size and light
  * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
- * `follow`, `pager`, `reader-head`, `press`, `tuner`) runs only those checks.
+ * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`) runs only those
+ * checks.
  * `AGENT_DEVICE` names the agent-device binary (default `agent-device`).
  */
 
@@ -32,6 +33,7 @@ import { findChecks } from './ios-steps/one3-hy-find';
 import { followChecks } from './ios-steps/one3-hy-follow';
 import { iosListsSteps } from './ios-steps/one3-hy-lists';
 import { nowMarkChecks } from './ios-steps/one3-hy-now-mark';
+import { offlineChecks } from './ios-steps/one3-hy-offline';
 import { pagerChecks } from './ios-steps/one3-hy-pager';
 import { playerChecks } from './ios-steps/one3-hy-player';
 import { readerHeadChecks } from './ios-steps/one3-hy-reader-head';
@@ -358,6 +360,7 @@ try {
   if (runs('reader-head')) await readerHeadChecks(d);
   if (runs('press')) await rowPressChecks(d);
   if (runs('tuner')) await tunerChecks(d);
+  if (runs('offline')) await offlineChecks(d);
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();

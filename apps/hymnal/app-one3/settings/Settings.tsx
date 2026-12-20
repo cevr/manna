@@ -6,9 +6,9 @@
  * chords are on `Chord style` and, under its own heading, `Chord
  * placement`; `Sounds and haptics`, felt at once when turned on and
  * silent when turned off; with chords on, where the device has the tuner's
- * ear, `Tuner`, opening the tuner; then `About`. The downloads join with
- * their unit (one3-hy-offline). A card opened
- * while the sheet is up takes its place (`useGivesWay`).
+ * ear, `Tuner`, opening the tuner; `Downloads` (`offline/Downloads.tsx`);
+ * then `About`. A card opened while the sheet is up takes its place
+ * (`useGivesWay`).
  */
 
 import { useAtom, useAtomValue } from '@effect/atom-react';
@@ -22,6 +22,7 @@ import type { Appearance } from '~/settings';
 
 import { available } from '~/tuner/native';
 
+import { Downloads } from '../offline/Downloads';
 import { useGivesWay } from '../player/givesWay';
 import { PressArea } from '../ui/Press';
 import { settings } from '../state/store';
@@ -54,6 +55,7 @@ export function Settings() {
         )}
         <FeelSwitch />
         {chords && available && <TunerRow />}
+        <Downloads />
         <About />
       </div>
     </Scroll>

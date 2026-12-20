@@ -4,8 +4,10 @@
  * (`soundOn`), each recording the key chooses (`recordingsOn`), and the
  * seeks counted for the page's follow (`counted`), on One 3's device
  * (`device.ts`), with the web's Media Session where the browser has one.
- * Saving recordings for offline play wraps the device here once it comes
- * (one3-hy-offline). The player follows the lock screen and Control Center
+ * A recording saved for offline play plays from its file, and each
+ * recording played and the page shown are saved (`cachedPlayback` over the
+ * app's one cache, `offline/live.ts`; `SaveShown`); the device streams
+ * from `recordingsOrigin`. The player follows the lock screen and Control Center
  * while the app shows (`remote`). It also keeps the page the bar acts on (`page.ts`) as
  * the route moves, and lets a held word seek go on a move of the route or
  * as the app leaves the front, as v2's `HoldLifetime` does.
@@ -21,12 +23,14 @@ import { counted } from '~/follow/seeks';
 import { hymnAt } from '~/hymns/hymns';
 import { PlayerContext } from '~/player/context';
 import { playbackOn } from '~/player/playback-on';
-import { Playback, playerOn, statusEvery } from '~/player/player';
-import { recordingsOn } from '~/player/recording';
-import { soundOn } from '~/player/sound';
+import { Playback, type PlaybackApi, playerOn, statusEvery } from '~/player/player';
+import { cachedPlayback } from '~/player/offline';
+import { HYMNS_ORIGIN } from '~/remote';
 import { keptOf } from '~/player/stanzas';
 import { bundledTargets, HoldCommand } from '~/player/word-seek';
 
+import { offlineLive, origin } from '../offline/live';
+import { SaveShown } from '../offline/SaveShown';
 import { settings } from '../state/store';
 import { onWeb } from '../ui/platform';
 import { deviceOver, type Instance } from './device';
@@ -53,19 +57,19 @@ const device = deviceOver(
   One.Network,
 );
 
+/** The device's playback, streaming each recording from `recordingsOrigin`. */
+const streamed = (): PlaybackApi => {
+  const playback = playbackOn(() => device, mediaSession);
+  return {
+    ...playback,
+    play: (uri, fromMs, options) =>
+      playback.play(uri.replace(HYMNS_ORIGIN, origin), fromMs, options),
+  };
+};
+
 export const player = playerOn(
   counted(
-    soundOn(
-      recordingsOn(
-        Layer.succeed(
-          Playback,
-          playbackOn(() => device, mediaSession),
-        ),
-      ),
-      book.of,
-      sound,
-      keptFor,
-    ),
+    cachedPlayback(Layer.succeed(Playback, streamed()), book.of, sound, offlineLive, keptFor),
   ),
   statusEvery,
   settings.heardMove,
@@ -104,5 +108,10 @@ export function LivePlayer({ children }: { readonly children: ReactNode }) {
       invalidate(HoldCommand.Invalidate({ reason: 'unmount' }));
     };
   }, [invalidate]);
-  return <PlayerContext value={provided}>{children}</PlayerContext>;
+  return (
+    <PlayerContext value={provided}>
+      <SaveShown />
+      {children}
+    </PlayerContext>
+  );
 }

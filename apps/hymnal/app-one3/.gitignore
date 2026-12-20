@@ -1,3 +1,5 @@
 .one
 dist
 routes/routes.d.ts
+.one-native-source.json
+.one-native-source.swift.txt
