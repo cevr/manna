@@ -288,6 +288,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
         __chart1844: {
           kind: made.kind,
           reach: () => made.reach(),
+          ground: () => made.ground(),
+          at: (t: number, id: string) => made.locate(t, id),
           still: () =>
             (untrack(view) === 'chart' || made.still()) &&
             Option.match(untrack(plate), {

@@ -98,7 +98,16 @@ export interface Label {
   readonly room: number;
   /** How thick it stands across the axis. */
   readonly thick: number;
+  /**
+   * Whether `a` is where it ends, not where it starts: a name set before its line's start ends at
+   * it, however much narrower its letters are than the room laid out for them.
+   */
+  readonly end: boolean;
 }
+
+/** Whether a line's name is set before its start in the scroll, there being no room after it. */
+export const before = (placed: Layout, line: Layout['lines'][number]): boolean =>
+  placed.view === 'scroll' && line.labelBox.a1 <= line.s0 + 1e-6 && line.labelBox.a0 < line.s0 - 1;
 
 /** Every label of a layout for the part of the axis in view (shares `from`..`to`), one per line and per band. */
 export const labelsOf = (
@@ -116,13 +125,14 @@ export const labelsOf = (
     title: '',
     room: 0,
     thick: 0,
+    end: false,
   } as const;
   return [
     ...placed.lines.map((line): Label => ({
       key: `line-${line.family}`,
       text: line.label,
       rows: line.labelRows,
-      a: line.labelBox.a0,
+      a: line.labelBox.a0 + Number(before(placed, line)) * (line.labelBox.a1 - line.labelBox.a0),
       c: line.labelBox.c0,
       kind: 'line',
       id: line.id,
@@ -132,6 +142,7 @@ export const labelsOf = (
       title: line.label,
       room: slideRoomOf(placed, line),
       thick: line.labelBox.c1 - line.labelBox.c0,
+      end: before(placed, line),
     })),
     ...placed.bands.map((band): Label => ({
       ...word,

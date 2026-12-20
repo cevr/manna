@@ -13,8 +13,18 @@ import {
 } from './camera.ts';
 import { layout, type Layout, type View } from './layout.ts';
 import { Option } from 'effect';
+import { constVoid } from 'effect/Function';
 
-import { groundSvg } from './ground.ts';
+import {
+  ornamentsFor,
+  ornamentsSvg,
+  paperSvg,
+  wordsOf,
+  type Box,
+  type Colours,
+  type Ornaments,
+  type Word,
+} from './ground.ts';
 
 import { entries, entryById, twinOf } from './records.ts';
 import { surfaceFor, STRIDE, type DrawKind, type Surface } from './render.ts';
@@ -58,6 +68,8 @@ export interface Stage {
   readonly select: (id: string) => void;
   readonly interactive: (on: boolean) => void;
   readonly inset: (right: number, bottom: number, top?: number) => void;
+  /** Where the ground's ornaments stand now, placed when the camera last came to rest. */
+  readonly ground: () => Ornaments;
   readonly trace: (id: string) => void;
   readonly locate: (t: number, id?: string) => { readonly x: number; readonly y: number };
   readonly reveal: (on: boolean) => void;
@@ -121,6 +133,12 @@ export const mountStage = async (
   ground.className = 'stage-ground';
   ground.setAttribute('aria-hidden', 'true');
   host.append(ground);
+  const paper = document.createElement('canvas');
+  paper.className = 'stage-paper';
+  const ornaments = document.createElement('canvas');
+  ornaments.className = 'stage-ornaments';
+  ornaments.dataset['still'] = 'no';
+  ground.append(paper, ornaments);
   const layer = document.createElement('div');
   layer.className = 'stage-ink';
   host.append(layer);
@@ -146,6 +164,9 @@ export const mountStage = async (
   let turning: { from: View; to: View; started: number } | undefined;
   const port = { top: 0, right: 0, bottom: 0 };
   let trace = { id: '', from: 0 };
+  let lastTaken: ReadonlyArray<Box> | undefined;
+  let ornamentsDrawn = '';
+  let lastOrnaments = ornamentsFor(1, 1, { x0: 0, y0: 0, x1: 0, y1: 0 }, []);
   let lastPose: { placed: Layout; cam: Pose; of: View } | undefined;
   const frames: Record<View, Frame> = {
     scroll: { u0: 0, span: 1, c: 0 },
@@ -211,6 +232,64 @@ export const mountStage = async (
   const frameOf = (of: View, focus: Focus): Frame =>
     frameFor(base(of).scale, focus.from, focus.to, acrossOf(of, focus.highlight));
 
+  const coloursOf = (): Colours => {
+    const style = getComputedStyle(host);
+    const read = (name: string) => style.getPropertyValue(name).trim() || '#000';
+    return {
+      ink: read('--ink-ink'),
+      later: read('--ink-later'),
+      paper: read('--paper'),
+      paper2: read('--paper-2'),
+    };
+  };
+  const painting = new Map<HTMLCanvasElement, number>();
+  /**
+   * Paints `svg` and its `words` on `canvas` at the stage's size, in the page's own letters. The
+   * canvas is read back by nothing but drawn on the processor, so the ground costs the graphics
+   * processor one picture, however many strokes it holds.
+   */
+  const paintOn = async (canvas: HTMLCanvasElement, svg: string, words: ReadonlyArray<Word>) => {
+    const turn = (painting.get(canvas) ?? 0) + 1;
+    painting.set(canvas, turn);
+    const w = width;
+    const h = height;
+    const image = new Image();
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    const style = getComputedStyle(host);
+    const serif = style.getPropertyValue('--serif').trim() || 'serif';
+    const fonts = [
+      ...new Set(
+        words.map((word) => `${word.italic ? 'italic ' : ''}${String(word.size)}px ${serif}`),
+      ),
+    ];
+    await image.decode().catch(constVoid);
+    for (const font of fonts) void document.fonts.load(font).catch(constVoid);
+    await document.fonts.ready;
+    if (painting.get(canvas) !== turn) return;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = `${String(w)}px`;
+    canvas.style.height = `${String(h)}px`;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (context === null) return;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, w, h);
+    if (image.complete && image.naturalWidth > 0) context.drawImage(image, 0, 0, w, h);
+    const tones = {
+      text: style.getPropertyValue('--text').trim(),
+      'text-2': style.getPropertyValue('--text-2').trim(),
+    };
+    for (const word of words) {
+      context.font = `${word.italic ? 'italic ' : ''}${String(word.size)}px ${serif}`;
+      context.fillStyle = tones[word.tone] || '#000';
+      context.textAlign = word.align;
+      context.fillText(word.text, word.x, word.y);
+    }
+  };
+  const paintPaper = () => {
+    void paintOn(paper, paperSvg(width, height, coloursOf()), []);
+  };
+
   const resize = () => {
     const box = host.getBoundingClientRect();
     const w = Math.max(1, Math.round(box.width));
@@ -223,7 +302,7 @@ export const mountStage = async (
     canvas.height = Math.round(h * dpr);
     canvas.style.width = `${String(w)}px`;
     canvas.style.height = `${String(h)}px`;
-    ground.innerHTML = groundSvg(w, h);
+    paintPaper();
     delete bases.scroll;
     delete bases.plumb;
     dirty = true;
@@ -346,6 +425,7 @@ export const mountStage = async (
     of: View,
     visible: boolean,
     reveal: number,
+    taken: Box[] = [],
   ) => {
     const seen = new Set<string>();
     const type = [placed.font, placed.line, placed.bandLine].join('/');
@@ -378,35 +458,32 @@ export const mountStage = async (
         y1: r.bottom - frame.top,
       };
     });
+    taken.push(...covers);
     for (const label of all) {
       seen.add(label.key);
       const node = nodeFor(label);
-      const slide = Math.min(label.room, Math.max(0, cam.a + lead + 10 - label.a));
-      const along = label.a + slide - cam.a;
-      const top = topOf(of);
-      const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
-      const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2 + top;
       if (label.kind === 'band') {
         node.style.setProperty('--long', `${String(Math.max(18, label.long))}px`);
         sizes.delete(`${of}:${label.key}`);
       }
-      const box = boxOf(
-        of,
-        along,
-        across,
-        sizeOf(`${of}:${label.key}:${label.rows.join('|')}`, node),
-      );
+      const size = sizeOf(`${of}:${label.key}:${label.rows.join('|')}`, node);
+      const left = label.end ? label.a - size.w : label.a;
+      const slide = Math.min(label.room, Math.max(0, cam.a + lead + 10 - left));
+      const along = left + slide - cam.a;
+      const top = topOf(of);
+      const across = PINNED.has(label.kind) ? label.c + top : label.c - cam.c;
+      const clear = PINNED.has(label.kind) || across >= placed.ruler.c1 + 2 + top;
+      const box = boxOf(of, along, across, size);
       const inside =
         box.x0 >= safe.x0 &&
         box.x1 <= safe.x1 &&
         box.y0 >= safe.y0 &&
         box.y1 <= safe.y1 &&
         !covers.some((c) => box.x0 < c.x1 && box.x1 > c.x0 && box.y0 < c.y1 && box.y1 > c.y0);
-      paintLabel(
-        node,
-        label,
-        inside && clear && visible && reveal >= clamp01(label.a / Math.max(1, total)) * 0.85,
-      );
+      const shown =
+        inside && clear && visible && reveal >= clamp01(label.a / Math.max(1, total)) * 0.85;
+      paintLabel(node, label, shown);
+      if (shown) taken.push(box);
       node.style.transform = transformOf(of, along, across);
     }
     for (const [key, node] of nodes) {
@@ -481,6 +558,8 @@ export const mountStage = async (
     const to = clamp01((cam.a + Math.max(width, height)) / placed.axisPx + 0.02);
     const top = topOf(view);
     let count = 0;
+    const taken: Box[] = [];
+    lastTaken = taken;
     const drawnStrokes: Stroke[] = [];
     for (const stroke of strokes(placed, from, to, gatherOf(placed, cam, view))) {
       const grow = Math.min(growth(stroke, placed.rule, reveal), traced(placed, stroke, now));
@@ -504,6 +583,13 @@ export const mountStage = async (
       const p0 = project({ a: a0 - cam.a, c: c0 - cc }, angle, width, height);
       const p1 = project({ a: a1 - cam.a, c: c1 - cc }, angle, width, height);
       write(count, p0.x, p0.y, p1.x, p1.y, stroke, strokeAlpha(stroke));
+      const half = stroke.width / 2 + 1;
+      taken.push({
+        x0: Math.min(p0.x, p1.x) - half,
+        y0: Math.min(p0.y, p1.y) - half,
+        x1: Math.max(p0.x, p1.x) + half,
+        y1: Math.max(p0.y, p1.y) + half,
+      });
       drawnStrokes.push({ ...stroke, a1, c1 });
       count += 1;
       if (grow < 1 && grow > 0 && stroke.width >= 1.5 && stroke.style !== 1) {
@@ -519,7 +605,7 @@ export const mountStage = async (
         count += 1;
       }
     }
-    placeLabels(placed, cam, view, true, reveal);
+    placeLabels(placed, cam, view, true, reveal, taken);
     lastReach = { farthest: farthest(drawnStrokes), rule: placed.rule, view };
     return count;
   };
@@ -607,9 +693,27 @@ export const mountStage = async (
       surface.draw(buffer.data, drawStill(placedBy, camBy, reveal, now), width, height, dpr);
       return moving || (trace.id !== '' && now - trace.from < 1500);
     }
+    lastTaken = undefined;
     const progress = options.reduced ? 1 : clamp01((now - turning.started) / 1500);
     surface.draw(buffer.data, drawTurn(turning, placedBy, camBy, progress), width, height, dpr);
     return true;
+  };
+
+  const placeOrnaments = () => {
+    if (lastTaken === undefined) return;
+    const room = {
+      x0: 14,
+      y0: port.top + 14,
+      x1: width - port.right - 14,
+      y1: height - port.bottom - 14,
+    };
+    lastOrnaments = ornamentsFor(width, height, room, lastTaken);
+    const drawn = JSON.stringify([lastOrnaments, dpr]);
+    if (drawn !== ornamentsDrawn) {
+      ornamentsDrawn = drawn;
+      void paintOn(ornaments, ornamentsSvg(lastOrnaments, coloursOf()), wordsOf(lastOrnaments));
+    }
+    ornaments.dataset['still'] = 'yes';
   };
 
   let raf = 0;
@@ -618,8 +722,11 @@ export const mountStage = async (
     const moving = render(now);
     if (moving || dirty) {
       dirty = false;
+      if (ornaments.dataset['still'] !== 'no') ornaments.dataset['still'] = 'no';
       schedule();
+      return;
     }
+    placeOrnaments();
   };
   const schedule = () => {
     if (raf === 0) {
@@ -630,10 +737,19 @@ export const mountStage = async (
 
   const refreshPalette = () => {
     palette = readPalette(host);
+    paintPaper();
+    ornamentsDrawn = '';
     schedule();
   };
   const scheme = window.matchMedia('(prefers-color-scheme: dark)');
   scheme.addEventListener('change', refreshPalette);
+  const refreshSizes = () => {
+    sizes.clear();
+    ornamentsDrawn = '';
+    dirty = true;
+    schedule();
+  };
+  document.fonts.addEventListener('loadingdone', refreshSizes);
   const themeWatch = new MutationObserver(refreshPalette);
   themeWatch.observe(document.documentElement, {
     attributes: true,
@@ -815,11 +931,13 @@ export const mountStage = async (
     },
     reach: () => lastReach,
     still: () => raf === 0,
+    ground: () => lastOrnaments,
     destroy: () => {
       if (raf !== 0) cancelAnimationFrame(raf);
       observer.disconnect();
       themeWatch.disconnect();
       scheme.removeEventListener('change', refreshPalette);
+      document.fonts.removeEventListener('loadingdone', refreshSizes);
       host.removeEventListener('wheel', onWheel);
       host.removeEventListener('pointerdown', onDown);
       host.removeEventListener('pointermove', onMove);
