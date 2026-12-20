@@ -2226,3 +2226,261 @@ button {
     visibility: hidden;
   }
 }
+
+.story {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.story-chart {
+  position: absolute;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.story-window {
+  position: absolute;
+  inset: 0 0 30px;
+  overflow: hidden;
+}
+
+.story .story-stage {
+  position: absolute;
+}
+
+.story[data-off-axis='yes'] .story-stage {
+  opacity: 0.14;
+}
+
+.story-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-left: 1px dashed var(--ink-ink);
+  pointer-events: none;
+}
+
+.story-mark[data-shown='no'] {
+  display: none;
+}
+
+.story-mark-year {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  padding: 0 7px;
+  border: 1px solid var(--ink-ink);
+  border-radius: 2px;
+  background: var(--paper);
+  font-family: var(--caps);
+  font-size: 15px;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.story-words {
+  position: absolute;
+  background: var(--paper);
+}
+
+.story[data-layout='beside'] .story-words {
+  border-left: 3px double var(--ink-ink);
+}
+
+.story[data-layout='strip'] .story-words {
+  border-top: 3px double var(--ink-ink);
+}
+
+.story-text {
+  position: relative;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  font-size: var(--read, 19px);
+  line-height: 1.5;
+  outline: none;
+}
+
+.story-text .story-station {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: 44px 40px 40px;
+  scroll-snap-align: start;
+}
+
+.story[data-layout='strip'] .story-text .story-station {
+  padding: 52px 20px 36px;
+}
+
+.chapter-body,
+.story-title-body {
+  width: 100%;
+  max-width: var(--column, 34em);
+  margin: 0 auto;
+}
+
+.chapter-when {
+  margin: 0 0 4px;
+  font-family: var(--caps);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.chapter[data-before='yes'] .chapter-when {
+  font-style: italic;
+}
+
+.chapter-title {
+  margin: 0 0 18px;
+  font-weight: 400;
+  font-size: 1.55em;
+  line-height: 1.15;
+}
+
+.said {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.said-line {
+  margin: 0 0 14px;
+}
+
+.said-line[data-why='yes'] {
+  padding-left: 14px;
+  border-left: 3px double var(--ink-ink);
+}
+
+.why-mark {
+  display: block;
+  font-family: var(--caps);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.said-text {
+  margin: 0;
+}
+
+.proof {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.proof-tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-family: var(--caps);
+  font-size: 14px;
+  color: var(--text-2);
+  list-style: none;
+  cursor: pointer;
+}
+
+.proof-tap::-webkit-details-marker {
+  display: none;
+}
+
+.proof-tap::before {
+  content: '+';
+  display: inline-block;
+  width: 1em;
+}
+
+.proof[open] .proof-tap::before {
+  content: '\2212';
+}
+
+.proof .cite,
+.proof .verse {
+  margin: 4px 0 10px;
+}
+
+.proof-by::after {
+  content: ', ';
+}
+
+.proof-year::before {
+  content: ' (';
+}
+
+.proof-year::after {
+  content: ')';
+}
+
+.story-title-body {
+  text-align: center;
+}
+
+.story-name {
+  margin: 0;
+  font-family: var(--caps);
+  font-weight: 400;
+  font-size: clamp(44px, 6vw, 72px);
+  line-height: 1.05;
+}
+
+.story-sub {
+  margin: 8px 0 28px;
+  font-style: italic;
+  font-size: 1.1em;
+  color: var(--text-2);
+}
+
+.story-begin {
+  margin: 0;
+  font-family: var(--caps);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.story-text .story-to-come {
+  display: block;
+  padding: 0;
+}
+
+.story-to-come .procession {
+  min-height: 100%;
+  padding: 44px 24px 72px;
+}
+
+.strip-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 10px;
+  min-height: 30px;
+  background: var(--paper);
+  font-size: 14px;
+}
+
+.contents .index-item[data-before='yes'] .skip-year {
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story *,
+  .story *::before,
+  .story *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story .story-stage {
+    transition: opacity 0.6s var(--ease);
+  }
+}

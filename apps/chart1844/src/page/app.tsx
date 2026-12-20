@@ -44,7 +44,9 @@ import {
   type Station,
 } from './journey.ts';
 import { Procession } from './to-come.tsx';
-import { Chart, SHEETS, START, type ChartState } from './url.ts';
+import { lightsOf, NAV } from './story.ts';
+import { Story } from './story-view.tsx';
+import { Chart, opensStory, SHEETS, START, type ChartState } from './url.ts';
 
 const place = UrlAtom.place(Chart);
 const runtime = Atom.runtime(Layer.empty);
@@ -132,8 +134,24 @@ const leaderOf = (step: Step): string => {
   return Option.getOrElse(Arr.findFirst([step.record, ...step.highlight], drawn), () => '');
 };
 
-/** The page, with its view machine spawned. */
+/** The page: the story unless a link asks for the chart, a record or a step of the tour. */
 export const App = () => {
+  const url = useAtomValue(() => place);
+  const setUrl = useAtomSet(() => place);
+  const query = createMemo(() =>
+    Option.match(url(), { onNone: () => START, onSome: (value) => value.query }),
+  );
+  const write = (patch: Partial<ChartState>) =>
+    setUrl({ path: {}, query: { ...untrack(query), ...patch }, hash: {} });
+  return (
+    <Show when={opensStory(query())} fallback={<ChartPage />}>
+      <Story query={query} write={write} />
+    </Show>
+  );
+};
+
+/** The chart, with its view machine spawned anew at each arrival: exploring unless a link names a step. */
+const ChartPage = () => {
   const url = useAtomValue(() => place);
   const first = Option.match(untrack(url), { onNone: () => START, onSome: (value) => value.query });
   const spawn = spawnView({
@@ -158,8 +176,16 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const query = createMemo(() =>
     Option.match(url(), { onNone: () => START, onSome: (value) => value.query }),
   );
-  const write = (patch: Partial<ChartState>) =>
-    setUrl({ path: {}, query: { ...untrack(query), ...patch }, hash: {} });
+  const write = (patch: Partial<ChartState>) => {
+    const next = { ...untrack(query), ...patch };
+    setUrl({ path: {}, query: { ...next, view: explicit(next.view) }, hash: {} });
+  };
+  const toStory = () =>
+    setUrl({
+      path: {},
+      query: { ...untrack(query), view: 'auto', at: '', depth: 'line', step: 0 },
+      hash: {},
+    });
 
   const [stage, setStage] = createSignal<Option.Option<Stage>>(Option.none());
   const [plate, setPlate] = createSignal<Option.Option<Plate>>(Option.none());
@@ -204,6 +230,12 @@ const Page = (props: { readonly actor: ViewActor }) => {
     return 0;
   });
   const view = createMemo((): View => viewOf(state()));
+  /** The view a write names: the one shown when the link named none, so the chart never falls back into the story. */
+  const explicit = (asked: ChartState['view']): ChartState['view'] => {
+    if (asked !== 'auto') return asked;
+    if (untrack(view) === 'chart') return 'chart';
+    return untrack(axis);
+  };
   const shownView = () => {
     const now = state();
     if (now._tag === 'Turning') return 'turning';
@@ -378,7 +410,8 @@ const Page = (props: { readonly actor: ViewActor }) => {
       if (Option.isNone(shown)) return;
       const made = shown.value;
       if (now === 'Exploring') {
-        if (untrack(query).at === '') made.focus(WHOLE);
+        if (untrack(query).at === '')
+          made.focus({ ...WHOLE, highlight: lightsOf(untrack(query).chapter) });
         return;
       }
       if (fromScroll === step) return;
@@ -675,6 +708,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
               <span class="long">The 1843 chart</span>
             </Toggle>
           </ToggleGroup>
+          <button type="button" class="ctl story-back" aria-label={NAV.backLabel} onClick={toStory}>
+            {NAV.back}
+          </button>
           <button
             type="button"
             class="ctl"

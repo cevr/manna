@@ -1,10 +1,49 @@
+import { test } from 'bun:test';
 import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 import { assertPath, simulate } from 'effect-machine';
 
-import { ViewEvent, ViewState, viewMachine } from './machine.ts';
+import { story } from '../data/index.ts';
+import { arrival, ViewEvent, ViewState, viewMachine } from './machine.ts';
+import { START } from './url.ts';
 
 const chart = viewMachine({ steps: 5, view: 'scroll' });
+
+describe('the arrival', () => {
+  for (const size of [
+    { width: 390, height: 844, layout: 'strip' },
+    { width: 768, height: 1024, layout: 'strip' },
+    { width: 1440, height: 900, layout: 'beside' },
+  ] as const)
+    test(`at ${String(size.width)}, a bare address opens the story on its first chapter`, () => {
+      const at = arrival(START, size.width, size.height);
+      expect(at._tag).toBe('Story');
+      if (at._tag !== 'Story') return;
+      expect(at.chapter).toBe(story[0]?.id ?? '');
+      expect(at.station).toBe(0);
+      expect(at.layout.kind).toBe(size.layout);
+    });
+
+  test('a view, a record or a tour step asked for opens the chart, the view arriving exploring', () => {
+    for (const asked of [
+      { ...START, view: 'scroll' as const },
+      { ...START, view: 'chart' as const },
+      { ...START, at: '2300-snow' },
+      { ...START, step: 3 },
+    ])
+      expect(arrival(asked, 1440, 900)._tag).toBe('Chart');
+    expect(viewMachine({ steps: 5, view: 'scroll' }).initial).toEqual(
+      ViewState.Exploring({ view: 'scroll' }),
+    );
+  });
+
+  test('a chapter asked for opens the story at it', () => {
+    const chapter = story[5]?.id ?? '';
+    const at = arrival({ ...START, chapter }, 390, 844);
+    expect(at._tag === 'Story' && at.chapter).toBe(chapter);
+    expect(at._tag === 'Story' && at.station).toBe(6);
+  });
+});
 
 describe('the view machine', () => {
   it.effect(

@@ -1,6 +1,9 @@
 import { Effect, Schema } from 'effect';
 import { Event, Machine, State } from 'effect-machine';
 
+import { chapterOf, stationIndex, storyLayout, type StoryLayout } from './story.ts';
+import { opensStory, type ChartState } from './url.ts';
+
 const View = Schema.Literals(['scroll', 'plumb', 'chart']);
 const Mode = Schema.Literals(['Opening', 'Touring', 'Exploring']);
 
@@ -140,3 +143,25 @@ export const spawnView = (options: ViewOptions) =>
   Machine.spawn(viewMachine(options)).pipe(Effect.tap((actor) => actor.start));
 
 export type ViewActor = Effect.Success<ReturnType<typeof spawnView>>;
+
+/** Where the page arrives from a link: the story at a station, laid out for the screen, or the chart with its view machine. */
+export type Arrival =
+  | {
+      readonly _tag: 'Story';
+      readonly station: number;
+      readonly chapter: string;
+      readonly layout: StoryLayout;
+    }
+  | { readonly _tag: 'Chart' };
+
+/** The page's arrival: the story unless a link asks for a view, a record or a step of the tour. */
+export const arrival = (state: ChartState, width: number, height: number): Arrival => {
+  if (opensStory(state))
+    return {
+      _tag: 'Story',
+      station: stationIndex(state.chapter),
+      chapter: chapterOf(state.chapter).id,
+      layout: storyLayout(width, height),
+    };
+  return { _tag: 'Chart' };
+};

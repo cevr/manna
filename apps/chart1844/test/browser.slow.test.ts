@@ -8,20 +8,24 @@
  * by tap through every depth, turns to another view, throws no page error, and draws nothing past
  * 1844. A browser whose GPU hands out an adapter and draws nothing still gets ink. In four
  * settings every record is opened from the Index by keyboard and by tap; in two the journey is
- * travelled station by station to its stop at 1844 and on to the events to come. The opening is
- * the whole span with every line a target; the wheel and the keys travel time forward and back;
+ * travelled station by station to its stop at 1844 and on to the events to come. The page opens
+ * on the story, scrolled chapter by chapter to the events to come, each chapter its own link, its
+ * words never on the chart's names, its proofs a tap away, to the chart and back to the same
+ * chapter; a link to a view opens the whole span with every line a target; the wheel and the keys travel time forward and back;
  * past the rule the events to come stand as an order with no years. It needs `bun run build` first, and
  * Playwright's Chromium.
  */
 
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
-import { toCome } from '../src/data/index.ts';
+import { story, toCome, works } from '../src/data/index.ts';
+import { NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
 
@@ -465,7 +469,7 @@ describe.each([
     });
     page = await context.newPage();
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
     await settled(page);
   });
 
@@ -934,7 +938,7 @@ describe('a scan that cannot be had', () => {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}?view=scroll&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
     await settled(page);
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
@@ -1259,5 +1263,266 @@ describe.each([
         timeout: 3000,
       },
     );
+  });
+});
+
+/** The story's station on screen, as its root names it. */
+const storyAt = (page: Page) =>
+  page.evaluate(() => document.querySelector('.story')?.getAttribute('data-station') ?? '');
+
+/** Waits for two frames, then for the story's words to stop scrolling. */
+const scrollSettled = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise((done) => {
+        const el = document.querySelector('.story-text');
+        let last = -1;
+        let still = 0;
+        const look = () => {
+          const top = el?.scrollTop ?? 0;
+          still = top === last ? still + 1 : 0;
+          last = top;
+          if (still >= 3) done(top);
+          else requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      }),
+  );
+
+const STORY_ORDER = ['title', ...story.map((chapter) => chapter.id), 'to-come'];
+
+describe.each([
+  { width: 390, height: 844, scheme: 'light' as const },
+  { width: 1440, height: 900, scheme: 'dark' as const },
+])('the story at $width by $height', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+  const errors: string[] = [];
+  const seen: string[] = [];
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      colorScheme: size.scheme,
+      reducedMotion: 'reduce',
+      hasTouch: true,
+    });
+    page = await context.newPage();
+    page.on('pageerror', (error) => errors.push(String(error)));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
+    await settled(page);
+    seen.push(await storyAt(page));
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('opens on the story at its title, the chart beside the words or a strip above them', async () => {
+    expect(await page.locator('.chart').count()).toBe(0);
+    expect(await page.locator('.story').getAttribute('data-layout')).toBe(
+      size.width >= 1024 ? 'beside' : 'strip',
+    );
+    expect(await page.locator('.story').getAttribute('data-off-axis')).toBe('yes');
+    expect(seen).toEqual(['title']);
+  });
+
+  for (const next of STORY_ORDER.slice(1))
+    test(`scrolling down from where the reader is reaches ${next} next`, async () => {
+      const box = await page.locator('.story-text').boundingBox();
+      const b = box ?? { x: 0, y: 0, width: 0, height: 0 };
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      for (let turn = 0; turn < 12 && (await storyAt(page)) === seen.at(-1); turn += 1) {
+        await page.mouse.wheel(0, Math.round(b.height * 0.6));
+        await scrollSettled(page);
+      }
+      seen.push(await storyAt(page));
+      expect(seen.at(-1)).toBe(next);
+      expect(
+        await page.evaluate(() => new URL(location.href).searchParams.get('chapter') ?? ''),
+      ).toBe(next);
+      if (next === 'to-come')
+        expect(await page.locator('.story-to-come .procession').isVisible()).toBe(true);
+    });
+
+  test('the stations came in the story order, every one, ending at the events to come', () => {
+    expect(seen).toEqual(STORY_ORDER);
+    expect(errors).toEqual([]);
+  });
+
+  test('a link opens its chapter, the year marked and only its lines lit; Back walks the chapters back', async () => {
+    await page.goto(`${server.url.href}?chapter=decree-457&draw=webgl2`);
+    await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 3000 });
+    await settled(page);
+    await page.locator('.story-mark[data-shown="yes"]').waitFor({ timeout: 2000 });
+    expect(await page.locator('.story-mark-year').textContent()).toBe('457 B.C.');
+    const window = await page.locator('.story-window').boundingBox();
+    expect(await ink(page, 'scroll', window ?? undefined)).toBeGreaterThan(0.005);
+    await page.keyboard.press('ArrowDown');
+    await page.locator('.story[data-station="rome"]').waitFor({ timeout: 2000 });
+    await page.goBack();
+    await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 2000 });
+    const top = await page.evaluate(() => {
+      const section = document.querySelector('.chapter[data-station="decree-457"]');
+      const text = document.querySelector('.story-text');
+      if (section === null || text === null) return 99;
+      return section.getBoundingClientRect().top - text.getBoundingClientRect().top;
+    });
+    expect(Math.abs(top)).toBeLessThan(4);
+  });
+
+  test('no word of a chapter lies on a name on the chart', async () => {
+    for (const id of ['creation', 'decree-457', 'seventh-month-1844']) {
+      await page.goto(`${server.url.href}?chapter=${id}&draw=webgl2`);
+      await page.locator(`.story[data-station="${id}"]`).waitFor({ timeout: 3000 });
+      await settled(page);
+      const hits = await page.evaluate(() => {
+        const words = document.querySelector('.story-words')?.getBoundingClientRect();
+        const window = document.querySelector('.story-window')?.getBoundingClientRect();
+        if (words === undefined || window === undefined) return ['no layout'];
+        return [...document.querySelectorAll('.stage-labels .lbl')].flatMap((label) => {
+          const r = label.getBoundingClientRect();
+          const left = Math.max(r.left, window.left);
+          const right = Math.min(r.right, window.right);
+          const top = Math.max(r.top, window.top);
+          const bottom = Math.min(r.bottom, window.bottom);
+          if (right <= left || bottom <= top || getComputedStyle(label).opacity === '0') return [];
+          const over =
+            left < words.right && words.left < right && top < words.bottom && words.top < bottom;
+          return over ? [label.textContent ?? ''] : [];
+        });
+      });
+      expect(hits).toEqual([]);
+      const turned = await page.evaluate(
+        () =>
+          [...document.querySelectorAll('.story-words *')].filter((el) => {
+            const t = getComputedStyle(el).transform;
+            return t !== 'none' && !/^matrix\(1, 0, 0, 1,/.test(t);
+          }).length,
+      );
+      expect(turned).toBe(0);
+    }
+  });
+
+  test('every sentence, quotation and Scripture is in its chapter, and nothing else but the page words', async () => {
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story').waitFor({ timeout: 3000 });
+    const held = [
+      ...story.flatMap((chapter) => [
+        chapter.title,
+        ...Option.toArray(yearsOf(chapter)),
+        ...chapter.lines.flatMap((line) => [
+          line.text,
+          ...line.quotes.flatMap((quote) => [quote.text, quote.ref, quote.by]),
+          ...line.scriptures.flatMap((scripture) => [scripture.text, scripture.ref]),
+        ]),
+      ]),
+      ...works.flatMap((work) => Option.toArray(Option.fromUndefinedOr(work.year)).map(String)),
+      ...Object.values(NAV),
+    ];
+    const shown = await page.evaluate(() => {
+      for (const proof of document.querySelectorAll<HTMLDetailsElement>('.chapter details'))
+        proof.open = true;
+      const texts: string[] = [];
+      for (const section of document.querySelectorAll('.chapter')) {
+        const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+        for (let node = walk.nextNode(); node !== null; node = walk.nextNode()) {
+          const text = (node.textContent ?? '').trim();
+          if (text !== '') texts.push(text);
+        }
+      }
+      return texts;
+    });
+    const allowed = new Set(held);
+    expect(shown.filter((text) => !allowed.has(text))).toEqual([]);
+    const present = new Set(shown);
+    const wanted = story.flatMap((chapter) =>
+      chapter.lines.flatMap((line) => [
+        line.text,
+        ...line.quotes.map((quote) => quote.text),
+        ...line.scriptures.map((scripture) => scripture.text),
+      ]),
+    );
+    expect(wanted.filter((text) => !present.has(text))).toEqual([]);
+  });
+
+  test('a proof opens with one tap and shows its words', async () => {
+    await page.goto(`${server.url.href}?chapter=decree-457&draw=webgl2`);
+    await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 3000 });
+    const tap = page.locator('.chapter[data-station="decree-457"] .proof-tap').first();
+    await tap.tap();
+    const proof = page.locator('.chapter[data-station="decree-457"] details[open]').first();
+    await proof.locator('blockquote').first().waitFor({ state: 'visible', timeout: 2000 });
+    expect(await proof.locator('.proof-scripture .ref').first().textContent()).toBe('Daniel 8:14');
+  });
+
+  test('the reading measure is 45 to 75 letters a line, and nothing moves under reduced motion', async () => {
+    await page.goto(`${server.url.href}?chapter=creation&draw=webgl2`);
+    await page.locator('.story[data-station="creation"]').waitFor({ timeout: 3000 });
+    await page.keyboard.press('ArrowDown');
+    await page.locator('.story[data-station="fall-and-promise"]').waitFor({ timeout: 2000 });
+    expect(
+      await page.evaluate(() =>
+        document.getAnimations().map((each) => {
+          const target = each.effect instanceof KeyframeEffect ? each.effect.target : null;
+          return `${target?.className ?? ''} ${each instanceof CSSAnimation ? each.animationName : ''}${each instanceof CSSTransition ? each.transitionProperty : ''}`;
+        }),
+      ),
+    ).toEqual([]);
+    const measures = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.said-text')].flatMap((p) => {
+        const line = Number.parseFloat(getComputedStyle(p).lineHeight);
+        const lines = Math.round(p.getBoundingClientRect().height / line);
+        if (lines < 3) return [];
+        return [(p.textContent ?? '').length / (lines - 0.5)];
+      }),
+    );
+    expect(measures.length).toBeGreaterThan(0);
+    const mean = measures.reduce((a, b) => a + b, 0) / measures.length;
+    if (size.width >= 1024) {
+      expect(mean).toBeGreaterThanOrEqual(45);
+      expect(mean).toBeLessThanOrEqual(75);
+    }
+  });
+
+  test('the contents list every chapter with its years, those before the earth marked, and go to one', async () => {
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story').waitFor({ timeout: 3000 });
+    await page.locator('.story-head .ctl', { hasText: 'Contents' }).tap();
+    const items = page.locator('.contents .index-item');
+    expect(
+      await items.evaluateAll((els) => els.map((el) => el.getAttribute('data-station'))),
+    ).toEqual(STORY_ORDER.slice(1));
+    const before = await page
+      .locator('.contents .index-item[data-before="yes"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('data-station')));
+    expect(before).toEqual(
+      story.filter((chapter) => chapter.at === undefined).map((chapter) => chapter.id),
+    );
+    await page.locator('.contents .index-item[data-station="papacy-538"]').tap();
+    await page.locator('.story[data-station="papacy-538"]').waitFor({ timeout: 2000 });
+    expect(await page.locator('.contents').count()).toBe(0);
+  });
+
+  test('Explore the chart opens the free chart with the chapter lit, and Story returns to the same chapter', async () => {
+    await page.goto(`${server.url.href}?chapter=seven-times&draw=webgl2`);
+    await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
+    await page.locator('.story-explore').tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
+    expect(await page.locator('.chart').getAttribute('data-view')).toBe('scroll');
+    expect(await page.evaluate(() => new URL(location.href).searchParams.get('chapter'))).toBe(
+      'seven-times',
+    );
+    await page.locator('.masthead .story-back').tap();
+    await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
+    await page.locator('.story-explore').tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
+    await page.goBack();
+    await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
+    expect(errors).toEqual([]);
   });
 });

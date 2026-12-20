@@ -1,0 +1,513 @@
+import { For, Show } from '@solidjs/web';
+import { Array as Arr, Option } from 'effect';
+import { constVoid } from 'effect/Function';
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  onSettled,
+  untrack,
+  type Accessor,
+} from 'solid-js';
+
+import { journey } from './journey.ts';
+import { entryById } from './records.ts';
+import { mountStage, type Stage } from './stage.ts';
+import {
+  BAND,
+  chapterModel,
+  inkOf,
+  NAV,
+  offAxis,
+  stationAtScroll,
+  stripTop,
+  stationIndex,
+  stationOf,
+  stations,
+  storyLayout,
+  storyMotion,
+  type ChapterModel,
+  type Proof,
+  type StoryRect,
+} from './story.ts';
+import { yearLabel } from './time.ts';
+import { pastTheRule } from './tour.ts';
+import { Procession } from './to-come.tsx';
+import type { ChartState } from './url.ts';
+
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Keys that move the story one station, or to its ends. */
+const KEYS = new Map([
+  ['ArrowDown', 1],
+  ['ArrowRight', 1],
+  ['PageDown', 1],
+  [' ', 1],
+  ['ArrowUp', -1],
+  ['ArrowLeft', -1],
+  ['PageUp', -1],
+  ['Home', -Infinity],
+  ['End', Infinity],
+]);
+
+const LAST = stations.length - 1;
+
+/** One of two values: the first when `on`, else the second. */
+const pick = <A,>(on: boolean, yes: A, no: A): A => {
+  if (on) return yes;
+  return no;
+};
+const yesNo = (on: boolean) => pick(on, 'yes', 'no');
+const trueFalse = (on: boolean): 'true' | 'false' => pick(on, 'true', 'false');
+
+const boxStyle = (rect: StoryRect) => ({
+  left: `${String(rect.x)}px`,
+  top: `${String(rect.y)}px`,
+  width: `${String(rect.w)}px`,
+  height: `${String(rect.h)}px`,
+});
+
+/** One proof as the page shows it: a quotation with its author, reference and year, or Scripture with its reference. */
+const ProofView = (props: { readonly proof: Proof }) => {
+  const proof = props.proof;
+  if (proof.kind === 'scripture')
+    return (
+      <figure class="verse proof-scripture">
+        <blockquote>{proof.text}</blockquote>
+        <figcaption>
+          <span class="ref">{proof.ref}</span>
+        </figcaption>
+      </figure>
+    );
+  return (
+    <figure class="cite proof-quote">
+      <blockquote>{proof.text}</blockquote>
+      <figcaption>
+        <span class="proof-by">{proof.by}</span>
+        <span class="ref">{proof.ref}</span>
+        <Show when={Option.getOrUndefined(proof.year)}>
+          {(year) => <span class="proof-year">{String(year())}</span>}
+        </Show>
+      </figcaption>
+    </figure>
+  );
+};
+
+/** A chapter of the story: its years (or before the earth), its title, and each sentence with its proof a tap away. */
+const ChapterView = (props: {
+  readonly model: ChapterModel;
+  readonly ref: (el: HTMLElement) => void;
+}) => (
+  <section
+    class="story-station chapter"
+    data-station={props.model.id}
+    data-before={yesNo(props.model.before)}
+    aria-labelledby={`chapter-${props.model.id}`}
+    ref={props.ref}
+  >
+    <div class="chapter-body">
+      <p class="chapter-when">{props.model.when}</p>
+      <h2 class="chapter-title" id={`chapter-${props.model.id}`}>
+        {props.model.title}
+      </h2>
+      <ol class="said">
+        <For each={props.model.said}>
+          {(said) => (
+            <li class="said-line" data-why={yesNo(said.why)}>
+              <Show when={said.why}>
+                <span class="why-mark">{NAV.why}</span>
+              </Show>
+              <p class="said-text">{said.text}</p>
+              <Show when={said.proofs.length > 0}>
+                <details class="proof">
+                  <summary class="proof-tap">{NAV.proof}</summary>
+                  <For each={said.proofs}>{(proof) => <ProofView proof={proof} />}</For>
+                </details>
+              </Show>
+            </li>
+          )}
+        </For>
+      </ol>
+    </div>
+  </section>
+);
+
+/**
+ * The story the page opens on: a title screen, then one chapter a station as the reader scrolls, oldest first,
+ * the chart beside it (a strip above it on a narrow screen) lighting what the chapter lights and marking its
+ * year, and at its end the events to come. Each station is its own link.
+ */
+export const Story = (props: {
+  readonly query: Accessor<ChartState>;
+  readonly write: (patch: Partial<ChartState>) => void;
+}) => {
+  const motion = storyMotion(reduced());
+  const [size, setSize] = createSignal({ w: window.innerWidth, h: window.innerHeight });
+  const [open, setOpen] = createSignal(false);
+  const laid = createMemo(() => storyLayout(size().w, size().h, open()));
+  const [current, setCurrent] = createSignal(stationIndex(untrack(props.query).chapter));
+  const [contentsOpen, setContentsOpen] = createSignal(false);
+  const [stage, setStage] = createSignal<Option.Option<Stage>>(Option.none());
+  const station = createMemo(() => stationOf(current()));
+  const [shift, setShift] = createSignal(Option.none<number>());
+  const stageBox = createMemo(() => {
+    const box = laid().stage;
+    if (laid().kind === 'beside') return box;
+    return { ...box, y: Option.getOrElse(shift(), () => box.y) };
+  });
+  let host = Option.none<HTMLDivElement>();
+  let scroller = Option.none<HTMLDivElement>();
+  let mark = Option.none<HTMLDivElement>();
+  const sections: Array<HTMLElement> = [];
+  let aimed = -1;
+  let follower = 0;
+  let pending = 0;
+
+  const topOf = (index: number) =>
+    Option.match(Arr.get(sections, index), { onNone: () => 0, onSome: (el) => el.offsetTop });
+
+  const record = (index: number) => {
+    const id = stationOf(index).id;
+    if (untrack(props.query).chapter !== id) props.write({ chapter: id });
+  };
+
+  const goTo = (index: number, behavior: ScrollBehavior = motion.scroll) => {
+    const to = Math.min(LAST, Math.max(0, index));
+    aimed = to;
+    setCurrent(to);
+    record(to);
+    for (const el of Option.toArray(scroller)) {
+      if (Math.abs(el.scrollTop - topOf(to)) < 1) aimed = -1;
+      el.scrollTo({ top: topOf(to), behavior });
+    }
+  };
+
+  const lit = (made: Stage) =>
+    untrack(station).lights.flatMap((id) =>
+      Option.toArray(Option.flatMap(entryById(id), (entry) => entry.span)).map(
+        (span) => made.locate(span.start, id).y,
+      ),
+    );
+
+  const placeMark = (made: Stage) => {
+    const now = untrack(laid);
+    if (now.kind === 'strip')
+      setShift(Option.some(stripTop(now.chart.h - BAND, now.stage.h, lit(made))));
+    for (const el of Option.toArray(mark)) {
+      const t = untrack(station).t;
+      el.dataset['shown'] = yesNo(Option.isSome(t));
+      for (const at of Option.toArray(t)) {
+        const x = Math.round(made.locate(at).x);
+        el.style.transform = `translateX(${String(x)}px)`;
+        for (const year of Option.toArray(
+          Option.fromNullishOr(el.querySelector<HTMLElement>('.story-mark-year')),
+        )) {
+          year.textContent = yearLabel(at);
+          const w = year.offsetWidth;
+          const room = untrack(laid).chart.w;
+          year.style.left = `${String(Math.round(Math.min(room - 4 - x - w, Math.max(4 - x, -w / 2))))}px`;
+        }
+      }
+    }
+  };
+
+  const follow = (made: Stage) => {
+    cancelAnimationFrame(follower);
+    const step = () => {
+      placeMark(made);
+      follower = 0;
+      if (!made.still()) follower = requestAnimationFrame(step);
+    };
+    follower = requestAnimationFrame(step);
+  };
+
+  const onScroll = () => {
+    if (pending !== 0) return;
+    pending = requestAnimationFrame(() => {
+      pending = 0;
+      for (const el of Option.toArray(scroller)) {
+        const at = stationAtScroll(
+          sections.map((section) => section.offsetTop),
+          el.scrollTop,
+          el.clientHeight,
+        );
+        if (aimed >= 0 && at !== aimed) return;
+        aimed = -1;
+        if (at !== untrack(current)) setCurrent(at);
+        record(at);
+      }
+    });
+  };
+
+  const loose = () => {
+    aimed = -1;
+  };
+
+  const onKey = (event: KeyboardEvent) => {
+    const target = event.target;
+    const busy =
+      target instanceof Element &&
+      Option.isSome(
+        Option.fromNullishOr(target.closest('summary, button, a, input, textarea, .contents')),
+      );
+    if (busy || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'Escape') {
+      setContentsOpen(false);
+      return;
+    }
+    for (const by of Option.toArray(Option.fromUndefinedOr(KEYS.get(event.key)))) {
+      event.preventDefault();
+      if (by === -Infinity) goTo(0);
+      else if (by === Infinity) goTo(LAST);
+      else goTo(untrack(current) + by);
+    }
+  };
+
+  const explore = () => props.write({ view: 'scroll', chapter: stationOf(untrack(current)).id });
+
+  onSettled(() => {
+    let gone = false;
+    const onResize = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('keydown', onKey);
+    for (const el of Option.toArray(scroller)) {
+      el.scrollTop = topOf(untrack(current));
+      el.addEventListener('scroll', onScroll, { passive: true });
+      el.addEventListener('wheel', loose, { passive: true });
+      el.addEventListener('touchmove', loose, { passive: true });
+    }
+    const watch = new ResizeObserver(() => {
+      for (const made of Option.toArray(untrack(stage))) follow(made);
+    });
+    for (const into of Option.toArray(host)) {
+      watch.observe(into);
+      void mountStage(
+        into,
+        {
+          draw: untrack(props.query).draw,
+          reduced: reduced(),
+          view: 'scroll',
+          past: pastTheRule.text,
+          pastRef: pastTheRule.ref,
+        },
+        {
+          select: (id) => props.write({ view: 'scroll', at: id, depth: 'line' }),
+          turned: constVoid,
+        },
+      ).then((made) => {
+        if (gone) {
+          made.destroy();
+          return;
+        }
+        made.interactive(false);
+        setStage(Option.some(made));
+        Object.assign(window, {
+          __chart1844: {
+            kind: made.kind,
+            reach: () => made.reach(),
+            still: () => made.still(),
+            plate: () => '',
+          },
+        });
+      });
+    }
+    return () => {
+      gone = true;
+      cancelAnimationFrame(follower);
+      cancelAnimationFrame(pending);
+      watch.disconnect();
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('keydown', onKey);
+      for (const el of Option.toArray(scroller)) {
+        el.removeEventListener('scroll', onScroll);
+        el.removeEventListener('wheel', loose);
+        el.removeEventListener('touchmove', loose);
+      }
+      for (const made of Option.toArray(untrack(stage))) made.destroy();
+    };
+  });
+
+  createEffect(
+    () => props.query().chapter,
+    (id) => {
+      const at = stationIndex(id);
+      if (at !== untrack(current)) goTo(at);
+    },
+  );
+
+  createEffect(
+    () => ({ made: stage(), at: station() }),
+    ({ made, at }) => {
+      for (const shown of Option.toArray(made)) {
+        shown.focus(at.focus);
+        if (motion.inkIn) for (const id of Option.toArray(inkOf(at))) shown.trace(id);
+        follow(shown);
+      }
+    },
+  );
+
+  return (
+    <div
+      class="story"
+      data-station={station().id || 'title'}
+      data-kind={station().kind}
+      data-layout={laid().kind}
+      data-off-axis={yesNo(offAxis(station()))}
+      data-open={yesNo(open())}
+      data-motion={yesNo(motion.fade)}
+    >
+      <header class="masthead story-head">
+        <h1 class="title">
+          <span class="title-q">How long?</span>
+          <span class="title-sub">The prophetic periods to 1844</span>
+        </h1>
+        <nav class="controls" aria-label="The story">
+          <button
+            type="button"
+            class="ctl"
+            aria-expanded={trueFalse(contentsOpen())}
+            onClick={() => setContentsOpen(!contentsOpen())}
+          >
+            {NAV.contents}
+          </button>
+          <button type="button" class="ctl ctl-strong story-explore" onClick={explore}>
+            {NAV.explore}
+          </button>
+        </nav>
+      </header>
+
+      <div
+        class="story-chart"
+        style={boxStyle(laid().chart)}
+        role="group"
+        aria-label="The chart of the prophetic periods, creation to 1844"
+      >
+        <div class="story-window">
+          <div
+            class="stage story-stage"
+            style={boxStyle(stageBox())}
+            ref={(el) => (host = Option.some(el))}
+          />
+        </div>
+        <div
+          class="story-mark"
+          aria-hidden="true"
+          data-shown="no"
+          ref={(el) => (mark = Option.some(el))}
+        >
+          <span class="story-mark-year" />
+        </div>
+      </div>
+
+      <div class="story-words" style={boxStyle(laid().text)}>
+        <Show when={laid().kind === 'strip'}>
+          <button
+            type="button"
+            class="ctl strip-toggle"
+            aria-expanded={trueFalse(open())}
+            onClick={() => {
+              setOpen(!open());
+              for (const made of Option.toArray(untrack(stage))) follow(made);
+            }}
+          >
+            {pick(open(), NAV.shut, NAV.open)}
+          </button>
+        </Show>
+        <div
+          class="story-text"
+          tabindex="0"
+          style={{ '--read': `${String(laid().font)}px`, '--column': `${String(laid().column)}px` }}
+          ref={(el) => (scroller = Option.some(el))}
+        >
+          <section
+            class="story-station story-title"
+            data-station="title"
+            ref={(el) => (sections[0] = el)}
+          >
+            <div class="story-title-body">
+              <h2 class="story-name">How long?</h2>
+              <p class="story-sub">The prophetic periods to 1844</p>
+              <p class="story-begin">{NAV.begin}</p>
+            </div>
+          </section>
+          <For each={stations.slice(1, -1)}>
+            {(each, index) => (
+              <Show when={Option.getOrUndefined(each.chapter)}>
+                {(chapter) => (
+                  <ChapterView
+                    model={chapterModel(chapter())}
+                    ref={(el) => (sections[index() + 1] = el)}
+                  />
+                )}
+              </Show>
+            )}
+          </For>
+          <section
+            class="story-station story-to-come"
+            data-station="to-come"
+            ref={(el) => (sections[LAST] = el)}
+          >
+            <Procession
+              open=""
+              read={(id) =>
+                props.write({
+                  view: 'scroll',
+                  step: journey.stations.length - 1,
+                  at: id,
+                  depth: 'line',
+                })
+              }
+            />
+          </section>
+        </div>
+      </div>
+
+      <Show when={contentsOpen()}>
+        <aside class="index contents" aria-label={NAV.contents}>
+          <header class="index-head">
+            <h2>{NAV.contents}</h2>
+            <button
+              type="button"
+              class="close"
+              aria-label={NAV.close}
+              onClick={() => setContentsOpen(false)}
+            >
+              ×
+            </button>
+          </header>
+          <ol class="skips">
+            <For each={stations.slice(1)}>
+              {(each, index) => (
+                <li>
+                  <button
+                    type="button"
+                    class="index-item"
+                    data-station={each.id}
+                    data-before={yesNo(each.kind === 'chapter' && offAxis(each))}
+                    onClick={() => {
+                      setContentsOpen(false);
+                      goTo(index() + 1);
+                    }}
+                  >
+                    <span class="skip-year">
+                      {Option.getOrElse(each.years, () => {
+                        if (each.kind === 'chapter') return NAV.before;
+                        return '';
+                      })}
+                    </span>
+                    <span class="index-title">
+                      {Option.match(each.chapter, {
+                        onNone: () => NAV.toCome,
+                        onSome: (chapter) => chapter.title,
+                      })}
+                    </span>
+                  </button>
+                </li>
+              )}
+            </For>
+          </ol>
+        </aside>
+      </Show>
+    </div>
+  );
+};
