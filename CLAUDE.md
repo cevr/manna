@@ -9,7 +9,7 @@ explainer films.
 manna/
 ├── apps/
 │   ├── animations/     # Narrated storybook explainer films (@manna/animations, built on @manna/film)
-│   ├── chart1844/      # The 1843/1844 reckonings: source-checked data and its law, and the page that draws them (Solid 2; opens on the whole span, scroll travels the 6000 years to 1844, then the events to come as an order; WebGPU→WebGL2→2D) (@manna/chart1844)
+│   ├── chart1844/      # The 1843/1844 reckonings: source-checked data and its law, and the page that draws them (Solid 2; opens on the story, a chapter a screen from before the earth to 1844 and the events to come, the chart lighting each; the chart itself a tap away, where scroll travels the 6000 years; WebGPU→WebGL2→2D) (@manna/chart1844)
 │   ├── egw-search/     # EGW search: Solid 2 page over an Effect HttpApi server (@manna/egw-search; Alchemy → Cloudflare, egw.cvr.im)
 │   ├── firsttheblade/  # The First the Blade site: Solid 2 prerender behind an Effect Worker (@manna/firsttheblade; Alchemy → Cloudflare)
 │   ├── heartseed/      # Heartseed: Scripture memory on One (React 19.3, React Native 0.88) for iOS first (@manna/heartseed)
