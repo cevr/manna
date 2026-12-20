@@ -33,7 +33,7 @@ development profile at the run (`HYMNAL_DEVICE`, `HYMNAL_TEAM_ID`,
 `HYMNAL_PROFILE` override each); the build number is the commit count. The
 phone must be unlocked for the install.
 
-Its Swift (`native/tuner`, `native/feel`) compiles only with the Xcode
+Its Swift (`native/tuner`, `native/feel`, `app-one3/offline/backup`) compiles only with the Xcode
 whose compilers One 3.2.1's runtime names, 27.2 (One 3.2.1 to 3.10 refuse
 any other; 3.11 fails on any Swift). `build:app-one3:ios` and
 `build:app-one3:device` run under `scripts/one3-xcode.sh`, which sets
@@ -49,6 +49,19 @@ the chord sheet's `Tuner` button where the device has the ear. A
 `hymnal-tuner-feed` (`tuner/feed.ios.ts`), which only the simulator drive
 writes (`tools/ios-steps/one3-hy-native.ts`, `IOS_PILOT_STEPS=tuner`). The
 Feel (haptics, and the voice through `Voice.swift`) is `app-one3/feel/Feel.tsx`.
+
+On One 3 the saved recordings are v2's cache (`src/offline/cache.ts`: the
+queue, ranged saves, retry ownership) over v2's storage on One's file
+system (`src/offline/files.ts`), shared by the player and Settings'
+Downloads through `app-one3/offline/live.ts`; only the page shown queues a
+save (`offline/SaveShown.tsx`). One 3.2.1's JavaScript cannot load
+Foundation, so the folders' backup exclusion is `offline/backup/Backup.swift`.
+The recordings come from `hymns.cvr.im` unless the app's documents hold
+`hymnal-recordings-origin` (`offline/origin.ios.ts`), a server address only
+the simulator drive writes (`tools/ios-steps/one3-hy-offline.ts`,
+`IOS_PILOT_STEPS=offline`, run under `tools/sim-mute` since it plays): it
+serves the recordings from the Mac and stops the server to take the
+network away.
 
 ## The reader
 

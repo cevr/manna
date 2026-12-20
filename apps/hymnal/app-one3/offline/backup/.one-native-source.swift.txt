@@ -1,0 +1,148 @@
+import Foundation
+import SwiftUI
+
+#if os(WASI)
+@_extern(wasm, module: "peach_one", name: "wake_stage")
+private func wakeNativeSourceEvents()
+#endif
+
+@MainActor public enum OneNativeSourceBody_backup {
+  public static let hash = "a4d29852e797f3f908990d022c69ed58fd39c3fbc44badebc7e9920b31aeae45"
+#if os(WASI)
+  private struct Request: Decodable { let module: String; let method: String; let argsJson: String; let contractHash: String }
+  private struct Reply: Encodable { let ok: Bool; let value: String?; let error: String?; let pending: Int32? }
+  private static var output: [UInt8] = []
+  private static var finished: [Int32: Reply] = [:]
+  private static var nextCall: Int32 = 0
+  // peach runs tasks inline, so a call finishes before its task launch returns
+  // unless it waits on the clock; then it answers pending and the host polls
+  // it after running the timers.
+  static func callWasm(_ payload: UnsafePointer<UInt8>?, _ length: Int32) -> UnsafeMutablePointer<UInt8>? {
+    let id = nextCall
+    nextCall &+= 1
+    do {
+      guard let payload, length >= 0 else { throw NSError(domain: "OneNativeSource", code: 2, userInfo: [NSLocalizedDescriptionKey: "missing call payload"]) }
+      let request = try JSONDecoder().decode(Request.self, from: Data(bytes: payload, count: Int(length)))
+      guard request.contractHash == hash else { throw NSError(domain: "OneNativeSource", code: 4, userInfo: [NSLocalizedDescriptionKey: "native module \(request.module) changed; rebuild the app"]) }
+      Task {
+        do {
+          finished[id] = Reply(ok: true, value: try await call(request.module, request.method, request.argsJson), error: nil, pending: nil)
+        } catch {
+          // the native hosts name the method on everything a call throws
+          finished[id] = Reply(ok: false, value: nil, error: "\(request.module).\(request.method): \(error.localizedDescription)", pending: nil)
+        }
+      }
+    } catch {
+      finished[id] = Reply(ok: false, value: nil, error: error.localizedDescription, pending: nil)
+    }
+    return pollWasm(id)
+  }
+  static func pollWasm(_ id: Int32) -> UnsafeMutablePointer<UInt8>? {
+    let reply = finished.removeValue(forKey: id) ?? Reply(ok: true, value: nil, error: nil, pending: id)
+    let bytes = (try? JSONEncoder().encode(reply)) ?? Data("{\"ok\":false,\"error\":\"encoding failed\"}".utf8)
+    let count = UInt32(bytes.count)
+    output = [UInt8(count & 0xff), UInt8((count >> 8) & 0xff), UInt8((count >> 16) & 0xff), UInt8(count >> 24)] + Array(bytes)
+    return output.withUnsafeMutableBufferPointer { $0.baseAddress }
+  }
+  private struct Event: Encodable { let channel: String; let args: String }
+  private static var pendingEvents: [Event] = []
+  // under wasi there is no javascript runtime, so posted events queue
+  // here and the peach host drains them with peach_poll_events, using
+  // the same length-prefixed framing as pollWasm.
+  static func pollEvents() -> UnsafeMutablePointer<UInt8>? {
+    let events = pendingEvents
+    pendingEvents = []
+    let bytes = (try? JSONEncoder().encode(events)) ?? Data("[]".utf8)
+    let count = UInt32(bytes.count)
+    output = [UInt8(count & 0xff), UInt8((count >> 8) & 0xff), UInt8((count >> 16) & 0xff), UInt8(count >> 24)] + Array(bytes)
+    return output.withUnsafeMutableBufferPointer { $0.baseAddress }
+  }
+#endif
+  private static let BackupInstance = Backup()
+  private nonisolated static let isoDate = Date.ISO8601FormatStyle()
+  private nonisolated static let isoDateFractional = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
+  private nonisolated static func decodeDate(_ decoder: Decoder) throws -> Date {
+    let container = try decoder.singleValueContainer()
+    let text = try container.decode(String.self)
+    if let date = (try? isoDateFractional.parse(text)) ?? (try? isoDate.parse(text)) { return date }
+    throw DecodingError.dataCorruptedError(in: container, debugDescription: "expected ISO date")
+  }
+  private static func decode<T: Decodable>(_ type: T.Type, from data: Data) throws -> T {
+    let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .custom { try decodeDate($0) }
+    decoder.dataDecodingStrategy = .base64
+    return try decoder.decode(T.self, from: data)
+  }
+  private static func decode<T: Decodable>(_ value: Any, as type: T.Type) throws -> T {
+    try decode(T.self, from: try JSONSerialization.data(withJSONObject: value, options: [.fragmentsAllowed]))
+  }
+  private static func encode(_ value: any Encodable) throws -> String {
+    let encoder = JSONEncoder()
+    encoder.dateEncodingStrategy = .iso8601
+    encoder.dataEncodingStrategy = .base64
+    return String(decoding: try encoder.encode(value), as: UTF8.self)
+  }
+  private static func encodeAny(_ value: any Encodable) -> String {
+    (try? encode(value)) ?? "null"
+  }
+  // subscribe cases and view callbacks both encode callback arguments
+  // as a json array, so this helper stays outside the view-only glue.
+  private static func args(_ values: [any Encodable]) -> String {
+    "[" + values.map { encodeAny($0) }.joined(separator: ",") + "]"
+  }
+  // native events post over the one event bridge on device; under wasi
+  // they queue for the peach host, which drains them with peach_poll_events.
+  private static func postEvent(_ channel: String, _ args: String) {
+    #if os(WASI)
+    pendingEvents.append(Event(channel: channel, args: args))
+    if pendingEvents.count == 1 { wakeNativeSourceEvents() }
+    #else
+    OneNativeSourceEmitter.send(channel, args)
+    #endif
+  }
+  static func call(_ module: String, _ method: String, _ argsJson: String) async throws -> String {
+    guard let values = try JSONSerialization.jsonObject(with: Data(argsJson.utf8)) as? [Any] else {
+      throw NSError(domain: "OneNativeSource", code: 2, userInfo: [NSLocalizedDescriptionKey: "arguments must be a JSON array"])
+    }
+    switch module {
+    case "backup.Backup":
+      switch method {
+      case "exclude":
+        guard values.count == 1 else { throw NSError(domain: "OneNativeSource", code: 2, userInfo: [NSLocalizedDescriptionKey: "backup.Backup.exclude expects 1 arguments"]) }
+        let arg0 = try decode(values[0], as: String.self)
+        let result = try BackupInstance.exclude(arg0)
+        return try encode(result)
+      default: throw NSError(domain: "OneNativeSource", code: 1, userInfo: [NSLocalizedDescriptionKey: "native method \(module).\(method) is not linked; rebuild the app"])
+      }
+    default:
+      throw NSError(domain: "OneNativeSource", code: 1, userInfo: [NSLocalizedDescriptionKey: "native module \(module) is not linked; rebuild the app"])
+    }
+  }
+}
+
+#if os(WASI)
+@_expose(wasm, "peach_call")
+@_cdecl("peach_call")
+@MainActor public func peach_call(_ payload: UnsafePointer<UInt8>?, _ length: Int32) -> UnsafeMutablePointer<UInt8>? { OneNativeSourceBody_backup.callWasm(payload, length) }
+@_expose(wasm, "peach_call_poll")
+@_cdecl("peach_call_poll")
+@MainActor public func peach_call_poll(_ id: Int32) -> UnsafeMutablePointer<UInt8>? { OneNativeSourceBody_backup.pollWasm(id) }
+  // the host drains queued native events with this export, polling it
+  // after running timers like it polls pending calls.
+@_expose(wasm, "peach_poll_events")
+@_cdecl("peach_poll_events")
+@MainActor public func peach_poll_events() -> UnsafeMutablePointer<UInt8>? { OneNativeSourceBody_backup.pollEvents() }
+@main struct OneNativeSourceMain_backup: App {
+  var body: some Scene { WindowGroup { EmptyView() } }
+}
+#endif
+
+#if canImport(ObjectiveC) && !os(WASI)
+@objc(OneNativeSource_backup) @MainActor public final class OneNativeSource_backup: NSObject, OneNativeSourceDispatch {
+  public required override init() {}
+  public var contractHash: String { OneNativeSourceBody_backup.hash }
+  public func call(_ module: String, _ method: String, _ argsJson: String) async throws -> String { try await OneNativeSourceBody_backup.call(module, method, argsJson) }
+}
+#endif
+#if canImport(ObjectiveC) && !os(WASI)
+#endif
