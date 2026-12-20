@@ -1,4 +1,4 @@
-export { chartElements, periods, witnesses, works } from './data/index.ts';
+export { chartElements, periods, story, witnesses, works } from './data/index.ts';
 export { endOf, lengthIn } from './reckon.ts';
 export type {
   ChartElement,
@@ -9,6 +9,9 @@ export type {
   Period,
   Quote,
   Scripture,
+  StoryAt,
+  StoryChapter,
+  StoryLine,
   Witness,
   Work,
 } from './schema.ts';

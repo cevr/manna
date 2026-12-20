@@ -5,12 +5,21 @@ import { describe, expect, test } from 'bun:test';
 import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
 import { EDSON } from './data/cite.ts';
-import { chartElements, periods, questions, toCome, witnesses, works } from './data/index.ts';
+import {
+  chartElements,
+  periods,
+  questions,
+  story,
+  toCome,
+  witnesses,
+  works,
+} from './data/index.ts';
 import { astronomical, endOf, lengthIn } from './reckon.ts';
 import {
   ChartElement,
   Period,
   Question,
+  StoryChapter,
   ToComeEvent,
   Witness,
   Work,
@@ -19,6 +28,7 @@ import {
   type ChartSum,
   type Quote,
   type Scripture,
+  type StoryLine,
 } from './schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from './sources.ts';
 
@@ -654,4 +664,251 @@ describe('the events to come after 1844', () => {
       ).toEqual([]);
     },
   );
+});
+
+const decodeChapter = Schema.decodeUnknownExit(StoryChapter, { onExcessProperty: 'error' });
+
+/** Every quotation a chapter of the story carries. */
+const chapterQuotes = (chapter: StoryChapter): ReadonlyArray<Quote> =>
+  chapter.lines.flatMap((line) => line.quotes);
+
+/** Every Scripture a chapter of the story carries. */
+const chapterScriptures = (chapter: StoryChapter): ReadonlyArray<Scripture> =>
+  chapter.lines.flatMap((line) => line.scriptures);
+
+/** Whether a line of the story rests on a quotation or a Scripture. */
+const grounded = (line: StoryLine) => line.quotes.length + line.scriptures.length > 0;
+
+/** A chapter with nothing quoted, or a why line tied to no quotation or Scripture. */
+const groundProblems = (chapters: ReadonlyArray<StoryChapter>): ReadonlyArray<string> =>
+  chapters.flatMap((chapter) => [
+    ...[`${chapter.id}: no quotation or Scripture`].filter(() => !chapter.lines.some(grounded)),
+    ...chapter.lines
+      .filter((line) => line.kind === 'why' && !grounded(line))
+      .map((line) => `${chapter.id}: why with no source: ${line.text}`),
+  ]);
+
+/** Where a chapter stands, as a year of the astronomical count, or none before the earth. */
+const startOf = (chapter: StoryChapter) =>
+  Option.map(Option.fromUndefinedOr(chapter.at), (at) => astronomical(at.start.year, at.start.era));
+
+/**
+ * What is wrong with the story's order: a chapter before the earth after a dated one, a chapter that starts before
+ * the one ahead of it, a year after 1844, or a last dated chapter that is not at 1844.
+ */
+const storyOrderProblems = (chapters: ReadonlyArray<StoryChapter>): ReadonlyArray<string> => {
+  const problems: string[] = [];
+  let last = Option.none<number>();
+  for (const chapter of chapters) {
+    const start = startOf(chapter);
+    if (Option.isNone(start) && Option.isSome(last))
+      problems.push(`${chapter.id}: undated after a dated chapter`);
+    if (Option.isSome(start) && Option.isSome(last) && start.value < last.value)
+      problems.push(`${chapter.id}: starts before the chapter ahead of it`);
+    const years = Option.match(Option.fromUndefinedOr(chapter.at), {
+      onNone: () => [],
+      onSome: (at) =>
+        [at.start, ...Option.toArray(Option.fromUndefinedOr(at.end))].map((year) =>
+          astronomical(year.year, year.era),
+        ),
+    });
+    if (years.some((year) => year > 1844)) problems.push(`${chapter.id}: a year after 1844`);
+    if (Option.isSome(start)) last = start;
+  }
+  if (!Option.contains(last, 1844)) problems.push('the last dated chapter is not at 1844');
+  return problems;
+};
+
+/** A year after 1844 in a chapter's own words. */
+const storyLaterYears = (chapter: StoryChapter): ReadonlyArray<string> =>
+  [chapter.title, ...chapter.lines.map((line) => line.text)].flatMap((text) =>
+    [...text.matchAll(/\b(18\d\d|19\d\d|20\d\d)\b/g)]
+      .map((found) => found[1] ?? '')
+      .filter((year) => Number(year) > 1844),
+  );
+
+/** A work a chapter quotes that has no year, or one printed after 1890. */
+const lateWorks = (chapter: StoryChapter): ReadonlyArray<string> =>
+  chapterQuotes(chapter).flatMap((quote) => {
+    const year = Option.fromUndefinedOr(workById.get(quote.work)?.year);
+    if (Option.isNone(year)) return [`${chapter.id}: ${quote.work} has no year`];
+    if (year.value > 1890) return [`${chapter.id}: ${quote.work} printed ${year.value}`];
+    return [];
+  });
+
+/** The words of a text: runs of letters, digits and apostrophes. */
+const wordsOf = (text: string): ReadonlyArray<string> =>
+  text.replace(/[\u2018\u2019]/g, "'").match(/[A-Za-z0-9']+/g) ?? [];
+
+/**
+ * Syllables in a word: a number one a digit, an abbreviation in capitals one a letter, any other word its groups of
+ * vowels, less a silent final e or es and ed, and never fewer than one.
+ */
+const syllablesOf = (word: string): number => {
+  if (/\d/.test(word)) return word.replace(/\D/g, '').length;
+  if (/^[A-Z]{2,}$/.test(word)) return word.length;
+  const lower = word.toLowerCase().replace(/[^a-z]/g, '');
+  if (lower.length <= 3) return 1;
+  const stem = lower.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+  return Math.max(1, (stem.match(/[aeiouy]{1,2}/g) ?? []).length);
+};
+
+/** The US school grade of a text by the Flesch-Kincaid formula, its sentences ended by a full stop, ! or ?. */
+const fleschKincaid = (text: string): number => {
+  const words = wordsOf(text);
+  const sentences = text.split(/[.!?]+(?:\s|$)/).filter((sentence) => wordsOf(sentence).length > 0);
+  const syllables = words.reduce((sum, word) => sum + syllablesOf(word), 0);
+  return 0.39 * (words.length / sentences.length) + 11.8 * (syllables / words.length) - 15.59;
+};
+
+/** A chapter's own words, quotations excluded. */
+const ownText = (chapter: StoryChapter) => chapter.lines.map((line) => line.text).join(' ');
+
+/** A chapter whose own words are fewer than 40 or more than 90, or read above the eighth grade. */
+const plainProblems = (chapter: StoryChapter): ReadonlyArray<string> => {
+  const text = ownText(chapter);
+  const count = wordsOf(text).length;
+  const grade = fleschKincaid(text);
+  return [
+    ...[`${chapter.id}: ${count} words`].filter(() => count < 40 || count > 90),
+    ...[`${chapter.id}: grade ${grade.toFixed(1)}`].filter(() => grade > 8),
+  ];
+};
+
+const lightable = new Set([...linkable, ...toCome.map((event) => event.id)]);
+
+/** A record a chapter lights that does not exist, and each period or chart-element group no chapter lights. */
+const coverageProblems = (chapters: ReadonlyArray<StoryChapter>): ReadonlyArray<string> => {
+  const lit = new Set(chapters.flatMap((chapter) => chapter.lights));
+  const groups = new Set(
+    chartElements.filter((element) => lit.has(element.id)).map((element) => element.group),
+  );
+  return [
+    ...chapters.flatMap((chapter) =>
+      chapter.lights.filter((id) => !lightable.has(id)).map((id) => `${chapter.id} -> ${id}`),
+    ),
+    ...periods.filter((period) => !lit.has(period.id)).map((period) => `period ${period.id} unlit`),
+    ...[...new Set(chartElements.map((element) => element.group))]
+      .filter((group) => !groups.has(group))
+      .map((group) => `group ${group} unlit`),
+  ];
+};
+
+describe('the story, oldest first', () => {
+  test('every chapter is what its schema says, with no key the schema does not declare', () => {
+    expect(
+      story
+        .filter((chapter) => Exit.isFailure(decodeChapter(chapter)))
+        .map((chapter) => chapter.id),
+    ).toEqual([]);
+  });
+
+  test('ids are unique among the chapters', () => {
+    const ids = story.map((chapter) => chapter.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  test.each(story.map((chapter) => [chapter.id, chapter] as const))(
+    '%s: every quotation is word for word in its paragraph, every Scripture in the KJV',
+    (_, chapter) => {
+      expect([
+        ...chapterQuotes(chapter).flatMap(over.quoteProblems),
+        ...chapterScriptures(chapter).flatMap(over.scriptureProblems),
+      ]).toEqual([]);
+    },
+  );
+
+  test('every chapter quotes a source, and every why is tied to a quotation or Scripture', () => {
+    expect(groundProblems(story)).toEqual([]);
+  });
+
+  test('every record a chapter lights exists, and every period and chart-element group is lit', () => {
+    expect(coverageProblems(story)).toEqual([]);
+  });
+
+  test('before the earth first with no year, then by start year, to 1844 and no later', () => {
+    expect(storyOrderProblems(story)).toEqual([]);
+    expect(
+      story.flatMap((chapter) => storyLaterYears(chapter).map((year) => `${chapter.id}: ${year}`)),
+    ).toEqual([]);
+  });
+
+  test('every work a chapter quotes was printed by 1890', () => {
+    expect(story.flatMap(lateWorks)).toEqual([]);
+  });
+
+  test('each chapter says it in 40 to 90 words of our own, at or below the eighth grade', () => {
+    expect(story.flatMap(plainProblems)).toEqual([]);
+  });
+});
+
+describe('the law over the story', () => {
+  const [first, second] = story;
+  const dated = story.filter((chapter) => Option.isSome(Option.fromUndefinedOr(chapter.at)));
+  const last = dated.at(-1);
+
+  test('a chapter out of order, undated after a dated one, or after 1844 is caught', () => {
+    expect(first && second && last).toBeTruthy();
+    if (!first || !second || !last) return;
+    expect(storyOrderProblems([...dated, first])).toContain(
+      `${first.id}: undated after a dated chapter`,
+    );
+    expect(storyOrderProblems([last, ...dated.slice(0, 1)])).toContain(
+      `${dated[0]?.id}: starts before the chapter ahead of it`,
+    );
+    const late = { ...last, at: { start: { year: 1845, era: 'AD' as const } } };
+    expect(storyOrderProblems([...dated, late])).toContain(`${last.id}: a year after 1844`);
+    expect(storyOrderProblems(dated.slice(0, -2))).toContain(
+      'the last dated chapter is not at 1844',
+    );
+    expect(storyLaterYears({ ...last, title: 'In 1901' })).toEqual(['1901']);
+  });
+
+  test('a why with no source, a chapter with none, an unlit period and a missing record are caught', () => {
+    expect(first).toBeTruthy();
+    if (!first) return;
+    const bare = { kind: 'why' as const, text: 'Because.', quotes: [], scriptures: [] };
+    expect(groundProblems([{ ...first, lines: [bare] }])).toEqual([
+      `${first.id}: no quotation or Scripture`,
+      `${first.id}: why with no source: Because.`,
+    ]);
+    const unlit = periods[0]?.id ?? '';
+    expect(
+      coverageProblems(
+        story.map((chapter) => ({
+          ...chapter,
+          lights: chapter.lights.filter((id) => id !== unlit),
+        })),
+      ),
+    ).toEqual([`period ${unlit} unlit`]);
+    expect(coverageProblems([{ ...first, lights: ['no-such'] }])).toContain(
+      `${first.id} -> no-such`,
+    );
+  });
+
+  test('a work printed after 1890 or with no year is caught', () => {
+    expect(first).toBeTruthy();
+    if (!first) return;
+    const quote = { work: 'dar', ref: 'DAR 354.2', by: 'Uriah Smith', text: 'probe' };
+    const undated = { ...quote, work: 'ew' };
+    const line = { kind: 'what' as const, text: 'probe', quotes: [quote, undated], scriptures: [] };
+    expect(lateWorks({ ...first, lines: [line] })).toEqual([
+      `${first.id}: dar printed 1897`,
+      `${first.id}: ew has no year`,
+    ]);
+  });
+
+  test('the grade rises with long sentences and long words, and the word bounds hold', () => {
+    expect(fleschKincaid('God made the earth. He saw that it was good.')).toBeLessThan(2);
+    expect(
+      fleschKincaid(
+        'The indisputable chronological demonstration necessitates comprehensive consideration of interpretative methodology.',
+      ),
+    ).toBeGreaterThan(12);
+    expect(syllablesOf('Babylon')).toBe(3);
+    expect(syllablesOf('1844')).toBe(4);
+    expect(first && plainProblems({ ...first, lines: first.lines.slice(0, 1) })).toEqual([
+      `${first?.id}: ${wordsOf(first?.lines[0]?.text ?? '').length} words`,
+    ]);
+  });
 });

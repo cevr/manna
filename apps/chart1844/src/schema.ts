@@ -332,3 +332,36 @@ export const Question = Schema.Struct({
   depth: Depth,
 });
 export type Question = typeof Question.Type;
+
+/**
+ * One step of the story's own words: what happened or what a symbol or time stands for (`what`), or why God gave
+ * it in the controversy between Christ and Satan (`why`), with the quotations and Scriptures that say so.
+ */
+export const StoryLine = Schema.Struct({
+  kind: Schema.Literals(['what', 'why']),
+  text: Schema.String.check(Schema.isNonEmpty()),
+  quotes: Schema.Array(Quote),
+  scriptures: Schema.Array(Scripture),
+});
+export type StoryLine = typeof StoryLine.Type;
+
+/** Where a chapter of the story stands in time: the year it begins at and, for a span, the year it reaches. */
+export const StoryAt = Schema.Struct({
+  start: ElementYear,
+  end: Schema.optionalKey(ElementYear),
+});
+export type StoryAt = typeof StoryAt.Type;
+
+/**
+ * A chapter of the story the page tells from oldest to youngest: its words in `lines`, the records it lights on
+ * the chart (periods, witnesses, chart elements, events to come) in `lights`, and where it stands in time. A
+ * chapter before the creation of the earth has no `at`: the page reckons no time before creation.
+ */
+export const StoryChapter = Schema.Struct({
+  id: Schema.String,
+  title: Schema.String,
+  at: Schema.optionalKey(StoryAt),
+  lights: Schema.Array(Schema.String),
+  lines: Schema.Array(StoryLine).check(Schema.isMinLength(1)),
+});
+export type StoryChapter = typeof StoryChapter.Type;
