@@ -11,6 +11,60 @@ A reading names each syllable's note as the page prints it: `F-G` two notes
 beamed or slurred under one syllable, `F~G` a printed slur, `F.` a dotted
 note.
 
+## Losses of the cut at sounded vowel pairs
+
+A word counted in more syllables than its plain vowel groups (be-yond,
+roy-al, joy-ous, Is-ra-el, sci-ence, Mes-si-ah, re-ly-ing, un-dy-ing) is now
+cut at the vowel pair the page prints apart (`splitGroups` in
+`src/syllables.ts`). Before, it printed whole or in one piece fewer than it
+was counted, so the line had a syllable too few and a neighbour held its note.
+The cut moves 91 lines in 58 hymns (59 hymn files). Its implementor read 47
+against the page: 44 drawn from the moved lines (seed 20261225, one per
+hymn, with 229:1:5 drawn but unreadable because its MIDI is not the printed tune) and 3
+beside them. Of those 47:
+
+- 28 are now laid as printed that were not; 16 of them are pinned in `HELD`.
+- 7 are on the same notes as before, with the page's hyphen now printed.
+- 9 are wrong both ways (below).
+- 3 are lost (`LOST`); 1 of them was in the draw.
+
+Those 47 lines are all that were read; the other moved lines are unread. No
+stanza falls a level. 115 stanzas 1 and 4, 189 stanza 3 and 194 stanza 3 rise
+from chords per line to chords on syllables.
+
+- 189 stanza 3 lines 1-2 (`LOST`): page Ev F., ery F, need G, His F, hand
+  D, sup F, ply G, ing Bb; Ev A., ery G, good F, in G, Him A, I C, see Bb.
+  With re-ly-ing in line 3 now cut in three, the compile sings Every in one,
+  twice, and lays both lines a note early. The notes it gives stanza 3 end on
+  to's C, without me's Bb (line 4), so the right count leaves the stanza a
+  note short. Cause: a MIDI note missing.
+- 194 stanza 3 line 7 (`LOST`): page By C, His A-Bb, time C, less D, pres
+  Bb, ence G-A, prov Bb, ing C. Line 5's be-yond is now cut in two, so line 5
+  is laid as printed. But line 6 holds Hu over the five-note run A-G-F-G-A
+  (the page has Hu A-G, man F-G, life A), and lines 7 and 8 fall a note late.
+  Cause: a melisma laid on another syllable.
+- Wrong both ways, as each was read:
+  - 102:2:4: head sings Is-ra-el in three, where the page has Is-rael on
+    C-Bb-A and F.
+  - 149:1:1: Da F-E-F where the page has Da F-E and vid's F-G.
+  - 168:2:7: un-hur-ry-ing in four; the page sings un-hur-rying in three.
+  - 194:3:8: Peo A-G, ple F-G; base holds Peo over A-G-F.
+  - 211:2:6: listed below.
+  - 231:1:5: roy-al splen-dor with al C, splen B; the page has al C-B,
+    splen C.
+  - 273:4:3: yond G-F, the E; the page has yond G, the F-E.
+  - 451:2:3: joy A, ous F-D-C; the page has joy A-F, ous D-C.
+  - 612:1:5: the held over E-A; the page has the E, roy A, al E.
+- Words sung both ways, left as they were: every, heaven, power, glorious,
+  heavenly, given, blessed (429:2:8), our and hour. Grouped by word, the
+  lines that count one syllable more or fewer than stanza 1's same line are
+  mostly every (41), heaven (37), power (28), glorious and heavenly (16
+  each). For these words, a rule that took the line count from the other
+  stanzas whose words are certain lost HELD 76:2:3 and 446:1:4. Under it,
+  flick-er-ing is sung in two where the other stanzas hold a melisma on
+  that note. So the line count of the other stanzas does not tell the two
+  ways apart, and the page's hyphens are not in the source text.
+
 ## Losses of the held "-ed" price
 
 Pricing an unmarked "-ed" sung on its own note as the hold of that note,
@@ -41,7 +95,8 @@ are all that were read; the other moved lines are unread.
 - 194 stanza 3 drops from chords on syllables to chords per line: one
   syllable now shares its note inside its word, so the stanza's notes per
   syllable pass the line level's bound (78 over 59, against 1.3). Its line 7
-  is laid as the page prints it.
+  is laid as the page prints it. (The cut at sounded vowel pairs raises the
+  stanza again and loses line 7: below.)
 
 208 stanza 3 rises the other way, from words alone to chords per line: one
 fewer syllable shares a note across words.
@@ -64,13 +119,12 @@ Causes: (a) a word counted short of the page; (b) a slur tail or a line's last n
 - 149 stanza 2 line 6 (d): Lived D, on D, earth C dotted, our A, Sav A-G, ior F-E, ho-ly F~F; main Lived D-C and the rest late; head right to our, then Sav A-G-F, ior E (L5 low-ly A A: head right, main wrong)
 - 153 stanza 2 line 1 (d): with A, Thy F#, blood F#~E slur, O E, pened F#, wide G, the B, gate A, to G, God G~F#; main held with A-F#, Thy F#, blood E; head blood F# and O on blood's E, pened E-F#, from wide right
 - 161 stanza 1 line 4 (b): None D, its D-C, lines Bb, of D, woe C, can Bb, trace Bb~A slur, then L5 None on D; head right but for trace's A, which both lay as L5's None (L3 an C, guished Bb, face A: head right, main wrong)
-- 170 stanza 1 line 3 (a): Is-ra-el in three (F G A half); both count Israel in two (main Is F, rael G, In on A; head His C-F, Is G, rael A); L4 In D, to C, joy Bb, from A, sad G, ness F: head right, main a note late
 - 171 stanza 1 line 5 (d): An G-F eighths, gels G-Ab eighths, in G, bright G, rai F, ment Eb, Rolled Ab; main a note early from gels (Rolled Eb-Ab); head An G-F-G, gels Ab, then right from in (L6 right at head)
 - 174 stanza 2 line 2 (d): hold C#~B slur, the A, Lord G#~A, of B, glo A~G#, ry F#, crowned E half; both lay hold C#, the B-A; from Lord the head is right, main ry G#, crowned F#-E
 - 182 stanza 4 line 3 (d): Till D, in G, the A, end B, His D, love D~C, a B~A, dored G dotted half, Shall G; main right to His, then love D-C-B-A, a G, dored G-G; head two notes late from Till (L2 He on rules's G); L2 also wrong both (page world F~E, His D~C; main world F-E-D)
 - 198 stanza 3 line 1 (d): Long G, my G., im A, pris B., oned D, spir C~E, it F#~A, lay G; main right to pris, then oned D-C-E, spir F#, it A; head my G-A, im B, pris D, oned C-E
 - 198 stanza 3 line 2 (d): Fast D, bound C~A~F#~D slur, in G, sin G~A slur...; main bound C, in A-F#-D; head bound C-A-F#, in D (line 1 already off: page pris B., oned D, spir C~E, it F#~A)
-- 211 stanza 2 line 6 (a): Shall A, the F#, true B, Mes A-G eighths, si F#, ah E, see D (Mes-si-ah in three); both count Messiah in two (head the F#-B, true A-G; main a note late); L5 Deeply wailing: head right, main a note late
+- 211 stanza 2 line 6 (d): Shall A, the F#, true B, Mes A-G eighths, si F#, ah E, see D (Mes-si-ah in three); both hold the over F#-B (head, Messiah now cut in three: true A, Mes G, si F#, ah E; main true A-G, Mes F#, siah E); L5 Deeply wailing: head right, main a note late
 - 255 stanza 4 line 2 (c): bid G-F-E slur, ding A, ev G, ery E, storm C, is E, stilled D whole, Or B; both lay bid G, ding E (the MIDI melody lacks the F); main is E-D-stilled one off, head stilled E and Or on the whole D, so L3 runs a note late (L3 also wrong on main: la D~C, tion A)
 - 259 stanza 2 line 2 (d): In D, the D, name G., of G, Christ C~B, to A~G, sup A; main a note late (In on name's G); head of G-C-B, Christ A, to G (L1 breth-ren used to gath-er: head right, main held used G-E)
 - 276 stanza 3 line 3 (d): Here A, we A, drink of A-G eighths, joy F, un G, mea A held over Bb, sured G; main sured on Bb (Life G), head un G-A, mea Bb; L4 Life A., re G, deemed F-G, from A: head right, main a note early

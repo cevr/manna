@@ -1802,15 +1802,289 @@ export const HELD: ReadonlyArray<Underlay> = [
     ],
     pieces: [['reply:', 1, 15552]],
   },
+  {
+    hymn: 170,
+    part: 1,
+    line: 3,
+    page: `${ENGRAVING}170.png`,
+    words: [
+      ['God', 3648],
+      ['has', 3744],
+      ['brought', 3840],
+      ['His', 3936],
+      ['Israel', 4032],
+    ],
+    pieces: [
+      ['Israel', 1, 4128],
+      ['Israel', 2, 4224],
+    ],
+  },
+  {
+    hymn: 67,
+    part: 1,
+    line: 8,
+    page: `${ENGRAVING}067.png`,
+    words: [
+      ['Your', 7584],
+      ['chosen', 7680],
+      ['Israel.', 7872],
+    ],
+    pieces: [
+      ['chosen', 1, 7776],
+      ['Israel.', 1, 7968],
+      ['Israel.', 2, 8064],
+    ],
+  },
+  {
+    hymn: 145,
+    part: 1,
+    line: 5,
+    page: `${ENGRAVING}145.png`,
+    words: [
+      ['Branch', 4608],
+      ['of', 4704],
+      ['royal', 4800],
+      ["David's", 4992],
+      ['stem', 5184],
+    ],
+    pieces: [
+      ['royal', 1, 4896],
+      ["David's", 1, 5088],
+    ],
+  },
+  {
+    hymn: 148,
+    part: 1,
+    line: 2,
+    page: `${ENGRAVING}148.png`,
+    words: [
+      ['Beyond', 2496],
+      ['all', 2784],
+      ['thought', 2880],
+      ['and', 3072],
+      ['fantasy,', 3168],
+    ],
+    pieces: [
+      ['Beyond', 1, 2592],
+      ['fantasy,', 1, 3360],
+      ['fantasy,', 2, 3456],
+    ],
+  },
+  {
+    hymn: 169,
+    part: 2,
+    line: 8,
+    page: `${ENGRAVING}169.png`,
+    words: [
+      ['Thanks', 13440],
+      ['and', 13536],
+      ['praise', 13632],
+      ['undying.', 13728],
+    ],
+    pieces: [
+      ['undying.', 1, 13824],
+      ['undying.', 2, 14016],
+    ],
+  },
+  {
+    hymn: 170,
+    part: 2,
+    line: 8,
+    page: `${ENGRAVING}170.png`,
+    words: [
+      ['Laud', 15360],
+      ['and', 15552],
+      ['praise', 15744],
+      ['undying.', 15840],
+    ],
+    pieces: [
+      ['undying.', 1, 15936],
+      ['undying.', 2, 16128],
+    ],
+  },
+  {
+    hymn: 216,
+    part: 2,
+    line: 5,
+    page: `${ENGRAVING}216.png`,
+    words: [
+      ['To', 10272],
+      ['their', 10344],
+      ['home', 10368],
+      ['beyond', 10440],
+      ['the', 10536],
+      ['skies,', 10560],
+    ],
+    pieces: [['beyond', 1, 10464]],
+  },
+  {
+    hymn: 230,
+    part: 1,
+    line: 5,
+    page: `${ENGRAVING}230.png`,
+    words: [
+      ['Thou', 6816],
+      ['art', 6912],
+      ['the', 7008],
+      ['King', 7104],
+      ['of', 7200],
+      ['Israel,', 7296],
+    ],
+    pieces: [
+      ['Israel,', 1, 7392],
+      ['Israel,', 2, 7488],
+    ],
+  },
+  {
+    hymn: 271,
+    part: 1,
+    line: 3,
+    page: `${ENGRAVING}271.png`,
+    words: [
+      ['Beyond', 6528],
+      ['the', 6816],
+      ['sacred', 6912],
+      ['page', 7104],
+      ['I', 7296],
+      ['seek', 7488],
+      ['Thee,', 7584],
+      ['Lord;', 7680],
+    ],
+    pieces: [
+      ['Beyond', 1, 6720],
+      ['sacred', 1, 7008],
+    ],
+  },
+  {
+    hymn: 344,
+    part: 3,
+    line: 1,
+    page: `${ENGRAVING}344.png`,
+    words: [
+      ['Beyond', 7968],
+      ['my', 8160],
+      ['highest', 8256],
+      ['joy', 8448],
+    ],
+    pieces: [
+      ['Beyond', 1, 8064],
+      ['highest', 1, 8352],
+    ],
+  },
+  {
+    hymn: 389,
+    part: 1,
+    line: 5,
+    page: `${ENGRAVING}389.png`,
+    words: [
+      ['With', 3456],
+      ['Thy', 3504],
+      ['joyous', 3552],
+      ['sunshine', 3744],
+      ['blest,', 3841],
+    ],
+    pieces: [
+      ['joyous', 1, 3648],
+      ['sunshine', 1, 3792],
+    ],
+  },
+  {
+    hymn: 409,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}409.png`,
+    words: [
+      ['It', 9600],
+      ['looks', 9696],
+      ['beyond', 9792],
+      ['this', 9984],
+      ['scene', 10080],
+      ['of', 10176],
+      ['strife;', 10272],
+    ],
+    pieces: [['beyond', 1, 9888]],
+  },
+  {
+    hymn: 577,
+    part: 4,
+    line: 3,
+    page: `${ENGRAVING}577.png`,
+    words: [
+      ['Glorious,', 23424],
+      ['bright,', 23616],
+      ['and', 23712],
+      ['joyous,', 23808],
+    ],
+    pieces: [
+      ['Glorious,', 1, 23568],
+      ['joyous,', 1, 24000],
+    ],
+  },
+  {
+    hymn: 591,
+    part: 3,
+    line: 2,
+    page: `${ENGRAVING}591.png`,
+    words: [
+      ['May', 11520],
+      ['we', 11616],
+      ['loyal', 11712],
+      ['to', 11904],
+      ['Him', 12000],
+      ['be;', 12096],
+    ],
+    pieces: [['loyal', 1, 11808]],
+  },
+  {
+    hymn: 601,
+    part: 2,
+    line: 2,
+    page: `${ENGRAVING}601.png`,
+    words: [
+      ['On', 6816],
+      ['our', 6888],
+      ['voyage', 6912],
+      ['all', 7008],
+      ['passed', 7104],
+      ['by?', 7200],
+    ],
+    pieces: [['voyage', 1, 6984]],
+  },
+  {
+    hymn: 626,
+    part: 4,
+    line: 1,
+    page: `${ENGRAVING}626.png`,
+    words: [
+      ["There's", 21024],
+      ['a', 21072],
+      ['rest', 21120],
+      ['beyond,', 21216],
+      ["there's", 21408],
+      ['relief', 21456],
+      ['from', 21552],
+      ['every', 21600],
+      ['care,', 21696],
+    ],
+    pieces: [
+      ['beyond,', 1, 21312],
+      ['relief', 1, 21504],
+      ['every', 1, 21648],
+    ],
+  },
 ];
 
 /**
- * Lines the compile laid as the page does until a held "-ed" sung on its own
- * note was priced as the hold (hc-ed): each now lays a syllable off the page,
- * the page's reading pinned here. 412:4:2 takes line 1's slur tail once line
- * 1 is laid right; 392:4:2 breaks an even tie between holding sin's slur and
- * holding "and" the other way; 440:2:6 takes the A that ends line 5 once
- * "loved" holds one note fewer.
+ * Lines the compile laid as the page does until a change to the aligner or
+ * the counts: each now lays a syllable off the page, the page's reading
+ * pinned here. Of the held "-ed" sung on its own note priced as the hold
+ * (hc-ed): 412:4:2 takes line 1's slur tail once line 1 is laid right;
+ * 392:4:2 breaks an even tie between holding sin's slur and holding "and"
+ * the other way; 440:2:6 takes the A that ends line 5 once "loved" holds one
+ * note fewer. Of the cut at sounded vowel pairs (hc-short): 189:3:1-2 sing
+ * Every in one once re-ly-ing is cut in three, since the stanza's notes end
+ * before its last word's Bb; 194:3:7 falls a note late once be-yond in line 5
+ * is cut in two, line 6 holding Hu over its five-note run.
  */
 export const LOST: ReadonlyArray<Underlay> = [
   {
@@ -1860,6 +2134,57 @@ export const LOST: ReadonlyArray<Underlay> = [
     pieces: [
       ['never', 1, 13920],
       ['again.', 1, 14208],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 3,
+    line: 1,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['Every', 14208],
+      ['need', 14400],
+      ['His', 14448],
+      ['hand', 14496],
+      ['supplying,', 14544],
+    ],
+    pieces: [
+      ['Every', 1, 14352],
+      ['supplying,', 1, 14592],
+      ['supplying,', 2, 14784],
+    ],
+  },
+  {
+    hymn: 189,
+    part: 3,
+    line: 2,
+    page: `${ENGRAVING}189.png`,
+    words: [
+      ['Every', 14976],
+      ['good', 15168],
+      ['in', 15216],
+      ['Him', 15264],
+      ['I', 15312],
+      ['see;', 15360],
+    ],
+    pieces: [['Every', 1, 15120]],
+  },
+  {
+    hymn: 194,
+    part: 3,
+    line: 7,
+    page: `${ENGRAVING}194.png`,
+    words: [
+      ['By', 18816],
+      ['His', 18912],
+      ['timeless', 19008],
+      ['presence', 19200],
+      ['proving', 19392],
+    ],
+    pieces: [
+      ['timeless', 1, 19104],
+      ['presence', 1, 19296],
+      ['proving', 1, 19488],
     ],
   },
 ];
