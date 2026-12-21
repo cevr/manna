@@ -65,6 +65,10 @@ const scratch = `${Bun.env['TMPDIR'] ?? '/tmp'}/one3-hy-chord-rows`;
 const NOTICE = 'No chords for this hymn yet.';
 const HINT = 'Shows how to play it';
 const MIDDLE = 201;
+/** Hymn 100's move at rest, as the store keeps it. */
+const STILL = '{"transpose":0,"capo":0}';
+/** Where a press on Done lands from its middle: past its word (about 40 by 19 points) and inside v2's 12-point slop. */
+const SLOP_AT = { x: 28, y: 14 };
 
 const hex = (c: string): Rgb => [
   Number.parseInt(c.slice(1, 3), 16),
@@ -241,14 +245,19 @@ type Kit = ReturnType<typeof kit>;
 
 /** F9: chords off, the guitar head no element of its own; its tap turns chords on for every hymn. */
 async function guitarHead(k: Kit) {
-  await k.stored({ chords: 'false' });
+  await k.stored({ chords: 'false', 'move.100': STILL });
   await k.hymn(100);
   let ns = await k.all();
   const before = chordButtons(ns).length;
   const head = ns.find((n) => n.identifier === 'guitar-head')?.rect;
   const [hx, hy] = centre(head ?? { x: 0, y: 0, width: 0, height: 0 });
   const hit = await k.at(hx, hy);
-  await k.press(find(ns, 'Key', 'Button')?.rect, 0.3, 0.6);
+  const keyRect = find(ns, 'Key', 'Button')?.rect;
+  const told = ns.filter(
+    (n) =>
+      (n.label ?? '') !== '' && n.label !== 'Key' && keyRect !== undefined && inside(keyRect, n),
+  );
+  await k.press(keyRect, 0.3, 0.6);
   if (await k.until((n) => n.label === 'Capo' && n.type === 'Slider', 1500)) {
     await k.press(find(await k.all(), 'Key', 'Button')?.rect, 0.3, 0.6);
     await Bun.sleep(1200);
@@ -264,9 +273,10 @@ async function guitarHead(k: Kit) {
       head !== undefined &&
       hit.label === 'Key' &&
       hit.type === 'Button' &&
+      told.length === 0 &&
       on100 > 10 &&
       on3 > 5,
-    `chords set off in the store; chords before ${before}; hit test at the head ${hit.type} "${hit.label}"; after the tap hymn 100 ${on100} chords, hymn 3 ${on3}`,
+    `chords set off in the store; chords before ${before}; hit test at the head ${hit.type} "${hit.label}", elements in the key button ${told.map((n) => `${n.type} "${n.label}"`).join(', ') || 'none'}; after the tap hymn 100 ${on100} chords, hymn 3 ${on3}`,
   );
 }
 
@@ -326,7 +336,8 @@ async function playedSheet(k: Kit) {
 /** F12: Done pressed in its slop closing the sheet; a chord link naming no chord. */
 async function doneChecks(k: Kit, done: Node | undefined) {
   const r = done?.rect ?? { x: 0, y: 0, width: 0, height: 0 };
-  await drifted(k.drive, r.x + 5, r.y + 5);
+  const [mx, my] = centre(r);
+  await drifted(k.drive, mx - SLOP_AT.x, my - SLOP_AT.y);
   await Bun.sleep(1200);
   const after = await k.all();
   const left = find(after, 'Sheet Grabber') !== undefined;
@@ -340,7 +351,7 @@ async function doneChecks(k: Kit, done: Node | undefined) {
       find(after, 'Great Is Thy Faithfulness') !== undefined &&
       none !== undefined &&
       noneDone !== undefined,
-    `pressed at ${Math.round(r.x + 5)},${Math.round(r.y + 5)} of Done ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}: sheet ${left ? 'still up' : 'closed'}; no-chord sheet ${none ? 'says No chord' : 'none'}`,
+    `pressed at ${Math.round(mx - SLOP_AT.x)},${Math.round(my - SLOP_AT.y)} of Done ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}: sheet ${left ? 'still up' : 'closed'}; no-chord sheet ${none ? 'says No chord' : 'none'}`,
   );
   if (noneDone) await k.press(noneDone.rect, 0.5, 0.5);
 }
@@ -570,7 +581,7 @@ async function recordingKey(k: Kit) {
       .catch(() => undefined);
     await server.stop();
   }
-  await k.stored({ 'move.100': '{"transpose":0,"capo":0}' });
+  await k.stored({ 'move.100': STILL });
 }
 
 /** F7's touch: a chord held 1.8 s on the playing hymn, its follow held so the page stands still. */
@@ -696,4 +707,5 @@ export async function chordRowsChecks(d: IosDrive) {
   await $`xcrun simctl ui ${d.udid} content_size large`.nothrow().quiet();
   await d.open();
   for (const [name, check] of checks) if (only === undefined || only.includes(name)) await check(k);
+  await k.stored({ 'move.100': STILL });
 }
