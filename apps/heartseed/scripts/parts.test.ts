@@ -22,7 +22,7 @@ import { join } from 'node:path';
 const APP = join(import.meta.dir, '..');
 const PRELOAD = './src/test/setup.ts';
 /** The folders that hold unit tests. */
-const ROOTS = ['src', 'scripts', 'vite', 'infra'] as const;
+const ROOTS = ['src', 'scripts', 'vite', 'infra', 'tools'] as const;
 
 /** A name bun's runner takes for a test file. */
 const TEST_NAME = /(?:\.test|_test|\.spec|_spec)\.[cm]?[jt]sx?$/;
