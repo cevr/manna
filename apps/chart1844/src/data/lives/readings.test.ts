@@ -66,6 +66,7 @@ describe('a reading gives a figure its own quotes or verses print, by a reader w
 
   test('a reader who wrote none of its quotes is a problem', () => {
     expect(readingProblems('league', reading({ by: 'William Miller' }))).toEqual([
+      'league: the year B.C. of the league reads 161, printed in none of its quotes or verses',
       'league: William Miller reads the year B.C. of the league, but no quote or verse of the reading is theirs',
     ]);
   });
@@ -81,7 +82,43 @@ describe('a reading gives a figure its own quotes or verses print, by a reader w
           scriptures: [{ ref: 'Genesis 5:33', text: 'And Noah was five hundred years old' }],
         }),
       ),
-    ).toHaveLength(1);
+    ).toHaveLength(2);
+  });
+
+  test("a figure only another's words print is not its reader's (R8)", () => {
+    expect(
+      readingProblems(
+        'abraham',
+        reading({
+          figure: "Terah's age at the birth of Abram",
+          axis: 130,
+          reads: 60,
+          by: 'Genesis 11:26, read plainly',
+          quotes: [
+            { work: 'asc', ref: 'ASC 51.1', by: 'Sylvester Bliss', text: 'sixty years subsequent' },
+          ],
+          scriptures: [{ ref: 'Genesis 11:26', text: 'And Terah lived seventy years' }],
+        }),
+      ),
+    ).toEqual([
+      "abraham: Terah's age at the birth of Abram reads 60, printed in none of its quotes or verses",
+    ]);
+  });
+
+  test('a figure the axis already has is no other reading (R9)', () => {
+    expect(
+      readingProblems(
+        'eber',
+        reading({
+          figure: "Eber's years after the birth of Peleg",
+          axis: 430,
+          reads: 430,
+          by: 'Genesis 11:17, read plainly',
+          quotes: [],
+          scriptures: [{ ref: 'Genesis 11:17', text: 'four hundred and thirty years' }],
+        }),
+      ),
+    ).toEqual(["eber: Eber's years after the birth of Peleg reads 430, the axis's own figure"]);
   });
 
   test('every reading of the lives, the rows of the table, the events and the landmarks', () => {

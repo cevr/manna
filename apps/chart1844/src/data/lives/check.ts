@@ -102,24 +102,32 @@ export const printsYear = (
 };
 
 /**
- * What is wrong with a reading: its figure printed, as a whole number in figures or in words, in none of its own
- * quotes or verses; or its reader not the author of one of its quotes (a verse read plainly: not one of its verses).
+ * What is wrong with a reading: its figure the axis's own, or printed, as a whole number in figures or in words, in
+ * none of its reader's own words (the quotes its reader wrote, or the verse it reads plainly); or its reader not the
+ * author of one of its quotes (a verse read plainly: not one of its verses).
  */
 export const readingProblems = (label: string, reading: Reading): ReadonlyArray<string> => {
-  const printed = [...reading.quotes, ...reading.scriptures].some((each) =>
+  const own: ReadonlyArray<{ readonly text: string }> = Option.match(
+    Option.fromNullishOr(/^(.+), read plainly$/.exec(reading.by)),
+    {
+      onNone: () => reading.quotes.filter((quote) => quote.by === reading.by),
+      onSome: ([, verse]) => reading.scriptures.filter((scripture) => scripture.ref === verse),
+    },
+  );
+  const printed = own.some((each) =>
     numbersIn(each.text).some((figure) => figure.value === reading.reads),
   );
-  const read = Option.match(Option.fromNullishOr(/^(.+), read plainly$/.exec(reading.by)), {
-    onNone: () => reading.quotes.some((quote) => quote.by === reading.by),
-    onSome: ([, verse]) => reading.scriptures.some((scripture) => scripture.ref === verse),
-  });
   return [
+    ...unless(
+      reading.reads !== reading.axis,
+      `${label}: ${reading.figure} reads ${reading.reads}, the axis's own figure`,
+    ),
     ...unless(
       printed,
       `${label}: ${reading.figure} reads ${reading.reads}, printed in none of its quotes or verses`,
     ),
     ...unless(
-      read,
+      own.length > 0,
       `${label}: ${reading.by} reads ${reading.figure}, but no quote or verse of the reading is theirs`,
     ),
   ];
