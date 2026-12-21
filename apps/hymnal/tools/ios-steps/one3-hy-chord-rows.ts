@@ -24,9 +24,10 @@
  * - F19: hymn 181 with chords on says `No chords for this hymn yet.` under
  *   its heading and shows no chord.
  * - F15: with chords off and hymn 100 moved to D, both set in the app's
- *   store (not by the Settings switch), the recording asked for is the
- *   printed key's; with chords on again by the key button's tap it is D's
- *   (silent recordings served from this Mac through the app's test seam,
+ *   store (not by the Settings switch), the recording the player streams
+ *   and plays is the printed key's; with chords on again by the key
+ *   button's tap it is D's, with no fallback notice (silent recordings
+ *   served over HTTPS from this Mac through the app's test seam,
  *   `app-one3/offline/origin.ios.ts`, so nothing sounds).
  * - F7: a chord held 1.8 s on the playing hymn takes no seek, the hymn
  *   playing on: its press marks it touched.
@@ -475,21 +476,42 @@ async function notice(k: Kit) {
 
 /** A silent recording as long as hymn 100's, made once in the scratch folder, so the drive plays nothing aloud. */
 const recording = async () => {
+  await $`mkdir -p ${scratch}`.quiet();
   const path = `${scratch}/silent.mp3`;
   if (!(await Bun.file(path).exists()))
     await $`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=44100:cl=stereo -t 200 -b:a 64k ${path}`.quiet();
   return new Uint8Array(await Bun.file(path).arrayBuffer());
 };
 
-/** The recordings' server: the silent recording at every path, ranged; each path asked kept. */
-const serve = async () => {
+/**
+ * A self-signed certificate for 127.0.0.1, made once in the scratch folder
+ * and trusted by the simulator's keychain: One's audio service streams only
+ * from \`https://\` and \`file://\` URIs, so a plain-HTTP origin's
+ * recording never loads and the player falls back to the printed key.
+ */
+const certificate = async (udid: string) => {
+  const key = `${scratch}/origin-key.pem`;
+  const cert = `${scratch}/origin-cert.pem`;
+  if (!(await Bun.file(cert).exists()))
+    await $`openssl req -x509 -newkey rsa:2048 -nodes -keyout ${key} -out ${cert} -days 30 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1,DNS:localhost -addext extendedKeyUsage=serverAuth -addext basicConstraints=critical,CA:TRUE`.quiet();
+  await $`xcrun simctl keychain ${udid} add-root-cert ${cert}`.quiet();
+  return { key: Bun.file(key), cert: Bun.file(cert) };
+};
+
+/** The recordings' server over HTTPS: the silent recording at every path, ranged; each path the player streams kept, and each the cache saves as `saved <path>`. */
+const serve = async (udid: string) => {
   const real = await recording();
+  const tls = await certificate(udid);
   const asked: string[] = [];
   const server = Bun.serve({
     hostname: '127.0.0.1',
     port: 0,
+    tls,
     fetch: (request) => {
-      asked.push(new URL(request.url).pathname);
+      const path = new URL(request.url).pathname;
+      asked.push(
+        request.headers.get('user-agent')?.startsWith('AppleCoreMedia') ? path : `saved ${path}`,
+      );
       const range = /bytes=(\d+)-(\d+)?/.exec(request.headers.get('range') ?? '');
       const from = Number(range?.[1] ?? 0);
       const last = Math.min(Number(range?.[2] ?? real.length - 1), real.length - 1);
@@ -503,29 +525,33 @@ const serve = async () => {
       });
     },
   });
-  return { asked, origin: `http://127.0.0.1:${server.port}`, stop: () => server.stop(true) };
+  return { asked, origin: `https://127.0.0.1:${server.port}`, stop: () => server.stop(true) };
 };
 
 /** The app's documents folder in the simulator. */
 const documents = async (udid: string) =>
   `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.nothrow().quiet()).stdout.toString().trim()}/Documents`;
 
-/** Hymn 100 played: whether it plays, and the key button's width as it was asked. */
+/** Hymn 100 played: whether it plays, the key button's width as it was asked, and the fallback notice it shows. */
 async function played(k: Kit) {
   await k.hymn(100);
   const shown = Math.round(find(await k.all(), 'Key', 'Button')?.rect?.width ?? 0);
   await k.press(find(await k.all(), 'Play hymn 100', 'Button')?.rect, 0.5, 0.5);
   const playing = await k.until((n) => n.label === 'Pause hymn 100', 15000);
   await Bun.sleep(3000);
+  const notice = (await k.all()).find((n) =>
+    (n.label ?? '').startsWith('Recording in printed key'),
+  );
   return {
     playing: playing !== undefined,
     key: shown,
+    notice: notice?.label ?? 'none',
   };
 }
 
 /** F15 and F7's touch: the recording's key with chords off and on, the move at D; a chord held on the playing hymn. */
 async function recordingKey(k: Kit) {
-  const server = await serve();
+  const server = await serve(k.udid);
   try {
     await k.drive(['close']);
     await $`xcrun simctl uninstall ${k.udid} ${app}`.nothrow().quiet();
@@ -559,19 +585,27 @@ async function recordingKey(k: Kit) {
     };
     const offAsked = between('[off]', '[paused]');
     const onAsked = between('[on]', '[end]');
+    const offStreamed = offAsked.filter((p) => p.startsWith('/'));
+    const onStreamed = onAsked.filter((p) => p.startsWith('/'));
+    const held = [
+      key === 'D',
+      aChords === 0,
+      bChords > 10,
+      a.playing,
+      b.playing,
+      a.key === 44,
+      b.key > 44,
+      a.notice === 'none',
+      b.notice === 'none',
+      offStreamed.includes(printed),
+      !offStreamed.includes(moved),
+      onStreamed.includes(moved),
+      !onStreamed.includes(printed),
+    ];
     k.d.report(
-      "chord-rows F15: with chords off (set in the store, not by the Settings switch) the recording played is the printed key's though the hymn is moved to D; with chords on again (the key button's tap) it is D's",
-      key === 'D' &&
-        aChords === 0 &&
-        bChords > 10 &&
-        a.playing &&
-        b.playing &&
-        a.key === 44 &&
-        b.key > 44 &&
-        offAsked.includes(printed) &&
-        !offAsked.includes(moved) &&
-        onAsked.includes(moved),
-      `first chord with chords on ${key}; chords on the page off ${aChords}, on ${bChords}; off (key button ${a.key} wide): ${a.playing ? 'played' : 'silent'} asked ${offAsked.join(',') || 'nothing'}; on (${b.key} wide): ${b.playing ? 'played' : 'silent'} asked ${onAsked.join(',') || 'nothing'}; printed ${printed} moved ${moved}; all ${server.asked.join(' ')}`,
+      "chord-rows F15: with chords off (set in the store, not by the Settings switch) the recording the player streams and plays is the printed key's though the hymn is moved to D; with chords on again (the key button's tap) it is D's, with no fallback to the printed key",
+      held.every(Boolean),
+      `first chord with chords on ${key}; chords on the page off ${aChords}, on ${bChords}; off (key button ${a.key} wide): ${a.playing ? 'played' : 'silent'}, notice ${a.notice}, streamed ${offStreamed.join(',') || 'nothing'}; on (${b.key} wide): ${b.playing ? 'played' : 'silent'}, notice ${b.notice}, streamed ${onStreamed.join(',') || 'nothing'}; printed ${printed} moved ${moved}; all ${server.asked.join(' ')}`,
     );
     await chordHold(k);
     await k.press(find(await k.all(), 'Pause hymn 100', 'Button')?.rect, 0.5, 0.5);

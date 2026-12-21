@@ -115,7 +115,18 @@ const kit = (d: IosDrive) => {
     }
   };
   const grabber = () => until((n) => n.label === 'Sheet Grabber', 5000);
-  return { d, all, until, press, pan, link, hintOf, grabber };
+  /** The sheet's grabber once the sheet rests at half height: `Half screen` and in the same place on two reads half a second apart. */
+  const settled = async () => {
+    let before = await until((n) => n.label === 'Sheet Grabber' && n.value === 'Half screen', 5000);
+    for (let t = 0; t < 4000 && before?.rect; t += 500) {
+      await Bun.sleep(500);
+      const now = find(await all(), 'Sheet Grabber');
+      if (now?.rect && now.value === 'Half screen' && now.rect.y === before.rect.y) return now;
+      before = now;
+    }
+    return before;
+  };
+  return { d, all, until, press, pan, link, hintOf, grabber, settled };
 };
 
 export async function chordsChecks(d: IosDrive) {
@@ -187,16 +198,31 @@ const expected = three.map((chord) => {
   return { name, fingering, playedAs, label: told(fingering, name, playedAs) };
 });
 
+/**
+ * The sheet raised by a drag of its grabber to the top, once it rests at
+ * half height and 2.5 s more: on the simulator a drag as soon as it comes
+ * to rest moves nothing, and one 2.5 s later raises it. One more drag at
+ * most, each counted with where it left the grabber, so a sheet that needs
+ * two shows in the line.
+ */
+async function raised(k: Kit) {
+  const half = await k.settled();
+  await Bun.sleep(2500);
+  let drags = 0;
+  const moves: string[] = [];
+  for (let grab = half; drags < 2 && grab?.rect && grab.value !== 'Expanded'; drags++) {
+    const from = `${grab.value} at ${Math.round(grab.rect.y)}`;
+    await k.pan(grab.rect, 80 - grab.rect.y - grab.rect.height / 2, 500);
+    grab = find(await k.all(), 'Sheet Grabber');
+    moves.push(`${from} to ${grab?.value ?? 'none'} at ${Math.round(grab?.rect?.y ?? -1)}`);
+  }
+  return { drags, moves };
+}
+
 /** Three chords by link, the sheet raised to full height: each box named, the first frets shown, each dot in the accent where the box puts it. */
 async function threeChecks(k: Kit) {
   await k.link(threeLink);
-  await k.grabber();
-  await Bun.sleep(800);
-  for (let tries = 0; tries < 3; tries++) {
-    const grab = find(await k.all(), 'Sheet Grabber');
-    if (grab?.value === 'Expanded' || !grab?.rect) break;
-    await k.pan(grab.rect, 80 - grab.rect.y - grab.rect.height / 2, 500);
-  }
+  const { drags, moves } = await raised(k);
   const ns = await k.all();
   const full = find(ns, 'Sheet Grabber')?.value ?? 'none';
   const images = expected.map((e) => ns.find((n) => n.type === 'Image' && n.label === e.label));
@@ -229,7 +255,7 @@ async function threeChecks(k: Kit) {
       words.every((w) => w.ink >= 8) &&
       parts.length === 0 &&
       full === 'Expanded',
-    `boxes ${images.map((n) => (n ? 'named' : 'none')).join(' ')} first frets ${words.map((w) => `${w.word} ink ${w.ink}`).join(', ')}; drawing told ${parts.map((n) => n.label).join(' ') || 'none'} sheet ${full}`,
+    `boxes ${images.map((n) => (n ? 'named' : 'none')).join(' ')} first frets ${words.map((w) => `${w.word} ink ${w.ink}`).join(', ')}; drawing told ${parts.map((n) => n.label).join(' ') || 'none'} sheet ${full} after ${drags} drag${drags === 1 ? '' : 's'} (${moves.join('; ')})`,
   );
   const accent = hex(theme.light.accent);
   const dots = expected.flatMap((e, b) => {
