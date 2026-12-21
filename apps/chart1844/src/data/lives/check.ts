@@ -6,7 +6,8 @@ import type { Era, Period, Quote, Scripture } from '../../schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from '../../sources.ts';
 import { works } from '../index.ts';
 import { eraOf } from './axis.ts';
-import type { AxisYear, Reference } from './schema.ts';
+import { numbersIn } from './figures.ts';
+import type { AxisYear, Reading, Reference } from './schema.ts';
 
 /** No problem when the check holds, else the one problem named. */
 export const unless = (holds: boolean, problem: string): ReadonlyArray<string> =>
@@ -98,4 +99,36 @@ export const printsYear = (
       figures.some((figure) => new RegExp(`(^|\\D)${figure}(\\D|$)`).test(quote.text)) ||
       Option.exists(together, (run) => quote.text.replace(/\s/g, '').includes(run)),
   );
+};
+
+/**
+ * What is wrong with a reading: its figure the axis's own, or printed, as a whole number in figures or in words, in
+ * none of its reader's own words (the quotes its reader wrote, or the verse it reads plainly); or its reader not the
+ * author of one of its quotes (a verse read plainly: not one of its verses).
+ */
+export const readingProblems = (label: string, reading: Reading): ReadonlyArray<string> => {
+  const own: ReadonlyArray<{ readonly text: string }> = Option.match(
+    Option.fromNullishOr(/^(.+), read plainly$/.exec(reading.by)),
+    {
+      onNone: () => reading.quotes.filter((quote) => quote.by === reading.by),
+      onSome: ([, verse]) => reading.scriptures.filter((scripture) => scripture.ref === verse),
+    },
+  );
+  const printed = own.some((each) =>
+    numbersIn(each.text).some((figure) => figure.value === reading.reads),
+  );
+  return [
+    ...unless(
+      reading.reads !== reading.axis,
+      `${label}: ${reading.figure} reads ${reading.reads}, the axis's own figure`,
+    ),
+    ...unless(
+      printed,
+      `${label}: ${reading.figure} reads ${reading.reads}, printed in none of its quotes or verses`,
+    ),
+    ...unless(
+      own.length > 0,
+      `${label}: ${reading.by} reads ${reading.figure}, but no quote or verse of the reading is theirs`,
+    ),
+  ];
 };

@@ -85,6 +85,7 @@ export const events: ReadonlyArray<BibleEvent> = [
     at: axis(2084),
     by: MILLER,
     scriptures: [
+      kjv('Genesis 11:26', 'And Terah lived seventy years, and begat Abram'),
       kjv(
         'Genesis 12:4',
         'and Abram [was] seventy and five years old when he departed out of Haran.',
@@ -149,6 +150,12 @@ export const events: ReadonlyArray<BibleEvent> = [
         'MWV1 37',
         MILLER,
         '20.Exode, etc.430 2Exode in Egypt from Abraham to the wilderness-state.25141643',
+      ),
+      cite(
+        'asc',
+        'ASC 59.6',
+        BLISS,
+        'the children of Israel were to go up out from Egypt in the fourth generation. Genesis 15:16. Moses, who led them out, was the fourth in descent from Jacob',
       ),
     ],
     readings: [],
@@ -304,10 +311,14 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'jerusalem-falls',
     name: 'Jerusalem falls and the temple is burned',
-    what: 'Nebuchadnezzar takes Jerusalem in the eleventh year of Zedekiah and burns the temple.',
+    what: 'Jerusalem is smitten in the eleventh year of Zedekiah, the nineteenth of Nebuchadnezzar, and Nebuzaradan, captain of the guard, burns the temple.',
     at: axis(3571),
     by: BLISS,
     scriptures: [
+      kjv(
+        '2 Kings 25:8',
+        'which [is] the nineteenth year of king Nebuchadnezzar king of Babylon, came Nebuzaradan, captain of the guard, a servant of the king of Babylon, unto Jerusalem:',
+      ),
       kjv(
         '2 Kings 25:9',
         "And he burnt the house of the LORD, and the king's house, and all the houses of Jerusalem",
@@ -326,7 +337,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'decree-of-cyrus',
     name: 'The decree of Cyrus',
-    what: 'Cyrus, king of Persia, bids his people go up to Jerusalem and build the house of the LORD.',
+    what: "Cyrus, king of Persia, bids whoever is among the LORD's people go up to Jerusalem and build the house of the LORD.",
     at: axis(3631),
     by: MILLER,
     scriptures: [
@@ -336,7 +347,7 @@ export const events: ReadonlyArray<BibleEvent> = [
       ),
       kjv(
         'Ezra 1:3',
-        'let him go up to Jerusalem, which [is] in Judah, and build the house of the LORD God of Israel',
+        'Who [is there] among you of all his people? his God be with him, and let him go up to Jerusalem, which [is] in Judah, and build the house of the LORD God of Israel',
       ),
     ],
     quotes: [
@@ -640,6 +651,7 @@ export const events: ReadonlyArray<BibleEvent> = [
     at: axis(4253),
     by: 'Review and Herald, April 21, 1851',
     scriptures: [
+      kjv('Revelation 1:1', 'The Revelation of Jesus Christ, which God gave unto him'),
       kjv('Revelation 1:9', 'was in the isle that is called Patmos, for the word of God'),
     ],
     quotes: [

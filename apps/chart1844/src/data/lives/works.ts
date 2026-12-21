@@ -19,7 +19,7 @@ export const livesWorks: ReadonlyArray<Work> = [
     code: 'TBI',
     bookId: 1381,
     title: 'The Biblical Institute',
-    author: 'James White and Uriah Smith',
+    author: 'Uriah Smith',
     voice: 'PIONEER',
     year: 1877,
     yearBasis:
