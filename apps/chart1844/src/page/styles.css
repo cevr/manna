@@ -22,14 +22,14 @@
   --paper-2: #f7f2e5;
   --text: #241e16;
   --text-2: #5d5344;
-  --text-3: #85796a;
+  --text-3: #6b6152;
   --line: #cbbd9f;
   --ink-ink: #241e16;
   --ink-hair: #9c907a;
   --ink-rule: #b1261c;
   --ink-miller: #211b14;
   --ink-snow: #234a80;
-  --ink-later: #77705f;
+  --ink-later: #635c4d;
   --focus: #234a80;
   --serif: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
   --caps: 'IM Fell English SC', 'IM Fell English', Georgia, serif;
@@ -117,6 +117,12 @@ button {
   gap: 12px;
   font-weight: 400;
   min-width: 0;
+  padding: 2px 14px 3px;
+  border: 1px solid var(--ink-ink);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3px color-mix(in srgb, var(--ink-ink) 55%, transparent);
 }
 
 .title-q {
@@ -259,6 +265,128 @@ button {
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0.09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"),
+    radial-gradient(
+      ellipse at 50% 45%,
+      transparent 58%,
+      color-mix(in srgb, var(--ink-ink) 8%, transparent) 100%
+    );
+}
+
+.stage-ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--ink-ink);
+}
+
+.stage-ground svg {
+  display: block;
+}
+
+.chart[data-view='chart'] .stage-ground {
+  visibility: hidden;
+}
+
+.g-fox {
+  fill: color-mix(in srgb, var(--ink-later) 9%, transparent);
+  filter: blur(14px);
+}
+
+.g-rhumb {
+  stroke: color-mix(in srgb, currentColor 13%, transparent);
+  stroke-width: 0.6;
+}
+
+.g-rhumb.g-minor {
+  stroke-dasharray: 3 5;
+}
+
+.g-band {
+  fill: url(#ground-hatch);
+  fill-rule: evenodd;
+}
+
+.g-hatch {
+  stroke: color-mix(in srgb, currentColor 34%, transparent);
+  stroke-width: 0.7;
+}
+
+.g-rule {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 55%, transparent);
+  stroke-width: 0.8;
+}
+
+.g-outer {
+  stroke-width: 1.4;
+}
+
+.g-tick {
+  stroke: color-mix(in srgb, currentColor 55%, transparent);
+  stroke-width: 0.8;
+}
+
+.g-ink {
+  fill: color-mix(in srgb, currentColor 42%, transparent);
+}
+
+.g-paper {
+  fill: var(--paper);
+  stroke: color-mix(in srgb, currentColor 42%, transparent);
+  stroke-width: 0.6;
+}
+
+.g-rose .g-rule {
+  stroke: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.g-north,
+.g-title,
+.g-subtitle,
+.g-scale-text {
+  font-family: var(--serif);
+  fill: var(--text-2);
+  text-anchor: middle;
+}
+
+.g-north {
+  font-size: 14px;
+}
+
+.g-title {
+  font-size: 19px;
+  fill: var(--text);
+}
+
+@media (width < 640px) {
+  .g-title {
+    font-size: 15px;
+  }
+
+  .g-subtitle {
+    font-size: 12px;
+  }
+}
+
+.g-subtitle {
+  font-size: 13px;
+  font-style: italic;
+}
+
+.g-scale-text {
+  font-size: 12px;
+  font-style: italic;
+  text-anchor: start;
+}
+
+.g-card {
+  fill: color-mix(in srgb, var(--paper-2) 82%, transparent);
+  stroke: color-mix(in srgb, currentColor 55%, transparent);
+  stroke-width: 1.2;
 }
 
 .chart[data-mode='Exploring'] .stage {
@@ -274,12 +402,14 @@ button {
 .stage-ink canvas {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: block;
 }
 
 .stage-labels {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -305,26 +435,30 @@ button {
   transition: opacity 0.4s ease;
 }
 
-.lbl-family {
-  font-family: var(--caps);
-  color: var(--text);
-  letter-spacing: 0.01em;
-}
-
-.lbl-chip,
+.lbl-line,
 .lbl-band {
   pointer-events: auto;
   border: 0;
   padding: 0 2px;
   margin: 0;
-  background: transparent;
   cursor: pointer;
-  font-style: italic;
+  text-align: left;
   font-size: var(--lbl-font, 13px);
   line-height: var(--lbl-line, 16px);
 }
 
-.lbl-chip::after,
+.lbl-line {
+  display: block;
+  background: var(--paper);
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+.lbl-row {
+  display: block;
+}
+
+.lbl-line::after,
 .lbl-band::after {
   content: '';
   position: absolute;
@@ -335,50 +469,41 @@ button {
   inset: 0 -3px;
 }
 
-.chart[data-view='plumb'] .lbl-chip::after {
-  inset: -2px -6px;
+.lbl-line[data-hand='snow'] {
+  color: var(--ink-snow);
 }
 
-.lbl-chip[data-hand='miller'],
 .lbl-band[data-hand='miller'] {
   color: var(--ink-miller);
 }
 
-.lbl-chip[data-hand='snow'],
-.lbl-band[data-hand='snow'] {
-  color: var(--ink-snow);
-}
-
-.lbl-chip[data-hand='later'],
 .lbl-band[data-hand='later'] {
   color: var(--ink-later);
-  text-decoration: underline dashed 1px;
-  text-underline-offset: 3px;
+  font-style: italic;
 }
 
-.lbl-chip[data-lit='no'],
+.lbl-line[data-lit='no'],
 .lbl-band[data-lit='no'] {
-  opacity: 0.4;
+  color: var(--text-2);
 }
 
-.lbl-chip[data-selected='yes'],
+.lbl-line[data-selected='yes'],
 .lbl-band[data-selected='yes'] {
-  background: color-mix(in srgb, var(--ink-ink) 10%, transparent);
   outline: 1px solid currentColor;
+  outline-offset: 1px;
 }
 
 .lbl-band {
   min-width: var(--long);
-  font-style: normal;
-  font-family: var(--caps);
-  font-size: calc(var(--lbl-font, 13px) - 1px);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-ink) 30%, transparent);
+  font-size: var(--lbl-font, 13px);
   line-height: var(--band-line, 16px);
-  text-align: left;
   padding: 0 4px;
 }
 
 .lbl-tick {
-  font-size: 12px;
+  font-size: var(--lbl-font, 13px);
   line-height: 16px;
   color: var(--text-2);
   padding-left: 3px;
@@ -397,13 +522,11 @@ button {
   display: block;
   overflow-wrap: anywhere;
   margin-top: 6px;
-  font-family: var(--caps);
   font-style: normal;
   font-size: 13px;
 }
 
 .lbl-year {
-  font-family: var(--caps);
   font-size: 15px;
   color: var(--ink-rule);
 }
@@ -642,8 +765,7 @@ button {
 
 .reader-hand {
   margin: 0;
-  font-family: var(--caps);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-2);
 }
 
@@ -686,7 +808,6 @@ button {
 }
 
 .provenance dt {
-  font-family: var(--caps);
   color: var(--text-2);
 }
 
@@ -697,6 +818,57 @@ button {
 .provenance .note {
   color: var(--text-2);
   font-style: italic;
+}
+
+.reckonings ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.reckon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 8px 6px 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reckon[data-hand='snow'] .reckon-who {
+  color: var(--ink-snow);
+}
+
+.reckon[aria-current='true'] {
+  border-left-color: var(--ink-ink);
+  background: color-mix(in srgb, var(--ink-ink) 7%, transparent);
+}
+
+.reckon-years {
+  white-space: nowrap;
+}
+
+.reckon-printed,
+.reckon-sum {
+  color: var(--text-2);
+}
+
+.reckon-sum {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.reckon-note {
+  margin: 8px 0 12px;
+  font-size: 15px;
+  color: var(--text-2);
 }
 
 .depths {
@@ -711,8 +883,7 @@ button {
   border: 0;
   background: transparent;
   cursor: pointer;
-  font-family: var(--caps);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .depth + .depth {
@@ -781,17 +952,6 @@ button {
 .source a {
   color: var(--ink-snow);
   font-size: 14px;
-}
-
-.deeper {
-  margin-top: 14px;
-  min-height: 40px;
-  width: 100%;
-  border: 1px dashed var(--ink-ink);
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--caps);
-  font-size: 15px;
 }
 
 .index {
@@ -930,6 +1090,10 @@ button {
     white-space: nowrap;
   }
 
+  .title {
+    padding: 1px 8px 2px;
+  }
+
   .title-q {
     font-size: 19px;
   }
@@ -946,10 +1110,6 @@ button {
 
   .controls {
     gap: 5px;
-  }
-
-  .lbl-tick {
-    font-size: 10px;
   }
 
   .chart[data-view='plumb'] .lbl-tick {
@@ -1563,11 +1723,6 @@ button {
 
   .chart[data-end='yes'] .lbl-past {
     display: none;
-  }
-
-  .chart[data-view='plumb'] .lbl-band {
-    font-size: 9.5px;
-    line-height: 11px;
   }
 
   .end-margin blockquote {

@@ -50,7 +50,10 @@ export interface ViewOptions {
   readonly axis?: View;
 }
 
-/** The page's view machine: the opening, the tour's steps 1..`steps`, free exploring, and the turn between views. */
+/**
+ * The page's view machine: free exploring, where every arrival without a step lands and nothing
+ * moves until the reader asks; the opening; the tour's steps 1..`steps`; and the turn between views.
+ */
 export const viewMachine = (options: ViewOptions) => {
   const last = Math.max(1, options.steps);
   const clampStep = (step: number) => Math.min(last, Math.max(1, step));
@@ -61,7 +64,7 @@ export const viewMachine = (options: ViewOptions) => {
   };
   const opening = (): ViewState => {
     if (first > 0) return ViewState.Touring({ view: toured(options.view), step: clampStep(first) });
-    return ViewState.Opening({ view: options.view });
+    return ViewState.Exploring({ view: options.view });
   };
   const initial = opening();
   const land = (mode: typeof Mode.Type, view: View, step: number): ViewState => {

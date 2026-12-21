@@ -1,7 +1,7 @@
 import { Option } from 'effect';
 
 import type { Hand } from './records.ts';
-import { BREAK, END, instant, ticks, type Tick } from './time.ts';
+import { BREAK, END, instant, ticks, TURN, yearLabel, type Tick } from './time.ts';
 import type { Layout, View } from './layout.ts';
 
 /** How a stroke is inked: solid, hatched (a band's fill), dashed (a later hand), dotted, or joined (solid with square ends, one piece of a bent line, so its pieces meet without overlapping). */
@@ -64,15 +64,132 @@ export const knotOf = (placed: Layout): Knot => {
 export const funnelOf = (placed: Layout): number => placed.funnel;
 
 /**
- * How far a line's name and chips may slide along it to stay in sight as the camera moves on:
+ * How far a line's name may slide along it to stay in sight as the camera moves on:
  * to the line's end, but never into the bends before the rule.
  */
 export const slideRoomOf = (placed: Layout, line: Layout['lines'][number]): number =>
-  Math.max(0, Math.min(line.box.a1 - 8, placed.labelLimit) - line.labelBox.a1);
+  Number(placed.view === 'scroll') *
+  Math.max(
+    0,
+    Math.min(line.box.a1 - 8, placed.labelLimit, line.s1 - placed.funnel - 12) - line.labelBox.a1,
+  );
 
 /** How far a line's name slides when the camera's left edge stands at `camA`. */
 export const slideOf = (placed: Layout, line: Layout['lines'][number], camA: number): number =>
   Math.min(slideRoomOf(placed, line), Math.max(0, camA + 10 - line.labelBox.a0));
+
+/** A word on the stage: a line's name and years, a band's name, a year of the ruler, or the words past the rule. */
+export interface Label {
+  readonly key: string;
+  readonly text: string;
+  /** The rows a line's name is set in; one row for every other label. */
+  readonly rows: ReadonlyArray<string>;
+  readonly a: number;
+  readonly c: number;
+  readonly kind: 'line' | 'band' | 'tick' | 'past' | 'year';
+  /** The record a press opens, or '' for words that open nothing. */
+  readonly id: string;
+  /** Whose strokes it lights with: a line's period, a band's element. */
+  readonly owner: string;
+  readonly hand: Hand | '';
+  readonly long: number;
+  readonly title: string;
+  /** How far it may slide along its line to stay in sight. */
+  readonly room: number;
+  /** How thick it stands across the axis. */
+  readonly thick: number;
+}
+
+/** Every label of a layout for the part of the axis in view (shares `from`..`to`), one per line and per band. */
+export const labelsOf = (
+  placed: Layout,
+  from = 0,
+  to = 1,
+  past = { text: '', ref: '' },
+): ReadonlyArray<Label> => {
+  const word = {
+    rows: [],
+    id: '',
+    owner: '',
+    hand: '',
+    long: 0,
+    title: '',
+    room: 0,
+    thick: 0,
+  } as const;
+  return [
+    ...placed.lines.map((line): Label => ({
+      key: `line-${line.family}`,
+      text: line.label,
+      rows: line.labelRows,
+      a: line.labelBox.a0,
+      c: line.labelBox.c0,
+      kind: 'line',
+      id: line.id,
+      owner: line.family,
+      hand: line.hand,
+      long: 0,
+      title: line.label,
+      room: slideRoomOf(placed, line),
+      thick: line.labelBox.c1 - line.labelBox.c0,
+    })),
+    ...placed.bands.map((band): Label => ({
+      ...word,
+      key: `band-${band.id}`,
+      text: band.label,
+      rows: [band.label],
+      a: band.labelBox.a0,
+      c: band.labelBox.c0,
+      kind: 'band',
+      id: band.id,
+      owner: band.id,
+      hand: band.hand,
+      long: band.labelBox.a1 - band.labelBox.a0,
+      title: band.label,
+      thick: band.labelBox.c1 - band.labelBox.c0,
+    })),
+    ...tickMarks(placed, from, to).map((tick): Label => ({
+      ...word,
+      key: `tick-${tick.label}`,
+      text: tick.label,
+      rows: [tick.label],
+      a: placed.along(tick.t),
+      c: 2,
+      kind: 'tick',
+    })),
+    { ...word, key: 'year', text: '1844', rows: ['1844'], a: placed.rule + 8, c: 2, kind: 'year' },
+    {
+      ...word,
+      key: 'past',
+      text: `\u201C${past.text}\u201D`,
+      rows: [],
+      a: placed.rule + 14,
+      c: placed.ruler.c1 + 6,
+      kind: 'past',
+      long: placed.endZone - 24,
+    },
+  ];
+};
+
+/**
+ * The box a label of `size` takes on the stage where `transformOf` puts it: along then across in
+ * the scroll view, across then along in the plumb lines. Every word stands upright in both.
+ */
+export const boxOf = (
+  of: View,
+  along: number,
+  across: number,
+  size: { readonly w: number; readonly h: number },
+) => {
+  if (of === 'scroll') return { x0: along, x1: along + size.w, y0: across, y1: across + size.h };
+  return { x0: across, x1: across + size.w, y0: along, y1: along + size.h };
+};
+
+/** Where a label stands on the stage: along x in the scroll, along y in the plumb lines, never turned. */
+export const transformOf = (of: View, along: number, across: number) => {
+  if (of === 'scroll') return `translate(${String(along)}px, ${String(across)}px)`;
+  return `translate(${String(across)}px, ${String(along)}px)`;
+};
 
 /** The width of the red double rule's two lines and the space between them. */
 export const RULE = { width: 1.6, apart: 4 } as const;
@@ -196,20 +313,6 @@ export const strokes = (placed: Layout, from = 0, to = 1, gather = 1): ReadonlyA
     });
   }
 
-  for (const row of placed.rows.slice(1)) {
-    add({
-      key: `row-${row.group}`,
-      owner: 'rows',
-      a0: placed.start,
-      c0: row.c0 - 1,
-      a1: end,
-      c1: row.c0 - 1,
-      width: 0.5,
-      style: STYLE.dotted,
-      ink: 'hair',
-    });
-  }
-
   for (const band of placed.bands) {
     const { a0, a1, c0, c1 } = band.box;
     const mid = (c0 + c1) / 2;
@@ -274,61 +377,87 @@ export const strokes = (placed: Layout, from = 0, to = 1, gather = 1): ReadonlyA
   const knot = knotOf(placed);
   const terminal = placed.along(TERMINAL);
   for (const line of placed.lines) {
-    for (const member of line.members) {
-      const width = HAND_WIDTH[member.hand];
-      const a1 = Math.max(member.s0 + width / 2, member.s1 - width / 2);
-      const bends = gather > 0 && member.s1 >= terminal;
-      const funnel = Math.min(a1 - member.s0, funnelOf(placed)) * Number(bends);
-      const straight = a1 - funnel;
-      const piece = pieceOf(HAND_STYLE[member.hand], bends);
+    const width = HAND_WIDTH[line.hand];
+    const a1 = Math.max(line.s0 + width / 2, line.s1 - width / 2);
+    const bends = gather > 0 && line.s1 >= terminal;
+    const funnel = Math.min(a1 - line.s0, funnelOf(placed)) * Number(bends);
+    const straight = a1 - funnel;
+    const piece = pieceOf(HAND_STYLE[line.hand], bends);
+    const owner = line.family;
+    add({
+      key: `line-${owner}`,
+      owner,
+      a0: line.s0 + width / 2,
+      c0: line.across,
+      a1: straight,
+      c1: line.across,
+      width,
+      style: piece,
+      ink: line.hand,
+    });
+    const toward = line.across + (knot.c - line.across) * gather * Number(bends);
+    for (let index = 0; index < BEND * Number(bends); index += 1) {
+      const u0 = index / BEND;
+      const u1 = (index + 1) / BEND;
       add({
-        key: member.id,
-        owner: member.id,
-        a0: member.s0 + width / 2,
-        c0: member.across,
-        a1: straight,
-        c1: member.across,
+        key: `line-${owner}-bend-${String(index)}`,
+        owner,
+        a0: straight + funnel * u0,
+        c0: line.across + (toward - line.across) * smoothstep(u0),
+        a1: straight + funnel * u1,
+        c1: line.across + (toward - line.across) * smoothstep(u1),
         width,
         style: piece,
-        ink: member.hand,
+        ink: line.hand,
       });
-      const toward = member.across + (knot.c - member.across) * gather * Number(bends);
-      for (let index = 0; index < BEND * Number(bends); index += 1) {
-        const u0 = index / BEND;
-        const u1 = (index + 1) / BEND;
-        add({
-          key: `${member.id}-bend-${String(index)}`,
-          owner: member.id,
-          a0: straight + funnel * u0,
-          c0: member.across + (toward - member.across) * smoothstep(u0),
-          a1: straight + funnel * u1,
-          c1: member.across + (toward - member.across) * smoothstep(u1),
-          width,
-          style: piece,
-          ink: member.hand,
-        });
-      }
+    }
+    add({
+      key: `line-${owner}-from`,
+      owner,
+      a0: line.s0,
+      c0: line.across - 3.5,
+      a1: line.s0,
+      c1: line.across + 3.5,
+      width: 1.2,
+      style: STYLE.solid,
+      ink: line.hand,
+    });
+    add({
+      key: `line-${owner}-to`,
+      owner,
+      a0: line.s1,
+      c0: toward - 3.5 * Number(!bends),
+      a1: line.s1,
+      c1: toward + 3.5 * Number(!bends),
+      width: 1.2,
+      style: STYLE.solid,
+      ink: line.hand,
+    });
+    for (const [index, at] of line.ticks.filter((a) => a < line.s0).entries())
       add({
-        key: `${member.id}-from`,
-        owner: member.id,
-        a0: member.s0,
-        c0: member.across - 3.5,
-        a1: member.s0,
-        c1: member.across + 3.5,
-        width: 1.2,
-        style: STYLE.solid,
-        ink: member.hand,
+        key: `line-${owner}-reach-${String(index)}`,
+        owner,
+        a0: at,
+        c0: line.across,
+        a1: line.s0,
+        c1: line.across,
+        width: 1,
+        style: STYLE.dotted,
+        ink: line.hand,
       });
+    for (const [index, at] of line.ticks.entries()) {
+      const u = Math.min(1, Math.max(0, (at - straight) / Math.max(1e-9, funnel)));
+      const c = line.across + (toward - line.across) * smoothstep(u);
       add({
-        key: `${member.id}-to`,
-        owner: member.id,
-        a0: member.s1,
-        c0: toward - 3.5 * Number(!bends),
-        a1: member.s1,
-        c1: toward + 3.5 * Number(!bends),
-        width: 1.2,
+        key: `line-${owner}-tick-${String(index)}`,
+        owner,
+        a0: at,
+        c0: c - 3,
+        a1: at,
+        c1: c + 3,
+        width: 1.4,
         style: STYLE.solid,
-        ink: member.hand,
+        ink: line.hand,
       });
     }
   }
@@ -378,7 +507,14 @@ export const strokes = (placed: Layout, from = 0, to = 1, gather = 1): ReadonlyA
 /** The ticks the ruler shows for the part of the axis in view (shares `from`..`to`). */
 export const tickMarks = (placed: Layout, from = 0, to = 1): ReadonlyArray<Tick> => {
   const kept: Tick[] = [];
-  for (const tick of ticks(placed.scale, placed.axisPx, 0, 1, 0)) {
+  const turn = placed.along(TURN);
+  const all = ticks(placed.scale, placed.axisPx, 0, 1, 0).filter((tick) => {
+    const at = placed.along(tick.t);
+    if (tick.t === TURN) return true;
+    if (at < turn) return at + tickWidth(placed, tick.label) + 6 <= turn;
+    return at - turn >= Math.max(TICK_GAP, tickWidth(placed, yearLabel(TURN)) + 10);
+  });
+  for (const tick of all) {
     const at = placed.along(tick.t);
     const clear = Option.match(Option.fromUndefinedOr(kept.at(-1)), {
       onNone: () => true,

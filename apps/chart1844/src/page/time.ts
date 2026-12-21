@@ -72,6 +72,9 @@ export const CREATION = instant({ year: 4157, era: 'BC', date: '01-01' });
 /** The tenth day of the seventh month, October 22, 1844: where the axis stops. */
 export const END = instant({ year: 1844, era: 'AD', date: '10-22' });
 
+/** The start of A.D. 1, where the years turn from B.C. to A.D. with no year zero between. */
+export const TURN = instant({ year: 1, era: 'AD', date: '01-01' });
+
 /** The start of 800 B.C.: the years before it are drawn squeezed. */
 export const BREAK = instant({ year: 800, era: 'BC', date: '01-01' });
 
@@ -139,6 +142,7 @@ export const ticks = (
   }
   const firstBC = Math.floor(800 / step) * step;
   for (let year = firstBC; year >= step; year -= step) push(year, 'BC', step);
+  marks.push({ t: TURN, label: yearLabel(TURN), major: true });
   for (let year = step; year <= 1844; year += step) push(year, 'AD', step);
   const kept: Tick[] = [];
   for (const mark of marks.toSorted((a, b) => a.t - b.t)) {

@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 
-import { entries } from './records.ts';
-import {
-  layout,
-  onStage,
-  openingRoom,
-  OPENING_CARD,
-  rectsOf,
-  type Box,
-  type Rect,
-} from './layout.ts';
+import { Option } from 'effect';
+
+import { drawnApart, entries, entryById, twinOf } from './records.ts';
+import { layout, openingRoom, OPENING_CARD, rectsOf, type Box, type Rect } from './layout.ts';
+
+/** One of two values: the first when `on`, else the second. */
+const choose = <A>(on: boolean, yes: A, no: A): A => {
+  if (on) return yes;
+  return no;
+};
 import { openingOf } from './camera.ts';
 
 const overlaps = (a: Rect, b: Rect) =>
@@ -36,21 +36,30 @@ describe.each(['scroll', 'plumb'] as const)('the %s view', (view) => {
 
   test.each(sizes)('every drawn record has its place at $width wide', (size) => {
     const placed = layout(entries, { view, ...size });
-    const drawn = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
+    const drawn = entries.filter((entry) => entry.span._tag === 'Some');
+    const families = new Set(placed.lines.map((line) => line.family));
     expect(
-      placed.lines.flatMap((line) => line.members.map((member) => member.id)).toSorted(),
-    ).toEqual(drawn.filter((id) => !placed.bands.some((band) => band.id === id)).toSorted());
+      drawn
+        .filter((entry) => !families.has(entry.family) && drawnApart(entry))
+        .map((entry) => entry.id)
+        .toSorted(),
+    ).toEqual(placed.bands.map((band) => band.id).toSorted());
+    const twins = drawn.flatMap((entry) => Option.toArray(twinOf(entry)));
+    expect(twins.filter((family) => !families.has(family))).toEqual([]);
   });
 
   test.each(sizes)(
     'every band is named whole, between creation and the rule, at $width wide',
     (size) => {
       const placed = layout(entries, { view, ...size });
+      const long = (box: Box) => choose(view === 'scroll', box.a1 - box.a0, box.c1 - box.c0);
       const cut = placed.bands
         .filter(
           (band) =>
-            band.labelBox.a1 - band.labelBox.a0 < band.label.length * placed.font * 0.6 ||
-            band.labelBox.a0 < placed.start - 1e-6 ||
+            band.labelRows.join(' ') !== band.label ||
+            long(band.labelBox) <
+              Math.max(...band.labelRows.map((row) => row.length)) * placed.font * 0.6 ||
+            (view === 'scroll' && band.labelBox.a0 < placed.start - 1e-6) ||
             band.labelBox.a1 > placed.rule + 1e-6,
         )
         .map((band) => band.id);
@@ -58,29 +67,20 @@ describe.each(['scroll', 'plumb'] as const)('the %s view', (view) => {
     },
   );
 
-  test.each(sizes)('no label or chip runs past the 1844 rule at $width wide', (size) => {
+  test.each(sizes)('no name runs past the 1844 rule at $width wide', (size) => {
     const placed = layout(entries, { view, ...size });
-    const past = placed.lines.flatMap((line) =>
-      [
-        { id: line.family, box: line.labelBox },
-        ...line.members.map((member) => ({ id: member.id, box: member.chip })),
-      ]
-        .filter(({ box }) => box.a1 > placed.rule + 1e-6)
-        .map(({ id }) => id),
-    );
+    const past = placed.lines
+      .filter((line) => line.labelBox.a1 > placed.rule + 1e-6)
+      .map((line) => line.family);
     expect(past).toEqual([]);
   });
 
   test.each(sizes)('every line sits inside the stage at $width wide', (size) => {
     const placed = layout(entries, { view, ...size });
-    for (const rect of rectsOf(placed)) {
-      if (view === 'plumb') {
-        expect(rect.x).toBeGreaterThanOrEqual(0);
-        expect(rect.x + rect.w).toBeLessThanOrEqual(size.width);
-      } else {
-        expect(rect.x).toBeGreaterThanOrEqual(0);
-        expect(rect.x + rect.w).toBeLessThanOrEqual(size.width);
-      }
+    const held = rectsOf(placed).filter((rect) => view === 'scroll' || rect.kind !== 'label');
+    for (const rect of held) {
+      expect(rect.x).toBeGreaterThanOrEqual(0);
+      expect(rect.x + rect.w).toBeLessThanOrEqual(size.width);
     }
   });
 });
@@ -91,11 +91,19 @@ test('the plumb lines spread across a wide stage and stay inside it', () => {
   expect(placed.across).toBeLessThanOrEqual(1440);
 });
 
-test("Edson's line is placed apart from Miller's and Snow's, and ends in 1798", () => {
+test("the seven times are drawn and named by Snow's count, Edson's 1798 a tick on the line", () => {
   const placed = layout(entries, { view: 'scroll', width: 1440, height: 900 });
-  const edson = placed.lines.flatMap((line) => line.members).find((m) => m.id === '2520-edson');
-  expect(edson?.hand).toBe('later');
-  expect(edson?.endYear).toBe('1798');
+  const seven = placed.lines.find((line) => line.family === '2520');
+  const end = Option.getOrThrow(Option.flatMap(entryById('2520-edson'), (entry) => entry.span)).end;
+  expect(seven?.ticks.some((at) => Math.abs(at - placed.along(end)) < 1e-6)).toBe(true);
+  expect(seven?.label).toContain('677 B.C. to 1844');
+  expect(seven?.label).not.toContain('723');
+  expect(seven?.s0).toBeCloseTo(
+    placed.along(
+      Option.getOrThrow(Option.flatMap(entryById('2520-snow'), (entry) => entry.span)).start,
+    ),
+    6,
+  );
 });
 
 /** The stage under the masthead at the four sizes the page is held to. */
@@ -103,29 +111,42 @@ const STAGES = [
   { width: 1440, height: 900 - 52 },
   { width: 1280, height: 720 - 52 },
   { width: 1024, height: 768 - 52 },
+  { width: 768, height: 1024 - 52 },
   { width: 390, height: 844 - 48 },
 ] as const;
 
+/** The view every width opens on (Across) holds every name on its first screen too; the Down view holds every line and band, its upright names reached by a pan. */
 describe.each(['scroll', 'plumb'] as const)('the opening in the %s view', (view) => {
   test.each(STAGES)(
-    'every line, chip and band stands on the stage at once, none on another, at $width by $height',
+    'every line and band (in Across every name too) stands on the stage at once, none on another, at $width by $height',
     (stage) => {
       const placed = openingOf(entries, view, stage.width, stage.height);
       const room = openingRoom(view, stage.width, stage.height);
       expect(placed.across).toBeLessThanOrEqual(room);
       expect(clashes(rectsOf(placed))).toEqual([]);
-      const chips = placed.lines.flatMap((line) =>
-        line.members.map((member) => onStageBox(view, member.chip, member.id)),
-      );
       const length = { scroll: stage.width, plumb: stage.height - OPENING_CARD }[view];
-      const outside = [...rectsOf(placed), ...chips].filter((rect) => {
-        const { along, across } = extent(view, rect);
-        return along.from < 0 || along.to > length || across.from < 0 || across.to > room;
-      });
+      const outside = rectsOf(placed)
+        .filter((rect) => view === 'scroll' || rect.kind !== 'label')
+        .filter((rect) => {
+          const { along, across } = extent(view, rect);
+          return along.from < 0 || along.to > length || across.from < 0 || across.to > room;
+        });
       expect(outside.map((rect) => `${rect.owner} ${rect.kind}`)).toEqual([]);
-      const drawn = entries.filter((entry) => entry.span._tag === 'Some').map((entry) => entry.id);
-      const named = [...placed.bands.map((band) => band.id), ...chips.map((chip) => chip.owner)];
-      expect(named.toSorted()).toEqual(drawn.toSorted());
+      const drawn = entries.filter((entry) => entry.span._tag === 'Some');
+      const named = new Set([
+        ...placed.bands.map((band) => band.id),
+        ...placed.lines.map((line) => line.family),
+      ]);
+      expect(
+        drawn
+          .filter((entry) => drawnApart(entry) && !named.has(entry.family))
+          .map((entry) => entry.id),
+      ).toEqual([]);
+      expect(
+        drawn
+          .flatMap((entry) => Option.toArray(twinOf(entry)))
+          .filter((family) => !named.has(family)),
+      ).toEqual([]);
     },
   );
 });
@@ -137,7 +158,3 @@ const extent = (view: 'scroll' | 'plumb', rect: Rect) => {
   if (view === 'scroll') return { along: x, across: y };
   return { along: y, across: x };
 };
-
-/** A chip's box on the stage. */
-const onStageBox = (view: 'scroll' | 'plumb', box: Box, owner: string): Rect =>
-  onStage(view, box, owner, 'label');

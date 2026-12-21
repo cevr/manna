@@ -54,7 +54,6 @@ type View = Axis | 'chart';
 
 const WIDE = 760;
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const narrow = () => window.innerWidth < WIDE;
 
 /** One of two values: the first when `on`, else the second. */
 const choose = <A,>(on: boolean, yes: A, no: A): A => {
@@ -62,13 +61,14 @@ const choose = <A,>(on: boolean, yes: A, no: A): A => {
   return no;
 };
 
+/** The view a link names, or Across, which every width opens on: its names read left to right. */
 const resolve = (view: ChartState['view']): View => {
   if (view !== 'auto') return view;
-  return choose<View>(narrow(), 'plumb', 'scroll');
+  return 'scroll';
 };
 const axisFor = (view: ChartState['view']): Axis => {
   const shown = resolve(view);
-  if (shown === 'chart') return choose<Axis>(narrow(), 'plumb', 'scroll');
+  if (shown === 'chart') return 'scroll';
   return shown;
 };
 
@@ -389,7 +389,10 @@ const Page = (props: { readonly actor: ViewActor }) => {
       bound = step;
       requestAnimationFrame(() => {
         for (const el of Option.toArray(scroller)) {
-          if (Math.abs(el.scrollTop - top) < 1) setArrived(step);
+          if (Math.abs(el.scrollTop - top) < 1) {
+            setArrived(step);
+            bound = -1;
+          }
           el.scrollTo({ top, behavior: motion() });
         }
       });
@@ -648,23 +651,28 @@ const Page = (props: { readonly actor: ViewActor }) => {
               for (const next of values.slice(0, 1)) choosing(next);
             }}
           >
-            <Toggle<View> class="view-btn" value="scroll" data-view="scroll" aria-label="Scroll">
+            <Toggle<View>
+              class="view-btn"
+              value="scroll"
+              data-view="scroll"
+              aria-label="Years across"
+            >
               <span class="glyph glyph-scroll" aria-hidden="true" />
-              <span class="long">Scroll</span>
+              <span class="long">Across</span>
             </Toggle>
-            <Toggle<View> class="view-btn" value="plumb" data-view="plumb" aria-label="Plumb lines">
+            <Toggle<View> class="view-btn" value="plumb" data-view="plumb" aria-label="Years down">
               <span class="glyph glyph-plumb" aria-hidden="true" />
-              <span class="long">Plumb lines</span>
+              <span class="long">Down</span>
             </Toggle>
             <Toggle<View>
               class="view-btn"
               value="chart"
               data-view="chart"
-              aria-label="The chart"
+              aria-label="The 1843 chart"
               aria-disabled={trueFalse(scanLost())}
             >
               <span class="glyph glyph-chart" aria-hidden="true" />
-              <span class="long">The chart</span>
+              <span class="long">The 1843 chart</span>
             </Toggle>
           </ToggleGroup>
           <button
@@ -834,6 +842,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
               entry={entry}
               depth={() => query().depth}
               setDepth={(depth: Depth) => write({ depth })}
+              open={(id) => write({ at: id })}
               close={() => write({ at: '', depth: 'line' })}
             />
           </aside>
@@ -1181,7 +1190,7 @@ const GROUP_ORDER: ReadonlyArray<{
 }> = [
   { name: 'Miller, 1843', of: (entry) => entry.kind === 'period' && entry.hand === 'miller' },
   { name: 'Snow, 1844', of: (entry) => entry.kind === 'period' && entry.hand === 'snow' },
-  { name: 'A later hand', of: (entry) => entry.kind === 'period' && entry.hand === 'later' },
+  { name: 'After 1844', of: (entry) => entry.kind === 'period' && entry.hand === 'later' },
   { name: 'Turns, charts and testimonies', of: (entry) => entry.kind === 'witness' },
   {
     name: 'On the charts',

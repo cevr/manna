@@ -336,7 +336,7 @@ export const tour: ReadonlyArray<Step> = [
   },
   {
     id: 'later-hand',
-    heading: 'A later hand: Edson, 1856',
+    heading: 'After 1844: Edson, 1856',
     record: edson.id,
     from: at(740, 'BC'),
     to: END,

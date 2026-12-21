@@ -7,14 +7,16 @@ import { ViewEvent, ViewState, viewMachine } from './machine.ts';
 const chart = viewMachine({ steps: 5, view: 'scroll' });
 
 describe('the view machine', () => {
-  it.effect('opens, then follows the reckoning step by step and lets go to explore', () =>
-    Effect.gen(function* () {
-      yield* assertPath(
-        chart,
-        [ViewEvent.Begin, ViewEvent.Next, ViewEvent.Next, ViewEvent.Back, ViewEvent.Explore],
-        ['Opening', 'Touring', 'Touring', 'Touring', 'Touring', 'Exploring'],
-      );
-    }),
+  it.effect(
+    'arrives exploring, then follows the reckoning step by step and lets go to explore',
+    () =>
+      Effect.gen(function* () {
+        yield* assertPath(
+          chart,
+          [ViewEvent.Begin, ViewEvent.Next, ViewEvent.Next, ViewEvent.Back, ViewEvent.Explore],
+          ['Exploring', 'Touring', 'Touring', 'Touring', 'Touring', 'Exploring'],
+        );
+      }),
   );
 
   it.effect('the tour never steps past its last step nor before its first', () =>
@@ -123,12 +125,32 @@ describe('the view machine', () => {
       yield* assertPath(
         chart,
         [ViewEvent.Goto({ step: 3 }), ViewEvent.Whole, ViewEvent.Explore, ViewEvent.Whole],
-        ['Opening', 'Touring', 'Opening', 'Exploring', 'Opening'],
+        ['Exploring', 'Touring', 'Opening', 'Exploring', 'Opening'],
       );
       const turned = yield* simulate(chart, [ViewEvent.Begin, ViewEvent.Toggle, ViewEvent.Whole]);
       expect(turned.finalState).toEqual(
         ViewState.Turning({ from: 'scroll', to: 'plumb', mode: 'Touring', step: 1 }),
       );
+    }),
+  );
+
+  it.effect('arrives exploring freely in every view: nothing travels until the reader asks', () =>
+    Effect.gen(function* () {
+      for (const view of ['scroll', 'plumb', 'chart'] as const) {
+        const machine = viewMachine({ steps: 5, view });
+        const arrived = yield* simulate(machine, []);
+        expect(arrived.finalState).toEqual(ViewState.Exploring({ view }));
+        const roamed = yield* simulate(machine, [
+          ViewEvent.Show({ view: 'plumb' }),
+          ViewEvent.Toggle,
+          ViewEvent.Turned,
+          ViewEvent.Next,
+          ViewEvent.Back,
+        ]);
+        expect(roamed.states.some((state) => state._tag === 'Touring')).toBe(false);
+        const asked = yield* simulate(machine, [ViewEvent.Begin]);
+        expect(asked.finalState._tag).toBe('Touring');
+      }
     }),
   );
 });

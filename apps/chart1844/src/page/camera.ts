@@ -74,7 +74,12 @@ export const poseFor = (placed: Layout, frame: Frame, port: Viewport): Pose => {
     return { a: along, c: c - port.top };
   }
   const room = port.width - port.right;
-  const c = Math.min(Math.max(0, frame.c - room / 2), Math.max(0, placed.across + 12 - room));
+  const reach = Math.max(
+    placed.across,
+    ...placed.lines.map((line) => line.labelBox.c1),
+    ...placed.bands.map((band) => band.labelBox.c1),
+  );
+  const c = Math.min(Math.max(0, frame.c - room / 2), Math.max(0, reach + 12 - room));
   return { a: Math.max(0, along) - port.top, c };
 };
 

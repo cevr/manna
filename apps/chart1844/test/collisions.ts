@@ -33,7 +33,8 @@ export const quiet = async (page: Page) => {
  * clipping ancestor hides whole (a leaf not turned to, a line scrolled out of the drawing) is not
  * on the screen. A line of
  * text is as tall as its line height (the type's own box can stand taller than the line it sets);
- * the chart's tap areas are left out, unseen over the scan. What stands wholly behind a card drawn
+ * the chart's tap areas are left out, unseen over the scan, and so is the engraved ground under
+ * the stage (its cartouche, scale and rose), which every name and box covers with its own paper. What stands wholly behind a card drawn
  * over the page (`data-cover`, the opening's) is not on the screen. A drawn leader or thread may
  * run through no box of text or control.
  */
@@ -120,7 +121,8 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
       for (let node = walk.nextNode(); node !== null; node = walk.nextNode()) {
         const owner = node.parentElement;
         if (owner === null || (node.textContent ?? '').trim() === '') continue;
-        if (owner.closest('script, style, [hidden]') !== null || !seen(owner)) continue;
+        if (owner.closest('script, style, [hidden], .stage-ground') !== null || !seen(owner))
+          continue;
         const range = document.createRange();
         range.selectNodeContents(node);
         for (const r of [...range.getClientRects()].filter(
@@ -241,7 +243,7 @@ export const collisions = (page: Page): Promise<ReadonlyArray<string>> =>
   });
 
 /**
- * What keeps the opening from showing every line, chip and band at once: a named record with no
+ * What keeps the arrival from showing every line and band at once: a named record with no
  * label on the stage (`ids`, every record the chart draws), a label not fully shown, one outside
  * the screen under the masthead, or a label whose centre a tap would not reach (another lies over it).
  */
@@ -253,7 +255,7 @@ export const openingFaults = (
     const head = document.querySelector('.masthead')?.getBoundingClientRect().bottom ?? 0;
     const faults: string[] = [];
     const shown = new Set<string>();
-    for (const el of document.querySelectorAll<HTMLElement>('.lbl-chip, .lbl-band, .lbl-family')) {
+    for (const el of document.querySelectorAll<HTMLElement>('.lbl-line, .lbl-band')) {
       const name = el.dataset['id'] ?? el.textContent ?? '';
       const opacity = getComputedStyle(el).opacity;
       if (opacity !== '1') {
