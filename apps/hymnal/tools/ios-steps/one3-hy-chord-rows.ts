@@ -23,12 +23,14 @@
  *   middle) over each muted string and an `o` (hollow) over each open one.
  * - F19: hymn 181 with chords on says `No chords for this hymn yet.` under
  *   its heading and shows no chord.
- * - F15: with chords off the recording asked for is the printed key's,
- *   though the hymn's move is D; with chords on again it is D's (the
- *   recordings served from this Mac through the app's test seam,
- *   `app-one3/offline/origin.ios.ts`).
- * - F7: a chord held 1.8 s on the playing hymn takes no seek and opens its
- *   sheet on the lift, the hymn playing on.
+ * - F15: with chords off and hymn 100 moved to D, both set in the app's
+ *   store (not by the Settings switch), the recording asked for is the
+ *   printed key's; with chords on again by the key button's tap it is D's
+ *   (silent recordings served from this Mac through the app's test seam,
+ *   `app-one3/offline/origin.ios.ts`, so nothing sounds).
+ * - F7: a chord held 1.8 s on the playing hymn takes no seek, the hymn
+ *   playing on: its press marks it touched.
+ * `CHORD_ROWS_ONLY` (comma-separated check names) runs only those checks.
  * - F18: at the largest text size each boxed line's chord row grows with
  *   the words (a row with no chord as tall as one with), and the room
  *   between words grows with them, as v2's `5 * fontScale`.
@@ -199,19 +201,20 @@ const kit = (d: IosDrive) => {
     }
     await Bun.sleep(1200);
   };
-  /** Chords turned on or off by the Settings switch. */
-  const chordsSetting = async (on: boolean) => {
-    await link('hymnal://settings');
-    await until((n) => n.label === 'Chords' && n.type === 'Switch', 6000);
-    await Bun.sleep(1200);
-    const row = find(await all(), 'Chords', 'Switch');
-    if ((row?.value === '1') !== on) {
-      await press(row?.rect, 0.1, 0.5);
-      await Bun.sleep(600);
-    }
-    const now = find(await all(), 'Chords', 'Switch')?.value;
-    await close();
-    return now;
+  /** The app shut, `values` (keys to JSON) written into its store (One's key-value SQLite, as the Settings screens would keep them), and the app opened again. */
+  const stored = async (values: Record<string, string>) => {
+    await drive(['close']);
+    await $`xcrun simctl terminate ${udid} ${app}`.nothrow().quiet();
+    const db = `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout.toString().trim()}/Library/one-kv-hymnal.sqlite`;
+    const sql = [
+      'CREATE TABLE IF NOT EXISTS one_kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);',
+      ...Object.entries(values).map(
+        ([key, value]) =>
+          `INSERT OR REPLACE INTO one_kv (key, value) VALUES ('${key}', '${value}');`,
+      ),
+    ].join(' ');
+    await $`sqlite3 ${db} ${sql}`.quiet();
+    await d.open();
   };
   const hymn = async (n: number) => {
     await link(`hymnal://hymns/${n}`);
@@ -230,7 +233,7 @@ const kit = (d: IosDrive) => {
     status,
     grabber,
     close,
-    chordsSetting,
+    stored,
     hymn,
   };
 };
@@ -238,7 +241,7 @@ type Kit = ReturnType<typeof kit>;
 
 /** F9: chords off, the guitar head no element of its own; its tap turns chords on for every hymn. */
 async function guitarHead(k: Kit) {
-  const off = await k.chordsSetting(false);
+  await k.stored({ chords: 'false' });
   await k.hymn(100);
   let ns = await k.all();
   const before = chordButtons(ns).length;
@@ -257,43 +260,33 @@ async function guitarHead(k: Kit) {
   const on3 = chordButtons(ns).length;
   k.d.report(
     'chord-rows F9: with chords off the guitar head is no element of its own (VoiceOver reads the Key button there), and its tap turns chords on for every hymn',
-    off === '0' &&
-      before === 0 &&
+    before === 0 &&
       head !== undefined &&
       hit.label === 'Key' &&
       hit.type === 'Button' &&
       on100 > 10 &&
       on3 > 5,
-    `switch ${off}; chords before ${before}; hit test at the head ${hit.type} "${hit.label}"; after the tap hymn 100 ${on100} chords, hymn 3 ${on3}`,
+    `chords set off in the store; chords before ${before}; hit test at the head ${hit.type} "${hit.label}"; after the tap hymn 100 ${on100} chords, hymn 3 ${on3}`,
   );
 }
 
-/** The dials opened on hymn 100, the KEY wheel turned `stops` up (or Reset when 0), the dials shut. */
-async function keyTo(k: Kit, stops: number) {
+/** Hymn 100's dials opened, its KEY wheel turned one stop up, the dials shut: the wheel's value. */
+async function keyUp(k: Kit) {
   await k.hymn(100);
   const key = () => k.all().then((ns) => find(ns, 'Key', 'Button')?.rect);
   await k.press(await key(), 0.3, 0.6);
   const wheel = await k.until((n) => n.label === 'Key' && n.type === 'Slider', 3000);
-  if (stops === 0) {
-    const reset = find(await k.all(), 'Reset', 'Button');
-    if (reset) {
-      await k.press(reset.rect, 0.5, 0.5);
-      await Bun.sleep(1500);
-      return find(await k.all(), 'Key', 'Slider')?.value ?? 'shut';
-    }
-  } else {
-    const [x, y] = centre(wheel?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
-    await k.drive([
-      'gesture',
-      'pan',
-      String(Math.round(x)),
-      String(Math.round(y)),
-      String(-stops * 52),
-      '0',
-      '600',
-    ]);
-    await Bun.sleep(1000);
-  }
+  const [x, y] = centre(wheel?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
+  await k.drive([
+    'gesture',
+    'pan',
+    String(Math.round(x)),
+    String(Math.round(y)),
+    '-52',
+    '0',
+    '600',
+  ]);
+  await Bun.sleep(1000);
   const value = find(await k.all(), 'Key', 'Slider')?.value ?? 'none';
   await k.press(await key(), 0.3, 0.6);
   await Bun.sleep(1200);
@@ -302,7 +295,7 @@ async function keyTo(k: Kit, stops: number) {
 
 /** F7, F13, F12: hymn 100 in D; its first chord's hint, its press opening the sheet of D centred; Done pressed in its slop closing it; a link naming no chord. */
 async function playedSheet(k: Kit) {
-  const turned = await keyTo(k, 1);
+  const turned = await keyUp(k);
   const ns = await k.all();
   const chord = firstChord(ns, 'D');
   const hint = chord
@@ -506,18 +499,16 @@ const serve = async () => {
 const documents = async (udid: string) =>
   `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.nothrow().quiet()).stdout.toString().trim()}/Documents`;
 
-/** Hymn 100 played and paused: the paths asked of the server while it played. */
-async function played(k: Kit, asked: string[]) {
+/** Hymn 100 played: whether it plays, and the key button's width as it was asked. */
+async function played(k: Kit) {
   await k.hymn(100);
   const shown = Math.round(find(await k.all(), 'Key', 'Button')?.rect?.width ?? 0);
-  const from = asked.length;
   await k.press(find(await k.all(), 'Play hymn 100', 'Button')?.rect, 0.5, 0.5);
   const playing = await k.until((n) => n.label === 'Pause hymn 100', 15000);
   await Bun.sleep(3000);
   return {
     playing: playing !== undefined,
     key: shown,
-    paths: [...new Set(asked.slice(from).filter((p) => p.startsWith('/')))],
   };
 }
 
@@ -530,31 +521,46 @@ async function recordingKey(k: Kit) {
     await $`xcrun simctl install ${k.udid} ${built}`.quiet();
     await Bun.write(`${await documents(k.udid)}/hymnal-recordings-origin`, server.origin);
     await k.d.open();
-    await k.chordsSetting(true);
-    const key = await keyTo(k, 1);
+    await k.stored({ chords: 'false', 'move.100': '{"transpose":1,"capo":0}' });
     const printed = `/${audioKey(100, 0)}`;
     const moved = `/${audioKey(100, 1)}`;
-    server.asked.push('[turned]');
-    const off = await k.chordsSetting(false);
     server.asked.push('[off]');
-    const a = await played(k, server.asked);
+    const a = await played(k);
+    const aChords = chordButtons(await k.all()).length;
     await k.press(find(await k.all(), 'Pause hymn 100', 'Button')?.rect, 0.5, 0.5);
     server.asked.push('[paused]');
-    const on = await k.chordsSetting(true);
+    await k.press(find(await k.all(), 'Key', 'Button')?.rect, 0.3, 0.6);
+    if (await k.until((n) => n.label === 'Capo' && n.type === 'Slider', 1500)) {
+      await k.press(find(await k.all(), 'Key', 'Button')?.rect, 0.3, 0.6);
+      await Bun.sleep(1200);
+    }
+    await Bun.sleep(800);
+    const key =
+      chordButtons(await k.all()).toSorted((x, y) => (x.rect?.y ?? 0) - (y.rect?.y ?? 0))[0]
+        ?.label ?? 'none';
     server.asked.push('[on]');
-    const b = await played(k, server.asked);
+    const b = await played(k);
+    const bChords = chordButtons(await k.all()).length;
+    const between = (from: string, to: string) => {
+      const start = server.asked.indexOf(from);
+      const end = server.asked.indexOf(to);
+      return server.asked.slice(start + 1, end < 0 ? undefined : end);
+    };
+    const offAsked = between('[off]', '[paused]');
+    const onAsked = between('[on]', '[end]');
     k.d.report(
-      "chord-rows F15: with chords off the recording played is the printed key's though the hymn is moved to D; with chords on again it is D's",
+      "chord-rows F15: with chords off (set in the store, not by the Settings switch) the recording played is the printed key's though the hymn is moved to D; with chords on again (the key button's tap) it is D's",
       key === 'D' &&
-        off === '0' &&
-        on === '1' &&
+        aChords === 0 &&
+        bChords > 10 &&
         a.playing &&
         b.playing &&
         a.key === 44 &&
         b.key > 44 &&
-        !a.paths.includes(moved) &&
-        b.paths.includes(moved),
-      `key ${key}; off (key button ${a.key} wide): ${a.playing ? 'played' : 'silent'} asked ${a.paths.join(',') || 'nothing'}; on (${b.key} wide): ${b.playing ? 'played' : 'silent'} asked ${b.paths.join(',') || 'nothing'}; printed ${printed} moved ${moved}; all ${server.asked.join(' ')}`,
+        offAsked.includes(printed) &&
+        !offAsked.includes(moved) &&
+        onAsked.includes(moved),
+      `first chord with chords on ${key}; chords on the page off ${aChords}, on ${bChords}; off (key button ${a.key} wide): ${a.playing ? 'played' : 'silent'} asked ${offAsked.join(',') || 'nothing'}; on (${b.key} wide): ${b.playing ? 'played' : 'silent'} asked ${onAsked.join(',') || 'nothing'}; printed ${printed} moved ${moved}; all ${server.asked.join(' ')}`,
     );
     await chordHold(k);
     await k.press(find(await k.all(), 'Pause hymn 100', 'Button')?.rect, 0.5, 0.5);
@@ -564,8 +570,7 @@ async function recordingKey(k: Kit) {
       .catch(() => undefined);
     await server.stop();
   }
-  await k.d.open();
-  await keyTo(k, 0);
+  await k.stored({ 'move.100': '{"transpose":0,"capo":0}' });
 }
 
 /** F7's touch: a chord held 1.8 s on the playing hymn, its follow held so the page stands still. */
