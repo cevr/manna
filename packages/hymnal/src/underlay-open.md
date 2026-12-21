@@ -21,7 +21,7 @@ word at one place. The compile lays that word in exactly that count. A record
 whose place is not in the text, or whose count the word cannot be cut into,
 fails the compile (`src/page-count.ts`).
 
-The pilot (hc-page) read 89 places on 23 engravings:
+The pilot (hc-page) read 89 places on 21 engravings:
 
 - 40 at the known open cases (229, 70, 102, 144, 168, 189, 429, 606, 51).
 - 49 in 12 hymns drawn with seed 20261226 from the 304 off-by-one lines that
