@@ -3,6 +3,7 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Console, Data, Effect, FileSystem, Option, Path, Schema, Stdio } from 'effect';
 
 import { recordsByChapter } from '../src/data/history/chapters.ts';
+import { cited } from '../src/data/history/check.ts';
 import { coverage, history, namedWriters, trumpetWritings } from '../src/data/history/index.ts';
 import type { HistoryRecord, Span } from '../src/data/history/schema.ts';
 import { lineOf, present } from '../src/data/lives/check.ts';
@@ -11,30 +12,14 @@ import type { EraYear } from '../src/data/lives/schema.ts';
 /** Why the pages could not be written. */
 class PrintError extends Data.TaggedError('PrintError')<{ readonly message: string }> {}
 
-/** A name read in an audited paragraph, and the record and ref it was found at, or why it is not history to record. */
-const AuditName = Schema.Struct({
-  name: Schema.String,
-  record: Schema.String,
-  at: Schema.String,
-  excluded: Schema.optionalKey(Schema.Boolean),
-  byRecord: Schema.optionalKey(Schema.Boolean),
-});
-
-/** The audit of record: its seed, the count at its first read, every round before it, and each paragraph drawn. */
+/** The strict audit of record: its seed, the paragraphs drawn, what its first read missed, the paragraphs read to name no outside history, and every round. */
 const Audit = Schema.Struct({
   seed: Schema.String,
-  firstRead: Schema.Struct({ covered: Schema.Int, of: Schema.Int, miss: Schema.String }),
-  rounds: Schema.Array(Schema.String),
-  paragraphs: Schema.Array(
-    Schema.Struct({
-      set: Schema.String,
-      ref: Schema.String,
-      chapter: Schema.String,
-      text: Schema.String,
-      covered: Schema.Boolean,
-      names: Schema.Array(AuditName),
-    }),
+  drawn: Schema.Array(Schema.String),
+  missed: Schema.Array(
+    Schema.Struct({ ref: Schema.String, record: Schema.String, words: Schema.String }),
   ),
+  rounds: Schema.Array(Schema.String),
 });
 type Audit = typeof Audit.Type;
 
@@ -79,7 +64,10 @@ const historyPage = () =>
         record.kind,
         record.mentions
           .slice(0, 1)
-          .map((mention) => `${mention.quote.by}, ${mention.quote.ref}`)
+          .map(
+            (mention) =>
+              `${mention.quote.by}, ${mention.quote.ref}${Option.match(present(mention.prophecy), { onNone: () => '', onSome: ({ verse }) => ` on ${cited(verse)}` })}`,
+          )
           .join(''),
         String(record.mentions.length),
         pioneerDates(record).slice(0, 2).join('; '),
@@ -240,44 +228,32 @@ const differencesPage = () => {
 };
 
 const auditPage = (audit: Audit) => {
-  const covered = audit.paragraphs.filter((paragraph) => paragraph.covered).length;
-  const sets = [...new Set(audit.paragraphs.map((paragraph) => paragraph.set))];
+  const named = audit.drawn.flatMap((ref) => {
+    const records = history.flatMap((record) =>
+      record.mentions
+        .filter((mention) => mention.quote.ref === ref)
+        .map((mention) => `${mention.names} → ${record.id}`),
+    );
+    if (records.length === 0) return [];
+    return [{ ref, records, missed: audit.missed.filter((miss) => miss.ref === ref) }];
+  });
+  const covered = named.filter(({ missed }) => missed.length === 0).length;
+  const silent = audit.drawn.filter((ref) => !named.some((row) => row.ref === ref));
   return [
-    `# The audit: seed ${audit.seed}, ${covered} of ${audit.paragraphs.length} paragraphs fully covered`,
+    `# The strict audit: seed ${audit.seed}, ${covered} of ${named.length} paragraphs covered at the first read`,
     '',
-    `At the first read of this draw ${audit.firstRead.covered} of ${audit.firstRead.of} were fully covered; the miss: ${audit.firstRead.miss}.`,
-    '',
-    'A name counts as covered when a record holding it has a mention in the same chapter; a phrase marked "by record" stands for an event whose record has a mention there. A name marked "not recorded" is one the rules leave out (geography alone, a writer or source, the Bible\'s own narrative, a prophetic date, a general word), with why.',
+    `${audit.drawn.length} paragraphs drawn over every work; ${named.length} name outside history. A paragraph is covered only when a mention from that same paragraph names every person, event, power or place of outside history in it. Left out: geography alone, a writer or source, the Bible's own narrative, a prophetic date or period, a general word. The names are those of the data now, with what the first read missed added.`,
     '',
     table(
-      ['Set', 'Paragraphs drawn', 'Fully covered'],
-      sets.map((set) => {
-        const drawn = audit.paragraphs.filter((paragraph) => paragraph.set === set);
-        return [
-          set,
-          String(drawn.length),
-          String(drawn.filter((paragraph) => paragraph.covered).length),
-        ];
-      }),
-    ),
-    '',
-    table(
-      ['Ref', 'Chapter', 'Covered', 'Names read, and where each is recorded'],
-      audit.paragraphs.map((paragraph) => [
-        paragraph.ref,
-        paragraph.chapter,
-        String(paragraph.covered),
-        paragraph.names
-          .map((name) =>
-            Option.match(Option.filter(present(name.excluded), Boolean), {
-              onNone: () =>
-                `${name.name} → ${name.record} at ${name.at}${Option.match(Option.filter(present(name.byRecord), Boolean), { onNone: () => '', onSome: () => ' (by record)' })}`,
-              onSome: () => `not recorded: ${name.name}`,
-            }),
-          )
-          .join('; ') || '(no history named)',
+      ['Ref', 'The words, and the record they name', 'Missed at the first read'],
+      named.map(({ ref, records, missed }) => [
+        ref,
+        records.join('; '),
+        missed.map((miss) => `${miss.words} → ${miss.record}`).join('; '),
       ]),
     ),
+    '',
+    `Read, and naming no outside history: ${silent.join(', ')}.`,
     '',
     '## Every round',
     '',
