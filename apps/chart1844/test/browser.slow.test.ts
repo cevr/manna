@@ -1316,6 +1316,7 @@ describe.each([
       hasTouch: true,
     });
     page = await context.newPage();
+    await watchWheel(page);
     page.on('pageerror', (error) => errors.push(String(error)));
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
@@ -1345,6 +1346,7 @@ describe.each([
       const b = box ?? { x: 0, y: 0, width: 0, height: 0 };
       await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
       for (let turn = 0; turn < 12 && (await storyAt(page)) === seen.at(-1); turn += 1) {
+        await wheelRested(page);
         await page.mouse.wheel(0, Math.round(b.height * 0.6));
         await scrollSettled(page);
       }
