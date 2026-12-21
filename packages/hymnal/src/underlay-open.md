@@ -26,7 +26,13 @@ syllable off stanza 1's same line or the tune's notes, holding a word sung
 both ways: `scripts/cands.ts`) was read off its engraving, except three
 places with no engraving: 120:3:2, 327 and 355:5:3. 282 has no engraving
 either; it was read off the repo's photo (`data/photos/sdah-1985/282-1.jpg`),
-and its records name that photo as their page.
+and its records name that photo as their page. A record's page is an
+engraving or photo `data/pages.json` lists for its hymn (`src/page-count.test.ts`).
+Five hymns' engravings run to a second file (82, 214, 255, 446, 619); each of
+their records was checked against the first file by eye. The places in 82,
+214, 446 and 619 print there. 255.png ends at "But this I", so 255:2:6 (our,
+twice, each on one note) is read off the photo of the book's second page,
+`data/photos/sdah-1985/255-p2.jpg`, and names it.
 
 | Who read (range) | Read | Kept | Held out | Hymns kept |
 | ---------------- | ---- | ---- | -------- | ---------- |
@@ -47,14 +53,26 @@ they move exactly the lines each range moved alone:
 
 |                 | Pilot | Readers |
 | --------------- | ----- | ------- |
-| Wrong to right  | 25    | 187     |
-| Wrong both ways | 29    | 118     |
+| Wrong to right  | 25    | 184     |
+| Wrong both ways | 29    | 121     |
 | Right to wrong  | 1     | 2       |
 
-No stanza or refrain falls a level. Of the readers' 187 lines now laid as
-printed, 164 are pinned in `HELD`, with 122:3:1, which leaves `LAW`: its
+No stanza or refrain falls a level. Of the readers' 184 lines now laid as
+printed, 161 are pinned in `HELD`, with 122:3:1, which leaves `LAW`: its
 words now start where the page's do, though Peace is still laid without its
-A-G slur. The other 23 are read right and left unpinned:
+A-G slur. Every pin was read note by note against its page: which syllable
+takes which printed notes, slurs and beamed pairs included (the verifier 19,
+hc-page-all the other 145). Three laid a syllable on a note the page gives
+its neighbour, so they are wrong both ways and left unpinned:
+
+- 66:4:3: page Smite D, death's C#, threat B, ening A, wave G, be A-B
+  (slurred), fore A, you G. Head lays be on A, fore on B and you on A.
+- 83:2:2: page can D-C, o B, py A. Head lays py on two notes.
+- 535:3:3: page Ev Eb-F (slurred), ery Eb, day C, and C, hour C-Db
+  (slurred), sup C, ply C-Bb (slurred), ing F. Head lays ply on C, Bb and F,
+  and ing on the tied G that line 4's All holds.
+
+The other 23 are read right and left unpinned:
 
 - 13 differ from main only in a word's pieces, with every word starting on
   the same note: 89:3:2, 227:2:1, 244:3:3, 397:4:3, 442:3:4, 445:1:6,

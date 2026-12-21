@@ -2672,24 +2672,6 @@ export const HELD: ReadonlyArray<Underlay> = [
     ],
   },
   {
-    hymn: 66,
-    part: 4,
-    line: 3,
-    page: `${ENGRAVING}066.png`,
-    words: [
-      ['Smite', 24960],
-      ["death's", 25248],
-      ['threatening', 25344],
-      ['wave', 25728],
-      ['before', 25920],
-      ['you:', 26112],
-    ],
-    pieces: [
-      ['threatening', 1, 25536],
-      ['before', 1, 26016],
-    ],
-  },
-  {
     hymn: 67,
     part: 2,
     line: 1,
@@ -2780,26 +2762,6 @@ export const HELD: ReadonlyArray<Underlay> = [
     pieces: [
       ['sovereign', 1, 9888],
       ['without', 1, 10368],
-    ],
-  },
-  {
-    hymn: 83,
-    part: 2,
-    line: 2,
-    page: `${ENGRAVING}083.png`,
-    words: [
-      ['Whose', 8256],
-      ['robe', 8352],
-      ['is', 8448],
-      ['the', 8544],
-      ['light,', 8640],
-      ['whose', 8832],
-      ['canopy', 8928],
-      ['space;', 9216],
-    ],
-    pieces: [
-      ['canopy', 1, 9000],
-      ['canopy', 2, 9024],
     ],
   },
   {
@@ -4637,24 +4599,6 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['forevermore.', 1, 28800],
       ['forevermore.', 2, 28896],
       ['forevermore.', 3, 28992],
-    ],
-  },
-  {
-    hymn: 535,
-    part: 3,
-    line: 3,
-    page: `${ENGRAVING}535.png`,
-    words: [
-      ['Every', 12096],
-      ['day', 12384],
-      ['and', 12576],
-      ['hour', 12672],
-      ['supplying', 12864],
-    ],
-    pieces: [
-      ['Every', 1, 12288],
-      ['supplying', 1, 12960],
-      ['supplying', 2, 13248],
     ],
   },
   {

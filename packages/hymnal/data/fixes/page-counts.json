@@ -1,5 +1,5 @@
 {
-  "print": "SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), each place read by eye: the word's printed hyphens and the notes under it give the count it is sung in there. Hymn 282, which the engravings lack, is read off the repo's own photo (data/photos/sdah-1985/282-1.jpg), its page given as that path.",
+  "print": "SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), each place read by eye: the word's printed hyphens and the notes under it give the count it is sung in there. Hymn 282, which the engravings lack, is read off the repo's own photo (data/photos/sdah-1985/282-1.jpg), its page given as that path; hymn 255's second stanza line 6, past the end of its engraving 255.png, is read off the repo's photo of that page (data/photos/sdah-1985/255-p2.jpg) the same way.",
   "places": [
     {
       "hymn": 5,
@@ -1270,7 +1270,7 @@
       "word": "our",
       "nth": 1,
       "count": 1,
-      "page": "255.png"
+      "page": "photos/sdah-1985/255-p2.jpg"
     },
     {
       "hymn": 255,
@@ -1279,7 +1279,7 @@
       "word": "our",
       "nth": 2,
       "count": 1,
-      "page": "255.png"
+      "page": "photos/sdah-1985/255-p2.jpg"
     },
     {
       "hymn": 256,

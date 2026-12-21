@@ -2,6 +2,7 @@ import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
 import pageCountsFile from '../data/fixes/page-counts.json' with { type: 'json' };
+import pagesFile from '../data/pages.json' with { type: 'json' };
 import * as Align from './align.js';
 import * as PageCount from './page-count.js';
 
@@ -60,20 +61,21 @@ describe('PageCount.placesOf', () => {
     }),
   );
 
-  it.effect("keeps each record to its own hymn's engraving or photo, one record a place", () =>
-    Effect.sync(() => {
-      const { places } = pageCountsFile;
-      const own = (p: (typeof places)[number]) => {
-        const n = String(p.hymn).padStart(3, '0');
-        return (
-          p.page === `${n}.png` || new RegExp(`^photos/sdah-1985/${n}-\\d+\\.jpg$`).test(p.page)
+  it.effect(
+    'keeps each record to an engraving or photo pages.json lists for its hymn, one record a place',
+    () =>
+      Effect.sync(() => {
+        const { places } = pageCountsFile;
+        const own = (p: (typeof places)[number]) =>
+          pagesFile.engravings.some((e) => e.file === p.page && e.hymns.includes(p.hymn)) ||
+          pagesFile.photos.some(
+            (f) => `photos/sdah-1985/${f.file}` === p.page && f.hymns.includes(p.hymn),
+          );
+        expect(places.filter((p) => !own(p))).toEqual([]);
+        const keys = places.map(
+          (p) => `${p.hymn}:${p.part}:${p.line}:${p.word}:${'nth' in p ? p.nth : 1}`,
         );
-      };
-      expect(places.filter((p) => !own(p))).toEqual([]);
-      const keys = places.map(
-        (p) => `${p.hymn}:${p.part}:${p.line}:${p.word}:${'nth' in p ? p.nth : 1}`,
-      );
-      expect(keys.length).toBe(new Set(keys).size);
-    }),
+        expect(keys.length).toBe(new Set(keys).size);
+      }),
   );
 });
