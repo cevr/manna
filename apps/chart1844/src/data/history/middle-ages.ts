@@ -160,6 +160,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: ['woe-angel'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 283.4',
+          by: 'Alexander Keith',
+          text: 'war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the SWORD in one hand, and the KORAN in the',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'Anastasius I, eastern emperor from 491 to 518, was an able financier but favored the Monophysites, who held that Christ had one nature. In 512 his order to add to the hymn called the Trisagion the words "who was crucified for us" set off riots in Constantinople, and the aged emperor appeared without his crown in the circus offering to abdicate. The general Vitalian rebelled in the name of the Catholic faith with an army of Huns and Bulgars and three times threatened the city.',
@@ -247,6 +260,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 264.4',
+          by: 'Alexander Keith',
+          text: 'A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by the right of conquest. “ The',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -508,6 +534,20 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Justin',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 265.4',
+          by: 'Alexander Keith',
+          text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Justin',
+      },
     ],
     context:
       "Belisarius was Justinian's greatest general. He destroyed the Vandal kingdom in Africa in 533-534, took Sicily and Rome from the Ostrogoths in 536 and held Rome through a siege of over a year until March 538, then took Ravenna in 540. Recalled and sent back with too few men, he fought on in Italy and later saved Constantinople from the Kutrigur Huns in 559. Later legend made him a blinded beggar, a story historians reject.",
@@ -657,6 +697,20 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           symbol: 'The kings of the north and south',
           links: [],
         },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 317.2',
+          by: 'Alexander Keith',
+          text: 'year 1301,* (erroneously stated by Gibbon 1299,) “ of the Christian era, that Othman first invaded the territory of Nicomedia ; and the singular',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
       },
     ],
     context:
@@ -999,6 +1053,48 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Justin',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 234.2',
+          by: 'Alexander Keith',
+          text: 'of the palace of Sallust remained, in the age of Justinian, a stately monument of the Gothic conflagration.”*',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 265.4',
+          by: 'Alexander Keith',
+          text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 273.2',
+          by: 'Alexander Keith',
+          text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        cites: 'Justin',
+      },
     ],
     context:
       'Justinian I, emperor at Constantinople from 527, set out to restore the Roman empire. His generals Belisarius and Narses took Africa from the Vandals in 533-534 and Italy from the Ostrogoths after a war of nearly twenty years. He had Roman law collected in the Code and Digest, built Hagia Sophia, and pressed the church toward unity under imperial and papal authority. His wars and the great plague of 542 left the empire exhausted at his death in 565.',
@@ -1011,6 +1107,52 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Justinian I',
         url: 'https://www.britannica.com/biography/Justinian-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'khosrow-i',
+    name: 'Chosroes Nushirvan',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 531,
+        era: 'AD',
+      },
+      to: {
+        year: 579,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.3',
+          by: 'Alexander Keith',
+          text: 'the Tigris and Euphrates, the reign of the grandson of Nushirvan was suddenly extended to the Hellespont and the Nile, the ancient limits of',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+    ],
+    context:
+      'Khosrow I, called Anushirvan, the immortal soul, ruled Sasanian Persia from 531 to 579 and was remembered as the model of a just and wise king. He reformed taxes and the army, welcomed Greek philosophers exiled from Athens, and fought Justinian, sacking Antioch in 540 and making peace for tribute. His grandson Khosrow II fought the long last war with Rome.',
+    references: [
+      {
+        title: 'Wikipedia, Khosrow I',
+        url: 'https://en.wikipedia.org/wiki/Khosrow_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Khosrow I',
+        url: 'https://www.britannica.com/biography/Khosrow-I',
         read: '2026-12-21',
       },
     ],
@@ -1176,6 +1318,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 11:25',
           symbol: 'Rome against the king of the south',
           links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 255.4',
+          by: 'Alexander Keith',
+          text: 'almost equal valour by the Goths, till the death of Gilimer their leader.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -1700,6 +1855,73 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'of Europe: And the very next day, the 16th, the consuls of the four powers took up the affair and remonstrated with him for',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 231.4',
+          by: 'Alexander Keith',
+          text: 'The senate and people trembled at their approach within an hundred and eighty miles of Rome, and anxiously compared the danger which they had',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 238.3',
+          by: 'Alexander Keith',
+          text: 'cause of Honorius, was tempted, in the year of his consulship, to assume the character of a rebel and the title of an emperor.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 249.2',
+          by: 'Alexander Keith',
+          text: '“ The western emperor, with the senate and people of Rome, embraced the most salutary resolution of deprecating by a solemn and suppliant embassy',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 262.3',
+          by: 'Alexander Keith',
+          text: 'the administration of the diocese of Italy.—The deputies of the senate were received at Constantinople with some marks of displeasure and indignation ; and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 285.4',
+          by: 'Alexander Keith',
+          text: 'the Roman republic, it had been the aim of the senate to confine their consuls and legions to a single war, and completely to',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        cites: 'Gibbon',
+      },
     ],
     context:
       "After the Gothic wars, during which Rome changed hands several times and was nearly emptied, the eunuch general Narses defeated the Goths in 552 and governed Italy. The consulship, held for over a thousand years, was last given to a private man, Basilius, in 541, and the senate disappears from the record after 603. Writers on prophecy read the extinction of emperors, consuls and senate as the darkening of Rome's sun, moon and stars.",
@@ -1717,6 +1939,53 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Roman consul',
         url: 'https://en.wikipedia.org/wiki/Roman_consul',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'totila',
+    name: 'Totila and the Gothic war',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 541,
+        era: 'AD',
+      },
+      to: {
+        year: 552,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 266.3',
+          by: 'Alexander Keith',
+          text: 'beyond the Po, were inhumanly slain by the successor of Totila (king of the Goths.)',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+    ],
+    context:
+      'Totila, king of the Ostrogoths from 541, revived the Gothic cause after Belisarius had taken Ravenna, retaking most of Italy and twice capturing Rome, in 546 and 550, which was left nearly empty. Justinian sent the eunuch Narses with a large army, which defeated and killed Totila at Taginae in 552; his successor Teias fell the next year. The long war left Italy ruined, and the Lombards invaded it in 568.',
+    references: [
+      {
+        title: 'Wikipedia, Totila',
+        url: 'https://en.wikipedia.org/wiki/Totila',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Gothic War (535–554)',
+        url: 'https://en.wikipedia.org/wiki/Gothic_War_(535%E2%80%93554)',
         read: '2026-12-21',
       },
     ],
@@ -1886,6 +2155,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 248.4',
+          by: 'Alexander Keith',
+          text: 'Attila spread his ravages over the rich plains of modern Lombardy ; which are divided by the Po, and bounded by the Alps and Appenine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.5',
+          by: 'Alexander Keith',
+          text: 'The plains of Lombardy were',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 325.2',
+          by: 'Alexander Keith',
+          text: 'and other powers than that of Goths, Huns, Vandals, and Lombards, had to rise in later ages for its destruction, till Constantinople should yield',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -2375,6 +2683,32 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'After the death of Mahomet, his followers were divided into various factions, under several leaders.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.5',
+          by: 'Alexander Keith',
+          text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 307.3',
+          by: 'Alexander Keith',
+          text: '“ The whole body of the Turkish nation embraced with fervour and sincerity the religion of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Mohammed was born at Mecca about 570, an orphan of the Quraysh tribe, and worked as a merchant. About 610 he began to preach that he had received revelations from God through the angel Gabriel, calling his people from idols to the one God. Opposed at Mecca, he and his followers moved to Medina in 622, fought the Meccans at Badr and Uhud, and took Mecca in 630. When he died in 632 most of Arabia acknowledged him.',
@@ -2499,6 +2833,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
             year: 632,
             era: 'AD',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 284.6',
+          by: 'Alexander Keith',
+          text: 'spirit of the man, or rather of the times, that Caled,—the foremost leader of the Saracens, who was called the sword of God,—professed his',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -2644,6 +2991,58 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Justin',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 243.5',
+          by: 'Alexander Keith',
+          text: 'The army of Heraclius, and the fleet of Marcellinus, either joined or seconded the imperial lieutenant.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 270.3',
+          by: 'Alexander Keith',
+          text: 'Speaking of the great assault on the eastern empire by Chosroes, and his consequent discomfiture by Heraclius, (the next point to which we come,)',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.3',
+          by: 'Alexander Keith',
+          text: 'Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 337.2',
+          by: 'Alexander Keith',
+          text: 'It had hitherto defied Goths, Persians, Avars, Saracens, and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Chosroes II, king of Sasanian Persia, used the murder of the emperor Maurice in 602 as cause for war, and his armies took Syria, Jerusalem in 614 with the true cross, and Egypt, while the Avars and Persians besieged Constantinople itself in 626. The emperor Heraclius, who had overthrown Phocas in 610, struck back through Armenia into Persia and won at Nineveh in 627; Chosroes was deposed and killed in 628. Both empires were left exhausted just before the Arab conquests.',
@@ -2695,6 +3094,26 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: ['the-daily', 'little-horn-rome'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.4',
+          by: 'Alexander Keith',
+          text: '“ Under the reign of Phocas, (A. D. 611) the fortifications of Merdin, Dara, Amida, and Edessa were successively besieged, reduced, and destroyed by',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        dated: {
+          words: 'A. D. 611',
+          year: {
+            year: 611,
+            era: 'AD',
+          },
+        },
+      },
     ],
     context:
       'Phocas, a centurion, led a mutiny in 602, had the emperor Maurice and his sons killed and ruled the eastern empire with great cruelty until Heraclius overthrew him in 610. He was on good terms with Rome: about 607 he recognized the church of Rome as head of all the churches against the claims of the patriarch of Constantinople, and he gave the Pantheon to Pope Boniface IV to be a church. Some older writers took his decree as the start of the papal supremacy.',
@@ -2710,7 +3129,14 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Keith, quoting Gibbon, dates the sieges of Merdin, Dara, Amida and Edessa "under the reign of Phocas, (a. d. 611)" (SOT1 274.2).',
+        reference:
+          'Phocas was overthrown and killed by Heraclius in October 610; the Persian sieges of those fortresses ran from 603 to about 610.',
+      },
+    ],
   },
   {
     id: 'islam',
@@ -3236,6 +3662,32 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'armies of horsemen) which came out of the smoke, (the Mohammedan errors,) for the propagation of his religion, were to torment a certain nation',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 276.3',
+          by: 'Alexander Keith',
+          text: 'the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators of an imposture, though',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 303.3',
+          by: 'Alexander Keith',
+          text: 'The prophetic character or delineation of the Mahometan religion, and of the Turkish power, have not to be viewed as novel topics by the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Islam was founded by Mohammed, who from about 610 preached at Mecca that he had received revelations from the one God, later gathered as the Koran. After his flight to Medina in 622 he built a community and state, and by his death in 632 most of Arabia followed him. Under the caliphs the Arabs conquered Syria, Persia, Egypt, North Africa and Spain within a century, and later the Turks carried Islam into Asia Minor and the Balkans.',
@@ -3525,6 +3977,32 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.5',
+          by: 'Alexander Keith',
+          text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 307.2',
+          by: 'Alexander Keith',
+          text: 'But the mantle of the false prophet of Mecca was a martial cloak; and with it a sword was given, and peace was to be still taken from the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "In 622 Mohammed and his followers left Mecca, where the Quraysh, the city's ruling tribe, opposed him, and went to Yathrib, renamed Medina. The Hegira, the emigration, marks the beginning of the Muslim calendar. From Medina Mohammed fought the Quraysh, losing at Uhud in 625, and took Mecca in 630, making its shrine the Kaaba the center of Islam.",
@@ -3623,6 +4101,26 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:4',
           symbol: 'The seven trumpets',
           links: [],
+        },
+        dated: {
+          words: 'A. D. 632',
+          year: {
+            year: 632,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 289.2',
+          by: 'Alexander Keith',
+          text: 'No sooner had Abubeker (A. D. 632) restored the unity of faith and government, than he despatched a circular letter to the Arabian tribes.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
         dated: {
           words: 'A. D. 632',
@@ -4286,6 +4784,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'The fifth trumpet alludes to the rise of the Turkish empire under Ottoman, at the downfall of the Saracens.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 221.3',
+          by: 'Alexander Keith',
+          text: 'sixth trumpets, or the first and second woe, characterise the Saracen and Turkish power.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 272.5',
+          by: 'Alexander Keith',
+          text: 'sixth trumpets, or the first and second woe, to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.3',
+          by: 'Alexander Keith',
+          text: 'The Turks, like the Saracens, adopted the moslem faith ; and the Sultans succeeded to the caliphs as the vicegerents of the prophet.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "After Mohammed's death the Arabs, called Saracens by the Christians, burst out of Arabia under the caliphs. Within a century they took Syria, Iraq, Persia, Egypt, North Africa and Spain, twice besieged Constantinople, and were stopped in France at Tours in 732. The Abbasid caliphs ruled from Baghdad from 762, but their empire broke into many states, and the Mongols sacked Baghdad and ended the caliphate there in 1258.",
@@ -4360,6 +4897,26 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           },
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 295.5',
+          by: 'Alexander Keith',
+          text: 'imperial army of seventy thousand men, on the plain of Aiznadin, (A. D. 633,) the spoil taken by the Saracens “ was inestimable',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        dated: {
+          words: 'A. D. 633',
+          year: {
+            year: 633,
+            era: 'AD',
+          },
+        },
+      },
     ],
     context:
       'At Ajnadayn in southern Palestine, in July 634, the Arab armies gathered under Khalid ibn al-Walid defeated a Byzantine army, the first great pitched battle between them. It opened Palestine and Syria to the conquest completed at the Yarmuk in 636. Gibbon, following earlier writers, dates it 633 and swells the imperial army to seventy thousand.',
@@ -4416,6 +4973,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 296.2',
+          by: 'Alexander Keith',
+          text: 'The periods of the battle of Cadesia were distinguished by their peculiar appellations.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       "Near al-Qadisiyyah, south of later Kufa in Iraq, an Arab army under Sa'd ibn Abi Waqqas met the army of Sasanian Persia under the general Rostam in a battle of several days, usually dated to 636 or 637. The Persians were routed and Rostam killed, and the Arabs took the Persian capital Ctesiphon soon after. The battle opened the way to the fall of the Persian empire, completed after Nahavand in 642.",
@@ -4423,6 +4993,51 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Battle of al-Qadisiyyah',
         url: 'https://en.wikipedia.org/wiki/Battle_of_al-Qadisiyyah',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'yarmuk-636',
+    name: 'Battle of the Yarmuk',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 636,
+        era: 'AD',
+        date: '08-20',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 299.3',
+          by: 'Alexander Keith',
+          text: 'The battle of Yermuck was fought A. D. 636.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        dated: {
+          words: 'A. D. 636',
+          year: {
+            year: 636,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'In August 636 an Arab army under Khalid ibn al-Walid and Abu Ubayda destroyed a large Byzantine army by the river Yarmuk, a tributary of the Jordan, after several days of battle. Heraclius gave up Syria, reportedly bidding it farewell, and Jerusalem surrendered to the caliph Omar about 637. The battle decided the Arab conquest of Syria and Palestine.',
+    references: [
+      {
+        title: 'Wikipedia, Battle of the Yarmuk',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk',
         read: '2026-12-21',
       },
     ],
@@ -4523,6 +5138,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 286.3',
+          by: 'Alexander Keith',
+          text: 'Under the last of the Ommiades, the Arabic empire extended two hundred days’ journey from east to west, from the confines of Tartary and',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'The Umayyad family of Mecca held the caliphate from 661, ruling from Damascus. Under them the Arab empire reached its widest extent, from Spain and Morocco across North Africa, Egypt, Syria, Iraq and Persia to the Indus and Central Asia, where Ferghana was reached. In 750 the Abbasids overthrew them and moved the capital to Baghdad; a survivor of the house founded the emirate of Cordova in Spain.',
@@ -4615,6 +5243,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 286.3',
+          by: 'Alexander Keith',
+          text: 'the Koran were studied with equal devotion at Sarmacand and Seville: the Moor and the Indian embraced as countrymen and brothers in the pilgrimage',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'Arab and Berber armies crossed the Strait of Gibraltar in 711 and took most of Spain, which as al-Andalus became a center of Islamic culture under the caliphs of Cordoba. Its scholars kept and extended Greek science, medicine and philosophy, and after the Christians took Toledo in 1085 its translators turned Arabic works into Latin for the rest of Europe. The medical school of Salerno, in southern Italy, drew on the same learning. The last Moorish kingdom, Granada, fell to Ferdinand and Isabella in 1492.',
@@ -4689,6 +5330,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: ['trumpet-5', 'trumpet-6'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 287.3',
+          by: 'Alexander Keith',
+          text: 'to the flames: and the tutelary saints, both Hilary of Poitiers and Martin of Tours, forgot their miraculous powers in the defence of their',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'In October 732, between Tours and Poitiers in western France, the Frankish mayor of the palace Charles Martel defeated an Arab and Berber army that had crossed the Pyrenees from Spain under Abd al-Rahman, the governor of al-Andalus, who was killed. The battle stopped the Muslim raids into the heart of Gaul, and later writers, Gibbon among them, made it the turning point that kept Europe Christian. Muslim forces held parts of southern France for some decades more, until the Franks took Narbonne in 759.',
@@ -4701,6 +5355,70 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Battle of Tours 732',
         url: 'https://www.britannica.com/event/Battle-of-Tours-732',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'abbasids',
+    name: 'The Abbasid caliphs and their rivals',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 750,
+        era: 'AD',
+      },
+      to: {
+        year: 1258,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 298.3',
+          by: 'Alexander Keith',
+          text: 'The Abassides,” (who first ascended the throne of the caliphs about the middle of the eighth century) “ were impoverished by the multitude of their wants and their contempt of economy.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 307.4',
+          by: 'Alexander Keith',
+          text: 'Mahmud the Gaznevide had declared himself in favour of Abas; and had treaded with indignity the robe of honour which was presented by the Fatimite ambassador.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Abbasids, descendants of Mohammed's uncle Abbas of the clan of Hashim, overthrew the Umayyads in 750 and built Baghdad as their capital. Their power declined from the ninth century: after al-Radi, who died in 940, the caliphs lost real rule, and the Buyids, a Daylamite dynasty from Persia, held Baghdad from 945 until the Seljuks displaced them in 1055. A rival Shiite caliphate, the Fatimids, ruled Egypt from Cairo from 969 to 1171. The Abbasid line at Baghdad ended when the Mongols took the city in 1258.",
+    references: [
+      {
+        title: 'Wikipedia, Abbasid Caliphate',
+        url: 'https://en.wikipedia.org/wiki/Abbasid_Caliphate',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Buyid dynasty',
+        url: 'https://en.wikipedia.org/wiki/Buyid_dynasty',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Fatimid Caliphate',
+        url: 'https://en.wikipedia.org/wiki/Fatimid_Caliphate',
         read: '2026-12-21',
       },
     ],
@@ -4842,6 +5560,32 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 269.2',
+          by: 'Alexander Keith',
+          text: 'the year of our Lord 800, the pope conferred on Charlemagne the title of emperor of the Romans.—That title was again transferred from the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 354.3',
+          by: 'Alexander Keith',
+          text: 'In western Europe the imperial title had revived in the race of Charlemagne, and he and his successors had greatly exalted and aggrandized the Roman hierarchy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
       },
     ],
     context:
@@ -5520,6 +6264,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Let any impartial person read the history of deistical France, and see if they did not feel the scorching and blighting influence of God’s judgments for their impiety.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 269.2',
+          by: 'Alexander Keith',
+          text: 'the Romans.—That title was again transferred from the king of France to the emperor of Germany.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 284.2',
+          by: 'Alexander Keith',
+          text: 'French monarchy invited the attacks of these insatiate fanatics.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 320.2',
+          by: 'Alexander Keith',
+          text: 'on the report of his danger, the bravest knights of France and Germany were eager to march under his standard and that of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'France grew from the western part of the Frankish realm divided in 843 into the strongest kingdom of western Europe under the Capetian and Bourbon kings, the "eldest daughter" of the Catholic church. The Revolution of 1789 overthrew its monarchy, and under Napoleon it ruled much of Europe. In the nineteenth century it passed through restored kings, a second republic, the empire of Napoleon III and, after defeat by Prussia in 1870, the Third Republic.',
@@ -5929,6 +6712,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 228.3',
+          by: 'Alexander Keith',
+          text: 'The cohorts of Germany were summoned to the field of battle.—Orders were issued “to the most remote troops of the west to advance by',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 269.2',
+          by: 'Alexander Keith',
+          text: 'transferred from the king of France to the emperor of Germany.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 320.2',
+          by: 'Alexander Keith',
+          text: 'report of his danger, the bravest knights of France and Germany were eager to march under his standard and that of the cross.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
       },
     ],
     context:
@@ -6637,6 +7459,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 228.3',
+          by: 'Alexander Keith',
+          text: 'legion, which had been stationed to guard the wall of Britain against the Caledonians of the north, was hastily recalled; and a numerous body',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 292.2',
+          by: 'Alexander Keith',
+          text: 'I shall unfold the events that rescued our ancestors of Britain, and our neighbours of Gaul, from the civil and religious yoke of the',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 316.2',
+          by: 'Alexander Keith',
+          text: 'eradicate the Turkish power ; though the lion-hearted Richard of England, and also the great Mogul, traversed at different periods the same plains for',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'England was united as a kingdom in the tenth century, broke with Rome under Henry VIII in the 1530s and became the leading Protestant power. Joined with Scotland as Great Britain in 1707, it won command of the seas and built an empire across India, Canada, Australia and Africa; by the nineteenth century it was the greatest power in the world and the chief guardian of the Ottoman empire against Russia. Its Bible societies and missionaries carried Protestant Christianity across that empire.',
@@ -7077,6 +7938,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'to the sixth angel which had the trumpet, Loose the four angels which are bound 116 in the great river Euphrates.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 270.2',
+          by: 'Alexander Keith',
+          text: 'as announced by the four trumpets that were sounded by four angels, its final doom is written, in characters that cannot be mistaken, and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.4',
+          by: 'Alexander Keith',
+          text: 'Euphrates, occupied the Syrian cities, Hierapolis, Chalcis, and Berrhœa or Aleppo, and soon encompassed the walls of Antioch with his irresistible arms.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.5',
+          by: 'Alexander Keith',
+          text: 'to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The Seljuk Turks, from Central Asia, took Baghdad in 1055 and ruled the Muslim East as sultans in the caliph's name; their victory at Manzikert in 1071 opened Asia Minor, where the Sultanate of Rum ruled from Iconium (Konya). The Seljuk realm broke into rival sultanates, at Iconium, Aleppo, Damascus and in Iraq, before the Mongols overran them in the thirteenth century, leaving the frontier principalities among which the Ottomans rose. The Seljuk advance into Asia Minor was one of the causes of the First Crusade in 1096.",
@@ -7089,6 +7989,166 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Sultanate of Rum',
         url: 'https://en.wikipedia.org/wiki/Sultanate_of_Rum',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'seljuk-sultans',
+    name: 'Togrul, Alp Arslan and Malek Shah',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1037,
+        era: 'AD',
+      },
+      to: {
+        year: 1092,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 306.4',
+          by: 'Alexander Keith',
+          text: 'elected a king or sultan, on the defeat of the Gaznevides and the subjection of Persia, and how they afterwards came like a whirlwind',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Seljuk Turks, led by Togrul Beg, overthrew the Ghaznavid rulers of eastern Persia, the dynasty of Mahmud of Ghazni, in 1040 and entered Baghdad as the caliph's protectors in 1055. Togrul's nephew Alp Arslan defeated and captured the emperor Romanus Diogenes at Manzikert in 1071, opening Asia Minor to Turkish settlement, where his kinsman Suleiman son of Kutulmish founded the sultanate of Rum. Under Alp Arslan's son Malek Shah, guided by the vizier Nizam al-Mulk, the Seljuk empire reached from Syria to Central Asia; after his death in 1092 it split among rival princes and the atabeks who governed for them.",
+    references: [
+      {
+        title: 'Wikipedia, Alp Arslan',
+        url: 'https://en.wikipedia.org/wiki/Alp_Arslan',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Malik-Shah I',
+        url: 'https://en.wikipedia.org/wiki/Malik-Shah_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Manzikert',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Manzikert',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Ghaznavids',
+        url: 'https://en.wikipedia.org/wiki/Ghaznavids',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'first-crusade',
+    name: 'The First Crusade',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 1096,
+        era: 'AD',
+      },
+      to: {
+        year: 1099,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 137.1',
+          by: 'Uriah Smith',
+          text: 'Wars, crusades, massacres, inquisitions, and persecutions of all kinds, — these were their weapons of extinction.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 284.3',
+          by: 'Uriah Smith',
+          text: 'that, with a feeling akin to that which inspired the Crusades, she is actuated by an intense desire to drive the Crescent from the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'The Crusades had MarginAnd unto him that smiteth thee on the one cheek offer also the other; and him that taketh away thy cloke',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 305.2',
+          by: 'S. N. Haskell',
+          text: 'During the time of the Crusades, nations arose as a whole people, at MarginTo all that be in Rome, beloved of God, called to',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 312.4',
+          by: 'Alexander Keith',
+          text: 'fallen by the sword.”‡ And Antioch was taken by the crusaders.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Answering the Byzantine emperor Alexius I's appeal against the Turks, Pope Urban II preached a holy war at Clermont in 1095. The crusading armies crossed into Asia in 1097, defeated the Seljuks of Rum at Dorylaeum, and took Antioch in June 1098, then beat off the great relief army of Kerbogha, the atabeg of Mosul. They stormed Jerusalem in July 1099 with great slaughter, and founded the crusader states, which lasted in part until the fall of Acre in 1291.",
+    references: [
+      {
+        title: 'Wikipedia, First Crusade',
+        url: 'https://en.wikipedia.org/wiki/First_Crusade',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Siege of Antioch',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Antioch',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, First Crusade',
+        url: 'https://www.britannica.com/event/First-Crusade',
         read: '2026-12-21',
       },
     ],
@@ -7255,6 +8315,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Gibbon’s',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 229.2',
+          by: 'Alexander Keith',
+          text: 'within the fortification of Asta, a town of Liguria or Piedmont, situate on the banks of the Tanarus.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 291.2',
+          by: 'Alexander Keith',
+          text: 'the Rhone,”* which brought them near to the borders of Piedmont, and the valleys of the Waldenses, and when more than half the kingdom',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 359.3',
+          by: 'Alexander Keith',
+          text: 'The Waldenses, though persecuted and oppressed on all sides, and from every quarter, raised their voices even in their remote vallies and lurking places',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Waldenses took their name from Peter Waldo, a merchant of Lyon who about 1170 gave away his goods and sent out lay preachers with the Gospels in the common tongue. Condemned as heretics in 1184, they survived in the Alpine valleys of Piedmont and Dauphiné, holding to Scripture above church tradition. They joined the Reformation in 1532 and suffered massacres, notably the Piedmontese Easter of 1655. They gained civil rights in Piedmont only in 1848.',
@@ -7267,6 +8366,62 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Waldenses',
         url: 'https://www.britannica.com/topic/Waldenses',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'mongols',
+    name: 'The Mongol conquests',
+    kind: 'power',
+    when: {
+      from: {
+        year: 1206,
+        era: 'AD',
+      },
+      to: {
+        year: 1260,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 314.2',
+          by: 'Alexander Keith',
+          text: 'Europe had exhausted its strength, a new conqueror of Asia, Zinghis Khan, the emperor of the Moguls, repressed anew the power of the Turks',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Temujin united the Mongol tribes and was proclaimed Genghis Khan in 1206. He and his sons conquered northern China, Central Asia and Persia, and their armies reached Russia, Poland and Hungary by 1241. His grandson Hulagu destroyed the Assassins and in 1258 took Baghdad, killing the last Abbasid caliph there, and his armies were stopped by the Mamluks of Egypt at Ain Jalut in 1260. The Mongol storm broke the Seljuk sultanate of Rum into small states, among which the Ottomans arose.',
+    references: [
+      {
+        title: 'Wikipedia, Mongol Empire',
+        url: 'https://en.wikipedia.org/wiki/Mongol_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Genghis Khan',
+        url: 'https://en.wikipedia.org/wiki/Genghis_Khan',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Siege of Baghdad (1258)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Genghis Khan',
+        url: 'https://www.britannica.com/biography/Genghis-Khan',
         read: '2026-12-21',
       },
     ],
@@ -7344,6 +8499,65 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Albigensian Crusade',
         url: 'https://www.britannica.com/event/Albigensian-Crusade',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'mendicant-orders',
+    name: 'The friars: Dominicans and Franciscans',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1209,
+        era: 'AD',
+      },
+      to: {
+        year: 1517,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 740.2',
+          by: 'Uriah Smith',
+          text: 'By his influence with the young king, the priories and revenues devoted to the maintenance of corrupt friars and monks were used for charitable purposes.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 358.4',
+          by: 'Alexander Keith',
+          text: 'The rich monks, particularly those of the Benedictine and Augustine orders, perverted their revenues to the gratification of their lusts, and renouncing in their',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In the early thirteenth century two new orders of friars, the Franciscans founded by Francis of Assisi about 1209 and the Dominicans founded by Dominic in 1216, went out to preach and live by begging rather than in endowed monasteries. The popes made great use of them as preachers, teachers in the universities and, especially the Dominicans, as inquisitors. With the older Benedictines and the Augustinian friars, Luther's own order, they were among the chief bodies of the late medieval church.",
+    references: [
+      {
+        title: 'Wikipedia, Mendicant orders',
+        url: 'https://en.wikipedia.org/wiki/Mendicant_orders',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Dominican Order',
+        url: 'https://en.wikipedia.org/wiki/Dominican_Order',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Franciscans',
+        url: 'https://en.wikipedia.org/wiki/Franciscans',
         read: '2026-12-21',
       },
     ],
@@ -7561,6 +8775,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 226.3',
+          by: 'Alexander Keith',
+          text: 'siege of Aquileia, and the conquest of the provinces of Austria and Venetia, appear to have employed a considerable time.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
     ],
     context:
       'The Habsburg family ruled Austria from 1276 and through marriage and war gathered a great empire of Germans, Hungarians, Czechs, Poles, South Slavs and Italians, holding back the Turks at Vienna in 1529 and 1683. Leaders of the Catholic powers, its rulers were Holy Roman Emperors until 1806. Beaten by France and Prussia in the nineteenth century, it became the Dual Monarchy of Austria-Hungary in 1867 and fell in 1918.',
@@ -7708,6 +8935,20 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'They were then united under one government, under Othman, the founder of the Ottoman or Turkish empire.',
         },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 317.2',
+          by: 'Alexander Keith',
+          text: 'of July, in the year 1301,* (erroneously stated by Gibbon 1299,) “ of the Christian era, that Othman first invaded the territory of Nicomedia',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
       },
     ],
     context:
@@ -8386,6 +9627,45 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'They were then united under one government, under Othman, the founder of the Ottoman or Turkish empire.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 221.3',
+          by: 'Alexander Keith',
+          text: 'or the first and second woe, characterise the Saracen and Turkish power.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 272.5',
+          by: 'Alexander Keith',
+          text: 'or the first and second woe, to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.3',
+          by: 'Alexander Keith',
+          text: 'The Turks, like the Saracens, adopted the moslem faith ; and the Sultans succeeded to the caliphs as the vicegerents of the prophet.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Ottoman Turks rose from a small principality in northwest Asia Minor founded by Osman about 1299. They crossed into Europe in the 1350s, took Constantinople in 1453 and under Selim I and Suleiman the Magnificent ruled Egypt, Arabia, the Balkans and Hungary, with the sultan as caliph of Islam. From the late seventeenth century they lost ground to Austria and Russia and in the nineteenth century were called the sick man of Europe, kept alive by the rivalries of the great powers. The empire ended in 1922 after defeat in the First World War.',
@@ -8438,6 +9718,20 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 318.5',
+          by: 'Alexander Keith',
+          text: 'The emperor Andronicus the younger, was vanquished and wounded by (Orchan) the son of Othman; he subdued the whole province or kingdom of Bythinia',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
       },
     ],
     context:
@@ -8606,6 +9900,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 156.1',
           by: 'Josiah Litch',
           text: 'This description has long been considered by expositors as a description of fire arms and gunpowder.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 343.2',
+          by: 'Alexander Keith',
+          text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -8802,6 +10109,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Daubuz',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 318.6',
+          by: 'Alexander Keith',
+          text: 'Hæmus and the verge of the capital ; and that Adrianople was chosen for the royal seat of his government and religion in Europe.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Adrianople, in Thrace, was taken by the Ottoman sultan Murad I in the 1360s and became the Ottoman capital in Europe until the conquest of Constantinople in 1453. Near it in 378 the Goths had destroyed a Roman army and killed the emperor Valens. Russian troops took it in 1829 and 1878.',
@@ -8908,6 +10228,44 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'nicopolis-1396',
+    name: 'The crusade of Nicopolis',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1396,
+        era: 'AD',
+        date: '09-25',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 320.2',
+          by: 'Alexander Keith',
+          text: 'Sigismond, the Hungarian king, was the son and brother of the emperors of the West; his cause was that of Europe and THE CHURCH',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 1396 King Sigismund of Hungary led a crusade of Hungarians, French and Burgundian knights and others against the Ottomans, who had conquered Bulgaria. On 25 September at Nicopolis on the Danube the impetuous French knights charged ahead and were destroyed by Bayezid's army; Sigismund barely escaped by river. It was the last great joint crusade of western Europe against the Turks before the fall of Constantinople.",
+    references: [
+      {
+        title: 'Wikipedia, Battle of Nicopolis',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Nicopolis',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'council-of-constance',
     name: 'Council of Constance',
     kind: 'council',
@@ -8929,6 +10287,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'DAR 738.6',
           by: 'Uriah Smith',
           text: 'This was not granted, but on his way home he was seized, carried to Constance, and after the martyrdom of Huss, threatened with like torments.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 356.3',
+          by: 'Alexander Keith',
+          text: '“ The necessity of the reformation of the church in its head and members, as to discipline and manners, was acknowledged by the councils of Constance and Basil.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -8970,6 +10341,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 154.1',
           by: 'Josiah Litch',
           text: 'The year 1448, Amurath the Turkish sultan, besieged Coria, one of the strongest cities in the Roman empire.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 329.7',
+          by: 'Alexander Keith',
+          text: 'In 1421 the Ottoman empire was reunited under Amurath II, who, in the following year, laid siege in vain to Constantinople, with “an army of two hundred thousand Turks.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -9272,6 +10656,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           },
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 318.6',
+          by: 'Alexander Keith',
+          text: '“ The Turkish scimitar,” (a great sword was given him,) “ was wielded with the same spirit by Amurath the First, the son of Orchan.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "When the Byzantine emperor John VIII Palaeologus died in 1448, his brother Constantine, called Dragases from his mother's family, succeeded. The empire was then little more than Constantinople, and he sent envoys to the Ottoman sultan Murad II (Amurath) for his consent, which Murad gave; Constantine was crowned at Mistra in January 1449. Older writers number him Constantine XIII. He fell defending the city in 1453.",
@@ -9289,6 +10686,52 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [],
     landmark: 'deacozes-1449',
+  },
+  {
+    id: 'savonarola',
+    name: 'Savonarola',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1452,
+        era: 'AD',
+      },
+      to: {
+        year: 1498,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 359.3',
+          by: 'Alexander Keith',
+          text: 'Even in Italy, many, and among others the famous Savanavola, had the courage to declare, that Rome was become the image of Babylon; and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Girolamo Savonarola, a Dominican friar, preached at Florence from 1490 against the corruption of the church and the city's luxury, foretelling judgment, and after the Medici fell in 1494 he guided a stern republic, with bonfires of vanities. He defied Pope Alexander VI, was excommunicated in 1497, and in 1498 was arrested, tortured, and hanged and burned in the square of Florence. Protestants later honoured him as a forerunner of the Reformation.",
+    references: [
+      {
+        title: 'Wikipedia, Girolamo Savonarola',
+        url: 'https://en.wikipedia.org/wiki/Girolamo_Savonarola',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Girolamo Savonarola',
+        url: 'https://www.britannica.com/biography/Girolamo-Savonarola',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'mehmed-ii',
@@ -9465,6 +10908,32 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'After the fall of Constantinople, or the Turkish power located there, we may not look for any very signal event to take place as',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 276.2',
+          by: 'Alexander Keith',
+          text: 'years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or the ransom of the',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 328.2',
+          by: 'Alexander Keith',
+          text: 'But still a century elapsed before the fall of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Sultan Mehmed II besieged Constantinople from April 1453 with a great army and huge cannon that battered the land walls, while ships were hauled overland into the Golden Horn. On 29 May 1453 the Turks broke in near the Gate of St Romanus; Constantine XI died fighting, and the city was sacked. Mehmed made it his capital, and Hagia Sophia became a mosque. The fall ended the Roman empire in the East.',
@@ -9487,6 +10956,105 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [],
     landmark: 'constantinople-1453',
+  },
+  {
+    id: 'post-1453-popes',
+    name: 'The popes and the crusade against the Turks',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1453,
+        era: 'AD',
+      },
+      to: {
+        year: 1481,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 357.5',
+          by: 'Alexander Keith',
+          text: 'same authority, and from the same page, it appears, that Callistus III., who was elevated to the popedom, during the very time of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'After the fall of Constantinople the popes called on Europe to crusade against the Turks. Callistus III raised money and fleets and ordered the noon bell rung for victory, which came when John Hunyadi relieved Belgrade in 1456. Pius II, the humanist Aeneas Sylvius, took the cross himself and died at Ancona in 1464 waiting for a fleet that hardly came; Sixtus IV gave money against the Turkish landing at Otranto in 1480.',
+    references: [
+      {
+        title: 'Wikipedia, Pope Callixtus III',
+        url: 'https://en.wikipedia.org/wiki/Pope_Callixtus_III',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Pope Pius II',
+        url: 'https://en.wikipedia.org/wiki/Pope_Pius_II',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Siege of Belgrade (1456)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Belgrade_(1456)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'siege-1453-defenders',
+    name: 'The defence of Constantinople, 1453',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1453,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 334.6',
+          by: 'Alexander Keith',
+          text: 'commanded to assemble in the spring on a spot named Asomaton, about five miles from the Greek metropolis.”*',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'Before the siege, Mehmed II built in 1452 the fortress of Rumeli Hisar on the Bosphorus to cut the city off from the Black Sea. Constantinople was defended by fewer than eight thousand men, including Genoese volunteers under Giovanni Giustiniani, while the Genoese colony of Galata across the Golden Horn kept a doubtful neutrality. The grand vizier Halil Pasha, Calil of older writers, had urged peace with the Greeks and was executed after the city fell.',
+    references: [
+      {
+        title: 'Wikipedia, Fall of Constantinople',
+        url: 'https://en.wikipedia.org/wiki/Fall_of_Constantinople',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Giovanni Giustiniani',
+        url: 'https://en.wikipedia.org/wiki/Giovanni_Giustiniani',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Rumelihisarı',
+        url: 'https://en.wikipedia.org/wiki/Rumelihisar%C4%B1',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'luther',

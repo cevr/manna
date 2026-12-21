@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 667
+    "paragraphs": 669
   },
   {
     "file": "corpus/pff3.txt",
@@ -439,6 +439,15 @@
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
     "paragraphs": 3
+  },
+  {
+    "file": "corpus/keith-signs.txt",
+    "work": "keith-signs",
+    "title": "The Signs of the Times, as Denoted by the Fulfilment of Historical Predictions, vol. 1 (second edition)",
+    "url": "https://archive.org/details/b33029453_0001",
+    "via": "archive.org: the OCR text (djvu.xml) of the scan, each quoted paragraph read against its page image and its OCR slips corrected to what the page prints; bun scripts/pull.ts <db> --fetch reads them from the OCR again",
+    "retrieved": "2026-12-21",
+    "paragraphs": 141
   },
   {
     "file": "kjv.txt",

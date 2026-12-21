@@ -1,7 +1,8 @@
 import { Database } from 'bun:sqlite';
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Data, DateTime, Effect, FileSystem, Path, Schema, Stdio } from 'effect';
+import { Console, Data, DateTime, Effect, FileSystem, Option, Path, Schema, Stdio } from 'effect';
+import { FetchHttpClient, HttpClient, HttpClientResponse } from 'effect/http';
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
 import { Manifest, ManifestEntry, sourcesDir } from '../src/corpus.ts';
@@ -17,7 +18,8 @@ import {
 } from '../src/data/index.ts';
 import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
 import { historyQuotes } from '../src/data/history/index.ts';
-import type { Work } from '../src/schema.ts';
+import type { WebWork, Work } from '../src/schema.ts';
+import { paragraphsOf } from '../src/sources.ts';
 
 /** Why the sources could not be pulled. */
 class PullError extends Data.TaggedError('PullError')<{ readonly message: string }> {}
@@ -36,6 +38,43 @@ const Verses = Schema.fromJsonString(
 );
 
 const Row = Schema.Struct({ ref: Schema.String, id: Schema.String, text: Schema.String });
+
+const ScanPages = Schema.fromJsonString(
+  Schema.Struct({
+    pages: Schema.Array(Schema.Struct({ leafNum: Schema.Int, pageNumber: Schema.String })),
+  }),
+);
+
+/** Reads a scan's OCR from archive.org: each cited paragraph, by its ref's page and its place among the OCR paragraphs of that page. */
+const scanParagraphs = (work: WebWork, refs: ReadonlyArray<string>) =>
+  Effect.gen(function* () {
+    const get = (file: string) =>
+      HttpClient.get(`https://archive.org/download/${work.archive}/${work.archive}${file}`).pipe(
+        Effect.flatMap(HttpClientResponse.filterStatusOk),
+        Effect.flatMap((response) => response.text),
+        Effect.mapError(
+          () => new PullError({ message: `${work.id}: archive.org ${file} could not be read` }),
+        ),
+      );
+    const { pages } = yield* Schema.decodeEffect(ScanPages)(yield* get('_page_numbers.json'));
+    const objects = (yield* get('_djvu.xml')).split('<OBJECT ').slice(1);
+    const leafOf = new Map(pages.map((page) => [page.pageNumber, page.leafNum]));
+    return yield* Effect.forEach(refs, (ref) => {
+      const [, page = '', place = '0'] = /(\d+)\.(\d+)$/.exec(ref) ?? [];
+      const leaf = leafOf.get(page) ?? 0;
+      const paragraph = (objects[leaf - 1] ?? '').split('<PARAGRAPH>')[Number(place)] ?? '';
+      const text = paragraph
+        .split('<LINE>')
+        .slice(1)
+        .map((line) => [...line.matchAll(/>([^<]*)<\/WORD>/g)].map((word) => word[1]).join(' '))
+        .join(' ');
+      if (text.length === 0)
+        return Effect.fail(
+          new PullError({ message: `${work.id} ${ref}: no such paragraph on the scan` }),
+        );
+      return Effect.succeed({ ref, id: `leaf${leaf}`, page, text });
+    });
+  });
 
 /** Every refcode the data cites from a work: its quotations, where a period was first printed and the bases. */
 const refsOf = (work: Work) =>
@@ -78,7 +117,9 @@ const refsOf = (work: Work) =>
  * each cited verse from `manna verse`. Run: `bun scripts/pull.ts <copy of egw-paragraphs.db>`.
  */
 const pull = Effect.gen(function* () {
-  const [corpus] = yield* (yield* Stdio.Stdio).args;
+  const args = yield* (yield* Stdio.Stdio).args;
+  const [corpus] = args.filter((arg) => !arg.startsWith('--'));
+  const fetchScans = args.includes('--fetch');
   if (!corpus)
     return yield* new PullError({
       message: 'usage: bun scripts/pull.ts <copy of egw-paragraphs.db>',
@@ -117,6 +158,42 @@ const pull = Effect.gen(function* () {
     const refs = refsOf(work);
     if (refs.length === 0)
       return yield* new PullError({ message: `work ${work.id} is cited nowhere` });
+    if ('archive' in work) {
+      const file = `corpus/${work.id}.txt`;
+      const held = new Map(
+        paragraphsOf(
+          yield* fs.readFileString(path.join(root, file)).pipe(Effect.orElseSucceed(() => '')),
+        ).map((paragraph) => [paragraph.ref, paragraph]),
+      );
+      const fetched = new Map(
+        (yield* scanParagraphs(
+          work,
+          refs.filter((ref) => fetchScans || !held.has(ref)),
+        ).pipe(
+          Effect.when(Effect.succeed(fetchScans || refs.some((ref) => !held.has(ref)))),
+          Effect.map(Option.getOrElse(() => [])),
+        )).map((paragraph) => [paragraph.ref, paragraph]),
+      );
+      const blocks = refs.map((ref) => {
+        const paragraph = fetched.get(ref) ?? held.get(ref);
+        const page = /(\d+)\.\d+$/.exec(ref)?.[1] ?? '';
+        return `@ ${ref} | ${paragraph?.id ?? ''} | https://archive.org/details/${work.archive}/page/${page}/mode/1up\n${paragraph?.text ?? ''}\n`;
+      });
+      const taken = yield* writeSource(
+        file,
+        `# ${work.title}. ${work.author}. archive.org ${work.archive}, its OCR read against the page scans\n\n${blocks.join('\n')}`,
+      );
+      entries.push({
+        file,
+        work: work.id,
+        title: work.title,
+        url: `https://archive.org/details/${work.archive}`,
+        via: 'archive.org: the OCR text (djvu.xml) of the scan, each quoted paragraph read against its page image and its OCR slips corrected to what the page prints; bun scripts/pull.ts <db> --fetch reads them from the OCR again',
+        retrieved: taken,
+        paragraphs: refs.length,
+      });
+      continue;
+    }
     const blocks: string[] = [];
     for (const ref of refs) {
       const rows = yield* Schema.decodeUnknownEffect(Schema.Array(Row))(
@@ -194,4 +271,8 @@ const pull = Effect.gen(function* () {
   yield* Console.log(`pulled ${entries.length} files`);
 });
 
-pull.pipe(Effect.scoped, Effect.provide(BunServices.layer), BunRuntime.runMain);
+pull.pipe(
+  Effect.scoped,
+  Effect.provide([BunServices.layer, FetchHttpClient.layer]),
+  BunRuntime.runMain,
+);

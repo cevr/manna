@@ -424,6 +424,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 355.2',
+          by: 'Alexander Keith',
+          text: 'from the taking of Constantinople to the beginning of the Reformation ; and how lamentable is it still, notwithstanding the light of the nineteenth',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Reformation began when Martin Luther challenged the sale of indulgences in 1517 and spread through Germany, Switzerland under Zwingli and Calvin, Scandinavia, England and Scotland. It taught salvation by faith and the authority of Scripture over the pope, and broke the unity of western Christendom. Rome answered with the Council of Trent and the Counter-Reformation, and the wars of religion that followed ended with the Peace of Westphalia in 1648.',
@@ -605,6 +618,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 311.2',
+          by: 'Alexander Keith',
+          text: 'of union and subordination were relaxed and finally dissolved; the indulgence of the house of Seljuk invested their slaves with the inheritance of kingdoms',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "In 1517 the Dominican friar Johann Tetzel was preaching an indulgence near Saxony to raise money for rebuilding St Peter's in Rome. On 31 October Martin Luther, professor at Wittenberg, sent his Ninety-five Theses against the abuse of indulgences to the archbishop of Mainz, and by tradition posted them on the church door. Printed and spread across Germany within weeks, they began the Reformation; Luther's prince, Elector Frederick the Wise of Saxony, protected him.",
@@ -745,6 +771,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 232.2',
+          by: 'Alexander Keith',
+          text: 'Worms perished after a long and obstinate siege; Strasburgh, Spires, Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
     ],
     context:
       "At the imperial diet held at Worms in April 1521 Luther, summoned before the young emperor Charles V, refused to recant his writings unless convinced by Scripture and plain reason. The emperor's Edict of Worms, issued in May, declared him an outlaw and banned his books, but it could not be enforced in most of Germany. In the Netherlands, Charles's own lands, a series of edicts against heresy followed, under which many Protestants were executed.",
@@ -799,6 +838,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 13',
           symbol: 'The beast from the sea and the beast from the earth',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 232.2',
+          by: 'Alexander Keith',
+          text: 'Worms perished after a long and obstinate siege; Strasburgh, Spires, Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
         },
       },
     ],
@@ -1794,6 +1846,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 118.3',
           by: 'Josiah Litch',
           text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 315.2',
+          by: 'Alexander Keith',
+          text: 'the great dukes of Russia, the kings of Georgia and Armenia, the sultans of Iconium, and the emirs of Persia, were decided by the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -3278,6 +3343,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 169.1',
           by: 'Josiah Litch',
           text: 'A tenth part of the city, the papal city, fell in the great earthquake.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 240.5',
+          by: 'Alexander Keith',
+          text: 'rich and fertile territory, which stretched along the coast from Tangier to Tripoli ; but their narrow limits were pressed and confined on either',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],

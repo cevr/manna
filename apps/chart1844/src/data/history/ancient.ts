@@ -2160,6 +2160,32 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 240.4',
+          by: 'Alexander Keith',
+          text: 'maritime colony of Hippo, about two hundred miles westward of Carthage, had formerly acquired the distinguished epithet of Regius, from the residence of Numidian',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 258.3',
+          by: 'Alexander Keith',
+          text: 'court of Rome to the shores of Africa, and transforming Carthage into another Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "Carthage, on the coast of today's Tunisia, was founded by Phoenicians from Tyre, by tradition in 814 BC, and became the head of a trading empire in the western Mediterranean until Rome destroyed it in 146 BC. Refounded as a Roman colony, it was the capital of Roman Africa and a great Christian center. Genseric's Vandals seized it by surprise on 19 October 439 and made its harbor the base of their fleet; Belisarius retook it in 533, and the Arabs destroyed it in 698.",
@@ -2205,6 +2231,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 8:5',
           symbol: 'The rough goat and its great and four horns',
           links: ['goat'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.4',
+          by: 'Alexander Keith',
+          text: '(A. D. 611) the fortifications of Merdin, Dara, Amida, and Edessa were successively besieged, reduced, and destroyed by the Persian monarch: he passed the',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -5118,6 +5157,85 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 221.2',
+          by: 'Alexander Keith',
+          text: 'the midst of persecution ; and the power of the Roman empire, after the subversion of Jerusalem, extended over the world, and was unchallenged',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 237.4',
+          by: 'Alexander Keith',
+          text: 'whole world in subjection and awe, the union of the Roman empire was dissolved, on the sounding of the first trumpet ; and in',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.3',
+          by: 'Alexander Keith',
+          text: 'in which Genseric and Attila first assaulted the empire of Rome, and accelerated its ruin.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.2',
+          by: 'Alexander Keith',
+          text: 'his reign, which was marked by the extinction of the Roman empire in the west, did not leave a memorable era in the history',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 272.6',
+          by: 'Alexander Keith',
+          text: 'The Roman empire declined, as it arose, by conquest ; but the Saracens and the Turks were the instruments by which a false religion',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.4',
+          by: 'Alexander Keith',
+          text: 'the immediate or remote authors of the fall of the Roman empire; nor can I refuse myself to those events which, from their uncommon',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
     ],
     context:
       'Rome began as a city on the Tiber, by tradition founded in 753 BC, and became a republic about 509 BC. It conquered Italy, then Carthage, the Greek kingdoms and Gaul, and under Augustus, from 27 BC, became an empire ruled by one man from Britain to Mesopotamia. Its roads, law and army held the Mediterranean world in the Pax Romana for two centuries. Weakened by civil war, plague and pressure on its frontiers, it was split into eastern and western halves; the western empire ended in 476, while the eastern, ruled from Constantinople, lasted until 1453.',
@@ -5603,6 +5721,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:13',
           symbol: 'Woe, woe, woe',
           links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 277.2',
+          by: 'Alexander Keith',
+          text: 'of the European and Asiatic shores.* In the battle of Nineveh, which was fiercely fought from day-break to the eleventh hour, twenty-eight standards, besides',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -7798,6 +7929,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: ['woe-angel'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.4',
+          by: 'Alexander Keith',
+          text: 'Egypt itself, the only province which had been exempt since the time of Diocletian from foreign and domestic wars, was again subdued by the successors of Cyrus.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'Cyrus II, a Persian of the Achaemenid house, rose against his Median overlord Astyages about 550 BC and joined Media and Persia under one crown. He conquered Croesus of Lydia about 546 and Babylon in 539 BC, making the largest empire the world had yet seen. His policy of letting deported peoples return home, recorded on the Cyrus Cylinder, matches the decree for the Jews in Ezra 1. He died in battle in Central Asia in 530 BC and was succeeded by his son Cambyses.',
@@ -9638,6 +9782,32 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.3',
+          by: 'Alexander Keith',
+          text: 'Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 306.4',
+          by: 'Alexander Keith',
+          text: 'on the defeat of the Gaznevides and the subjection of Persia, and how they afterwards came like a whirlwind on the Asiatic provinces of',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Persian or Achaemenid empire was founded by Cyrus when he joined the Medes and Persians under his rule about 550 BC. Its kings ruled from the Aegean and Egypt to the Indus, through satraps over provinces, with capitals at Susa, Persepolis, Ecbatana and Babylon, and a royal road and couriers linking them. The Greek wars of Darius and Xerxes failed, and the empire fell to Alexander of Macedon between 334 and 330 BC.',
@@ -9826,6 +9996,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 343.2',
+          by: 'Alexander Keith',
+          text: 'In the prophetic description of the fall of Babylon, they who rode on horses are described as holding the bow and the lance; but',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
       },
     ],
     context:
@@ -10358,6 +10541,32 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 115.2',
           by: 'Josiah Litch',
           text: 'four angels which are bound 116 in the great river Euphrates.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.4',
+          by: 'Alexander Keith',
+          text: 'reduced, and destroyed by the Persian monarch: he passed the Euphrates, occupied the Syrian cities, Hierapolis, Chalcis, and Berrhœa or Aleppo, and soon encompassed',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.5',
+          by: 'Alexander Keith',
+          text: 'the four angels which are bound in the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -10930,6 +11139,20 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 238.3',
+          by: 'Alexander Keith',
+          text: 'the mouth of the Tiber, indeed surpassed the fleets of Xerxes and Alexander, if all the vessels, including the royal galley and the smallest',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
     ],
     context:
       'Xerxes I, son of Darius, put down revolts in Egypt and Babylon and in 480 BC led a vast army and fleet against Greece. He won at Thermopylae and burned Athens, but his fleet was beaten at Salamis that year and his army at Plataea in 479. He spent his later years building at Persepolis and was murdered in 465 BC. He is generally identified with the Ahasuerus of the book of Esther.',
@@ -11048,6 +11271,32 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 247.3',
+          by: 'Alexander Keith',
+          text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 319.4',
+          by: 'Alexander Keith',
+          text: 'Whatever yet adhered to the Greek Empire in Thrace, Macedonia, and Thessaly, acknowledged a Turkish master; an obsequious bishop led him through the Straits of Thermopylæ into Greeee.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -12131,6 +12380,33 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Daniel 12',
           symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 238.3',
+          by: 'Alexander Keith',
+          text: 'of the Tiber, indeed surpassed the fleets of Xerxes and Alexander, if all the vessels, including the royal galley and the smallest boat, did',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 315.2',
+          by: 'Alexander Keith',
+          text: 'Less potent than Alexander, they were pressed like the Macedonian, both in Europe and Asia, by the shepherds of Scythia; and, had the Tartars',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },

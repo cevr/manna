@@ -77,6 +77,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           links: ['image-media-persia', 'image-grecia'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 286.4',
+          by: 'Alexander Keith',
+          text: 'in the career of victory to the banks of the Indus and the summit of the Pyrenees; when they had repeatedly tried the edge',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'In 327 BC Alexander crossed the Hindu Kush into the Indus valley, and in 326 he defeated King Porus at the Hydaspes river. When he wanted to press on to the Ganges, his exhausted army mutinied at the Hyphasis and he turned back. He sailed down the Indus and led part of the army home through the Gedrosian desert, where many died, reaching Persia in 324 BC.',
@@ -1484,6 +1497,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           links: ['woe-angel'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 276.4',
+          by: 'Alexander Keith',
+          text: '“ Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       "Carthage, a Phoenician city in today's Tunisia, ruled the western Mediterranean's trade and fought Rome in three Punic wars. In the second, Hannibal crossed the Alps and won great victories in Italy, but Rome outlasted him and won at Zama in 202 BC. In the third, Rome besieged Carthage and razed it in 146 BC, the same year it destroyed Corinth. Rome founded a new Carthage on the site a century later, which the Vandals took in 439.",
@@ -1993,6 +2019,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Daniel 11',
           symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 346.2',
+          by: 'Alexander Keith',
+          text: 'imparted by Callinicus, a native of Hieropolis in Syria, who deserted from the service of the caliph to that of the emperor.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -4655,6 +4694,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Daniel 11:45',
           symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 338.3',
+          by: 'Alexander Keith',
+          text: 'The pope sent a legate to the emperor ; but no army of Romans, in the hour of need, embarked anew from Brundusium to Byzantium.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },

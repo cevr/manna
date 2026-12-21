@@ -259,6 +259,45 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 227.3',
+          by: 'Alexander Keith',
+          text: 'presumptuous enough to invade the repose of the successor of Augustus.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 262.3',
+          by: 'Alexander Keith',
+          text: 'The unfortunate Augustus was made the instrument of his own disgrace; and he signified his resignation to the SENATE; and that assembly, in their',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 286.2',
+          by: 'Alexander Keith',
+          text: 'the same rigour and success they invaded the successors of Augustus and those of Artaxerxes ; and the rival monarchies at the same time',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'Octavian, grand-nephew and heir of Julius Caesar, defeated Antony and Cleopatra at Actium in 31 BC and in 27 BC received the name Augustus, becoming the first Roman emperor while keeping the forms of the republic. His long rule brought peace after a century of civil war, the Pax Romana, and much building in Rome. The taxing decree of Luke 2 is set in his reign. He died in AD 14.',
@@ -472,6 +511,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: ['little-horn-rome'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 256.4',
+          by: 'Alexander Keith',
+          text: '“ Since the age of Tiberius, the decay of agriculture had been felt in Italy; and it was a just subject of complaint, that',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "Tiberius, stepson and adopted son of Augustus, was Roman emperor from AD 14 to 37. Capable but suspicious, he left Rome for Capri in 26 and let his prefect Sejanus run affairs until he had him executed for conspiracy in 31. Luke dates John the Baptist's preaching to his fifteenth year, and Jesus was crucified under his governor Pontius Pilate.",
@@ -573,6 +625,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 242.4',
+          by: 'Alexander Keith',
+          text: 'Appenines were felled; the arsenals and manufactures of Ravenna and Misenum were restored ; Italy and Gaul vied with each other in liberal contributions',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
       },
     ],
     context:
@@ -1559,6 +1624,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 332.2',
+          by: 'Alexander Keith',
+          text: 'modern historians ceases to bear admissible and incontrovertible testimony to the divine reality and irrefragable truth of the visions of the exile of Patmos, who bore the testimony of Jesus.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Patmos is a small, rocky island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor near Miletus. The Romans used such islands as places of banishment. A monastery of St John was founded there in 1088 over the cave where tradition says John received the Revelation, and travellers in the nineteenth century describe its single town on the heights above the harbor.',
@@ -1604,6 +1682,33 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           symbol: 'The kings of the north and south',
           links: [],
         },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 255.4',
+          by: 'Alexander Keith',
+          text: 'length Ricimer made a furious assault on the bridge of Hadrian, or St. Angelo; and the narrow pass was defended with almost equal valour',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 266.3',
+          by: 'Alexander Keith',
+          text: 'Neither the fortifications of Hadrian’s mole, nor of the port, could long delay the progress of the conqueror ; and Justinian once more received',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
       },
     ],
     context:
@@ -1921,6 +2026,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 232.2',
+          by: 'Alexander Keith',
+          text: 'ment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the approaching calamities, enjoyed the state of quiet',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
     ],
     context:
       'The Alemanni were a confederation of Germanic tribes on the upper Rhine and Danube, first named in 213, who raided Gaul and Italy for two centuries. They settled in Alsace and northern Switzerland in the fifth century. Clovis defeated them about 496, the battle tradition links to his conversion, and they came under Frankish rule; their name survives in the French word for Germany.',
@@ -2219,6 +2337,72 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'and by his arms reduced Rome, rescued it from the Goths, and left the way open for the bishop to exercise his authority in',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 224.4',
+          by: 'Alexander Keith',
+          text: 'At the beginning of the 30th chapter of his history, Gibbon thus describes the first irruption of the Goths on the Roman empire :—',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 237.4',
+          by: 'Alexander Keith',
+          text: 'Rome itself was in the possession of savage and merciless Goths.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 251.2',
+          by: 'Alexander Keith',
+          text: 'cording to the observation of a Gothic historian, bore the stamp of his national origin.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 258.3',
+          by: 'Alexander Keith',
+          text: 'passed for realizing the project, which the terror of the Goths had first suggested, of transferring the court of Rome to the shores of',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 325.2',
+          by: 'Alexander Keith',
+          text: 'at an end ; and other powers than that of Goths, Huns, Vandals, and Lombards, had to rise in later ages for its destruction',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Goths were a Germanic people who moved from the Baltic to the Black Sea and from the 230s raided the Roman empire. In the fourth century they split into the Visigoths and the Ostrogoths. The Visigoths crossed the Danube in 376, beat the Romans at Adrianople and sacked Rome under Alaric in 410; the Ostrogoths ruled Italy under Theodoric. Both peoples were Arian Christians, converted by Ulfilas.',
@@ -2398,6 +2582,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 260.5',
+          by: 'Alexander Keith',
+          text: 'Italy; and in this promiscuous multitude the names of the Heruli, the Scyrri, the Alani, the Turcilingi, and the Rugians, appear to have predominated.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The Heruli were a Germanic people who appear in the third century raiding the Black Sea and Aegean. Many served as soldiers in the Roman army, and the troops who raised Odoacer to power in Italy in 476 were largely Heruli and allied tribes, so that his realm is often called the kingdom of the Heruli. That rule ended when Theodoric's Ostrogoths killed Odoacer in 493; Heruli fought on as mercenaries for Justinian and then vanish from the record.",
@@ -2557,6 +2754,58 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 231.7',
+          by: 'Alexander Keith',
+          text: 'The victorious confederates, after having vanquished the Franks, pursued their march, and, on the last day of the year, in a season when the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 252.3',
+          by: 'Alexander Keith',
+          text: 'their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 293.2',
+          by: 'Alexander Keith',
+          text: 'It is said in general terms, without an express appropriation of the words to Franks or Saracens, and in those days shall men seek death, &c.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 313.3',
+          by: 'Alexander Keith',
+          text: '“ The prudence or fortune of the Franks had delayed their invasion till the decline of the Turkish empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Franks were a group of Germanic peoples on the lower Rhine who served and fought Rome and settled in northern Gaul in the fifth century. Clovis united them, defeated the last Roman ruler in Gaul in 486, and became a Catholic, not an Arian, about 496, winning the support of the Gallo-Roman bishops. His kingdom became France and Germany; under Charlemagne it ruled most of western Europe, and was divided among his grandsons in 843.',
@@ -2703,6 +2952,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 2:11',
           symbol: 'The church of Smyrna',
           links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.4',
+          by: 'Alexander Keith',
+          text: 'Egypt itself, the only province which had been exempt since the time of Diocletian from foreign and domestic wars, was again subdued by the successors of Cyrus.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -3181,6 +3443,45 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 115.1',
           by: 'Josiah Litch',
           text: 'children to succeed him in the throne; and his brother Constantine Dracozes*The original publication had the spelling “Deacozes.” was to succeed him.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 232.3',
+          by: 'Alexander Keith',
+          text: 'In the year 407, the British army revolted ;—a name became the passport to empire, and Constantine, a private soldier, was seated on the throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 259.4',
+          by: 'Alexander Keith',
+          text: 'But the imperial power had first been transferred to Constantinople, by Constantine ; and it was afterwards divided between the east and the west.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 330.4',
+          by: 'Alexander Keith',
+          text: 'plant the crescent above the cross in the city of Constantine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -3841,6 +4142,84 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '“And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, to slay the third part of men.”',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 224.3',
+          by: 'Alexander Keith',
+          text: 'blood, and they were cast upon the earth: and the third part of trees was burnt up, and all green grass was burnt up.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 241.3',
+          by: 'Alexander Keith',
+          text: 'no longer a part of the Roman empire ; the third part of the sea became blood, and the third part of the creatures',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.4',
+          by: 'Alexander Keith',
+          text: 'on the sounding of the first trumpet, nor yet the third part of the sea, as expressive of the second, by which the African',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.4',
+          by: 'Alexander Keith',
+          text: 'And the fourth angel sounded, and the third part of the sun was smitten, and the third part of the moon, and the third',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 288.3',
+          by: 'Alexander Keith',
+          text: 'On the sounding of the first angel, the third part of the trees was burnt up, and all green grass was burnt up, chap. viii. ver. 7.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.5',
+          by: 'Alexander Keith',
+          text: 'And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, for to slay the third part of men.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'After the abdication of Diocletian the empire was shared among several rulers; by 311 Constantine held the West, Licinius the Balkans and Maximin Daia the East. Constantine became sole ruler in 324, and at his death in 337 the empire was divided among his three sons. Commentators who read "the third part" of the trumpets as the Roman world built on these threefold divisions.',
@@ -3933,6 +4312,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 2:1',
           symbol: 'The church of Ephesus',
           links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 269.3',
+          by: 'Alexander Keith',
+          text: 'And the hypocritical profession of the faith by many, was one of the first results of the conversion of Constantine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -4296,6 +4688,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Daniel 11',
           symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 324.2',
+          by: 'Alexander Keith',
+          text: 'year, occasioned an error, which was first rectified by the council of Nice, A D. 325; and afterwards in the sixteenth century, as is',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -5147,6 +5552,85 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'Hence, we may expect that when the second period closes, with it will close the reign of the Ottomans 117 in Constantinople.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 225.2',
+          by: 'Alexander Keith',
+          text: 'from the woody shores of Dalmatia, to the walls of Constantinople.—The Goths were directed by the bold and artful genius of Alaric.—In the midst',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 242.3',
+          by: 'Alexander Keith',
+          text: 'After Genseric had secured the empire of the Mediterranean, the emperors of Rome and of Constantinople strove in vain to dispossess him of his power.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: 'enterprise had been concerted between the courts of Ravenna and Constantinople, for the recovery of that valuable province, and the ports of Sicily were',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 258.3',
+          by: 'Alexander Keith',
+          text: 'to the shores of Africa, and transforming Carthage into another Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 274.3',
+          by: 'Alexander Keith',
+          text: 'Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 302.4',
+          by: 'Alexander Keith',
+          text: '“ The rise and progress of the Ottomans (says Gibbon), the present sovereigns of Constantinople, are connected with the most important scenes of modern history.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
     ],
     context:
       'Constantinople was founded by Constantine on the site of Byzantium on the Bosporus and dedicated in 330 as the new capital of the Roman empire. For over a thousand years it was the capital of the eastern Roman, or Byzantine, empire and the largest and richest Christian city, defended by its land and sea walls. The Crusaders sacked it in 1204, and the Ottoman Turks took it in 1453 and made it their capital, Istanbul, which it remained until 1923.',
@@ -5207,6 +5691,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 230.3',
+          by: 'Alexander Keith',
+          text: 'About four years after the victorious Toulan had assumed the title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
       },
     ],
     context:
@@ -5387,6 +5884,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         prophecy: {
           verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 233.3',
+          by: 'Alexander Keith',
+          text: 'For after the seat of empire was transferred to Ravenna, and the existence of the imperial throne was no longer compromised, even by the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 268.3',
+          by: 'Alexander Keith',
+          text: 'the emperor of which, after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
           symbol: 'The seven trumpets',
           links: [],
         },
@@ -5807,6 +6330,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Gibbon’s',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 225.4',
+          by: 'Alexander Keith',
+          text: 'When resisted and attacked by Stilicho, the general of the Romans, Alaric concluded a treaty with the eastern emperor, and',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
     ],
     context:
       "Flavius Stilicho, a general of Vandal descent, governed the western empire for the boy emperor Honorius after 395. He fought Alaric to a standstill at Pollentia in 402 and Verona in 403, and destroyed Radagaisus's horde at Faesulae in 406. Suspected of plotting with Alaric, he was executed at Honorius's order in 408, leaving Italy without a defender.",
@@ -5851,6 +6387,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 7:23',
           symbol: 'The fourth beast and its horns',
           links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 226.3',
+          by: 'Alexander Keith',
+          text: 'country of Panonia, as far as the foot of the Julian Alps ; his passage of those mountains, which were strongly guarded by troops',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
         },
       },
     ],
@@ -6026,6 +6575,53 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
         },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 225.2',
+          by: 'Alexander Keith',
+          text: 'Goths were directed by the bold and artful genius of Alaric.—In the midst of a divided court, and a discontented people, the emperor Arcadius',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 237.4',
+          by: 'Alexander Keith',
+          text: 'Alaric died, A. D. 410,—the very year of the sack of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 410',
+          year: {
+            year: 410,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 335.5',
+          by: 'Alexander Keith',
+          text: 'Alaric, as recorded by Gibbon, solemnly assevered, that he felt a secret and preternatural impulse, which directed, and even compelled, his march to the gates of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
       },
     ],
     context:
@@ -6276,6 +6872,58 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '2d Trumpet—The invasion of the mighty and numerous hordes of the Huns, under Attila, a. d.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 228.3',
+          by: 'Alexander Keith',
+          text: 'recalled; and a numerous body of the cavalry of the Alani was persuaded to engage in the service of the emperor, who anxiously expected',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: 'world, prevented their designs, by exciting the king of the Huns (Attila) to invade the eastern empire: and a trifling incident soon became the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 258.3',
+          by: 'Alexander Keith',
+          text: 'after the waters were made bitter, and when hordes of Huns mingled with other savages in the northern regions of Italy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 325.2',
+          by: 'Alexander Keith',
+          text: 'an end ; and other powers than that of Goths, Huns, Vandals, and Lombards, had to rise in later ages for its destruction, till',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The Huns were nomadic horsemen from the steppes of Central Asia who appeared north of the Black Sea about 370, crushing the Alans and Ostrogoths and driving the Visigoths into the Roman empire. Under Attila in the 440s they ruled a great empire from the Rhine to the steppe, plundering the Balkans, Gaul and Italy. After Attila's death in 453 their subject peoples rose against his sons and the Hunnic empire broke up within a few years.",
@@ -6474,6 +7122,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 254.2',
+          by: 'Alexander Keith',
+          text: 'Many thousands of the bravest subjects of Attila—the Gepidae, the Ostrogoths, the Rugians, the Burgundians, the Suevi, the Alani—assembled in the plains of Liguria',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 261.2',
+          by: 'Alexander Keith',
+          text: 'of Attila into the Scythian desert, or to obey the Ostrogoths, who had usurped the dominion of Pannonia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The Ostrogoths, the eastern Goths, lived north of the Black Sea until the Huns subdued them about 370. After Attila's empire fell they settled in the Balkans, and in 488 their king Theodoric, sent by the eastern emperor Zeno, invaded Italy and overthrew Odoacer. Theodoric's Arian kingdom of Italy flourished, but under Justinian the general Belisarius took Rome in 536, beat off their siege of it in 538, and by 553 the Ostrogothic kingdom was destroyed.",
@@ -6486,6 +7160,52 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Ostrogoth',
         url: 'https://www.britannica.com/topic/Ostrogoth',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'collyridians',
+    name: 'Worship of Mary in the East',
+    kind: 'other',
+    when: {
+      from: {
+        year: 375,
+        era: 'AD',
+      },
+      to: {
+        year: 700,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 285.3',
+          by: 'Alexander Keith',
+          text: 'saints, and angels, the objects of popular veneration; and the Collyridian heretics, who flourished in the fruitful soil of Arabia, invested the virgin Mary',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+    ],
+    context:
+      'Epiphanius of Salamis, writing about 375, describes the Collyridians, a group of women in Arabia who offered cakes to the Virgin Mary as a goddess, which he condemned. The Council of Ephesus in 431 named Mary Theotokos, bearer of God, and devotion to her grew in the eastern and western churches over the following centuries. Gibbon and Protestant writers pointed to this growth as part of the state of religion in the East when Islam arose.',
+    references: [
+      {
+        title: 'Wikipedia, Collyridianism',
+        url: 'https://en.wikipedia.org/wiki/Collyridianism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Council of Ephesus',
+        url: 'https://en.wikipedia.org/wiki/Council_of_Ephesus',
         read: '2026-12-21',
       },
     ],
@@ -6609,6 +7329,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 226.2',
+          by: 'Alexander Keith',
+          text: 'custom, on a shield, and solemnly proclaimed king of the Visigoths.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 248.2',
+          by: 'Alexander Keith',
+          text: 'after a long and laborious march, fixed his camp under the walls of Orleans.—An alliance was formed between the Romans and Visigoths.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -6763,6 +7509,47 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 224.5',
+          by: 'Alexander Keith',
+          text: 'Rome could be ignorant of their obligations to the great Theodosius, they were too soon convinced, how painfully the spirit and abilities of their',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 238.3',
+          by: 'Alexander Keith',
+          text: 'distressful circumstances, had supported, with active difficulty, the cause of Honorius, was tempted, in the year of his consulship, to assume the character of',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: 'were already filled with the military and naval forces of Theodosius.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Theodosius I, emperor from 379, settled the Goths within the empire after Adrianople and made Nicene Christianity the state religion, banning pagan sacrifice in 391-392. He was the last emperor to rule both halves of the empire. At his death in Milan in January 395 it was divided between his young sons, Arcadius in the East at Constantinople and Honorius in the West, and was never again united.',
@@ -6896,6 +7683,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Appian',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 239.2',
+          by: 'Alexander Keith',
+          text: 'the Vandals to accept the invitation which they received from Count Boniface; and the death of Gonderic served only to forward and animate the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Boniface, Roman count of Africa, was a leading general of the western empire under the regent Galla Placidia. Tradition, followed by Procopius and Gibbon, says that, deceived by his rival Aetius into thinking himself condemned, he invited the Vandals into Africa in 429, though modern historians doubt the story. He fought Genseric unsuccessfully, returned to Italy, and died in 432 of a wound from a battle with Aetius.',
@@ -6919,6 +7719,216 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           'Modern historians doubt that Boniface invited the Vandals; the story comes from Procopius, written a century later.',
       },
     ],
+  },
+  {
+    id: 'odoacer-peoples',
+    name: 'The Heruli, Rugians and Scyrri',
+    kind: 'power',
+    when: {
+      from: {
+        year: 400,
+        era: 'AD',
+      },
+      to: {
+        year: 493,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.4',
+          by: 'Uriah Smith',
+          text: 'The three horns plucked up before it were the Heruli, the Ostrogoths, and the Vandals.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:8',
+          symbol: 'The little horn and the three horns plucked up',
+          links: ['little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 129.2',
+          by: 'Uriah Smith',
+          text: 'powers, or horns, plucked up before the papacy, were the Heruli, the Vandals, and the Ostrogoths; and this position rests upon the following statements',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.2',
+          by: 'Uriah Smith',
+          text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.3',
+          by: 'Uriah Smith',
+          text: 'consummation), about this time, I say, Odoacer, chief of the Heruli, — a barbarian remnant of the host of Attila, left on the Alpine',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandals, who settled in Africa, were among the followers of Arius, and so also were the Heruli and Ostrogoths who settled in Italy.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 159.2',
+          by: 'S. N. Haskell',
+          text: 'by faith an Arian, and his kingdom, that of the Heruli, was the first of the horns, according to Daniel 7:8, to be plucked',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'The ten tribes, namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'The Heruli, the Vandals, and the Ostrogoths were of the Arian faith and opposed to the bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 254.2',
+          by: 'Alexander Keith',
+          text: 'of the bravest subjects of Attila—the Gepidae, the Ostrogoths, the Rugians, the Burgundians, the Suevi, the Alani—assembled in the plains of Liguria, (PIEDMONT,) and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 260.4',
+          by: 'Alexander Keith',
+          text: 'province, and Edecon, a valiant chieftain of the tribe of Scyrri, returned at the same time from Constantinople to the royal camp.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Heruli, Rugians, Sciri and Turcilingi were Germanic peoples from the middle Danube who served in large numbers as soldiers of the western empire after the collapse of Attila's realm. In 476 these troops in Italy, under Odoacer, himself of Scirian descent, demanded a third of the land and, when refused, made him king. The Ostrogoths under Theodoric overthrew Odoacer between 489 and 493.",
+    references: [
+      {
+        title: 'Wikipedia, Heruli',
+        url: 'https://en.wikipedia.org/wiki/Heruli',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Rugii',
+        url: 'https://en.wikipedia.org/wiki/Rugii',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Sciri',
+        url: 'https://en.wikipedia.org/wiki/Sciri',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'vandals',
@@ -7250,6 +8260,78 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '3d Trumpet—The devastation made by the Vandals, under Genseric, and their persecutions, a. d.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 230.3',
+          by: 'Alexander Keith',
+          text: 'regions, which the ancients have assigned to the Suevi, the Vandals, and the Burgundians, might embrace the resolution of abandoning, to the fugitives of',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 238.6',
+          by: 'Alexander Keith',
+          text: 'their station; to invite the arms of the Suevi, the Vandals, and the Alarici; and to swell the torrent which was poured with irresistible',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: '“ The alliance of Attila, (A. D. 441,) maintained the Vandals in the possession of Africa.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 441',
+          year: {
+            year: 441,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 259.3',
+          by: 'Alexander Keith',
+          text: 'It had survived the assaults of Goths, and Vandals, and Huns.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 325.2',
+          by: 'Alexander Keith',
+          text: 'end ; and other powers than that of Goths, Huns, Vandals, and Lombards, had to rise in later ages for its destruction, till Constantinople',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The Vandals were a Germanic people who crossed the Rhine in 406, passed through Gaul into Spain, and in 429 under Genseric crossed to North Africa. They took Carthage in 439, built a fleet that raided the Mediterranean, and sacked Rome in 455. Being Arians they persecuted the Catholic clergy of Africa. Justinian's general Belisarius destroyed their kingdom in 533-534.",
@@ -7418,6 +8500,58 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 229.5',
+          by: 'Alexander Keith',
+          text: 'of renewed invasions, Honorius fixed the seat of government at Ravenna, a strongly fortified city, situated on the banks of the Po, and surrounded',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 242.4',
+          by: 'Alexander Keith',
+          text: 'of the Appenines were felled; the arsenals and manufactures of Ravenna and Misenum were restored ; Italy and Gaul vied with each other in',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: 'An enterprise had been concerted between the courts of Ravenna and Constantinople, for the recovery of that valuable province, and the ports of Sicily',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 258.3',
+          by: 'Alexander Keith',
+          text: 'And the marshes of Ravenna ceased to be a security, after the waters were made bitter, and when hordes of Huns mingled with other',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "Ravenna, a city near the Adriatic coast protected by marshes, became the capital of the western Roman empire in 402 when Honorius moved there from Milan. It was later the capital of Odoacer and of Theodoric's Ostrogothic kingdom, and after Justinian's reconquest the seat of the eastern empire's governor, the exarch, until the Lombards took it in 751. Its mosaics of the fifth and sixth centuries survive.",
@@ -7501,6 +8635,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 230.3',
+          by: 'Alexander Keith',
+          text: 'title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched from the northern extremities of Germany almost to the gates',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
       },
     ],
     context:
@@ -7667,6 +8814,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 230.3',
+          by: 'Alexander Keith',
+          text: 'ancients have assigned to the Suevi, the Vandals, and the Burgundians, might embrace the resolution of abandoning, to the fugitives of Sarmatia, their woods',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 252.3',
+          by: 'Alexander Keith',
+          text: '“ One of his lieutenants chastised and almost exterminated the Burgundians of the Rhine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Burgundians were an east Germanic people who settled on the middle Rhine around Worms about 411; the Huns, in Roman service, crushed them there in 437, an event remembered in the Nibelungen legend. The survivors were resettled in Savoy and built a kingdom along the Rhone around Lyon and Geneva, which issued a notable law code. The Franks conquered it in 534, and its name lives on in Burgundy.',
@@ -7721,6 +8894,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:6',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 232.2',
+          by: 'Alexander Keith',
+          text: 'The flourishing city of Mentz was surprised and destroyed ; and many thousand Christians were inhumanly massacred in the church.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
         },
       },
     ],
@@ -7831,6 +9017,45 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Gibbon',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 230.3',
+          by: 'Alexander Keith',
+          text: 'of those regions, which the ancients have assigned to the Suevi, the Vandals, and the Burgundians, might embrace the resolution of abandoning, to the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 238.6',
+          by: 'Alexander Keith',
+          text: 'to desert their station; to invite the arms of the Suevi, the Vandals, and the Alarici; and to swell the torrent which was poured',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 254.2',
+          by: 'Alexander Keith',
+          text: 'of Attila—the Gepidae, the Ostrogoths, the Rugians, the Burgundians, the Suevi, the Alani—assembled in the plains of Liguria, (PIEDMONT,) and their formidable strength was',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'The Suevi or Suebi were Germanic peoples who crossed the Rhine with the Vandals and Alans in 406 and settled in the northwest of Spain, in Galicia, where they founded a kingdom in 409. It was the first barbarian kingdom in the West to strike its own coins and, for a time, to become Catholic. The Visigoths conquered it in 585.',
@@ -7911,6 +9136,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'SSP 150.1',
           by: 'S. N. Haskell',
           text: 'of Alaric, in 410, he was succeeded by his brother-in-law, Adolphus, who allied himself with the Romans; he assumed the character of a Roman',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 237.4',
+          by: 'Alexander Keith',
+          text: 'And, in the year 412, the Goths voluntarily retreated from Italy under the conduct of his successor Adolphus.',
         },
         prophecy: {
           verse: 'Revelation 8',
@@ -8043,6 +9281,39 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           },
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 233.5',
+          by: 'Alexander Keith',
+          text: 'clemency of the Goths, have freely confessed that (in the sack of Rome) a cruel slaughter was made of the Romans; and that the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 237.4',
+          by: 'Alexander Keith',
+          text: 'Alaric died, A. D. 410,—the very year of the sack of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 410',
+          year: {
+            year: 410,
+            era: 'AD',
+          },
+        },
+      },
     ],
     context:
       'On 24 August 410 the Visigoths of Alaric entered Rome through the Salarian Gate and plundered the city for three days, the first time in eight hundred years it had fallen to a foreign enemy. Churches were mostly spared, but the shock throughout the Roman world was immense; Jerome wept in Bethlehem, and Augustine began The City of God in answer to pagans who blamed the Christians. The emperor Honorius stayed safe behind the marshes of Ravenna throughout.',
@@ -8112,6 +9383,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 241.2',
+          by: 'Alexander Keith',
+          text: 'the coast of Lucania, awakened and alarmed the mother of Valentinian, and the sister of Theodosius,” &c.*',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.2',
+          by: 'Alexander Keith',
+          text: 'Valentinian,” (two years subsequent to the death of Attila,) “ nine emperors had successively disappeared; and the son of Orestes, a youth recommended only',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -8290,6 +9587,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '3d Trumpet—The devastation made by the Vandals, under Genseric, and their persecutions, a. d.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 239.3',
+          by: 'Alexander Keith',
+          text: 'mountain was soon seen to arise ; and the terrible Genseric appeared, whose name deserves an equal rank with the names of Alaric and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: 'But the subtle Genseric, who spread his negotiations round the world, prevented their designs, by exciting the king of the Huns (Attila) to invade',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Genseric, king of the Vandals from 428, led his people from Spain across to Africa in 429, took Carthage in 439 and built a sea power that ruled the western Mediterranean, taking Sicily, Sardinia, Corsica and the Balearics. In 455 he sacked Rome. He defeated the great fleets sent against him in 460 and 468, persecuted the Catholics as an Arian, and died, still undefeated, in 477.',
@@ -8369,6 +9692,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 150.1',
           by: 'Josiah Litch',
           text: 'Jew, whom he met in his Syrian journeys, and a Nestorian monk who had been expelled from his cloister, than the work of Mahommed',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.2',
+          by: 'Alexander Keith',
+          text: 'army advanced from the Euphrates to the Thracian Bosphorus ; Chalcedon surrendered after a long siege, and a Persian camp was maintained for ten',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -8555,6 +9891,65 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.16',
           by: 'James White',
           text: '2d Trumpet—The invasion of the mighty and numerous hordes of the Huns, under Attila, a. d.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 239.3',
+          by: 'Alexander Keith',
+          text: 'deserves an equal rank with the names of Alaric and Attila, in the destruction of the Roman empire; or, in other words, who, as',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: '“ The alliance of Attila, (A. D. 441,) maintained the Vandals in the possession of Africa.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 441',
+          year: {
+            year: 441,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.2',
+          by: 'Alexander Keith',
+          text: 'Valentinian,” (two years subsequent to the death of Attila,) “ nine emperors had successively disappeared; and the son of Orestes, a youth recommended only',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.6',
+          by: 'Alexander Keith',
+          text: 'It was not, like that designative of Attila, on a single spot that the star fell, but upon the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -10064,6 +11459,58 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 255.3',
+          by: 'Alexander Keith',
+          text: 'the Milvian bridge, already possessed two quarters of Rome, the Vatican and the Janiculum, which are separated by the Tiber from the rest of',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 264.3',
+          by: 'Alexander Keith',
+          text: 'He revered the monastic and episcopal characters ; and the silence of the Catholics attests the toleration which they enjoyed.”†',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 272.7',
+          by: 'Alexander Keith',
+          text: 'the way was thereby opened for the exaltation of the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 305.2',
+          by: 'Alexander Keith',
+          text: 'And at the time of the end, the Saracens, and afterwards the Turks, came against an apostate and idolatrous church, headed by the pope, who magnified himself above all.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The papacy is the office and government of the bishop of Rome as head of the Catholic Church. From Leo I in the 440s the popes claimed authority over the whole church as successors of Peter; as the western empire fell they became the chief power in Rome, and from 756 they ruled the Papal States in central Italy. At its medieval height under Gregory VII and Innocent III the papacy claimed authority over kings. The Reformation took much of northern Europe from it, the French Revolution's armies took the pope prisoner in 1798, and in 1870 the kingdom of Italy took Rome and ended the popes' temporal rule.",
@@ -10126,6 +11573,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 247.3',
+          by: 'Alexander Keith',
+          text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.2',
+          by: 'Alexander Keith',
+          text: 'first campaign, another army advanced from the Euphrates to the Thracian Bosphorus ; Chalcedon surrendered after a long siege, and a Persian camp was',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
         },
       },
     ],
@@ -10285,6 +11758,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 249.2',
+          by: 'Alexander Keith',
+          text: 'The barbarian monarch listened with favourable, and even respectful attention ; and the deliverance of Italy was purchased by the immense ransom, or dowry, of the princess Honoria.”*',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'Justa Grata Honoria, sister of the western emperor Valentinian III, was disgraced for an affair and betrothed against her will to a senator. In 450 she sent her ring to Attila asking for his help, and he claimed her as his bride with half the western empire as dowry, a pretext for his invasions of Gaul and Italy. She was never handed over, and her fate after 450 is unknown.',
@@ -10329,6 +11815,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: ['the-daily', 'little-horn-rome'],
         },
         cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.2',
+          by: 'Alexander Keith',
+          text: 'army advanced from the Euphrates to the Thracian Bosphorus ; Chalcedon surrendered after a long siege, and a Persian camp was maintained for ten',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
       },
     ],
     context:
@@ -10383,6 +11882,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 248.2',
+          by: 'Alexander Keith',
+          text: 'The nations from the Volga to the Atlantic were assembled on the plain of Chalons.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -10467,6 +11979,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 226.3',
+          by: 'Alexander Keith',
+          text: 'strongly guarded by troops and intrenchments ; the siege of Aquileia, and the conquest of the provinces of Austria and Venetia, appear to have',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 248.4',
+          by: 'Alexander Keith',
+          text: 'He passed the Alps, invaded Italy, and besieged Aquileia with an innumerable host of barbarians.—The succeeding generation could scarcely discover the ruins of Aquileia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "In 452 Attila crossed the Alps into Italy, besieged and destroyed Aquileia, whose people fled to the lagoons where Venice would rise, and took Milan and Pavia. An embassy including Pope Leo I met him by the Mincio, and he withdrew, his army weakened by famine and disease. Later tradition made Leo's persuasion the cause.",
@@ -10511,6 +12049,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Appian',
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 242.2',
+          by: 'Alexander Keith',
+          text: 'The pillage lasted fourteen days and nights; and all that yet remained of public and private wealth, of sacred or profane treasure, was diligently transported to the vessels of Genseric.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'After the murder of Valentinian III in 455, Genseric sailed to Rome, and on 2 June his Vandals entered the city unopposed. Pope Leo I persuaded him to spare the people from slaughter and burning, but for fourteen days the Vandals plundered it thoroughly, carrying off treasures, among them those Titus had taken from Jerusalem, and thousands of captives, including the empress Eudoxia and her daughters. From this sack the word vandalism was later coined.',
@@ -10528,6 +12079,70 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [],
     landmark: 'genseric-455',
+  },
+  {
+    id: 'ricimer',
+    name: 'Ricimer and the last western emperors',
+    kind: 'other',
+    when: {
+      from: {
+        year: 456,
+        era: 'AD',
+      },
+      to: {
+        year: 472,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 254.3',
+          by: 'Alexander Keith',
+          text: 'the abuses which he endeavoured to suppress; and the patrician Ricimer impelled the inconstant passions of the barbarians against a prince whom he esteemed',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 262.3',
+          by: 'Alexander Keith',
+          text: 'strongly reproached them with their treatment of the two emperors, Anthemius and Nepos, whom the East had successively',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Ricimer, a general of Suevic and Visigothic royal blood, was the real master of the western empire from 456 to his death in 472. Unable as a barbarian and an Arian to take the throne himself, he made and unmade emperors: he deposed Avitus, raised and then killed Majorian, set up Libius Severus, accepted Anthemius sent from Constantinople, and in 472 besieged Rome, killed Anthemius and made Olybrius emperor. He died a few weeks later, and the West had only four years more of emperors.',
+    references: [
+      {
+        title: 'Wikipedia, Ricimer',
+        url: 'https://en.wikipedia.org/wiki/Ricimer',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Anthemius',
+        url: 'https://en.wikipedia.org/wiki/Anthemius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Olybrius',
+        url: 'https://en.wikipedia.org/wiki/Olybrius',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'majorian-leo',
@@ -10653,6 +12268,45 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 239.2',
+          by: 'Alexander Keith',
+          text: 'The vessels which the Vandals found in the harbour of Carthagena might easily transport them to the isles of Majorca or Minorca, where the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 254.2',
+          by: 'Alexander Keith',
+          text: '“The emperor Majorian, like the weakest of his predecessors, was reduced to the disgraceful expedient of substituting barbarian auxiliaries in the place of his',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 262.3',
+          by: 'Alexander Keith',
+          text: 'decree, to the emperor Zeno, the son-in-law and successor of Leo, who had lately been restored, after a short rebellion, to the Byzantine throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "Two great efforts were made to break the Vandal hold on the sea. The western emperor Majorian gathered a fleet in Spain in 460, but Genseric's agents burned or seized it in the harbor of Cartagena. In 468 the eastern emperor Leo I sent an immense fleet under Basiliscus, at a cost that emptied his treasury, but Genseric's fireships destroyed it off Cape Bon. The Vandals kept Africa and the islands until Justinian.",
@@ -10750,6 +12404,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 262.3',
+          by: 'Alexander Keith',
+          text: 'epistle was addressed, by their unanimous decree, to the emperor Zeno, the son-in-law and successor of Leo, who had lately been restored, after a',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -10980,6 +12647,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '4th Trumpet—The extinction of the Western Empire, under Odoacer, a. d.',
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.2',
+          by: 'Alexander Keith',
+          text: '“ nine emperors had successively disappeared; and the son of Orestes, a youth recommended only by his beauty, would be the least entitled to',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'In 475 the general Orestes set his young son Romulus on the western throne, nicknamed Augustulus, the little Augustus. In 476 the barbarian troops in Italy, refused a third of the land, rose under Odoacer, killed Orestes, and on 4 September 476 deposed Romulus, sending him to live in Campania. Odoacer sent the imperial insignia to Constantinople; no emperor reigned in the West after him, and the date is taken as the end of the western Roman empire.',
@@ -11102,6 +12782,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.18',
           by: 'James White',
           text: '4th Trumpet—The extinction of the Western Empire, under Odoacer, a. d.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 255.4',
+          by: 'Alexander Keith',
+          text: 'patient Romans were insensibly prepared to acknowledge the royalty of Odoacer and his barbaric successors.”*',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 261.2',
+          by: 'Alexander Keith',
+          text: 'demand; and his refusal was favourable to the ambition of Odoacer, a bold barbarian, who assured his fellow-soldiers that if they dared to associate',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],

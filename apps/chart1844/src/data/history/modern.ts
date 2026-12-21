@@ -366,6 +366,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: ['seven-churches'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 262.2',
+          by: 'Alexander Keith',
+          text: 'torrent, hastily retreated to the strong city of Pavia, the Episcopal seat of the holy Epiphanites.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'In the young United States the main Protestant bodies were the Congregationalists of New England, the Presbyterians, the Episcopalians, and the fast-growing Baptists and Methodists, with Lutheran and Reformed churches among German settlers and smaller groups such as the Universalists and Unitarians. Without an established church after 1833, when Massachusetts ended its own, they competed and cooperated in revivals, missions and moral reform, and many divided over slavery before the Civil War. Methodists and Baptists split North and South in 1844 and 1845 over slavery.',
@@ -834,6 +847,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 291.2',
+          by: 'Alexander Keith',
+          text: 'disorder and despair of the night, the various tribes of Yemen and Damascus, of Africa and Spain, were provoked to turn their arms against',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
     ],
     context:
       'Joseph Wolff was born a Jew in Bavaria, became a Catholic and then an Anglican, and travelled as a missionary through Palestine, Persia, Central Asia, India, Abyssinia and Yemen between 1821 and 1845, preaching to Jews and Muslims that Christ would return soon, which he dated about 1847. In 1843-1845 he went to Bokhara to seek two British officers, Stoddart and Conolly, held by its emir, learned they had been beheaded, and barely escaped the same fate. He later served as a parish priest in Somerset.',
@@ -1122,6 +1148,32 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Daniel 11',
           symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 275.2',
+          by: 'Alexander Keith',
+          text: 'ed with impunity the innumerable channels of the Delta, and explored the long valley of the Nile, from the pyramids of Memphis to the confines of Ethiopia.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 314.3',
+          by: 'Alexander Keith',
+          text: 'been defended only by her feeble offspring ; but the Mamelukes had breathed in their infancy the keenness of a Scythian air; equal in',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -1424,6 +1476,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 118.2',
           by: 'Josiah Litch',
           text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says: “We (the allies) have conquered St. Jean d’Acre.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 317.2',
+          by: 'Alexander Keith',
+          text: 'In the year 1291, Acre was stormed and taken by the Mamelukes, and the Crusaders lost their last inch of ground in Palestine. “',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -2016,6 +2081,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: ['trumpet-5', 'trumpet-6'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 318.6',
+          by: 'Alexander Keith',
+          text: 'discern that he subdued, without resistance, the whole province of Romania or Thrace, from the Hellespont to Mount Hæmus and the verge of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "The Balkan provinces of the Ottoman empire, peopled mostly by Orthodox Christians, freed themselves step by step in the nineteenth century: Serbia became self-governing from 1817, Greece independent in 1830, Moldavia and Wallachia united as Romania in 1859, and Bulgaria became autonomous in 1878, when Serbia, Romania and Montenegro were recognized as independent and Austria occupied Bosnia. Their rivalries and those of the powers behind them made the Balkans Europe's powder keg. Russia posed as the protector of the Orthodox Slavs, and Austria-Hungary feared their growth.",
@@ -2133,6 +2211,32 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'MWV2 115.4',
           by: 'William Miller',
           text: 'during the reign of the Saracen empire, viz., the Saracens, Tartars, Arabs, and Turks.',
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 286.3',
+          by: 'Alexander Keith',
+          text: 'days’ journey from east to west, from the confines of Tartary and India to the shores of the Atlantic ocean.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 314.3',
+          by: 'Alexander Keith',
+          text: 'previous knowledge of the great eruptions of the Moguls and Tartars; whose rapid progress may be compared with the primitive convulsions of nature, which',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],
@@ -2551,6 +2655,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 7',
           symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 354.3',
+          by: 'Alexander Keith',
+          text: 'Italy, though threatened by Bajazet, yet escaped ; and the emperor of Germany was not always ignorant that Vienna and Europe were saved by the instrumentality of the Poles.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -4332,6 +4449,20 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 285.4',
+          by: 'Alexander Keith',
+          text: '“In the victorious days of the Roman republic, it had been the aim of the senate to confine their consuls and legions to a',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        cites: 'Gibbon',
+      },
     ],
     context:
       'In February 1848, after two years of poor harvests and hard times, a rising in Paris drove King Louis Philippe to flee to England, and the Second Republic was proclaimed; in December Louis Napoleon was elected its president. Revolution spread within weeks to Vienna, Berlin, Hungary, Milan, Venice and the German states, which sent delegates to a parliament at Frankfurt. The Italians rose against Austria, and in Rome the pope fled in November and a Roman Republic was proclaimed under Mazzini. By 1849 the old governments had regained control almost everywhere, but serfdom in Austria was ended and constitutions were left in several states.',
@@ -4878,6 +5009,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 349.2',
+          by: 'Alexander Keith',
+          text: 'amuse our fancy and engage our affections ; the skilful evolutions of war may inform the mind, and improve a necessary though pernicious science',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       "Charles Darwin's Origin of Species of 1859 set out evolution by natural selection, and in the following decades it was defended and spread by the biologist Thomas Huxley, who coined the word agnostic in 1869, the physicist John Tyndall, and the philosopher Herbert Spencer, who applied evolution to society. Liberal Protestant preachers such as Henry Ward Beecher accepted evolution as God's method, while conservatives saw it as infidelity. The debate between Huxley and Bishop Samuel Wilberforce at Oxford in 1860 became famous.",
@@ -5273,6 +5417,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 257.5',
+          by: 'Alexander Keith',
+          text: 'hemmed in on every side, was then limited to the kingdom of Italy.—Within its bounds, and along the fountains and rivers of waters, the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -5725,6 +5882,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 319.4',
+          by: 'Alexander Keith',
+          text: 'From Angora and Amasia to Erzeroum, the northern regions of Anatolia were reduced to his obedience; he stripped of their hereditary possessions his brother',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
     ],
     context:
       'At Berlin in June and July 1878 the great powers, under Bismarck, revised the Treaty of San Stefano. Romania, Serbia and Montenegro became independent, a smaller Bulgaria was made a self-governing principality and Eastern Rumelia a Turkish province with its own governor, Austria took Bosnia and Herzegovina to administer, Russia gained Bessarabia, Kars and Batum, and Britain took Cyprus. Turkey kept a reduced foothold in Europe.',
@@ -6141,6 +6311,20 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           symbol: "John's vision on Patmos",
           links: [],
         },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 316.4',
+          by: 'Alexander Keith',
+          text: 'offered the kingdom of Anatolia as the reward of an Armenian vassal.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
       },
     ],
     context:
