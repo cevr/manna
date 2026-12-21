@@ -9,14 +9,25 @@ import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { lineOf, present, unless } from '../lives/check.ts';
 import { recordsByChapter } from './chapters.ts';
-import { cited, expoundedIn, meetings, namedAt, oneName, placesOf, withinThirty } from './check.ts';
+import {
+  cited,
+  expoundedIn,
+  meetings,
+  misread,
+  namedAt,
+  oneName,
+  placesOf,
+  versesGiven,
+  versesSaid,
+  withinThirty,
+} from './check.ts';
 import { coverage, history, namedWriters } from './index.ts';
-import { addressOf, ReadPages } from './reads.ts';
+import { addressOf, Chapters, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
 import { HistoryRecord, Mention, Prophecy } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const { corpus, reads } = await Effect.runPromise(
+const { corpus, reads, kjv } = await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -32,7 +43,10 @@ const { corpus, reads } = await Effect.runPromise(
     const reads = yield* fs
       .readFileString(path.join(import.meta.dir, 'reads.json'))
       .pipe(Effect.flatMap(Schema.decodeEffect(ReadPages)));
-    return { corpus: new Map(texts), reads };
+    const kjv = yield* fs
+      .readFileString(path.join(import.meta.dir, 'kjv.json'))
+      .pipe(Effect.flatMap(Schema.decodeEffect(Chapters)));
+    return { corpus: new Map(texts), reads, kjv };
   }).pipe(Effect.provide(BunServices.layer)),
 );
 
@@ -283,6 +297,57 @@ describe('the records of history', () => {
           ),
       ),
     ).toEqual([]);
+  });
+
+  const expounding = homes.flatMap(({ chapter, mention }) =>
+    Option.toArray(present(mention.prophecy)).map(({ verse }) => ({
+      chapter,
+      verse,
+      at: mention.quote.work + ' ' + mention.quote.ref,
+    })),
+  );
+
+  test.each([
+    ['the thirty-first verse of the eleventh chapter', [{ verse: 31, chapter: 11 }]],
+    ['the fourteenth verse of the eighth chapter of Daniel', [{ verse: 14, chapter: 8 }]],
+    ['the fortieth verse of Daniel 11', [{ verse: 40, chapter: 11 }]],
+    ['The first verse, and the twenty-second verse', [{ verse: 1 }, { verse: 22 }]],
+  ])('%s is read whole', (words, said) => {
+    expect(versesSaid(words)).toEqual(said);
+  });
+
+  test('no passage takes its verse from another chapter, or from the last word of an ordinal', () => {
+    expect([
+      ...new Set(
+        expounding
+          .filter(({ at, verse }) => misread(verse, textAt(at)))
+          .map(({ at, verse }) => at + ': ' + cited(verse)),
+      ),
+    ]).toEqual([]);
+  });
+
+  test('a passage stops at its chapter only where neither the heading nor the paragraph gives a verse', () => {
+    expect([
+      ...new Set(
+        expounding.flatMap(({ at, chapter, verse }) => {
+          if (verse.precision !== 'chapter') return [];
+          const wholeChapter = chapter.expounds.some(
+            (part) =>
+              part.precision === 'chapter' &&
+              part.book === verse.book &&
+              part.chapter === verse.chapter,
+          );
+          const given = versesGiven(verse, kjv[cited(verse)] ?? [], textAt(at));
+          return [
+            ...unless(
+              wholeChapter || chapter.expounds.length === 0,
+              at + ': its heading gives verses of ' + cited(verse),
+            ),
+            ...unless(given.length === 0, at + ': gives ' + cited(verse) + ':' + given.join(', ')),
+          ];
+        }),
+      ),
+    ]).toEqual([]);
   });
 
   test.each([

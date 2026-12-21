@@ -99,6 +99,91 @@ export const expoundedIn = (expounds: ReadonlyArray<Passage>, passage: Passage):
     return whole.from <= verses.from && verses.to <= whole.to;
   });
 
+const UNITS = 'first|second|third|fourth|fifth|sixth|seventh|eighth|ninth'.split('|');
+const TEENS =
+  'tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth'.split(
+    '|',
+  );
+const VALUES = new Map<string, number>([
+  ...UNITS.map((word, at) => [word, at + 1] as const),
+  ...TEENS.map((word, at) => [word, at + 10] as const),
+  ['twenty', 20],
+  ['twentieth', 20],
+  ['thirty', 30],
+  ['thirtieth', 30],
+  ['forty', 40],
+  ['fortieth', 40],
+]);
+const ORDINAL = `(?:(?:twenty|thirty|forty)[- ](?:${UNITS.join('|')})|twentieth|thirtieth|fortieth|${TEENS.join('|')}|${UNITS.join('|')})`;
+const VERSE_SAID = new RegExp(
+  `\\b(${ORDINAL}) verse(?: of (?:the )?(?:(${ORDINAL}) chapter|(?:chapter |Daniel |Revelation )?(${ORDINAL}|\\d+)\\b))?`,
+  'gi',
+);
+
+const ordinal = (words: string): number =>
+  words
+    .toLowerCase()
+    .split(/[- ]/)
+    .reduce((sum, word) => sum + (VALUES.get(word) ?? 0), 0);
+
+/** A verse a text gives in words, with its chapter where the words give that too. */
+export interface VerseSaid {
+  readonly verse: number;
+  readonly chapter?: number;
+}
+
+/** Every verse a text gives as an ordinal: "the thirty-first verse of the eleventh chapter" is 31 of 11. */
+export const versesSaid = (text: string): ReadonlyArray<VerseSaid> =>
+  [...text.matchAll(VERSE_SAID)].map(([, verse = '', inWords = '', bare = '']) => {
+    const chapter = inWords + bare;
+    if (chapter === '') return { verse: ordinal(verse) };
+    return { verse: ordinal(verse), chapter: Number(chapter) || ordinal(chapter) };
+  });
+
+/** Whether a passage of one verse has its number only from another chapter's verse, or from the last word of a compound ordinal. */
+export const misread = (passage: Passage, text: string): boolean => {
+  if (passage.precision !== 'verse') return false;
+  const said = versesSaid(text);
+  const ownChapter = ({ chapter }: VerseSaid) => (chapter ?? passage.chapter) === passage.chapter;
+  if (said.some((given) => given.verse === passage.verse && ownChapter(given))) return false;
+  return said.some(
+    (given) =>
+      (given.verse === passage.verse && !ownChapter(given)) ||
+      (given.verse > 20 && given.verse % 10 === passage.verse),
+  );
+};
+
+const wordsOf = (text: string): ReadonlyArray<string> =>
+  text
+    .toLowerCase()
+    .replace(/['\u2019]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word.length > 0);
+
+const runsOf = (text: string, length: number): ReadonlyArray<string> => {
+  const words = wordsOf(text);
+  return words
+    .slice(0, Math.max(0, words.length - length + 1))
+    .map((_, at) => words.slice(at, at + length).join(' '));
+};
+
+/** The verses of a chapter a text cites by number or quotes seven words running of; a text without any can be put no finer than the chapter. */
+export const versesGiven = (
+  passage: Passage,
+  verses: ReadonlyArray<string>,
+  text: string,
+): ReadonlyArray<number> => {
+  const short = passage.book.slice(0, 3);
+  const citation = new RegExp(`\\b${short}(?:[a-z]+|\\.) ${passage.chapter}:(\\d+)`, 'g');
+  const held = new Set(runsOf(text, 7));
+  return [
+    ...[...text.matchAll(citation)].map(([, verse]) => Number(verse)),
+    ...[...verses.entries()]
+      .filter(([, verse]) => runsOf(verse, 7).some((run) => held.has(run)))
+      .map(([at]) => at + 1),
+  ];
+};
+
 /** A passage as a citation: "Revelation 9:13-14". */
 export const cited = (passage: Passage): string => {
   const chapter = `${passage.book} ${passage.chapter}`;

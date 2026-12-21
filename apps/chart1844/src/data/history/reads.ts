@@ -16,6 +16,11 @@ export type ReadPage = typeof ReadPage.Type;
 /** The file scripts/history-refs.ts writes: every address the records of history cite, as it was read. */
 export const ReadPages = Schema.fromJsonString(Schema.Array(ReadPage));
 
+/** The file kjv.json, as manna gives it: every verse of Daniel and Revelation in order, by its chapter. */
+export const Chapters = Schema.fromJsonString(
+  Schema.Record(Schema.String, Schema.Array(Schema.String)),
+);
+
 /** The address a reference gives at the end of its source. */
 export const addressOf = (reference: Reference) =>
   reference.source.slice(Math.max(0, reference.source.indexOf('https://')));

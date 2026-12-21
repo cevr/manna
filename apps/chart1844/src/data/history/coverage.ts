@@ -400,7 +400,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 77.1',
     to: 'SDP 87.3',
     paragraphs: 27,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 6 }],
+    expounds: [
+      { precision: 'verse', book: 'Daniel', chapter: 5, verse: 31 },
+      { precision: 'chapter', book: 'Daniel', chapter: 6 },
+    ],
   },
   {
     work: 'sdp',
@@ -408,7 +411,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 88.1',
     to: 'SDP 102.2',
     paragraphs: 32,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 7 }],
+    expounds: [
+      { precision: 'chapter', book: 'Daniel', chapter: 7 },
+      { precision: 'verse', book: 'Daniel', chapter: 8, verse: 14 },
+    ],
   },
   {
     work: 'sdp',
@@ -424,7 +430,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 118.1',
     to: 'SDP 133.3',
     paragraphs: 36,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 9 }],
+    expounds: [
+      { precision: 'chapter', book: 'Daniel', chapter: 9 },
+      { precision: 'verse', book: 'Daniel', chapter: 8, verse: 14 },
+    ],
   },
   {
     work: 'sdp',
@@ -464,7 +473,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 200.1',
     to: 'SDP 217.1',
     paragraphs: 46,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
+    expounds: [{ precision: 'range', book: 'Daniel', chapter: 11, from: 14, to: 22 }],
   },
   {
     work: 'sdp',
@@ -472,7 +481,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 218.1',
     to: 'SDP 234.1',
     paragraphs: 37,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
+    expounds: [{ precision: 'range', book: 'Daniel', chapter: 11, from: 23, to: 31 }],
   },
   {
     work: 'sdp',
@@ -480,7 +489,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 235.1',
     to: 'SDP 248.2',
     paragraphs: 34,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
+    expounds: [
+      { precision: 'verse', book: 'Daniel', chapter: 11, verse: 31 },
+      { precision: 'range', book: 'Daniel', chapter: 11, from: 32, to: 45 },
+    ],
   },
   {
     work: 'sdp',
@@ -488,7 +500,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 250.1',
     to: 'SDP 265.1',
     paragraphs: 40,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 12 }],
+    expounds: [
+      { precision: 'chapter', book: 'Daniel', chapter: 12 },
+      { precision: 'range', book: 'Daniel', chapter: 11, from: 2, to: 45 },
+    ],
   },
   {
     work: 'sdp',
