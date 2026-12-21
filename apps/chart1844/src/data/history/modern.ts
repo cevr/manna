@@ -179,6 +179,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'At an early period of the revolution, the illuminated free masons took the name of Jacobins, from the name of a convent where they held their meetings.',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
     ],
     context:
@@ -485,6 +490,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'in the public burying grounds, that death is only an eternal sleep.',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
     ],
     context:
@@ -688,6 +698,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 164.1',
           by: 'Josiah Litch',
           text: 'A discourse was pronounced, November 6th, 1792, by Dupont, upon atheism, which was applauded by the Convention; and November, 1793, it was set forth',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
     ],
@@ -1465,9 +1480,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says:—“We (the allies) have conquered St. Jean d’Acre.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -1476,6 +1491,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 118.2',
           by: 'Josiah Litch',
           text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says: “We (the allies) have conquered St. Jean d’Acre.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -1809,6 +1829,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 167.1',
           by: 'Josiah Litch',
           text: 'what is still more remarkable, in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
     ],
@@ -2200,9 +2225,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'days’ journey from east to west, from the confines of Tartary and India to the shores of the Atlantic Ocean.',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2211,6 +2236,24 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'MWV2 115.4',
           by: 'William Miller',
           text: 'during the reign of the Saracen empire, viz., the Saracens, Tartars, Arabs, and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 121.1',
+          by: 'William Miller',
+          text: 'were now under the control of the Ottoman, viz., Turks, Tartars, Arabs, and Saracens.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -2782,9 +2825,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said he',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2795,9 +2838,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'We have dissipated into thin air the prestige that lately invested as with a halo the name of Mehemet Ali.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -2806,6 +2849,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 118.2',
           by: 'Josiah Litch',
           text: 'We have dissipated into thin air the prestige that till lately invested as with a halo the name of Mehemet Ali.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
     ],
@@ -3122,9 +3170,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'Mr. Balch, of Providence, R. I., in an attack on Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -3133,6 +3181,37 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 153.1',
           by: 'Josiah Litch',
           text: 'Mr. Miller has fixed on A. D. 1298.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'But I am inclined to believe with Mr. Miller, that it means two hundred thousand twice told, making four hundred thousand in all.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.2',
+          by: 'Josiah Litch',
+          text: 'This state of things has probably been brought about in a great measure by Brother Miller’s lectures; and other works on the same subject.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
     ],
@@ -3467,9 +3546,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'When the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
     ],
@@ -3765,9 +3844,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           text: 'Commencing when, the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         dated: {
           words: '1840',
@@ -3784,6 +3863,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           by: 'Uriah Smith',
           text: 'It ended August 11th, 1840; AND AT THAT TIME THE OTTOMAN SUPREMACY DID CEASE!',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
         dated: {
           words: '1840',
           year: {
@@ -3799,6 +3883,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: 'continued 391 years and 15 days, until  Aug. 11, 1840, when the Ottoman supremacy ceased.',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -3807,8 +3896,33 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'ninety-one years and fifteen days, will end in A. D. 1840, some time in the month of August.',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
         dated: {
           words: 'A. D. 1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 170.2',
+          by: 'Josiah Litch',
+          text: 'We are now brought to 1840.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        dated: {
+          words: '1840',
           year: {
             year: 1840,
             era: 'AD',
@@ -3822,8 +3936,33 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: '27th, 1299, then the whole period will end in August, 1840.',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
         dated: {
           words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.12',
+          by: 'Josiah Litch',
+          text: 'close of the first period, it will end in the 11th of August, 1840, when the Ottoman power in Constantinople may be expected to',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        dated: {
+          words: '11th of August, 1840',
           year: {
             year: 1840,
             era: 'AD',

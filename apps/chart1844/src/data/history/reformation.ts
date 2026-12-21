@@ -1835,9 +1835,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -1846,6 +1846,11 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 118.3',
           by: 'Josiah Litch',
           text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -2092,6 +2097,11 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
     ],
     context:
@@ -2258,6 +2268,11 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 168.2',
           by: 'Josiah Litch',
           text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
     ],
@@ -2855,9 +2870,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           text: 'posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it was evident',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -2866,6 +2881,11 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 121.3',
           by: 'Josiah Litch',
           text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
     ],
@@ -3343,6 +3363,11 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 169.1',
           by: 'Josiah Litch',
           text: 'A tenth part of the city, the papal city, fell in the great earthquake.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
       {

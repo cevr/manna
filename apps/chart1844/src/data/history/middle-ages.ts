@@ -155,9 +155,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the sword in one hand, and the koran in the',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -1051,6 +1051,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'At the time when Justinian, emperor of Constantinople, decreed the bishop of Rome head of all bishops and churches, and by his arms reduced',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
         cites: 'Justin',
       },
       {
@@ -1403,6 +1408,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 154.1',
           by: 'Josiah Litch',
           text: 'the fall coming on and rains setting in, the Turks raised the siege and retired.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
     ],
@@ -1842,9 +1852,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Mehemet Ali Pacha, in a note addressed to the foreign consuls, declared that in future he would pay no tribute to the Porte, and',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -1853,6 +1863,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 124.5',
           by: 'Josiah Litch',
           text: 'of Europe: And the very next day, the 16th, the consuls of the four powers took up the affair and remonstrated with him for',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -2554,9 +2569,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2567,9 +2582,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'fourteen hundred mosques, for the exercise of the religion of Mahomet.',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2580,9 +2595,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'After the death of Mahomet, he was succeeded in the command by Abubeker, A. D. 632; who, as soon as he had fairly established',
         },
         prophecy: {
-          verse: 'Revelation 8:4',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2593,9 +2608,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '‘Whosoever falls in battle,’ says Mahomet, ‘his sins are forgiven at the day of judgment: at the day of judgment his wounds shall be',
         },
         prophecy: {
-          verse: 'Revelation 8:6',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:6',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -2607,9 +2622,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'When Mahomet entered Medina, (A. D. 622,) and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
         },
         prophecy: {
-          verse: 'Revelation 8:7',
-          symbol: 'The first trumpet',
-          links: [],
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: 'A. D. 622',
@@ -2627,9 +2642,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“The cuirass (or breastplate) was in use among the Arabs in the days of Mahomet.',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2640,9 +2655,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“The authority of the companions of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2653,9 +2668,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Mahomet was satisfied with the answer to his first question, which he eagerly pressed on the artist,—“Am I able to cast a cannon capable',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Daubuz',
       },
@@ -2666,6 +2681,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'They, having embraced the errors of that fallen star, Mahomet, whose principles were promulgated by conquest and the sword, became one and perhaps the',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -2674,6 +2694,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'had been expelled from his cloister, than the work of Mahommed himself.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -2681,6 +2706,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 114.3',
           by: 'Josiah Litch',
           text: 'After the death of Mahomet, his followers were divided into various factions, under several leaders.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -2985,9 +3015,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Justin',
       },
@@ -3588,9 +3618,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators of an imposture, though',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3601,9 +3631,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'The progress of the Mahometan religion diffused over this ample space a general resemblance of manners and opinions: the language and laws of the',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3614,9 +3644,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'skulls, and give them no quarter till they either turn Mahometans or pay tribute.’',
         },
         prophecy: {
-          verse: 'Revelation 8:4',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3627,9 +3657,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'To assume the turban, is proverbially to turn Mussulman.',
         },
         prophecy: {
-          verse: 'Revelation 8:7',
-          symbol: 'The first trumpet',
-          links: [],
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3640,9 +3670,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'A founder of cannon, a Dane or Hungarian, who had been almost starved in the Greek service, deserted to the Moslems, and was liberally entertained by the Turkish sultan.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Daubuz',
       },
@@ -3653,6 +3683,24 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'Ottoman uniting under his government the four contending nations of Mahometans, which had long contended for the power during the reign of the Saracen',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 121.1',
+          by: 'William Miller',
+          text: 'a representation of the four nations that had embraced the Mahometan religion, and were now under the control of the Ottoman, viz., Turks, Tartars',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -3660,6 +3708,37 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 113.2',
           by: 'Josiah Litch',
           text: 'armies of horsemen) which came out of the smoke, (the Mohammedan errors,) for the propagation of his religion, were to torment a certain nation',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 117.1',
+          by: 'Josiah Litch',
+          text: 'with certainty that the 9th chapter of Revelation predicts the Mohammedan government.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.4',
+          by: 'Josiah Litch',
+          text: 'That chapter is by general consent applied to the Mahometan Religion, and the Ottoman government, as arising out of the Mahomedan system.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3913,9 +3992,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3926,9 +4005,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'One hundred years after his flight from Mecca, the arms and the reign of his successors extended from India to the Atlantic Ocean.',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3939,9 +4018,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'which they had kindled in every province; the camp of Medina was successively filled with the intrepid bands of the Saracens, who panted for',
         },
         prophecy: {
-          verse: 'Revelation 8:4',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -3952,9 +4031,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'When Mahomet entered Medina, (A. D. 622,) and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
         },
         prophecy: {
-          verse: 'Revelation 8:7',
-          symbol: 'The first trumpet',
-          links: [],
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: 'A. D. 622',
@@ -3972,9 +4051,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'In the battle of Ohud (the second which Mahomet fought) with the Koreish of Mecca, (A. D. 624.) ‘seven hundred of them were armed with cuirasses.’',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4098,9 +4177,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'death of Mahomet, he was succeeded in the command by Abubeker, A. D. 632; who, as soon as he had fairly established his authority',
         },
         prophecy: {
-          verse: 'Revelation 8:4',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: 'A. D. 632',
@@ -4653,14 +4732,27 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'prex2',
+          ref: 'PREX2 163.2',
+          by: 'Josiah Litch',
+          text: '“It is thus,” exclaimed the Arabian prophet, “that God will tear the kingdom, and reject the supplication of Chosroes.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
           ref: 'PREX2 169.3',
           by: 'Josiah Litch',
           text: 'filled the world with darkness and delusion; and swarms of Saracens, like locusts, overspread the earth, 170 and speedily extended their ravages over the',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4671,9 +4763,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'his authority and government, despatched a circular letter to the Arabian tribes, of which the following is an extract:—“This is to acquaint you that',
         },
         prophecy: {
-          verse: 'Revelation 8:4',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4684,9 +4776,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'that they held dear constantly endangered; and when the savage Saracens domineered over them, or left them only to a momentary repose, ever liable',
         },
         prophecy: {
-          verse: 'Revelation 8:6',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:6',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -4698,9 +4790,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'the English breed, is derived from a mixture of the Arabian blood; the Bedouins preserve with superstitious care the honors and the memory of',
         },
         prophecy: {
-          verse: 'Revelation 8:7',
-          symbol: 'The first trumpet',
-          links: [],
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4711,9 +4803,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'The Arabs, unlike to other men, had their hair as the hair of women, or uncut, as their practice is recorded by Pliny and others.',
         },
         prophecy: {
-          verse: 'Revelation 8:8',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:8',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4724,9 +4816,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“The cuirass (or breastplate) was in use among the Arabs in the days of Mahomet.',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4737,9 +4829,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality and independence.',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4750,9 +4842,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'blood of 130,000 Christians was a grateful sacrifice to the Arabian prophet.”',
         },
         prophecy: {
-          verse: 'Revelation 8:16',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -4763,9 +4855,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Confiding in the valor of his Arab army, and in the strength of the fortifications which defend his capital, he seems determined to abide',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -4775,6 +4867,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Uriah Smith',
           text: 'This was fulfilled by the Saracens.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -4782,6 +4879,24 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'MWV2 115.4',
           by: 'William Miller',
           text: 'The fifth trumpet alludes to the rise of the Turkish empire under Ottoman, at the downfall of the Saracens.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 121.1',
+          by: 'William Miller',
+          text: 'now under the control of the Ottoman, viz., Turks, Tartars, Arabs, and Saracens.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -4885,9 +5000,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'imperial army of seventy thousand men, on the plain of Aiznadin, (A. D. 633,) the spoil taken by the Saracens ‘was inestimable; many banners',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: 'A. D. 633',
@@ -4968,9 +5083,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'The periods of the battle of Cadesia were distinguished by their peculiar appellations.',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5133,9 +5248,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Under the last of the Ommiades, the Arabic empire extended two hundred days’ journey from east to west, from the confines of Tartary and',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5238,9 +5353,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Koran were studied with equal devotion at 171 Sarmacand and Seville: the Moor and the Indian embraced as countrymen and brothers in the pilgrimage',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -6238,9 +6353,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -6251,9 +6366,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“By the French steamer of the 24th, we have advices from Egypt to the 16th.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -6262,6 +6377,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 162.1',
           by: 'Josiah Litch',
           text: 'Let any impartial person read the history of deistical France, and see if they did not feel the scorching and blighting influence of God’s judgments for their impiety.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
       {
@@ -7411,9 +7531,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'I shall unfold the events that rescued our ancestors of Britain, and our neighbors of Gaul, from the civil and religious yoke of the',
         },
         prophecy: {
-          verse: 'Revelation 8:5',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -7425,9 +7545,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'The merit of the Barb, the Spanish, and the English breed, is derived from a mixture of the Arabian blood; the Bedouins preserve with',
         },
         prophecy: {
-          verse: 'Revelation 8:7',
-          symbol: 'The first trumpet',
-          links: [],
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -7438,9 +7558,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -7450,6 +7570,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of other societies, in translating the',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
       {
         quote: {
@@ -7457,6 +7582,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 118.3',
           by: 'Josiah Litch',
           text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -7883,9 +8013,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Verse 14: “Saying to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.”',
         },
         prophecy: {
-          verse: 'Revelation 8:14',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:14',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -7896,9 +8026,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Verse 15: “And the four angels were loosed, which were prepared for an hour, a day, a month, and a year, for to slay the third part of men.”',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -7909,9 +8039,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Turkish horse overspread a frontier of six hundred miles from Tauris to Azeroum, 184 and the blood of 130,000 Christians was a grateful sacrifice',
         },
         prophecy: {
-          verse: 'Revelation 8:16',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -7921,6 +8051,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'to the sixth angel which had the trumpet, loose the four angels which are bound in the great river Euphrates.”',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -7929,6 +8064,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'said to the sixth angel which had the trumpet—“Loose the four angels which are bound in the great river Euphrates.”',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -7936,6 +8076,24 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 115.2',
           by: 'Josiah Litch',
           text: 'to the sixth angel which had the trumpet, Loose the four angels which are bound 116 in the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.7',
+          by: 'Josiah Litch',
+          text: 'to the sixth angel which had the trumpet, loose the four angels which are bound in the great River Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -8762,9 +8920,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -8773,6 +8931,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 121.3',
           by: 'Josiah Litch',
           text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -8891,9 +9054,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Near the close of the 13th century, Othman founded a government, which has since been known as the Ottoman government, or empire, extending over',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -8903,6 +9066,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Uriah Smith',
           text: 'July 27th, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -8911,6 +9079,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '5th Trumpet—Commenced to sound July 27, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -8918,6 +9091,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 153.1',
           by: 'Josiah Litch',
           text: 'Others, among whom is Gibbon, in his Decline and Fall of the Roman Empire, 1299.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: '1299',
@@ -8934,6 +9112,65 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 114.3',
           by: 'Josiah Litch',
           text: 'They were then united under one government, under Othman, the founder of the Ottoman or Turkish empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 116.4',
+          by: 'Josiah Litch',
+          text: 'first onset of the Ottomans upon the Greeks, July 27th, 1299, then the whole period will end in August, 1840.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.6',
+          by: 'Josiah Litch',
+          text: 'And, according to Gibbon, Ottoman first entered the territory of Nicomedia, and commenced his attack on the Greeks on July 27th, 1299.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+        dated: {
+          words: 'July 27th, 1299',
+          year: {
+            year: 1299,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.9',
+          by: 'Josiah Litch',
+          text: 'Accordingly, from 1299 to 1449, the Turks were continually tormenting the Greeks by petty incursions and wars, yet without conqeoring them.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        dated: {
+          words: '1299',
+          year: {
+            year: 1299,
+            era: 'AD',
+          },
         },
       },
       {
@@ -9528,9 +9765,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'founded a government, which has since been known as the Ottoman government, or empire, extending over all the principal Mahommedan tribes, consolidating them into',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -9541,9 +9778,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“The four angels,” are the four principal sultanies of which the Ottoman empire is composed, located in the country of the Euphrates.',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -9554,9 +9791,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'describes the first invasion of the Roman territories by the Turks, thus:—“The myriads of Turkish horse overspread a frontier of six hundred miles from',
         },
         prophecy: {
-          verse: 'Revelation 8:16',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -9567,9 +9804,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Of the Spahis, particularly, some have red and some have yellow standards, and others red or yellow mixed with other colors.',
         },
         prophecy: {
-          verse: 'Revelation 8:17',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Keith',
       },
@@ -9581,9 +9818,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'A founder of cannon, a Dane or Hungarian, who had been almost starved in the Greek service, deserted to the Moslems, and was liberally entertained by the Turkish sultan.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Daubuz',
       },
@@ -9594,6 +9831,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Uriah Smith',
           text: 'July 27th, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -9601,6 +9843,24 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.19',
           by: 'James White',
           text: '5th Trumpet—Commenced to sound July 27, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.20',
+          by: 'James White',
+          text: '11, 1840, when the Ottoman supremacy ceased.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -9610,6 +9870,24 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'The fifth trumpet alludes to the rise of the Turkish empire under Ottoman, at the downfall of the Saracens.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'about to suffer the four principal nations of which the Ottoman empire was composed, which had in vain 121 attempted to subdue the Eastern',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -9618,6 +9896,24 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'thirteenth century, a powerful leader arose by the name of Ottoman, and united the contending parties under one government, which is still known by',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'They refer to the four nations of the Seljukan Turks of which the Ottoman empire was composed, 156 located near the river Euphrates, at Aleppo, Iconium, Damascus and Bagdat.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -9625,6 +9921,70 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 114.3',
           by: 'Josiah Litch',
           text: 'They were then united under one government, under Othman, the founder of the Ottoman or Turkish empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 116.1',
+          by: 'Josiah Litch',
+          text: 'The same power which had restrained the Ottomans to the work of tormenting men five months, on the sounding of the sixth angel commanded that restraint to be taken off.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 124.7',
+          by: 'Josiah Litch',
+          text: 'After the prediction of the Turkish power, the Revelator continues, chap. 10th, and relates what he saw farther.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.4',
+          by: 'Josiah Litch',
+          text: 'That chapter is by general consent applied to the Mahometan Religion, and the Ottoman government, as arising out of the Mahomedan system.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.9',
+          by: 'Josiah Litch',
+          text: 'Accordingly, from 1299 to 1449, the Turks were continually tormenting the Greeks by petty incursions and wars, yet without conqeoring them.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        dated: {
+          words: '1299',
+          year: {
+            year: 1299,
+            era: 'AD',
+          },
         },
       },
       {
@@ -9858,9 +10218,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
         },
         prophecy: {
-          verse: 'Revelation 8:17',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Keith',
       },
@@ -9872,9 +10232,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: '“‘Among the implements of destruction, he studied with peculiar care the recent and tremendous 186 discovery of the Latins, and his artillery surpassed whatever had yet appeared in the world.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Daubuz',
       },
@@ -9885,6 +10245,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Uriah Smith',
           text: 'Its chief characteristic was the use of gunpowder and fire arms, for purposes of war, which were then but recently introduced.',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -9893,6 +10258,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'Fire, smoke, and brimstone, would be the most visible component parts of gunpowder.',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -9900,6 +10270,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 156.1',
           by: 'Josiah Litch',
           text: 'This description has long been considered by expositors as a description of fire arms and gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -10103,9 +10478,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'On this assurance a foundery was established at Adrianople; the metal was prepared; and at the end of three months Urban produced a piece',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Daubuz',
       },
@@ -10342,6 +10717,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'The year 1448, Amurath the Turkish sultan, besieged Coria, one of the strongest cities in the Roman empire.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
       },
       {
         quote: {
@@ -10565,9 +10945,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Commencing July 27th, 1299, the one hundred and fifty years reach to 1449.',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: '1449',
@@ -10585,9 +10965,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -10598,9 +10978,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'Commencing when, the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -10610,12 +10990,30 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'Uriah Smith',
           text: 'It extended 150 years to 1449.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
         dated: {
           words: '1449',
           year: {
             year: 1449,
             era: 'AD',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.154',
+          by: 'Uriah Smith',
+          text: 'This trumpet commenced July 27th, 1449, when the 150 years of the previous one ended.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -10625,6 +11023,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '6th Trumpet—Commenced July 27, 1449, and continued 391 years and 15 days, until Aug.',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -10632,6 +11035,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 154.1',
           by: 'Josiah Litch',
           text: 'If we date the origin of this empire in 1299, the hundred and fifty years would end 1449.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         dated: {
           words: '1449',
@@ -10643,13 +11051,84 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'Up to the period of 1449, they had indeed tormented the Christian empire, but could not subject it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 157.1',
+          by: 'Josiah Litch',
+          text: 'to the calculations already made, that the five months ended 1449, the hour, fifteen days, the day, one year, the month, thirty years, and',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
+      },
+      {
+        quote: {
           work: 'apec',
           ref: 'APEC 115.1',
           by: 'Josiah Litch',
           text: 'Beginning in 1299, the 150 years would end A. D. 1449.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
         dated: {
           words: 'A. D. 1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.6',
+          by: 'Josiah Litch',
+          text: 'The time, 150years would bring us to 1449, when the fifth trumpet, would end, and the sixth begin to sound.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.9',
+          by: 'Josiah Litch',
+          text: 'Accordingly, from 1299 to 1449, the Turks were continually tormenting the Greeks by petty incursions and wars, yet without conqeoring them.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        dated: {
+          words: '1449',
           year: {
             year: 1449,
             era: 'AD',
@@ -10859,9 +11338,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or the ransom of the',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -10872,9 +11351,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           text: 'died, and was succeeded in the empire, in 1451, by Mahomet II., who set his heart on Constantinople, and determined to make it a',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -10884,6 +11363,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'of the fact is, that the history informs us that Mahomet II, came against Constantinople about the year A. D. 1450, with 122 an',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -10891,6 +11375,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 155.1',
           by: 'Josiah Litch',
           text: 'This they effected, A. D. 1453, four years after the emperor obtained permission to ascend the throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         dated: {
           words: 'A. D. 1453',
@@ -10906,6 +11395,11 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 117.2',
           by: 'Josiah Litch',
           text: 'After the fall of Constantinople, or the Turkish power located there, we may not look for any very signal event to take place as',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {

@@ -705,6 +705,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'This trumpet sounded about A. D. 64, when Nero commenced his persecutions against Christians.',
         },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
         dated: {
           words: 'A. D. 64',
           year: {
@@ -1136,6 +1141,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 147.2',
           by: 'Josiah Litch',
           text: 'sounded when the persecution 148 of the Christians commenced under Domitian, A. D. 94, which continued to rage for most of the time with',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
         },
         dated: {
           words: 'A. D. 94',
@@ -2328,6 +2338,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
         },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
       },
       {
         quote: {
@@ -2335,6 +2350,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 161.1',
           by: 'Josiah Litch',
           text: 'and by his arms reduced Rome, rescued it from the Goths, and left the way open for the bishop to exercise his authority in',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
       {
@@ -3421,6 +3441,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'had stood more than ten centuries from its foundation by Constantine.',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -3428,6 +3453,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 147.2',
           by: 'Josiah Litch',
           text: 'time with greater or less rigor, until the days of Constantine, A. D. 312, During that period, it is probable that one third of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
         },
         dated: {
           words: 'A. D. 312',
@@ -3439,10 +3469,41 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'psc',
+          ref: 'PSC 148.1',
+          by: 'Josiah Litch',
+          text: 'This angel sounded as the Arian heresy made its appearance, in the reign of Constantine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 154.2',
+          by: 'Josiah Litch',
+          text: '“John Paleologus emperor of Constantinople, was dead, and his brother, Constantine Dracozes,*The original publication had the spelling “Deacozes.” would not venture to ascend the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
           work: 'apec',
           ref: 'APEC 115.1',
           by: 'Josiah Litch',
           text: 'children to succeed him in the throne; and his brother Constantine Dracozes*The original publication had the spelling “Deacozes.” was to succeed him.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4074,9 +4135,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'On the sounding of the first angel, the third part of the trees was burnt up, and all green grass was burnt up.',
         },
         prophecy: {
-          verse: 'Revelation 8:4',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4087,9 +4148,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire-the Greek division of it.',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -4100,9 +4161,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'Verse 15: “And the four angels were loosed, which were prepared for an hour, a day, a month, and a year, for to slay the third part of men.”',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -4113,9 +4174,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'Verse 18: “By these three was the third part of men killed, by the fire, and by the smoke, and by the brimstone, which issued out of their mouths.”',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -4125,6 +4186,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'now to take Constantinople, and to overrun and subdue one third part of Europe, which was the fact about the middle of the fifteenth',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -4133,6 +4199,63 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'The third part of trees was burnt up, and all green grass was burnt up.',
         },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 147.2',
+          by: 'Josiah Litch',
+          text: '“The second angel sounded; and as it were a great mountain burning with fire was cast into the sea; and the third part of the sea became blood.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 148.1',
+          by: 'Josiah Litch',
+          text: 'This star fell on a third part of the rivers and fountains of waters.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 149.1',
+          by: 'Josiah Litch',
+          text: '“The fourth angel sounded, and a third part of the sun, moon and stars, were darkened; so that the day and night shone not for a third part of them.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'And the four angels were loosed which were prepared for an hour, a day, and a month, and a year, for to slay the third part of men.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -4140,6 +4263,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 115.2',
           by: 'Josiah Litch',
           text: '“And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, to slay the third part of men.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -4541,6 +4669,25 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'This angel sounded as the Arian heresy made its appearance, in the reign of Constantine.',
         },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'The great object of Justinian, in clothing the bishop of Rome with supreme authority in the church, was, if possible, to put an end to the Arian heresy.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
+        cites: 'Justin',
       },
     ],
     context:
@@ -5441,9 +5588,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Justin',
       },
@@ -5455,9 +5602,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were not',
         },
         prophecy: {
-          verse: 'Revelation 8:5',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -5469,9 +5616,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'they “must 180 go to the heads of religion at Constantinople,” that is the Sultan.',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5482,9 +5629,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'This period amounts to three hundred and ninety-one years and fifteen days; during which Ottoman supremacy was to exist in Constantinople.',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -5495,9 +5642,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'Some suppose 200,000 twice told is meant, and then following some historians, find that number of Turkish warriors in the siege of Constantinople.',
         },
         prophecy: {
-          verse: 'Revelation 8:16',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -5508,9 +5655,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the more destructive implements',
         },
         prophecy: {
-          verse: 'Revelation 8:17',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Keith',
       },
@@ -5522,9 +5669,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'or stone of sufficient size to batter the walls of Constantinople?”',
         },
         prophecy: {
-          verse: 'Revelation 8:18',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Daubuz',
       },
@@ -5535,6 +5682,24 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'the east, by the aid of the eastern emperor at Constantinople.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'in vain 121 attempted to subdue the Eastern Empire at Constantinople, and made but little progress in conquering Europe, now to take Constantinople, and',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -5543,6 +5708,38 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: '“John Paleologus emperor of Constantinople, was dead, and his brother, Constantine Dracozes,*The original publication had the spelling “Deacozes.” would not venture to ascend the',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'The Turks very soon after this addressed themselves to the work of reducing Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'At the time when Justinian, emperor of Constantinople, decreed the bishop of Rome head of all bishops and churches, and by his arms reduced',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
+        cites: 'Justin',
       },
       {
         quote: {
@@ -5550,6 +5747,37 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 116.4',
           by: 'Josiah Litch',
           text: 'Hence, we may expect that when the second period closes, with it will close the reign of the Ottomans 117 in Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.2',
+          by: 'Josiah Litch',
+          text: 'time to be directed especially towards the affairs of the east—Constantinople, and the surrounding nations.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.10',
+          by: 'Josiah Litch',
+          text: 'the empire, before that brother dared ascend the throne of Constantinople and reign, he sent his embassadors to Anereth, the Turkish sultan, and requested',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -5883,9 +6111,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'But, although the four angels were thus loosed by the voluntary submission of the Greeks, yet another doom awaited the seat of empire.',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -6267,6 +6495,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'A tenth part of the city, (one of the ten kingdoms into which the empire was originally divided France,) fell, in the same hour in which the witnesses were slain.',
         },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
     ],
     context:
@@ -6575,6 +6808,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
         },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
       },
       {
         quote: {
@@ -6870,6 +7108,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.16',
           by: 'James White',
           text: '2d Trumpet—The invasion of the mighty and numerous hordes of the Huns, under Attila, a. d.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
         },
       },
       {
@@ -7721,6 +7964,592 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     ],
   },
   {
+    id: 'byzantine-empire',
+    name: 'The Greek, or eastern Roman, empire',
+    kind: 'power',
+    when: {
+      from: {
+        year: 395,
+        era: 'AD',
+      },
+      to: {
+        year: 1453,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.4',
+          by: 'Uriah Smith',
+          text: 'had lately been restored, after a short rebellion, to the Byzantine throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 472.2',
+          by: 'Uriah Smith',
+          text: 'sword, till they had spread their darkness over all the Eastern empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 479.2',
+          by: 'Uriah Smith',
+          text: 'But when did Othman make his first assault on the Greek empire? — According to Gibbon, Decline and Fall, etc., “Othman first entered the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.4',
+          by: 'Uriah Smith',
+          text: 'In the year 1449, John Palaeologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine, his brother, succeeded to',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.6',
+          by: 'Uriah Smith',
+          text: 'Some think 200,000,000 to mean all the Turkish warriors during the three hundred and ninety-one years and fifteen days of their triumph over the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 482.2',
+          by: 'Uriah Smith',
+          text: 'of gunpowder by the Turks in their warfare against the Eastern empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 485.1',
+          by: 'Uriah Smith',
+          text: 'This supremacy of the Mohammedans over the Greeks was to continue, as already noticed, three hundred and ninety-one years and fifteen days.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 168.1',
+          by: 'S. N. Haskell',
+          text: '169 Finally in 677 a thirty years’ truce was signed by the Greeks and Saracens at Damascus.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'demanded and obtained, as a wife, the daughter of the Greek emperor, and the princess left her home in Constantinople to live in the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 2.1',
+          by: 'James White',
+          text: 'western divisions fell, and under the fifth and sixth the eastern empire was crushed; but under the seventh trumpet great Babylon entire will sink',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 15.2',
+          by: 'James White',
+          text: 'Attila invaded the eastern empire in the year 441.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        dated: {
+          words: '441',
+          year: {
+            year: 441,
+            era: 'AD',
+          },
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.1',
+          by: 'James White',
+          text: 'And the Eastern empire was not yet doomed to destruction.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.1',
+          by: 'James White',
+          text: 'apostate Christendom, and finally led to the subversion of the eastern empire.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 49.2',
+          by: 'James White',
+          text: 'But when did Othman make his first assault on the Greek empire?',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.6',
+          by: 'James White',
+          text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 52.3',
+          by: 'James White',
+          text: 'Some think 200,000,000 to mean all the Turkish warriors during the 391 years, fifteen days of their triumph over the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 57.1',
+          by: 'James White',
+          text: 'The specified time for the continuance of Turkish or Mahometan supremacy over the Greeks, was an hour, day, month, and year.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 133.1',
+          by: 'Josiah Litch',
+          text: 'western divisions fell, and under the fifth and sixth the eastern empire was crushed; but under the seventh trumpet great Babylon entire will sink',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 146.3',
+          by: 'Josiah Litch',
+          text: 'Attila invaded the eastern empire in the year 441.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        dated: {
+          words: '441',
+          year: {
+            year: 441,
+            era: 'AD',
+          },
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.1',
+          by: 'Josiah Litch',
+          text: 'And the Eastern empire was not yet doomed to destruction.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 162.1',
+          by: 'Josiah Litch',
+          text: 'apostate Christendom, and finally led to the subversion of the eastern empire.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 165.1',
+          by: 'Josiah Litch',
+          text: '“‘The Greeks and modern Persians minutely described how Chosroes was insulted, and famished, and tortured by the command of an inhuman son, who so',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 180.4',
+          by: 'Josiah Litch',
+          text: 'But when did Othman make his first assault on the Greek empire?',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 182.2',
+          by: 'Josiah Litch',
+          text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.5',
+          by: 'Josiah Litch',
+          text: 'Some think 200,000,000 to mean all the Turkish warriors during the 391 years, fifteen days of their triumph over the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 188.2',
+          by: 'Josiah Litch',
+          text: 'The specified time for the continuance of Turkish or Mahometan supremacy over the Greeks, was an hour, day, month, and year.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.151',
+          by: 'Uriah Smith',
+          text: 'July 27th, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.19',
+          by: 'James White',
+          text: '5th Trumpet—Commenced to sound July 27, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 154.1',
+          by: 'Josiah Litch',
+          text: 'During that length of time, the eastern empire of Rome was harassed beyond measure by the Ottoman power, but was not subjected entirely to it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'When the sixth trumpet sounded, God seems to have overawed the Greek emperor, and all power of independence seems, as in a moment, to have fled.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 114.4',
+          by: 'Josiah Litch',
+          text: '“And on the 27th day of July, 1299, Othman first invaded the territory of Nicomedia,” to commence his attack on the Greek empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 116.2',
+          by: 'Josiah Litch',
+          text: 'They had hitherto been confined to the work of tormenting the Greeks, without politically putting them to death.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.5',
+          by: 'Josiah Litch',
+          text: 'I think it is very generally agreed that the Greek empire was the people whom they were to torment, and ultimately politically to put to death.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.9',
+          by: 'Josiah Litch',
+          text: 'Accordingly, from 1299 to 1449, the Turks were continually tormenting the Greeks by petty incursions and wars, yet without conqeoring them.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 229.4',
+          by: 'Alexander Keith',
+          text: 'The eastern empire had been devastated ; and, facilitated and extended by the extreme heat of the season, the FIRE had consumed the villages',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 245.4',
+          by: 'Alexander Keith',
+          text: 'Attila invaded the eastern empire in the year 441.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: '441',
+          year: {
+            year: 441,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 246.2',
+          by: 'Alexander Keith',
+          text: 'exciting the king of the Huns (Attila) to invade the eastern empire: and a trifling incident soon became the motive, or pretence, of a',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 259.4',
+          by: 'Alexander Keith',
+          text: 'And the Eastern empire was not yet doomed to destruction.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 273.2',
+          by: 'Alexander Keith',
+          text: 'apostate Christendom, and finally led to the subversion of the eastern empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 312.2',
+          by: 'Alexander Keith',
+          text: 'faith, unite your forces in an holy war against the Greeks, the enemies of God and his apostle.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'After the death of Theodosius I in 395 the Roman empire was ruled for good by two courts, and the eastern half, governed from Constantinople, outlived the western by nearly a thousand years. Its people called themselves Romans, but its language and church were Greek, so the writers of the 1800s, following Gibbon, called it the Greek or Lower empire; modern historians call it Byzantine. Under Justinian in the 500s it won back Italy and Africa, then lost Syria, Egypt and Africa to the Arabs in the 600s, and most of Asia Minor to the Seljuk Turks after Manzikert in 1071. The Crusaders took Constantinople in 1204, and the restored empire of the Palaeologi shrank to the capital and a few provinces as the Ottomans spread through Anatolia and the Balkans. Its end came when Mehmed II took Constantinople on 29 May 1453.',
+    references: [
+      {
+        title: 'Wikipedia, Byzantine Empire',
+        url: 'https://en.wikipedia.org/wiki/Byzantine_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Byzantine Empire',
+        url: 'https://www.britannica.com/place/Byzantine-Empire',
+        read: '2026-12-21',
+      },
+      {
+        title:
+          'Edward Gibbon, The History of the Decline and Fall of the Roman Empire, chapters 48 to 68',
+        url: 'https://www.gutenberg.org/ebooks/731',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'odoacer-peoples',
     name: 'The Heruli, Rugians and Scyrri',
     kind: 'power',
@@ -8258,6 +9087,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.17',
           by: 'James White',
           text: '3d Trumpet—The devastation made by the Vandals, under Genseric, and their persecutions, a. d.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
         },
       },
       {
@@ -9586,6 +10420,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '3d Trumpet—The devastation made by the Vandals, under Genseric, and their persecutions, a. d.',
         },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
       },
       {
         quote: {
@@ -9681,9 +10520,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'the Persian war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the sword in one hand, and the koran',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -9692,6 +10531,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'PSC 150.1',
           by: 'Josiah Litch',
           text: 'Jew, whom he met in his Syrian journeys, and a Nestorian monk who had been expelled from his cloister, than the work of Mahommed',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -9880,9 +10724,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: '“It was not, like that designative of Attila, on a single spot that the star fell, but upon the earth.',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -9891,6 +10735,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.16',
           by: 'James White',
           text: '2d Trumpet—The invasion of the mighty and numerous hordes of the Huns, under Attila, a. d.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
         },
       },
       {
@@ -11429,9 +12278,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           text: 'attacks, grievously to afflict an idolatrous church, of which the pope was the head.',
         },
         prophecy: {
-          verse: 'Revelation 8:5',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -11442,6 +12291,24 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'The last three trumpets will claim our attention in 116 this discourse; the first four having their accomplishment under Rome Pagan; to the last three under Rome Papal.',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 121.1',
+          by: 'William Miller',
+          text: 'third part of the governments or kingdoms of which the Papal beast had the control, which was true in the end.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -11450,6 +12317,24 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'This trumpet sounded about 538, when the bishop of Rome obtained the supremacy in the church, and began to prohibit the laity from reading',
         },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'Sackcloth signifies darkness, and is a fit emblem, 162 to represent the state of the Bible during the dark night of papal rule.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
       {
         quote: {
@@ -11457,6 +12342,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 114.4',
           by: 'Josiah Litch',
           text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -12646,6 +13536,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '4th Trumpet—The extinction of the Western Empire, under Odoacer, a. d.',
         },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
       },
       {
         quote: {
@@ -12782,6 +13677,11 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           ref: 'ARSH February 9,  1864, page 83.18',
           by: 'James White',
           text: '4th Trumpet—The extinction of the Western Empire, under Odoacer, a. d.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
         },
       },
       {

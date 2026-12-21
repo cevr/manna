@@ -5047,14 +5047,27 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'prex2',
+          ref: 'PREX2 163.2',
+          by: 'Josiah Litch',
+          text: 'elapse, victory should again return to the banners of the Romans.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
           ref: 'PREX2 169.3',
           by: 'Josiah Litch',
           text: 'the earth, 170 and speedily extended their ravages over the Roman empire, from east to west.',
         },
         prophecy: {
-          verse: 'Revelation 8:3',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5065,9 +5078,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
         },
         prophecy: {
-          verse: 'Revelation 8:5',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -5079,9 +5092,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'the Arabs was not like that if the Greeks and Romans, the efforts of a irm and compact infantry: their military force was chiefly',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5092,9 +5105,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire-the Greek division of it.',
         },
         prophecy: {
-          verse: 'Revelation 8:10',
-          symbol: 'The third trumpet',
-          links: [],
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5105,9 +5118,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'Gibbon describes the first invasion of the Roman territories by the Turks, thus:—“The myriads of Turkish horse overspread a frontier of six hundred miles',
         },
         prophecy: {
-          verse: 'Revelation 8:16',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Gibbon',
       },
@@ -5119,9 +5132,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'and unknown before, were the death-knell and doom of the Roman empire.',
         },
         prophecy: {
-          verse: 'Revelation 8:17',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
         cites: 'Keith',
       },
@@ -5132,6 +5145,11 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           by: 'James White',
           text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
         },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
       },
       {
         quote: {
@@ -5139,6 +5157,37 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           ref: 'MWV2 115.3',
           by: 'William Miller',
           text: 'the Jews and their dispersion, in the fall of imperial Rome, in the overthrow of the Asiatic kingdom, and in the taking away of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'The last three trumpets will claim our attention in 116 this discourse; the first four having their accomplishment under Rome Pagan; to the last three under Rome Papal.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 123.1',
+          by: 'William Miller',
+          text: 'is now but a little more than a bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -5148,6 +5197,90 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'four years, Christians suffered every indignity and torment, throughout the Roman empire, which ingenious cruelty could invent.',
         },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 147.2',
+          by: 'Josiah Litch',
+          text: 'The sea here spoken of was the Roman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 148.1',
+          by: 'Josiah Litch',
+          text: 'The Arian heresy spread itself all over the Christian world, and probably one third of the provinces which were tributary to the Roman empire embraced Arianism.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 149.1',
+          by: 'Josiah Litch',
+          text: 'This trumpet sounded about 538, when the bishop of Rome obtained the supremacy in the church, and began to prohibit the laity from reading',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 153.1',
+          by: 'Josiah Litch',
+          text: 'It was given them after the rise of the Ottoman empire, to torment or harass and weaken men (the Roman empire in the east) five months.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'The last third of the ancient Roman empire was now reduced by Turkish arms.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'time when Justinian, emperor of Constantinople, decreed the bishop of Rome head of all bishops and churches, and by his arms reduced Rome, rescued',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
+        cites: 'Justin',
       },
       {
         quote: {
@@ -5155,6 +5288,24 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 114.4',
           by: 'Josiah Litch',
           text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.8',
+          by: 'Josiah Litch',
+          text: 'part of men, or the third part of the old Roman empire; that part included in the Greek empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -5718,9 +5869,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'In the battle of Nineveh, which was fiercely fought from daybreak to the eleventh hour, twenty-eight standards, besides those which might be broken or',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -7924,9 +8075,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'pursuing his dreams of recovering and enlarging the empire of Cyrus, and Heraclius was gallantly defending the empire of the Cæsars against him; while',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -9763,9 +9914,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
         cites: 'Justin',
       },
@@ -9777,9 +9928,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'The morning of the succeeding day determined the fate of Persia.’',
         },
         prophecy: {
-          verse: 'Revelation 8:9',
-          symbol: 'The second trumpet',
-          links: [],
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
@@ -10501,9 +10652,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: 'Verse 14: “Saying to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.”',
         },
         prophecy: {
-          verse: 'Revelation 8:14',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:14',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -10514,9 +10665,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           text: '“The four angels,” are the four principal sultanies of which the Ottoman empire is composed, located in the country of the Euphrates.',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -10526,6 +10677,24 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'in Bithynia, on or near the head waters of the Euphrates, as a scourge against this Papal abomination, now became a check to the',
         },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'the four angels which are bound in the great river Euphrates.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -10534,6 +10703,24 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'the four angels which are bound in the great river Euphrates.”',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 157.1',
+          by: 'Josiah Litch',
+          text: 'The sixth woe yet continues, and will till the great river Euphrates is dried up, and the seventh trumpet sounds.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
       },
       {
         quote: {
@@ -10541,6 +10728,24 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 115.2',
           by: 'Josiah Litch',
           text: 'four angels which are bound 116 in the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'signs-1840',
+          ref: 'HST August 1,  1840, page 70.7',
+          by: 'Josiah Litch',
+          text: 'the four angels which are bound in the great River Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {

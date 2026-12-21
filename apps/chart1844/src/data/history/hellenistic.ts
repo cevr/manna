@@ -511,9 +511,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           text: 'Verse 13: “And the sixth angel sounded, and I heard a voice, from the four horns of the golden altar which is before God.”',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -524,9 +524,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           text: 'This command came from the four horns of the golden altar which is before God.',
         },
         prophecy: {
-          verse: 'Revelation 8:15',
-          symbol: 'The seven trumpets',
-          links: [],
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -536,6 +536,11 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           by: 'William Miller',
           text: 'sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God,” 14th verse, “Saying to',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -544,6 +549,11 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           by: 'Josiah Litch',
           text: 'The sixth trumpet sounded; and a voice from the four horns of the golden altar which is before God, said to the sixth angel',
         },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
       },
       {
         quote: {
@@ -551,6 +561,11 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           ref: 'APEC 115.2',
           by: 'Josiah Litch',
           text: 'sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God, saying to the sixth',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
     ],
@@ -1492,9 +1507,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
         },
         prophecy: {
-          verse: 'Revelation 8:13',
-          symbol: 'Woe, woe, woe',
-          links: ['woe-angel'],
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
       {
