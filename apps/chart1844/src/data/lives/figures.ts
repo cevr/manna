@@ -82,6 +82,9 @@ const ALONE: ReadonlyArray<readonly [string, number]> = [
   ['tripled', 3],
   ['treble', 3],
   ['quadruple', 4],
+  ['twain', 2],
+  ['twin', 2],
+  ['twins', 2],
 ];
 
 const entry = (kind: Word['kind'], value: number, ordinal = false): Word => ({
@@ -94,7 +97,7 @@ const entry = (kind: Word['kind'], value: number, ordinal = false): Word => ({
  * Every number word and the value it stands for: the one mapping by which a word and a figure carry each other.
  * The units one to nineteen and their ordinals, the tens and theirs, the score compounds twoscore to ninescore, the
  * multipliers pair, couple, dozen, score, hundred, thousand, million, billion and trillion (and the ordinals hundredth
- * and thousandth), once, twice and thrice, and the multiples double, triple, treble and quadruple. `numberWord` adds
+ * and thousandth), once, twice and thrice, the multiples double, triple, treble and quadruple, and twain and twins. `numberWord` adds
  * each cardinal's -fold.
  */
 export const NUMBER_WORDS: ReadonlyMap<string, Word> = new Map<string, Word>([

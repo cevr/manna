@@ -134,6 +134,22 @@ describe('the matcher of the said guard', () => {
     expect(unsaid('The tribute is doubled.', 'two times the tribute')).toEqual([]);
   });
 
+  test("the KJV's twain and twins are two", () => {
+    expect(
+      unsaid('The kingdom of Israel is rent in twain.', 'the kingdom of Israel was rent'),
+    ).toEqual(['twain']);
+    expect(unsaid('They twain are slain.', 'Attila, king of the Huns, died in 453.')).toEqual([
+      'twain',
+    ]);
+    expect(
+      unsaid('The veil of the temple is rent in two.', 'the veil of the temple was rent in twain'),
+    ).toEqual([]);
+    expect(unsaid('Rebekah bears twins.', 'Rebekah conceived')).toEqual(['twins']);
+    expect(
+      unsaid('Rebekah bears two sons.', 'Rebekah: there were twins in her womb, sons'),
+    ).toEqual([]);
+  });
+
   test('these number words are read by value', () => {
     expect(unsaid('He falls twice.', 'he fell two times')).toEqual([]);
     expect(unsaid('He is avenged sevenfold.', 'seven times')).toEqual([]);
