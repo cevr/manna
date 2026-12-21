@@ -178,11 +178,6 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'A short time before the great Reformation in the days of Martin Luther, not four hundred years ago, this Western Hemisphere was discovered.',
       },
       {
-        ref: 'DAR 580.2',
-        names: 'Reformation',
-        text: 'The following extract on this point is from a work entitled The Reformation, bearing the date of 1832: —',
-      },
-      {
         ref: 'DAR 588.1',
         names: 'Reformers',
         text: 'of the apostles; or, secondly, in the days of the Reformers; (2) that it is to be given in a future age; or (3)',
@@ -3328,6 +3323,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'DAR 519.3',
+        names: 'our own government',
+        text: '(1) pagan Rome; (2) papal Rome; (3) the two-horned beast, our own government under the control of apostate Protestantism, which is the chief agent',
+      },
+      {
         ref: 'DAR 521.3',
         names: 'two-horned beast',
         text: 'The symbols of earthly governments embraced in the prophecy are, the dragon of chapter 12, and the leopard beast and two-horned beast of chapter 13.',
@@ -3341,6 +3341,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 528.1',
         names: 'United States',
         text: 'A careful investigation has led to the conclusion that it does apply to Protestant America, or the government of the United States.',
+      },
+      {
+        ref: 'DAR 528.2',
+        names: 'our own government',
+        text: 'Probabilities Considered. — Are there any reasons why we should expect that our own government would be mentioned in prophecy?',
       },
       {
         ref: 'DAR 529.3',
@@ -3377,6 +3382,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 531.3',
         names: 'two-horned beast',
         text: 'good evidence to show that the government symbolized by the two-horned beast is introduced into prophecy in the early part of its career; that',
+      },
+      {
+        ref: 'DAR 531.5',
+        names: 'our own government',
+        text: 'those, who, to avoid the application of this symbol to our own government, say that it denotes some phase of the papacy; for in',
       },
       {
         ref: 'DAR 532.2',
@@ -3529,14 +3539,34 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'So the stand was boldly taken; and open proclamation has been made from that day to this, that such a work would be seen in the United States.',
       },
       {
+        ref: 'DAR 564.1',
+        names: 'government of this country',
+        text: 'and ought to have, just as much concern in the government of this country as any other men.',
+      },
+      {
         ref: 'DAR 566.5',
         names: 'United States',
         text: 'purpose of procuring an amendment to the Constitution of the United States recognizing the Deity, do not fairly state the case when they assert',
       },
       {
+        ref: 'DAR 567.1',
+        names: 'our government',
+        text: 'mind, as this aims to remodel the whole framework of our government, and give to it a strong religious cast, — a thing which',
+      },
+      {
+        ref: 'DAR 567.3',
+        names: 'our nation',
+        text: 'be regarded by a large minority, perhaps a majority, of our nation as a palpable violation of liberty of conscience.',
+      },
+      {
         ref: 'DAR 568.1',
         names: 'United States',
         text: 'Among the first bills to be presented to the United States Congress on its assembling in December, 1895, was this same religious amendment of the Constitution.',
+      },
+      {
+        ref: 'DAR 569.1',
+        names: 'our government',
+        text: 'nation, and place all Christian laws, institutions, and usages in our government on an undeniable legal basis in the fundamental law of the nation',
       },
       {
         ref: 'DAR 569.5',
@@ -3587,6 +3617,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 593.2',
         names: 'United States',
         text: 'This was called the “seventh-month movement,” and was more particularly confined to the United States and Canada.',
+      },
+      {
+        ref: 'DAR 605.1',
+        names: 'this country',
+        text: '— a state of things which we look for in this country under a further fulfillment of the closing prophecy of chapter 13.',
       },
       {
         ref: 'DAR 605.2',
@@ -3664,6 +3699,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'The history of England, the continental countries, and the United States today repeat the same story.',
       },
       {
+        ref: 'SDP 239.1',
+        names: 'America',
+        text: 'His followers, known as Lollards, were bitterly persecuted, but never wholly exterminated; and it is their descendants, who, as Puritans, brought Protestantism to America.',
+      },
+      {
         ref: 'SDP 239.3',
         names: 'America',
         text: 'Into every nation of Europe the light shone, and America was founded upon the principles which had their birth in Germany.',
@@ -3687,6 +3727,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 70.1',
         names: 'United States',
         text: 'receive the Sardis message, it is particularly applicable in the United States, or at least, the United States becomes the center for the movement',
+      },
+      {
+        ref: 'SSP 72.1',
+        names: 'America',
+        text: 'country, that separatists from the English church sought homes in America.',
       },
       {
         ref: 'SSP 73.3',

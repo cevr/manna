@@ -3127,6 +3127,23 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
+        ref: 'DAR 235.4',
+        names: 'Cleopatra',
+        text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
+        shares: ['alexandrian-war'],
+      },
+      {
+        ref: 'DAR 236.1',
+        names: 'Cleopatra',
+        text: 'Caesar therefore assumed the appointment which had been given to Pompey, as guardian of Ptolemy and Cleopatra.',
+      },
+      {
+        ref: 'DAR 236.2',
+        names: 'Cleopatra',
+        text: 'In the most haughty manner he decreed that Ptolemy and Cleopatra should disband their armies, appear before him for a settlement of their differences, and abide by his decision.',
+        shares: ['alexandrian-war'],
+      },
+      {
         ref: 'DAR 236.3',
         names: 'Cleopatra',
         text: 'Cleopatra, aware of the foible of the great Roman conqueror, judged that the beauty of her presence would be more effectual in securing judgment',
@@ -3178,6 +3195,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         cites: 'Dion',
       },
       {
+        ref: 'SDP 212.1',
+        names: 'queen of Egypt',
+        text: 'He was fascinated and corrupted by the queen of Egypt.',
+      },
+      {
         ref: 'SDP 213.2',
         names: 'Cleopatra',
         text: 'second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself upon his own sword',
@@ -3215,16 +3237,18 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 235.4',
         names: 'Ptolemy and Cleopatra',
         text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
+        shares: ['cleopatra'],
       },
       {
         ref: 'DAR 236.1',
         names: 'Ptolemy and Cleopatra',
-        text: 'Caesar therefore assumed the appointment which had been given to Pompey, as guardian of Ptolemy and Cleopatra.',
+        text: 'He found Egypt in commotion from intestine disturbances, Ptolemy and Cleopatra having become hostile to each other, and she being deprived of her share in the government.',
       },
       {
         ref: 'DAR 236.2',
         names: 'Ptolemy and Cleopatra',
         text: 'In the most haughty manner he decreed that Ptolemy and Cleopatra should disband their armies, appear before him for a settlement of their differences, and abide by his decision.',
+        shares: ['cleopatra'],
       },
       {
         ref: 'DAR 236.3',

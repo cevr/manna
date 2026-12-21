@@ -1905,12 +1905,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
-        ref: 'DAR 462.4',
-        names: 'senate',
-        text: 'The Western emperor with the senate and people of Rome, humbly and fearfully deprecated the wrath of Attila.',
-        cites: 'Keith',
-      },
-      {
         ref: 'DAR 463.2',
         names: 'consuls',
         text: 'The symbols, sun, moon, and stars — for they are undoubtedly here used as symbols — evidently denote the great luminaries of the Roman government, — its emperors, senators, and consuls.',
@@ -1952,29 +1946,9 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         cites: 'Elliott',
       },
       {
-        ref: 'SSP 150.1',
-        names: 'senate',
-        text: 'The senate yielded without reluctance, and Alaric placed the purple robe of the emperor on Attalus, the prefect of the city.',
-      },
-      {
-        ref: 'SSP 155.2',
-        names: 'senate',
-        text: 'There was still a senate at Rome, and it purchased peace of the Huns.',
-      },
-      {
         ref: 'SSP 158.2',
         names: 'Senate',
         text: 'Augustulus offered his resignation, which was accepted by the Senate.',
-      },
-      {
-        ref: 'SSTR 20.1',
-        names: 'senate',
-        text: '“‘The western emperor, with the senate and people of Rome, embraced the most salutary resolution of deprecating, by a solemn and suppliant embassy, the wrath of Attila.',
-      },
-      {
-        ref: 'SSTR 22.4',
-        names: 'senate',
-        text: 'The western emperor, with the senate and people of Rome, humbly and fearfully deprecated the wrath of Attila.',
       },
       {
         ref: 'SSTR 25.2',
@@ -2006,16 +1980,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
-        ref: 'PREX2 151.1',
-        names: 'senate',
-        text: '“‘The western emperor, with the senate and people of Rome, embraced the most salutary resolution of deprecating, by a solemn and suppliant embassy, the wrath of Attila.',
-      },
-      {
-        ref: 'PREX2 153.5',
-        names: 'senate',
-        text: 'The western emperor, with 154 the senate and people of Rome, humbly and fearfully deprecated the wrath of Attila.',
-      },
-      {
         ref: 'PREX2 156.2',
         names: 'senate',
         text: 'his own disgrace; and he signified his resignation to the senate; and that assembly, in their last act of obedience to a Roman prince',
@@ -2043,26 +2007,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'consul',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome was without an emperor, a consul, or a senate.',
         cites: 'Justin',
-      },
-      {
-        ref: 'SOT1 231.4',
-        names: 'senate',
-        text: 'The senate and people trembled at their approach within an hundred and eighty miles of Rome, and anxiously compared the danger which they had',
-      },
-      {
-        ref: 'SOT1 249.2',
-        names: 'senate',
-        text: '“ The western emperor, with the senate and people of Rome, embraced the most salutary resolution of deprecating by a solemn and suppliant embassy',
-      },
-      {
-        ref: 'SOT1 252.4',
-        names: 'senate',
-        text: 'The western emperor, with the senate and people of Rome, humbly and fearfully deprecated the wrath of Attila.',
-      },
-      {
-        ref: 'SOT1 255.4',
-        names: 'senate',
-        text: 'But the body of the senate and people firmly adhered to the cause of Anthemius; and the more effectual support of a Gothic army',
       },
       {
         ref: 'SOT1 262.3',
@@ -2096,17 +2040,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 266.2',
         names: 'senate',
         text: 'the emperorship, the consulate, and the senate, shone like the sun, the moon, and the stars.',
-      },
-      {
-        ref: 'SOT1 266.3',
-        names: 'Narses',
-        text: '“ As soon as Narses had paid his devotion to the author of victory, and the blessed Virgin, his peculiar patroness, he praised, rewarded, and dismissed the Lombards.',
-        cites: 'Gibbon’s',
-      },
-      {
-        ref: 'SOT1 267.2',
-        names: 'senate',
-        text: 'Ascend six hundred years, and contemplate the kings of the earth soliciting an audience, as the slaves or freedmen of the Roman senate.',
       },
       {
         ref: 'SOT1 268.3',
@@ -2327,6 +2260,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mohammed as the apostle of God.',
       },
       {
+        ref: 'DAR 470.4',
+        names: 'pretended prophet',
+        text: '“The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
+      },
+      {
         ref: 'DAR 471.4',
         names: 'Mohammed',
         text: 'These robbers were the apostles of Mohammed; 472 their fanatic valor had emerged from the desert; and in the last eight years of his',
@@ -2451,6 +2389,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'an obscure citizen of Mecca, inviting him to 32 acknowledge Mahomet as the apostle of God.',
       },
       {
+        ref: 'SSTR 32.4',
+        names: 'pretended prophet',
+        text: '“The king of Persia despised the obscure Saracen, 33 and derided the message of the pretended prophet of Mecca.',
+      },
+      {
         ref: 'SSTR 34.4',
         names: 'conquest of Arabia',
         text: 'year 628; and the year 629 is marked by ‘the conquest of Arabia,’ ‘and the first war of the Mahometans 36 against the Roman',
@@ -2541,6 +2484,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 163.2',
         names: 'Mahomet',
         text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
+      },
+      {
+        ref: 'PREX2 164.1',
+        names: 'pretended prophet',
+        text: '“The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
       },
       {
         ref: 'PREX2 166.2',
@@ -2665,6 +2613,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
       },
       {
+        ref: 'SOT1 276.3',
+        names: 'pretended prophet',
+        text: 'The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
+      },
+      {
         ref: 'SOT1 279.2',
         names: 'Mahomet',
         text: 'These robbers were the apostles of Mahomet; THEIR FANATIC VALOUR HAD EMERGED FROM THE DESERT; and in the last eight years of his reign',
@@ -2784,6 +2737,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 301.3',
         names: 'Mahomet',
         text: 'Mahomet, because of their unbelief, pursued the Jews to the last moment of his life with implacable hatred.—“Seven hundred Jews were dragged in chains',
+      },
+      {
+        ref: 'SOT1 307.2',
+        names: 'false prophet',
+        text: 'But the mantle of the false prophet of Mecca was a martial cloak; and with it a sword was given, and peace was to be still taken from the earth.',
       },
       {
         ref: 'SOT1 307.3',
@@ -4082,54 +4040,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
-        ref: 'DAR 470.1',
-        names: 'Mecca',
-        text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mohammed as the apostle of God.',
-      },
-      {
-        ref: 'DAR 470.4',
-        names: 'Mecca',
-        text: '“The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
-      },
-      {
-        ref: 'DAR 472.1',
-        names: 'Mecca',
-        text: 'He had contemptuously torn the letter of an obscure citizen of Mecca.',
-        cites: 'Gibbon',
-      },
-      {
         ref: 'DAR 477.1',
         names: 'Medina',
         text: 'When Mohammed entered Medina (A. D. 622), and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
         dated: {
           words: 'A. D. 622',
-          year: {
-            year: 622,
-            era: 'AD',
-          },
-        },
-      },
-      {
-        ref: 'SDP 247.1',
-        names: 'Mecca',
-        text: 'the Turks who pass in caravans on their way to Mecca.',
-      },
-      {
-        ref: 'SSP 162.2',
-        names: 'Mecca',
-        text: 'Near the close of the sixth century there was born in Mecca, of the princes of Arabia, a man who claimed direct descent from Ishmael, the son of Abraham.',
-      },
-      {
-        ref: 'SSP 163.1',
-        names: 'Mecca',
-        text: 'Mohammed was acquainted with them all as he mingled in the thoroughfares of Mecca, and in his journeys to Damascus, and seaports of Syria.',
-      },
-      {
-        ref: 'SSP 163.2',
-        names: 'Mecca',
-        text: 'His flight, from Mecca, called the Hegira, [a. d.622] is the era of his glory, and the date from which the Mohammedans compute their time.',
-        dated: {
-          words: 'a. d.622',
           year: {
             year: 622,
             era: 'AD',
@@ -4147,21 +4062,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'The crown worn by the Arab, was the turban which was unfurled when Mohammed became prince of Medina, and “to assume which is proverbially to turn Mussulman.”',
       },
       {
-        ref: 'SSTR 31.5',
-        names: 'Mecca',
-        text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to 32 acknowledge Mahomet as the apostle of God.',
-      },
-      {
-        ref: 'SSTR 32.4',
-        names: 'Mecca',
-        text: '“The king of Persia despised the obscure Saracen, 33 and derided the message of the pretended prophet of Mecca.',
-      },
-      {
-        ref: 'SSTR 34.4',
-        names: 'Mecca',
-        text: 'He had contemptuously torn the letter of an obscure citizen of Mecca.',
-      },
-      {
         ref: 'SSTR 39.1',
         names: 'Mecca',
         text: 'One hundred years after his flight from Mecca, the arms and the reign of his successors extended from India to the Atlantic Ocean.',
@@ -4170,11 +4070,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 39.2',
         names: 'Hegira',
         text: '” ‘At the end of the first century of the Hegira, the caliphs were the most potent and absolute monarchs of the globe.',
-      },
-      {
-        ref: 'SSTR 40.4',
-        names: 'Medina',
-        text: 'which they had kindled in every province; the camp of Medina was successively filled with the intrepid bands of the Saracens, who panted for',
       },
       {
         ref: 'SSTR 44.2',
@@ -4189,22 +4084,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         },
       },
       {
-        ref: 'PREX2 163.2',
-        names: 'Mecca',
-        text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
-      },
-      {
-        ref: 'PREX2 164.1',
-        names: 'Mecca',
-        text: '“The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
-      },
-      {
-        ref: 'PREX2 166.3',
-        names: 'Mecca',
-        text: 'He had contemptuously torn the letter of an obscure citizen of Mecca.',
-        cites: 'Gibbon',
-      },
-      {
         ref: 'PREX2 170.1',
         names: 'Mecca',
         text: 'One hundred years after his flight from Mecca, the arms and the reign of his successors extended from India to the Atlantic Ocean.',
@@ -4213,11 +4092,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 170.2',
         names: 'Hegira',
         text: '“‘At the end of the first century of the Hegira, the caliphs were the most potent and absolute monarchs of the globe.',
-      },
-      {
-        ref: 'PREX2 171.5',
-        names: 'Medina',
-        text: 'which they had kindled in every province; the camp of Medina was successively filled with the intrepid bands of the Saracens, who panted for',
       },
       {
         ref: 'PREX2 175.4',
@@ -4232,31 +4106,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         },
       },
       {
-        ref: 'SOT1 275.5',
-        names: 'Mecca',
-        text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
-      },
-      {
-        ref: 'SOT1 276.3',
-        names: 'Mecca',
-        text: 'The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
-      },
-      {
-        ref: 'SOT1 279.3',
-        names: 'Mecca',
-        text: 'Each year, during the month of Ramadan, Mahomet withdrew from the world; in the cave of Hera, three miles from Mecca, he con-',
-      },
-      {
-        ref: 'SOT1 280.2',
-        names: 'Mecca',
-        text: 'the Roman empire, Mahomet, an obscure citizen, was preaching at Mecca, and observed with secret joy the progress of mutual destruction.',
-      },
-      {
-        ref: 'SOT1 281.2',
-        names: 'Mecca',
-        text: 'He had contemptuously torn the letter of an obscure citizen of Mecca.',
-      },
-      {
         ref: 'SOT1 286.2',
         names: 'Mecca',
         text: 'One hundred years after his flight from Mecca, the arms and the reign of his successors extended from India to the Atlantic Ocean.”*',
@@ -4265,12 +4114,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 286.3',
         names: 'Hegira',
         text: '“ At the end of the first century of the Hegira, the caliphs were the most potent and absolute monarchs of the globe.—The regal',
-      },
-      {
-        ref: 'SOT1 289.3',
-        names: 'Medina',
-        text: 'which they had kindled in every province; the camp of Medina was successively filled with the intrepid bands of the Saracens, who panted for',
-        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 294.6',
@@ -4288,16 +4131,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 298.3',
         names: 'Hegira',
         text: 'The foundations of Bagdad were laid in the hundred and forty-fifth year of the Hegira.',
-      },
-      {
-        ref: 'SOT1 301.3',
-        names: 'Medina',
-        text: 'were dragged in chains to the market-place of the city (Medina); they descended alive into the grave prepared for their execution and burial !',
-      },
-      {
-        ref: 'SOT1 307.2',
-        names: 'Mecca',
-        text: 'But the mantle of the false prophet of Mecca was a martial cloak; and with it a sword was given, and peace was to be still taken from the earth.',
       },
       {
         ref: 'SOT1 333.7',
@@ -6198,8 +6031,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 307.4',
-        names: 'Fatimite',
-        text: 'Mahmud the Gaznevide had declared himself in favour of Abas; and had treaded with indignity the robe of honour which was presented by the Fatimite ambassador.',
+        names: 'Hashimite',
+        text: 'Yet the ungrateful Hashimite had changed with the change of fortune ; he applauded the victory of Zendecan, and named the Seljukian Sultan his TEMPORAL VICEGERENT OVER THE MOSLEM WORLD.',
       },
       {
         ref: 'SOT1 308.2',
@@ -6210,21 +6043,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 309.2',
         names: 'Abassides',
         text: 'Yet in this revolution the Abassides acquired a larger measure of liberty and power.',
-      },
-      {
-        ref: 'SOT1 313.3',
-        names: 'Fatimites',
-        text: 'restored in Palestine the civil and ecclesiastical authority of the Fatimites.',
-      },
-      {
-        ref: 'SOT1 314.2',
-        names: 'Fatimites',
-        text: 'The Crusaders from the west, and the Fatimites on the south, won back the countries which the Turks had conquered, and the original region',
-      },
-      {
-        ref: 'SOT1 316.2',
-        names: 'Fatimites',
-        text: 'successors of the commander of the faithful, and Saracens and Fatimites contended with the Turks ; yet not all the multitudes and millions of',
       },
     ],
     context:
@@ -6651,7 +6469,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       {
         ref: 'DAR 502.2',
         names: 'France',
-        text: 'They would see what war infidel France had made on the Bible, but would not be led nationally to engage in the wicked work',
+        text: 'a half, that is, three years and a half, in France.',
       },
       {
         ref: 'DAR 502.4',
@@ -6954,11 +6772,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
-        ref: 'SSTR 37.4',
-        names: 'French',
-        text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
-      },
-      {
         ref: 'SSTR 64.4',
         names: 'French',
         text: '“By the French steamer of the 24th, we have advice from Egypt to the 16th.',
@@ -6968,11 +6781,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'France',
         text: 'That title was again transferred from the king of France to the emperor of Germany.',
         cites: 'Justin',
-      },
-      {
-        ref: 'PREX2 169.1',
-        names: 'French',
-        text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
       },
       {
         ref: 'PREX2 196.2',
@@ -7008,16 +6816,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 269.2',
         names: 'France',
         text: 'the Romans.—That title was again transferred from the king of France to the emperor of Germany.',
-      },
-      {
-        ref: 'SOT1 284.2',
-        names: 'French',
-        text: 'French monarchy invited the attacks of these insatiate fanatics.',
-      },
-      {
-        ref: 'SOT1 291.2',
-        names: 'France',
-        text: 'the Waldenses, and when more than half the kingdom of France was in their hands, the first great check, in western Europe, was given',
       },
       {
         ref: 'SOT1 320.2',
@@ -7177,11 +6975,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'In Germany “new ministries were installed which were pledged to a liberal policy.”',
       },
       {
-        ref: 'SSP 150.1',
-        names: 'Germany',
-        text: 'between the territory of the Romans and the wilds of Germany, in the middle of a winter of uncommon severity, they came like the',
-      },
-      {
         ref: 'SSP 197.2',
         names: 'Germany',
         text: 'In Germany, the University of Wittenberg made the study of the Word its most prominent feature, and at the educational centers in England, Germany',
@@ -7202,90 +6995,16 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
       },
       {
-        ref: 'SSTR 7.1',
-        names: 'Germany',
-        text: 'haughty Rhodogast, or Radagaisus, marched from the northern extremity of Germany almost to the gates of Rome, and left the remains of his army',
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'SSTR 8.1',
-        names: 'Germany',
-        text: '“While the peace of Germany was secured by the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious',
-      },
-      {
-        ref: 'SSTR 10.1',
-        names: 'Germany',
-        text: '“A furious tempest was excited among the nations of Germany; from the northern extremity of which the barbarians marched almost to the gates of Rome.',
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'SSTR 18.2',
-        names: 'Germany',
-        text: 'The kings and nations of Germany and Scythia, from the Volga perhaps to the Danube, obeyed the warlike summons of Attila.',
-      },
-      {
         ref: 'SSTR 29.1',
         names: 'Germany',
         text: 'That title was again transferred from the king of France to the 30 emperor of Germany.',
         cites: 'Justin',
       },
       {
-        ref: 'PREX2 138.2',
-        names: 'Germany',
-        text: 'haughty Rhodogast, or Radagaisus, marched from the northern extremities of Germany almost to the gates of Rome, and left the remains of his army',
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'PREX2 139.1',
-        names: 'Germany',
-        text: '“While the peace of Germany was secured by the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious',
-      },
-      {
-        ref: 'PREX2 141.1',
-        names: 'Germany',
-        text: '“A furious tempest was excited among the nations of Germany; from the northern extremity of which the barbarians marched almost to the gates of Rome.',
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'PREX2 149.2',
-        names: 'Germany',
-        text: 'The kings and nations of Germany and Scythia, from the Volga perhaps to the Danube, obeyed the warlike summons of Attila.',
-      },
-      {
         ref: 'PREX2 160.2',
         names: 'Germany',
         text: 'That title was again transferred from the king of France to the emperor of Germany.',
         cites: 'Justin',
-      },
-      {
-        ref: 'SOT1 228.3',
-        names: 'Germany',
-        text: 'The cohorts of Germany were summoned to the field of battle.—Orders were issued “to the most remote troops of the west to advance by',
-      },
-      {
-        ref: 'SOT1 230.3',
-        names: 'Germany',
-        text: 'Goths, a FURIOUS TEMPEST was excited among the nations of Germany, who yielded to the irresistible impulse, that appears to have been gradually communicated',
-      },
-      {
-        ref: 'SOT1 231.8',
-        names: 'Germany',
-        text: 'While the peace of Germany was secured by the attach-',
-      },
-      {
-        ref: 'SOT1 232.2',
-        names: 'German',
-        text: 'Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the consuming flames of war spread from the banks of the',
-      },
-      {
-        ref: 'SOT1 232.3',
-        names: 'Germans',
-        text: 'was broken, in regions which neither Goths, nor Vandals, nor Germans reached.',
-      },
-      {
-        ref: 'SOT1 235.3',
-        names: 'Germany',
-        text: 'A FURIOUS TEMPEST was excited among the nations of Germany; from the NORTHERN EXTREMITY of which the barbarians marched almost to the gates of Rome.',
       },
       {
         ref: 'SOT1 269.2',
@@ -7361,6 +7080,60 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
     differs: [],
   },
   {
+    id: 'fatimids',
+    name: 'Fatimid caliphate',
+    kind: 'power',
+    when: {
+      from: {
+        year: 909,
+        era: 'AD',
+      },
+      to: {
+        year: 1171,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SOT1 300.2',
+        names: 'Fatimites',
+        text: 'But their misfortunes had been embittered by the triumph of the Fatimites, the real or spurious progeny of Ali.',
+      },
+      {
+        ref: 'SOT1 307.4',
+        names: 'Fatimite',
+        text: 'Mahmud the Gaznevide had declared himself in favour of Abas; and had treaded with indignity the robe of honour which was presented by the Fatimite ambassador.',
+      },
+      {
+        ref: 'SOT1 313.3',
+        names: 'Fatimites',
+        text: 'restored in Palestine the civil and ecclesiastical authority of the Fatimites.',
+      },
+      {
+        ref: 'SOT1 314.2',
+        names: 'Fatimites',
+        text: 'The Crusaders from the west, and the Fatimites on the south, won back the countries which the Turks had conquered, and the original region',
+      },
+      {
+        ref: 'SOT1 316.2',
+        names: 'Fatimites',
+        text: 'successors of the commander of the faithful, and Saracens and Fatimites contended with the Turks ; yet not all the multitudes and millions of',
+      },
+    ],
+    context:
+      'The Fatimid caliphate was a Shia power that arose in North Africa in 909 and conquered Egypt in 969, where it founded Cairo as its capital. Its caliphs claimed descent from Fatima, the daughter of Muhammad, and denied the right of the Abbasid caliphs of Baghdad. It contended with the Seljuk Turks for Syria and with the crusaders for Palestine, and it ended in 1171, when Saladin restored Egypt to the Abbasid allegiance.',
+    references: [
+      {
+        title: 'Fatimid Caliphate',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Fatimid_Caliphate',
+        read: '2026-12-21',
+        note: 'Backs the context of Fatimid caliphate, 909 AD–1171 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'england',
     name: 'England (Great Britain)',
     kind: 'power',
@@ -7385,17 +7158,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 63.1',
         names: 'England',
         text: 'The connection between these and some of the modern nations of Europe, is still traceable in the names, as England, Burgundy, Lombardy, France, etc.',
-      },
-      {
-        ref: 'DAR 130.3',
-        names: 'Britain',
-        text: 'A pagan people took possession of Britain; Arian kings seized the greater part of the remaining 131 West; while the Lombards, long attached to',
-        shares: ['anglo-saxons'],
-      },
-      {
-        ref: 'DAR 256.2',
-        names: 'Britain',
-        text: '2, p. 124), who claims to be exact in the chronology of events, states that he was elected monarch of Britain in 508.',
       },
       {
         ref: 'DAR 259.3',
@@ -7484,11 +7246,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 291.4',
         names: 'England',
         text: 'cold and hunger; and they stretch out despairing hands to England and America to save them from total destruction.',
-      },
-      {
-        ref: 'DAR 457.5',
-        names: 'Britain',
-        text: 'Constantine the Second held Britain, Gaul, and Spain.',
       },
       {
         ref: 'DAR 485.3',
@@ -7646,18 +7403,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'After his liberation, he went to England, and was made chaplain to Edward VI, having refused a bishopric.',
       },
       {
-        ref: 'DAR 742.4',
-        names: 'English',
-        text: 'John Bunyan, the most popular religious writer in the English language, was born in 1628.',
-        dated: {
-          words: '1628',
-          year: {
-            year: 1628,
-            era: 'AD',
-          },
-        },
-      },
-      {
         ref: 'DAR 743.1',
         names: 'England',
         text: 'He finally returned to England to engage in missionary labors, but his design was not to withdraw from the established Church of England, but',
@@ -7676,11 +7421,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 81.1',
         names: 'England',
         text: 'The history of England, the continental countries, and the United States today repeat the same story.',
-      },
-      {
-        ref: 'SDP 128.1',
-        names: 'English',
-        text: 'Messiah, in the Hebrew, and Christ, in the Greek, are the same as “anointed” in English.',
       },
       {
         ref: 'SDP 239.1',
@@ -7731,11 +7471,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 131.1',
         names: 'England',
         text: 'The king, Louis Phillippe, abdicated, and escaped to England.',
-      },
-      {
-        ref: 'SSP 162.1',
-        names: 'British',
-        text: 'The north of Asia had sent forth its hordes of barbarians, who passed like waves of the sea over the entire continent of Europe, even to the British Isles.',
       },
       {
         ref: 'SSP 177.1',
@@ -8599,8 +8334,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 313.3',
-        names: 'crusade',
-        text: 'But at the time of the crusade, the inheritance of Malek Shaw was disputed by his sons; their private ambition was insensible of the',
+        names: 'Franks',
+        text: '“ The prudence or fortune of the Franks had delayed their invasion till the decline of the Turkish empire.',
       },
       {
         ref: 'SOT1 313.4',
@@ -8857,8 +8592,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 315.2',
-        names: 'Great Khan',
-        text: 'Persia, were decided by the frown or smile of the Great Khan.',
+        names: 'Tartars',
+        text: 'and Asia, by the shepherds of Scythia; and, had the Tartars undertaken the siege, Constantinople must have yielded to the fate of Pekin, Samarcand',
       },
       {
         ref: 'SOT1 315.4',
@@ -8883,8 +8618,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 317.2',
-        names: 'Moguls',
-        text: 'It was not solely the decline of the Moguls that gave free scope to the Ottomans.',
+        names: 'Tartars',
+        text: 'monster.”† The bands were broken, the crusaders and the Mogul Tartars alike disappeared ; the Turks were loosed, the second woe was in action',
       },
     ],
     context:

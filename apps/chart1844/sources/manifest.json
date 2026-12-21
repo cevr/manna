@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 1076
+    "paragraphs": 1082
   },
   {
     "file": "corpus/pff3.txt",
@@ -339,7 +339,7 @@
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 408
+    "paragraphs": 414
   },
   {
     "file": "corpus/ssp.txt",
@@ -348,7 +348,7 @@
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 232
+    "paragraphs": 242
   },
   {
     "file": "corpus/cis.txt",
@@ -456,7 +456,7 @@
     "url": "https://archive.org/details/b33029453_0001",
     "via": "archive.org: the OCR text (djvu.xml) of the scan, each quoted paragraph read against its page image and its OCR slips corrected to what the page prints; bun scripts/pull.ts <db> --fetch reads them from the OCR again",
     "retrieved": "2026-12-21",
-    "paragraphs": 354
+    "paragraphs": 353
   },
   {
     "file": "kjv.txt",

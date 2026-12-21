@@ -810,6 +810,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SDP 112.2',
       'SDP 113.1',
       'SDP 115.2',
+      'SDP 115.3',
       'SDP 116.1',
     ],
   },
@@ -1171,7 +1172,6 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 207.3',
       'DAR 208.1',
       'DAR 211.1',
-      'DAR 212.3',
     ],
   },
   {
@@ -1272,6 +1272,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SDP 167.1',
       'SDP 167.2',
       'SDP 167.3',
+      'SDP 168.1',
       'SDP 168.2',
       'SDP 169.3',
       'SDP 170.1',
@@ -2006,7 +2007,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The 1290 and 1335 days',
     links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
-    refs: ['DAR 314.2', 'DAR 314.3'],
+    refs: ['DAR 314.2', 'DAR 314.3', 'DAR 315.1'],
   },
   {
     verse: {
@@ -2495,7 +2496,6 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SOT1 231.2',
       'SOT1 231.4',
       'SOT1 231.7',
-      'SOT1 231.8',
       'SOT1 232.2',
       'SOT1 232.3',
       'SOT1 233.3',
@@ -3628,7 +3628,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The woman and the great red dragon',
     links: ['dragon'],
-    refs: ['DAR 519.3'],
+    refs: ['DAR 519.2', 'DAR 519.3'],
   },
   {
     verse: {
@@ -3725,6 +3725,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 527.3',
       'DAR 527.4',
       'DAR 528.1',
+      'DAR 528.2',
       'DAR 529.1',
       'DAR 529.3',
       'DAR 529.6',
@@ -3743,6 +3744,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 533.2',
       'DAR 533.3',
       'DAR 534.1',
+      'DAR 534.2',
       'DAR 534.4',
       'DAR 535.2',
       'DAR 535.3',
@@ -3866,6 +3868,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 562.3',
       'DAR 563.1',
       'DAR 563.2',
+      'DAR 564.1',
       'DAR 564.2',
       'DAR 564.3',
       'DAR 564.4',
@@ -3919,7 +3922,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The number of the beast',
     links: ['sea-beast', 'rome-666'],
-    refs: ['DAR 579.5', 'DAR 580.1', 'DAR 580.2', 'DAR 580.3', 'DAR 580.4', 'DAR 581.1'],
+    refs: ['DAR 579.5', 'DAR 580.1', 'DAR 580.3', 'DAR 580.4', 'DAR 581.1'],
   },
   {
     verse: {
@@ -3948,6 +3951,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 597.2',
       'DAR 598.3',
       'DAR 600.1',
+      'SSP 252.2',
     ],
   },
   {
@@ -3995,9 +3999,21 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 618.4',
       'DAR 618.5',
       'DAR 619.1',
+      'SSP 256.2',
       'SSP 257.1',
       'SSP 257.2',
     ],
+  },
+  {
+    verse: {
+      precision: 'verse',
+      book: 'Revelation',
+      chapter: 14,
+      verse: 9,
+    },
+    symbol: 'The third angel',
+    links: ['third-angel'],
+    refs: ['DAR 619.2'],
   },
   {
     verse: {
@@ -4020,6 +4036,8 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 624.5',
       'DAR 624.6',
       'DAR 625.2',
+      'DAR 626.2',
+      'DAR 626.5',
       'DAR 627.1',
       'DAR 627.2',
       'DAR 628.2',
@@ -4474,6 +4492,17 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
   },
   {
     verse: {
+      precision: 'verse',
+      book: 'Daniel',
+      chapter: 2,
+      verse: 45,
+    },
+    symbol: 'The stone cut out without hands',
+    links: ['stone-kingdom'],
+    refs: ['SDP 35.5'],
+  },
+  {
+    verse: {
       precision: 'chapter',
       book: 'Daniel',
       chapter: 3,
@@ -4890,6 +4919,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SDP 130.2',
       'SDP 131.1',
       'SDP 131.2',
+      'SDP 132.1',
       'SDP 132.2',
     ],
   },
@@ -4985,6 +5015,8 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SDP 218.2',
       'SDP 221.1',
       'SDP 221.2',
+      'SDP 221.3',
+      'SDP 222.1',
       'SDP 222.3',
       'SDP 223.1',
       'SDP 224.1',
@@ -5449,6 +5481,18 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
   },
   {
     verse: {
+      precision: 'range',
+      book: 'Revelation',
+      chapter: 3,
+      from: 10,
+      to: 11,
+    },
+    symbol: 'The church of Philadelphia',
+    links: ['seven-churches'],
+    refs: ['SSP 84.1'],
+  },
+  {
+    verse: {
       precision: 'verse',
       book: 'Revelation',
       chapter: 3,
@@ -5491,6 +5535,17 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     symbol: 'The second seal: the red horse',
     links: ['seven-seals'],
     refs: ['SSP 112.2'],
+  },
+  {
+    verse: {
+      precision: 'verse',
+      book: 'Revelation',
+      chapter: 6,
+      verse: 5,
+    },
+    symbol: 'The third seal: the black horse',
+    links: ['seven-seals'],
+    refs: ['SSP 114.1'],
   },
   {
     verse: {
@@ -5785,6 +5840,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SSP 242.2',
       'SSP 243.1',
       'SSP 243.2',
+      'SSP 244.2',
       'SSP 244.3',
     ],
   },
@@ -5807,7 +5863,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: "The three angels' messages",
     links: [],
-    refs: ['SSP 247.1', 'SSP 253.1', 'SSP 256.1', 'SSP 259.1'],
+    refs: ['SSP 247.1', 'SSP 253.1', 'SSP 256.1', 'SSP 258.1', 'SSP 259.1'],
   },
   {
     verse: {
@@ -5819,6 +5875,28 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     symbol: 'The harvest and the vintage',
     links: ['harvest'],
     refs: ['SSP 254.1'],
+  },
+  {
+    verse: {
+      precision: 'verse',
+      book: 'Revelation',
+      chapter: 14,
+      verse: 7,
+    },
+    symbol: 'The first angel',
+    links: ['first-angel'],
+    refs: ['SSP 255.1', 'SSP 255.2'],
+  },
+  {
+    verse: {
+      precision: 'verse',
+      book: 'Revelation',
+      chapter: 14,
+      verse: 12,
+    },
+    symbol: 'The third angel',
+    links: ['third-angel'],
+    refs: ['SSP 260.2'],
   },
   {
     verse: {
@@ -5868,7 +5946,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The woman on the scarlet beast',
     links: ['harlot'],
-    refs: ['SSP 292.3'],
+    refs: ['SSP 292.1', 'SSP 292.3'],
   },
   {
     verse: {

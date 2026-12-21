@@ -167,11 +167,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Most of the life of the Saviour was spent during the reign of Tiberius, the successor of Augustus, whom Gabriel described to Daniel as a “vile person.”',
       },
       {
-        ref: 'SDP 224.1',
-        names: 'Augustus',
-        text: 'Consequently he associated with himself a man by the name of Maximian, giving him the title of Augustus.',
-      },
-      {
         ref: 'SDP 227.2',
         names: 'Octavius',
         text: '228 three hundred and sixty years, “a time,” after the victory of Octavius over Antony at Actium, which placed him as sole ruler on the Roman throne.',
@@ -451,6 +446,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 216.2',
         names: 'Tiberius',
         text: '217 Christ’s ministry was during the reign of Tiberius, and while that vile person worked, planned, mistrusted, and killed, the Man of God went',
+      },
+      {
+        ref: 'SOT1 256.4',
+        names: 'Tiberius',
+        text: '“ Since the age of Tiberius, the decay of agriculture had been felt in Italy; and it was a just subject of complaint, that',
       },
     ],
     context:
@@ -1640,6 +1640,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'He permitted the Persians to oppress for a while the provinces, and to insult with impunity the capital of the east; while the Roman',
       },
       {
+        ref: 'SSTR 34.1',
+        names: 'house of Sassan',
+        text: 'The glory of the house of Sassan ended with the life of Chosroes; his unnatural son enjoyed only eight months’ fruit of his crimes',
+      },
+      {
         ref: 'SSTR 34.2',
         names: 'Persian',
         text: 'the dark and delusive Mahometan creed, speedily overspread both the Persian and Roman empires.',
@@ -1689,6 +1694,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 164.2',
         names: 'Persians',
         text: 'He permitted the Persians to oppress for a while the provinces, and to insult with impunity the capital of the east; while the Roman',
+      },
+      {
+        ref: 'PREX2 165.1',
+        names: 'house of Sassan',
+        text: 'The glory of the house of Sassan ended with the life of Chosroes; his unnatural son enjoyed only eight months’ fruit of his crimes',
       },
       {
         ref: 'PREX2 165.2',
@@ -1755,6 +1765,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 277.2',
         names: 'Persians',
         text: 'which might be broken or torn, were taken from the Persians; the greatest part of their army was cut in pieces, and the victors',
+      },
+      {
+        ref: 'SOT1 278.2',
+        names: 'house of Sassan',
+        text: 'The glory of the house of Sassan ended with the life of Chosroes; his unnatural son enjoyed only eight months’ fruit of his crimes',
       },
       {
         ref: 'SOT1 278.4',
@@ -2738,6 +2753,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
       },
       {
+        ref: 'SSTR 37.4',
+        names: 'French',
+        text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
+      },
+      {
         ref: 'PREX2 139.1',
         names: 'Franks',
         text: 'peace of Germany was secured by the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the',
@@ -2746,6 +2766,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 153.4',
         names: 'Franks',
         text: 'their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
+      },
+      {
+        ref: 'PREX2 169.1',
+        names: 'French',
+        text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
       },
       {
         ref: 'SOT1 231.7',
@@ -2763,30 +2788,14 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
       },
       {
-        ref: 'SOT1 293.2',
-        names: 'Franks',
-        text: 'It is said in general terms, without an express appropriation of the words to Franks or Saracens, and in those days shall men seek death, &c.',
+        ref: 'SOT1 284.2',
+        names: 'French',
+        text: 'French monarchy invited the attacks of these insatiate fanatics.',
       },
       {
-        ref: 'SOT1 313.3',
-        names: 'Franks',
-        text: '“ The prudence or fortune of the Franks had delayed their invasion till the decline of the Turkish empire.',
-      },
-      {
-        ref: 'SOT1 314.2',
-        names: 'Franks',
-        text: 'their dominion, and was partly reft from them by the Franks.',
-      },
-      {
-        ref: 'SOT1 314.3',
-        names: 'Franks',
-        text: 'Euphrates, pillaged Aleppo and Damascus, and threatened to join the Franks in the deliverance of Jerusalem.',
-      },
-      {
-        ref: 'SOT1 316.4',
-        names: 'Franks',
-        text: 'the Moslems, inclined them to unite with the Greeks and Franks ; and their generosity or contempt had offered the kingdom of Anatolia as',
-        cites: 'Gibbon',
+        ref: 'SOT1 291.2',
+        names: 'France',
+        text: 'the Waldenses, and when more than half the kingdom of France was in their hands, the first great check, in western Europe, was given',
       },
     ],
     context:
@@ -5841,12 +5850,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         },
       },
       {
-        ref: 'SSTR 7.2',
-        names: 'the barbarians',
-        text: '8 whose firmness checked or delayed the unskillful fury of the barbarians.',
-        cites: 'Gibbon',
-      },
-      {
         ref: 'SSTR 9.1',
         names: 'Alaric',
         text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
@@ -5909,12 +5912,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-      },
-      {
-        ref: 'PREX2 138.3',
-        names: 'the barbarians',
-        text: 'republic, whose firmness checked or delayed the unskilful fury of the barbarians.',
-        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 140.1',
@@ -6000,11 +5997,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-      },
-      {
-        ref: 'SOT1 231.4',
-        names: 'the barbarians',
-        text: 'republic, whose firmness checked or delayed the unskilful fury of the barbarians.',
       },
       {
         ref: 'SOT1 231.7',
@@ -6945,10 +6937,22 @@ export const empire: ReadonlyArray<NamedRecord> = [
         shares: ['theodosius-i'],
       },
       {
+        ref: 'DAR 128.3',
+        names: 'Greeks',
+        text: 'supposes the three kingdoms plucked up to have been the Greeks, the Lombards, and the Franks; and Sir Isaac Newton supposes they were the',
+        cites: 'Newton',
+      },
+      {
         ref: 'DAR 132.1',
         names: 'emperor of the East',
         text: 'Meanwhile Zeno, the emperor of the East, and friend of the pope, was anxious to drive Odoacer out of Italy (Machiavelli, p. 6), a',
         cites: 'Machiavelli',
+      },
+      {
+        ref: 'DAR 135.3',
+        names: 'Greeks',
+        text: 'Listen again to Mosheim: “It is true that the Greeks who had received the decrees of the Council of Nicaea [that is, the Catholics]',
+        cites: 'Mosheim',
       },
       {
         ref: 'DAR 258.4',
@@ -7061,10 +7065,20 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Antioch and every fortified station of the Eastern empire crumbled as he advanced.',
       },
       {
+        ref: 'SDP 226.1',
+        names: 'Greeks',
+        text: 'Christianity on the throne of the Roman world; and the Greeks, who celebrate the festival of the imperial saint, seldom mention the name of',
+      },
+      {
         ref: 'SDP 230.2',
         names: 'Byzantine',
         text: '231 Justinian’s reign was the most brilliant period of Byzantine history after the death of Constantine, and historians agree that among his greatest military',
         cites: 'Justin',
+      },
+      {
+        ref: 'SDP 246.1',
+        names: 'Greek scholars',
+        text: 'One of the greatest checks received by the papacy was due to the influx into Italy of Greek scholars, driven from Constantinople by the incoming Mohammedans.',
       },
       {
         ref: 'SSP 150.1',
@@ -7093,6 +7107,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'But the Eastern Empire was as full of weakness and pollution as the Western, and its downfall was just as certain, although it came in an entirely different way.',
       },
       {
+        ref: 'SSP 163.2',
+        names: 'Greek Catholics',
+        text: 'all outward appearances, a reform over the apostasy of the Greek Catholics; but in the rejection of Christ, the Mohammedan had nothing in which',
+      },
+      {
         ref: 'SSP 167.2',
         names: 'Eastern Empire',
         text: 'The attacks on the Eastern Empire were of a different character.',
@@ -7106,7 +7125,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 169.1',
         names: 'Greeks',
         text: 'unusually severe, and this, together with the aid rendered the Greeks by an army of Bulgarians, and the report of still stronger forces who',
-        shares: ['grecia'],
+      },
+      {
+        ref: 'SSP 171.2',
+        names: 'Greek government',
+        text: 'Constantinople had numerous emperors, but the Greek government grew weaker, and the time of its destruction was stealthily approaching.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SSP 172.2',
@@ -10353,6 +10377,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'DAR 134.3',
+        names: 'the Roman bishop',
+        text: 'An edict of Theodosius II and of Valentinian III proclaimed the Roman bishop ‘rector of the whole church.’',
+      },
+      {
         ref: 'DAR 135.2',
         names: 'Catholics',
         text: 'was undertaken by Justinian for the relief of the Christians (Catholics) in that quarter; and that when he expressed his intention in this respect',
@@ -10567,6 +10596,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 259.3',
         names: 'bishop of Rome',
         text: 'and difficulty, he wished to secure the influence of the bishop of Rome, who had then attained a position in which his opinion had',
+      },
+      {
+        ref: 'DAR 260.1',
+        names: 'archbishop of our city of Rome',
+        text: '“Justinian, pious, fortunate, renowned, triumphant, emperor, consul, etc., to John, the most holy archbishop of our city of Rome, and patriarch.',
+        shares: ['rome'],
+        cites: 'Justin',
       },
       {
         ref: 'DAR 260.4',
@@ -10952,6 +10988,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'But the powers introduced in this prophecy, — the dragon, the leopard beast, and the two-horned beast, — are all persecuting powers.',
       },
       {
+        ref: 'DAR 523.1',
+        names: 'leopard beast',
+        text: 'We now come to the leopard beast of chapter 13.',
+      },
+      {
         ref: 'DAR 523.2',
         names: 'papal',
         text: 'We all know that it was by papal Rome.',
@@ -11026,6 +11067,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: '(See mention under Daniel 7:25 of the presumptuous titles assumed by the popes.)',
       },
       {
+        ref: 'DAR 527.1',
+        names: '1260 years',
+        text: 'the events of 1798, when that power that had for 1260 years led the saints of God into captivity, was led into captivity itself',
+      },
+      {
         ref: 'DAR 527.3',
         names: 'papal',
         text: 'The dragon, pagan Rome, and the leopard beast, papal Rome, present before us great organizations standing as the representatives of two great systems of false religion.',
@@ -11064,6 +11110,16 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 533.1',
         names: 'papacy',
         text: 'The leopard beast of chapter 13 can be shown to be identical with the eleventh horn of the fourth beast of Daniel 7, and hence to symbolize the papacy.',
+      },
+      {
+        ref: 'DAR 534.2',
+        names: 'leopard beast',
+        text: 'If the sea, from which the leopard beast arose (Revelation 13:1), denotes peoples, nations, and multitudes (Revelation 17:15), the earth would suggest, by contrast',
+      },
+      {
+        ref: 'DAR 534.4',
+        names: 'leopard beast',
+        text: 'The four beasts of Daniel 7 and the leopard beast of Revelation 13 all arose out of the sea.',
       },
       {
         ref: 'DAR 537.2',
@@ -11483,6 +11539,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'The papal authorities could not, by the most careful inquiries, find out who had introduced the so-called heresy; and yet the work had been',
       },
       {
+        ref: 'SDP 35.5',
+        names: 'apostate Christianity',
+        text: 'When apostate Christianity united with the state, each remained in a',
+      },
+      {
         ref: 'SDP 41.1',
         names: 'papal',
         text: 'We sometimes call it papal; it is likewise Babylonian.',
@@ -11563,9 +11624,29 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'come, except there come a falling away first, and that man of sin be revealed, the son of perdition; who opposeth and exalteth himself',
       },
       {
+        ref: 'SDP 221.3',
+        names: 'mystery of iniquity',
+        text: 'none can fathom, it was met by another mystery, a mystery of iniquity whose machinations are too strong for the human mind to understand.',
+      },
+      {
+        ref: 'SDP 222.1',
+        names: 'mystery of iniquity',
+        text: 'earthly kingdoms, but from this time on history handles this “mystery of iniquity” which worked through the various governments.',
+      },
+      {
+        ref: 'SDP 225.3',
+        names: 'mystery of iniquity',
+        text: 'The mystery of iniquity was hard at work.',
+      },
+      {
         ref: 'SDP 228.2',
         names: 'Dark Ages',
         text: 'The acts of Constantine started a series of movements which developed rapidly into the antichrist of the Dark Ages.',
+      },
+      {
+        ref: 'SDP 229.2',
+        names: 'mystery of iniquity',
+        text: 'controversies which shook the Roman world, and finally established the mystery of iniquity.',
       },
       {
         ref: 'SDP 230.1',
@@ -11824,6 +11905,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'This had long been trampled in the dust; but its observance was a cross too heavy for many to lift, and they turned back toward the Dark Ages.',
       },
       {
+        ref: 'SSP 114.1',
+        names: 'mystery of iniquity',
+        text: 'This is the “mystery of iniquity,” which “opposeth and exalteth himself above all that is called God, or that is worshiped; so that he',
+      },
+      {
         ref: 'SSP 115.2',
         names: 'papacy',
         text: 'This was the period when Christianity was replaced by the papacy, and man was exalted as vicegerent of God on earth.',
@@ -11856,6 +11942,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'seal, when the church as a church came from the Dark Ages, two great principles born of the Reformation, and cutting short the persecuting',
       },
       {
+        ref: 'SSP 155.1',
+        names: 'mystery of iniquity',
+        text: 'apostasy replaced the true worship of God, and where the mystery of iniquity was fast coming into power.',
+      },
+      {
         ref: 'SSP 159.2',
         names: 'papacy',
         text: 'Within the next few years every obstacle was cleared away, and the papacy had a clear road to the throne.',
@@ -11877,8 +11968,8 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SSP 163.2',
-        names: 'Catholics',
-        text: 'outward appearances, a reform over the apostasy of the Greek Catholics; but in the rejection of Christ, the Mohammedan had nothing in which to',
+        names: 'papacy',
+        text: 'So while the papacy was exalting man in the West, and perfecting its system of self-righteousness, the new religion of the East was propagating',
       },
       {
         ref: 'SSP 167.1',
@@ -12024,9 +12115,24 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'in remembrance before God in her threefold nature, as paganism, papacy, and apostate Protestantism, and is made to drink of the wine of the',
       },
       {
+        ref: 'SSP 292.1',
+        names: 'mystery of iniquity',
+        text: 'This is the mystery of iniquity, which Paul said was at work in the days when he wrote to the Thessalonians.',
+      },
+      {
+        ref: 'SSP 292.3',
+        names: 'Babylon the Great',
+        text: '“This was Mystery, Babylon the Great, the mother of harlots, and abominations of the earth.”',
+      },
+      {
         ref: 'SSP 293.1',
         names: 'twelve hundred and sixty years',
         text: 'For twelve hundred and sixty years the',
+      },
+      {
+        ref: 'SSP 296.2',
+        names: 'mystery of iniquity',
+        text: 'Then the mystery of iniquity changed the church from a pure woman to a harlot, and seated her on the beast.',
       },
       {
         ref: 'SSP 297.1',
@@ -12052,6 +12158,16 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 306.1',
         names: 'papacy',
         text: 'Italy, once a wealthy kingdom, was drained of its wealth by the papacy.',
+      },
+      {
+        ref: 'SSP 307.1',
+        names: 'dethroned the woman',
+        text: 'in 1798, the beginning of the time of the end, dethroned the woman for a time, but she was the mother of harlots, and',
+      },
+      {
+        ref: 'SSP 313.2',
+        names: 'mother of harlots',
+        text: 'still continues; it ends in the overthrow of Babylon, the mother of harlots, and the confusion of Babel is replaced by the divine harmony',
       },
       {
         ref: 'SSTR 1.1',
@@ -12243,11 +12359,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'attacks, grievously to afflict an idolatrous church, of which the pope was the head.',
       },
       {
-        ref: 'SOT1 300.2',
-        names: 'pontiff',
-        text: 'Abassides; and the monarch of the Nile insulted the humble pontiff on the banks of the Tigris.',
-      },
-      {
         ref: 'SOT1 305.2',
         names: 'pope',
         text: 'And at the time of the end, the Saracens, and afterwards the Turks, came against an apostate and idolatrous church, headed by the pope, who magnified himself above all.',
@@ -12396,7 +12507,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 130.3',
         names: 'A pagan people took possession of Britain',
         text: 'A pagan people took possession of Britain; Arian kings seized the greater part of the remaining 131 West; while the Lombards, long attached to',
-        shares: ['england'],
       },
       {
         ref: 'SSP 72.1',
@@ -13307,6 +13417,29 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
+        ref: 'DAR 458.1',
+        names: 'downfall of the Roman',
+        text: 'trumpets relates to four remarkable events which contributed to the downfall of the Roman empire, and the first trumpet refers to the ravages of',
+      },
+      {
+        ref: 'DAR 459.5',
+        names: 'extinction of the',
+        text: 'fulness of years and of glory, he beheld the final extinction of the empire of the West.” — Gibbon, Vol. III, pp. 495-498.',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'DAR 460.1',
+        names: 'downfall of Rome',
+        text: 'the important part which this bold corsair acted in the downfall of Rome, Mr. Gibbon uses this significant language: “Genseric, a name which, in',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'DAR 461.1',
+        names: 'subversion of the Roman',
+        text: 'In the interpretation and application of this passage, we are brought to the third important event which resulted in the subversion of the Roman empire.',
+        shares: ['rome'],
+      },
+      {
         ref: 'DAR 463.2',
         names: 'the last emperor of Western Rome',
         text: 'Bishop Newton remarks that the last emperor of Western Rome was Momyllus, who in derision was called Augustulus, or the “diminutive Augustus.”',
@@ -13372,6 +13505,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'SSP 155.2',
+        names: 'downfall of Rome',
+        text: 'For nearly one hundred years previous to the final downfall of Rome, the Huns, one of the wildest of the Scythian tribes, had pressed',
+      },
+      {
         ref: 'SSP 158.1',
         names: 'extinction of the light of Western Rome',
         text: 'Its fulfillment was the extinction of the light of Western Rome.',
@@ -13394,6 +13532,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'SSP 160.1',
+        names: 'fall of Rome',
+        text: 'The fall of Rome was a mighty shaking up of nations, divinely symbolized by the trumpets blown by angels who stand in the presence of God.',
       },
       {
         ref: 'SSP 162.1',
@@ -13437,6 +13580,18 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'SSP 306.2',
+        names: 'fall of Rome',
+        text: 'Wycliffe, Huss, Jerome, Luther, Melanchthon,-these, and hundreds of others, God used as a mouthpiece to proclaim the impending fall of Rome.',
+        cites: 'Jerome',
+      },
+      {
+        ref: 'SSTR 1.2',
+        names: 'downfall of Rome',
+        text: 'The first decisive step in the downfall of Rome, was the removal of the seat of empire from the west to the east.',
+        shares: ['rome'],
+      },
+      {
         ref: 'SSTR 7.1',
         names: 'destruction of the West',
         text: 'and left the remains of his army to achieve the destruction of the West.',
@@ -13449,9 +13604,34 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
+        ref: 'SSTR 13.2',
+        names: 'extinction of the',
+        text: 'fullness of years and of glory, he beheld the final extinction of the empire of the west.”—Ibid., pp. 203,205.',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'SSTR 14.3',
+        names: 'downfall of the Roman',
+        text: '“A third angel sounded;—and a third name is associated with the downfall of the Roman empire.',
+        shares: ['rome'],
+        cites: 'Keith',
+      },
+      {
+        ref: 'SSTR 15.1',
+        names: 'fall of the Roman',
+        text: 'with those of Alaric and Genseric, in the decline and fall of the Roman empire.',
+        shares: ['rome'],
+        cites: 'Gibbon',
+      },
+      {
         ref: 'SSTR 23.1',
         names: 'Orestes',
         text: 'Attila,] ‘nine emperors had successively disappeared; and the son of Orestes, a youth recommended only by his beauty, would be the least entitled to',
+      },
+      {
+        ref: 'SSTR 24.2',
+        names: 'abolish the office',
+        text: 'lasts remaining parts of Roman greatness in Italy, and to abolish the office and the name of the emperor of Rome.',
       },
       {
         ref: 'SSTR 25.2',
@@ -13464,6 +13644,17 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'SSTR 26.1',
+        names: 'last emperor',
+        text: 'assembly performed, was the acceptance of the resignation of the last emperor of the west, and the abolition of the imperial succession in Italy.',
+      },
+      {
+        ref: 'SSTR 28.2',
+        names: 'without an emperor',
+        text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome 29 was without an emperor, a consul, or a senate.',
+        cites: 'Justin',
       },
       {
         ref: 'SSTR 29.1',
@@ -13484,6 +13675,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'PREX2 132.2',
+        names: 'downfall of Rome',
+        text: 'The first decisive step, as has been already remarked, in the downfall of Rome, was the removal of the seat of empire from the west to the east.',
+        shares: ['rome'],
+      },
+      {
         ref: 'PREX2 138.2',
         names: 'destruction of the West',
         text: 'and left the remains of his army to achieve the destruction of the West.',
@@ -13496,9 +13693,34 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
+        ref: 'PREX2 144.2',
+        names: 'extinction of the',
+        text: 'fulness of years and of glory, he beheld the final extinction of the empire of the west.”—[Ibid., pp. 203, 205.]',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'PREX2 146.1',
+        names: 'downfall of the Roman',
+        text: 'third angel sounded:—and a third name is associated with the downfall of the Roman empire-The sounding of the trumpets manifestly denotes the order of',
+        shares: ['rome'],
+        cites: 'Keith',
+      },
+      {
+        ref: 'PREX2 146.2',
+        names: 'fall of the Roman',
+        text: 'with those of Alaric and Genseric, in the decline and fall of the Roman empire.',
+        shares: ['rome'],
+        cites: 'Gibbon',
+      },
+      {
         ref: 'PREX2 154.1',
         names: 'Orestes',
         text: 'Attila,) ‘nine emperors had successively disappeared; and the son of Orestes, a youth recommended only by his beauty, would be the least entitled to',
+      },
+      {
+        ref: 'PREX2 155.2',
+        names: 'abolish the office',
+        text: 'last remaining parts of Roman greatness in Italy, and to abolish the office and the name of emperor of Rome.',
       },
       {
         ref: 'PREX2 156.2',
@@ -13516,6 +13738,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 157.1',
         names: 'last emperor of the West',
         text: 'assembly performed, was the acceptance of the resignation of the last emperor of the West, and the abolition of the imperial succession in Italy.',
+      },
+      {
+        ref: 'PREX2 160.1',
+        names: 'without an emperor',
+        text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome was without an emperor, a consul, or a senate.',
+        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
@@ -13554,6 +13782,17 @@ export const empire: ReadonlyArray<NamedRecord> = [
         shares: ['rome'],
       },
       {
+        ref: 'SOT1 221.3',
+        names: 'downfall of Rome',
+        text: 'first four trumpets denote the successive events which caused the downfall of Rome, and that the fifth and sixth trumpets, or the first and',
+        shares: ['rome'],
+      },
+      {
+        ref: 'SOT1 223.3',
+        names: 'finally subverted',
+        text: 'The western empire, that of Rome itself, was repeatedly attacked, and finally subverted by the',
+      },
+      {
         ref: 'SOT1 230.3',
         names: 'destruction of the West',
         text: 'and left the remains of his army to achieve the destruction of the West.',
@@ -13567,6 +13806,23 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 239.3',
         names: 'extinction of the western empire',
         text: 'destruction, preparatory to the sounding of the fourth trumpet, or extinction of the western empire.',
+      },
+      {
+        ref: 'SOT1 244.2',
+        names: 'extinction of the',
+        text: 'fulness of years and of glory, he beheld the final extinction of the empire of the west.',
+      },
+      {
+        ref: 'SOT1 244.6',
+        names: 'downfall of the Roman',
+        text: 'A third angel sounded;—and a third name is associated with the downfall of the Roman empire.',
+        shares: ['rome'],
+      },
+      {
+        ref: 'SOT1 245.3',
+        names: 'fall of the Roman',
+        text: 'with those of Alaric and Genseric, in the decline and fall of the Roman empire.',
+        shares: ['rome'],
       },
       {
         ref: 'SOT1 253.3',
@@ -13587,6 +13843,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 258.4',
         names: 'extinction of the western empire',
         text: 'trumpets sounded, and when the time was come for the extinction of the western empire and the fall of Rome, the storm of fire',
+      },
+      {
+        ref: 'SOT1 259.2',
+        names: 'abolish the office',
+        text: 'last remaining parts of Roman greatness in Italy, and to abolish the office and the name of emperor of Rome.',
       },
       {
         ref: 'SOT1 260.3',
@@ -13624,6 +13885,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'assembly performed, was the acceptance of the resignation of the last emperor of the West, and the abolition of the imperial succession in Italy.',
       },
       {
+        ref: 'SOT1 268.3',
+        names: 'without an emperor',
+        text: 'told to the very last of them, till Rome was without an emperor, a consul, or a senate. “ Under the exarchs of Ravenna',
+      },
+      {
         ref: 'SOT1 268.4',
         names: 'restoration of the Western empire',
         text: 'The concluding words of the fourth trumpet imply the future restoration of the Western empire.',
@@ -13644,6 +13910,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'period, in the political history of the world, when the western empire was extinguished; and when the way was thereby opened for the exaltation',
       },
       {
+        ref: 'SOT1 273.2',
+        names: 'fall of Rome',
+        text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        cites: 'Justin',
+      },
+      {
         ref: 'SOT1 274.3',
         names: 'extinction of the western empire',
         text: 'Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.',
@@ -13657,6 +13929,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 325.2',
         names: 'western empire was extinguished',
         text: 'In each of these instances, as we have previously seen, the Roman empire was partially destroyed ; and under the fourth trumpet the western empire was extinguished.',
+      },
+      {
+        ref: 'SOT1 326.2',
+        names: 'extinction of the',
+        text: 'The eastern empire, long after the extinction of the western, survived the irruptions of the Saracens; but, after a long period of preparation, it',
       },
     ],
     context:

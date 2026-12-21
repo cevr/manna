@@ -96,6 +96,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'Thus terminated the Reign of Terror and the Infidel Revolution.',
       },
       {
+        ref: 'DAR 500.6',
+        names: 'atheistical power',
+        text: 'Mark! this beast, or kingdom, is out of the bottomless pit; it has no foundation, is an atheistical power, is “spiritually Egypt.”',
+      },
+      {
         ref: 'DAR 501.2',
         names: 'decree passed the French Assembly',
         text: 'on the Bible? — She did; and in 1793 a decree passed the French Assembly forbidding the Bible; and under that decree, the Bibles',
@@ -106,6 +111,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'DAR 502.2',
+        names: 'infidel France',
+        text: 'They would see what war infidel France had made on the Bible, but would not be led nationally to engage in the wicked work',
       },
       {
         ref: 'DAR 502.6',
@@ -2291,24 +2301,9 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'Miller, in America, Edward Irving, in England, Joseph Wolff, in Asia, with hundreds of colaborers, heralded to the world the glad news of the Saviour’s return.',
       },
       {
-        ref: 'SOT1 314.3',
-        names: 'Tartars',
-        text: 'previous knowledge of the great eruptions of the Moguls and Tartars; whose rapid progress may be compared with the primitive convulsions of nature, which',
-      },
-      {
-        ref: 'SOT1 315.2',
-        names: 'Tartars',
-        text: 'and Asia, by the shepherds of Scythia; and, had the Tartars undertaken the siege, Constantinople must have yielded to the fate of Pekin, Samarcand',
-      },
-      {
-        ref: 'SOT1 317.2',
-        names: 'Tartars',
-        text: 'monster.”† The bands were broken, the crusaders and the Mogul Tartars alike disappeared ; the Turks were loosed, the second woe was in action',
-      },
-      {
-        ref: 'SOT1 329.7',
-        names: 'Tartars',
-        text: 'The civil wars of the sons of Bajazet succeeded the sudden irruption of Tamerlane and his Tartars, who, though with all its fierceness, passed, as he came, like a meteor.',
+        ref: 'SSP 255.2',
+        names: 'missionary station',
+        text: 'The message went to the world; there was not a missionary station in the earth, where they',
       },
     ],
     context:
@@ -2645,8 +2640,8 @@ export const modern: ReadonlyArray<NamedRecord> = [
     mentions: [
       {
         ref: 'SSP 129.1',
-        names: 'customs-union',
-        text: 'In Germany, unity was foretold by the formation of the customs-union between 1828 and 1834.',
+        names: 'citizens’ king',
+        text: 'he was crowned by the middle classes, was called the “citizens’ king.”',
       },
     ],
     context:
@@ -3062,6 +3057,18 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'The unbelieving were condemned, the churches were tested, and a spirit of revival was awakened of which modern times, at least, have furnished no parallel.',
       },
       {
+        ref: 'DAR 315.1',
+        names: 'A. D. 1843',
+        text: 'If a new and glorious truth was a blessing in the days of Christ to those who received it, why was it not equally so in A. D. 1843?',
+        dated: {
+          words: 'A. D. 1843',
+          year: {
+            year: 1843,
+            era: 'AD',
+          },
+        },
+      },
+      {
         ref: 'DAR 355.2',
         names: 'William Miller',
         text: 'On this point, William Miller says: —',
@@ -3199,6 +3206,18 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'Foremost among these students was William Miller, who became thoroughly convinced that the prophetic period of Daniel 8:14 would close in 1844.',
       },
       {
+        ref: 'SDP 132.1',
+        names: 'Christ did not appear',
+        text: 'When the year 1844 passed, and Christ did not appear, many lost faith in the prophecies; but others, knowing that the word of God',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
         ref: 'SDP 132.2',
         names: 'William Miller',
         text: 'William Miller and others who preached the second advent in 1844 were mistaken in the event, but not in the time of the period mentioned by Daniel.',
@@ -3207,6 +3226,23 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 134.1',
         names: 'disappointment in 1844',
         text: 'Since a misunderstanding of the sanctuary question led to the disappointment in 1844, it seems proper to devote one chapter to the consideration of this all-important subject.',
+      },
+      {
+        ref: 'SDP 263.2',
+        names: 'judgment message',
+        text: 'The prophecies have been studied, the judgment message of Revelation 14 has been proclaimed, and in 1844, at the close of the twenty-three hundred',
+      },
+      {
+        ref: 'SDP 264.2',
+        names: '1843',
+        text: 'There is then a blessing pronounced upon those who are living in 1843 (508 + 1335 = 1843), for the seal has been removed from the prophecies, and they are understood.',
+        dated: {
+          words: '1843',
+          year: {
+            year: 1843,
+            era: 'AD',
+          },
+        },
       },
       {
         ref: 'SSP 74.1',
@@ -3240,6 +3276,30 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 82.1',
         names: 'advent message',
         text: 'Some who heard the advent message, accepted it through fear; others were attracted by the forcible arguments; but whatever may have been the motive',
+      },
+      {
+        ref: 'SSP 82.2',
+        names: 'looking for their Lord',
+        text: 'The time of test for those who were looking for their Lord, came in the autumn of 1844.',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 84.1',
+        names: 'many in 1844',
+        text: 'As the Jewish nation, at the first advent, turned from the Saviour, and rejected the Son of God, so many in 1844 crucified the Son of man afresh.',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
       },
       {
         ref: 'SSP 86.2',
@@ -3282,6 +3342,23 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'In America the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden',
       },
       {
+        ref: 'SSP 186.1',
+        names: 'proclaiming the second',
+        text: 'Said those who were proclaiming the second advent: “If the Turkish power ceases in 1840, that may be considered a sign that the correct',
+      },
+      {
+        ref: 'SSP 187.2',
+        names: 'between 1840 and 1844',
+        text: 'When the prophecy was more fully comprehended than it was between 1840 and 1844, in other words, when the cloud was pierced by eyes',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
         ref: 'SSP 188.1',
         names: 'advent message',
         text: 'With joy the advent message that time should be no more went to the world.',
@@ -3314,9 +3391,50 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'tenth chapter of Revelation gives the loud cry of the first angel’s message, which was proclaimed by believers in God just at the time',
       },
       {
+        ref: 'SSP 204.1',
+        names: 'between 1840 and 1844',
+        text: 'The little period between 1840 and 1844, during which the message of Revelation 10:1-11 was delivered, was the time between the close of the',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
         ref: 'SSP 206.1',
         names: 'bitter disappointment',
         text: 'It was immediately after the bitter disappointment of 1844, when earnest souls were still searching the Scriptures, that the sacredness of the law was revealed.',
+      },
+      {
+        ref: 'SSP 252.2',
+        names: 'between 1833 and 1844',
+        text: 'The message was given between 1833 and 1844.',
+        dated: {
+          words: '1833',
+          year: {
+            year: 1833,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 255.1',
+        names: 'autumn of 1844',
+        text: 'When the autumn of 1844 passed and the Saviour did not come, bitter sorrow filled the hearts of the people.',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 255.2',
+        names: 'The message went to the world',
+        text: 'The message went to the world; there was not a missionary station in the earth, where they',
       },
       {
         ref: 'SSP 256.1',
@@ -3331,14 +3449,34 @@ export const modern: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'SSP 256.2',
+        names: 'first angel',
+        text: 'While the first angel continues to sound, a second angel follows saying, “Babylon is fallen, is fallen, that great city, because she made all',
+      },
+      {
         ref: 'SSP 257.1',
         names: 'first angel’s message',
         text: 'The preaching of the first angel’s message drew a line among the professed followers of the Lord.',
       },
       {
+        ref: 'SSP 257.2',
+        names: 'His message began in 1844',
+        text: 'His message began in 1844, and will continue until there is no longer time in which to withdraw from the fated city.',
+      },
+      {
+        ref: 'SSP 258.1',
+        names: 'first angel',
+        text: 'The first angel turned hearts to the everlasting Gospel as the only means of salvation; for there is none other name under heaven given',
+      },
+      {
         ref: 'SSP 259.1',
         names: 'first angel’s message',
         text: 'Shortly after the giving of the first angel’s message, the sealing work brought to view in chapter seven was begun.',
+      },
+      {
+        ref: 'SSP 260.2',
+        names: 'first angel',
+        text: 'The seventh and eighth verses of the fourteenth chapter state that the first angel went to every nation, kindred, tongue and people.',
       },
       {
         ref: 'SSTR 59.1',
@@ -3903,7 +4041,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       {
         ref: 'SSP 187.2',
         names: '1840',
-        text: 'the prophecy was more fully comprehended than it was between 1840 and 1844, in other words, when the cloud was pierced by eyes which',
+        text: 'These events were veiled by the cloud between 1840 and 1844, that men’s hearts might be tested.',
         dated: {
           words: '1840',
           year: {
@@ -4555,9 +4693,19 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'In other words, as already shown, we have in that verse a prophecy of the third angel’s message.',
       },
       {
+        ref: 'DAR 519.2',
+        names: 'Sabbath reform',
+        text: 'This points to a Sabbath reform to be accomplished in the last days; for on the Sabbath alone, as pertaining to the commandments, is',
+      },
+      {
         ref: 'DAR 549.3',
         names: 'third angel’s message',
         text: 'and his image, and the reception of his mark, the third angel’s message of Revelation 14:9-12 is a most solemn and thrilling warning.',
+      },
+      {
+        ref: 'DAR 561.2',
+        names: 'third angel',
+        text: 'The third angel proclaims the commandments of God, leading men to the true in the place of the counterfeit.',
       },
       {
         ref: 'DAR 577.1',
@@ -4570,9 +4718,29 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'A glance at the third angel’s message, which must be fulfilled in a future age if the first one is, will still further show the absurdity of this view.',
       },
       {
+        ref: 'DAR 619.2',
+        names: 'third angel',
+        text: 'verse 9, the third message reads as follows: “And the third angel followed them, saying with a loud voice, If any man worship the',
+      },
+      {
+        ref: 'DAR 622.2',
+        names: 'Sabbath reform',
+        text: 'Thus the Sabbath reform was brought to view; and it was seen that whatever had been done in opposition to this law, especially in',
+      },
+      {
         ref: 'DAR 625.2',
         names: 'Signs of the Times, published',
         text: 'The Signs of the Times, published weekly in Oakland, Cal., has attained a still larger circulation.',
+      },
+      {
+        ref: 'DAR 626.2',
+        names: 'third angel',
+        text: '“The third angel followed them.”',
+      },
+      {
+        ref: 'DAR 626.5',
+        names: 'remnant church',
+        text: 'which the great God cannot tolerate, and from which the remnant church must fully clear itself before it will be prepared for the coming',
       },
       {
         ref: 'DAR 627.2',
@@ -4603,6 +4771,46 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 666.5',
         names: 'third angel’s message',
         text: 'But we are now having the third angel’s message, which is the last to be given before the coming of the Son of man.',
+      },
+      {
+        ref: 'SDP 37.2',
+        names: 'remnant church',
+        text: 'of Nebuchadnezzar is the same as that sustained by the remnant church, the true Israel, to the churches which, having known the truth, have',
+      },
+      {
+        ref: 'SDP 115.3',
+        names: 'remnant church',
+        text: 'To every prophet, from Moses to John, the same angel came, and to the remnant church, Gabriel reveals truth through the person of the prophet.',
+      },
+      {
+        ref: 'SDP 265.1',
+        names: 'remnant church',
+        text: 'sent of God through the spirit of prophecy in the remnant church, will guide the faithful company of believers through the time of trouble',
+      },
+      {
+        ref: 'SSP 82.2',
+        names: 'Sabbath reform',
+        text: 'The Sabbath reform now became the message to the world.',
+      },
+      {
+        ref: 'SSP 86.2',
+        names: 'third angel',
+        text: 'But some went forward to proclaim the third angel’s message',
+      },
+      {
+        ref: 'SSP 244.2',
+        names: 'remnant church',
+        text: 'From its borders, will be heralded the last great message, and from its people will be gathered a remnant church.',
+      },
+      {
+        ref: 'SSP 260.2',
+        names: 'third angel',
+        text: '261 second angel followed the first, and the third angel followed them.',
+      },
+      {
+        ref: 'SSP 309.2',
+        names: 'third angel',
+        text: 'The third angel’s message offers life to those who are bound by the fetters of false doctrines, and warns them against the beast and his image.',
       },
       {
         ref: 'SSP 309.3',

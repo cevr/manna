@@ -279,21 +279,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Assyria',
         text: 'the valley of Jehoshaphat,-the ancient meeting place for Egypt and Assyria, known in the Hebrew as Megiddo, and in Greek as Armageddon.',
       },
-      {
-        ref: 'SSTR 33.1',
-        names: 'Assyria',
-        text: 'The cities and palaces of Assyria were open for the first time to the Romans.',
-      },
-      {
-        ref: 'PREX2 164.2',
-        names: 'Assyria',
-        text: 'The cities and palaces of Assyria were open for the first time to the Romans.',
-      },
-      {
-        ref: 'SOT1 277.2',
-        names: 'Assyria',
-        text: 'The cities and palaces of Assyria were open for the first time to the Romans.',
-      },
     ],
     context:
       'Assyria was the kingdom of the upper Tigris, with its capitals at Ashur and later Nineveh, whose kings from the ninth century BC built the first great empire of the Near East. Tiglath-pileser III, Shalmaneser V, Sargon II and Sennacherib conquered Syria, took Samaria and carried the northern kingdom of Israel into exile in 722 BC, and held Babylon as a subject province, often against its revolts. After the death of Ashurbanipal the empire broke up: Nabopolassar made Babylon independent in 626 BC, Babylonians and Medes destroyed Nineveh in 612 BC, and the last Assyrian army was beaten at Carchemish in 605 BC by Nebuchadnezzar.',
@@ -641,6 +626,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 98.2',
         names: 'Babylonish captivity',
         text: 'was the character used by the Jews previous to the Babylonish captivity.',
+        shares: ['jerusalem-605'],
       },
       {
         ref: 'DAR 99.2',
@@ -1192,7 +1178,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         ref: 'SDP 78.1',
         names: 'Babylon',
-        text: 'The Persians at the time of the overthrow of Babylon were physically strong and rugged, due in great measure to the simplicity of their habits and their temperance in eating.',
+        text: 'Such were the conditions which made it possible for the Medes and Persians to be the rod in the Lord’s hand for the punishment of Babylon.',
       },
       {
         ref: 'SDP 79.1',
@@ -1272,7 +1258,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         ref: 'SDP 102.2',
         names: 'Babylon',
-        text: 'Babylon fell because she imputed her power unto the gods.',
+        text: 'The pride and arrogance of Babylon of old, her iniquity of every form, which has been repeated by all the nations of earth, together',
       },
       {
         ref: 'SDP 104.1',
@@ -1503,6 +1489,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 202.1',
         names: 'Babylon',
         text: 'When Babylon was overthrown and Medo-Persia was no more, Greece lived on in the minds of men.',
+        shares: ['babylon-falls-539'],
       },
       {
         ref: 'SDP 202.2',
@@ -1593,6 +1580,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 184.2',
         names: 'Babylonish captivity',
         text: 'The bondage in Egypt was revealed to Abraham; it was also plainly prophesied that the Babylonish captivity would continue seventy years.',
+        shares: ['jerusalem-605'],
       },
       {
         ref: 'SSP 225.1',
@@ -2822,6 +2810,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 260.1',
         names: 'Rome',
         text: '“Justinian, pious, fortunate, renowned, triumphant, emperor, consul, etc., to John, the most holy archbishop of our city of Rome, and patriarch.',
+        shares: ['papacy'],
         cites: 'Justin',
       },
       {
@@ -2931,7 +2920,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         ref: 'DAR 458.1',
         names: 'Roman',
-        text: 'four remarkable events which contributed to the downfall of the Roman empire, and the first trumpet refers to the ravages of the Goths under',
+        text: 'for the next succeeding act of invasion which shook the Roman power and conduced to its fall.',
       },
       {
         ref: 'DAR 459.5',
@@ -2941,14 +2930,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'DAR 460.1',
-        names: 'Rome',
-        text: 'part which this bold corsair acted in the downfall of Rome, Mr. Gibbon uses this significant language: “Genseric, a name which, in the destruction',
-        cites: 'Gibbon',
+        names: 'Roman',
+        text: 'language: “Genseric, a name which, in the destruction of the Roman empire, has deserved an equal rank with the names of Alaric and Attila.”',
       },
       {
         ref: 'DAR 461.1',
         names: 'Roman',
         text: 'In the interpretation and application of this passage, we are brought to the third important event which resulted in the subversion of the Roman empire.',
+        shares: ['fall-of-the-west-476'],
       },
       {
         ref: 'DAR 461.3',
@@ -3945,7 +3934,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         ref: 'SSP 155.2',
         names: 'Rome',
-        text: 'nearly one hundred years previous to the final downfall of Rome, the Huns, one of the wildest of the Scythian tribes, had pressed upon',
+        text: 'There was still a senate at Rome, and it purchased peace of the Huns.',
       },
       {
         ref: 'SSP 156.1',
@@ -3998,8 +3987,8 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SSP 160.1',
-        names: 'Rome',
-        text: 'The fall of Rome was a mighty shaking up of nations, divinely symbolized by the trumpets blown by angels who stand in the presence of God.',
+        names: 'Roman',
+        text: 'of a number of years; for the next time the Roman Empire is brought to view, it is presented as the persecuting power which',
       },
       {
         ref: 'SSP 164.1',
@@ -4228,6 +4217,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 1.2',
         names: 'Rome',
         text: 'The first decisive step in the downfall of Rome, was the removal of the seat of empire from the west to the east.',
+        shares: ['fall-of-the-west-476'],
       },
       {
         ref: 'SSTR 1.3',
@@ -4295,12 +4285,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 14.3',
         names: 'Roman',
         text: '“A third angel sounded;—and a third name is associated with the downfall of the Roman empire.',
+        shares: ['fall-of-the-west-476'],
         cites: 'Keith',
       },
       {
         ref: 'SSTR 15.1',
         names: 'Roman',
         text: 'Alaric and Genseric, in the decline and fall of the Roman empire.',
+        shares: ['fall-of-the-west-476'],
         cites: 'Gibbon',
       },
       {
@@ -4532,6 +4524,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 132.2',
         names: 'Rome',
         text: 'The first decisive step, as has been already remarked, in the downfall of Rome, was the removal of the seat of empire from the west to the east.',
+        shares: ['fall-of-the-west-476'],
       },
       {
         ref: 'PREX2 132.3',
@@ -4599,12 +4592,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 146.1',
         names: 'Roman',
         text: 'a third name is associated with the downfall of the Roman empire-The sounding of the trumpets manifestly denotes the order of the commencement, not',
+        shares: ['fall-of-the-west-476'],
         cites: 'Keith',
       },
       {
         ref: 'PREX2 146.2',
         names: 'Roman',
         text: 'Alaric and Genseric, in the decline and fall of the Roman empire.',
+        shares: ['fall-of-the-west-476'],
         cites: 'Gibbon',
       },
       {
@@ -4923,6 +4918,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 221.3',
         names: 'Rome',
         text: 'trumpets denote the successive events which caused the downfall of Rome, and that the fifth and sixth trumpets, or the first and second woe',
+        shares: ['fall-of-the-west-476'],
       },
       {
         ref: 'SOT1 223.2',
@@ -5116,11 +5112,13 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 244.6',
         names: 'Roman',
         text: 'A third angel sounded;—and a third name is associated with the downfall of the Roman empire.',
+        shares: ['fall-of-the-west-476'],
       },
       {
         ref: 'SOT1 245.3',
         names: 'Roman',
         text: 'Alaric and Genseric, in the decline and fall of the Roman empire.',
+        shares: ['fall-of-the-west-476'],
       },
       {
         ref: 'SOT1 245.4',
@@ -6936,6 +6934,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'DAR 32.2',
+        names: 'captivity',
+        text: 'DANIEL was carried into captivity in the first year of Nebuchadnezzar.',
+      },
+      {
         ref: 'DAR 44.2',
         names: 'B. C. 606',
         text: 'Jerusalem was taken by Nebuchadnezzar in the first year of his reign, and third year of Jehoiakim, king of Judah (Daniel 1:1), B. C. 606.',
@@ -6960,9 +6963,30 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'DAR 47.1',
+        names: 'seventy years',
+        text: 'Daniel entered its impregnable walls to serve a captive for seventy years in its gorgeous palaces.',
+      },
+      {
+        ref: 'DAR 47.3',
+        names: 'exiles',
+        text: 'enter, not as captives entering a foreign land, but as exiles returning to their father’s house; not as to a place where such chilling',
+      },
+      {
         ref: 'DAR 76.2',
         names: 'long captivity',
         text: 'service to his fellow-countrymen less favored than himself in their long captivity.',
+      },
+      {
+        ref: 'DAR 96.2',
+        names: 'captivity of Judah',
+        text: 'The king inquired of Daniel when he came in, if he was of the children of the captivity of Judah.',
+      },
+      {
+        ref: 'DAR 98.2',
+        names: 'Babylonish captivity',
+        text: 'was the character used by the Jews previous to the Babylonish captivity.',
+        shares: ['babylon'],
       },
       {
         ref: 'DAR 109.2',
@@ -7034,6 +7058,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'in years; for the third year of Cyrus was the seventy-third of his captivity; and being a youth when carried captive, he cannot be',
       },
       {
+        ref: 'SDP 9.2',
+        names: 'seventy years',
+        text: 'blew, when Daniel entered to serve the long period of seventy years in captivity.',
+      },
+      {
         ref: 'SDP 14.1',
         names: 'third year of the reign of Jehoiakim',
         text: 'begins the book with the simple statement that in the third year of the reign of Jehoiakim, king of Judah, 607 B. C., Nebuchadnezzar',
@@ -7078,9 +7107,19 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'SDP 28.1',
+        names: 'besieged Jerusalem',
+        text: 'In chapter one, Nebuchadnezzar is referred to as the one who besieged Jerusalem; in chapter two, he is spoken of as the ruler of every nation on earth.',
+      },
+      {
         ref: 'SDP 64.4',
         names: 'captivity would last seventy years',
         text: 'pray for the peace and prosperity of Babylon, for their captivity would last seventy years.',
+      },
+      {
+        ref: 'SDP 65.2',
+        names: 'captivity',
+        text: 'The spirit of prophecy, as belonging to the Jews, was known to the Babylonians throughout the period of captivity.',
       },
       {
         ref: 'SDP 84.1',
@@ -7093,6 +7132,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The prophecies of Jeremiah were the only ones which told plainly the length of the captivity.',
       },
       {
+        ref: 'SDP 119.1',
+        names: 'length of the captivity',
+        text: 'Twice in the book of Jeremiah the length of the captivity is stated.',
+      },
+      {
+        ref: 'SDP 125.3',
+        names: 'seventy years',
+        text: 'The site of Solomon’s temple, which had been burned by Nebuchadnezzar, was hidden by rubbish, the accumulation of nearly seventy years.',
+      },
+      {
         ref: 'SDP 154.1',
         names: 'their captivity',
         text: 'for his race, and he still carried the burden of their captivity on his heart.',
@@ -7101,6 +7150,32 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 163.2',
         names: 'seventy years’ captivity',
         text: 'One reason why the Jews were slow about withdrawing from ancient Babylon was because the children and youth had been neglected during the seventy years’ captivity.',
+      },
+      {
+        ref: 'SSP 12.3',
+        names: 'captivity in Babylon',
+        text: '13 people, the Hebrew race, from their captivity in Babylon, until they rejected the Anointed of God.',
+      },
+      {
+        ref: 'SSP 184.2',
+        names: 'Babylonish captivity',
+        text: 'The bondage in Egypt was revealed to Abraham; it was also plainly prophesied that the Babylonish captivity would continue seventy years.',
+        shares: ['babylon'],
+      },
+      {
+        ref: 'SSP 210.2',
+        names: 'captivity',
+        text: 'Through Egyptian bondage, wilderness wanderings, prosperity, and captivity, the one hope buoyed up the spirits of the children of God.',
+      },
+      {
+        ref: 'SSP 257.2',
+        names: 'Jews were in captivity',
+        text: 'Like the warning sent to Babylon of old when the Jews were in captivity,-that those who were within the city might escape before the',
+      },
+      {
+        ref: 'SSP 303.1',
+        names: 'seventy years',
+        text: 'Her treatment of the Jewish race, who for seventy years were held as slaves, was rewarded by the complete downfall of the kingdom.',
       },
       {
         ref: 'SSP 309.3',
@@ -7162,6 +7237,17 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 17.2',
         names: 'Jehoiachin languished nearly thirty-seven years in a prison',
         text: 'philosophy of the world; and, as a result, his son Jehoiachin languished nearly thirty-seven years in a prison in Babylon.',
+      },
+      {
+        ref: 'SDP 39.1',
+        names: 'Jehoiachin',
+        text: 'The Jews as a nation, were scattered throughout the kingdom of Nebuchadnezzar; their king, Jehoiachin, languished in one of the prisons of Babylon.',
+        cites: 'Usher’s',
+      },
+      {
+        ref: 'SDP 63.1',
+        names: 'Jehoiachin',
+        text: 'the first year of his reign he took from prison Jehoiachin, the former king of Jerusalem, a man now fifty years of age, who',
       },
     ],
     context:
@@ -7230,6 +7316,27 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 17.2',
         names: 'Jerusalem was destroyed',
         text: '“Jerusalem was destroyed, because the education of her children was neglected.”',
+      },
+      {
+        ref: 'SDP 37.1',
+        names: 'destroying it',
+        text: 'Having acknowledged the God of Daniel, Nebuchadnezzar was in a position to save Jerusalem instead of destroying it.',
+      },
+      {
+        ref: 'SDP 39.1',
+        names: 'Jerusalem had in the meantime been destroyed',
+        text: 'Jerusalem had in the meantime been destroyed.',
+        cites: 'Usher’s',
+      },
+      {
+        ref: 'SDP 119.1',
+        names: 'Jerusalem had been desolate',
+        text: 'Babylon had fallen, and Jerusalem had been desolate nearly seventy years.',
+      },
+      {
+        ref: 'SDP 125.3',
+        names: 'burned by Nebuchadnezzar',
+        text: 'The site of Solomon’s temple, which had been burned by Nebuchadnezzar, was hidden by rubbish, the accumulation of nearly seventy years.',
       },
     ],
     context:
@@ -8933,11 +9040,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'Every nationality,-Parthians, Medes, Elamites, and dwellers in Mesopotamia, representing the far North and East, met in trade, with citizens of Rome, Egypt, and Cyrene',
       },
       {
-        ref: 'SSP 77.2',
-        names: 'Persia',
-        text: 'He visited Egypt, Abyssinia, Palestine, Syria, Persia, Bokhara, and India,-everywhere proclaiming the soon coming of the Messiah.',
-      },
-      {
         ref: 'SSP 225.1',
         names: 'Medo-Persia',
         text: '226 of them in the order of their existence, were Babylon, Medo-Persia, Greece, and Rome.',
@@ -9091,6 +9193,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The Euphrates flowed through it as did the river of God through Paradise.',
       },
       {
+        ref: 'SDP 54.1',
+        names: 'Babylon fell',
+        text: 'When Babylon fell, the principles by which she had controlled others were in turn applied to her.',
+      },
+      {
+        ref: 'SDP 63.2',
+        names: 'destruction of Babylon',
+        text: 'While details are omitted, true it is that for some reason the destruction of Babylon was delayed beyond the reign of Evil-merodach.',
+      },
+      {
         ref: 'SDP 65.2',
         names: 'fall of Babylon',
         text: 'and the everlasting gospel, the hour of God’s judgment, the fall of Babylon, and the destruction of those upon whom was found the mark',
@@ -9137,6 +9249,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'This had brought the Medes into contact with the Jews two centuries before the fall of Babylon.',
       },
       {
+        ref: 'SDP 78.1',
+        names: 'overthrow of Babylon',
+        text: 'The Persians at the time of the overthrow of Babylon were physically strong and rugged, due in great measure to the simplicity of their habits and their temperance in eating.',
+      },
+      {
         ref: 'SDP 90.2',
         names: 'The wings were shorn',
         text: 'The wings were shorn, and then Babylon was represented as it existed at the time of the vision, bereft of its strength, abandoned by',
@@ -9166,6 +9283,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'SDP 102.2',
+        names: 'Babylon fell',
+        text: 'Babylon fell because she imputed her power unto the gods.',
+      },
+      {
+        ref: 'SDP 104.1',
+        names: 'conquest of Babylon',
+        text: 'Years before this, the prophet Isaiah had said that Elam and Media would join forces in the conquest of Babylon.',
+      },
+      {
         ref: 'SDP 105.2',
         names: 'fall of Babylon',
         text: 'At the fall of Babylon one hundred and twenty provinces recognized the authority of Cyrus and Darius.',
@@ -9174,6 +9301,27 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 186.2',
         names: 'fall of Babylon',
         text: 'Moreover, the prophecies of Daniel concerning the rise and fall of Babylon, the conquests of Medo-Persia, and its subsequent fall and the rise of a third empire were explained.',
+      },
+      {
+        ref: 'SDP 202.1',
+        names: 'Babylon was overthrown',
+        text: 'When Babylon was overthrown and Medo-Persia was no more, Greece lived on in the minds of men.',
+        shares: ['babylon'],
+      },
+      {
+        ref: 'SSP 225.1',
+        names: 'Babylon was overthrown',
+        text: 'Babylon was overthrown; but her religious principles lived on, and, like the roots of a fallen tree, sent forth a cluster of new fruit-bearing branches.',
+      },
+      {
+        ref: 'SSP 303.1',
+        names: 'complete downfall',
+        text: 'Her treatment of the Jewish race, who for seventy years were held as slaves, was rewarded by the complete downfall of the kingdom.',
+      },
+      {
+        ref: 'SSP 313.1',
+        names: 'Babylon was overthrown',
+        text: 'As the ancient city of Babylon was overthrown because she forsook the way of life, so modern Babylon dies.',
       },
     ],
     context:
@@ -9406,6 +9554,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'house of God, B. C. 536 (Ezra 1:1-4); (2) The decree of Darius for the prosecution of that work, which had been hindered, B.',
       },
       {
+        ref: 'DAR 206.2',
+        names: 'Darius',
+        text: 'of Israel, and according to the commandment of Cyrus, and Darius, and Artaxerxes, king of Persia.”',
+      },
+      {
         ref: 'DAR 222.3',
         names: 'Darius Hystaspes',
         text: 'These were, (1) Cambyses, son of Cyrus; (2) Smerdis, an impostor; (3) Darius Hystaspes.',
@@ -9421,6 +9574,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
             era: 'BC',
           },
         },
+      },
+      {
+        ref: 'SDP 125.4',
+        names: 'Darius',
+        text: 'So it ceased unto the second year of the reign of Darius king of Persia.',
+      },
+      {
+        ref: 'SDP 126.2',
+        names: 'Darius',
+        text: 'Then Darius the king made a decree, and search was made in the house of the rolls, where the treasures were laid up in Babylon.',
       },
       {
         ref: 'SDP 166.2',
@@ -9443,9 +9606,29 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'When the decree of Darius was received, the accusers went with great speed to the Jewish leaders.',
       },
       {
+        ref: 'SDP 168.1',
+        names: 'Darius',
+        text: 'For thirty-six years-think of it, over a quarter of a century-Darius reigned, and Gabriel stood at his right hand to keep his heart tender',
+      },
+      {
+        ref: 'SDP 168.2',
+        names: 'Darius',
+        text: 'To the prophet Zechariah, in the days of Darius, was given a wonderful view of the future history of the people of God.',
+      },
+      {
+        ref: 'SDP 169.3',
+        names: 'Darius',
+        text: 'If we had lived in Babylon in the days of Darius, would he have hearkened?',
+      },
+      {
         ref: 'SDP 170.1',
         names: 'Darius',
         text: 'Zechariah saw these things in the days of Darius, king of Persia; and had the Jews come out of Babylon, and followed where God',
+      },
+      {
+        ref: 'SDP 170.3',
+        names: 'Darius',
+        text: 'The three kings who followed Cyrus were Cambyses, Pseudo-Smerdis, and Darius.',
       },
     ],
     context:
@@ -9736,6 +9919,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 176.3',
         names: 'Xerxes',
         text: 'even after the experience of the days of Esther and Xerxes there was little interest manifested in the rebuilding of Zion, and the company',
+      },
+      {
+        ref: 'SDP 180.1',
+        names: 'Ahasuerus',
+        text: 'oppression in the government are revealed in the decree of Ahasuerus in the days of Esther.',
       },
       {
         ref: 'SSP 225.1',
@@ -11000,6 +11188,21 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Darius Codomannus',
         text: 'The year 335 is set down as the first of Darius Codomannus, the last of the line of the old Persian kings.',
       },
+      {
+        ref: 'DAR 54.3',
+        names: 'Darius',
+        text: 'the fatal battle which decided the fate of the empire, Darius still endeavored to rally the shattered remnants of his army, and make a',
+      },
+      {
+        ref: 'DAR 55.2',
+        names: 'Darius',
+        text: 'When Darius fell, Alexander saw the field cleared of his last formidable foe.',
+      },
+      {
+        ref: 'SDP 107.1',
+        names: 'Darius',
+        text: 'No historian has ever given a more graphic account of the contest between the Greeks under Alexander the Great and the Persians under Darius.',
+      },
     ],
     context:
       'Darius III, called Codomannus, was the last king of the Achaemenid Persian empire. Raised to the throne by Bagoas, he soon had him poisoned. Alexander of Macedon defeated his armies at the Granicus, at Issus in 333 BC and at Gaugamela (Arbela) in 331 BC. He fled east and in 330 BC was murdered by his own satrap Bessus, after which Alexander claimed the Persian throne.',
@@ -11171,18 +11374,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'So the leopard is a beast of nature; but fitly to represent Grecia there is a departure from nature in respect to wings, and the number of heads.',
       },
       {
-        ref: 'DAR 128.3',
-        names: 'Greeks',
-        text: 'supposes the three kingdoms plucked up to have been the Greeks, the Lombards, and the Franks; and Sir Isaac Newton supposes they were the',
-        cites: 'Newton',
-      },
-      {
-        ref: 'DAR 135.3',
-        names: 'Greeks',
-        text: 'Listen again to Mosheim: “It is true that the Greeks who had received the decrees of the Council of Nicaea [that is, the Catholics]',
-        cites: 'Mosheim',
-      },
-      {
         ref: 'DAR 147.3',
         names: 'Grecia',
         text: 'Verse 21: “And the rough goat is the king [or kingdom] of Grecia.”',
@@ -11257,23 +11448,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Greeks',
         text: 'the fourth kingdom of Daniel was ‘the kingdom of the Greeks.’',
         cites: 'Josephus',
-      },
-      {
-        ref: 'DAR 212.3',
-        names: 'Greek',
-        text: 'as Hengstenberg (Christology, II, 321, 322) has shown, that the Greek translators thus understood it, but it is a sufficient objection to this that',
-        dated: {
-          words: '322',
-          year: {
-            year: 322,
-            era: 'BC',
-          },
-        },
-      },
-      {
-        ref: 'DAR 215.1',
-        names: 'Greek',
-        text: 'the River Hiddekel the Syriac understands the Euphrates; the Vulgate, Greek, and Arabic, the Tigris; hence Wintle concludes that the prophet had this vision',
       },
       {
         ref: 'DAR 220.4',
@@ -11435,11 +11609,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: '117 between the ram and the goat; between the Medo-Persian empire and the Greeks.',
       },
       {
-        ref: 'SDP 128.1',
-        names: 'Greek',
-        text: 'Messiah, in the Hebrew, and Christ, in the Greek, are the same as “anointed” in English.',
-      },
-      {
         ref: 'SDP 156.3',
         names: 'Greeks',
         text: 'The Jews at the time that the Greeks came to Christ had a similar experience to that of the companions of Daniel.',
@@ -11576,11 +11745,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'Greek teaching exalted nature; but the Son of God could not hear the voice of the Father in',
       },
       {
-        ref: 'SDP 192.1',
-        names: 'Greek',
-        text: 'Ptolemy Philadelphus founded the Alexandrian Library, and it was he who encouraged the translation of the Old Testament into Greek.',
-      },
-      {
         ref: 'SDP 192.2',
         names: 'Greece',
         text: 'The first verses in the history of Greece (Daniel 11:3-5) bring the student face to face with that country as an intellectual power, and',
@@ -11681,19 +11845,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The Greeks met him at the temple at the last great day of the feast; the thief hung beside him on Calvary; Simon of',
       },
       {
-        ref: 'SDP 218.2',
-        names: 'Greek',
-        text: 'Him, for with him and his followers there was neither “Greek nor Jew, circumcision nor uncircumcision, barbarian, Scythian, bond nor free, but Christ was',
-      },
-      {
         ref: 'SDP 221.1',
         names: 'Greece',
         text: 'Babylon, Persia, Greece, and Rome had attempted the overthrow of truth, but there had been a constantly increasing grandeur in place of defeat.',
-      },
-      {
-        ref: 'SDP 226.1',
-        names: 'Greeks',
-        text: 'Christianity on the throne of the Roman world; and the Greeks, who celebrate the festival of the imperial saint, seldom mention the name of',
       },
       {
         ref: 'SDP 228.1',
@@ -11724,11 +11878,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 242.1',
         names: 'Greek',
         text: '“thus saith the Lord,” and even professed Christians follow the Greek intellect, studying the philosophy themselves, and teaching it to their children, apparently unconscious',
-      },
-      {
-        ref: 'SDP 246.1',
-        names: 'Greek',
-        text: 'One of the greatest checks received by the papacy was due to the influx into Italy of Greek scholars, driven from Constantinople by the incoming Mohammedans.',
       },
       {
         ref: 'SDP 248.2',
@@ -11777,26 +11926,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Appian',
       },
       {
-        ref: 'SSP 163.2',
-        names: 'Greek',
-        text: 'all outward appearances, a reform over the apostasy of the Greek Catholics; but in the rejection of Christ, the Mohammedan had nothing in which',
-      },
-      {
         ref: 'SSP 168.1',
         names: 'Grecian',
         text: 'But they had underestimated the strength of the fortress, and were dismayed by the use of fire, recently introduced into Grecian warfare.',
-      },
-      {
-        ref: 'SSP 169.1',
-        names: 'Greeks',
-        text: 'unusually severe, and this, together with the aid rendered the Greeks by an army of Bulgarians, and the report of still stronger forces who',
-        shares: ['byzantine-empire'],
-      },
-      {
-        ref: 'SSP 171.2',
-        names: 'Greek',
-        text: 'Constantinople had numerous emperors, but the Greek government grew weaker, and the time of its destruction was stealthily approaching.',
-        cites: 'Gibbon',
       },
       {
         ref: 'SSP 225.1',
@@ -11827,11 +11959,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 244.3',
         names: 'Greece',
         text: 'on all sides by the concentrated iniquity of Babylon, Persia, Greece, and Rome.',
-      },
-      {
-        ref: 'SSP 284.1',
-        names: 'Greek',
-        text: 'and Assyria, known in the Hebrew as Megiddo, and in Greek as Armageddon.',
       },
       {
         ref: 'SSP 291.1',
