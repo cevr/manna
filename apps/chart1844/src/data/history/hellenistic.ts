@@ -518,11 +518,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
       },
       {
-        ref: 'DAR 238.2',
-        names: 'Egyptian war',
-        text: 'reason of his undertaking so dangerous a campaign as the Egyptian war.',
-      },
-      {
         ref: 'DAR 274.3',
         names: 'Ptolemies',
         text: 'Egypt, the land of the Pharaohs and the Ptolemies, would be a noble field for new triumphs.” — White’s History of France, p. 469.',
@@ -1613,7 +1608,14 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Haskell says that “Antiochus IV” proposed to unite with Philip V of Macedon against the young king of Egypt (SDP 206.1).',
+        reference:
+          'The king who made that agreement with Philip V about 203 BC was Antiochus III; Antiochus IV did not reign until 175 BC.',
+      },
+    ],
   },
   {
     id: 'philip-v',
@@ -1653,9 +1655,9 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         text: 'His first act was to provide against the threatened invasion of the two confederated kings, Philip and Antiochus.',
       },
       {
-        ref: 'SDP 184.3',
-        names: 'Philip, king of Macedon',
-        text: 'When twenty years of age, Philip, king of Macedon, died, leaving the government to Alexander.',
+        ref: 'SDP 200.1',
+        names: 'Philip',
+        text: 'hands of a child, Ptolemy Epiphanes, and when two men, Philip of Macedon and Antiochus of Syria, although jealous of each other, were willing',
       },
       {
         ref: 'SDP 206.1',
@@ -1932,21 +1934,9 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         text: 'king of Egypt was entrusted by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and experienced minister of that court',
       },
       {
-        ref: 'DAR 239.4',
-        names: 'Lepidus',
-        text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
-      },
-      {
-        ref: 'DAR 247.1',
-        names: 'Lepidus',
-        text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
-        shares: ['triumvirate'],
-      },
-      {
-        ref: 'SDP 213.2',
-        names: 'Lepidus',
-        text: 'Lepidus, one of the second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself',
-        shares: ['triumvirate'],
+        ref: 'SDP 206.2',
+        names: 'a Roman senator',
+        text: 'education of the heir to the throne was in the hand of a Roman senator, and a Roman army stood ready to defend the country against all attacks',
       },
     ],
     context:
@@ -2114,16 +2104,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 153.2',
         names: 'Antiochus',
         text: 'It has been an easy matter to show that the little horn does not denote Antiochus.',
-      },
-      {
-        ref: 'DAR 230.2',
-        names: 'Epiphanes',
-        text: 'their obedience, was at leisure for any enterprise, when young Epiphanes came to the throne of Egypt; and thinking this too good an opportunity',
-      },
-      {
-        ref: 'SDP 206.1',
-        names: 'Antiochus IV',
-        text: 'It was Antiochus IV who proposed to unite with Philip V of Macedon against the young king of Egypt when Rome interfered.',
       },
     ],
     context:
@@ -2681,11 +2661,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         names: 'Cæsar',
         text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
         cites: 'Justin',
-      },
-      {
-        ref: 'SSP 45.1',
-        names: 'Cæsar',
-        text: 'Cæsar ruled with unlimited power at Rome.',
       },
       {
         ref: 'SSP 228.1',
@@ -3278,6 +3253,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'DAR 238.2',
+        names: 'Egyptian war',
+        text: 'reason of his undertaking so dangerous a campaign as the Egyptian war.',
+      },
+      {
         ref: 'SDP 211.2',
         names: 'Ptolemy Dionysius',
         text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
@@ -3372,7 +3352,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 247.1',
         names: 'Lepidus',
         text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
-        shares: ['lepidus-guardian'],
       },
       {
         ref: 'DAR 659.3',
@@ -3383,7 +3362,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 213.2',
         names: 'Lepidus',
         text: 'Lepidus, one of the second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself',
-        shares: ['lepidus-guardian'],
       },
       {
         ref: 'SSP 227.3',
@@ -3517,6 +3495,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 248.3',
         names: 'Ambracia',
         text: '2, B. C. 31, at the mouth of the gulf of Ambracia, near the city of Actium.',
+      },
+      {
+        ref: 'DAR 249.3',
+        names: 'withdrew from the battle',
+        text: 'First, Cleopatra, as already described, suddenly withdrew from the battle, taking sixty ships of the line with her.',
       },
       {
         ref: 'SDP 227.2',

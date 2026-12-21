@@ -1857,7 +1857,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The rough goat and its great and four horns',
     links: ['goat'],
-    refs: ['DAR 147.3', 'DAR 148.1', 'DAR 148.4', 'SDP 106.2'],
+    refs: ['DAR 147.3', 'DAR 148.1', 'DAR 148.4', 'DAR 148.5', 'SDP 106.2'],
   },
   {
     verse: {
@@ -1975,7 +1975,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The daily taken away',
     links: ['little-horn-rome', 'the-daily'],
-    refs: ['DAR 155.1', 'DAR 155.2', 'SDP 112.1'],
+    refs: ['DAR 155.1', 'DAR 155.2', 'DAR 155.3', 'SDP 112.1'],
   },
   {
     verse: {
@@ -2273,10 +2273,12 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 196.2',
       'DAR 197.1',
       'DAR 197.2',
+      'DAR 198.1',
       'DAR 198.2',
       'DAR 199.1',
       'DAR 199.3',
       'DAR 199.4',
+      'DAR 200.2',
       'DAR 200.4',
       'DAR 205.1',
       'DAR 205.2',
@@ -4186,7 +4188,15 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The third seal: the black horse',
     links: ['seven-seals'],
-    refs: ['DAR 405.2', 'DAR 405.3', 'DAR 406.1', 'DAR 407.2', 'DAR 407.3', 'SSP 115.2'],
+    refs: [
+      'DAR 405.2',
+      'DAR 405.3',
+      'DAR 406.1',
+      'DAR 407.2',
+      'DAR 407.3',
+      'DAR 407.5',
+      'SSP 115.2',
+    ],
   },
   {
     verse: {
@@ -4341,6 +4351,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 425.3',
       'DAR 425.4',
       'DAR 425.5',
+      'DAR 426.1',
       'DAR 428.1',
       'DAR 428.3',
       'SSP 124.2',
@@ -4848,6 +4859,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     symbol: 'Woe, woe, woe',
     links: ['woe-angel'],
     refs: [
+      'SSP 160.3',
       'MWV2 115.3',
       'MWV2 115.4',
       'SOT1 268.4',
@@ -6498,6 +6510,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 527.4',
       'DAR 528.1',
       'DAR 528.2',
+      'DAR 528.3',
       'DAR 529.1',
       'DAR 529.3',
       'DAR 529.6',

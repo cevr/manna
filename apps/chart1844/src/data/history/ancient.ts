@@ -1006,6 +1006,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The most magnificent specimens that the world afforded had been transplanted into the Babylonian gardens.',
       },
       {
+        ref: 'SDP 53.2',
+        names: 'decline of the empire',
+        text: 'In his former dream he was shown the shortness of his kingdom and given proof of the decline of the empire.',
+      },
+      {
         ref: 'SDP 54.1',
         names: 'Babylon',
         text: 'When Daniel realized the true significance of the dream, and foresaw the humiliation of the king of Babylon, “his thoughts troubled him.”',
@@ -1064,6 +1069,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 62.2',
         names: 'Babylon',
         text: 'The study of the book of Daniel demands, therefore, that we take time to trace the history of Babylon as a nation.',
+      },
+      {
+        ref: 'SDP 62.3',
+        names: 'the empire',
+        text: 'From a worldly point of view, his had been a long and prosperous reign, and at its close there were no signs of weakening in the empire.',
       },
       {
         ref: 'SDP 63.1',
@@ -2075,6 +2085,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
+        ref: 'DAR 57.1',
+        names: 'this empire',
+        text: 'At the opening of the Christian era, this empire took in the whole south of Europe, France, England, the greater part of the Netherlands, Switzerland, and the south',
+      },
+      {
         ref: 'DAR 57.2',
         names: 'Romans',
         text: '“The empire of the Romans filled the world.',
@@ -2276,16 +2291,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'all of high treason; and truly the chief men of Rome were suspected at this very time of carrying on a treasonable correspondence with',
       },
       {
-        ref: 'DAR 134.1',
-        names: 'Roman',
-        text: 'persecutors of the Catholics; in Sardinia and Corsica, under the Roman Episcopate, we may presume, as well as in Africa.”',
-      },
-      {
-        ref: 'DAR 134.3',
-        names: 'Rome',
-        text: 'He says: “Princes whom these stormy times often shook upon their thrones, offered their protection if Rome would in its turn support them.',
-      },
-      {
         ref: 'DAR 135.1',
         names: 'Rome',
         text: 'The Vandals fell before the victorious arms of Belisarius in 534; and the Goths, retiring, left him in undisputed possession of Rome in 538.',
@@ -2294,16 +2299,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.4',
         names: 'Roman',
         text: 'enumerations of the ten kingdoms which rose out of the Roman empire, varying the second list from the first according to the changes which',
-      },
-      {
-        ref: 'DAR 136.3',
-        names: 'Rome',
-        text: 'To none can this apply so well or so fully as to the popes of Rome.',
-      },
-      {
-        ref: 'DAR 137.2',
-        names: 'Rome',
-        text: 'the gospel, and opposing the corruptions of the Church of Rome.',
       },
       {
         ref: 'DAR 140.2',
@@ -2651,6 +2646,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Tacitus',
       },
       {
+        ref: 'DAR 243.1',
+        names: 'possession of the empire',
+        text: 'appeared dead; and Caligula was preparing with a numerous escort to take possession of the empire, when his sudden revival threw them into consternation.',
+      },
+      {
         ref: 'DAR 244.2',
         names: 'Roman',
         text: 'prophecy from the 14th verse; and that this is the Roman power is shown beyond controversy in the fulfillment of the prophecy in three',
@@ -2782,11 +2782,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'D. 496, the French and other 256 nations of Western Rome were pagan; but subsequently to that event, the efforts to convert idolaters to',
       },
       {
-        ref: 'DAR 256.3',
-        names: 'Rome',
-        text: 'The condition of the See of Rome was also peculiar at this time.',
-      },
-      {
         ref: 'DAR 256.4',
         names: 'Rome',
         text: 'to commence open hostilities in behalf of their master at Rome.',
@@ -2795,16 +2790,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 258.2',
         names: 'Rome',
         text: 'is pouring down upon the nominally Christian empire of Western Rome, triumphing everywhere, and its triumphs everywhere distinguished by the most savage cruelty.',
-      },
-      {
-        ref: 'DAR 258.4',
-        names: 'Rome',
-        text: 'that on suspicion that the interests of the See of Rome demand it, they excommunicate the emperor.',
-      },
-      {
-        ref: 'DAR 259.3',
-        names: 'Rome',
-        text: 'the contest which had long existed between the sees of Rome and Constantinople as to which should have the precedency, by giving the preference',
       },
       {
         ref: 'DAR 260.1',
@@ -2819,11 +2804,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The preamble of the 9th states that “as the elder Rome was the founder of the laws, so was it not to be questioned',
       },
       {
-        ref: 'DAR 261.1',
-        names: 'Roman',
-        text: 'close of the sixth century, John of Constantinople denied the Roman supremacy, and assumed for himself the title of universal bishop; whereupon, Gregory the',
-      },
-      {
         ref: 'DAR 261.2',
         names: 'Rome',
         text: 'decree could not at once be carried into effect; for Rome and Italy were held by the Ostrogoths, who were Arians in faith, and',
@@ -2832,21 +2812,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 262.1',
         names: 'Rome',
         text: 'Belisarius entered Rome Dec.',
-      },
-      {
-        ref: 'DAR 264.2',
-        names: 'Rome',
-        text: 'the end should come, this power which the Church of Rome had possessed to punish heretics, which had been the cause of so much',
-      },
-      {
-        ref: 'DAR 275.1',
-        names: 'Rome',
-        text: 'the end, occurred on the 10th of February, 1798, when Rome fell into the hands of Berthier, the general of the French.',
-      },
-      {
-        ref: 'DAR 284.1',
-        names: 'Rome',
-        text: 'of stripping the pope of his temporal power, and making Rome the capital of the nation.',
       },
       {
         ref: 'DAR 336.1',
@@ -2870,16 +2835,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
-        ref: 'DAR 412.2',
-        names: 'Rome',
-        text: 'Thus the Church of Rome, which then molded the sentiment of the principal nations 413 of the earth, spared no pains to make her victims an abhorring unto all flesh.',
-      },
-      {
-        ref: 'DAR 413.2',
-        names: 'Romish',
-        text: 'Not a few terrible outbursts of Romish hate and persecution were yet to be felt by the church.',
-      },
-      {
         ref: 'DAR 454.3',
         names: 'Roman',
         text: 'and 7, commencing with the breaking up of the old Roman empire into its ten divisions, of which, in the first four trumpets, we',
@@ -2888,6 +2843,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 455.5',
         names: 'Rome',
         text: 'The first sore and heavy judgment which fell on Western Rome in its downward course, was the war with the Goths under Alaric, who opened the way for later inroads.',
+      },
+      {
+        ref: 'DAR 455.6',
+        names: 'citizens of the empire',
+        text: 'both city and country; and “blood,” from the terrible slaughter of the citizens of the empire by the bold and intrepid warriors.',
       },
       {
         ref: 'DAR 455.7',
@@ -2943,6 +2903,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 461.3',
         names: 'Roman',
         text: 'the desolating wars and furious invasions of Attila against the Roman power, which he carried on at the head of his hordes of Huns.',
+      },
+      {
+        ref: 'DAR 461.4',
+        names: 'the empire',
+        text: 'He came from the East gathering his Huns, and poured them down, as we shall see, with the rapidity of a flashing meteor, suddenly on the empire.',
+      },
+      {
+        ref: 'DAR 461.6',
+        names: 'the empire',
+        text: 'language used was such as had reference to the 462 portion of the empire that would be particularly affected by the hostile invasion, then we may suppose that',
       },
       {
         ref: 'DAR 462.4',
@@ -3082,16 +3052,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Elliott',
       },
       {
-        ref: 'DAR 487.3',
-        names: 'Roman',
-        text: 'of departed saints), fornications, and thefts, in countries where the Roman religion has prevailed, there has been no lack.',
-      },
-      {
-        ref: 'DAR 504.2',
-        names: 'Roman',
-        text: '(See chapter 17:18: “And the woman which thou sawest is that great city which reigneth over the kings [kingdoms] of the earth.”) That city is the papal Roman power.',
-      },
-      {
         ref: 'DAR 509.7',
         names: 'Rome',
         text: '“A great red dragon,” pagan Rome.',
@@ -3212,44 +3172,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The dragon, the first link in this chain of prophecy, was a relentless persecutor of the church of God.',
       },
       {
-        ref: 'DAR 542.1',
-        names: 'Rome',
-        text: 'There is nothing imaginary in the statement that the creed-power is now beginning to prohibit the Bible as really as Rome did, though in a subtler way.”',
-      },
-      {
-        ref: 'DAR 547.4',
-        names: 'Rome',
-        text: 'Was not this the way things went with Rome?',
-      },
-      {
-        ref: 'DAR 553.1',
-        names: 'Rome',
-        text: 'revised edition of that law, emanating from the pope of Rome, and expressing his will.',
-      },
-      {
-        ref: 'DAR 561.1',
-        names: 'Rome',
-        text: 'Their course is attributable to an error unwittingly received from the Church of Rome, not to an act of worship rendered to it.',
-      },
-      {
-        ref: 'DAR 572.1',
-        names: 'Rome',
-        text: 'So said Rome in its palmiest days of dungeons, stakes, and blood; so she would say to-day had she the power; and so apostatized',
-      },
-      {
         ref: 'DAR 588.2',
         names: 'Romans',
         text: 'To the Romans he wrote, directing their minds forward to a day when God should judge the secrets of men by Jesus Christ.',
-      },
-      {
-        ref: 'DAR 595.2',
-        names: 'Rome',
-        text: 'English and American publications on this doctrine have been sent to Holland, Germany, India, Ireland, Constantinople, Rome, and to nearly every missionary station on the globe.',
-      },
-      {
-        ref: 'DAR 601.3',
-        names: 'Romish',
-        text: 'present generation, it follows, if no other church but the Romish is included in Babylon, that the people 602 of God, as a body',
       },
       {
         ref: 'DAR 602.1',
@@ -3270,32 +3195,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 603.3',
         names: 'Rome',
         text: 'Were the city of Rome the Babylon of the Apocalypse, what nonsense should we have in chapter 18:1-4; for in this case the fall',
-      },
-      {
-        ref: 'DAR 604.1',
-        names: 'Romish',
-        text: 'the form of a dragon; the second is the great Romish apostasy, symbolized by the beast; and the third is the daughters, or descendants',
-      },
-      {
-        ref: 'DAR 605.1',
-        names: 'Rome',
-        text: 'Rome, having the power, destroyed vast multitudes of those whom she adjudged heretics.',
-      },
-      {
-        ref: 'DAR 605.2',
-        names: 'Romish',
-        text: 'how many in the Protestant church, in imitation of the Romish, adopt the title of “Reverend,” which in our version of the Scriptures is',
-        shares: ['papacy'],
-      },
-      {
-        ref: 'DAR 608.2',
-        names: 'Rome',
-        text: 'birds; but such is not at all the result to Rome of the loss of civil power.',
-      },
-      {
-        ref: 'DAR 646.1',
-        names: 'Rome',
-        text: 'The seat of the beast is wherever the papal See is located, which has been thus far, and without doubt will continue to be, the city of Rome.',
       },
       {
         ref: 'DAR 657.3',
@@ -3328,21 +3227,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The Ten Horns. — On this subject, see remarks on Daniel 7:8, where they are shown to represent the ten kingdoms 661 that arose out of the Roman empire.',
       },
       {
-        ref: 'DAR 664.2',
-        names: 'Roman',
-        text: 'The Lutheran, the Presbyterian, and the Episcopalian churches are all branches of the [Roman] Catholic.',
-      },
-      {
-        ref: 'DAR 664.3',
-        names: 'Rome',
-        text: 'legitimate daughters of that mother of harlots, the Church of Rome.”',
-      },
-      {
-        ref: 'DAR 730.5',
-        names: 'Rome',
-        text: 'The despotic and arrogant pretensions of Rome have reached in our days their highest pitch, and we are consequently more than ever called upon',
-      },
-      {
         ref: 'DAR 737.3',
         names: 'Rome',
         text: '3 — The Ten Divisions of Rome',
@@ -3357,16 +3241,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Roman',
         text: 'Machiavelli, the historian of Florence, writing simply as a historian, names the Huns as one of the nations principally concerned in the breaking up of the Roman empire.',
         cites: 'Machiavelli',
-      },
-      {
-        ref: 'DAR 738.4',
-        names: 'Romish',
-        text: 'although he continued his vehement attacks upon vital points of Romish doctrine, he escaped the fate of others similarly accused; but over forty years',
-      },
-      {
-        ref: 'DAR 741.3',
-        names: 'Rome',
-        text: 'Being sent on an errand to Rome, the impression was deepened, and when the pope issued his famous bull granting the sale of indulgences',
       },
       {
         ref: 'SDP 35.2',
@@ -3429,11 +3303,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 95.3',
         names: 'Rome',
         text: '96 Rome in the days of Christ was the center of the world.',
-      },
-      {
-        ref: 'SDP 96.1',
-        names: 'Rome',
-        text: 'Kings rose and fell at the dictates of Rome.',
       },
       {
         ref: 'SDP 97.3',
@@ -3692,6 +3561,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'After centuries of strife and turmoil, wars, bloodshed, and oppression, the world lay passive at the feet of the Roman emperor.',
       },
       {
+        ref: 'SDP 214.3',
+        names: 'rest of the empire',
+        text: 'But the rest of the empire slept on unconscious of his nearness.',
+      },
+      {
         ref: 'SDP 216.1',
         names: 'Rome',
         text: 'a temporal king, one who should break the yoke of Rome and establish for them a separate kingdom.',
@@ -3803,23 +3677,8 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SDP 235.2',
-        names: 'Rome',
-        text: 'As those kingdoms grew in power, so papal Rome grew in power.',
-      },
-      {
-        ref: 'SDP 236.2',
-        names: 'Rome',
-        text: 'Kings upon their thrones were compelled to recognize the superior authority of the power of Rome, and failure to do so meant the removal of their crowns.',
-      },
-      {
-        ref: 'SDP 239.2',
-        names: 'Rome',
-        text: 'monasteries, and the spark there kindled, lighted a fire which Rome was unable to extinguish.',
-      },
-      {
-        ref: 'SDP 239.3',
-        names: 'Rome',
-        text: 'Rome retreated into narrower and still narrower bounds, not before the sword, but before the onward march of truth.',
+        names: 'pagan Roman government',
+        text: 'The seat of the pagan Roman government was removed to Constantinople, MarginEzra 7:11-26.',
       },
       {
         ref: 'SDP 248.2',
@@ -3870,11 +3729,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 55.2',
         names: 'Roman',
         text: 'fifth centuries, and for “Balac” is read “Constantine,” or “the Roman Emperor,” the exact history of the church is portrayed.',
-      },
-      {
-        ref: 'SSP 62.1',
-        names: 'Rome',
-        text: 'Not only kings on their thrones, but every private individual in his own home, was amenable to the power of Rome.',
       },
       {
         ref: 'SSP 148.2',
@@ -4024,11 +3878,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'This power was established in Rome in 538 a. d. on the ruins of the Western Empire, and continued until 1798 a. d.',
       },
       {
-        ref: 'SSP 201.2',
-        names: 'Roman',
-        text: 'most closely to the truths developed in the withdrawal from Roman tyranny, have taken the lead in the work of education, in invention, in',
-      },
-      {
         ref: 'SSP 210.2',
         names: 'Roman',
         text: 'for a mighty Prince who would deliver them from the Roman yoke.',
@@ -4099,21 +3948,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'When unable to check the onward march of freedom, as it was started in America, the more wary plans, which had been combined in Rome, were introduced into America.',
       },
       {
-        ref: 'SSP 239.2',
-        names: 'Rome',
-        text: 'Wall Street dictates to thousands; and the masses pay their Peter’s pence to the moneyed classes as surely as it was ever exacted in Rome.',
-      },
-      {
-        ref: 'SSP 240.1',
-        names: 'Rome',
-        text: 'The professed Protestant nation is imitating the papal power of Rome, thus forming the image to the beast.',
-      },
-      {
-        ref: 'SSP 241.1',
-        names: 'Rome',
-        text: 'the Babylon, which swayed the world from her seat at Rome.',
-      },
-      {
         ref: 'SSP 242.2',
         names: 'Rome',
         text: 'truly as the enrollment of Augustus Cæsar, the taxgatherer of Rome, brought the parents of Jesus to the attention of the nation.',
@@ -4132,11 +3966,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 283.2',
         names: 'Rome',
         text: 'The principles which made Rome the most oppressive government, are revived and strengthened.',
-      },
-      {
-        ref: 'SSP 293.1',
-        names: 'Rome',
-        text: '294 whore, from her capital at Rome, the seven hilled city, controlled the nations of Europe.',
       },
       {
         ref: 'SSP 295.1',
@@ -4159,44 +3988,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'Rome, as a pagan nation, often shed blood; all the universal',
       },
       {
+        ref: 'SSP 298.1',
+        names: 'the empire',
+        text: 'the first five heads, paganism was the prevailing element; in the sixth, the empire, it was still the ruling principle; during the papacy, the seventh, it disappeared to',
+      },
+      {
         ref: 'SSP 300.1',
         names: 'Rome',
         text: 'church that was once pure, united with the government of Rome, and was known as the papacy, God called her Babylon the Great, the',
-      },
-      {
-        ref: 'SSP 304.3',
-        names: 'Roman',
-        text: 'The Roman See gained power gradually.',
-      },
-      {
-        ref: 'SSP 305.1',
-        names: 'Rome',
-        text: 'they were, at the feet of the high priest of Rome.”',
-      },
-      {
-        ref: 'SSP 305.2',
-        names: 'Rome',
-        text: 'For years England, as a government, paid to Rome a tribute of a thousand marks.',
-      },
-      {
-        ref: 'SSP 306.1',
-        names: 'Rome',
-        text: 'The treatment of Columbus by the Spanish government, one of the daughters of Rome, is an illustration of the tyranny exercised over body and mind.',
-      },
-      {
-        ref: 'SSP 306.2',
-        names: 'Rome',
-        text: 'The messages sent to Babylon, the city, concerning its overthrow, were repeated to Rome in the person of the martyrs.',
-      },
-      {
-        ref: 'SSP 307.2',
-        names: 'Rome',
-        text: 'The hatred which Europe once manifested toward the central ecclesiastical power is fast disappearing; and before the outpouring of the plagues, there will be general agreement to exalt Rome.',
-      },
-      {
-        ref: 'SSP 309.2',
-        names: 'Rome',
-        text: 'What Rome of the Middle Ages accomplished under the cover of darkness, modern Babylon will repeat in the full blaze of intellectual life.',
       },
       {
         ref: 'SSP 321.2',
@@ -4230,6 +4029,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The first sore and heavy judgment which fell on western Rome in its downward course, was the war with the Goths under Alaric, styled by himself, “the scourge of God.”',
       },
       {
+        ref: 'SSTR 5.1',
+        names: 'citizens of the empire',
+        text: 'of both city and country; “blood,” from the terrible slaughter of the citizens of the empire by the bold and intrepid warriors, “were cast upon the earth.',
+      },
+      {
         ref: 'SSTR 5.2',
         names: 'Rome',
         text: 'to the courts of Arcadius and Honorius, (of Constantinople and Rome,) till he declared and executed his resolution of invading the dominions of the',
@@ -4256,6 +4060,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 8.1',
         names: 'Rome',
         text: 'Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the approaching calamities, enjoyed a state of quiet and prosperity, which',
+      },
+      {
+        ref: 'SSTR 9.1',
+        names: 'invasion of the empire',
+        text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
       },
       {
         ref: 'SSTR 9.3',
@@ -4537,6 +4346,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The first sore and heavy judgment which fell on western Rome in its downward course, was the war with the Goths under Alaric, styled by himself “the scourge of God.”',
       },
       {
+        ref: 'PREX2 136.1',
+        names: 'citizens of the empire',
+        text: 'of both city and country; “blood,” from the terrible slaughter of the citizens of the empire by the bold and intrepid warriors, “were cast upon the earth.',
+      },
+      {
         ref: 'PREX2 136.2',
         names: 'Rome',
         text: 'to the courts of Arcadius and Honorius, (of Constantinople and Rome,) till he declared and executed his resolution of invading the dominions of the',
@@ -4563,6 +4377,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 139.1',
         names: 'Rome',
         text: 'Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the approaching calamities, enjoyed a state of quiet and prosperity, which',
+      },
+      {
+        ref: 'PREX2 140.1',
+        names: 'invasion of the empire',
+        text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
       },
       {
         ref: 'PREX2 140.3',
@@ -4835,11 +4654,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'After the downfall of Pagan Rome, and the rise of the anti-Christians abomination, Mahomet promulgated a religion which evidently came from the bottomless pit',
       },
       {
-        ref: 'MWV2 117.4',
-        names: 'Rome',
-        text: 'By those men having not the seal of God, etc., I understand the anti-Christian church, or Papal Rome.',
-      },
-      {
         ref: 'PSC 146.3',
         names: 'Roman',
         text: 'four years, Christians suffered every indignity and torment, throughout the Roman empire, which ingenious cruelty could invent.',
@@ -4880,29 +4694,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The judgments sent on the Roman earth during the reign of popery, are represented as being by the authority of the two witnesses.',
       },
       {
-        ref: 'PSC 163.3',
-        names: 'little horn',
-        text: 'the end of that same period the power of the little horn is to be broken.',
-      },
-      {
         ref: 'PSC 166.1',
         names: 'Roman',
         text: '“And they that dwell on the earth (the Roman earth) shall rejoice over them, and make merry, and shall send gifts one to another',
       },
       {
-        ref: 'PSC 167.1',
-        names: 'Rome',
-        text: 'In 1798, Rome was taken by the French, the pope deposed, and carried away captive to France, where he died in exile the next year.',
-      },
-      {
         ref: 'PSC 168.2',
         names: 'Roman',
         text: '(Roman earth.)',
-      },
-      {
-        ref: 'APEC 114.4',
-        names: 'Rome',
-        text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
       },
       {
         ref: 'HST August 1,  1840, page 70.8',
@@ -5358,11 +5157,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the Eastern empire.',
       },
       {
-        ref: 'SOT1 269.2',
-        names: 'Romans',
-        text: 'pope conferred on Charlemagne the title of emperor of the Romans.—That title was again transferred from the king of France to the emperor of',
-      },
-      {
         ref: 'SOT1 269.3',
         names: 'Rome',
         text: 'There was no longer an emperor in Rome to hinder or restrain the ascendancy of the pope.—He that previously letted (or hindered) was taken',
@@ -5530,11 +5324,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'some surprise may be excited by the escape of the Roman empire, whose relics, at the time of the Mogul invasion, were dismembered by',
       },
       {
-        ref: 'SOT1 320.2',
-        names: 'Rome',
-        text: 'bushel of oats on the altar of St. Peter’s at Rome.”*',
-      },
-      {
         ref: 'SOT1 325.2',
         names: 'Roman',
         text: 'In each of these instances, as we have previously seen, the Roman empire was partially destroyed ; and under the fourth trumpet the western empire was extinguished.',
@@ -5548,11 +5337,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 327.2',
         names: 'Roman',
         text: 'for taking Constantinople, and subverting the last remains of the Roman empire—that the short period of twenty years alone intervened from the first Turkish',
-      },
-      {
-        ref: 'SOT1 328.2',
-        names: 'Rome',
-        text: 'feed his horse on the altar of St. Peter at Rome.',
       },
       {
         ref: 'SOT1 328.3',
@@ -5658,34 +5442,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         shares: ['byzantine-empire'],
       },
       {
-        ref: 'SOT1 356.2',
-        names: 'Rome',
-        text: 'that reigned, throughout the fifteenth century, in the church of Rome, or among all the nations of western and northern Europe, yet he could',
-      },
-      {
         ref: 'SOT1 357.3',
         names: 'Roman',
         text: 'It is the remarkable testimony of the same Roman',
-      },
-      {
-        ref: 'SOT1 357.4',
-        names: 'Rome',
-        text: 'the affairs which are commonly carried to the court of Rome, as the canonization of saints, the privileges of monasteries, the affairs of religious',
-      },
-      {
-        ref: 'SOT1 359.3',
-        names: 'Rome',
-        text: 'others the famous Savanavola, had the courage to declare, that Rome was become the image of Babylon; and this notion was adopted by multitudes',
-      },
-      {
-        ref: 'SOT1 359.4',
-        names: 'Roman',
-        text: 'The additions that were made to the Roman ritual, re-lating to the worship of the Virgin Mary, public and private prayers, the traffic of',
-      },
-      {
-        ref: 'SOT1 361.2',
-        names: 'Rome',
-        text: 'from which neither the first nor yet the second woe deterred the church of Rome.',
       },
       {
         ref: 'SOT1 361.3',
@@ -6047,98 +5806,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
         cites: 'Rawlinson’s',
       },
-      {
-        ref: 'DAR 48.3',
-        names: 'Cyaxeres',
-        text: 'Cyaxeres, king of the Medes, who is called “Darius” in Daniel 5:31, summoned to his aid his nephew, Cyrus, of the Persian line, in his efforts against the Babylonians.',
-      },
-      {
-        ref: 'DAR 107.1',
-        names: 'Darius',
-        text: 'Darius set over the kingdom a hundred and twenty princes, there being, as is supposed, at that time a hundred and twenty provinces in',
-      },
-      {
-        ref: 'DAR 183.2',
-        names: 'Darius',
-        text: 'In the same year, which was also the first of Darius, the events narrated in this chapter occurred.',
-      },
-      {
-        ref: 'DAR 213.2',
-        names: 'Darius',
-        text: 'Daniel respecting the seventy weeks, in the first year of Darius, B. C. 538, as recorded in chapter 9.',
-        dated: {
-          words: 'B. C. 538',
-          year: {
-            year: 538,
-            era: 'BC',
-          },
-        },
-      },
-      {
-        ref: 'DAR 222.3',
-        names: 'Darius',
-        text: 'The angel, after stating that he stood, in the first year of Darius, to confirm and strengthen him, turns his attention to the future.',
-      },
-      {
-        ref: 'SDP 75.1',
-        names: 'Darius',
-        text: '“In that night was Belshazzar slain,” and the kingdom was given to Darius, the aged king of the Medes.',
-      },
-      {
-        ref: 'SDP 78.1',
-        names: 'Darius',
-        text: 'is given in verse I of the sixth chapter, for Darius immediately placed one hundred and twenty princes over the one hundred and twenty',
-      },
-      {
-        ref: 'SDP 81.2',
-        names: 'Darius',
-        text: 'Because Daniel did guard the king’s interests, Darius was about to set him over the whole realm.',
-      },
-      {
-        ref: 'SDP 82.1',
-        names: 'Darius',
-        text: 'With manifest respect for the king, and with words which flattered him, a committee of the princes waited upon Darius.',
-      },
-      {
-        ref: 'SDP 82.2',
-        names: 'Darius',
-        text: 'It exalted Darius above all earthly monarchs, and attempted to place him above God.',
-      },
-      {
-        ref: 'SDP 84.2',
-        names: 'Darius',
-        text: '85 flashed across the mind of Darius.',
-      },
-      {
-        ref: 'SDP 85.2',
-        names: 'Darius',
-        text: 'Daniel and Darius met at the mouth of the lions’ den, but there was not another man in the realm so fitted to go inside as this same Daniel.',
-      },
-      {
-        ref: 'SDP 86.4',
-        names: 'Darius',
-        text: 'Darius had his belief in God confirmed; and Cyrus had received a lesson he could not',
-      },
-      {
-        ref: 'SDP 87.1',
-        names: 'Darius',
-        text: 'Darius published to “all people, nations, and languages, that dwell in all the earth,” “that in every dominion of my kingdom men tremble and fear before the God of Daniel.”',
-      },
-      {
-        ref: 'SDP 104.1',
-        names: 'Darius',
-        text: '105 and Darius, her downfall was so imminent that in this vision the history of nations begins with the rising kingdom of the Medes and Persians.',
-      },
-      {
-        ref: 'SDP 105.2',
-        names: 'Darius',
-        text: 'At the fall of Babylon one hundred and twenty provinces recognized the authority of Cyrus and Darius.',
-      },
-      {
-        ref: 'SDP 118.1',
-        names: 'Darius',
-        text: 'By Darius, Daniel had been made chief president, and occupied a position in Babylon next to Cyrus, the associate of Darius.',
-      },
     ],
     context:
       'Cyaxares was king of the Medes who made them a great power, reorganizing their army. Allied with Babylon he destroyed Nineveh in 612 BC and divided the Assyrian empire with Nabopolassar. He fought a long war with Lydia, ended in 585 BC by the eclipse that halted the battle of the Halys. The Greek writer Xenophon also names a later Cyaxares, son of Astyages, whom some identify with Darius the Mede.',
@@ -6165,9 +5832,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
     differs: [
       {
         pioneer:
-          'Smith dates the first year of Darius the Mede, whom he takes for a second Cyaxares, to 538 B. C. (DAR 213.2).',
+          'Smith gives the name Cyaxeres also to the king of the Medes who made war on Babylon with his nephew Cyrus, “who is called ‘Darius’ in Daniel 5:31” (DAR 48.3).',
         reference:
-          'The Cyaxares of history reigned about 625 to 585 BC; the second Cyaxares is known from Xenophon alone, and Babylon fell in 539 BC.',
+          'The Cyaxares of history reigned about 625 to 585 BC, and Babylon fell in 539 BC; a later Cyaxares, uncle of Cyrus, is known from Xenophon alone.',
       },
     ],
   },
@@ -7337,6 +7004,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 125.3',
         names: 'burned by Nebuchadnezzar',
         text: 'The site of Solomon’s temple, which had been burned by Nebuchadnezzar, was hidden by rubbish, the accumulation of nearly seventy years.',
+      },
+      {
+        ref: 'SDP 190.1',
+        names: 'siege of Jerusalem',
+        text: 'They had been warned against fleeing to Egypt for protection in the days of Nebuchadnezzar at the siege of Jerusalem.',
       },
     ],
     context:
@@ -8523,6 +8195,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'Grecia lay west of Persia.',
       },
       {
+        ref: 'DAR 148.5',
+        names: 'Persian empire',
+        text: 'Verses 6 and 7 give a concise account of the overthrow of the Persian empire by Alexander.',
+      },
+      {
         ref: 'DAR 149.1',
         names: 'Persian',
         text: 'utmost extent in which it was ever possessed by the Persian kings.”',
@@ -9172,11 +8849,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         shares: ['babylon'],
       },
       {
-        ref: 'DAR 215.1',
-        names: 'Euphrates',
-        text: 'By the River Hiddekel the Syriac understands the Euphrates; the Vulgate, Greek, and Arabic, the Tigris; hence Wintle concludes that the prophet had this',
-      },
-      {
         ref: 'DAR 647.2',
         names: 'Cyrus, without difficulty',
         text: 'Cyrus, without difficulty, turned the whole river from its channel at his siege of Babylon; and notwithstanding the numerous wars that have been carried',
@@ -9344,7 +9016,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
   },
   {
     id: 'darius-the-mede',
-    name: 'Darius the Mede (Cyaxares II)',
+    name: 'Darius the Mede',
     kind: 'reign',
     when: {
       from: {
@@ -9358,6 +9030,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       circa: true,
     },
     mentions: [
+      {
+        ref: 'DAR 48.3',
+        names: 'Cyaxeres',
+        text: 'Cyaxeres, king of the Medes, who is called “Darius” in Daniel 5:31, summoned to his aid his nephew, Cyrus, of the Persian line, in his efforts against the Babylonians.',
+      },
       {
         ref: 'DAR 50.2',
         names: 'Darius the Median',
@@ -9381,14 +9058,101 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'DAR 107.1',
+        names: 'Darius',
+        text: 'Darius set over the kingdom a hundred and twenty princes, there being, as is supposed, at that time a hundred and twenty provinces in',
+      },
+      {
+        ref: 'DAR 183.2',
+        names: 'Darius',
+        text: 'In the same year, which was also the first of Darius, the events narrated in this chapter occurred.',
+      },
+      {
+        ref: 'DAR 213.2',
+        names: 'Darius',
+        text: 'Daniel respecting the seventy weeks, in the first year of Darius, B. C. 538, as recorded in chapter 9.',
+        dated: {
+          words: 'B. C. 538',
+          year: {
+            year: 538,
+            era: 'BC',
+          },
+        },
+      },
+      {
+        ref: 'DAR 222.3',
+        names: 'Darius',
+        text: 'The angel, after stating that he stood, in the first year of Darius, to confirm and strengthen him, turns his attention to the future.',
+      },
+      {
+        ref: 'SDP 75.1',
+        names: 'Darius',
+        text: '“In that night was Belshazzar slain,” and the kingdom was given to Darius, the aged king of the Medes.',
+      },
+      {
         ref: 'SDP 77.1',
         names: 'Darius the Mede',
         text: 'to the Medes, of whom Darius, known in history as Darius the Mede, a man of sixty-two years, is king.',
       },
       {
+        ref: 'SDP 78.1',
+        names: 'Darius',
+        text: 'is given in verse I of the sixth chapter, for Darius immediately placed one hundred and twenty princes over the one hundred and twenty',
+      },
+      {
+        ref: 'SDP 81.2',
+        names: 'Darius',
+        text: 'Because Daniel did guard the king’s interests, Darius was about to set him over the whole realm.',
+      },
+      {
+        ref: 'SDP 82.1',
+        names: 'Darius',
+        text: 'With manifest respect for the king, and with words which flattered him, a committee of the princes waited upon Darius.',
+      },
+      {
+        ref: 'SDP 82.2',
+        names: 'Darius',
+        text: 'It exalted Darius above all earthly monarchs, and attempted to place him above God.',
+      },
+      {
+        ref: 'SDP 84.2',
+        names: 'Darius',
+        text: '85 flashed across the mind of Darius.',
+      },
+      {
+        ref: 'SDP 85.2',
+        names: 'Darius',
+        text: 'Daniel and Darius met at the mouth of the lions’ den, but there was not another man in the realm so fitted to go inside as this same Daniel.',
+      },
+      {
+        ref: 'SDP 86.4',
+        names: 'Darius',
+        text: 'Darius had his belief in God confirmed; and Cyrus had received a lesson he could not',
+      },
+      {
+        ref: 'SDP 87.1',
+        names: 'Darius',
+        text: 'Darius published to “all people, nations, and languages, that dwell in all the earth,” “that in every dominion of my kingdom men tremble and fear before the God of Daniel.”',
+      },
+      {
         ref: 'SDP 91.2',
         names: 'Darius the Mede',
         text: 'Darius the Mede took the Babylonian kingdom, and ruled for a short time.',
+      },
+      {
+        ref: 'SDP 104.1',
+        names: 'Darius',
+        text: '105 and Darius, her downfall was so imminent that in this vision the history of nations begins with the rising kingdom of the Medes and Persians.',
+      },
+      {
+        ref: 'SDP 105.2',
+        names: 'Darius',
+        text: 'At the fall of Babylon one hundred and twenty provinces recognized the authority of Cyrus and Darius.',
+      },
+      {
+        ref: 'SDP 118.1',
+        names: 'Darius',
+        text: 'By Darius, Daniel had been made chief president, and occupied a position in Babylon next to Cyrus, the associate of Darius.',
       },
       {
         ref: 'SDP 154.1',
@@ -9416,7 +9180,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Darius the Mede (Cyaxares II), c. 539 BC–538 BC.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Smith identifies him with a Cyaxeres: “Cyaxeres, king of the Medes, who is called ‘Darius’ in Daniel 5:31” (DAR 48.3), the uncle of Cyrus (DAR 53.1), and puts his first year in 538 B. C. (DAR 213.2). Haskell calls him only Darius the Mede, the first king of the united empire (SDP 161.3).',
+        reference:
+          'No inscription of the time names Darius the Mede, a Cyaxares who was uncle of Cyrus is known from Xenophon alone, and Babylon fell in 539 BC.',
+      },
+    ],
   },
   {
     id: 'cambyses',
@@ -10181,6 +9952,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'DAR 198.1',
+        names: 'decrees which were granted to Ezra',
+        text: 'The only question now lies between the decrees which were granted to Ezra and to Nehemiah respectively.',
+      },
+      {
         ref: 'DAR 198.2',
         names: '457 B. C.',
         text: 'which we are to decide here are briefly these: In 457 B. C., a decree was granted to Ezra by the Persian emperor Artaxerxes',
@@ -10191,6 +9967,21 @@ export const ancient: ReadonlyArray<NamedRecord> = [
             era: 'BC',
           },
         },
+      },
+      {
+        ref: 'DAR 199.1',
+        names: 'decree given to Ezra',
+        text: 'These were, of course, acting under the decree given to Ezra thirteen years before.',
+      },
+      {
+        ref: 'DAR 199.3',
+        names: 'document given to Ezra',
+        text: 'Such was the document given to Ezra; but Nehemiah had nothing of the kind, his commission being only verbal.',
+      },
+      {
+        ref: 'DAR 200.2',
+        names: 'decree to Ezra',
+        text: 'There was nothing granted to Nehemiah which was not embraced in the decree to Ezra; while the latter had all the forms and conditions of a decree, and',
       },
       {
         ref: 'DAR 201.1',
@@ -10718,9 +10509,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'He was not a Greek, but a Macedonian, the son of Philip of Macedon.',
       },
       {
-        ref: 'SDP 200.1',
-        names: 'Philip',
-        text: 'hands of a child, Ptolemy Epiphanes, and when two men, Philip of Macedon and Antiochus of Syria, although jealous of each other, were willing',
+        ref: 'SDP 184.3',
+        names: 'Philip, king of Macedon',
+        text: 'When twenty years of age, Philip, king of Macedon, died, leaving the government to Alexander.',
       },
     ],
     context:
@@ -10930,6 +10721,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 148.4',
         names: 'Alexander',
         text: 'This king was Alexander the Great.',
+      },
+      {
+        ref: 'DAR 148.5',
+        names: 'Alexander',
+        text: 'Verses 6 and 7 give a concise account of the overthrow of the Persian empire by Alexander.',
       },
       {
         ref: 'DAR 149.1',
@@ -11387,6 +11183,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 148.4',
         names: 'Macedonian',
         text: 'This is explained in verse 21 to be the first king of the Macedonian empire.',
+      },
+      {
+        ref: 'DAR 148.5',
+        names: 'Greeks',
+        text: 'The contests between the Greeks and Persians are said to have been exceedingly furious; and some of the scenes as recorded in history are vividly brought to mind',
       },
       {
         ref: 'DAR 149.4',

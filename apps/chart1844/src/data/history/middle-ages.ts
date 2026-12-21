@@ -8204,6 +8204,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         shares: ['euphrates-sultanies'],
       },
       {
+        ref: 'SOT1 331.4',
+        names: 'Turkish',
+        text: 'the deliverance of the caliph of Bagdad by the first Turkish king, is in like manner related under the date 1055.',
+      },
+      {
         ref: 'SOT1 332.3',
         names: '1057',
         text: 'Huns, vol. iii. p. 197,-not only is the exact year (1057) in which the sultan was installed in his high office, expressly stated, but',
@@ -8248,6 +8253,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'SOT1 341.5',
+        names: 'Turks',
+        text: 'Greek text, he thus announces the first irruption of the Turks into the Roman territories, in words which we here cannot but repeat—The MYRIADS',
       },
       {
         ref: 'SOT1 342.2',
@@ -8316,6 +8326,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'Crusades',
         text: 'The Crusades had',
         cites: 'Gibbon',
+      },
+      {
+        ref: 'SSP 232.1',
+        names: 'arisen to defend the holy sepulcher',
+        text: 'and uncrowned kings, which had spoken, and Europe, almost en masse, had arisen to defend the holy sepulcher, which had extracted money from all nations, was captured by',
       },
       {
         ref: 'SSP 305.2',
@@ -10846,11 +10861,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon’s',
       },
       {
-        ref: 'SOT1 331.4',
-        names: 'Turkish',
-        text: 'the deliverance of the caliph of Bagdad by the first Turkish king, is in like manner related under the date 1055.',
-      },
-      {
         ref: 'SOT1 333.8',
         names: 'Turkish',
         text: 'The Arabic, or Turkish, year is lunar, consisting of 354 days, in a cycle of 30 years, each cycle containing eleven intercalary or additional days.',
@@ -10936,16 +10946,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 341.4',
         names: 'Turkish',
         text: 'The work was that day executed for which the four Turkish sultanies, that were bound in the Euphrates and again loosed, had been so long prepared.',
-      },
-      {
-        ref: 'SOT1 341.5',
-        names: 'Turks',
-        text: 'Greek text, he thus announces the first irruption of the Turks into the Roman territories, in words which we here cannot but repeat—The MYRIADS',
-      },
-      {
-        ref: 'SOT1 342.2',
-        names: 'Turkish',
-        text: 'surrender of Nice to the crusaders, (A. D. 1097) the Turkish emirs obeyed the call of loyalty and of religion; the Turkmen hordes encamped',
       },
       {
         ref: 'SOT1 342.3',
@@ -12162,6 +12162,70 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Christopher_Columbus',
         read: '2026-12-21',
         note: 'Backs the context of Christopher Columbus, 1451 AD–1506 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'indulgences',
+    name: 'Indulgences in the medieval church',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1095,
+        era: 'AD',
+      },
+      to: {
+        year: 1567,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        ref: 'DAR 136.3',
+        names: 'indulgences for sin',
+        text: 'And they go against God when they give indulgences for sin.',
+      },
+      {
+        ref: 'DAR 742.1',
+        names: 'indulgences',
+        text: 'Church, and he commenced declaiming against them, especially against papal indulgences, until he effected the same separation for Switzerland from the Catholic dominion, that',
+      },
+      {
+        ref: 'SSP 62.1',
+        names: 'indulgences',
+        text: 'Penance and indulgences took bread from many a hungry mouth.',
+      },
+      {
+        ref: 'SSP 305.2',
+        names: 'indulgences',
+        text: 'The poor were robbed by the payment of penance and the buying of indulgences.',
+      },
+      {
+        ref: 'SOT1 357.6',
+        names: 'indulgences',
+        text: 'Sixtus IV., by two decrees, granted indulgences to those who should celebrate the feast of the conception, and say the office composed by Nogarol',
+      },
+      {
+        ref: 'SOT1 359.4',
+        names: 'indulgences',
+        text: 'the Virgin Mary, public and private prayers, the traffic of indulgences, and other things of that nature, are of too little importance to deserve',
+      },
+      {
+        ref: 'SOT1 360.2',
+        names: 'indulgences',
+        text: 'palm on the world a belief in the efficacy of indulgences, and in a thousand other superstitious fooleries,—to warp the minds of men in',
+      },
+    ],
+    context:
+      'An indulgence is a grant by the Catholic Church that lessens the penalty still owed for sins already forgiven. Urban II offered a full one to those who went on the first crusade in 1095. In the later Middle Ages professional pardoners were sent out to raise alms by them and sold them freely, often promising more than the church taught. Pius V forbade any grant tied to money in 1567.',
+    references: [
+      {
+        title: 'Indulgence',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Indulgence',
+        read: '2026-12-21',
+        note: 'Backs the context of Indulgences in the medieval church, 1095–1567 AD.',
       },
     ],
     differs: [],

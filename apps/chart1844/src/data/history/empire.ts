@@ -195,6 +195,40 @@ export const empire: ReadonlyArray<NamedRecord> = [
     differs: [],
   },
   {
+    id: 'agrippa',
+    name: 'Marcus Agrippa',
+    kind: 'person',
+    when: {
+      from: {
+        year: 63,
+        era: 'BC',
+      },
+      to: {
+        year: 12,
+        era: 'BC',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        ref: 'DAR 240.4',
+        names: 'Agrippa',
+        text: 'to wear the purple of Rome and the nomination was given to Agrippa, a very virtuous and much-respected Roman citizen.',
+      },
+    ],
+    context:
+      "Marcus Vipsanius Agrippa was the general and friend of Octavian, later Augustus, and commanded his fleet at Actium in 31 BC. He married Augustus's daughter Julia and shared his powers as his likely successor, but died in 12 BC. Tiberius, who had first been married to Agrippa's daughter, was then made to marry Julia.",
+    references: [
+      {
+        title: 'Marcus Vipsanius Agrippa',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Marcus_Vipsanius_Agrippa',
+        read: '2026-12-21',
+        note: 'Backs the context of Marcus Agrippa, 63–12 BC.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'alans',
     name: 'The Alans',
     kind: 'power',
@@ -828,11 +862,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 172.2',
         names: 'destruction of Jerusalem',
         text: 'severe temptation as a figure of the time before the destruction of Jerusalem; forty years sealed the fate of the Reformation in Germany; and',
-      },
-      {
-        ref: 'SDP 190.1',
-        names: 'siege of Jerusalem',
-        text: 'They had been warned against fleeing to Egypt for protection in the days of Nebuchadnezzar at the siege of Jerusalem.',
       },
       {
         ref: 'SSP 22.1',
@@ -3990,6 +4019,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: '“To take every possible means of gaining Constantinople and the Indies (for he who rules there will be the true sovereign of the world)',
       },
       {
+        ref: 'DAR 285.3',
+        names: 'conquest of Constantinople',
+        text: 'Turks from Europe, and quiet their dissensions at the moment of the conquest of Constantinople (having excited war among the old states of Europe), by giving to Austria',
+      },
+      {
         ref: 'DAR 286.2',
         names: 'Constantinople',
         text: '“In the course of a few years, Russia will have Constantinople, part of Turkey, and all of Greece.',
@@ -4168,6 +4202,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'itself, the northern kingdom, which now had its seat at Constantinople, was the Catholic faith, as proclaimed at Nice.',
       },
       {
+        ref: 'SDP 235.2',
+        names: 'Constantinople',
+        text: 'The seat of the pagan Roman government was removed to Constantinople, MarginEzra 7:11-26.',
+        shares: ['seat-of-empire-330'],
+      },
+      {
         ref: 'SDP 245.3',
         names: 'Constantinople',
         text: 'held that city had maintained control of the Mediterranean, for Constantinople is recognized by all nations as the key to both Asia and Europe.',
@@ -4283,6 +4323,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'enterprise had been concerted between the courts of Ravenna and Constantinople, for the recovery of the valuable province, and the ports of Sicily were',
       },
       {
+        ref: 'SSTR 17.3',
+        names: 'Constantinople',
+        text: 'From the Hellespont to Thermophlae, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        shares: ['attila-balkans-447'],
+      },
+      {
         ref: 'SSTR 24.1',
         names: 'Constantinople',
         text: 'to the shores of Africa, and transforming Carthage into another Constantinople.',
@@ -4324,6 +4370,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 32.2',
         names: 'Constantinople',
         text: 'And ‘the Roman empire,’ at that period, ‘was reduced to the walls of Constantinople, with the remnant of Greece, Italy, and',
+      },
+      {
+        ref: 'SSTR 32.3',
+        names: 'Constantinople',
+        text: 'years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or the ransom of the Roman empire: a thousand',
       },
       {
         ref: 'SSTR 33.1',
@@ -4436,6 +4487,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 147.2',
         names: 'Constantinople',
         text: 'enterprise had been concerted between the courts of Ravenna and Constantinople, for the recovery of that valuable province, and the ports of Sicily were',
+      },
+      {
+        ref: 'PREX2 148.4',
+        names: 'Constantinople',
+        text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        shares: ['attila-balkans-447'],
       },
       {
         ref: 'PREX2 155.1',
@@ -4570,6 +4627,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 198.3',
         names: 'Constantinople',
         text: 'The letter is dated “Constantinople, Aug.12.”',
+      },
+      {
+        ref: 'APEC 117.2',
+        names: 'fall of Constantinople',
+        text: 'After the fall of Constantinople, or the Turkish power located there, we may not look for any very signal event to take place as an index of the',
       },
       {
         ref: 'MWV2 115.4',
@@ -5144,6 +5206,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 235.2',
         names: 'removed to Constantinople',
         text: 'The seat of the pagan Roman government was removed to Constantinople',
+        shares: ['constantinople'],
       },
       {
         ref: 'SDP 245.3',
@@ -5497,6 +5560,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'the breaking up of the old Roman empire into its ten divisions, of which, in the first four trumpets, we have a description.',
       },
       {
+        ref: 'DAR 457.2',
+        names: 'armies of unknown barbarians',
+        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the North, had established',
+        cites: 'Gibbon’s',
+      },
+      {
         ref: 'DAR 467.2',
         names: 'barbarian hordes',
         text: 'The fearful ravages of these barbarian hordes, who, under their bold but cruel and desperate leaders, devastated and finally subdued Rome, are vividly portrayed in the following spirited lines: —',
@@ -5555,6 +5624,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Judgment came to Rome when these barbarians overran the empire with fire and sword, and the kingdom was divided into ten parts.',
       },
       {
+        ref: 'SDP 224.1',
+        names: 'Barbarian hordes',
+        text: 'Barbarian hordes pressed the empire on all sides, and the downfall of Rome was imminent.',
+      },
+      {
         ref: 'SDP 230.2',
         names: 'divided into ten parts',
         text: 'the vision of Daniel 7, the Roman kingdom would be divided into ten parts, represented by the ten horns of the fourth beast, and',
@@ -5578,6 +5652,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 159.3',
         names: 'invasions of the barbarians',
         text: 'In the distress caused by the numerous invasions of the barbarians, the bishop of the Roman diocese had acted well his part.',
+      },
+      {
+        ref: 'SSP 160.3',
+        names: 'Barbarian warfare',
+        text: 'Barbarian warfare is terrible; the crushing of a nation calls out the armory of heaven, and angels veil their faces from the scenes of cruelty and bloodshed.',
       },
       {
         ref: 'SSP 195.1',
@@ -5606,9 +5685,26 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'There, barbarians, “after being satiated with blood and plunder, lowered their reeking swords before the intellectual power that met them face to face; recently',
       },
       {
+        ref: 'SSTR 10.4',
+        names: 'armies of unknown barbarians',
+        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the north, had established',
+        cites: 'Gibbon’s',
+      },
+      {
+        ref: 'PREX2 142.1',
+        names: 'armies of unknown barbarians',
+        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the north, had established',
+        cites: 'Gibbon’s',
+      },
+      {
         ref: 'PSC 168.2',
         names: 'ten kingdoms',
         text: 'A tenth part of the city, (one of the ten kingdoms into which the empire was originally divided France,) fell, in the same hour in which the witnesses were slain.',
+      },
+      {
+        ref: 'SOT1 236.5',
+        names: 'armies of unknown barbarians',
+        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the north, had established',
       },
       {
         ref: 'SOT1 258.2',
@@ -6955,6 +7051,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Mosheim',
       },
       {
+        ref: 'DAR 257.2',
+        names: 'civil authority of the empire',
+        text: 'Church for the first time waged a successful war against both the civil authority of the empire and the church of the East, which had for the most',
+      },
+      {
         ref: 'DAR 258.4',
         names: 'Eastern empire',
         text: 'In 508 the mine is sprung beneath the throne of the Eastern empire.',
@@ -6999,6 +7100,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         names: 'Eastern emperor',
         text: 'The consuls were appointed yearly, one by the Eastern emperor, one by Italy and Rome.',
         cites: 'Elliott',
+      },
+      {
+        ref: 'DAR 471.1',
+        names: 'deliverance of the empire',
+        text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
       },
       {
         ref: 'DAR 472.2',
@@ -8472,18 +8578,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
-        ref: 'DAR 457.2',
-        names: 'armies of unknown barbarians',
-        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the North, had established',
-        cites: 'Gibbon’s',
-      },
-      {
-        ref: 'DAR 737.5',
-        names: 'Florence',
-        text: 'Machiavelli, the historian of Florence, writing simply as a historian, names the Huns as one of the nations principally concerned in the breaking up of the Roman empire.',
-        cites: 'Machiavelli',
-      },
-      {
         ref: 'SSTR 7.1',
         names: 'Rhodogast',
         text: 'title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched from the northern extremity of Germany almost to the gates',
@@ -8501,12 +8595,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
       },
       {
-        ref: 'SSTR 10.4',
-        names: 'armies of unknown barbarians',
-        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the north, had established',
-        cites: 'Gibbon’s',
-      },
-      {
         ref: 'PREX2 138.2',
         names: 'Rhodogast',
         text: 'title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched from the northern extremities of Germany almost to the gates',
@@ -8522,12 +8610,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 140.1',
         names: 'Radagaisus',
         text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
-      },
-      {
-        ref: 'PREX2 142.1',
-        names: 'armies of unknown barbarians',
-        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the north, had established',
-        cites: 'Gibbon’s',
       },
       {
         ref: 'SOT1 230.3',
@@ -8555,11 +8637,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 231.7',
         names: 'Radagaisus',
         text: '“ The invasion of Gaul, which Alaric had designed, was executed by the remains of the great army of Radagaisus.',
-      },
-      {
-        ref: 'SOT1 236.5',
-        names: 'armies of unknown barbarians',
-        text: 'was dissolved; its genius was humbled in the dust; and armies of unknown barbarians, issuing from the frozen regions of the north, had established',
       },
     ],
     context:
@@ -10212,6 +10289,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Yet such an effort is made by some — by Romanists universally, and by such Protestants as still cling to Romish errors.',
       },
       {
+        ref: 'DAR 62.3',
+        names: 'little horn',
+        text: 'They do not denote a line of successive kings, but kings or kingdoms which exist contemporaneously; for three of them were plucked up by the little horn.',
+      },
+      {
         ref: 'DAR 73.2',
         names: 'twelve hundred and sixty years',
         text: 'They have been there for twelve hundred and sixty years.',
@@ -10408,6 +10490,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Has the papacy done this?',
       },
       {
+        ref: 'DAR 137.2',
+        names: 'Church of Rome',
+        text: 'the gospel, and opposing the corruptions of the Church of Rome.',
+      },
+      {
         ref: 'DAR 137.3',
         names: 'papacy',
         text: 'any one doubt that this is true of 138 the papacy?',
@@ -10496,6 +10583,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 155.2',
         names: 'papacy',
         text: 'This describes, in few words, the work and career of the papacy.',
+      },
+      {
+        ref: 'DAR 155.3',
+        names: 'anti-Christian power',
+        text: 'And this anti-Christian power has “practiced,” — practiced its deceptions upon the people, practiced its schemes of cunning to carry out its own ends and aggrandize its own power.',
       },
       {
         ref: 'DAR 157.2',
@@ -10795,6 +10887,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'DAR 407.5',
+        names: 'anti-Christian abominations',
+        text: 'finally terminated in the falling away, and the setting up of the anti-Christian abominations.',
+      },
+      {
         ref: 'DAR 408.2',
         names: 'papacy',
         text: 'It must refer to the time in which the papacy bore its unrebuked, unrestrained, and persecuting rule, commencing about A. D. 538, and extending',
@@ -10813,6 +10910,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 412.1',
         names: 'papal',
         text: 'They were represented to John as having been slain upon the altar of papal sacrifice, on this earth, and lying dead beneath it.',
+      },
+      {
+        ref: 'DAR 412.2',
+        names: 'Church of Rome',
+        text: 'Thus the Church of Rome, which then molded the sentiment of the principal nations 413 of the earth, spared no pains to make her victims an abhorring unto all flesh.',
       },
       {
         ref: 'DAR 413.1',
@@ -11142,6 +11244,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Votes rule here, and Romanism controls an immense suffrage, which it carefully manipulates to its own ends.',
       },
       {
+        ref: 'DAR 542.1',
+        names: 'Rome',
+        text: 'There is nothing imaginary in the statement that the creed-power is now beginning to prohibit the Bible as really as Rome did, though in a subtler way.”',
+      },
+      {
         ref: 'DAR 546.3',
         names: 'pope',
         text: 'which was made effective in A. D. 538, constituting the pope the head of the church and the corrector of heretics.',
@@ -11162,6 +11269,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 547.1',
         names: 'papal',
         text: 'Just what the prophecy represents, — an image to the papal beast, endowed with life by the two-horned beast, to speak and act with',
+      },
+      {
+        ref: 'DAR 547.4',
+        names: 'Rome',
+        text: 'Was not this the way things went with Rome?',
       },
       {
         ref: 'DAR 547.7',
@@ -11334,10 +11446,14 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'and the maintenance of very many errors of the old Romish Church, identify, with sad and faithful accuracy, 605 the great body of the',
       },
       {
+        ref: 'DAR 605.1',
+        names: 'Rome',
+        text: 'Rome, having the power, destroyed vast multitudes of those whom she adjudged heretics.',
+      },
+      {
         ref: 'DAR 605.2',
         names: 'Romish',
         text: 'how many in the Protestant church, in imitation of the Romish, adopt the title of “Reverend,” which in our version of the Scriptures is',
-        shares: ['rome'],
       },
       {
         ref: 'DAR 607.3',
@@ -11349,6 +11465,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         names: 'pope',
         text: 'But this by no means caused the loss of the pope’s temporal power; on the contrary, it was the very means by which he so long maintained his supremacy.',
         shares: ['rome-1870'],
+      },
+      {
+        ref: 'DAR 608.2',
+        names: 'Rome',
+        text: 'birds; but such is not at all the result to Rome of the loss of civil power.',
       },
       {
         ref: 'DAR 608.3',
@@ -11384,6 +11505,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 624.2',
         names: 'Roman Catholic',
         text: 'The “beast” is the Roman Catholic power.',
+      },
+      {
+        ref: 'DAR 626.5',
+        names: 'anti-Christian power',
+        text: 'It is the more solicitous to do this, because this anti-Christian power has worked so cunningly that the majority are deceived into making unconscious concessions to its authority.',
       },
       {
         ref: 'DAR 646.1',
@@ -11451,6 +11577,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'The Tennessee Baptist says: “This woman [popery] is called the mother of harlots and abominations.',
       },
       {
+        ref: 'DAR 664.3',
+        names: 'Church of Rome',
+        text: 'legitimate daughters of that mother of harlots, the Church of Rome.”',
+      },
+      {
         ref: 'DAR 665.1',
         names: 'popery',
         text: 'Again he says: “A reformation of popery was attempted in Europe full three centuries ago.',
@@ -11469,6 +11600,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 697.1',
         names: 'man of sin',
         text: 'his mouth and brightness of his coming by which the man of sin is to be consumed; it is the fire in which great',
+      },
+      {
+        ref: 'DAR 730.5',
+        names: 'Rome',
+        text: 'The despotic and arrogant pretensions of Rome have reached in our days their highest pitch, and we are consequently more than ever called upon',
       },
       {
         ref: 'DAR 738.4',
@@ -11639,6 +11775,16 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'The mystery of iniquity was hard at work.',
       },
       {
+        ref: 'SDP 227.1',
+        names: 'antichrist',
+        text: 'In the wake of this reign follow the years of darkness for all Europe, when the antichrist reigned supreme.',
+      },
+      {
+        ref: 'SDP 228.1',
+        names: 'mystery of iniquity',
+        text: 'Paganism as paganism was laid low, and the “mystery of iniquity” was enthroned.',
+      },
+      {
         ref: 'SDP 228.2',
         names: 'Dark Ages',
         text: 'The acts of Constantine started a series of movements which developed rapidly into the antichrist of the Dark Ages.',
@@ -11707,6 +11853,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'This, however, was not the whole policy of the papacy, but only one of the stones in the foundation of the structure that was being reared.',
       },
       {
+        ref: 'SDP 236.2',
+        names: 'power of Rome',
+        text: 'Kings upon their thrones were compelled to recognize the superior authority of the power of Rome, and failure to do so meant the removal of their crowns.',
+      },
+      {
         ref: 'SDP 237.1',
         names: 'papacy',
         text: '“The noontide of the papacy was the world’s moral midnight.”',
@@ -11731,6 +11882,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         names: 'papal',
         text: 'Huss and Jerome in Bohemia lifted their voices against papal dogmas, and later Luther, the German monk, proclaimed liberty of conscience and salvation alone by faith in Jesus Christ.',
         cites: 'Jerome',
+      },
+      {
+        ref: 'SDP 239.3',
+        names: 'Rome',
+        text: 'Rome retreated into narrower and still narrower bounds, not before the sword, but before the onward march of truth.',
       },
       {
         ref: 'SDP 240.1',
@@ -11998,6 +12154,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'the two witnesses were escaping from the bondage of the Dark Ages, where they had finished their testimony in sackcloth, that the beast, which',
       },
       {
+        ref: 'SSP 201.2',
+        names: 'Roman tyranny',
+        text: 'most closely to the truths developed in the withdrawal from Roman tyranny, have taken the lead in the work of education, in invention, in',
+      },
+      {
         ref: 'SSP 203.1',
         names: 'papal',
         text: 'Not only was the reign of papal tyranny at an end, but the power of the monarchy was shaken; and the vast army of',
@@ -12090,6 +12251,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'The professed Protestant nation is imitating the papal power of Rome, thus forming the image to the beast.',
       },
       {
+        ref: 'SSP 241.1',
+        names: 'Rome',
+        text: 'the Babylon, which swayed the world from her seat at Rome.',
+      },
+      {
         ref: 'SSP 243.2',
         names: 'papal',
         text: 'is worn on the insignia of the head of the papal hierarchy, is given, that men may be left without excuse.',
@@ -12155,14 +12321,44 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'with the government of Rome, and was known as the papacy, God called her Babylon the Great, the Mother of Harlots, He showed by',
       },
       {
+        ref: 'SSP 304.3',
+        names: 'Roman See',
+        text: 'The Roman See gained power gradually.',
+      },
+      {
+        ref: 'SSP 305.1',
+        names: 'priest of Rome',
+        text: 'they were, at the feet of the high priest of Rome.”',
+      },
+      {
+        ref: 'SSP 305.2',
+        names: 'Rome',
+        text: 'For years England, as a government, paid to Rome a tribute of a thousand marks.',
+      },
+      {
         ref: 'SSP 306.1',
         names: 'papacy',
         text: 'Italy, once a wealthy kingdom, was drained of its wealth by the papacy.',
       },
       {
+        ref: 'SSP 306.2',
+        names: 'fall of Rome',
+        text: 'God used as a mouthpiece to proclaim the impending fall of Rome.',
+      },
+      {
         ref: 'SSP 307.1',
         names: 'dethroned the woman',
         text: 'in 1798, the beginning of the time of the end, dethroned the woman for a time, but she was the mother of harlots, and',
+      },
+      {
+        ref: 'SSP 307.2',
+        names: 'Rome',
+        text: 'The hatred which Europe once manifested toward the central ecclesiastical power is fast disappearing; and before the outpouring of the plagues, there will be general agreement to exalt Rome.',
+      },
+      {
+        ref: 'SSP 309.2',
+        names: 'Rome',
+        text: 'What Rome of the Middle Ages accomplished under the cover of darkness, modern Babylon will repeat in the full blaze of intellectual life.',
       },
       {
         ref: 'SSP 313.2',
@@ -12228,9 +12424,24 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
+        ref: 'PSC 163.3',
+        names: 'little horn',
+        text: 'and at the end of that same period the power of the little horn is to be broken.',
+      },
+      {
         ref: 'MWV2 115.4',
         names: 'Papal',
         text: 'The last three trumpets will claim our attention in 116 this discourse; the first four having their accomplishment under Rome Pagan; to the last three under Rome Papal.',
+      },
+      {
+        ref: 'MWV2 116.2',
+        names: 'anti-Christians abomination',
+        text: 'After the downfall of Pagan Rome, and the rise of the anti-Christians abomination, Mahomet promulgated a religion which evidently came from the bottomless pit; for it fostered all',
+      },
+      {
+        ref: 'MWV2 117.3',
+        names: 'anti-Christian beast',
+        text: 'should have great power to execute the judgments of God on this anti-Christian beast, which had filled the earth with her abominations.',
       },
       {
         ref: 'MWV2 117.4',
@@ -12246,6 +12457,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'MWV2 118.2',
         names: 'Papal',
         text: 'the Greek church, in Constantinople, was so harassed by the Papal authority, that it gave rise to a saying among them, that they “had',
+      },
+      {
+        ref: 'MWV2 119.4',
+        names: 'anti-Christian beast',
+        text: 'men who have not the seal of God on their foreheads; the anti-Christian beast, who profess to be Christians, but are not; when we compare the history of',
       },
       {
         ref: 'MWV2 121.1',
@@ -12306,6 +12522,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'APEC 114.4',
         names: 'Pope',
         text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
+      },
+      {
+        ref: 'MWV2 123.2',
+        names: 'anti-Christian beast',
+        text: 'last woe begin, under which the kingdoms of the earth and the anti-Christian beast will be destroyed, the power of darkness chained, the world cleansed, and the church',
       },
       {
         ref: 'SOT1 255.3',
@@ -12384,6 +12605,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'nineteenth century, to witness how tardy is the repentance, in Catholic countries, for breaking the first and second commandments of the law—and with what',
       },
       {
+        ref: 'SOT1 356.2',
+        names: 'church of Rome',
+        text: 'that reigned, throughout the fifteenth century, in the church of Rome, or among all the nations of western and northern Europe, yet he could',
+      },
+      {
         ref: 'SOT1 357.4',
         names: 'Catholic',
         text: 'Catholic writer, as if he had been watching so as to note the continued corruption of the Romish church from that very time, that',
@@ -12404,9 +12630,24 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Indulgences were granted in vast numbers, and with great facility, by the popes, who, in the same century, began to convert them into a species of traffic.',
       },
       {
+        ref: 'SOT1 359.3',
+        names: 'Rome',
+        text: 'others the famous Savanavola, had the courage to declare, that Rome was become the image of Babylon; and this notion was adopted by multitudes',
+      },
+      {
+        ref: 'SOT1 359.4',
+        names: 'Roman ritual',
+        text: 'The additions that were made to the Roman ritual, re-lating to the worship of the Virgin Mary, public and private prayers, the traffic of',
+      },
+      {
         ref: 'SOT1 360.2',
         names: 'Catholic',
         text: 'The power of miracles was as needful as ever in the Catholic church, to vindicate its assumptions, sustain its power, and supply the lack of virtue.',
+      },
+      {
+        ref: 'SOT1 361.2',
+        names: 'church of Rome',
+        text: 'from which neither the first nor yet the second woe deterred the church of Rome.',
       },
     ],
     context:
@@ -12447,11 +12688,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 17.3',
         names: 'suburbs of Constantinople',
         text: 'From the Hellespont to Thermophlae, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        shares: ['constantinople'],
       },
       {
         ref: 'PREX2 148.4',
         names: 'suburbs of Constantinople',
         text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        shares: ['constantinople'],
       },
       {
         ref: 'SOT1 247.3',
@@ -13578,12 +13821,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
           },
         },
         cites: 'Justin',
-      },
-      {
-        ref: 'SSP 306.2',
-        names: 'fall of Rome',
-        text: 'Wycliffe, Huss, Jerome, Luther, Melanchthon,-these, and hundreds of others, God used as a mouthpiece to proclaim the impending fall of Rome.',
-        cites: 'Jerome',
       },
       {
         ref: 'SSTR 1.2',

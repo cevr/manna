@@ -21,59 +21,9 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'nailed his theses to the door of the church at Wittenberg; and the pen with which he wrote them, according to the symbolic dream',
       },
       {
-        ref: 'DAR 740.4',
-        names: 'Wittenberg',
-        text: 'Removing to Wittenberg, he became pastor of a Dutch congregation; but when 741 Edward VI came to the throne, he was invited home, and',
-      },
-      {
         ref: 'DAR 741.3',
         names: 'indulgences',
         text: 'the pope issued his famous bull granting the sale of indulgences, Luther, who was then professor of divinity in the University of Wittenberg, was',
-      },
-      {
-        ref: 'DAR 741.4',
-        names: 'Wittenberg',
-        text: 'him to their kingdoms; but he preferred to remain at Wittenberg, where he died in 1560.',
-      },
-      {
-        ref: 'DAR 742.1',
-        names: 'indulgences',
-        text: 'Church, and he commenced declaiming against them, especially against papal indulgences, until he effected the same separation for Switzerland from the Catholic dominion, that',
-      },
-      {
-        ref: 'SDP 239.3',
-        names: 'Wittenberg',
-        text: '240 work of reform by Melanchthon, the noted teacher in Wittenberg.',
-      },
-      {
-        ref: 'SSP 62.1',
-        names: 'indulgences',
-        text: 'Penance and indulgences took bread from many a hungry mouth.',
-      },
-      {
-        ref: 'SSP 197.2',
-        names: 'Wittenberg',
-        text: 'In Germany, the University of Wittenberg made the study of the Word its most prominent feature, and at the educational centers in England, Germany',
-      },
-      {
-        ref: 'SSP 305.2',
-        names: 'indulgences',
-        text: 'The poor were robbed by the payment of penance and the buying of indulgences.',
-      },
-      {
-        ref: 'SOT1 357.6',
-        names: 'indulgences',
-        text: 'Sixtus IV., by two decrees, granted indulgences to those who should celebrate the feast of the conception, and say the office composed by Nogarol',
-      },
-      {
-        ref: 'SOT1 359.4',
-        names: 'indulgences',
-        text: 'the Virgin Mary, public and private prayers, the traffic of indulgences, and other things of that nature, are of too little importance to deserve',
-      },
-      {
-        ref: 'SOT1 360.2',
-        names: 'indulgences',
-        text: 'palm on the world a belief in the efficacy of indulgences, and in a thousand other superstitious fooleries,—to warp the minds of men in',
       },
     ],
     context:
@@ -1785,6 +1735,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'The bloody Queen Mary was a mortal enemy to the Protestant cause, and multitudes fell victims to her relentless persecutions.',
       },
       {
+        ref: 'DAR 739.2',
+        names: 'accession of Mary',
+        text: 'also a Protestant, and was accordingly sent to the Tower on the accession of Mary; and being accused of heresy by the papal party, was burned at Oxford,',
+      },
+      {
         ref: 'DAR 740.2',
         names: 'Queen Mary',
         text: 'his zeal in aiding the Reformation, he was seized by Queen Mary, sent to Oxford to dispute with some of the popish bishops, and',
@@ -1793,6 +1748,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 740.4',
         names: 'Queen Mary',
         text: 'John Rogers, the first of the many who were martyred during Queen Mary’s reign, was born about 1500.',
+      },
+      {
+        ref: 'DAR 742.3',
+        names: 'Mary’s accession',
+        text: 'On Mary’s accession, he went to Frankfort and preached to the English exiles.',
       },
     ],
     context:
@@ -3348,6 +3308,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'Probabilities Considered. — Are there any reasons why we should expect that our own government would be mentioned in prophecy?',
       },
       {
+        ref: 'DAR 528.3',
+        names: 'this nation',
+        text: 'And the conviction has fastened itself upon many minds that the hand of Providence has been conspicuously manifest in the rise and progress of this nation.',
+      },
+      {
         ref: 'DAR 529.3',
         names: 'United States',
         text: 'De Tocqueville, a French writer, speaking of the separation of the United States from England, says: —',
@@ -3587,6 +3552,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 572.2',
         names: 'United States',
         text: 'in every State, county, city, village, and hamlet, in the United States, and see to it that only Christian men are put into office.',
+      },
+      {
+        ref: 'DAR 574.2',
+        names: 'American Union',
+        text: 'On the statute-books of most of the States of the American Union, are found Sunday laws; and as the agitation in behalf of the seventh day increases, religious',
       },
       {
         ref: 'DAR 576.1',

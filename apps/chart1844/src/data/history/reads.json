@@ -2624,6 +2624,14 @@
     "read": "2026-12-21"
   },
   {
+    "address": "https://en.wikipedia.org/wiki/Indulgence",
+    "status": 200,
+    "final": "https://en.wikipedia.org/wiki/Indulgence",
+    "title": "Indulgence - Wikipedia",
+    "disambiguation": false,
+    "read": "2026-12-21"
+  },
+  {
     "address": "https://en.wikipedia.org/wiki/Ineffabilis_Deus",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Ineffabilis_Deus",
@@ -3196,6 +3204,14 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Marcus_Licinius_Crassus",
     "title": "Marcus Licinius Crassus - Wikipedia",
+    "disambiguation": false,
+    "read": "2026-12-21"
+  },
+  {
+    "address": "https://en.wikipedia.org/wiki/Marcus_Vipsanius_Agrippa",
+    "status": 200,
+    "final": "https://en.wikipedia.org/wiki/Marcus_Vipsanius_Agrippa",
+    "title": "Marcus Vipsanius Agrippa - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21"
   },

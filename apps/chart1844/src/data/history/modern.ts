@@ -232,6 +232,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'The oppression was unendurable, and men, frenzied until they were more demon than human, rose in revolt.',
       },
       {
+        ref: 'SDP 251.1',
+        names: 'existence of God was denied',
+        text: 'The very existence of God was denied, and for a time eternal ruin hung like a pall over that country.',
+      },
+      {
         ref: 'SSP 131.1',
         names: 'the Revolution',
         text: 'Except for the courage and firmness of a few French statesmen, who guided affairs through this critical period, the scenes of the Revolution of 1789, would have been repeated.',
@@ -2427,6 +2432,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'Railway transportation.',
       },
       {
+        ref: 'DAR 309.2',
+        names: 'a horse out of steam',
+        text: '“In science it works all miracles; it makes saltpeter out of cotton, a horse out of steam, a laborer out of the voltaic pile, a courier out of',
+      },
+      {
         ref: 'DAR 569.5',
         names: 'railroads',
         text: 'These Sabbath-breaking railroads, moreover, are corporations created by the state, and amenable to it.',
@@ -3253,6 +3263,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 77.1',
         names: 'William Miller',
         text: 'For nine years William Miller was convinced that he ought to give his message to the churches; but he waited, hoping that some recognized',
+      },
+      {
+        ref: 'SSP 77.2',
+        names: 'second advent',
+        text: 'As the time, which was supposed to be the time of the second advent approached, men of learning and position helped spread the message.',
       },
       {
         ref: 'SSP 78.2',
@@ -4868,6 +4883,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'A telegraphic instrument.',
       },
       {
+        ref: 'DAR 309.2',
+        names: 'a courier out of the electric fluid',
+        text: 'a horse out of steam, a laborer out of the voltaic pile, a courier out of the electric fluid, and a painter of the sun; it bathes itself',
+      },
+      {
         ref: 'SDP 260.3',
         names: 'messages fly on swifter wings than carrier pigeons',
         text: 'From city to city messages fly on swifter wings than carrier pigeons, while through the mysterious depths of old ocean the words of man',
@@ -5028,9 +5048,24 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'as early as the year 1850, these positions respecting a union of the churches and a grand Sunday movement were taken.',
       },
       {
+        ref: 'DAR 563.1',
+        names: 'Sunday laws',
+        text: 'very movement respecting the formation of the image, and the enactment of Sunday laws, which we have so long expected, and which is to complete the prophecy and',
+      },
+      {
         ref: 'DAR 563.2',
         names: 'union of the churches',
         text: 'Reference has already been made to the movement to secure a union of the churches for the purpose of adding strength and influence to ecclesiastical movements in certain directions.',
+      },
+      {
+        ref: 'DAR 574.2',
+        names: 'Sunday laws',
+        text: 'statute-books of most of the States of the American Union, are found Sunday laws; and as the agitation in behalf of the seventh day increases, religious zealots are',
+      },
+      {
+        ref: 'DAR 576.1',
+        names: 'Sunday laws',
+        text: 'But Sunday laws interfere with the conscience of the observer of another day, and for that reason cannot “bear upon all alike.',
       },
       {
         ref: 'DAR 730.4',
@@ -6079,6 +6114,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 425.5',
         names: 'year 1866',
         text: 'But in the year 1866, another remarkable occurrence of this kind took place, this 426 time in the East, nearly as magnificent in some',
+      },
+      {
+        ref: 'DAR 426.1',
+        names: 'meteoric displays occur at regular intervals',
+        text: 'Observation has shown that these meteoric displays occur at regular intervals of about thirty-three years.',
       },
     ],
     context:
