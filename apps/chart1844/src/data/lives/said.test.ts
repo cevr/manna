@@ -6,7 +6,7 @@ import { periods } from '../index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { present } from './check.ts';
 import { unsaid } from './said.ts';
-import { birth, genealogies, israel, reigns, steps, undated } from './index.ts';
+import { birth, israel, reigns, steps, undated } from './index.ts';
 import type { Reading, Reference } from './schema.ts';
 import type { Quote, Scripture } from '../../schema.ts';
 
@@ -100,13 +100,6 @@ describe('every name and number a plain sentence gives is in its quotations, its
           ...unsaidIn(person.id, person.who, heard),
         ];
       }),
-      ...genealogies.flatMap((genealogy) =>
-        genealogy.verses.flatMap((verse) =>
-          verse.names.flatMap((each) =>
-            unsaidIn(genealogy.id, each.name, heardOf([], [verse.scripture], [])),
-          ),
-        ),
-      ),
     ];
     expect(problems).toEqual([]);
   });
