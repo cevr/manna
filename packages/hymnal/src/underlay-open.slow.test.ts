@@ -2,7 +2,10 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
-import { HELD, LAW, keepsOpening, laid, type Underlay } from './underlay-fixture.js';
+import { HELD, LAW, LOST, MISREAD, keepsOpening, laid, type Underlay } from './underlay-fixture.js';
+
+/** Every open line: the law, the held "-ed" price's losses, and the case once held from the compile's output. */
+const OPEN = [...LAW, ...LOST, ...MISREAD];
 
 const id = (underlay: Underlay) => `${underlay.hymn}:${underlay.part}:${underlay.line}`;
 
@@ -31,9 +34,9 @@ describe('the open underlay law: lines the compile lays off the printed page', (
     'no open line matches its page yet (a line that does moves from LAW to HELD in underlay.test.ts)',
     () =>
       Effect.gen(function* () {
-        const now = yield* Effect.forEach(LAW, matches);
+        const now = yield* Effect.forEach(OPEN, matches);
         expect(
-          LAW.flatMap((underlay, i) =>
+          OPEN.flatMap((underlay, i) =>
             now[i] === true
               ? [`${id(underlay)} now matches the page: move it from LAW to HELD`]
               : [],
@@ -59,7 +62,7 @@ describe('the open underlay law: lines the compile lays off the printed page', (
     'LAW and HELD share no case, a HELD part of a LAW line agrees with it, and each LAW line names its page',
     () =>
       Effect.sync(() => {
-        const law = new Map(LAW.map((underlay) => [id(underlay), underlay]));
+        const law = new Map(OPEN.map((underlay) => [id(underlay), underlay]));
         const same = HELD.filter(
           (held) => law.has(id(held)) && pinned(held) === pinned(law.get(id(held)) ?? held),
         ).map(id);
@@ -76,13 +79,15 @@ describe('the open underlay law: lines the compile lays off the printed page', (
             .filter(([text, tick]) => ticks.has(text) && ticks.get(text) !== tick)
             .map(([text]) => `${id(held)} ${text}`);
         });
-        expect({ same, disagree, unnamed: LAW.filter((u) => u.page.length === 0).map(id) }).toEqual(
-          {
-            same: [],
-            disagree: [],
-            unnamed: [],
-          },
-        );
+        expect({
+          same,
+          disagree,
+          unnamed: OPEN.filter((u) => u.page.length === 0).map(id),
+        }).toEqual({
+          same: [],
+          disagree: [],
+          unnamed: [],
+        });
       }),
   );
 });

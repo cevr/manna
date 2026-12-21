@@ -164,7 +164,13 @@ const strength = (score: Score, tick: number): number => {
   return pulses % 2 === 0 && at === pulses / 2 ? 1 : 0.5;
 };
 
-/** A verse's notes and, for each, whether a phrase ends before it and what holding it costs. */
+/**
+ * A verse's notes and, for each, whether a phrase ends before it and what
+ * holding it costs. A held "-ed" sung on a note of its own costs what
+ * holding that note costs without the repeat price (`sustain`): the page
+ * prints such an "-ed" under the word that holds the note, and a re-struck
+ * pitch is where it is sung.
+ */
 const notesOf = (score: Score, verse: number, end: number) => {
   const { start } = score.verses.spans[verse] ?? { start: 0 };
   const beat = score.ticksPerBeat;
@@ -185,7 +191,7 @@ const notesOf = (score: Score, verse: number, end: number) => {
           other !== note && Math.abs(other.start - note.start) <= beat / 16 && other.key < note.key,
       ),
   );
-  const hold = melody.map((note, j) => {
+  const sustain = melody.map((note, j) => {
     const before = melody[j - 1];
     if (before === undefined || rests[j] === true) return Number.POSITIVE_INFINITY;
     const length = note.end - note.start;
@@ -196,12 +202,15 @@ const notesOf = (score: Score, verse: number, end: number) => {
       (alone[j] === true ? COST.alone : 0) +
       (even ? COST.evenPair : 0) +
       (length < beat ? COST.short : 0) +
-      (before.key === note.key ? COST.repeat : 0) +
       (downbeat ? COST.downbeat : 0)
     );
   });
+  const hold = sustain.map((cost, j) => {
+    const [note, before] = [melody[j], melody[j - 1]];
+    return note !== undefined && before?.key === note.key ? cost + COST.repeat : cost;
+  });
   const strong = melody.map((note) => strength(score, note.start));
-  return { melody, rests, breaks, alone, hold, strong };
+  return { melody, rests, breaks, alone, hold, sustain, strong };
 };
 
 type Step = 'hold' | 'start' | 'share';
@@ -276,8 +285,11 @@ const fill = (planned: readonly Planned[], notes: Notes, drops: Drops) => {
       table.offer(i, j + 1, here + (notes.hold[j] ?? Number.POSITIVE_INFINITY), 'hold');
     if (syllable === undefined) return;
     const pinned = syllable.lineStart ? drops.starts.get(syllable.line) : undefined;
+    const start = syllable.held
+      ? (notes.sustain[j] ?? Number.POSITIVE_INFINITY)
+      : startCost(notes, planned[i - 1], syllable, j);
     if (j < N && (pinned === undefined || pinned === j))
-      table.offer(i + 1, j + 1, here + startCost(notes, planned[i - 1], syllable, j), 'start');
+      table.offer(i + 1, j + 1, here + start, 'start');
     if (i > 0 && j > 0 && pinned === undefined)
       table.offer(i + 1, j, here + shareCost(syllable, drops), 'share');
   };
