@@ -380,6 +380,11 @@ export const differences: ReadonlyArray<Difference> = [
         says: 'the tenth day of that month fell on October 22.',
       },
       {
+        claim: 'snow-tenth-day-1844',
+        ask: 0,
+        says: 'about the 22nd of Oct.,—the tenth day of the seventh month of this present year',
+      },
+      {
         claim: 'white-tenth-day-1844',
         ask: 0,
         says: 'which in the year 1844 fell upon the 22d of October',
