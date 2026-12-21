@@ -73,11 +73,12 @@ export const meetings = <Claim>(
   return [...met.values()];
 };
 
-/** Whether a quotation has no more words than a number; it is counted in full only where its pieces could be more. */
-export const within = (quote: string, words: number): boolean =>
-  quote.length < words * 2 ||
-  quote.split(/[^A-Za-z0-9']+/).length <= words ||
-  wordCount(quote) <= words;
+/** A text of more than thirty pieces parted by anything but a letter, a digit or an apostrophe. */
+const OVER_THIRTY = /^[^A-Za-z0-9']*(?:[A-Za-z0-9']+[^A-Za-z0-9']+){30}[A-Za-z0-9']/;
+
+/** Whether a quotation has thirty words at most; its words are counted only where its pieces could be more. */
+export const withinThirty = (quote: string): boolean =>
+  !OVER_THIRTY.test(quote) || wordCount(quote) <= 30;
 
 /** Whether two phrases of a text are one name: no place of the first stands clear of a place of the second. */
 export const oneName = (left: ReadonlyArray<Stretch>, right: ReadonlyArray<Stretch>): boolean =>

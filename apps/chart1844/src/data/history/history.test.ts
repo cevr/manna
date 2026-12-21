@@ -9,7 +9,7 @@ import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { lineOf, present, unless } from '../lives/check.ts';
 import { recordsByChapter } from './chapters.ts';
-import { cited, expoundedIn, meetings, namedAt, oneName, placesOf, within } from './check.ts';
+import { cited, expoundedIn, meetings, namedAt, oneName, placesOf, withinThirty } from './check.ts';
 import { coverage, history, namedWriters } from './index.ts';
 import { addressOf, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
@@ -42,6 +42,9 @@ const byParagraph = Map.groupBy(
   ({ mention }) => mention.quote.work + ' ' + mention.quote.ref,
 );
 
+/** Every mention with the chapter it lies in. */
+const { named, homes, unplaced } = recordsByChapter(coverage, history);
+
 const symbolIds = new Set([
   ...chartElements.map((element) => element.id),
   ...periods.map((period) => period.id),
@@ -67,14 +70,16 @@ const paragraphs = Map.groupBy(
 const textAt = (at: string) => (paragraphs.get(at) ?? []).map(({ text }) => text).join('');
 
 const strict = { onExcessProperty: 'error' } as const;
-const decodeProphecy = Schema.decodeExit(Prophecy, strict);
+const decodeProphecy = Schema.decodeExit(Schema.toType(Prophecy), strict);
 const decodeRecord = Schema.decodeExit(
-  Schema.Struct({
-    ...HistoryRecord.fields,
-    mentions: Schema.Array(Schema.Struct(Struct.omit(Mention.fields, ['prophecy']))).check(
-      Schema.isMinLength(1),
-    ),
-  }),
+  Schema.toType(
+    Schema.Struct({
+      ...HistoryRecord.fields,
+      mentions: Schema.Array(Schema.Struct(Struct.omit(Mention.fields, ['prophecy']))).check(
+        Schema.isMinLength(1),
+      ),
+    }),
+  ),
   strict,
 );
 
@@ -126,7 +131,7 @@ describe('the records of history', () => {
             quote.trim().length > 0 && (text.includes(quote) || quotedIn(text, quote)),
             at + ': not word for word: ' + quote,
           ),
-          ...unless(within(quote, 30), at + ': over 30 words: ' + quote),
+          ...unless(withinThirty(quote), at + ': over 30 words: ' + quote),
           ...unless(!/\.\.\.|…/.test(quote), at + ': spliced: ' + quote),
         ]);
       }),
@@ -247,7 +252,6 @@ describe('the records of history', () => {
   });
 
   test('every mention lies in one chapter of the coverage, and a chapter names records or says why it names none', () => {
-    const { named, unplaced } = recordsByChapter(coverage, history);
     expect(unplaced).toEqual([]);
     expect(
       coverage.flatMap((chapter) => {
@@ -260,7 +264,6 @@ describe('the records of history', () => {
   });
 
   test('every mention expounds verses its chapter goes through', () => {
-    const { homes } = recordsByChapter(coverage, history);
     expect(
       homes.flatMap(({ chapter, record, mention }) =>
         Option.toArray(present(mention.prophecy))
