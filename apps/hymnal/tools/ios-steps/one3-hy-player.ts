@@ -30,6 +30,11 @@ type Shot = { scale: number; at: (px: number, py: number) => Rgb };
 export interface IosDrive {
   readonly udid: string;
   readonly drive: (args: string[]) => Promise<string>;
+  readonly driveWhile: <A>(
+    args: string[],
+    after: number,
+    during: () => Promise<A>,
+  ) => Promise<{ seen: A; out: string }>;
   readonly screenshot: (name: string, pointWidth: number) => Promise<Shot>;
   readonly report: (name: string, ok: boolean, seen: string) => void;
   readonly open: () => Promise<void>;

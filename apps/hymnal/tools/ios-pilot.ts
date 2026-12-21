@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch -- a simulator drive, a host boundary: it builds the pilot, drives its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/web-parity.ts drives the web. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch, effect/noNewPromise -- a simulator drive, a host boundary: it builds the pilot, drives its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/web-parity.ts drives the web. */
 
 /**
  * The One 3 pilot's iOS checks, the parts of v2 a web drive cannot see: the
@@ -26,6 +26,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../src/theme';
+import { onScreen } from './ios-touch';
 import { barTitleChecks } from './ios-steps/one3-hy-bar-title';
 import { chordRowsChecks } from './ios-steps/one3-hy-chord-rows';
 import { chordsChecks } from './ios-steps/one3-hy-chords';
@@ -75,15 +76,22 @@ const touches = new Set([
   'back',
   'pinch',
 ]);
+/** Throws when the driver answered the touch `args` with anything but its success. */
+const touched = (args: string[], out: string) => {
+  if (touches.has(args[0] ?? '') && out.startsWith('Error'))
+    throw new Error(`driver refused ${args.join(' ')}: ${out.split('\n')[0]}`);
+};
 /**
  * Runs agent-device `args` on the pilot's simulator and answers what it
- * printed. A command the runner refuses as busy never ran, so it waits for
- * the runner to be free (until the runner itself calls its work wedged) and
- * sends it once more, printing how many refusals it waited out; a touch the
- * driver answers with anything but its success throws, naming the answer, so
- * no check reads a touch that never happened as the app's.
+ * printed. A touch outside the screen throws before it is sent. A command
+ * the runner refuses as busy never ran, so it waits for the runner to be
+ * free (until the runner itself calls its work wedged) and sends it once
+ * more, printing how many refusals it waited out; a touch the driver answers
+ * with anything but its success throws, naming the answer, so no check
+ * reads a touch that never happened as the app's.
  */
 const drive = async (args: string[]) => {
+  onScreen(args);
   let refused = 0;
   for (;;) {
     const r = await $`${ad} ${args} ${pin}`.nothrow().quiet();
@@ -95,9 +103,51 @@ const drive = async (args: string[]) => {
     }
     if (refused > 0)
       console.log(`driver: ${args.slice(0, 2).join(' ')} waited out ${refused} busy refusals`);
-    if (touches.has(args[0] ?? '') && out.startsWith('Error'))
-      throw new Error(`driver refused ${args.join(' ')}: ${out.split('\n')[0]}`);
+    touched(args, out);
     return out;
+  }
+};
+/**
+ * Runs the touch `args` as the drive does, and `during` once `after` ms
+ * have passed while the touch still runs, answering what `during` saw and
+ * what the driver printed. A touch the runner refused as busy never ran, so
+ * `during` read nothing held: the touch and its read are sent again once the
+ * runner is free. A touch that ended before `after` was not held while
+ * `during` read, so it throws, as a refused touch does.
+ */
+const driveWhile = async <A>(args: string[], after: number, during: () => Promise<A>) => {
+  onScreen(args);
+  let refused = 0;
+  for (;;) {
+    const held = Bun.spawn([ad, ...args, ...pin], { stdout: 'pipe', stderr: 'pipe' });
+    const answer = Promise.all([
+      new Response(held.stdout).text(),
+      new Response(held.stderr).text(),
+      held.exited,
+    ]).then(([o, e]) => (o + e).trim());
+    const early = await Promise.race([answer, Bun.sleep(after).then(() => undefined)]);
+    if (early !== undefined && busy.test(early)) {
+      refused++;
+      await Bun.sleep(500);
+      continue;
+    }
+    if (refused > 0)
+      console.log(`driver: ${args.slice(0, 2).join(' ')} waited out ${refused} busy refusals`);
+    if (early !== undefined) {
+      touched(args, early);
+      throw new Error(
+        `${args.join(' ')} ended before ${after} ms, so nothing was read while it held: ${early.split('\n')[0]}`,
+      );
+    }
+    const seen = await during();
+    const out = await answer;
+    if (busy.test(out)) {
+      refused++;
+      await Bun.sleep(500);
+      continue;
+    }
+    touched(args, out);
+    return { seen, out };
   }
 };
 
@@ -383,24 +433,37 @@ try {
       `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
     );
   }
-  const d = { udid, drive, screenshot, report, open };
-  if (runs('lists')) await iosListsSteps({ udid, drive, report, shots });
-  if (runs('player')) await playerChecks(d);
-  if (runs('bar-title')) await barTitleChecks(d);
-  if (runs('dials')) await dialsChecks(d);
-  if (runs('find')) await findChecks(d);
-  if (runs('find')) await dragThroughAbout();
-  if (runs('now-mark')) await nowMarkChecks(d);
-  if (runs('settings')) await settingsChecks(d);
-  if (runs('chords')) await chordsChecks(d);
-  if (runs('follow')) await followChecks(d);
-  if (runs('pager')) await pagerChecks(d);
-  if (runs('reader-head')) await readerHeadChecks(d);
-  if (runs('press')) await rowPressChecks(d);
-  if (runs('tuner')) await tunerChecks(d);
-  if (runs('offline')) await offlineChecks(d);
-  if (runs('chord-rows')) await chordRowsChecks(d);
-  if (runs('switch')) await switchChecks(d);
+  const d = { udid, drive, driveWhile, screenshot, report, open };
+  /** The steps after the pilot's own, in order; each begins with the built app installed, so none hangs on what a step before it left uninstalled (tuner ends by uninstalling it). */
+  const after: ReadonlyArray<readonly [string, () => Promise<void>]> = [
+    ['lists', () => iosListsSteps({ udid, drive, report, shots })],
+    ['player', () => playerChecks(d)],
+    ['bar-title', () => barTitleChecks(d)],
+    ['dials', () => dialsChecks(d)],
+    [
+      'find',
+      async () => {
+        await findChecks(d);
+        await dragThroughAbout();
+      },
+    ],
+    ['now-mark', () => nowMarkChecks(d)],
+    ['settings', () => settingsChecks(d)],
+    ['chords', () => chordsChecks(d)],
+    ['follow', () => followChecks(d)],
+    ['pager', () => pagerChecks(d)],
+    ['reader-head', () => readerHeadChecks(d)],
+    ['press', () => rowPressChecks(d)],
+    ['tuner', () => tunerChecks(d)],
+    ['offline', () => offlineChecks(d)],
+    ['chord-rows', () => chordRowsChecks(d)],
+    ['switch', () => switchChecks(d)],
+  ];
+  for (const [name, step] of after)
+    if (runs(name)) {
+      await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
+      await step();
+    }
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();

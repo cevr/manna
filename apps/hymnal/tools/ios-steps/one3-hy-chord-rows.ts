@@ -625,28 +625,18 @@ async function chordHold(k: Kit) {
   await Bun.sleep(600);
   const chord = firstChord(await k.all(), 'D');
   const [cx, cy] = centre(chord?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
-  const hold = Bun.spawn(
-    [
-      Bun.env['AGENT_DEVICE'] ?? 'agent-device',
-      'longpress',
-      String(Math.round(cx + 3)),
-      String(Math.round(cy - 4)),
-      '1800',
-      '--session',
-      `ios-pilot-${Bun.env['IOS_PILOT_SIMULATOR'] ?? 'verify-hymnal-one3'}`,
-      '--udid',
-      k.udid,
-      '--platform',
-      'ios',
-    ],
-    { stdout: 'pipe', stderr: 'pipe' },
+  const hold = await k.d.driveWhile(
+    ['longpress', String(Math.round(cx + 3)), String(Math.round(cy - 4)), '1800'],
+    1000,
+    async () => {
+      let s = await k.status();
+      for (const start = Date.now(); s === 'none' && Date.now() - start < 600;)
+        s = await k.status();
+      return s;
+    },
   );
-  await Bun.sleep(1000);
-  let said = await k.status();
-  for (const start = Date.now(); said === 'none' && Date.now() - start < 600;)
-    said = await k.status();
-  await hold.exited;
-  const held = (await new Response(hold.stdout).text()).trim().slice(0, 80);
+  const said = hold.seen;
+  const held = hold.out.slice(0, 80);
   const sheet = await k.until((n) => n.label === 'Done' && n.type === 'Button', 2000);
   const still = find(await k.all(), 'Pause hymn 100', 'Button') !== undefined;
   k.d.report(

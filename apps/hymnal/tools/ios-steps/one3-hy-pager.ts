@@ -139,7 +139,7 @@ const linesOf = (ns: Node[]) =>
 const has = (label: string, type?: string) => (ns: Node[]) =>
   ns.some((n) => n.label === label && (type === undefined || n.type === type));
 
-const kitOf = ({ udid, drive, report, open, screenshot }: IosDrive) => {
+const kitOf = ({ udid, drive, driveWhile, report, open, screenshot }: IosDrive) => {
   const all = async (): Promise<Node[]> =>
     (await drive(['snapshot', '--raw']))
       .split('\n')
@@ -237,18 +237,9 @@ const kitOf = ({ udid, drive, report, open, screenshot }: IosDrive) => {
   /** The seek's status as idb reads it now (agent-device waits on its own gesture). */
   const status = async () =>
     (await screenRows(udid)).find((e) => e.AXUniqueId === 'reader-seek-status')?.AXLabel ?? 'none';
-  /** Runs agent-device `args` in the background, and `during` once `after` ms have passed while it runs. */
-  const whileHeld = async <A>(args: string[], after: number, during: () => Promise<A>) => {
-    const pin = ['--session', 'ios-pilot', '--udid', udid, '--platform', 'ios'];
-    const held = Bun.spawn([Bun.env['AGENT_DEVICE'] ?? 'agent-device', ...args, ...pin], {
-      stdout: 'pipe',
-      stderr: 'pipe',
-    });
-    await Bun.sleep(after);
-    const seen = await during();
-    await held.exited;
-    return seen;
-  };
+  /** Runs the touch `args` through the pilot's drive, and `during` once `after` ms have passed while it holds (`IosDrive.driveWhile`). */
+  const whileHeld = async <A>(args: string[], after: number, during: () => Promise<A>) =>
+    (await driveWhile(args, after, during)).seen;
   return {
     udid,
     drive,
