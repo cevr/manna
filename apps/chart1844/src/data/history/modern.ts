@@ -172,6 +172,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: ['1260'],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 164.1',
+          by: 'Josiah Litch',
+          text: 'At an early period of the revolution, the illuminated free masons took the name of Jacobins, from the name of a convent where they held their meetings.',
+        },
+      },
     ],
     context:
       "The French Revolution began in 1789 with the meeting of the Estates-General and the fall of the Bastille, and abolished the monarchy and feudal privileges. The republic declared in 1792 executed Louis XVI in January 1793, and under the Jacobins and Robespierre the Reign of Terror of 1793-1794 sent thousands to the guillotine. The church's lands were taken, its clergy forced to swear to the state, and for a time Christian worship was suppressed. The Revolution ended in the rule of the Directory and Napoleon's seizure of power in 1799.",
@@ -457,6 +465,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: ['two-horned-beast', 'image-of-papacy'],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 164.1',
+          by: 'Josiah Litch',
+          text: 'in the public burying grounds, that death is only an eternal sleep.',
+        },
+      },
     ],
     context:
       'The revolutionary government made marriage a civil contract and allowed divorce by mutual consent in September 1792, and divorces quickly became common in Paris. In October 1793 it replaced the Christian calendar with a republican one of ten-day weeks, the décadi as the day of rest, and in Paris the dechristianizers set up signs in cemeteries declaring death an eternal sleep. Napoleon restored the Christian calendar from 1806.',
@@ -653,6 +669,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: ['1260'],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 164.1',
+          by: 'Josiah Litch',
+          text: 'A discourse was pronounced, November 6th, 1792, by Dupont, upon atheism, which was applauded by the Convention; and November, 1793, it was set forth',
+        },
+      },
     ],
     context:
       'In the autumn of 1793 radical Paris leaders, Hébert and Chaumette among them, led a campaign to dechristianize France: churches were closed, priests forced to give up their orders, and the bishop of Paris, Gobel, resigned his office before the Convention. On 10 November 1793 a Festival of Reason was held in the cathedral of Notre Dame, renamed a Temple of Reason, with an actress playing Liberty or Reason. Robespierre opposed the atheist cult and replaced it with the Cult of the Supreme Being in 1794.',
@@ -822,6 +846,57 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Joseph Wolff',
         url: 'https://www.britannica.com/biography/Joseph-Wolff',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'italy-1796',
+    name: 'Bonaparte in Italy and the treaty of Campo Formio',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 1796,
+        era: 'AD',
+      },
+      to: {
+        year: 1797,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 244.1',
+          by: 'S. N. Haskell',
+          text: 'He defeated the Austrians and captured Milan; he forced the pope, and various cities of Italy, to purchase peace by giving up their art collections.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'In 1796-1797 the young general Napoleon Bonaparte defeated the Austrians and Piedmontese in a series of victories in northern Italy, at Lodi, Arcola and Rivoli. He set up a Cisalpine Republic in the north, forced the pope by the treaty of Tolentino in February 1797 to pay heavily and give up art treasures and the Legations, and sent famous works of art to Paris. By the treaty of Campo Formio in October 1797 Austria gave up its Belgian provinces to France and recognized the new republic, receiving Venice in return.',
+    references: [
+      {
+        title: 'Wikipedia, Italian campaigns of the French Revolutionary Wars',
+        url: 'https://en.wikipedia.org/wiki/Italian_campaigns_of_the_French_Revolutionary_Wars',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Treaty of Campo Formio',
+        url: 'https://en.wikipedia.org/wiki/Treaty_of_Campo_Formio',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Treaty of Tolentino',
+        url: 'https://en.wikipedia.org/wiki/Treaty_of_Tolentino',
         read: '2026-12-21',
       },
     ],
@@ -1343,6 +1418,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 118.2',
+          by: 'Josiah Litch',
+          text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says: “We (the allies) have conquered St. Jean d’Acre.',
+        },
+      },
     ],
     context:
       'Early in 1799 Bonaparte marched from Egypt into Syria against the Ottoman forces gathering there. He took El-Arish and Jaffa, where he had thousands of prisoners shot, and beat a relieving army at Mount Tabor. The Turkish governor Djezzar Pasha, helped by British ships under Sir Sidney Smith, held Acre through a two-month siege, and plague struck the French. In May Bonaparte turned back to Egypt, and in August he slipped away to France.',
@@ -1653,6 +1736,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
             year: 1804,
             era: 'AD',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 167.1',
+          by: 'Josiah Litch',
+          text: 'what is still more remarkable, in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of',
         },
       },
     ],
@@ -2034,6 +2125,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:3',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'during the reign of the Saracen empire, viz., the Saracens, Tartars, Arabs, and Turks.',
         },
       },
     ],
@@ -2427,6 +2526,57 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'revolutions-1830',
+    name: 'The revolutions of 1830',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1830,
+        era: 'AD',
+      },
+      to: {
+        year: 1834,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 129.1',
+          by: 'S. N. Haskell',
+          text: '“In Saxony and in the minor states of Germany, disturbances were consequent on the tidings of the revolution at Paris.”',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In July 1830 Parisians overthrew Charles X, the last Bourbon king of France, and put his cousin Louis Philippe on the throne. The news set off risings elsewhere: Belgium broke from the Netherlands, there were disturbances in Saxony and other German states, and in November the Poles rose against Russian rule. Russia crushed the Polish uprising in 1831, and thousands of Poles were exiled to Siberia. The German customs union, the Zollverein, formed in stages from 1828 and completed in 1834, drew the German states together under Prussia's lead.",
+    references: [
+      {
+        title: 'Wikipedia, July Revolution',
+        url: 'https://en.wikipedia.org/wiki/July_Revolution',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, November Uprising',
+        url: 'https://en.wikipedia.org/wiki/November_Uprising',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Zollverein',
+        url: 'https://en.wikipedia.org/wiki/Zollverein',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'mehemet-ali',
     name: 'Mehemet Ali and the Syrian crisis',
     kind: 'other',
@@ -2531,6 +2681,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:18',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 118.2',
+          by: 'Josiah Litch',
+          text: 'We have dissipated into thin air the prestige that till lately invested as with a halo the name of Mehemet Ali.',
         },
       },
     ],
@@ -2852,6 +3010,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 153.1',
+          by: 'Josiah Litch',
+          text: 'Mr. Miller has fixed on A. D. 1298.',
+        },
+      },
     ],
     context:
       "William Miller, a farmer and Baptist lay preacher of Low Hampton, New York, concluded from Bible study that the prophetic periods ended and Christ would come about 1843. He began preaching in 1831, and with Joshua Himes's papers and camp meetings the movement spread through the northern United States and beyond, numbering tens of thousands. When the expected spring of 1844 passed, Samuel Snow's reckoning to 22 October 1844 swept the movement; the passing of that day was the Great Disappointment, from which the Seventh-day Adventists among others arose.",
@@ -3151,6 +3317,57 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'anti-slavery-1840',
+    name: "The World's Anti-Slavery Convention",
+    kind: 'council',
+    when: {
+      from: {
+        year: 1840,
+        era: 'AD',
+        date: '06-12',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 48.2',
+          by: 'James White',
+          text: 'When the address of “The World’s Anti-Slavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 179.4',
+          by: 'Josiah Litch',
+          text: 'When the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The first World's Anti-Slavery Convention met in London in June 1840, called by the British and Foreign Anti-Slavery Society after the end of slavery in the British colonies, with delegates from Britain, America and elsewhere. It sent addresses to rulers urging them to end slavery and the slave trade, among them to Mehemet Ali of Egypt. It is also remembered because its refusal to seat women delegates from America led Lucretia Mott and Elizabeth Cady Stanton toward the women's rights movement.",
+    references: [
+      {
+        title: 'Wikipedia, World Anti-Slavery Convention',
+        url: 'https://en.wikipedia.org/wiki/World_Anti-Slavery_Convention',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'london-1840',
     name: 'The Treaty of London and the ultimatum of August 11, 1840',
     kind: 'decree',
@@ -3434,6 +3651,59 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:18',
           symbol: 'The seven trumpets',
           links: [],
+        },
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.156',
+          by: 'Uriah Smith',
+          text: 'It ended August 11th, 1840; AND AT THAT TIME THE OTTOMAN SUPREMACY DID CEASE!',
+        },
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.20',
+          by: 'James White',
+          text: 'continued 391 years and 15 days, until  Aug. 11, 1840, when the Ottoman supremacy ceased.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 157.1',
+          by: 'Josiah Litch',
+          text: 'ninety-one years and fifteen days, will end in A. D. 1840, some time in the month of August.',
+        },
+        dated: {
+          words: 'A. D. 1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 116.4',
+          by: 'Josiah Litch',
+          text: '27th, 1299, then the whole period will end in August, 1840.',
         },
         dated: {
           words: '1840',
@@ -3989,6 +4259,96 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Napoleon III emperor of France',
         url: 'https://www.britannica.com/biography/Napoleon-III-emperor-of-France',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'revolutions-1848',
+    name: 'The revolutions of 1848',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1848,
+        era: 'AD',
+      },
+      to: {
+        year: 1849,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 286.3',
+          by: 'Uriah Smith',
+          text: 'Kossuth, also, took the same view of the political board, when he said: “In Turkey will be decided the fate of the world.”',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 444.2',
+          by: 'Uriah Smith',
+          text: 'Commencing with the great revolution of 1848, when so many European thrones toppled into the dust, what a state of anger and political unrest',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 131.1',
+          by: 'S. N. Haskell',
+          text: 'The king, Louis Phillippe, abdicated, and escaped to England.',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 247.1',
+          by: 'S. N. Haskell',
+          text: 'In the year 1848, the four angels of the seventh chapter of Revelation took their stand upon the four corners of the earth, to',
+        },
+        prophecy: {
+          verse: 'Revelation 14',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+      },
+    ],
+    context:
+      'In February 1848, after two years of poor harvests and hard times, a rising in Paris drove King Louis Philippe to flee to England, and the Second Republic was proclaimed; in December Louis Napoleon was elected its president. Revolution spread within weeks to Vienna, Berlin, Hungary, Milan, Venice and the German states, which sent delegates to a parliament at Frankfurt. The Italians rose against Austria, and in Rome the pope fled in November and a Roman Republic was proclaimed under Mazzini. By 1849 the old governments had regained control almost everywhere, but serfdom in Austria was ended and constitutions were left in several states.',
+    references: [
+      {
+        title: 'Wikipedia, Revolutions of 1848',
+        url: 'https://en.wikipedia.org/wiki/Revolutions_of_1848',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, French Revolution of 1848',
+        url: 'https://en.wikipedia.org/wiki/French_Revolution_of_1848',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Revolutions of 1848',
+        url: 'https://www.britannica.com/event/Revolutions-of-1848',
         read: '2026-12-21',
       },
     ],

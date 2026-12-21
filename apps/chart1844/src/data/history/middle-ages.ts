@@ -658,19 +658,6 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 167.1',
-          by: 'S. N. Haskell',
-          text: 'd., the onward progress of the Saracens was checked by Charles Martel, in the battle of Tours, in France, and relinquishing the hope of',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
-      },
     ],
     context:
       "The Scythian monk Dionysius Exiguus, working in Rome, drew up an Easter table in 525 that numbered the years from the incarnation of Christ instead of from the persecutor Diocletian. Before that, Romans counted by consuls or from the founding of the city (A.U.C.). The Anno Domini count spread slowly, helped by Bede's use of it in the 730s, and the first council known to date itself by it was the Concilium Germanicum called by the Frankish ruler Carloman in 742 or 743. Dionysius placed the birth of Christ a few years too late; Herod died in 4 BC.",
@@ -1003,6 +990,15 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Justin',
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'At the time when Justinian, emperor of Constantinople, decreed the bishop of Rome head of all bishops and churches, and by his arms reduced',
+        },
+        cites: 'Justin',
+      },
     ],
     context:
       'Justinian I, emperor at Constantinople from 527, set out to restore the Roman empire. His generals Belisarius and Narses took Africa from the Vandals in 533-534 and Italy from the Ostrogoths after a war of nearly twenty years. He had Roman law collected in the Code and Digest, built Hagia Sophia, and pressed the church toward unity under imperial and papal authority. His wars and the great plague of 542 left the empire exhausted at his death in 565.',
@@ -1107,6 +1103,104 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     landmark: 'justinian-533',
   },
   {
+    id: 'vandal-war-533',
+    name: 'Belisarius ends the Vandal kingdom',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 533,
+        era: 'AD',
+      },
+      to: {
+        year: 534,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 253.3',
+          by: 'Uriah Smith',
+          text: 'Following in due course of time, as the next remarkable revolution, came the irruptions of the barbarians of the North, prominent among which was the Vandal war already mentioned.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 259.3',
+          by: 'Uriah Smith',
+          text: 'When Justinian was about to commence the Vandal war, A. D. 533, an enterprise of no small magnitude and difficulty, he wished to secure',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 533',
+          year: {
+            year: 533,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandals were Arians, but Hilderis, the grandson of their chief warrior, the noted Genseric, favored the Catholic faith.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: 'Belisarius was hastened in his march toward Carthage by enemies of Gelimer and friends of the Catholic creed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      "Hilderic, king of the Vandals from 523 and a grandson of Genseric through his mother, favoured the Catholics of Africa and friendship with Constantinople. In 530 his cousin Gelimer deposed and imprisoned him, and Justinian took up Hilderic's cause as a reason for war. In 533 Belisarius landed in Africa, won at Ad Decimum, entered Carthage, and defeated Gelimer again at Tricamarum; Gelimer surrendered in 534 and was led in triumph at Constantinople, and the Vandal kingdom ended.",
+    references: [
+      {
+        title: 'Wikipedia, Vandalic War',
+        url: 'https://en.wikipedia.org/wiki/Vandalic_War',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Gelimer',
+        url: 'https://en.wikipedia.org/wiki/Gelimer',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Hilderic',
+        url: 'https://en.wikipedia.org/wiki/Hilderic',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'siege-of-rome-538',
     name: 'Vitiges besieges Rome',
     kind: 'battle',
@@ -1146,6 +1240,14 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 11:40',
           symbol: 'The time of the end: the kings of the south and north',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 154.1',
+          by: 'Josiah Litch',
+          text: 'the fall coming on and rains setting in, the Turks raised the siege and retired.',
         },
       },
     ],
@@ -1588,6 +1690,14 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:18',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 124.5',
+          by: 'Josiah Litch',
+          text: 'of Europe: And the very next day, the 16th, the consuls of the four powers took up the affair and remonstrated with him for',
         },
       },
     ],
@@ -2241,6 +2351,30 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Daubuz',
       },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'They, having embraced the errors of that fallen star, Mahomet, whose principles were promulgated by conquest and the sword, became one and perhaps the',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 150.1',
+          by: 'Josiah Litch',
+          text: 'had been expelled from his cloister, than the work of Mahommed himself.',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 114.3',
+          by: 'Josiah Litch',
+          text: 'After the death of Mahomet, his followers were divided into various factions, under several leaders.',
+        },
+      },
     ],
     context:
       'Mohammed was born at Mecca about 570, an orphan of the Quraysh tribe, and worked as a merchant. About 610 he began to preach that he had received revelations from God through the angel Gabriel, calling his people from idols to the one God. Opposed at Mecca, he and his followers moved to Medina in 622, fought the Meccans at Badr and Uhud, and took Mecca in 630. When he died in 632 most of Arabia acknowledged him.',
@@ -2326,6 +2460,59 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, exarchate of Ravenna',
         url: 'https://www.britannica.com/place/exarchate-of-Ravenna',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'khalid',
+    name: 'Khalid, the sword of God',
+    kind: 'person',
+    when: {
+      from: {
+        year: 585,
+        era: 'AD',
+      },
+      to: {
+        year: 642,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 165.2',
+          by: 'S. N. Haskell',
+          text: 'It was in 632 that Caled, the lieutenant of the first caliph, began the conquest of Persia.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:2',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '632',
+          year: {
+            year: 632,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Khalid ibn al-Walid, once a Meccan enemy of Mohammed, became the greatest general of the early caliphs, called the Sword of God. Under Abu Bakr he put down the Arab revolts and in 633 invaded Iraq, then held by Persia, before crossing the desert to Syria, where he led the Arabs to victory over the Byzantines at the Yarmuk in 636. Omar removed him from command, and he died at Homs about 642.',
+    references: [
+      {
+        title: 'Wikipedia, Khalid ibn al-Walid',
+        url: 'https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Khalid ibn al Walid',
+        url: 'https://www.britannica.com/biography/Khalid-ibn-al-Walid',
         read: '2026-12-21',
       },
     ],
@@ -3032,6 +3219,22 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Daubuz',
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'Ottoman uniting under his government the four contending nations of Mahometans, which had long contended for the power during the reign of the Saracen',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 113.2',
+          by: 'Josiah Litch',
+          text: 'armies of horsemen) which came out of the smoke, (the Mohammedan errors,) for the propagation of his religion, were to torment a certain nation',
+        },
       },
     ],
     context:
@@ -4067,6 +4270,22 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: 'ARSH May 29,  1860, page 4.38',
+          by: 'Uriah Smith',
+          text: 'This was fulfilled by the Saracens.',
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'The fifth trumpet alludes to the rise of the Turkish empire under Ottoman, at the downfall of the Saracens.',
+        },
+      },
     ],
     context:
       "After Mohammed's death the Arabs, called Saracens by the Christians, burst out of Arabia under the caliphs. Within a century they took Syria, Iraq, Persia, Egypt, North Africa and Spain, twice besieged Constantinople, and were stopped in France at Tours in 732. The Abbasid caliphs ruled from Baghdad from 762, but their empire broke into many states, and the Mongols sacked Baghdad and ended the caliphate there in 1258.",
@@ -4084,6 +4303,126 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Arab conquests',
         url: 'https://www.britannica.com/event/Arab-conquests',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'ajnadayn-634',
+    name: 'Battle of Ajnadayn',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 634,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 45.4',
+          by: 'James White',
+          text: 'imperial army of seventy thousand men, on the plain of Aiznadin, (A. D. 633,) the spoil taken by the Saracens ‘was inestimable; many banners',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 633',
+          year: {
+            year: 633,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 176.5',
+          by: 'Josiah Litch',
+          text: 'imperial army of seventy thousand men, on the plain of Aiznadin, (A. D. 633,) the spoil taken by the Saracens ‘was inestimable; many banners',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 633',
+          year: {
+            year: 633,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'At Ajnadayn in southern Palestine, in July 634, the Arab armies gathered under Khalid ibn al-Walid defeated a Byzantine army, the first great pitched battle between them. It opened Palestine and Syria to the conquest completed at the Yarmuk in 636. Gibbon, following earlier writers, dates it 633 and swells the imperial army to seventy thousand.',
+    references: [
+      {
+        title: 'Wikipedia, Battle of Ajnadayn',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Ajnadayn',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          'Litch and James White, quoting Gibbon, date the defeat of the imperial army on the plain of Aiznadin A. D. 633.',
+        reference: 'Modern historians date the battle of Ajnadayn to July 634.',
+      },
+    ],
+  },
+  {
+    id: 'qadisiyyah-636',
+    name: 'Battle of Qadisiyyah',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 636,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 45.6',
+          by: 'James White',
+          text: 'The periods of the battle of Cadesia were distinguished by their peculiar appellations.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 177.2',
+          by: 'Josiah Litch',
+          text: 'The periods of the battle of Cadesia were distinguished by their peculiar appellations.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Near al-Qadisiyyah, south of later Kufa in Iraq, an Arab army under Sa'd ibn Abi Waqqas met the army of Sasanian Persia under the general Rostam in a battle of several days, usually dated to 636 or 637. The Persians were routed and Rostam killed, and the Arabs took the Persian capital Ctesiphon soon after. The battle opened the way to the fall of the Persian empire, completed after Nahavand in 642.",
+    references: [
+      {
+        title: 'Wikipedia, Battle of al-Qadisiyyah',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_al-Qadisiyyah',
         read: '2026-12-21',
       },
     ],
@@ -4137,6 +4476,231 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Uthman ibn Affan',
         url: 'https://www.britannica.com/biography/Uthman-ibn-Affan',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'umayyads',
+    name: 'The Umayyad caliphs',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 661,
+        era: 'AD',
+      },
+      to: {
+        year: 750,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 39.2',
+          by: 'James White',
+          text: 'Under the last of the Ommiades, the Arabic empire extended two hundred days’ journey from east to west, from the confines of Tartary and',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 170.2',
+          by: 'Josiah Litch',
+          text: 'Under the last of the Ommiades, the Arabic empire extended two hundred days’ journey from east to west, from the confines of Tartary and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:3',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Umayyad family of Mecca held the caliphate from 661, ruling from Damascus. Under them the Arab empire reached its widest extent, from Spain and Morocco across North Africa, Egypt, Syria, Iraq and Persia to the Indus and Central Asia, where Ferghana was reached. In 750 the Abbasids overthrew them and moved the capital to Baghdad; a survivor of the house founded the emirate of Cordova in Spain.',
+    references: [
+      {
+        title: 'Wikipedia, Umayyad Caliphate',
+        url: 'https://en.wikipedia.org/wiki/Umayyad_Caliphate',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Umayyad dynasty',
+        url: 'https://www.britannica.com/topic/Umayyad-dynasty',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'moorish-spain',
+    name: 'The Moors in Spain and their learning',
+    kind: 'power',
+    when: {
+      from: {
+        year: 711,
+        era: 'AD',
+      },
+      to: {
+        year: 1492,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 167.1',
+          by: 'S. N. Haskell',
+          text: 'It was from Toledo, Salerno, and other Spanish centers of learning, that the light of scientific knowledge shone into the darkness of Europe during',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 232.1',
+          by: 'S. N. Haskell',
+          text: 'century; the last public execution for conscience sake was in Seville, Spain, in 1776; and in 1798, the closing year of the forty and',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+        dated: {
+          words: '1776',
+          year: {
+            year: 1776,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 39.2',
+          by: 'James White',
+          text: 'the Koran were studied with equal devotion at Sarmacand and Seville: the Moor and the Indian embraced as countrymen and brothers in the pilgrimage',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 170.2',
+          by: 'Josiah Litch',
+          text: 'Koran were studied with equal devotion at 171 Sarmacand and Seville: the Moor and the Indian embraced as countrymen and brothers in the pilgrimage',
+        },
+        prophecy: {
+          verse: 'Revelation 8:3',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Arab and Berber armies crossed the Strait of Gibraltar in 711 and took most of Spain, which as al-Andalus became a center of Islamic culture under the caliphs of Cordoba. Its scholars kept and extended Greek science, medicine and philosophy, and after the Christians took Toledo in 1085 its translators turned Arabic works into Latin for the rest of Europe. The medical school of Salerno, in southern Italy, drew on the same learning. The last Moorish kingdom, Granada, fell to Ferdinand and Isabella in 1492.',
+    references: [
+      {
+        title: 'Wikipedia, Al-Andalus',
+        url: 'https://en.wikipedia.org/wiki/Al-Andalus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Toledo School of Translators',
+        url: 'https://en.wikipedia.org/wiki/Toledo_School_of_Translators',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Schola Medica Salernitana',
+        url: 'https://en.wikipedia.org/wiki/Schola_Medica_Salernitana',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer: 'Haskell names Salerno among "Spanish centers of learning" (SSP 167.1).',
+        reference:
+          'Salerno is in southern Italy, near Naples; its medical school drew on Arabic learning but was not in Spain.',
+      },
+    ],
+  },
+  {
+    id: 'tours-732',
+    name: 'Battle of Tours',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 732,
+        era: 'AD',
+        date: '10-10',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 246.1',
+          by: 'S. N. Haskell',
+          text: 'and for a time all Europe was threatened, but the battle of Tours (732) stopped the progress of the conquerors.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '732',
+          year: {
+            year: 732,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 167.1',
+          by: 'S. N. Haskell',
+          text: 'd., the onward progress of the Saracens was checked by Charles Martel, in the battle of Tours, in France, and relinquishing the hope of',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+    ],
+    context:
+      'In October 732, between Tours and Poitiers in western France, the Frankish mayor of the palace Charles Martel defeated an Arab and Berber army that had crossed the Pyrenees from Spain under Abd al-Rahman, the governor of al-Andalus, who was killed. The battle stopped the Muslim raids into the heart of Gaul, and later writers, Gibbon among them, made it the turning point that kept Europe Christian. Muslim forces held parts of southern France for some decades more, until the Franks took Narbonne in 759.',
+    references: [
+      {
+        title: 'Wikipedia, Battle of Tours',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Tours',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Battle of Tours 732',
+        url: 'https://www.britannica.com/event/Battle-of-Tours-732',
         read: '2026-12-21',
       },
     ],
@@ -4946,6 +5510,14 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:18',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 162.1',
+          by: 'Josiah Litch',
+          text: 'Let any impartial person read the history of deistical France, and see if they did not feel the scorching and blighting influence of God’s judgments for their impiety.',
         },
       },
     ],
@@ -6049,6 +6621,22 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 167.1',
+          by: 'Josiah Litch',
+          text: 'in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of other societies, in translating the',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 118.3',
+          by: 'Josiah Litch',
+          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+      },
     ],
     context:
       'England was united as a kingdom in the tenth century, broke with Rome under Henry VIII in the 1530s and became the leading Protestant power. Joined with Scotland as Great Britain in 1707, it won command of the seas and built an empire across India, Canada, Australia and Africa; by the nineteenth century it was the greatest power in the world and the chief guardian of the Ottoman empire against Russia. Its Bible societies and missionaries carried Protestant Christianity across that empire.',
@@ -6415,6 +7003,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'sstr',
+          ref: 'SSTR 52.3',
+          by: 'James White',
+          text: 'Turkish horse overspread a frontier of six hundred miles from Tauris to Azeroum, and the blood of 130,000 Christians was a grateful sacrifice to',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
           work: 'prex2',
           ref: 'PREX2 181.4',
           by: 'Josiah Litch',
@@ -6437,6 +7038,43 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:15',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.5',
+          by: 'Josiah Litch',
+          text: 'Turkish horse overspread a frontier of six hundred miles from Tauris to Azeroum, 184 and the blood of 130,000 Christians was a grateful sacrifice',
+        },
+        prophecy: {
+          verse: 'Revelation 8:16',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'to the sixth angel which had the trumpet, loose the four angels which are bound in the great river Euphrates.”',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'said to the sixth angel which had the trumpet—“Loose the four angels which are bound in the great river Euphrates.”',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 115.2',
+          by: 'Josiah Litch',
+          text: 'to the sixth angel which had the trumpet, Loose the four angels which are bound 116 in the great river Euphrates.',
         },
       },
     ],
@@ -6915,6 +7553,14 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 121.3',
+          by: 'Josiah Litch',
+          text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
+        },
+      },
     ],
     context:
       'The Habsburg family ruled Austria from 1276 and through marriage and war gathered a great empire of Germans, Hungarians, Czechs, Poles, South Slavs and Italians, holding back the Turks at Vienna in 1529 and 1683. Leaders of the Catholic powers, its rulers were Holy Roman Emperors until 1806. Beaten by France and Prussia in the nineteenth century, it became the Dual Monarchy of Austria-Hungary in 1867 and fell in 1918.',
@@ -7021,6 +7667,46 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:10',
           symbol: 'The third trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.151',
+          by: 'Uriah Smith',
+          text: 'July 27th, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.19',
+          by: 'James White',
+          text: '5th Trumpet—Commenced to sound July 27, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 153.1',
+          by: 'Josiah Litch',
+          text: 'Others, among whom is Gibbon, in his Decline and Fall of the Roman Empire, 1299.',
+        },
+        dated: {
+          words: '1299',
+          year: {
+            year: 1299,
+            era: 'AD',
+          },
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 114.3',
+          by: 'Josiah Litch',
+          text: 'They were then united under one government, under Othman, the founder of the Ottoman or Turkish empire.',
         },
       },
     ],
@@ -7545,7 +8231,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'sstr',
           ref: 'SSTR 53.1',
           by: 'James White',
-          text: 'other arms than the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the',
+          text: 'Of the Spahis, particularly, some have red and some have yellow standards, and others red or yellow mixed with other colors.',
         },
         prophecy: {
           verse: 'Revelation 9:17',
@@ -7637,7 +8323,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'prex2',
           ref: 'PREX2 184.3',
           by: 'Josiah Litch',
-          text: 'other arms than the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the',
+          text: 'Of the Spahis, particularly, some have red and some have yellow standards, and others red or yellow mixed with other colors.',
         },
         prophecy: {
           verse: 'Revelation 8:17',
@@ -7660,6 +8346,46 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Daubuz',
       },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.151',
+          by: 'Uriah Smith',
+          text: 'July 27th, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.19',
+          by: 'James White',
+          text: '5th Trumpet—Commenced to sound July 27, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'The fifth trumpet alludes to the rise of the Turkish empire under Ottoman, at the downfall of the Saracens.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 151.1',
+          by: 'Josiah Litch',
+          text: 'thirteenth century, a powerful leader arose by the name of Ottoman, and united the contending parties under one government, which is still known by',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 114.3',
+          by: 'Josiah Litch',
+          text: 'They were then united under one government, under Othman, the founder of the Ottoman or Turkish empire.',
+        },
+      },
     ],
     context:
       'The Ottoman Turks rose from a small principality in northwest Asia Minor founded by Osman about 1299. They crossed into Europe in the 1350s, took Constantinople in 1453 and under Selim I and Suleiman the Magnificent ruled Egypt, Arabia, the Balkans and Hungary, with the sultan as caliph of Islam. From the late seventeenth century they lost ground to Austria and Russia and in the nineteenth century were called the sick man of Europe, kept alive by the rivalries of the great powers. The empire ended in 1922 after defeat in the First World War.',
@@ -7672,6 +8398,64 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Ottoman Empire',
         url: 'https://www.britannica.com/place/Ottoman-Empire',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'orhan',
+    name: 'Orhan and Bayezid the Thunderbolt',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1324,
+        era: 'AD',
+      },
+      to: {
+        year: 1402,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'was the Turkish rule to the throne that in 1346 Orchan, the successor of Othman, demanded and obtained, as a wife, the daughter of',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '1346',
+          year: {
+            year: 1346,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Orhan, son of Osman, ruled from about 1324, took Bursa, Nicaea and Nicomedia, and in 1346 married Theodora, daughter of the Byzantine usurper John Cantacuzene, whom he aided in civil war; his son led the Ottomans into Europe. His grandson Bayezid I, called Yildirim, the Thunderbolt, from 1389 conquered Bulgaria, crushed a crusade at Nicopolis in 1396 and blockaded Constantinople for years. The city was saved when Tamerlane defeated and captured him at Ankara in 1402.',
+    references: [
+      {
+        title: 'Wikipedia, Orhan',
+        url: 'https://en.wikipedia.org/wiki/Orhan',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Bayezid I',
+        url: 'https://en.wikipedia.org/wiki/Bayezid_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Ankara',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Ankara',
         read: '2026-12-21',
       },
     ],
@@ -7799,6 +8583,30 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Daubuz',
+      },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.156',
+          by: 'Uriah Smith',
+          text: 'Its chief characteristic was the use of gunpowder and fire arms, for purposes of war, which were then but recently introduced.',
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 122.1',
+          by: 'William Miller',
+          text: 'Fire, smoke, and brimstone, would be the most visible component parts of gunpowder.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 156.1',
+          by: 'Josiah Litch',
+          text: 'This description has long been considered by expositors as a description of fire arms and gunpowder.',
+        },
       },
     ],
     context:
@@ -8141,6 +8949,59 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'murad-ii',
+    name: "Murad II's wars",
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1421,
+        era: 'AD',
+      },
+      to: {
+        year: 1451,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 154.1',
+          by: 'Josiah Litch',
+          text: 'The year 1448, Amurath the Turkish sultan, besieged Coria, one of the strongest cities in the Roman empire.',
+        },
+      },
+    ],
+    context:
+      'Murad II, the Amurath of older writers, was Ottoman sultan from 1421 to 1451. He besieged Constantinople in 1422 and took Thessalonica in 1430, and defeated the crusade of the Hungarians and Poles at Varna in 1444, where the young king Ladislas was killed. In 1446 he broke the Hexamilion wall across the isthmus of Corinth and ravaged the Morea, and in October 1448 he defeated John Hunyadi at the second battle of Kosovo. By his consent Constantine XI took the Byzantine throne in 1449; his son Mehmed II took Constantinople four years later.',
+    references: [
+      {
+        title: 'Wikipedia, Murad II',
+        url: 'https://en.wikipedia.org/wiki/Murad_II',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Varna',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Varna',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Second Battle of Kosovo (1448)',
+        url: 'https://en.wikipedia.org/wiki/Second_Battle_of_Kosovo_(1448)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          'Litch writes that in the year 1448 Amurath besieged Coria, one of the strongest cities in the Roman empire (PSC 154.1).',
+        reference:
+          "No city named Coria is known among Murad II's sieges; in 1446 he stormed the wall at the isthmus of Corinth, and in 1448 he fought Hunyadi at Kosovo.",
+      },
+    ],
+  },
+  {
     id: 'deacozes-1449',
     name: "Constantine XI takes the throne by the sultan's leave",
     kind: 'other',
@@ -8358,6 +9219,59 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'review-1860',
+          ref: '1687.151',
+          by: 'Uriah Smith',
+          text: 'It extended 150 years to 1449.',
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.20',
+          by: 'James White',
+          text: '6th Trumpet—Commenced July 27, 1449, and continued 391 years and 15 days, until Aug.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 154.1',
+          by: 'Josiah Litch',
+          text: 'If we date the origin of this empire in 1299, the hundred and fifty years would end 1449.',
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 115.1',
+          by: 'Josiah Litch',
+          text: 'Beginning in 1299, the 150 years would end A. D. 1449.',
+        },
+        dated: {
+          words: 'A. D. 1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
     ],
     context:
       "When the Byzantine emperor John VIII Palaeologus died in 1448, his brother Constantine, called Dragases from his mother's family, succeeded. The empire was then little more than Constantinople, and he sent envoys to the Ottoman sultan Murad II (Amurath) for his consent, which Murad gave; Constantine was crowned at Mistra in January 1449. Older writers number him Constantine XIII. He fell defending the city in 1453.",
@@ -8518,6 +9432,37 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:15',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 121.2',
+          by: 'William Miller',
+          text: 'of the fact is, that the history informs us that Mahomet II, came against Constantinople about the year A. D. 1450, with 122 an',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'This they effected, A. D. 1453, four years after the emperor obtained permission to ascend the throne.',
+        },
+        dated: {
+          words: 'A. D. 1453',
+          year: {
+            year: 1453,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 117.2',
+          by: 'Josiah Litch',
+          text: 'After the fall of Constantinople, or the Turkish power located there, we may not look for any very signal event to take place as',
         },
       },
     ],

@@ -69,7 +69,7 @@
     "url": "https://egwwritings.org/read?panels=p1321",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 29
+    "paragraphs": 34
   },
   {
     "file": "corpus/ltsgj.txt",
@@ -104,8 +104,8 @@
     "title": "The Probability of the Second Coming of Christ About A.D. 1843",
     "url": "https://egwwritings.org/read?panels=p1194",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-20",
-    "paragraphs": 2
+    "retrieved": "2026-12-21",
+    "paragraphs": 19
   },
   {
     "file": "corpus/apec.txt",
@@ -114,7 +114,7 @@
     "url": "https://egwwritings.org/read?panels=p958",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 4
+    "paragraphs": 13
   },
   {
     "file": "corpus/bp2.txt",
@@ -194,8 +194,8 @@
     "title": "Advent Review, and Sabbath Herald, vol. 23",
     "url": "https://egwwritings.org/read?panels=p1680",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-21",
+    "paragraphs": 7
   },
   {
     "file": "corpus/review-1866.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 665
+    "paragraphs": 667
   },
   {
     "file": "corpus/pff3.txt",
@@ -330,7 +330,7 @@
     "url": "https://egwwritings.org/read?panels=p1560",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 86
+    "paragraphs": 87
   },
   {
     "file": "corpus/sdp.txt",
@@ -339,7 +339,7 @@
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 245
+    "paragraphs": 250
   },
   {
     "file": "corpus/ssp.txt",
@@ -348,7 +348,7 @@
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 201
+    "paragraphs": 203
   },
   {
     "file": "corpus/cis.txt",
@@ -429,7 +429,16 @@
     "url": "https://egwwritings.org/read?panels=p1030",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 83
+    "paragraphs": 84
+  },
+  {
+    "file": "corpus/review-1860.txt",
+    "work": "review-1860",
+    "title": "Advent Review, and Sabbath Herald, vol. 16",
+    "url": "https://egwwritings.org/read?panels=p1687",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-21",
+    "paragraphs": 3
   },
   {
     "file": "kjv.txt",

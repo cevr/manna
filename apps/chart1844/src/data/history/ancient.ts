@@ -2225,6 +2225,57 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'delphi',
+    name: 'The oracle of Delphi',
+    kind: 'place',
+    when: {
+      from: {
+        year: 800,
+        era: 'BC',
+      },
+      to: {
+        year: 390,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 182.2',
+          by: 'S. N. Haskell',
+          text: 'a rent in a rock over which the temple of Delphi was built.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Delphi, on the slopes of Mount Parnassus in central Greece, held the temple of Apollo where a priestess, the Pythia, gave oracles believed to come from the god, said by ancient writers to be inspired by vapours rising from a cleft in the rock. Cities and kings consulted it for centuries before war, colonizing or lawmaking. Its influence faded under Rome, and the oracle fell silent after the Christian emperor Theodosius banned pagan worship in the 390s.',
+    references: [
+      {
+        title: 'Wikipedia, Delphi',
+        url: 'https://en.wikipedia.org/wiki/Delphi',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Pythia',
+        url: 'https://en.wikipedia.org/wiki/Pythia',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Delphi',
+        url: 'https://www.britannica.com/place/Delphi',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'rome',
     name: 'Roman empire',
     kind: 'power',
@@ -5034,6 +5085,38 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
         cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.15',
+          by: 'James White',
+          text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.3',
+          by: 'William Miller',
+          text: 'the Jews and their dispersion, in the fall of imperial Rome, in the overthrow of the Asiatic kingdom, and in the taking away of',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 146.3',
+          by: 'Josiah Litch',
+          text: 'four years, Christians suffered every indignity and torment, throughout the Roman empire, which ingenious cruelty could invent.',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 114.4',
+          by: 'Josiah Litch',
+          text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
+        },
       },
     ],
     context:
@@ -10253,6 +10336,30 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'in Bithynia, on or near the head waters of the Euphrates, as a scourge against this Papal abomination, now became a check to the',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'the four angels which are bound in the great river Euphrates.”',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 115.2',
+          by: 'Josiah Litch',
+          text: 'four angels which are bound 116 in the great river Euphrates.',
+        },
+      },
     ],
     context:
       'The Euphrates, the longest river of western Asia, ran through the middle of Babylon, under its walls. Herodotus and Xenophon say that Cyrus, to take the city, dug channels to draw off the river into a basin or trench, so that his soldiers waded in along the bed while the Babylonians feasted. Babylonian documents record no siege, and some historians doubt the story, but it was the accepted account in the nineteenth century.',
@@ -10656,6 +10763,52 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'pontifex-maximus',
+    name: 'Pontifex Maximus',
+    kind: 'other',
+    when: {
+      from: {
+        year: 509,
+        era: 'BC',
+      },
+      to: {
+        year: 1450,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 208.3',
+          by: 'S. N. Haskell',
+          text: 'The highest religious officer during the life of paganism was the Pontifex Maximus, the pope of paganism, and he was a civil officer.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The pontifex maximus was the head of the college of priests that oversaw Rome's state religion, an office held by leading senators such as Julius Caesar, and from Augustus onward always by the emperor. The emperor Gratian refused the title about 382. In later centuries the popes were called supreme pontiff, and by the fifteenth century they used the Latin title pontifex maximus itself on coins and inscriptions. Protestant writers saw in this a continuity between pagan Rome's religion and the papacy.",
+    references: [
+      {
+        title: 'Wikipedia, Pontifex maximus',
+        url: 'https://en.wikipedia.org/wiki/Pontifex_maximus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, pontifex maximus',
+        url: 'https://www.britannica.com/topic/pontifex-maximus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'xerxes',
     name: 'Xerxes I',
     kind: 'reign',
@@ -10789,6 +10942,137 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Xerxes I',
         url: 'https://www.britannica.com/biography/Xerxes-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'xerxes-invades-greece',
+    name: 'Xerxes invades Greece',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 480,
+        era: 'BC',
+      },
+      to: {
+        year: 479,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 106.1',
+          by: 'S. N. Haskell',
+          text: 'This was done when Xerxes crossed the Hellespont with a large army in 480 B. C. His army is said by Herodotus to have',
+        },
+        prophecy: {
+          verse: 'Daniel 8',
+          symbol: 'The ram, the he-goat and the little horn',
+          links: [],
+        },
+        dated: {
+          words: '480 B. C.',
+          year: {
+            year: 480,
+            era: 'BC',
+          },
+        },
+        cites: 'Herodotus',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 176.1',
+          by: 'S. N. Haskell',
+          text: 'Not content with the extent of territory under his control, he mustered an immense army-over five million, historians state-and crossed the Hellespont to subdue Grecia.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:2',
+          symbol: 'The kings of Persia',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 169.1',
+          by: 'S. N. Haskell',
+          text: 'During the years 716 and 718 a Saracen army again overran Asia Minor, crossed the Hellespont, and for the first time, landed on European soil.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 4.1',
+          by: 'James White',
+          text: 'troops which had been posted to defend the straits of Thermopylae, retire, as they were directed, without attempting to disturb the secure and rapid',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon, Vol. 5, p',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 135.1',
+          by: 'Josiah Litch',
+          text: 'troops which had been posted to defend the straits of Thermopylæ, retired, as they were directed, without attempting to disturb the secure and rapid',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon, vol. V',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 148.4',
+          by: 'Josiah Litch',
+          text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 480 BC Xerxes crossed the Hellespont on bridges of boats with the largest army the ancient world had seen; Herodotus numbered it in millions, modern estimates in the low hundreds of thousands. At the pass of Thermopylae the Spartan king Leonidas and his small force held it for three days before they were outflanked and killed, and the Persians burned Athens. The Greek fleet under Themistocles then destroyed much of the Persian navy in the straits of Salamis, and Xerxes went back to Asia. In 479 BC the Greeks defeated the army he left behind at Plataea, ending Persia's attempts to conquer Greece.",
+    references: [
+      {
+        title: 'Wikipedia, Second Persian invasion of Greece',
+        url: 'https://en.wikipedia.org/wiki/Second_Persian_invasion_of_Greece',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Thermopylae',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Thermopylae',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Salamis',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Salamis',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Greco Persian Wars',
+        url: 'https://www.britannica.com/event/Greco-Persian-Wars',
         read: '2026-12-21',
       },
     ],
@@ -11133,6 +11417,141 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [],
     landmark: 'decree-457',
+  },
+  {
+    id: 'greek-philosophy',
+    name: 'Greek philosophy: Plato and Aristotle',
+    kind: 'other',
+    when: {
+      from: {
+        year: 427,
+        era: 'BC',
+      },
+      to: {
+        year: 322,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 405.3',
+          by: 'Uriah Smith',
+          text: '“Those vain fictions, which an attachment to the Platonic philosophy and to popular opinions had engaged the greatest part of the Christian doctors to',
+        },
+        prophecy: {
+          verse: 'Revelation 6:5',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+        cites: 'Mosheim',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 183.2',
+          by: 'S. N. Haskell',
+          text: 'Plato, the greatest of Greek philosophers, lived four hundred years before Christ, and his teachings have led the thoughts of writers in every age since then.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 187.2',
+          by: 'S. N. Haskell',
+          text: 'philosophy of the Greeks, and its result is death; for Greek philosophy is but a continuation of the philosophy used to deceive MarginDaniel 11:2-4.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:2',
+          symbol: 'The kings of Persia',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 229.2',
+          by: 'S. N. Haskell',
+          text: 'the same methods which were common in the study of Homer and other Greek writers.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 40.1',
+          by: 'S. N. Haskell',
+          text: 'Jesus Christ was offered in place of the philosophy of Plato, whom the Greeks deified.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:1',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 46.1',
+          by: 'S. N. Haskell',
+          text: 'These converted Greek philosophers stood side by side with the simple Gospel teachers, and in trying to refute paganism by argument, Christianity was in danger of weakening.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 227.1',
+          by: 'S. N. Haskell',
+          text: 'The teachers of Greek philosophy followed in the wake of the Alexandrian conquests.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Plato, an Athenian disciple of Socrates, founded the Academy at Athens about 387 BC and wrote dialogues teaching that the true realities are eternal forms beyond the senses and that the soul is immortal. His pupil Aristotle, who tutored the young Alexander of Macedon from 343 BC, founded the Lyceum and wrote on logic, nature, ethics and politics. Their thought, with the poems of Homer that Greeks studied as the foundation of their education, shaped the learning of the whole Hellenistic and Roman world. Christian teachers at Alexandria and later the medieval schoolmen built much of their theology on Plato and Aristotle.',
+    references: [
+      {
+        title: 'Wikipedia, Plato',
+        url: 'https://en.wikipedia.org/wiki/Plato',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Aristotle',
+        url: 'https://en.wikipedia.org/wiki/Aristotle',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Ancient Greek philosophy',
+        url: 'https://en.wikipedia.org/wiki/Ancient_Greek_philosophy',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Plato',
+        url: 'https://www.britannica.com/biography/Plato',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'darius-ii',

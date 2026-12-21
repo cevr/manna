@@ -763,6 +763,67 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'protest-of-speyer',
+    name: 'The Protest of Speyer',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1529,
+        era: 'AD',
+        date: '04-19',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 222.1',
+          by: 'S. N. Haskell',
+          text: 'This was especially true among the German princes at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands',
+        },
+        prophecy: {
+          verse: 'Revelation 12',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 234.1',
+          by: 'S. N. Haskell',
+          text: 'The protest of the princes of Germany at the Diet of Spires, was like a pebble thrown into a lake; a wave was started',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'At the imperial diet held at Speyer in 1526 the German princes were left to order religion in their own lands as each answered to God and the emperor. When the Catholic majority at the second diet of Speyer in 1529 revoked that freedom and forbade further reform, six Lutheran princes, among them Elector John of Saxony and Philip of Hesse, and fourteen imperial cities presented a formal protest on 19 April 1529. From it the followers of the Reformation came to be called Protestants.',
+    references: [
+      {
+        title: 'Wikipedia, Protestation at Speyer',
+        url: 'https://en.wikipedia.org/wiki/Protestation_at_Speyer',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Diet of Speyer (1529)',
+        url: 'https://en.wikipedia.org/wiki/Diet_of_Speyer_(1529)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Diet of Speyer',
+        url: 'https://www.britannica.com/event/Diet-of-Speyer',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'protestantism',
     name: 'Protestantism',
     kind: 'power',
@@ -1274,6 +1335,57 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'william-of-orange',
+    name: 'William of Orange and the Dutch revolt',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1533,
+        era: 'AD',
+      },
+      to: {
+        year: 1584,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 222.1',
+          by: 'S. N. Haskell',
+          text: 'at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands, and some of the English rulers; and the',
+        },
+        prophecy: {
+          verse: 'Revelation 12',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+    ],
+    context:
+      'William of Orange, called the Silent, a great noble of the Netherlands under Philip II of Spain, led the revolt of the Dutch provinces against Spanish rule and the persecution of Protestants from 1568. He became a Calvinist and championed toleration. The northern provinces declared their independence of Philip in 1581, and William was assassinated at Delft in 1584 by a Catholic who sought the reward Philip had offered. The Dutch Republic became a refuge for persecuted believers, among them the English Pilgrims.',
+    references: [
+      {
+        title: 'Wikipedia, William the Silent',
+        url: 'https://en.wikipedia.org/wiki/William_the_Silent',
+        read: '2026-12-21',
+      },
+      {
+        title: "Wikipedia, Eighty Years' War",
+        url: "https://en.wikipedia.org/wiki/Eighty_Years'_War",
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, William I prince of Orange',
+        url: 'https://www.britannica.com/biography/William-I-prince-of-Orange',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'lady-jane-grey',
     name: 'Lady Jane Grey',
     kind: 'person',
@@ -1676,6 +1788,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 118.3',
+          by: 'Josiah Litch',
+          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+      },
     ],
     context:
       'Russia grew from the principality of Moscow, whose rulers took the title of tsar in 1547, into the largest state in the world, stretching to the Pacific. From Peter the Great it was a European power, and from Catherine the Great it pushed south against the Ottoman empire toward the Black Sea, the Balkans and Constantinople, claiming to protect the Orthodox Christians of Turkey. The other powers, chiefly Britain, resisted this drive, the Eastern Question of the nineteenth century.',
@@ -1900,6 +2020,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           links: ['1260'],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 168.2',
+          by: 'Josiah Litch',
+          text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
+        },
+      },
     ],
     context:
       "The Huguenots were the Protestants of France, Calvinists whose churches grew quickly in the 1550s among nobles and townsmen. From 1562 to 1598 France was torn by the Wars of Religion between them and the Catholic party, with the Massacre of St Bartholomew's Day in 1572 the worst slaughter. The Edict of Nantes in 1598 gave them toleration, but Louis XIV revoked it in 1685, and hundreds of thousands fled abroad.",
@@ -1917,6 +2045,71 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Huguenot',
         url: 'https://www.britannica.com/topic/Huguenot',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'galileo',
+    name: 'Galileo',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1564,
+        era: 'AD',
+      },
+      to: {
+        year: 1642,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 117.1',
+          by: 'S. N. Haskell',
+          text: 'But there were others, such as Galileo, who were persecuted because they advocated principles, which, when weighed in the balances of him who sat',
+        },
+        prophecy: {
+          verse: 'Revelation 6',
+          symbol: 'The seven seals',
+          links: ['seven-seals'],
+        },
+        cites: 'Jerome',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.1',
+          by: 'S. N. Haskell',
+          text: 'Gallileo, who introduced the truth of astronomical discoveries into Italy, incurred the displeasure of Rome, and was pursued by the Inquisition.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Galileo Galilei, professor at Padua, turned the new telescope to the sky in 1609-1610 and found the moons of Jupiter and the phases of Venus, evidence he used for Copernicus's teaching that the earth moves round the sun. In 1616 the church forbade that teaching, and after his Dialogue of 1632 the Roman Inquisition tried him in 1633, forced him to recant and kept him under house arrest at his villa near Florence until his death in 1642. The church lifted its ban on books teaching the earth's motion in 1758 and acknowledged its error over Galileo in 1992.",
+    references: [
+      {
+        title: 'Wikipedia, Galileo Galilei',
+        url: 'https://en.wikipedia.org/wiki/Galileo_Galilei',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Galileo affair',
+        url: 'https://en.wikipedia.org/wiki/Galileo_affair',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Galileo Galilei',
+        url: 'https://www.britannica.com/biography/Galileo-Galilei',
         read: '2026-12-21',
       },
     ],
@@ -1963,6 +2156,57 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Council of Troubles',
         url: 'https://en.wikipedia.org/wiki/Council_of_Troubles',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'st-bartholomew-1572',
+    name: 'The massacre of St Bartholomew',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1572,
+        era: 'AD',
+        date: '08-24',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 242.3',
+          by: 'S. N. Haskell',
+          text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 168.2',
+          by: 'Josiah Litch',
+          text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
+        },
+      },
+    ],
+    context:
+      "On the night of 23-24 August 1572, during the celebrations in Paris for the marriage of the Protestant Henry of Navarre to the king's sister, the Huguenot leader Admiral Coligny and thousands of Protestants were killed by order of the court of Charles IX and his mother Catherine de' Medici. The killings spread to other cities, with perhaps ten thousand or more dead in France. Pope Gregory XIII had a Te Deum sung and a medal struck in thanks, and the massacre became for Protestants the symbol of papal persecution.",
+    references: [
+      {
+        title: "Wikipedia, St. Bartholomew's Day massacre",
+        url: "https://en.wikipedia.org/wiki/St._Bartholomew's_Day_massacre",
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Massacre of Saint Bartholomews Day',
+        url: 'https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day',
         read: '2026-12-21',
       },
     ],
@@ -2140,6 +2384,108 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'connecticut-1636',
+    name: 'Thomas Hooker and Connecticut',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1636,
+        era: 'AD',
+      },
+      to: {
+        year: 1639,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 236.1',
+          by: 'S. N. Haskell',
+          text: 'Thomas Hooker, with his whole congregation, emigrated to the wilds of Connecticut for greater liberty; and as a result, the first written constitution ever',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'In 1636 the Puritan minister Thomas Hooker led his congregation from Newtown (Cambridge) in Massachusetts through the wilderness to found Hartford on the Connecticut River, wanting a broader suffrage than Massachusetts allowed. In a sermon of 1638 he taught that the foundation of authority is in the free consent of the people, and the Fundamental Orders adopted by the Connecticut towns in 1639 have been called the first written constitution of a self-governing people. Connecticut was later joined with the New Haven colony under a royal charter of 1662.',
+    references: [
+      {
+        title: 'Wikipedia, Thomas Hooker',
+        url: 'https://en.wikipedia.org/wiki/Thomas_Hooker',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Fundamental Orders of Connecticut',
+        url: 'https://en.wikipedia.org/wiki/Fundamental_Orders_of_Connecticut',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'english-commonwealth',
+    name: 'Puritans and the English Commonwealth',
+    kind: 'power',
+    when: {
+      from: {
+        year: 1642,
+        era: 'AD',
+      },
+      to: {
+        year: 1660,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 72.1',
+          by: 'S. N. Haskell',
+          text: 'The history of England was, for a time, a struggle between the papacy, and Protestantism under the name of Puritanism.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+    ],
+    context:
+      "In England the Puritans sought to purify the Church of England of what they saw as the remnants of popery, and many suffered under Archbishop Laud in the 1630s. The civil war between Charles I and Parliament, beginning in 1642, ended in the king's execution in 1649 and a Commonwealth without a king, ruled from 1653 by Oliver Cromwell as Lord Protector, under which Protestant sects had wide toleration though Catholics and the Prayer Book were suppressed. After Cromwell's death the monarchy was restored in 1660 and the Church of England with it, and dissenters were again persecuted.",
+    references: [
+      {
+        title: 'Wikipedia, Commonwealth of England',
+        url: 'https://en.wikipedia.org/wiki/Commonwealth_of_England',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Oliver Cromwell',
+        url: 'https://en.wikipedia.org/wiki/Oliver_Cromwell',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Puritans',
+        url: 'https://en.wikipedia.org/wiki/Puritans',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Oliver Cromwell',
+        url: 'https://www.britannica.com/biography/Oliver-Cromwell',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'louis-xiv',
     name: 'Louis XIV',
     kind: 'reign',
@@ -2252,6 +2598,57 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Obadiah Holmes',
         url: 'https://en.wikipedia.org/wiki/Obadiah_Holmes',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'south-african-colonies',
+    name: 'The South African colonies',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1652,
+        era: 'AD',
+      },
+      to: {
+        year: 1897,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 128.2',
+          by: 'S. N. Haskell',
+          text: 'For this purpose God had already opened America and Southern Africa.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Dutch East India Company planted a station at the Cape of Good Hope in 1652, and Dutch and French Huguenot settlers spread inland. Britain took the Cape in 1795 and again in 1806. Many of the Dutch-speaking Boers, resenting British rule and the end of slavery, went north in the Great Trek of the 1830s and founded their own republics, the Transvaal and the Orange Free State. The discovery of diamonds and gold from the 1860s drew in more settlers and sharpened the conflict with Britain.',
+    references: [
+      {
+        title: 'Wikipedia, Dutch Cape Colony',
+        url: 'https://en.wikipedia.org/wiki/Dutch_Cape_Colony',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Cape Colony',
+        url: 'https://en.wikipedia.org/wiki/Cape_Colony',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Great Trek',
+        url: 'https://en.wikipedia.org/wiki/Great_Trek',
         read: '2026-12-21',
       },
     ],
@@ -2396,6 +2793,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:18',
           symbol: 'The seven trumpets',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 121.3',
+          by: 'Josiah Litch',
+          text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
         },
       },
     ],
@@ -2865,6 +3270,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 19:13',
           symbol: 'The marriage supper and the rider on the white horse',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 169.1',
+          by: 'Josiah Litch',
+          text: 'A tenth part of the city, the papal city, fell in the great earthquake.',
         },
       },
     ],
@@ -3615,7 +4028,7 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           work: 'ssp',
           ref: 'SSP 237.1',
           by: 'S. N. Haskell',
-          text: 'of the leading powers of the world, that the American Constitution was framed.',
+          text: 'The Federal Convention, which convened in Philadelphia in the year 1787, was no common meeting; for from the work done by the men who',
         },
         prophecy: {
           verse: 'Revelation 13',

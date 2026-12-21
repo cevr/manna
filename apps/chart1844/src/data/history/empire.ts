@@ -633,6 +633,21 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: ['seven-churches'],
         },
       },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 146.3',
+          by: 'Josiah Litch',
+          text: 'This trumpet sounded about A. D. 64, when Nero commenced his persecutions against Christians.',
+        },
+        dated: {
+          words: 'A. D. 64',
+          year: {
+            year: 64,
+            era: 'AD',
+          },
+        },
+      },
     ],
     context:
       "The Christians of the Roman empire were persecuted from time to time from Nero's punishment of them for the fire of Rome in 64. Under Trajan, about 112, the rule was that Christians were not sought out but were executed if accused and they would not sacrifice. The first empire-wide persecutions came under Decius in 250 and Valerian in 257-258, and the last and greatest under Diocletian from 303. They ended with the toleration granted by Galerius in 311 and Constantine and Licinius in 313.",
@@ -1041,6 +1056,21 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 1:9',
           symbol: "John's vision on Patmos",
           links: [],
+        },
+        dated: {
+          words: 'A. D. 94',
+          year: {
+            year: 94,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 147.2',
+          by: 'Josiah Litch',
+          text: 'sounded when the persecution 148 of the Christians commenced under Domitian, A. D. 94, which continued to rage for most of the time with',
         },
         dated: {
           words: 'A. D. 94',
@@ -1547,6 +1577,99 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'antonines',
+    name: 'The Antonine emperors',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 96,
+        era: 'AD',
+      },
+      to: {
+        year: 192,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 226.1',
+          by: 'S. N. Haskell',
+          text: 'the imperfect heroism and profane philosophy of Trajan and the Antonines, the mature age of Constantine forfeited the reputation which he had acquired in',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'From the accession of Nerva in 96 to the death of Marcus Aurelius in 180, Rome was ruled by the so-called five good emperors, Nerva, Trajan, Hadrian, Antoninus Pius and Marcus Aurelius, each adopting his successor, an age Gibbon called the happiest in the history of mankind. Trajan carried the empire to its widest extent in 117. Marcus Aurelius, a Stoic philosopher, spent his reign fighting on the Danube; under him Christians suffered local persecution. His son Commodus, murdered in 192, ended the line.',
+    references: [
+      {
+        title: 'Wikipedia, Nerva–Antonine dynasty',
+        url: 'https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Five Good Emperors',
+        url: 'https://en.wikipedia.org/wiki/Five_Good_Emperors',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'gnostics',
+    name: 'The Gnostics',
+    kind: 'other',
+    when: {
+      from: {
+        year: 100,
+        era: 'AD',
+      },
+      to: {
+        year: 300,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 46.2',
+          by: 'S. N. Haskell',
+          text: 'said by Mosheim to have been a branch of the Gnostics, a sect living in Asia, who denied the divinity of Christ, and “boasted',
+        },
+        prophecy: {
+          verse: 'Revelation 2:4',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+        cites: 'Mosheim',
+      },
+    ],
+    context:
+      'Gnostics were members of various religious movements of the second and third centuries that taught salvation through secret knowledge, gnosis. Most held that the material world was the work of a lower god and that Christ was a heavenly being who only seemed to take a body. Teachers such as Valentinus and Basilides drew many followers, and church writers such as Irenaeus wrote at length against them. Mosheim and other historians counted the Nicolaitans among their forerunners.',
+    references: [
+      {
+        title: 'Wikipedia, Gnosticism',
+        url: 'https://en.wikipedia.org/wiki/Gnosticism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, gnosticism',
+        url: 'https://www.britannica.com/topic/gnosticism',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'origen',
     name: 'Origen',
     kind: 'person',
@@ -1671,6 +1794,65 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Easter controversy',
         url: 'https://en.wikipedia.org/wiki/Easter_controversy',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'cyprian',
+    name: 'Cyprian of Carthage',
+    kind: 'person',
+    when: {
+      from: {
+        year: 200,
+        era: 'AD',
+      },
+      to: {
+        year: 258,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 721.3',
+          by: 'Uriah Smith',
+          text: 'And Cyprian, whose writings antedate any extant Greek manuscript (Ante-Nicene Library, Vol. XIII, p. 122), quotes the text as reading, “Blessed are they that do his commandments.”',
+        },
+        prophecy: {
+          verse: 'Revelation 22:13',
+          symbol: 'The river and tree of life',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 51.1',
+          by: 'S. N. Haskell',
+          text: 'In illustration of this spirit, history gives the details of the execution of Cyprian, bishop of Carthage.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+    ],
+    context:
+      'Cyprian, a wealthy teacher of rhetoric, was converted about 246 and became bishop of Carthage about 248. He hid during the persecution of Decius in 250 and afterward wrote on the unity of the church and on the readmission of those who had lapsed. In the persecution of Valerian he was tried and beheaded outside Carthage on 14 September 258, before a large crowd of his flock.',
+    references: [
+      {
+        title: 'Wikipedia, Cyprian',
+        url: 'https://en.wikipedia.org/wiki/Cyprian',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Saint Cyprian',
+        url: 'https://www.britannica.com/biography/Saint-Cyprian',
         read: '2026-12-21',
       },
     ],
@@ -2019,6 +2201,22 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.15',
+          by: 'James White',
+          text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'and by his arms reduced Rome, rescued it from the Goths, and left the way open for the bishop to exercise his authority in',
         },
       },
     ],
@@ -2371,6 +2569,62 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Frank people',
         url: 'https://www.britannica.com/topic/Frank-people',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'tetrarchy',
+    name: 'Diocletian and the tetrarchy',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 284,
+        era: 'AD',
+      },
+      to: {
+        year: 305,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 224.1',
+          by: 'S. N. Haskell',
+          text: 'Consequently he associated with himself a man by the name of Maximian, giving him the title of Augustus.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Diocletian, a soldier from Dalmatia, became emperor in 284 after half a century of civil war. In 286 he made his fellow officer Maximian a second Augustus to rule the West, and in 293 each took a junior emperor, a Caesar, Galerius in the East and Constantius Chlorus in the West, the arrangement called the tetrarchy. He reformed the army, provinces, taxes and coinage and ruled like an eastern monarch. In 305 he and Maximian abdicated, and the system soon broke down in civil war from which Constantine emerged.',
+    references: [
+      {
+        title: 'Wikipedia, Tetrarchy',
+        url: 'https://en.wikipedia.org/wiki/Tetrarchy',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Diocletian',
+        url: 'https://en.wikipedia.org/wiki/Diocletian',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Maximian',
+        url: 'https://en.wikipedia.org/wiki/Maximian',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Diocletian',
+        url: 'https://www.britannica.com/biography/Diocletian',
         read: '2026-12-21',
       },
     ],
@@ -2896,6 +3150,37 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 121.2',
+          by: 'William Miller',
+          text: 'had stood more than ten centuries from its foundation by Constantine.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 147.2',
+          by: 'Josiah Litch',
+          text: 'time with greater or less rigor, until the days of Constantine, A. D. 312, During that period, it is probable that one third of',
+        },
+        dated: {
+          words: 'A. D. 312',
+          year: {
+            year: 312,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 115.1',
+          by: 'Josiah Litch',
+          text: 'children to succeed him in the throne; and his brother Constantine Dracozes*The original publication had the spelling “Deacozes.” was to succeed him.',
         },
       },
     ],
@@ -3532,6 +3817,30 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'now to take Constantinople, and to overrun and subdue one third part of Europe, which was the fact about the middle of the fifteenth',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 146.3',
+          by: 'Josiah Litch',
+          text: 'The third part of trees was burnt up, and all green grass was burnt up.',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 115.2',
+          by: 'Josiah Litch',
+          text: '“And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, to slay the third part of men.”',
+        },
+      },
     ],
     context:
       'After the abdication of Diocletian the empire was shared among several rulers; by 311 Constantine held the West, Licinius the Balkans and Maximin Daia the East. Constantine became sole ruler in 324, and at his death in 337 the empire was divided among his three sons. Commentators who read "the third part" of the trumpets as the Roman world built on these threefold divisions.',
@@ -3642,6 +3951,61 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
     ],
     differs: [],
+  },
+  {
+    id: 'edict-of-milan',
+    name: 'The edict of Milan',
+    kind: 'decree',
+    when: {
+      from: {
+        year: 313,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 227.1',
+          by: 'S. N. Haskell',
+          text: 'In 312 the edict of Milan granted universal toleration; in 321 the first law for the worship of Sunday was published; in 325 was',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '321',
+          year: {
+            year: 321,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      "In 313 Constantine and Licinius, meeting at Milan, agreed to grant Christians and all others freedom to follow the religion each chose, and to return confiscated church property. The agreement, known as the edict of Milan, ended the persecution of the church throughout the empire. It followed Constantine's victory at the Milvian Bridge in October 312.",
+    references: [
+      {
+        title: 'Wikipedia, Edict of Milan',
+        url: 'https://en.wikipedia.org/wiki/Edict_of_Milan',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Edict of Milan',
+        url: 'https://www.britannica.com/topic/Edict-of-Milan',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer: 'Haskell dates the edict of Milan 312 (SDP 227.1).',
+        reference:
+          'The agreement of Constantine and Licinius at Milan is dated 313; the Milvian Bridge battle was in October 312.',
+      },
+    ],
   },
   {
     id: 'arianism',
@@ -3776,6 +4140,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 13',
           symbol: 'The beast from the sea and the beast from the earth',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 148.1',
+          by: 'Josiah Litch',
+          text: 'This angel sounded as the Arian heresy made its appearance, in the reign of Constantine.',
         },
       },
     ],
@@ -4751,6 +5123,30 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Daubuz',
       },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'the east, by the aid of the eastern emperor at Constantinople.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 154.2',
+          by: 'Josiah Litch',
+          text: '“John Paleologus emperor of Constantinople, was dead, and his brother, Constantine Dracozes,*The original publication had the spelling “Deacozes.” would not venture to ascend the',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 116.4',
+          by: 'Josiah Litch',
+          text: 'Hence, we may expect that when the second period closes, with it will close the reign of the Ottomans 117 in Constantinople.',
+        },
+      },
     ],
     context:
       'Constantinople was founded by Constantine on the site of Byzantium on the Bosporus and dedicated in 330 as the new capital of the Roman empire. For over a thousand years it was the capital of the eastern Roman, or Byzantine, empire and the largest and richest Christian city, defended by its land and sea walls. The Crusaders sacked it in 1204, and the Ottoman Turks took it in 1453 and made it their capital, Istanbul, which it remained until 1923.',
@@ -4763,6 +5159,62 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Istanbul',
         url: 'https://www.britannica.com/place/Istanbul',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'rouran',
+    name: 'The Avars of the steppe (Geougen)',
+    kind: 'power',
+    when: {
+      from: {
+        year: 330,
+        era: 'AD',
+      },
+      to: {
+        year: 555,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: '“About four years after the victorious Toulan had assumed the title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: '“About four years after the victorious Toulan had assumed the title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      "The Rouran, whom Gibbon calls the Geougen, were a nomad confederation that ruled the Mongolian steppe from the late fourth century. Their leader Shelun, Gibbon's Toulun, took the title of khagan about 402, the first known use of the title. Their power drove other peoples westward, and when the Turks overthrew them in 552-555, some fled west and may have been the Avars who reached Europe.",
+    references: [
+      {
+        title: 'Wikipedia, Rouran Khaganate',
+        url: 'https://en.wikipedia.org/wiki/Rouran_Khaganate',
         read: '2026-12-21',
       },
     ],
@@ -4956,6 +5408,62 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [],
     landmark: 'constantinople-330',
+  },
+  {
+    id: 'festival-customs',
+    name: 'Christmas, Easter and Halloween customs',
+    kind: 'other',
+    when: {
+      from: {
+        year: 336,
+        era: 'AD',
+      },
+      to: {
+        year: 1858,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 55.1',
+          by: 'S. N. Haskell',
+          text: 'Nations and peoples to-day, unconscious of their origin, are perpetuating Babylonian religious customs when they celebrate Christmas with feasting, lighted candles, holly, and mistletoe.',
+        },
+        prophecy: {
+          verse: 'Daniel 4',
+          symbol: "Nebuchadnezzar's tree dream",
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The church at Rome was keeping 25 December as the birth of Christ by 336, a date that fell near the Roman winter feasts of the Saturnalia and of the Unconquered Sun. Holly, mistletoe, candles and feasting came into Christmas from Roman and northern European winter customs, Easter eggs from spring customs of northern Europe, and Halloween's games from the Celtic feast of Samhain joined to All Hallows' Eve. The Scottish minister Alexander Hislop's The Two Babylons of 1858 argued that such customs came down from the religion of ancient Babylon, a claim widely repeated by Protestant writers though historians do not accept its chain of descent.",
+    references: [
+      {
+        title: 'Wikipedia, Christmas',
+        url: 'https://en.wikipedia.org/wiki/Christmas',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Saturnalia',
+        url: 'https://en.wikipedia.org/wiki/Saturnalia',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, The Two Babylons',
+        url: 'https://en.wikipedia.org/wiki/The_Two_Babylons',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Halloween',
+        url: 'https://en.wikipedia.org/wiki/Halloween',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'constantius-ii',
@@ -5227,6 +5735,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 17:10',
           symbol: 'The woman on the scarlet beast',
           links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 168.2',
+          by: 'Josiah Litch',
+          text: 'A tenth part of the city, (one of the ten kingdoms into which the empire was originally divided France,) fell, in the same hour in which the witnesses were slain.',
         },
       },
     ],
@@ -5503,6 +6019,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Gibbon',
       },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.15',
+          by: 'James White',
+          text: '1st Trumpet—(Revelation 8:7.)—The invasion of the Roman empire by the Northern Goths, under Alaric, a. d.',
+        },
+      },
     ],
     context:
       'Alaric was the leader, and from 395 the king, of the Visigoths. After the death of Theodosius he ravaged Greece in 395-396 and twice invaded Italy, in 401-403 and from 408, held back for a time by the general Stilicho. When the emperor Honorius, safe in Ravenna, would not grant his demands, he besieged Rome three times and on 24 August 410 his Goths entered and sacked it for three days. He died later that year in southern Italy and was buried, legend says, under the bed of the river Busento.',
@@ -5667,6 +6191,20 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: 'Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in their new seats, added their active',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
           ref: 'SSTR 16.1',
           by: 'James White',
           text: 'world, prevented their designs, by exciting the king of the Huns (Attila) to invade the eastern empire: and a trifling incident soon became the',
@@ -5693,6 +6231,20 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: 'Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in their new seats, added their active',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
           ref: 'PREX2 147.2',
           by: 'Josiah Litch',
           text: 'world, prevented their designs, by exciting the king of the Huns (Attila) to invade the eastern empire: and a trifling incident soon became the',
@@ -5714,6 +6266,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.16',
+          by: 'James White',
+          text: '2d Trumpet—The invasion of the mighty and numerous hordes of the Huns, under Attila, a. d.',
         },
       },
     ],
@@ -6307,6 +6867,60 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'count-boniface',
+    name: 'Count Boniface',
+    kind: 'person',
+    when: {
+      from: {
+        year: 390,
+        era: 'AD',
+      },
+      to: {
+        year: 432,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'They were at first invited into Africa by Count Boniface, one of the Roman generals.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+    ],
+    context:
+      'Boniface, Roman count of Africa, was a leading general of the western empire under the regent Galla Placidia. Tradition, followed by Procopius and Gibbon, says that, deceived by his rival Aetius into thinking himself condemned, he invited the Vandals into Africa in 429, though modern historians doubt the story. He fought Genseric unsuccessfully, returned to Italy, and died in 432 of a wound from a battle with Aetius.',
+    references: [
+      {
+        title: 'Wikipedia, Bonifacius',
+        url: 'https://en.wikipedia.org/wiki/Bonifacius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Saint Boniface',
+        url: 'https://www.britannica.com/biography/Saint-Boniface',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          'Haskell, following Gibbon, writes that the Vandals were first invited into Africa by Count Boniface (SSP 151.1).',
+        reference:
+          'Modern historians doubt that Boniface invited the Vandals; the story comes from Procopius, written a century later.',
+      },
+    ],
+  },
+  {
     id: 'vandals',
     name: 'Vandals',
     kind: 'power',
@@ -6626,6 +7240,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.17',
+          by: 'James White',
+          text: '3d Trumpet—The devastation made by the Vandals, under Genseric, and their persecutions, a. d.',
         },
       },
     ],
@@ -7268,6 +7890,52 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'ataulf',
+    name: 'Ataulf',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 410,
+        era: 'AD',
+      },
+      to: {
+        year: 415,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'of Alaric, in 410, he was succeeded by his brother-in-law, Adolphus, who allied himself with the Romans; he assumed the character of a Roman',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Ataulf, Alaric's brother-in-law, succeeded him as king of the Visigoths in 410 and led them out of Italy into Gaul in 412. In 414 at Narbonne he married Galla Placidia, the emperor Honorius's sister, taken captive at Rome, and he is reported to have wished to restore the Roman name with Gothic strength. He was murdered at Barcelona in 415; his successors settled the Visigoths in southern Gaul and Spain as federates of the empire.",
+    references: [
+      {
+        title: 'Wikipedia, Ataulf',
+        url: 'https://en.wikipedia.org/wiki/Ataulf',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Galla Placidia',
+        url: 'https://en.wikipedia.org/wiki/Galla_Placidia',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'sack-of-rome-410',
     name: 'The sack of Rome by the Goths',
     kind: 'fall',
@@ -7614,6 +8282,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.17',
+          by: 'James White',
+          text: '3d Trumpet—The devastation made by the Vandals, under Genseric, and their persecutions, a. d.',
+        },
+      },
     ],
     context:
       'Genseric, king of the Vandals from 428, led his people from Spain across to Africa in 429, took Carthage in 439 and built a sea power that ruled the western Mediterranean, taking Sicily, Sardinia, Corsica and the Balearics. In 455 he sacked Rome. He defeated the great fleets sent against him in 460 and 468, persecuted the Catholics as an Arian, and died, still undefeated, in 477.',
@@ -7626,6 +8302,92 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Gaiseric',
         url: 'https://www.britannica.com/biography/Gaiseric',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'christological-schisms',
+    name: 'The Nestorian and Monophysite schisms',
+    kind: 'other',
+    when: {
+      from: {
+        year: 431,
+        era: 'AD',
+      },
+      to: {
+        year: 680,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 257.1',
+          by: 'Uriah Smith',
+          text: 'the satisfaction of the pope, and the establishment of the Council of Chalcedon, an orthodox treaty, reluctantly signed by the dying Anastasius, and more',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 37.3',
+          by: 'James White',
+          text: 'the Persian war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the sword in one hand and the Koran',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 168.4',
+          by: 'Josiah Litch',
+          text: 'the Persian war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the sword in one hand, and the koran',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 150.1',
+          by: 'Josiah Litch',
+          text: 'Jew, whom he met in his Syrian journeys, and a Nestorian monk who had been expelled from his cloister, than the work of Mahommed',
+        },
+      },
+    ],
+    context:
+      "The fifth-century church split over how Christ's divine and human natures are joined. The Council of Ephesus in 431 condemned Nestorius, patriarch of Constantinople, and his followers formed the Church of the East in Persia. The Council of Chalcedon in 451 defined two natures in one person, which the Monophysites, strong in Egypt, Syria and Armenia, rejected. The emperors' efforts to force agreement alienated these provinces, which some historians count among the reasons they fell so quickly to the Arabs in the 630s and 640s.",
+    references: [
+      {
+        title: 'Wikipedia, Nestorianism',
+        url: 'https://en.wikipedia.org/wiki/Nestorianism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Miaphysitism',
+        url: 'https://en.wikipedia.org/wiki/Miaphysitism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Council of Chalcedon',
+        url: 'https://en.wikipedia.org/wiki/Council_of_Chalcedon',
         read: '2026-12-21',
       },
     ],
@@ -7785,6 +8547,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:13',
           symbol: 'Woe, woe, woe',
           links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.16',
+          by: 'James White',
+          text: '2d Trumpet—The invasion of the mighty and numerous hordes of the Huns, under Attila, a. d.',
         },
       },
     ],
@@ -9270,6 +10040,30 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Gibbon',
       },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 115.4',
+          by: 'William Miller',
+          text: 'The last three trumpets will claim our attention in 116 this discourse; the first four having their accomplishment under Rome Pagan; to the last three under Rome Papal.',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 149.1',
+          by: 'Josiah Litch',
+          text: 'This trumpet sounded about 538, when the bishop of Rome obtained the supremacy in the church, and began to prohibit the laity from reading',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 114.4',
+          by: 'Josiah Litch',
+          text: 'Like the Pope of Rome, the Turkish Sultan has exercised supreme power, both civil and ecclesiastical, throughout his dominions.',
+        },
+      },
     ],
     context:
       "The papacy is the office and government of the bishop of Rome as head of the Catholic Church. From Leo I in the 440s the popes claimed authority over the whole church as successors of Peter; as the western empire fell they became the chief power in Rome, and from 756 they ruled the Papal States in central Italy. At its medieval height under Gregory VII and Innocent III the papacy claimed authority over kings. The Reformation took much of northern Europe from it, the French Revolution's armies took the pope prisoner in 1798, and in 1870 the kingdom of Italy took Rome and ended the popes' temporal rule.",
@@ -9287,6 +10081,65 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, papacy',
         url: 'https://www.britannica.com/topic/papacy',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'attila-balkans-447',
+    name: 'Attila ravages Thrace',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 441,
+        era: 'AD',
+      },
+      to: {
+        year: 447,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 17.3',
+          by: 'James White',
+          text: 'From the Hellespont to Thermophlae, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 148.4',
+          by: 'Josiah Litch',
+          text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 441-442 and again in 447 Attila's Huns invaded the eastern empire's Balkan provinces, destroying cities along the Danube and through Thrace, and in 447, after an earthquake had thrown down part of the walls of Constantinople, they reached the outskirts of the capital, which the prefect hastily rebuilt. The emperor Theodosius II bought peace with a large payment and a yearly tribute of over two thousand pounds of gold, and gave up a strip of land south of the Danube. The Balkan provinces were left wasted, and Attila turned west to Gaul in 451.",
+    references: [
+      {
+        title: 'Wikipedia, Attila',
+        url: 'https://en.wikipedia.org/wiki/Attila',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Treaty of Anatolius',
+        url: 'https://en.wikipedia.org/wiki/Treaty_of_Anatolius',
         read: '2026-12-21',
       },
     ],
@@ -9376,6 +10229,80 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
     ],
     differs: [],
+  },
+  {
+    id: 'honoria',
+    name: 'Honoria and Attila',
+    kind: 'other',
+    when: {
+      from: {
+        year: 450,
+        era: 'AD',
+      },
+      to: {
+        year: 452,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 156.1',
+          by: 'S. N. Haskell',
+          text: 'Rome was the next point of attack, but the city escaped the hand of Attila, its salvation being purchased by the gift of the princess Honoria, with an immense dowry.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 20.1',
+          by: 'James White',
+          text: 'The barbarian monarch listened with favorable, and even respectful attention; and the deliverance of Italy was purchased by the immense ransom, or dowry, of the princess Honoria.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 151.1',
+          by: 'Josiah Litch',
+          text: 'The barbarian monarch listened with favorable, and oven respectful attention; and the deliverance of Italy was purchased by the immense ransom, or dowry, of the princess Honoria.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Justa Grata Honoria, sister of the western emperor Valentinian III, was disgraced for an affair and betrothed against her will to a senator. In 450 she sent her ring to Attila asking for his help, and he claimed her as his bride with half the western empire as dowry, a pretext for his invasions of Gaul and Italy. She was never handed over, and her fate after 450 is unknown.',
+    references: [
+      {
+        title: 'Wikipedia, Justa Grata Honoria',
+        url: 'https://en.wikipedia.org/wiki/Justa_Grata_Honoria',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          'Haskell writes that the city escaped Attila, its salvation purchased by the gift of the princess Honoria with an immense dowry (SSP 156.1).',
+        reference:
+          'Honoria was never given to Attila; his withdrawal from Italy in 452 is put down to famine and disease in his army and the embassy of Pope Leo.',
+      },
+    ],
   },
   {
     id: 'chalcedon',
@@ -9675,15 +10602,16 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
-          ref: 'SSTR 13.1',
+          ref: 'SSTR 12.1',
           by: 'James White',
-          text: 'A last and desperate attempt to dispossess Genseric of the sovereignty of the sea, was made in the year 468, by the emperor of the east.',
+          text: 'vessels, was collected in the secure and capacious harbor of Carthagena in Spain.',
         },
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
           links: [],
         },
+        cites: 'Gibbon',
       },
       {
         quote: {
@@ -9701,15 +10629,16 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'prex2',
-          ref: 'PREX2 144.1',
+          ref: 'PREX2 143.2',
           by: 'Josiah Litch',
-          text: 'A last and desperate attempt to dispossess Genseric of the sovereignty of the sea, was made in the year 468, by the emperor of the east.',
+          text: 'vessels, was collected in the secure and capacious harbor of Carthagena in Spain.',
         },
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
           links: [],
         },
+        cites: 'Gibbon',
       },
       {
         quote: {
@@ -9980,6 +10909,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
+          ref: 'SSTR 23.1',
+          by: 'James White',
+          text: 'Attila,] ‘nine emperors had successively disappeared; and the son of Orestes, a youth recommended only by his beauty, would be the least entitled to',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
           ref: 'SSTR 25.2',
           by: 'James White',
           text: '“‘Extinction of the western empire, A. D. 476 or A. D. 479.',
@@ -10000,6 +10942,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'prex2',
+          ref: 'PREX2 154.1',
+          by: 'Josiah Litch',
+          text: 'Attila,) ‘nine emperors had successively disappeared; and the son of Orestes, a youth recommended only by his beauty, would be the least entitled to',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
           ref: 'PREX2 156.2',
           by: 'Josiah Litch',
           text: '“‘Extinction of the western empire, A. D. 476, or A. D. 479.',
@@ -10015,6 +10970,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
             year: 476,
             era: 'AD',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.18',
+          by: 'James White',
+          text: '4th Trumpet—The extinction of the Western Empire, under Odoacer, a. d.',
         },
       },
     ],
@@ -10131,6 +11094,14 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 8:12',
           symbol: 'The fourth trumpet',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'review-1864',
+          ref: 'ARSH February 9,  1864, page 83.18',
+          by: 'James White',
+          text: '4th Trumpet—The extinction of the Western Empire, under Odoacer, a. d.',
         },
       },
     ],

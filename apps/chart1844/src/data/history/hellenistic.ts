@@ -516,6 +516,30 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God,” 14th verse, “Saying to',
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 155.1',
+          by: 'Josiah Litch',
+          text: 'The sixth trumpet sounded; and a voice from the four horns of the golden altar which is before God, said to the sixth angel',
+        },
+      },
+      {
+        quote: {
+          work: 'apec',
+          ref: 'APEC 115.2',
+          by: 'Josiah Litch',
+          text: 'sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God, saying to the sixth',
+        },
+      },
     ],
     context:
       "After Alexander's death in 323 BC his generals, the Diadochi, fought for his empire for over twenty years. At Ipsus in Phrygia in 301 BC Seleucus, Lysimachus and Cassander defeated Antigonus, who died there, and his lands were shared out. The empire was then held in four main parts: Cassander had Macedon and Greece, Lysimachus Thrace and much of Asia Minor, Seleucus Syria and the East, and Ptolemy Egypt. Within twenty years Lysimachus's kingdom was absorbed, leaving three great Hellenistic monarchies.",
@@ -1113,6 +1137,75 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'library-of-alexandria',
+    name: 'The library of Alexandria',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 285,
+        era: 'BC',
+      },
+      to: {
+        year: 391,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 237.1',
+          by: 'Uriah Smith',
+          text: 'the buildings of the city took fire, and the famous Alexandrian library, containing nearly 400,000 volumes, was destroyed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:17',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 192.1',
+          by: 'S. N. Haskell',
+          text: 'Ptolemy Philadelphus founded the Alexandrian Library, and it was he who encouraged the translation of the Old Testament into Greek.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Ptolemies made Alexandria the learned capital of the Greek world: Ptolemy I or his son Ptolemy II Philadelphus founded the Museum and its great library, which gathered hundreds of thousands of scrolls. The city's Jewish community, writing in Greek, produced the Septuagint, and the Jewish philosopher Philo explained the Scriptures as allegories of Greek philosophy. Christian teachers there, Clement and Origen, followed his method in the catechetical school of the second and third centuries. Much of the library was lost in fires and wars, from Caesar's siege of 48 BC to the destruction of the Serapeum in 391.",
+    references: [
+      {
+        title: 'Wikipedia, Library of Alexandria',
+        url: 'https://en.wikipedia.org/wiki/Library_of_Alexandria',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Catechetical School of Alexandria',
+        url: 'https://en.wikipedia.org/wiki/Catechetical_School_of_Alexandria',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Philo',
+        url: 'https://en.wikipedia.org/wiki/Philo',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Library of Alexandria',
+        url: 'https://www.britannica.com/topic/Library-of-Alexandria',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'ptolemy-ii',
     name: 'Ptolemy II Philadelphus',
     kind: 'reign',
@@ -1205,6 +1298,52 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Ptolemy II Philadelphus',
         url: 'https://www.britannica.com/biography/Ptolemy-II-Philadelphus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'antiochus-i',
+    name: 'Antiochus I Soter',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 281,
+        era: 'BC',
+      },
+      to: {
+        year: 261,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 188.2',
+          by: 'S. N. Haskell',
+          text: 'The Seleucus who gained the three divisions was succeeded by his son Antiochus Soter, who was killed by the Gauls in Asia Minor.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:4',
+          symbol: 'The mighty king and his kingdom divided to the four winds',
+          links: ['goat'],
+        },
+      },
+    ],
+    context:
+      "Antiochus I, son of Seleucus I, ruled the Seleucid kingdom from his father's murder in 281 BC. He won the name Soter, saviour, by defeating the Gauls, or Galatians, who had invaded Asia Minor, in the so-called Elephant Battle about 275 BC, and fought the First Syrian War against Ptolemy II. He died in 261 BC; later tradition, which some modern writers follow, says he fell in battle with the Gauls.",
+    references: [
+      {
+        title: 'Wikipedia, Antiochus I Soter',
+        url: 'https://en.wikipedia.org/wiki/Antiochus_I_Soter',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Antiochus I Soter',
+        url: 'https://www.britannica.com/biography/Antiochus-I-Soter',
         read: '2026-12-21',
       },
     ],
@@ -2747,6 +2886,70 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'jason-hellenizers',
+    name: 'Jason and the Hellenizing high priests',
+    kind: 'other',
+    when: {
+      from: {
+        year: 175,
+        era: 'BC',
+      },
+      to: {
+        year: 164,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 190.2',
+          by: 'S. N. Haskell',
+          text: 'death of Seleucus, when Antiochus, called Epiphanes, took the kingdom, Jason, the brother of Onias labored underhand to be high priest, promising unto the',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 193.1',
+          by: 'S. N. Haskell',
+          text: 'Both were Hellenized, but the northern represented more truly Greek principles, while the southern division was strongly tinctured with the old Egyptian ideas both of government and religion.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:6',
+          symbol: 'The king of the south and the king of the north',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "When Antiochus IV came to the throne in 175 BC, Jason, brother of the high priest Onias III, bought the high priesthood from him with a large sum and leave to make Jerusalem a Greek city, with a gymnasium where young priests exercised in Greek fashion. Three years later Menelaus outbid him, and Onias was murdered. The struggle between the Hellenizers and loyal Jews led to Antiochus's attack on Jerusalem and the temple and so to the Maccabean revolt, as told in 2 Maccabees.",
+    references: [
+      {
+        title: 'Wikipedia, Jason (high priest)',
+        url: 'https://en.wikipedia.org/wiki/Jason_(high_priest)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Onias III',
+        url: 'https://en.wikipedia.org/wiki/Onias_III',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Menelaus (High Priest)',
+        url: 'https://en.wikipedia.org/wiki/Menelaus_(High_Priest)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'pydna-168',
     name: 'Rome conquers Macedon (Pydna)',
     kind: 'battle',
@@ -3643,6 +3846,47 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'arsinoe-iv',
+    name: 'Arsinoe IV',
+    kind: 'person',
+    when: {
+      from: {
+        year: 68,
+        era: 'BC',
+      },
+      to: {
+        year: 41,
+        era: 'BC',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 211.2',
+          by: 'S. N. Haskell',
+          text: 'city, enthroned Cleopatra and graced his triumph in Rome with Arsinoë, a representative of the royal family of the Ptolemies.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Arsinoe IV, younger sister of Cleopatra VII, was proclaimed queen by the Alexandrians during Caesar's war there in 48-47 BC. Captured, she was led in Caesar's triumph in Rome in 46 BC, but the crowd's sympathy spared her life, and she lived in exile at Ephesus. Mark Antony had her killed there in 41 BC at Cleopatra's urging.",
+    references: [
+      {
+        title: 'Wikipedia, Arsinoe IV',
+        url: 'https://en.wikipedia.org/wiki/Arsinoe_IV',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'hasmonean-brothers',
     name: 'Hyrcanus and Aristobulus',
     kind: 'other',
@@ -3765,6 +4009,70 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         reference: "Historians date Pompey's annexation of Syria to 64 BC.",
       },
     ],
+  },
+  {
+    id: 'first-triumvirate',
+    name: 'The first triumvirate',
+    kind: 'other',
+    when: {
+      from: {
+        year: 60,
+        era: 'BC',
+      },
+      to: {
+        year: 53,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 210.1',
+          by: 'S. N. Haskell',
+          text: 'As the republic lost power, a corporation composed of Cæsar, Pompey, and Crassus took the reins of government.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 211.2',
+          by: 'S. N. Haskell',
+          text: 'It was during the rule of the first triumvirate that Egypt, the kingdom of the south, was again entered by Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'In 60 BC Julius Caesar, Pompey and Marcus Crassus, the richest man in Rome, made a private alliance to control Roman politics, called the first triumvirate. Caesar got the consulship and then the command in Gaul, Pompey land for his veterans, and Crassus favours for his business friends. Crassus was killed fighting the Parthians at Carrhae in 53 BC, and the rivalry of Caesar and Pompey led to civil war in 49 BC.',
+    references: [
+      {
+        title: 'Wikipedia, First Triumvirate',
+        url: 'https://en.wikipedia.org/wiki/First_Triumvirate',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Marcus Licinius Crassus',
+        url: 'https://en.wikipedia.org/wiki/Marcus_Licinius_Crassus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Marcus Licinius Crassus',
+        url: 'https://www.britannica.com/biography/Marcus-Licinius-Crassus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'livia',
