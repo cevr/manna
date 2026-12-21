@@ -6,6 +6,7 @@ import { events } from '../src/data/events/index.ts';
 import { landmarks } from '../src/data/landmarks/index.ts';
 import {
   birth,
+  counting,
   genealogies,
   israel,
   lives,
@@ -323,6 +324,8 @@ const kingsPage = () =>
     '',
     "Judah's years are Miller's rows; each king of Israel begins in the year his verse gives on them.",
     '',
+    counting.rule,
+    '',
     sideBySide(),
     '',
     '## The kings of all Israel and of Judah',
@@ -339,6 +342,14 @@ const kingsPage = () =>
     '',
     '## The verses that begin one king in a year of the other kingdom',
     '',
+    counting.rule,
+    '',
+    ...synchronisms
+      .filter((each) => each.id === counting.shownOn)
+      .flatMap((each) => [
+        `So ${each.scripture.ref}: ${called(each.of)} begins in A.M. ${[...reigns, ...israel].find((reign) => reign.id === each.of)?.from.am}, and year ${each.nth} of his reign is A.M. ${each.gives.am}.`,
+        '',
+      ]),
     table(
       ['Verse', 'Gives', 'The reign begins on the axis', 'Where they differ'],
       synchronisms.map((each) => [
