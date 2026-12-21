@@ -10,6 +10,7 @@ import {
   present,
   printsYear,
   quoteProblems,
+  referenceProblems,
   scriptureProblems,
   unless,
 } from '../lives/check.ts';
@@ -139,6 +140,14 @@ describe("the Bible's events on the axis", () => {
       ...quotes.flatMap((quote) => quoteProblems(sources, quote)),
       ...verses.flatMap((verse) => scriptureProblems(sources, verse)),
     ]).toEqual([]);
+  });
+
+  test('every reference names its source and says what it backs', () => {
+    expect(
+      events.flatMap((event) =>
+        (event.references ?? []).flatMap((reference) => referenceProblems(event.id, reference)),
+      ),
+    ).toEqual([]);
   });
 
   test('a reading that differs records a different figure', () => {

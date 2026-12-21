@@ -6,7 +6,7 @@ import { events } from '../src/data/events/index.ts';
 import { landmarks } from '../src/data/landmarks/index.ts';
 import { lives, steps } from '../src/data/lives/index.ts';
 import { present } from '../src/data/lives/check.ts';
-import type { AxisYear, Life, Reading } from '../src/data/lives/schema.ts';
+import type { AxisYear, Life, Reading, Reference } from '../src/data/lives/schema.ts';
 import type { Quote, Scripture } from '../src/schema.ts';
 
 /** Why the tables could not be written. */
@@ -40,6 +40,13 @@ const readings = (list: ReadonlyArray<Reading>) =>
         `${reading.figure}: ${reading.axis} on the axis, ${reading.reads} by ${reading.by}. ${reading.note}`,
     )
     .join(' ');
+const references = (list: ReadonlyArray<Reference>) =>
+  list
+    .map(
+      (reference) =>
+        `${reference.title} (${reference.source}, read ${reference.read}): ${reference.note}`,
+    )
+    .join('; ');
 const table = (head: ReadonlyArray<string>, rows: ReadonlyArray<ReadonlyArray<string>>) =>
   [
     `| ${head.join(' | ')} |`,
@@ -107,6 +114,7 @@ const eventsPage = () =>
         'Verse',
         'Source of the year',
         'Where readings differ',
+        'Reference history',
       ],
       events.map((event) => [
         event.name,
@@ -122,6 +130,7 @@ const eventsPage = () =>
           .filter((part) => part.length > 0)
           .join('; '),
         readings(event.readings),
+        references(event.references ?? []),
       ]),
     ),
     '',
@@ -132,16 +141,29 @@ const landmarksPage = () =>
     '# The landmarks of history',
     '',
     table(
-      ['Landmark', 'Date', 'Kind', 'Pillar of', 'Fulfils', 'What happened', 'Source', 'Verse'],
+      [
+        'Landmark',
+        'Date',
+        'Kind',
+        'Pillar of',
+        'Fulfils',
+        'What happened',
+        'Source',
+        'Verse',
+        'Where readings differ',
+        'Reference history',
+      ],
       landmarks.map((landmark) => [
         landmark.name,
-        `${landmark.at.year} ${landmark.at.era}${shown(present(landmark.at.date), (date) => ` (${date})`)}`,
+        `${landmark.at.year} ${landmark.at.era}${shown(present(landmark.at.date), (date) => ` (${date})`)}${shown(present(landmark.datedBy), () => ', dated by reference')}`,
         landmark.kind,
         landmark.pillars.map((pillar) => `${pillar.period} ${pillar.role}`).join(', '),
         landmark.fulfils.join(', '),
         landmark.what,
         sources(landmark.quotes),
         verses(landmark.scriptures),
+        readings(landmark.readings ?? []),
+        references(landmark.references ?? []),
       ]),
     ),
     '',

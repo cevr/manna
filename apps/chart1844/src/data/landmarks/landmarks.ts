@@ -14,7 +14,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'landmark-creation',
     name: 'Creation',
-    what: 'God makes the world in six days; the six thousand years begin.',
+    what: "God makes the heaven and the earth, 4157 years before Christ's birth by Miller's computation.",
     at: { year: 4157, era: 'BC' },
     kind: 'pillar',
     pillars: [
@@ -22,7 +22,10 @@ export const landmarks: ReadonlyArray<Landmark> = [
       { period: '6000-snow', role: 'start' },
     ],
     fulfils: [],
-    scriptures: [kjv('Genesis 1:1', 'In the beginning God created the heaven and the earth.')],
+    scriptures: [
+      kjv('Genesis 1:1', 'In the beginning God created the heaven and the earth.'),
+      kjv('Exodus 20:11', 'For [in] six days the LORD made heaven and earth'),
+    ],
     quotes: [
       cite(
         'ltsgj',
@@ -35,7 +38,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'hoshea-bound',
     name: 'Hoshea bound by Assyria',
-    what: 'The king of Assyria shuts up Hoshea, the last king of Israel, in prison.',
+    what: 'The king of Assyria shuts up Hoshea, king of Israel, and binds him in prison.',
     at: { year: 723, era: 'BC' },
     kind: 'pillar',
     pillars: [{ period: '2520-edson', role: 'start' }],
@@ -55,7 +58,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'manasseh-captive',
     name: 'Manasseh carried to Babylon',
-    what: 'Manasseh, king of Judah, is taken captive to Babylon, and the last of the ten tribes are carried away.',
+    what: 'Manasseh is bound and carried to Babylon, and the last of the ten tribes are carried away.',
     at: { year: 677, era: 'BC' },
     kind: 'pillar',
     pillars: [
@@ -81,7 +84,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'captivity-607',
     name: 'The seventy years of captivity begin',
-    what: 'Judah goes into the seventy years of captivity in Babylon, and the jubilees can no longer be kept.',
+    what: 'The seventy years of serving the king of Babylon begin, and the round of the jubilees is counted from them.',
     at: { year: 607, era: 'BC' },
     kind: 'pillar',
     pillars: [
@@ -89,7 +92,9 @@ export const landmarks: ReadonlyArray<Landmark> = [
       { period: 'jubilee-1844', role: 'start' },
     ],
     fulfils: [],
-    scriptures: [],
+    scriptures: [
+      kjv('Jeremiah 25:11', 'and these nations shall serve the king of Babylon seventy years.'),
+    ],
     quotes: [
       cite(
         'herald-1844-autumn',
@@ -102,13 +107,14 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'nebuchadnezzar',
     name: 'Nebuchadnezzar takes Daniel captive',
-    what: 'In the first year of Nebuchadnezzar, king of Babylon, Daniel is carried captive from Judah.',
+    what: 'In the first year of Nebuchadnezzar, king of Babylon, Daniel is among the noble captives of Judah.',
     at: { year: 606, era: 'BC' },
     kind: 'world',
     pillars: [],
     fulfils: ['image-babylon', 'beast-lion'],
-    scriptures: [],
+    scriptures: [kjv('Daniel 1:6', 'Now among these were of the children of Judah, Daniel')],
     quotes: [
+      cite('dar', 'DAR 21.2', SMITH, 'He first appears as one of the noble captives of Judah'),
       cite(
         'dar',
         'DAR 21.2',
@@ -120,7 +126,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'babylon-falls',
     name: 'Babylon falls to the Persians',
-    what: 'Babylon is taken by the Medes and Persians, and Darius the Mede takes the throne.',
+    what: 'Babylon is taken by the Persians, and Darius the Median is placed on the throne.',
     at: { year: 538, era: 'BC' },
     kind: 'world',
     pillars: [],
@@ -156,6 +162,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'Daniel 9:25',
         'from the going forth of the commandment to restore and to build Jerusalem',
       ),
+      kjv('Ezra 7:12', 'Artaxerxes, king of kings, unto Ezra the priest'),
     ],
     quotes: [
       cite(
@@ -169,7 +176,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'arbela',
     name: 'Alexander wins at Arbela',
-    what: 'Alexander the Great defeats the Persians at Arbela and becomes lord of their empire.',
+    what: 'The Grecians, one to twenty against the Persians, win at Arbela, and Alexander becomes absolute lord of the Persian empire.',
     at: { year: 331, era: 'BC' },
     kind: 'world',
     pillars: [],
@@ -182,12 +189,24 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'Suffice it here to say that the deciding point was reached on the field of Arbela, B. C. 331',
       ),
+      cite(
+        'dar',
+        'DAR 54.1',
+        SMITH,
+        'in which the Grecians, though only one to twenty in number as compared with the Persians, were entirely victorious',
+      ),
+      cite(
+        'dar',
+        'DAR 54.1',
+        SMITH,
+        'and Alexander thenceforth became absolute lord of the Persian empire',
+      ),
     ],
   },
   {
     id: 'alexander-dies',
     name: 'Alexander dies',
-    what: 'Alexander dies of a fever at Babylon in his thirty-second year, and his kingdom is broken into four.',
+    what: 'Alexander falls with a violent fever and dies eleven days later at Babylon, aged 32; his kingdom is broken into four.',
     at: { year: 323, era: 'BC' },
     kind: 'world',
     pillars: [],
@@ -206,11 +225,48 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'He thereupon fell down, seized with a violent fever, of which he died eleven days later, in May or June, B. C. 323',
       ),
     ],
+    references: [
+      {
+        title: 'Death of Alexander the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great',
+        read: '2026-12-21',
+        note: 'Alexander died at Babylon in June 323 BC, at the age of 32, after some twelve days of fever.',
+      },
+    ],
+  },
+  {
+    id: 'four-kingdoms-301',
+    name: "Alexander's kingdom divided into four",
+    what: 'After the battle of Ipsus the kingdom is rent into four divisions under Cassander, Lysimachus, Seleucus and Ptolemy.',
+    at: { year: 301, era: 'BC' },
+    datedBy: 'reference',
+    kind: 'world',
+    pillars: [],
+    fulfils: ['goat', 'beast-leopard'],
+    scriptures: [
+      kjv('Daniel 8:22', 'four kingdoms shall stand up out of the nation, but not in his power.'),
+    ],
+    quotes: [
+      cite(
+        'dar',
+        'DAR 223.2',
+        SMITH,
+        'The kingdom was rent into four divisions, and taken possession of by Alexander’s four ablest, or perhaps most ambitious and unprincipled generals, — Cassander, Lysimachus, Seleucus, and Ptolemy.',
+      ),
+    ],
+    references: [
+      {
+        title: 'Battle of Ipsus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Ipsus',
+        read: '2026-12-21',
+        note: 'The battle of Ipsus, 301 BC, in the wars of the Diadochi; Smith names the four divisions without its year.',
+      },
+    ],
   },
   {
     id: 'pydna',
     name: 'Rome wins at Pydna',
-    what: 'Rome defeats Perseus, king of Macedon, at Pydna and gains its first foothold in the Grecian empire.',
+    what: 'Rome defeats Perseus, king of Macedon, at Pydna and gains its first foothold in the Macedonian empire.',
     at: { year: 168, era: 'BC' },
     kind: 'world',
     pillars: [],
@@ -225,11 +281,19 @@ export const landmarks: ReadonlyArray<Landmark> = [
       ),
       cite('asc', 'ASC 157.2', BLISS, 'Dr. Jarvis. B. C. 168.'),
     ],
+    references: [
+      {
+        title: 'Battle of Pydna',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Pydna',
+        read: '2026-12-21',
+        note: 'Rome defeated King Perseus of Macedon at Pydna in 168 BC, and Macedon fell.',
+      },
+    ],
   },
   {
     id: 'league-158',
     name: 'The league of the Romans and the Jews',
-    what: 'Rome makes a league with the Jews, and the fourth kingdom first touches the people of God.',
+    what: 'The fourth kingdom, Rome, becomes connected by league with the Jews, the people of God.',
     at: { year: 158, era: 'BC' },
     kind: 'pillar',
     pillars: [
@@ -248,11 +312,47 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'when the fourth kingdom became connected by league with the Jews, or people of God, in the year B. C. 158',
       ),
     ],
+    readings: [
+      {
+        figure: 'the year B.C. of the league of the Romans and the Jews',
+        axis: 158,
+        reads: 161,
+        by: SMITH,
+        note: 'Miller dates the league B.C. 158, the start of his 666 years; Uriah Smith, the Biblical Institute and the Review of 1863 give the famous Jewish league as B.C. 161.',
+        quotes: [
+          cite(
+            'dar',
+            'DAR 245.1',
+            SMITH,
+            'takes us back to the time when the Romans became directly connected with the people of God by the Jewish league, B. C. 161',
+          ),
+          cite(
+            'dar',
+            'DAR 153.4',
+            SMITH,
+            'Rome became connected with the Jews, the people of God at that time, by the famous Jewish League B. C. 161.',
+          ),
+          cite(
+            'tbi',
+            'TBI 56.1',
+            'James White and Uriah Smith',
+            'What followed the league formed between the Jews and the Romans in B.C. 161?',
+          ),
+          cite(
+            'review-1863-white',
+            'ARSH September 22,  1863, page 132.1',
+            'Review and Herald, September 22, 1863',
+            '[Ans. B. C. 161, because then it became connected with the people of God, by the famous league with the jews.]',
+          ),
+        ],
+        scriptures: [],
+      },
+    ],
   },
   {
     id: 'julius-caesar',
-    name: 'Julius Caesar killed',
-    what: 'Julius Caesar is killed, and the Roman republic soon gives way to the empire.',
+    name: 'Julius Cæsar dies',
+    what: 'The plans of Julius Cæsar are cut short by his death, and the government falls into the hands of the strongest men.',
     at: { year: 44, era: 'BC' },
     kind: 'world',
     pillars: [],
@@ -265,12 +365,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         HASKELL,
         'It was the year 44 B. C. when the plans of Julius Cæsar were cut short by his untimely death.',
       ),
+      cite(
+        'sdp',
+        'SDP 213.1',
+        HASKELL,
+        'Republicanism was so far gone that the government fell into the hands of the strongest men, those who had military support.',
+      ),
     ],
   },
   {
     id: 'actium',
     name: 'The battle of Actium',
-    what: 'Octavius, afterward Augustus, defeats Antony and Cleopatra at Actium and rules the Roman world alone.',
+    what: 'Caesar defeats Antony and Cleopatra at Actium: Antony, following Cleopatra, yields the victory.',
     at: { year: 31, era: 'BC' },
     kind: 'world',
     pillars: [],
@@ -282,6 +388,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'DAR 248.3',
         SMITH,
         'The battle was fought Sept. 2, B. C. 31, at the mouth of the gulf of Ambracia, near the city of Actium.',
+      ),
+      cite(
+        'dar',
+        'DAR 248.3',
+        SMITH,
+        'The contest, long doubtful, was at length decided by the course which Cleopatra pursued',
+      ),
+      cite(
+        'dar',
+        'DAR 248.3',
+        SMITH,
+        'Antony, beholding this movement, and lost to everything but his blind passion for her, precipitately followed, and yielded a victory to Caesar',
       ),
     ],
   },
@@ -306,7 +424,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'baptism-27',
     name: 'The baptism of Jesus',
-    what: 'Jesus is baptized and anointed by the Holy Spirit, at the end of the sixty-nine weeks.',
+    what: 'Jesus is baptized and anointed by the Holy Spirit.',
     at: { year: 27, era: 'AD' },
     kind: 'pillar',
     pillars: [
@@ -348,18 +466,24 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'cross-33',
     name: 'The cross, at the end of the seventy weeks',
-    what: "By Miller's reckoning Christ dies at thirty-three, and the seventy weeks end.",
+    what: "By Miller's reckoning the Messiah is cut off at 33, in A.D. 33, and the seventy weeks are fulfilled.",
     at: { year: 33, era: 'AD' },
     kind: 'pillar',
     pillars: [{ period: '70-weeks-miller', role: 'end' }],
     fulfils: ['prince-of-princes'],
-    scriptures: [],
+    scriptures: [kjv('Daniel 9:26', 'shall Messiah be cut off')],
     quotes: [
       cite(
         'mwv2',
         'MWV2 53.1',
         MILLER,
         'he being 33 when he died, added to 457, will make 490 years.',
+      ),
+      cite(
+        'mwv1',
+        'MWV1 43.2',
+        MILLER,
+        'The seventy weeks were evidently fulfilled in the year A.D. 33, beginning 457 years B.C.',
       ),
     ],
   },
@@ -387,7 +511,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'sunday-law-321',
     name: "Constantine's Sunday law",
-    what: 'The emperor Constantine makes Sunday a public festival throughout the Roman empire.',
+    what: "Constantine's Sunday law bids the judges, the town people and all trades rest on the venerable day of the sun.",
     at: { year: 321, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -395,12 +519,44 @@ export const landmarks: ReadonlyArray<Landmark> = [
     scriptures: [],
     quotes: [
       cite('gc88', 'GC88 679.1', EGW, 'Constantine’s Sunday law, issued A.D. 321, was as follows'),
+      cite(
+        'gc88',
+        'GC88 679.2',
+        EGW,
+        'Let all the judges and town people, and the occupation of all trades rest on the venerable day of the sun',
+      ),
+    ],
+  },
+  {
+    id: 'constantine-converted',
+    name: 'Constantine converted',
+    what: 'Constantine, the first so-called Christian emperor, turns to Christianity.',
+    at: { year: 323, era: 'AD' },
+    kind: 'world',
+    pillars: [],
+    fulfils: ['dragon'],
+    scriptures: [],
+    quotes: [
+      cite(
+        'dar',
+        'DAR 404.2',
+        SMITH,
+        'Constantine, the first so-called Christian emperor, whose conversion to Christianity is dated by Mosheim in A. D. 323.',
+      ),
+    ],
+    references: [
+      {
+        title: 'Constantine the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Constantine_the_Great',
+        read: '2026-12-21',
+        note: "Gives his religion as the old Roman religion until 312 and Christianity from 312, the year of the Milvian Bridge (28 October 312); Smith gives Mosheim's 323.",
+      },
     ],
   },
   {
     id: 'constantinople-330',
     name: 'The seat of empire moved to Constantinople',
-    what: 'Constantine moves the seat of the Roman government from Rome to Constantinople.',
+    what: 'Constantine removes the seat of government from Rome to Constantinople.',
     at: { year: 330, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -413,12 +569,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'The seat of government was removed by Constantine in A. D. 330 to Constantinople.',
       ),
+      cite(
+        'dar',
+        'DAR 154.6',
+        SMITH,
+        'And the place of his sanctuary, or worship, the city of Rome, was cast down.',
+      ),
     ],
   },
   {
     id: 'alaric-410',
     name: 'Alaric takes Rome',
-    what: 'The Goths under Alaric break into Rome.',
+    what: 'Alaric, in Italy since 408, and his barbarian soldiers break into Rome one night and ravage it.',
     at: { year: 410, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -431,12 +593,63 @@ export const landmarks: ReadonlyArray<Landmark> = [
         HASKELL,
         'the city of Rome was awakened one night in the year 410 by the tremendous trumpet of the barbarian soldiers.',
       ),
+      cite('ssp', 'SSP 150.1', HASKELL, 'In the year 408 Alaric descended upon Italy.'),
+      cite('ssp', 'SSP 150.1', HASKELL, 'Rome was ravaged.'),
+    ],
+  },
+  {
+    id: 'attila-gaul-451',
+    name: 'Attila marches into Gaul',
+    what: 'Attila gathers his hordes and marches into Gaul, and is turned back.',
+    at: { year: 451, era: 'AD' },
+    datedBy: 'reference',
+    kind: 'world',
+    pillars: [],
+    fulfils: ['image-rome'],
+    scriptures: [],
+    quotes: [
+      cite('ssp', 'SSP 156.1', HASKELL, 'Attila gathered his hordes and marched into Gaul.'),
+    ],
+    references: [
+      {
+        title: 'Attila',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Attila',
+        read: '2026-12-21',
+        note: 'Attila crossed the Rhine into Gaul in 451 and was stopped at the Catalaunian Plains.',
+      },
+    ],
+  },
+  {
+    id: 'attila-italy-452',
+    name: 'Attila crosses the Alps into Italy',
+    what: 'Attila crosses the Alps into Italy, and Aquileia falls.',
+    at: { year: 452, era: 'AD' },
+    datedBy: 'reference',
+    kind: 'world',
+    pillars: [],
+    fulfils: ['image-rome'],
+    scriptures: [],
+    quotes: [
+      cite(
+        'ssp',
+        'SSP 156.1',
+        HASKELL,
+        'Attila crossed the Alps, “the fountain of waters.” Aquileia, the richest and most populous city of the Adriatic, fell',
+      ),
+    ],
+    references: [
+      {
+        title: 'Attila',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Attila',
+        read: '2026-12-21',
+        note: 'Attila invaded and ravaged northern Italy in 452.',
+      },
     ],
   },
   {
     id: 'attila-453',
     name: 'Attila dies',
-    what: 'Attila, king of the Huns, who wasted Gaul and Italy, dies.',
+    what: 'Attila, king of the Huns, dies.',
     at: { year: 453, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -465,7 +678,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'odoacer-476',
     name: 'Odoacer takes the throne of Italy',
-    what: 'Odoacer, leader of the Heruli, becomes the first barbarian to reign over the Romans, and the western empire ends.',
+    what: 'Odoacer, leader of the Heruli, takes the throne of Italy, and Western Rome falls.',
     at: { year: 476, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -478,18 +691,25 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'Odoacer, the leader of the Heruli, was the first of the barbarians who reigned over the Romans.',
       ),
-      cite('dar', 'DAR 129.3', SMITH, 'Empire, Vol. III, pp. 510, 515), in 476.'),
+      cite('dar', 'DAR 129.3', SMITH, 'He took the throne of Italy, according to Gibbon'),
+      cite('dar', 'DAR 463.2', SMITH, 'Western Rome fell A. D. 476.'),
     ],
   },
   {
     id: 'ten-kingdoms-483',
     name: 'Rome divided into ten kingdoms',
-    what: 'The western Roman empire is broken into ten kingdoms, the toes of the image and the horns of the fourth beast.',
+    what: 'The Roman empire is divided into ten parts, the ten toes of the image and the ten horns of the beast.',
     at: { year: 483, era: 'AD' },
     kind: 'world',
     pillars: [],
     fulfils: ['ten-kingdoms', 'beast-fourth'],
-    scriptures: [kjv('Daniel 2:42', '[so] the kingdom shall be partly strong, and partly broken.')],
+    scriptures: [
+      kjv('Daniel 2:42', '[so] the kingdom shall be partly strong, and partly broken.'),
+      kjv(
+        'Daniel 7:24',
+        'And the ten horns out of this kingdom [are] ten kings [that] shall arise',
+      ),
+    ],
     quotes: [
       cite(
         'dar',
@@ -497,12 +717,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'This division was accomplished between the years A. D. 351 and A. D. 483.',
       ),
+      cite(
+        'dar',
+        'DAR 63.1',
+        SMITH,
+        'the ten toes of the image denote the ten parts into which the Roman empire was divided',
+      ),
     ],
   },
   {
     id: 'clovis-496',
-    name: 'Clovis becomes a Catholic',
-    what: 'Clovis, king of the Franks, turns to the Catholic faith, and the western nations begin to follow.',
+    name: 'Clovis converted',
+    what: 'Clovis, king of France, is converted, and after it the efforts to convert the pagans to Romanism meet with great success.',
     at: { year: 496, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -515,12 +741,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'Up to the time of the conversion of Clovis, king of France, A. D. 496',
       ),
+      cite(
+        'dar',
+        'DAR 255.3',
+        SMITH,
+        'but subsequently to that event, the efforts to convert idolaters to Romanism were crowned with great success.',
+      ),
     ],
   },
   {
     id: 'daily-508',
     name: 'The daily taken away',
-    what: 'Clovis wins his last war and is honored by the emperor; Miller dates the taking away of the pagan daily from it.',
+    what: 'Clovis conducts his last war and achieves his last victory; Miller dates the taking away of the daily from it.',
     at: { year: 508, era: 'AD' },
     kind: 'pillar',
     pillars: [
@@ -568,7 +800,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'ostrogoths-538',
     name: 'The Ostrogoths leave Rome',
-    what: "The Ostrogoths raise the siege of Rome and leave it to Justinian's general, and the papacy's 1260 years begin.",
+    what: "The Ostrogoths raise the siege of Rome and leave it in the peaceable possession of Belisarius, Justinian's general.",
     at: { year: 538, era: 'AD' },
     kind: 'pillar',
     pillars: [{ period: '1260', role: 'start' }],
@@ -586,12 +818,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         LITCH,
         'and March, 538, the Ostrogoths raised the siege of the city of Rome and retired, leaving it in peaceable possession of Belisarius.',
       ),
+      cite(
+        'apec',
+        'APEC 64.2',
+        LITCH,
+        'The third was the Ostrogothic kingdom, in Italy, which was conquered also by Justinian’s army, under Belisarius, A. D. 538.',
+      ),
     ],
   },
   {
     id: 'hegira-622',
     name: 'The flight of Mahomet',
-    what: 'Mahomet flees from Mecca to Medina, and the Mahometan era begins.',
+    what: 'Mahomet flees from Mecca to Medina, and his followers count their years from the flight.',
     at: { year: 622, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -626,8 +864,8 @@ export const landmarks: ReadonlyArray<Landmark> = [
   },
   {
     id: 'deacozes-1449',
-    name: 'The Greek emperor reigns by leave of the Turks',
-    what: 'Constantine takes the Greek throne only after asking the Turkish sultan for leave.',
+    name: 'The Greek emperor reigns by leave of the sultan',
+    what: 'Constantine takes the Greek throne only with the consent of Amurath, the Turkish sultan.',
     at: { year: 1449, era: 'AD' },
     kind: 'pillar',
     pillars: [
@@ -643,12 +881,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'In the year 1449, John Palaeologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine, his brother, succeeded to it.',
       ),
+      cite(
+        'dar',
+        'DAR 480.4',
+        SMITH,
+        'But he would not venture to ascend the throne without the consent of Amurath, the Turkish sultan.',
+      ),
     ],
   },
   {
     id: 'constantinople-1453',
-    name: 'Constantinople falls to the Turks',
-    what: 'The Turks take Constantinople and the last of the Greek emperors dies.',
+    name: 'Constantinople taken',
+    what: 'Mohammed II takes Constantinople: the siege ends in the capture of the city and the death of the last of the Constantines, and it becomes the seat of the Ottoman empire.',
     at: { year: 1453, era: 'AD' },
     kind: 'pillar',
     pillars: [{ period: 'sixth-trumpet', role: 'waymark' }],
@@ -661,17 +905,65 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'The siege commenced on the 6th of April, 1453, and ended in the capture of the city, and the death of the last of the Constantines',
       ),
+      cite(
+        'dar',
+        'DAR 481.3',
+        SMITH,
+        'And the eastern city of the Caesars became the seat of the Ottoman empire.',
+      ),
+      cite(
+        'dar',
+        'DAR 481.2',
+        SMITH,
+        'by Mohammed II, who set his heart on securing Constantinople as the seat of his empire.',
+      ),
+    ],
+  },
+  {
+    id: 'luther-theses-1517',
+    name: "Luther's theses",
+    what: "Luther's theses challenge discussion, a year after Erasmus published his New Testament in 1516, and no one dares accept the challenge.",
+    at: { year: 1517, era: 'AD' },
+    datedBy: 'reference',
+    kind: 'world',
+    pillars: [],
+    fulfils: [],
+    scriptures: [],
+    quotes: [
+      cite(
+        'gc88',
+        'GC88 245.1',
+        EGW,
+        'In 1516, a year before the appearance of Luther’s theses, Erasmus had published his Greek and Latin version of the New Testament.',
+      ),
+      cite(
+        'gc88',
+        'GC88 130.1',
+        EGW,
+        'Luther’s theses challenged discussion; but no one dared accept the challenge.',
+      ),
+    ],
+    references: [
+      {
+        title: 'Ninety-five Theses',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ninety-five_Theses',
+        read: '2026-12-21',
+        note: "Luther's Ninety-five Theses on indulgences, dated 31 October 1517, a year after Erasmus's 1516 as GC88 245.1 counts.",
+      },
     ],
   },
   {
     id: 'lisbon-1755',
     name: 'The Lisbon earthquake',
-    what: 'A great earthquake throws down most of Lisbon, the first sign of the sixth seal.',
+    what: 'A violent shock throws down the greater part of Lisbon, and sixty thousand perish: the great earthquake of the sixth seal.',
     at: { year: 1755, era: 'AD', date: '11-01' },
     kind: 'world',
     pillars: [],
     fulfils: ['seven-seals'],
-    scriptures: [kjv('Revelation 6:12', 'and, lo, there was a great earthquake')],
+    scriptures: [
+      kjv('Revelation 6:12', 'and, lo, there was a great earthquake'),
+      kjv('Revelation 6:12', 'And I beheld when he had opened the sixth seal'),
+    ],
     quotes: [
       cite(
         'dar',
@@ -679,12 +971,24 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'an earthquake occurred in modern times as that which began on the 1st of November, 1755, at Lisbon.',
       ),
+      cite(
+        'dar',
+        'DAR 416.2',
+        SMITH,
+        'A sound of thunder was heard underground, and immediately afterward a violent shock threw down the greater part of that city.',
+      ),
+      cite(
+        'dar',
+        'DAR 416.2',
+        SMITH,
+        'In the course of about six minutes, sixty thousand persons perished.',
+      ),
     ],
   },
   {
     id: 'dark-day-1780',
     name: 'The dark day',
-    what: 'The sun is darkened over New England in the middle of the day.',
+    what: 'The whole visible heavens and atmosphere in New England are darkened.',
     at: { year: 1780, era: 'AD', date: '05-19' },
     kind: 'world',
     pillars: [],
@@ -695,12 +999,20 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'and the sun became black as sackcloth of hair, and the moon became as blood;',
       ),
     ],
-    quotes: [cite('gc88', 'GC88 308.3', EGW, 'May 19, 1780, stands in history as “The Dark Day.”')],
+    quotes: [
+      cite('gc88', 'GC88 308.3', EGW, 'May 19, 1780, stands in history as “The Dark Day.”'),
+      cite(
+        'dar',
+        'DAR 420.2',
+        SMITH,
+        'a most unaccountable darkening of the whole visible heavens and atmosphere in New England',
+      ),
+    ],
   },
   {
     id: 'revolution-1793',
-    name: 'The French Revolution casts off the Bible',
-    what: 'Revolutionary France discards the Bible and denies the existence of God.',
+    name: 'The revolution in France casts off the Bible',
+    what: 'In the revolution in France the Bible is discarded and the existence of the Deity denied, as the voice of the nation.',
     at: { year: 1793, era: 'AD' },
     kind: 'world',
     pillars: [],
@@ -713,12 +1025,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'Their efforts culminated in the revolution of 1793, when the Bible was discarded, and the existence of the Deity denied, as the voice of the nation.',
       ),
+      cite(
+        'dar',
+        'DAR 265.1',
+        SMITH,
+        'A revolution exactly answering to this description did take place in France at the time indicated in the prophecy.',
+      ),
     ],
   },
   {
     id: 'berthier-1798',
     name: 'The pope taken prisoner',
-    what: 'A French army under Berthier enters Rome, sets up a republic and takes the pope prisoner.',
+    what: 'A French army under Berthier enters Rome, deposes the Pope, sets up the republic of Italy and takes the Pope prisoner.',
     at: { year: 1798, era: 'AD' },
     kind: 'pillar',
     pillars: [
@@ -734,6 +1052,12 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'MWV2 99.1',
         MILLER,
         'In the beginning of the year 1798, on the 15th of February, a French general, Berthier, entered Rome with a French army without resistance',
+      ),
+      cite(
+        'mwv2',
+        'MWV2 99.1',
+        MILLER,
+        'deposed the Pope, abolished the Papal government, and erected the republic of Italy. The Pope, being taken prisoner,',
       ),
     ],
   },
@@ -758,7 +1082,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'stars-1833',
     name: 'The falling of the stars',
-    what: 'A great shower of meteors falls over North America.',
+    what: 'A great shower of meteors sets the whole firmament over all the United States in fiery commotion for hours.',
     at: { year: 1833, era: 'AD', date: '11-13' },
     kind: 'world',
     pillars: [],
@@ -766,12 +1090,18 @@ export const landmarks: ReadonlyArray<Landmark> = [
     scriptures: [kjv('Revelation 6:13', 'And the stars of heaven fell unto the earth')],
     quotes: [
       cite('dar', 'DAR 422.7', SMITH, 'We refer to the great meteoric shower of Nov. 13, 1833.'),
+      cite(
+        'dar',
+        'DAR 424.1',
+        SMITH,
+        'the whole firmament, over all the United States, being then, for hours, in fiery commotion.',
+      ),
     ],
   },
   {
     id: 'ottoman-1840',
-    name: 'The Ottoman power passes to the Christian powers',
-    what: 'The Turkish government gives its independence into the hands of the powers of Europe, as Litch foretold.',
+    name: 'Turkey accepts the protection of Europe',
+    what: 'The ultimatum is put in the power of Mehemet Ali, and Turkey accepts the protection of the powers of Europe, at the very time Josiah Litch had foretold.',
     at: { year: 1840, era: 'AD', date: '08-11' },
     kind: 'pillar',
     pillars: [{ period: 'sixth-trumpet', role: 'end' }],
@@ -786,12 +1116,24 @@ export const landmarks: ReadonlyArray<Landmark> = [
         HASKELL,
         'This treaty was signed, and the ultimatum was officially put in the power of Mehemet Ali on August 11, 1840.',
       ),
+      cite(
+        'gc88',
+        'GC88 334.4',
+        EGW,
+        'Josiah Litch, one of the leading ministers preaching the second advent, published an exposition of Revelation 9, predicting the fall of the Ottoman empire',
+      ),
+      cite(
+        'gc88',
+        'GC88 334.5',
+        EGW,
+        'At the very time specified, Turkey, through her ambassadors, accepted the protection of the allied powers of Europe',
+      ),
     ],
   },
   {
     id: 'jewish-year-1843',
     name: 'The Jewish year 1843 ends',
-    what: 'The Jewish year 1843, in which Miller looked for Christ, runs out in the spring of 1844, and he does not come.',
+    what: 'The Jewish year 1843 expires.',
     at: { year: 1843, era: 'AD' },
     kind: 'pillar',
     pillars: [
@@ -815,7 +1157,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'october-22-1844',
     name: 'The tenth day of the seventh month',
-    what: 'The day of atonement of 1844 comes and passes; the believers looked for Christ, and he does not come.',
+    what: "The tenth day of the seventh month, the day of atonement, falls on October 22, 1844, and is regarded as the time of the Lord's coming.",
     at: { year: 1844, era: 'AD', date: '10-22' },
     kind: 'pillar',
     pillars: [
@@ -838,6 +1180,12 @@ export const landmarks: ReadonlyArray<Landmark> = [
         'GC88 399.3',
         EGW,
         'the time of the cleansing of the sanctuary, which in the year 1844 fell upon the 22d of October, was regarded as the time of the Lord’s coming.',
+      ),
+      cite(
+        'gc88',
+        'GC88 399.3',
+        EGW,
+        'The tenth day of the seventh month, the great day of atonement, the time of the cleansing of the sanctuary,',
       ),
     ],
   },

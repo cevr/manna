@@ -186,7 +186,7 @@
     "url": "https://egwwritings.org/read?panels=p1681",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "corpus/review-1864.txt",
@@ -258,7 +258,7 @@
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 63
+    "paragraphs": 66
   },
   {
     "file": "corpus/present-truth.txt",
@@ -423,6 +423,15 @@
     "paragraphs": 25
   },
   {
+    "file": "corpus/tbi.txt",
+    "work": "tbi",
+    "title": "The Biblical Institute",
+    "url": "https://egwwritings.org/read?panels=p1381",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-21",
+    "paragraphs": 1
+  },
+  {
     "file": "corpus/prex2.txt",
     "work": "prex2",
     "title": "Prophetic Expositions, vol. 2",
@@ -456,6 +465,6 @@
     "url": "manna:verse",
     "via": "manna verse --json, the KJV of manna's bible.db",
     "retrieved": "2026-12-21",
-    "paragraphs": 282
+    "paragraphs": 297
   }
 ]

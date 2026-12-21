@@ -14,4 +14,15 @@ export const livesWorks: ReadonlyArray<Work> = [
     year: 1850,
     yearBasis: 'Its preface is signed "Boston, April 23, 1850."',
   },
+  {
+    id: 'tbi',
+    code: 'TBI',
+    bookId: 1381,
+    title: 'The Biblical Institute',
+    author: 'James White and Uriah Smith',
+    voice: 'PIONEER',
+    year: 1877,
+    yearBasis:
+      'Its preface gives it as a synopsis of the lectures held at Oakland, California, April 1-17, 1877.',
+  },
 ];
