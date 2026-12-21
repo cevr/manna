@@ -261,7 +261,7 @@ interface Upright {
  */
 const staircase = (names: ReadonlyArray<Upright>) => {
   const placed: Box[] = [];
-  for (const name of names.toSorted((x, y) => x.s0 - y.s0 || x.c0 - y.c0)) {
+  for (const name of names.toSorted((x, y) => y.c0 - x.c0 || y.s0 - x.s0)) {
     let a1 = name.s0 - 3;
     let box: Box = { a0: a1 - name.h, a1, c0: name.c0, c1: name.c0 + name.len };
     for (;;) {

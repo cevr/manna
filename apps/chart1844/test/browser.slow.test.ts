@@ -8,20 +8,24 @@
  * by tap through every depth, turns to another view, throws no page error, and draws nothing past
  * 1844. A browser whose GPU hands out an adapter and draws nothing still gets ink. In four
  * settings every record is opened from the Index by keyboard and by tap; in two the journey is
- * travelled station by station to its stop at 1844 and on to the events to come. The opening is
- * the whole span with every line a target; the wheel and the keys travel time forward and back;
+ * travelled station by station to its stop at 1844 and on to the events to come. The page opens
+ * on the story, scrolled chapter by chapter to the events to come, each chapter its own link, its
+ * words never on the chart's names, its proofs a tap away, to the chart and back to the same
+ * chapter; a link to a view opens the whole span with every line a target; the wheel and the keys travel time forward and back;
  * past the rule the events to come stand as an order with no years. It needs `bun run build` first, and
  * Playwright's Chromium.
  */
 
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
-import { toCome } from '../src/data/index.ts';
+import { story, toCome, works } from '../src/data/index.ts';
+import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
 
@@ -86,6 +90,14 @@ afterAll(async () => {
 
 interface Chart {
   readonly kind: string;
+  readonly ground?: () => {
+    readonly placed: ReadonlyArray<{
+      readonly kind: string;
+      readonly box: { x0: number; y0: number; x1: number; y1: number };
+    }>;
+    readonly rhumbs: ReadonlyArray<{ x1: number; y1: number; x2: number; y2: number }>;
+  };
+  readonly at?: (t: number, id: string) => { readonly x: number; readonly y: number };
   readonly reach: () => { readonly farthest: number; readonly rule: number };
   readonly still: () => boolean;
   readonly plate: () => string;
@@ -465,7 +477,7 @@ describe.each([
     });
     page = await context.newPage();
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}?view=${size.view}&draw=webgl2`);
     await settled(page);
   });
 
@@ -934,7 +946,7 @@ describe('a scan that cannot be had', () => {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(String(error)));
-    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.goto(`${server.url.href}?view=scroll&draw=webgl2`);
     await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
     await settled(page);
     expect(await page.locator('.plate').getAttribute('data-shown')).toBe('no');
@@ -1260,4 +1272,726 @@ describe.each([
       },
     );
   });
+});
+
+/** The story's station on screen, as its root names it. */
+const storyAt = (page: Page) =>
+  page.evaluate(() => document.querySelector('.story')?.getAttribute('data-station') ?? '');
+
+/** Waits for two frames, then for the story's words to stop scrolling. */
+const scrollSettled = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise((done) => {
+        const el = document.querySelector('.story-text');
+        let last = -1;
+        let still = 0;
+        const look = () => {
+          const top = el?.scrollTop ?? 0;
+          still = top === last ? still + 1 : 0;
+          last = top;
+          if (still >= 3) done(top);
+          else requestAnimationFrame(look);
+        };
+        requestAnimationFrame(look);
+      }),
+  );
+
+const STORY_ORDER = ['title', ...story.map((chapter) => chapter.id), 'to-come'];
+
+describe.each([
+  { width: 390, height: 844, scheme: 'light' as const },
+  { width: 1440, height: 900, scheme: 'dark' as const },
+])('the story at $width by $height', (size) => {
+  let context: BrowserContext;
+  let page: Page;
+  const errors: string[] = [];
+  const seen: string[] = [];
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      colorScheme: size.scheme,
+      reducedMotion: 'reduce',
+      hasTouch: true,
+    });
+    page = await context.newPage();
+    await watchWheel(page);
+    page.on('pageerror', (error) => errors.push(String(error)));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
+    await settled(page);
+    seen.push(await storyAt(page));
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  test('opens on the story at its title, the chart beside the words or a strip above them', async () => {
+    expect(await page.locator('.chart').count()).toBe(0);
+    expect(await page.locator('.story').getAttribute('data-layout')).toBe(
+      size.width >= 1024 ? 'beside' : 'strip',
+    );
+    expect(await page.locator('.story').getAttribute('data-off-axis')).toBe('yes');
+    expect(seen).toEqual(['title']);
+  });
+
+  for (const next of STORY_ORDER.slice(1))
+    test(`scrolling down from where the reader is reaches ${next} next`, async () => {
+      const box = await page.locator('.story-text').boundingBox();
+      const b = box ?? { x: 0, y: 0, width: 0, height: 0 };
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      for (let turn = 0; turn < 12 && (await storyAt(page)) === seen.at(-1); turn += 1) {
+        await wheelRested(page);
+        await page.mouse.wheel(0, Math.round(b.height * 0.6));
+        await scrollSettled(page);
+      }
+      seen.push(await storyAt(page));
+      expect(seen.at(-1)).toBe(next);
+      expect(
+        await page.evaluate(() => new URL(location.href).searchParams.get('chapter') ?? ''),
+      ).toBe(next);
+      if (next === 'to-come')
+        expect(await page.locator('.story-to-come .procession').isVisible()).toBe(true);
+    });
+
+  test('the stations came in the story order, every one, ending at the events to come', () => {
+    expect(seen).toEqual(STORY_ORDER);
+    expect(errors).toEqual([]);
+  });
+
+  test('a link opens its chapter, the year marked and only its lines lit; Back walks the chapters back', async () => {
+    await page.goto(`${server.url.href}?chapter=decree-457&draw=webgl2`);
+    await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 3000 });
+    await settled(page);
+    await page.locator('.story-mark[data-shown="yes"]').waitFor({ timeout: 2000 });
+    expect(await page.locator('.story-mark-year').textContent()).toBe('457 B.C.');
+    const window = await page.locator('.story-window').boundingBox();
+    expect(await ink(page, 'scroll', window ?? undefined)).toBeGreaterThan(0.005);
+    await page.keyboard.press('ArrowDown');
+    await page.locator('.story[data-station="rome"]').waitFor({ timeout: 2000 });
+    await page.goBack();
+    await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 2000 });
+    const top = await page.evaluate(() => {
+      const section = document.querySelector('.chapter[data-station="decree-457"]');
+      const text = document.querySelector('.story-text');
+      if (section === null || text === null) return 99;
+      return section.getBoundingClientRect().top - text.getBoundingClientRect().top;
+    });
+    expect(Math.abs(top)).toBeLessThan(4);
+  });
+
+  test('no word of a chapter lies on a name on the chart', async () => {
+    for (const id of ['creation', 'decree-457', 'seventh-month-1844']) {
+      await page.goto(`${server.url.href}?chapter=${id}&draw=webgl2`);
+      await page.locator(`.story[data-station="${id}"]`).waitFor({ timeout: 3000 });
+      await settled(page);
+      const hits = await page.evaluate(() => {
+        const words = document.querySelector('.story-words')?.getBoundingClientRect();
+        const window = document.querySelector('.story-window')?.getBoundingClientRect();
+        if (words === undefined || window === undefined) return ['no layout'];
+        return [...document.querySelectorAll('.stage-labels .lbl')].flatMap((label) => {
+          const r = label.getBoundingClientRect();
+          const left = Math.max(r.left, window.left);
+          const right = Math.min(r.right, window.right);
+          const top = Math.max(r.top, window.top);
+          const bottom = Math.min(r.bottom, window.bottom);
+          if (right <= left || bottom <= top || getComputedStyle(label).opacity === '0') return [];
+          const over =
+            left < words.right && words.left < right && top < words.bottom && words.top < bottom;
+          return over ? [label.textContent ?? ''] : [];
+        });
+      });
+      expect(hits).toEqual([]);
+      const turned = await page.evaluate(
+        () =>
+          [...document.querySelectorAll('.story-words *')].filter((el) => {
+            const t = getComputedStyle(el).transform;
+            return t !== 'none' && !/^matrix\(1, 0, 0, 1,/.test(t);
+          }).length,
+      );
+      expect(turned).toBe(0);
+    }
+  });
+
+  test('every sentence, quotation and Scripture is in its chapter, and nothing else but the page words', async () => {
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story').waitFor({ timeout: 3000 });
+    const held = [
+      ...story.flatMap((chapter) => [
+        chapter.title,
+        ...Option.toArray(yearsOf(chapter)),
+        ...chapter.lines.flatMap((line) => [
+          line.text,
+          ...line.quotes.flatMap((quote) => [quote.text, quote.ref, quote.by]),
+          ...line.scriptures.flatMap((scripture) => [scripture.text, scripture.ref]),
+        ]),
+      ]),
+      ...works.flatMap((work) => Option.toArray(Option.fromUndefinedOr(work.year)).map(String)),
+      ...Object.values(NAV),
+    ];
+    const shown = await page.evaluate(() => {
+      for (const proof of document.querySelectorAll<HTMLDetailsElement>('.chapter details'))
+        proof.open = true;
+      const texts: string[] = [];
+      for (const section of document.querySelectorAll('.chapter')) {
+        const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+        for (let node = walk.nextNode(); node !== null; node = walk.nextNode()) {
+          const text = (node.textContent ?? '').trim();
+          if (text !== '') texts.push(text);
+        }
+      }
+      return texts;
+    });
+    const allowed = new Set(held);
+    expect(shown.filter((text) => !allowed.has(text))).toEqual([]);
+    const present = new Set(shown);
+    const wanted = story.flatMap((chapter) =>
+      chapter.lines.flatMap((line) => [
+        line.text,
+        ...line.quotes.map((quote) => quote.text),
+        ...line.scriptures.map((scripture) => scripture.text),
+      ]),
+    );
+    expect(wanted.filter((text) => !present.has(text))).toEqual([]);
+  });
+
+  test('a proof opens with one tap and shows its words', async () => {
+    await page.goto(`${server.url.href}?chapter=decree-457&draw=webgl2`);
+    await page.locator('.story[data-station="decree-457"]').waitFor({ timeout: 3000 });
+    const tap = page.locator('.chapter[data-station="decree-457"] .proof-tap').first();
+    await tap.tap();
+    const proof = page.locator('.chapter[data-station="decree-457"] details[open]').first();
+    await proof.locator('blockquote').first().waitFor({ state: 'visible', timeout: 2000 });
+    expect(await proof.locator('.proof-scripture .ref').first().textContent()).toBe('Daniel 8:14');
+  });
+
+  test('the reading measure is 45 to 75 letters a line, and nothing moves under reduced motion', async () => {
+    await page.goto(`${server.url.href}?chapter=creation&draw=webgl2`);
+    await page.locator('.story[data-station="creation"]').waitFor({ timeout: 3000 });
+    await page.keyboard.press('ArrowDown');
+    await page.locator('.story[data-station="fall-and-promise"]').waitFor({ timeout: 2000 });
+    expect(
+      await page.evaluate(() =>
+        document.getAnimations().map((each) => {
+          const target = each.effect instanceof KeyframeEffect ? each.effect.target : null;
+          return `${target?.className ?? ''} ${each instanceof CSSAnimation ? each.animationName : ''}${each instanceof CSSTransition ? each.transitionProperty : ''}`;
+        }),
+      ),
+    ).toEqual([]);
+    const measures = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.said-text')].flatMap((p) => {
+        const line = Number.parseFloat(getComputedStyle(p).lineHeight);
+        const lines = Math.round(p.getBoundingClientRect().height / line);
+        if (lines < 3) return [];
+        return [(p.textContent ?? '').length / (lines - 0.5)];
+      }),
+    );
+    expect(measures.length).toBeGreaterThan(0);
+    const mean = measures.reduce((a, b) => a + b, 0) / measures.length;
+    if (size.width >= 1024) {
+      expect(mean).toBeGreaterThanOrEqual(45);
+      expect(mean).toBeLessThanOrEqual(75);
+    }
+  });
+
+  test('the contents list every chapter with its years, those before the earth marked, and go to one', async () => {
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story').waitFor({ timeout: 3000 });
+    await page.locator('.story-head .ctl', { hasText: 'Contents' }).tap();
+    const items = page.locator('.contents .index-item');
+    expect(
+      await items.evaluateAll((els) => els.map((el) => el.getAttribute('data-station'))),
+    ).toEqual(STORY_ORDER.slice(1));
+    const before = await page
+      .locator('.contents .index-item[data-before="yes"]')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('data-station')));
+    expect(before).toEqual(
+      story.filter((chapter) => chapter.at === undefined).map((chapter) => chapter.id),
+    );
+    await page.locator('.contents .index-item[data-station="papacy-538"]').tap();
+    await page.locator('.story[data-station="papacy-538"]').waitFor({ timeout: 2000 });
+    expect(await page.locator('.contents').count()).toBe(0);
+  });
+
+  test('Explore the chart opens the free chart with the chapter lit, and Story returns to the same chapter', async () => {
+    await page.goto(`${server.url.href}?chapter=seven-times&draw=webgl2`);
+    await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
+    await page.locator('.story-explore').tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
+    expect(await page.locator('.chart').getAttribute('data-view')).toBe('scroll');
+    expect(await page.evaluate(() => new URL(location.href).searchParams.get('chapter'))).toBe(
+      'seven-times',
+    );
+    await page.locator('.masthead .story-back').tap();
+    await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
+    await page.locator('.story-explore').tap();
+    await page.locator('.chart[data-mode="Exploring"]').waitFor({ timeout: 3000 });
+    await page.goBack();
+    await page.locator('.story[data-station="seven-times"]').waitFor({ timeout: 3000 });
+    expect(errors).toEqual([]);
+  });
+});
+
+/** Notes on the page when the wheel last turned, so a case can wait for the gesture to rest. */
+const watchWheel = (page: Page) =>
+  page.addInitScript(() => {
+    addEventListener(
+      'wheel',
+      (event) => {
+        (window as unknown as { __wheelAt: number }).__wheelAt = event.timeStamp;
+      },
+      { capture: true, passive: true },
+    );
+  });
+
+/** Waits until the wheel has rested long enough that its next notch starts a new gesture. */
+const wheelRested = (page: Page) =>
+  page.waitForFunction(
+    (rest) =>
+      performance.now() - ((window as unknown as { __wheelAt?: number }).__wheelAt ?? -1e9) > rest,
+    GESTURE_REST + 20,
+  );
+
+/** Where the story's words rest: the station on screen, and whether the scroll rests inside one chapter's reach. */
+const storyRest = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.querySelector<HTMLElement>('.story-text');
+    if (el === null) return { at: -1, rests: false, top: 0 };
+    const sections = [...el.querySelectorAll<HTMLElement>('.story-station')];
+    const name = document.querySelector('.story')?.getAttribute('data-station') ?? '';
+    const top = el.scrollTop;
+    const rests = sections.some(
+      (section) =>
+        top >= section.offsetTop - 1 &&
+        top <=
+          Math.max(section.offsetTop, section.offsetTop + section.offsetHeight - el.clientHeight) +
+            1,
+    );
+    return {
+      at: sections.findIndex((section) => section.getAttribute('data-station') === name),
+      rests,
+      top,
+    };
+  });
+
+/** Whether the story's current chapter is taller than its window, and how far down it may still read. */
+const roomBelow = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.querySelector<HTMLElement>('.story-text');
+    const name = document.querySelector('.story')?.getAttribute('data-station') ?? '';
+    const section = el?.querySelector<HTMLElement>(`.story-station[data-station="${name}"]`);
+    if (el === null || el === undefined || section === null || section === undefined) return 0;
+    return section.offsetTop + section.offsetHeight - el.clientHeight - el.scrollTop;
+  });
+
+describe.each([
+  { distance: 150, speed: 3000 },
+  { distance: 400, speed: 6000 },
+  { distance: 700, speed: 9000 },
+])('a flick of $distance px at $speed px/s on a phone', (flick) => {
+  test('turns at most one chapter, from the words or the chart, and never leaves the words between two', async () => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
+    const cdp = await context.newCDPSession(page);
+    const steps: string[] = [];
+    let before = await storyRest(page);
+    for (const y of [700, 200, 700, 200]) {
+      const room = await roomBelow(page);
+      await cdp.send('Input.synthesizeScrollGesture', {
+        x: 195,
+        y,
+        yDistance: -flick.distance,
+        speed: flick.speed,
+        gestureSourceType: 'touch',
+        preventFling: false,
+      });
+      await scrollSettled(page);
+      const after = await storyRest(page);
+      const turned = after.at - before.at;
+      if (!after.rests || turned < 0 || turned > 1 || (turned === 0 && room < 2))
+        steps.push(
+          `${String(before.at)}→${String(after.at)} rests ${String(after.rests)} room ${String(Math.round(room))}`,
+        );
+      before = after;
+    }
+    expect(steps).toEqual([]);
+    expect(before.at).toBeGreaterThanOrEqual(2);
+    await context.close();
+  });
+});
+
+describe.each([
+  { over: 'words', x: 1100 },
+  { over: 'chart', x: 360 },
+])('one wheel notch at 1440 over the $over', (where) => {
+  test('turns one chapter, or reads on through a chapter taller than the window', async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    await watchWheel(page);
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
+    await page.mouse.move(where.x, 500);
+    const steps: string[] = [];
+    let before = await storyRest(page);
+    for (const _notch of Array.from({ length: 4 })) {
+      const room = await roomBelow(page);
+      await page.mouse.wheel(0, 100);
+      await scrollSettled(page);
+      await wheelRested(page);
+      const after = await storyRest(page);
+      const turned = after.at === before.at + 1;
+      const read = after.at === before.at && room >= 2 && after.top > before.top;
+      if (!after.rests || !(turned || read))
+        steps.push(
+          `${String(before.at)}@${String(before.top)}→${String(after.at)}@${String(after.top)} room ${String(Math.round(room))}`,
+        );
+      before = after;
+    }
+    expect(steps).toEqual([]);
+    await context.close();
+  });
+});
+
+test('a chapter taller than the phone reads through by the wheel before the next turns', async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await watchWheel(page);
+  await page.goto(`${server.url.href}?draw=webgl2`);
+  await page.locator('.story[data-station="title"]').waitFor({ timeout: 3000 });
+  const tall = await page.evaluate(() => {
+    const el = document.querySelector<HTMLElement>('.story-text');
+    const section = [...(el?.querySelectorAll<HTMLElement>('.story-station.chapter') ?? [])].find(
+      (each) => each.offsetHeight > (el?.clientHeight ?? 0) + 200,
+    );
+    return section?.getAttribute('data-station') ?? '';
+  });
+  expect(tall).not.toBe('');
+  await page.goto(`${server.url.href}?chapter=${tall}&draw=webgl2`);
+  await page.locator(`.story[data-station="${tall}"]`).waitFor({ timeout: 3000 });
+  const box = await page.locator('.story-text').boundingBox();
+  await page.mouse.move((box?.x ?? 0) + 100, (box?.y ?? 0) + 100);
+  const start = await storyRest(page);
+  await page.mouse.wheel(0, 100);
+  await scrollSettled(page);
+  const read = await storyRest(page);
+  expect(read.at).toBe(start.at);
+  expect(read.top).toBeGreaterThan(start.top);
+  for (let turn = 0; turn < 40 && (await roomBelow(page)) > 1; turn += 1) {
+    await page.mouse.wheel(0, 200);
+    await scrollSettled(page);
+    await wheelRested(page);
+  }
+  expect((await storyRest(page)).at).toBe(start.at);
+  await wheelRested(page);
+  await page.mouse.wheel(0, 100);
+  await scrollSettled(page);
+  expect((await storyRest(page)).at).toBe(start.at + 1);
+  await context.close();
+});
+
+interface Edges {
+  readonly left: number;
+  readonly right: number;
+  readonly top: number;
+  readonly bottom: number;
+}
+
+/** The masthead as drawn: its box, its title's frame, words and controls, each with the boxes of its shown letters. */
+const mastheadOf = (page: Page) =>
+  page.evaluate(() => {
+    const edges = (r: DOMRect) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+    const box = (selector: string) =>
+      edges(document.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect());
+    const letters = (el: Element) => {
+      const out: ReturnType<typeof edges>[] = [];
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node !== null; node = walk.nextNode()) {
+        const shown =
+          (node.textContent ?? '').trim() !== '' &&
+          node.parentElement !== null &&
+          getComputedStyle(node.parentElement).display !== 'none';
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        if (shown) out.push(...[...range.getClientRects()].filter((r) => r.width > 0).map(edges));
+      }
+      return out;
+    };
+    const parts = [
+      ...document.querySelectorAll('.masthead .title-q, .masthead .controls button'),
+    ].map((el) => ({
+      name: (el.textContent ?? '').trim() || (el.getAttribute('aria-label') ?? ''),
+      box: edges(el.getBoundingClientRect()),
+      letters: letters(el),
+    }));
+    const q = document.querySelector('.masthead .title-q');
+    return {
+      head: box('.masthead'),
+      title: box('.masthead .title'),
+      nav: box('.masthead .controls'),
+      parts,
+      mark: q === null ? '' : getComputedStyle(q, '::before').content,
+    };
+  });
+
+/** Every way a part of the masthead is not shown whole: its letters past its box, on two rows, or the part past the masthead. */
+const cutsOf = (part: { name: string; box: Edges; letters: ReadonlyArray<Edges> }, head: Edges) => [
+  ...part.letters
+    .filter((r) => r.left < part.box.left - 1 || r.right > part.box.right + 1)
+    .slice(0, 1)
+    .map(() => `${part.name} spills its box`),
+  ...[part.name]
+    .filter(() => new Set(part.letters.map((r) => Math.round(r.top / 6))).size > 1)
+    .map((name) => `${name} wraps`),
+  ...[part.name]
+    .filter(
+      () =>
+        part.box.left < head.left ||
+        part.box.right > head.right ||
+        part.box.top < head.top ||
+        part.box.bottom > head.bottom,
+    )
+    .map((name) => `${name} stands outside the masthead`),
+];
+
+describe.each([360, 390, 768, 1024, 1440])('the masthead at %p wide', (width) => {
+  test.each(['?view=scroll', '?view=scroll&step=2'])(
+    'shows the way back to the story and every control whole, %p',
+    async (query) => {
+      const page = await browser.newPage({ viewport: { width, height: 800 } });
+      await page.goto(`${server.url.href}${query}&draw=2d`);
+      await page.locator('.masthead .story-back').waitFor({ timeout: 3000 });
+      await page.evaluate(() => document.fonts.ready);
+      const mast = await mastheadOf(page);
+      const words = mast.parts.find((part) => part.name.startsWith('How long'));
+      const cut = [
+        ...mast.parts.flatMap((part) => cutsOf(part, mast.head)),
+        ...[words]
+          .filter(
+            (part) =>
+              part === undefined ||
+              part.box.right > mast.title.right ||
+              part.box.left < mast.title.left,
+          )
+          .map(() => 'the title runs out of its frame'),
+        ...['the title runs under the controls'].filter(() => mast.title.right > mast.nav.left),
+        ...['the way back has lost its mark'].filter(() => !mast.mark.includes('\u2039')),
+      ];
+      expect(cut).toEqual([]);
+      await page.close();
+    },
+  );
+});
+
+/** What the ground's ornaments stand on: ink the stage drew, or a name it shows. */
+const groundClash = (page: Page) =>
+  page.evaluate(() => {
+    const chart = (window as unknown as { __chart1844: Chart }).__chart1844;
+    const ground = chart.ground?.() ?? { placed: [], rhumbs: [] };
+    const host = document.querySelector('.stage-ground')?.parentElement?.getBoundingClientRect();
+    const canvas = document.querySelector<HTMLCanvasElement>('.stage-ink canvas');
+    const context = canvas?.getContext('2d');
+    if (host === undefined || canvas === null || context === null || context === undefined)
+      return { placed: 0, clash: ['no stage'] };
+    const k = canvas.width / Math.max(1, canvas.clientWidth);
+    const inked = (x0: number, y0: number, x1: number, y1: number) => {
+      const w = Math.max(1, Math.round((x1 - x0) * k));
+      const h = Math.max(1, Math.round((y1 - y0) * k));
+      const data = context.getImageData(Math.round(x0 * k), Math.round(y0 * k), w, h).data;
+      for (let i = 3; i < data.length; i += 4) if ((data[i] ?? 0) > 24) return true;
+      return false;
+    };
+    const names = [...document.querySelectorAll<HTMLElement>('.stage-labels .lbl')]
+      .filter((node) => getComputedStyle(node).opacity !== '0')
+      .map((node) => {
+        const r = node.getBoundingClientRect();
+        return {
+          text: (node.textContent ?? '').slice(0, 24),
+          x0: r.left - host.left,
+          y0: r.top - host.top,
+          x1: r.right - host.left,
+          y1: r.bottom - host.top,
+        };
+      });
+    const meets = (a: { x0: number; y0: number; x1: number; y1: number }, b: typeof a) =>
+      a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+    const clash: string[] = [];
+    for (const { kind, box } of ground.placed) {
+      if (inked(box.x0, box.y0, box.x1, box.y1)) clash.push(`${kind} on ink`);
+      for (const name of names.filter((each) => meets(each, box)))
+        clash.push(`${kind} on "${name.text}"`);
+    }
+    for (const line of ground.rhumbs) {
+      const length = Math.hypot(line.x2 - line.x1, line.y2 - line.y1);
+      for (let d = 0; d <= length; d += 3) {
+        const x = line.x1 + ((line.x2 - line.x1) * d) / length;
+        const y = line.y1 + ((line.y2 - line.y1) * d) / length;
+        const dot = { x0: x - 1, y0: y - 1, x1: x + 1, y1: y + 1 };
+        if (inked(dot.x0, dot.y0, dot.x1, dot.y1) || names.some((name) => meets(name, dot))) {
+          clash.push('a rhumb line on the drawing');
+          break;
+        }
+      }
+    }
+    return { placed: ground.placed.length, clash };
+  });
+
+describe.each([
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+])('the ground at $width by $height', (size) => {
+  test.each([
+    ['scroll', 'light'],
+    ['scroll', 'dark'],
+    ['plumb', 'light'],
+    ['plumb', 'dark'],
+  ] as const)('yields to the drawing in the %p view, %p', async (view, scheme) => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      colorScheme: scheme,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?view=${view}&draw=2d`);
+    await page.locator('.chart').waitFor({ timeout: 3000 });
+    await settled(page);
+    const { placed, clash } = await groundClash(page);
+    expect(clash).toEqual([]);
+    if (size.width >= 768) expect(placed).toBeGreaterThan(0);
+    await context.close();
+  });
+});
+
+describe('the ground on the tour at 390 by 844', () => {
+  test.each(journey.stations.map((_station, step) => step).slice(1))(
+    'yields to the drawing at step %p',
+    async (step) => {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        colorScheme: 'dark',
+        reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      await page.goto(`${server.url.href}?step=${String(step)}&draw=2d`);
+      await page.locator('.chart').waitFor({ timeout: 3000 });
+      await settled(page);
+      expect((await groundClash(page)).clash).toEqual([]);
+      await context.close();
+    },
+  );
+});
+
+interface Shown {
+  readonly id: string;
+  readonly text: string;
+  readonly line: boolean;
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
+/** The names the stage shows, in its own pixels, and where the chart draws the start of each line they name. */
+const namesOf = (page: Page, starts: Record<string, number>) =>
+  page.evaluate((starts) => {
+    const chart = (window as unknown as { __chart1844: Chart }).__chart1844;
+    const host =
+      document.querySelector('.stage-ground')?.parentElement?.getBoundingClientRect() ??
+      new DOMRect();
+    const shown = [...document.querySelectorAll<HTMLElement>('.stage-labels .lbl')]
+      .filter((node) => getComputedStyle(node).opacity !== '0')
+      .map((node) => {
+        const r = node.getBoundingClientRect();
+        return {
+          id: node.dataset['id'] ?? '',
+          text: (node.textContent ?? '').slice(0, 20),
+          line: node.classList.contains('lbl-line'),
+          x0: r.left - host.left,
+          y0: r.top - host.top,
+          x1: r.right - host.left,
+          y1: r.bottom - host.top,
+        };
+      });
+    const at = Object.fromEntries(
+      shown.flatMap((name) =>
+        name.id in starts && chart.at !== undefined
+          ? [[name.id, chart.at(starts[name.id] ?? 0, name.id)]]
+          : [],
+      ),
+    );
+    return { shown, at };
+  }, starts);
+
+/** Where a name stands from its line's start across: from it, or ending at it, else how far off. */
+const offAcross = (name: Shown, start: { x: number }) => {
+  const from = Math.abs(name.x0 - start.x) <= 10;
+  const ending = name.x1 <= start.x + 1 && name.x1 >= start.x - 10;
+  const off = Math.round(Math.min(Math.abs(name.x0 - start.x), Math.abs(name.x1 - start.x)));
+  return [`"${name.text}" stands ${String(off)} px from its start`].filter(() => !from && !ending);
+};
+
+/** Whether a name stands over its line's start in the plumb lines, with no other name between. */
+const offDown = (name: Shown, start: { x: number; y: number }, shown: ReadonlyArray<Shown>) => [
+  ...[`"${name.text}" is not over its start`].filter(
+    () => Math.abs(name.x0 - start.x) > 6 || name.y1 > start.y + 1,
+  ),
+  ...shown
+    .filter(
+      (other) =>
+        other !== name &&
+        other.x0 < name.x0 + 4 &&
+        other.x1 > name.x0 &&
+        other.y0 < start.y &&
+        other.y1 > name.y1,
+    )
+    .map((other) => `"${other.text}" stands between "${name.text}" and its start`),
+];
+
+describe.each([
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+])('the names at $width by $height', (size) => {
+  test.each(['scroll', 'plumb'] as const)(
+    "each stands at its own line's start in the %p view, nothing between",
+    async (view) => {
+      const context = await browser.newContext({
+        viewport: { width: size.width, height: size.height },
+        reducedMotion: 'reduce',
+      });
+      const page = await context.newPage();
+      await page.goto(`${server.url.href}?view=${view}&draw=2d`);
+      await page.locator('.chart').waitFor({ timeout: 3000 });
+      await settled(page);
+      const starts = Object.fromEntries(
+        entries.flatMap((entry) =>
+          entry.kind === 'period' && entry.span._tag === 'Some'
+            ? [[entry.id, entry.span.value.start]]
+            : [],
+        ),
+      );
+      const { shown, at } = await namesOf(page, starts);
+      const astray = shown
+        .filter((name) => name.line && name.id in at)
+        .flatMap((name) => {
+          const start = at[name.id] ?? { x: 0, y: 0 };
+          if (view === 'scroll') return offAcross(name, start);
+          return offDown(name, start, shown);
+        });
+      expect(shown.some((name) => name.line)).toBe(true);
+      expect(astray).toEqual([]);
+      await context.close();
+    },
+  );
 });

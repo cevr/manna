@@ -119,31 +119,73 @@ describe.each(layouts)('the chart, $name', ({ placed }) => {
     expect(twins).toEqual([]);
   });
 
-  test('every name stands at its own start: from it, or just before it when nothing fits after', () => {
-    const items = [
-      ...placed.lines.map((line) => ({
-        id: line.family,
-        s0: line.s0,
-        box: line.box,
-        label: line.labelBox,
-      })),
-      ...placed.bands.map((band) => ({
-        id: band.id,
-        s0: band.box.a0,
-        box: band.box,
-        label: band.labelBox,
-      })),
-    ];
-    const astray = items
-      .filter(({ s0, box, label }) => {
+  test('every name stands at its own start: from it, or ending at it when nothing fits after', () => {
+    const words = labelsOf(placed, 0, 1);
+    const astray = [
+      ...placed.lines.flatMap((line) => {
+        const found = Arr.findFirst(words, (each) => each.key === `line-${line.family}`);
+        if (Option.isNone(found)) return [line.family];
+        const word = found.value;
         if (placed.view === 'plumb')
-          return Math.abs(label.c0 - box.c0) > 0.5 || label.a1 > s0 + 1e-6;
-        const from = label.a0 >= s0 - 1;
-        const before = label.a1 <= s0 + 1e-6 && label.a1 >= s0 - 8;
-        return !from && !before;
-      })
-      .map(({ id }) => id);
+          return [line.family].filter(
+            () => Math.abs(line.labelBox.c0 - line.box.c0) > 0.5 || line.labelBox.a1 > line.s0,
+          );
+        const from = !word.end && word.a >= line.s0 - 1 && word.a <= line.s0 + 8;
+        const ending = word.end && word.a <= line.s0 + 1e-6 && word.a >= line.s0 - 8;
+        return [line.family].filter(() => !from && !ending);
+      }),
+      ...placed.bands.flatMap((band) => {
+        if (placed.view === 'plumb')
+          return [band.id].filter(
+            () => Math.abs(band.labelBox.c0 - band.box.c0) > 0.5 || band.labelBox.a1 > band.box.a0,
+          );
+        const from = band.labelBox.a0 >= band.box.a0 - 1;
+        const before =
+          band.labelBox.a1 <= band.box.a0 + 1e-6 && band.labelBox.a1 >= band.box.a0 - 8;
+        return [band.id].filter(() => !from && !before);
+      }),
+    ];
     expect(astray).toEqual([]);
+  });
+
+  test('a name set before its start is drawn from its end, so letters narrower than its room still end at the start', () => {
+    const words = labelsOf(placed, 0, 1);
+    const wrong = placed.lines
+      .filter((line) => line.labelBox.a1 <= line.s0 + 1e-6 && line.labelBox.a0 < line.s0 - 1)
+      .filter((line) => {
+        const word = words.find((each) => each.key === `line-${line.family}`);
+        return placed.view === 'scroll' && (word?.end !== true || word.a !== line.labelBox.a1);
+      })
+      .map((line) => line.family);
+    expect(wrong).toEqual([]);
+  });
+
+  test('in the plumb lines nothing stands between a name and its start, and a later start never has its name over an earlier one', () => {
+    if (placed.view !== 'plumb') return;
+    const names = [
+      ...placed.lines.map((line) => ({ id: line.family, s0: line.s0, box: line.labelBox })),
+      ...placed.bands.map((band) => ({ id: band.id, s0: band.box.a0, box: band.labelBox })),
+    ];
+    const between = names.flatMap((name) =>
+      names
+        .filter((other) => other.id !== name.id)
+        .filter(
+          (other) =>
+            other.box.c0 < name.box.c0 + 4 &&
+            other.box.c1 > name.box.c0 &&
+            other.box.a1 > name.box.a1 + 1e-6 &&
+            other.box.a0 < name.s0 - 1e-6,
+        )
+        .map((other) => `${other.id} between ${name.id} and its start`),
+    );
+    const over = names.flatMap((name) =>
+      names
+        .filter((other) => other.s0 > name.s0 + 1)
+        .filter((other) => other.box.c0 < name.box.c1 && other.box.c1 > name.box.c0)
+        .filter((other) => other.box.a0 < name.box.a0 - 1e-6)
+        .map((other) => `${other.id} over ${name.id}`),
+    );
+    expect([...between, ...over]).toEqual([]);
   });
 
   test('no word is turned on its side', () => {

@@ -1,7 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 
+import { story } from '../data/index.ts';
 import { entries } from './records.ts';
-import { DEPTHS, SHEETS, VIEWS, chartHref, parseChart, START, type ChartState } from './url.ts';
+import { chapterOf, STATION_IDS } from './story.ts';
+import {
+  DEPTHS,
+  SHEETS,
+  VIEWS,
+  chartHref,
+  opensStory,
+  parseChart,
+  START,
+  type ChartState,
+} from './url.ts';
 
 describe('the chart URL', () => {
   test('a bare address is the opening, its view chosen by the screen', () => {
@@ -43,6 +54,23 @@ describe('the chart URL', () => {
 
   test('a link to a record the chart does not hold opens nothing', () => {
     expect(parseChart('?at=2300-nobody').at).toBe('');
+  });
+
+  test('each station of the story reads back as written, and a link to it opens the story', () => {
+    for (const id of STATION_IDS) {
+      const state = { ...START, chapter: id };
+      const href = chartHref(state);
+      expect(parseChart(href.replace(/^\/\??/, ''))).toEqual(state);
+      expect(opensStory(parseChart(href.replace(/^\/\??/, '')))).toBe(true);
+    }
+    expect(STATION_IDS).toEqual(['', ...story.map((chapter) => chapter.id), 'to-come']);
+  });
+
+  test('a link to a chapter the story does not hold opens its first', () => {
+    const state = parseChart('?chapter=the-flood');
+    expect(state.chapter).toBe('');
+    expect(chapterOf(state.chapter).id).toBe(story[0]?.id ?? '');
+    expect(chapterOf('not-a-chapter').id).toBe(story[0]?.id ?? '');
   });
 
   test('an event to come and a question open by their links', () => {
