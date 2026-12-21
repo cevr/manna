@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { Console, Effect, Option, Schema } from 'effect';
 import { expect, it } from 'effect-bun-test';
 import * as Align from './align.js';
+import * as PageCount from './page-count.js';
 import * as Midi from './midi.js';
 import * as Score from './score.js';
 import * as Chord from './chord.js';
@@ -140,28 +141,44 @@ const refrainFaults = (
 };
 
 /** One independent alignment per stanza, shared by the timing and placement oracles. */
-const alignedStanzas = (score: Score.Score, source: Parameters<typeof compile>[0]) => {
-  const stanzas = source.verses.filter((v) => v.id >= 0).toSorted((a, b) => a.id - b.id);
-  const refrain = source.verses.find((v) => v.id < 0);
-  const lastOnly = source.order === 'first-and-last' || source.order === 'after-last';
-  return stanzas.map((stanza, v) => {
-    const lines = linesOf(stanza.text);
-    const tail =
-      refrain === undefined || (lastOnly && v !== stanzas.length - 1) ? [] : linesOf(refrain.text);
-    const index = Math.min(v, score.verses.spans.length - 1);
-    return {
-      v,
-      count: lines.length,
-      span: score.verses.spans[index],
-      alignment: Align.align(score, index, [...lines, ...tail]),
-    };
+const alignedStanzas = (score: Score.Score, source: Parameters<typeof compile>[0]) =>
+  Effect.gen(function* () {
+    const stanzas = source.verses.filter((v) => v.id >= 0).toSorted((a, b) => a.id - b.id);
+    const refrain = source.verses.find((v) => v.id < 0);
+    const lastOnly = source.order === 'first-and-last' || source.order === 'after-last';
+    const places = yield* PageCount.placesOf(
+      source.counts ?? [],
+      {
+        stanzas: stanzas.map((stanza) => linesOf(stanza.text)),
+        refrain: refrain === undefined ? undefined : linesOf(refrain.text),
+      },
+      Align.wordsOf,
+    );
+    return stanzas.map((stanza, v) => {
+      const lines = linesOf(stanza.text);
+      const tail =
+        refrain === undefined || (lastOnly && v !== stanzas.length - 1)
+          ? []
+          : linesOf(refrain.text);
+      const index = Math.min(v, score.verses.spans.length - 1);
+      return {
+        v,
+        count: lines.length,
+        span: score.verses.spans[index],
+        alignment: Align.align(
+          score,
+          index,
+          [...lines, ...tail],
+          PageCount.pagesOf(places, v, lines.length, tail.length > 0),
+        ),
+      };
+    });
   });
-};
 
 const alignmentFaults = (
   fresh: Hymn,
   score: Score.Score,
-  aligned: ReturnType<typeof alignedStanzas>,
+  aligned: Effect.Success<ReturnType<typeof alignedStanzas>>,
   midi: Midi.Midi,
 ) => {
   const faults: number[][] = [];
@@ -529,7 +546,7 @@ const placementFaults = (
   modes: Record<Placement.Placement, Hymn>,
   score: Score.Score,
   source: Parameters<typeof compile>[0],
-  aligned: ReturnType<typeof alignedStanzas>,
+  aligned: Effect.Success<ReturnType<typeof alignedStanzas>>,
 ) => {
   const faults: number[][] = [];
   const file = modes.file;
@@ -647,7 +664,7 @@ for (const [from, to] of [
             faults.push([row.number, 2]);
           const midi = yield* Midi.parse(bytes);
           const score = Score.fromMidi(midi, source.verses.filter((v) => v.id >= 0).length);
-          const aligned = alignedStanzas(score, source);
+          const aligned = yield* alignedStanzas(score, source);
           const placementsChecked = placementFaults(modes, score, source, aligned);
           placementLines += placementsChecked.lines;
           faults.push(...placementsChecked.faults.map((f) => [row.number, 14, ...f]));

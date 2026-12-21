@@ -546,21 +546,6 @@ export const LAW: ReadonlyArray<Underlay> = [
     pieces: [['Father', 1, 2976]],
   },
   {
-    hymn: 606,
-    part: 1,
-    line: 1,
-    page: photo(606),
-    words: [
-      ['Once', 3456],
-      ['to', 3648],
-      ['every', 3840],
-      ['man', 4224],
-      ['and', 4416],
-      ['nation', 4608],
-    ],
-    pieces: [['nation', 1, 4800]],
-  },
-  {
     hymn: 620,
     part: 1,
     line: 3,
@@ -2149,6 +2134,297 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['divine;', 1, 13248],
     ],
   },
+  {
+    hymn: 229,
+    part: 1,
+    line: 1,
+    page: `${ENGRAVING}229.png`,
+    words: [
+      ['All', 2976],
+      ['hail', 3073],
+      ['the', 3168],
+      ['power', 3264],
+      ['of', 3360],
+      ["Jesus'", 3456],
+      ['name!', 3648],
+    ],
+    pieces: [["Jesus'", 1, 3552]],
+  },
+  {
+    hymn: 229,
+    part: 1,
+    line: 2,
+    page: `${ENGRAVING}229.png`,
+    words: [
+      ['Let', 3744],
+      ['angels', 3840],
+      ['prostrate', 4032],
+      ['fall;', 4224],
+    ],
+    pieces: [
+      ['angels', 1, 3936],
+      ['prostrate', 1, 4128],
+    ],
+  },
+  {
+    hymn: 229,
+    part: 3,
+    line: 2,
+    page: `${ENGRAVING}229.png`,
+    words: [
+      ['On', 14496],
+      ['this', 14592],
+      ['terrestrial', 14688],
+      ['ball,', 14976],
+    ],
+    pieces: [
+      ['terrestrial', 1, 14784],
+      ['terrestrial', 2, 14880],
+    ],
+  },
+  {
+    hymn: 70,
+    part: 3,
+    line: 2,
+    page: `${ENGRAVING}070.png`,
+    words: [
+      ['Sent', 15744],
+      ['of', 15936],
+      ['the', 16032],
+      ['Father', 16128],
+      ['and', 16512],
+      ['the', 16608],
+      ['Son', 16704],
+      ['to', 16800],
+      ['bless', 16896],
+      ['us;', 17088],
+    ],
+    pieces: [['Father', 1, 16320]],
+  },
+  {
+    hymn: 429,
+    part: 2,
+    line: 7,
+    page: `${ENGRAVING}429.png`,
+    words: [
+      ['The', 13344],
+      ['pastures', 13440],
+      ['of', 13632],
+      ['the', 13728],
+      ['blessed', 13824],
+    ],
+    pieces: [
+      ['pastures', 1, 13536],
+      ['blessed', 1, 14016],
+    ],
+  },
+  {
+    hymn: 429,
+    part: 2,
+    line: 8,
+    page: `${ENGRAVING}429.png`,
+    words: [
+      ['Are', 14112],
+      ['decked', 14208],
+      ['in', 14304],
+      ['glorious', 14400],
+      ['sheen.', 14592],
+    ],
+    pieces: [['glorious', 1, 14544]],
+  },
+  {
+    hymn: 606,
+    part: 1,
+    line: 1,
+    page: `${ENGRAVING}606.png`,
+    words: [
+      ['Once', 3456],
+      ['to', 3648],
+      ['every', 3840],
+      ['man', 4224],
+      ['and', 4416],
+      ['nation', 4608],
+    ],
+    pieces: [
+      ['every', 1, 4032],
+      ['nation', 1, 4800],
+    ],
+  },
+  {
+    hymn: 606,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}606.png`,
+    words: [
+      ['Toiling', 31104],
+      ['up', 31488],
+      ['new', 31680],
+      ['Calvaries', 31872],
+      ['ever', 32256],
+    ],
+    pieces: [
+      ['Toiling', 1, 31296],
+      ['Calvaries', 1, 32064],
+      ['ever', 1, 32448],
+    ],
+  },
+  {
+    hymn: 90,
+    part: 1,
+    line: 1,
+    page: `${ENGRAVING}090.png`,
+    words: [
+      ['Eternal', 2208],
+      ['God,', 2496],
+      ['whose', 2592],
+      ['power', 2688],
+      ['upholds', 2784],
+    ],
+    pieces: [
+      ['Eternal', 1, 2304],
+      ['Eternal', 2, 2400],
+      ['upholds', 1, 2880],
+    ],
+  },
+  {
+    hymn: 90,
+    part: 1,
+    line: 2,
+    page: `${ENGRAVING}090.png`,
+    words: [
+      ['Both', 2976],
+      ['flower', 3072],
+      ['and', 3168],
+      ['flaming', 3264],
+      ['star,', 3456],
+    ],
+    pieces: [['flaming', 1, 3360]],
+  },
+  {
+    hymn: 90,
+    part: 2,
+    line: 3,
+    page: `${ENGRAVING}090.png`,
+    words: [
+      ['Illumine', 9888],
+      ['every', 10176],
+      ['earnest', 10368],
+      ['mind', 10560],
+    ],
+    pieces: [
+      ['Illumine', 1, 9984],
+      ['Illumine', 2, 10080],
+      ['every', 1, 10272],
+      ['earnest', 1, 10464],
+    ],
+  },
+  {
+    hymn: 186,
+    part: 4,
+    line: 6,
+    page: `${ENGRAVING}186.png`,
+    words: [
+      ['What', 18048],
+      ['power', 18144],
+      ['my', 18288],
+      ['soul', 18336],
+      ['can', 18408],
+      ['sever?', 18432],
+    ],
+    pieces: [['sever?', 1, 18528]],
+  },
+  {
+    hymn: 186,
+    part: 4,
+    line: 7,
+    page: `${ENGRAVING}186.png`,
+    words: [
+      ['Shall', 18624],
+      ['life', 18720],
+      ['or', 18792],
+      ['death,', 18816],
+      ['or', 18912],
+      ['earth,', 19008],
+      ['or', 19080],
+      ['hell?', 19104],
+    ],
+  },
+  {
+    hymn: 268,
+    part: 2,
+    line: 1,
+    page: `${ENGRAVING}268.png`,
+    words: [
+      ['Holy', 6912],
+      ['Spirit,', 7200],
+      ['power', 7488],
+      ['divine,', 7680],
+    ],
+    pieces: [
+      ['Holy', 1, 7104],
+      ['Spirit,', 1, 7392],
+      ['divine,', 1, 7776],
+    ],
+  },
+  {
+    hymn: 268,
+    part: 2,
+    line: 2,
+    page: `${ENGRAVING}268.png`,
+    words: [
+      ['Cleanse', 8064],
+      ['this', 8256],
+      ['guilty', 8352],
+      ['heart', 8640],
+      ['of', 8832],
+      ['mine;', 8928],
+    ],
+    pieces: [['guilty', 1, 8544]],
+  },
+  {
+    hymn: 273,
+    part: 2,
+    line: 1,
+    page: `${ENGRAVING}273.png`,
+    words: [
+      ["I'll", 6240],
+      ['read', 6336],
+      ['the', 6528],
+      ['histories', 6624],
+      ['of', 6912],
+      ['Thy', 7104],
+      ['love,', 7200],
+    ],
+    pieces: [['histories', 1, 6816]],
+  },
+  {
+    hymn: 411,
+    part: 2,
+    line: 2,
+    page: `${ENGRAVING}411.png`,
+    words: [
+      ['Though', 5664],
+      ['all', 5760],
+      ['was', 5856],
+      ['in', 5952],
+      ['His', 6048],
+      ['power', 6144],
+    ],
+  },
+  {
+    hymn: 411,
+    part: 4,
+    line: 2,
+    page: `${ENGRAVING}411.png`,
+    words: [
+      ['With', 11808],
+      ['wondering', 11904],
+      ['praise', 12096],
+      ['we', 12192],
+      ['sing;', 12288],
+    ],
+    pieces: [['wondering', 1, 12000]],
+  },
 ];
 
 /**
@@ -2161,11 +2437,12 @@ export const HELD: ReadonlyArray<Underlay> = [
  * note fewer. Of the cut at sounded vowel pairs (hc-short): 189:3:1-2 sing
  * Every in one once re-ly-ing is cut in three, since the stanza's notes end
  * before its last word's Bb; 194:3:7 falls a note late once be-yond in line 5
- * is cut in two, line 6 holding Hu over its five-note run; 70:3:2 falls a
- * note late once 70:3:1 sings Is-ra-el in three where the page sings Is-rael in two (Israel is sung both
- * ways and no rule tells which); 137:3:3 gives rais-ing's melisma to "ing"
+ * is cut in two, line 6 holding Hu over its five-note run; 137:3:3 gives rais-ing's melisma to "ing"
  * once De-i-ty is cut in three, since the stanza's notes take the refrain's
- * first F#.
+ * first F#. Of the page counts (hc-page, `data/fixes/page-counts.json`):
+ * 376:3:3 falls a note early once blessed is sung in one in line 4 and
+ * ourselves in two in stanza 5, the stanza's freed notes laid as melismas at
+ * the line starts.
  */
 export const LOST: ReadonlyArray<Underlay> = [
   {
@@ -2269,25 +2546,6 @@ export const LOST: ReadonlyArray<Underlay> = [
     ],
   },
   {
-    hymn: 70,
-    part: 3,
-    line: 2,
-    page: `${ENGRAVING}070.png`,
-    words: [
-      ['Sent', 15744],
-      ['of', 15936],
-      ['the', 16032],
-      ['Father', 16128],
-      ['and', 16512],
-      ['the', 16608],
-      ['Son', 16704],
-      ['to', 16800],
-      ['bless', 16896],
-      ['us;', 17088],
-    ],
-    pieces: [['Father', 1, 16320]],
-  },
-  {
     hymn: 137,
     part: 3,
     line: 3,
@@ -2303,6 +2561,22 @@ export const LOST: ReadonlyArray<Underlay> = [
     pieces: [
       ['praising', 1, 23808],
       ['raising,', 1, 24384],
+    ],
+  },
+  {
+    hymn: 376,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}376.png`,
+    words: [
+      ['This', 14304],
+      ['house', 14400],
+      ['of', 14592],
+      ['prayer;', 14688],
+      ['this', 14880],
+      ['home', 14976],
+      ['of', 15168],
+      ['rest.', 15264],
     ],
   },
 ];

@@ -5,13 +5,17 @@
  * it is), and where its refrain is sung (`data/fixes/refrains.json`, read
  * off each refrain hymn's page: source text cannot say it). Every refrain hymn
  * is listed there, and only those: a refrain with no place, or a place for a
- * hymn with no refrain, is refused, never filled with a default.
+ * hymn with no refrain, is refused, never filled with a default. The counts
+ * the page prints for words sung both ways come from
+ * `data/fixes/page-counts.json`, each record read off its engraving.
  */
 
 import { Effect, Schema } from 'effect';
 
+import pageCountsFile from '../data/fixes/page-counts.json' with { type: 'json' };
 import type { compile } from '../src/compile.js';
 import { Order } from '../src/hymn.js';
+import { PageCounts } from '../src/page-count.js';
 
 type Source = Parameters<typeof compile>[0];
 
@@ -39,7 +43,13 @@ class RefrainPlaceError extends Schema.TaggedError<RefrainPlaceError>()('Refrain
   reason: Schema.Literals(['a refrain with no place', 'a place with no refrain']),
 }) {}
 
-/** Hymn n's source: its row, its MIDI file, its held reason and where its refrain is sung. */
+/** Every page count `data/fixes/page-counts.json` records, by hymn. */
+export const PAGE_COUNTS: ReadonlyMap<number, Source['counts']> = Map.groupBy(
+  Schema.decodeSync(PageCounts)(JSON.stringify(pageCountsFile)).places,
+  (place) => place.hymn,
+);
+
+/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung and the counts its page prints. */
 export const sourceOf = (
   row: {
     readonly number: number;
@@ -48,6 +58,7 @@ export const sourceOf = (
   },
   midi: Uint8Array,
   orders: ReadonlyMap<number, Order>,
+  counts: ReadonlyMap<number, Source['counts']> = PAGE_COUNTS,
 ): Effect.Effect<Source, RefrainPlaceError> => {
   const order = orders.get(row.number);
   const refrain = row.verses.some((verse) => verse.id < 0);
@@ -67,5 +78,6 @@ export const sourceOf = (
     midi,
     held: HELD.get(row.number),
     order,
+    counts: counts.get(row.number),
   });
 };

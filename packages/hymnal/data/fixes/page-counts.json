@@ -1,0 +1,625 @@
+{
+  "print": "SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), each place read by eye: the word's printed hyphens and the notes under it give the count it is sung in there.",
+  "places": [
+    {
+      "hymn": 26,
+      "part": 2,
+      "line": 1,
+      "word": "glorious;",
+      "count": 2,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 2,
+      "line": 3,
+      "word": "victorious;",
+      "count": 3,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 2,
+      "line": 5,
+      "word": "our",
+      "count": 1,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 2,
+      "line": 6,
+      "word": "power",
+      "count": 1,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 2,
+      "line": 7,
+      "word": "Heaven",
+      "count": 1,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 3,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 3,
+      "line": 4,
+      "word": "Our",
+      "count": 1,
+      "page": "026.png"
+    },
+    {
+      "hymn": 26,
+      "part": 3,
+      "line": 5,
+      "word": "heaven",
+      "count": 1,
+      "page": "026.png"
+    },
+    {
+      "hymn": 70,
+      "part": 3,
+      "line": 1,
+      "word": "Israel",
+      "count": 2,
+      "page": "070.png"
+    },
+    {
+      "hymn": 90,
+      "part": 1,
+      "line": 1,
+      "word": "power",
+      "count": 1,
+      "page": "090.png"
+    },
+    {
+      "hymn": 90,
+      "part": 1,
+      "line": 2,
+      "word": "flower",
+      "count": 1,
+      "page": "090.png"
+    },
+    {
+      "hymn": 90,
+      "part": 1,
+      "line": 5,
+      "word": "alien",
+      "count": 2,
+      "page": "090.png"
+    },
+    {
+      "hymn": 90,
+      "part": 2,
+      "line": 2,
+      "word": "reverent",
+      "count": 2,
+      "page": "090.png"
+    },
+    {
+      "hymn": 90,
+      "part": 2,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "090.png"
+    },
+    {
+      "hymn": 90,
+      "part": 2,
+      "line": 4,
+      "word": "every",
+      "count": 2,
+      "page": "090.png"
+    },
+    {
+      "hymn": 90,
+      "part": 2,
+      "line": 6,
+      "word": "ignorance",
+      "count": 3,
+      "page": "090.png"
+    },
+    {
+      "hymn": 102,
+      "part": 4,
+      "line": 1,
+      "word": "every",
+      "nth": 1,
+      "count": 2,
+      "page": "102.png"
+    },
+    {
+      "hymn": 102,
+      "part": 4,
+      "line": 1,
+      "word": "every",
+      "nth": 2,
+      "count": 2,
+      "page": "102.png"
+    },
+    {
+      "hymn": 144,
+      "part": 2,
+      "line": 3,
+      "word": "flowers",
+      "count": 2,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 2,
+      "line": 5,
+      "word": "flowers",
+      "count": 2,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 2,
+      "line": 6,
+      "word": "every",
+      "count": 2,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 3,
+      "line": 1,
+      "word": "Calvary",
+      "count": 3,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 3,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 3,
+      "line": 5,
+      "word": "Calvary",
+      "count": 3,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 3,
+      "line": 7,
+      "word": "our",
+      "count": 1,
+      "page": "144.png"
+    },
+    {
+      "hymn": 144,
+      "part": 3,
+      "line": 7,
+      "word": "heaven",
+      "count": 1,
+      "page": "144.png"
+    },
+    {
+      "hymn": 168,
+      "part": 1,
+      "line": 8,
+      "word": "conqueror",
+      "count": 3,
+      "page": "168.png"
+    },
+    {
+      "hymn": 168,
+      "part": 2,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "168.png"
+    },
+    {
+      "hymn": 168,
+      "part": 2,
+      "line": 7,
+      "word": "unhurrying",
+      "count": 3,
+      "page": "168.png"
+    },
+    {
+      "hymn": 186,
+      "part": 3,
+      "line": 2,
+      "word": "power",
+      "count": 1,
+      "page": "186.png"
+    },
+    {
+      "hymn": 186,
+      "part": 3,
+      "line": 2,
+      "word": "given;",
+      "count": 2,
+      "page": "186.png"
+    },
+    {
+      "hymn": 186,
+      "part": 3,
+      "line": 4,
+      "word": "heaven.",
+      "count": 2,
+      "page": "186.png"
+    },
+    {
+      "hymn": 186,
+      "part": 4,
+      "line": 6,
+      "word": "power",
+      "count": 1,
+      "page": "186.png"
+    },
+    {
+      "hymn": 214,
+      "part": 1,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "214.png"
+    },
+    {
+      "hymn": 214,
+      "part": 2,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "214.png"
+    },
+    {
+      "hymn": 214,
+      "part": 2,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "214.png"
+    },
+    {
+      "hymn": 229,
+      "part": 1,
+      "line": 1,
+      "word": "power",
+      "count": 1,
+      "page": "229.png"
+    },
+    {
+      "hymn": 229,
+      "part": 2,
+      "line": 1,
+      "word": "Israel's",
+      "count": 2,
+      "page": "229.png"
+    },
+    {
+      "hymn": 229,
+      "part": 3,
+      "line": 1,
+      "word": "every",
+      "nth": 1,
+      "count": 2,
+      "page": "229.png"
+    },
+    {
+      "hymn": 229,
+      "part": 3,
+      "line": 1,
+      "word": "every",
+      "nth": 2,
+      "count": 2,
+      "page": "229.png"
+    },
+    {
+      "hymn": 229,
+      "part": 3,
+      "line": 2,
+      "word": "terrestrial",
+      "count": 3,
+      "page": "229.png"
+    },
+    {
+      "hymn": 268,
+      "part": 2,
+      "line": 1,
+      "word": "power",
+      "count": 1,
+      "page": "268.png"
+    },
+    {
+      "hymn": 268,
+      "part": 4,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "268.png"
+    },
+    {
+      "hymn": 273,
+      "part": 2,
+      "line": 1,
+      "word": "histories",
+      "count": 2,
+      "page": "273.png"
+    },
+    {
+      "hymn": 273,
+      "part": 4,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "273.png"
+    },
+    {
+      "hymn": 273,
+      "part": 4,
+      "line": 3,
+      "word": "Our",
+      "count": 1,
+      "page": "273.png"
+    },
+    {
+      "hymn": 273,
+      "part": 4,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "273.png"
+    },
+    {
+      "hymn": 376,
+      "part": 3,
+      "line": 4,
+      "word": "blessed.",
+      "count": 1,
+      "page": "376.png"
+    },
+    {
+      "hymn": 376,
+      "part": 5,
+      "line": 4,
+      "word": "ourselves",
+      "count": 2,
+      "page": "376.png"
+    },
+    {
+      "hymn": 411,
+      "part": 2,
+      "line": 2,
+      "word": "power",
+      "count": 1,
+      "page": "411.png"
+    },
+    {
+      "hymn": 411,
+      "part": 2,
+      "line": 3,
+      "word": "towel",
+      "count": 1,
+      "page": "411.png"
+    },
+    {
+      "hymn": 411,
+      "part": 2,
+      "line": 4,
+      "word": "hour.",
+      "count": 1,
+      "page": "411.png"
+    },
+    {
+      "hymn": 411,
+      "part": 4,
+      "line": 2,
+      "word": "wondering",
+      "count": 2,
+      "page": "411.png"
+    },
+    {
+      "hymn": 429,
+      "part": 2,
+      "line": 7,
+      "word": "blessed",
+      "count": 2,
+      "page": "429.png"
+    },
+    {
+      "hymn": 429,
+      "part": 2,
+      "line": 8,
+      "word": "glorious",
+      "count": 2,
+      "page": "429.png"
+    },
+    {
+      "hymn": 429,
+      "part": 4,
+      "line": 1,
+      "word": "blessed",
+      "count": 2,
+      "page": "429.png"
+    },
+    {
+      "hymn": 429,
+      "part": 4,
+      "line": 3,
+      "word": "blessed",
+      "count": 2,
+      "page": "429.png"
+    },
+    {
+      "hymn": 440,
+      "part": 3,
+      "line": 1,
+      "word": "lingering",
+      "count": 2,
+      "page": "440.png"
+    },
+    {
+      "hymn": 486,
+      "part": 2,
+      "line": 2,
+      "word": "power;",
+      "count": 1,
+      "page": "486.png"
+    },
+    {
+      "hymn": 486,
+      "part": 2,
+      "line": 4,
+      "word": "hour.",
+      "count": 1,
+      "page": "486.png"
+    },
+    {
+      "hymn": 506,
+      "part": 1,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 1,
+      "line": 3,
+      "word": "Our",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 1,
+      "line": 5,
+      "word": "our",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 1,
+      "line": 7,
+      "word": "power",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 1,
+      "line": 8,
+      "word": "cruel",
+      "count": 2,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 2,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 2,
+      "line": 2,
+      "word": "Our",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 2,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 4,
+      "line": 1,
+      "word": "powers,",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 506,
+      "part": 4,
+      "line": 3,
+      "word": "ours",
+      "count": 1,
+      "page": "506.png"
+    },
+    {
+      "hymn": 509,
+      "part": 3,
+      "line": 2,
+      "word": "overflow",
+      "count": 3,
+      "page": "509.png"
+    },
+    {
+      "hymn": 509,
+      "part": 4,
+      "line": 1,
+      "word": "fiery",
+      "count": 2,
+      "page": "509.png"
+    },
+    {
+      "hymn": 509,
+      "part": 4,
+      "line": 1,
+      "word": "trials",
+      "count": 2,
+      "page": "509.png"
+    },
+    {
+      "hymn": 606,
+      "part": 1,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "606.png"
+    },
+    {
+      "hymn": 606,
+      "part": 1,
+      "line": 6,
+      "word": "Offering",
+      "count": 2,
+      "page": "606.png"
+    },
+    {
+      "hymn": 606,
+      "part": 2,
+      "line": 4,
+      "word": "prosperous",
+      "count": 3,
+      "page": "606.png"
+    },
+    {
+      "hymn": 606,
+      "part": 3,
+      "line": 3,
+      "word": "Calvaries",
+      "count": 2,
+      "page": "606.png"
+    }
+  ]
+}

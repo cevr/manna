@@ -75,6 +75,7 @@ import {
 import * as Midi from './midi.js';
 import * as Placement from './placement.js';
 import type * as Score from './score.js';
+import * as PageCount from './page-count.js';
 import * as Sung from './sung.js';
 import * as Timing from './timing.js';
 
@@ -89,6 +90,8 @@ interface Source {
   readonly held?: string | undefined;
   /** Where the page sings the refrain: given for a hymn with a refrain, and only then. */
   readonly order?: Order | undefined;
+  /** The counts the page prints for words sung both ways, at the places it was read (`PageCount`). */
+  readonly counts?: ReadonlyArray<PageCount.PageCount> | undefined;
 }
 
 /**
@@ -494,9 +497,14 @@ const judge = (fit: Fit | undefined, inexact: boolean): Pick<Laid, 'level' | 'wh
 };
 
 /** Stanza n with the refrain after it aligned on its verse of the sung file, and judged. */
-const alignOf = (score: Score.Score, n: number, lines: readonly string[]) => {
+const alignOf = (
+  score: Score.Score,
+  n: number,
+  lines: readonly string[],
+  pages: ReadonlyMap<string, number>,
+) => {
   const span = score.verses.spans[n] ?? { start: 0, end: 0 };
-  const alignment = Align.align(score, n, lines);
+  const alignment = Align.align(score, n, lines, pages);
   const syllables = alignment.placed;
   const fit: Fit | undefined = Number.isFinite(alignment.cost)
     ? {
@@ -747,9 +755,17 @@ const inClosingKey = (hymn: Hymn, closes: boolean): Hymn => {
 export const compilePlacements = (
   source: Source,
   naming: Naming = 'strum',
-): Effect.Effect<Record<Placement.Placement, Hymn>, Midi.MidiParseError | VerseLayoutError> =>
+): Effect.Effect<
+  Record<Placement.Placement, Hymn>,
+  Midi.MidiParseError | VerseLayoutError | PageCount.PageCountError
+> =>
   Effect.gen(function* () {
     const { stanzas, refrain } = yield* versesOf(source);
+    const places = yield* PageCount.placesOf(
+      source.counts ?? [],
+      { stanzas, refrain: refrain?.lines },
+      Align.wordsOf,
+    );
     const lastOnly = refrain?.order === 'first-and-last' || refrain?.order === 'after-last';
     const from = lastOnly ? stanzas.length - 1 : 0;
     const tail = (n: number) =>
@@ -792,7 +808,14 @@ export const compilePlacements = (
       const hymn = timed(plain, () => undefined);
       return { beat: hymn, simpler: hymn, file: hymn };
     }
-    const aligned = Arr.map(stanzas, (lines, n) => alignOf(score, n, [...lines, ...tail(n)]));
+    const aligned = Arr.map(stanzas, (lines, n) =>
+      alignOf(
+        score,
+        n,
+        [...lines, ...tail(n)],
+        PageCount.pagesOf(places, n, lines.length, tail(n).length > 0),
+      ),
+    );
     const grid: Placement.Grid = {
       ticksPerBeat: PER_BEAT,
       meters: score.meters.map((meter) => ({
@@ -873,5 +896,5 @@ export const compilePlacements = (
 /** The default guitar reading, derived from the same alignment as the other placements. */
 export const compile = (
   source: Source,
-): Effect.Effect<Hymn, Midi.MidiParseError | VerseLayoutError> =>
+): Effect.Effect<Hymn, Midi.MidiParseError | VerseLayoutError | PageCount.PageCountError> =>
   compilePlacements(source).pipe(Effect.map((modes) => modes.beat));

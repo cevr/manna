@@ -105,7 +105,7 @@ const COST = {
 } as const;
 
 /** A line's words: tokens with letters, punctuation-only tokens kept on the word before. */
-const wordsOf = (line: string): string[] =>
+export const wordsOf = (line: string): string[] =>
   line
     .split(/\s+/)
     .filter((token) => token !== '')
@@ -116,15 +116,22 @@ const wordsOf = (line: string): string[] =>
       return words;
     }, []);
 
-const plan = (lines: readonly string[]): Planned[] =>
+/**
+ * The lines' syllables as the aligner lays them. A word the page was read at
+ * (`pages`, keyed `line:word`) is sung in the page's count there and no
+ * other; any other word in each count it may have.
+ */
+const plan = (lines: readonly string[], pages: ReadonlyMap<string, number>): Planned[] =>
   lines.flatMap((line, l) =>
     wordsOf(line).flatMap((word, w) => {
-      const counts = Syllables.counts(word);
-      const ending = Syllables.heldEnding(word);
-      const pieces = Syllables.split(word, Math.max(1, ...Syllables.sungCounts(word)));
+      const page = pages.get(`${l}:${w}`);
+      const counts = page === undefined ? Syllables.counts(word) : [page];
+      const ending = page === undefined && Syllables.heldEnding(word);
+      const pieces = Syllables.split(word, page ?? Math.max(1, ...Syllables.sungCounts(word)));
       const held = ending && pieces.length > 1 && /^ed\W*$/i.test(pieces.at(-1) ?? '');
       const shorter = counts.some((count) => count < pieces.length);
-      const merges = Syllables.withoutSyncope(word).some((count) => count < pieces.length);
+      const merges =
+        page === undefined && Syllables.withoutSyncope(word).some((count) => count < pieces.length);
       const drops = pieces.length - Math.min(...counts);
       const stresses = Syllables.stresses(word, pieces.length);
       return pieces.map((text, p) => ({
@@ -419,8 +426,13 @@ const wordsEnd = (score: Score, verse: number, lines: readonly string[]) => {
  * every vowel sung, then, where that laying shows a phrase too short for its
  * words (`dropsFor`), with a vowel dropped there.
  */
-export const align = (score: Score, verse: number, lines: readonly string[]): Alignment => {
-  const planned = plan(lines);
+export const align = (
+  score: Score,
+  verse: number,
+  lines: readonly string[],
+  pages: ReadonlyMap<string, number> = new Map(),
+): Alignment => {
+  const planned = plan(lines, pages);
   const notes = notesOf(score, verse, wordsEnd(score, verse, lines));
   const lay = (drops: Drops): Laid => {
     const { cost, step } = fill(planned, notes, drops);

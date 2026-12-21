@@ -11,6 +11,58 @@ A reading names each syllable's note as the page prints it: `F-G` two notes
 beamed or slurred under one syllable, `F~G` a printed slur, `F.` a dotted
 note.
 
+## The page's counts (`data/fixes/page-counts.json`)
+
+Some words are sung both ways: heaven, every, power, our, Israel, glorious,
+offering, blessed and the like. Nothing in the text or the other stanzas
+tells which way a given line sings them. The page's hyphens do, so a record
+in `data/fixes/page-counts.json` gives the count the engraving prints for one
+word at one place. The compile lays that word in exactly that count. A record
+whose place is not in the text, or whose count the word cannot be cut into,
+fails the compile (`src/page-count.ts`).
+
+The pilot (hc-page) read 89 places on 23 engravings:
+
+- 40 at the known open cases (229, 70, 102, 144, 168, 189, 429, 606, 51).
+- 49 in 12 hymns drawn with seed 20261226 from the 304 off-by-one lines that
+  hold a both-ways word (`scripts/cands.ts`).
+
+77 records are kept. They move 55 lines in 18 hymns, and every one was read:
+
+|                 | Lines |
+| --------------- | ----- |
+| Wrong to right  | 25    |
+| Wrong both ways | 29    |
+| Right to wrong  | 1     |
+
+18 of the 25 lines now laid as printed are pinned in `HELD`. Two of them hold
+a word twice (229:3:1, 102:4:1), and five differ from the base only in a
+word's pieces, so none of those seven can be pinned. 606:1:1 moves from
+`LAW` and 70:3:2 from `LOST`. No part falls a level.
+
+- Lost: 376 stanza 3 line 3 (`LOST`). The page has This Eb, house Eb, of Ab,
+  prayer Ab-G, this F, home Eb, of C, rest C-Bb, as the base laid it. With
+  blessed sung in one in line 4, the stanza's freed note goes to For in line
+  2 as a three-note melisma, and lines 2-3 fall a note early. Cause: a
+  melisma laid on another syllable.
+- Read, true, and held out of the data, because each would break the bar:
+  - 189 stanzas 2 and 3 and the refrain: higher and heaven in two (2:3),
+    Ev-ery twice (3:1-2), bless-ed (refrain 4). Each record drops its part
+    from chords on syllables to chords per line, or the hymn to words alone.
+    The tune file gives those parts fewer notes than the page sings: a MIDI
+    note missing.
+  - 51: Heaven in one (1:2 and refrain 2-3) and deep-ening (3:1). The
+    refrain's records move every stanza: with the refrain's free notes gone,
+    the aligner lays stanzas 2-4's first lines with a melisma on be-, er and
+    ing, and loses them. 51:1:2 alone moves line 3 late.
+  - 102 stanza 2: our in one, slum-bereth, Is-rael (2:3-4). Line 1, laid as
+    printed on main, takes a three-note melisma on "not".
+- Wrong both ways after the records, most often for the same reason as the
+  loss: a record frees or takes a note, and the aligner lays the difference
+  as a melisma where the page has none. 26 stanza 2 (glo-rious, vic-to-rious,
+  Heaven), 268:2:4 and 268:4:3-4, 376 stanza 5, 90:1:5 and 229:1:3-5 (pow'r
+  now right, but di-a-dem's run laid on di).
+
 ## Losses of the cut at sounded vowel pairs
 
 A word counted in more syllables than its plain vowel groups (be-yond,
@@ -20,8 +72,9 @@ cut at the vowel pair the page prints apart (`splitGroups` in
 was counted, so the line had a syllable too few and a neighbour held its note.
 A -cy the dictionary lacks now takes its -ce's counts plus one: radiancy is
 [4, 3] from radiance, where the syllable package gave 4 alone, and both pages
-that print it (233 stanza 3, 429 stanza 1) sing ra-dian-cy in three. The two
-change 92 lines in 59 hymns. Its implementor read 68 of them, or lines in
+that print it sing it in three (233 stanza 3 prints Ra-dian-cy, 429 stanza 1
+ra-di-ancy). The two change 97 lines in 59 hymns, counting a line moved when
+any syllable's beat moves (92 counting text and notes alone). Its implementor read 68 of them, or lines in
 their stanzas, against the page:
 
 - 45 were drawn from the moved lines, one per hymn (seed 20261225).
