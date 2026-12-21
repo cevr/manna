@@ -22,13 +22,19 @@ import { afterTime, chart1843, chart1850, snowMoves } from './witnesses.ts';
 import { chartWorks } from './charts/works.ts';
 import { works as periodWorks } from './works.ts';
 import { toComeWorks } from './to-come/index.ts';
+import { livesWorks } from './lives/works.ts';
 
 export { chartElements } from './charts/index.ts';
 export { questions, toCome } from './to-come/index.ts';
 export { story } from './story/index.ts';
 
 /** Every work the data quotes: the periods' and witnesses', the chart elements', then the events to come's. */
-export const works: ReadonlyArray<Work> = [...periodWorks, ...chartWorks, ...toComeWorks];
+export const works: ReadonlyArray<Work> = [
+  ...periodWorks,
+  ...chartWorks,
+  ...toComeWorks,
+  ...livesWorks,
+];
 
 /** Every prophetic period Miller and Snow reckoned to 1843 and 1844, and the later revisions of them. */
 export const periods: ReadonlyArray<Period> = [
