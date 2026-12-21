@@ -5889,13 +5889,14 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
   },
   {
     verse: {
-      precision: 'verse',
+      precision: 'range',
       book: 'Revelation',
       chapter: 14,
-      verse: 12,
+      from: 6,
+      to: 12,
     },
-    symbol: 'The third angel',
-    links: ['third-angel'],
+    symbol: "The three angels' messages",
+    links: [],
     refs: ['SSP 260.2'],
   },
   {
