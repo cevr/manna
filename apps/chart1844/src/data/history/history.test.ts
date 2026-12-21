@@ -56,9 +56,25 @@ describe('the records of history', () => {
   });
 
   test('every quotation is word for word in the committed sources', () => {
+    const byRef = new Map(
+      [...sources.byWork].map(([work, paragraphs]) => [
+        work,
+        Map.groupBy(paragraphs, (paragraph) => paragraph.ref),
+      ]),
+    );
     expect(
       history.flatMap((record) =>
-        record.mentions.flatMap((mention) => quoteProblems(sources, mention.quote)),
+        record.mentions.flatMap((mention) =>
+          quoteProblems(
+            {
+              ...sources,
+              byWork: new Map([
+                [mention.quote.work, byRef.get(mention.quote.work)?.get(mention.quote.ref) ?? []],
+              ]),
+            },
+            mention.quote,
+          ),
+        ),
       ),
     ).toEqual([]);
   });
@@ -107,7 +123,7 @@ describe('the records of history', () => {
     ).toEqual([]);
   });
 
-  test('every writer James White names is found or listed unfound, and what was mined is a work of the data', () => {
+  test('every writer James White names says where his work was found or that it is unfound, and what was mined is a work of the data', () => {
     const workIds = new Set(historyWorks.map((work) => work.id));
     expect(
       namedWriters.flatMap((writer) =>
@@ -116,7 +132,7 @@ describe('the records of history', () => {
     ).toEqual([]);
     expect(
       namedWriters
-        .filter((writer) => writer.mined.length === 0 && writer.found.trim().length === 0)
+        .filter((writer) => writer.found.trim().length === 0)
         .map((writer) => writer.name),
     ).toEqual([]);
   });

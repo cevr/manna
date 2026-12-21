@@ -6,32 +6,41 @@ const placeOf = (ref: string) => {
   return Number(page) * 10_000 + Number(paragraph);
 };
 
-/** The chapters of the coverage a quotation lies in: its work's one chapter, or those whose range holds its ref. */
-export const chaptersOf = (
-  chapters: ReadonlyArray<CoverageChapter>,
-  work: string,
-  ref: string,
-): ReadonlyArray<CoverageChapter> => {
-  const ofWork = chapters.filter((chapter) => chapter.work === work && 'from' in chapter);
-  if (ofWork.length === 1) return ofWork;
-  return ofWork.filter(
-    (chapter) =>
-      placeOf(chapter.from ?? '') <= placeOf(ref) && placeOf(ref) <= placeOf(chapter.to ?? ''),
-  );
+/** A work's chapters that carry a range, each with the places its range runs between. */
+const rangesOf = (chapters: ReadonlyArray<CoverageChapter>) => {
+  const byWork = new Map<string, Array<{ chapter: CoverageChapter; from: number; to: number }>>();
+  for (const chapter of chapters)
+    if ('from' in chapter)
+      byWork.set(chapter.work, [
+        ...(byWork.get(chapter.work) ?? []),
+        { chapter, from: placeOf(chapter.from ?? ''), to: placeOf(chapter.to ?? '') },
+      ]);
+  return byWork;
 };
 
-/** The records each chapter names, and every mention that lies in no one chapter. */
+/** The ranges of a work that hold a place: the work's one chapter, or those whose range runs over it. */
+const holding = <A extends { readonly from: number; readonly to: number }>(
+  ofWork: ReadonlyArray<A>,
+  at: number,
+): ReadonlyArray<A> => {
+  if (ofWork.length === 1) return ofWork;
+  return ofWork.filter((range) => range.from <= at && at <= range.to);
+};
+
+/** The records each chapter names, and every mention that lies in no one chapter: a work's one chapter, or the one whose range holds the ref. */
 export const recordsByChapter = (
   chapters: ReadonlyArray<CoverageChapter>,
   records: ReadonlyArray<HistoryRecord>,
 ) => {
+  const ranges = rangesOf(chapters);
   const named = new Map(chapters.map((chapter) => [chapter, new Set<string>()]));
   const unplaced: string[] = [];
   for (const record of records)
     for (const mention of record.mentions) {
-      const found = chaptersOf(chapters, mention.quote.work, mention.quote.ref);
+      const ofWork = ranges.get(mention.quote.work) ?? [];
+      const found = holding(ofWork, placeOf(mention.quote.ref));
       if (found.length !== 1) unplaced.push(`${record.id} ${mention.quote.ref}`);
-      for (const chapter of found) named.get(chapter)?.add(record.id);
+      for (const range of found) named.get(range.chapter)?.add(record.id);
     }
   return { named, unplaced };
 };
