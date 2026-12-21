@@ -18,7 +18,7 @@
  * and leaves that simulator shut down at its default text size and light
  * appearance. `IOS_PILOT_STEPS` (comma-separated: `pilot`, `lists`,
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
- * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`) runs only those
+ * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`) runs only those
  * checks.
  * `AGENT_DEVICE` names the agent-device binary (default `agent-device`).
  */
@@ -40,6 +40,7 @@ import { playerChecks } from './ios-steps/one3-hy-player';
 import { readerHeadChecks } from './ios-steps/one3-hy-reader-head';
 import { rowPressChecks } from './ios-steps/one3-hy-row-press';
 import { settingsChecks } from './ios-steps/one3-hy-settings';
+import { switchChecks } from './ios-steps/one3-hy-switch';
 import { tunerChecks } from './ios-steps/one3-hy-native';
 
 const hymnal = new URL('..', import.meta.url).pathname;
@@ -59,9 +60,45 @@ const udid: string | undefined = Object.values(devices.devices)
   .find((d) => d.name === simulator)?.udid;
 if (udid === undefined) throw new Error(`no simulator named ${simulator}`);
 const pin = ['--session', `ios-pilot-${simulator}`, '--udid', udid, '--platform', 'ios'];
+/** The runner's answer to a command sent while a command before it (a heavy snapshot's capture) still runs past its watchdog: the command was never run. */
+const busy = /The iOS runner is still finishing a previous command/;
+/** The commands that touch the app: the driver's answer to each must be its success. */
+const touches = new Set([
+  'press',
+  'click',
+  'longpress',
+  'gesture',
+  'swipe',
+  'scroll',
+  'type',
+  'fill',
+  'back',
+  'pinch',
+]);
+/**
+ * Runs agent-device `args` on the pilot's simulator and answers what it
+ * printed. A command the runner refuses as busy never ran, so it waits for
+ * the runner to be free (until the runner itself calls its work wedged) and
+ * sends it once more, printing how many refusals it waited out; a touch the
+ * driver answers with anything but its success throws, naming the answer, so
+ * no check reads a touch that never happened as the app's.
+ */
 const drive = async (args: string[]) => {
-  const r = await $`${ad} ${args} ${pin}`.nothrow().quiet();
-  return (r.stdout.toString() + r.stderr.toString()).trim();
+  let refused = 0;
+  for (;;) {
+    const r = await $`${ad} ${args} ${pin}`.nothrow().quiet();
+    const out = (r.stdout.toString() + r.stderr.toString()).trim();
+    if (busy.test(out)) {
+      refused++;
+      await Bun.sleep(500);
+      continue;
+    }
+    if (refused > 0)
+      console.log(`driver: ${args.slice(0, 2).join(' ')} waited out ${refused} busy refusals`);
+    if (touches.has(args[0] ?? '') && out.startsWith('Error'))
+      throw new Error(`driver refused ${args.join(' ')}: ${out.split('\n')[0]}`);
+    return out;
+  }
 };
 
 type Rgb = readonly [number, number, number];
@@ -363,6 +400,7 @@ try {
   if (runs('tuner')) await tunerChecks(d);
   if (runs('offline')) await offlineChecks(d);
   if (runs('chord-rows')) await chordRowsChecks(d);
+  if (runs('switch')) await switchChecks(d);
 } finally {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
   await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();

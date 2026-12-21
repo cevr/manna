@@ -106,7 +106,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   },
   {
     id: 'nebuchadnezzar',
-    name: 'Nebuchadnezzar takes Daniel captive',
+    name: 'Daniel among the captives of Judah',
     what: 'In the first year of Nebuchadnezzar, king of Babylon, Daniel is among the noble captives of Judah.',
     at: { year: 606, era: 'BC' },
     kind: 'world',
@@ -335,7 +335,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
           cite(
             'tbi',
             'TBI 56.1',
-            'James White and Uriah Smith',
+            SMITH,
             'What followed the league formed between the Jews and the Romans in B.C. 161?',
           ),
           cite(
@@ -723,6 +723,12 @@ export const landmarks: ReadonlyArray<Landmark> = [
         SMITH,
         'the ten toes of the image denote the ten parts into which the Roman empire was divided',
       ),
+      cite(
+        'dar',
+        'DAR 63.1',
+        SMITH,
+        'out of the territory of Western Rome, ten separate kingdoms were ultimately established',
+      ),
     ],
   },
   {
@@ -846,8 +852,8 @@ export const landmarks: ReadonlyArray<Landmark> = [
   },
   {
     id: 'othman-1299',
-    name: 'Othman attacks the Greeks',
-    what: 'Othman first enters the territory of Nicomedia and attacks the Greek empire.',
+    name: 'Ottoman attacks the Greeks',
+    what: 'Ottoman first enters the territory of Nicomedia and attacks the Greek empire.',
     at: { year: 1299, era: 'AD', date: '07-27' },
     kind: 'pillar',
     pillars: [{ period: 'fifth-trumpet', role: 'start' }],
@@ -1157,7 +1163,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
   {
     id: 'october-22-1844',
     name: 'The tenth day of the seventh month',
-    what: "The tenth day of the seventh month, the day of atonement, falls on October 22, 1844, and is regarded as the time of the Lord's coming.",
+    what: "The tenth day of the seventh month, the day of atonement, falls on the 22d of October, 1844, and is regarded as the time of the Lord's coming.",
     at: { year: 1844, era: 'AD', date: '10-22' },
     kind: 'pillar',
     pillars: [

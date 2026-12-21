@@ -96,6 +96,9 @@ Twenty and five years old was he when he began to reign; and he reigned twenty a
 @ 2 Kings 23:36 | kjv.12.23.36 | manna:verse
 Jehoiakim [was] twenty and five years old when he began to reign; and he reigned eleven years in Jerusalem. And his mother's name [was] Zebudah, the daughter of Pedaiah of Rumah.
 
+@ 2 Kings 25:8 | kjv.12.25.8 | manna:verse
+¶ And in the fifth month, on the seventh [day] of the month, which [is] the nineteenth year of king Nebuchadnezzar king of Babylon, came Nebuzaradan, captain of the guard, a servant of the king of Babylon, unto Jerusalem:
+
 @ 2 Kings 25:9 | kjv.12.25.9 | manna:verse
 And he burnt the house of the LORD, and the king's house, and all the houses of Jerusalem, and every great [man's] house burnt he with fire.
 
