@@ -106,4 +106,44 @@ describe('pageOf', () => {
       { chords: [G], syllables: ['Great'] },
     ]);
   });
+
+  test('a line whose first syllable carries no chord shows no chord held over from the line before, as v2 shows only changes', () => {
+    const two: HymnText = {
+      ...hymn,
+      sections: [{ kind: 'stanza', n: 1, lines: ['Great is Thy faithfulness', 'O God my'] }],
+    };
+    const held: HymnChords = {
+      ...chords,
+      stanzas: [
+        {
+          _tag: 'Sung',
+          level: 'syllable',
+          lines: [
+            [
+              [{ text: 'Great', chords: [G] }],
+              [{ text: 'is', chords: [] }],
+              [{ text: 'Thy', chords: [] }],
+              [
+                { text: 'faith', chords: [D] },
+                { text: 'ful', chords: [] },
+                { text: 'ness', chords: [] },
+              ],
+            ],
+            [
+              [{ text: 'O', chords: [] }],
+              [{ text: 'God', chords: [G] }],
+              [{ text: 'my', chords: [] }],
+            ],
+          ],
+        },
+      ],
+      refrain: Option.none(),
+    };
+    const page = pageOf(two, Option.some(held), Option.some(held));
+    expect(page[0]?.lines[1]?.map((word) => Option.getOrThrow(word.boxes))).toEqual([
+      [{ chords: [], syllables: ['O'] }],
+      [{ chords: [G], syllables: ['God'] }],
+      [{ chords: [], syllables: ['my'] }],
+    ]);
+  });
 });

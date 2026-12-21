@@ -10,7 +10,8 @@
  * `Done` and the chord's box named by its words; `Done` closing it onto
  * the page; three chords by link (an open F, A over D up the neck, A over
  * E-flat played as A), each box named as `describe` reads it, the
- * `2fr`-style first frets shown, each held string's dot drawn in the
+ * `2fr`-style first frets drawn (their ink on the screen, the drawing no
+ * element of its own), each held string's dot drawn in the
  * accent where the box puts it, the sheet raised to its full height (a
  * lower sheet floats drawn smaller than its tree's frames); and a drag down
  * the grabber closing it.
@@ -27,7 +28,7 @@ import type { IosDrive } from './one3-hy-player';
 
 type Rgb = readonly [number, number, number];
 type Rect = { x: number; y: number; width: number; height: number };
-type Node = { type?: string; label?: string; value?: string; rect?: Rect };
+type Node = { index?: number; type?: string; label?: string; value?: string; rect?: Rect };
 
 const hex = (c: string): Rgb => [
   Number.parseInt(c.slice(1, 3), 16),
@@ -36,6 +37,11 @@ const hex = (c: string): Rgb => [
 ];
 const near = (a: Rgb, b: Rgb) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 12);
 const centre = (r: Rect) => [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)];
+/** Whether a node's middle lies in `r`. */
+const inBox = (r: Rect, n: Node) => {
+  const [x = -1, y = -1] = centre(n.rect ?? { x: -1, y: -1, width: 0, height: 0 });
+  return x > r.x && x < r.x + r.width && y > r.y && y < r.y + r.height;
+};
 const find = (ns: Node[], label: string, type?: string) =>
   ns.find((n) => n.label === label && (type === undefined || n.type === type));
 
@@ -184,23 +190,47 @@ const expected = three.map((chord) => {
 /** Three chords by link, the sheet raised to full height: each box named, the first frets shown, each dot in the accent where the box puts it. */
 async function threeChecks(k: Kit) {
   await k.link(threeLink);
-  const half = await k.grabber();
-  if (half?.rect) await k.pan(half.rect, 80 - half.rect.y - half.rect.height / 2, 500);
+  await k.grabber();
+  await Bun.sleep(800);
+  for (let tries = 0; tries < 3; tries++) {
+    const grab = find(await k.all(), 'Sheet Grabber');
+    if (grab?.value === 'Expanded' || !grab?.rect) break;
+    await k.pan(grab.rect, 80 - grab.rect.y - grab.rect.height / 2, 500);
+  }
   const ns = await k.all();
   const full = find(ns, 'Sheet Grabber')?.value ?? 'none';
   const images = expected.map((e) => ns.find((n) => n.type === 'Image' && n.label === e.label));
-  const words = expected.filter((e) => e.fingering.first > 1).map((e) => `${e.fingering.first}fr`);
-  const shownWords = words.filter((w) => ns.some((n) => n.label === w));
+  const shot = await k.d.screenshot('chords-three', 402);
+  const ground = hex(theme.light.ground);
+  const fretInk = (rect: Rect) => {
+    let ink = 0;
+    for (let x = rect.x + 2; x < rect.x + 26; x += 0.5)
+      for (let y = rect.y + MARKS + 5; y < rect.y + MARKS + 23; y += 0.5)
+        if (!near(shot.at(x * shot.scale, y * shot.scale), ground)) ink++;
+    return ink;
+  };
+  const words = expected.flatMap((e, b) => {
+    const rect = images[b]?.rect;
+    if (e.fingering.first < 2) return [];
+    return [{ word: `${e.fingering.first}fr`, ink: rect ? fretInk(rect) : 0 }];
+  });
+  const sheetFrom = find(ns, 'Sheet Grabber')?.index ?? Number.POSITIVE_INFINITY;
+  const parts = ns.filter(
+    (n) =>
+      (n.index ?? 0) > sheetFrom &&
+      /^(\d+fr|x|o|[1-4])$/.test(n.label ?? '') &&
+      images.some((image) => image?.rect && inBox(image.rect, n)),
+  );
   k.d.report(
-    'chords: three chords by link, each box named by its words (played as told), the first fret shown, the sheet raised to full height',
+    'chords: three chords by link, each box named by its words (played as told), the first fret drawn and its drawing no element, the sheet raised to full height',
     images.every((n) => n !== undefined) &&
       expected.some((e) => Option.isSome(e.playedAs)) &&
-      shownWords.length === words.length &&
       words.length >= 1 &&
+      words.every((w) => w.ink >= 8) &&
+      parts.length === 0 &&
       full === 'Expanded',
-    `boxes ${images.map((n) => (n ? 'named' : 'none')).join(' ')} words ${shownWords.join(', ')} of ${words.join(', ')} sheet ${full}`,
+    `boxes ${images.map((n) => (n ? 'named' : 'none')).join(' ')} first frets ${words.map((w) => `${w.word} ink ${w.ink}`).join(', ')}; drawing told ${parts.map((n) => n.label).join(' ') || 'none'} sheet ${full}`,
   );
-  const shot = await k.d.screenshot('chords-three', 402);
   const accent = hex(theme.light.accent);
   const dots = expected.flatMap((e, b) => {
     const rect = images[b]?.rect;
