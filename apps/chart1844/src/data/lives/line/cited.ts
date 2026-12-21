@@ -2,7 +2,16 @@ import { Option } from 'effect';
 
 import type { Quote, Scripture } from '../../../schema.ts';
 import type { Reading } from '../schema.ts';
-import { birth, genealogies, israel, reigns, rowsApart, synchronisms, undated } from './index.ts';
+import {
+  birth,
+  genealogies,
+  israel,
+  kin,
+  reigns,
+  rowsApart,
+  synchronisms,
+  undated,
+} from './index.ts';
 
 /** Every record of the line from Joshua to Christ that cites quotations, verses and readings of its own. */
 const citing: ReadonlyArray<{
@@ -28,6 +37,7 @@ export const lineScriptures: ReadonlyArray<Scripture> = [
     ...person.scriptures,
     ...person.under.flatMap((tie) => tie.scriptures),
   ]),
+  ...kin.flatMap((person) => person.scriptures),
   ...genealogies.flatMap((genealogy) => [
     ...genealogy.verses.map((verse) => verse.scripture),
     ...Option.toArray(Option.fromUndefinedOr(genealogy.divisions)).map(

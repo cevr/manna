@@ -41,6 +41,10 @@ export const undated: ReadonlyArray<Undated> = [
         reign: 'reign-philistines',
         as: 'Philistines',
         scriptures: [
+          kjv(
+            'Judges 13:1',
+            'and the LORD delivered them into the hand of the Philistines forty years.',
+          ),
           kjv('Judges 15:20', 'And he judged Israel in the days of the Philistines twenty years.'),
         ],
       },
@@ -110,8 +114,12 @@ export const undated: ReadonlyArray<Undated> = [
         as: 'Solomon',
         scriptures: [
           kjv(
-            '1 Kings 1:34',
-            'And let Zadok the priest and Nathan the prophet anoint him there king over Israel: and blow ye with the trumpet, and say, God save king Solomon.',
+            '1 Kings 1:45',
+            'And Zadok the priest and Nathan the prophet have anointed him king in Gihon',
+          ),
+          kjv(
+            '1 Kings 1:39',
+            'And Zadok the priest took an horn of oil out of the tabernacle, and anointed Solomon.',
           ),
         ],
       },
@@ -138,6 +146,79 @@ export const undated: ReadonlyArray<Undated> = [
     scriptures: [],
   },
   {
+    id: 'prophet-asaph',
+    name: 'Asaph',
+    role: 'prophet',
+    who: 'Asaph the seer prophesies according to the order of the king, in the days of David.',
+    under: [
+      {
+        reign: 'reign-david',
+        as: 'David',
+        scriptures: [
+          kjv(
+            '1 Chronicles 25:1',
+            'Moreover David and the captains of the host separated to the service of the sons of Asaph, and of Heman, and of Jeduthun, who should prophesy with harps, with psalteries, and with cymbals:',
+          ),
+          kjv(
+            '1 Chronicles 25:2',
+            'the sons of Asaph under the hands of Asaph, which prophesied according to the order of the king.',
+          ),
+        ],
+      },
+    ],
+    scriptures: [kjv('2 Chronicles 29:30', 'with the words of David, and of Asaph the seer.')],
+  },
+  {
+    id: 'prophet-heman',
+    name: 'Heman',
+    role: 'prophet',
+    who: "Heman is the king's seer in the words of God, in the days of David.",
+    under: [
+      {
+        reign: 'reign-david',
+        as: 'David',
+        scriptures: [
+          kjv(
+            '1 Chronicles 25:1',
+            'Moreover David and the captains of the host separated to the service of the sons of Asaph, and of Heman, and of Jeduthun, who should prophesy with harps, with psalteries, and with cymbals:',
+          ),
+          kjv(
+            '1 Chronicles 25:5',
+            "All these [were] the sons of Heman the king's seer in the words of God, to lift up the horn. And God gave to Heman fourteen sons and three daughters.",
+          ),
+        ],
+      },
+    ],
+    scriptures: [],
+  },
+  {
+    id: 'prophet-jeduthun',
+    name: 'Jeduthun',
+    role: 'prophet',
+    who: "Jeduthun, the king's seer, prophesies with a harp, in the days of David.",
+    under: [
+      {
+        reign: 'reign-david',
+        as: 'David',
+        scriptures: [
+          kjv(
+            '1 Chronicles 25:1',
+            'Moreover David and the captains of the host separated to the service of the sons of Asaph, and of Heman, and of Jeduthun, who should prophesy with harps, with psalteries, and with cymbals:',
+          ),
+          kjv(
+            '1 Chronicles 25:3',
+            'under the hands of their father Jeduthun, who prophesied with a harp, to give thanks and to praise the LORD.',
+          ),
+          kjv(
+            '2 Chronicles 35:15',
+            "according to the commandment of David, and Asaph, and Heman, and Jeduthun the king's seer;",
+          ),
+        ],
+      },
+    ],
+    scriptures: [],
+  },
+  {
     id: 'prophet-ahijah',
     name: 'Ahijah the Shilonite',
     role: 'prophet',
@@ -157,6 +238,10 @@ export const undated: ReadonlyArray<Undated> = [
         reign: 'reign-jeroboam-of-israel',
         as: 'Jeroboam',
         scriptures: [
+          kjv(
+            '2 Chronicles 9:29',
+            'and in the prophecy of Ahijah the Shilonite, and in the visions of Iddo the seer against Jeroboam the son of Nebat?',
+          ),
           kjv(
             '1 Kings 14:2',
             'And Jeroboam said to his wife, Arise, I pray thee, and disguise thyself, that thou be not known to be the wife of Jeroboam; and get thee to Shiloh: behold, there [is] Ahijah the prophet, which told me that [I should be] king over this people.',
@@ -193,6 +278,16 @@ export const undated: ReadonlyArray<Undated> = [
     role: 'prophet',
     who: 'Iddo the seer has visions against Jeroboam, and writes of the acts of Rehoboam and Abijah.',
     under: [
+      {
+        reign: 'reign-jeroboam-of-israel',
+        as: 'Jeroboam',
+        scriptures: [
+          kjv(
+            '2 Chronicles 9:29',
+            'Now the rest of the acts of Solomon, first and last, [are] they not written in the book of Nathan the prophet, and in the prophecy of Ahijah the Shilonite, and in the visions of Iddo the seer against Jeroboam the son of Nebat?',
+          ),
+        ],
+      },
       {
         reign: 'reign-solomon',
         as: 'Solomon',
@@ -239,6 +334,10 @@ export const undated: ReadonlyArray<Undated> = [
           kjv(
             '1 Kings 13:1',
             'And, behold, there came a man of God out of Judah by the word of the LORD unto Bethel: and Jeroboam stood by the altar to burn incense.',
+          ),
+          kjv(
+            '2 Kings 23:15',
+            'the altar that [was] at Bethel, [and] the high place which Jeroboam the son of Nebat, who made Israel to sin, had made,',
           ),
         ],
       },
@@ -335,9 +434,10 @@ export const undated: ReadonlyArray<Undated> = [
             'And Ahaziah fell down through a lattice in his upper chamber that [was] in Samaria, and was sick: and he sent messengers, and said unto them, Go, enquire of Baalzebub the god of Ekron whether I shall recover of this disease.',
           ),
           kjv(
-            '2 Kings 1:3',
-            'But the angel of the LORD said to Elijah the Tishbite, Arise, go up to meet the messengers of the king of Samaria, and say unto them, [Is it] not because [there is] not a God in Israel, [that] ye go to enquire of Baalzebub the god of Ekron?',
+            '2 Kings 1:6',
+            'And they said unto him, There came a man up to meet us, and said unto us, Go, turn again unto the king that sent you, and say unto him, Thus saith the LORD, [Is it] not because [there is] not a God in Israel, [that] thou sendest to enquire of Baalzebub the god of Ekron? therefore thou shalt not come down from that bed on which thou art gone up, but shalt surely die.',
           ),
+          kjv('2 Kings 1:8', 'And he said, It [is] Elijah the Tishbite.'),
         ],
       },
       {
@@ -355,10 +455,30 @@ export const undated: ReadonlyArray<Undated> = [
     scriptures: [],
   },
   {
+    id: 'prophet-sent-to-ahab',
+    name: 'The prophet sent to Ahab',
+    role: 'prophet',
+    who: 'A prophet comes to Ahab king of Israel, and says that the LORD will deliver a great multitude into his hand.',
+    under: [
+      {
+        reign: 'reign-ahab-of-israel',
+        as: 'Ahab',
+        scriptures: [
+          kjv(
+            '1 Kings 20:13',
+            'And, behold, there came a prophet unto Ahab king of Israel, saying, Thus saith the LORD, Hast thou seen all this great multitude? behold, I will deliver it into thine hand this day; and thou shalt know that I [am] the LORD.',
+          ),
+        ],
+      },
+    ],
+    note: 'The verse does not name him.',
+    scriptures: [],
+  },
+  {
     id: 'prophet-micaiah',
     name: 'Micaiah',
     role: 'prophet',
-    who: 'Micaiah the son of Imlah prophesies before Ahab and Jehoshaphat.',
+    who: 'Micaiah the son of Imlah comes to the king of Israel, and says that he saw all Israel scattered upon the hills.',
     under: [
       {
         reign: 'reign-ahab-of-israel',
@@ -385,7 +505,13 @@ export const undated: ReadonlyArray<Undated> = [
         ],
       },
     ],
-    scriptures: [],
+    scriptures: [
+      kjv('1 Kings 22:15', 'So he came to the king. And the king said unto him, Micaiah,'),
+      kjv(
+        '1 Kings 22:17',
+        'And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd:',
+      ),
+    ],
   },
   {
     id: 'prophet-jahaziel',
@@ -492,12 +618,60 @@ export const undated: ReadonlyArray<Undated> = [
             'And the Spirit of God came upon Zechariah the son of Jehoiada the priest',
           ),
           kjv(
+            '2 Chronicles 24:1',
+            'Joash [was] seven years old when he began to reign, and he reigned forty years in Jerusalem.',
+          ),
+          kjv(
             '2 Chronicles 24:22',
             'Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The LORD look upon [it], and require [it].',
           ),
         ],
       },
     ],
+    scriptures: [],
+  },
+  {
+    id: 'prophet-man-of-god-to-amaziah',
+    name: 'The man of God who came to Amaziah',
+    role: 'prophet',
+    who: 'A man of God comes to Amaziah, and says that the LORD is not with Israel.',
+    under: [
+      {
+        reign: 'reign-amaziah',
+        as: 'Amaziah',
+        scriptures: [
+          kjv(
+            '2 Chronicles 25:7',
+            'But there came a man of God to him, saying, O king, let not the army of Israel go with thee; for the LORD [is] not with Israel, [to wit, with] all the children of Ephraim.',
+          ),
+          kjv(
+            '2 Chronicles 25:9',
+            'And Amaziah said to the man of God, But what shall we do for the hundred talents which I have given to the army of Israel? And the man of God answered, The LORD is able to give thee much more than this.',
+          ),
+        ],
+      },
+    ],
+    note: 'The verses do not name him.',
+    scriptures: [],
+  },
+  {
+    id: 'prophet-sent-to-amaziah',
+    name: 'The prophet sent to Amaziah',
+    role: 'prophet',
+    who: 'The LORD sends a prophet to Amaziah, who has sought after the gods of the people.',
+    under: [
+      {
+        reign: 'reign-amaziah',
+        as: 'Amaziah',
+        scriptures: [
+          kjv(
+            '2 Chronicles 25:15',
+            'Wherefore the anger of the LORD was kindled against Amaziah, and he sent unto him a prophet, which said unto him, Why hast thou sought after the gods of the people, which could not deliver their own people out of thine hand?',
+          ),
+        ],
+      },
+    ],
+    note: 'The verse does not name him, nor say whether he is the man of God who came before.',
     scriptures: [],
   },
   {
@@ -605,6 +779,26 @@ export const undated: ReadonlyArray<Undated> = [
           kjv(
             'Hosea 1:1',
             'The word of the LORD that came unto Hosea, the son of Beeri, in the days of Uzziah, Jotham, Ahaz, [and] Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel.',
+          ),
+        ],
+      },
+    ],
+    scriptures: [],
+  },
+  {
+    id: 'prophet-zechariah-under-uzziah',
+    name: 'Zechariah in the days of Uzziah',
+    role: 'prophet',
+    who: 'Uzziah seeks God in the days of Zechariah, who has understanding in the visions of God.',
+    under: [
+      {
+        reign: 'reign-azariah',
+        as: 'Uzziah',
+        scriptures: [
+          kjv('2 Chronicles 26:3', 'Sixteen years old [was] Uzziah when he began to reign'),
+          kjv(
+            '2 Chronicles 26:5',
+            'And he sought God in the days of Zechariah, who had understanding in the visions of God: and as long as he sought the LORD, God made him to prosper.',
           ),
         ],
       },

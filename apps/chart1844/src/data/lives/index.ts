@@ -2,8 +2,10 @@ export { anchors } from './anchors.ts';
 export {
   beginsAt,
   birth,
+  counting,
   genealogies,
   israel,
+  kin,
   namesOf,
   reigns,
   rowsApart,

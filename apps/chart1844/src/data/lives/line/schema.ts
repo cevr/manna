@@ -124,9 +124,23 @@ export const PersonLink = Schema.Struct({
 });
 export type PersonLink = typeof PersonLink.Type;
 
-/** A name of a genealogy as its verse spells it, with the record of the same person where there is one. */
+/**
+ * Who a name of the genealogies is by another book of the Bible: every way he is `called`, the other book's first,
+ * and the `fathers` that book's verses can be read as giving him, as they spell them. None where no verse but the
+ * genealogies names his father.
+ */
+export const Kin = Schema.Struct({
+  id: Schema.String,
+  called: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  fathers: Schema.Array(Schema.String),
+  scriptures: Schema.Array(Scripture),
+});
+export type Kin = typeof Kin.Type;
+
+/** A name of a genealogy as its verse spells it, who he `is` in the list of kin, and the record of the same person where there is one. */
 export const Named = Schema.Struct({
   name: Schema.String,
+  is: Schema.optionalKey(Schema.String),
   person: Schema.optionalKey(PersonLink),
 });
 export type Named = typeof Named.Type;
@@ -137,7 +151,8 @@ export type NameAt = typeof NameAt.Type;
 
 /**
  * A genealogy of Christ: each verse whole, with its names in order. `divisions` is the count the text itself makes
- * and the names it runs between; `differs` is where another verse has other names, with the reigns left out.
+ * and the names it runs between; `differs` is each father and son of the list, `at` one of them, whom another verse does not have as father and
+ * son, with the reigns left out between them.
  */
 export const Genealogy = Schema.Struct({
   id: Schema.String,
@@ -160,6 +175,8 @@ export const Genealogy = Schema.Struct({
   differs: Schema.Array(
     Schema.Struct({
       at: NameAt,
+      father: Schema.String,
+      son: Schema.String,
       omits: Schema.Array(Schema.String),
       note: Schema.String,
       scriptures: Schema.Array(Scripture).check(Schema.isMinLength(1)),
@@ -180,3 +197,10 @@ export const Birth = Schema.Struct({
   readings: Schema.Array(Reading),
 });
 export type Birth = typeof Birth.Type;
+
+/** How the numbered year of a reign is counted: the rule in words, and the synchronism it is shown on. */
+export const Counting = Schema.Struct({
+  rule: Schema.String.check(Schema.isNonEmpty()),
+  shownOn: Schema.String,
+});
+export type Counting = typeof Counting.Type;

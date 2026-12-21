@@ -1,7 +1,7 @@
 import { axis } from '../axis.ts';
 import { BLISS } from '../works.ts';
 import { cite } from '../../cite.ts';
-import type { Reign, Synchronism } from './schema.ts';
+import type { Counting, Reign, Synchronism } from './schema.ts';
 
 const kjv = (ref: string, text: string) => ({ ref, text });
 const asc = (ref: string, text: string) => cite('asc', ref, BLISS, text);
@@ -451,6 +451,7 @@ export const israel: ReadonlyArray<Reign> = [
         '2 Kings 9:24',
         'And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot.',
       ),
+      kjv('2 Kings 10:9', 'behold, I conspired against my master, and slew him'),
     ],
     quotes: [
       asc(
@@ -916,10 +917,15 @@ export const israel: ReadonlyArray<Reign> = [
   },
 ];
 
+/** How every verse that numbers the year of a reign is counted on the axis. */
+export const counting: Counting = {
+  rule: 'The first year of a reign is the year it begins, so the Nth year is the year it begins + N - 1. Counted so, 2 Kings 14:23 and 15:1 give the same eleven years between Amaziah and Azariah that Miller sets there.',
+  shownOn: 'sync-jeroboam-abijam',
+};
+
 /**
  * Every verse of Kings that begins one king in a numbered year of the other kingdom's king, with the year it gives
- * on the axis: the first year of a reign is the year it begins. Counted so, the eleven years Miller sets between
- * Amaziah and Azariah are the years 2 Kings 14:23 and 15:1 give. `differs` says how a verse stands off the years
+ * on the axis by the rule of `counting`. `differs` says how a verse stands off the years
  * the records follow.
  */
 export const synchronisms: ReadonlyArray<Synchronism> = [

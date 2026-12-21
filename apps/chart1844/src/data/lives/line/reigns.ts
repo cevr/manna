@@ -48,7 +48,7 @@ export const reigns: ReadonlyArray<Reign> = [
     printed: 'Joshua',
     kind: 'leader',
     lengthBy: 'history',
-    who: 'After the death of Moses, Joshua the son of Nun leads the children of Israel over Jordan into the land.',
+    who: 'After the death of Moses all the people pass over Jordan, and Joshua the son of Nun takes the whole land.',
     life: 'joshua',
     scriptures: [
       kjv(
@@ -56,8 +56,12 @@ export const reigns: ReadonlyArray<Reign> = [
         'Now after the death of Moses the servant of the LORD it came to pass, that the LORD spake unto Joshua the son of Nun',
       ),
       kjv(
-        'Joshua 1:2',
-        'Moses my servant is dead; now therefore arise, go over this Jordan, thou, and all this people, unto the land which I do give to them, [even] to the children of Israel.',
+        'Joshua 3:17',
+        'and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan.',
+      ),
+      kjv(
+        'Joshua 11:23',
+        'So Joshua took the whole land, according to all that the LORD said unto Moses;',
       ),
     ],
     quotes: [
@@ -462,12 +466,13 @@ export const reigns: ReadonlyArray<Reign> = [
     printed: 'David',
     kind: 'king',
     lengthBy: 'verse',
-    who: 'David reigns over Judah in Hebron and then over all Israel and Judah in Jerusalem.',
+    who: 'David, the son of Jesse, reigns over Judah in Hebron and then over all Israel and Judah in Jerusalem.',
     scriptures: [
       kjv(
         '2 Samuel 5:5',
         'In Hebron he reigned over Judah seven years and six months: and in Jerusalem he reigned thirty and three years over all Israel and Judah.',
       ),
+      kjv('1 Chronicles 29:26', 'Thus David the son of Jesse reigned over all Israel.'),
     ],
     quotes: [],
     readings: [],
@@ -536,7 +541,7 @@ export const reigns: ReadonlyArray<Reign> = [
     printed: 'Abijam',
     kind: 'king-of-judah',
     lengthBy: 'verse',
-    who: 'Abijam, also called Abijah, reigns after his father Rehoboam.',
+    who: 'Abijam, also called Abijah, the son of Rehoboam, reigns after him.',
     scriptures: [
       kjv('1 Kings 14:31', 'And Rehoboam slept with his fathers'),
       kjv('1 Kings 14:31', 'And Abijam his son reigned in his stead.'),
@@ -1323,6 +1328,14 @@ export const reigns: ReadonlyArray<Reign> = [
         'Then ceased the work of the house of God which [is] at Jerusalem. So it ceased unto the second year of the reign of Darius king of Persia.',
       ),
       kjv(
+        'Haggai 1:14',
+        'and they came and did work in the house of the LORD of hosts, their God,',
+      ),
+      kjv(
+        'Haggai 1:15',
+        'In the four and twentieth day of the sixth month, in the second year of Darius the king.',
+      ),
+      kjv(
         'Ezra 6:15',
         'And this house was finished on the third day of the month Adar, which was in the sixth year of the reign of Darius the king.',
       ),
@@ -1527,6 +1540,7 @@ export const reigns: ReadonlyArray<Reign> = [
       ),
       kjv('2 Kings 24:15', 'And he carried away Jehoiachin to Babylon'),
       kjv('2 Kings 25:2', 'And the city was besieged unto the eleventh year of king Zedekiah.'),
+      kjv('2 Kings 25:4', 'And the city was broken up, and all the men of war [fled] by night'),
     ],
     quotes: [],
     readings: [
