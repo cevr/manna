@@ -2665,7 +2665,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In July 1830 Parisians overthrew Charles X, the last Bourbon king of France, and put his cousin Louis Philippe on the throne. The news set off risings elsewhere: Belgium broke from the Netherlands, there were disturbances in Saxony and other German states, and in November the Poles rose against Russian rule. Russia crushed the Polish uprising in 1831. The German customs union, the Zollverein, formed in stages from 1828 and completed in 1834, drew the German states together under Prussia's lead.",
+      "In July 1830 Parisians overthrew Charles X, the last Bourbon king of France, and put his cousin Louis Philippe on the throne. The news set off risings elsewhere: Belgium broke from the Netherlands, there were disturbances in Saxony, which gained a constitution in 1831, and in November the Poles rose against Russian rule. Russia crushed the Polish uprising in 1831. The German customs union, the Zollverein, formed in stages from 1828 and completed in 1834, drew the German states together under Prussia's lead.",
     references: [
       {
         title: 'July Revolution',
@@ -2682,6 +2682,12 @@ export const modern: ReadonlyArray<NamedRecord> = [
       {
         title: 'Zollverein',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Zollverein',
+        read: '2026-12-21',
+        note: 'Backs the context of The revolutions of 1830, 1830 AD–1834 AD.',
+      },
+      {
+        title: 'Anthony of Saxony',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Anthony_of_Saxony',
         read: '2026-12-21',
         note: 'Backs the context of The revolutions of 1830, 1830 AD–1834 AD.',
       },
@@ -7277,11 +7283,17 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The World's Columbian Exposition was held in Chicago from May to October 1893 to mark four hundred years since Columbus reached America. When its managers asked Congress for money, church groups and Sunday-rest societies pressed for a condition, and in August 1892 Congress granted five million souvenir half dollars on the terms that the fair be closed on Sundays. The vote was the first time Congress had legislated on Sunday observance in that way, and its opponents protested it as a step toward a national religious law. After lawsuits and a reversal by the fair's managers, the gates were opened on most Sundays in the summer of 1893, though many exhibitors closed their stands.",
+      "The World's Columbian Exposition was held in Chicago from May to October 1893 to mark four hundred years since Columbus reached America. Its company asked the federal government for five million dollars, and in August 1892 Congress voted half that sum, paid in souvenir half dollars, in an act that forbade the fair to open on Sundays. When part of the coins were held against its costs, the company said that it was no longer bound by the Sunday provision. The Chicago Woman's Club also petitioned for the gates to stay open on that day.",
     references: [
       {
         title: "World's Columbian Exposition",
         source: "Wikipedia, https://en.wikipedia.org/wiki/World's_Columbian_Exposition",
+        read: '2026-12-21',
+        note: "Backs the context of The Chicago World's Fair and its Sunday closing, 1892 AD–1893 AD.",
+      },
+      {
+        title: 'Columbian half dollar',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Columbian_half_dollar',
         read: '2026-12-21',
         note: "Backs the context of The Chicago World's Fair and its Sunday closing, 1892 AD–1893 AD.",
       },

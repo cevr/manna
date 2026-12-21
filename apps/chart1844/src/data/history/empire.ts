@@ -223,7 +223,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         title: 'Marcus Vipsanius Agrippa',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Marcus_Vipsanius_Agrippa',
         read: '2026-12-21',
-        note: 'Backs the context of Marcus Agrippa, 63–12 BC.',
+        note: 'Backs the context of Marcus Agrippa, c. 63 BC–12 BC.',
       },
     ],
     differs: [],
@@ -1223,11 +1223,17 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Patmos is a small, rocky island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor. The Romans used such islands as places of banishment. A monastery of St John was founded there in 1088 over the cave where tradition says John received the Revelation, and travellers in the nineteenth century describe its single town on the heights above the harbor.',
+      'Patmos is a small, rocky island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor. Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the emperors. A monastery of St John was founded there in 1088 over the cave where tradition says John received the Revelation, and travellers in the nineteenth century describe its single town on the heights above the harbor.',
     references: [
       {
         title: 'Patmos',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Patmos',
+        read: '2026-12-21',
+        note: 'Backs the context of Patmos, c. 95 AD.',
+      },
+      {
+        title: 'John of Patmos',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/John_of_Patmos',
         read: '2026-12-21',
         note: 'Backs the context of Patmos, c. 95 AD.',
       },
@@ -3928,7 +3934,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         era: 'AD',
       },
       to: {
-        year: 1453,
+        year: 1923,
         era: 'AD',
       },
       circa: false,
@@ -7107,14 +7113,61 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Elliott',
       },
       {
+        ref: 'DAR 470.1',
+        names: 'Romans',
+        text: 'elapse, victory would again return to the banners of the Romans.',
+      },
+      {
+        ref: 'DAR 470.3',
+        names: 'Roman possessions',
+        text: '“Chosroes subjugated the Roman possessions in Asia and Africa.',
+      },
+      {
+        ref: 'DAR 470.4',
+        names: 'Roman empire',
+        text: 'Even the overthrow of the Roman empire would not have opened a door for Mohammedanism, or for the progress of the Saracenic armed propagators',
+      },
+      {
         ref: 'DAR 471.1',
         names: 'deliverance of the empire',
         text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
       },
       {
+        ref: 'DAR 471.2',
+        names: 'Romans',
+        text: 'The cities and palaces of Assyria were opened for the first time to the Romans.”',
+      },
+      {
+        ref: 'DAR 471.3',
+        names: 'Roman emperor',
+        text: '“The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
+      },
+      {
+        ref: 'DAR 472.1',
+        names: 'Roman empire',
+        text: 'Arabia,’ and ‘the first war of the Mohammedans against the Roman empire.’',
+        cites: 'Gibbon',
+      },
+      {
         ref: 'DAR 472.2',
         names: 'Eastern empire',
         text: 'sword, till they had spread their darkness over all the Eastern empire.',
+      },
+      {
+        ref: 'DAR 473.4',
+        names: 'Roman empire',
+        text: 'overspread the earth, and speedily extended their ravages over the Roman empire, from east to west.',
+      },
+      {
+        ref: 'DAR 476.2',
+        names: 'Roman territory',
+        text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire; and yet they were',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'DAR 478.3',
+        names: 'the Greek division',
+        text: '— Undoubtedly the same they were afterward to slay (see verse 15); “the third part of men,” or third of the Roman empire, — the Greek division of it.',
       },
       {
         ref: 'DAR 479.2',
@@ -7142,6 +7195,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 481.2',
         names: 'Greeks',
         text: 'But although the four angels were thus loosed by the voluntary submission of the Greeks, yet another doom awaited the seat of empire.',
+      },
+      {
+        ref: 'DAR 481.3',
+        names: 'Caesars',
+        text: 'And the eastern city of the Caesars became the seat of the Ottoman empire.',
       },
       {
         ref: 'DAR 481.6',
@@ -7182,6 +7240,16 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'SDP 231.1',
+        names: 'Roman',
+        text: 'of making the attack because of the weakness of the Roman army, and the cost of the undertaking, his purpose was confirmed by the',
+      },
+      {
+        ref: 'SDP 231.2',
+        names: 'Romans',
+        text: 'A force of Romans, the largest Belisarius could command from the weakened empire, aided by recruits from the east, landed in Africa.',
+      },
+      {
         ref: 'SDP 246.1',
         names: 'Greek scholars',
         text: 'One of the greatest checks received by the papacy was due to the influx into Italy of Greek scholars, driven from Constantinople by the incoming Mohammedans.',
@@ -7216,6 +7284,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 163.2',
         names: 'Greek Catholics',
         text: 'all outward appearances, a reform over the apostasy of the Greek Catholics; but in the rejection of Christ, the Mohammedan had nothing in which',
+      },
+      {
+        ref: 'SSP 164.1',
+        names: 'Romans',
+        text: 'The rapid progress which attended the Saracen arms was due, in great measure, to the strife between the Romans and Chosroes, the head of the modern Persian Empire.',
       },
       {
         ref: 'SSP 167.2',
@@ -7334,15 +7407,76 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'SSTR 31.5',
+        names: 'Romans',
+        text: 'elapse, victory should again return to the banners of the Romans.’',
+      },
+      {
+        ref: 'SSTR 32.2',
+        names: 'Roman possessions',
+        text: '“Chosroes subjugated the Roman possessions in Asia and Africa.',
+      },
+      {
+        ref: 'SSTR 32.3',
+        names: 'Roman empire',
+        text: 'to specify the annual tribute or the ransom of the Roman empire: a thousand talents of gold, a thousand talents of silver, a thousand',
+      },
+      {
+        ref: 'SSTR 32.4',
+        names: 'Roman empire',
+        text: 'Even the overthrow of the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators',
+      },
+      {
+        ref: 'SSTR 33.1',
+        names: 'Roman emperor',
+        text: 'insult with impunity the capital of the east; while the Roman emperor explored his perilous way through the Black Sea and the mountains of',
+      },
+      {
         ref: 'SSTR 34.1',
         names: 'Greeks',
         text: '“‘The Greeks and modern Persians minutely described how Chosroes was insulted, and famished, and tortured by the command of an inhuman son, who so',
+      },
+      {
+        ref: 'SSTR 34.2',
+        names: 'Roman emperor',
+        text: '“The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
+      },
+      {
+        ref: 'SSTR 34.4',
+        names: 'Roman empire',
+        text: '‘and the first war of the Mahometans 36 against the Roman empire.’',
+      },
+      {
+        ref: 'SSTR 36.2',
+        names: 'Caesars',
+        text: 'Cyrus, and Heraclius was gallantly defending the empire of the Caesars against him; while idolatry and metaphysics were diffusing their baneful influence through the',
+      },
+      {
+        ref: 'SSTR 36.3',
+        names: 'Roman',
+        text: 'tutelar saints were honored—and when the ‘mutual destruction’ of the Roman and Persian empires prepared the way of the fanatic robbers—or opened the bottomless',
       },
       {
         ref: 'SSTR 37.3',
         names: 'eastern empire',
         text: 'involve the causes of the decline and fall of the eastern empire; and our eyes are curiously intent on one of the most memorable',
         shares: ['mehmed-ii'],
+      },
+      {
+        ref: 'SSTR 38.2',
+        names: 'Roman empire',
+        text: 'overspread the earth, and speedily extended their ravages over the Roman empire, from east to west.',
+      },
+      {
+        ref: 'SSTR 42.3',
+        names: 'Roman territory',
+        text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'SSTR 47.3',
+        names: 'the Greek division',
+        text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire—the Greek division of it.',
       },
       {
         ref: 'SSTR 49.2',
@@ -7378,6 +7512,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 52.3',
         names: 'Greeks',
         text: 'Some think 200,000,000 to mean all the Turkish warriors during the 391 years, fifteen days of their triumph over the Greeks.',
+      },
+      {
+        ref: 'SSTR 53.1',
+        names: 'Roman empire',
+        text: 'unknown before, 54 were the death-knell and doom of the Roman empire.',
+        cites: 'Keith',
       },
       {
         ref: 'SSTR 57.1',
@@ -7463,15 +7603,72 @@ export const empire: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
+        ref: 'PREX2 163.2',
+        names: 'Romans',
+        text: 'elapse, victory should again return to the banners of the Romans.’',
+      },
+      {
+        ref: 'PREX2 163.4',
+        names: 'Roman possessions',
+        text: '“Chosroes subjugated the Roman possessions in Asia, and Africa.',
+      },
+      {
+        ref: 'PREX2 164.1',
+        names: 'Roman empire',
+        text: 'Even the overthrow of the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators',
+      },
+      {
+        ref: 'PREX2 164.2',
+        names: 'Roman emperor',
+        text: 'insult with impunity the capital of the east; while the Roman emperor explored his perilous way through the Black Sea and the mountains of',
+      },
+      {
         ref: 'PREX2 165.1',
         names: 'Greeks',
         text: '“‘The Greeks and modern Persians minutely described how Chosroes was insulted, and famished, and tortured by the command of an inhuman son, who so',
+      },
+      {
+        ref: 'PREX2 165.2',
+        names: 'Roman emperor',
+        text: '“The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
+      },
+      {
+        ref: 'PREX2 166.3',
+        names: 'Roman empire',
+        text: 'Arabia,’ ‘and the first war of the Mahometans against the Roman empire.’-And the fifth angel sounded, and I saw a star fall from heaven',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'PREX2 167.2',
+        names: 'Cæsars',
+        text: 'Cyrus, and Heraclius was gallantly defending the empire of the Cæsars against him; while idolatry and metaphysics were diffusing their baleful influence through the',
+      },
+      {
+        ref: 'PREX2 168.1',
+        names: 'Roman',
+        text: 'tutelary saints were honored-and when the ‘mutual destruction’ of the Roman and Persian empires prepared the way of the fanatic robbers,-or opened the bottomless',
       },
       {
         ref: 'PREX2 168.4',
         names: 'eastern empire',
         text: 'involve the causes of the decline and fall of the eastern empire; and our eyes are curiously intent on one of the most memorable',
         shares: ['mehmed-ii'],
+      },
+      {
+        ref: 'PREX2 169.3',
+        names: 'Roman empire',
+        text: 'the earth, 170 and speedily extended their ravages over the Roman empire, from east to west.',
+      },
+      {
+        ref: 'PREX2 173.3',
+        names: 'Roman territory',
+        text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'PREX2 178.5',
+        names: 'the Greek division',
+        text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire-the Greek division of it.',
       },
       {
         ref: 'PREX2 180.4',
@@ -7509,6 +7706,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Some think 200,000,000 to mean all the Turkish warriors during the 391 years, fifteen days of their triumph over the Greeks.',
       },
       {
+        ref: 'PREX2 184.3',
+        names: 'Roman empire',
+        text: 'and unknown before, were the death-knell and doom of the Roman empire.',
+        cites: 'Keith',
+      },
+      {
         ref: 'PREX2 188.2',
         names: 'Greeks',
         text: 'The specified time for the continuance of Turkish or Mahometan supremacy over the Greeks, was an hour, day, month, and year.',
@@ -7522,6 +7725,152 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: '1687.151',
         names: 'Greeks',
         text: 'July 27th, 1299, when Othman, the founder of the Turkish empire, made his first attack on the Greeks.',
+      },
+      {
+        ref: 'PSC 153.1',
+        names: 'Roman empire',
+        text: 'It was given them after the rise of the Ottoman empire, to torment or harass and weaken men (the Roman empire in the east) five months.',
+      },
+      {
+        ref: 'SOT1 275.5',
+        names: 'Romans',
+        text: 'elapse, victory should again return to the banners of the Romans.”‡ “ At the time when this prediction is said to have been delivered',
+      },
+      {
+        ref: 'SOT1 276.2',
+        names: 'Roman possessions',
+        text: 'Chosroes subjugated the Roman possessions in Asia and Africa.',
+      },
+      {
+        ref: 'SOT1 276.3',
+        names: 'Roman empire',
+        text: 'Even the overthrow of the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators',
+      },
+      {
+        ref: 'SOT1 276.4',
+        names: 'Roman emperor',
+        text: 'with impunity the capital of the east ; while the Roman emperor explored his perilous way through the Black Sea and the mountains of',
+      },
+      {
+        ref: 'SOT1 277.2',
+        names: 'Romans',
+        text: 'The cities and palaces of Assyria were open for the first time to the Romans.',
+      },
+      {
+        ref: 'SOT1 278.4',
+        names: 'Roman emperor',
+        text: 'The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
+      },
+      {
+        ref: 'SOT1 280.2',
+        names: 'Roman empire',
+        text: 'glory and magnificence, like a star, Chosroes was invading the Roman empire, Mahomet, an obscure citizen, was preaching at Mecca, and observed with secret',
+      },
+      {
+        ref: 'SOT1 281.2',
+        names: 'Roman empire',
+        text: 'Arabia, and the first war of the Mahometans against the Roman empire.—And the fifth angel sounded, and I saw a star fall from heaven',
+      },
+      {
+        ref: 'SOT1 282.3',
+        names: 'Roman',
+        text: 'tutelary saints were hon-oured-and when the mutual destruction of the Roman and Persian empires prepared the way of the fanatic robbers,—or opened the bottomless',
+      },
+      {
+        ref: 'SOT1 284.6',
+        names: 'Roman empire',
+        text: 'overspread the earth, and speedily extended their ravages over the Roman empire, from east to west.',
+      },
+      {
+        ref: 'SOT1 286.2',
+        names: 'successors of Augustus',
+        text: 'With the same rigour and success they invaded the successors of Augustus and those of Artaxerxes ; and the rival monarchies at the same',
+      },
+      {
+        ref: 'SOT1 287.8',
+        names: 'Rome',
+        text: 'to despise the splendid weakness both of Rome and',
+      },
+      {
+        ref: 'SOT1 291.3',
+        names: 'Roman territory',
+        text: 'Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
+      },
+      {
+        ref: 'SOT1 299.3',
+        names: 'Roman army',
+        text: 'After the battle of Yermuck, the Roman army no longer appeared in the field; and the Saracens might securely choose among the fortified towns',
+      },
+      {
+        ref: 'SOT1 302.4',
+        names: 'Roman empire',
+        text: 'the immediate or remote authors of the fall of the Roman empire; nor can I refuse myself to those events which, from their uncommon',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'SOT1 306.4',
+        names: 'Rome',
+        text: 'afterwards came like a whirlwind on the Asiatic provinces of Rome; and we have now again to take up a page of their early',
+      },
+      {
+        ref: 'SOT1 309.3',
+        names: 'Roman empire',
+        text: 'Armenia and Georgia, (A. D. 1065,) the frontier of the Roman empire, was the news of a day.',
+      },
+      {
+        ref: 'SOT1 311.2',
+        names: 'Roman provinces',
+        text: 'and Damascus; and the third, our peculiar care, invaded the Roman provinces of Asia Minor.',
+      },
+      {
+        ref: 'SOT1 314.2',
+        names: 'Roman empire',
+        text: 'the task for which they were already prepared, threatened the Roman empire with destruction.',
+      },
+      {
+        ref: 'SOT1 328.3',
+        names: 'Roman world',
+        text: 'The Roman world was now contracted to a corner of Thrace, between the Propontis and the Black Sea, about fifty miles in length and',
+      },
+      {
+        ref: 'SOT1 329.2',
+        names: 'Roman',
+        text: 'But the Turks were checked again in a manner neither thought nor dreamt of by either Greek or Roman.',
+      },
+      {
+        ref: 'SOT1 336.2',
+        names: 'Romans',
+        text: 'Beware of the gold and silver of the Romans; in arms we are superior; and, with the aid of God, and the prayers of',
+      },
+      {
+        ref: 'SOT1 338.3',
+        names: 'Roman empire',
+        text: 'crusade for the preservation of the last capital of the Roman empire, though it had sent forth seven for the recovery of a tomb.',
+      },
+      {
+        ref: 'SOT1 339.4',
+        names: 'Roman emperor',
+        text: 'days, (the twenty-fourth part of a single year,) the last Roman emperor was slain, and a barbarian Turk was seated on the throne of',
+      },
+      {
+        ref: 'SOT1 341.5',
+        names: 'Roman territories',
+        text: 'thus announces the first irruption of the Turks into the Roman territories, in words which we here cannot but repeat—The MYRIADS of TURKISH HORSE',
+      },
+      {
+        ref: 'SOT1 343.2',
+        names: 'Roman empire',
+        text: 'unknown before, were the death-knell and the doom of the Roman empire.',
+      },
+      {
+        ref: 'SOT1 346.3',
+        names: 'Roman empire',
+        text: 'The Roman empire survived all their attacks.',
+      },
+      {
+        ref: 'SOT1 353.4',
+        names: 'Roman empire',
+        text: 'The woe, as if with a mouth, vollied forth fire, and smoke, and brimstone; but it vanished not with the thick smoke in which the Roman empire was extinguished.',
       },
       {
         ref: 'ARSH February 9,  1864, page 83.19',
@@ -7895,7 +8244,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 354.2',
         names: 'eastern Roman empire',
         text: 'The eastern Roman empire was subdivided among Turkish despots, armed with supreme authority: their tails were like unto serpents, and had HEADS, and with them they do hurt.',
-        shares: ['rome'],
       },
       {
         ref: 'SOT1 361.3',

@@ -2908,7 +2908,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Gregory I was bishop of Rome from 590 to 604. He won back papal authority in Spain and France and sent missionaries to England. In his day John IV, the patriarch of Constantinople, was the first there to take the title of Ecumenical Patriarch, and Gregory opposed it.',
+      'Gregory I, who had been prefect of the city of Rome and a monk, was its bishop from 590 to 604. Under him the churches of Spain and Gaul were drawn again toward the see of Rome, and Augustine of Canterbury was sent to preach to the English. In his day John IV, the patriarch of Constantinople, was the first there to take the title of Ecumenical Patriarch, and Gregory opposed it.',
     references: [
       {
         title: 'Pope Gregory I',
@@ -8020,21 +8020,18 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 481.6',
         names: 'first invasion of the Roman territories by the Turks',
         text: 'Gibbon thus describes the first invasion of the Roman territories by the Turks: “The myriads of Turkish horse overspread a frontier of six hundred',
-        shares: ['rome'],
         cites: 'Gibbon',
       },
       {
         ref: 'SSTR 52.3',
         names: 'first invasion of the Roman territories by the Turks',
         text: 'Gibbon describes the first invasion of the Roman territories by the Turks, thus: “The myriads of Turkish horse overspread a frontier of six hundred',
-        shares: ['rome'],
         cites: 'Gibbon',
       },
       {
         ref: 'PREX2 183.5',
         names: 'first invasion of the Roman territories by the Turks',
         text: 'Gibbon describes the first invasion of the Roman territories by the Turks, thus:—“The myriads of Turkish horse overspread a frontier of six hundred miles',
-        shares: ['rome'],
         cites: 'Gibbon',
       },
       {
@@ -12175,7 +12172,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Christopher Columbus was a navigator from Genoa who made four voyages across the Atlantic in the name of the Catholic Monarchs of Spain. He sought a western sea passage to the East Indies. His voyages were the first known European contact with the Caribbean and with Central and South America, and opened the way for Europe to explore and settle the continent.',
+      'Christopher Columbus, born in Genoa in 1451, crossed the Atlantic four times in the service of Ferdinand and Isabella of Spain, looking for a western way to the East Indies. He came to islands of the Caribbean in 1492, and on his later voyages to the coasts of South and Central America; Europeans then explored and settled the lands he had come upon. He died at Valladolid in 1506.',
     references: [
       {
         title: 'Christopher Columbus',
@@ -12245,7 +12242,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         title: 'Indulgence',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Indulgence',
         read: '2026-12-21',
-        note: 'Backs the context of Indulgences in the medieval church, 1095–1567 AD.',
+        note: 'Backs the context of Indulgences in the medieval church, c. 1095 AD–1567 AD.',
       },
     ],
     differs: [],

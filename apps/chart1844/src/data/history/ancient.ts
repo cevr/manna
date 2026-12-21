@@ -2782,11 +2782,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'D. 496, the French and other 256 nations of Western Rome were pagan; but subsequently to that event, the efforts to convert idolaters to',
       },
       {
-        ref: 'DAR 256.4',
-        names: 'Rome',
-        text: 'to commence open hostilities in behalf of their master at Rome.',
-      },
-      {
         ref: 'DAR 258.2',
         names: 'Rome',
         text: 'is pouring down upon the nominally Christian empire of Western Rome, triumphing everywhere, and its triumphs everywhere distinguished by the most savage cruelty.',
@@ -2982,48 +2977,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Keith',
       },
       {
-        ref: 'DAR 470.1',
-        names: 'Romans',
-        text: 'elapse, victory would again return to the banners of the Romans.',
-      },
-      {
-        ref: 'DAR 470.3',
-        names: 'Roman',
-        text: '“Chosroes subjugated the Roman possessions in Asia and Africa.',
-      },
-      {
-        ref: 'DAR 470.4',
-        names: 'Roman',
-        text: 'Even the overthrow of the Roman empire would not have opened a door for Mohammedanism, or for the progress of the Saracenic armed propagators',
-      },
-      {
-        ref: 'DAR 471.2',
-        names: 'Romans',
-        text: 'The cities and palaces of Assyria were opened for the first time to the Romans.”',
-      },
-      {
-        ref: 'DAR 471.3',
-        names: 'Roman',
-        text: '“The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
-      },
-      {
-        ref: 'DAR 472.1',
-        names: 'Roman',
-        text: 'Arabia,’ and ‘the first war of the Mohammedans against the Roman empire.’',
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'DAR 473.4',
-        names: 'Roman',
-        text: 'overspread the earth, and speedily extended their ravages over the Roman empire, from east to west.',
-      },
-      {
-        ref: 'DAR 476.2',
-        names: 'Roman',
-        text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire; and yet they were',
-        cites: 'Gibbon',
-      },
-      {
         ref: 'DAR 477.7',
         names: 'Romans',
         text: 'the Arabs was not, like that of the Greeks and Romans, the efforts of a firm and compact infantry; their military force was chiefly',
@@ -3032,24 +2985,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 478.3',
         names: 'Roman',
         text: '15); “the third part of men,” or third of the Roman empire, — the Greek division of it.',
-      },
-      {
-        ref: 'DAR 481.3',
-        names: 'Caesars',
-        text: 'And the eastern city of the Caesars became the seat of the Ottoman empire.',
-      },
-      {
-        ref: 'DAR 481.6',
-        names: 'Roman',
-        text: 'Gibbon thus describes the first invasion of the Roman territories by the Turks: “The myriads of Turkish horse overspread a frontier of six hundred',
-        shares: ['seljuk-sultans'],
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'DAR 483.3',
-        names: 'Roman',
-        text: 'be dispelled by the final deliverance or destruction of the Roman-empire:’ how ‘the double walls were reduced by the cannon to a heap of',
-        cites: 'Elliott',
       },
       {
         ref: 'DAR 509.7',
@@ -3646,16 +3581,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'According to the vision of Daniel 7, the Roman kingdom would be divided into ten parts, represented by the ten horns of the fourth',
       },
       {
-        ref: 'SDP 231.1',
-        names: 'Roman',
-        text: 'of making the attack because of the weakness of the Roman army, and the cost of the undertaking, his purpose was confirmed by the',
-      },
-      {
-        ref: 'SDP 231.2',
-        names: 'Romans',
-        text: 'A force of Romans, the largest Belisarius could command from the weakened empire, aided by recruits from the east, landed in Africa.',
-      },
-      {
         ref: 'SDP 233.2',
         names: 'Rome',
         text: 'By 538 the way was clear for the papacy to sit enthroned in Rome.',
@@ -3664,11 +3589,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 233.3',
         names: 'Rome',
         text: 'is the fact that the very code of law which Rome has bequeathed as a legacy to later times, is the work of this',
-      },
-      {
-        ref: 'SDP 234.1',
-        names: 'Rome',
-        text: 'as the personification of all tyranny swayed the scepter of Rome, and the followers of the One who proclaimed a covenant of peace to',
       },
       {
         ref: 'SDP 235.1',
@@ -3684,11 +3604,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 248.2',
         names: 'Rome',
         text: 'The fate of Babylon, Medo-Persia, Greece, and Rome is recorded for the edification',
-      },
-      {
-        ref: 'SDP 250.2',
-        names: 'Rome',
-        text: 'Daniel saw antichrist upheld by arms on the throne of Rome; he was carried through the Dark Ages; he watched, and lo, the darkness',
       },
       {
         ref: 'SSP 22.1',
@@ -3845,16 +3760,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'of a number of years; for the next time the Roman Empire is brought to view, it is presented as the persecuting power which',
       },
       {
-        ref: 'SSP 164.1',
-        names: 'Romans',
-        text: 'The rapid progress which attended the Saracen arms was due, in great measure, to the strife between the Romans and Chosroes, the head of the modern Persian Empire.',
-      },
-      {
-        ref: 'SSP 172.2',
-        names: 'Rome',
-        text: 'The Turkish power had been bound, in a measure, by Rome; for as long as Rome held Constantinople, the Saracen power was limited in the East.',
-      },
-      {
         ref: 'SSP 191.1',
         names: 'Roman',
         text: 'The eighth chapter portrays the fall of the Western Roman Empire.',
@@ -3931,11 +3836,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 228.1',
         names: 'Cæsars',
         text: 'Paul himself preached Christ to the household of the Cæsars; and emperors found that though they might spurn the teachings of the Christ, yet',
-      },
-      {
-        ref: 'SSP 229.1',
-        names: 'Rome',
-        text: 'The ancient city was left to the papal power and the pope occupied in Rome a throne higher than any occupied by the Cæsars.',
       },
       {
         ref: 'SSP 234.2',
@@ -4236,65 +4136,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
-        ref: 'SSTR 31.5',
-        names: 'Romans',
-        text: 'elapse, victory should again return to the banners of the Romans.’',
-      },
-      {
-        ref: 'SSTR 32.2',
-        names: 'Roman',
-        text: '“Chosroes subjugated the Roman possessions in Asia and Africa.',
-      },
-      {
-        ref: 'SSTR 32.3',
-        names: 'Roman',
-        text: 'to specify the annual tribute or the ransom of the Roman empire: a thousand talents of gold, a thousand talents of silver, a thousand',
-      },
-      {
-        ref: 'SSTR 32.4',
-        names: 'Roman',
-        text: 'Even the overthrow of the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators',
-      },
-      {
-        ref: 'SSTR 33.1',
-        names: 'Roman',
-        text: 'insult with impunity the capital of the east; while the Roman emperor explored his perilous way through the Black Sea and the mountains of',
-      },
-      {
-        ref: 'SSTR 34.2',
-        names: 'Roman',
-        text: '“The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
-      },
-      {
-        ref: 'SSTR 34.4',
-        names: 'Roman',
-        text: '‘and the first war of the Mahometans 36 against the Roman empire.’',
-      },
-      {
-        ref: 'SSTR 36.2',
-        names: 'Caesars',
-        text: 'Cyrus, and Heraclius was gallantly defending the empire of the Caesars against him; while idolatry and metaphysics were diffusing their baneful influence through the',
-      },
-      {
-        ref: 'SSTR 36.3',
-        names: 'Roman',
-        text: 'tutelar saints were honored—and when the ‘mutual destruction’ of the Roman and Persian empires prepared the way of the fanatic robbers—or opened the bottomless',
-      },
-      {
         ref: 'SSTR 37.3',
         names: 'Rome',
         text: 'erected his throne on the ruins of Christianity and of Rome.',
-      },
-      {
-        ref: 'SSTR 38.2',
-        names: 'Roman',
-        text: 'overspread the earth, and speedily extended their ravages over the Roman empire, from east to west.',
-      },
-      {
-        ref: 'SSTR 42.3',
-        names: 'Roman',
-        text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
-        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 45.6',
@@ -4305,24 +4149,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 47.3',
         names: 'Roman',
         text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire—the Greek division of it.',
-      },
-      {
-        ref: 'SSTR 51.4',
-        names: 'Caesars',
-        text: 'And the eastern 52 city of the Caesars became the seat of the Ottoman empire.',
-      },
-      {
-        ref: 'SSTR 52.3',
-        names: 'Roman',
-        text: 'Gibbon describes the first invasion of the Roman territories by the Turks, thus: “The myriads of Turkish horse overspread a frontier of six hundred',
-        shares: ['seljuk-sultans'],
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'SSTR 53.1',
-        names: 'Roman',
-        text: 'unknown before, 54 were the death-knell and doom of the Roman empire.',
-        cites: 'Keith',
       },
       {
         ref: 'PREX2 132.1',
@@ -4548,61 +4374,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Justin',
       },
       {
-        ref: 'PREX2 163.2',
-        names: 'Romans',
-        text: 'elapse, victory should again return to the banners of the Romans.’',
-      },
-      {
-        ref: 'PREX2 163.4',
-        names: 'Roman',
-        text: '“Chosroes subjugated the Roman possessions in Asia, and Africa.',
-      },
-      {
-        ref: 'PREX2 164.1',
-        names: 'Roman',
-        text: 'Even the overthrow of the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators',
-      },
-      {
-        ref: 'PREX2 164.2',
-        names: 'Roman',
-        text: 'insult with impunity the capital of the east; while the Roman emperor explored his perilous way through the Black Sea and the mountains of',
-      },
-      {
-        ref: 'PREX2 165.2',
-        names: 'Roman',
-        text: '“The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
-      },
-      {
-        ref: 'PREX2 166.3',
-        names: 'Roman',
-        text: 'Arabia,’ ‘and the first war of the Mahometans against the Roman empire.’-And the fifth angel sounded, and I saw a star fall from heaven',
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'PREX2 167.2',
-        names: 'Cæsars',
-        text: 'Cyrus, and Heraclius was gallantly defending the empire of the Cæsars against him; while idolatry and metaphysics were diffusing their baleful influence through the',
-      },
-      {
-        ref: 'PREX2 168.1',
-        names: 'Roman',
-        text: 'tutelary saints were honored-and when the ‘mutual destruction’ of the Roman and Persian empires prepared the way of the fanatic robbers,-or opened the bottomless',
-      },
-      {
         ref: 'PREX2 168.4',
         names: 'Rome',
         text: 'erected his throne on the ruins of Christianity and of Rome.',
-      },
-      {
-        ref: 'PREX2 169.3',
-        names: 'Roman',
-        text: 'the earth, 170 and speedily extended their ravages over the Roman empire, from east to west.',
-      },
-      {
-        ref: 'PREX2 173.3',
-        names: 'Roman',
-        text: '“Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
-        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 177.2',
@@ -4613,24 +4387,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 178.5',
         names: 'Roman',
         text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire-the Greek division of it.',
-      },
-      {
-        ref: 'PREX2 183.2',
-        names: 'Cæsars',
-        text: 'And the eastern city of the Cæsars became the seat of the Ottoman empire.',
-      },
-      {
-        ref: 'PREX2 183.5',
-        names: 'Roman',
-        text: 'Gibbon describes the first invasion of the Roman territories by the Turks, thus:—“The myriads of Turkish horse overspread a frontier of six hundred miles',
-        shares: ['seljuk-sultans'],
-        cites: 'Gibbon',
-      },
-      {
-        ref: 'PREX2 184.3',
-        names: 'Roman',
-        text: 'and unknown before, were the death-knell and doom of the Roman empire.',
-        cites: 'Keith',
       },
       {
         ref: 'ARSH February 9,  1864, page 83.15',
@@ -4667,16 +4423,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PSC 148.1',
         names: 'Roman',
         text: 'The Arian heresy spread itself all over the Christian world, and probably one third of the provinces which were tributary to the Roman empire embraced Arianism.',
-      },
-      {
-        ref: 'PSC 153.1',
-        names: 'Roman',
-        text: 'It was given them after the rise of the Ottoman empire, to torment or harass and weaken men (the Roman empire in the east) five months.',
-      },
-      {
-        ref: 'PSC 154.1',
-        names: 'Rome',
-        text: 'During that length of time, the eastern empire of Rome was harassed beyond measure by the Ottoman power, but was not subjected entirely to it.',
       },
       {
         ref: 'PSC 155.1',
@@ -5182,49 +4928,9 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'city of Rome was annihilated, and the office and the name of emperor of the west was abolished for a season.',
       },
       {
-        ref: 'SOT1 275.5',
-        names: 'Romans',
-        text: 'elapse, victory should again return to the banners of the Romans.”‡ “ At the time when this prediction is said to have been delivered',
-      },
-      {
-        ref: 'SOT1 276.2',
-        names: 'Roman',
-        text: 'Chosroes subjugated the Roman possessions in Asia and Africa.',
-      },
-      {
-        ref: 'SOT1 276.3',
-        names: 'Roman',
-        text: 'Even the overthrow of the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators',
-      },
-      {
-        ref: 'SOT1 276.4',
-        names: 'Roman',
-        text: 'with impunity the capital of the east ; while the Roman emperor explored his perilous way through the Black Sea and the mountains of',
-      },
-      {
-        ref: 'SOT1 277.2',
-        names: 'Romans',
-        text: 'The cities and palaces of Assyria were open for the first time to the Romans.',
-      },
-      {
-        ref: 'SOT1 278.4',
-        names: 'Roman',
-        text: 'The Roman emperor was not strengthened by the conquests which he achieved; and a way was prepared at the same time, and by the',
-      },
-      {
         ref: 'SOT1 279.3',
         names: 'Rome',
         text: 'When Christianity was promulgated, Rome was in its prime.',
-      },
-      {
-        ref: 'SOT1 280.2',
-        names: 'Roman',
-        text: 'glory and magnificence, like a star, Chosroes was invading the Roman empire, Mahomet, an obscure citizen, was preaching at Mecca, and observed with secret',
-      },
-      {
-        ref: 'SOT1 281.2',
-        names: 'Roman',
-        text: 'Arabia, and the first war of the Mahometans against the Roman empire.—And the fifth angel sounded, and I saw a star fall from heaven',
       },
       {
         ref: 'SOT1 282.2',
@@ -5232,40 +4938,15 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'Greece and Rome, the seeds of a new empire, and of a new religion, were sown in the inaccessible deserts of Arabia.',
       },
       {
-        ref: 'SOT1 282.3',
-        names: 'Roman',
-        text: 'tutelary saints were hon-oured-and when the mutual destruction of the Roman and Persian empires prepared the way of the fanatic robbers,—or opened the bottomless',
-      },
-      {
         ref: 'SOT1 283.4',
         names: 'Rome',
         text: 'erected his throne on the ruins of Christianity and of Rome.',
-      },
-      {
-        ref: 'SOT1 284.6',
-        names: 'Roman',
-        text: 'overspread the earth, and speedily extended their ravages over the Roman empire, from east to west.',
       },
       {
         ref: 'SOT1 285.4',
         names: 'Roman republic',
         text: '“In the victorious days of the Roman republic, it had been the aim of the senate to confine their consuls and legions to a',
         cites: 'Gibbon',
-      },
-      {
-        ref: 'SOT1 286.2',
-        names: 'successors of Augustus',
-        text: 'With the same rigour and success they invaded the successors of Augustus and those of Artaxerxes ; and the rival monarchies at the same',
-      },
-      {
-        ref: 'SOT1 287.8',
-        names: 'Rome',
-        text: 'to despise the splendid weakness both of Rome and',
-      },
-      {
-        ref: 'SOT1 291.3',
-        names: 'Roman',
-        text: 'Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were',
       },
       {
         ref: 'SOT1 292.2',
@@ -5278,75 +4959,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'the Arabs was not like that of the Greeks and Romans, the efforts of a firm and compact infantry : their military force was',
       },
       {
-        ref: 'SOT1 299.3',
-        names: 'Roman',
-        text: 'After the battle of Yermuck, the Roman army no longer appeared in the field; and the Saracens might securely choose among the fortified towns',
-      },
-      {
-        ref: 'SOT1 302.4',
-        names: 'Roman',
-        text: 'the immediate or remote authors of the fall of the Roman empire; nor can I refuse myself to those events which, from their uncommon',
-        cites: 'Gibbon',
-      },
-      {
         ref: 'SOT1 305.3',
         names: 'Rome',
         text: 'Christendom began, after the subversion of the western empire of Rome, and when all the trumpets that had been sounded against it had terminated',
       },
       {
-        ref: 'SOT1 306.4',
-        names: 'Rome',
-        text: 'afterwards came like a whirlwind on the Asiatic provinces of Rome; and we have now again to take up a page of their early',
-      },
-      {
-        ref: 'SOT1 309.3',
-        names: 'Roman',
-        text: 'Armenia and Georgia, (A. D. 1065,) the frontier of the Roman empire, was the news of a day.',
-      },
-      {
-        ref: 'SOT1 311.2',
-        names: 'Roman',
-        text: 'and Damascus; and the third, our peculiar care, invaded the Roman provinces of Asia Minor.',
-      },
-      {
-        ref: 'SOT1 312.2',
-        names: 'Roman',
-        text: 'free conquest and hereditary command of the provinces of the Roman empire, and from Arzeroum to Constantinople, and the unknown regions of the West.',
-      },
-      {
-        ref: 'SOT1 314.2',
-        names: 'Roman',
-        text: 'the task for which they were already prepared, threatened the Roman empire with destruction.',
-      },
-      {
-        ref: 'SOT1 315.2',
-        names: 'Roman',
-        text: 'some surprise may be excited by the escape of the Roman empire, whose relics, at the time of the Mogul invasion, were dismembered by',
-      },
-      {
-        ref: 'SOT1 325.2',
-        names: 'Roman',
-        text: 'In each of these instances, as we have previously seen, the Roman empire was partially destroyed ; and under the fourth trumpet the western empire was extinguished.',
-      },
-      {
         ref: 'SOT1 326.2',
         names: 'Rome',
         text: 'hands, notwithstanding that they pushed at both, neither Rome nor Constantinople ever fell.',
-      },
-      {
-        ref: 'SOT1 327.2',
-        names: 'Roman',
-        text: 'for taking Constantinople, and subverting the last remains of the Roman empire—that the short period of twenty years alone intervened from the first Turkish',
-      },
-      {
-        ref: 'SOT1 328.3',
-        names: 'Roman',
-        text: 'The Roman world was now contracted to a corner of Thrace, between the Propontis and the Black Sea, about fifty miles in length and',
-      },
-      {
-        ref: 'SOT1 329.2',
-        names: 'Roman',
-        text: 'But the Turks were checked again in a manner neither thought nor dreamt of by either Greek or Roman.',
       },
       {
         ref: 'SOT1 335.5',
@@ -5355,60 +4975,10 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
-        ref: 'SOT1 336.2',
-        names: 'Romans',
-        text: 'Beware of the gold and silver of the Romans; in arms we are superior; and, with the aid of God, and the prayers of',
-      },
-      {
-        ref: 'SOT1 337.4',
-        names: 'Roman',
-        text: 'the maritime states might have saved the relics of the Roman name, and maintained a Christian fortress in the heart of the Ottoman empire.—Mahomet',
-      },
-      {
-        ref: 'SOT1 338.3',
-        names: 'Roman',
-        text: 'crusade for the preservation of the last capital of the Roman empire, though it had sent forth seven for the recovery of a tomb.',
-      },
-      {
-        ref: 'SOT1 339.4',
-        names: 'Roman',
-        text: 'days, (the twenty-fourth part of a single year,) the last Roman emperor was slain, and a barbarian Turk was seated on the throne of',
-      },
-      {
-        ref: 'SOT1 341.4',
-        names: 'Romans',
-        text: 'The eastern empire of the Romans ceased; and an apostate church was punished.',
-      },
-      {
-        ref: 'SOT1 341.5',
-        names: 'Roman',
-        text: 'thus announces the first irruption of the Turks into the Roman territories, in words which we here cannot but repeat—The MYRIADS of TURKISH HORSE',
-      },
-      {
-        ref: 'SOT1 343.2',
-        names: 'Roman',
-        text: 'unknown before, were the death-knell and the doom of the Roman empire.',
-      },
-      {
-        ref: 'SOT1 346.2',
-        names: 'Romans',
-        text: 'was fortunately reserved for the distressful period when the degenerated Romans of the East were incapable of contending with the warlike enthusiasm and useful',
-      },
-      {
-        ref: 'SOT1 346.3',
-        names: 'Roman',
-        text: 'The Roman empire survived all their attacks.',
-      },
-      {
         ref: 'SOT1 347.4',
         names: 'Roman',
         text: 'and from Gibbon’s History, the decline and fall of the Roman empire, from the first irruption of the Goths on Rome to the last',
         cites: 'Gibbon’s',
-      },
-      {
-        ref: 'SOT1 349.2',
-        names: 'Roman',
-        text: 'be dispelled by the final deliverance or destruction of the Roman empire.',
       },
       {
         ref: 'SOT1 349.4',
@@ -5424,32 +4994,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 351.5',
         names: 'Roman',
         text: 'How, as pertaining to the Roman Empire, or the imperial power, the dynasty of the Cæsars, as well as the life of the emperor',
-      },
-      {
-        ref: 'SOT1 352.3',
-        names: 'Roman',
-        text: 'sultan himself passed in triumph through the gate of St. Romanus.',
-      },
-      {
-        ref: 'SOT1 353.4',
-        names: 'Roman',
-        text: 'The woe, as if with a mouth, vollied forth fire, and smoke, and brimstone; but it vanished not with the thick smoke in which the Roman empire was extinguished.',
-      },
-      {
-        ref: 'SOT1 354.2',
-        names: 'Roman empire',
-        text: 'The eastern Roman empire was subdivided among Turkish despots, armed with supreme authority: their tails were like unto serpents, and had HEADS, and with them they do hurt.',
-        shares: ['byzantine-empire'],
-      },
-      {
-        ref: 'SOT1 357.3',
-        names: 'Roman',
-        text: 'It is the remarkable testimony of the same Roman',
-      },
-      {
-        ref: 'SOT1 361.3',
-        names: 'Roman',
-        text: 'after having described its fall, no longer appertains to the Roman historian; and it is before the sepulchre of the martyr that the new',
       },
       {
         ref: 'SOT1 362.2',
