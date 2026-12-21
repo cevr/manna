@@ -42,7 +42,7 @@
     "url": "https://egwwritings.org/read?panels=p1653",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 11
+    "paragraphs": 12
   },
   {
     "file": "corpus/esh.txt",
@@ -69,7 +69,7 @@
     "url": "https://egwwritings.org/read?panels=p1321",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 37
+    "paragraphs": 47
   },
   {
     "file": "corpus/ltsgj.txt",
@@ -105,7 +105,7 @@
     "url": "https://egwwritings.org/read?panels=p1194",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 21
+    "paragraphs": 27
   },
   {
     "file": "corpus/apec.txt",
@@ -114,7 +114,7 @@
     "url": "https://egwwritings.org/read?panels=p958",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 17
+    "paragraphs": 42
   },
   {
     "file": "corpus/bp2.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 687
+    "paragraphs": 1076
   },
   {
     "file": "corpus/pff3.txt",
@@ -330,7 +330,7 @@
     "url": "https://egwwritings.org/read?panels=p1560",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 90
+    "paragraphs": 157
   },
   {
     "file": "corpus/sdp.txt",
@@ -339,7 +339,7 @@
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 260
+    "paragraphs": 408
   },
   {
     "file": "corpus/ssp.txt",
@@ -348,7 +348,7 @@
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 213
+    "paragraphs": 232
   },
   {
     "file": "corpus/cis.txt",
@@ -438,7 +438,7 @@
     "url": "https://egwwritings.org/read?panels=p1030",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 88
+    "paragraphs": 156
   },
   {
     "file": "corpus/review-1860.txt",
@@ -456,7 +456,7 @@
     "url": "https://archive.org/details/b33029453_0001",
     "via": "archive.org: the OCR text (djvu.xml) of the scan, each quoted paragraph read against its page image and its OCR slips corrected to what the page prints; bun scripts/pull.ts <db> --fetch reads them from the OCR again",
     "retrieved": "2026-12-21",
-    "paragraphs": 147
+    "paragraphs": 354
   },
   {
     "file": "kjv.txt",

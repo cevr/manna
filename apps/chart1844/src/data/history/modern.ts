@@ -1,7 +1,7 @@
-import type { HistoryRecord } from './schema.ts';
+import type { NamedRecord } from './schema.ts';
 
 /** The records of history from the French Revolution to the end of the nineteenth century. */
-export const modern: ReadonlyArray<HistoryRecord> = [
+export const modern: ReadonlyArray<NamedRecord> = [
   {
     id: 'french-revolution',
     name: 'The French Revolution',
@@ -19,171 +19,259 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 268.2',
-          by: 'Uriah Smith',
-          text: '26, 1792, an open profession of atheism was made by the National Convention; and corresponding societies and atheistical clubs were everywhere fearlessly held in the French nation.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:37',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
-        cites: 'Smith’s',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 269.1',
-          by: 'Uriah Smith',
-          text: 'To this person, as the fittest representative of that reason whom they worshiped, the National Convention of France rendered public homage.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:38',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 265.3',
+        names: 'regenerate nation',
+        text: '“It was not enough, they said, for a regenerate nation to have dethroned earthly kings, unless she stretched out the arm of defiance toward',
         cites: 'Scott’s',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 271.4',
-          by: 'Uriah Smith',
-          text: 'by a heathen ritual which had been enacted by the National Assembly for the use of the French people, continued in force till the',
-        },
-        prophecy: {
-          verse: 'Daniel 11:39',
-          symbol: 'The king that does according to his will',
-          links: [],
+        ref: 'DAR 265.5',
+        names: 'constitutional bishop of Paris',
+        text: '“The constitutional bishop of Paris was brought forward to play the principal part in the most impudent and scandalous 266 farce ever enacted in',
+        cites: 'Scott’s',
+      },
+      {
+        ref: 'DAR 266.2',
+        names: 'open rebellion',
+        text: 'survives, that as a nation she lifted her hand in open rebellion against the Author of the universe.',
+      },
+      {
+        ref: 'DAR 266.3',
+        names: 'this power',
+        text: 'But there are other and still more striking specifications which were fulfilled in this power.',
+      },
+      {
+        ref: 'DAR 266.5',
+        names: 'this government',
+        text: 'This would seem to indicate that this government, at the same time it declared that God did not exist, would trample under foot the',
+      },
+      {
+        ref: 'DAR 267.2',
+        names: 'utter atheism of the nation',
+        text: 'In addition to the testimony already presented to show the utter atheism of the nation at this time, the following fearful language of madness and presumption is to be recorded: —',
+        cites: 'Scott’s',
+      },
+      {
+        ref: 'DAR 268.2',
+        names: 'National Convention',
+        text: '26, 1792, an open profession of atheism was made by the National Convention; and corresponding societies and atheistical clubs were everywhere fearlessly held in the French nation.',
+        cites: 'Smith’s',
+      },
+      {
+        ref: 'DAR 268.5',
+        names: 'ecclesiastical establishment was destroyed',
+        text: 'The whole ecclesiastical establishment was destroyed.” — Scott’s Napoleon, Vol. I, p. 173.',
+        cites: 'Alison, Vol. I, p',
+      },
+      {
+        ref: 'DAR 268.6',
+        names: 'these scenes',
+        text: 'Can it be doubted that these scenes are what the omniscient One foresaw, and noted on the sacred page, when he pointed out a',
+      },
+      {
+        ref: 'DAR 269.1',
+        names: 'National Convention',
+        text: 'To this person, as the fittest representative of that reason whom they worshiped, the National Convention of France rendered public homage.',
+        cites: 'Scott’s',
+      },
+      {
+        ref: 'DAR 271.4',
+        names: 'National Assembly',
+        text: 'by a heathen ritual which had been enacted by the National Assembly for the use of the French people, continued in force till the',
+      },
+      {
+        ref: 'DAR 272.1',
+        names: 'the Revolution',
+        text: 'Previous to the Revolution, the landed property of France was owned by a few landlords in immense estates.',
+      },
+      {
+        ref: 'DAR 272.2',
+        names: 'Revolutionary Tribunals',
+        text: 'convention against the emigrants, clergy, and persons convicted at the Revolutionary Tribunals',
+        cites: 'Alison, Vol. IV, p',
+      },
+      {
+        ref: 'DAR 273.1',
+        names: 'Reign of Terror',
+        text: 'Thus terminated the Reign of Terror and the Infidel Revolution.',
+      },
+      {
+        ref: 'DAR 501.2',
+        names: 'decree passed the French Assembly',
+        text: 'on the Bible? — She did; and in 1793 a decree passed the French Assembly forbidding the Bible; and under that decree, the Bibles',
+        dated: {
+          words: '1793',
+          year: {
+            year: 1793,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 274.1',
-          by: 'Uriah Smith',
-          text: 'the outrages which they had committed against France.” — Thiers’s French Revolution, Vol. IV, p. 268.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-        cites: 'Thiers’s',
+        ref: 'DAR 502.6',
+        names: 'decree passed the French Assembly',
+        text: 'In 1793, a decree passed the French Assembly suppressing the Bible.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 537.1',
-          by: 'Uriah Smith',
-          text: 'In 1783, the war of the Revolution closed with a treaty of peace with Great Britain, whereby the independence of the United States was',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
+        ref: 'DAR 504.2',
+        names: 'her revolution of 1793',
+        text: 'France made war, in her revolution of 1793-98 and onward, on all titles of nobility.',
+        dated: {
+          words: '1793',
+          year: {
+            year: 1793,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 729.1',
-          by: 'Uriah Smith',
-          text: '1 — Resemblance Between Our Own Times and the French Revolution',
+        ref: 'DAR 542.2',
+        names: 'French Revolution',
+        text: 'These are the very principles that worked among the people, as the exciting cause, just prior to the terrible French Revolution of 1783-1800.',
+      },
+      {
+        ref: 'DAR 729.1',
+        names: 'French Revolution',
+        text: '1 — Resemblance Between Our Own Times and the French Revolution',
+      },
+      {
+        ref: 'DAR 729.2',
+        names: 'French Revolution',
+        text: 'In the books both of Daniel and the Revelation distinct reference is made to that abnormal national experience known as “The French Revolution.”',
+      },
+      {
+        ref: 'DAR 732.4',
+        names: 'French Revolution',
+        text: 'The French Revolution of 1789-1800 stands fixed in history as the “Reign of Terror.”',
+        dated: {
+          words: '1789',
+          year: {
+            year: 1789,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 81.1',
-          by: 'S. N. Haskell',
-          text: 'French history of the period of the Revolution repeats the story.',
-        },
-        prophecy: {
-          verse: 'Daniel 6',
-          symbol: "Daniel in the lions' den under Darius",
-          links: [],
+        ref: 'DAR 733.2',
+        names: 'the Revolution',
+        text: 'Its principles and spirit found congenial soil in France in the Revolution.',
+      },
+      {
+        ref: 'DAR 733.3',
+        names: 'the Revolution',
+        text: 'p. 494, says: “Never let it be forgotten that before the Revolution of 1792, the promoters of infidelity in France are stated to have',
+      },
+      {
+        ref: 'DAR 734.1',
+        names: 'Mirabeau',
+        text: 'such a revolution was prepared by the writings of Voltaire, Mirabeau, Diderot, Helvetius, D’Alembert, Condorcet, Rousseau, and others of the same stamp, in which',
+      },
+      {
+        ref: 'DAR 734.2',
+        names: 'the Revolution',
+        text: 'The infidelity of to-day, in many respects, according to the quotation from D’Aubigné, leaves that of France at the time of the Revolution, far behind.',
+      },
+      {
+        ref: 'DAR 734.4',
+        names: 'the Revolution',
+        text: 'These principles were carried into practice in France, and as the result the Revolution blossomed into all its horrid reality.',
+      },
+      {
+        ref: 'DAR 734.6',
+        names: 'the Revolution',
+        text: 'The motto of the Revolution was, “Liberty, Equality, Fraternity” — blessed words, but, with the strangest inconsistency, wholly outraged and misapplied.',
+      },
+      {
+        ref: 'DAR 734.7',
+        names: 'French Revolution',
+        text: 'the true God was denied, as it was during the French Revolution, and in his place men set up a lewd woman as the',
+      },
+      {
+        ref: 'DAR 735.1',
+        names: 'French Revolution',
+        text: 'Of these we have already had a definition from Webster, and seen a practical illustration in the French Revolution.',
+      },
+      {
+        ref: 'DAR 735.4',
+        names: 'French Revolution',
+        text: 'In the French Revolution, God was dethroned, Christ crucified afresh, Christianity denounced, all restraint broken off from the carnal heart, worship discarded, the rest-day',
+      },
+      {
+        ref: 'SDP 81.1',
+        names: 'the Revolution',
+        text: 'French history of the period of the Revolution repeats the story.',
+      },
+      {
+        ref: 'SDP 241.3',
+        names: 'the Revolution',
+        text: 'The history of France in the days of the Revolution is a thorough explanation of those results.',
+      },
+      {
+        ref: 'SDP 242.3',
+        names: 'French Revolution',
+        text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
+      },
+      {
+        ref: 'SDP 243.1',
+        names: 'Complete overthrow',
+        text: 'Complete overthrow stared France in the face until the control of affairs was assumed by the young military officer, Napoleon Bonaparte.',
+      },
+      {
+        ref: 'SDP 243.2',
+        names: 'rose in revolt',
+        text: 'The oppression was unendurable, and men, frenzied until they were more demon than human, rose in revolt.',
+      },
+      {
+        ref: 'SSP 131.1',
+        names: 'the Revolution',
+        text: 'Except for the courage and firmness of a few French statesmen, who guided affairs through this critical period, the scenes of the Revolution of 1789, would have been repeated.',
+      },
+      {
+        ref: 'SSP 200.1',
+        names: 'bottomless pit',
+        text: 'in sackcloth, that the beast, which ascended out of the bottomless pit, made war against them and overcame them, and killed them.',
+      },
+      {
+        ref: 'SSP 201.2',
+        names: 'Reign of Terror',
+        text: 'The Reign of Terror had established itself in France.',
+      },
+      {
+        ref: 'SSP 203.1',
+        names: 'great earthquake',
+        text: 'The Revolution of 1798 is spoken of as “a great earthquake,” in which the “tenth part of the city fell.”',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 241.3',
-          by: 'S. N. Haskell',
-          text: 'The history of France in the days of the Revolution is a thorough explanation of those results.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:37',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'SSP 205.2',
+        names: 'Reign of Terror',
+        text: 'During this sounding, the righteous and wicked pass through the last great time of trouble, in comparison with which the Reign of Terror in France was a. light affliction.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 242.3',
-          by: 'S. N. Haskell',
-          text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'PSC 164.1',
+        names: 'Jacobins',
+        text: 'At an early period of the revolution, the illuminated free masons took the name of Jacobins, from the name of a convent where they held their meetings.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 131.1',
-          by: 'S. N. Haskell',
-          text: 'Except for the courage and firmness of a few French statesmen, who guided affairs through this critical period, the scenes of the Revolution of 1789, would have been repeated.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'PSC 166.1',
+        names: 'persecution against the Bible',
+        text: '1796, a period of three years and a half, the persecution against the Bible and Christians was most dreadful.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 201.2',
-          by: 'S. N. Haskell',
-          text: 'The Reign of Terror had established itself in France.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:8',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'PSC 168.2',
+        names: 'French revolution',
+        text: 'Our Lord was also crucified during the French revolution.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 205.2',
-          by: 'S. N. Haskell',
-          text: 'During this sounding, the righteous and wicked pass through the last great time of trouble, in comparison with which the Reign of Terror in France was a. light affliction.',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 164.1',
-          by: 'Josiah Litch',
-          text: 'At an early period of the revolution, the illuminated free masons took the name of Jacobins, from the name of a convent where they held their meetings.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'PSC 169.1',
+        names: 'great earthquake',
+        text: 'A tenth part of the city, the papal city, fell in the great earthquake.',
       },
     ],
     context:
@@ -222,169 +310,71 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 178.3',
-          by: 'Uriah Smith',
-          text: 'he was commissioned to announce the birth of John the Baptist to his father Zacharias (Luke 1:11); and that of the Messiah to the',
-        },
-        prophecy: {
-          verse: 'Daniel 8:15',
-          symbol: 'The ram, the he-goat and the little horn',
-          links: [],
+        ref: 'DAR 547.3',
+        names: 'Presbyterian',
+        text: 'Beecher, in his sermon at the dedication of the Second Presbyterian church, Ft.',
+      },
+      {
+        ref: 'DAR 595.2',
+        names: 'Wesleyans',
+        text: 'At the Turk’s Islands, it has been received to some extent among the Wesleyans.',
+      },
+      {
+        ref: 'DAR 603.4',
+        names: 'Episcopacy',
+        text: 'and a part of the smaller German states; England has Episcopacy for her state religion; and other countries have their established religions, and zealously',
+      },
+      {
+        ref: 'DAR 609.2',
+        names: 'Universalism',
+        text: 'death, prayers and baptisms for the dead, eternal torment, and Universalism.',
+      },
+      {
+        ref: 'DAR 614.1',
+        names: 'Congregational',
+        text: 'the great revivals of 1858, the testimony of the leading Congregational and Baptist papers of Boston relative to these revivals would correct that impression.',
+      },
+      {
+        ref: 'DAR 614.2',
+        names: 'Congregationalist',
+        text: 'The Congregationalist, November, 1858, said: “The revival piety of our churches is not such that one can confidently infer, from its mere existence, its legitimate, practical fruits.',
+      },
+      {
+        ref: 'DAR 614.4',
+        names: 'Presbyterian',
+        text: 'A Presbyterian pastor of Belfast, Ireland (1858), used the following language respecting the then recent revivals in this country, according to the New York',
+        dated: {
+          words: '1858',
+          year: {
+            year: 1858,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 243.2',
-          by: 'Uriah Smith',
-          text: 'Luke informs us (3: 1-3) that in the fifteenth year of the reign of Tiberius Caesar John the Baptist commenced his ministry.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:22',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-        cites: 'Newton',
+        ref: 'DAR 615.1',
+        names: 'Presbyterian',
+        text: 'During the time of the great Irish revival of 1859, the General Assembly of the Presbyterian Church of Ireland held its session in Belfast.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 547.3',
-          by: 'Uriah Smith',
-          text: 'Beecher, in his sermon at the dedication of the Second Presbyterian church, Ft.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 615.3',
+        names: 'Episcopal',
+        text: 'When the “Centenary Methodist Episcopal Church” was erected in Chicago, the Tribune, of that city, in its description of the building, made particular mention of the following features: —',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 595.2',
-          by: 'Uriah Smith',
-          text: 'At the Turk’s Islands, it has been received to some extent among the Wesleyans.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 618.4',
+        names: 'Congregational',
+        text: 'stated that there were over three thousand churches in the Congregational and Presbyterian bodies of this country that did not report a single member',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 664.2',
-          by: 'Uriah Smith',
-          text: 'The Tennessee Baptist says: “This woman [popery] is called the mother of harlots and abominations.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 664.2',
+        names: 'Baptist',
+        text: 'The Tennessee Baptist says: “This woman [popery] is called the mother of harlots and abominations.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 742.4',
-          by: 'Uriah Smith',
-          text: 'He soon joined the Baptist Church, and from an exhorter, became a successful preacher among them.',
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 115.1',
-          by: 'S. N. Haskell',
-          text: 'To the father of John the Baptist he said, “I am Gabriel, that stand in the presence of God.”',
-        },
-        prophecy: {
-          verse: 'Daniel 8',
-          symbol: 'The ram, the he-goat and the little horn',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 190.2',
-          by: 'S. N. Haskell',
-          text: 'It has been stated that the history of Greece fills the time between the prophecy of Malachi and John the Baptist.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 216.2',
-          by: 'S. N. Haskell',
-          text: 'The world was ignorant of the Christ, but John the Baptist called many to repentance.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:21',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 15.1',
-          by: 'S. N. Haskell',
-          text: 'It was there that they witnessed the anointing, and heard the Baptist’s words, “Behold the Lamb of God.”',
-        },
-        prophecy: {
-          verse: 'Revelation 1',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 18.2',
-          by: 'S. N. Haskell',
-          text: 'John the Baptist.',
-        },
-        prophecy: {
-          verse: 'Revelation 1:10',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 77.1',
-          by: 'S. N. Haskell',
-          text: 'He was a member of the Baptist church, and in 1833, he received from this church, license to preach.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 262.2',
-          by: 'Alexander Keith',
-          text: 'torrent, hastily retreated to the strong city of Pavia, the Episcopal seat of the holy Epiphanites.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'DAR 668.1',
+        names: 'Baptist',
+        text: 'As an illustration, we quote the following from the National Baptist of Sept.',
       },
     ],
     context:
@@ -399,6 +389,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Christianity in the United States',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Christianity_in_the_United_States',
+        read: '2026-12-21',
+        note: 'Backs the context of The Protestant churches of America, 1789 AD–1897 AD.',
+      },
+      {
+        title: 'Separation_of_church_and_state_in_the_United_States',
+        source:
+          'Wikipedia, https://en.wikipedia.org/wiki/Separation_of_church_and_state_in_the_United_States',
+        read: '2026-12-21',
+        note: 'Backs the context of The Protestant churches of America, 1789 AD–1897 AD.',
+      },
+      {
+        title: 'Methodist_Episcopal_Church,_South',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Methodist_Episcopal_Church,_South',
         read: '2026-12-21',
         note: 'Backs the context of The Protestant churches of America, 1789 AD–1897 AD.',
       },
@@ -422,83 +425,40 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 267.1',
-          by: 'Uriah Smith',
-          text: 'Sophie Arnoult, an actress famous for the witty things she said, described the republican marriage as the sacrament of adultery.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:37',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 267.1',
+        names: 'Sophie Arnoult',
+        text: 'Sophie Arnoult, an actress famous for the witty things she said, described the republican marriage as the sacrament of adultery.',
         cites: 'Newton',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 270.7',
-          by: 'Uriah Smith',
-          text: 'Mademoiselle Arnoult, a celebrated comedian, expressed the public feeling when she called ‘marriage the sacrament of adultery.’” — Id.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:38',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 268.4',
+        names: 'eternal sleep',
+        text: 'A week of ten days, instead of seven, was established, and death was declared, in conspicuous letters posted over their burial places, to be an eternal sleep.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.4',
-          by: 'Uriah Smith',
-          text: 'For passenger and war service nothing was ever produced to compare with the great steamers of the present decade.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 270.7',
+        names: 'sacrament of adultery',
+        text: 'Mademoiselle Arnoult, a celebrated comedian, expressed the public feeling when she called ‘marriage the sacrament of adultery.’” — Id.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 501.2',
-          by: 'Uriah Smith',
-          text: 'The being of God was denied, and death pronounced an eternal sleep.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:7',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'DAR 501.2',
+        names: 'eternal sleep',
+        text: 'The being of God was denied, and death pronounced an eternal sleep.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 537.1',
-          by: 'Uriah Smith',
-          text: 'a little more than a hundred years, to the last decade of the nineteenth century, the territory of the United States government has expanded',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 537.1',
+        names: 'decade',
+        text: 'a little more than a hundred years, to the last decade of the nineteenth century, the territory of the United States government has expanded',
       },
       {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 164.1',
-          by: 'Josiah Litch',
-          text: 'in the public burying grounds, that death is only an eternal sleep.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'SSP 201.1',
+        names: 'changing the week',
+        text: 'The decree prohibiting the Bible, changing the week, and establishing the worship of the “Goddess of Reason,” was issued in 1793.',
+      },
+      {
+        ref: 'PSC 164.1',
+        names: 'eternal sleep',
+        text: 'in the public burying grounds, that death is only an eternal sleep.',
       },
     ],
     context:
@@ -511,8 +471,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of Revolutionary laws on marriage and the decade, 1792 AD–1794 AD.',
       },
       {
-        title: 'Divorce in France',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Divorce_in_France',
+        title: 'Dechristianization of France during the French Revolution',
+        source:
+          'Wikipedia, https://en.wikipedia.org/wiki/Dechristianization_of_France_during_the_French_Revolution',
         read: '2026-12-21',
         note: 'Backs the context of Revolutionary laws on marriage and the decade, 1792 AD–1794 AD.',
       },
@@ -532,17 +493,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.1',
-          by: 'Uriah Smith',
-          text: 'On the circular shield is the cotton gin, which in its first rude form, by Whitney, in 1793, lifted cotton culture into one of the great industries of the world.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.1',
+        names: 'cotton gin',
+        text: 'On the circular shield is the cotton gin, which in its first rude form, by Whitney, in 1793, lifted cotton culture into one of the great industries of the world.',
       },
     ],
     context:
@@ -581,31 +534,20 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 268.3',
-          by: 'Uriah Smith',
-          text: '“Hebert, Chaumette, and their associates appeared at the bar, and declared that God did not exist.” — Alison, Vol. I, p. 150.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:37',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 268.3',
+        names: 'Hebert',
+        text: '“Hebert, Chaumette, and their associates appeared at the bar, and declared that God did not exist.” — Alison, Vol. I, p. 150.',
         cites: 'Smith’s',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 268.8',
-          by: 'Uriah Smith',
-          text: 'In 1794 the worship of the Goddess of Reason was introduced, and is thus described by the historian: —',
-        },
-        prophecy: {
-          verse: 'Daniel 11:38',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 268.4',
+        names: 'Monvel',
+        text: 'But the crowning blasphemy, if these orgies of hell admit of degrees, remained to be performed by the comedian Monvel, who, as a priest of Illuminism, said: —',
+      },
+      {
+        ref: 'DAR 268.8',
+        names: 'Goddess of Reason',
+        text: 'In 1794 the worship of the Goddess of Reason was introduced, and is thus described by the historian: —',
         dated: {
           words: '1794',
           year: {
@@ -615,103 +557,136 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 271.4',
-          by: 'Uriah Smith',
-          text: 'of the idol set up in the person of the Goddess of Reason, and regulated by a heathen ritual which had been enacted by',
-        },
-        prophecy: {
-          verse: 'Daniel 11:39',
-          symbol: 'The king that does according to his will',
-          links: [],
+        ref: 'DAR 269.1',
+        names: 'Goddess of Reason',
+        text: 'their future worship, a vailed female whom they termed the Goddess of Reason.',
+        cites: 'Scott’s',
+      },
+      {
+        ref: 'DAR 270.1',
+        names: 'Chaumette',
+        text: 'In introducing the worship of Reason, in 1794, Chaumette said: —',
+      },
+      {
+        ref: 'DAR 270.2',
+        names: 'There the French will celebrate their true',
+        text: 'There the French will celebrate their true worship — that of Liberty and Reason.',
+        shares: ['france'],
+        cites: 'Scott’s',
+      },
+      {
+        ref: 'DAR 270.3',
+        names: 'Chaumette',
+        text: '“A vailed female, arrayed in blue drapery, was brought into the convention; and Chaumette, taking her by the hand, —',
+      },
+      {
+        ref: 'DAR 270.4',
+        names: 'Vail of Reason',
+        text: 'Fall before the august Senate of Freedom, Vail of Reason.’',
+      },
+      {
+        ref: 'DAR 270.5',
+        names: 'Madame Millard',
+        text: '“At the same time the goddess appeared, personified by a celebrated beauty, Madame Millard, of the opera, known in more than one character to most of the convention.',
+      },
+      {
+        ref: 'DAR 270.6',
+        names: 'Vive la Raison',
+        text: 'of the museum entered the hall of the municipality, exclaiming: ‘Vive la Raison!’ and carrying on the top of a pole the half-burned remains',
+      },
+      {
+        ref: 'DAR 271.1',
+        names: 'this was a strange god',
+        text: 'Truly, this was a strange god, whom the fathers of that generation knew not.',
+      },
+      {
+        ref: 'DAR 271.2',
+        names: 'There the French will celebrate their true',
+        text: 'There the French will celebrate their true worship, — that of Liberty and Reason.',
+        shares: ['france'],
+        cites: 'Thiers’s',
+      },
+      {
+        ref: 'DAR 271.4',
+        names: 'Goddess of Reason',
+        text: 'of the idol set up in the person of the Goddess of Reason, and regulated by a heathen ritual which had been enacted by',
+      },
+      {
+        ref: 'DAR 272.3',
+        names: 'heathen ritual was abolished',
+        text: 'As the nation began to come to itself, a more rational religion was demanded, and the heathen ritual was abolished.',
+      },
+      {
+        ref: 'DAR 501.2',
+        names: 'Goddess of Reason',
+        text: 'The Goddess of Reason, in the person of a vile woman, was set up, and publicly worshiped.',
+      },
+      {
+        ref: 'DAR 734.1',
+        names: 'Goddess of Reason',
+        text: 'The Deity was banished from the universe, and an imaginary phantom, under the name of the Goddess of Reason, substituted in his place.',
+      },
+      {
+        ref: 'DAR 734.7',
+        names: 'Goddess of Reason',
+        text: 'his place men set up a lewd woman as the Goddess of Reason, and the object of their highest adoration, it was a natural',
+      },
+      {
+        ref: 'SDP 241.1',
+        names: 'there was no God',
+        text: 'which, by the decree of her legislative assembly, pronounced that there was no God, and of which the entire population of the capital, and',
+      },
+      {
+        ref: 'SDP 241.2',
+        names: 'worship of the human intellect',
+        text: 'Still further quotations from the history of those times will show how completely God was rejected, and the worship of the human intellect was substituted.',
+      },
+      {
+        ref: 'SDP 241.3',
+        names: 'Goddess of Reason',
+        text: 'Liberty, and escorting a veiled female, whom they termed the ‘Goddess of Reason.’” On unveiling the creature, she was found',
+      },
+      {
+        ref: 'SDP 242.1',
+        names: 'exalt reason above God',
+        text: 'Men to-day exalt reason above God; they deign to give private interpretation to the divine Word; they offer all sorts of theories contradictory to',
+      },
+      {
+        ref: 'SDP 242.2',
+        names: 'Goddess of Reason',
+        text: 'Having enthroned the “Goddess of Reason,” France passed laws which clearly reveal the result of such worship.',
+      },
+      {
+        ref: 'SDP 242.3',
+        names: 'Goddess of Reason',
+        text: 'authority refuse to worship Jehovah, choosing rather to exalt the “Goddess of Reason.”',
+      },
+      {
+        ref: 'SDP 244.2',
+        names: 'Goddess of Reason',
+        text: '245 in the religious ceremonies which attended the formal restoration of the old system of worship where the Goddess of Reason had been enthroned with atheistic orgies.”',
+      },
+      {
+        ref: 'SSP 201.1',
+        names: 'Goddess of Reason',
+        text: 'The decree prohibiting the Bible, changing the week, and establishing the worship of the “Goddess of Reason,” was issued in 1793.',
+        dated: {
+          words: '1793',
+          year: {
+            year: 1793,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 501.2',
-          by: 'Uriah Smith',
-          text: 'The Goddess of Reason, in the person of a vile woman, was set up, and publicly worshiped.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:7',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'SSP 203.1',
+        names: 'Goddess of Reason',
+        text: 'Education which leaves out God, is putting the government into the hands of statesmen who will eventually exalt the Goddess of Reason.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 734.1',
-          by: 'Uriah Smith',
-          text: 'The Deity was banished from the universe, and an imaginary phantom, under the name of the Goddess of Reason, substituted in his place.',
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 241.3',
-          by: 'S. N. Haskell',
-          text: 'Liberty, and escorting a veiled female, whom they termed the ‘Goddess of Reason.’” On unveiling the creature, she was found Margin37.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:37',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 242.2',
-          by: 'S. N. Haskell',
-          text: 'Having enthroned the “Goddess of Reason,” France passed laws which clearly reveal the result of such worship.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 201.1',
-          by: 'S. N. Haskell',
-          text: 'France is the only nation that ever openly denied the existence of the Deity, and set up a worship recognizing no other ruler than the “Goddess of Reason.”',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 203.1',
-          by: 'S. N. Haskell',
-          text: 'Education which leaves out God, is putting the government into the hands of statesmen who will eventually exalt the Goddess of Reason.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:9',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 164.1',
-          by: 'Josiah Litch',
-          text: 'A discourse was pronounced, November 6th, 1792, by Dupont, upon atheism, which was applauded by the Convention; and November, 1793, it was set forth',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'PSC 164.1',
+        names: 'Dupont',
+        text: 'A discourse was pronounced, November 6th, 1792, by Dupont, upon atheism, which was applauded by the Convention; and November, 1793, it was set forth',
       },
     ],
     context:
@@ -729,67 +704,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           'Wikipedia, https://en.wikipedia.org/wiki/Dechristianization_of_France_during_the_French_Revolution',
         read: '2026-12-21',
         note: 'Backs the context of Worship of Reason in Notre Dame, 1793 AD–1794 AD.',
-      },
-      {
-        title: 'Cult of Reason',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Cult-of-Reason',
-        read: '2026-12-21',
-        note: 'Backs the context of Worship of Reason in Notre Dame, 1793 AD–1794 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
-    id: 'directory',
-    name: 'The Directory',
-    kind: 'reign',
-    when: {
-      from: {
-        year: 1795,
-        era: 'AD',
-      },
-      to: {
-        year: 1799,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 274.3',
-          by: 'Uriah Smith',
-          text: 'The Directory desired Bonaparte to undertake at once a descent upon England; but he saw that no direct operations of that kind could be',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 131.1',
-          by: 'S. N. Haskell',
-          text: 'Only through the wisest management, a socialistic Directory was avoided.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-    ],
-    context:
-      'The Directory was the government of France from 1795 to 1799, five directors chosen by the legislature. Corrupt and unstable, it depended on the army, sent Bonaparte to Italy in 1796 and to Egypt in 1798, and occupied Rome. Bonaparte overthrew it in the coup of 18 Brumaire, November 1799.',
-    references: [
-      {
-        title: 'French Directory',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/French_Directory',
-        read: '2026-12-21',
-        note: 'Backs the context of The Directory, 1795 AD–1799 AD.',
       },
     ],
     differs: [],
@@ -811,86 +725,44 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 594.3',
-          by: 'Uriah Smith',
-          text: 'Dr. Joseph Wolff traveled in Arabia Felix, through the region inhabited by the descendants of Hobab, Moses’ father-in-law.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 594.3',
+        names: 'Joseph Wolff',
+        text: 'Dr. Joseph Wolff traveled in Arabia Felix, through the region inhabited by the descendants of Hobab, Moses’ father-in-law.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 648.6',
-          by: 'Uriah Smith',
-          text: 'The millions of Mohammedans of Persia, Afghanistan, Toorkistan, and India will rush to the field of conquest in behalf of their religion.',
-        },
-        prophecy: {
-          verse: 'Revelation 16:12',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 594.4',
+        names: 'Yemen',
+        text: 'In Yemen, I spent six days with the Rechabites.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 77.2',
-          by: 'S. N. Haskell',
-          text: 'Three years after Miller was convinced of the near coming of Christ, that is, in 1821, Joseph Wolff, known as the “missionary to Asia,” began to give the same message.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 595.3',
+        names: 'Joseph Wolff',
+        text: 'are now laboring in Asia and Africa, are millenarians; and Joseph Wolff, D. D., according to his journals, between the years 1821 and 1845',
+        cites: 'Scott',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 185.1',
-          by: 'S. N. Haskell',
-          text: 'William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden, where the laws prohibited adults from giving',
-        },
-        prophecy: {
-          verse: 'Revelation 10',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
+        ref: 'DAR 648.6',
+        names: 'Toorkistan',
+        text: 'The millions of Mohammedans of Persia, Afghanistan, Toorkistan, and India will rush to the field of conquest in behalf of their religion.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 254.1',
-          by: 'S. N. Haskell',
-          text: 'Miller, in America, Edward Irving, in England, Joseph Wolff, in Asia, with hundreds of colaborers, heralded to the world the glad news of the Saviour’s return.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
+        ref: 'SSP 77.2',
+        names: 'Joseph Wolff',
+        text: 'Three years after Miller was convinced of the near coming of Christ, that is, in 1821, Joseph Wolff, known as the “missionary to Asia,” began to give the same message.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 291.2',
-          by: 'Alexander Keith',
-          text: 'disorder and despair of the night, the various tribes of Yemen and Damascus, of Africa and Spain, were provoked to turn their arms against',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SSP 185.1',
+        names: 'Joseph Wolff',
+        text: 'William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden, where the laws prohibited adults from giving',
+      },
+      {
+        ref: 'SSP 254.1',
+        names: 'Joseph Wolff',
+        text: 'Miller, in America, Edward Irving, in England, Joseph Wolff, in Asia, with hundreds of colaborers, heralded to the world the glad news of the Saviour’s return.',
       },
     ],
     context:
-      'Joseph Wolff was born a Jew in Bavaria, became a Catholic and then an Anglican, and travelled as a missionary through Palestine, Persia, Central Asia, India, Abyssinia and Yemen between 1821 and 1845, preaching to Jews and Muslims that Christ would return soon, which he dated about 1847. In 1843-1845 he went to Bokhara to seek two British officers, Stoddart and Conolly, held by its emir, learned they had been beheaded, and barely escaped the same fate. He later served as a parish priest in Somerset.',
+      "Joseph Wolff was born a rabbi's son at Weilersbach in Germany, became a Catholic and then an Anglican, and travelled as a missionary through Palestine, Persia, Central Asia, India and Yemen between the 1820s and 1845, preaching that Christ would return soon, which he dated about 1847. In 1843-1845 he went to Bokhara to seek two British officers, Stoddart and Conolly, held by its emir, learned they had been beheaded, and barely escaped the same fate. He later served as a parish priest in Somerset.",
     references: [
       {
         title: 'Joseph Wolff',
@@ -898,11 +770,49 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Joseph Wolff, 1795 AD–1862 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'directory',
+    name: 'The Directory',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1795,
+        era: 'AD',
+      },
+      to: {
+        year: 1799,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
       {
-        title: 'Joseph Wolff',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Joseph-Wolff',
+        ref: 'DAR 274.3',
+        names: 'Directory',
+        text: 'The Directory desired Bonaparte to undertake at once a descent upon England; but he saw that no direct operations of that kind could be',
+      },
+      {
+        ref: 'DAR 274.4',
+        names: 'Directory',
+        text: 'the Ganges itself, he had no difficulty in persuading the Directory that Egypt was the vulnerable point through which to strike at England by',
+      },
+      {
+        ref: 'DAR 275.1',
+        names: 'Directory',
+        text: 'On the 5th of March following, Bonaparte received the decree of the Directory relative to the expedition against Egypt.',
+      },
+    ],
+    context:
+      'The Directory was the government of France from 1795 to 1799, five directors chosen by the legislature. Corrupt and unstable, it depended on the army, sent Bonaparte to Italy in 1796 and to Egypt in 1798, and occupied Rome. Bonaparte overthrew it in the coup of 18 Brumaire, November 1799.',
+    references: [
+      {
+        title: 'French Directory',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/French_Directory',
         read: '2026-12-21',
-        note: 'Backs the context of Joseph Wolff, 1795 AD–1862 AD.',
+        note: 'Backs the context of The Directory, 1795 AD–1799 AD.',
       },
     ],
     differs: [],
@@ -924,21 +834,13 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 244.1',
-          by: 'S. N. Haskell',
-          text: 'He defeated the Austrians and captured Milan; he forced the pope, and various cities of Italy, to purchase peace by giving up their art collections.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 244.1',
+        names: 'art collections',
+        text: 'He defeated the Austrians and captured Milan; he forced the pope, and various cities of Italy, to purchase peace by giving up their art collections.',
       },
     ],
     context:
-      'In 1796-1797 the young general Napoleon Bonaparte defeated the Austrians and Piedmontese in a series of victories in northern Italy, at Lodi, Arcola and Rivoli. He set up a Cisalpine Republic in the north, forced the pope by the treaty of Tolentino in February 1797 to pay heavily and give up art treasures and the Legations, and sent famous works of art to Paris. By the treaty of Campo Formio in October 1797 Austria gave up its Belgian provinces to France and recognized the new republic, receiving Venice in return.',
+      'In 1796-1797 the young general Napoleon Bonaparte defeated the Austrians and Piedmontese in a series of victories in northern Italy, at Lodi, Arcole and Rivoli. He set up a Cisalpine Republic in the north, forced the pope by the treaty of Tolentino in February 1797 to pay heavily and give up art treasures and the Legations, and sent famous works of art to Paris. By the treaty of Campo Formio in October 1797 Austria gave up the Austrian Netherlands to France and recognized the new republic, receiving Venice in return.',
     references: [
       {
         title: 'Italian campaigns of the French Revolutionary Wars',
@@ -976,17 +878,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 141.1',
-          by: 'Uriah Smith',
-          text: 'For 538 + 1260 = 1798; and in the year 1798, Berthier, with a French army, entered Rome, proclaimed a republic, took the pope prisoner, and for a time abolished the papacy.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 141.1',
+        names: '1798',
+        text: 'For 538 + 1260 = 1798; and in the year 1798, Berthier, with a French army, entered Rome, proclaimed a republic, took the pope prisoner, and for a time abolished the papacy.',
         dated: {
           words: '1798',
           year: {
@@ -996,30 +890,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 144.1',
-          by: 'Uriah Smith',
-          text: 'Commencing in 1798, where the first great blow fell upon the papacy, what have been the chief characteristics of its history?',
-        },
-        prophecy: {
-          verse: 'Daniel 7:27',
-          symbol: 'The judgment and the kingdom given to the saints',
-          links: [],
-        },
+        ref: 'DAR 142.1',
+        names: '1798',
+        text: 'into his hand for 1260 years, bringing us down to 1798, verse 26 declares: “But the judgment shall sit, and they shall take away',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 264.2',
-          by: 'Uriah Smith',
-          text: 'application is correct, the time of the end commenced in 1798; for there, as already noticed, the papacy was overthrown by the French, and',
-        },
-        prophecy: {
-          verse: 'Daniel 11:35',
-          symbol: 'They that understand shall fall by the sword',
-          links: ['little-horn-papal', '1260'],
-        },
+        ref: 'DAR 144.1',
+        names: '1798',
+        text: 'Commencing in 1798, where the first great blow fell upon the papacy, what have been the chief characteristics of its history?',
+      },
+      {
+        ref: 'DAR 264.2',
+        names: '1798',
+        text: 'application is correct, the time of the end commenced in 1798; for there, as already noticed, the papacy was overthrown by the French, and',
         dated: {
           words: '1798',
           year: {
@@ -1029,30 +912,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 273.4',
-          by: 'Uriah Smith',
-          text: 'up between Egypt and France, and Turkey and France, in 1798, which year, as we have seen, marked the beginning of the time of',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 305.3',
-          by: 'Uriah Smith',
-          text: 'The time of the end, as has already been shown, commenced in 1798.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 273.5',
+        names: '1798',
+        text: 'evidence that the time of the end commenced 274 in 1798; and no reader of history need be informed that in that very year',
         dated: {
           words: '1798',
           year: {
@@ -1062,30 +924,55 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 313.2',
-          by: 'Uriah Smith',
-          text: 'Counting back, then, 1290 years from 1798, we have the year 508, where it has been shown that paganism was taken away, thirty years',
-        },
-        prophecy: {
-          verse: 'Daniel 12:11',
-          symbol: 'The 1290 and 1335 days',
-          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        ref: 'DAR 274.3',
+        names: '1798',
+        text: 'The beginning of the year 1798 found France indulging in immense projects against the English.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 358.5',
-          by: 'Uriah Smith',
-          text: 'its supremacy, or from A. D. 538 to A. D. 1798.',
+        ref: 'DAR 275.1',
+        names: '1798',
+        text: 'time of the end, occurred on the 10th of February, 1798, when Rome fell into the hands of Berthier, the general of the French.',
+      },
+      {
+        ref: 'DAR 275.2',
+        names: '1798',
+        text: 'the end;” which is another conclusive proof that the year 1798 is the year which begins that period; and all of which is a',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 2:18',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
+      },
+      {
+        ref: 'DAR 305.3',
+        names: '1798',
+        text: 'The time of the end, as has already been shown, commenced in 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
+      },
+      {
+        ref: 'DAR 313.2',
+        names: '1798',
+        text: 'Counting back, then, 1290 years from 1798, we have the year 508, where it has been shown that paganism was taken away, thirty years',
+      },
+      {
+        ref: 'DAR 358.5',
+        names: '1798',
+        text: 'its supremacy, or from A. D. 538 to A. D. 1798.',
         dated: {
           words: 'A. D. 1798',
           year: {
@@ -1095,17 +982,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 363.2',
-          by: 'Uriah Smith',
-          text: 'If the dates of the preceding churches have been correctly fixed, the period covered by the church of Sardis must commence about the year 1798.',
-        },
-        prophecy: {
-          verse: 'Revelation 3:1',
-          symbol: 'The church of Sardis',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 363.2',
+        names: '1798',
+        text: 'If the dates of the preceding churches have been correctly fixed, the period covered by the church of Sardis must commence about the year 1798.',
         dated: {
           words: '1798',
           year: {
@@ -1115,17 +994,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 421.6',
-          by: 'Uriah Smith',
-          text: 'Let it be noticed that this darkness also falls within the 422 time specified in the prophecy for the occurrence of this sign; namely, between the years 1755 and 1798.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 421.6',
+        names: '1798',
+        text: 'Let it be noticed that this darkness also falls within the 422 time specified in the prophecy for the occurrence of this sign; namely, between the years 1755 and 1798.',
         dated: {
           words: '1798',
           year: {
@@ -1135,17 +1006,72 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 489.1',
-          by: 'Uriah Smith',
-          text: 'It ended A. D. 1798, where the 1260 years of papal rule expired.',
+        ref: 'DAR 425.2',
+        names: '1798',
+        text: 'The days, commencing in A. D. 538, ended in 1798; but before they ended, the spirit of persecution had been restrained by the Reformation',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 10:1',
-          symbol: 'The angel with the little book',
-          links: [],
+      },
+      {
+        ref: 'DAR 428.3',
+        names: '1798',
+        text: 'days of papal supremacy, the 1260 years, from 538 to 1798; the tribulation is the oppression of Christians by the Catholic power till restrained',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
+      },
+      {
+        ref: 'DAR 429.1',
+        names: '1798',
+        text: 'Between this point and the end of the papal period in 1798, the sun was to be darkened as a sign of the end.',
+      },
+      {
+        ref: 'DAR 430.2',
+        names: '1798',
+        text: 'also should have fallen within those days, or previous to 1798, as this event is immediately connected by the word and to the signs',
+      },
+      {
+        ref: 'DAR 431.1',
+        names: '1798',
+        text: 'date by which “those days” are limited, that is, before 1798, where the 1260 days, or years, terminated?',
+      },
+      {
+        ref: 'DAR 431.2',
+        names: '1798',
+        text: 'The moon even might have been darkened this side of 1798 without vitiating the prophecy in the least degree.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 432.1',
+        names: '1798',
+        text: 'all the other events should also have taken place before 1798; for they are all connected in the same way.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 489.1',
+        names: '1798',
+        text: 'It ended A. D. 1798, where the 1260 years of papal rule expired.',
         dated: {
           words: 'A. D. 1798',
           year: {
@@ -1155,17 +1081,21 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 500.6',
-          by: 'Uriah Smith',
-          text: 'days, or years, would bring us down to A. D. 1798.',
+        ref: 'DAR 490.1',
+        names: '1798',
+        text: 'supremacy, which, as already noticed, continued 1260 years, ending in 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 11:7',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+      },
+      {
+        ref: 'DAR 500.6',
+        names: '1798',
+        text: 'days, or years, would bring us down to A. D. 1798.',
         dated: {
           words: 'A. D. 1798',
           year: {
@@ -1175,17 +1105,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 513.2',
-          by: 'Uriah Smith',
-          text: 'years, which marked the end of the papal supremacy in 1798.',
-        },
-        prophecy: {
-          verse: 'Revelation 12:7',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 513.2',
+        names: '1798',
+        text: 'years, which marked the end of the papal supremacy in 1798.',
         dated: {
           words: '1798',
           year: {
@@ -1195,17 +1117,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 524.8',
-          by: 'Uriah Smith',
-          text: 'Both these specifications were fulfilled in the captivity and exile of the pope, and the temporary overthrow of the papacy by France in 1798.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:1',
-          symbol: 'The beast from the sea',
-          links: ['sea-beast'],
-        },
+        ref: 'DAR 524.8',
+        names: 'captivity and exile of the pope',
+        text: 'Both these specifications were fulfilled in the captivity and exile of the pope, and the temporary overthrow of the papacy by France in 1798.',
+      },
+      {
+        ref: 'DAR 525.3',
+        names: '1798',
+        text: 'It was inflicted when the pope was taken prisoner by Berthier, the French general, and the papal government was for a time abolished, in 1798.',
         dated: {
           words: '1798',
           year: {
@@ -1215,69 +1134,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 529.8',
-          by: 'Uriah Smith',
-          text: 'the temporary overthrow of the popedom by the French in 1798, then we have the time definitely specified when we are to look for',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 527.1',
+        names: '1798',
+        text: 'verse 10 we are again referred to the events of 1798, when that power that had for 1260 years led the saints of God',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 13.2',
-          by: 'S. N. Haskell',
-          text: 'It began in 1798, and though “none of the wicked shall understand,” yet “the wise shall understand.”',
-        },
-        prophecy: {
-          verse: 'Daniel 1',
-          symbol: "Daniel's captivity in Babylon",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 97.1',
-          by: 'S. N. Haskell',
-          text: 'It continued until 1798, when his dominion was taken away.',
-        },
-        prophecy: {
-          verse: 'Daniel 7',
-          symbol: 'The four beasts',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 242.3',
-          by: 'S. N. Haskell',
-          text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 245.3',
-          by: 'S. N. Haskell',
-          text: 'At the time of the end (1798) the kings of the north and the south again contended.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 529.8',
+        names: '1798',
+        text: 'The power represented by this symbol must, then, be some power which in 1798 stood in this position before the world.',
         dated: {
           words: '1798',
           year: {
@@ -1287,17 +1151,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 263.2',
-          by: 'S. N. Haskell',
-          text: '264 half” ended in 1798.',
-        },
-        prophecy: {
-          verse: 'Daniel 12',
-          symbol: 'The time of the end and the 1290 and 1335 days',
-          links: [],
-        },
+        ref: 'DAR 531.4',
+        names: '1798',
+        text: 'argument on chronology, our gaze is fixed to the year 1798; and the power symbolized was then a youthful power, according to the present',
         dated: {
           words: '1798',
           year: {
@@ -1307,30 +1163,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 65.1',
-          by: 'S. N. Haskell',
-          text: 'The civil power of the papacy was broken in 1798, when Pope Pius VI. was taken prisoner by the French; but the influence continues.',
-        },
-        prophecy: {
-          verse: 'Revelation 2:21',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 120.1',
-          by: 'S. N. Haskell',
-          text: 'd., and continued twelve hundred and sixty years, or until 1798.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 532.2',
+        names: '1798',
+        text: 'time when it was temporarily overthrown by the French in 1798.',
         dated: {
           words: '1798',
           year: {
@@ -1340,17 +1175,118 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 195.2',
-          by: 'S. N. Haskell',
-          text: 'This power was established in Rome in 538 a. d. on the ruins of the Western Empire, and continued until 1798 a. d.',
+        ref: 'DAR 537.1',
+        names: '1798',
+        text: 'Thus are we brought to the year 1798, when this government is introduced into prophecy.',
+      },
+      {
+        ref: 'DAR 540.3',
+        names: '1798',
+        text: 'That it must be seen assuming a position of prominence and influence about the year 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
+      },
+      {
+        ref: 'DAR 540.9',
+        names: '1798',
+        text: 'That it must perform its work in the present century, or this side of 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
         },
+      },
+      {
+        ref: 'SDP 13.2',
+        names: '1798',
+        text: 'It began in 1798, and though “none of the wicked shall understand,” yet “the wise shall understand.”',
+      },
+      {
+        ref: 'SDP 97.1',
+        names: '1798',
+        text: 'It continued until 1798, when his dominion was taken away.',
+      },
+      {
+        ref: 'SDP 244.2',
+        names: 'Berthier',
+        text: 'It was Berthier, who in 1798 made the pope a prisoner, thus fulfilling the prophecy concerning the 1260 years of papal supremacy.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SDP 245.3',
+        names: '1798',
+        text: 'At the time of the end (1798) the kings of the north and the south again contended.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SDP 263.2',
+        names: '1798',
+        text: '264 half” ended in 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SDP 264.2',
+        names: '1798',
+        text: 'hundred and ninety days” until the time of the end, 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 65.1',
+        names: '1798',
+        text: 'The civil power of the papacy was broken in 1798, when Pope Pius VI. was taken prisoner by the French; but the influence continues.',
+      },
+      {
+        ref: 'SSP 73',
+        names: '1798',
+        text: 'A. D100.323.538.1798.1833.1844.',
+      },
+      {
+        ref: 'SSP 120.1',
+        names: '1798',
+        text: 'd., and continued twelve hundred and sixty years, or until 1798.',
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 195.2',
+        names: '1798',
+        text: 'This power was established in Rome in 538 a. d. on the ruins of the Western Empire, and continued until 1798 a. d.',
         dated: {
           words: '1798 a. d.',
           year: {
@@ -1360,17 +1296,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 203.1',
-          by: 'S. N. Haskell',
-          text: 'The Revolution of 1798 is spoken of as “a great earthquake,” in which the “tenth part of the city fell.”',
-        },
-        prophecy: {
-          verse: 'Revelation 11:9',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'SSP 232.1',
+        names: '1798',
+        text: 'conscience sake was in Seville, Spain, in 1776; and in 1798, the closing year of the forty and two months, Pope Pius VI, the',
+      },
+      {
+        ref: 'SSP 234.2',
+        names: 'led into captivity',
+        text: 'It was at the time the papal power was being led into captivity, that the prophet saw this new power “coming up.”',
+      },
+      {
+        ref: 'SSP 247.1',
+        names: '1798',
+        text: 'Between 1798 and the close of time, the wound of the beast is fully healed, and he renews his work of oppression through the powers of the earth.',
         dated: {
           words: '1798',
           year: {
@@ -1380,63 +1318,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 232.1',
-          by: 'S. N. Haskell',
-          text: 'conscience sake was in Seville, Spain, in 1776; and in 1798, the closing year of the forty and two months, Pope Pius VI, the',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 307.1',
+        names: '1798',
+        text: 'The wounding of the head of the beast in 1798, the beginning of the time of the end, dethroned the woman for a time',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 247.1',
-          by: 'S. N. Haskell',
-          text: 'Between 1798 and the close of time, the wound of the beast is fully healed, and he renews his work of oppression through the powers of the earth.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
-        dated: {
-          words: '1798',
-          year: {
-            year: 1798,
-            era: 'AD',
-          },
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 307.1',
-          by: 'S. N. Haskell',
-          text: 'The wounding of the head of the beast in 1798, the beginning of the time of the end, dethroned the woman for a time',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 167.1',
-          by: 'Josiah Litch',
-          text: 'In 1798, Rome was taken by the French, the pope deposed, and carried away captive to France, where he died in exile the next year.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'PSC 167.1',
+        names: '1798',
+        text: 'In 1798, Rome was taken by the French, the pope deposed, and carried away captive to France, where he died in exile the next year.',
       },
     ],
     context:
@@ -1481,109 +1370,50 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 72.3',
-          by: 'Uriah Smith',
-          text: 'The following illustration from Dr. Nelson’s “Cause and Cure of Infidelity,” pp. 374, 375, will set this matter in a clear light: —',
-        },
-        prophecy: {
-          verse: 'Daniel 2:44',
-          symbol: 'The stone cut out without hands',
-          links: ['stone-kingdom'],
-        },
+        ref: 'DAR 273.5',
+        names: 'a state of open hostility between France and Egypt',
+        text: 'of history need be informed that in that very year a state of open hostility between France and Egypt was inaugurated.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.4',
-          by: 'Uriah Smith',
-          text: 'He was a most luxurious and vicious prince, but was at length roused at the prospect of an invasion of Egypt by Antiochus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:11',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 274.1',
-          by: 'Uriah Smith',
-          text: 'but merely to deliver it from the domination of the Mamelukes, and to revenge the outrages which they had committed against France.” — Thiers’s',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 274.1',
+        names: 'Mamelukes',
+        text: 'but merely to deliver it from the domination of the Mamelukes, and to revenge the outrages which they had committed against France.” — Thiers’s',
         cites: 'Thiers’s',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 279.2',
-          by: 'Uriah Smith',
-          text: 'On the retreat of the French to Egypt, a Turkish fleet landed 18,000 men at Aboukir.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:42',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 274.2',
+        names: 'Mamelukes',
+        text: 'Again the historian says: “Besides, he [Bonaparte] had strong reasons to urge against them [the Mamelukes]; for they had never ceased to ill-treat the French.” — Id., p. 273.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.3',
-          by: 'S. N. Haskell',
-          text: 'ease, but he was aroused by the prospects of an invasion of Egypt, his own throne being threatened by Antiochus Magnus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 274.4',
+        names: 'Egyptian campaign',
+        text: 'Hence, on the pretext above mentioned, the Egyptian campaign was undertaken.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 244.1',
-          by: 'S. N. Haskell',
-          text: 'He conducted an expedition to Egypt, hoping to gain control of the eastern Mediterranean.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 275.1',
+        names: 'Murad Bey',
+        text: 'Murad Bey lost all his cannon, 400 camels, and 3000 men.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 275.2',
-          by: 'Alexander Keith',
-          text: 'ed with impunity the innumerable channels of the Delta, and explored the long valley of the Nile, from the pyramids of Memphis to the confines of Ethiopia.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'DAR 275.2',
+        names: 'Nelson',
+        text: 'of communication with France, was destroyed by the English under Nelson at Aboukir; and on September 2 of this same year, 1798, the sultan',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 314.3',
-          by: 'Alexander Keith',
-          text: 'been defended only by her feeble offspring ; but the Mamelukes had breathed in their infancy the keenness of a Scythian air; equal in',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'DAR 279.2',
+        names: 'Aboukir',
+        text: 'On the retreat of the French to Egypt, a Turkish fleet landed 18,000 men at Aboukir.',
+      },
+      {
+        ref: 'DAR 279.3',
+        names: 'Aboukir',
+        text: 'March 13, 1801, an English fleet disembarked a body of troops at Aboukir.',
+      },
+      {
+        ref: 'SDP 244.1',
+        names: 'expedition to Egypt',
+        text: 'He conducted an expedition to Egypt, hoping to gain control of the eastern Mediterranean.',
       },
     ],
     context:
@@ -1598,12 +1428,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Battle of the Nile',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_the_Nile',
-        read: '2026-12-21',
-        note: "Backs the context of Napoleon's campaign in Egypt, 1798 AD–1799 AD.",
-      },
-      {
-        title: 'Egyptian campaign',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Egyptian-campaign',
         read: '2026-12-21',
         note: "Backs the context of Napoleon's campaign in Egypt, 1798 AD–1799 AD.",
       },
@@ -1627,205 +1451,148 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 66.2',
-          by: 'Uriah Smith',
-          text: 'Napoleon tried it.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:43',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
+        ref: 'DAR 66.2',
+        names: 'Napoleon',
+        text: 'Napoleon tried it.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 265.3',
-          by: 'Uriah Smith',
-          text: 'superstition had represented as reigning over boundless space.” — Scott’s Napoleon, Vol. I, p. 172.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:36',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
-        cites: 'Scott’s',
+        ref: 'DAR 67.2',
+        names: 'Napoleon',
+        text: 'And the most signal instance of it which history has recorded in our own day, is in the case of Napoleon.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 267.1',
-          by: 'Uriah Smith',
-          text: 'These antireligious and antisocial regulations did not answer the purpose of the frantic and inconsiderate zealots by whom they had been urged forward.” — Scott’s Napoleon, Vol. I, p. 173.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:37',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
-        cites: 'Newton',
+        ref: 'DAR 271.4',
+        names: 'Napoleon',
+        text: 'the French people, continued in force till the appointment of Napoleon to the provisional consulate of France in 1799.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 269.1',
-          by: 'Uriah Smith',
-          text: 'all the hights of the Revolution.” — Scott’s Life of Napoleon.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:38',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
-        cites: 'Scott’s',
+        ref: 'DAR 272.4',
+        names: 'Napoleon',
+        text: 'for Christian worship; and of this the credit was wholly Napoleon’s, who had to contend with the philosophic prejudices of almost all his colleagues.',
+        cites: 'Alison, Vol. IV, p',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 271.4',
-          by: 'Uriah Smith',
-          text: 'the French people, continued in force till the appointment of Napoleon to the provisional consulate of France in 1799.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:39',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 273.1',
+        names: 'Bonaparte',
+        text: 'Out of its ruins rose Bonaparte, to guide the tumult to his own elevation, place himself at the head of the French government, and',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 274.1',
-          by: 'Uriah Smith',
-          text: 'dreams of glory deliriously cherished in the ambitious brain of Napoleon Bonaparte, the historian will form his own opinion; but the French, or Bonaparte',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 274.1',
+        names: 'Napoleon',
+        text: 'dreams of glory deliriously cherished in the ambitious brain of Napoleon Bonaparte, the historian will form his own opinion; but the French, or Bonaparte',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 279.2',
-          by: 'Uriah Smith',
-          text: 'Napoleon immediately attacked the place, completely routing the Turks, and re-establishing his authority in Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:42',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 274.2',
+        names: 'Bonaparte',
+        text: 'Again the historian says: “Besides, he [Bonaparte] had strong reasons to urge against them [the Mamelukes]; for they had never ceased to ill-treat the French.” — Id., p. 273.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 286.1',
-          by: 'Uriah Smith',
-          text: 'Napoleon Bonaparte well understood the designs of Russia, and the importance of her contemplated movements.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 274.3',
+        names: 'Bonaparte',
+        text: 'The Directory desired Bonaparte to undertake at once a descent upon England; but he saw that no direct operations of that kind could be',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 309.2',
-          by: 'Uriah Smith',
-          text: 'man — the man sings and smiles.” — Le Petit Napoleon.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 274.4',
+        names: 'Bonaparte',
+        text: 'still broader visions of glory opened before the eyes of Bonaparte in those Eastern historic lands, covering not Egypt only, but Syria, Persia, Hindustan',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 241.1',
-          by: 'S. N. Haskell',
-          text: 'Scott, in the life of Napoleon, speaking of France in the year 1793, just a few years before the expiration of the allotted time',
-        },
-        prophecy: {
-          verse: 'Daniel 11:36',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 275.1',
+        names: 'Bonaparte',
+        text: 'On the 5th of March following, Bonaparte received the decree of the Directory relative to the expedition against Egypt.',
+      },
+      {
+        ref: 'DAR 275.2',
+        names: 'Napoleon',
+        text: 'At this juncture, however, the situation of Napoleon began to grow precarious.',
+      },
+      {
+        ref: 'DAR 276.1',
+        names: 'Napoleon',
+        text: 'Napoleon had crushed the armies of Egypt; he essayed to do the same thing with the armies of the sultan, who were menacing an attack from the side of Asia.',
+      },
+      {
+        ref: 'DAR 276.2',
+        names: 'Napoleon',
+        text: 'Napoleon was twice called away to save some French divisions from falling into the hands of the Mussulman hordes that filled the country.',
+      },
+      {
+        ref: 'DAR 276.3',
+        names: 'Napoleon',
+        text: 'Some apply the words to France, and endeavor to find a fulfillment in the career of Napoleon.',
+      },
+      {
+        ref: 'DAR 277.1',
+        names: 'Napoleon',
+        text: 'Respecting the application of this portion of the prophecy to Napoleon or to France under his leadership, so far as we are acquainted with',
+      },
+      {
+        ref: 'DAR 279.2',
+        names: 'Napoleon',
+        text: 'Napoleon immediately attacked the place, completely routing the Turks, and re-establishing his authority in Egypt.',
+      },
+      {
+        ref: 'DAR 286.1',
+        names: 'Napoleon',
+        text: 'Napoleon Bonaparte well understood the designs of Russia, and the importance of her contemplated movements.',
+      },
+      {
+        ref: 'DAR 287.1',
+        names: 'Bonaparte',
+        text: 'The words of Bonaparte, quoted above, in reference to the destruction of “the equilibrium of Europe,” reveal the motive which has induced the great',
+      },
+      {
+        ref: 'SDP 241.1',
+        names: 'Napoleon',
+        text: 'Scott, in the life of Napoleon, speaking of France in the year 1793, just a few years before the expiration of the allotted time',
         cites: 'Scott',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 243.1',
-          by: 'S. N. Haskell',
-          text: 'Complete overthrow stared France in the face until the control of affairs was assumed by the young military officer, Napoleon Bonaparte.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 243.1',
+        names: 'Napoleon',
+        text: 'Complete overthrow stared France in the face until the control of affairs was assumed by the young military officer, Napoleon Bonaparte.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 129.1',
-          by: 'S. N. Haskell',
-          text: 'From the days of Napoleon, France was divided in its opinions, and the desire for a representative government, was more than once made known.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'SDP 244.1',
+        names: 'Napoleon',
+        text: 'Then appeared Napoleon.',
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 29.1',
-          by: 'James White',
-          text: 'In our own days the Iron crown of Italy was on the head of another ‘emperor.’',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
-        },
+        ref: 'SDP 244.2',
+        names: 'Napoleon',
+        text: 'The reforms of Napoleon are worthy of notice.',
+      },
+      {
+        ref: 'SDP 245.1',
+        names: 'Napoleon',
+        text: 'The reforms of Napoleon, however, tended only toward a monarchy, and while the people pleaded for republicanism, the pride of the man overruled, and',
+      },
+      {
+        ref: 'SDP 247.2',
+        names: 'Napoleon',
+        text: 'The ambition of Napoleon to establish the authority of Europe in Egypt might have been the beginning of the last struggle between the north and the south.',
+      },
+      {
+        ref: 'SSP 129.1',
+        names: 'Napoleon',
+        text: 'From the days of Napoleon, France was divided in its opinions, and the desire for a representative government, was more than once made known.',
+      },
+      {
+        ref: 'SSTR 29.1',
+        names: 'Iron crown of Italy',
+        text: 'In our own days the Iron crown of Italy was on the head of another ‘emperor.’',
         cites: 'Justin',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 160.2',
-          by: 'Josiah Litch',
-          text: 'In our own days the iron crown of Italy was on the head of another ‘emperor.’',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
-        },
+        ref: 'PREX2 160.2',
+        names: 'iron crown of Italy',
+        text: 'In our own days the iron crown of Italy was on the head of another ‘emperor.’',
         cites: 'Justin',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 269.2',
-          by: 'Alexander Keith',
-          text: 'In our own days the iron crown of Italy was on the head of another “ emperor.”',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SOT1 269.2',
+        names: 'iron crown of Italy',
+        text: 'In our own days the iron crown of Italy was on the head of another “ emperor.”',
       },
     ],
     context:
@@ -1860,95 +1627,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 276.1',
-          by: 'Uriah Smith',
-          text: 'He first took the fort of El-Arish, in the desert, then Jaffa (the Joppa of the Bible), conquered the inhabitants of Naplous at Zeta',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 276.1',
+        names: 'El-Arish',
+        text: 'He first took the fort of El-Arish, in the desert, then Jaffa (the Joppa of the Bible), conquered the inhabitants of Naplous at Zeta',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 278.2',
-          by: 'Uriah Smith',
-          text: 'The facts just stated relative to the campaign of the French against Turkey, and the repulse of the former at St. Jean d’Acre, were drawn chiefly from the Encyclopedia Americana.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:41',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 278.2',
+        names: 'Acre',
+        text: 'The facts just stated relative to the campaign of the French against Turkey, and the repulse of the former at St. Jean d’Acre, were drawn chiefly from the Encyclopedia Americana.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 486.1',
-          by: 'Uriah Smith',
-          text: 'to the Lake of Tiberias together with the province of Acre, for life; he on his part to evacuate all other parts of the',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 60.1',
-          by: 'James White',
-          text: 'The London Morning Herald, ‘after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says:—“We (the allies) have conquered St. Jean d’Acre.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 191.4',
-          by: 'Josiah Litch',
-          text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says:—“We (the allies) have conquered St. Jean d’Acre.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'apec',
-          ref: 'APEC 118.2',
-          by: 'Josiah Litch',
-          text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says: “We (the allies) have conquered St. Jean d’Acre.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 317.2',
-          by: 'Alexander Keith',
-          text: 'In the year 1291, Acre was stormed and taken by the Mamelukes, and the Crusaders lost their last inch of ground in Palestine. “',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'DAR 278.3',
+        names: 'Acre',
+        text: 'war and the plague, the French retired from St. Jean d’Acre, and after a fatiguing march of twenty-six days re-entered Cairo in Egypt.',
       },
     ],
     context:
@@ -1986,17 +1677,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 279.2',
-          by: 'Uriah Smith',
-          text: 'command of the troops in Egypt was left with General Kleber, who, after a period of untiring activity for the benefit of the army',
-        },
-        prophecy: {
-          verse: 'Daniel 11:42',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 279.2',
+        names: 'Kleber',
+        text: 'command of the troops in Egypt was left with General Kleber, who, after a period of untiring activity for the benefit of the army',
+      },
+      {
+        ref: 'DAR 279.3',
+        names: 'Rosetta',
+        text: 'The 19th, Rosetta surrendered to the combined forces of the English and Turks.',
+      },
+      {
+        ref: 'DAR 282.2',
+        names: 'war against France in 1798-1801',
+        text: 'And what are the facts? — In the war against France in 1798-1801, England and Russia assisted the sultan.',
       },
     ],
     context:
@@ -2015,8 +1708,8 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of The French driven from Egypt, 1800 AD–1801 AD.',
       },
       {
-        title: 'Anglo-Ottoman siege of Alexandria',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Anglo-Ottoman_siege_of_Alexandria',
+        title: 'Siege of Alexandria (1801)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Alexandria_(1801)',
         read: '2026-12-21',
         note: 'Backs the context of The French driven from Egypt, 1800 AD–1801 AD.',
       },
@@ -2040,108 +1733,42 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 520.1',
-          by: 'Uriah Smith',
-          text: 'And I saw one of his heads as it were wounded to death; and his deadly wound was healed: and all the world wondered after the beast.',
+        ref: 'DAR 142.1',
+        names: 'In 1800 another pope was elected',
+        text: 'In 1800 another pope was elected; his palace and temporal dominion were restored, and every prerogative except, as Mr. Croly says, that of a',
+        dated: {
+          words: '1800',
+          year: {
+            year: 1800,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 13:1',
-          symbol: 'The beast from the sea',
-          links: ['sea-beast'],
-        },
+        cites: 'Croly',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 527.2',
-          by: 'Uriah Smith',
-          text: 'them which dwell therein to worship the first beast, whose deadly wound was healed.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 525.3',
+        names: 'deadly wound was healed',
+        text: 'Thus it is placed beyond controversy that it was none other than the papal head that was wounded to death, and his deadly wound was healed.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 245.1',
-          by: 'S. N. Haskell',
-          text: 'He was proclaimed emperor in 1804, and, in imitation of Charlemagne, he received a crown from Pope Pius VII in Notre Dame.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 548.6',
+        names: 'deadly wound was healed',
+        text: 'This power is designated as “the beast,” “the first beast,” “the beast which had the wound by a sword, and did live,” and “the beast whose deadly wound was healed.”',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 245.3',
-          by: 'S. N. Haskell',
-          text: 'And I saw one of his heads as it were wounded to death; and his deadly wound was healed: and all the world wondered after the beast.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'SDP 245.1',
+        names: 'Pius VII',
+        text: 'He was proclaimed emperor in 1804, and, in imitation of Charlemagne, he received a crown from Pope Pius VII in Notre Dame.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 229.1',
-          by: 'S. N. Haskell',
-          text: 'And I saw one of his heads as it were wounded to death; and his deadly wound was healed: and all the world wondered after the beast.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 232.1',
+        names: 'deadly wound was healed',
+        text: 'But the deadly wound was healed.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 240.1',
-          by: 'S. N. Haskell',
-          text: 'them which dwell therein to worship the first beast, whose deadly wound was healed.”',
-        },
-        prophecy: {
-          verse: 'Revelation 13:12',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 243.2',
-          by: 'S. N. Haskell',
-          text: 'He exerciseth all the power of the first beast before him, and causeth the earth and them which dwell therein to worship the first beast, whose deadly wound was healed.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:16',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 246.1',
-          by: 'S. N. Haskell',
-          text: 'I saw one of his heads as it were wounded to death; and his deadly wound was healed: and all the world wondered after the beast.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:1',
-          symbol: "The three angels' messages",
-          links: [],
-        },
+        ref: 'SSP 240.1',
+        names: 'deadly wound was healed',
+        text: 'them which dwell therein to worship the first beast, whose deadly wound was healed.”',
       },
     ],
     context:
@@ -2185,17 +1812,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 286.3',
-          by: 'Uriah Smith',
-          text: 'Kossuth, also, took the same view of the political board, when he said: “In Turkey will be decided the fate of the world.”',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 286.3',
+        names: 'Kossuth',
+        text: 'Kossuth, also, took the same view of the political board, when he said: “In Turkey will be decided the fate of the world.”',
       },
     ],
     context:
@@ -2217,6 +1836,58 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'american-expansion',
+    name: 'The United States grows across the continent',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1803,
+        era: 'AD',
+      },
+      to: {
+        year: 1867,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 530.2',
+        names: 'the United States, 1,968,009',
+        text: 'Russia has annexed 567,364 square miles; the United States, 1,968,009; France, 4,620; Prussia, 29,781; Sardinia, expanding into Italy, has increased by 83,041; the Indian',
+        shares: ['united-states'],
+      },
+      {
+        ref: 'DAR 530.3',
+        names: 'added nearly two million square',
+        text: 'half a million of square miles; while the United States added nearly two million square miles.',
+      },
+      {
+        ref: 'SSP 243.2',
+        names: 'subject provinces',
+        text: 'its own Declaration of Independence are overridden in dealing with subject provinces.',
+      },
+    ],
+    context:
+      'The Louisiana Purchase of 1803 doubled the territory of the United States. The annexation of Texas in 1845 led to the war with Mexico, and the victorious United States then took the northern part of that country. Alaska, the last great acquisition in North America, was bought from Russia in 1867.',
+    references: [
+      {
+        title: 'Territorial evolution of the United States',
+        source:
+          'Wikipedia, https://en.wikipedia.org/wiki/Territorial_evolution_of_the_United_States',
+        read: '2026-12-21',
+        note: 'Backs the context of The United States grows across the continent, 1803 AD–1867 AD.',
+      },
+      {
+        title: 'Louisiana Purchase',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Louisiana_Purchase',
+        read: '2026-12-21',
+        note: 'Backs the context of The United States grows across the continent, 1803 AD–1867 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'bible-societies',
     name: 'The Bible societies',
     kind: 'founding',
@@ -2233,17 +1904,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 503.2',
-          by: 'Uriah Smith',
-          text: 'Shortly after, the British Bible Society was organized (1804); then followed the American Bible Society (1817); and these, with their almost innumerable auxiliaries, are scattering the Bible everywhere.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:12',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'DAR 503.2',
+        names: 'Bible Society',
+        text: 'Shortly after, the British Bible Society was organized (1804); then followed the American Bible Society (1817); and these, with their almost innumerable auxiliaries, are scattering the Bible everywhere.',
         dated: {
           words: '1804',
           year: {
@@ -2253,37 +1916,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 201.2',
-          by: 'S. N. Haskell',
-          text: 'Before the terrors in France, little attention was given to foreign missions; but in 1804 the British Bible Society was organized.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:8',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
-        dated: {
-          words: '1804',
-          year: {
-            year: 1804,
-            era: 'AD',
-          },
-        },
+        ref: 'DAR 503.3',
+        names: 'American Bible Society',
+        text: 'And the American Bible Society, in its eightieth annual report, dated May, 1896, gives the number of Bibles and parts 504 of Bibles issued',
       },
       {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 167.1',
-          by: 'Josiah Litch',
-          text: 'what is still more remarkable, in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'PSC 167.1',
+        names: 'Bible Society',
+        text: 'what is still more remarkable, in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of',
       },
     ],
     context:
@@ -2302,6 +1942,52 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of The Bible societies, 1804 AD–1816 AD.',
       },
     ],
+    differs: [
+      {
+        pioneer:
+          'Litch writes that the Bible Society was formed in England in 1798, the year the pope was taken captive (PSC 167.1).',
+        reference: 'The British and Foreign Bible Society was founded in London in March 1804.',
+      },
+    ],
+  },
+  {
+    id: 'impressment',
+    name: 'American seamen pressed into the British navy',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1807,
+        era: 'AD',
+      },
+      to: {
+        year: 1812,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SSP 306.1',
+        names: 'impressed their seamen',
+        text: 'England had not lost the spirit when she taxed her colonies, and impressed their seamen.',
+      },
+    ],
+    context:
+      "Impressment was the taking of men into a navy by force, and Britain's Royal Navy used it most. Pressing seamen from American ships strained relations before the Revolution and stood among the grievances of the colonies. In 1807 the British ship Leopard fired on the American frigate Chesapeake and took four men from her as deserters. Impressment was again a cause of tension before the War of 1812.",
+    references: [
+      {
+        title: 'Impressment',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Impressment',
+        read: '2026-12-21',
+        note: 'Backs the context of American seamen pressed into the British navy, 1807 AD–1812 AD.',
+      },
+      {
+        title: 'Chesapeake–Leopard affair',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Chesapeake%E2%80%93Leopard_affair',
+        read: '2026-12-21',
+        note: 'Backs the context of American seamen pressed into the British navy, 1807 AD–1812 AD.',
+      },
+    ],
     differs: [],
   },
   {
@@ -2318,17 +2004,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 285.5',
-          by: 'Uriah Smith',
-          text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 285.5',
+        names: 'peace of Bucharest',
+        text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
+      },
+      {
+        ref: 'DAR 286.2',
+        names: 'Alexander',
+        text: 'All the cajolery and flattery that Alexander practiced upon me was to gain my consent to effect that object.',
       },
     ],
     context:
@@ -2343,6 +2026,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Alexander I of Russia',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Alexander_I_of_Russia',
+        read: '2026-12-21',
+        note: 'Backs the context of Russia gains Bessarabia: the peace of Bucharest, 1812 AD.',
+      },
+      {
+        title: 'History_of_the_Russo-Turkish_wars',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/History_of_the_Russo-Turkish_wars',
         read: '2026-12-21',
         note: 'Backs the context of Russia gains Bessarabia: the peace of Bucharest, 1812 AD.',
       },
@@ -2366,51 +2055,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 541.3',
-          by: 'Uriah Smith',
-          text: 'Charles Beecher’s celebrated sermon on creeds arraigns the whole church polity of Protestantism as ruinous in this respect to religious liberty.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 541.3',
+        names: 'Beecher',
+        text: 'Charles Beecher’s celebrated sermon on creeds arraigns the whole church polity of Protestantism as ruinous in this respect to religious liberty.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 668.1',
-          by: 'Uriah Smith',
-          text: 'As typical cases, we may mention such men as the late Henry Ward Beecher, and such papers as The Outlook, formerly the Christian Union.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 668.1',
+        names: 'Henry Ward Beecher',
+        text: 'As typical cases, we may mention such men as the late Henry Ward Beecher, and such papers as The Outlook, formerly the Christian Union.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 688.2',
-          by: 'Uriah Smith',
-          text: 'Charles Beecher, in Redeemer and Redeemed, pp. 67, 68, says: “What goes to confirm this is that the most ancient paraphrases and translations treat Azazel as a proper name.',
-        },
-        prophecy: {
-          verse: 'Revelation 20:1',
-          symbol: 'The thousand years',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 730.2',
-          by: 'Uriah Smith',
-          text: '“If Mr. Beecher used to be rather soft on the doctrine of ‘total depravity,’ we suspect he may have got more light on this point by this time.',
-        },
+        ref: 'DAR 730.2',
+        names: 'Mr. Beecher',
+        text: '“If Mr. Beecher used to be rather soft on the doctrine of ‘total depravity,’ we suspect he may have got more light on this point by this time.',
       },
     ],
     context:
@@ -2432,6 +2089,37 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'waterloo',
+    name: 'Battle of Waterloo',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1815,
+        era: 'AD',
+        date: '06-18',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 67.2',
+        names: 'Blucher',
+        text: 'The very power with which he was allied, proved his destruction, in the troops of Blucher, on the field of Waterloo!',
+      },
+    ],
+    context:
+      "At Waterloo, south of Brussels, on 18 June 1815, Napoleon, back from exile, attacked an allied army under the Duke of Wellington. The British line held through the day, and the arrival of the Prussian army under Marshal Blücher on Napoleon's flank turned his defeat into a rout. Napoleon abdicated four days later and was exiled to St Helena, and the Congress of Vienna restored the old monarchies of Europe.",
+    references: [
+      {
+        title: 'Battle of Waterloo',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Waterloo',
+        read: '2026-12-21',
+        note: 'Backs the context of Battle of Waterloo, 1815 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'saint-helena',
     name: 'Napoleon on St Helena',
     kind: 'other',
@@ -2448,31 +2136,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 286.1',
-          by: 'Uriah Smith',
-          text: 'While a prisoner on the island of St. Helena, in conversation with his governor, Sir Hudson Lowe, he gave utterance to the following opinion: —',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 595.3',
-          by: 'Uriah Smith',
-          text: 'McGregor Bertram, a Scottish missionary of the Baptist order at St. Helena, has sounded the cry extensively on that island, making many converts and',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
-        cites: 'Scott',
+        ref: 'DAR 286.1',
+        names: 'St. Helena',
+        text: 'While a prisoner on the island of St. Helena, in conversation with his governor, Sir Hudson Lowe, he gave utterance to the following opinion: —',
       },
     ],
     context:
@@ -2494,51 +2160,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'waterloo',
-    name: 'Battle of Waterloo',
-    kind: 'battle',
-    when: {
-      from: {
-        year: 1815,
-        era: 'AD',
-        date: '06-18',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 67.2',
-          by: 'Uriah Smith',
-          text: 'The very power with which he was allied, proved his destruction, in the troops of Blucher, on the field of Waterloo!',
-        },
-        prophecy: {
-          verse: 'Daniel 2:43',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
-      },
-    ],
-    context:
-      "At Waterloo, south of Brussels, on 18 June 1815, Napoleon, back from exile, attacked an allied army under the Duke of Wellington. The British line held through the day, and the arrival of the Prussian army under Marshal Blücher on Napoleon's flank turned his defeat into a rout. Napoleon abdicated four days later and was exiled to St Helena, and the Congress of Vienna restored the old monarchies of Europe.",
-    references: [
-      {
-        title: 'Battle of Waterloo',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Waterloo',
-        read: '2026-12-21',
-        note: 'Backs the context of Battle of Waterloo, 1815 AD.',
-      },
-      {
-        title: 'Battle of Waterloo',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Waterloo',
-        read: '2026-12-21',
-        note: 'Backs the context of Battle of Waterloo, 1815 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
     id: 'balkan-states',
     name: 'The Balkan states',
     kind: 'power',
@@ -2555,71 +2176,47 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 257.1',
-          by: 'Uriah Smith',
-          text: 'success of Vitalian, who, with an army of Huns and Bulgarians, for the most part idolaters, declared himself the champion of the Catholic faith.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:31',
-          symbol: 'The daily taken away and the abomination placed',
-          links: ['the-daily', 'little-horn-rome'],
-        },
-        cites: 'Gibbon',
+        ref: 'DAR 283.5',
+        names: 'Roumania',
+        text: 'Are Roumania, Servia, Bosnia, and Albania to set up as an independent sovereignty together, and take position among the nations? or is there to',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 283.5',
-          by: 'Uriah Smith',
-          text: 'Are Roumania, Servia, Bosnia, and Albania to set up as an independent sovereignty together, and take position among the nations? or is there to',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
+        ref: 'DAR 285.5',
+        names: 'Moldavia',
+        text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
+      },
+      {
+        ref: 'DAR 289.3',
+        names: 'Roumania',
+        text: 'Bosnia has gone under the protection of Austria, as Roumania did under that of Russia in 1829.',
+        dated: {
+          words: '1829',
+          year: {
+            year: 1829,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 483.2',
-          by: 'Uriah Smith',
-          text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:17',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'DAR 483.2',
+        names: 'Bulgarians',
+        text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
         cites: 'Elliott',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 169.1',
-          by: 'S. N. Haskell',
-          text: 'with the aid rendered the Greeks by an army of Bulgarians, and the report of still stronger forces who were arming in the West',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SSP 169.1',
+        names: 'Bulgarians',
+        text: 'with the aid rendered the Greeks by an army of Bulgarians, and the report of still stronger forces who were arming in the West',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 318.6',
-          by: 'Alexander Keith',
-          text: 'discern that he subdued, without resistance, the whole province of Romania or Thrace, from the Hellespont to Mount Hæmus and the verge of the',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SOT1 319.2',
+        names: 'Bulgarians',
+        text: 'the Sclavonian nations between the Danube and the Adriatic, the Bulgarians, Servians, Bosnians, and Albanians; and those warlike tribes who had so often insulted',
+      },
+      {
+        ref: 'SOT1 319.4',
+        names: 'Servians',
+        text: 'had he imposed a regular form of servitude on the Servians and Bulgarians, than he passed the Danube to seek new enemies and new',
       },
     ],
     context:
@@ -2634,6 +2231,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Eastern Question',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Eastern_Question',
+        read: '2026-12-21',
+        note: 'Backs the context of The Balkan states, 1817 AD–1908 AD.',
+      },
+      {
+        title: 'United_Principalities',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/United_Principalities',
         read: '2026-12-21',
         note: 'Backs the context of The Balkan states, 1817 AD–1908 AD.',
       },
@@ -2657,138 +2260,59 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 594.1',
-          by: 'Uriah Smith',
-          text: 'In Advent Tracts, Vol. II, p. 135, Mourant Brock, an English writer, is quoted as saying: —',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 594.1',
+        names: 'Mourant Brock',
+        text: 'In Advent Tracts, Vol. II, p. 135, Mourant Brock, an English writer, is quoted as saying: —',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 78.1',
-          by: 'S. N. Haskell',
-          text: 'In England the same message was given by Edward Irving, a minister of the Church of England.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 595.2',
+        names: 'In Wurtemburg',
+        text: '“In Wurtemburg, there is a Christian colony numbering hundreds, who look for the speedy advent of Christ; also another of like belief on the',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 185.1',
-          by: 'S. N. Haskell',
-          text: 'the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden, where the',
-        },
-        prophecy: {
-          verse: 'Revelation 10',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
+        ref: 'DAR 595.3',
+        names: 'Teloogoo',
+        text: '“Mr. Fox, a Scottish missionary to the Teloogoo people, was a believer in Christ’s soon coming.',
+        cites: 'Scott',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 254.1',
-          by: 'S. N. Haskell',
-          text: 'Miller, in America, Edward Irving, in England, Joseph Wolff, in Asia, with hundreds of colaborers, heralded to the world the glad news of the Saviour’s return.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
+        ref: 'SSP 78.1',
+        names: 'Edward Irving',
+        text: 'In England the same message was given by Edward Irving, a minister of the Church of England.',
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 39.2',
-          by: 'James White',
-          text: 'days’ journey from east to west, from the confines of Tartary and India to the shores of the Atlantic Ocean.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:3',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
+        ref: 'SSP 185.1',
+        names: 'Edward Irving',
+        text: 'the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden, where the',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 170.2',
-          by: 'Josiah Litch',
-          text: 'days’ journey from east to west, from the confines of Tartary and India to the shores of the Atlantic Ocean.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:3',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
+        ref: 'SSP 254.1',
+        names: 'Edward Irving',
+        text: 'Miller, in America, Edward Irving, in England, Joseph Wolff, in Asia, with hundreds of colaborers, heralded to the world the glad news of the Saviour’s return.',
       },
       {
-        quote: {
-          work: 'mwv2',
-          ref: 'MWV2 115.4',
-          by: 'William Miller',
-          text: 'during the reign of the Saracen empire, viz., the Saracens, Tartars, Arabs, and Turks.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:1',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
+        ref: 'SOT1 314.3',
+        names: 'Tartars',
+        text: 'previous knowledge of the great eruptions of the Moguls and Tartars; whose rapid progress may be compared with the primitive convulsions of nature, which',
       },
       {
-        quote: {
-          work: 'mwv2',
-          ref: 'MWV2 121.1',
-          by: 'William Miller',
-          text: 'were now under the control of the Ottoman, viz., Turks, Tartars, Arabs, and Saracens.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SOT1 315.2',
+        names: 'Tartars',
+        text: 'and Asia, by the shepherds of Scythia; and, had the Tartars undertaken the siege, Constantinople must have yielded to the fate of Pekin, Samarcand',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 286.3',
-          by: 'Alexander Keith',
-          text: 'days’ journey from east to west, from the confines of Tartary and India to the shores of the Atlantic ocean.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SOT1 317.2',
+        names: 'Tartars',
+        text: 'monster.”† The bands were broken, the crusaders and the Mogul Tartars alike disappeared ; the Turks were loosed, the second woe was in action',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 314.3',
-          by: 'Alexander Keith',
-          text: 'previous knowledge of the great eruptions of the Moguls and Tartars; whose rapid progress may be compared with the primitive convulsions of nature, which',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SOT1 329.7',
+        names: 'Tartars',
+        text: 'The civil wars of the sons of Bajazet succeeded the sudden irruption of Tamerlane and his Tartars, who, though with all its fierceness, passed, as he came, like a meteor.',
       },
     ],
     context:
-      "In the decades before 1844 the expectation of Christ's near coming spread among Protestants in Britain, where Edward Irving and the Albury conferences of 1826-1830 discussed prophecy and the Anglican Mourant Brock wrote on it, and in parts of Germany, Scandinavia and Russia, including the dissenting Molokans. In Sweden, where lay preaching was forbidden, children were said to preach the coming judgment in the 1840s. Missionaries carried the hope to India and South Africa.",
+      "In the decades before 1844 the expectation of Christ's near coming spread among Protestants in Britain, where Edward Irving and the Albury conferences of 1826-1830 discussed prophecy and in Russia, among the dissenting Molokans. Smith quotes the Anglican Mourant Brock on how widely it was preached. Haskell tells of Scandinavia, where the law forbade older persons to preach it and children did.",
     references: [
       {
         title: 'Premillennialism',
@@ -2828,91 +2352,44 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 243.1',
-          by: 'Uriah Smith',
-          text: 'escort to take possession of the empire, when his sudden revival threw them into consternation.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:22',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-        cites: 'Newton',
+        ref: 'DAR 567.3',
+        names: 'Finney',
+        text: 'such men as Bishop Simpson, Bishop McIlvaine, Bishop Eastburn, President Finney, Professor Lewis, Professor Seelye, Bishop Huntington, Bishop Kerfoot, Dr. Patterson, Dr. Cuyler, and',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 314.3',
-          by: 'Uriah Smith',
-          text: 'The unbelieving were condemned, the churches were tested, and a spirit of revival was awakened of which modern times, at least, have furnished no parallel.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:12',
-          symbol: 'The 1290 and 1335 days',
-          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
-        },
+        ref: 'DAR 613.4',
+        names: 'Finney',
+        text: 'Professor Finney, editor of the Oberlin Evangelist, in February, 1844, said: “We have had the facts before our minds, that, in general, the Protestant',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 567.3',
-          by: 'Uriah Smith',
-          text: 'such men as Bishop Simpson, Bishop McIlvaine, Bishop Eastburn, President Finney, Professor Lewis, Professor Seelye, Bishop Huntington, Bishop Kerfoot, Dr. Patterson, Dr. Cuyler, and',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 614.1',
+        names: 'revivals',
+        text: 'the churches are shown to be incorrect by the great revivals of 1858, the testimony of the leading Congregational and Baptist papers of Boston',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 613.4',
-          by: 'Uriah Smith',
-          text: 'Professor Finney, editor of the Oberlin Evangelist, in February, 1844, said: “We have had the facts before our minds, that, in general, the Protestant',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 614.2',
+        names: 'revival',
+        text: 'The Congregationalist, November, 1858, said: “The revival piety of our churches is not such that one can confidently infer, from its mere existence, its legitimate, practical fruits.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 743.1',
-          by: 'Uriah Smith',
-          text: 'from the established Church of England, but to create a revival among the neglected classes by preaching salvation through simple faith in Christ.',
-        },
+        ref: 'DAR 614.3',
+        names: 'revival',
+        text: 'the very churches which shared most largely in the late revival.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 229.2',
-          by: 'S. N. Haskell',
-          text: 'It was an attempt to interpret divine writings by the human intellect, a revival of the philosophy of Plato.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 614.4',
+        names: 'revivals',
+        text: 'Ireland (1858), used the following language respecting the then recent revivals in this country, according to the New York Independent of December, 1859: 615',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 254.1',
-          by: 'S. N. Haskell',
-          text: 'The sixteenth century Reformation was a revival of truth.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
+        ref: 'DAR 615.1',
+        names: 'revival',
+        text: 'During the time of the great Irish revival of 1859, the General Assembly of the Presbyterian Church of Ireland held its session in Belfast.',
+      },
+      {
+        ref: 'SSP 254.1',
+        names: 'revival',
+        text: 'The sixteenth century Reformation was a revival of truth.',
       },
     ],
     context:
@@ -2934,48 +2411,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'nicholas-i-russia',
-    name: 'Tsar Nicholas I',
-    kind: 'reign',
-    when: {
-      from: {
-        year: 1825,
-        era: 'AD',
-      },
-      to: {
-        year: 1855,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 285.5',
-          by: 'Uriah Smith',
-          text: 'Then came the great Nicholas, who won the right of the free navigation of the Black Sea, the Dardanelles, and the Danube, but whose',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-    ],
-    context:
-      'Nicholas I ruled Russia from 1825 to 1855 as an autocrat who put down revolts in Poland and helped Austria crush Hungary. He told the British ambassador in 1853 that Turkey was a sick man near to death and proposed sharing its lands. His pressure on the sultan led to the Crimean War, during which he died in 1855.',
-    references: [
-      {
-        title: 'Nicholas I of Russia',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nicholas_I_of_Russia',
-        read: '2026-12-21',
-        note: 'Backs the context of Tsar Nicholas I, 1825 AD–1855 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
     id: 'railways',
     name: 'Railways',
     kind: 'other',
@@ -2992,47 +2427,28 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.5',
-          by: 'Uriah Smith',
-          text: 'Railway transportation.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 308.5',
+        names: 'Railway',
+        text: 'Railway transportation.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 569.5',
-          by: 'Uriah Smith',
-          text: 'These Sabbath-breaking railroads, moreover, are corporations created by the state, and amenable to it.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 569.5',
+        names: 'railroads',
+        text: 'These Sabbath-breaking railroads, moreover, are corporations created by the state, and amenable to it.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 260.2',
-          by: 'S. N. Haskell',
-          text: 'Thousands of miles of railroad thread the globe, making it possible for messengers of truth to pass speedily from place to place.',
-        },
-        prophecy: {
-          verse: 'Daniel 12',
-          symbol: 'The time of the end and the 1290 and 1335 days',
-          links: [],
-        },
+        ref: 'DAR 574.2',
+        names: 'railroad',
+        text: 'labor, picnickers to their frolic, hunters to their game, and railroad cars to their traffic.',
+      },
+      {
+        ref: 'SDP 260.2',
+        names: 'railroad',
+        text: 'Thousands of miles of railroad thread the globe, making it possible for messengers of truth to pass speedily from place to place.',
       },
     ],
     context:
-      'The first public steam railway, the Stockton and Darlington, opened in England in 1825, and the Liverpool and Manchester in 1830. Railways spread across Europe and North America in the following decades; the first American transcontinental line was finished in 1869, and by 1890 the United States had over 160,000 miles of track. They changed trade, settlement and war.',
+      'The first public steam railway, the Stockton and Darlington, opened in England in 1825, and the Liverpool and Manchester in 1830. Railways spread across Europe and North America in the following decades; the first American transcontinental line was finished in 1869, and by 1890 the United States had the largest network in the world. They changed trade, settlement and war.',
     references: [
       {
         title: 'History of rail transport',
@@ -3045,6 +2461,40 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway',
         read: '2026-12-21',
         note: 'Backs the context of Railways, 1825 AD–1890 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'nicholas-i-russia',
+    name: 'Tsar Nicholas I',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1825,
+        era: 'AD',
+      },
+      to: {
+        year: 1855,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 285.5',
+        names: 'the great Nicholas',
+        text: 'Then came the great Nicholas, who won the right of the free navigation of the Black Sea, the Dardanelles, and the Danube, but whose',
+      },
+    ],
+    context:
+      'Nicholas I ruled Russia from 1825 to 1855 as an autocrat who put down revolts in Poland and helped Austria crush Hungary. He told the British ambassador in 1853 that Turkey was a sick man near to death and proposed sharing its lands. His pressure on the sultan led to the Crimean War, during which he died in 1855.',
+    references: [
+      {
+        title: 'Nicholas I of Russia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nicholas_I_of_Russia',
+        read: '2026-12-21',
+        note: 'Backs the context of Tsar Nicholas I, 1825 AD–1855 AD.',
       },
     ],
     differs: [],
@@ -3063,17 +2513,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 289.3',
-          by: 'Uriah Smith',
-          text: 'This was refused, and the result was the utter destruction of the powerful Turkish fleet at Navarino, and the erection of the independent kingdom of Greece.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 289.3',
+        names: 'Navarino',
+        text: 'This was refused, and the result was the utter destruction of the powerful Turkish fleet at Navarino, and the erection of the independent kingdom of Greece.',
       },
     ],
     context:
@@ -3082,12 +2524,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Battle of Navarino',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Navarino',
-        read: '2026-12-21',
-        note: 'Backs the context of Battle of Navarino, 1827 AD.',
-      },
-      {
-        title: 'Battle of Navarino',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Navarino',
         read: '2026-12-21',
         note: 'Backs the context of Battle of Navarino, 1827 AD.',
       },
@@ -3111,17 +2547,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 576.1',
-          by: 'Uriah Smith',
-          text: 'invade the rights of others, like the polygamy of the Mormons, or the human sacrifices of the heathen.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 576.1',
+        names: 'Mormons',
+        text: 'invade the rights of others, like the polygamy of the Mormons, or the human sacrifices of the heathen.',
       },
     ],
     context:
@@ -3160,12 +2588,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 730.5',
-          by: 'Uriah Smith',
-          text: 'Materialism and atheism have, in many minds, taken the place of the true God.',
-        },
+        ref: 'DAR 730.5',
+        names: 'Materialism',
+        text: 'Materialism and atheism have, in many minds, taken the place of the true God.',
+      },
+      {
+        ref: 'DAR 731.1',
+        names: 'Positivism',
+        text: '“Eminent literary men continually put forward in their writings what is called Positivism, rejecting everything that goes beyond the limit of the senses, and disdaining all that is supernatural.',
+      },
+      {
+        ref: 'DAR 731.2',
+        names: 'Positivism',
+        text: 'place of God, science becoming atheistic, eminent literary men teaching Positivism; the masses becoming pervaded with these ideas, and even Protestant ministers denying the',
       },
     ],
     context:
@@ -3209,34 +2644,13 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 129.1',
-          by: 'S. N. Haskell',
-          text: '“In Saxony and in the minor states of Germany, disturbances were consequent on the tidings of the revolution at Paris.”',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 354.3',
-          by: 'Alexander Keith',
-          text: 'Italy, though threatened by Bajazet, yet escaped ; and the emperor of Germany was not always ignorant that Vienna and Europe were saved by the instrumentality of the Poles.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SSP 129.1',
+        names: 'customs-union',
+        text: 'In Germany, unity was foretold by the formation of the customs-union between 1828 and 1834.',
       },
     ],
     context:
-      "In July 1830 Parisians overthrew Charles X, the last Bourbon king of France, and put his cousin Louis Philippe on the throne. The news set off risings elsewhere: Belgium broke from the Netherlands, there were disturbances in Saxony and other German states, and in November the Poles rose against Russian rule. Russia crushed the Polish uprising in 1831, and thousands of Poles were exiled to Siberia. The German customs union, the Zollverein, formed in stages from 1828 and completed in 1834, drew the German states together under Prussia's lead.",
+      "In July 1830 Parisians overthrew Charles X, the last Bourbon king of France, and put his cousin Louis Philippe on the throne. The news set off risings elsewhere: Belgium broke from the Netherlands, there were disturbances in Saxony and other German states, and in November the Poles rose against Russian rule. Russia crushed the Polish uprising in 1831. The German customs union, the Zollverein, formed in stages from 1828 and completed in 1834, drew the German states together under Prussia's lead.",
     references: [
       {
         title: 'July Revolution',
@@ -3276,21 +2690,13 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 654.2',
-          by: 'Uriah Smith',
-          text: 'predicted, may be inferred from the following sketch of a hailstorm on the Bosporus, by our countryman, the late Commodore Porter, in his Letters',
-        },
-        prophecy: {
-          verse: 'Revelation 16:17',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 654.2',
+        names: 'hailstorm on the Bosporus',
+        text: 'predicted, may be inferred from the following sketch of a hailstorm on the Bosporus, by our countryman, the late Commodore Porter, in his Letters',
       },
     ],
     context:
-      'David Porter was an American naval officer, a commodore in the War of 1812, who represented the United States to the Ottoman government at Constantinople from 1831, first as chargé d\'affaires and from 1839 as minister, until his death there in 1843. His letters from those years were published in New York in 1835 as Constantinople and Its Environs, written by "an American long resident at Constantinople". In one of them he describes a storm on the Bosporus in which balls of ice of half a pound and more fell on his boat, split an oar, killed two boatmen in a nearby village and stripped the trees. Smith quotes the letter to show what hail falling "about the weight of a talent" in the seventh plague might be.',
+      'David Porter was an American naval officer, a commodore in the War of 1812, who represented the United States to the Ottoman government at Constantinople from 1831, first as chargé d\'affaires and from 1840 as minister, until his death there in 1843. Smith quotes one of his letters from Constantinople, which describes a storm on the Bosporus in which balls of ice of half a pound and more fell on his boat, split an oar, killed two boatmen in a nearby village and stripped the trees. Smith quotes the letter to show what hail falling "about the weight of a talent" in the seventh plague might be.',
     references: [
       {
         title: 'David Porter (naval officer)',
@@ -3318,108 +2724,252 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 280.3',
-          by: 'Uriah Smith',
-          text: 'In the articles of agreement between the sultan and the pasha of Egypt, it was stipulated that the Egyptians should pay annually to the',
-        },
-        prophecy: {
-          verse: 'Daniel 11:43',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
+        ref: 'DAR 280.3',
+        names: 'pasha of Egypt',
+        text: 'In the articles of agreement between the sultan and the pasha of Egypt, it was stipulated that the Egyptians should pay annually to the',
+      },
+      {
+        ref: 'DAR 282.2',
+        names: 'war between Turkey and Egypt',
+        text: 'In the war between Turkey and Egypt in 1838-1840, England, Russia, Austria, and Prussia intervened in behalf of Turkey.',
+        dated: {
+          words: '1838',
+          year: {
+            year: 1838,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 485.3',
-          by: 'Uriah Smith',
-          text: 'When Did Mohammedan Independence in Constantinople Depart? — For several years previous to 1840, the sultan had been embroiled in war with Mehemet Ali, pasha of Egypt.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        ref: 'DAR 485.3',
+        names: 'Mehemet Ali',
+        text: 'When Did Mohammedan Independence in Constantinople Depart? — For several years previous to 1840, the sultan had been embroiled in war with Mehemet Ali, pasha of Egypt.',
+      },
+      {
+        ref: 'DAR 486.1',
+        names: 'pasha of Egypt',
+        text: 'An ultimatum was drawn up to be presented to the pasha of Egypt, whereby the sultan was to offer him the hereditary government of',
+      },
+      {
+        ref: 'DAR 486.2',
+        names: 'Mehemet Ali',
+        text: 'should be put by the sultan into the hands of Mehemet Ali, the matter would be forever beyond the control of the former, and',
+      },
+      {
+        ref: 'SSP 177.1',
+        names: 'Mehemet Ali',
+        text: 'The sultan of Turkey and Mehemet Ali, pasha of Egypt, were at war, the pasha refusing an indemnity demanded by the ruler of Turkey.',
+      },
+      {
+        ref: 'SSP 178.1',
+        names: 'Mehemet Ali',
+        text: 'This treaty was signed, and the ultimatum was officially put in the power of Mehemet Ali on August 11, 1840.',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 177.1',
-          by: 'S. N. Haskell',
-          text: 'The sultan of Turkey and Mehemet Ali, pasha of Egypt, were at war, the pasha refusing an indemnity demanded by the ruler of Turkey.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
+        ref: 'SSTR 48.2',
+        names: 'Mehemet Ali',
+        text: 'the address of “The World’s Anti-Slavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said he',
+      },
+      {
+        ref: 'SSTR 60.1',
+        names: 'Mehemet Ali',
+        text: 'We have dissipated into thin air the prestige that lately invested as with a halo the name of Mehemet Ali.',
+      },
+      {
+        ref: 'SSTR 60.5',
+        names: 'threatening of war between the Sultan',
+        text: 'In 1838 there was a threatening of war between the Sultan and his Egyptian vassal.',
+        dated: {
+          words: '1838',
+          year: {
+            year: 1838,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 48.2',
-          by: 'James White',
-          text: 'the address of “The World’s Anti-Slavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said he',
-        },
-        prophecy: {
-          verse: 'Revelation 9:10',
-          symbol: 'Five months',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        ref: 'SSTR 61.1',
+        names: 'Mehemet',
+        text: 'a general battle between the armies of the Sultan and Mehemet, the Sultan’s army was entirely cut up and destroyed, and his fleet taken',
+      },
+      {
+        ref: 'SSTR 61.2',
+        names: 'Mehemet',
+        text: 'of the difficulty, for it was evident, if let alone, Mehemet would soon become master of the Sultan’s throne.',
+      },
+      {
+        ref: 'SSTR 62.3',
+        names: 'Pacha',
+        text: 'of the conferences of London in the settlement of the Pacha’s pretensions were useless, and that the only public way was to have recourse',
+      },
+      {
+        ref: 'SSTR 63.1',
+        names: 'Pacha',
+        text: '“His Excellency, Rifat Bey, Musleshar for foreign affairs, has been despatched in a government steamer to Alexandria, to communicate the ultimatum to the Pacha.”',
+      },
+      {
+        ref: 'SSTR 63.5',
+        names: 'Mehemet',
+        text: 'That the ultimatum of the London conference left it with the Sultan to arrange the affair with Mehemet, if he could.',
+      },
+      {
+        ref: 'SSTR 63.6',
+        names: 'Mehemet',
+        text: 'That if Mehemet rejected the Sultan’s offer, the ultimatum admitted of no change or qualification; the great powers stood pledged to coerce him into submission.',
+      },
+      {
+        ref: 'SSTR 63.7',
+        names: 'Mehemet',
+        text: '5) to Alexandria, to communicate to Mehemet the ultimatum.',
+      },
+      {
+        ref: 'SSTR 64.2',
+        names: 'Mehemet Ali',
+        text: 'The question now comes up, when was that document put officially under the control of Mehemet Ali?',
+      },
+      {
+        ref: 'SSTR 64.4',
+        names: 'Pacha',
+        text: 'They show no alteration in the resolution of the Pacha.',
+      },
+      {
+        ref: 'SSTR 65.1',
+        names: 'Mehemet Ali',
+        text: 'statement, the ultimatum was officially put into the power of Mehemet Ali, and was disposed of by his orders, viz., sent to quarantine, on',
+      },
+      {
+        ref: 'SSTR 65.4',
+        names: 'Pacha',
+        text: 'The portion of the Pacha, as I then stated, is not to extend beyond the line of Acre, and does not include either Arabia or Candia.',
+      },
+      {
+        ref: 'PREX2 179.4',
+        names: 'Mehemet Ali',
+        text: 'the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said he',
+      },
+      {
+        ref: 'PREX2 191.4',
+        names: 'Mehemet Ali',
+        text: 'We have dissipated into thin air the prestige that lately invested as with a halo the name of Mehemet Ali.',
+      },
+      {
+        ref: 'PREX2 192.4',
+        names: 'threatening of war between the Sultan',
+        text: 'In 1838 there was a threatening of war between the Sultan and his Egyptian vassal.',
+        dated: {
+          words: '1838',
+          year: {
+            year: 1838,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 60.1',
-          by: 'James White',
-          text: 'We have dissipated into thin air the prestige that lately invested as with a halo the name of Mehemet Ali.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'PREX2 193.1',
+        names: 'Mehemet',
+        text: 'a general battle between the armies of the Sultan and Mehemet, the Sultan’s army was entirely cut up and destroyed, and his fleet taken',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 179.4',
-          by: 'Josiah Litch',
-          text: 'the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said he',
-        },
-        prophecy: {
-          verse: 'Revelation 9:10',
-          symbol: 'Five months',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
+        ref: 'PREX2 193.2',
+        names: 'Mehemet',
+        text: 'of the difficulty; for it was evident, if let alone, Mehemet would soon become master of the Sultan’s throne.',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 191.4',
-          by: 'Josiah Litch',
-          text: 'We have dissipated into thin air the prestige that lately invested as with a halo the name of Mehemet Ali.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'PREX2 194.2',
+        names: 'Pacha',
+        text: 'of the conferences of London in the settlement of the Pacha’s pretensions were useless, and that the only public way was to have recourse',
       },
       {
-        quote: {
-          work: 'apec',
-          ref: 'APEC 118.2',
-          by: 'Josiah Litch',
-          text: 'We have dissipated into thin air the prestige that till lately invested as with a halo the name of Mehemet Ali.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'PREX2 194.3',
+        names: 'Pacha',
+        text: '“His Excellency, Rifat Bey, Musleshar. for foreign affairs, has been despatched in a government 195 steamer to Alexandria, to communicate the ultimatum to the Pacha.”',
+      },
+      {
+        ref: 'PREX2 195.4',
+        names: 'Mehemet',
+        text: 'That the ultimatum of the London conference left it with the Sultan to arrange the affair with Mehemet, if he could.',
+      },
+      {
+        ref: 'PREX2 195.5',
+        names: 'Mehemet',
+        text: 'That if Mehemet rejected the Sultan’s offer, the ultimatum admitted of no change or qualification; the great powers stood pledged to coerce him into submission.',
+      },
+      {
+        ref: 'PREX2 195.6',
+        names: 'Mehemet',
+        text: '5,) to Alexandria, to communicate to Mehemet the ultimatum.',
+      },
+      {
+        ref: 'PREX2 195.8',
+        names: 'Mehemet Ali',
+        text: 'The question now comes up, When was that document put officially under the control of Mehemet Ali?',
+      },
+      {
+        ref: 'PREX2 196.2',
+        names: 'Pacha',
+        text: 'They show no alteration in the resolution of the Pacha.',
+      },
+      {
+        ref: 'PREX2 197.1',
+        names: 'Mehemet Ali',
+        text: 'statement, the ultimatum was officially put into the power of Mehemet Ali, and was disposed of by his orders, viz., sent to quarantine, on',
+      },
+      {
+        ref: 'PREX2 197.4',
+        names: 'Pacha',
+        text: 'The portion of the Pacha, as I then stated, is not to extend beyond the line of Acre, and does not include either Arabia or Candia.',
+      },
+      {
+        ref: 'APEC 118.2',
+        names: 'Mehemet Ali',
+        text: 'We have dissipated into thin air the prestige that till lately invested as with a halo the name of Mehemet Ali.',
+      },
+      {
+        ref: 'APEC 118.4',
+        names: 'Mehemet',
+        text: 'and on them he has been dependent for support against Mehemet.',
+      },
+      {
+        ref: 'APEC 120.7',
+        names: 'Mehemet Ali',
+        text: 'For some years Mehemet Ali, Pacha of Egypt, 121 had manifested a disposition to throw off the Turkish yoke and maintain an independent government.',
+      },
+      {
+        ref: 'APEC 122.1',
+        names: 'Pacha',
+        text: 'of the conferences of London in the settlement of the Pacha’s pretensions were useless, and that the only public way was to have recourse',
+      },
+      {
+        ref: 'APEC 122.3',
+        names: 'Mehemet',
+        text: '“The Porte, in order to counteract this, (the pretensions of Mehemet,) has deemed it necessary 123 to publish a manifesto, laying before its subjects',
+      },
+      {
+        ref: 'APEC 123.2',
+        names: 'Mehemet',
+        text: 'put into the hands of the Sultan, to treat with Mehemet, and if possible settle the difficulty without the further intervention of his allies.',
+      },
+      {
+        ref: 'APEC 123.4',
+        names: 'Mehemet',
+        text: '“He arrived at Alexandria on the 11th of August, and was by Mehemet’s orders placed, in quarantine until the 16th.”',
+      },
+      {
+        ref: 'APEC 124.2',
+        names: 'Mehemet',
+        text: 'On the 15th of August, Mehemet gave his answer to the Sultan in the following note:—',
+      },
+      {
+        ref: 'APEC 124.4',
+        names: 'Mehemet',
+        text: 'Mehemet All.”',
       },
     ],
     context:
@@ -3436,387 +2986,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Oriental_Crisis_of_1840',
         read: '2026-12-21',
         note: 'Backs the context of Mehemet Ali and the Syrian crisis, 1831 AD–1841 AD.',
-      },
-      {
-        title: 'Muhammad Ali pasha and viceroy of Egypt',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Muhammad-Ali-pasha-and-viceroy-of-Egypt',
-        read: '2026-12-21',
-        note: 'Backs the context of Mehemet Ali and the Syrian crisis, 1831 AD–1841 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
-    id: 'millerite-movement',
-    name: 'William Miller and the advent movement',
-    kind: 'other',
-    when: {
-      from: {
-        year: 1831,
-        era: 'AD',
-      },
-      to: {
-        year: 1844,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 211.1',
-          by: 'Uriah Smith',
-          text: 'This subject explains the great disappointment of the Adventists in 1844, by showing that they mistook the event to occur at the end of the 2300 days.',
-        },
-        prophecy: {
-          verse: 'Daniel 9:25',
-          symbol: 'The seventy weeks',
-          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 355.2',
-          by: 'Uriah Smith',
-          text: 'On this point, William Miller says: —',
-        },
-        prophecy: {
-          verse: 'Revelation 2:12',
-          symbol: 'The church of Pergamos',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 359.2',
-          by: 'Uriah Smith',
-          text: 'William Miller, Lectures, p. 142, speaks as follows: —',
-        },
-        prophecy: {
-          verse: 'Revelation 2:18',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 407.3',
-          by: 'Uriah Smith',
-          text: 'the same judicial power to the bishop of Rome.” — Miller’s Lectures, p. 181.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:5',
-          symbol: 'The third seal: the black horse',
-          links: ['seven-seals'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 463.3',
-          by: 'Uriah Smith',
-          text: 'Western Empire, A. D. 476 or A. D. 479,” Elder J. Litch (Prophetic Exposition, Vol. II, pp. 156-160) quotes from Mr. Keith as follows',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
-        },
-        cites: 'Litch',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 479.4',
-          by: 'Uriah Smith',
-          text: 'The calculation which follows, founded on this starting-point, was made and published in a work entitled, Christ’s Second Coming, etc., by J. Litch, in 1838.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:10',
-          symbol: 'Five months',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-        dated: {
-          words: '1838',
-          year: {
-            year: 1838,
-            era: 'AD',
-          },
-        },
-        cites: 'Litch',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 485.2',
-          by: 'Uriah Smith',
-          text: 'This conclusion was reached, and this application of the prophecy was made, by Elder J. Litch in 1838, two years before the predicted event was to occur.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-        cites: 'Litch',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 491.2',
-          by: 'Uriah Smith',
-          text: 'It is that what the seven thunders uttered is the experience of the Adventists engaged in that movement, embracing their sore disappointment and trial.',
-        },
-        prophecy: {
-          verse: 'Revelation 10:3',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 505.1',
-          by: 'Uriah Smith',
-          text: 'of the subject of The Two Witnesses, by the late George Storrs.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:13',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 577.1',
-          by: 'Uriah Smith',
-          text: 'authorities have closed the large printing establishment of the Seventh-day Adventists, although state troops drill, and target practice is performed, on Sunday, with all',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 591.1',
-          by: 'Uriah Smith',
-          text: 'It is the great Advent movement of the present century.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 744.1',
-          by: 'Uriah Smith',
-          text: 'William Miller, the greatest reformer of modern times, born in Massachusetts in 1782, was of poor but honorable parentage.',
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 100.1',
-          by: 'S. N. Haskell',
-          text: 'A. D. It was at this latter date that the first angel of Revelation fourteen proclaimed the hour of God’s judgment.',
-        },
-        prophecy: {
-          verse: 'Daniel 7',
-          symbol: 'The four beasts',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 131.2',
-          by: 'S. N. Haskell',
-          text: 'Foremost among these students was William Miller, who became thoroughly convinced that the prophetic period of Daniel 8:14 would close in 1844.',
-        },
-        prophecy: {
-          verse: 'Daniel 9',
-          symbol: "Daniel's prayer and the seventy weeks",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 74.1',
-          by: 'S. N. Haskell',
-          text: '75 and with the light that entered his mind, attacked the papacy, so William Miller, in 1818, saw light in the books of Daniel and Revelation.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 177.1',
-          by: 'S. N. Haskell',
-          text: 'In 1838 Josiah Litch and William Miller, after a careful study of the prophecies, came to the conclusion that on this last date nations',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
-        dated: {
-          words: '1838',
-          year: {
-            year: 1838,
-            era: 'AD',
-          },
-        },
-        cites: 'Litch',
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 185.1',
-          by: 'S. N. Haskell',
-          text: 'In America the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden',
-        },
-        prophecy: {
-          verse: 'Revelation 10',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 256.1',
-          by: 'S. N. Haskell',
-          text: 'In 1843 and 1844 it swelled into the loud cry by the added voice of the angel with the time message.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
-        dated: {
-          words: '1843',
-          year: {
-            year: 1843,
-            era: 'AD',
-          },
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 59.1',
-          by: 'James White',
-          text: 'Mr. Balch, of providence, R. I., in an attack on Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 67.4',
-          by: 'James White',
-          text: 'In the foregoing, Josiah Litch has brought us down through the prophecy of the trumpets, and the woes, to the last.',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-        cites: 'Litch',
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 190.2',
-          by: 'Josiah Litch',
-          text: 'Mr. Balch, of Providence, R. I., in an attack on Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 153.1',
-          by: 'Josiah Litch',
-          text: 'Mr. Miller has fixed on A. D. 1298.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:1',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 155.1',
-          by: 'Josiah Litch',
-          text: 'But I am inclined to believe with Mr. Miller, that it means two hundred thousand twice told, making four hundred thousand in all.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'signs-1840',
-          ref: 'HST August 1,  1840, page 70.2',
-          by: 'Josiah Litch',
-          text: 'This state of things has probably been brought about in a great measure by Brother Miller’s lectures; and other works on the same subject.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:1',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-    ],
-    context:
-      "William Miller, a farmer and Baptist lay preacher of Low Hampton, New York, concluded from Bible study that the prophetic periods ended and Christ would come about 1843. He began preaching in 1831, and with Joshua Himes's papers and camp meetings the movement spread through the northern United States and beyond, numbering tens of thousands. When the expected spring of 1844 passed, Samuel Snow's reckoning to 22 October 1844 swept the movement; the passing of that day was the Great Disappointment, from which the Seventh-day Adventists among others arose.",
-    references: [
-      {
-        title: 'William Miller (preacher)',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/William_Miller_(preacher)',
-        read: '2026-12-21',
-        note: 'Backs the context of William Miller and the advent movement, 1831 AD–1844 AD.',
-      },
-      {
-        title: 'Millerism',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Millerism',
-        read: '2026-12-21',
-        note: 'Backs the context of William Miller and the advent movement, 1831 AD–1844 AD.',
-      },
-      {
-        title: 'William Miller',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/William-Miller',
-        read: '2026-12-21',
-        note: 'Backs the context of William Miller and the advent movement, 1831 AD–1844 AD.',
       },
     ],
     differs: [],
@@ -3838,17 +3007,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 306.3',
-          by: 'Uriah Smith',
-          text: 'The self-binding reaping machine, representing a large class of inventions by which the processes of agriculture have been revolutionized within the memory of multitudes now living.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 306.3',
+        names: 'self-binding',
+        text: 'The self-binding reaping machine, representing a large class of inventions by which the processes of agriculture have been revolutionized within the memory of multitudes now living.',
       },
     ],
     context:
@@ -3870,6 +3031,403 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'millerite-movement',
+    name: 'William Miller and the advent movement',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1831,
+        era: 'AD',
+      },
+      to: {
+        year: 1844,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 208.1',
+        names: 'passing of the time',
+        text: 'our hopes, we acknowledge to be a mystery; but the passing of the time is proof that the 2300 days have not ended.”',
+      },
+      {
+        ref: 'DAR 211.1',
+        names: 'great disappointment',
+        text: 'This subject explains the great disappointment of the Adventists in 1844, by showing that they mistook the event to occur at the end of the 2300 days.',
+      },
+      {
+        ref: 'DAR 314.3',
+        names: 'a spirit of revival was awakened',
+        text: 'The unbelieving were condemned, the churches were tested, and a spirit of revival was awakened of which modern times, at least, have furnished no parallel.',
+      },
+      {
+        ref: 'DAR 355.2',
+        names: 'William Miller',
+        text: 'On this point, William Miller says: —',
+      },
+      {
+        ref: 'DAR 366.3',
+        names: 'Advent message',
+        text: 'The word Philadelphia signifies brotherly love, and expresses the position and spirit of those who received the Advent message up to the autumn of 1844.',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 487.1',
+        names: 'Advent movement',
+        text: 'of the prophecy, gave a mighty impetus to the great Advent movement then beginning to attract the attention of the world.',
+      },
+      {
+        ref: 'DAR 490.1',
+        names: 'Advent proclamation',
+        text: 'and this inference is strengthened by the fact that the Advent proclamation, above referred to, did go to every missionary station in the world.',
+      },
+      {
+        ref: 'DAR 491.2',
+        names: 'Adventists',
+        text: 'It is that what the seven thunders uttered is the experience of the Adventists engaged in that movement, embracing their sore disappointment and trial.',
+      },
+      {
+        ref: 'DAR 495.3',
+        names: 'the Lord did not come',
+        text: 'pain that followed, when at the appointed time in 1844 the Lord did not come, but a great 496 disappointment did.',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 586.1',
+        names: 'three angels’ messages',
+        text: 'The messages described in these verses are known as “the three angels’ messages of Revelation 14.”',
+      },
+      {
+        ref: 'DAR 591.1',
+        names: 'Wm. Miller, of Low Hampton',
+        text: 'the present century. As early as 1831,  Wm. Miller, of Low Hampton, N. Y., by an earnest and consistent study of',
+      },
+      {
+        ref: 'DAR 593.2',
+        names: 'the Lord did not come',
+        text: 'The first point of expectation, the close of the year 1843, which according to Jewish reckoning ended in the spring of 1844, passed by, and the Lord did not come.',
+      },
+      {
+        ref: 'DAR 597.2',
+        names: '1843 and 1844',
+        text: '“But those were disappointed who expected the Lord in 1843 and 1844.',
+        dated: {
+          words: '1843',
+          year: {
+            year: 1843,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 598.3',
+        names: 'Adventists',
+        text: 'That the mistake made by Adventists in 1844 was not in the time, has been shown by the argument on the seventy weeks and',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 600.1',
+        names: '1840-44',
+        text: 'went forth with the power thus indicated between the years 1840-44, more especially in the seventh-month movement of the latter year, bringing us to',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 619.1',
+        names: 'second angel’s message',
+        text: 'The second angel’s message is addressed to those organizations where the people of God are mainly to be found; for they are specially addressed',
+      },
+      {
+        ref: 'DAR 621.1',
+        names: 'Adventist',
+        text: 'There are many who claim the name “Adventist,” and who with voice and pen are earnestly teaching that we are in the last days',
+      },
+      {
+        ref: 'DAR 621.2',
+        names: 'Advent movement',
+        text: 'the first message as a leading proclamation with the great Advent movement of 1840-44, and having seen the fulfillment of the second message in',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 622.1',
+        names: 'Adventist',
+        text: 'When the time passed in 1844, the whole Adventist body was thrown into more or less confusion.',
+      },
+      {
+        ref: 'DAR 744.1',
+        names: 'William Miller',
+        text: 'William Miller, the greatest reformer of modern times, born in Massachusetts in 1782, was of poor but honorable parentage.',
+      },
+      {
+        ref: 'SDP 100.1',
+        names: 'first angel of Revelation fourteen proclaimed',
+        text: 'A. D. It was at this latter date that the first angel of Revelation fourteen proclaimed the hour of God’s judgment.',
+      },
+      {
+        ref: 'SDP 131.2',
+        names: 'William Miller',
+        text: 'Foremost among these students was William Miller, who became thoroughly convinced that the prophetic period of Daniel 8:14 would close in 1844.',
+      },
+      {
+        ref: 'SDP 132.2',
+        names: 'William Miller',
+        text: 'William Miller and others who preached the second advent in 1844 were mistaken in the event, but not in the time of the period mentioned by Daniel.',
+      },
+      {
+        ref: 'SDP 134.1',
+        names: 'disappointment in 1844',
+        text: 'Since a misunderstanding of the sanctuary question led to the disappointment in 1844, it seems proper to devote one chapter to the consideration of this all-important subject.',
+      },
+      {
+        ref: 'SSP 74.1',
+        names: 'William Miller',
+        text: '75 and with the light that entered his mind, attacked the papacy, so William Miller, in 1818, saw light in the books of Daniel and Revelation.',
+      },
+      {
+        ref: 'SSP 77.1',
+        names: 'William Miller',
+        text: 'For nine years William Miller was convinced that he ought to give his message to the churches; but he waited, hoping that some recognized',
+      },
+      {
+        ref: 'SSP 78.2',
+        names: 'Josiah Litch',
+        text: 'In 1838 Josiah Litch and William Miller published an exposition of the ninth chapter of Revelation, in which it was predicted that the Ottoman Empire would fall in 1840.',
+        dated: {
+          words: '1838',
+          year: {
+            year: 1838,
+            era: 'AD',
+          },
+        },
+        cites: 'Litch',
+      },
+      {
+        ref: 'SSP 80.1',
+        names: 'advent message',
+        text: 'Some of those who witnessed the signs given to Sardis and listened to the advent message, will see Him when He comes in the clouds of heaven.',
+      },
+      {
+        ref: 'SSP 82.1',
+        names: 'advent message',
+        text: 'Some who heard the advent message, accepted it through fear; others were attracted by the forcible arguments; but whatever may have been the motive',
+      },
+      {
+        ref: 'SSP 86.2',
+        names: 'advent message',
+        text: '“Babylon is fallen,” was proclaimed when the churches rejected the advent message; and as in the Thyatira period, the true separated from those who',
+      },
+      {
+        ref: 'SSP 88.2',
+        names: 'advent message',
+        text: 'There is danger that those who have seen the signs of His coming; those who have heard the advent message, and have followed',
+      },
+      {
+        ref: 'SSP 177.1',
+        names: 'Josiah Litch',
+        text: 'In 1838 Josiah Litch and William Miller, after a careful study of the prophecies, came to the conclusion that on this last date nations',
+        dated: {
+          words: '1838',
+          year: {
+            year: 1838,
+            era: 'AD',
+          },
+        },
+        cites: 'Litch',
+      },
+      {
+        ref: 'SSP 179.1',
+        names: '1840 to 1844',
+        text: 'investigation of that divine history, which circles about the years 1840 to 1844.',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 185.1',
+        names: 'William Miller',
+        text: 'In America the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden',
+      },
+      {
+        ref: 'SSP 188.1',
+        names: 'advent message',
+        text: 'With joy the advent message that time should be no more went to the world.',
+      },
+      {
+        ref: 'SSP 189.1',
+        names: 'intensity of the disappointment',
+        text: 'The autumn of 1844 came and went, and the intensity of the disappointment was beyond description.',
+        dated: {
+          words: '1844',
+          year: {
+            year: 1844,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 190.1',
+        names: 'passed through the disappointment',
+        text: 'Many expected that those who passed through the disappointment, would forever sink out of sight, but the angel said, “Thou must prophesy again, before',
+      },
+      {
+        ref: 'SSP 190.2',
+        names: 'bitter disappointment',
+        text: 'by faith followed their Lord into the heavenly sanctuary, the bitter disappointment passed, and they realized that “Though ye have lien among the pots',
+      },
+      {
+        ref: 'SSP 191.1',
+        names: 'first angel’s message',
+        text: 'tenth chapter of Revelation gives the loud cry of the first angel’s message, which was proclaimed by believers in God just at the time',
+      },
+      {
+        ref: 'SSP 206.1',
+        names: 'bitter disappointment',
+        text: 'It was immediately after the bitter disappointment of 1844, when earnest souls were still searching the Scriptures, that the sacredness of the law was revealed.',
+      },
+      {
+        ref: 'SSP 256.1',
+        names: '1843 and 1844',
+        text: 'In 1843 and 1844 it swelled into the loud cry by the added voice of the angel with the time message.',
+        dated: {
+          words: '1843',
+          year: {
+            year: 1843,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 257.1',
+        names: 'first angel’s message',
+        text: 'The preaching of the first angel’s message drew a line among the professed followers of the Lord.',
+      },
+      {
+        ref: 'SSP 259.1',
+        names: 'first angel’s message',
+        text: 'Shortly after the giving of the first angel’s message, the sealing work brought to view in chapter seven was begun.',
+      },
+      {
+        ref: 'SSTR 59.1',
+        names: 'Mr. Miller',
+        text: 'Mr. Balch, of providence, R. I., in an attack on Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an',
+      },
+      {
+        ref: 'SSTR 67.4',
+        names: 'Josiah Litch',
+        text: 'In the foregoing, Josiah Litch has brought us down through the prophecy of the trumpets, and the woes, to the last.',
+        cites: 'Litch',
+      },
+      {
+        ref: 'PREX2 190.2',
+        names: 'Mr. Miller',
+        text: 'Mr. Balch, of Providence, R. I., in an attack on Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an',
+      },
+      {
+        ref: 'PSC 153.1',
+        names: 'Mr. Miller',
+        text: 'Mr. Miller has fixed on A. D. 1298.',
+      },
+      {
+        ref: 'PSC 155.1',
+        names: 'Mr. Miller',
+        text: 'But I am inclined to believe with Mr. Miller, that it means two hundred thousand twice told, making four hundred thousand in all.',
+      },
+      {
+        ref: 'HST August 1,  1840, page 70.2',
+        names: 'Miller’s',
+        text: 'This state of things has probably been brought about in a great measure by Brother Miller’s lectures; and other works on the same subject.',
+      },
+    ],
+    context:
+      "William Miller, a farmer and Baptist lay preacher of Low Hampton, New York, concluded from Bible study that the prophetic periods ended and Christ would come about 1843. He began preaching in 1831, and with Joshua Himes's papers and camp meetings the movement spread through the northern United States and beyond, numbering tens of thousands. When the expected spring of 1844 passed, Samuel Snow's reckoning to 22 October 1844 swept the movement; the passing of that day was the Great Disappointment, from which the Seventh-day Adventists among others arose.",
+    references: [
+      {
+        title: 'William Miller (preacher)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/William_Miller_(preacher)',
+        read: '2026-12-21',
+        note: 'Backs the context of William Miller and the advent movement, 1831 AD–1844 AD.',
+      },
+      {
+        title: 'Millerism',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Millerism',
+        read: '2026-12-21',
+        note: 'Backs the context of William Miller and the advent movement, 1831 AD–1844 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'emancipation-1833',
+    name: 'Slavery abolished in the British Empire',
+    kind: 'decree',
+    when: {
+      from: {
+        year: 1833,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SSP 129.1',
+        names: 'slavery in the British colonies was abolished',
+        text: 'In 1833 the system of slavery in the British colonies was abolished.',
+        dated: {
+          words: '1833',
+          year: {
+            year: 1833,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'The Slavery Abolition Act of 1833 abolished slavery in the British Empire. It was passed under the ministry of Earl Grey, and worked by ordering the government to buy the freedom of the slaves from their owners. Some 800,000 freed slaves were counted in the claims. The territories ruled in India were left out and dealt with by a separate act in 1843.',
+    references: [
+      {
+        title: 'Slavery Abolition Act 1833',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Slavery_Abolition_Act_1833',
+        read: '2026-12-21',
+        note: 'Backs the context of Slavery abolished in the British Empire, 1833 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'stars-1833',
     name: 'The falling of the stars',
     kind: 'natural-sign',
@@ -3883,73 +3441,114 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 422.7',
-          by: 'Uriah Smith',
-          text: 'We refer to the great meteoric shower of Nov.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 120.1',
-          by: 'S. N. Haskell',
-          text: 'This was to be followed by the darkening of the sun, and the moon, and the falling of the stars of heaven.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
+        ref: 'DAR 422.7',
+        names: 'Nov. 13, 1833',
+        text: 'refer to the great meteoric shower of  Nov. 13, 1833. On this point a few extracts will suffice.',
+        dated: {
+          words: '1833',
+          year: {
+            year: 1833,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 124.2',
-          by: 'S. N. Haskell',
-          text: 'ever been recorded is that of the 13th of November, 1833, the whole firmament, over all the United States, being then for hours in',
-        },
-        prophecy: {
-          verse: 'Revelation 6:13',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
+        ref: 'DAR 422.8',
+        names: 'meteors',
+        text: 'wonder saw the east lighted up with the dawn and meteors.',
+      },
+      {
+        ref: 'DAR 424.1',
+        names: '1833',
+        text: 'ever been recorded, is that of the 13th of November, 1833, the whole firmament, over all the United States, being then, for hours, in',
+      },
+      {
+        ref: 'DAR 424.3',
+        names: 'meteors',
+        text: 'The scene was truly awful: for never did rain fall much thicker than the meteors fell toward the earth; east, west, north, and south, it was the same.',
+      },
+      {
+        ref: 'DAR 425.1',
+        names: 'meteors',
+        text: '“Arago computes that not less than two hundred and forty thousand meteors were at the same time visible above the horizon of Boston.”',
+      },
+      {
+        ref: 'DAR 425.3',
+        names: 'falling of the stars',
+        text: 'The first instance of the falling of the stars worthy of any notice, though others of local and minor importance may be mentioned before it, took place in 1799.',
+      },
+      {
+        ref: 'DAR 425.4',
+        names: '1833',
+        text: '“The extent of the shower of 1833 was such as to cover no inconsiderable part of the earth’s surface; from the middle of the',
+        dated: {
+          words: '1833',
+          year: {
+            year: 1833,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 126.1',
-          by: 'S. N. Haskell',
-          text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
-        },
-        prophecy: {
-          verse: 'Revelation 6',
-          symbol: 'The seven seals',
-          links: ['seven-seals'],
+        ref: 'DAR 425.5',
+        names: '1833',
+        text: 'East, nearly as magnificent in some places as that of 1833, and visible so far as ascertained, throughout the greater part of Europe.',
+      },
+      {
+        ref: 'DAR 430.2',
+        names: 'falling of the stars',
+        text: 'is so definitely located, it is further objected that the falling of the stars in 1833 cannot be one of the signs, because, according',
+        dated: {
+          words: '1833',
+          year: {
+            year: 1833,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 127.1',
-          by: 'S. N. Haskell',
-          text: 'This distress of nations follows the falling of the stars, and as it is the subject with which the seventh chapter of Revelation is',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'DAR 430.3',
+        names: 'falling of the stars',
+        text: 'We reply by calling attention to the fact that there are more events than simply the falling of the stars that are linked to the series by the word and.',
+      },
+      {
+        ref: 'DAR 431.2',
+        names: 'stars fell',
+        text: 'The sun and moon were darkened together in 1780, eighteen years before the days ended; the stars fell in 1833, thirty-five years after the end of the days.',
+      },
+      {
+        ref: 'SSP 73',
+        names: '1833',
+        text: 'A. D100.323.538.1798.1833.1844.',
+      },
+      {
+        ref: 'SSP 77.1',
+        names: 'the stars of heaven fell',
+        text: 'In November, 1833, “the stars of heaven fell unto the earth, even as a fig tree casteth her untimely figs, when she is shaken of a mighty wind.”',
+      },
+      {
+        ref: 'SSP 120.1',
+        names: 'falling of the stars',
+        text: 'This was to be followed by the darkening of the sun, and the moon, and the falling of the stars of heaven.',
+      },
+      {
+        ref: 'SSP 124.2',
+        names: '1833',
+        text: 'ever been recorded is that of the 13th of November, 1833, the whole firmament, over all the United States, being then for hours in',
+      },
+      {
+        ref: 'SSP 126.1',
+        names: '1833',
+        text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
+      },
+      {
+        ref: 'SSP 127.1',
+        names: 'falling of the stars',
+        text: 'This distress of nations follows the falling of the stars, and as it is the subject with which the seventh chapter of Revelation is',
       },
     ],
     context:
-      "Before dawn on 13 November 1833 the Leonid meteor shower appeared over North America as a storm of tens of thousands of shooting stars an hour, seen from the Atlantic coast to the Rockies; many people thought the end of the world had come. Denison Olmsted of Yale gathered reports and showed that the meteors came from one point in the sky, the start of the scientific study of meteor showers, which were later traced to a comet's debris returning about every thirty-three years. Adventist writers took the display as the falling of the stars foretold in Matthew 24 and Revelation 6.  Smith also names the earlier Leonid storm of November 1799, which Alexander von Humboldt watched from Cumaná in South America.",
+      "Before dawn on 13 November 1833 the Leonid meteor shower appeared over North America as a storm of tens of thousands of shooting stars an hour, seen over all of North America east of the Rocky Mountains; many people thought the end of the world had come. Denison Olmsted of Yale gathered reports and showed that the meteors came from one point in the sky, the start of the scientific study of meteor showers, which were later traced to a comet's debris returning about every thirty-three years. Adventist writers took the display as the falling of the stars foretold in Matthew 24 and Revelation 6. Smith also names the earlier Leonid storm of November 1799, which Alexander von Humboldt watched from Cumaná in South America.",
     references: [
       {
         title: 'Leonids',
@@ -3960,6 +3559,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Great Meteor Storm of 1833',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Great_Meteor_Storm_of_1833',
+        read: '2026-12-21',
+        note: 'Backs the context of The falling of the stars, 1833 AD.',
+      },
+      {
+        title: 'Alexander_von_Humboldt',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Alexander_von_Humboldt',
         read: '2026-12-21',
         note: 'Backs the context of The falling of the stars, 1833 AD.',
       },
@@ -3984,17 +3589,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 618.3',
-          by: 'Uriah Smith',
-          text: '3, 1896, gave an article from D. L. Moody, from which the following is an extract: —',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 618.3',
+        names: 'Moody',
+        text: '3, 1896, gave an article from D. L. Moody, from which the following is an extract: —',
       },
     ],
     context:
@@ -4016,6 +3613,48 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'victoria-1837',
+    name: 'Queen Victoria',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1837,
+        era: 'AD',
+        date: '06-20',
+      },
+      to: {
+        year: 1901,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SSP 129.1',
+        names: 'Victoria became ruler of England',
+        text: 'In 1837 Victoria became ruler of England; and the repeal in 1846 of the Corn Laws, which imposed duties on imported grains, was an',
+        dated: {
+          words: '1846',
+          year: {
+            year: 1846,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Victoria was queen of the United Kingdom of Great Britain and Ireland from 20 June 1837 until her death in January 1901. Her reign of more than sixty-three years was longer than that of any ruler of the country before her. The years of it are known as the Victorian era.',
+    references: [
+      {
+        title: 'Queen Victoria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Queen_Victoria',
+        read: '2026-12-21',
+        note: 'Backs the context of Queen Victoria, 1837 AD–1901 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'iron-ships',
     name: 'Iron and steel steamships',
     kind: 'other',
@@ -4032,30 +3671,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 288.3',
-          by: 'Uriah Smith',
-          text: 'besides her territorial losses, the surrender of a few 289 ironclads, the repairs of the month of the Danube, the reimbursement of Russian capital',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.4',
-          by: 'Uriah Smith',
-          text: 'The magnificent ocean iron ships of the present day.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 308.4',
+        names: 'ocean iron ships',
+        text: 'The magnificent ocean iron ships of the present day.',
       },
     ],
     context:
@@ -4089,17 +3707,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.5',
-          by: 'Uriah Smith',
-          text: 'The invention of photography, with which, with its application to engraving, all are familiar.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.5',
+        names: 'photography',
+        text: 'The invention of photography, with which, with its application to engraving, all are familiar.',
+      },
+      {
+        ref: 'DAR 309.2',
+        names: 'painter of the sun',
+        text: 'pile, a courier out of the electric fluid, and a painter of the sun; it bathes itself in the subterranean waters, while it is',
       },
     ],
     context:
@@ -4121,58 +3736,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'anti-slavery-1840',
-    name: "The World's Anti-Slavery Convention",
-    kind: 'council',
-    when: {
-      from: {
-        year: 1840,
-        era: 'AD',
-        date: '06-12',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 48.2',
-          by: 'James White',
-          text: 'When the address of “The World’s Anti-Slavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
-        },
-        prophecy: {
-          verse: 'Revelation 9:10',
-          symbol: 'Five months',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 179.4',
-          by: 'Josiah Litch',
-          text: 'When the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
-        },
-        prophecy: {
-          verse: 'Revelation 9:10',
-          symbol: 'Five months',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-    ],
-    context:
-      "The first World's Anti-Slavery Convention met in London in June 1840, called by the British and Foreign Anti-Slavery Society after the end of slavery in the British colonies, with delegates from Britain, America and elsewhere. It sent addresses to rulers urging them to end slavery and the slave trade, among them to Mehemet Ali of Egypt. It is also remembered because its refusal to seat women delegates from America led Lucretia Mott and Elizabeth Cady Stanton toward the women's rights movement.",
-    references: [
-      {
-        title: 'World Anti-Slavery Convention',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/World_Anti-Slavery_Convention',
-        read: '2026-12-21',
-        note: "Backs the context of The World's Anti-Slavery Convention, 1840 AD.",
-      },
-    ],
-    differs: [],
-  },
-  {
     id: 'london-1840',
     name: 'The Treaty of London and the ultimatum of August 11, 1840',
     kind: 'decree',
@@ -4186,30 +3749,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 282.2',
-          by: 'Uriah Smith',
-          text: 'In the war between Turkey and Egypt in 1838-1840, England, Russia, Austria, and Prussia intervened in behalf of Turkey.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 282.2',
+        names: '1840',
+        text: 'In the war between Turkey and Egypt in 1838-1840, England, Russia, Austria, and Prussia intervened in behalf of Turkey.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 485.1',
-          by: 'Uriah Smith',
-          text: 'July 27, 1449, the period would end  Aug. 11, 1840. Judging from the manner of the commencement of the Ottoman supremacy',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'DAR 485.1',
+        names: 'Aug. 11, 1840',
+        text: 'July 27, 1449, the period would end  Aug. 11, 1840. Judging from the manner of the commencement of the Ottoman supremacy',
         dated: {
           words: '1840',
           year: {
@@ -4219,17 +3766,25 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 490.1',
-          by: 'Uriah Smith',
-          text: 'In the preaching of the advent, more especially from 1840 to 1844, began their full and circumstantial accomplishment.',
-        },
-        prophecy: {
-          verse: 'Revelation 10:1',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
+        ref: 'DAR 485.2',
+        names: 'two years before',
+        text: 'This conclusion was reached, and this application of the prophecy was made, by Elder J. Litch in 1838, two years before the predicted event was to occur.',
+        cites: 'Litch',
+      },
+      {
+        ref: 'DAR 485.3',
+        names: '1840',
+        text: 'When Did Mohammedan Independence in Constantinople Depart? — For several years previous to 1840, the sultan had been embroiled in war with Mehemet Ali, pasha of Egypt.',
+      },
+      {
+        ref: 'DAR 486.1',
+        names: 'great powers',
+        text: 'The sultan accepted this intervention of the great powers, and thus made a voluntary surrender of the question into their hands.',
+      },
+      {
+        ref: 'DAR 486.2',
+        names: '1840',
+        text: 'It was put into his hands, and by him taken in charge, on the eleventh day of August, 1840!',
         dated: {
           words: '1840',
           year: {
@@ -4239,17 +3794,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 505.3',
-          by: 'Uriah Smith',
-          text: 'second woe ended with the sixth trumpet,  Aug. 11, 1840; and the third woe occurs under the sounding of the seventh',
-        },
-        prophecy: {
-          verse: 'Revelation 11:14',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'DAR 487.1',
+        names: 'Aug. 11, 1840',
+        text: 'for the fulfillment of the prophecy —  Aug. 11, 1840 — was watched by thousands with intense interest. And the exact',
         dated: {
           words: '1840',
           year: {
@@ -4259,17 +3806,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 591.1',
-          by: 'Uriah Smith',
-          text: 'The period marked by the years 1840-1844 was one of intense activity and great progress in this work.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 505.3',
+        names: 'Aug. 11, 1840',
+        text: 'second woe ended with the sixth trumpet,  Aug. 11, 1840; and the third woe occurs under the sounding of the seventh',
         dated: {
           words: '1840',
           year: {
@@ -4279,17 +3818,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 78.2',
-          by: 'S. N. Haskell',
-          text: 'In 1838 Josiah Litch and William Miller published an exposition of the ninth chapter of Revelation, in which it was predicted that the Ottoman Empire would fall in 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'SSP 78.2',
+        names: '1840',
+        text: 'In 1838 Josiah Litch and William Miller published an exposition of the ninth chapter of Revelation, in which it was predicted that the Ottoman Empire would fall in 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4300,17 +3831,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         cites: 'Litch',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 176.2',
-          by: 'S. N. Haskell',
-          text: 'Three hundred and ninety-one years and fifteen days from July 27, 1449, brings us to August 11, 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSP 176.2',
+        names: 'August 11, 1840',
+        text: 'Three hundred and ninety-one years and fifteen days from July 27, 1449, brings us to August 11, 1840.',
         dated: {
           words: 'August 11, 1840',
           year: {
@@ -4320,17 +3843,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 177.1',
-          by: 'S. N. Haskell',
-          text: 'A council of these four powers was held July 15, 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SSP 177.1',
+        names: '1840',
+        text: 'A council of these four powers was held July 15, 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4340,43 +3855,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 181.1',
-          by: 'S. N. Haskell',
-          text: 'It was at the close of the second woe, in 1840, that this angel with the open book of Daniel, set one foot on',
-        },
-        prophecy: {
-          verse: 'Revelation 10:1',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 185.1',
-          by: 'S. N. Haskell',
-          text: 'A few years previous to 1840, men began the study of the prophecies of Daniel, and came to the conclusion that the two thousand',
-        },
-        prophecy: {
-          verse: 'Revelation 10',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 187.2',
-          by: 'S. N. Haskell',
-          text: 'the prophecy was more fully comprehended than it was between 1840 and 1844, in other words, when the cloud was pierced by eyes which',
-        },
-        prophecy: {
-          verse: 'Revelation 10:7',
-          symbol: 'The angel with the little book',
-          links: [],
-        },
+        ref: 'SSP 178.1',
+        names: 'August 11, 1840',
+        text: 'This treaty was signed, and the ultimatum was officially put in the power of Mehemet Ali on August 11, 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4386,17 +3867,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 204.1',
-          by: 'S. N. Haskell',
-          text: 'The second woe, as already seen, ended in 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'SSP 181.1',
+        names: '1840',
+        text: 'It was at the close of the second woe, in 1840, that this angel with the open book of Daniel, set one foot on',
+      },
+      {
+        ref: 'SSP 185.1',
+        names: '1840',
+        text: 'A few years previous to 1840, men began the study of the prophecies of Daniel, and came to the conclusion that the two thousand',
+      },
+      {
+        ref: 'SSP 186.1',
+        names: '1840',
+        text: 'In 1838 the termination of the second woe of Revelation 9:13-21 was interpreted to end in 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4406,17 +3889,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 237.1',
-          by: 'S. N. Haskell',
-          text: 'Her constitution has been the model for the reorganization of nations, especially since 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 187.1',
+        names: '1840',
+        text: 'The sixth trumpet ended in 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4426,17 +3901,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 57.2',
-          by: 'James White',
-          text: 'Commencing when the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSP 187.2',
+        names: '1840',
+        text: 'the prophecy was more fully comprehended than it was between 1840 and 1844, in other words, when the cloud was pierced by eyes which',
         dated: {
           words: '1840',
           year: {
@@ -4446,30 +3913,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 67.1',
-          by: 'James White',
-          text: 'The great powers.',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 189.1',
-          by: 'Josiah Litch',
-          text: 'Commencing when, the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSP 204.1',
+        names: '1840',
+        text: 'The second woe, as already seen, ended in 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4479,17 +3925,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'review-1860',
-          ref: '1687.156',
-          by: 'Uriah Smith',
-          text: 'It ended August 11th, 1840; AND AT THAT TIME THE OTTOMAN SUPREMACY DID CEASE!',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSTR 57.2',
+        names: '1840',
+        text: 'Commencing when the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4499,30 +3937,369 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'review-1864',
-          ref: 'ARSH February 9,  1864, page 83.20',
-          by: 'James White',
-          text: 'continued 391 years and 15 days, until  Aug. 11, 1840, when the Ottoman supremacy ceased.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        ref: 'SSTR 57.4',
+        names: 'Christian powers',
+        text: 'exist and reign by the sufferance and permission of the Christian powers, as the Christians did for some two or three years by the',
+      },
+      {
+        ref: 'SSTR 58.2',
+        names: 'Christian governments',
+        text: 'And though there is a mighty effort made by the Christian governments to sustain them, yet at every step they sink lower and lower with fearful velocity.',
+      },
+      {
+        ref: 'SSTR 59.1',
+        names: '1840',
+        text: 'Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an honest man have the hardihood to stand up before an',
+      },
+      {
+        ref: 'SSTR 59.3',
+        names: '1840',
+        text: 'From 1840 to the present time, the Ottoman government had been under the dictation of the great powers of Europe; and scarcely a measure',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 157.1',
-          by: 'Josiah Litch',
-          text: 'ninety-one years and fifteen days, will end in A. D. 1840, some time in the month of August.',
+        ref: 'SSTR 59.4',
+        names: '1840',
+        text: 'It is in this light politicians have looked upon the government since 1840, as the following item will show:—',
+      },
+      {
+        ref: 'SSTR 60.1',
+        names: 'capture of St. Jean d’Acre',
+        text: 'The London Morning Herald, ‘after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says:—“We (the allies) have conquered St. Jean d’Acre.',
+      },
+      {
+        ref: 'SSTR 61.2',
+        names: '1840',
+        text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty, for it',
+      },
+      {
+        ref: 'SSTR 61.3',
+        names: '1840',
+        text: 'The conference spoken of was composed of the four powers above named, and was held in London, July 15th, 1840',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
+      },
+      {
+        ref: 'SSTR 62.1',
+        names: 'great powers',
+        text: 'as known to all the world, the ambassadors of the great powers at Constantinople, in a collective official note declared that their governments were',
+      },
+      {
+        ref: 'SSTR 62.2',
+        names: 'great powers',
+        text: 'Here was certainly a voluntary surrender of the question into the hands of the great powers.',
+      },
+      {
+        ref: 'SSTR 62.3',
+        names: 'Sheikh Effendi',
+        text: '“His Excellency, Sheikh Effendi, the Bey Likgis, was therefore despatched as plenipotentiary to represent the Sublime Porte at the conference which took place in London, for the purpose in question.',
+      },
+      {
+        ref: 'SSTR 63.1',
+        names: 'Rifat Bey',
+        text: '“His Excellency, Rifat Bey, Musleshar for foreign affairs, has been despatched in a government steamer to Alexandria, to communicate the ultimatum to the Pacha.”',
+      },
+      {
+        ref: 'SSTR 63.3',
+        names: 'great Christian powers',
+        text: 'That the Sultan, conscious of his own weakness, did voluntarily accept the intervention of the great Christian powers of Europe to settle his difficulties, which he could not settle himself.',
+      },
+      {
+        ref: 'SSTR 63.4',
+        names: 'great powers',
+        text: 'That they (the great powers) were agreed on taking measures to settle the difficulties.',
+      },
+      {
+        ref: 'SSTR 63.5',
+        names: 'ultimatum',
+        text: 'That the ultimatum of the London conference left it with the Sultan to arrange the affair with Mehemet, if he could.',
+      },
+      {
+        ref: 'SSTR 63.6',
+        names: 'ultimatum',
+        text: 'That if Mehemet rejected the Sultan’s offer, the ultimatum admitted of no change or qualification; the great powers stood pledged to coerce him into submission.',
+      },
+      {
+        ref: 'SSTR 63.7',
+        names: 'Rifat Bey',
+        text: 'The Sultan did despatch Rifat Bey in a government 64 steamer (which left Constantinople Aug.',
+      },
+      {
+        ref: 'SSTR 64.3',
+        names: '1840',
+        text: '18, 1840, dated, Constantinople, Aug.',
+      },
+      {
+        ref: 'SSTR 64.4',
+        names: 'Cyclops',
+        text: 'Immediately on the arrival of the Cyclops steamer with the news of the convention of the four powers, Mehemet Ali, it is stated, had',
+      },
+      {
+        ref: 'SSTR 65.1',
+        names: '1840',
+        text: 'viz., sent to quarantine, on the ELEVENTH DAY OF AUGUST, 1840.',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
         },
+      },
+      {
+        ref: 'SSTR 65.2',
+        names: 'Rifat Bey',
+        text: 'we any evidence, besides the fact of the arrival of Rifat Bey at Alexandria with the ultimatum on the 11th of August, that Ottoman',
+      },
+      {
+        ref: 'SSTR 65.3',
+        names: '1840',
+        text: 'Read the following, from the same writer quoted above, dated, “Constantinople, August 12th, 1840:”',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSTR 65.4',
+        names: 'the four powers',
+        text: 'my last letter, on the subject of the plans of the four powers; and I believe the details I then gave you comprise everything',
+      },
+      {
+        ref: 'SSTR 66.1',
+        names: 'four ambassadors',
+        text: 'be learned; nor does a note delivered yesterday by the four ambassadors, in answer to a question put to them by the Porte, as',
+      },
+      {
+        ref: 'SSTR 66.4',
+        names: '11th of August',
+        text: '“Yesterday,” the 11th of August, the Sultan applied in his own capital, to the ambassadors of four Christian nations, to know the measures which',
+      },
+      {
+        ref: 'SSTR 67.1',
+        names: 'great powers',
+        text: 'The great powers.',
+      },
+      {
+        ref: 'SSTR 67.2',
+        names: 'great Christian powers',
+        text: 'According to previous calculation, therefore, Ottoman Supremacy did depart on the eleventh of August, into the hands of the great Christian powers of Europe.',
+      },
+      {
+        ref: 'PREX2 189.1',
+        names: '1840',
+        text: 'Commencing when, the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'PREX2 189.3',
+        names: 'Christian powers',
+        text: 'exist and reign by the sufferance and permission of the Christian powers, as the Christians did for some two to three years by the',
+      },
+      {
+        ref: 'PREX2 189.5',
+        names: 'Christian governments',
+        text: 'And though there is a mighty effort made by the Christian governments to sustain them, yet at every step they sink lower and lower with fearful velocity.',
+      },
+      {
+        ref: 'PREX2 190.2',
+        names: '1840',
+        text: 'Mr. Miller for saying that the Ottoman empire fell in 1840, says:—“How can an honest man have the hardihood to stand up before an',
+      },
+      {
+        ref: 'PREX2 191.2',
+        names: '1840',
+        text: 'From 1840 to the present time, the Ottoman government has been under the dictation of the great powers of Europe; and scarcely a measure',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'PREX2 191.3',
+        names: '1840',
+        text: 'It is in this light politicians have looked upon the government since 1840, as the following item will show:—',
+      },
+      {
+        ref: 'PREX2 191.4',
+        names: 'capture of St. Jean d’Acre',
+        text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says:—“We (the allies) have conquered St. Jean d’Acre.',
+      },
+      {
+        ref: 'PREX2 193.2',
+        names: '1840',
+        text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it',
+      },
+      {
+        ref: 'PREX2 193.3',
+        names: '1840',
+        text: 'The conference spoken of was composed of the four powers above named, and was held in London, July 15th, 1840:—',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'PREX2 193.4',
+        names: 'great powers',
+        text: 'as known to all the world, the ambassadors of the great powers at Constantinople, in a collective official note declared that their governments were',
+      },
+      {
+        ref: 'PREX2 194.1',
+        names: 'great powers',
+        text: 'Here was certainly a voluntary surrender of the question into the hands of the great powers.',
+      },
+      {
+        ref: 'PREX2 194.2',
+        names: 'Sheikh Effendi',
+        text: '“His Excellency, Sheikh Effendi, the Bey Likgis, was therefore despatched as plenipotentiary to represent the Sublime Porte at the conference which took place in',
+      },
+      {
+        ref: 'PREX2 194.3',
+        names: 'Rifat Bey',
+        text: '“His Excellency, Rifat Bey, Musleshar. for foreign affairs, has been despatched in a government 195 steamer to Alexandria, to communicate the ultimatum to the Pacha.”',
+      },
+      {
+        ref: 'PREX2 195.2',
+        names: 'great Christian powers',
+        text: 'That the Sultan, conscious of his own weakness, did voluntarily accept the intervention of the great Christian powers of Europe to settle his difficulties, which he could not settle himself.',
+      },
+      {
+        ref: 'PREX2 195.3',
+        names: 'great powers',
+        text: 'That they (the great powers) were agreed on taking measures to settle the difficulties.',
+      },
+      {
+        ref: 'PREX2 195.4',
+        names: 'ultimatum',
+        text: 'That the ultimatum of the London conference left it with the Sultan to arrange the affair with Mehemet, if he could.',
+      },
+      {
+        ref: 'PREX2 195.5',
+        names: 'ultimatum',
+        text: 'That if Mehemet rejected the Sultan’s offer, the ultimatum admitted of no change or qualification; the great powers stood pledged to coerce him into submission.',
+      },
+      {
+        ref: 'PREX2 195.6',
+        names: 'Rifat Bey',
+        text: '5 The Sultan did despatch Rifat Bey, in a government steamer, (which left Constantinople Aug.',
+      },
+      {
+        ref: 'PREX2 196.1',
+        names: '1840',
+        text: '18, 1840, dated “Constantinople, Aug.',
+      },
+      {
+        ref: 'PREX2 196.2',
+        names: 'Cyclops',
+        text: 'Immediately on the arrival of the Cyclops steamer with the news of the convention of the four powers, Mehemet Ali, it is stated, had',
+      },
+      {
+        ref: 'PREX2 197.1',
+        names: '1840',
+        text: 'viz., sent to quarantine, on the Eleventh day of August, 1840.',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'PREX2 197.2',
+        names: 'Rifat Bey',
+        text: 'we any evidence, beside the fact of the arrival of Rifat Bey at Alexandria with the ultimatum on the 11th of August, that Ottoman',
+      },
+      {
+        ref: 'PREX2 197.3',
+        names: '1840',
+        text: 'Read the following, from the same writer quoted above, dated “Constantinople, August 12, 1840:”—',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'PREX2 197.4',
+        names: 'the four powers',
+        text: 'my last letter, on the subject of the plans of the four powers; and I believe the details I then gave you comprise everything',
+      },
+      {
+        ref: 'PREX2 198.1',
+        names: 'four ambassadors',
+        text: 'be learned; nor does a note delivered yesterday by the four ambassadors, in answer to a question put to them by the Porte, as',
+      },
+      {
+        ref: 'PREX2 198.4',
+        names: '11th of August',
+        text: '“Yesterday,” the 11th of August, the Sultan applied, in his own capital, to the ambassadors of four Christian nations, to know them measures which',
+      },
+      {
+        ref: 'PREX2 198.5',
+        names: 'great powers',
+        text: 'The great powers.',
+      },
+      {
+        ref: 'PREX2 198.6',
+        names: 'great Christian powers',
+        text: 'According to previous calculation, therefore, 199 Ottoman Supremacy did depart on the eleventh of August into the hands of the great Christian powers of Europe.',
+      },
+      {
+        ref: 'PREX2 199.2',
+        names: '11th of August',
+        text: 'least, whose minds were not arrested and turned to the 11th of August; and vast multitudes were ready to say, ay, did say, If',
+      },
+      {
+        ref: '1687.156',
+        names: '1840',
+        text: 'It ended August 11th, 1840; AND AT THAT TIME THE OTTOMAN SUPREMACY DID CEASE!',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'ARSH February 9,  1864, page 83.20',
+        names: 'Aug. 11, 1840',
+        text: 'continued 391 years and 15 days, until  Aug. 11, 1840, when the Ottoman supremacy ceased.',
+      },
+      {
+        ref: 'PSC 157.1',
+        names: '1840',
+        text: 'ninety-one years and fifteen days, will end in A. D. 1840, some time in the month of August.',
         dated: {
           words: 'A. D. 1840',
           year: {
@@ -4532,17 +4309,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 170.2',
-          by: 'Josiah Litch',
-          text: 'We are now brought to 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'PSC 170.2',
+        names: '1840',
+        text: 'We are now brought to 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4552,17 +4321,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'apec',
-          ref: 'APEC 116.4',
-          by: 'Josiah Litch',
-          text: '27th, 1299, then the whole period will end in August, 1840.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'APEC 116.4',
+        names: '1840',
+        text: '27th, 1299, then the whole period will end in August, 1840.',
         dated: {
           words: '1840',
           year: {
@@ -4572,17 +4333,71 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'signs-1840',
-          ref: 'HST August 1,  1840, page 70.12',
-          by: 'Josiah Litch',
-          text: 'close of the first period, it will end in the 11th of August, 1840, when the Ottoman power in Constantinople may be expected to',
+        ref: 'APEC 118.2',
+        names: 'capture of St. Jean d’Acre',
+        text: 'The London Morning Herald, after the capture of St. Jean d’Acre, speaking of the state of things in the Ottoman empire, says: “We (the allies) have conquered St. Jean d’Acre.',
+      },
+      {
+        ref: 'APEC 118.6',
+        names: 'leagued together',
+        text: 'and arrange all the affairs of the whole world, are leagued together for its protection and defence, down it comes, in spite of all',
+      },
+      {
+        ref: 'APEC 121.1',
+        names: '1840',
+        text: '22, 1840, will show the turn of the affair at this juncture.',
+      },
+      {
+        ref: 'APEC 121.2',
+        names: 'great powers',
+        text: 'as known to all the world, the ambassadors of the great powers at Constantinople, in a collective official note, declared, that their governments were',
+      },
+      {
+        ref: 'APEC 122.1',
+        names: 'Rifat Bey',
+        text: 'His excellency Rifat Bey, Musteshar for foreign affairs, has been dispatched to Alexandria in a government steamer, to communicate their ultimatum to the Pacha.”',
+      },
+      {
+        ref: 'APEC 122.2',
+        names: 'Christian powers',
+        text: 'Sultan thus submitted the decision of the question to the Christian powers is intimated in a manifesto which he issued about the 20th of',
+      },
+      {
+        ref: 'APEC 123.2',
+        names: 'ultimatum',
+        text: 'The ultimatum of the London conference, it seems, was put into the hands of the Sultan, to treat with Mehemet, and if possible settle',
+      },
+      {
+        ref: 'APEC 123.3',
+        names: 'ultimatum',
+        text: 'Rifat Bey left Constantinople for Egypt, with the ultimatum, August 5th, 1840.',
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 9:15',
-          symbol: 'An hour, a day, a month and a year',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+      },
+      {
+        ref: 'APEC 123.4',
+        names: '11th of August',
+        text: '“He arrived at Alexandria on the 11th of August, and was by Mehemet’s orders placed, in quarantine until the 16th.”',
+      },
+      {
+        ref: 'APEC 124.1',
+        names: '11th of August',
+        text: 'The 541 years 15 days, commencing July 27th 1299, would end on the 11th of August; just the day Rifat Bey arrived at Alexandria.',
+      },
+      {
+        ref: 'APEC 124.5',
+        names: 'the four powers',
+        text: 'And the very next day, the 16th, the consuls of the four powers took up the affair and remonstrated with him for his course',
+      },
+      {
+        ref: 'HST August 1,  1840, page 70.12',
+        names: '11th of August',
+        text: 'close of the first period, it will end in the 11th of August, 1840, when the Ottoman power in Constantinople may be expected to',
         dated: {
           words: '11th of August, 1840',
           year: {
@@ -4590,6 +4405,11 @@ export const modern: ReadonlyArray<HistoryRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'HST August 1,  1840, page 70.14',
+        names: '1840',
+        text: 'But yet, whenever it is fulfilled, whether in 1840, or at a future period, it will open the way, for the scenes of the last day.',
       },
     ],
     context:
@@ -4612,6 +4432,42 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     landmark: 'ottoman-1840',
   },
   {
+    id: 'anti-slavery-1840',
+    name: "The World's Anti-Slavery Convention",
+    kind: 'council',
+    when: {
+      from: {
+        year: 1840,
+        era: 'AD',
+        date: '06-12',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SSTR 48.2',
+        names: 'Anti-Slavery Convention',
+        text: 'When the address of “The World’s Anti-Slavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
+      },
+      {
+        ref: 'PREX2 179.4',
+        names: 'AntiSlavery Convention',
+        text: 'When the address of “The World’s AntiSlavery Convention” was presented to Mehemet Ali, he expressed his willingness to act in the matter, but said',
+      },
+    ],
+    context:
+      "The first World's Anti-Slavery Convention met in London in June 1840, called by the British and Foreign Anti-Slavery Society after the end of slavery in the British colonies, with delegates from Britain, America and elsewhere. It sent addresses to rulers urging them to end slavery and the slave trade, among them to Mehemet Ali of Egypt. It is also remembered because its refusal to seat women delegates from America led Lucretia Mott and Elizabeth Cady Stanton toward the women's rights movement.",
+    references: [
+      {
+        title: 'World Anti-Slavery Convention',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/World_Anti-Slavery_Convention',
+        read: '2026-12-21',
+        note: "Backs the context of The World's Anti-Slavery Convention, 1840 AD.",
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'printing-press',
     name: 'The rotary printing press',
     kind: 'other',
@@ -4628,30 +4484,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.6',
-          by: 'Uriah Smith',
-          text: 'Typical of the wonderful inventions in printing machinery, some perfecting presses delivering from a roll of paper, from 30,000 to 60,000 completed papers, printed',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.6',
+        names: 'printing machinery',
+        text: 'Typical of the wonderful inventions in printing machinery, some perfecting presses delivering from a roll of paper, from 30,000 to 60,000 completed papers, printed',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 260.2',
-          by: 'S. N. Haskell',
-          text: 'The printing press daily sends forth thousands of tons of matter, so that the everlasting gospel can be scattered like autumn leaves to every',
-        },
-        prophecy: {
-          verse: 'Daniel 12',
-          symbol: 'The time of the end and the 1290 and 1335 days',
-          links: [],
-        },
+        ref: 'SDP 260.2',
+        names: 'printing press',
+        text: 'The printing press daily sends forth thousands of tons of matter, so that the everlasting gospel can be scattered like autumn leaves to every',
       },
     ],
     context:
@@ -4666,6 +4506,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Web offset printing',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Web_offset_printing',
+        read: '2026-12-21',
+        note: 'Backs the context of The rotary printing press, 1843 AD–1890 AD.',
+      },
+      {
+        title: 'Printing_press',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Printing_press',
         read: '2026-12-21',
         note: 'Backs the context of The rotary printing press, 1843 AD–1890 AD.',
       },
@@ -4689,73 +4535,83 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 140.3',
-          by: 'Uriah Smith',
-          text: 'the Sabbath and Law, published at the office of the Review and Herald, Battle Creek, Mich.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 140.3',
+        names: 'Review and Herald',
+        text: 'the Sabbath and Law, published at the office of the Review and Herald, Battle Creek, Mich.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 339.3',
-          by: 'Uriah Smith',
-          text: '(See History of the Sabbath, by J. N. Andrews, published at the Review Office, Battle Creek, Mich.)',
-        },
-        prophecy: {
-          verse: 'Revelation 1:10',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
+        ref: 'DAR 444.1',
+        names: 'third angel’s message',
+        text: 'The third angel’s message is going forth; the angel ascending from the east is on his mission; the reform on the Sabbath question has',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 455.2',
-          by: 'Uriah Smith',
-          text: 'Seven Trumpets of Revelation VIII and IX, published at the Review and Herald Office, Battle Creek, Mich., to which the reader is referred for',
-        },
-        prophecy: {
-          verse: 'Revelation 8:7',
-          symbol: 'The first trumpet',
-          links: [],
-        },
+        ref: 'DAR 496.2',
+        names: 'third angel’s message',
+        text: 'In other words, we have here a prophecy of the third angel’s message, now, as we believe, in process of fulfilment.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 544.3',
-          by: 'Uriah Smith',
-          text: '(Review and Herald Publishing House, Battle Creek, Mich.)',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 497.2',
+        names: 'third angel’s message',
+        text: 'In other words, as already shown, we have in that verse a prophecy of the third angel’s message.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 625.2',
-          by: 'Uriah Smith',
-          text: 'The Signs of the Times, published weekly in Oakland, Cal., has attained a still larger circulation.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 549.3',
+        names: 'third angel’s message',
+        text: 'and his image, and the reception of his mark, the third angel’s message of Revelation 14:9-12 is a most solemn and thrilling warning.',
+      },
+      {
+        ref: 'DAR 577.1',
+        names: 'Seventh-day Adventists',
+        text: 'the authorities have closed the large printing establishment of the Seventh-day Adventists, although state troops drill, and target practice is performed, on Sunday, with',
+      },
+      {
+        ref: 'DAR 590.2',
+        names: 'third angel’s message',
+        text: 'A glance at the third angel’s message, which must be fulfilled in a future age if the first one is, will still further show the absurdity of this view.',
+      },
+      {
+        ref: 'DAR 625.2',
+        names: 'Signs of the Times, published',
+        text: 'The Signs of the Times, published weekly in Oakland, Cal., has attained a still larger circulation.',
+      },
+      {
+        ref: 'DAR 627.2',
+        names: 'Seventh-day Adventists',
+        text: 'enterprise going forward in the land except this by the Seventh-day Adventists, which claims to be a fulfillment of the third angel’s message, —',
+      },
+      {
+        ref: 'DAR 628.2',
+        names: 'third angel’s message',
+        text: 'In reference to this issue, the third angel’s message both enlightens and warns us.',
+      },
+      {
+        ref: 'DAR 633.3',
+        names: 'third angel’s message',
+        text: 'It is this fact which gives to the third angel’s message, now going forth, its unusual degree of solemnity and importance.',
+      },
+      {
+        ref: 'DAR 634.1',
+        names: 'third angel’s message',
+        text: 'kingdom. *Those who die after having become identified with the third angel’s message, are evidently numbered as a part of the 144,000; for this',
+      },
+      {
+        ref: 'DAR 641.3',
+        names: 'third angel’s message',
+        text: 'If these are past, then the third angel’s message, which warns us in reference to this work, is in the past; and if this',
+      },
+      {
+        ref: 'DAR 666.5',
+        names: 'third angel’s message',
+        text: 'But we are now having the third angel’s message, which is the last to be given before the coming of the Son of man.',
+      },
+      {
+        ref: 'SSP 309.3',
+        names: 'third angel’s message',
+        text: 'From his dwelling place in heaven, he will see the answer in the loud cry of the third angel’s message.',
       },
     ],
     context:
-      "After the disappointment of 1844 a small group of Adventists in New England took up the seventh-day Sabbath and the teaching of Christ's work in the heavenly sanctuary; led by Joseph Bates, James and Ellen White, they organized as the Seventh-day Adventist church in 1863 with its center at Battle Creek, Michigan. Its publishing houses at Battle Creek and at Oakland, California, issued the Review and Herald, the Signs of the Times and, from 1886, the American Sentinel on religious liberty. From 1874 it sent missionaries to Europe, then to Australia, South Africa and beyond.",
+      "After the disappointment of 1844 a small group of Adventists in New England took up the seventh-day Sabbath and the teaching of Christ's work in the heavenly sanctuary; led by Joseph Bates, James and Ellen White, they organized as the Seventh-day Adventist church in 1863 with its center at Battle Creek, Michigan. Its publishing houses at Battle Creek and at Oakland, California, issued the Review and Herald, the Signs of the Times and the American Sentinel on religious liberty. From 1874 it sent missionaries to Europe, then to Australia, South Africa and beyond.",
     references: [
       {
         title: 'Seventh-day Adventist Church',
@@ -4771,8 +4627,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of Seventh-day Adventist work and publishing, 1844 AD–1897 AD.',
       },
       {
-        title: 'Seventh day Adventist',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Seventh-day-Adventist',
+        title: 'Pacific_Press_Publishing_Association',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Pacific_Press_Publishing_Association',
+        read: '2026-12-21',
+        note: 'Backs the context of Seventh-day Adventist work and publishing, 1844 AD–1897 AD.',
+      },
+      {
+        title: 'Liberty_(Adventist_magazine)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Liberty_(Adventist_magazine)',
         read: '2026-12-21',
         note: 'Backs the context of Seventh-day Adventist work and publishing, 1844 AD–1897 AD.',
       },
@@ -4793,17 +4655,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.3',
-          by: 'Uriah Smith',
-          text: 'A telegraphic instrument.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 308.3',
+        names: 'telegraphic',
+        text: 'A telegraphic instrument.',
+      },
+      {
+        ref: 'SDP 260.3',
+        names: 'messages fly on swifter wings than carrier pigeons',
+        text: 'From city to city messages fly on swifter wings than carrier pigeons, while through the mysterious depths of old ocean the words of man',
       },
     ],
     context:
@@ -4837,17 +4696,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.6',
-          by: 'Uriah Smith',
-          text: 'Many other things might be spoken of, such as submarine armor to explore the depths of the sea, balloons to explore the spaces above',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 308.6',
+        names: 'submarine armor',
+        text: 'Many other things might be spoken of, such as submarine armor to explore the depths of the sea, balloons to explore the spaces above',
       },
     ],
     context:
@@ -4862,6 +4713,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Ether Day',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Ether_Day',
+        read: '2026-12-21',
+        note: 'Backs the context of Anesthetics and other modern inventions, 1846 AD.',
+      },
+      {
+        title: 'Montgolfier_brothers',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Montgolfier_brothers',
         read: '2026-12-21',
         note: 'Backs the context of Anesthetics and other modern inventions, 1846 AD.',
       },
@@ -4881,17 +4738,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.2',
-          by: 'Uriah Smith',
-          text: 'The sewing-machine, of the importance of which in the industrial world since its invention by Elias Howe, Jr., in 1846, nothing need be said.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.2',
+        names: 'sewing-machine',
+        text: 'The sewing-machine, of the importance of which in the industrial world since its invention by Elias Howe, Jr., in 1846, nothing need be said.',
       },
     ],
     context:
@@ -4913,6 +4762,43 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'corn-laws-1846',
+    name: 'The Corn Laws repealed',
+    kind: 'decree',
+    when: {
+      from: {
+        year: 1846,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SSP 129.1',
+        names: 'repeal in 1846 of the Corn Laws',
+        text: 'In 1837 Victoria became ruler of England; and the repeal in 1846 of the Corn Laws, which imposed duties on imported grains, was an',
+        dated: {
+          words: '1846',
+          year: {
+            year: 1846,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'The Corn Laws were tariffs and restrictions on grain brought into the United Kingdom, in force between 1815 and 1846. They kept the price of grain high to favour home farmers and the owners of land, and so raised the cost of bread. The famine in Ireland forced the question, and the prime minister Sir Robert Peel carried their repeal in 1846 against most of his own party.',
+    references: [
+      {
+        title: 'Corn Laws',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Corn_Laws',
+        read: '2026-12-21',
+        note: 'Backs the context of The Corn Laws repealed, 1846 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'sunday-movement',
     name: 'The union of the churches and the Sunday movement in America',
     kind: 'founding',
@@ -4929,29 +4815,23 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 562.2',
-          by: 'Uriah Smith',
-          text: 'as early as the year 1850, these positions respecting a union of the churches and a grand Sunday movement were taken.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 562.2',
+        names: 'union of the churches',
+        text: 'as early as the year 1850, these positions respecting a union of the churches and a grand Sunday movement were taken.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 730.4',
-          by: 'Uriah Smith',
-          text: 'just previous to his death, prepared a paper for the Evangelical Alliance, which was read at a meeting of that association.',
-        },
+        ref: 'DAR 563.2',
+        names: 'union of the churches',
+        text: 'Reference has already been made to the movement to secure a union of the churches for the purpose of adding strength and influence to ecclesiastical movements in certain directions.',
+      },
+      {
+        ref: 'DAR 730.4',
+        names: 'Evangelical Alliance',
+        text: 'just previous to his death, prepared a paper for the Evangelical Alliance, which was read at a meeting of that association.',
       },
     ],
     context:
-      'In 1846 Protestants from Britain, America and Europe formed the Evangelical Alliance in London to show the unity of the churches against Catholicism and unbelief, and its American branch was organized in 1867. From the 1850s, Sabbath committees such as the New York Sabbath Committee of 1857 worked to enforce the Sunday laws of the states against Sunday trade, travel and amusements, by tracts, sermons and lawsuits. The National Reform Association, founded in 1863, sought to write God and Christianity into the Constitution, and the American Sabbath Union of 1888 pressed Congress for a national Sunday law. Adventists read this joint movement of the churches toward the civil power as the forming of the image to the beast of Revelation 13.',
+      'In 1846 Protestants from Britain, America and Europe formed the Evangelical Alliance in London to show the unity of the churches, and its American branch was organized in 1867. Sabbath societies worked to enforce the Sunday laws of the states against Sunday trade, travel and amusements, by tracts, sermons and lawsuits. The National Reform Association, founded in 1863, sought to write God and Christianity into the Constitution, and the American Sabbath Union of 1888 pressed Congress for a national Sunday law. Adventists read this joint movement of the churches toward the civil power as the forming of the image to the beast of Revelation 13.',
     references: [
       {
         title: 'Evangelical Alliance',
@@ -4987,168 +4867,134 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 33.1',
-          by: 'Uriah Smith',
-          text: 'Modern Spiritualism is simply ancient heathen sorcery revived.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:2',
-          symbol: 'The great image',
-          links: [],
-        },
+        ref: 'DAR 33.1',
+        names: 'Modern Spiritualism',
+        text: 'Modern Spiritualism is simply ancient heathen sorcery revived.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 542.2',
-          by: 'Uriah Smith',
-          text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 542.2',
+        names: 'Spiritualism',
+        text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 581.1',
-          by: 'Uriah Smith',
-          text: 'Spiritualism will be, at the time specified, performing its most imposing wonders, deceiving all the world except the elect.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:18',
-          symbol: 'The number of the beast',
-          links: ['sea-beast', 'rome-666'],
-        },
+        ref: 'DAR 543.2',
+        names: 'Spiritualism',
+        text: 'The prince of darkness manifests himself as never before, and throwing over his work a would-be heavenly garb, he calls it — Spiritualism.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 609.2',
-          by: 'Uriah Smith',
-          text: 'and furnishes a well-laid track for the car of modern Spiritualism with its load of pollution.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 544.1',
+        names: 'Spiritualism',
+        text: 'Does Spiritualism, then, bear these marks of Satanic agency?',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 649.2',
-          by: 'Uriah Smith',
-          text: 'The agency now already abroad in the world, known as modern Spiritualism, is every way a fitting means to be employed in this work.',
-        },
-        prophecy: {
-          verse: 'Revelation 16:12',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 544.3',
+        names: 'Spiritualism',
+        text: 'For proof that these charges are none too severe, see Spiritualism a Subject of Prophecy, containing quotations from their own writings.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 667.1',
-          by: 'Uriah Smith',
-          text: 'The work brought to view in verse 2 is in process of accomplishment, and will soon be completed, by the work of Spiritualism.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 544.4',
+        names: 'Spiritualism',
+        text: 'Spiritualism answers accurately to the prophecy in the exhibition of great signs and wonders.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 679.2',
-          by: 'Uriah Smith',
-          text: 'Her sorceries constitute her leading crime; and sorcery is a practice which is involved in the Spiritualism of to-day.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:20',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 545.1',
+        names: 'Commencing in Hydesville',
+        text: 'Commencing in Hydesville, N. Y., in the family of Mr. John D. Fox, in the latter part of March, 1848, it spread with incredible rapidity through all the world.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 683.3',
-          by: 'Uriah Smith',
-          text: 'Whoever takes the position that they are, is to all intents a Spiritualist; for this is the very foundation-stone of their theory.',
-        },
-        prophecy: {
-          verse: 'Revelation 19:9',
-          symbol: 'The marriage supper and the rider on the white horse',
-          links: [],
-        },
+        ref: 'DAR 545.4',
+        names: 'Spiritualists',
+        text: 'estimate the number of those who might properly be denominated Spiritualists, is that the more prominent and respectable of the adherents of this movement',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 733.1',
-          by: 'Uriah Smith',
-          text: 'Spiritualism. — Says Samuel Smucker in his Memorable Scenes in French History, p. 116: “We find in the records of that period, materials and',
-        },
+        ref: 'DAR 546.1',
+        names: 'Spiritualism',
+        text: 'queens, princes, and members of the nobility, who have, through Spiritualism sought counsel in their affairs, or favored and supported its claims.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 116.1',
-          by: 'S. N. Haskell',
-          text: 'Herein lies the explanation of spirit manifestations.',
-        },
-        prophecy: {
-          verse: 'Daniel 8',
-          symbol: 'The ram, the he-goat and the little horn',
-          links: [],
-        },
+        ref: 'DAR 546.4',
+        names: 'Spiritualism',
+        text: 'the soul, which is both the foundation and superstructure of Spiritualism; and also the doctrine that the first day of the week is the',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 242.1',
-          by: 'S. N. Haskell',
-          text: 'For this final scene, the work of Spiritualism, which, in its modern forms, arose in the United States, is now preparing the world.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'DAR 563.1',
+        names: 'Spiritualism',
+        text: 'Meanwhile, Spiritualism has astonished the world with its terrible progress, and shown itself to be the wonder-working element which was to exist in connection with this power.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 283.2',
-          by: 'S. N. Haskell',
-          text: 'The miracle-working power of Spiritualism adds strength to the oppression.',
-        },
-        prophecy: {
-          verse: 'Revelation 16',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 581.1',
+        names: 'Spiritualism',
+        text: 'Spiritualism will be, at the time specified, performing its most imposing wonders, deceiving all the world except the elect.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 298.2',
-          by: 'S. N. Haskell',
-          text: 'the last days the principles of paganism as shown in Spiritualism, the supreme manifestation of which will be the personal appearance of the devil',
-        },
-        prophecy: {
-          verse: 'Revelation 17:11',
-          symbol: 'The woman on the scarlet beast',
-          links: ['harlot'],
-        },
+        ref: 'DAR 609.2',
+        names: 'Spiritualism',
+        text: 'and furnishes a well-laid track for the car of modern Spiritualism with its load of pollution.',
+      },
+      {
+        ref: 'DAR 609.4',
+        names: 'Spiritualism',
+        text: 'That the coming of Christ is a spiritual, not a literal event, and was fulfilled at the destruction of Jerusalem, or is fulfilled in conversion, in death, in Spiritualism, etc.',
+      },
+      {
+        ref: 'DAR 649.2',
+        names: 'Spiritualism',
+        text: 'The agency now already abroad in the world, known as modern Spiritualism, is every way a fitting means to be employed in this work.',
+      },
+      {
+        ref: 'DAR 667.1',
+        names: 'Spiritualism',
+        text: 'The work brought to view in verse 2 is in process of accomplishment, and will soon be completed, by the work of Spiritualism.',
+      },
+      {
+        ref: 'DAR 667.2',
+        names: 'Spiritualism',
+        text: 'A significant feature in the work of Spiritualism, just now, is the religious garb it is assuming.',
+      },
+      {
+        ref: 'DAR 668.1',
+        names: 'Spiritualism',
+        text: 'And while Spiritualism is thus working, startling changes are manifesting themselves in high places in some of the denominations.',
+      },
+      {
+        ref: 'DAR 679.2',
+        names: 'Spiritualism',
+        text: 'Her sorceries constitute her leading crime; and sorcery is a practice which is involved in the Spiritualism of to-day.',
+      },
+      {
+        ref: 'DAR 683.3',
+        names: 'Spiritualist',
+        text: 'Whoever takes the position that they are, is to all intents a Spiritualist; for this is the very foundation-stone of their theory.',
+      },
+      {
+        ref: 'DAR 733.1',
+        names: 'Spiritualism',
+        text: 'Spiritualism. — Says Samuel Smucker in his Memorable Scenes in French History, p. 116: “We find in the records of that period, materials and',
+      },
+      {
+        ref: 'DAR 733.2',
+        names: 'Spiritualism',
+        text: 'As a system of pretended communication with the dead, Spiritualism is as old, at least, as the Mosaic dispensation, for it was strictly forbidden',
+      },
+      {
+        ref: 'SDP 116.1',
+        names: 'spirit manifestations',
+        text: 'Herein lies the explanation of spirit manifestations.',
+      },
+      {
+        ref: 'SSP 242.1',
+        names: 'Spiritualism',
+        text: 'For this final scene, the work of Spiritualism, which, in its modern forms, arose in the United States, is now preparing the world.',
+      },
+      {
+        ref: 'SSP 283.2',
+        names: 'Spiritualism',
+        text: 'The miracle-working power of Spiritualism adds strength to the oppression.',
+      },
+      {
+        ref: 'SSP 298.2',
+        names: 'Spiritualism',
+        text: 'the last days the principles of paganism as shown in Spiritualism, the supreme manifestation of which will be the personal appearance of the devil',
       },
     ],
     context:
@@ -5163,12 +5009,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Fox sisters',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Fox_sisters',
-        read: '2026-12-21',
-        note: 'Backs the context of Modern Spiritualism, 1848 AD.',
-      },
-      {
-        title: 'spiritualism religion',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/spiritualism-religion',
         read: '2026-12-21',
         note: 'Backs the context of Modern Spiritualism, 1848 AD.',
       },
@@ -5192,30 +5032,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 68.1',
-          by: 'Uriah Smith',
-          text: 'over such an expectation. *Shortly after this language was penned, Napoleon III, this “destined monarch of the world”! was dethroned, and died in ignominious',
-        },
-        prophecy: {
-          verse: 'Daniel 2:43',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
+        ref: 'DAR 68.1',
+        names: 'Napoleon III',
+        text: 'over such an expectation. *Shortly after this language was penned, Napoleon III, this “destined monarch of the world”! was dethroned, and died in ignominious',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 131.1',
-          by: 'S. N. Haskell',
-          text: 'Louis Napoleon was elected first president of the new French Republic.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'SSP 131.1',
+        names: 'Louis Napoleon',
+        text: 'Louis Napoleon was elected first president of the new French Republic.',
       },
     ],
     context:
@@ -5238,126 +5062,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'revolutions-1848',
-    name: 'The revolutions of 1848',
-    kind: 'other',
-    when: {
-      from: {
-        year: 1848,
-        era: 'AD',
-      },
-      to: {
-        year: 1849,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 286.3',
-          by: 'Uriah Smith',
-          text: 'Kossuth, also, took the same view of the political board, when he said: “In Turkey will be decided the fate of the world.”',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 444.2',
-          by: 'Uriah Smith',
-          text: 'Commencing with the great revolution of 1848, when so many European thrones toppled into the dust, what a state of anger and political unrest',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 506.2',
-          by: 'Uriah Smith',
-          text: '“The Nations Were Angry.” — Commencing with the wonderful revolution in Europe in 1848, that spontaneous outburst of violence among the nations, their anger',
-        },
-        prophecy: {
-          verse: 'Revelation 11:18',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 131.1',
-          by: 'S. N. Haskell',
-          text: 'The king, Louis Phillippe, abdicated, and escaped to England.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 247.1',
-          by: 'S. N. Haskell',
-          text: 'In the year 1848, the four angels of the seventh chapter of Revelation took their stand upon the four corners of the earth, to',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 285.4',
-          by: 'Alexander Keith',
-          text: '“In the victorious days of the Roman republic, it had been the aim of the senate to confine their consuls and legions to a',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
-        cites: 'Gibbon',
-      },
-    ],
-    context:
-      'In February 1848, after two years of poor harvests and hard times, a rising in Paris drove King Louis Philippe to flee to England, and the Second Republic was proclaimed; in December Louis Napoleon was elected its president. Revolution spread within weeks to Vienna, Berlin, Hungary, Milan, Venice and the German states, which sent delegates to a parliament at Frankfurt. The Italians rose against Austria, and in Rome the pope fled in November and a Roman Republic was proclaimed under Mazzini. By 1849 the old governments had regained control almost everywhere, but serfdom in Austria was ended and constitutions were left in several states.',
-    references: [
-      {
-        title: 'Revolutions of 1848',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Revolutions_of_1848',
-        read: '2026-12-21',
-        note: 'Backs the context of The revolutions of 1848, 1848 AD–1849 AD.',
-      },
-      {
-        title: 'French Revolution of 1848',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/French_Revolution_of_1848',
-        read: '2026-12-21',
-        note: 'Backs the context of The revolutions of 1848, 1848 AD–1849 AD.',
-      },
-      {
-        title: 'Revolutions of 1848',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Revolutions-of-1848',
-        read: '2026-12-21',
-        note: 'Backs the context of The revolutions of 1848, 1848 AD–1849 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
     id: 'socialism',
     name: 'Socialist and revolutionary movements',
     kind: 'other',
@@ -5374,38 +5078,49 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 542.2',
-          by: 'Uriah Smith',
-          text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 542.2',
+        names: 'socialism',
+        text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 732.1',
-          by: 'Uriah Smith',
-          text: 'set over against pauperism, debasement, and discontent; its wars and international feuds, with ever-increasing conscriptions and standing armies — are overlooked.”',
-        },
+        ref: 'DAR 571.3',
+        names: 'International',
+        text: 'There is a local Sabbath [Sunday] Committee in many of the great cities, and an International Sabbath [Sunday] Association to secure the co-operation of other nations.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.1',
-          by: 'S. N. Haskell',
-          text: 'should be a distress of nations differing from all previous international troubles.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'DAR 732.3',
+        names: 'socialism',
+        text: 'in Christian lands are turning away from it, and embracing socialism, infidelity, and atheism; and among these we find the educated, the scientific, and',
+      },
+      {
+        ref: 'DAR 734.3',
+        names: 'Socialism',
+        text: 'Socialism. — Webster makes this word synonymous with “communism,” which he defines as follows: “The reorganizing of society, or the doctrine that it should',
+      },
+      {
+        ref: 'DAR 734.6',
+        names: 'socialism',
+        text: 'The principles of socialism, or communism, were probably never so widely diffused as at the present time.',
+      },
+      {
+        ref: 'DAR 734.7',
+        names: 'Free-loveism',
+        text: '735 Free-loveism is an integral part of the spiritualistic movement of our day, not so openly advocated as formerly, but none the less cherished',
+      },
+      {
+        ref: 'DAR 735.2',
+        names: 'International',
+        text: 'showing the tendency of the times, may be mentioned the “International,” an association which, not long since, was prominent and created a good deal',
+      },
+      {
+        ref: 'DAR 735.3',
+        names: 'Nihilists',
+        text: 'this revolutionary body may now go by different names, as Nihilists in Russia, Communists in Germany, Anarchists and Monarchists in France, Fenians and Land-Leaguers',
+      },
+      {
+        ref: 'DAR 735.4',
+        names: 'Communism',
+        text: 'Let Communism prevail, and such is the state of society we shall have again.',
       },
     ],
     context:
@@ -5435,6 +5150,103 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Socialist and revolutionary movements, 1848 AD–1897 AD.',
       },
+      {
+        title: 'Anti-Socialist_Laws',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Anti-Socialist_Laws',
+        read: '2026-12-21',
+        note: 'Backs the context of Socialist and revolutionary movements, 1848 AD–1897 AD.',
+      },
+      {
+        title: 'Ère_des_attentats',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/%C3%88re_des_attentats',
+        read: '2026-12-21',
+        note: 'Backs the context of Socialist and revolutionary movements, 1848 AD–1897 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'revolutions-1848',
+    name: 'The revolutions of 1848',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1848,
+        era: 'AD',
+      },
+      to: {
+        year: 1849,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 142.1',
+        names: 'in 1848, the great revolution',
+        text: 'Four years after this, in 1848, the great revolution which shook so many thrones in Europe, drove the pope also from his dominions.',
+      },
+      {
+        ref: 'DAR 444.2',
+        names: 'revolution of 1848',
+        text: 'Commencing with the great revolution of 1848, when so many European thrones toppled into the dust, what a state of anger and political unrest',
+      },
+      {
+        ref: 'DAR 506.2',
+        names: 'revolution in Europe in 1848',
+        text: '“The Nations Were Angry.” — Commencing with the wonderful revolution in Europe in 1848, that spontaneous outburst of violence among the nations, their anger',
+      },
+      {
+        ref: 'SSP 131.1',
+        names: 'year of 1848',
+        text: 'This was the eventful year of 1848.',
+        dated: {
+          words: '1848',
+          year: {
+            year: 1848,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 136.1',
+        names: 'In 1848',
+        text: 'In 1848 the Angel from the East called to the four angels to hold the winds of war until the servants of God were sealed in their foreheads.',
+        dated: {
+          words: '1848',
+          year: {
+            year: 1848,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 247.1',
+        names: 'year 1848',
+        text: 'In the year 1848, the four angels of the seventh chapter of Revelation took their stand upon the four corners of the earth, to',
+      },
+    ],
+    context:
+      'In February 1848, after two years of poor harvests and hard times, a rising in Paris drove King Louis Philippe to flee to England, and the Second Republic was proclaimed; in December Louis Napoleon was elected its president. Revolution spread within weeks to Vienna, Berlin, Hungary, Milan, Venice and the German states, which sent delegates to a parliament at Frankfurt. The Italians rose against Austria, and in Rome the pope fled in November and a Roman Republic was proclaimed under Mazzini. By 1849 the old governments had regained control almost everywhere, but serfdom in Austria was ended and constitutions were left in several states.',
+    references: [
+      {
+        title: 'Revolutions of 1848',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Revolutions_of_1848',
+        read: '2026-12-21',
+        note: 'Backs the context of The revolutions of 1848, 1848 AD–1849 AD.',
+      },
+      {
+        title: 'French Revolution of 1848',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/French_Revolution_of_1848',
+        read: '2026-12-21',
+        note: 'Backs the context of The revolutions of 1848, 1848 AD–1849 AD.',
+      },
+      {
+        title: 'Revolutions of 1848',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Revolutions-of-1848',
+        read: '2026-12-21',
+        note: 'Backs the context of The revolutions of 1848, 1848 AD–1849 AD.',
+      },
     ],
     differs: [],
   },
@@ -5455,17 +5267,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.1',
-          by: 'Uriah Smith',
-          text: 'The Washington monument, the highest solid monument in the world (555 ft., 5½ inches).',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 308.1',
+        names: 'Washington monument',
+        text: 'The Washington monument, the highest solid monument in the world (555 ft., 5½ inches).',
       },
     ],
     context:
@@ -5493,17 +5297,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.12',
-          by: 'Uriah Smith',
-          text: 'The steam fire-engine, one of the greatest safeguards of modern times.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.12',
+        names: 'steam fire-engine',
+        text: 'The steam fire-engine, one of the greatest safeguards of modern times.',
       },
     ],
     context:
@@ -5512,6 +5308,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Fire engine',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Fire_engine',
+        read: '2026-12-21',
+        note: 'Backs the context of The steam fire-engine, 1852 AD.',
+      },
+      {
+        title: 'Cincinnati_Fire_Department',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cincinnati_Fire_Department',
         read: '2026-12-21',
         note: 'Backs the context of The steam fire-engine, 1852 AD.',
       },
@@ -5535,17 +5337,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 281.2',
-          by: 'Uriah Smith',
-          text: 'this conjecture of Dr. Clarke’s, written in 1825, and the Crimean war of 1853-1856, there is certainly a striking coincidence, inasmuch as the very',
-        },
-        prophecy: {
-          verse: 'Daniel 11:44',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 281.2',
+        names: 'Crimean war',
+        text: 'this conjecture of Dr. Clarke’s, written in 1825, and the Crimean war of 1853-1856, there is certainly a striking coincidence, inasmuch as the very',
         dated: {
           words: '1853',
           year: {
@@ -5556,17 +5350,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         cites: 'Clarke’s',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 282.2',
-          by: 'Uriah Smith',
-          text: 'In the Crimean war in 1853-1856, England, France, and Sardinia supported the Turks.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 282.2',
+        names: 'Crimean war',
+        text: 'In the Crimean war in 1853-1856, England, France, and Sardinia supported the Turks.',
         dated: {
           words: '1853',
           year: {
@@ -5576,36 +5362,25 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 247.3',
-          by: 'S. N. Haskell',
-          text: 'In the Crimean war of 1853-1856, the world trembled for Turkey, and, lest the crisis should be precipitated, England and France came to the',
-        },
-        prophecy: {
-          verse: 'Daniel 11:41',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 284.2',
+        names: 'Crimean war',
+        text: 'This treaty, concluded at the termination of the Crimean war, restricted the warlike operations of Russia in the Black Sea.',
+      },
+      {
+        ref: 'DAR 285.5',
+        names: 'Crimean war',
+        text: 'the Danube, but whose inordinate greed led him into the Crimean war, by which he lost Moldavia, and the right of navigating the Danube',
+      },
+      {
+        ref: 'SDP 247.3',
+        names: 'Crimean war',
+        text: 'In the Crimean war of 1853-1856, the world trembled for Turkey, and, lest the crisis should be precipitated, England and France came to the',
         dated: {
           words: '1853',
           year: {
             year: 1853,
             era: 'AD',
           },
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 78.2',
-          by: 'S. N. Haskell',
-          text: 'surrendered its independence, and has since been known as “the sick man of the East,” was a startling proof to many that prophecy could',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
         },
       },
     ],
@@ -5615,12 +5390,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Crimean War',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Crimean_War',
-        read: '2026-12-21',
-        note: 'Backs the context of Crimean War, 1853 AD–1856 AD.',
-      },
-      {
-        title: 'Crimean War',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Crimean-War',
         read: '2026-12-21',
         note: 'Backs the context of Crimean War, 1853 AD–1856 AD.',
       },
@@ -5641,21 +5410,13 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 144.1',
-          by: 'Uriah Smith',
-          text: '8, 1854, the dogma of the Immaculate Conception was decreed by the pope.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:27',
-          symbol: 'The judgment and the kingdom given to the saints',
-          links: [],
-        },
+        ref: 'DAR 144.1',
+        names: 'Immaculate Conception',
+        text: '8, 1854, the dogma of the Immaculate Conception was decreed by the pope.',
       },
     ],
     context:
-      "On 8 December 1854 Pope Pius IX, in the bull Ineffabilis Deus, defined as a dogma of the Catholic faith that the Virgin Mary was preserved from original sin from the moment of her conception. He did so on his own authority after consulting the bishops by letter, without a council, a step widely seen as a prelude to the definition of papal infallibility in 1870. Pius IX proclaimed the dogma in St Peter's before some two hundred bishops gathered in Rome.",
+      'On 8 December 1854 Pope Pius IX, in the bull Ineffabilis Deus, defined as a dogma of the Catholic faith that the Virgin Mary was preserved from original sin from the moment of her conception. Theologians of the Middle Ages had long debated the point, Franciscans for it and Dominicans against. In 1849 Pius had asked the bishops by letter for their views, and nine in ten of those who answered were in favour.',
     references: [
       {
         title: 'Immaculate Conception',
@@ -5689,17 +5450,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.7',
-          by: 'Uriah Smith',
-          text: 'The monster siege and battle guns of the present day.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.7',
+        names: 'monster siege',
+        text: 'The monster siege and battle guns of the present day.',
       },
     ],
     context:
@@ -5714,6 +5467,18 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Rifled breech loader',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Rifled_breech_loader',
+        read: '2026-12-21',
+        note: 'Backs the context of Modern artillery, 1854 AD–1890 AD.',
+      },
+      {
+        title: 'Armstrong_gun',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Armstrong_gun',
+        read: '2026-12-21',
+        note: 'Backs the context of Modern artillery, 1854 AD–1890 AD.',
+      },
+      {
+        title: 'Smokeless_powder',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Smokeless_powder',
         read: '2026-12-21',
         note: 'Backs the context of Modern artillery, 1854 AD–1890 AD.',
       },
@@ -5737,34 +5502,23 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 570.2',
-          by: 'Uriah Smith',
-          text: '1880, gave information from England to the effect that a “Working-man’s Lord’s-day Rest Association” had been formed there, and that two of England’s prime',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 570.2',
+        names: 'Working-man’s Lord’s-day',
+        text: '1880, gave information from England to the effect that a “Working-man’s Lord’s-day Rest Association” had been formed there, and that two of England’s prime',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 237.1',
-          by: 'S. N. Haskell',
-          text: 'Of this document Gladstone says: “The American Constitution is the most wonderful work ever struck off at a given time by the brain of man.”',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'DAR 570.3',
+        names: 'Barthélemy',
+        text: 'proposed changes in the Sunday laws, an eminent senator, M. Barthélemy Saint Hilaire, according to the French journal, Le Christianisme au 19e Siècle, of',
+      },
+      {
+        ref: 'DAR 571.2',
+        names: 'telegram from Vienna',
+        text: '“A telegram from Vienna, Austria, says: ‘A meeting of 3000 workmen was held to-day, at which a resolution was passed protesting against Sunday work.',
       },
     ],
     context:
-      "In nineteenth-century Britain, Sabbatarian societies campaigned to keep museums, trains and shops shut on Sunday, while working men's groups argued both for and against such laws. On the continent, where Sunday had been a day of trade and amusement, Germany, Switzerland and France debated laws on Sunday rest for workers in the 1880s and 1890s; Germany enacted one in 1891. Britain's Lord's Day Observance Society, founded in 1831, led the campaign there.",
+      "In nineteenth-century Britain, Sabbatarian societies campaigned to keep museums, trains and shops shut on Sunday, while working men's groups argued both for and against such laws. On the continent, Smith reports, the question was raised in the French senate in 1880 and by a meeting of 3000 workmen in Vienna, who resolved against Sunday work. Britain's Lord's Day Observance Society, founded in 1831, led the campaign there.",
     references: [
       {
         title: 'Sabbatarianism',
@@ -5798,31 +5552,29 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.11',
-          by: 'Uriah Smith',
-          text: 'A mining scene suggesting the pneumatic drill and other modern devices for tunneling mountains and exploring the hidden depths of the earth.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.11',
+        names: 'pneumatic drill',
+        text: 'A mining scene suggesting the pneumatic drill and other modern devices for tunneling mountains and exploring the hidden depths of the earth.',
       },
     ],
     context:
       'Compressed-air rock drills, first used on the Mont Cenis rail tunnel through the Alps from 1857, with dynamite invented by Nobel in 1867, made it possible to drive long tunnels through mountains. The Mont Cenis tunnel opened in 1871 and the St Gotthard in 1882. These works were held up in the nineteenth century as wonders of engineering.',
     references: [
       {
-        title: 'Pneumatic drill',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Pneumatic_drill',
+        title: 'Jackhammer',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Jackhammer',
         read: '2026-12-21',
         note: 'Backs the context of The pneumatic drill and tunneling, 1857 AD–1882 AD.',
       },
       {
         title: 'Fréjus Rail Tunnel',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Fr%C3%A9jus_Rail_Tunnel',
+        read: '2026-12-21',
+        note: 'Backs the context of The pneumatic drill and tunneling, 1857 AD–1882 AD.',
+      },
+      {
+        title: 'Dynamite',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Dynamite',
         read: '2026-12-21',
         note: 'Backs the context of The pneumatic drill and tunneling, 1857 AD–1882 AD.',
       },
@@ -5846,69 +5598,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 668.1',
-          by: 'Uriah Smith',
-          text: 'The infidelity of the present age, under the seductive names of “science,” “the higher criticism,” “evolution,” etc., is making not a few notable converts.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 668.1',
+        names: 'higher criticism',
+        text: 'The infidelity of the present age, under the seductive names of “science,” “the higher criticism,” “evolution,” etc., is making not a few notable converts.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 688.1',
-          by: 'Uriah Smith',
-          text: 'Spencer, after the oldest opinion of the Hebrews and Christians, thinks Azazel is the name of the devil; and so Rosenmüller, whom see.',
-        },
-        prophecy: {
-          verse: 'Revelation 20:1',
-          symbol: 'The thousand years',
-          links: [],
-        },
+        ref: 'DAR 669.1',
+        names: 'evolutionist',
+        text: '“I am a cordial Christian evolutionist.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 229.2',
-          by: 'S. N. Haskell',
-          text: 'Higher criticism had its birth in Alexandria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 239.2',
-          by: 'S. N. Haskell',
-          text: 'The whole trend of their education is evolutionary in character, and develops doubt, not faith,-higher criticism instead of simple faith in the Word of God.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 349.2',
-          by: 'Alexander Keith',
-          text: 'amuse our fancy and engage our affections ; the skilful evolutions of war may inform the mind, and improve a necessary though pernicious science',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SSP 239.2',
+        names: 'higher criticism',
+        text: 'The whole trend of their education is evolutionary in character, and develops doubt, not faith,-higher criticism instead of simple faith in the Word of God.',
       },
     ],
     context:
@@ -5938,6 +5640,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Evolution and the agnostic scientists, 1859 AD–1897 AD.',
       },
+      {
+        title: 'Henry_Ward_Beecher',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Henry_Ward_Beecher',
+        read: '2026-12-21',
+        note: 'Backs the context of Evolution and the agnostic scientists, 1859 AD–1897 AD.',
+      },
     ],
     differs: [],
   },
@@ -5954,17 +5662,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.10',
-          by: 'Uriah Smith',
-          text: 'The discovery of petroleum, which has revolutionized domestic lighting, and is making possible horseless vehicles for common roads.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.10',
+        names: 'petroleum',
+        text: 'The discovery of petroleum, which has revolutionized domestic lighting, and is making possible horseless vehicles for common roads.',
       },
     ],
     context:
@@ -5981,6 +5681,54 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Drake_Well',
         read: '2026-12-21',
         note: 'Backs the context of Petroleum, 1859 AD.',
+      },
+      {
+        title: 'History_of_the_automobile',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/History_of_the_automobile',
+        read: '2026-12-21',
+        note: 'Backs the context of Petroleum, 1859 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'american-civil-war',
+    name: 'The American Civil War',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1861,
+        era: 'AD',
+        date: '04-12',
+      },
+      to: {
+        year: 1865,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 444.2',
+        names: 'civil war of 1861 to 1865',
+        text: 'In our own land the terrible civil war of 1861 to 1865 is a notable instance.',
+        dated: {
+          words: '1861',
+          year: {
+            year: 1861,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'The American Civil War was fought from April 1861 to 1865 between the Union and the Confederacy, formed by Southern states that had left the Union to keep slavery. The war began when the Confederates bombarded Fort Sumter. It ended with a Union victory, the breaking up of the Confederacy and the end of slavery, which freed four million people.',
+    references: [
+      {
+        title: 'American Civil War',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/American_Civil_War',
+        read: '2026-12-21',
+        note: 'Backs the context of The American Civil War, 1861 AD–1865 AD.',
       },
     ],
     differs: [],
@@ -6002,40 +5750,106 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 564.2',
-          by: 'Uriah Smith',
-          text: 'these feelings, an association has been formed, now called “The National Reform Association,” which has for its object the securing of legal enactments for',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 564.2',
+        names: 'National Reform',
+        text: 'these feelings, an association has been formed, now called “The National Reform Association,” which has for its object the securing of legal enactments for',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 624.6',
-          by: 'Uriah Smith',
-          text: 'committees, by politicians, indirectly by the infidel element, by the National Reform Association, by the American Sabbath (Sunday) Union, by the W. C. T.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 564.3',
+        names: 'Xenia',
+        text: 'This movement originated at Xenia, Ohio, in February, 1863, in a convention composed of eleven different religious denominations, who assembled for prayer and conference.',
+      },
+      {
+        ref: 'DAR 564.4',
+        names: 'Pittsburgh Convention',
+        text: 'Thus, in the Pittsburgh Convention, Dr. Stevenson said: —',
+      },
+      {
+        ref: 'DAR 565.2',
+        names: 'Professor Blanchard',
+        text: 'Professor Blanchard undertakes to give a definition of what they mean by a “union of church and state,” as follows: —',
+      },
+      {
+        ref: 'DAR 567.2',
+        names: 'Cincinnati Convention',
+        text: 'State Republican in reference to the Cincinnati Convention, held in 1872, we take the following extract: —',
+      },
+      {
+        ref: 'DAR 568.1',
+        names: 'religious amendment',
+        text: 'Among the first bills to be presented to the United States Congress on its assembling in December, 1895, was this same religious amendment of the Constitution.',
+      },
+      {
+        ref: 'DAR 569.2',
+        names: 'New Concord',
+        text: '29, 1870, in New Concord, Ohio, one of the speakers is reported to have said: “The question [of Sunday observance] is closely connected with',
+      },
+      {
+        ref: 'DAR 569.3',
+        names: 'Christian Statesman',
+        text: '5, 1870, stated that some congressmen arrived in Washington by Sunday trains, December 4, on which the Christian Statesman commented as follows (we give italics as we find them): —',
+      },
+      {
+        ref: 'DAR 570.2',
+        names: 'Christian Statesman',
+        text: 'The Christian Statesman of July 22, 1880, gave information from England to the effect that a “Working-man’s Lord’s-day Rest Association” had been formed there',
+      },
+      {
+        ref: 'DAR 571.5',
+        names: 'Christian Statesman',
+        text: 'the secretaries of said association, F. M. Foster, in the Christian Statesman, October, 1892.',
+      },
+      {
+        ref: 'DAR 624.6',
+        names: 'National Reform',
+        text: 'committees, by politicians, indirectly by the infidel element, by the National Reform Association, by the American Sabbath (Sunday) Union, by the W. C. T.',
       },
     ],
     context:
-      'In February 1863, during the Civil War, ministers of several denominations met at Xenia, Ohio, to seek an amendment to the Constitution acknowledging God, Christ and the Bible, and formed what became the National Reform Association. It held national conventions, at Pittsburgh in 1874 among others, and published the Christian Statesman. Its amendment never passed Congress, but it worked with others for Sunday laws and Bible reading in schools.',
+      'In February 1863, during the Civil War, representatives of several denominations met to seek an amendment to the Constitution acknowledging God, Christ and the Bible, and formed what became the National Reform Association. It held national conventions and published the Christian Statesman. Its amendment never passed Congress, but it worked with others for Sunday laws and Bible reading in schools.',
     references: [
       {
-        title: 'National Reform Association',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/National_Reform_Association',
+        title: 'National Reform Association (chartered 1864)',
+        source:
+          'Wikipedia, https://en.wikipedia.org/wiki/National_Reform_Association_(chartered_1864)',
         read: '2026-12-21',
         note: 'Backs the context of National Reform Association, 1863 AD–1890 AD.',
+      },
+      {
+        title: 'Christian_amendment',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Christian_amendment',
+        read: '2026-12-21',
+        note: 'Backs the context of National Reform Association, 1863 AD–1890 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'austro-prussian-war',
+    name: 'The Austro-Prussian War',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1866,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 284.1',
+        names: 'preceding war with Prussia',
+        text: 'had not recovered from the blow she received in her preceding war with Prussia; and Italy was busy with the matter of stripping the',
+      },
+    ],
+    context:
+      'Austria and Prussia fought in 1866 for the first place among the German states, Prussia with the kingdom of Italy as its ally. Prussia proved the stronger in organisation and arms. The German Confederation was done away with, a North German Confederation without Austria took its place, and Italy gained Venetia.',
+    references: [
+      {
+        title: 'Austro-Prussian War',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Austro-Prussian_War',
+        read: '2026-12-21',
+        note: 'Backs the context of The Austro-Prussian War, 1866 AD.',
       },
     ],
     differs: [],
@@ -6054,21 +5868,13 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 425.5',
-          by: 'Uriah Smith',
-          text: 'But in the year 1866, another remarkable occurrence of this kind took place, this 426 time in the East, nearly as magnificent in some',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 425.5',
+        names: 'year 1866',
+        text: 'But in the year 1866, another remarkable occurrence of this kind took place, this 426 time in the East, nearly as magnificent in some',
       },
     ],
     context:
-      'The Leonid meteors return in strength about every thirty-three years, when the earth passes through the dense stream of debris left by the comet Tempel-Tuttle. Astronomers who had studied the storm of 1833 predicted a return for November 1866, and on the night of 13 to 14 November thousands of meteors an hour were seen across Britain and Europe, with a lesser display over America the following year. The prediction and its fulfilment confirmed that meteor showers are periodic and tied to comets, a finding the Italian astronomer Giovanni Schiaparelli made in 1866 and 1867.',
+      'The Leonid meteors return in strength about every thirty-three years, when the earth passes through the dense stream of debris left by the comet Tempel-Tuttle. Astronomers who had studied the storm of 1833 predicted a return for November 1866, and on the night of 13 to 14 November thousands of meteors an hour were seen across Europe, with a lesser display over America the following year. The prediction and its fulfilment confirmed that meteor showers are periodic and tied to comets, a finding the Italian astronomer Giovanni Schiaparelli made in 1866 and 1867.',
     references: [
       {
         title: 'Leonids',
@@ -6102,17 +5908,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 122.1',
-          by: 'Uriah Smith',
-          text: 'Look at the decrees of the Vatican Council of 1870.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:11',
-          symbol: 'The judgment and the Son of man',
-          links: [],
-        },
+        ref: 'DAR 122.1',
+        names: 'Vatican Council',
+        text: 'Look at the decrees of the Vatican Council of 1870.',
         dated: {
           words: '1870',
           year: {
@@ -6122,43 +5920,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 136.3',
-          by: 'Uriah Smith',
-          text: 'They have assumed infallibility, which belongs only to God.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 144.1',
+        names: 'Ecumenical Council',
+        text: 'July 21, 1870, in the great Ecumenical Council assembled at Rome, it was deliberately decreed, by a vote of 538 against 2, that the pope was infallible.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 144.1',
-          by: 'Uriah Smith',
-          text: 'July 21, 1870, in the great Ecumenical Council assembled at Rome, it was deliberately decreed, by a vote of 538 against 2, that the pope was infallible.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:27',
-          symbol: 'The judgment and the kingdom given to the saints',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 686.1',
-          by: 'Uriah Smith',
-          text: 'which words were doubtless heard in the decree of papal infallibility in the great ecumenical council of 1870.',
-        },
-        prophecy: {
-          verse: 'Revelation 19:11',
-          symbol: 'The marriage supper and the rider on the white horse',
-          links: [],
-        },
+        ref: 'DAR 686.1',
+        names: 'infallibility',
+        text: 'which words were doubtless heard in the decree of papal infallibility in the great ecumenical council of 1870.',
         dated: {
           words: '1870',
           year: {
@@ -6168,17 +5937,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 102.1',
-          by: 'S. N. Haskell',
-          text: 'The greatest word ever spoken against God was the decree of infallibility issued by the ecumenical council in 1870.',
-        },
-        prophecy: {
-          verse: 'Daniel 7',
-          symbol: 'The four beasts',
-          links: [],
-        },
+        ref: 'SDP 102.1',
+        names: 'infallibility',
+        text: 'The greatest word ever spoken against God was the decree of infallibility issued by the ecumenical council in 1870.',
         dated: {
           words: '1870',
           year: {
@@ -6188,30 +5949,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 227.1',
-          by: 'S. N. Haskell',
-          text: 'was published; in 325 was convened at Nice the first ecumenical council which formulated a creed for the world.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 227.1',
+        names: 'ecumenical council',
+        text: 'was published; in 325 was convened at Nice the first ecumenical council which formulated a creed for the world.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 236.2',
-          by: 'S. N. Haskell',
-          text: 'By decree of a general council the head of the church was declared infallible.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 236.2',
+        names: 'infallible',
+        text: 'By decree of a general council the head of the church was declared infallible.',
       },
     ],
     context:
@@ -6226,12 +5971,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Papal infallibility',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Papal_infallibility',
-        read: '2026-12-21',
-        note: 'Backs the context of First Vatican Council and papal infallibility, 1869 AD–1870 AD.',
-      },
-      {
-        title: 'First Vatican Council',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/First-Vatican-Council',
         read: '2026-12-21',
         note: 'Backs the context of First Vatican Council and papal infallibility, 1869 AD–1870 AD.',
       },
@@ -6255,30 +5994,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 144.1',
-          by: 'Uriah Smith',
-          text: 'In the same year, France, by whose bayonets the pope was kept upon his throne, was crushed by Prussia, and the last prop was taken from under the papacy.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:27',
-          symbol: 'The judgment and the kingdom given to the saints',
-          links: [],
-        },
+        ref: 'DAR 144.1',
+        names: 'crushed by Prussia',
+        text: 'In the same year, France, by whose bayonets the pope was kept upon his throne, was crushed by Prussia, and the last prop was taken from under the papacy.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 284.1',
-          by: 'Uriah Smith',
-          text: 'France, one of the parties, if not the chief one, in the alliance to uphold the Ottoman throne, was crushed by Prussia in the Franco-Prussian war of 1870.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 284.1',
+        names: 'crushed by Prussia',
+        text: 'France, one of the parties, if not the chief one, in the alliance to uphold the Ottoman throne, was crushed by Prussia in the Franco-Prussian war of 1870.',
         dated: {
           words: '1870',
           year: {
@@ -6288,17 +6011,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 444.2',
-          by: 'Uriah Smith',
-          text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'DAR 285.5',
+        names: 'Franco-Prussian',
+        text: 'in 1870, when all the Western nations were watching the Franco-Prussian war, she announced to the powers that she would be no longer bound',
+      },
+      {
+        ref: 'DAR 444.2',
+        names: 'Franco-German',
+        text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
         dated: {
           words: '1870',
           year: {
@@ -6318,8 +6038,8 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of Franco-Prussian War, 1870 AD–1871 AD.',
       },
       {
-        title: 'Franco German War',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Franco-German-War',
+        title: 'Capture_of_Rome',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Capture_of_Rome',
         read: '2026-12-21',
         note: 'Backs the context of Franco-Prussian War, 1870 AD–1871 AD.',
       },
@@ -6340,56 +6060,55 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 144.1',
-          by: 'Uriah Smith',
-          text: 'Then Victor Emmanuel, seeing his opportunity to carry out the long-cherished dream of a united Italy, seized Rome to make it the capital of his kingdom.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:27',
-          symbol: 'The judgment and the kingdom given to the saints',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 23.4',
-          by: 'James White',
-          text: 'The empire of Rome, hemmed in on every side, was then limited to the kingdom of Italy.',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
+        ref: 'DAR 142.1',
+        names: 'final loss of temporal power in 1870',
+        text: 'His restoration shortly after was through the force of foreign bayonets, by which alone he was upheld till his final loss of temporal power in 1870.',
+        dated: {
+          words: '1870',
+          year: {
+            year: 1870,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 154.4',
-          by: 'Josiah Litch',
-          text: 'The empire of Rome, hemmed in on every side, was then limited to the kingdom of Italy.',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
+        ref: 'DAR 144.1',
+        names: 'Sept. 20, 1870',
+        text: 'his troops, under General Cadorna, Rome surrendered,  Sept. 20, 1870. The pope’s temporal power was thus wholly taken away, nevermore, said',
+        dated: {
+          words: '1870',
+          year: {
+            year: 1870,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 257.5',
-          by: 'Alexander Keith',
-          text: 'hemmed in on every side, was then limited to the kingdom of Italy.—Within its bounds, and along the fountains and rivers of waters, the',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'DAR 284.1',
+        names: 'stripping the pope of his temporal power',
+        text: 'with Prussia; and Italy was busy with the matter of stripping the pope of his temporal power, and making Rome the capital of the',
+        shares: ['papacy'],
+      },
+      {
+        ref: 'DAR 607.3',
+        names: 'loss of civil power',
+        text: 'Those who make Babylon apply exclusively to the papacy, claim that the fall of Babylon is the loss of civil power by the 608 papal church.',
+      },
+      {
+        ref: 'DAR 608.1',
+        names: 'loss of the pope',
+        text: 'But this by no means caused the loss of the pope’s temporal power; on the contrary, it was the very means by which he so long maintained his supremacy.',
+        shares: ['papacy'],
+      },
+      {
+        ref: 'DAR 608.2',
+        names: 'loss of civil power',
+        text: 'is not at all the result to Rome of the loss of civil power.',
+      },
+      {
+        ref: 'DAR 608.3',
+        names: 'loss of the temporal power',
+        text: 'of her increasing sinfulness resulting from the fall; but the loss of the temporal power of the papacy constitutes no additional reason why the',
       },
     ],
     context:
@@ -6404,12 +6123,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Victor Emmanuel II of Italy',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Victor_Emmanuel_II_of_Italy',
-        read: '2026-12-21',
-        note: 'Backs the context of Italian troops take Rome, 1870 AD.',
-      },
-      {
-        title: 'Risorgimento',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Risorgimento',
         read: '2026-12-21',
         note: 'Backs the context of Italian troops take Rome, 1870 AD.',
       },
@@ -6433,17 +6146,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.8',
-          by: 'Uriah Smith',
-          text: 'Represents the monstrous telescopes of the last quarter of a century, by which such marvelous discoveries in the heavens have been made.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.8',
+        names: 'monstrous telescopes',
+        text: 'Represents the monstrous telescopes of the last quarter of a century, by which such marvelous discoveries in the heavens have been made.',
       },
     ],
     context:
@@ -6478,17 +6183,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 676.5',
-          by: 'Uriah Smith',
-          text: 'Witness the Chicago fire, the Wisconsin fires, the Michigan fires, in connection with all which there were manifested strange and unaccountable phenomena; the floods',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 676.5',
+        names: 'Chicago fire',
+        text: 'Witness the Chicago fire, the Wisconsin fires, the Michigan fires, in connection with all which there were manifested strange and unaccountable phenomena; the floods',
       },
     ],
     context:
@@ -6503,12 +6200,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Peshtigo fire',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Peshtigo_fire',
-        read: '2026-12-21',
-        note: 'Backs the context of The great fires of 1871, 1871 AD.',
-      },
-      {
-        title: 'Chicago fire of 1871',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Chicago-fire-of-1871',
         read: '2026-12-21',
         note: 'Backs the context of The great fires of 1871, 1871 AD.',
       },
@@ -6532,34 +6223,28 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 571.4',
-          by: 'Uriah Smith',
-          text: 'Notable among these is the Woman’s Christian Temperance Union, which has great strength in the United States, and many auxiliaries in other lands, as well.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 571.4',
+        names: 'Woman’s Christian Temperance Union',
+        text: 'Notable among these is the Woman’s Christian Temperance Union, which has great strength in the United States, and many auxiliaries in other lands, as well.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 624.6',
-          by: 'Uriah Smith',
-          text: 'Reform Association, by the American Sabbath (Sunday) Union, by the W. C. T. U., and by the Christian Endeavorers, with their Good Citizenship Leagues',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 572.2',
+        names: 'Christian Endeavor',
+        text: 'these evil designs, is the position taken by the great “Christian Endeavor” movement, which has risen to a membership of millions within a few',
+      },
+      {
+        ref: 'DAR 573.1',
+        names: 'Christian Endeavor',
+        text: 'probabilities; but they have not yet learned to count the Christian Endeavor vote.',
+      },
+      {
+        ref: 'DAR 624.6',
+        names: 'W. C. T. U.',
+        text: 'Reform Association, by the American Sabbath (Sunday) Union, by the W. C. T. U., and by the Christian Endeavorers, with their Good Citizenship Leagues',
       },
     ],
     context:
-      "The Woman's Christian Temperance Union, founded in 1874 and led from 1879 by Frances Willard, campaigned against drink and for Sunday laws, woman suffrage and other reforms. The Young People's Society of Christian Endeavor, founded by Francis Clark in Maine in 1881, grew to millions of members and formed Good Citizenship leagues in the 1890s to press for Sunday closing and Christian legislation. Adventist writers watched these movements as working toward religious legislation in the United States.",
+      "The Woman's Christian Temperance Union, founded in 1874 and led from 1879 by Frances Willard, campaigned against drink and for Sunday laws, woman suffrage and other reforms. The Young People's Society of Christian Endeavor, founded by Francis Clark in Maine in 1881, grew to millions of members and formed Good Citizenship leagues in the 1890s to press for Sunday closing and Christian legislation. Smith writes of both as working toward religious legislation in the United States.",
     references: [
       {
         title: 'Christian Endeavor International',
@@ -6593,17 +6278,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 289.1',
-          by: 'Uriah Smith',
-          text: 'It makes Russia a preferred creditor of the bankrupt Porte, with the additional advantage of being assignee in possession, leaving creditors with prior claims out in the cold.”',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 289.1',
+        names: 'bankrupt',
+        text: 'It makes Russia a preferred creditor of the bankrupt Porte, with the additional advantage of being assignee in possession, leaving creditors with prior claims out in the cold.”',
       },
     ],
     context:
@@ -6618,6 +6295,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Ottoman Public Debt Administration',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Ottoman_Public_Debt_Administration',
+        read: '2026-12-21',
+        note: 'Backs the context of Ottoman bankruptcy, 1875 AD–1881 AD.',
+      },
+      {
+        title: 'Russo-Turkish_War_(1877–1878)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Russo-Turkish_War_(1877%E2%80%931878)',
         read: '2026-12-21',
         note: 'Backs the context of Ottoman bankruptcy, 1875 AD–1881 AD.',
       },
@@ -6641,17 +6324,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 676.5',
-          by: 'Uriah Smith',
-          text: 'and other Western rivers; the devastating floods of Europe; the famines of China and India; the cyclones and tidal waves, sweeping away the proudest',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 676.5',
+        names: 'famines of China and India',
+        text: 'and other Western rivers; the devastating floods of Europe; the famines of China and India; the cyclones and tidal waves, sweeping away the proudest',
       },
     ],
     context:
@@ -6686,17 +6361,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.9',
-          by: 'Uriah Smith',
-          text: 'The telephone, by which a man in Chicago can carry on vocal conversation with another man in New York.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.9',
+        names: 'telephone',
+        text: 'The telephone, by which a man in Chicago can carry on vocal conversation with another man in New York.',
       },
     ],
     context:
@@ -6734,51 +6401,36 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 542.2',
-          by: 'Uriah Smith',
-          text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
+        ref: 'DAR 542.2',
+        names: 'trades unions',
+        text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
+      },
+      {
+        ref: 'DAR 736.1',
+        names: 'great strikes',
+        text: 'working men, and the combination of capital for self-protection, the great strikes and mobs of 1893-95, necessitating even armed intervention on the part of',
+        dated: {
+          words: '1893',
+          year: {
+            year: 1893,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 736.1',
-          by: 'Uriah Smith',
-          text: 'agitation is appearing more and more in the strained relation between labor and capital, all the time growing greater, the multiplication of “orders” among',
-        },
+        ref: 'SSP 239.2',
+        names: 'trusts, rings',
+        text: 'The organization of society into guilds, trusts, rings, corporations, and unions, is a reflection of the spirit of the educational system.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 239.2',
-          by: 'S. N. Haskell',
-          text: 'The organization of society into guilds, trusts, rings, corporations, and unions, is a reflection of the spirit of the educational system.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 243.1',
+        names: 'so boycott',
+        text: 'Once it would have seemed impossible to so boycott a class of individuals that they could neither buy nor sell, but the history of',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 308.1',
-          by: 'S. N. Haskell',
-          text: 'The distinction between the rich and the poor, becomes more marked; the corporations and trusts control the money, the produce, and the laboring classes.',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'SSP 308.1',
+        names: 'corporations and trusts',
+        text: 'The distinction between the rich and the poor, becomes more marked; the corporations and trusts control the money, the produce, and the laboring classes.',
       },
     ],
     context:
@@ -6812,50 +6464,6 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'phonograph',
-    name: 'The phonograph',
-    kind: 'other',
-    when: {
-      from: {
-        year: 1877,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.4',
-          by: 'Uriah Smith',
-          text: 'The phonograph, by which human speech can be indefinitely preserved and transmitted.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
-      },
-    ],
-    context:
-      "Thomas Edison invented the phonograph in 1877, recording sound as grooves on a cylinder wrapped in tinfoil and playing it back. Improved by wax cylinders and, from 1887, Emile Berliner's flat discs, it became a commercial machine for music and speech in the 1890s. Edison set up his laboratory at Menlo Park, New Jersey, where he also worked on the electric light.",
-    references: [
-      {
-        title: 'Phonograph',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Phonograph',
-        read: '2026-12-21',
-        note: 'Backs the context of The phonograph, 1877 AD.',
-      },
-      {
-        title: 'Thomas Edison',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Thomas_Edison',
-        read: '2026-12-21',
-        note: 'Backs the context of The phonograph, 1877 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
     id: 'russo-turkish-war',
     name: 'Russo-Turkish War and the Treaty of San Stefano',
     kind: 'battle',
@@ -6872,30 +6480,42 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 282.2',
-          by: 'Uriah Smith',
-          text: 'And in the late Russo-Turkish war, the great powers of Europe interfered to arrest the progress of Russia.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
+        ref: 'DAR 282.2',
+        names: 'Russo-Turkish',
+        text: 'And in the late Russo-Turkish war, the great powers of Europe interfered to arrest the progress of Russia.',
+      },
+      {
+        ref: 'DAR 288.1',
+        names: 'On the 24th of April in that year',
+        text: 'On the 24th of April in that year, Russia declared war against Turkey, ostensibly to defend the Christians against the inhuman barbarity of the',
+      },
+      {
+        ref: 'DAR 289.2',
+        names: 'war of 1877',
+        text: 'past sixty years, and especially as the result of the war of 1877: —',
+        dated: {
+          words: '1877',
+          year: {
+            year: 1877,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 247.3',
-          by: 'S. N. Haskell',
-          text: 'In the Russo-Turkish war of 1877, the powers of Europe united to sustain the life of the sick man.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:41',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 289.3',
+        names: 'San Stefano',
+        text: 'that with the new map sketched by the treaty of San Stefano as modified by the Berlin Congress, will be able to form a',
+      },
+      {
+        ref: 'DAR 444.2',
+        names: 'recent war between Turkey and Russia',
+        text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
+        shares: ['ottoman-empire', 'russia'],
+      },
+      {
+        ref: 'SDP 247.3',
+        names: 'Russo-Turkish',
+        text: 'In the Russo-Turkish war of 1877, the powers of Europe united to sustain the life of the sick man.',
       },
     ],
     context:
@@ -6917,6 +6537,42 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'phonograph',
+    name: 'The phonograph',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1877,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 307.4',
+        names: 'phonograph',
+        text: 'The phonograph, by which human speech can be indefinitely preserved and transmitted.',
+      },
+    ],
+    context:
+      "Thomas Edison invented the phonograph in 1877, recording sound as grooves on a cylinder wrapped in tinfoil and playing it back. Improved by wax cylinders and, from 1887, Emile Berliner's flat discs, it became a commercial machine for music and speech in the 1890s. Edison set up his laboratory at Menlo Park, New Jersey, where he also worked on the electric light.",
+    references: [
+      {
+        title: 'Phonograph',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Phonograph',
+        read: '2026-12-21',
+        note: 'Backs the context of The phonograph, 1877 AD.',
+      },
+      {
+        title: 'Thomas Edison',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Thomas_Edison',
+        read: '2026-12-21',
+        note: 'Backs the context of The phonograph, 1877 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'congress-of-berlin',
     name: 'Congress of Berlin',
     kind: 'council',
@@ -6930,43 +6586,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 285.5',
-          by: 'Uriah Smith',
-          text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 287.2',
+        names: 'Eastern-Question Congress',
+        text: 'The San Francisco Chronicle of March, 1871, had this paragraph touching “The Eastern-Question Congress:” —',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 481.6',
-          by: 'Uriah Smith',
-          text: 'overspread a frontier of six hundred miles, from Taurus to Erzeroum; and the blood of 130,000 Christians was a grateful sacrifice to the Arabian',
-        },
-        prophecy: {
-          verse: 'Revelation 9:16',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'DAR 288.1',
+        names: 'Berlin Congress',
+        text: 'The Berlin Congress was held Jan.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 319.4',
-          by: 'Alexander Keith',
-          text: 'From Angora and Amasia to Erzeroum, the northern regions of Anatolia were reduced to his obedience; he stripped of their hereditary possessions his brother',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'DAR 289.3',
+        names: 'Berlin Congress',
+        text: 'by the treaty of San Stefano as modified by the Berlin Congress, will be able to form a judgment of the march of progress',
       },
     ],
     context:
@@ -6979,8 +6611,8 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of Congress of Berlin, 1878 AD.',
       },
       {
-        title: 'Congress of Berlin',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Congress-of-Berlin',
+        title: 'Treaty_of_Berlin_(1878)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Treaty_of_Berlin_(1878)',
         read: '2026-12-21',
         note: 'Backs the context of Congress of Berlin, 1878 AD.',
       },
@@ -7004,17 +6636,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.3',
-          by: 'Uriah Smith',
-          text: 'An electric street-car, propelled by the trolley system, which represents the achievements in electrical discovery, such as electric lighting, electric power, as illustrated in the great Niagara plant, etc.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.3',
+        names: 'electric street-car',
+        text: 'An electric street-car, propelled by the trolley system, which represents the achievements in electrical discovery, such as electric lighting, electric power, as illustrated in the great Niagara plant, etc.',
+      },
+      {
+        ref: 'DAR 308.2',
+        names: 'trolley',
+        text: 'This, and trolley street-car propulsion, are rendering horses a drug on the market.',
+      },
+      {
+        ref: 'DAR 309.2',
+        names: 'voltaic pile',
+        text: 'a horse out of steam, a laborer out of the voltaic pile, a courier out of the electric fluid, and a painter of the',
       },
     ],
     context:
@@ -7029,6 +6663,18 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Adams Power Plant Transformer House',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Adams_Power_Plant_Transformer_House',
+        read: '2026-12-21',
+        note: 'Backs the context of Electric light and power, 1879 AD–1896 AD.',
+      },
+      {
+        title: 'Frank_J._Sprague',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Frank_J._Sprague',
+        read: '2026-12-21',
+        note: 'Backs the context of Electric light and power, 1879 AD–1896 AD.',
+      },
+      {
+        title: 'War_of_the_currents',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/War_of_the_currents',
         read: '2026-12-21',
         note: 'Backs the context of Electric light and power, 1879 AD–1896 AD.',
       },
@@ -7052,33 +6698,101 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 676.5',
-          by: 'Uriah Smith',
-          text: 'all which there were manifested strange and unaccountable phenomena; the floods of the Ohio, the Mississippi, and other Western rivers; the devastating floods of',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 676.5',
+        names: 'floods of the Ohio',
+        text: 'all which there were manifested strange and unaccountable phenomena; the floods of the Ohio, the Mississippi, and other Western rivers; the devastating floods of',
+      },
+      {
+        ref: 'DAR 677.1',
+        names: 'tornadoes',
+        text: 'eleven by fire; in April, three hundred and four by tornadoes; in May, one hundred and thirty-two by the Brooklyn-bridge panic and by tornadoes',
       },
     ],
     context:
-      "The early 1880s brought record floods on the Ohio River in 1883 and 1884, when Cincinnati saw the river at over seventy feet, and on the lower Mississippi in 1882, besides severe floods on the Rhine and other European rivers in 1882-1883 and deadly tornado seasons in the American Midwest. Newspapers of the time drew lists of the year's disasters. These disasters were widely reported by telegraph and filled the papers of the day.",
+      'In February 1882 heavy spring rains brought a rapid rise of the Ohio and one of the great floods of the lower Mississippi. Smith counts the disasters of 1882 and of the first seven months of 1883 month by month, with hundreds of deaths by flood, fire and tornado. He reads their number as a sign that the earth is waxing old.',
     references: [
       {
-        title: 'Ohio River flood of 1884',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ohio_River_flood_of_1884',
+        title: 'Ohio River',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ohio_River',
         read: '2026-12-21',
         note: 'Backs the context of Floods and storms of the 1880s, 1881 AD–1884 AD.',
       },
       {
-        title: '1882 Mississippi River flood',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/1882_Mississippi_River_flood',
+        title: 'List of Mississippi River floods',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/List_of_Mississippi_River_floods',
         read: '2026-12-21',
         note: 'Backs the context of Floods and storms of the 1880s, 1881 AD–1884 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'egypt-1882',
+    name: 'Britain occupies Egypt',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 1882,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 291.3',
+        names: 'occupation of Egypt by the English',
+        text: 'The occupation of Egypt by the English, which took place in 1883, is another step toward the inevitable result, and furnishes a movement which',
+      },
+    ],
+    context:
+      'In 1882 Britain invaded Egypt after an army officer, Ahmed Urabi, had risen against the khedive Tewfik. The British crushed the revolt, sent Urabi into exile and took full control of the country. In name Egypt remained part of the Ottoman Empire.',
+    references: [
+      {
+        title: 'Anglo-Egyptian War',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Anglo-Egyptian_War',
+        read: '2026-12-21',
+        note: 'Backs the context of Britain occupies Egypt, 1882 AD.',
+      },
+      {
+        title: 'Suez Canal',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Suez_Canal',
+        read: '2026-12-21',
+        note: 'Backs the context of Britain occupies Egypt, 1882 AD.',
+      },
+    ],
+    differs: [
+      {
+        pioneer: 'Smith dates the occupation of Egypt by the English 1883 (DAR 291.3).',
+        reference: "The British landed, beat Urabi's army and took Cairo in 1882.",
+      },
+    ],
+  },
+  {
+    id: 'cholera-1883',
+    name: 'Cholera in Egypt and India, 1883',
+    kind: 'natural-sign',
+    when: {
+      from: {
+        year: 1883,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 677.1',
+        names: 'cholera',
+        text: 'To mention some, in India and Egypt, nearly twenty-two thousand fell victims to the cholera.',
+      },
+    ],
+    context:
+      "The fifth cholera pandemic, starting in India in 1881, reached Egypt in 1883, where it killed tens of thousands; Robert Koch identified the cholera germ during that outbreak. Cholera, spread by tainted water, killed many thousands in India each year. Koch's discovery showed the disease was carried in water, which led cities to build clean water systems.",
+    references: [
+      {
+        title: '1881–1896 cholera pandemic',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/1881%E2%80%931896_cholera_pandemic',
+        read: '2026-12-21',
+        note: 'Backs the context of Cholera in Egypt and India, 1883, 1883 AD.',
       },
     ],
     differs: [],
@@ -7097,30 +6811,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 307.13',
-          by: 'Uriah Smith',
-          text: 'The Brooklyn Bridge, showing what strides have been made in engineering skill in these days.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 307.13',
+        names: 'Brooklyn Bridge',
+        text: 'The Brooklyn Bridge, showing what strides have been made in engineering skill in these days.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'by tornadoes; in May, one hundred and thirty-two by the Brooklyn-bridge panic and by tornadoes; in June, fifty-eight by tornadoes and floods; in July',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 677.1',
+        names: 'Brooklyn-bridge',
+        text: 'by tornadoes; in May, one hundred and thirty-two by the Brooklyn-bridge panic and by tornadoes; in June, fifty-eight by tornadoes and floods; in July',
       },
     ],
     context:
@@ -7133,87 +6831,10 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of The Brooklyn Bridge, 1883 AD.',
       },
       {
-        title: 'Brooklyn Bridge',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Brooklyn-Bridge',
+        title: 'George_Washington_Bridge',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/George_Washington_Bridge',
         read: '2026-12-21',
         note: 'Backs the context of The Brooklyn Bridge, 1883 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
-    id: 'cholera-1883',
-    name: 'Cholera in Egypt and India, 1883',
-    kind: 'natural-sign',
-    when: {
-      from: {
-        year: 1883,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'To mention some, in India and Egypt, nearly twenty-two thousand fell victims to the cholera.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-    ],
-    context:
-      "The fifth cholera pandemic, starting in India in 1881, reached Egypt in 1883, where it killed tens of thousands; Robert Koch identified the cholera germ during that outbreak. Cholera, spread by tainted water, killed many thousands in India each year. Koch's discovery showed the disease was carried in water, which led cities to build clean water systems.",
-    references: [
-      {
-        title: '1881–1896 cholera pandemic',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/1881%E2%80%931896_cholera_pandemic',
-        read: '2026-12-21',
-        note: 'Backs the context of Cholera in Egypt and India, 1883, 1883 AD.',
-      },
-    ],
-    differs: [],
-  },
-  {
-    id: 'ischia-1883',
-    name: 'The Ischia earthquake',
-    kind: 'natural-sign',
-    when: {
-      from: {
-        year: 1883,
-        era: 'AD',
-        date: '07-28',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'Then comes the earthquake at Ischia, Italy, July 28, with nine thousand victims, and the volcanic eruptions and subaqueous earthquake of Java, August 26',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-    ],
-    context:
-      'On 28 July 1883 an earthquake struck the island of Ischia in the Bay of Naples, destroying the resort town of Casamicciola and killing over two thousand people, many of them summer visitors. Among the injured was the young Benedetto Croce, who lost his parents and sister in the ruins. The island had suffered a smaller earthquake in 1881, and the town was rebuilt with lighter houses.',
-    references: [
-      {
-        title: '1883 Casamicciola earthquake',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/1883_Casamicciola_earthquake',
-        read: '2026-12-21',
-        note: 'Backs the context of The Ischia earthquake, 1883 AD.',
       },
     ],
     differs: [],
@@ -7237,17 +6858,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'thousand victims, and the volcanic eruptions and subaqueous earthquake of Java, August 26, in which a tract of country fifty miles square, containing a',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 677.1',
+        names: 'Java',
+        text: 'thousand victims, and the volcanic eruptions and subaqueous earthquake of Java, August 26, in which a tract of country fifty miles square, containing a',
       },
     ],
     context:
@@ -7259,12 +6872,36 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of The eruption of Krakatoa, 1883 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'ischia-1883',
+    name: 'The Ischia earthquake',
+    kind: 'natural-sign',
+    when: {
+      from: {
+        year: 1883,
+        era: 'AD',
+        date: '07-28',
+      },
+      circa: false,
+    },
+    mentions: [
       {
-        title: 'Krakatoa eruption of 1883',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/event/Krakatoa-eruption-of-1883',
+        ref: 'DAR 677.1',
+        names: 'Ischia',
+        text: 'Then comes the earthquake at Ischia, Italy, July 28, with nine thousand victims, and the volcanic eruptions and subaqueous earthquake of Java, August 26',
+      },
+    ],
+    context:
+      'On 28 July 1883 an earthquake struck the island of Ischia near Naples, destroying the resort town of Casamicciola and killing over two thousand people, many of them summer visitors. Among the injured was the young Benedetto Croce, who lost his parents and sister in the ruins. The island had suffered a smaller earthquake in 1881, and the town was rebuilt with lighter houses.',
+    references: [
+      {
+        title: '1883 Casamicciola earthquake',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/1883_Casamicciola_earthquake',
         read: '2026-12-21',
-        note: 'Backs the context of The eruption of Krakatoa, 1883 AD.',
+        note: 'Backs the context of The Ischia earthquake, 1883 AD.',
       },
     ],
     differs: [],
@@ -7286,17 +6923,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.2',
-          by: 'Uriah Smith',
-          text: 'The bicycle, working a revolution in suburban personal travel.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
+        ref: 'DAR 308.2',
+        names: 'bicycle',
+        text: 'The bicycle, working a revolution in suburban personal travel.',
       },
     ],
     context:
@@ -7328,31 +6957,34 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 571.4',
-          by: 'Uriah Smith',
-          text: 'Another organization, called The American Sabbath Union, has come into existence to forward the movement in behalf of Sunday observance; and other reform organizations have swung into the same line.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 571.4',
+        names: 'American Sabbath Union',
+        text: 'Another organization, called The American Sabbath Union, has come into existence to forward the movement in behalf of Sunday observance; and other reform organizations have swung into the same line.',
+      },
+      {
+        ref: 'DAR 571.6',
+        names: 'American Sabbath Union',
+        text: 'The American Sabbath Union has done a good work.',
       },
     ],
     context:
-      'The American Sabbath Union was founded in 1888 by Protestant churches to defend Sunday observance in the United States. That year Senator Henry Blair of New Hampshire introduced a bill for a national Sunday rest and an amendment for Christian teaching in the public schools; Seventh-day Adventists and Baptists petitioned against them, and neither passed. State Sunday laws were still enforced, and Adventists were prosecuted under them in Tennessee and Arkansas.',
+      "The American Sabbath Union was founded in 1888 by Protestant churches to defend Sunday observance in the United States. That year Senator Henry Blair of New Hampshire introduced a bill for a national Sunday rest and an amendment for Christian teaching in the public schools; Seventh-day Adventists and Baptists petitioned against them, and neither passed. It was later renamed the Lord's Day Alliance of the United States.",
     references: [
       {
-        title: 'American Sabbath Union',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/American_Sabbath_Union',
+        title: "Lord's Day Alliance",
+        source: "Wikipedia, https://en.wikipedia.org/wiki/Lord's_Day_Alliance",
         read: '2026-12-21',
         note: 'Backs the context of American Sabbath Union and the Sunday bills, 1888 AD–1890 AD.',
       },
       {
         title: 'Henry W. Blair',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Henry_W._Blair',
+        read: '2026-12-21',
+        note: 'Backs the context of American Sabbath Union and the Sunday bills, 1888 AD–1890 AD.',
+      },
+      {
+        title: 'Alonzo_T._Jones',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Alonzo_T._Jones',
         read: '2026-12-21',
         note: 'Backs the context of American Sabbath Union and the Sunday bills, 1888 AD–1890 AD.',
       },
@@ -7376,21 +7008,13 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 573.4',
-          by: 'Uriah Smith',
-          text: 'When the managers of the World’s Fair of 1893, in Chicago, asked Congress for an appropriation in their 574 behalf, churchmen brought their influence',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 573.4',
+        names: 'World’s Fair',
+        text: 'When the managers of the World’s Fair of 1893, in Chicago, asked Congress for an appropriation in their 574 behalf, churchmen brought their influence',
       },
     ],
     context:
-      "The World's Columbian Exposition was held in Chicago from May to October 1893 to mark four hundred years since Columbus reached America. When its managers asked Congress for money, church groups and Sunday-rest societies pressed for a condition, and in August 1892 Congress granted five million souvenir half dollars on the terms that the fair be closed on Sundays. The vote was the first time Congress had legislated on Sunday observance in that way, and Seventh-day Adventists and others protested it as a step toward a national religious law. After lawsuits and a reversal by the fair's managers, the gates were opened on most Sundays in the summer of 1893, though many exhibitors closed their stands.",
+      "The World's Columbian Exposition was held in Chicago from May to October 1893 to mark four hundred years since Columbus reached America. When its managers asked Congress for money, church groups and Sunday-rest societies pressed for a condition, and in August 1892 Congress granted five million souvenir half dollars on the terms that the fair be closed on Sundays. The vote was the first time Congress had legislated on Sunday observance in that way, and its opponents protested it as a step toward a national religious law. After lawsuits and a reversal by the fair's managers, the gates were opened on most Sundays in the summer of 1893, though many exhibitors closed their stands.",
     references: [
       {
         title: "World's Columbian Exposition",
@@ -7418,44 +7042,14 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 291.4',
-          by: 'Uriah Smith',
-          text: 'In 1895 the world was startled by the report of the terrible atrocities inflicted by the Turks and Kurds upon the Armenians.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 291.4',
+        names: 'Kurds',
+        text: 'In 1895 the world was startled by the report of the terrible atrocities inflicted by the Turks and Kurds upon the Armenians.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 341.3',
-          by: 'Uriah Smith',
-          text: 'in ABC; thirty-one others; some editions; the Syriac, Coptic, AEthiopic, Armenian, Slavonic, Vulgate, Arethas, Andreas, and Primasius.',
-        },
-        prophecy: {
-          verse: 'Revelation 1:11',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 316.4',
-          by: 'Alexander Keith',
-          text: 'offered the kingdom of Anatolia as the reward of an Armenian vassal.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-        cites: 'Gibbon',
+        ref: 'DAR 292.3',
+        names: 'Armenian',
+        text: 'Armenian massacres have continued, and between January and September, 1896, rebellion against the Turk broke out in Crete and Macedonia.',
       },
     ],
     context:
@@ -7467,11 +7061,45 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Armenian massacres, 1894 AD–1896 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'crete-1896',
+    name: 'The rising in Crete',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1895,
+        era: 'AD',
+      },
+      to: {
+        year: 1898,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
       {
-        title: 'Hamidian massacres',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Hamidian-massacres',
+        ref: 'DAR 292.3',
+        names: 'rebellion against the Turk broke out in Crete',
+        text: 'Armenian massacres have continued, and between January and September, 1896, rebellion against the Turk broke out in Crete and Macedonia.',
+      },
+    ],
+    context:
+      'The Greek majority of Crete had long wished for union with Greece, and risings against the Ottoman government followed one another when a promised self-rule was not carried out. A new rebellion broke out in 1895 and in 1896 and 1897 covered most of the island. It led to the war between Greece and Turkey in 1897. The Great Powers stepped in with their warships, and in 1898 Crete received its own government under the sultan.',
+    references: [
+      {
+        title: 'Greco-Turkish War (1897)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Greco-Turkish_War_(1897)',
         read: '2026-12-21',
-        note: 'Backs the context of Armenian massacres, 1894 AD–1896 AD.',
+        note: 'Backs the context of The rising in Crete, 1895 AD–1898 AD.',
+      },
+      {
+        title: 'Cretan State',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cretan_State',
+        read: '2026-12-21',
+        note: 'Backs the context of The rising in Crete, 1895 AD–1898 AD.',
       },
     ],
     differs: [],
@@ -7490,17 +7118,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'Look at the disastrous earthquakes in Japan in 1896, in which more than ten thousand persons lost their lives, and the panic in which',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 677.1',
+        names: 'earthquakes in Japan',
+        text: 'Look at the disastrous earthquakes in Japan in 1896, in which more than ten thousand persons lost their lives, and the panic in which',
       },
     ],
     context:
@@ -7509,6 +7129,12 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: '1896 Sanriku earthquake',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/1896_Sanriku_earthquake',
+        read: '2026-12-21',
+        note: 'Backs the context of The Japanese earthquake and tsunami of 1896, 1896 AD.',
+      },
+      {
+        title: 'John_Milne',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/John_Milne',
         read: '2026-12-21',
         note: 'Backs the context of The Japanese earthquake and tsunami of 1896, 1896 AD.',
       },
@@ -7529,17 +7155,9 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'lost their lives, and the panic in which thousands of Russian peasants perished at the coronation of the czar, in the same year.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 677.1',
+        names: 'Russian peasants',
+        text: 'lost their lives, and the panic in which thousands of Russian peasants perished at the coronation of the czar, in the same year.',
       },
     ],
     context:

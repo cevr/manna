@@ -1,461 +1,7 @@
-import type { HistoryRecord } from './schema.ts';
+import type { NamedRecord } from './schema.ts';
 
 /** The records of history from the Reformation to the eve of the French Revolution. */
-export const reformation: ReadonlyArray<HistoryRecord> = [
-  {
-    id: 'reformation',
-    name: 'The Protestant Reformation',
-    kind: 'other',
-    when: {
-      from: {
-        year: 1517,
-        era: 'AD',
-      },
-      to: {
-        year: 1648,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 4.1',
-          by: 'Uriah Smith',
-          text: 'used by such men as Tyndale, Luther, and all the Reformers, and furnishing the basis for every advance step which has thus far been',
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 127.1',
-          by: 'Uriah Smith',
-          text: 'It was easy,” says D’Aubigné, from whom we quote these words (History of the Reformation, Vol. I, chap. 1), “for the ambitious heart of man to reason thus.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 263.5',
-          by: 'Uriah Smith',
-          text: 'The great Reformation by Luther and his co-workers furnished the help here foretold.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:34',
-          symbol: 'They that understand shall fall by the sword',
-          links: ['little-horn-papal', '1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.8',
-          by: 'Uriah Smith',
-          text: 'It is in Christian lands, among Christian men, since the great Reformation.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 408.2',
-          by: 'Uriah Smith',
-          text: 'A. D. 538, and extending to the time when the Reformers commenced their work of exposing the corruptions of the papal system.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:7',
-          symbol: 'The fourth seal: the pale horse',
-          links: ['seven-seals'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 409.3',
-          by: 'Uriah Smith',
-          text: 'the time covered by this seal would commence when the Reformation began to undermine the antichristian papal fabric, and restrain the persecuting power of',
-        },
-        prophecy: {
-          verse: 'Revelation 6:9',
-          symbol: 'The fifth seal: the souls under the altar',
-          links: ['seven-seals'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 425.2',
-          by: 'Uriah Smith',
-          text: 'ended, the spirit of persecution had been restrained by the Reformation, and that tribulation of the church had ceased.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 518.2',
-          by: 'Uriah Smith',
-          text: 'The Reformation of the sixteenth century began its work.',
-        },
-        prophecy: {
-          verse: 'Revelation 12:13',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 535.4',
-          by: 'Uriah Smith',
-          text: 'In Martyn’s History of the Great Reformation, Vol. IV, p. 238, is an extract from an oration delivered by Edward Everett on the English',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 588.1',
-          by: 'Uriah Smith',
-          text: 'of the apostles; or, secondly, in the days of the Reformers; (2) that it is to be given in a future age; or (3)',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 664.1',
-          by: 'Uriah Smith',
-          text: 'the church from which they first withdrew as dissenters, or reformers.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 730.4',
-          by: 'Uriah Smith',
-          text: 'J. H. Merle D’Aubigné, author of the History of the Reformation, who, just previous to his death, prepared a paper for the Evangelical Alliance',
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 26.2',
-          by: 'S. N. Haskell',
-          text: 'There were consecrated youth among the Waldenses who entered worldly universities, and, while gaining their education, scattered the seeds of the Reformation.',
-        },
-        prophecy: {
-          verse: 'Daniel 1',
-          symbol: "Daniel's captivity in Babylon",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 172.2',
-          by: 'S. N. Haskell',
-          text: 'destruction of Jerusalem; forty years sealed the fate of the Reformation in Germany; and it was forty years from the preaching of the sealing',
-        },
-        prophecy: {
-          verse: 'Daniel 11:2',
-          symbol: 'The kings of Persia',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 239.1',
-          by: 'S. N. Haskell',
-          text: 'Wycliffe, called “the Morning Star of the Reformation,” in the fourteenth century, translated the Bible into English.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 250.2',
-          by: 'S. N. Haskell',
-          text: 'the darkness scattered before the truth as proclaimed by the Reformers.',
-        },
-        prophecy: {
-          verse: 'Daniel 12',
-          symbol: 'The time of the end and the 1290 and 1335 days',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 67.1',
-          by: 'S. N. Haskell',
-          text: 'Many other truths, long hidden by the darkness, or buried under the traditions of the church, were brought forward in the early days of the Reformation.',
-        },
-        prophecy: {
-          verse: 'Revelation 2:24',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 70.1',
-          by: 'S. N. Haskell',
-          text: 'The darkness was first broken when Wycliffe, “the morning star of the Reformation,” translated the Bible into the English language.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 120.1',
-          by: 'S. N. Haskell',
-          text: 'themselves endured imprisonment or persecution, when the light of the Reformation scattered the darkness, were bidden to look forward; for the morning star was',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.2',
-          by: 'S. N. Haskell',
-          text: 'from the Dark Ages, two great principles born of the Reformation, and cutting short the persecuting power, finally made martyrdom impossible.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 132.1',
-          by: 'S. N. Haskell',
-          text: 'There was now an opportunity for the ripening of the principles of the Reformation.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 167.1',
-          by: 'S. N. Haskell',
-          text: 'the strength of the papacy at the dawn of the Reformation.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 172.2',
-          by: 'S. N. Haskell',
-          text: 'the convulsions had not passed, before the light of the Reformation broke the MarginSo I returned, and considered all the oppressions that are done',
-        },
-        prophecy: {
-          verse: 'Revelation 9:12',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 197.2',
-          by: 'S. N. Haskell',
-          text: 'The Reformation removed the sackcloth from the two witnesses.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:4',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 201.1',
-          by: 'S. N. Haskell',
-          text: 'The Counter-Reformation, known as such by all historians, was felt throughout Europe; but France was unfortunate enough to have sown an abundance of seed',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 201.2',
-          by: 'S. N. Haskell',
-          text: 'terrible example of the rejection of the principles of the Reformation.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:8',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 222.1',
-          by: 'S. N. Haskell',
-          text: 'He raised up rulers who opposed the power of the papacy, and who espoused the cause of the reformers, and sheltered them from the anathemas hurled after them.',
-        },
-        prophecy: {
-          verse: 'Revelation 12',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 222.2',
-          by: 'S. N. Haskell',
-          text: 'The power of the Reformation is still felt in the earth; and the nations of Western Europe, together with the people of the United',
-        },
-        prophecy: {
-          verse: 'Revelation 12:16',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 232.1',
-          by: 'S. N. Haskell',
-          text: 'The light of the Reformation shone forth in the sixteenth century; the last public execution for conscience sake was in Seville, Spain, in 1776',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 254.1',
-          by: 'S. N. Haskell',
-          text: 'The sixteenth century Reformation was a revival of truth.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 298.2',
-          by: 'S. N. Haskell',
-          text: 'Following the Reformation, when the whore was hated by the horns, the papacy was crushed; but in the last days the principles of paganism',
-        },
-        prophecy: {
-          verse: 'Revelation 17:11',
-          symbol: 'The woman on the scarlet beast',
-          links: ['harlot'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 307.1',
-          by: 'S. N. Haskell',
-          text: 'To each of the kingdoms of Europe, the Reformation came as a light and deliverance; but to-day, without exception, those nations are returning their',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 355.2',
-          by: 'Alexander Keith',
-          text: 'from the taking of Constantinople to the beginning of the Reformation ; and how lamentable is it still, notwithstanding the light of the nineteenth',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-    ],
-    context:
-      'The Reformation began when Martin Luther challenged the sale of indulgences in 1517 and spread through Germany, Switzerland under Zwingli and Calvin, Scandinavia, England and Scotland. It taught salvation by faith and the authority of Scripture over the pope, and broke the unity of western Christendom. Rome answered with the Council of Trent and the Counter-Reformation, and the wars of religion that followed ended with the Peace of Westphalia in 1648.',
-    references: [
-      {
-        title: 'Reformation',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Reformation',
-        read: '2026-12-21',
-        note: 'Backs the context of The Protestant Reformation, 1517 AD–1648 AD.',
-      },
-      {
-        title: 'Reformation',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Reformation',
-        read: '2026-12-21',
-        note: 'Backs the context of The Protestant Reformation, 1517 AD–1648 AD.',
-      },
-    ],
-    differs: [],
-  },
+export const reformation: ReadonlyArray<NamedRecord> = [
   {
     id: 'tetzel-1517',
     name: "Tetzel's indulgences and Luther's theses",
@@ -470,168 +16,64 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 136.3',
-          by: 'Uriah Smith',
-          text: 'And they go against God when they give indulgences for sin.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 518.2',
+        names: 'Wittenberg',
+        text: 'nailed his theses to the door of the church at Wittenberg; and the pen with which he wrote them, according to the symbolic dream',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 229.2',
-          by: 'Uriah Smith',
-          text: 'able to give himself up to the uninterrupted and uncontrolled indulgence of his brutish passions.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:12',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 740.4',
+        names: 'Wittenberg',
+        text: 'Removing to Wittenberg, he became pastor of a Dutch congregation; but when 741 Edward VI came to the throne, he was invited home, and',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 518.2',
-          by: 'Uriah Smith',
-          text: 'nailed his theses to the door of the church at Wittenberg; and the pen with which he wrote them, according to the symbolic dream',
-        },
-        prophecy: {
-          verse: 'Revelation 12:13',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 741.3',
+        names: 'indulgences',
+        text: 'the pope issued his famous bull granting the sale of indulgences, Luther, who was then professor of divinity in the University of Wittenberg, was',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 616.1',
-          by: 'Uriah Smith',
-          text: 'What indulgence is there in the whole catalogue of worldly pleasures which is not openly tolerated in the church — nay, which is not largely fostered by the church?',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 741.4',
+        names: 'Wittenberg',
+        text: 'him to their kingdoms; but he preferred to remain at Wittenberg, where he died in 1560.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 740.4',
-          by: 'Uriah Smith',
-          text: 'Removing to Wittenberg, he became pastor of a Dutch congregation; but when 741 Edward VI came to the throne, he was invited home, and',
-        },
+        ref: 'DAR 742.1',
+        names: 'indulgences',
+        text: 'Church, and he commenced declaiming against them, especially against papal indulgences, until he effected the same separation for Switzerland from the Catholic dominion, that',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 25.2',
-          by: 'S. N. Haskell',
-          text: 'These youth respected their own manhood, and their intrusted talents had not been enfeebled or perverted by indulgence of appetite.',
-        },
-        prophecy: {
-          verse: 'Daniel 1:18',
-          symbol: "Daniel's captivity in Babylon",
-          links: [],
-        },
+        ref: 'SDP 239.3',
+        names: 'Wittenberg',
+        text: '240 work of reform by Melanchthon, the noted teacher in Wittenberg.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 26.1',
-          by: 'S. N. Haskell',
-          text: 'Every form of indulgence is made easy and inviting, especially in our large cities.',
-        },
-        prophecy: {
-          verse: 'Daniel 1',
-          symbol: "Daniel's captivity in Babylon",
-          links: [],
-        },
+        ref: 'SSP 62.1',
+        names: 'indulgences',
+        text: 'Penance and indulgences took bread from many a hungry mouth.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 181.2',
-          by: 'S. N. Haskell',
-          text: 'things which are sacred were defiled with drinking and passionate indulgence.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SSP 197.2',
+        names: 'Wittenberg',
+        text: 'In Germany, the University of Wittenberg made the study of the Word its most prominent feature, and at the educational centers in England, Germany',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 239.3',
-          by: 'S. N. Haskell',
-          text: 'And that from a child thou hast known the holy scriptures, which are able to make thee wise unto 240 work of reform by Melanchthon, the noted teacher in Wittenberg.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SSP 305.2',
+        names: 'indulgences',
+        text: 'The poor were robbed by the payment of penance and the buying of indulgences.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 62.1',
-          by: 'S. N. Haskell',
-          text: 'Penance and indulgences took bread from many a hungry mouth.',
-        },
-        prophecy: {
-          verse: 'Revelation 2:18',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
-        },
+        ref: 'SOT1 357.6',
+        names: 'indulgences',
+        text: 'Sixtus IV., by two decrees, granted indulgences to those who should celebrate the feast of the conception, and say the office composed by Nogarol',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 197.2',
-          by: 'S. N. Haskell',
-          text: 'In Germany, the University of Wittenberg made the study of the Word its most prominent feature, and at the educational centers in England, Germany',
-        },
-        prophecy: {
-          verse: 'Revelation 11:4',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'SOT1 359.4',
+        names: 'indulgences',
+        text: 'the Virgin Mary, public and private prayers, the traffic of indulgences, and other things of that nature, are of too little importance to deserve',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 305.2',
-          by: 'S. N. Haskell',
-          text: 'The poor were robbed by the payment of penance and the buying of indulgences.',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 311.2',
-          by: 'Alexander Keith',
-          text: 'of union and subordination were relaxed and finally dissolved; the indulgence of the house of Seljuk invested their slaves with the inheritance of kingdoms',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SOT1 360.2',
+        names: 'indulgences',
+        text: 'palm on the world a belief in the efficacy of indulgences, and in a thousand other superstitious fooleries,—to warp the minds of men in',
       },
     ],
     context:
@@ -660,6 +102,378 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     landmark: 'luther-theses-1517',
   },
   {
+    id: 'reformation',
+    name: 'The Protestant Reformation',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1517,
+        era: 'AD',
+      },
+      to: {
+        year: 1648,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 4.1',
+        names: 'Reformers',
+        text: 'used by such men as Tyndale, Luther, and all the Reformers, and furnishing the basis for every advance step which has thus far been',
+      },
+      {
+        ref: 'DAR 263.5',
+        names: 'Reformation',
+        text: 'The great Reformation by Luther and his co-workers furnished the help here foretold.',
+      },
+      {
+        ref: 'DAR 308.8',
+        names: 'Reformation',
+        text: 'It is in Christian lands, among Christian men, since the great Reformation.',
+      },
+      {
+        ref: 'DAR 408.2',
+        names: 'Reformers',
+        text: 'A. D. 538, and extending to the time when the Reformers commenced their work of exposing the corruptions of the papal system.',
+      },
+      {
+        ref: 'DAR 409.3',
+        names: 'Reformation',
+        text: 'the time covered by this seal would commence when the Reformation began to undermine the antichristian papal fabric, and restrain the persecuting power of',
+      },
+      {
+        ref: 'DAR 413.1',
+        names: 'Reformation',
+        text: 'But the Reformation began its work.',
+      },
+      {
+        ref: 'DAR 413.2',
+        names: 'Reformation',
+        text: 'The Little Season. — The cruel work of Romanism did not altogether cease, even after the work of the Reformation had become wide-spread and well established.',
+      },
+      {
+        ref: 'DAR 425.2',
+        names: 'Reformation',
+        text: 'ended, the spirit of persecution had been restrained by the Reformation, and that tribulation of the church had ceased.',
+      },
+      {
+        ref: 'DAR 428.3',
+        names: 'Reformation',
+        text: 'the Catholic power till restrained by the work of the Reformation.',
+      },
+      {
+        ref: 'DAR 490.1',
+        names: 'Luther and his coadjutors',
+        text: 'Luther and his coadjutors did not preach it.',
+      },
+      {
+        ref: 'DAR 518.2',
+        names: 'The Reformation of the sixteenth century',
+        text: 'The Reformation of the sixteenth century began its work.',
+      },
+      {
+        ref: 'DAR 536.3',
+        names: 'Reformation',
+        text: 'A short time before the great Reformation in the days of Martin Luther, not four hundred years ago, this Western Hemisphere was discovered.',
+      },
+      {
+        ref: 'DAR 580.2',
+        names: 'Reformation',
+        text: 'The following extract on this point is from a work entitled The Reformation, bearing the date of 1832: —',
+      },
+      {
+        ref: 'DAR 588.1',
+        names: 'Reformers',
+        text: 'of the apostles; or, secondly, in the days of the Reformers; (2) that it is to be given in a future age; or (3)',
+      },
+      {
+        ref: 'DAR 589.1',
+        names: 'Reformation',
+        text: 'the fulfillment of the message, till we come to the Reformation of the sixteenth century.',
+      },
+      {
+        ref: 'DAR 593.2',
+        names: 'Reformation',
+        text: 'A religious wave swept over this country, and the nation was stirred as no people have been stirred since the opening of the great Reformation of the sixteenth century.',
+      },
+      {
+        ref: 'DAR 664.1',
+        names: 'reformers',
+        text: 'the church from which they first withdrew as dissenters, or reformers.',
+      },
+      {
+        ref: 'DAR 738.4',
+        names: 'Reformation',
+        text: 'Wycliffe, born about 1324, styled the “Morning Star of the Reformation,” was an English divine, whose piety and talents procured him one of the',
+      },
+      {
+        ref: 'DAR 738.6',
+        names: 'Reformation',
+        text: 'On his return to Prague, he openly professed Wycliffe’s doctrines, and assisted Huss in the work of the Reformation.',
+      },
+      {
+        ref: 'DAR 739.1',
+        names: 'Reformation',
+        text: 'Embracing the doctrines of the Reformation, he excited so much enmity among Romanists by his zeal and ability in expounding them, that he was compelled to seek refuge in Germany.',
+      },
+      {
+        ref: 'DAR 739.2',
+        names: 'Reformation',
+        text: 'his influence as a regent of Edward VI that the Reformation greatly prospered during the young monarch’s reign.',
+      },
+      {
+        ref: 'DAR 739.3',
+        names: 'Reformation',
+        text: 'Hugh Latimer, born about 1490, one of the chief promoters of the Reformation in England, was educated at Cambridge, receiving the degree -of master of arts.',
+      },
+      {
+        ref: 'DAR 740.2',
+        names: 'Reformation',
+        text: 'For this, and for his zeal in aiding the Reformation, he was seized by Queen Mary, sent to Oxford to dispute with some of',
+      },
+      {
+        ref: 'DAR 740.3',
+        names: 'Reformation',
+        text: 'of the Scriptures, he became a zealous advocate of the Reformation.',
+      },
+      {
+        ref: 'DAR 741.1',
+        names: 'Reformers',
+        text: 'Eminent Reformers.',
+      },
+      {
+        ref: 'DAR 741.3',
+        names: 'reformers',
+        text: 'Martin Luther, the greatest of reformers, was born in Saxony, in 1483.',
+      },
+      {
+        ref: 'DAR 742.1',
+        names: 'reformers',
+        text: 'Ulric Zwingli, whose name in the annals of Protestant reformers ranks second only to that of Luther, was born in 1484.',
+      },
+      {
+        ref: 'DAR 742.2',
+        names: 'Reformation',
+        text: 'He returned to Geneva after repeated solicitation, and was actively engaged as speaker and writer in the interests of the Reformation, until his death in 1564.',
+        dated: {
+          words: '1564',
+          year: {
+            year: 1564,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'DAR 742.3',
+        names: 'Reformation',
+        text: 'He returned to Scotland, where he died in 1572, after rendering the Reformation triumphant in his native land.',
+      },
+      {
+        ref: 'SDP 26.2',
+        names: 'Reformation',
+        text: 'There were consecrated youth among the Waldenses who entered worldly universities, and, while gaining their education, scattered the seeds of the Reformation.',
+      },
+      {
+        ref: 'SDP 172.2',
+        names: 'Reformation',
+        text: 'destruction of Jerusalem; forty years sealed the fate of the Reformation in Germany; and it was forty years from the preaching of the sealing',
+      },
+      {
+        ref: 'SDP 239.1',
+        names: 'Reformation',
+        text: 'Wycliffe, called “the Morning Star of the Reformation,” in the fourteenth century, translated the Bible into English.',
+      },
+      {
+        ref: 'SDP 239.3',
+        names: 'Reformation',
+        text: 'The Reformation marched on to victory.',
+      },
+      {
+        ref: 'SDP 240.1',
+        names: 'Reformation',
+        text: 'quivered before the blow; and had each nation accepted the Reformation as it came to it, it would have been but a short time',
+      },
+      {
+        ref: 'SDP 243.1',
+        names: 'Reformation',
+        text: 'The Reformation in Germany in the sixteenth century struck a deathblow to feudalism and the monarchy.',
+      },
+      {
+        ref: 'SDP 243.2',
+        names: 'Reformation',
+        text: 'When the Reformation was rejected by France, the tyranny of the monarchy knew no bounds.',
+      },
+      {
+        ref: 'SDP 243.3',
+        names: 'Reformation',
+        text: 'In America the principles of the Reformation',
+      },
+      {
+        ref: 'SDP 245.2',
+        names: 'Reformation',
+        text: 'The establishment of the principles of the Reformation, as seen in the adoption of the Constitution of the United States, was the result of',
+      },
+      {
+        ref: 'SDP 250.2',
+        names: 'Reformers',
+        text: 'the darkness scattered before the truth as proclaimed by the Reformers.',
+      },
+      {
+        ref: 'SDP 252.1',
+        names: 'Reformers',
+        text: 'In the days of Luther and the Reformers the stream widened, and again the light flashed like streaks of lightning, piercing the darkness.',
+      },
+      {
+        ref: 'SSP 67.1',
+        names: 'Reformation',
+        text: 'Many other truths, long hidden by the darkness, or buried under the traditions of the church, were brought forward in the early days of the Reformation.',
+      },
+      {
+        ref: 'SSP 70.1',
+        names: 'Reformation',
+        text: 'The darkness was first broken when Wycliffe, “the morning star of the Reformation,” translated the Bible into the English language.',
+      },
+      {
+        ref: 'SSP 71.1',
+        names: 'Reformers',
+        text: 'The return was largely due to the educational work of the Jesuits, who arose to counteract the teachings of the Reformers.',
+      },
+      {
+        ref: 'SSP 73.3',
+        names: 'sixteenth century',
+        text: 'It was a world-wide wonder, not the work of any man, but the culmination of those principles born in Germany in the sixteenth century.',
+      },
+      {
+        ref: 'SSP 86.2',
+        names: 'sixteenth century',
+        text: 'The light of the sixteenth century came from an opened Bible.',
+      },
+      {
+        ref: 'SSP 120.1',
+        names: 'Reformation',
+        text: 'themselves endured imprisonment or persecution, when the light of the Reformation scattered the darkness, were bidden to look forward; for the morning star was',
+      },
+      {
+        ref: 'SSP 128.2',
+        names: 'Reformation',
+        text: 'from the Dark Ages, two great principles born of the Reformation, and cutting short the persecuting power, finally made martyrdom impossible.',
+      },
+      {
+        ref: 'SSP 132.1',
+        names: 'Reformation',
+        text: 'There was now an opportunity for the ripening of the principles of the Reformation.',
+      },
+      {
+        ref: 'SSP 167.1',
+        names: 'Reformation',
+        text: 'the strength of the papacy at the dawn of the Reformation.',
+      },
+      {
+        ref: 'SSP 172.2',
+        names: 'Reformation',
+        text: 'The fall shocked Europe; and the convulsions had not passed, before the light of the Reformation broke the',
+      },
+      {
+        ref: 'SSP 197.2',
+        names: 'Reformation',
+        text: 'The Reformation removed the sackcloth from the two witnesses.',
+      },
+      {
+        ref: 'SSP 201.1',
+        names: 'Reformation',
+        text: 'The Counter-Reformation, known as such by all historians, was felt throughout Europe; but France was unfortunate enough to have sown an abundance of seed',
+      },
+      {
+        ref: 'SSP 201.2',
+        names: 'Reformation',
+        text: 'terrible example of the rejection of the principles of the Reformation.',
+      },
+      {
+        ref: 'SSP 222.1',
+        names: 'reformers',
+        text: 'He raised up rulers who opposed the power of the papacy, and who espoused the cause of the reformers, and sheltered them from the anathemas hurled after them.',
+      },
+      {
+        ref: 'SSP 222.2',
+        names: 'Reformation',
+        text: 'The power of the Reformation is still felt in the earth; and the nations of Western Europe, together with the people of the United',
+      },
+      {
+        ref: 'SSP 232.1',
+        names: 'Reformation',
+        text: 'The light of the Reformation shone forth in the sixteenth century; the last public execution for conscience sake was in Seville, Spain, in 1776',
+      },
+      {
+        ref: 'SSP 232.2',
+        names: 'Reformation',
+        text: 'deathblow had been dealt in the early days of the Reformation; although for a time it was believed that the nations of Europe would',
+      },
+      {
+        ref: 'SSP 233.3',
+        names: 'sixteenth century',
+        text: 'The last half of the thirteenth chapter deals with the history from the sixteenth century to the end of time.',
+      },
+      {
+        ref: 'SSP 234.1',
+        names: 'Reformation',
+        text: 'The Reformation, in which Luther played such an important part, was more far reaching in its results than its most sanguine advocates could imagine',
+      },
+      {
+        ref: 'SSP 236.2',
+        names: 'Reformation',
+        text: 'of those who sought to follow the light of the Reformation.',
+      },
+      {
+        ref: 'SSP 237.1',
+        names: 'Reformation',
+        text: 'The seed of the Reformation, having been planted in congenial soil, soon grew into a mighty tree, sheltering the oppressed of all nations.',
+      },
+      {
+        ref: 'SSP 254.1',
+        names: 'Reformation',
+        text: 'The sixteenth century Reformation was a revival of truth.',
+      },
+      {
+        ref: 'SSP 298.2',
+        names: 'Reformation',
+        text: 'Following the Reformation, when the whore was hated by the horns, the papacy was crushed; but in the last days the principles of paganism',
+      },
+      {
+        ref: 'SSP 307.1',
+        names: 'Reformation',
+        text: 'To each of the kingdoms of Europe, the Reformation came as a light and deliverance; but to-day, without exception, those nations are returning their',
+      },
+      {
+        ref: 'SOT1 324.2',
+        names: 'sixteenth century',
+        text: 'council of Nice, A D. 325; and afterwards in the sixteenth century, as is still denoted by the difference between old and new style.',
+      },
+      {
+        ref: 'SOT1 355.2',
+        names: 'Reformation',
+        text: 'from the taking of Constantinople to the beginning of the Reformation ; and how lamentable is it still, notwithstanding the light of the nineteenth',
+      },
+    ],
+    context:
+      'The Reformation began when Martin Luther challenged the sale of indulgences in 1517 and spread through Germany, Switzerland under Zwingli and Calvin, Scandinavia, England and Scotland. It taught salvation by faith and the authority of Scripture over the pope, and broke the unity of western Christendom. Rome answered with the Council of Trent and the Counter-Reformation, and the wars of religion that followed ended with the Peace of Westphalia in 1648.',
+    references: [
+      {
+        title: 'Reformation',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Reformation',
+        read: '2026-12-21',
+        note: 'Backs the context of The Protestant Reformation, 1517 AD–1648 AD.',
+      },
+      {
+        title: 'Reformation',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Reformation',
+        read: '2026-12-21',
+        note: 'Backs the context of The Protestant Reformation, 1517 AD–1648 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'charles-v',
     name: 'Charles V',
     kind: 'reign',
@@ -676,30 +490,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 66.2',
-          by: 'Uriah Smith',
-          text: 'Charles V tried it.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:43',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'within the space of thirty-eight years from the edict of Charles V against the Protestants to the peace of Chateau Cambresis in 1559.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 66.2',
+        names: 'Charles V',
+        text: 'Charles V tried it.',
       },
     ],
     context:
@@ -711,12 +504,39 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Charles V, 1519 AD–1556 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'cortez',
+    name: 'Hernán Cortés conquers Mexico',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1519,
+        era: 'AD',
+      },
+      to: {
+        year: 1547,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
       {
-        title: 'Charles V Holy Roman emperor',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Charles-V-Holy-Roman-emperor',
+        ref: 'DAR 535.2',
+        names: 'Cortez',
+        text: 'there Spain began her baneful and brilliant Western empire; thence Cortez departed for Mexico, De Soto for the Mississippi, Balboa for the Pacific, and',
+      },
+    ],
+    context:
+      'Hernán Cortés was the Spanish conquistador whose expedition brought down the Aztec Empire. He had gone from Spain to Hispaniola and then to Cuba, and in 1519 was chosen captain of the third expedition to the mainland, which he partly paid for himself. Through him large parts of what is now Mexico came under the king of Castile.',
+    references: [
+      {
+        title: 'Hernán Cortés',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Hern%C3%A1n_Cort%C3%A9s',
         read: '2026-12-21',
-        note: 'Backs the context of Charles V, 1519 AD–1556 AD.',
+        note: 'Backs the context of Hernán Cortés conquers Mexico, 1519 AD–1547 AD.',
       },
     ],
     differs: [],
@@ -738,17 +558,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 318.4',
-          by: 'Alexander Keith',
-          text: 'years, is occupied from the elevation of Othman to the death of Soliman, by a race of warlike and active princes, who impressed their',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SOT1 318.4',
+        names: 'death of Soliman',
+        text: 'years, is occupied from the elevation of Othman to the death of Soliman, by a race of warlike and active princes, who impressed their',
         cites: 'Gibbon',
       },
     ],
@@ -758,13 +570,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Suleiman the Magnificent',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Suleiman_the_Magnificent',
-        read: '2026-12-21',
-        note: 'Backs the context of Suleiman the Magnificent, 1520 AD–1566 AD.',
-      },
-      {
-        title: 'Suleyman the Magnificent',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Suleyman-the-Magnificent',
         read: '2026-12-21',
         note: 'Backs the context of Suleiman the Magnificent, 1520 AD–1566 AD.',
       },
@@ -784,64 +589,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'of heresy, within the space of thirty-eight years from the edict of Charles V against the Protestants to the peace of Chateau Cambresis in',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 137.3',
+        names: 'edict of Charles V',
+        text: 'of heresy, within the space of thirty-eight years from the edict of Charles V against the Protestants to the peace of Chateau Cambresis in',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 741.3',
-          by: 'Uriah Smith',
-          text: 'At the Diet of Worms he refused to retract, and soon spread his views throughout the kingdom by his writings.',
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 8.1',
-          by: 'James White',
-          text: 'Worms perished, after a long and obstinate siege; Strasburgh, Spires, Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the',
-        },
-        prophecy: {
-          verse: 'Revelation 8:6',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 139.1',
-          by: 'Josiah Litch',
-          text: 'Worms perished, after a long and obstinate siege; Strasburgh, Spires, Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the',
-        },
-        prophecy: {
-          verse: 'Revelation 8:6',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 232.2',
-          by: 'Alexander Keith',
-          text: 'Worms perished after a long and obstinate siege; Strasburgh, Spires, Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'DAR 741.3',
+        names: 'Diet of Worms',
+        text: 'At the Diet of Worms he refused to retract, and soon spread his views throughout the kingdom by his writings.',
       },
     ],
     context:
@@ -863,78 +618,35 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'protest-of-speyer',
-    name: 'The Protest of Speyer',
-    kind: 'other',
+    id: 'pizarro',
+    name: 'Francisco Pizarro conquers Peru',
+    kind: 'person',
     when: {
       from: {
         year: 1529,
         era: 'AD',
-        date: '04-19',
+      },
+      to: {
+        year: 1541,
+        era: 'AD',
       },
       circa: false,
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 222.1',
-          by: 'S. N. Haskell',
-          text: 'This was especially true among the German princes at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands',
-        },
-        prophecy: {
-          verse: 'Revelation 12',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 234.1',
-          by: 'S. N. Haskell',
-          text: 'The protest of the princes of Germany at the Diet of Spires, was like a pebble thrown into a lake; a wave was started',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 232.2',
-          by: 'Alexander Keith',
-          text: 'Worms perished after a long and obstinate siege; Strasburgh, Spires, Rheims, Tournay, Arras, Amiens, experienced the cruel oppression of the German yoke; and the',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'DAR 535.2',
+        names: 'Pizarro',
+        text: 'De Soto for the Mississippi, Balboa for the Pacific, and Pizarro for Peru.',
       },
     ],
     context:
-      'At the imperial diet held at Speyer in 1526 the German princes were left to order religion in their own lands as each answered to God and the emperor. When the Catholic majority at the second diet of Speyer in 1529 revoked that freedom and forbade further reform, six Lutheran princes, among them Elector John of Saxony and Philip of Hesse, and fourteen imperial cities presented a formal protest on 19 April 1529. From it the followers of the Reformation came to be called Protestants.',
+      'Francisco Pizarro was the Spanish conquistador who brought down the Inca Empire. He had crossed the Isthmus of Panama with Balboa, and after two failed voyages to Peru he won leave from the crown of Castile in 1529 to conquer it. He found Peru in civil war, founded San Miguel de Piura and captured the emperor Atahualpa at Cajamarca.',
     references: [
       {
-        title: 'Protestation at Speyer',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Protestation_at_Speyer',
+        title: 'Francisco Pizarro',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Francisco_Pizarro',
         read: '2026-12-21',
-        note: 'Backs the context of The Protest of Speyer, 1529 AD.',
-      },
-      {
-        title: 'Diet of Speyer (1529)',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Diet_of_Speyer_(1529)',
-        read: '2026-12-21',
-        note: 'Backs the context of The Protest of Speyer, 1529 AD.',
-      },
-      {
-        title: 'Diet of Speyer',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Diet-of-Speyer',
-        read: '2026-12-21',
-        note: 'Backs the context of The Protest of Speyer, 1529 AD.',
+        note: 'Backs the context of Francisco Pizarro conquers Peru, 1529 AD–1541 AD.',
       },
     ],
     differs: [],
@@ -956,43 +668,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 57.6',
-          by: 'Uriah Smith',
-          text: 'Yet such an effort is made by some — by Romanists universally, and by such Protestants as still cling to Romish errors.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:41',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
+        ref: 'DAR 57.6',
+        names: 'Protestants',
+        text: 'Yet such an effort is made by some — by Romanists universally, and by such Protestants as still cling to Romish errors.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 125.3',
-          by: 'Uriah Smith',
-          text: 'Witness the cruel persecutions of the Waldenses, the Albigenses, and Protestants in general, by the papal power.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:21',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 125.3',
+        names: 'Protestants',
+        text: 'Witness the cruel persecutions of the Waldenses, the Albigenses, and Protestants in general, by the papal power.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'thirty-eight years from the edict of Charles V against the Protestants to the peace of Chateau Cambresis in 1559.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 137.3',
+        names: 'Protestants',
+        text: 'thirty-eight years from the edict of Charles V against the Protestants to the peace of Chateau Cambresis in 1559.',
         dated: {
           words: '1559',
           year: {
@@ -1002,380 +690,413 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 153.1',
-          by: 'Uriah Smith',
-          text: 'avoid the application of the prophecy to themselves; and many Protestants follow them, in order to oppose the doctrine that the second advent of',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 153.1',
+        names: 'Protestants',
+        text: 'avoid the application of the prophecy to themselves; and many Protestants follow them, in order to oppose the doctrine that the second advent of',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 263.5',
-          by: 'Uriah Smith',
-          text: 'The German states espoused the Protestant cause, protected the reformers, and restrained the work of persecution so furiously carried on by the papal church.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:34',
-          symbol: 'They that understand shall fall by the sword',
-          links: ['little-horn-papal', '1260'],
-        },
+        ref: 'DAR 263.5',
+        names: 'Protestant',
+        text: 'The German states espoused the Protestant cause, protected the reformers, and restrained the work of persecution so furiously carried on by the papal church.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 264.2',
-          by: 'Uriah Smith',
-          text: 'The religious state of that kingdom was fluctuating, it being sometimes under Protestant, and sometimes papal jurisdiction, according to the religion of the ruling house.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:35',
-          symbol: 'They that understand shall fall by the sword',
-          links: ['little-horn-papal', '1260'],
-        },
+        ref: 'DAR 264.2',
+        names: 'Protestant',
+        text: 'The religious state of that kingdom was fluctuating, it being sometimes under Protestant, and sometimes papal jurisdiction, according to the religion of the ruling house.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 511.3',
-          by: 'Uriah Smith',
-          text: 'It is not, therefore, without the most conclusive reason that the Roman empire is considered by Protestant commentators generally to be the power indicated by the great red dragon.',
-        },
-        prophecy: {
-          verse: 'Revelation 12:4',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 511.3',
+        names: 'Protestant',
+        text: 'It is not, therefore, without the most conclusive reason that the Roman empire is considered by Protestant commentators generally to be the power indicated by the great red dragon.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 518.2',
-          by: 'Uriah Smith',
-          text: 'And soon there was enough Protestant soil found in Switzerland, Germany, Holland, England, Norway, and Sweden, to swallow 519 up the flood of papal',
-        },
-        prophecy: {
-          verse: 'Revelation 12:13',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 518.2',
+        names: 'Protestant',
+        text: 'And soon there was enough Protestant soil found in Switzerland, Germany, Holland, England, Norway, and Sweden, to swallow 519 up the flood of papal',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 527.3',
-          by: 'Uriah Smith',
-          text: 'But the only remaining system which is exercising a controlling influence in the world to-day is Protestantism.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 519.3',
+        names: 'Protestantism',
+        text: 'two-horned beast, our own government under the control of apostate Protestantism, which is the chief agent, as will hereafter appear, in making war upon',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 601.3',
-          by: 'Uriah Smith',
-          text: 'But this conclusion, no Protestant, at least, will be willing to adopt.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 527.3',
+        names: 'Protestantism',
+        text: 'But the only remaining system which is exercising a controlling influence in the world to-day is Protestantism.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 650.2',
-          by: 'Uriah Smith',
-          text: 'the beast, and the false prophet, or Paganism, Catholicism, and Protestantism.',
-        },
-        prophecy: {
-          verse: 'Revelation 16:12',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 527.4',
+        names: 'Protestantism',
+        text: 'But Protestantism is the religion of nations which constitute the vanguard of the world in liberty, enlightenment, progress, and power.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 653.4',
-          by: 'Uriah Smith',
-          text: 'of the world (the great city), Paganism, Catholicism, and relapsed Protestantism, seem to be set apart each to receive its appropriate doom.',
-        },
-        prophecy: {
-          verse: 'Revelation 16:17',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 528.1',
+        names: 'Protestantism',
+        text: 'If, then, Protestantism is the religion to which we are to look, to what nationality, as the representative of that religion, does the prophecy have application?',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 657.2',
-          by: 'Uriah Smith',
-          text: 'That this apostate woman, as presented in this chapter, is a symbol of the Roman Catholic Church, is generally believed by Protestants.',
-        },
-        prophecy: {
-          verse: 'Revelation 17:1',
-          symbol: 'The woman on the scarlet beast',
-          links: ['harlot'],
-        },
+        ref: 'DAR 539.2',
+        names: 'Protestant',
+        text: 'A Protestant Nation. — The two-horned beast also symbolizes a government which is Protestant in religion, or which, at least, is a non-Catholic power.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 665.1',
-          by: 'Uriah Smith',
-          text: 'It ended in a Protestant hierarchy, and swarms of dissenters.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 540.7',
+        names: 'Protestant',
+        text: 'That it must be Protestant in its religion.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 731.1',
-          by: 'Uriah Smith',
-          text: 'Pastors belonging to Protestant churches in France, Switzerland, Germany, and other continental countries, not only reject the fundamental doctrines of the faith, but also',
-        },
+        ref: 'DAR 541.3',
+        names: 'Protestant',
+        text: 'And in the Protestant churches there is that which threatens to lead to equally serious evils.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 26.2',
-          by: 'S. N. Haskell',
-          text: 'conversion of many who became leaders in the cause of Protestantism.',
-        },
-        prophecy: {
-          verse: 'Daniel 1',
-          symbol: "Daniel's captivity in Babylon",
-          links: [],
-        },
+        ref: 'DAR 542.1',
+        names: 'Protestant',
+        text: 'The Protestant evangelical denominations have so tied up one another’s hands, and their own, that, between them all, a man cannot become a preacher',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 46.1',
-          by: 'S. N. Haskell',
-          text: 'the heat of the furnace, the principles of God’s government-true Protestantism, as it would be called to-day,-were proclaimed before the nations of the earth.',
-        },
-        prophecy: {
-          verse: 'Daniel 3',
-          symbol: 'The golden image on the plain of Dura',
-          links: [],
-        },
+        ref: 'DAR 545.2',
+        names: 'Protestant',
+        text: 'them, — doctors, lawyers, and clergymen in great numbers, a Protestant bishop, the learned and reverend president of a college, judges of our higher',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 209.5',
-          by: 'S. N. Haskell',
-          text: 'remembered that when principles are referred to, such as republicanism, Protestantism, monarchy, papacy, liberty, or oppression, each has an application in man dealing with',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 546.3',
+        names: 'Protestant',
+        text: 'Let the Protestant churches be clothed with power to define and punish heresy, to enforce their dogmas under the pains and penalties of the',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 238.2',
-          by: 'S. N. Haskell',
-          text: 'in the eyes of the world; but the birth of Protestantism-the deliverance from the darkness of the Middle Ages-surpassed all others.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 546.4',
+        names: 'Protestant',
+        text: 'harmony in all its departments in enforcing its dogmas, the Protestant church is so divided as to be unable to agree in regard to',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 250.2',
-          by: 'S. N. Haskell',
-          text: 'France, that nation of Europe which was a battlefield where Protestantism contended with the papacy, almost ceased to exist, so bitter was the struggle',
-        },
-        prophecy: {
-          verse: 'Daniel 12',
-          symbol: 'The time of the end and the 1290 and 1335 days',
-          links: [],
-        },
+        ref: 'DAR 547.4',
+        names: 'Protestant',
+        text: '“Thus are the ministry of the evangelical Protestant denominations not only formed all the way up under a tremendous pressure of merely human fear',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 57.2',
-          by: 'S. N. Haskell',
-          text: 'centuries; it has also been the experience of each separate Protestant denomination, and it is a warning to all churches to the end of',
-        },
-        prophecy: {
-          verse: 'Revelation 2',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 555.1',
+        names: 'Protestants',
+        text: 'Sabbath of our Lord, and to be kept holy; you [Protestants], without any precept of Scripture, change it to the first day of the',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 70.1',
-          by: 'S. N. Haskell',
-          text: 'The message to Sardis is addressed to Protestantism.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 556.11',
+        names: 'Protestants',
+        text: 'the very act of changing the Sabbath into Sunday, which Protestants allow of; and therefore they fondly contradict themselves by keeping Sunday strictly, and',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 75.2',
-          by: 'S. N. Haskell',
-          text: 'Protestantism thought itself free from the principles of the Dark Ages; but the plant was sturdy and long lived, and although Protestantism reared itself',
-        },
-        prophecy: {
-          verse: 'Revelation 3:1',
-          symbol: 'The church of Sardis',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 556.14',
+        names: 'Protestants',
+        text: '(Catholic) Mirror, offered the following “challenge” 557 to all the Protestants of Ireland, — a challenge as well calculated for this latitude as that.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 82.2',
-          by: 'S. N. Haskell',
-          text: 'Hitherto, all the Protestant churches opened their doors to receive the message; but when the Sabbath truth was proclaimed, the churches closed their doors',
-        },
-        prophecy: {
-          verse: 'Revelation 3:7',
-          symbol: 'The church of Philadelphia',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 557.1',
+        names: 'Protestants',
+        text: '“I do therefore solemnly challenge the Protestants of Ireland to prove, by plain texts of Scripture, these questions concerning the obligations of the Christian',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.2',
-          by: 'S. N. Haskell',
-          text: 'These two principles then came into existence under the names of Protestantism and democracy.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'DAR 558.1',
+        names: 'Protestant',
+        text: 'And no truly enlightened Protestant will thank him; for if he succeeds, he only shows that the papacy has not done the work which',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 197.2',
-          by: 'S. N. Haskell',
-          text: 'to the Mediterranean, and Germany sat at the feet of Protestant teachers.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:4',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'DAR 564.6',
+        names: 'Protestant',
+        text: 'is neither ambiguous nor doubtful; it is simply that the Protestant Church shall become really established, as the Roman Catholic now is practically.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 232.2',
-          by: 'S. N. Haskell',
-          text: 'it was believed that the nations of Europe would accept Protestantism instead of the papacy; notwithstanding bloody battles were fought for the cause of',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'DAR 572.1',
+        names: 'Protestantism',
+        text: 'would say to-day had she the power; and so apostatized Protestantism will say when it gets the power!',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 235.1',
-          by: 'S. N. Haskell',
-          text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 601.3',
+        names: 'Protestant',
+        text: 'But this conclusion, no Protestant, at least, will be willing to adopt.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 240.1',
-          by: 'S. N. Haskell',
-          text: 'The life of Protestantism is gone; the life of democracy is lost.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:12',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 604.1',
+        names: 'Protestant',
+        text: 'sad and faithful accuracy, 605 the great body of the Protestant churches as an important constituent part of this great Babylon.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 254.1',
-          by: 'S. N. Haskell',
-          text: 'Again the living seed was sown, and Protestantism, was seen to be trees of the Lord’s own planting.',
-        },
-        prophecy: {
-          verse: 'Revelation 14',
-          symbol: "The three angels' messages",
-          links: [],
-        },
+        ref: 'DAR 605.1',
+        names: 'Protestant',
+        text: 'A glance at some of the ways in which the Protestant church has deported herself will still further show this.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 283.2',
-          by: 'S. N. Haskell',
-          text: 'Paganism (the dragon), the papacy (the beast), and fallen Protestantism (the false prophet), join hands.',
-        },
-        prophecy: {
-          verse: 'Revelation 16',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 605.2',
+        names: 'Protestant',
+        text: 'Yet how many in the Protestant church, in imitation of the Romish, adopt the title of “Reverend,” which in our version of the Scriptures',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 308.1',
-          by: 'S. N. Haskell',
-          text: 'Protestantism repudiates its fundamental principles, the complete separation of church and state, and performs the works of the beast.',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 606.2',
+        names: 'Protestant',
+        text: 'of this, look at the confusion that exists in the Protestant world, the many sectional walls that divide it up into a network of',
+      },
+      {
+        ref: 'DAR 610.3',
+        names: 'Protestant',
+        text: 'Not so, however, with the Protestant branch of this great city.',
+      },
+      {
+        ref: 'DAR 611.1',
+        names: 'Protestant',
+        text: 'therefore, till a change for the worse came over the Protestant world, and the truth, through which alone the path of progress lay, had',
+      },
+      {
+        ref: 'DAR 611.2',
+        names: 'Protestant',
+        text: 'of the wrath of her fornication, would apply to the Protestant churches at the time in question.',
+      },
+      {
+        ref: 'DAR 613.4',
+        names: 'Protestant',
+        text: 'had the facts before our minds, that, in general, the Protestant churches of our country, as such, were either apathetic or hostile to nearly',
+      },
+      {
+        ref: 'DAR 619.1',
+        names: 'Protestant',
+        text: 'The message applies to the present generation; and now God’s people are to be looked for, certainly, in the Protestant organizations of Christendom.',
+      },
+      {
+        ref: 'DAR 620.1',
+        names: 'Protestant',
+        text: 'Taking our stand just before the first message was introduced, we see the Protestant religious world sadly in need of reformation.',
+      },
+      {
+        ref: 'DAR 650.2',
+        names: 'Protestantism',
+        text: 'the beast, and the false prophet, or Paganism, Catholicism, and Protestantism.',
+      },
+      {
+        ref: 'DAR 653.4',
+        names: 'Protestantism',
+        text: 'of the world (the great city), Paganism, Catholicism, and relapsed Protestantism, seem to be set apart each to receive its appropriate doom.',
+      },
+      {
+        ref: 'DAR 657.2',
+        names: 'Protestants',
+        text: 'That this apostate woman, as presented in this chapter, is a symbol of the Roman Catholic Church, is generally believed by Protestants.',
+      },
+      {
+        ref: 'DAR 665.1',
+        names: 'Protestant',
+        text: 'It ended in a Protestant hierarchy, and swarms of dissenters.',
+      },
+      {
+        ref: 'DAR 665.6',
+        names: 'Protestants',
+        text: 'Says the Golden Rule: “The Protestants are out-doing the popes in splendid, extravagant folly in church-building.',
+      },
+      {
+        ref: 'DAR 731.1',
+        names: 'Protestant',
+        text: 'Pastors belonging to Protestant churches in France, Switzerland, Germany, and other continental countries, not only reject the fundamental doctrines of the faith, but also',
+      },
+      {
+        ref: 'DAR 731.2',
+        names: 'Protestant',
+        text: 'Positivism; the masses becoming pervaded with these ideas, and even Protestant ministers denying the fundamental facts of the gospel, — these are the prominent',
+      },
+      {
+        ref: 'DAR 732.2',
+        names: 'Protestants',
+        text: 'Besides these 800,000,000 heathen, there are 110,000,000 Mohammedans and 240,000,000 of other false systems of religion, leaving only 100,000,000 nominal Protestants.',
+      },
+      {
+        ref: 'DAR 739.2',
+        names: 'Protestant',
+        text: 'Thomas Cranmer, the first Protestant archbishop of Canterbury, was born in 1489.',
+      },
+      {
+        ref: 'DAR 740.1',
+        names: 'Protestantism',
+        text: 'Soon after, he was made chaplain to Edward VI, and became one of the most popular preachers of Protestantism in the kingdom.',
+      },
+      {
+        ref: 'DAR 740.2',
+        names: 'Protestantism',
+        text: 'sermon warned the people of the evil that would befall Protestantism if Mary should come to the throne.',
+      },
+      {
+        ref: 'DAR 741.3',
+        names: 'Protestants',
+        text: 'A decree being passed that the mass should be universally observed, a protest was issued by the reformed party, from which they received the name of Protestants.',
+      },
+      {
+        ref: 'DAR 741.4',
+        names: 'Protestant',
+        text: 'His prudence aided the promulgation of Protestant doctrines greatly, as it guarded them from the abuses of intemperate zeal.',
+      },
+      {
+        ref: 'DAR 742.1',
+        names: 'Protestant',
+        text: 'Ulric Zwingli, whose name in the annals of Protestant reformers ranks second only to that of Luther, was born in 1484.',
+      },
+      {
+        ref: 'SDP 26.2',
+        names: 'Protestantism',
+        text: 'conversion of many who became leaders in the cause of Protestantism.',
+      },
+      {
+        ref: 'SDP 46.1',
+        names: 'Protestantism',
+        text: 'the heat of the furnace, the principles of God’s government-true Protestantism, as it would be called to-day,-were proclaimed before the nations of the earth.',
+      },
+      {
+        ref: 'SDP 209.5',
+        names: 'Protestantism',
+        text: 'remembered that when principles are referred to, such as republicanism, Protestantism, monarchy, papacy, liberty, or oppression, each has an application in man dealing with',
+      },
+      {
+        ref: 'SDP 238.2',
+        names: 'Protestantism',
+        text: 'in the eyes of the world; but the birth of Protestantism-the deliverance from the darkness of the Middle Ages-surpassed all others.',
+      },
+      {
+        ref: 'SDP 239.1',
+        names: 'Protestantism',
+        text: 'His followers, known as Lollards, were bitterly persecuted, but never wholly exterminated; and it is their descendants, who, as Puritans, brought Protestantism to America.',
+      },
+      {
+        ref: 'SDP 239.3',
+        names: 'Protestant',
+        text: 'of Luther the German nation sat at the feet of Protestant teachers; so rapid was the work when the Word of God was opened',
+      },
+      {
+        ref: 'SDP 243.1',
+        names: 'Protestantism',
+        text: 'France was the battle ground where papal tyranny wrestled with Protestantism and republicanism.',
+      },
+      {
+        ref: 'SDP 250.2',
+        names: 'Protestantism',
+        text: 'France, that nation of Europe which was a battlefield where Protestantism contended with the papacy, almost ceased to exist, so bitter was the struggle',
+      },
+      {
+        ref: 'SSP 57.2',
+        names: 'Protestant',
+        text: 'centuries; it has also been the experience of each separate Protestant denomination, and it is a warning to all churches to the end of',
+      },
+      {
+        ref: 'SSP 70.1',
+        names: 'Protestantism',
+        text: 'The message to Sardis is addressed to Protestantism.',
+      },
+      {
+        ref: 'SSP 71.1',
+        names: 'Protestantism',
+        text: 'Protestantism',
+      },
+      {
+        ref: 'SSP 72.1',
+        names: 'Protestantism',
+        text: 'Upon these God placed “none other burden”; but as the light increased, Protestantism in its broadest sense, was offered to England.',
+      },
+      {
+        ref: 'SSP 73.3',
+        names: 'Protestantism',
+        text: 'Nevertheless, America was destined to be the home of Protestantism; and gradually, the shackles of the Dark Ages were dropped off, and the equal rights of mankind were acknowledged.',
+      },
+      {
+        ref: 'SSP 75.1',
+        names: 'Protestantism',
+        text: 'priding itself upon what great things had been done by Protestantism, this church had allowed the very principles of the papacy to twine about',
+      },
+      {
+        ref: 'SSP 75.2',
+        names: 'Protestantism',
+        text: 'Protestantism thought itself free from the principles of the Dark Ages; but the plant was sturdy and long lived, and although Protestantism reared itself',
+      },
+      {
+        ref: 'SSP 82.2',
+        names: 'Protestant',
+        text: 'Hitherto, all the Protestant churches opened their doors to receive the message; but when the Sabbath truth was proclaimed, the churches closed their doors',
+      },
+      {
+        ref: 'SSP 86.2',
+        names: 'Protestantism',
+        text: 'the light; so in the days when the principles of Protestantism are again disregarded, this time by the daughters of Babylon, a separation is',
+      },
+      {
+        ref: 'SSP 128.2',
+        names: 'Protestantism',
+        text: 'These two principles then came into existence under the names of Protestantism and democracy.',
+      },
+      {
+        ref: 'SSP 197.2',
+        names: 'Protestant',
+        text: 'to the Mediterranean, and Germany sat at the feet of Protestant teachers.',
+      },
+      {
+        ref: 'SSP 232.2',
+        names: 'Protestantism',
+        text: 'it was believed that the nations of Europe would accept Protestantism instead of the papacy; notwithstanding bloody battles were fought for the cause of',
+      },
+      {
+        ref: 'SSP 235.1',
+        names: 'Protestantism',
+        text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
+      },
+      {
+        ref: 'SSP 236.1',
+        names: 'Protestantism',
+        text: 'On the bleak New England shores, principles of Protestantism and republicanism struggled for existence.',
+      },
+      {
+        ref: 'SSP 237.1',
+        names: 'Protestantism',
+        text: 'two horns represent the two foundation principles of the government, Protestantism and republicanism.',
+      },
+      {
+        ref: 'SSP 239.1',
+        names: 'Protestantism',
+        text: 'A government by the people, for successful management requires a constituency educated in the principles of both Protestantism and republicanism.',
+      },
+      {
+        ref: 'SSP 240.1',
+        names: 'Protestantism',
+        text: 'The life of Protestantism is gone; the life of democracy is lost.',
+      },
+      {
+        ref: 'SSP 241.1',
+        names: 'Protestantism',
+        text: 'America is the home of Protestantism, but her churches to-day are Protestant only in name.',
+      },
+      {
+        ref: 'SSP 241.2',
+        names: 'Protestants',
+        text: 'These two characteristics belong to all true Protestants, and are presented to Protestant denominations for their acceptance or rejection.',
+      },
+      {
+        ref: 'SSP 254.1',
+        names: 'Protestantism',
+        text: 'Again the living seed was sown, and Protestantism, was seen to be trees of the Lord’s own planting.',
+      },
+      {
+        ref: 'SSP 283.2',
+        names: 'Protestantism',
+        text: 'Paganism (the dragon), the papacy (the beast), and fallen Protestantism (the false prophet), join hands.',
+      },
+      {
+        ref: 'SSP 288.3',
+        names: 'Protestantism',
+        text: 'God in her threefold nature, as paganism, papacy, and apostate Protestantism, and is made to drink of the wine of the wrath of God.',
+      },
+      {
+        ref: 'SSP 308.1',
+        names: 'Protestantism',
+        text: 'Protestantism repudiates its fundamental principles, the complete separation of church and state, and performs the works of the beast.',
+      },
+      {
+        ref: 'SSP 308.2',
+        names: 'Protestant',
+        text: 'The Protestant churches, once simple in habits and customs, now bid for the most popular minister, pay high prices for pews, listen to paid',
       },
     ],
     context:
-      'The name Protestant comes from the protest of the Lutheran princes at the Diet of Speyer in 1529 against the order to enforce the Edict of Worms. Protestant churches, Lutheran, Reformed, Anglican and later Baptist, Methodist and others, prevailed in northern Germany, Scandinavia, the Netherlands, Britain and North America. In the nineteenth century the United States was overwhelmingly Protestant, and Protestant missions spread worldwide.',
+      'The name Protestant comes from the protest of the Lutheran princes at the Diet of Speyer in 1529 against the order to enforce the Edict of Worms. Protestant churches, Lutheran, Reformed, Anglican and later Baptist, Methodist and others, prevailed in northern Germany, Denmark, Norway, Sweden, the Netherlands, Britain and North America. In the nineteenth century the United States was overwhelmingly Protestant, and Protestant missions spread worldwide.',
     references: [
       {
         title: 'Protestantism',
@@ -1383,11 +1104,47 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Protestantism, 1529 AD–1890 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'protest-of-speyer',
+    name: 'The Protest of Speyer',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1529,
+        era: 'AD',
+        date: '04-19',
+      },
+      circa: false,
+    },
+    mentions: [
       {
-        title: 'Protestantism',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Protestantism',
+        ref: 'SSP 222.1',
+        names: 'Diet of Spires',
+        text: 'This was especially true among the German princes at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands',
+      },
+      {
+        ref: 'SSP 234.1',
+        names: 'Diet of Spires',
+        text: 'The protest of the princes of Germany at the Diet of Spires, was like a pebble thrown into a lake; a wave was started',
+      },
+    ],
+    context:
+      'At the imperial diet held at Speyer in 1526 the German princes were left to order religion in their own lands as each answered to God and the emperor. When the Catholic majority at the second diet of Speyer in 1529 revoked that freedom and forbade further reform, six Lutheran princes, among them Elector John of Saxony and Philip of Hesse, and fourteen imperial cities presented a formal protest on 19 April 1529. From it the followers of the Reformation came to be called Protestants.',
+    references: [
+      {
+        title: 'Protestation at Speyer',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Protestation_at_Speyer',
         read: '2026-12-21',
-        note: 'Backs the context of Protestantism, 1529 AD–1890 AD.',
+        note: 'Backs the context of The Protest of Speyer, 1529 AD.',
+      },
+      {
+        title: 'Diet of Speyer (1529)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Diet_of_Speyer_(1529)',
+        read: '2026-12-21',
+        note: 'Backs the context of The Protest of Speyer, 1529 AD.',
       },
     ],
     differs: [],
@@ -1409,25 +1166,58 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 739.2',
-          by: 'Uriah Smith',
-          text: 'Thomas Cranmer, the first Protestant archbishop of Canterbury, was born in 1489.',
+        ref: 'DAR 605.1',
+        names: 'burning',
+        text: 'Witness the burning of Michael Servetus by the Protestants of Geneva with John Calvin at their head.',
+      },
+      {
+        ref: 'DAR 739.2',
+        names: 'Cranmer',
+        text: 'Thomas Cranmer, the first Protestant archbishop of Canterbury, was born in 1489.',
+      },
+      {
+        ref: 'DAR 739.3',
+        names: 'Ridley',
+        text: 'Here he argued with unusual clearness and simplicity, but was condemned and burned at the same stake with Ridley, 1555.',
+        dated: {
+          words: '1555',
+          year: {
+            year: 1555,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 117.1',
-          by: 'S. N. Haskell',
-          text: 'Such men as Huss and Jerome, Ridley, Cranmer, and Latimer, suffered for the Word of God.',
+        ref: 'DAR 740.1',
+        names: 'John Bradford',
+        text: 'John Bradford was born in the first part of the reign of Henry VIII.',
+      },
+      {
+        ref: 'DAR 740.2',
+        names: 'Latimer',
+        text: 'bishops, and on his refusing to recant, was burned with Latimer, 1555.',
+        dated: {
+          words: '1555',
+          year: {
+            year: 1555,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 6',
-          symbol: 'The seven seals',
-          links: ['seven-seals'],
-        },
+      },
+      {
+        ref: 'DAR 740.3',
+        names: 'Hooper',
+        text: 'John Hooper was born about 1495, and was educated at Oxford.',
+      },
+      {
+        ref: 'DAR 740.4',
+        names: 'John Rogers',
+        text: 'John Rogers, the first of the many who were martyred during Queen Mary’s reign, was born about 1500.',
+      },
+      {
+        ref: 'SSP 117.1',
+        names: 'Ridley',
+        text: 'Such men as Huss and Jerome, Ridley, Cranmer, and Latimer, suffered for the Word of God.',
         cites: 'Jerome',
       },
     ],
@@ -1452,6 +1242,12 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of The English Protestant martyrs, 1531 AD–1556 AD.',
       },
+      {
+        title: 'Thomas_Bilney',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Thomas_Bilney',
+        read: '2026-12-21',
+        note: 'Backs the context of The English Protestant martyrs, 1531 AD–1556 AD.',
+      },
     ],
     differs: [],
   },
@@ -1472,17 +1268,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 222.1',
-          by: 'S. N. Haskell',
-          text: 'at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands, and some of the English rulers; and the',
-        },
-        prophecy: {
-          verse: 'Revelation 12',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'SSP 222.1',
+        names: 'William of Orange',
+        text: 'at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands, and some of the English rulers; and the',
       },
     ],
     context:
@@ -1497,13 +1285,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: "Eighty Years' War",
         source: "Wikipedia, https://en.wikipedia.org/wiki/Eighty_Years'_War",
-        read: '2026-12-21',
-        note: 'Backs the context of William of Orange and the Dutch revolt, 1533 AD–1584 AD.',
-      },
-      {
-        title: 'William I prince of Orange',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/William-I-prince-of-Orange',
         read: '2026-12-21',
         note: 'Backs the context of William of Orange and the Dutch revolt, 1533 AD–1584 AD.',
       },
@@ -1527,12 +1308,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 739.2',
-          by: 'Uriah Smith',
-          text: 'the death of the latter, he joined the upholders of Lady Jane Grey, who was also a Protestant, and was accordingly sent to the',
-        },
+        ref: 'DAR 739.2',
+        names: 'Lady Jane Grey',
+        text: 'the death of the latter, he joined the upholders of Lady Jane Grey, who was also a Protestant, and was accordingly sent to the',
+      },
+      {
+        ref: 'DAR 740.2',
+        names: 'Lady Jane Grey',
+        text: 'On the decease of Edward, he embraced the cause of Lady Jane Grey, and in a sermon warned the people of the evil that',
       },
     ],
     context:
@@ -1544,11 +1327,45 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Lady Jane Grey, 1537 AD–1554 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'de-soto',
+    name: 'Hernando de Soto reaches the Mississippi',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1539,
+        era: 'AD',
+      },
+      to: {
+        year: 1542,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
       {
-        title: 'Lady Jane Grey',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Lady-Jane-Grey',
+        ref: 'DAR 535.2',
+        names: 'De Soto',
+        text: 'baneful and brilliant Western empire; thence Cortez departed for Mexico, De Soto for the Mississippi, Balboa for the Pacific, and Pizarro for Peru.',
+      },
+    ],
+    context:
+      'Hernando de Soto was a Spanish explorer who had taken part in the conquest of Peru. From 1539 he led an expedition through what is now the southeastern United States. His company reached and crossed the Mississippi, and he died beside that river in 1542.',
+    references: [
+      {
+        title: 'Hernando de Soto',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Hernando_de_Soto',
         read: '2026-12-21',
-        note: 'Backs the context of Lady Jane Grey, 1537 AD–1554 AD.',
+        note: 'Backs the context of Hernando de Soto reaches the Mississippi, c. 1539 AD–1542 AD.',
+      },
+      {
+        title: 'Hernando de Soto',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Hernando-de-Soto',
+        read: '2026-12-21',
+        note: 'Backs the context of Hernando de Soto reaches the Mississippi, c. 1539 AD–1542 AD.',
       },
     ],
     differs: [],
@@ -1566,69 +1383,46 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.2',
-          by: 'Uriah Smith',
-          text: 'A million of poor Waldenses perished in France; nine hundred thousand orthodox Christians were slain in less than thirty years after the institution of the order of the Jesuits.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        ref: 'DAR 137.2',
+        names: 'Jesuits',
+        text: 'A million of poor Waldenses perished in France; nine hundred thousand orthodox Christians were slain in less than thirty years after the institution of the order of the Jesuits.',
+      },
+      {
+        ref: 'DAR 137.3',
+        names: 'Jesuits',
+        text: 'From the beginning of the order of Jesuits in the year 1540 to 1580, nine hundred thousand were destroyed.',
+        dated: {
+          words: '1540',
+          year: {
+            year: 1540,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 71.1',
-          by: 'S. N. Haskell',
-          text: 'The return was largely due to the educational work of the Jesuits, who arose to counteract the teachings of the Reformers.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'SSP 71.1',
+        names: 'Jesuits',
+        text: 'The return was largely due to the educational work of the Jesuits, who arose to counteract the teachings of the Reformers.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 197.2',
-          by: 'S. N. Haskell',
-          text: 'The organization of the order of Jesuits, in reality a papacy of the papacy, sent into the world a body of active workers, shrewd',
-        },
-        prophecy: {
-          verse: 'Revelation 11:4',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
+        ref: 'SSP 78.1',
+        names: 'Jesuit',
+        text: 'South America heard of Christ’s soon coming from the pen of Lacunza, formerly a Spanish Jesuit.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 200.1',
-          by: 'S. N. Haskell',
-          text: 'One cannot condemn the Jesuit teaching as wholly evil.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:7',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'SSP 197.2',
+        names: 'Jesuits',
+        text: 'The organization of the order of Jesuits, in reality a papacy of the papacy, sent into the world a body of active workers, shrewd, well educated, and armed with',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 203.1',
-          by: 'S. N. Haskell',
-          text: 'The Jesuits may not be responsible to-day for the trend which many public institutions are taking, but, MarginCome up hither.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:9',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'SSP 200.1',
+        names: 'Jesuit',
+        text: 'One cannot condemn the Jesuit teaching as wholly evil.',
+      },
+      {
+        ref: 'SSP 203.1',
+        names: 'Jesuits',
+        text: 'The Jesuits may not be responsible to-day for the trend which many public institutions are taking, but',
       },
     ],
     context:
@@ -1643,12 +1437,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Ignatius of Loyola',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Ignatius_of_Loyola',
-        read: '2026-12-21',
-        note: 'Backs the context of Jesuits, 1540 AD.',
-      },
-      {
-        title: 'Society of Jesus',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Society-of-Jesus',
         read: '2026-12-21',
         note: 'Backs the context of Jesuits, 1540 AD.',
       },
@@ -1672,12 +1460,39 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 739.2',
-          by: 'Uriah Smith',
-          text: 'churches, and so used his influence as a regent of Edward VI that the Reformation greatly prospered during the young monarch’s reign.',
-        },
+        ref: 'DAR 739.2',
+        names: 'Edward VI',
+        text: 'churches, and so used his influence as a regent of Edward VI that the Reformation greatly prospered during the young monarch’s reign.',
+      },
+      {
+        ref: 'DAR 739.3',
+        names: 'Edward VI',
+        text: 'He was released by Edward VI, but refused to be restored to his diocese, and remained with Cranmer, assisting in the Reformation.',
+      },
+      {
+        ref: 'DAR 740.1',
+        names: 'Edward VI',
+        text: 'Soon after, he was made chaplain to Edward VI, and became one of the most popular preachers of Protestantism in the kingdom.',
+      },
+      {
+        ref: 'DAR 740.2',
+        names: 'Edward VI',
+        text: 'In the reign of Edward VI, he was nominated to the see of Rochester, and finally to the bishopric of London.',
+      },
+      {
+        ref: 'DAR 740.3',
+        names: 'Edward VI',
+        text: 'to instruct the masses, laboring so successfully that the king, Edward VI, requested him to remain in London to further the Reformation, and created',
+      },
+      {
+        ref: 'DAR 740.4',
+        names: 'Edward VI',
+        text: 'he became pastor of a Dutch congregation; but when 741 Edward VI came to the throne, he was invited home, and made prebendary and',
+      },
+      {
+        ref: 'DAR 742.3',
+        names: 'Edward VI',
+        text: 'After his liberation, he went to England, and was made chaplain to Edward VI, having refused a bishopric.',
       },
     ],
     context:
@@ -1715,43 +1530,24 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 276.1',
-          by: 'Uriah Smith',
-          text: 'A Turkish fleet soon appeared in the offing, which, with the Russian and English vessels then co-operating with them, constituted the “many ships” of the king of the north.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 276.1',
+        names: 'Russian',
+        text: 'A Turkish fleet soon appeared in the offing, which, with the Russian and English vessels then co-operating with them, constituted the “many ships” of the king of the north.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 281.1',
-          by: 'Uriah Smith',
-          text: 'may mean that the Persians on the east, and the Russians on the north, will at some time greatly embarrass the Ottoman government.”',
-        },
-        prophecy: {
-          verse: 'Daniel 11:44',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 281.1',
+        names: 'Russians',
+        text: 'may mean that the Persians on the east, and the Russians on the north, will at some time greatly embarrass the Ottoman government.”',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 282.2',
-          by: 'Uriah Smith',
-          text: 'And what are the facts? — In the war against France in 1798-1801, England and Russia assisted the sultan.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 281.2',
+        names: 'Russians',
+        text: 'powers he mentions, the Persians on the east and the Russians on the north, were the ones which instigated that conflict.',
+      },
+      {
+        ref: 'DAR 282.2',
+        names: 'Russia',
+        text: 'And what are the facts? — In the war against France in 1798-1801, England and Russia assisted the sultan.',
         dated: {
           words: '1798',
           year: {
@@ -1761,204 +1557,206 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 444.2',
-          by: 'Uriah Smith',
-          text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
+        ref: 'DAR 283.2',
+        names: 'Russia',
+        text: 'Some years since, a correspondent of the New York Tribune, writing from the East, said: “Russia is arming to the teeth',
+      },
+      {
+        ref: 'DAR 283.3',
+        names: 'Russia',
+        text: 'What is Russia going to do?',
+      },
+      {
+        ref: 'DAR 284.1',
+        names: 'Russia',
+        text: 'Prussia, another party, was too much in sympathy with Russia to interfere with her movements against the Turk.',
+      },
+      {
+        ref: 'DAR 284.2',
+        names: 'Russia',
+        text: 'Russia then saw that her opportunity had come.',
+      },
+      {
+        ref: 'DAR 284.3',
+        names: 'Russia',
+        text: 'The ostensible reason urged by Russia for her movements in this direction, was, that she might have a sea front and harbors in a',
+      },
+      {
+        ref: 'DAR 285.1',
+        names: 'Russia',
+        text: 'This desire on the part of Russia has been cherished as a sacred legacy since the days of Peter the Great.',
+      },
+      {
+        ref: 'DAR 285.4',
+        names: 'Russian',
+        text: 'The following facts in Russian history will show how persistently this line of policy has been followed: —',
+      },
+      {
+        ref: 'DAR 285.5',
+        names: 'Russia',
+        text: 'This was no doubt a severe repulse to Russia, but it did not extinguish the designs upon the Ottoman power, nor did it contribute',
+      },
+      {
+        ref: 'DAR 286.1',
+        names: 'Russia',
+        text: 'Napoleon Bonaparte well understood the designs of Russia, and the importance of her contemplated movements.',
+      },
+      {
+        ref: 'DAR 286.2',
+        names: 'Russia',
+        text: '“In the course of a few years, Russia will have Constantinople, part of Turkey, and all of Greece.',
+      },
+      {
+        ref: 'DAR 287.1',
+        names: 'Russia',
+        text: 'the European powers gains permanent possession of that point, as Russia desires to do, that power will be able to dictate terms to the',
+      },
+      {
+        ref: 'DAR 287.2',
+        names: 'Russia',
+        text: 'When Russia, in 1870, announced her intention to disregard the treaty of 1856, the other powers, though incapable of doing anything, nevertheless, as was',
+      },
+      {
+        ref: 'DAR 287.3',
+        names: 'Muscovite',
+        text: '“It is quite evident that, as far as directing or controlling the action of the Muscovite government is concerned, the congress is little better than a farce.',
+      },
+      {
+        ref: 'DAR 288.1',
+        names: 'Russia',
+        text: 'On the 24th of April in that year, Russia declared war against Turkey, ostensibly to defend the Christians against the inhuman barbarity of the',
+      },
+      {
+        ref: 'DAR 288.3',
+        names: 'Russian',
+        text: 'repairs of the month of the Danube, the reimbursement of Russian capital invested in Turkish securities, the indemnity to Russian subjects in Constantinople for',
+      },
+      {
+        ref: 'DAR 289.1',
+        names: 'Russia',
+        text: 'It makes Russia a preferred creditor of the bankrupt Porte, with the additional advantage of being assignee in possession, leaving creditors with prior claims out in the cold.”',
+      },
+      {
+        ref: 'DAR 289.3',
+        names: 'Russia',
+        text: 'Bosnia has gone under the protection of Austria, as Roumania did under that of Russia in 1829.',
+        dated: {
+          words: '1829',
+          year: {
+            year: 1829,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 483.2',
-          by: 'Uriah Smith',
-          text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:17',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'DAR 444.2',
+        names: 'Russia',
+        text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
+        shares: ['russo-turkish-war'],
+      },
+      {
+        ref: 'DAR 483.2',
+        names: 'Russians',
+        text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
         cites: 'Elliott',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 485.3',
-          by: 'Uriah Smith',
-          text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'DAR 485.3',
+        names: 'Russia',
+        text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 530.2',
-          by: 'Uriah Smith',
-          text: 'Russia has annexed 567,364 square miles; the United States, 1,968,009; France, 4,620; Prussia, 29,781; Sardinia, expanding into Italy, has increased by 83,041; the Indian',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 530.2',
+        names: 'Russia',
+        text: 'Russia has annexed 567,364 square miles; the United States, 1,968,009; France, 4,620; Prussia, 29,781; Sardinia, expanding into Italy, has increased by 83,041; the Indian',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 595.2',
-          by: 'Uriah Smith',
-          text: 'Caspian; the Molokaners, a large body of Dissenters from the Russian Greek Church, residing on the shores of the Baltic — a very pious',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 531.4',
+        names: 'Russia',
+        text: 'England was not, nor was France, nor Russia, nor any European power.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 677.1',
-          by: 'Uriah Smith',
-          text: 'lost their lives, and the panic in which thousands of Russian peasants perished at the coronation of the czar, in the same year.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:14',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 533.2',
+        names: 'Russia',
+        text: 'Greece covered Eastern Europe, including Russia.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 735.3',
-          by: 'Uriah Smith',
-          text: 'body may now go by different names, as Nihilists in Russia, Communists in Germany, Anarchists and Monarchists in France, Fenians and Land-Leaguers in Ireland',
-        },
+        ref: 'DAR 595.2',
+        names: 'Russian',
+        text: 'Caspian; the Molokaners, a large body of Dissenters from the Russian Greek Church, residing on the shores of the Baltic — a very pious',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 247.2',
-          by: 'S. N. Haskell',
-          text: 'Even in his day Russia and France made friends, but the time had not yet come for the Turk to take his departure from',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 603.4',
+        names: 'Russia',
+        text: 'The Greek Church is the established church of Russia and Greece; the Lutheran Church is the established church of Prussia, Holland, Sweden, Norway, and',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 247.3',
-          by: 'S. N. Haskell',
-          text: 'be precipitated, England and France came to the rescue, and Russia was bidden to stand back.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:41',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 735.3',
+        names: 'Russia',
+        text: 'body may now go by different names, as Nihilists in Russia, Communists in Germany, Anarchists and Monarchists in France, Fenians and Land-Leaguers in Ireland',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 8.1',
-          by: 'S. N. Haskell',
-          text: 'We speak of the British lion, the Russian bear, the American eagle; and every intelligent person understands what is meant, because nations themselves have',
-        },
+        ref: 'SDP 247.2',
+        names: 'Russia',
+        text: 'Even in his day Russia and France made friends, but the time had not yet come for the Turk to take his departure from',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 177.1',
-          by: 'S. N. Haskell',
-          text: 'At this juncture, England, Austria, Prussia and Russia, combined in the demand that the pasha should confine himself to Syria and Egypt.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SDP 247.3',
+        names: 'Russia',
+        text: 'be precipitated, England and France came to the rescue, and Russia was bidden to stand back.',
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 60.2',
-          by: 'James White',
-          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSP 8.1',
+        names: 'Russian',
+        text: 'We speak of the British lion, the Russian bear, the American eagle; and every intelligent person understands what is meant, because nations themselves have',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 192.1',
-          by: 'Josiah Litch',
-          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSP 177.1',
+        names: 'Russia',
+        text: 'At this juncture, England, Austria, Prussia and Russia, combined in the demand that the pasha should confine himself to Syria and Egypt.',
       },
       {
-        quote: {
-          work: 'apec',
-          ref: 'APEC 118.3',
-          by: 'Josiah Litch',
-          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSTR 60.2',
+        names: 'Russia',
+        text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 315.2',
-          by: 'Alexander Keith',
-          text: 'the great dukes of Russia, the kings of Georgia and Armenia, the sultans of Iconium, and the emirs of Persia, were decided by the',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SSTR 61.2',
+        names: 'Russia',
+        text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty, for it',
+      },
+      {
+        ref: 'PREX2 192.1',
+        names: 'Russia',
+        text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+      },
+      {
+        ref: 'PREX2 193.2',
+        names: 'Russia',
+        text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it',
+      },
+      {
+        ref: 'APEC 118.3',
+        names: 'Russia',
+        text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+      },
+      {
+        ref: 'APEC 121.3',
+        names: 'Russia',
+        text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
+      },
+      {
+        ref: 'SOT1 315.2',
+        names: 'Russia',
+        text: 'the great dukes of Russia, the kings of Georgia and Armenia, the sultans of Iconium, and the emirs of Persia, were decided by the',
       },
     ],
     context:
-      'Russia grew from the principality of Moscow, whose rulers took the title of tsar in 1547, into the largest state in the world, stretching to the Pacific. From Peter the Great it was a European power, and from Catherine the Great it pushed south against the Ottoman empire toward the Black Sea, the Balkans and Constantinople, claiming to protect the Orthodox Christians of Turkey. The other powers, chiefly Britain, resisted this drive, the Eastern Question of the nineteenth century.',
+      'Russia grew from the principality of Moscow, whose rulers took the title of tsar in 1547, into the largest state in the world, stretching to the Pacific. From Peter the Great it was a European power, and from Catherine the Great it pushed south against the Ottoman empire toward the Black Sea, the Balkans and Constantinople, claiming to protect the Orthodox Christians under the sultan. The other powers, chiefly Britain, resisted this drive, the Eastern Question of the nineteenth century.',
     references: [
       {
         title: 'Russian Empire',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Russian_Empire',
-        read: '2026-12-21',
-        note: 'Backs the context of Russia, 1547 AD–1917 AD.',
-      },
-      {
-        title: 'Russia',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Russia',
         read: '2026-12-21',
         note: 'Backs the context of Russia, 1547 AD–1917 AD.',
       },
@@ -1982,38 +1780,24 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'the ravages of the Duke of Alva, the fires of Smithfield, the tortures at Goa, — indeed, the whole history of the papacy may',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 137.3',
+        names: 'Smithfield',
+        text: 'the ravages of the Duke of Alva, the fires of Smithfield, the tortures at Goa, — indeed, the whole history of the papacy may',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 264.2',
-          by: 'Uriah Smith',
-          text: 'The bloody Queen Mary was a mortal enemy to the Protestant cause, and multitudes fell victims to her relentless persecutions.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:35',
-          symbol: 'They that understand shall fall by the sword',
-          links: ['little-horn-papal', '1260'],
-        },
+        ref: 'DAR 264.2',
+        names: 'Queen Mary',
+        text: 'The bloody Queen Mary was a mortal enemy to the Protestant cause, and multitudes fell victims to her relentless persecutions.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 740.2',
-          by: 'Uriah Smith',
-          text: 'his zeal in aiding the Reformation, he was seized by Queen Mary, sent to Oxford to dispute with some of the popish bishops, and',
-        },
+        ref: 'DAR 740.2',
+        names: 'Queen Mary',
+        text: 'his zeal in aiding the Reformation, he was seized by Queen Mary, sent to Oxford to dispute with some of the popish bishops, and',
+      },
+      {
+        ref: 'DAR 740.4',
+        names: 'Queen Mary',
+        text: 'John Rogers, the first of the many who were martyred during Queen Mary’s reign, was born about 1500.',
       },
     ],
     context:
@@ -2047,17 +1831,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'of Charles V against the Protestants to the peace of Chateau Cambresis in 1559.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 137.3',
+        names: 'Chateau Cambresis',
+        text: 'of Charles V against the Protestants to the peace of Chateau Cambresis in 1559.',
         dated: {
           words: '1559',
           year: {
@@ -2096,17 +1872,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'Duke of Alva, the fires of Smithfield, the tortures at Goa, — indeed, the whole history of the papacy may be appealed to in',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 137.3',
+        names: 'Goa',
+        text: 'Duke of Alva, the fires of Smithfield, the tortures at Goa, — indeed, the whole history of the papacy may be appealed to in',
       },
     ],
     context:
@@ -2138,56 +1906,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.3',
-          by: 'Uriah Smith',
-          text: 'of Romanism; Fox’s Book of Martyrs; Charlotte Elizabeth’s Martyrology; The Wars of the Huguenots; The Great Red Dragon, by Anthony Gavin, formerly one of',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 263.1',
+        names: 'Huguenots',
+        text: 'Prominent among these stand the Waldenses, Albigenses, Huguenots, etc.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 263.1',
-          by: 'Uriah Smith',
-          text: 'Prominent among these stand the Waldenses, Albigenses, Huguenots, etc.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:32',
-          symbol: 'They that understand shall fall by the sword',
-          links: ['little-horn-papal', '1260'],
-        },
+        ref: 'DAR 501.1',
+        names: 'Huguenots',
+        text: 'A plot was laid in France to destroy all the pious Huguenots; and in one night (Aug.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 501.1',
-          by: 'Uriah Smith',
-          text: 'A plot was laid in France to destroy all the pious Huguenots; and in one night (Aug.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:7',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 168.2',
-          by: 'Josiah Litch',
-          text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'PSC 168.2',
+        names: 'Huguenots',
+        text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
       },
     ],
     context:
@@ -2202,12 +1933,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'French Wars of Religion',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/French_Wars_of_Religion',
-        read: '2026-12-21',
-        note: 'Backs the context of Huguenots, c. 1560 AD–1685 AD.',
-      },
-      {
-        title: 'Huguenot',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Huguenot',
         read: '2026-12-21',
         note: 'Backs the context of Huguenots, c. 1560 AD–1685 AD.',
       },
@@ -2231,31 +1956,15 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 117.1',
-          by: 'S. N. Haskell',
-          text: 'But there were others, such as Galileo, who were persecuted because they advocated principles, which, when weighed in the balances of him who sat',
-        },
-        prophecy: {
-          verse: 'Revelation 6',
-          symbol: 'The seven seals',
-          links: ['seven-seals'],
-        },
+        ref: 'SSP 117.1',
+        names: 'Galileo',
+        text: 'But there were others, such as Galileo, who were persecuted because they advocated principles, which, when weighed in the balances of him who sat',
         cites: 'Jerome',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 306.1',
-          by: 'S. N. Haskell',
-          text: 'Gallileo, who introduced the truth of astronomical discoveries into Italy, incurred the displeasure of Rome, and was pursued by the Inquisition.',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'SSP 306.1',
+        names: 'Gallileo',
+        text: 'Gallileo, who introduced the truth of astronomical discoveries into Italy, incurred the displeasure of Rome, and was pursued by the Inquisition.',
       },
     ],
     context:
@@ -2270,12 +1979,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Galileo affair',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Galileo_affair',
-        read: '2026-12-21',
-        note: 'Backs the context of Galileo, 1564 AD–1642 AD.',
-      },
-      {
-        title: 'Galileo Galilei',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Galileo-Galilei',
         read: '2026-12-21',
         note: 'Backs the context of Galileo, 1564 AD–1642 AD.',
       },
@@ -2299,17 +2002,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 137.2',
-          by: 'Uriah Smith',
-          text: 'The Duke of Alva boasted of having put to death in the Netherlands thirty-six thousand by the hand of the common executioner during the space of a few years.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 137.2',
+        names: 'Duke of Alva',
+        text: 'The Duke of Alva boasted of having put to death in the Netherlands thirty-six thousand by the hand of the common executioner during the space of a few years.',
+      },
+      {
+        ref: 'DAR 137.3',
+        names: 'Duke of Alva',
+        text: 'Inquisition, the persecutions of the Waldenses, the ravages of the Duke of Alva, the fires of Smithfield, the tortures at Goa, — indeed, the',
       },
     ],
     context:
@@ -2345,30 +2045,26 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 242.3',
-          by: 'S. N. Haskell',
-          text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
+        ref: 'DAR 501.1',
+        names: 'in one night (Aug. 24, 25, 1572)',
+        text: 'to destroy all the pious Huguenots; and  in one night (Aug. 24, 25, 1572) fifty thousand of them were murdered in',
+        dated: {
+          words: '1572',
+          year: {
+            year: 1572,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 168.2',
-          by: 'Josiah Litch',
-          text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
+        ref: 'SDP 242.3',
+        names: 'St. Bartholomew',
+        text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
+      },
+      {
+        ref: 'PSC 168.2',
+        names: 'St. Bartholomew',
+        text: 'Witness the bloody transactions of St. Bartholomew’s eve, when in one night thirty thousand Huguenots were put to death.',
       },
     ],
     context:
@@ -2377,13 +2073,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: "St. Bartholomew's Day massacre",
         source: "Wikipedia, https://en.wikipedia.org/wiki/St._Bartholomew's_Day_massacre",
-        read: '2026-12-21',
-        note: 'Backs the context of The massacre of St Bartholomew, 1572 AD.',
-      },
-      {
-        title: 'Massacre of Saint Bartholomews Day',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day',
         read: '2026-12-21',
         note: 'Backs the context of The massacre of St Bartholomew, 1572 AD.',
       },
@@ -2403,17 +2092,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 536.4',
-          by: 'Uriah Smith',
-          text: 'Another permanent English settlement was made at Jamestown, Va., in 1607.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 536.4',
+        names: 'Jamestown',
+        text: 'Another permanent English settlement was made at Jamestown, Va., in 1607.',
         dated: {
           words: '1607',
           year: {
@@ -2429,12 +2110,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Jamestown, Virginia',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Jamestown,_Virginia',
-        read: '2026-12-21',
-        note: 'Backs the context of Jamestown, 1607 AD.',
-      },
-      {
-        title: 'Jamestown Virginia',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Jamestown-Virginia',
         read: '2026-12-21',
         note: 'Backs the context of Jamestown, 1607 AD.',
       },
@@ -2454,38 +2129,24 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 535.4',
-          by: 'Uriah Smith',
-          text: 'extract from an oration delivered by Edward Everett on the English exiles who founded this government, in which he says: —',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 535.4',
+        names: 'English exiles',
+        text: 'extract from an oration delivered by Edward Everett on the English exiles who founded this government, in which he says: —',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 742.3',
-          by: 'Uriah Smith',
-          text: 'On Mary’s accession, he went to Frankfort and preached to the English exiles.',
-        },
+        ref: 'DAR 536.1',
+        names: 'Leyden',
+        text: 'from the haunts of despots where the little church of Leyden might enjoy freedom of conscience?',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 235.1',
-          by: 'S. N. Haskell',
-          text: 'These were the things sought by the Pilgrim Fathers.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 536.3',
+        names: 'Mayflower',
+        text: 'In pursuance of their noble purpose, one hundred of these voluntary exiles landed from the Mayflower, on the coast of New England, Dec.',
+      },
+      {
+        ref: 'SSP 235.1',
+        names: 'Pilgrim Fathers',
+        text: 'These were the things sought by the Pilgrim Fathers.',
       },
     ],
     context:
@@ -2500,12 +2161,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Mayflower',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Mayflower',
-        read: '2026-12-21',
-        note: 'Backs the context of The Pilgrims and the Mayflower, 1620 AD.',
-      },
-      {
-        title: 'Pilgrim Fathers',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Pilgrim-Fathers',
         read: '2026-12-21',
         note: 'Backs the context of The Pilgrims and the Mayflower, 1620 AD.',
       },
@@ -2529,25 +2184,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 337.1',
-          by: 'Uriah Smith',
-          text: 'So, doubtless, thought the persecutors of John Bunyan when they had shut him up in Bedford jail.',
-        },
-        prophecy: {
-          verse: 'Revelation 1:9',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
+        ref: 'DAR 337.1',
+        names: 'Bunyan',
+        text: 'So, doubtless, thought the persecutors of John Bunyan when they had shut him up in Bedford jail.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 742.4',
-          by: 'Uriah Smith',
-          text: 'John Bunyan, the most popular religious writer in the English language, was born in 1628.',
-        },
+        ref: 'DAR 742.4',
+        names: 'Bunyan',
+        text: 'John Bunyan, the most popular religious writer in the English language, was born in 1628.',
       },
     ],
     context:
@@ -2559,11 +2203,46 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of John Bunyan, 1628 AD–1688 AD.',
       },
+    ],
+    differs: [],
+  },
+  {
+    id: 'rhode-island-1636',
+    name: 'Roger Williams founds Rhode Island',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1636,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
       {
-        title: 'John Bunyan',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/John-Bunyan',
+        ref: 'DAR 537.1',
+        names: 'Rhode Island',
+        text: 'delegates from the thirteen original States, — New Hampshire, Massachusetts, Rhode Island, Connecticut, New York, New Jersey, Pennsylvania, Delaware, Maryland, Virginia, North Carolina, South',
+      },
+      {
+        ref: 'SSP 236.1',
+        names: 'Rhode Island',
+        text: 'Rhode Island had an existence solely, because of the attempt of man to oppress the conscience of his fellow man; and it stands in',
+      },
+    ],
+    context:
+      'Roger Williams was expelled from the Massachusetts Bay Colony by its Puritan leaders for teaching against enforced conformity in religion. In January 1636 he slipped away in a blizzard and went on foot through deep snow. That year he founded Providence Plantations as a refuge for liberty of conscience, and it became the colony of Rhode Island.',
+    references: [
+      {
+        title: 'Roger Williams',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roger_Williams',
         read: '2026-12-21',
-        note: 'Backs the context of John Bunyan, 1628 AD–1688 AD.',
+        note: 'Backs the context of Roger Williams founds Rhode Island, 1636 AD.',
+      },
+      {
+        title: 'Rhode Island',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Rhode_Island',
+        read: '2026-12-21',
+        note: 'Backs the context of Roger Williams founds Rhode Island, 1636 AD.',
       },
     ],
     differs: [],
@@ -2585,17 +2264,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 236.1',
-          by: 'S. N. Haskell',
-          text: 'Thomas Hooker, with his whole congregation, emigrated to the wilds of Connecticut for greater liberty; and as a result, the first written constitution ever',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 236.1',
+        names: 'Thomas Hooker',
+        text: 'Thomas Hooker, with his whole congregation, emigrated to the wilds of Connecticut for greater liberty; and as a result, the first written constitution ever',
       },
     ],
     context:
@@ -2633,17 +2304,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 72.1',
-          by: 'S. N. Haskell',
-          text: 'The history of England was, for a time, a struggle between the papacy, and Protestantism under the name of Puritanism.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'SSP 72.1',
+        names: 'Puritanism',
+        text: 'The history of England was, for a time, a struggle between the papacy, and Protestantism under the name of Puritanism.',
       },
     ],
     context:
@@ -2667,12 +2330,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Puritans and the English Commonwealth, 1642 AD–1660 AD.',
       },
-      {
-        title: 'Oliver Cromwell',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Oliver-Cromwell',
-        read: '2026-12-21',
-        note: 'Backs the context of Puritans and the English Commonwealth, 1642 AD–1660 AD.',
-      },
     ],
     differs: [],
   },
@@ -2693,17 +2350,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 66.2',
-          by: 'Uriah Smith',
-          text: 'Louis XVI tried it.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:43',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
+        ref: 'DAR 66.2',
+        names: 'Louis XVI tried it',
+        text: 'Louis XVI tried it.',
       },
     ],
     context:
@@ -2712,13 +2361,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Louis XIV',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Louis_XIV',
-        read: '2026-12-21',
-        note: 'Backs the context of Louis XIV, 1643 AD–1715 AD.',
-      },
-      {
-        title: 'Louis XIV king of France',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Louis-XIV-king-of-France',
         read: '2026-12-21',
         note: 'Backs the context of Louis XIV, 1643 AD–1715 AD.',
       },
@@ -2742,43 +2384,24 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 555.1',
-          by: 'Uriah Smith',
-          text: 'Divers English Puritans oppose, against this point, that the observation of the first day is proved out of Scripture, where it is said, the first day of the week.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 555.1',
+        names: 'Puritans',
+        text: 'Divers English Puritans oppose, against this point, that the observation of the first day is proved out of Scripture, where it is said, the first day of the week.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 605.1',
-          by: 'Uriah Smith',
-          text: 'Witness the hanging of Quakers and whipping of Baptists even by the Puritan fathers of New England, themselves fugitives from like oppression by the Church of England.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 605.1',
+        names: 'Quakers',
+        text: 'Witness the hanging of Quakers and whipping of Baptists even by the Puritan fathers of New England, themselves fugitives from like oppression by the Church of England.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 239.1',
-          by: 'S. N. Haskell',
-          text: 'His followers, known as Lollards, were bitterly persecuted, but never wholly exterminated; and it is their descendants, who, as Puritans, brought Protestantism to America.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 239.1',
+        names: 'Puritans',
+        text: 'His followers, known as Lollards, were bitterly persecuted, but never wholly exterminated; and it is their descendants, who, as Puritans, brought Protestantism to America.',
+      },
+      {
+        ref: 'SDP 245.2',
+        names: 'Puritan',
+        text: 'the Constitution of the United States, was the result of Puritan faith and courage to follow in that light which led away from the',
       },
     ],
     context:
@@ -2816,17 +2439,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.2',
-          by: 'S. N. Haskell',
-          text: 'For this purpose God had already opened America and Southern Africa.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'SSP 128.2',
+        names: 'Southern Africa',
+        text: 'For this purpose God had already opened America and Southern Africa.',
       },
     ],
     context:
@@ -2870,21 +2485,28 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 285.1',
-          by: 'Uriah Smith',
-          text: 'This desire on the part of Russia has been cherished as a sacred legacy since the days of Peter the Great.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 285.1',
+        names: 'Peter the Great',
+        text: 'This desire on the part of Russia has been cherished as a sacred legacy since the days of Peter the Great.',
+      },
+      {
+        ref: 'DAR 285.3',
+        names: 'eleventh article',
+        text: 'The eleventh article reads: “Interest the House of Austria in the expulsion of the Turks from Europe, and quiet their dissensions at the moment',
+      },
+      {
+        ref: 'DAR 285.5',
+        names: 'Peter the Great',
+        text: '“In 1696, Peter the Great wrested the Sea of Azov from the Turks, and kept it.',
+      },
+      {
+        ref: 'DAR 287.3',
+        names: 'Peter the Great',
+        text: 'requires, another step will be taken toward the realization of Peter the Great’s will, and the sultan will receive a foretaste of his apparently',
       },
     ],
     context:
-      'Peter I of Russia became tsar as a boy in 1682, at first sharing the throne with his half-brother Ivan V under the regency of their sister Sophia; he took power himself in 1689 and ruled alone from Ivan\'s death in 1696 until his own death in 1725. He built a navy, won the Baltic coast from Sweden in the Great Northern War, founded St. Petersburg, took Azov from the Turks for a time, and turned Russia toward the sea and the West. The "last will and testament" that Smith quotes, with its articles telling his heirs to take Constantinople and the Indies and to set the powers of Europe against one another, is a forgery: it first appeared in print in France in 1812, in a book written to support Napoleon\'s war on Russia, and was reprinted through the 1800s whenever Russia moved toward Constantinople. Historians agree Peter left no such plan, though Russian rulers from Catherine the Great onward did press south against the Ottoman empire.',
+      'Peter I of Russia became tsar as a boy in 1682, at first sharing the throne with his half-brother Ivan V under the regency of their sister Sophia; he took power himself in 1689 and ruled alone from Ivan\'s death in 1696 until his own death in 1725. He built a navy, won the Baltic coast from Sweden in the Great Northern War, founded St. Petersburg, took Azov from the Turks for a time, and turned Russia toward the sea and the West. The "last will and testament" that Smith quotes, with its articles telling his heirs to take Constantinople and the Indies and to set the powers of Europe against one another, is a forgery: it first appeared in print in France in 1812, in a book written to support Napoleon\'s war on Russia, and was reprinted through the nineteenth century whenever Russia moved toward Constantinople. Historians agree Peter left no such plan, though Russian rulers from Catherine the Great onward did press south against the Ottoman empire.',
     references: [
       {
         title: 'Peter the Great',
@@ -2898,12 +2520,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Peter the Great and the "will" ascribed to him, 1682 AD–1725 AD.',
       },
-      {
-        title: 'Peter I',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Peter-I',
-        read: '2026-12-21',
-        note: 'Backs the context of Peter the Great and the "will" ascribed to him, 1682 AD–1725 AD.',
-      },
     ],
     differs: [
       {
@@ -2913,6 +2529,71 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           'Peter was crowned co-tsar in 1682, took power in 1689 and ruled alone from 1696; the "will" is a forgery first printed in France in 1812.',
       },
     ],
+  },
+  {
+    id: 'vienna-1683',
+    name: 'The Poles relieve Vienna',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1683,
+        era: 'AD',
+        date: '09-12',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SOT1 354.3',
+        names: 'Vienna and Europe were saved',
+        text: 'Italy, though threatened by Bajazet, yet escaped ; and the emperor of Germany was not always ignorant that Vienna and Europe were saved by the instrumentality of the Poles.',
+      },
+    ],
+    context:
+      'An Ottoman army under the grand vizier Kara Mustafa besieged Vienna for two months in 1683. On 12 September a German and Polish army under John III Sobieski, king of Poland, beat it near the city. The war that followed lasted until 1699 and lost the Ottomans most of Hungary, and some historians count the battle as the turning point of their long struggle with the Habsburgs.',
+    references: [
+      {
+        title: 'Battle of Vienna',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Vienna',
+        read: '2026-12-21',
+        note: 'Backs the context of The Poles relieve Vienna, 1683 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'oglethorpe',
+    name: 'James Oglethorpe founds Georgia',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1696,
+        era: 'AD',
+      },
+      to: {
+        year: 1785,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 743.1',
+        names: 'Oglethorpe',
+        text: 'At the solicitation of General Oglethorpe, Wesley accompanied him to Georgia with a view of converting the Indians.',
+      },
+    ],
+    context:
+      "James Oglethorpe was a British soldier and member of parliament who founded the colony of Georgia. He had led a parliamentary inquiry into the debtors' prisons, and he hoped to resettle Britain's worthy poor in the New World. The colony was also to stand as a buffer between the Carolinas and Spanish Florida.",
+    references: [
+      {
+        title: 'James Oglethorpe',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/James_Oglethorpe',
+        read: '2026-12-21',
+        note: 'Backs the context of James Oglethorpe founds Georgia, 1696 AD–1785 AD.',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'prussia',
@@ -2931,142 +2612,59 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 144.1',
-          by: 'Uriah Smith',
-          text: 'In the same year, France, by whose bayonets the pope was kept upon his throne, was crushed by Prussia, and the last prop was taken from under the papacy.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:27',
-          symbol: 'The judgment and the kingdom given to the saints',
-          links: [],
-        },
+        ref: 'DAR 282.2',
+        names: 'Prussia',
+        text: 'In the war between Turkey and Egypt in 1838-1840, England, Russia, Austria, and Prussia intervened in behalf of Turkey.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 282.2',
-          by: 'Uriah Smith',
-          text: 'In the war between Turkey and Egypt in 1838-1840, England, Russia, Austria, and Prussia intervened in behalf of Turkey.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 284.1',
+        names: 'Prussia',
+        text: 'Prussia, another party, was too much in sympathy with Russia to interfere with her movements against the Turk.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 485.3',
-          by: 'Uriah Smith',
-          text: 'posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it was evident',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'DAR 485.3',
+        names: 'Prussia',
+        text: 'posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it was evident',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 530.2',
-          by: 'Uriah Smith',
-          text: 'annexed 567,364 square miles; the United States, 1,968,009; France, 4,620; Prussia, 29,781; Sardinia, expanding into Italy, has increased by 83,041; the Indian empire has',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 530.2',
+        names: 'Prussia',
+        text: 'annexed 567,364 square miles; the United States, 1,968,009; France, 4,620; Prussia, 29,781; Sardinia, expanding into Italy, has increased by 83,041; the Indian empire has',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 603.4',
-          by: 'Uriah Smith',
-          text: 'and Greece; the Lutheran Church is the established church of Prussia, Holland, Sweden, Norway, and a part of the smaller German states; England has',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 603.4',
+        names: 'Prussia',
+        text: 'and Greece; the Lutheran Church is the established church of Prussia, Holland, Sweden, Norway, and a part of the smaller German states; England has',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 733.1',
-          by: 'Uriah Smith',
-          text: 'Count Cagliostro enabled Cardinal Rohan to sup with the deceased D’Alembert, with the king of Prussia, and with Voltaire, all dead some years before.',
-        },
+        ref: 'DAR 733.1',
+        names: 'Prussia',
+        text: 'Count Cagliostro enabled Cardinal Rohan to sup with the deceased D’Alembert, with the king of Prussia, and with Voltaire, all dead some years before.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 131.1',
-          by: 'S. N. Haskell',
-          text: '“Prussia MarginRighteousness exalteth a nation: but sin is a reproach to any people.',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'SSP 131.1',
+        names: 'Prussia',
+        text: '“Prussia',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 177.1',
-          by: 'S. N. Haskell',
-          text: 'At this juncture, England, Austria, Prussia and Russia, combined in the demand that the pasha should confine himself to Syria and Egypt.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SSP 177.1',
+        names: 'Prussia',
+        text: 'At this juncture, England, Austria, Prussia and Russia, combined in the demand that the pasha should confine himself to Syria and Egypt.',
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 61.2',
-          by: 'James White',
-          text: 'posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty, for it was evident',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSTR 61.2',
+        names: 'Prussia',
+        text: 'posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty, for it was evident',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 193.2',
-          by: 'Josiah Litch',
-          text: 'posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it was evident',
-        },
-        prophecy: {
-          verse: 'Revelation 9:18',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'PREX2 193.2',
+        names: 'Prussia',
+        text: 'posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it was evident',
       },
       {
-        quote: {
-          work: 'apec',
-          ref: 'APEC 121.3',
-          by: 'Josiah Litch',
-          text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'APEC 121.3',
+        names: 'Prussia',
+        text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
       },
     ],
     context:
@@ -3104,142 +2702,55 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 341.3',
-          by: 'Uriah Smith',
-          text: '(See translations of Whiting, Wesley, American Bible Union, and others.',
-        },
-        prophecy: {
-          verse: 'Revelation 1:11',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
+        ref: 'DAR 341.3',
+        names: 'Wesley',
+        text: '(See translations of Whiting, Wesley, American Bible Union, and others.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 358.2',
-          by: 'Uriah Smith',
-          text: 'On the new name, Wesley very appropriately says: —',
-        },
-        prophecy: {
-          verse: 'Revelation 2:12',
-          symbol: 'The church of Pergamos',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 560.1',
+        names: 'Wesleys',
+        text: 'had the mark of the beast; then Luther, Whitefield, the Wesleys, and all who have done a good and noble work of reformation, had',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 387.1',
-          by: 'Uriah Smith',
-          text: 'Wesley speaks as follows concerning the four and twenty elders: “Clothed in white raiment.] This, and their golden crowns, show that they had already',
-        },
-        prophecy: {
-          verse: 'Revelation 4:2',
-          symbol: 'The throne in heaven',
-          links: ['holy-place'],
-        },
+        ref: 'DAR 615.3',
+        names: 'Methodist',
+        text: 'When the “Centenary Methodist Episcopal Church” was erected in Chicago, the Tribune, of that city, in its description of the building, made particular mention of the following features: —',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 389.2',
-          by: 'Uriah Smith',
-          text: 'They Rest Not. — “Oh! happy unrest!” beautifully exclaims John Wesley; and the theme of their constant worship is, “Holy, holy, holy, Lord God',
-        },
-        prophecy: {
-          verse: 'Revelation 4:6',
-          symbol: 'The throne in heaven',
-          links: ['holy-place'],
-        },
+        ref: 'DAR 617.7',
+        names: 'Methodist',
+        text: 'The leading Methodist paper, the Christian Advocate, of Aug.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 391.3',
-          by: 'Uriah Smith',
-          text: 'On this point, Wesley remarks: —',
-        },
-        prophecy: {
-          verse: 'Revelation 5:1',
-          symbol: 'The sealed book and the Lamb',
-          links: [],
-        },
+        ref: 'DAR 665.1',
+        names: 'Methodism',
+        text: 'Methodism has attempted to reform all, but has reformed itself into many forms of Wesleyanism.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 392.4',
-          by: 'Uriah Smith',
-          text: '“How far are they,” says Wesley, “from the temper of St. John, who inquire after anything rather than the contents of this book!”',
-        },
-        prophecy: {
-          verse: 'Revelation 5:2',
-          symbol: 'The sealed book and the Lamb',
-          links: [],
-        },
+        ref: 'DAR 665.2',
+        names: 'Wesleyan',
+        text: 'Mr. O. Scott (Wesleyan Methodist) says: “The church is as deeply infected with a desire for worldly gain as the world.',
+        cites: 'Scott',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 531.1',
-          by: 'Uriah Smith',
-          text: 'Mr. Wesley, in his notes on Revelation 14, written in 1754, says of the two-horned beast: —',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 665.8',
+        names: 'Wesleyan',
+        text: 'The report of the Michigan Yearly Conference, published in the True Wesleyan of Nov.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 615.3',
-          by: 'Uriah Smith',
-          text: 'When the “Centenary Methodist Episcopal Church” was erected in Chicago, the Tribune, of that city, in its description of the building, made particular mention of the following features: —',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 743.1',
+        names: 'Wesley',
+        text: 'John Wesley, the founder of Methodism, was born in 1703, and was educated at Oxford, becoming an eminent tutor in Lincoln College.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 652.2',
-          by: 'Uriah Smith',
-          text: 'Mr. Wesley’s version of the New Testament reads: “And they gathered them together to the place which is called in the Hebrew Armageddon.”',
-        },
-        prophecy: {
-          verse: 'Revelation 16:12',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 743.2',
+        names: 'Wesley',
+        text: 'of B. A., and where he became acquainted with Charles Wesley, and was an enthusiastic member of the club which gave rise to Methodism.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 665.1',
-          by: 'Uriah Smith',
-          text: 'Methodism has attempted to reform all, but has reformed itself into many forms of Wesleyanism.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 743.1',
-          by: 'Uriah Smith',
-          text: 'John Wesley, the founder of Methodism, was born in 1703, and was educated at Oxford, becoming an eminent tutor in Lincoln College.',
-        },
+        ref: 'DAR 743.3',
+        names: 'Methodist',
+        text: 'He joined the Methodist society, and received 744 orders from the Church of England.',
       },
     ],
     context:
@@ -3283,24 +2794,25 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 560.1',
-          by: 'Uriah Smith',
-          text: 'this day had the mark of the beast; then Luther, Whitefield, the Wesleys, and all who have done a good and noble work of',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 560.1',
+        names: 'Whitefield',
+        text: 'this day had the mark of the beast; then Luther, Whitefield, the Wesleys, and all who have done a good and noble work of',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 743.2',
-          by: 'Uriah Smith',
-          text: 'George Whitefield, an English clergyman, born in 1714, was educated at Oxford, where he received the degree of B. A., and where he became',
+        ref: 'DAR 743.2',
+        names: 'Whitefield',
+        text: 'George Whitefield, an English clergyman, born in 1714, was educated at Oxford, where he received the degree of B. A., and where he became',
+      },
+      {
+        ref: 'DAR 743.3',
+        names: 'John Fletcher',
+        text: 'John Fletcher was born in Switzerland, in 1729.',
+        dated: {
+          words: '1729',
+          year: {
+            year: 1729,
+            era: 'AD',
+          },
         },
       },
     ],
@@ -3323,6 +2835,40 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'lacunza',
+    name: "Manuel Lacunza's Coming of the Messiah",
+    kind: 'person',
+    when: {
+      from: {
+        year: 1731,
+        era: 'AD',
+      },
+      to: {
+        year: 1801,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'SSP 78.1',
+        names: 'Lacunza',
+        text: 'South America heard of Christ’s soon coming from the pen of Lacunza, formerly a Spanish Jesuit.',
+      },
+    ],
+    context:
+      'Manuel Lacunza was a Jesuit priest who wrote The Coming of the Messiah in Majesty and Glory under the name Juan Josafat Ben-Ezra. The Spanish Inquisition ordered the book out of circulation in 1819, and Pope Leo XII put it on the Index of Prohibited Books in 1824. It was printed again in London in 1826. Edward Irving came across it there.',
+    references: [
+      {
+        title: 'Manuel Lacunza',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Manuel_Lacunza',
+        read: '2026-12-21',
+        note: "Backs the context of Manuel Lacunza's Coming of the Messiah, 1731 AD–1801 AD.",
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'paine-ingersoll',
     name: 'Thomas Paine and Robert Ingersoll',
     kind: 'person',
@@ -3339,17 +2885,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 669.2',
-          by: 'Uriah Smith',
-          text: 'doing more for the cause of infidelity than all the Voltaires and Paines of a past age have done, or all the Ingersolls of',
-        },
-        prophecy: {
-          verse: 'Revelation 18:1',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 669.2',
+        names: 'Voltaires',
+        text: 'doing more for the cause of infidelity than all the Voltaires and Paines of a past age have done, or all the Ingersolls of',
       },
     ],
     context:
@@ -3387,25 +2925,29 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 265.1',
-          by: 'Uriah Smith',
-          text: 'Voltaire had sowed the seeds which bore their legitimate and baleful fruit.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:36',
-          symbol: 'The king that does according to his will',
-          links: [],
-        },
+        ref: 'DAR 265.1',
+        names: 'Voltaire',
+        text: 'Voltaire had sowed the seeds which bore their legitimate and baleful fruit.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 730.5',
-          by: 'Uriah Smith',
-          text: 'Until now, the eighteenth century — the age of Voltaire — was regarded as the epoch of most decided infidelity; but how far does the present time surpass it in this respect!',
-        },
+        ref: 'DAR 730.5',
+        names: 'Voltaire',
+        text: 'Until now, the eighteenth century — the age of Voltaire — was regarded as the epoch of most decided infidelity; but how far does the present time surpass it in this respect!',
+      },
+      {
+        ref: 'DAR 731.2',
+        names: 'Voltaire',
+        text: 'and unbelief increasing, the present age far surpassing that of Voltaire in infidelity, atheism taking the 732 place of God, science becoming atheistic, eminent',
+      },
+      {
+        ref: 'DAR 733.1',
+        names: 'D’Alembert',
+        text: 'Count Cagliostro enabled Cardinal Rohan to sup with the deceased D’Alembert, with the king of Prussia, and with Voltaire, all dead some years before.',
+      },
+      {
+        ref: 'DAR 734.1',
+        names: 'Voltaire',
+        text: 'for such a revolution was prepared by the writings of Voltaire, Mirabeau, Diderot, Helvetius, D’Alembert, Condorcet, Rousseau, and others of the same stamp, in',
       },
     ],
     context:
@@ -3446,82 +2988,69 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 413.3',
-          by: 'Uriah Smith',
-          text: 'had opened the sixth seal, and, lo, there was a great earthquake; and the sun became black as sackcloth of hair, and the moon',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 414.3',
+        names: 'great earthquake',
+        text: 'The Great Earthquake. — The first event under this seal, perhaps the one which marks its opening, is a great earthquake.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 504.1',
-          by: 'Uriah Smith',
-          text: 'And the same hour was there a great earthquake, and the tenth part of the city fell, and in the earthquake were slain of',
-        },
-        prophecy: {
-          verse: 'Revelation 11:13',
-          symbol: 'The beast from the bottomless pit and the witnesses slain',
-          links: ['1260'],
-        },
+        ref: 'DAR 414.4',
+        names: 'great earthquake',
+        text: '“The great earthquake of Nov.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 652.7',
-          by: 'Uriah Smith',
-          text: 'were voices, and thunders, and lightnings; and there was a great earthquake, such as was not since men were upon the earth, so mighty',
-        },
-        prophecy: {
-          verse: 'Revelation 16:17',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 415.2',
+        names: 'Lisbon',
+        text: 'The Encyclopedia Americana states that this earthquake extended also to Greenland, and of its effects upon the city of Lisbon further says: “The city then contained about 150,000 inhabitants.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 690.3',
-          by: 'Uriah Smith',
-          text: 'and mountains have been moved out of their places; the great earthquake has leveled to the earth the mightiest works of man; the seven',
-        },
-        prophecy: {
-          verse: 'Revelation 20:1',
-          symbol: 'The thousand years',
-          links: [],
-        },
+        ref: 'DAR 416.2',
+        names: '1755',
+        text: 'times as that which began on the 1st of November, 1755, at Lisbon.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 120.1',
-          by: 'S. N. Haskell',
-          text: 'This doubtless refers to the earthquake of 1755, felt with greatest severity at Lisbon, Portugal, and known in history as the Lisbon earthquake.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 416.3',
+        names: 'Lisbon',
+        text: '“The most extraordinary circumstance which occurred at Lisbon during the catastrophe, was the subsidence of the new quay, built entirely of marble, at an immense expense.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 125.1',
-          by: 'S. N. Haskell',
-          text: 'Since 1755 the inhabitants of the earth have been living under the sixth seal.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:14',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 416.4',
+        names: 'Lisbon',
+        text: 'According to the observations made at Lisbon in 1837 by Mr. Sharpe, the destroying effects of this earthquake were confined to the tertiary strata',
+      },
+      {
+        ref: 'DAR 417.1',
+        names: 'Lisbon',
+        text: '“The great area over which this Lisbon earthquake extended is very remarkable.',
+      },
+      {
+        ref: 'DAR 417.2',
+        names: 'Lisbon',
+        text: '“The shock was felt at sea, on the deck of a ship to the west of Lisbon, and produced very much the same sensation as on dry land.',
+      },
+      {
+        ref: 'DAR 417.3',
+        names: 'Loch Lomond',
+        text: 'At Loch Lomond, in Scotland, for example, the water, without the least apparent cause, rose against its banks, and then subsided below its usual level.',
+      },
+      {
+        ref: 'DAR 418.1',
+        names: 'Lisbon',
+        text: '“It was before stated that the sea first retired at Lisbon; and this retreat of the ocean from the shore at the commencement of',
+      },
+      {
+        ref: 'DAR 418.2',
+        names: 'this awful convulsion',
+        text: 'If the reader will look on his atlas at the countries above mentioned, he will see how large a portion of the earth’s surface was agitated by this awful convulsion.',
+      },
+      {
+        ref: 'DAR 418.3',
+        names: 'the earthquake',
+        text: 'The Darkening of the Sun. — Following the earthquake, it is announced that “the sun became black as sackcloth of hair.”',
+      },
+      {
+        ref: 'DAR 429.1',
+        names: '1755',
+        text: '1, 1755.',
         dated: {
           words: '1755',
           year: {
@@ -3531,86 +3060,30 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 126.1',
-          by: 'S. N. Haskell',
-          text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
-        },
-        prophecy: {
-          verse: 'Revelation 6',
-          symbol: 'The seven seals',
-          links: ['seven-seals'],
+        ref: 'SSP 120.1',
+        names: 'earthquake of 1755',
+        text: 'This doubtless refers to the earthquake of 1755, felt with greatest severity at Lisbon, Portugal, and known in history as the Lisbon earthquake.',
+      },
+      {
+        ref: 'SSP 125.1',
+        names: '1755',
+        text: 'Since 1755 the inhabitants of the earth have been living under the sixth seal.',
+        dated: {
+          words: '1755',
+          year: {
+            year: 1755,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 286.1',
-          by: 'S. N. Haskell',
-          text: '“A great earthquake, such as was not since men were upon the earth,” shakes the earth to its very foundation.',
-        },
-        prophecy: {
-          verse: 'Revelation 16',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 286.3',
-          by: 'S. N. Haskell',
-          text: 'were voices, and thunders, and lightnings; and there was a great earthquake, such as was not since men were upon the earth, so mighty',
-        },
-        prophecy: {
-          verse: 'Revelation 16:18',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 321.2',
-          by: 'S. N. Haskell',
-          text: 'There is a great earthquake, the earth opens and reveals a lake of fire.',
-        },
-        prophecy: {
-          verse: 'Revelation 19:13',
-          symbol: 'The marriage supper and the rider on the white horse',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 169.1',
-          by: 'Josiah Litch',
-          text: 'A tenth part of the city, the papal city, fell in the great earthquake.',
-        },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 240.5',
-          by: 'Alexander Keith',
-          text: 'rich and fertile territory, which stretched along the coast from Tangier to Tripoli ; but their narrow limits were pressed and confined on either',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SSP 126.1',
+        names: '1755',
+        text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
       },
     ],
     context:
-      "On the morning of 1 November 1755, All Saints' Day, a great earthquake centred in the Atlantic southwest of Portugal destroyed most of Lisbon, then one of Europe's richest cities. Fires and a tsunami followed, and between thirty and fifty thousand people died in the city by modern estimates, older accounts giving far more. The shocks and waves were felt from North Africa, where Fez and Meknes suffered, to Madeira, Ireland, the lakes of Scotland and Scandinavia, and the West Indies. The disaster shook Europe's thinking: Voltaire wrote on it, and the Marquis of Pombal rebuilt Lisbon on a new plan.",
+      "On the morning of 1 November 1755, All Saints' Day, a great earthquake centred in the Atlantic southwest of Portugal destroyed most of Lisbon, then one of Europe's richest cities. Fires and a tsunami followed, and between thirty and fifty thousand people died in the city by modern estimates, older accounts giving far more. The shocks and waves were felt through Europe as far as Finland and in North Africa, where thousands died in Morocco, and some sources add Greenland and the Caribbean. The disaster shook Europe's thinking: Voltaire wrote on it, and the Marquis of Pombal rebuilt Lisbon on a new plan.",
     references: [
       {
         title: '1755 Lisbon earthquake',
@@ -3646,31 +3119,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 285.5',
-          by: 'Uriah Smith',
-          text: '“In 1696, Peter the Great wrested the Sea of Azov from the Turks, and kept it.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 595.3',
-          by: 'Uriah Smith',
-          text: 'Egypt, on the shores of the Red Sea, Mesopotamia, the Crimea, Persia, Georgia, throughout the Ottoman empire, in Greece, Arabia, Toorkistan, Bokhara, 596 Afghanistan',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
-        cites: 'Scott',
+        ref: 'DAR 285.5',
+        names: 'Sea of Azov',
+        text: '“In 1696, Peter the Great wrested the Sea of Azov from the Turks, and kept it.',
       },
     ],
     context:
@@ -3705,30 +3156,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 288.2',
-          by: 'Uriah Smith',
-          text: 'The Detroit Evening News of Feb 20, 1878, said: —',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 421.4',
-          by: 'Uriah Smith',
-          text: 'The next most notable dark day, compared with that of 1780, was in 1762.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 421.4',
+        names: 'in 1762',
+        text: 'The next most notable dark day, compared with that of 1780, was in 1762.',
         dated: {
           words: '1762',
           year: {
@@ -3737,13 +3167,23 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           },
         },
       },
+      {
+        ref: 'DAR 421.5',
+        names: '1762',
+        text: '19, 1762, being almost total for the greater part of the day.',
+      },
+      {
+        ref: 'DAR 426.7',
+        names: '1762',
+        text: 'These so-called dark days have not been uncommon, being known in 366 B. C., 295 B. C., 252 A. D., 746, 775, 1732, 1762, 1780, 1783, 1807, 1816.',
+      },
     ],
     context:
-      "On 19 October 1762 an unusual darkness, thought by later writers to have come from forest-fire smoke, was recorded at Detroit and around it, then a British post newly taken from the French. Accounts of the eighteenth century tell of rain like sulphur-coloured water and of candles lit at midday. New England's dark day of 1780 was compared with it in later writings.",
+      'On 19 October 1762 a strange darkness fell over Detroit. The merchant James Stirling wrote that the sun looked red as blood and more than three times as large as usual, that candles had to be lit in the day, and that a dark rain with a sulphurous smell turned a piece of paper black. Another merchant, John Porteous, reported it so dark that a man could not often be told from a woman at ten yards on the street.',
     references: [
       {
-        title: "New England's Dark Day",
-        source: "Wikipedia, https://en.wikipedia.org/wiki/New_England's_Dark_Day",
+        title: '8 Strange Dark Days Throughout History (Mental Floss)',
+        source: 'https://www.mentalfloss.com/history/strange-dark-days-in-history',
         read: '2026-12-21',
         note: 'Backs the context of Dark day at Detroit, 1762 AD.',
       },
@@ -3767,63 +3207,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 420.2',
-          by: 'Uriah Smith',
-          text: 'regions of New England; westward to the farthest parts of Connecticut, and at Albany; to the southward, it was observed all along the seacoast',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 529.1',
+        names: 'Pownal',
+        text: 'Governor Pownal, an English statesman, in 1780, while our Revolution was in progress, predicted that this country would become independent, and that a civilizing',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 529.1',
-          by: 'Uriah Smith',
-          text: 'Governor Pownal, an English statesman, in 1780, while our Revolution was in progress, predicted that this country would become independent, and that a civilizing',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 120.1',
-          by: 'S. N. Haskell',
-          text: 'The persecuting power of the papacy was broken about 1776 a. d.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
-        dated: {
-          words: '1776 a. d.',
-          year: {
-            year: 1776,
-            era: 'AD',
-          },
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 232.1',
-          by: 'S. N. Haskell',
-          text: 'public execution for conscience sake was in Seville, Spain, in 1776; and in 1798, the closing year of the forty and two months, Pope',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'DAR 536.4',
+        names: 'Declaration of Independence',
+        text: 'In process of time, other settlements were made and colonies organized, which were all subject to 537 the English crown till the Declaration of Independence, July 4, 1776.',
         dated: {
           words: '1776',
           year: {
@@ -3833,17 +3224,34 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 243.2',
-          by: 'S. N. Haskell',
-          text: 'power and recognition, and the very principles of its own Declaration of Independence are overridden in dealing with subject provinces.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:16',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 537.1',
+        names: '1776',
+        text: 'In 1776, they declared themselves a free and independent nation.',
+      },
+      {
+        ref: 'SSP 236.2',
+        names: '1776',
+        text: 'Finally, in 1776, the Declaration of Independence published to the world the purpose of the new and growing states to cut loose from the',
+      },
+      {
+        ref: 'SSP 237.1',
+        names: 'Declaration of Independence',
+        text: 'The words of the Declaration of Independence state the principles upon',
+      },
+      {
+        ref: 'SSP 243.2',
+        names: 'Declaration of Independence',
+        text: 'power and recognition, and the very principles of its own Declaration of Independence are overridden in dealing with subject provinces.',
+      },
+      {
+        ref: 'SSP 306.1',
+        names: 'taxed her colonies',
+        text: 'England had not lost the spirit when she taxed her colonies, and impressed their seamen.',
+      },
+      {
+        ref: 'SSP 308.1',
+        names: 'independence once',
+        text: 'The independence once gained by war, is lost in America, as in Europe, through false methods of education.',
       },
     ],
     context:
@@ -3862,8 +3270,8 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of American independence, 1775 AD–1783 AD.',
       },
       {
-        title: 'American Revolution',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/American-Revolution',
+        title: 'Thomas_Pownall',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Thomas_Pownall',
         read: '2026-12-21',
         note: 'Backs the context of American independence, 1775 AD–1783 AD.',
       },
@@ -3887,221 +3295,498 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 194.3',
-          by: 'Uriah Smith',
-          text: 'was designed to show the relation of Massachusetts to the United States, referred to nothing but Massachusetts.',
-        },
-        prophecy: {
-          verse: 'Daniel 9:24',
-          symbol: 'The seventy weeks',
-          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
-        },
+        ref: 'DAR 194.3',
+        names: 'United States',
+        text: 'was designed to show the relation of Massachusetts to the United States, referred to nothing but Massachusetts.',
         cites: 'Josephus',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 308.2',
-          by: 'Uriah Smith',
-          text: 'The manufacturers’ estimate for the output in 1896, in the United States alone, is three quarters of a million machines.',
-        },
-        prophecy: {
-          verse: 'Daniel 12:4',
-          symbol: 'Knowledge increased at the time of the end',
-          links: [],
+        ref: 'DAR 308.2',
+        names: 'United States',
+        text: 'The manufacturers’ estimate for the output in 1896, in the United States alone, is three quarters of a million machines.',
+      },
+      {
+        ref: 'DAR 308.5',
+        names: 'United States',
+        text: '30, 1890, there were in the United States alone 161,397 miles of track.',
+      },
+      {
+        ref: 'DAR 424.1',
+        names: 'United States',
+        text: '13th of November, 1833, the whole firmament, over all the United States, being then, for hours, in fiery commotion.',
+      },
+      {
+        ref: 'DAR 444.2',
+        names: 'our own land',
+        text: 'In our own land the terrible civil war of 1861 to 1865 is a notable instance.',
+        dated: {
+          words: '1861',
+          year: {
+            year: 1861,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 424.1',
-          by: 'Uriah Smith',
-          text: '13th of November, 1833, the whole firmament, over all the United States, being then, for hours, in fiery commotion.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 521.3',
+        names: 'two-horned beast',
+        text: 'The symbols of earthly governments embraced in the prophecy are, the dragon of chapter 12, and the leopard beast and two-horned beast of chapter 13.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 528.1',
-          by: 'Uriah Smith',
-          text: 'A careful investigation has led to the conclusion that it does apply to Protestant America, or the government of the United States.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 522.1',
+        names: 'two-horned beast',
+        text: 'But the powers introduced in this prophecy, — the dragon, the leopard beast, and the two-horned beast, — are all persecuting powers.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 593.2',
-          by: 'Uriah Smith',
-          text: 'This was called the “seventh-month movement,” and was more particularly confined to the United States and Canada.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
+        ref: 'DAR 528.1',
+        names: 'United States',
+        text: 'A careful investigation has led to the conclusion that it does apply to Protestant America, or the government of the United States.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 674.1',
-          by: 'Uriah Smith',
-          text: 'reference to the religious oppression to be developed in the United States by professed Christians.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:6',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 529.3',
+        names: 'United States',
+        text: 'De Tocqueville, a French writer, speaking of the separation of the United States from England, says: —',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 744.1',
-          by: 'Uriah Smith',
-          text: 'that invitations came from all the principal cities of the United States, as many as possible of which he answered; and a revival such',
-        },
+        ref: 'DAR 529.6',
+        names: 'United States',
+        text: '“The history of the United States was separated by a beneficent Providence far from the wild and cruel history of the rest of the continent.”',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 81.1',
-          by: 'S. N. Haskell',
-          text: 'The history of England, the continental countries, and the United States today repeat the same story.',
-        },
-        prophecy: {
-          verse: 'Daniel 6',
-          symbol: "Daniel in the lions' den under Darius",
-          links: [],
-        },
+        ref: 'DAR 530.1',
+        names: 'United States of America',
+        text: 'And in what condition stood the United States of America at that time?',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 244.1',
-          by: 'S. N. Haskell',
-          text: 'France had attempted to copy the Constitution of the United States, but the effect failed.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 530.2',
+        names: 'United States',
+        text: 'Russia has annexed 567,364 square miles; the United States, 1,968,009; France, 4,620; Prussia, 29,781; Sardinia, expanding into Italy, has increased by 83,041; the Indian',
+        shares: ['american-expansion'],
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 70.1',
-          by: 'S. N. Haskell',
-          text: 'receive the Sardis message, it is particularly applicable in the United States, or at least, the United States becomes the center for the movement',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 530.3',
+        names: 'United States',
+        text: 'Only five besides the United States added to their domain, and the one which did the most in this direction, added only a little',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 124.2',
-          by: 'S. N. Haskell',
-          text: '13th of November, 1833, the whole firmament, over all the United States, being then for hours in fiery commotion.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:13',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 531.1',
+        names: 'two-horned beast',
+        text: 'Mr. Wesley, in his notes on Revelation 14, written in 1754, says of the two-horned beast: —',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.2',
-          by: 'S. N. Haskell',
-          text: 'civil affairs,-blossomed and bore fruit in the Constitution of the United States.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'DAR 531.3',
+        names: 'two-horned beast',
+        text: 'good evidence to show that the government symbolized by the two-horned beast is introduced into prophecy in the early part of its career; that',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 222.2',
-          by: 'S. N. Haskell',
-          text: 'nations of Western Europe, together with the people of the United States, have the privilege of giving the last messages of the Gospel of',
-        },
-        prophecy: {
-          verse: 'Revelation 12:16',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 532.2',
+        names: 'United States',
+        text: 'Do any of them symbolize the United States?',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 235.1',
-          by: 'S. N. Haskell',
-          text: 'final settlement; God reserved the territory, afterwards known as the United States of America, for the planting of downtrodden truth.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 533.3',
+        names: 'United States',
+        text: 'why they should be mentioned in prophecy, one alone, the United States government, remains.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 236.1',
-          by: 'S. N. Haskell',
-          text: 'the conscience of his fellow man; and it stands in the Union to-day as a monument of the struggle for religious liberty.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'DAR 534.1',
+        names: 'United States',
+        text: 'located in the Western Hemisphere, and that it symbolizes the United States.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 308.1',
-          by: 'S. N. Haskell',
-          text: 'In the United States, the formation of the image to the beast, will place the unbounded resources of this country in the hands of the same power.',
-        },
-        prophecy: {
-          verse: 'Revelation 18',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'DAR 534.4',
+        names: 'United States',
+        text: 'age, and chronology that it is a symbol of the United States.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 321.2',
-          by: 'S. N. Haskell',
-          text: 'The beast in Europe and the false prophet in the United States, having blended their forces for the accomplishment of their one desire,-the destruction',
-        },
-        prophecy: {
-          verse: 'Revelation 19:13',
-          symbol: 'The marriage supper and the rider on the white horse',
-          links: [],
-        },
+        ref: 'DAR 535.2',
+        names: 'United States',
+        text: 'The history of the United States was separated by a beneficent Providence far from this wild and cruel history of the rest of the',
+      },
+      {
+        ref: 'DAR 535.3',
+        names: 'United States',
+        text: 'the Dublin Nation, about the year 1850, spoke of the United States as a wonderful empire which was “emerging,” and “amid the silence of',
+      },
+      {
+        ref: 'DAR 536.2',
+        names: 'two-horned beast',
+        text: 'is from the prophet, stating what would be when the two-horned beast should arise; the others are from political writers, telling what has been',
+      },
+      {
+        ref: 'DAR 536.3',
+        names: 'United States',
+        text: 'Another inquiry naturally follows: Has the United States “come up” in a manner to meet the specifications of the prophecy?',
+      },
+      {
+        ref: 'DAR 537.1',
+        names: 'United States',
+        text: 'of peace with Great Britain, whereby the independence of the United States was acknowledged, and territory ceded to the extent of 815,615 square miles.',
+      },
+      {
+        ref: 'DAR 537.2',
+        names: 'United States',
+        text: 'Character of the Government Symbolized by the Two-horned Beast. — Under this division of the subject we find still further evidence that the symbol represents the United States government.',
+      },
+      {
+        ref: 'DAR 538.1',
+        names: 'American government',
+        text: 'It needs no argument to show, and even the statement is unnecessary, that this is precisely the profession of the American government.',
+      },
+      {
+        ref: 'DAR 538.2',
+        names: 'two-horned beast',
+        text: 'A Republican Government. — The two-horned beast symbolizes a nation with a republican form of government.',
+      },
+      {
+        ref: 'DAR 539.1',
+        names: 'United States',
+        text: 'their hands; and this is emphatically the case in the United States government, but not in any other government to which any one could',
+      },
+      {
+        ref: 'DAR 539.2',
+        names: 'United States',
+        text: 'The United States is a Protestant nation, and meets the requirements of the prophecy admirably in this respect.',
+      },
+      {
+        ref: 'DAR 540.1',
+        names: 'two-horned beast',
+        text: 'That the government symbolized by the two-horned beast must be some government distinct from the powers of the Old World, whether civil or ecclesiastical.',
+      },
+      {
+        ref: 'DAR 540.10',
+        names: 'United States',
+        text: 'they are all perfectly met in the history of the United States thus far; and secondly, that they are not met in the history',
+      },
+      {
+        ref: 'DAR 540.11',
+        names: 'United States',
+        text: 'And if the United States is the power intended by this symbol which speaks as a dragon, it follows that this government is to',
+      },
+      {
+        ref: 'DAR 541.2',
+        names: 'United States',
+        text: 'Roman Catholicism which has grown strong through immigration, has fixed its rapacious eyes on the United States, determined to bring this government under its power.',
+      },
+      {
+        ref: 'DAR 542.3',
+        names: 'United States',
+        text: 'In this specification we have still further proof that the United States is the government represented by the two-horned beast.',
+      },
+      {
+        ref: 'DAR 542.4',
+        names: 'two-horned beast',
+        text: 'This identifies the two-horned beast with the false prophet of Revelation 19:20; for this false prophet is the power that works miracles before the',
+      },
+      {
+        ref: 'DAR 543.2',
+        names: 'two-horned beast',
+        text: 'The earthly government with which it was to be especially connected is that represented by the two-horned beast, or false prophet.',
+      },
+      {
+        ref: 'DAR 545.1',
+        names: 'United States',
+        text: 'Spiritualism answers to the prophecy in that it had its origin in the United States, thus connecting its wonders with the work of the two-horned beast.',
+      },
+      {
+        ref: 'DAR 545.2',
+        names: 'United States',
+        text: 'courts, members of Congress, foreign ambassadors, and ex-members of the United States Senate.”',
+      },
+      {
+        ref: 'DAR 546.3',
+        names: 'United States',
+        text: 'How could such an image be formed in the United States?',
+      },
+      {
+        ref: 'DAR 548.4',
+        names: 'United States',
+        text: 'And inasmuch as the United States is the only country where such a move can be looked for, and as events are here openly',
+      },
+      {
+        ref: 'DAR 548.5',
+        names: 'two-horned beast',
+        text: 'The Mark of the Beast. — The two-horned beast enforces upon its subjects the mark of the first beast.',
+      },
+      {
+        ref: 'DAR 548.7',
+        names: 'two-horned beast',
+        text: 'The two-horned beast.',
+      },
+      {
+        ref: 'DAR 562.1',
+        names: 'two-horned beast',
+        text: 'properly constitute an image to the beast, such as the two-horned beast is to erect, and also the probability that such an image will',
+      },
+      {
+        ref: 'DAR 562.2',
+        names: 'United States',
+        text: 'When the application of Revelation 13:11-17 to the United States was first made, as early as the year 1850, these positions respecting a union',
+      },
+      {
+        ref: 'DAR 562.3',
+        names: 'United States',
+        text: 'So the stand was boldly taken; and open proclamation has been made from that day to this, that such a work would be seen in the United States.',
+      },
+      {
+        ref: 'DAR 566.5',
+        names: 'United States',
+        text: 'purpose of procuring an amendment to the Constitution of the United States recognizing the Deity, do not fairly state the case when they assert',
+      },
+      {
+        ref: 'DAR 568.1',
+        names: 'United States',
+        text: 'Among the first bills to be presented to the United States Congress on its assembling in December, 1895, was this same religious amendment of the Constitution.',
+      },
+      {
+        ref: 'DAR 569.5',
+        names: 'United States',
+        text: 'And the Constitution of the United States, with which all State legislation is required to 570 be in harmony, should be of such a',
+      },
+      {
+        ref: 'DAR 570.2',
+        names: 'America',
+        text: 'No less significant is the fact that the Sunday agitation is appearing in other countries simultaneously with the Sunday movement in America.',
+      },
+      {
+        ref: 'DAR 571.4',
+        names: 'United States',
+        text: 'Notable among these is the Woman’s Christian Temperance Union, which has great strength in the United States, and many auxiliaries in other lands, as well.',
+      },
+      {
+        ref: 'DAR 572.2',
+        names: 'United States',
+        text: 'in every State, county, city, village, and hamlet, in the United States, and see to it that only Christian men are put into office.',
+      },
+      {
+        ref: 'DAR 576.1',
+        names: 'United States',
+        text: 'It may be said again, In a country like the United States, do not majorities rule? and must not their decisions be obeyed?',
+      },
+      {
+        ref: 'DAR 576.2',
+        names: 'American republic',
+        text: 'The founders of the American republic never intended that any trouble should arise, through the laws of the land, over any question of conscience',
+      },
+      {
+        ref: 'DAR 577.2',
+        names: 'United States',
+        text: 'prophecy, the “image” can be looked for only in the United States, the worship of the beast will prevail in other countries also; for',
+      },
+      {
+        ref: 'DAR 577.3',
+        names: 'United States',
+        text: 'must look for a period of religious persecution in the United States; nay, more, you must take the position that all the saints of',
+      },
+      {
+        ref: 'DAR 579.3',
+        names: 'United States',
+        text: 'of this portion of the prophecy, see works entitled, The United States in the Light of Prophecy, and The Coming Conflict, published at the',
+      },
+      {
+        ref: 'DAR 593.2',
+        names: 'United States',
+        text: 'This was called the “seventh-month movement,” and was more particularly confined to the United States and Canada.',
+      },
+      {
+        ref: 'DAR 605.2',
+        names: 'America',
+        text: 'as already explained, church and state shall be united in America, and a religious profession shall become a qualification for political office.',
+      },
+      {
+        ref: 'DAR 606.1',
+        names: 'United States',
+        text: 'To come to the United States, look at all the arts and devices resorted to, to draw the multitude, not to convert and save',
+      },
+      {
+        ref: 'DAR 618.5',
+        names: 'this country',
+        text: 'And this country of ours, where will it be in the next ten years, if we don’t awake out of sleep?”',
+      },
+      {
+        ref: 'DAR 624.1',
+        names: 'our own country',
+        text: 'beast, which erects the image and enforces the mark, is our own country, now in mid career, and hastening forward to perform the very',
+      },
+      {
+        ref: 'DAR 624.5',
+        names: 'United States',
+        text: 'people, is given power to speak and act, is the United States; and all but the final steps toward the formation of the image',
+      },
+      {
+        ref: 'DAR 624.6',
+        names: 'two-horned beast',
+        text: 'The two-horned beast enforces the mark of the beast; that is, he establishes by law the observance of the first day of the week, or Sunday Sabbath.',
+      },
+      {
+        ref: 'DAR 625.2',
+        names: 'the Union',
+        text: 'the present time, circulating in every State and Territory of the Union, and in many foreign countries.',
+      },
+      {
+        ref: 'DAR 627.1',
+        names: 'our own government',
+        text: 'two-horned beast, which makes the image, showing that it is our own government; that here the image is to be formed; that the prophecy',
+      },
+      {
+        ref: 'DAR 641.3',
+        names: 'two-horned beast',
+        text: 'If these are past, the two-horned beast, which makes this image, and his work, are in the past.',
+      },
+      {
+        ref: 'DAR 674.1',
+        names: 'United States',
+        text: 'reference to the religious oppression to be developed in the United States by professed Christians.',
+      },
+      {
+        ref: 'DAR 685.2',
+        names: 'two-horned beast',
+        text: 'This proves 686 him to be identical with the two-horned beast of chapter 13, to whom the same work, for the very same purpose, is there attributed.',
+      },
+      {
+        ref: 'DAR 686.2',
+        names: 'two-horned beast',
+        text: 'The other power associated with it, the two-horned beast, we see fast approaching the very climax of the work it has to do before',
+      },
+      {
+        ref: 'DAR 730.4',
+        names: 'our own land',
+        text: 'While this extract speaks of our own land, there is testimony to show that an equally alarming state of things prevails in Europe.',
+      },
+      {
+        ref: 'DAR 744.1',
+        names: 'United States',
+        text: 'that invitations came from all the principal cities of the United States, as many as possible of which he answered; and a revival such',
+      },
+      {
+        ref: 'SDP 81.1',
+        names: 'United States',
+        text: 'The history of England, the continental countries, and the United States today repeat the same story.',
+      },
+      {
+        ref: 'SDP 239.3',
+        names: 'America',
+        text: 'Into every nation of Europe the light shone, and America was founded upon the principles which had their birth in Germany.',
+      },
+      {
+        ref: 'SDP 243.3',
+        names: 'America',
+        text: 'In America the principles of the Reformation',
+      },
+      {
+        ref: 'SDP 244.1',
+        names: 'United States',
+        text: 'France had attempted to copy the Constitution of the United States, but the effect failed.',
+      },
+      {
+        ref: 'SDP 245.2',
+        names: 'United States',
+        text: 'as seen in the adoption of the Constitution of the United States, was the result of Puritan faith and courage to follow in that',
+      },
+      {
+        ref: 'SSP 70.1',
+        names: 'United States',
+        text: 'receive the Sardis message, it is particularly applicable in the United States, or at least, the United States becomes the center for the movement',
+      },
+      {
+        ref: 'SSP 73.3',
+        names: 'United States',
+        text: 'The Constitution of the United States was the first document ever granting complete freedom of worship, and placing in the hands of the people the sole power of the government.',
+      },
+      {
+        ref: 'SSP 77.2',
+        names: 'United States',
+        text: '78 cities, he visited Washington, where, in the presence of all the members of the Congress of the United States, he preached on the personal reign of Christ.',
+      },
+      {
+        ref: 'SSP 124.2',
+        names: 'United States',
+        text: '13th of November, 1833, the whole firmament, over all the United States, being then for hours in fiery commotion.',
+      },
+      {
+        ref: 'SSP 128.2',
+        names: 'United States',
+        text: 'civil affairs,-blossomed and bore fruit in the Constitution of the United States.',
+      },
+      {
+        ref: 'SSP 185.1',
+        names: 'America',
+        text: 'In America the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden',
+      },
+      {
+        ref: 'SSP 222.1',
+        names: 'America',
+        text: 'refuge offered to the persecuted souls on the shores of America.',
+      },
+      {
+        ref: 'SSP 222.2',
+        names: 'United States',
+        text: 'nations of Western Europe, together with the people of the United States, have the privilege of giving the last messages of the Gospel of',
+      },
+      {
+        ref: 'SSP 235.1',
+        names: 'United States of America',
+        text: 'final settlement; God reserved the territory, afterwards known as the United States of America, for the planting of downtrodden truth.',
+      },
+      {
+        ref: 'SSP 236.1',
+        names: 'the Union',
+        text: 'the conscience of his fellow man; and it stands in the Union to-day as a monument of the struggle for religious liberty.',
+      },
+      {
+        ref: 'SSP 236.2',
+        names: 'America',
+        text: '237 necessary, to bring unity and united effort among the people of America.',
+      },
+      {
+        ref: 'SSP 237.1',
+        names: 'United States',
+        text: 'the earth in the sight of the prophet, symbolizes the United States; and the two horns represent the two foundation principles of the government',
+      },
+      {
+        ref: 'SSP 239.1',
+        names: 'United States',
+        text: 'The schools played a most important part in the growth of the constitution, and the educational system of the United States has been the real support of the nation.',
+      },
+      {
+        ref: 'SSP 240.1',
+        names: 'America',
+        text: 'America, according to prophecy, would repudiate the fundamental principles of the nation, and from the lamblike beast, the voice of the dragon is heard.',
+      },
+      {
+        ref: 'SSP 241.1',
+        names: 'America',
+        text: 'America is the home of Protestantism, but her churches to-day are Protestant only in name.',
+      },
+      {
+        ref: 'SSP 242.1',
+        names: 'United States',
+        text: 'For this final scene, the work of Spiritualism, which, in its modern forms, arose in the United States, is now preparing the world.',
+      },
+      {
+        ref: 'SSP 243.2',
+        names: 'America',
+        text: 'America once took the lead in propagating the principles of religious and civil freedom; to-day that nation leads the world in its strife for',
+      },
+      {
+        ref: 'SSP 247.1',
+        names: 'America',
+        text: 'In America the image to the beast is formed, and given life within that same period; and it exerciseth all the power of the first beast before it.',
+      },
+      {
+        ref: 'SSP 254.1',
+        names: 'America',
+        text: 'When this vine of error was steadily growing about Protestantism, especially in America, the angel flew in the midst of heaven, proclaiming the everlasting Gospel.',
+      },
+      {
+        ref: 'SSP 308.1',
+        names: 'United States',
+        text: 'In the United States, the formation of the image to the beast, will place the unbounded resources of this country in the hands of the same power.',
+      },
+      {
+        ref: 'SSP 321.2',
+        names: 'United States',
+        text: 'The beast in Europe and the false prophet in the United States, having blended their forces for the accomplishment of their one desire,-the destruction',
       },
     ],
     context:
@@ -4117,12 +3802,6 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         title: 'History of the United States (1789–1849)',
         source:
           'Wikipedia, https://en.wikipedia.org/wiki/History_of_the_United_States_(1789%E2%80%931849)',
-        read: '2026-12-21',
-        note: 'Backs the context of The United States, 1776 AD–1890 AD.',
-      },
-      {
-        title: 'United States',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/United-States',
         read: '2026-12-21',
         note: 'Backs the context of The United States, 1776 AD–1890 AD.',
       },
@@ -4146,12 +3825,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 733.1',
-          by: 'Uriah Smith',
-          text: 'Count Cagliostro enabled Cardinal Rohan to sup with the deceased D’Alembert, with the king of Prussia, and with Voltaire, all dead some years before.',
-        },
+        ref: 'DAR 733.1',
+        names: 'Cagliostro',
+        text: 'Count Cagliostro enabled Cardinal Rohan to sup with the deceased D’Alembert, with the king of Prussia, and with Voltaire, all dead some years before.',
       },
     ],
     context:
@@ -4192,56 +3868,89 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 361.2',
-          by: 'Uriah Smith',
-          text: 'In 1780, eighteen years before the close of this period, the predicted signs in the sun and moon were fulfilled.',
-        },
-        prophecy: {
-          verse: 'Revelation 2:18',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 361.2',
+        names: '1780',
+        text: 'In 1780, eighteen years before the close of this period, the predicted signs in the sun and moon were fulfilled.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 413.3',
-          by: 'Uriah Smith',
-          text: 'the sun became black as sackcloth of hair, and the moon became as blood; 13.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 418.3',
+        names: 'darkening of the sun',
+        text: 'Into a detailed account of the wonderful darkening of the sun, May 19, 1780, we need not here enter.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 467.1',
-          by: 'Uriah Smith',
-          text: '‘She saw her glories star by star expire,’  till not even a single star remained, to glimmer on the vacant and dark night.”',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
-        },
+        ref: 'DAR 419.1',
+        names: 'dark day',
+        text: '“The dark day of Northern America was one of those wonderful phenomena of nature which will always be read of with interest, but which',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 67.1',
-          by: 'S. N. Haskell',
-          text: 'In 1780 the sun was darkened.',
-        },
-        prophecy: {
-          verse: 'Revelation 2:24',
-          symbol: 'The church of Thyatira',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 419.2',
+        names: '1780',
+        text: '“In the month of May, 1780, there was a terrific dark day in New England, when ‘all faces seemed to gather blackness,’ and the people were filled with fear.',
+      },
+      {
+        ref: 'DAR 419.3',
+        names: 'Dwight',
+        text: 'Dwight, in Ct.',
+      },
+      {
+        ref: 'DAR 420.2',
+        names: 'dark day',
+        text: 'diversified range of events, during the last century, stands the dark day of May 19th, 1780, — a most unaccountable darkening of the whole',
+      },
+      {
+        ref: 'DAR 420.3',
+        names: 'Whittier',
+        text: 'The poet Whittier thus speaks of this event: —',
+      },
+      {
+        ref: 'DAR 421.4',
+        names: 'dark day',
+        text: 'The next most notable dark day, compared with that of 1780, was in 1762.',
+      },
+      {
+        ref: 'DAR 421.5',
+        names: '1780',
+        text: 'degree of mystery attaches to it as to that of 1780, confounding the wisdom even of the most learned philosophers and men of science.”',
+      },
+      {
+        ref: 'DAR 422.1',
+        names: 'May 19, 1780',
+        text: 'The Moon Became as Blood. — The darkness of the following night, May 19, 1780, was as unnatural as that of the day had been.',
+      },
+      {
+        ref: 'DAR 422.2',
+        names: 'Tenney',
+        text: 'eyes, was equally invisible with the blackest velvet.” — Mr. Tenney, of Exeter, N. H., quoted by Mr. Gage to the “Historical Society.”',
+      },
+      {
+        ref: 'DAR 422.3',
+        names: 'dark day',
+        text: 'Dr. Adams, already quoted, wrote concerning the night following the dark day: —',
+      },
+      {
+        ref: 'DAR 422.7',
+        names: 'darkening of the sun',
+        text: 'Being a much later event than the darkening of the sun, there are multitudes in whose memories it is as fresh as though it were but yesterday.',
+      },
+      {
+        ref: 'DAR 425.2',
+        names: 'darkening of the sun',
+        text: 'And in this period, exactly at the time specified in the prophecy, the fulfillment of these signs commenced in the darkening of the sun and moon.',
+      },
+      {
+        ref: 'DAR 426.3',
+        names: '1780',
+        text: 'some ten other periods of remarkable darkness besides that of 1780, and to several occasions when stars or meteoric showers have fallen, he asks',
+      },
+      {
+        ref: 'DAR 426.5',
+        names: 'dark day',
+        text: '“Will you give the causes (and proof) of the ‘dark day’ in 1780, the 19th of May, I believe?',
+      },
+      {
+        ref: 'DAR 426.7',
+        names: 'dark day',
+        text: '“The dark day of 1780 was produced by entirely natural causes, and was about as much a sign of the destruction of 427 the',
         dated: {
           words: '1780',
           year: {
@@ -4251,17 +3960,14 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 73.3',
-          by: 'S. N. Haskell',
-          text: 'The Constitution was adopted in 1789; the sun was darkened in 1780.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 427.1',
+        names: 'dark day',
+        text: 'Our friend must be careful, or he will make the dark day to be a greater phenomenon than we have ever claimed it to be.',
+      },
+      {
+        ref: 'DAR 427.2',
+        names: 'darkening of the sun',
+        text: 'and we would like to ask the objector how a darkening of the sun should differ from that of 1780 to answer to the',
         dated: {
           words: '1780',
           year: {
@@ -4271,69 +3977,34 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 120.1',
-          by: 'S. N. Haskell',
-          text: 'This was to be followed by the darkening of the sun, and the moon, and the falling of the stars of heaven.',
-        },
-        prophecy: {
-          verse: 'Revelation 6:12',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 428.1',
+        names: '1780',
+        text: 'and seven dark days are mentioned by our writer before 1780, and three since, for which, however, he forgot to give his authority.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 123.1',
-          by: 'S. N. Haskell',
-          text: 'Amos witnesses to the fact that the night following the darkening of the sun, would be dark also.',
-        },
-        prophecy: {
-          verse: 'Revelation 6',
-          symbol: 'The seven seals',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 428.3',
+        names: 'darkening of the sun',
+        text: '429 ending in 1798, in which to look for that darkening of the sun which was to be a sign of the Lord’s soon',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 124.2',
-          by: 'S. N. Haskell',
-          text: '“The dark day of Northern America was one of those wonderful phenomena of nature which will always be read of with interest, but which',
-        },
-        prophecy: {
-          verse: 'Revelation 6:13',
-          symbol: 'The sixth seal: the signs in the sun, moon and stars',
-          links: ['seven-seals'],
-        },
+        ref: 'DAR 429.1',
+        names: 'darkening of the sun',
+        text: 'Again, the darkening of the sun was to be the second great event to take place under the sixth seal.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.1',
-          by: 'S. N. Haskell',
-          text: 'war in the past, as well as more than one dark day; but at a certain period of time, there should be a distress',
-        },
-        prophecy: {
-          verse: 'Revelation 7',
-          symbol: 'The sealing',
-          links: [],
-        },
+        ref: 'DAR 429.2',
+        names: 'darkening of the sun',
+        text: 'We find not only the darkening of the sun, as foretold, but we find a dark day so much more notable than all others',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 281.3',
-          by: 'S. N. Haskell',
-          text: 'Men scoffed when they heard that the darkening of the sun in 1780 was a token of the approaching day of God.',
-        },
-        prophecy: {
-          verse: 'Revelation 16',
-          symbol: 'The seven last plagues',
-          links: ['woe-3'],
-        },
+        ref: 'DAR 429.4',
+        names: 'dark day',
+        text: 'Of the dark day, Webster’s Unabridged Dictionary, edition of 1884, page 1604, says: —',
+      },
+      {
+        ref: 'DAR 429.5',
+        names: 'May 19, 1780',
+        text: 'May 19, 1780; so called on account of a remarkable darkness on that day, extending over all New England.',
         dated: {
           words: '1780',
           year: {
@@ -4343,21 +4014,86 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 161.1',
-          by: 'Josiah Litch',
-          text: 'Sackcloth signifies darkness, and is a fit emblem, 162 to represent the state of the Bible during the dark night of papal rule.',
+        ref: 'DAR 431.2',
+        names: '1780',
+        text: 'The sun and moon were darkened together in 1780, eighteen years before the days ended; the stars fell in 1833, thirty-five years after the end of the days.',
+      },
+      {
+        ref: 'DAR 529.1',
+        names: '1780',
+        text: 'Governor Pownal, an English statesman, in 1780, while our Revolution was in progress, predicted that this country would become independent, and that a civilizing',
+      },
+      {
+        ref: 'SSP 67.1',
+        names: '1780',
+        text: 'In 1780 the sun was darkened.',
+        dated: {
+          words: '1780',
+          year: {
+            year: 1780,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Revelation 11:15',
-          symbol: 'The seventh trumpet',
-          links: ['trumpet-7', 'woe-3'],
+      },
+      {
+        ref: 'SSP 73.3',
+        names: '1780',
+        text: 'The Constitution was adopted in 1789; the sun was darkened in 1780.',
+        dated: {
+          words: '1780',
+          year: {
+            year: 1780,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 120.1',
+        names: 'dark day',
+        text: 'The prophesied dark day must then be looked for soon after 1776.',
+      },
+      {
+        ref: 'SSP 123.1',
+        names: 'darkening of the sun',
+        text: 'Amos witnesses to the fact that the night following the darkening of the sun, would be dark also.',
+      },
+      {
+        ref: 'SSP 123.2',
+        names: 'May 19, 1780',
+        text: 'in the forenoon on Friday, of the date already named [May 19, 1780].',
+        dated: {
+          words: '1780',
+          year: {
+            year: 1780,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SSP 126.1',
+        names: '1780',
+        text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
+      },
+      {
+        ref: 'SSP 128.1',
+        names: 'dark day',
+        text: 'war in the past, as well as more than one dark day; but at a certain period of time, there should be a distress',
+      },
+      {
+        ref: 'SSP 281.3',
+        names: 'darkening of the sun',
+        text: 'Men scoffed when they heard that the darkening of the sun in 1780 was a token of the approaching day of God.',
+        dated: {
+          words: '1780',
+          year: {
+            year: 1780,
+            era: 'AD',
+          },
         },
       },
     ],
     context:
-      'On 19 May 1780 an unusual darkness covered New England and parts of New York and Canada from mid-morning, so that candles were lit at noon, birds went to roost and many feared the day of judgment had come; the following night was also unusually dark, and the moon when seen looked red. In the Connecticut legislature Abraham Davenport refused to adjourn, a scene Whittier later put in verse. Modern study of tree rings traces the darkness chiefly to smoke from great forest fires in Ontario, combined with fog and cloud. A similar darkness was reported at Detroit on 19 October 1762.',
+      'On 19 May 1780 an unusual darkness covered New England and parts of New York and Canada from mid-morning, so that candles were lit at noon, birds went to roost and many feared the day of judgment had come; the following night was also unusually dark, and the moon when seen looked red. In the Connecticut legislature Abraham Davenport refused to adjourn, a scene Whittier later put in verse. Modern study of tree rings traces the darkness chiefly to smoke from great forest fires in Ontario, combined with fog and cloud.',
     references: [
       {
         title: "New England's Dark Day",
@@ -4365,14 +4101,9 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of The dark day of May 19, 1780, 1780 AD.',
       },
-      {
-        title: 'Dark Day',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Dark-Day',
-        read: '2026-12-21',
-        note: 'Backs the context of The dark day of May 19, 1780, 1780 AD.',
-      },
     ],
     differs: [],
+    landmark: 'dark-day-1780',
   },
   {
     id: 'us-constitution',
@@ -4391,82 +4122,116 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 537.1',
-          by: 'Uriah Smith',
-          text: 'In 1787, the Constitution was framed, and ratified by the foregoing thirteen States; and on the 1st of March, 1789, it went into effect.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
+        ref: 'DAR 537.1',
+        names: 'Constitution',
+        text: 'In 1787, the Constitution was framed, and ratified by the foregoing thirteen States; and on the 1st of March, 1789, it went into effect.',
+      },
+      {
+        ref: 'DAR 538.1',
+        names: 'Article IV',
+        text: 'Article IV, sec.',
+      },
+      {
+        ref: 'DAR 564.2',
+        names: 'Constitution',
+        text: 'institutions, by means of such an amendment to the national Constitution as shall “place all Christian laws, institutions, and usages of the government on',
+      },
+      {
+        ref: 'DAR 565.6',
+        names: 'Constitution',
+        text: 'The latest politico-theological movement [italics ours] is to insert the name of the Deity in the Constitution.”',
+      },
+      {
+        ref: 'DAR 566.5',
+        names: 'Constitution',
+        text: 'the somewhat novel purpose of procuring an amendment to the Constitution of the United States recognizing the Deity, do not fairly state the case',
+      },
+      {
+        ref: 'DAR 566.6',
+        names: 'Constitution',
+        text: 'The Champlain Journal, speaking of incorporating the religious principle into the Constitution, and its effect upon the Jews, said: —',
+      },
+      {
+        ref: 'DAR 566.7',
+        names: 'Constitution',
+        text: 'the adoption of still further articles of belief, until our Constitution is but a text-book of a sect, beneath whose tyrannical sway all liberty',
+      },
+      {
+        ref: 'DAR 567.1',
+        names: 'Constitution',
+        text: 'religious cast, — a thing which the framers of our Constitution were careful to exclude from it.',
+      },
+      {
+        ref: 'DAR 567.3',
+        names: 'Constitution',
+        text: 'The attempt to make any such amendment to the Constitution would be regarded by a large minority, perhaps a majority, of our nation as',
+      },
+      {
+        ref: 'DAR 568.1',
+        names: 'Constitution',
+        text: 'Among the first bills to be presented to the United States Congress on its assembling in December, 1895, was this same religious amendment of the Constitution.',
+      },
+      {
+        ref: 'DAR 569.1',
+        names: 'Constitution',
+        text: '“Resolved, That, in view of the controlling power of the Constitution in shaping State as well as national policy, it is of immediate importance',
+      },
+      {
+        ref: 'DAR 569.5',
+        names: 'Constitution',
+        text: 'because the nation hath not said to them in the Constitution, the supreme rule for our public servants, ‘We charge you to serve us',
+      },
+      {
+        ref: 'DAR 570.1',
+        names: 'Constitution',
+        text: 'Give us in the national Constitution the simple acknowledgment of the law of God as the supreme law of nations, and all the results',
+      },
+      {
+        ref: 'DAR 573.3',
+        names: 'Constitution',
+        text: 'the two houses of Congress would stand true to the Constitution which they are sworn to maintain; for this movement means nothing less than',
+      },
+      {
+        ref: 'DAR 574.1',
+        names: 'Constitution',
+        text: 'This was legislating upon a religious question, which the Constitution expressly forbids.',
+      },
+      {
+        ref: 'DAR 575.1',
+        names: 'Bill of Rights',
+        text: 'State governments have in their constitutions, or in their adopted “Bill of Rights,” provisions guaranteeing the fullest religious liberty; and the inconsistency of legislating',
+      },
+      {
+        ref: 'SDP 244.1',
+        names: 'Constitution',
+        text: 'France had attempted to copy the Constitution of the United States, but the effect failed.',
+      },
+      {
+        ref: 'SDP 245.2',
+        names: 'Constitution',
+        text: 'of the Reformation, as seen in the adoption of the Constitution of the United States, was the result of Puritan faith and courage to',
+      },
+      {
+        ref: 'SSP 73.3',
+        names: 'Constitution',
+        text: 'The Constitution was adopted in 1789; the sun was darkened in 1780.',
+        dated: {
+          words: '1789',
+          year: {
+            year: 1789,
+            era: 'AD',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 673.2',
-          by: 'Uriah Smith',
-          text: 'queen; I shall see no sorrow; God is in the Constitution; the church is enthroned, and shall henceforth bear sway.',
-        },
-        prophecy: {
-          verse: 'Revelation 18:6',
-          symbol: 'Babylon fallen',
-          links: [],
-        },
+        ref: 'SSP 128.2',
+        names: 'Constitution',
+        text: 'of men in civil affairs,-blossomed and bore fruit in the Constitution of the United States.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 244.1',
-          by: 'S. N. Haskell',
-          text: 'France had attempted to copy the Constitution of the United States, but the effect failed.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 73.3',
-          by: 'S. N. Haskell',
-          text: 'The Constitution of the United States was the first document ever granting complete freedom of worship, and placing in the hands of the people the sole power of the government.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 128.2',
-          by: 'S. N. Haskell',
-          text: 'of men in civil affairs,-blossomed and bore fruit in the Constitution of the United States.',
-        },
-        prophecy: {
-          verse: 'Revelation 7:1',
-          symbol: 'The sealing',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 237.1',
-          by: 'S. N. Haskell',
-          text: 'The Federal Convention, which convened in Philadelphia in the year 1787, was no common meeting; for from the work done by the men who',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 237.1',
+        names: 'Federal Convention',
+        text: 'The Federal Convention, which convened in Philadelphia in the year 1787, was no common meeting; for from the work done by the men who',
       },
     ],
     context:

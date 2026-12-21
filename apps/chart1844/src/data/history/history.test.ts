@@ -1,19 +1,46 @@
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Effect, Option, Schema } from 'effect';
+import { Effect, FileSystem, Option, Path, Schema, Struct } from 'effect';
 import { describe, expect, test } from 'bun:test';
 
-import { loadSources } from '../../corpus.ts';
-import { chartElements, periods } from '../index.ts';
+import { sourcesDir } from '../../corpus.ts';
+import { paragraphsOf, quotedIn } from '../../sources.ts';
+import { chartElements, periods, works } from '../index.ts';
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
-import { lineOf, present, quoteProblems, unless } from '../lives/check.ts';
+import { lineOf, present, unless } from '../lives/check.ts';
 import { recordsByChapter } from './chapters.ts';
+import { cited, expoundedIn, meetings, namedAt, oneName, placesOf, within } from './check.ts';
 import { coverage, history, namedWriters } from './index.ts';
+import { addressOf, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
-import { HistoryRecord } from './schema.ts';
+import { HistoryRecord, Mention, Prophecy } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const sources = await Effect.runPromise(loadSources.pipe(Effect.provide(BunServices.layer)));
+const { corpus, reads } = await Effect.runPromise(
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const quoted = [
+      ...new Set(history.flatMap((record) => record.mentions.map(({ quote }) => quote.work))),
+    ];
+    const texts = yield* Effect.forEach(quoted, (work) =>
+      Effect.map(
+        fs.readFileString(path.join(sourcesDir(path), 'corpus', work + '.txt')),
+        (text) => [work, paragraphsOf(text)] as const,
+      ),
+    );
+    const reads = yield* fs
+      .readFileString(path.join(import.meta.dir, 'reads.json'))
+      .pipe(Effect.flatMap(Schema.decodeEffect(ReadPages)));
+    return { corpus: new Map(texts), reads };
+  }).pipe(Effect.provide(BunServices.layer)),
+);
+
+/** Every mention with its record, by the paragraph it quotes. */
+const byParagraph = Map.groupBy(
+  history.flatMap((record) => record.mentions.map((mention) => ({ id: record.id, mention }))),
+  ({ mention }) => mention.quote.work + ' ' + mention.quote.ref,
+);
 
 const symbolIds = new Set([
   ...chartElements.map((element) => element.id),
@@ -28,14 +55,47 @@ const plainName = (name: string) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 
+/** Every paragraph a mention quotes, by its work and refcode; a refcode of two paragraphs has two. */
+const paragraphs = Map.groupBy(
+  [...corpus].flatMap(([work, held]) =>
+    held
+      .map(({ ref, text }) => ({ at: work + ' ' + ref, text }))
+      .filter(({ at }) => byParagraph.has(at)),
+  ),
+  ({ at }) => at,
+);
+const textAt = (at: string) => (paragraphs.get(at) ?? []).map(({ text }) => text).join('');
+
+const strict = { onExcessProperty: 'error' } as const;
+const decodeProphecy = Schema.decodeExit(Prophecy, strict);
+const decodeRecord = Schema.decodeExit(
+  Schema.Struct({
+    ...HistoryRecord.fields,
+    mentions: Schema.Array(Schema.Struct(Struct.omit(Mention.fields, ['prophecy']))).check(
+      Schema.isMinLength(1),
+    ),
+  }),
+  strict,
+);
+
 describe('the records of history', () => {
   test('every record is what its schema says, with no key it does not declare', () => {
+    const passages = new Set(
+      history.flatMap((record) =>
+        record.mentions.flatMap(({ prophecy }) => Option.toArray(present(prophecy))),
+      ),
+    );
+    expect([...passages].filter((passage) => decodeProphecy(passage)._tag === 'Failure')).toEqual(
+      [],
+    );
     expect(
       history
         .filter(
           (record) =>
-            Schema.decodeExit(HistoryRecord, { onExcessProperty: 'error' })(record)._tag ===
-            'Failure',
+            decodeRecord({
+              ...record,
+              mentions: record.mentions.map(({ prophecy: _, ...words }) => words),
+            })._tag === 'Failure',
         )
         .map((record) => record.id),
     ).toEqual([]);
@@ -55,26 +115,74 @@ describe('the records of history', () => {
     expect(joined.filter((id, index) => joined.indexOf(id) !== index)).toEqual([]);
   });
 
-  test('every quotation is word for word in the committed sources', () => {
-    const byRef = new Map(
-      [...sources.byWork].map(([work, paragraphs]) => [
-        work,
-        Map.groupBy(paragraphs, (paragraph) => paragraph.ref),
-      ]),
-    );
+  test('every quotation is word for word in the committed sources, of 30 words at most and unspliced', () => {
+    expect(
+      [...byParagraph].flatMap(([at, claims]) => {
+        const held = paragraphs.get(at) ?? [];
+        if (held.length !== 1) return [at + ': no one paragraph has this refcode'];
+        const text = textAt(at);
+        return [...new Set(claims.map(({ mention }) => mention.quote.text))].flatMap((quote) => [
+          ...unless(
+            quote.trim().length > 0 && (text.includes(quote) || quotedIn(text, quote)),
+            at + ': not word for word: ' + quote,
+          ),
+          ...unless(within(quote, 30), at + ': over 30 words: ' + quote),
+          ...unless(!/\.\.\.|…/.test(quote), at + ': spliced: ' + quote),
+        ]);
+      }),
+    ).toEqual([]);
+  });
+
+  test('every mention names its record in words of its quote, not in a Scripture citation or a title', () => {
     expect(
       history.flatMap((record) =>
-        record.mentions.flatMap((mention) =>
-          quoteProblems(
-            {
-              ...sources,
-              byWork: new Map([
-                [mention.quote.work, byRef.get(mention.quote.work)?.get(mention.quote.ref) ?? []],
-              ]),
-            },
-            mention.quote,
-          ),
-        ),
+        record.mentions
+          .filter((mention) => namedAt(mention.quote.text, mention.names).length === 0)
+          .map((mention) => record.id + ' ' + mention.quote.ref + ': ' + mention.names),
+      ),
+    ).toEqual([]);
+  });
+
+  test('a citation or a title names no one, a name in the prose does', () => {
+    expect(namedAt('as Paul says in Romans 8:29, and to Titus 2:13', 'Roman')).toEqual([]);
+    expect(namedAt('as Paul says in Romans 8:29, and to Titus 2:13', 'Titus')).toEqual([]);
+    expect(namedAt('Gibbon’s Decline and Fall of the Roman Empire', 'Roman')).toEqual([]);
+    expect(namedAt('Titus, the Roman general; see Titus 2:13', 'Titus')).toEqual([
+      { from: 0, to: 5 },
+    ]);
+  });
+
+  test('the same words of a paragraph name two records only where both mentions say so', () => {
+    expect(
+      [...byParagraph].flatMap(([at, claims]) => {
+        if (claims.length === 1) return [];
+        const text = textAt(at);
+        return meetings(claims, ({ mention }) => placesOf(text, mention.names)).flatMap(
+          ([left, right]) => {
+            const one =
+              left.mention.names === right.mention.names ||
+              oneName(namedAt(text, left.mention.names), namedAt(text, right.mention.names));
+            const said =
+              (left.mention.shares ?? []).includes(right.id) &&
+              (right.mention.shares ?? []).includes(left.id);
+            return unless(!one || said, at + ': ' + left.id + ' and ' + right.id);
+          },
+        );
+      }),
+    ).toEqual([]);
+  });
+
+  test('every reference was read: its address answered with a page of its own, on the date the reference gives', () => {
+    const pages = new Map(reads.map((page) => [page.address, page]));
+    expect(
+      history.flatMap((record) =>
+        record.references.flatMap((reference) => {
+          const page = pages.get(addressOf(reference));
+          return unless(
+            page?.status === 200 && !page.disambiguation && page.read === reference.read,
+            record.id + ': ' + addressOf(reference),
+          );
+        }),
       ),
     ).toEqual([]);
   });
@@ -89,6 +197,34 @@ describe('the records of history', () => {
             record.references.some((reference) => !/https:\/\//.test(reference.source)),
         )
         .map((record) => record.id),
+    ).toEqual([]);
+  });
+
+  test('a record of the year and the name of a landmark or Bible event carries its link', () => {
+    const plainWords = (name: string) =>
+      new Set(
+        plainName(name)
+          .split(' ')
+          .filter((word) => /[a-z]{4}/.test(word) && !['battle', 'seventh'].includes(word)),
+      );
+    const linked = new Map(
+      history.flatMap((record) =>
+        Option.toArray(present(record.landmark)).map((id) => [id, record] as const),
+      ),
+    );
+    const near = (record: HistoryRecord, mark: (typeof landmarks)[number]) =>
+      Math.abs(lineOf(record.when.from) - lineOf(mark.at)) <= Number(record.when.circa) * 2 &&
+      !plainWords(record.id + ' ' + record.name).isDisjointFrom(
+        plainWords(mark.id + ' ' + mark.name),
+      );
+    expect(
+      landmarks.flatMap((mark) => {
+        const joined = linked.get(mark.id);
+        if (joined && near(joined, mark)) return [];
+        return history
+          .filter((record) => near(record, mark))
+          .map((record) => mark.id + ' stands beside ' + record.id);
+      }),
     ).toEqual([]);
   });
 
@@ -123,11 +259,60 @@ describe('the records of history', () => {
     ).toEqual([]);
   });
 
+  test('every mention expounds verses its chapter goes through', () => {
+    const { homes } = recordsByChapter(coverage, history);
+    expect(
+      homes.flatMap(({ chapter, record, mention }) =>
+        Option.toArray(present(mention.prophecy))
+          .filter(
+            (prophecy) =>
+              chapter.expounds.length > 0 && !expoundedIn(chapter.expounds, prophecy.verse),
+          )
+          .map(
+            (prophecy) =>
+              record +
+              ' ' +
+              mention.quote.ref +
+              ': ' +
+              cited(prophecy.verse) +
+              ' in ' +
+              chapter.title,
+          ),
+      ),
+    ).toEqual([]);
+  });
+
+  test.each([
+    ['PSC 157.1', 'Revelation 9:15'],
+    ['PSC 160.1', 'Revelation 11:2'],
+    ['PSC 161.1', 'Revelation 11:3'],
+    ['PSC 164.1', 'Revelation 11:7'],
+    ['PSC 166.1', 'Revelation 11:9-11'],
+    ['PSC 169.1', 'Revelation 11:13'],
+    ['PREX2 192.1', 'Revelation 9:15'],
+    ['PREX2 196.2', 'Revelation 9:15'],
+    ['DAR 600.1', 'Revelation 14:6-7'],
+    ['DAR 603.2', 'Revelation 14:8'],
+    ['DAR 619.1', 'Revelation 14:8'],
+    ['DAR 625.2', 'Revelation 14:9-12'],
+  ])('%s expounds %s', (ref, verse) => {
+    expect([
+      ...new Set(
+        [...byParagraph.values()]
+          .flat()
+          .filter(({ mention }) => mention.quote.ref === ref)
+          .flatMap(({ mention }) => Option.toArray(present(mention.prophecy)))
+          .map((prophecy) => cited(prophecy.verse)),
+      ),
+    ]).toEqual([verse]);
+  });
+
   test('every writer James White names says where his work was found or that it is unfound, and what was mined is a work of the data', () => {
     const workIds = new Set(historyWorks.map((work) => work.id));
+    const mined = new Set(works.map((work) => work.id));
     expect(
       namedWriters.flatMap((writer) =>
-        writer.mined.filter((id) => !workIds.has(id) && !sources.byWork.has(id)),
+        writer.mined.filter((id) => !workIds.has(id) && !mined.has(id)),
       ),
     ).toEqual([]);
     expect(

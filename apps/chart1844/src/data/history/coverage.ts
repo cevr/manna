@@ -8,6 +8,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 1.1',
     to: 'DAR 17.30',
     paragraphs: 188,
+    expounds: [],
   },
   {
     work: 'dar',
@@ -15,6 +16,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 21.1',
     to: 'DAR 23.2',
     paragraphs: 7,
+    expounds: [],
   },
   {
     work: 'dar',
@@ -22,6 +24,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 24.1',
     to: 'DAR 31.2',
     paragraphs: 25,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 1 }],
   },
   {
     work: 'dar',
@@ -29,6 +32,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 32.1',
     to: 'DAR 76.3',
     paragraphs: 126,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 2 }],
   },
   {
     work: 'dar',
@@ -36,6 +40,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 78.1',
     to: 'DAR 84.2',
     paragraphs: 19,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 3 }],
   },
   {
     work: 'dar',
@@ -43,6 +48,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 85.1',
     to: 'DAR 92.4',
     paragraphs: 23,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 4 }],
   },
   {
     work: 'dar',
@@ -50,6 +56,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 94.1',
     to: 'DAR 105.2',
     paragraphs: 28,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 5 }],
   },
   {
     work: 'dar',
@@ -57,6 +64,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 106.1',
     to: 'DAR 112.1',
     paragraphs: 17,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 6 }],
   },
   {
     work: 'dar',
@@ -64,6 +72,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 113.1',
     to: 'DAR 144.1',
     paragraphs: 93,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 7 }],
   },
   {
     work: 'dar',
@@ -71,6 +80,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 145.1',
     to: 'DAR 182.5',
     paragraphs: 108,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 8 }],
   },
   {
     work: 'dar',
@@ -78,6 +88,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 183.1',
     to: 'DAR 212.4',
     paragraphs: 77,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 9 }],
   },
   {
     work: 'dar',
@@ -85,6 +96,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 213.1',
     to: 'DAR 221.1',
     paragraphs: 26,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 10 }],
   },
   {
     work: 'dar',
@@ -92,6 +104,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 222.1',
     to: 'DAR 292.3',
     paragraphs: 257,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
   },
   {
     work: 'dar',
@@ -99,6 +112,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 293.1',
     to: 'DAR 317.2',
     paragraphs: 77,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 12 }],
   },
   {
     work: 'dar',
@@ -106,6 +120,8 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 321.1',
     to: 'DAR 321.2',
     paragraphs: 2,
+    none: 'Two paragraphs on the name of the book, its author and its symbols; they name no person, power or event of history.',
+    expounds: [],
   },
   {
     work: 'dar',
@@ -113,6 +129,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 323.1',
     to: 'DAR 344.1',
     paragraphs: 64,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 1 }],
   },
   {
     work: 'dar',
@@ -120,6 +137,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 345.1',
     to: 'DAR 362.1',
     paragraphs: 56,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 2 }],
   },
   {
     work: 'dar',
@@ -127,6 +145,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 363.1',
     to: 'DAR 383.13',
     paragraphs: 64,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 3 }],
   },
   {
     work: 'dar',
@@ -134,6 +153,8 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 384.1',
     to: 'DAR 390.4',
     paragraphs: 23,
+    none: 'The throne in heaven, the twenty-four elders and the four living creatures; the only names outside the Bible are those of commentators.',
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 4 }],
   },
   {
     work: 'dar',
@@ -141,6 +162,8 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 391.1',
     to: 'DAR 401.2',
     paragraphs: 34,
+    none: 'The sealed book and the Lamb; the only names outside the Bible are those of commentators.',
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 5 }],
   },
   {
     work: 'dar',
@@ -148,6 +171,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 402.1',
     to: 'DAR 434.18',
     paragraphs: 141,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 6 }],
   },
   {
     work: 'dar',
@@ -155,6 +179,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 435.1',
     to: 'DAR 451.2',
     paragraphs: 44,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 7 }],
   },
   {
     work: 'dar',
@@ -162,6 +187,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 452.1',
     to: 'DAR 468.2',
     paragraphs: 62,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 8 }],
   },
   {
     work: 'dar',
@@ -169,6 +195,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 469.1',
     to: 'DAR 487.4',
     paragraphs: 79,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 9 }],
   },
   {
     work: 'dar',
@@ -176,6 +203,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 488.1',
     to: 'DAR 496.2',
     paragraphs: 21,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 10 }],
   },
   {
     work: 'dar',
@@ -183,6 +211,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 497.1',
     to: 'DAR 508.1',
     paragraphs: 44,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 11 }],
   },
   {
     work: 'dar',
@@ -190,6 +219,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 509.1',
     to: 'DAR 519.3',
     paragraphs: 37,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 12 }],
   },
   {
     work: 'dar',
@@ -197,6 +227,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 520.1',
     to: 'DAR 581.1',
     paragraphs: 239,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 13 }],
   },
   {
     work: 'dar',
@@ -204,6 +235,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 582.1',
     to: 'DAR 637.1',
     paragraphs: 178,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 14 }],
   },
   {
     work: 'dar',
@@ -212,6 +244,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'DAR 640.1',
     paragraphs: 5,
     none: 'The chapter introduces the seven last plagues and the song of the victors on the sea of glass; it names no person, power or event of history.',
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 15 }],
   },
   {
     work: 'dar',
@@ -219,6 +252,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 641.1',
     to: 'DAR 656.3',
     paragraphs: 64,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 16 }],
   },
   {
     work: 'dar',
@@ -226,6 +260,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 657.1',
     to: 'DAR 662.1',
     paragraphs: 17,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 17 }],
   },
   {
     work: 'dar',
@@ -233,6 +268,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 663.1',
     to: 'DAR 679.2',
     paragraphs: 49,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 18 }],
   },
   {
     work: 'dar',
@@ -240,6 +276,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 680.1',
     to: 'DAR 686.3',
     paragraphs: 17,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 19 }],
   },
   {
     work: 'dar',
@@ -247,6 +284,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 687.1',
     to: 'DAR 701.3',
     paragraphs: 45,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 20 }],
   },
   {
     work: 'dar',
@@ -254,6 +292,8 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 702.1',
     to: 'DAR 715.4',
     paragraphs: 56,
+    none: 'The new heaven, the new earth and the city; the only names outside the Bible are those of writers on the words of the text.',
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 21 }],
   },
   {
     work: 'dar',
@@ -261,6 +301,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 716.1',
     to: 'DAR 727.2',
     paragraphs: 41,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 22 }],
   },
   {
     work: 'dar',
@@ -268,6 +309,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 729.1',
     to: 'DAR 744.1',
     paragraphs: 65,
+    expounds: [],
   },
   {
     work: 'dar',
@@ -276,6 +318,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'DAR 747.43',
     paragraphs: 231,
     none: 'An index of the authors quoted; a list of names and pages, no prose.',
+    expounds: [],
   },
   {
     work: 'dar',
@@ -284,6 +327,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'DAR 751.113',
     paragraphs: 421,
     none: 'An index of the Scripture texts; a list of references and pages, no prose.',
+    expounds: [],
   },
   {
     work: 'dar',
@@ -292,6 +336,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'DAR 757.43',
     paragraphs: 339,
     none: 'A subject index; a list of headings and pages, no prose.',
+    expounds: [],
   },
   {
     work: 'sdp',
@@ -299,6 +344,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 3.1',
     to: 'SDP 12.2',
     paragraphs: 24,
+    expounds: [],
   },
   {
     work: 'sdp',
@@ -306,6 +352,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 13.1',
     to: 'SDP 27.1',
     paragraphs: 37,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 1 }],
   },
   {
     work: 'sdp',
@@ -313,6 +360,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 28.1',
     to: 'SDP 38.2',
     paragraphs: 30,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 2 }],
   },
   {
     work: 'sdp',
@@ -320,6 +368,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 39.1',
     to: 'SDP 49.1',
     paragraphs: 28,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 3 }],
   },
   {
     work: 'sdp',
@@ -327,6 +376,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 50.1',
     to: 'SDP 58.3',
     paragraphs: 21,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 4 }],
   },
   {
     work: 'sdp',
@@ -334,6 +384,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 60.1',
     to: 'SDP 67.3',
     paragraphs: 20,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 5 }],
   },
   {
     work: 'sdp',
@@ -341,6 +392,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 68.1',
     to: 'SDP 76.2',
     paragraphs: 24,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 5 }],
   },
   {
     work: 'sdp',
@@ -348,6 +400,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 77.1',
     to: 'SDP 87.3',
     paragraphs: 27,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 6 }],
   },
   {
     work: 'sdp',
@@ -355,6 +408,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 88.1',
     to: 'SDP 102.2',
     paragraphs: 32,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 7 }],
   },
   {
     work: 'sdp',
@@ -362,6 +416,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 104.1',
     to: 'SDP 116.2',
     paragraphs: 28,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 8 }],
   },
   {
     work: 'sdp',
@@ -369,6 +424,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 118.1',
     to: 'SDP 133.3',
     paragraphs: 36,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 9 }],
   },
   {
     work: 'sdp',
@@ -376,6 +432,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 134.1',
     to: 'SDP 152.4',
     paragraphs: 56,
+    expounds: [{ precision: 'verse', book: 'Daniel', chapter: 8, verse: 14 }],
   },
   {
     work: 'sdp',
@@ -383,6 +440,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 154.1',
     to: 'SDP 160.1',
     paragraphs: 16,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 10 }],
   },
   {
     work: 'sdp',
@@ -390,6 +448,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 161.1',
     to: 'SDP 178.2',
     paragraphs: 46,
+    expounds: [{ precision: 'range', book: 'Daniel', chapter: 11, from: 1, to: 2 }],
   },
   {
     work: 'sdp',
@@ -397,6 +456,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 179.1',
     to: 'SDP 199.1',
     paragraphs: 42,
+    expounds: [{ precision: 'range', book: 'Daniel', chapter: 11, from: 1, to: 14 }],
   },
   {
     work: 'sdp',
@@ -404,6 +464,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 200.1',
     to: 'SDP 217.1',
     paragraphs: 46,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
   },
   {
     work: 'sdp',
@@ -411,6 +472,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 218.1',
     to: 'SDP 234.1',
     paragraphs: 37,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
   },
   {
     work: 'sdp',
@@ -418,6 +480,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 235.1',
     to: 'SDP 248.2',
     paragraphs: 34,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 11 }],
   },
   {
     work: 'sdp',
@@ -425,6 +488,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 250.1',
     to: 'SDP 265.1',
     paragraphs: 40,
+    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 12 }],
   },
   {
     work: 'sdp',
@@ -433,6 +497,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'SDP 276.1',
     paragraphs: 29,
     none: 'A subject index; a list of headings and pages, no prose.',
+    expounds: [],
   },
   {
     work: 'ssp',
@@ -440,6 +505,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 3.1',
     to: 'SSP 9.8',
     paragraphs: 24,
+    expounds: [],
   },
   {
     work: 'ssp',
@@ -447,6 +513,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 11.1',
     to: 'SSP 27.4',
     paragraphs: 36,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 1 }],
   },
   {
     work: 'ssp',
@@ -454,6 +521,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 28.1',
     to: 'SSP 38.1',
     paragraphs: 17,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 1 }],
   },
   {
     work: 'ssp',
@@ -461,6 +529,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 39.1',
     to: 'SSP 69.1',
     paragraphs: 40,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 2 }],
   },
   {
     work: 'ssp',
@@ -468,6 +537,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 70.1',
     to: 'SSP 90.2',
     paragraphs: 29,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 3 }],
   },
   {
     work: 'ssp',
@@ -475,6 +545,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 92.1',
     to: 'SSP 100.1',
     paragraphs: 12,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 4 }],
   },
   {
     work: 'ssp',
@@ -482,6 +553,8 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 101.1',
     to: 'SSP 108.2',
     paragraphs: 11,
+    none: 'The sealed book and the Lamb; it names no person, power or event of history.',
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 5 }],
   },
   {
     work: 'ssp',
@@ -489,6 +562,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 109.1',
     to: 'SSP 126.2',
     paragraphs: 26,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 6 }],
   },
   {
     work: 'ssp',
@@ -496,6 +570,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 127.1',
     to: 'SSP 141.1',
     paragraphs: 14,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 7 }],
   },
   {
     work: 'ssp',
@@ -503,6 +578,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 142.1',
     to: 'SSP 160.3',
     paragraphs: 28,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 8 }],
   },
   {
     work: 'ssp',
@@ -510,6 +586,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 161.1',
     to: 'SSP 179.3',
     paragraphs: 27,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 9 }],
   },
   {
     work: 'ssp',
@@ -517,6 +594,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 180.1',
     to: 'SSP 190.2',
     paragraphs: 13,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 10 }],
   },
   {
     work: 'ssp',
@@ -524,6 +602,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 191.1',
     to: 'SSP 208.2',
     paragraphs: 29,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 11 }],
   },
   {
     work: 'ssp',
@@ -531,6 +610,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 209.1',
     to: 'SSP 223.2',
     paragraphs: 25,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 12 }],
   },
   {
     work: 'ssp',
@@ -538,6 +618,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 224.1',
     to: 'SSP 244.3',
     paragraphs: 36,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 13 }],
   },
   {
     work: 'ssp',
@@ -545,6 +626,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 246.1',
     to: 'SSP 265.1',
     paragraphs: 28,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 14 }],
   },
   {
     work: 'ssp',
@@ -552,6 +634,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 266.1',
     to: 'SSP 271.2',
     paragraphs: 11,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 15 }],
   },
   {
     work: 'ssp',
@@ -559,6 +642,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 273.1',
     to: 'SSP 288.5',
     paragraphs: 31,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 16 }],
   },
   {
     work: 'ssp',
@@ -566,6 +650,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 289.1',
     to: 'SSP 299.1',
     paragraphs: 15,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 17 }],
   },
   {
     work: 'ssp',
@@ -573,6 +658,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 300.1',
     to: 'SSP 313.2',
     paragraphs: 29,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 18 }],
   },
   {
     work: 'ssp',
@@ -580,6 +666,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 314.1',
     to: 'SSP 323.2',
     paragraphs: 19,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 19 }],
   },
   {
     work: 'ssp',
@@ -587,6 +674,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 324.1',
     to: 'SSP 336.1',
     paragraphs: 18,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 20 }],
   },
   {
     work: 'ssp',
@@ -594,6 +682,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 338.1',
     to: 'SSP 348.3',
     paragraphs: 21,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 21 }],
   },
   {
     work: 'ssp',
@@ -601,6 +690,8 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 349.1',
     to: 'SSP 362.2',
     paragraphs: 24,
+    none: 'The river and the tree of life and the last words of the book; it names 1844 only as the end of the prophetic days.',
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 22 }],
   },
   {
     work: 'ssp',
@@ -608,12 +699,15 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSP 363.1',
     to: 'SSP 371.2',
     paragraphs: 16,
+    none: 'The sanctuary and its cleansing; it names 1844 only as the end of the prophetic days.',
+    expounds: [{ precision: 'verse', book: 'Daniel', chapter: 8, verse: 14 }],
   },
   {
     work: 'ssp',
     title: 'SSP questions for study',
     paragraphs: 782,
     none: "The questions after each chapter ask about that chapter's text and name nothing it does not; they are read with their chapters.",
+    expounds: [],
   },
   {
     work: 'ssp',
@@ -622,6 +716,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'SSP 412.13',
     paragraphs: 25,
     none: 'A subject index; a list of headings and pages, no prose.',
+    expounds: [],
   },
   {
     work: 'sstr',
@@ -629,6 +724,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSTR 1.1',
     to: 'SSTR 29.1',
     paragraphs: 73,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 8 }],
   },
   {
     work: 'sstr',
@@ -636,6 +732,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSTR 30.1',
     to: 'SSTR 49.5',
     paragraphs: 67,
+    expounds: [
+      { precision: 'verse', book: 'Revelation', chapter: 8, verse: 13 },
+      { precision: 'range', book: 'Revelation', chapter: 9, from: 1, to: 12 },
+    ],
   },
   {
     work: 'sstr',
@@ -643,6 +743,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSTR 50.1',
     to: 'SSTR 66.4',
     paragraphs: 61,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 9, from: 12, to: 21 }],
   },
   {
     work: 'sstr',
@@ -650,6 +751,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SSTR 67.1',
     to: 'SSTR 68.2',
     paragraphs: 8,
+    expounds: [
+      { precision: 'range', book: 'Revelation', chapter: 9, from: 12, to: 21 },
+      { precision: 'range', book: 'Revelation', chapter: 11, from: 14, to: 19 },
+    ],
   },
   {
     work: 'prex2',
@@ -657,6 +762,11 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'PREX2 132.1',
     to: 'PREX2 199.2',
     paragraphs: 203,
+    expounds: [
+      { precision: 'chapter', book: 'Revelation', chapter: 8 },
+      { precision: 'chapter', book: 'Revelation', chapter: 9 },
+      { precision: 'range', book: 'Revelation', chapter: 11, from: 14, to: 19 },
+    ],
   },
   {
     work: 'review-1860',
@@ -664,6 +774,11 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'ARSH May 29,  1860, page 4.36',
     to: '1687.158',
     paragraphs: 7,
+    expounds: [
+      { precision: 'range', book: 'Revelation', chapter: 8, from: 7, to: 13 },
+      { precision: 'chapter', book: 'Revelation', chapter: 9 },
+      { precision: 'range', book: 'Revelation', chapter: 11, from: 14, to: 19 },
+    ],
   },
   {
     work: 'review-1864',
@@ -671,6 +786,11 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'ARSH February 9,  1864, page 83.15',
     to: 'ARSH February 9,  1864, page 83.21',
     paragraphs: 7,
+    expounds: [
+      { precision: 'chapter', book: 'Revelation', chapter: 8 },
+      { precision: 'chapter', book: 'Revelation', chapter: 9 },
+      { precision: 'range', book: 'Revelation', chapter: 11, from: 14, to: 19 },
+    ],
   },
   {
     work: 'review-1866',
@@ -679,6 +799,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     to: 'ARSH April 10,  1866, page 152.8',
     paragraphs: 1,
     none: "A publisher's notice of the revised tract, signed J. M. A.; it names no history.",
+    expounds: [],
   },
   {
     work: 'mwv2',
@@ -686,6 +807,12 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'MWV2 115.1',
     to: 'MWV2 125.1',
     paragraphs: 27,
+    expounds: [
+      { precision: 'verse', book: 'Revelation', chapter: 8, verse: 13 },
+      { precision: 'chapter', book: 'Revelation', chapter: 9 },
+      { precision: 'range', book: 'Revelation', chapter: 10, from: 5, to: 7 },
+      { precision: 'range', book: 'Revelation', chapter: 11, from: 14, to: 15 },
+    ],
   },
   {
     work: 'psc',
@@ -693,6 +820,12 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'PSC 146.1',
     to: 'PSC 171.3',
     paragraphs: 37,
+    expounds: [
+      { precision: 'chapter', book: 'Revelation', chapter: 8 },
+      { precision: 'chapter', book: 'Revelation', chapter: 9 },
+      { precision: 'chapter', book: 'Revelation', chapter: 10 },
+      { precision: 'chapter', book: 'Revelation', chapter: 11 },
+    ],
   },
   {
     work: 'apec',
@@ -700,6 +833,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'APEC 111.1',
     to: 'APEC 124.7',
     paragraphs: 51,
+    expounds: [
+      { precision: 'chapter', book: 'Revelation', chapter: 9 },
+      { precision: 'range', book: 'Revelation', chapter: 11, from: 14, to: 19 },
+    ],
   },
   {
     work: 'signs-1840',
@@ -707,6 +844,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'HST August 1,  1840, page 70.1',
     to: 'HST August 1,  1840, page 70.14',
     paragraphs: 14,
+    expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 9 }],
   },
   {
     work: 'keith-signs',
@@ -714,27 +852,31 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SOT1 219.6',
     to: 'SOT1 236.6',
     paragraphs: 56,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 8, from: 1, to: 7 }],
   },
   {
     work: 'keith-signs',
     title: 'SOT1 chapter XV: the second trumpet',
     from: 'SOT1 237.3',
-    to: 'SOT1 245.5',
-    paragraphs: 40,
+    to: 'SOT1 244.3',
+    paragraphs: 34,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 8, from: 8, to: 9 }],
   },
   {
     work: 'keith-signs',
     title: 'SOT1 chapter XVI: the third trumpet',
-    from: 'SOT1 246.2',
-    to: 'SOT1 256.7',
-    paragraphs: 41,
+    from: 'SOT1 244.5',
+    to: 'SOT1 257.2',
+    paragraphs: 48,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 8, from: 10, to: 11 }],
   },
   {
     work: 'keith-signs',
     title: 'SOT1 chapter XVII: the fourth trumpet',
-    from: 'SOT1 257.2',
+    from: 'SOT1 257.4',
     to: 'SOT1 271.2',
-    paragraphs: 40,
+    paragraphs: 39,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 8, from: 12, to: 13 }],
   },
   {
     work: 'keith-signs',
@@ -742,6 +884,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SOT1 272.1',
     to: 'SOT1 301.3',
     paragraphs: 106,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 9, from: 1, to: 11 }],
   },
   {
     work: 'keith-signs',
@@ -749,6 +892,7 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SOT1 302.3',
     to: 'SOT1 363.3',
     paragraphs: 209,
+    expounds: [{ precision: 'range', book: 'Revelation', chapter: 9, from: 12, to: 21 }],
   },
 ];
 

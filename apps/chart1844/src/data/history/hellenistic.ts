@@ -1,7 +1,7 @@
-import type { HistoryRecord } from './schema.ts';
+import type { NamedRecord } from './schema.ts';
 
 /** The records of history from Alexander to Actium: Grecia, the Seleucids and Ptolemies, and the rise of Rome. */
-export const hellenistic: ReadonlyArray<HistoryRecord> = [
+export const hellenistic: ReadonlyArray<NamedRecord> = [
   {
     id: 'bessus',
     name: 'Bessus and Nabarzanes',
@@ -19,17 +19,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 54.3',
-          by: 'Uriah Smith',
-          text: 'At length two traitors, Bessus and Nabarzanes, seized the unfortunate prince, shut him up in a close cart, and fled with him as their prisoner toward Bactria.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:39',
-          symbol: 'The breast of silver and the belly of brass',
-          links: ['image-media-persia', 'image-grecia'],
-        },
+        ref: 'DAR 54.3',
+        names: 'Bessus',
+        text: 'At length two traitors, Bessus and Nabarzanes, seized the unfortunate prince, shut him up in a close cart, and fled with him as their prisoner toward Bactria.',
       },
     ],
     context:
@@ -67,30 +59,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 52.2',
-          by: 'Uriah Smith',
-          text: 'subdued all the East from the AEgean Sea to the River Indus, and thus erected the most extensive 53 empire that up to that',
-        },
-        prophecy: {
-          verse: 'Daniel 2:39',
-          symbol: 'The breast of silver and the belly of brass',
-          links: ['image-media-persia', 'image-grecia'],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 286.4',
-          by: 'Alexander Keith',
-          text: 'in the career of victory to the banks of the Indus and the summit of the Pyrenees; when they had repeatedly tried the edge',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'DAR 55.2',
+        names: 'campaign into India',
+        text: 'He entered upon a pompous campaign into India, because, according to Grecian fable, Bacchus and Hercules, two sons of Jupiter, whose son he also',
       },
     ],
     context:
@@ -122,30 +93,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 147.3',
-          by: 'Uriah Smith',
-          text: 'It is also very remarkable that Alexander’s son by Roxana was named Alexander AEgus, or the son of the goat; and some of Alexander’s',
-        },
-        prophecy: {
-          verse: 'Daniel 8:5',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
+        ref: 'DAR 147.3',
+        names: 'Alexander’s son',
+        text: 'It is also very remarkable that Alexander’s son by Roxana was named Alexander AEgus, or the son of the goat; and some of Alexander’s',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 150.1',
-          by: 'Uriah Smith',
-          text: 'By him, and Alexander’s infant sons, Alexander AEgus and Hercules, the name and show of the Macedonian empire were for a time sustained; but',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
+        ref: 'DAR 150.1',
+        names: 'Alexander AEgus',
+        text: 'By him, and Alexander’s infant sons, Alexander AEgus and Hercules, the name and show of the Macedonian empire were for a time sustained; but',
       },
     ],
     context:
@@ -180,30 +135,38 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 273.3',
-          by: 'Uriah Smith',
-          text: 'for these powers other than those which shortly after the death of Alexander, constituted respectively the southern and northern divisions of his empire.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
+        ref: 'DAR 55.2',
+        names: 'B. C. 323',
+        text: 'which he died eleven days later, in May or June, B. C. 323, while yet he stood only at the threshold of mature life',
+        dated: {
+          words: 'B. C. 323',
+          year: {
+            year: 323,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 185.2',
-          by: 'S. N. Haskell',
-          text: 'It was while in Babylon, directing affairs in that ancient Eastern capital, that Alexander died, probably as a result of intemperance and excess.',
+        ref: 'DAR 223.2',
+        names: 'B. C. 323',
+        text: 'His will led him, B. C. 323, into a drunken debauch, as the result of which he died as the fool dieth; and his',
+        dated: {
+          words: 'B. C. 323',
+          year: {
+            year: 323,
+            era: 'BC',
+          },
         },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+      },
+      {
+        ref: 'DAR 273.3',
+        names: 'death of Alexander',
+        text: 'for these powers other than those which shortly after the death of Alexander, constituted respectively the southern and northern divisions of his empire.',
+      },
+      {
+        ref: 'SDP 185.2',
+        names: 'Alexander died',
+        text: 'It was while in Babylon, directing affairs in that ancient Eastern capital, that Alexander died, probably as a result of intemperance and excess.',
       },
     ],
     context:
@@ -218,387 +181,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [],
     landmark: 'alexander-dies',
-  },
-  {
-    id: 'diadochi-division',
-    name: "The division of Alexander's empire (Ipsus)",
-    kind: 'other',
-    when: {
-      from: {
-        year: 323,
-        era: 'BC',
-      },
-      to: {
-        year: 301,
-        era: 'BC',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 59.1',
-          by: 'Uriah Smith',
-          text: 'four heads of the leopard of chapter 7, and the four horns of the goat of chapter 8.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:41',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 117.3',
-          by: 'Uriah Smith',
-          text: 'Cassander had Macedon and Greece in the west; Lysimachus had Thrace and the parts of Asia on the Hellespont and Bosporus in the north',
-        },
-        prophecy: {
-          verse: 'Daniel 7:6',
-          symbol: 'The leopard with four wings and four heads',
-          links: ['beast-leopard'],
-        },
-        cites: 'Rollin',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 149.3',
-          by: 'Uriah Smith',
-          text: 'the great horn was broken; and for it came up four notable ones toward the four winds of heaven.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 151.3',
-          by: 'Uriah Smith',
-          text: 'The little horn came out of one of the four horns of the goat.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 180.2',
-          by: 'Uriah Smith',
-          text: 'Now that being broken, whereas four stood up for it, four kingdoms shall stand up out of the nation, but not in his power.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:20',
-          symbol: 'The ram with two horns',
-          links: ['ram'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 223.1',
-          by: 'Uriah Smith',
-          text: 'stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity, nor according',
-        },
-        prophecy: {
-          verse: 'Daniel 11:3',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 224.2',
-          by: 'Uriah Smith',
-          text: 'Alexander’s empire was divided, the different portions lay toward the four winds of heaven, west, north, east, and south; these divisions of course to',
-        },
-        prophecy: {
-          verse: 'Daniel 11:5',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 480.1',
-          by: 'Uriah Smith',
-          text: 'And the sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God, 14.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:12',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 532.2',
-          by: 'Uriah Smith',
-          text: 'The four parts of the great image of Daniel 2 represent four kingdoms, — Babylon, or Chaldea, Medo-Persia, Greece, and Rome.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 726.3',
-          by: 'Uriah Smith',
-          text: 'his angels, Gather together unto me my elect from the four winds of heaven.',
-        },
-        prophecy: {
-          verse: 'Revelation 22:20',
-          symbol: 'The river and tree of life',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 89.2',
-          by: 'S. N. Haskell',
-          text: '90 Daniel seven by the four winds of heaven which strove upon the great sea.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:1',
-          symbol: 'The four beasts',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 92.1',
-          by: 'S. N. Haskell',
-          text: 'It also had four heads, which symbolized the division of Alexander’s empire after his death, when his four generals took his kingdom and dominion was given to them.',
-        },
-        prophecy: {
-          verse: 'Daniel 7',
-          symbol: 'The four beasts',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 92.3',
-          by: 'S. N. Haskell',
-          text: 'stand up, his kingdom shall be broken, and shall be divided toward the four winds of heaven; and not to his posterity, nor according',
-        },
-        prophecy: {
-          verse: 'Daniel 7:6',
-          symbol: 'The leopard with four wings and four heads',
-          links: ['beast-leopard'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 108.4',
-          by: 'S. N. Haskell',
-          text: '“When he was strong, the great horn was broken, and for it came up four notable ones toward the four winds of heaven.”',
-        },
-        prophecy: {
-          verse: 'Daniel 8',
-          symbol: 'The ram, the he-goat and the little horn',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 114.3',
-          by: 'S. N. Haskell',
-          text: 'Now that being broken, whereas four stood up for it, four kingdoms shall stand up out of the nation, but not in his power.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:13',
-          symbol: 'The 2300 days and the sanctuary cleansed',
-          links: ['twenty-three-hundred', '2300-miller', '2300-snow'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 179.3',
-          by: 'S. N. Haskell',
-          text: '180 of the four kingdoms, Babylon, Medo-Persia, Greece, and Rome.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:14',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.1',
-          by: 'S. N. Haskell',
-          text: 'should hold Egypt; Seleucus should take Syria and the east; Lysimachus had Thrace and Asia Minor, and Cassander was located in Greece.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.2',
-          by: 'S. N. Haskell',
-          text: 'In 281 B. C., after intrigues too numerous to mention, Seleucus met Lysimachus and slew him in battle.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:4',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 172.2',
-          by: 'S. N. Haskell',
-          text: 'of the sixth trumpet a voice was heard from the four horns of the altar,-the altar before which Christ offers the prayers of saints,-saying',
-        },
-        prophecy: {
-          verse: 'Revelation 9:12',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 50.2',
-          by: 'James White',
-          text: 'Verse 13: “And the sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God.”',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 50.5',
-          by: 'James White',
-          text: 'This command came from the four horns of the golden alter which is before God.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:15',
-          symbol: 'An hour, a day, a month and a year',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 181.3',
-          by: 'Josiah Litch',
-          text: 'Verse 13: “And the sixth angel sounded, and I heard a voice, from the four horns of the golden altar which is before God.”',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 182.1',
-          by: 'Josiah Litch',
-          text: 'This command came from the four horns of the golden altar which is before God.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:15',
-          symbol: 'An hour, a day, a month and a year',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'mwv2',
-          ref: 'MWV2 120.2',
-          by: 'William Miller',
-          text: 'sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God,” 14th verse, “Saying to',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'psc',
-          ref: 'PSC 155.1',
-          by: 'Josiah Litch',
-          text: 'The sixth trumpet sounded; and a voice from the four horns of the golden altar which is before God, said to the sixth angel',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-      {
-        quote: {
-          work: 'apec',
-          ref: 'APEC 115.2',
-          by: 'Josiah Litch',
-          text: 'sixth angel sounded, and I heard a voice from the four horns of the golden altar which is before God, saying to the sixth',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
-      },
-    ],
-    context:
-      "After Alexander's death in 323 BC his generals, the Diadochi, fought for his empire for over twenty years. At Ipsus in Phrygia in 301 BC Seleucus, Lysimachus and Cassander defeated Antigonus, who died there, and his lands were shared out. The empire was then held in four main parts: Cassander had Macedon and Greece, Lysimachus Thrace and much of Asia Minor, Seleucus Syria and the East, and Ptolemy Egypt. Within twenty years Lysimachus's kingdom was absorbed, leaving three great Hellenistic monarchies.",
-    references: [
-      {
-        title: 'Diadochi',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Diadochi',
-        read: '2026-12-21',
-        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
-      },
-      {
-        title: 'Battle of Ipsus',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Ipsus',
-        read: '2026-12-21',
-        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
-      },
-      {
-        title: 'Battle of Ipsus',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Ipsus',
-        read: '2026-12-21',
-        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
-      },
-    ],
-    differs: [],
-    landmark: 'four-kingdoms-301',
   },
   {
     id: 'philip-arrhidaeus',
@@ -617,17 +199,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 150.1',
-          by: 'Uriah Smith',
-          text: 'It was finally agreed, after a seven days’ contest, that his natural brother, Philip Aridaeus, should be declared king.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
+        ref: 'DAR 150.1',
+        names: 'Philip Aridaeus',
+        text: 'It was finally agreed, after a seven days’ contest, that his natural brother, Philip Aridaeus, should be declared king.',
       },
     ],
     context:
@@ -641,6 +215,123 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       },
     ],
     differs: [],
+  },
+  {
+    id: 'diadochi-division',
+    name: "The division of Alexander's empire (Ipsus)",
+    kind: 'other',
+    when: {
+      from: {
+        year: 323,
+        era: 'BC',
+      },
+      to: {
+        year: 301,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 59.1',
+        names: 'four horns',
+        text: 'four heads of the leopard of chapter 7, and the four horns of the goat of chapter 8.',
+      },
+      {
+        ref: 'DAR 64.2',
+        names: 'four horns',
+        text: 'The division of the Grecian kingdom, denoted by the four horns of the goat and the four heads of the leopard, dates back to',
+      },
+      {
+        ref: 'DAR 117.3',
+        names: 'Cassander',
+        text: 'Cassander had Macedon and Greece in the west; Lysimachus had Thrace and the parts of Asia on the Hellespont and Bosporus in the north',
+        cites: 'Rollin',
+      },
+      {
+        ref: 'DAR 117.4',
+        names: 'four horns',
+        text: 'The leopard had four heads, the rough goat four horns, the kingdom was to have four divisions; and thus it was.',
+      },
+      {
+        ref: 'DAR 150.1',
+        names: 'four winds of heaven',
+        text: 'for four notable horns were to come up toward the four winds of heaven in place of the great horn that was broken.',
+      },
+      {
+        ref: 'DAR 151.3',
+        names: 'four horns',
+        text: 'The little horn came out of one of the four horns of the goat.',
+      },
+      {
+        ref: 'DAR 180.3',
+        names: 'four horns',
+        text: 'by the second phase of the goat, when it had four horns which came up in the place of the first, which was broken.',
+      },
+      {
+        ref: 'DAR 223.2',
+        names: 'Cassander',
+        text: 'The kingdom was rent into four divisions, and taken possession of by Alexander’s four ablest, or perhaps most ambitious and unprincipled generals, — Cassander, Lysimachus, Seleucus, and Ptolemy.',
+      },
+      {
+        ref: 'DAR 224.2',
+        names: 'four winds of heaven',
+        text: 'Alexander’s empire was divided, the different portions lay toward the four winds of heaven, west, north, east, and south; these divisions of course to',
+      },
+      {
+        ref: 'DAR 225.1',
+        names: 'Cassander',
+        text: 'Cassander was very soon conquered by Lysimachus, and his kingdom, Greece and Macedon, annexed to Thrace.',
+      },
+      {
+        ref: 'SDP 92.1',
+        names: 'four generals',
+        text: 'It also had four heads, which symbolized the division of Alexander’s empire after his death, when his four generals took his kingdom and dominion was given to them.',
+      },
+      {
+        ref: 'SDP 108.4',
+        names: 'four notable ones',
+        text: '“When he was strong, the great horn was broken, and for it came up four notable ones toward the four winds of heaven.”',
+      },
+      {
+        ref: 'SDP 109.1',
+        names: 'Lysimachus',
+        text: 'Ptolemy had Egypt to the south; Seleucus took Syria and the eastern division; Lysimachus had Asia Minor and territory to the north; while Cassander had Greece or the western division.',
+      },
+      {
+        ref: 'SDP 179.3',
+        names: 'four kingdoms',
+        text: '180 of the four kingdoms, Babylon, Medo-Persia, Greece, and Rome.',
+      },
+      {
+        ref: 'SDP 188.1',
+        names: 'Lysimachus',
+        text: 'should hold Egypt; Seleucus should take Syria and the east; Lysimachus had Thrace and Asia Minor, and Cassander was located in Greece.',
+      },
+      {
+        ref: 'SDP 188.2',
+        names: 'Lysimachus',
+        text: 'In 281 B. C., after intrigues too numerous to mention, Seleucus met Lysimachus and slew him in battle.',
+      },
+    ],
+    context:
+      "After Alexander's death in 323 BC his generals, the Diadochi, fought for his empire for over twenty years. At Ipsus in Phrygia in 301 BC Seleucus, Lysimachus and Cassander defeated Antigonus, who died there, and his lands were shared out. The empire was then held in four main parts: Cassander had Macedon and Greece, Lysimachus Thrace and much of Asia Minor, Seleucus Syria and the East, and Ptolemy Egypt. Within twenty years Lysimachus's kingdom was absorbed, leaving three great Hellenistic monarchies.",
+    references: [
+      {
+        title: 'Diadochi',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Diadochi',
+        read: '2026-12-21',
+        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
+      },
+      {
+        title: 'Battle of Ipsus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Ipsus',
+        read: '2026-12-21',
+        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
+      },
+    ],
+    differs: [],
+    landmark: 'four-kingdoms-301',
   },
   {
     id: 'seleucids',
@@ -659,83 +350,76 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 150.1',
-          by: 'Uriah Smith',
-          text: 'from whom came the line of kings known as the “Seleucidae,” so famous in history; and (4) Ptolemy, son of Lagus, who had Egypt',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
+        ref: 'DAR 150.1',
+        names: 'Seleucidae',
+        text: 'from whom came the line of kings known as the “Seleucidae,” so famous in history; and (4) Ptolemy, son of Lagus, who had Egypt',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 151.4',
-          by: 'Uriah Smith',
-          text: 'over the Syrian portion of Alexander’s empire, thus constituting the Syrian horn of the goat, until that country was conquered by the Romans, twenty-six',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 151.2',
+        names: 'Syrian king',
+        text: 'The first is that the “little horn” here introduced denotes the Syrian king, Antiochus Epiphanes; the second, that it denotes the Roman power.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.4',
-          by: 'Uriah Smith',
-          text: 'Especially was this the case with Ptolemy Philadelphus, the second king of Egypt, and Antiochus Theos, third king of Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 151.4',
+        names: 'Syrian horn',
+        text: 'over the Syrian portion of Alexander’s empire, thus constituting the Syrian horn of the goat, until that country was conquered by the Romans, twenty-six',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 231.3',
-          by: 'Uriah Smith',
-          text: '“Antiochus, king of Syria, and Philip, king of Macedonia, during the reign of Ptolemy Philopater, had discovered the strongest zeal for the interests of',
-        },
-        prophecy: {
-          verse: 'Daniel 11:14',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 152.1',
+        names: 'Syrian kings',
+        text: 'apply the little horn to any one of these twenty-six Syrian kings, it should certainly be applied to the most powerful and illustrious of',
+      },
+      {
+        ref: 'DAR 225.4',
+        names: 'king of Syria',
+        text: 'Especially was this the case with Ptolemy Philadelphus, the second king of Egypt, and Antiochus Theos, third king of Syria.',
+      },
+      {
+        ref: 'DAR 226.5',
+        names: 'kingdom of Seleucus',
+        text: 'raised in Egypt, requiring his return home, he plundered the kingdom of Seleucus, took forty thousand talents of silver and precious vessels, and two',
+      },
+      {
+        ref: 'DAR 227.1',
+        names: 'kingdom of Seleucus',
+        text: 'Justin asserts that if Ptolemy had not been recalled into Egypt by a domestic sedition, he would have possessed the whole kingdom of Seleucus.',
+        cites: 'Justin',
+      },
+      {
+        ref: 'DAR 228.4',
+        names: 'Syrian king',
+        text: 'with a numerous army to check the progress of the Syrian king.',
+      },
+      {
+        ref: 'DAR 231.3',
+        names: 'king of Syria',
+        text: '“Antiochus, king of Syria, and Philip, king of Macedonia, during the reign of Ptolemy Philopater, had discovered the strongest zeal for the interests of',
         cites: 'Rollin',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 245.1',
-          by: 'Uriah Smith',
-          text: 'The Jews, being grievously oppressed by the Syrian kings, sent an embassy to Rome, to solicit the aid of the Romans, and to join',
-        },
-        prophecy: {
-          verse: 'Daniel 11:23',
-          symbol: 'The league made with him',
-          links: ['league-158'],
-        },
+        ref: 'DAR 245.1',
+        names: 'Syrian kings',
+        text: 'The Jews, being grievously oppressed by the Syrian kings, sent an embassy to Rome, to solicit the aid of the Romans, and to join',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 202.3',
-          by: 'S. N. Haskell',
-          text: 'heir to the throne of Egypt, and the kings of Macedon and Syria planned his overthrow and the division of his empire.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 188.2',
+        names: 'Syriac kings',
+        text: 'The third in the line of Greco-Syriac kings was Antiochus Theos, who was reigning in Syria while Ptolemy Philadelphus was on the Egyptian throne.',
+      },
+      {
+        ref: 'SDP 193.1',
+        names: 'Syriac division',
+        text: 'Consequently it must be right to conclude that it is the Greco-Syriac division, rather than the Egyptian division, which will do the work of which Alexander was the forerunner.',
+      },
+      {
+        ref: 'SDP 195.3',
+        names: 'Syrian throne',
+        text: 'About the time of the accession of Antiochus Magnus to the Syrian throne, Ptolemy Philopater took the throne in Egypt.',
+      },
+      {
+        ref: 'SDP 202.3',
+        names: 'Macedon and Syria',
+        text: 'heir to the throne of Egypt, and the kings of Macedon and Syria planned his overthrow and the division of his empire.',
       },
     ],
     context:
@@ -744,12 +428,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Seleucid Empire',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucid_Empire',
-        read: '2026-12-21',
-        note: 'Backs the context of Seleucid kingdom, 312 BC–63 BC.',
-      },
-      {
-        title: 'Seleucid kingdom',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Seleucid-kingdom',
         read: '2026-12-21',
         note: 'Backs the context of Seleucid kingdom, 312 BC–63 BC.',
       },
@@ -773,82 +451,111 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 150.1',
-          by: 'Uriah Smith',
-          text: 'of Lagus, who had Egypt, and from whom sprang the “Lagidae.”',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
+        ref: 'DAR 150.1',
+        names: 'Lagidae',
+        text: 'of Lagus, who had Egypt, and from whom sprang the “Lagidae.”',
+      },
+      {
+        ref: 'DAR 154.1',
+        names: 'Egypt was made a province of the Roman empire',
+        text: 'Egypt was made a province of the Roman empire B. C. 30, and continued such for some centuries.',
+        dated: {
+          words: 'B. C. 30',
+          year: {
+            year: 30,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.4',
-          by: 'Uriah Smith',
-          text: 'There were frequent wars between the kings of Egypt and Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.4',
+        names: 'kings of Egypt',
+        text: 'There were frequent wars between the kings of Egypt and Syria.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 227.1',
-          by: 'Uriah Smith',
-          text: 'kept for some years afterward by the garrisons of the kings of Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.5',
+        names: 'kingdom of Egypt',
+        text: 'no sooner succeeded his 227 father, Ptolemy Philadelphus, in the kingdom of Egypt, than, burning to avenge the death of his sister, Berenice, he',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 274.3',
-          by: 'Uriah Smith',
-          text: 'Egypt, the land of the Pharaohs and the Ptolemies, would be a noble field for new triumphs.” — White’s History of France, p. 469.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:40',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 227.1',
+        names: 'kings of Egypt',
+        text: 'kept for some years afterward by the garrisons of the kings of Egypt.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 197.2',
-          by: 'S. N. Haskell',
-          text: 'with the design of swallowing the entire dominion of the Ptolemies, But the Most High ruleth in the kingdoms of men, and Antiochus was',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 228.2',
+        names: 'Egyptian general',
+        text: 'after which Antiochus returned and overcame in battle Nicholaus, the Egyptian general, and had thoughts of invading Egypt itself.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'with Arsinoë, a representative of the royal family of the Ptolemies.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 228.4',
+        names: 'kingdom of Egypt',
+        text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
+      },
+      {
+        ref: 'DAR 230.2',
+        names: 'throne of Egypt',
+        text: 'leisure for any enterprise, when young Epiphanes came to the throne of Egypt; and thinking this too good an opportunity for enlarging his dominion',
+      },
+      {
+        ref: 'DAR 231.2',
+        names: 'king of Egypt',
+        text: 'The Romans interfered in behalf of the young king of Egypt, determined that he should be protected from the ruin devised by Antiochus and Philip.',
+      },
+      {
+        ref: 'DAR 233.1',
+        names: 'king of Egypt',
+        text: 'The tuition of the young king of Egypt was entrusted by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and',
+      },
+      {
+        ref: 'DAR 233.3',
+        names: 'generals of Egypt',
+        text: 'Three of the ablest generals of Egypt, with their best forces, were sent to raise the siege, but without success.',
+      },
+      {
+        ref: 'DAR 235.4',
+        names: 'kingdom of Egypt',
+        text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
+      },
+      {
+        ref: 'DAR 238.2',
+        names: 'Egyptian war',
+        text: 'reason of his undertaking so dangerous a campaign as the Egyptian war.',
+      },
+      {
+        ref: 'DAR 274.3',
+        names: 'Ptolemies',
+        text: 'Egypt, the land of the Pharaohs and the Ptolemies, would be a noble field for new triumphs.” — White’s History of France, p. 469.',
+      },
+      {
+        ref: 'SDP 188.2',
+        names: 'Egyptian throne',
+        text: 'The third in the line of Greco-Syriac kings was Antiochus Theos, who was reigning in Syria while Ptolemy Philadelphus was on the Egyptian throne.',
+      },
+      {
+        ref: 'SDP 193.1',
+        names: 'Egyptian division',
+        text: 'Consequently it must be right to conclude that it is the Greco-Syriac division, rather than the Egyptian division, which will do the work of which Alexander was the forerunner.',
+      },
+      {
+        ref: 'SDP 197.2',
+        names: 'Ptolemies',
+        text: 'with the design of swallowing the entire dominion of the Ptolemies, But the Most High ruleth in the kingdoms of men, and Antiochus was',
+      },
+      {
+        ref: 'SDP 202.3',
+        names: 'throne of Egypt',
+        text: 'C. that the child, Ptolemy Epiphanes, fell heir to the throne of Egypt, and the kings of Macedon and Syria planned his overthrow and',
+      },
+      {
+        ref: 'SDP 206.1',
+        names: 'king of Egypt',
+        text: 'It was Antiochus IV who proposed to unite with Philip V of Macedon against the young king of Egypt when Rome interfered.',
+      },
+      {
+        ref: 'SDP 211.2',
+        names: 'Ptolemies',
+        text: 'with Arsinoë, a representative of the royal family of the Ptolemies.',
       },
     ],
     context:
@@ -886,30 +593,57 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 150.1',
-          by: 'Uriah Smith',
-          text: 'known as the “Seleucidae,” so famous in history; and (4) Ptolemy, son of Lagus, who had Egypt, and from whom sprang the “Lagidae.”',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
+        ref: 'DAR 117.3',
+        names: 'Ptolemy',
+        text: 'of Asia on the Hellespont and Bosporus in the north; Ptolemy received Egypt, Lydia, Arabia, Palestine, and Coele-Syria in the south; and Seleucus had',
+        cites: 'Rollin',
+      },
+      {
+        ref: 'DAR 150.1',
+        names: 'Ptolemy, son of Lagus',
+        text: 'known as the “Seleucidae,” so famous in history; and (4) Ptolemy, son of Lagus, who had Egypt, and from whom sprang the “Lagidae.”',
+      },
+      {
+        ref: 'DAR 223.2',
+        names: 'Ptolemy',
+        text: 'The kingdom was rent into four divisions, and taken possession of by Alexander’s four ablest, or perhaps most ambitious and unprincipled generals, — Cassander, Lysimachus, Seleucus, and Ptolemy.',
+      },
+      {
+        ref: 'DAR 224.2',
+        names: 'Ptolemy',
+        text: 'Syria and Babylon, which lay principally to the east; and Ptolemy had Egypt and the neighboring countries, which lay to the south.',
+      },
+      {
+        ref: 'DAR 225.2',
+        names: 'Ptolemy',
+        text: 'Ptolemy annexed Cyprus, Phoenicia, Caria, Cyrene, and many islands and cities to Egypt.',
+      },
+      {
+        ref: 'SDP 109.1',
+        names: 'Ptolemy',
+        text: 'Ptolemy had Egypt to the south; Seleucus took Syria and the eastern division; Lysimachus had Asia Minor and territory to the north; while Cassander had Greece or the western division.',
+      },
+      {
+        ref: 'SDP 188.1',
+        names: 'Ptolemy',
+        text: 'Finally in 302 B. C. it was settled that Ptolemy should hold Egypt; Seleucus should take Syria and the east; Lysimachus had Thrace and',
+        dated: {
+          words: '302 B. C.',
+          year: {
+            year: 302,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 190.1',
-          by: 'S. N. Haskell',
-          text: 'In the days of Ptolemy Soter, many Jews flocked into Egypt, and those who remained in Jerusalem and Palestine imbibed many of the ideas of the Greeks.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 188.2',
+        names: 'Ptolemy',
+        text: 'Seleucus, the king of the north, now held territory which had formerly belonged to three generals, while Ptolemy retained the southern division.',
+      },
+      {
+        ref: 'SDP 190.1',
+        names: 'Ptolemy Soter',
+        text: 'In the days of Ptolemy Soter, many Jews flocked into Egypt, and those who remained in Jerusalem and Palestine imbibed many of the ideas of the Greeks.',
       },
     ],
     context:
@@ -918,12 +652,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Ptolemy I Soter',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_I_Soter',
-        read: '2026-12-21',
-        note: 'Backs the context of Ptolemy I Soter, 305 BC–282 BC.',
-      },
-      {
-        title: 'Ptolemy I Soter',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Ptolemy-I-Soter',
         read: '2026-12-21',
         note: 'Backs the context of Ptolemy I Soter, 305 BC–282 BC.',
       },
@@ -947,17 +675,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 51.2',
-          by: 'Uriah Smith',
-          text: 'In the year 294 B. C., Seleucus Nicator built the city of New Babylon in its neighborhood, and took much of the material and',
-        },
-        prophecy: {
-          verse: 'Daniel 2:39',
-          symbol: 'The breast of silver and the belly of brass',
-          links: ['image-media-persia', 'image-grecia'],
-        },
+        ref: 'DAR 51.2',
+        names: 'Seleucus Nicator',
+        text: 'In the year 294 B. C., Seleucus Nicator built the city of New Babylon in its neighborhood, and took much of the material and',
         dated: {
           words: '294 B. C.',
           year: {
@@ -967,135 +687,55 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 117.3',
-          by: 'Uriah Smith',
-          text: 'Egypt, Lydia, Arabia, Palestine, and Coele-Syria in the south; and Seleucus had Syria and all the rest of Alexander’s dominions in the east.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:6',
-          symbol: 'The leopard with four wings and four heads',
-          links: ['beast-leopard'],
-        },
+        ref: 'DAR 117.3',
+        names: 'Seleucus',
+        text: 'Egypt, Lydia, Arabia, Palestine, and Coele-Syria in the south; and Seleucus had Syria and all the rest of Alexander’s dominions in the east.',
         cites: 'Rollin',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 150.1',
-          by: 'Uriah Smith',
-          text: 'the neighboring countries; (2) Lysimachus, who had Asia Minor; (3) Seleucus, who had Syria and Babylon, and from whom came the line of kings',
-        },
-        prophecy: {
-          verse: 'Daniel 8:8',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
+        ref: 'DAR 150.1',
+        names: 'Seleucus',
+        text: 'the neighboring countries; (2) Lysimachus, who had Asia Minor; (3) Seleucus, who had Syria and Babylon, and from whom came the line of kings',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 151.4',
-          by: 'Uriah Smith',
-          text: 'From the time that Seleucus made himself king over the Syrian portion of Alexander’s empire, thus constituting the Syrian horn of the goat, until',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 151.4',
+        names: 'Seleucus',
+        text: 'From the time that Seleucus made himself king over the Syrian portion of Alexander’s empire, thus constituting the Syrian horn of the goat, until',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 223.2',
-          by: 'Uriah Smith',
-          text: 'The kingdom was rent into four divisions, and taken possession of by Alexander’s four ablest, or perhaps most ambitious and unprincipled generals, — Cassander, Lysimachus, Seleucus, and Ptolemy.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:3',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
+        ref: 'DAR 223.2',
+        names: 'Seleucus',
+        text: 'The kingdom was rent into four divisions, and taken possession of by Alexander’s four ablest, or perhaps most ambitious and unprincipled generals, — Cassander, Lysimachus, Seleucus, and Ptolemy.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 224.2',
-          by: 'Uriah Smith',
-          text: 'Hellespont and Bosporus, which lay to the north of Palestine; Seleucus had Syria and Babylon, which lay principally to the east; and Ptolemy had',
-        },
-        prophecy: {
-          verse: 'Daniel 11:5',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 224.2',
+        names: 'Seleucus',
+        text: 'Hellespont and Bosporus, which lay to the north of Palestine; Seleucus had Syria and Babylon, which lay principally to the east; and Ptolemy had',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.5',
-          by: 'Uriah Smith',
-          text: 'Egypt, requiring his return home, he plundered the kingdom of Seleucus, took forty thousand talents of silver and precious vessels, and two thousand five',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.1',
+        names: 'Seleucus',
+        text: 'And Lysimachus was in turn conquered by Seleucus, and Macedon and Thrace annexed to Syria.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.2',
-          by: 'Uriah Smith',
-          text: 'The elder of these, Seleucus, first took the throne.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:10',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.2',
+        names: 'Seleucus',
+        text: 'This must refer to Seleucus, who, as already stated, having annexed Macedon and Thrace to Syria, thus became possessor of three parts out of',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 109.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy had Egypt to the south; Seleucus took Syria and the eastern division; Lysimachus had Asia Minor and territory to the north; while Cassander had Greece or the western division.',
-        },
-        prophecy: {
-          verse: 'Daniel 8',
-          symbol: 'The ram, the he-goat and the little horn',
-          links: [],
-        },
+        ref: 'SDP 109.1',
+        names: 'Seleucus',
+        text: 'Ptolemy had Egypt to the south; Seleucus took Syria and the eastern division; Lysimachus had Asia Minor and territory to the north; while Cassander had Greece or the western division.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.1',
-          by: 'S. N. Haskell',
-          text: 'B. C. it was settled that Ptolemy should hold Egypt; Seleucus should take Syria and the east; Lysimachus had Thrace and Asia Minor, and',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 188.1',
+        names: 'Seleucus',
+        text: 'B. C. it was settled that Ptolemy should hold Egypt; Seleucus should take Syria and the east; Lysimachus had Thrace and Asia Minor, and',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.2',
-          by: 'S. N. Haskell',
-          text: 'In 281 B. C., after intrigues too numerous to mention, Seleucus met Lysimachus and slew him in battle.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:4',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
+        ref: 'SDP 188.2',
+        names: 'Seleucus',
+        text: 'In 281 B. C., after intrigues too numerous to mention, Seleucus met Lysimachus and slew him in battle.',
       },
     ],
     context:
@@ -1104,12 +744,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Seleucus I Nicator',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_I_Nicator',
-        read: '2026-12-21',
-        note: 'Backs the context of Seleucus I Nicator, 305 BC–281 BC.',
-      },
-      {
-        title: 'Seleucus I Nicator',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Seleucus-I-Nicator',
         read: '2026-12-21',
         note: 'Backs the context of Seleucus I Nicator, 305 BC–281 BC.',
       },
@@ -1133,56 +767,41 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.4',
-          by: 'Uriah Smith',
-          text: 'that Antiochus Theos should put away his former 226 wife, Laodice, and her two sons, and should marry Berenice, the daughter of Ptolemy Philadelphus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.4',
+        names: 'Laodice',
+        text: 'that Antiochus Theos should put away his former 226 wife, Laodice, and her two sons, and should marry Berenice, the daughter of Ptolemy Philadelphus.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.5',
-          by: 'Uriah Smith',
-          text: 'north, that is, of Seleucus Callinicus, who, with his mother, Laodice, reigned in Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.1',
+        names: 'Laodice',
+        text: 'And so it proved; for some time shortly after, in a fit of love, Antiochus brought back his former wife, Laodice, and her children, to court again.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 194.1',
-          by: 'S. N. Haskell',
-          text: 'Antiochus put away his lawful wife, Laodice, in order to marry Berenice, and the results of this transgression of God’s law are given by the pen of inspiration.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.2',
+        names: 'Laodice',
+        text: 'Laodice, not content with poisoning her husband, Antiochus, caused Berenice to be murdered.',
+        cites: 'Jerome',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Euergetes then returned to his own kingdom, where he outlived Antiochus Callinicus, the son of Laodice.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 226.5',
+        names: 'Laodice',
+        text: 'north, that is, of Seleucus Callinicus, who, with his mother, Laodice, reigned in Syria.',
+      },
+      {
+        ref: 'DAR 227.1',
+        names: 'Laodice',
+        text: 'Appian informs us that Laodice, having killed Antiochus, and after him both Berenice and her child, Ptolemy, the son of Philadelphus, to revenge those',
+        cites: 'Appian',
+      },
+      {
+        ref: 'SDP 194.1',
+        names: 'Laodice',
+        text: 'Antiochus put away his lawful wife, Laodice, in order to marry Berenice, and the results of this transgression of God’s law are given by the pen of inspiration.',
+      },
+      {
+        ref: 'SDP 195.1',
+        names: 'Laodice',
+        text: 'Ptolemy Euergetes then returned to his own kingdom, where he outlived Antiochus Callinicus, the son of Laodice.',
       },
     ],
     context:
@@ -1214,30 +833,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 237.1',
-          by: 'Uriah Smith',
-          text: 'the buildings of the city took fire, and the famous Alexandrian library, containing nearly 400,000 volumes, was destroyed.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 237.1',
+        names: 'Alexandrian library',
+        text: 'the buildings of the city took fire, and the famous Alexandrian library, containing nearly 400,000 volumes, was destroyed.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 192.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Philadelphus founded the Alexandrian Library, and it was he who encouraged the translation of the Old Testament into Greek.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 192.1',
+        names: 'Alexandrian Library',
+        text: 'Ptolemy Philadelphus founded the Alexandrian Library, and it was he who encouraged the translation of the Old Testament into Greek.',
       },
     ],
     context:
@@ -1287,69 +890,39 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.4',
-          by: 'Uriah Smith',
-          text: 'Especially was this the case with Ptolemy Philadelphus, the second king of Egypt, and Antiochus Theos, third king of Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.4',
+        names: 'Ptolemy Philadelphus',
+        text: 'Especially was this the case with Ptolemy Philadelphus, the second king of Egypt, and Antiochus Theos, third king of Syria.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.5',
-          by: 'Uriah Smith',
-          text: 'He had no sooner succeeded his 227 father, Ptolemy Philadelphus, in the kingdom of Egypt, than, burning to avenge the death of his sister',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.5',
+        names: 'Ptolemy Philadelphus',
+        text: 'He had no sooner succeeded his 227 father, Ptolemy Philadelphus, in the kingdom of Egypt, than, burning to avenge the death of his sister',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.2',
-          by: 'S. N. Haskell',
-          text: '189 The Ptolemy who gained Egypt was surnamed Soter, or Saviour, and on his death he was succeeded by his son, Ptolemy Philadelphus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:4',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
+        ref: 'DAR 227.1',
+        names: 'Philadelphus',
+        text: 'him both Berenice and her child, Ptolemy, the son of Philadelphus, to revenge those murders, invaded Syria, slew Laodice, and proceeded as far as',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 192.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Philadelphus founded the Alexandrian Library, and it was he who encouraged the translation of the Old Testament into Greek.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 188.2',
+        names: 'Ptolemy Philadelphus',
+        text: '189 The Ptolemy who gained Egypt was surnamed Soter, or Saviour, and on his death he was succeeded by his son, Ptolemy Philadelphus.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 194.1',
-          by: 'S. N. Haskell',
-          text: 'daughter of the king of the south [Berenice, daughter of Ptolemy Philadelphus] shall come to the king of the north [Antiochus Theos] to make',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'SDP 192.1',
+        names: 'Ptolemy Philadelphus',
+        text: 'Ptolemy Philadelphus founded the Alexandrian Library, and it was he who encouraged the translation of the Old Testament into Greek.',
+      },
+      {
+        ref: 'SDP 194.1',
+        names: 'Ptolemy Philadelphus',
+        text: 'daughter of the king of the south [Berenice, daughter of Ptolemy Philadelphus] shall come to the king of the north [Antiochus Theos] to make',
+      },
+      {
+        ref: 'SDP 195.1',
+        names: 'Ptolemy Philadelphus',
+        text: 'Ptolemy Euergetes, son of Ptolemy Philadelphus, is here described.',
       },
     ],
     context:
@@ -1362,9 +935,8 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of Ptolemy II Philadelphus, 283 BC–246 BC.',
       },
       {
-        title: 'Ptolemy II Philadelphus',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Ptolemy-II-Philadelphus',
+        title: 'Lighthouse_of_Alexandria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria',
         read: '2026-12-21',
         note: 'Backs the context of Ptolemy II Philadelphus, 283 BC–246 BC.',
       },
@@ -1388,17 +960,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.2',
-          by: 'S. N. Haskell',
-          text: 'The Seleucus who gained the three divisions was succeeded by his son Antiochus Soter, who was killed by the Gauls in Asia Minor.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:4',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
+        ref: 'SDP 188.2',
+        names: 'Antiochus Soter',
+        text: 'The Seleucus who gained the three divisions was succeeded by his son Antiochus Soter, who was killed by the Gauls in Asia Minor.',
       },
     ],
     context:
@@ -1407,12 +971,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Antiochus I Soter',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_I_Soter',
-        read: '2026-12-21',
-        note: 'Backs the context of Antiochus I Soter, 281 BC–261 BC.',
-      },
-      {
-        title: 'Antiochus I Soter',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-I-Soter',
         read: '2026-12-21',
         note: 'Backs the context of Antiochus I Soter, 281 BC–261 BC.',
       },
@@ -1436,56 +994,40 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.4',
-          by: 'Uriah Smith',
-          text: '226 wife, Laodice, and her two sons, and should marry Berenice, the daughter of Ptolemy Philadelphus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.4',
+        names: 'Berenice',
+        text: '226 wife, Laodice, and her two sons, and should marry Berenice, the daughter of Ptolemy Philadelphus.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.5',
-          by: 'Uriah Smith',
-          text: 'This branch out of the same root with Berenice was her brother, Ptolemy Euergetes.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.1',
+        names: 'Berenice',
+        text: 'of his temper, Antiochus should again disgrace her, and recall Berenice; and conceiving that nothing short of his death would be an effectual safeguard',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 194.1',
-          by: 'S. N. Haskell',
-          text: 'associated; for the daughter of the king of the south [Berenice, daughter of Ptolemy Philadelphus] shall come to the king of the north [Antiochus',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.2',
+        names: 'Berenice',
+        text: '“But she [Berenice] shall be given up.”',
+        cites: 'Jerome',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.1',
-          by: 'S. N. Haskell',
-          text: 'This aroused the royal house of Egypt, and a brother of Berenice, a shoot from her roots, advanced into the territory of Antiochus with a large army.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 226.5',
+        names: 'Berenice',
+        text: 'This branch out of the same root with Berenice was her brother, Ptolemy Euergetes.',
+      },
+      {
+        ref: 'DAR 227.1',
+        names: 'Berenice',
+        text: 'us that Laodice, having killed Antiochus, and after him both Berenice and her child, Ptolemy, the son of Philadelphus, to revenge those murders, invaded',
+      },
+      {
+        ref: 'SDP 194.1',
+        names: 'Berenice',
+        text: 'associated; for the daughter of the king of the south [Berenice, daughter of Ptolemy Philadelphus] shall come to the king of the north [Antiochus',
+      },
+      {
+        ref: 'SDP 195.1',
+        names: 'Berenice',
+        text: 'This aroused the royal house of Egypt, and a brother of Berenice, a shoot from her roots, advanced into the territory of Antiochus with a large army.',
       },
     ],
     context:
@@ -1494,6 +1036,12 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Berenice Phernophorus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Berenice_Phernophorus',
+        read: '2026-12-21',
+        note: 'Backs the context of Berenice Phernophorus, c. 280 BC–246 BC.',
+      },
+      {
+        title: 'Ptolemy_III_Euergetes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_III_Euergetes',
         read: '2026-12-21',
         note: 'Backs the context of Berenice Phernophorus, c. 280 BC–246 BC.',
       },
@@ -1517,56 +1065,24 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 471.1',
-          by: 'Uriah Smith',
-          text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:1',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
+        ref: 'DAR 471.1',
+        names: 'Scipio and Hannibal',
+        text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
       },
       {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 33.1',
-          by: 'James White',
-          text: '“Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:13',
-          symbol: 'The sixth trumpet, the second woe',
-          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
-        },
+        ref: 'SSTR 33.1',
+        names: 'Scipio and Hannibal',
+        text: '“Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
       },
       {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 164.2',
-          by: 'Josiah Litch',
-          text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
-        },
-        prophecy: {
-          verse: 'Revelation 9:1',
-          symbol: 'The fifth trumpet, the first woe',
-          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
-        },
+        ref: 'PREX2 164.2',
+        names: 'Scipio and Hannibal',
+        text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 276.4',
-          by: 'Alexander Keith',
-          text: '“ Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
+        ref: 'SOT1 276.4',
+        names: 'Scipio and Hannibal',
+        text: '“ Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
       },
     ],
     context:
@@ -1581,12 +1097,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Ancient Carthage',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Ancient_Carthage',
-        read: '2026-12-21',
-        note: 'Backs the context of Carthage and the Punic wars, 264 BC–146 BC.',
-      },
-      {
-        title: 'Punic Wars',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Punic-Wars',
         read: '2026-12-21',
         note: 'Backs the context of Carthage and the Punic wars, 264 BC–146 BC.',
       },
@@ -1610,47 +1120,40 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.4',
-          by: 'Uriah Smith',
-          text: 'Especially was this the case with Ptolemy Philadelphus, the second king of Egypt, and Antiochus Theos, third king of Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.4',
+        names: 'Antiochus Theos',
+        text: 'Especially was this the case with Ptolemy Philadelphus, the second king of Egypt, and Antiochus Theos, third king of Syria.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 188.2',
-          by: 'S. N. Haskell',
-          text: 'The third in the line of Greco-Syriac kings was Antiochus Theos, who was reigning in Syria while Ptolemy Philadelphus was on the Egyptian throne.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:4',
-          symbol: 'The mighty king and his kingdom divided to the four winds',
-          links: ['goat'],
-        },
+        ref: 'DAR 226.1',
+        names: 'Antiochus',
+        text: '“But she shall not retain the power of the arm;” that is, her interest and power with Antiochus.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 194.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Philadelphus] shall come to the king of the north [Antiochus Theos] to make agreements.”',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.2',
+        names: 'Antiochus',
+        text: 'Laodice, not content with poisoning her husband, Antiochus, caused Berenice to be murdered.',
+        cites: 'Jerome',
+      },
+      {
+        ref: 'DAR 227.1',
+        names: 'Antiochus',
+        text: 'Appian informs us that Laodice, having killed Antiochus, and after him both Berenice and her child, Ptolemy, the son of Philadelphus, to revenge those',
+        cites: 'Appian',
+      },
+      {
+        ref: 'SDP 188.2',
+        names: 'Antiochus Theos',
+        text: 'The third in the line of Greco-Syriac kings was Antiochus Theos, who was reigning in Syria while Ptolemy Philadelphus was on the Egyptian throne.',
+      },
+      {
+        ref: 'SDP 194.1',
+        names: 'Antiochus Theos',
+        text: 'Ptolemy Philadelphus] shall come to the king of the north [Antiochus Theos] to make agreements.”',
       },
     ],
     context:
-      "Antiochus II, called Theos (god), was a Seleucid king who fought Ptolemy II in the Second Syrian War. The peace was sealed by his marriage to Ptolemy's daughter Berenice about 252 BC, for which he put away his first wife Laodice. He later went back to Laodice and died at Ephesus in 246 BC, it was said poisoned by her, setting off a war over the succession.",
+      "Antiochus II, called Theos (god), was a Seleucid king who fought Ptolemy II in the Second Syrian War. The peace was sealed by his marriage to Ptolemy's daughter Berenice, for which he put away his first wife Laodice. He later went back to Laodice and died at Ephesus in 246 BC, it was said poisoned by her, setting off a war over the succession.",
     references: [
       {
         title: 'Antiochus II Theos',
@@ -1678,195 +1181,65 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 84.2',
-          by: 'Uriah Smith',
-          text: 'At the end of verse 30 the Septuagint adds: “And he advanced them to be governors over all the Jews that were in his kingdom.”',
-        },
-        prophecy: {
-          verse: 'Daniel 3:26',
-          symbol: 'The golden image on the plain of Dura',
-          links: [],
-        },
+        ref: 'DAR 84.2',
+        names: 'Septuagint',
+        text: 'At the end of verse 30 the Septuagint adds: “And he advanced them to be governors over all the Jews that were in his kingdom.”',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 89.1',
-          by: 'Uriah Smith',
-          text: 'The Septuagint has the singular, the Spirit of the holy God.',
-        },
-        prophecy: {
-          verse: 'Daniel 4:4',
-          symbol: "Nebuchadnezzar's tree dream",
-          links: [],
-        },
+        ref: 'DAR 89.1',
+        names: 'Septuagint',
+        text: 'The Septuagint has the singular, the Spirit of the holy God.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 119.4',
-          by: 'Uriah Smith',
-          text: 'The Septuagint has ἐτέθησαν (etethesan), which is defined to mean “to set, put, place; to set up; to erect.”',
-        },
-        prophecy: {
-          verse: 'Daniel 7:9',
-          symbol: 'The judgment and the Son of man',
-          links: [],
-        },
+        ref: 'DAR 119.4',
+        names: 'Septuagint',
+        text: 'The Septuagint has ἐτέθησαν (etethesan), which is defined to mean “to set, put, place; to set up; to erect.”',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 191.1',
-          by: 'Uriah Smith',
-          text: 'Seventy weeks are determined upon thy people and upon thy holy city, to finish the transgression, and to make an end of sins, and',
-        },
-        prophecy: {
-          verse: 'Daniel 9:24',
-          symbol: 'The seventy weeks',
-          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
-        },
+        ref: 'DAR 192.2',
+        names: 'Septuagint',
+        text: 'is the version used in the Vatican copy of the Septuagint, as being the most faithful), it is rendered by συνετμήθησαν (sunetmethesan), were cut',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 207.2',
-          by: 'Uriah Smith',
-          text: 'all the ancient versions, except the Vatican copy of the Septuagint, which reads 2400, followed by Symmachus; and some copies noticed by Jerome, 2200',
-        },
-        prophecy: {
-          verse: 'Daniel 9:25',
-          symbol: 'The seventy weeks',
-          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
-        },
+        ref: 'DAR 192.3',
+        names: 'Septuagint',
+        text: '“Thus Chaldaic and Rabbinical authority, and that of the earliest versions, the Septuagint and Vulgate, give the single signification of cutting off, to this verb.”',
+      },
+      {
+        ref: 'DAR 207.2',
+        names: 'Septuagint',
+        text: 'all the ancient versions, except the Vatican copy of the Septuagint, which reads 2400, followed by Symmachus; and some copies noticed by Jerome, 2200',
         cites: 'Hales',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 220.4',
-          by: 'Uriah Smith',
-          text: 'The word with is, in the Septuagint, meta, and signifies, not against; but in common with, along-side of; that is, the angel of God',
-        },
-        prophecy: {
-          verse: 'Daniel 10:18',
-          symbol: "Daniel's last vision opened",
-          links: [],
-        },
+        ref: 'DAR 220.4',
+        names: 'Septuagint',
+        text: 'The word with is, in the Septuagint, meta, and signifies, not against; but in common with, along-side of; that is, the angel of God',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 225.2',
-          by: 'Uriah Smith',
-          text: 'The Septuagint translates the verse thus: “And the king of the south shall be strong, and one of his [Alexander’s] princes shall be strong above him.”',
-        },
-        prophecy: {
-          verse: 'Daniel 11:5',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 225.2',
+        names: 'Septuagint',
+        text: 'The Septuagint translates the verse thus: “And the king of the south shall be strong, and one of his [Alexander’s] princes shall be strong above him.”',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 310.3',
-          by: 'Uriah Smith',
-          text: 'A literal translation of the Septuagint seems to present it in a clearer light: “When he shall have finished the scattering of the power of the holy people.”',
-        },
-        prophecy: {
-          verse: 'Daniel 12:5',
-          symbol: 'The time of the end and the 1290 and 1335 days',
-          links: [],
-        },
+        ref: 'DAR 310.3',
+        names: 'Septuagint',
+        text: 'A literal translation of the Septuagint seems to present it in a clearer light: “When he shall have finished the scattering of the power of the holy people.”',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 316.1',
-          by: 'Uriah Smith',
-          text: 'The reading of the Septuagint seems to look very plainly in this direction: “But go thy way and rest; for there are yet days',
-        },
-        prophecy: {
-          verse: 'Daniel 12:12',
-          symbol: 'The 1290 and 1335 days',
-          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
-        },
+        ref: 'DAR 316.1',
+        names: 'Septuagint',
+        text: 'The reading of the Septuagint seems to look very plainly in this direction: “But go thy way and rest; for there are yet days',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 349.3',
-          by: 'Uriah Smith',
-          text: 'in the last; the tree of life in the “paradise” (Septuagint) in Eden at the beginning, and the tree of life in the paradise',
-        },
-        prophecy: {
-          verse: 'Revelation 2:1',
-          symbol: 'The church of Ephesus',
-          links: ['seven-churches'],
-        },
+        ref: 'DAR 349.3',
+        names: 'Septuagint',
+        text: 'in the last; the tree of life in the “paradise” (Septuagint) in Eden at the beginning, and the tree of life in the paradise',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 551.1',
-          by: 'Uriah Smith',
-          text: 'The Hebrew has דָּת (dath), law, and the Septuagint reads, νόμος (nomos) in the singular, “the law,” which more directly suggests the law of God.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 688.2',
-          by: 'Uriah Smith',
-          text: 'The Septuagint, or oldest Greek version, renders it by ἀποπομπαῖος (apopompaios), a word applied by the Greeks to a malign deity sometimes appeased by sacrifices.',
-        },
-        prophecy: {
-          verse: 'Revelation 20:1',
-          symbol: 'The thousand years',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 718.1',
-          by: 'Uriah Smith',
-          text: 'The Septuagint has μῆνα ἐκ μηνὸς (mēna ek mēnos), “from month to month.”',
-        },
-        prophecy: {
-          verse: 'Revelation 22:1',
-          symbol: 'The river and tree of life',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 737.1',
-          by: 'Uriah Smith',
-          text: 'The Septuagint makes the same distinction, using in Daniel 4:16, etc., ἕπτὰ καίροι but in Leviticus simply the adverb, ἑπτάκις.',
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 122.2',
-          by: 'S. N. Haskell',
-          text: 'knows the thoughts of the prophet, and hence he says, “Seventy weeks are determined upon [or allotted to] thy people and upon thy holy',
-        },
-        prophecy: {
-          verse: 'Daniel 9:22',
-          symbol: "Daniel's prayer and the seventy weeks",
-          links: [],
-        },
+        ref: 'DAR 737.1',
+        names: 'Septuagint',
+        text: 'The Septuagint makes the same distinction, using in Daniel 4:16, etc., ἕπτὰ καίροι but in Leviticus simply the adverb, ἑπτάκις.',
       },
     ],
     context:
@@ -1904,30 +1277,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 51.2',
-          by: 'Uriah Smith',
-          text: 'The violence of Parthian princes hastened its ruin.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:39',
-          symbol: 'The breast of silver and the belly of brass',
-          links: ['image-media-persia', 'image-grecia'],
-        },
+        ref: 'DAR 51.2',
+        names: 'Parthian',
+        text: 'The violence of Parthian princes hastened its ruin.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 31.2',
-          by: 'S. N. Haskell',
-          text: 'Every nationality,-Parthians, Medes, Elamites, and dwellers in Mesopotamia, representing the far North and East, met in trade, with citizens of Rome, Egypt, and Cyrene',
-        },
-        prophecy: {
-          verse: 'Revelation 1:4',
-          symbol: "John's vision on Patmos",
-          links: [],
-        },
+        ref: 'SSP 31.2',
+        names: 'Parthians',
+        text: 'Every nationality,-Parthians, Medes, Elamites, and dwellers in Mesopotamia, representing the far North and East, met in trade, with citizens of Rome, Egypt, and Cyrene',
       },
     ],
     context:
@@ -1936,12 +1293,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Parthian Empire',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Parthian_Empire',
-        read: '2026-12-21',
-        note: 'Backs the context of Parthians, 247 BC–224 AD.',
-      },
-      {
-        title: 'Parthia',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Parthia',
         read: '2026-12-21',
         note: 'Backs the context of Parthians, 247 BC–224 AD.',
       },
@@ -1965,43 +1316,30 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.5',
-          by: 'Uriah Smith',
-          text: 'This branch out of the same root with Berenice was her brother, Ptolemy Euergetes.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.5',
+        names: 'Ptolemy Euergetes',
+        text: 'This branch out of the same root with Berenice was her brother, Ptolemy Euergetes.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.4',
-          by: 'Uriah Smith',
-          text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:11',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 227.1',
+        names: 'Euergetes',
+        text: 'From Polybius we learn that Ptolemy, surnamed Euergetes, being greatly incensed at the cruel treatment of his sister, Berenice, marched with an army into',
+        cites: 'Polybius',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Euergetes, son of Ptolemy Philadelphus, is here described.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 228.4',
+        names: 'Euergetes',
+        text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
+      },
+      {
+        ref: 'SDP 195.1',
+        names: 'Ptolemy Euergetes',
+        text: 'Ptolemy Euergetes, son of Ptolemy Philadelphus, is here described.',
+      },
+      {
+        ref: 'SDP 195.2',
+        names: 'Ptolemy Euergetes',
+        text: 'Ptolemy Euergetes held much of Syria on the death of Antiochus Callinicus.',
       },
     ],
     context:
@@ -2039,69 +1377,34 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.1',
-          by: 'Uriah Smith',
-          text: 'Neither did his seed by Berenice succeed him in the kingdom; for Laodice so managed affairs as to secure the throne for her eldest son, Seleucus Callinicus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.1',
+        names: 'Seleucus Callinicus',
+        text: 'Neither did his seed by Berenice succeed him in the kingdom; for Laodice so managed affairs as to secure the throne for her eldest son, Seleucus Callinicus.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 226.5',
-          by: 'Uriah Smith',
-          text: 'territory of the king of the north, that is, of Seleucus Callinicus, who, with his mother, Laodice, reigned in Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 226.5',
+        names: 'Seleucus Callinicus',
+        text: 'territory of the king of the north, that is, of Seleucus Callinicus, who, with his mother, Laodice, reigned in Syria.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.2',
-          by: 'Uriah Smith',
-          text: 'The sons of Seleucus Callinicus were Seleucus Ceraunus and Antiochus Magnus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:10',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 227.1',
+        names: 'Seleucus Callinicus',
+        text: 'more years than the king 228 of the north; for Seleucus Callinicus died in exile, of a fall from his horse; and Ptolemy Euergetes',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Euergetes then returned to his own kingdom, where he outlived Antiochus Callinicus, the son of Laodice.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 228.2',
+        names: 'Seleucus Callinicus',
+        text: 'The sons of Seleucus Callinicus were Seleucus Ceraunus and Antiochus Magnus.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 346.2',
-          by: 'Alexander Keith',
-          text: 'imparted by Callinicus, a native of Hieropolis in Syria, who deserted from the service of the caliph to that of the emperor.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SDP 195.1',
+        names: 'Callinicus',
+        text: 'Ptolemy Euergetes then returned to his own kingdom, where he outlived Antiochus Callinicus, the son of Laodice.',
+      },
+      {
+        ref: 'SDP 195.2',
+        names: 'Callinicus',
+        text: 'Ptolemy Euergetes held much of Syria on the death of Antiochus Callinicus.',
       },
     ],
     context:
@@ -2133,43 +1436,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.2',
-          by: 'Uriah Smith',
-          text: 'Palestine and Coele-Syria (Antiochus being engaged in a war with Attalus in Lesser Asia), and reduced all Judea into subjection to the authority of',
-        },
-        prophecy: {
-          verse: 'Daniel 11:15',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 233.2',
+        names: 'Attalus',
+        text: 'Palestine and Coele-Syria (Antiochus being engaged in a war with Attalus in Lesser Asia), and reduced all Judea into subjection to the authority of',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 150.1',
-          by: 'S. N. Haskell',
-          text: 'The senate yielded without reluctance, and Alaric placed the purple robe of the emperor on Attalus, the prefect of the city.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 157.2',
-          by: 'S. N. Haskell',
-          text: 'A Roman, Attalus, was seated on the throne by Alaric, the Goth, and recognized as sovereign by the rightful heir to the throne.',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
-        },
+        ref: 'DAR 233.3',
+        names: 'Attalus',
+        text: 'For Antiochus, desisting from his war with Attalus at the dictation of the Romans, took speedy steps for the recovery of Palestine and Coele-Syria',
       },
     ],
     context:
@@ -2201,17 +1475,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.2',
-          by: 'Uriah Smith',
-          text: 'The sons of Seleucus Callinicus were Seleucus Ceraunus and Antiochus Magnus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:10',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 228.2',
+        names: 'Seleucus Ceraunus',
+        text: 'The sons of Seleucus Callinicus were Seleucus Ceraunus and Antiochus Magnus.',
+      },
+      {
+        ref: 'SDP 195.2',
+        names: 'first was weak and inefficient',
+        text: 'The first was weak and inefficient; the younger, Antiochus Magnus, who took the throne in the course of a few years, was stronger.',
       },
     ],
     context:
@@ -2220,6 +1491,12 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Seleucus III Ceraunus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_III_Ceraunus',
+        read: '2026-12-21',
+        note: 'Backs the context of Seleucus III Ceraunus, 225 BC–223 BC.',
+      },
+      {
+        title: 'Attalus_I',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Attalus_I',
         read: '2026-12-21',
         note: 'Backs the context of Seleucus III Ceraunus, 225 BC–223 BC.',
       },
@@ -2243,82 +1520,80 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 152.2',
-          by: 'Uriah Smith',
-          text: 'Antiochus the Great, the father of Epiphanes, being terribly defeated in a war with the Romans, was enabled to procure peace only by the',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 152.2',
+        names: 'Antiochus the Great',
+        text: 'Antiochus the Great, the father of Epiphanes, being terribly defeated in a war with the Romans, was enabled to procure peace only by the',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.2',
-          by: 'Uriah Smith',
-          text: 'The sons of Seleucus Callinicus were Seleucus Ceraunus and Antiochus Magnus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:10',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 228.2',
+        names: 'Antiochus Magnus',
+        text: 'The sons of Seleucus Callinicus were Seleucus Ceraunus and Antiochus Magnus.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.4',
-          by: 'Uriah Smith',
-          text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:11',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 228.4',
+        names: 'Antiochus Magnus',
+        text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.2',
-          by: 'S. N. Haskell',
-          text: 'The first was weak and inefficient; the younger, Antiochus Magnus, who took the throne in the course of a few years, was stronger.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 229.2',
+        names: 'Antiochus',
+        text: 'would probably have become master of the whole kingdom of Antiochus; but content with making only a few menaces and a few threats, he',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.3',
-          by: 'S. N. Haskell',
-          text: 'About the time of the accession of Antiochus Magnus to the Syrian throne, Ptolemy Philopater took the throne in Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 230.2',
+        names: 'Antiochus',
+        text: 'The peace concluded between Ptolemy Philopater and Antiochus, lasted fourteen years.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 206.1',
-          by: 'S. N. Haskell',
-          text: 'Antiochus the Great in the single battle of Magnesia (B. C. 190) lost all his conquests in Asia Minor.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 230.4',
+        names: 'Antiochus',
+        text: 'Antiochus was not the only one who rose up against the infant Ptolemy.',
+      },
+      {
+        ref: 'DAR 231.2',
+        names: 'Antiochus',
+        text: 'The Romans interfered in behalf of the young king of Egypt, determined that he should be protected from the ruin devised by Antiochus and Philip.',
+      },
+      {
+        ref: 'DAR 231.3',
+        names: 'Antiochus',
+        text: '“Antiochus, king of Syria, and Philip, king of Macedonia, during the reign of Ptolemy Philopater, had discovered the strongest zeal for the interests of',
+        cites: 'Rollin',
+      },
+      {
+        ref: 'DAR 233.2',
+        names: 'Antiochus',
+        text: 'Having equipped an army, he marched into Palestine and Coele-Syria (Antiochus being engaged in a war with Attalus in Lesser Asia), and reduced all',
+      },
+      {
+        ref: 'DAR 233.3',
+        names: 'Antiochus',
+        text: 'For Antiochus, desisting from his war with Attalus at the dictation of the Romans, took speedy steps for the recovery of Palestine and Coele-Syria',
+      },
+      {
+        ref: 'DAR 233.5',
+        names: 'Antiochus',
+        text: 'Although Egypt could not stand before Antiochus, the king of the north, Antiochus could not stand before the Romans, who now came against him.',
+      },
+      {
+        ref: 'SDP 195.2',
+        names: 'Antiochus Magnus',
+        text: 'The first was weak and inefficient; the younger, Antiochus Magnus, who took the throne in the course of a few years, was stronger.',
+      },
+      {
+        ref: 'SDP 195.3',
+        names: 'Antiochus Magnus',
+        text: 'About the time of the accession of Antiochus Magnus to the Syrian throne, Ptolemy Philopater took the throne in Egypt.',
+      },
+      {
+        ref: 'SDP 197.2',
+        names: 'Antiochus Magnus',
+        text: 'Peace was finally concluded between Philopater and Antiochus Magnus, which lasted fourteen years, until the death of Ptolemy.',
+      },
+      {
+        ref: 'SDP 206.1',
+        names: 'Antiochus the Great',
+        text: 'Antiochus the Great in the single battle of Magnesia (B. C. 190) lost all his conquests in Asia Minor.',
         dated: {
           words: 'B. C. 190',
           year: {
@@ -2334,13 +1609,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Antiochus III the Great',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_III_the_Great',
-        read: '2026-12-21',
-        note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
-      },
-      {
-        title: 'Antiochus III the Great',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-III-the-Great',
         read: '2026-12-21',
         note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
       },
@@ -2364,69 +1632,35 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 230.4',
-          by: 'Uriah Smith',
-          text: 'At the same time, Philip, king of Macedon, entered into a league with Antiochus to divide the dominions of Ptolemy 231 between them, each',
-        },
-        prophecy: {
-          verse: 'Daniel 11:14',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 230.4',
+        names: 'Philip, king of Macedon',
+        text: 'At the same time, Philip, king of Macedon, entered into a league with Antiochus to divide the dominions of Ptolemy 231 between them, each',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.1',
-          by: 'Uriah Smith',
-          text: 'His first act was to provide against the threatened invasion of the two confederated kings, Philip and Antiochus.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:15',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 231.2',
+        names: 'Philip',
+        text: 'The Romans interfered in behalf of the young king of Egypt, determined that he should be protected from the ruin devised by Antiochus and Philip.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 107.2',
-          by: 'S. N. Haskell',
-          text: 'He was but a young man of twenty when, by the death of his father, Philip of Macedon, he fell heir to a small dominion.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:7',
-          symbol: 'The rough goat and its great and four horns',
-          links: ['goat'],
-        },
+        ref: 'DAR 231.3',
+        names: 'Philip and Antiochus',
+        text: 'the Romans against them, who entirely subverted the kingdoms of Philip and Antiochus, and reduced their successors to almost as great calamities as those',
+        cites: 'Rollin',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 184.2',
-          by: 'S. N. Haskell',
-          text: 'He was not a Greek, but a Macedonian, the son of Philip of Macedon.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 233.1',
+        names: 'Philip and Antiochus',
+        text: 'His first act was to provide against the threatened invasion of the two confederated kings, Philip and Antiochus.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 200.1',
-          by: 'S. N. Haskell',
-          text: 'hands of a child, Ptolemy Epiphanes, and when two men, Philip of Macedon and Antiochus of Syria, although jealous of each other, were willing',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 184.3',
+        names: 'Philip, king of Macedon',
+        text: 'When twenty years of age, Philip, king of Macedon, died, leaving the government to Alexander.',
+      },
+      {
+        ref: 'SDP 206.1',
+        names: 'Philip V',
+        text: 'It was Antiochus IV who proposed to unite with Philip V of Macedon against the young king of Egypt when Rome interfered.',
       },
     ],
     context:
@@ -2439,8 +1673,8 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         note: 'Backs the context of Philip V of Macedon, 221 BC–179 BC.',
       },
       {
-        title: 'Philip V',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Philip-V',
+        title: 'Perseus_of_Macedon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Perseus_of_Macedon',
         read: '2026-12-21',
         note: 'Backs the context of Philip V of Macedon, 221 BC–179 BC.',
       },
@@ -2464,84 +1698,51 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 228.4',
-          by: 'Uriah Smith',
-          text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:11',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 228.4',
+        names: 'Ptolemy Philopater',
+        text: 'Ptolemy Philopater succeeded his father, Euergetes, in the kingdom of Egypt, being advanced to the crown not long after Antiochus Magnus had succeeded his brother in the government of Syria.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 230.2',
-          by: 'Uriah Smith',
-          text: 'The peace concluded between Ptolemy Philopater and Antiochus, lasted fourteen years.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:13',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 229.2',
+        names: 'Ptolemy',
+        text: 'Ptolemy lacked the prudence to make a good use of his victory.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 231.3',
-          by: 'Uriah Smith',
-          text: 'Syria, and Philip, king of Macedonia, during the reign of Ptolemy Philopater, had discovered the strongest zeal for the interests of that monarch, and',
-        },
-        prophecy: {
-          verse: 'Daniel 11:14',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 229.3',
+        names: 'transactions with the Jews',
+        text: 'But the lifting up of his heart was more especially manifested in his transactions with the Jews.',
+      },
+      {
+        ref: 'DAR 230.2',
+        names: 'Ptolemy Philopater',
+        text: 'The peace concluded between Ptolemy Philopater and Antiochus, lasted fourteen years.',
+      },
+      {
+        ref: 'DAR 231.3',
+        names: 'Ptolemy Philopater',
+        text: 'Syria, and Philip, king of Macedonia, during the reign of Ptolemy Philopater, had discovered the strongest zeal for the interests of that monarch, and',
         cites: 'Rollin',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 550.4',
-          by: 'Uriah Smith',
-          text: 'Prideaux says that Ptolemy Philopater ordered all the Jews who applied to be enrolled as citizens of Alexandria to have the form of an',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
+        ref: 'DAR 550.4',
+        names: 'Ptolemy Philopater',
+        text: 'Prideaux says that Ptolemy Philopater ordered all the Jews who applied to be enrolled as citizens of Alexandria to have the form of an',
         cites: 'Prideaux',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 195.3',
-          by: 'S. N. Haskell',
-          text: 'About the time of the accession of Antiochus Magnus to the Syrian throne, Ptolemy Philopater took the throne in Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:7',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'SDP 195.3',
+        names: 'Ptolemy Philopater',
+        text: 'About the time of the accession of Antiochus Magnus to the Syrian throne, Ptolemy Philopater took the throne in Egypt.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 196.1',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Philopater did even worse things, for in self-esteem he entered Jerusalem, and attempted to profane the temple by himself offering sacrifice.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 196.1',
+        names: 'Ptolemy Philopater',
+        text: 'Ptolemy Philopater did even worse things, for in self-esteem he entered Jerusalem, and attempted to profane the temple by himself offering sacrifice.',
+      },
+      {
+        ref: 'SDP 197.2',
+        names: 'Philopater',
+        text: 'Peace was finally concluded between Philopater and Antiochus Magnus, which lasted fourteen years, until the death of Ptolemy.',
       },
     ],
     context:
@@ -2579,25 +1780,23 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 230.4',
-          by: 'Uriah Smith',
-          text: 'Agathocles, his prime minister, having possession of the king’s person, and conducting the affairs of the kingdom in his stead, was so dissolute and',
-        },
-        prophecy: {
-          verse: 'Daniel 11:14',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 230.4',
+        names: 'Agathocles',
+        text: 'Agathocles, his prime minister, having possession of the king’s person, and conducting the affairs of the kingdom in his stead, was so dissolute and',
       },
     ],
     context:
       "Agathocles was a courtier of Ptolemy IV who, with his sister Agathoclea, the king's mistress, ruled through him. At the king's death in 204 BC they hid it, had the queen murdered and made themselves regents for the child Ptolemy V. The Alexandrian mob rose in 203 BC and tore them to pieces.",
     references: [
       {
-        title: 'Agathocles (Egyptian courtier)',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Agathocles_(Egyptian_courtier)',
+        title: 'Agathocles of Egypt',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Agathocles_of_Egypt',
+        read: '2026-12-21',
+        note: 'Backs the context of Agathocles, minister of Egypt, 205 BC–203 BC.',
+      },
+      {
+        title: 'Agathoclea (mistress)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Agathoclea_(mistress)',
         read: '2026-12-21',
         note: 'Backs the context of Agathocles, minister of Egypt, 205 BC–203 BC.',
       },
@@ -2621,42 +1820,41 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 230.2',
-          by: 'Uriah Smith',
-          text: 'Meanwhile Ptolemy died from intemperance and debauchery, and was succeeded by his son, Ptolemy Epiphanes, a child then four or five years old.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:13',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 230.2',
+        names: 'Ptolemy Epiphanes',
+        text: 'Meanwhile Ptolemy died from intemperance and debauchery, and was succeeded by his son, Ptolemy Epiphanes, a child then four or five years old.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 197.2',
-          by: 'S. N. Haskell',
-          text: 'Ptolemy Philopater was succeeded by his son Ptolemy Epiphanes, who was in his minority.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 230.4',
+        names: 'Ptolemy',
+        text: 'Antiochus was not the only one who rose up against the infant Ptolemy.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 200.1',
-          by: 'S. N. Haskell',
-          text: 'the southern division was in the hands of a child, Ptolemy Epiphanes, and when two men, Philip of Macedon and Antiochus of Syria, although',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
+        ref: 'DAR 232.2',
+        names: 'Ptolemy',
+        text: 'If those who combined against Ptolemy are referred to, all that need be said is that they did speedily fall; and if it applies',
+        cites: 'Polybius',
+      },
+      {
+        ref: 'SDP 197.2',
+        names: 'Ptolemy Epiphanes',
+        text: 'Ptolemy Philopater was succeeded by his son Ptolemy Epiphanes, who was in his minority.',
+      },
+      {
+        ref: 'SDP 200.1',
+        names: 'Ptolemy Epiphanes',
+        text: 'the southern division was in the hands of a child, Ptolemy Epiphanes, and when two men, Philip of Macedon and Antiochus of Syria, although',
+      },
+      {
+        ref: 'SDP 202.3',
+        names: 'Ptolemy Epiphanes',
+        text: 'was in the year 201 B. C. that the child, Ptolemy Epiphanes, fell heir to the throne of Egypt, and the kings of Macedon',
+        dated: {
+          words: '201 B. C.',
+          year: {
+            year: 201,
+            era: 'BC',
+          },
         },
       },
     ],
@@ -2689,27 +1887,76 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.1',
-          by: 'Uriah Smith',
-          text: 'by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and experienced minister of that court, his guardian.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:15',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 233.1',
+        names: 'Aristomenes',
+        text: 'by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and experienced minister of that court, his guardian.',
       },
     ],
     context:
       'Aristomenes was an Acarnanian in Egyptian service who became chief minister for the young Ptolemy V after the fall of Agathocles. He governed well for some years and put down conspiracies, among them that of Scopas, but was forced to drink poison about 192 BC when the king grew tired of his counsel. The Greek historian Polybius, the chief source for his career, praised his early government of Egypt.',
     references: [
       {
-        title: 'Aristomenes of Acarnania',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aristomenes_of_Acarnania',
+        title: 'Aristomenes of Alyzeia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aristomenes_of_Alyzeia',
         read: '2026-12-21',
         note: 'Backs the context of Aristomenes of Egypt, 202 BC–192 BC.',
+      },
+      {
+        title: 'Ptolemy V Epiphanes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_V_Epiphanes',
+        read: '2026-12-21',
+        note: 'Backs the context of Aristomenes of Egypt, 202 BC–192 BC.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'lepidus-guardian',
+    name: 'Marcus Aemilius Lepidus, guardian of the king of Egypt',
+    kind: 'person',
+    when: {
+      from: {
+        year: 201,
+        era: 'BC',
+      },
+      to: {
+        year: 200,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 233.1',
+        names: 'M. Emilius Lepidus',
+        text: 'king of Egypt was entrusted by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and experienced minister of that court',
+      },
+      {
+        ref: 'DAR 239.4',
+        names: 'Lepidus',
+        text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
+      },
+      {
+        ref: 'DAR 247.1',
+        names: 'Lepidus',
+        text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
+        shares: ['triumvirate'],
+      },
+      {
+        ref: 'SDP 213.2',
+        names: 'Lepidus',
+        text: 'Lepidus, one of the second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself',
+        shares: ['triumvirate'],
+      },
+    ],
+    context:
+      'Marcus Aemilius Lepidus was one of three envoys Rome sent to Egypt about 201 BC to tell of its victory over Carthage and to keep the alliance. Ptolemy V was then a young boy, and there is a tradition that Lepidus acted for a time as his guardian. On the same journey he met Philip V of Macedon, who was besieging Abydus, and tried to turn him from the war. He was later consul, censor and chief priest.',
+    references: [
+      {
+        title: 'Marcus Aemilius Lepidus (consul 187 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Marcus_Aemilius_Lepidus_(consul_187_BC)',
+        read: '2026-12-21',
+        note: 'Backs the context of Marcus Aemilius Lepidus, guardian of the king of Egypt, 201 BC–200 BC.',
       },
     ],
     differs: [],
@@ -2727,47 +1974,18 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.2',
-          by: 'Uriah Smith',
-          text: 'To this end he despatched Scopas, a famous general of AEtolia, then in the service of the Egyptians, into his native country to raise reinforcements for the army.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:15',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 233.2',
+        names: 'Scopas',
+        text: 'To this end he despatched Scopas, a famous general of AEtolia, then in the service of the Egyptians, into his native country to raise reinforcements for the army.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 588.2',
-          by: 'Uriah Smith',
-          text: 'Christ’s own words, the judgment of Sodom and Gomorrah, Tyre, Sidon, Chorazin, and Capernaum, was located indefinitely in the future from that day.',
-        },
-        prophecy: {
-          verse: 'Revelation 14:6',
-          symbol: 'The first angel',
-          links: ['first-angel'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 65.2',
-          by: 'S. N. Haskell',
-          text: 'that not only the Jews, but Moab, Edom, Tyre and Sidon, Ammon, Egypt, Arabia, and even Media and Persia knew that the fall of',
-        },
-        prophecy: {
-          verse: 'Daniel 5',
-          symbol: "The handwriting on the wall: Babylon's fall",
-          links: [],
-        },
+        ref: 'DAR 233.3',
+        names: 'Scopas',
+        text: 'Scopas was sent to oppose him.',
       },
     ],
     context:
-      'Scopas was an Aetolian general in Egyptian service who recovered Judea for Ptolemy V in 201 BC. In 200 BC Antiochus III routed him at Panium, near the sources of the Jordan, and besieged him in Sidon, where famine forced him to surrender. Palestine passed from the Ptolemies to the Seleucids, and the Jews welcomed Antiochus.',
+      'Scopas was an Aetolian general in Egyptian service who recovered Judaea for Ptolemy V in 201 BC. In 200 BC Antiochus III routed him at Panium, near the sources of the Jordan, and besieged him in Sidon, where famine forced him to surrender. Palestine passed from the Ptolemies to the Seleucids.',
     references: [
       {
         title: 'Battle of Panium',
@@ -2801,17 +2019,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 206.1',
-          by: 'S. N. Haskell',
-          text: 'Antiochus the Great in the single battle of Magnesia (B. C. 190) lost all his conquests in Asia Minor.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 152.2',
+        names: 'terribly defeated in a war with the Romans',
+        text: 'Antiochus the Great, the father of Epiphanes, being terribly defeated in a war with the Romans, was enabled to procure peace only by the',
+      },
+      {
+        ref: 'SDP 206.1',
+        names: 'Magnesia',
+        text: 'Antiochus the Great in the single battle of Magnesia (B. C. 190) lost all his conquests in Asia Minor.',
         dated: {
           words: 'B. C. 190',
           year: {
@@ -2840,93 +2055,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'seleucus-iv',
-    name: 'Seleucus IV Philopator and Heliodorus',
-    kind: 'reign',
-    when: {
-      from: {
-        year: 187,
-        era: 'BC',
-      },
-      to: {
-        year: 175,
-        era: 'BC',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.3',
-          by: 'Uriah Smith',
-          text: 'Then shall stand up in his estate a raiser of taxes in the glory of the kingdom: but within few days he shall be',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 244.2',
-          by: 'Uriah Smith',
-          text: 'The second was a raiser of taxes; and he reigned in the glory of the kingdom, and died neither in anger nor in battle, but peacefully in his own bed.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:23',
-          symbol: 'The league made with him',
-          links: ['league-158'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 214.1',
-          by: 'S. N. Haskell',
-          text: 'Thus was Cæsar Augustus, the raiser of taxes, brought to the head of the fourth kingdom.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 214.3',
-          by: 'S. N. Haskell',
-          text: 'watching for MarginThen shall stand up in his estate a raiser of taxes in the glory of the kingdom: but within few days he',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-    ],
-    context:
-      'Seleucus IV, son of Antiochus III, inherited a kingdom burdened by the tribute owed to Rome under the Peace of Apamea. 2 Maccabees tells that he sent his minister Heliodorus to seize the treasure of the Jerusalem temple and that Heliodorus was driven off by a vision. Heliodorus murdered him in 175 BC, and his brother Antiochus IV took the throne.',
-    references: [
-      {
-        title: 'Seleucus IV Philopator',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_IV_Philopator',
-        read: '2026-12-21',
-        note: 'Backs the context of Seleucus IV Philopator and Heliodorus, 187 BC–175 BC.',
-      },
-      {
-        title: 'Heliodorus (minister)',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Heliodorus_(minister)',
-        read: '2026-12-21',
-        note: 'Backs the context of Seleucus IV Philopator and Heliodorus, 187 BC–175 BC.',
-      },
-    ],
-    differs: [],
-  },
-  {
     id: 'antiochus-iv',
     name: 'Antiochus IV Epiphanes',
     kind: 'reign',
@@ -2943,71 +2071,67 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 151.2',
-          by: 'Uriah Smith',
-          text: 'The first is that the “little horn” here introduced denotes the Syrian king, Antiochus Epiphanes; the second, that it denotes the Roman power.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 151.2',
+        names: 'Antiochus Epiphanes',
+        text: 'The first is that the “little horn” here introduced denotes the Syrian king, Antiochus Epiphanes; the second, that it denotes the Roman power.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 230.2',
-          by: 'Uriah Smith',
-          text: 'Meanwhile Ptolemy died from intemperance and debauchery, and was succeeded by his son, Ptolemy Epiphanes, a child then four or five years old.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:13',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 151.3',
+        names: 'Antiochus',
+        text: 'I. Does it mean Antiochus?',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 190.2',
-          by: 'S. N. Haskell',
-          text: 'But after the death of Seleucus, when Antiochus, called Epiphanes, took the kingdom, Jason, the brother of Onias labored underhand to be high priest',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 151.4',
+        names: 'Antiochus Epiphanes',
+        text: 'The eighth of these, in order, was Antiochus Epiphanes.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 200.1',
-          by: 'S. N. Haskell',
-          text: 'southern division was in the hands of a child, Ptolemy Epiphanes, and when two men, Philip of Macedon and Antiochus of Syria, although jealous',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 152.1',
+        names: 'Antiochus Epiphanes',
+        text: 'to the most powerful and illustrious of them all; but Antiochus Epiphanes did not by any means sustain this character.',
+      },
+      {
+        ref: 'DAR 152.2',
+        names: 'Epiphanes',
+        text: 'Antiochus the Great, the father of Epiphanes, being terribly defeated in a war with the Romans, was enabled to procure peace only by the',
+      },
+      {
+        ref: 'DAR 152.3',
+        names: 'Antiochus',
+        text: 'The little horn waxed exceeding great; but this Antiochus did not wax exceeding great; on the contrary, he did not enlarge his dominion, except',
+      },
+      {
+        ref: 'DAR 152.4',
+        names: 'Antiochus',
+        text: 'How absurd, then, to apply this to Antiochus, who was obliged to abandon Egypt at the dictation of the Romans, to whom he paid',
+      },
+      {
+        ref: 'DAR 153.1',
+        names: 'Antiochus',
+        text: 'But Antiochus died one hundred and sixty-four years before our Lord was born.',
+      },
+      {
+        ref: 'DAR 153.2',
+        names: 'Antiochus',
+        text: 'It has been an easy matter to show that the little horn does not denote Antiochus.',
+      },
+      {
+        ref: 'DAR 230.2',
+        names: 'Epiphanes',
+        text: 'their obedience, was at leisure for any enterprise, when young Epiphanes came to the throne of Egypt; and thinking this too good an opportunity',
+      },
+      {
+        ref: 'SDP 206.1',
+        names: 'Antiochus IV',
+        text: 'It was Antiochus IV who proposed to unite with Philip V of Macedon against the young king of Egypt when Rome interfered.',
       },
     ],
     context:
-      'Antiochus IV, a Seleucid king called Epiphanes (god manifest) and nicknamed Epimanes (the madman), invaded Egypt in 169 and 168 BC; the second time a Roman envoy, Popillius Laenas, drew a circle round him in the sand and made him promise to withdraw. In 167 BC he plundered the Jerusalem temple, set up the worship of Zeus in it and forbade the Jewish law, provoking the Maccabean revolt. He died on campaign in Persia in 164 BC. Many interpreters read him as the little horn of Daniel 8, a reading Smith rejects.',
+      'Antiochus IV, a Seleucid king called Epiphanes (god manifest) and nicknamed Epimanes (the madman), invaded Egypt twice, and in 168 BC a Roman envoy, Popillius Laenas, drew a circle round him in the sand and made him promise to withdraw. In 167 BC he plundered the Jerusalem temple, set up the worship of Zeus in it and forbade the Jewish law, provoking the Maccabean revolt. He died on campaign in Persia in 164 BC. Many interpreters read him as the little horn of Daniel 8, a reading Smith rejects.',
     references: [
       {
         title: 'Antiochus IV Epiphanes',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes',
-        read: '2026-12-21',
-        note: 'Backs the context of Antiochus IV Epiphanes, 175 BC–164 BC.',
-      },
-      {
-        title: 'Antiochus IV Epiphanes',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-IV-Epiphanes',
         read: '2026-12-21',
         note: 'Backs the context of Antiochus IV Epiphanes, 175 BC–164 BC.',
       },
@@ -3031,30 +2155,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 190.2',
-          by: 'S. N. Haskell',
-          text: 'death of Seleucus, when Antiochus, called Epiphanes, took the kingdom, Jason, the brother of Onias labored underhand to be high priest, promising unto the',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 191.2',
+        names: 'Hellenized',
+        text: 'The whole Jewish teaching was Hellenized; and when John the Baptist was born, his mother and father were commanded to leave the city of',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 193.1',
-          by: 'S. N. Haskell',
-          text: 'Both were Hellenized, but the northern represented more truly Greek principles, while the southern division was strongly tinctured with the old Egyptian ideas both of government and religion.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:6',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'SDP 193.1',
+        names: 'Hellenized',
+        text: 'Both were Hellenized, but the northern represented more truly Greek principles, while the southern division was strongly tinctured with the old Egyptian ideas both of government and religion.',
       },
     ],
     context:
@@ -3095,17 +2203,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 153.4',
-          by: 'Uriah Smith',
-          text: 'But 154 seven years before this, that is, in B. C. 168, Rome had conquered Macedonia, and made that country a part of its empire.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 153.4',
+        names: 'conquered Macedonia',
+        text: 'But 154 seven years before this, that is, in B. C. 168, Rome had conquered Macedonia, and made that country a part of its empire.',
         dated: {
           words: 'B. C. 168',
           year: {
@@ -3113,6 +2213,12 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
             era: 'BC',
           },
         },
+      },
+      {
+        ref: 'DAR 235.3',
+        names: 'previously conquered Macedon',
+        text: 'Rome had previously conquered Macedon and Thrace.',
+        shares: ['grecia'],
       },
     ],
     context:
@@ -3151,71 +2257,15 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 153.4',
-          by: 'Uriah Smith',
-          text: '1 Maccabees 8; Josephus’s Antiquities, book 12, chap. 10, sec.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
-        cites: 'Josephus’s',
+        ref: 'DAR 245.2',
+        names: 'Judas was high priest',
+        text: 'of John, and by Jason, the son of Eleazer, when Judas was high priest of the nation, and Simon, his brother, was general of',
+        cites: 'Prideaux',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 510.4',
-          by: 'Uriah Smith',
-          text: 'of six months, says: “Such was the end of the Asmonean dynasty, exactly 130 years after the first victories of Judas Maccabaeus, and in',
-        },
-        prophecy: {
-          verse: 'Revelation 12:4',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 181.2',
-          by: 'S. N. Haskell',
-          text: 'during this period is given in the two books of Maccabees in the Apocrapha, and marginal references will be made in some instances from',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 197.3',
-          by: 'S. N. Haskell',
-          text: '2 Maccabees 5:19.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:13',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 232.2',
-          by: 'S. N. Haskell',
-          text: '2 Maccabees 2:4-8.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:28',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
-        cites: 'Justin',
+        ref: 'DAR 510.4',
+        names: 'Asmonean',
+        text: 'of six months, says: “Such was the end of the Asmonean dynasty, exactly 130 years after the first victories of Judas Maccabaeus, and in',
       },
     ],
     context:
@@ -3224,12 +2274,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Maccabean Revolt',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Maccabean_Revolt',
-        read: '2026-12-21',
-        note: 'Backs the context of The Maccabean revolt, 167 BC–160 BC.',
-      },
-      {
-        title: 'Maccabean revolt',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Maccabean-revolt',
         read: '2026-12-21',
         note: 'Backs the context of The Maccabean revolt, 167 BC–160 BC.',
       },
@@ -3249,17 +2293,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 153.4',
-          by: 'Uriah Smith',
-          text: 'Rome became connected with the Jews, the people of God at that time, by the famous Jewish League B. C. 161.',
-        },
-        prophecy: {
-          verse: 'Daniel 8:9',
-          symbol: 'The little horn that waxed exceeding great',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 153.4',
+        names: 'B. C. 161',
+        text: 'Rome became connected with the Jews, the people of God at that time, by the famous Jewish League B. C. 161.',
         dated: {
           words: 'B. C. 161',
           year: {
@@ -3269,30 +2305,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 230.4',
-          by: 'Uriah Smith',
-          text: 'the same time, Philip, king of Macedon, entered into a league with Antiochus to divide the dominions of Ptolemy 231 between them, each proposing',
-        },
-        prophecy: {
-          verse: 'Daniel 11:14',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 234.1',
-          by: 'Uriah Smith',
-          text: 'Rome became connected with the people of God, the Jews, by alliance, B. C. 161, from which date it holds a prominent place in the prophetic calendar.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:16',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 234.1',
+        names: 'B. C. 161',
+        text: 'Rome became connected with the people of God, the Jews, by alliance, B. C. 161, from which date it holds a prominent place in the prophetic calendar.',
         dated: {
           words: 'B. C. 161',
           year: {
@@ -3302,30 +2317,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 244.1',
-          by: 'Uriah Smith',
-          text: 'And after the league made with him he shall work deceitfully: for he shall come up, and shall become strong with a small people.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:23',
-          symbol: 'The league made with him',
-          links: ['league-158'],
-        },
+        ref: 'DAR 244.2',
+        names: 'league',
+        text: 'The “him” with whom the league here spoken of is made, must be the same power which has been the subject of the prophecy',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 246.7',
-          by: 'Uriah Smith',
-          text: 'and 24, we are brought down this side of the league between the Jews and the Romans, B. C. 161, to the time when',
-        },
-        prophecy: {
-          verse: 'Daniel 11:25',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 245.1',
+        names: 'league',
+        text: 'directly connected with the people of God by the Jewish league, B. C. 161; from which point we are then taken down in a',
         dated: {
           words: 'B. C. 161',
           year: {
@@ -3335,42 +2334,34 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 216.2',
-          by: 'S. N. Haskell',
-          text: 'the everlasting covenant was crushed by those who sought to confederate together; they placed him in the tomb; they joined hands with Satan, as',
-        },
-        prophecy: {
-          verse: 'Daniel 11:21',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
+        ref: 'DAR 245.2',
+        names: 'league',
+        text: '“The decree of the senate concerning a league of assistance and friendship with the nation of the Jews.',
+        cites: 'Prideaux',
+      },
+      {
+        ref: 'DAR 246.7',
+        names: 'league',
+        text: 'and 24, we are brought down this side of the league between the Jews and the Romans, B. C. 161, to the time when',
+        dated: {
+          words: 'B. C. 161',
+          year: {
+            year: 161,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 224.3',
-          by: 'S. N. Haskell',
-          text: 'With these Constantine made a league.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 225.3',
-          by: 'S. N. Haskell',
-          text: 'And after the league made with him, he shall work deceitfully: for he shall come up, and shall become strong with a small people.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:23',
-          symbol: 'The league made with him',
-          links: ['league-158'],
+        ref: 'SDP 93.2',
+        names: 'Greece in 161 B. C.',
+        text: 'The fourth beast, Rome, which succeeded Greece in 161 B. C., had ten horns, which, said the angel, “are ten kings that shall arise.”',
+        shares: ['grecia'],
+        dated: {
+          words: '161 B. C.',
+          year: {
+            year: 161,
+            era: 'BC',
+          },
         },
       },
     ],
@@ -3378,8 +2369,8 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "In 161 BC Judas Maccabeus sent envoys to Rome, and the senate made a treaty of friendship and alliance with the Jewish nation, recorded in 1 Maccabees 8 and Josephus. Rome was then extending its influence in the East by backing the enemies of the Seleucid and Macedonian kings. The treaty gave the Jews little help at the time, as Judas fell in battle soon after, but it was renewed by his brothers and drew Judea into Rome's sphere a century before Pompey took Jerusalem.",
     references: [
       {
-        title: 'Roman–Jewish treaty (161 BC)',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roman%E2%80%93Jewish_treaty_(161_BC)',
+        title: 'Roman–Jewish Treaty',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roman%E2%80%93Jewish_Treaty',
         read: '2026-12-21',
         note: 'Backs the context of The league of the Jews with Rome, 161 BC.',
       },
@@ -3392,9 +2383,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     ],
     differs: [
       {
-        pioneer: 'Smith dates the league B. C. 161, as do 1 Maccabees and the historians.',
+        pioneer:
+          "Smith dates the league B. C. 161 (DAR 153.4, 234.1, 245.1) and starts Rome's place in the prophecy there.",
         reference:
-          'The 1843 chart and the landmark of the page date it 158 B.C.; historians date the treaty to 161 BC.',
+          'Historians place the treaty at about 161 BC, as he does; whether it did more than warn off the Seleucids is disputed.',
       },
     ],
     landmark: 'league-158',
@@ -3416,56 +2408,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 234.2',
-          by: 'Uriah Smith',
-          text: 'On Pompey’s return from his expedition against Mithridates, king of Pontus, two competitors, Hyrcanus and Aristobulus, were struggling for the crown of Judea.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:16',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 234.2',
+        names: 'Mithridates',
+        text: 'On Pompey’s return from his expedition against Mithridates, king of Pontus, two competitors, Hyrcanus and Aristobulus, were struggling for the crown of Judea.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 237.2',
-          by: 'Uriah Smith',
-          text: 'Mithridates set out for Egypt with an army raised in Syria and Cilicia.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 238.4',
+        names: 'Pharnaces',
+        text: 'War with Pharnaces, king of the Cimmerian Bosporus, at length drew him away from Egypt.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 238.4',
-          by: 'Uriah Smith',
-          text: 'War with Pharnaces, king of the Cimmerian Bosporus, at length drew him away from Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:18',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 212.2',
-          by: 'S. N. Haskell',
-          text: 'famous dispatch to Rome, “I came, I saw, I conquered” (Veni, Vidi, Vici).',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 212.2',
+        names: 'Veni',
+        text: 'famous dispatch to Rome, “I came, I saw, I conquered” (Veni, Vidi, Vici).',
       },
     ],
     context:
@@ -3503,17 +2458,21 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.5',
-          by: 'Uriah Smith',
-          text: 'Syria was conquered, and added to the Roman empire, when Pompey, B. C. 65, deprived Antiochus Asiaticus of his possessions, and reduced Syria to a Roman province.',
+        ref: 'DAR 154.3',
+        names: 'B. C. 63',
+        text: 'The Romans made it a province of their empire, B. C. 63, and eventually destroyed the city and the temple, and scattered the Jews',
+        dated: {
+          words: 'B. C. 63',
+          year: {
+            year: 63,
+            era: 'BC',
+          },
         },
-        prophecy: {
-          verse: 'Daniel 11:16',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+      },
+      {
+        ref: 'DAR 233.5',
+        names: 'Pompey',
+        text: 'Syria was conquered, and added to the Roman empire, when Pompey, B. C. 65, deprived Antiochus Asiaticus of his possessions, and reduced Syria to a Roman province.',
         dated: {
           words: 'B. C. 65',
           year: {
@@ -3523,69 +2482,72 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 235.4',
-          by: 'Uriah Smith',
-          text: 'The Roman people accepted the charge, and appointed Pompey as guardian of the young heirs of Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 238.4',
-          by: 'Uriah Smith',
-          text: 'Some apply it further back in Caesar’s life, and think they find a fulfillment in his quarrel with Pompey.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:18',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
+        ref: 'DAR 234.1',
+        names: 'B. C. 63',
+        text: 'It did not, however, acquire jurisdiction over Judea by actual conquest till B. C. 63; and then in the following manner.',
+        dated: {
+          words: 'B. C. 63',
+          year: {
+            year: 63,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.2',
-          by: 'Uriah Smith',
-          text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:19',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 234.2',
+        names: 'Pompey',
+        text: 'On Pompey’s return from his expedition against Mithridates, king of Pontus, two competitors, Hyrcanus and Aristobulus, were struggling for the crown of Judea.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 210.1',
-          by: 'S. N. Haskell',
-          text: 'As the republic lost power, a corporation composed of Cæsar, Pompey, and Crassus took the reins of government.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 234.3',
+        names: 'Pompey',
+        text: 'Pompey, not to be deceived in this way with impunity, put Aristobulus, whom he had retained with him, in irons, and immediately marched against Jerusalem with his whole army.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 210.2',
-          by: 'S. N. Haskell',
-          text: 'The Roman army, with Pompey as leader, swept through Asia Minor and Syria, and the entire kingdom of the Seleucidæ fell at his feet.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 235.1',
+        names: 'Pompey',
+        text: 'Having put an end to the war, Pompey demolished the walls of Jerusalem, transferred several cities from the jurisdiction of Judea to that of',
+      },
+      {
+        ref: 'DAR 235.4',
+        names: 'Pompey',
+        text: 'The Roman people accepted the charge, and appointed Pompey as guardian of the young heirs of Egypt.',
+      },
+      {
+        ref: 'DAR 236.1',
+        names: 'Pompey',
+        text: 'A quarrel having not long after broken out between Pompey and Caesar, the famous battle of Pharsalia was fought between the two generals, Pompey, being defeated, fled into Egypt.',
+      },
+      {
+        ref: 'DAR 238.4',
+        names: 'Pompey',
+        text: 'Some apply it further back in Caesar’s life, and think they find a fulfillment in his quarrel with Pompey.',
+      },
+      {
+        ref: 'DAR 239.2',
+        names: 'Pompey',
+        text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
+      },
+      {
+        ref: 'DAR 510.4',
+        names: 'Judea became a Roman province',
+        text: 'Judea became a Roman province sixty-three years before the birth of the Messiah.',
+      },
+      {
+        ref: 'SDP 210.1',
+        names: 'Pompey',
+        text: 'Crassus controlled the money, Pompey had the army, and Cæsar was the master mind.',
+      },
+      {
+        ref: 'SDP 210.2',
+        names: 'Pompey',
+        text: 'The Roman army, with Pompey as leader, swept through Asia Minor and Syria, and the entire kingdom of the Seleucidæ fell at his feet.',
+      },
+      {
+        ref: 'SDP 211.2',
+        names: 'Pompey',
+        text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
+        cites: 'Dion',
       },
     ],
     context:
@@ -3600,12 +2562,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Battle of Pharsalus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Pharsalus',
-        read: '2026-12-21',
-        note: 'Backs the context of Pompey the Great, 106 BC–48 BC.',
-      },
-      {
-        title: 'Pompey the Great',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Pompey-the-Great',
         read: '2026-12-21',
         note: 'Backs the context of Pompey the Great, 106 BC–48 BC.',
       },
@@ -3629,240 +2585,117 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 236.1',
-          by: 'Uriah Smith',
-          text: 'A quarrel having not long after broken out between Pompey and Caesar, the famous battle of Pharsalia was fought between the two generals, Pompey, being defeated, fled into Egypt.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
+        ref: 'DAR 236.1',
+        names: 'Caesar',
+        text: 'A quarrel having not long after broken out between Pompey and Caesar, the famous battle of Pharsalia was fought between the two generals, Pompey, being defeated, fled into Egypt.',
+      },
+      {
+        ref: 'DAR 236.2',
+        names: 'Caesar',
+        text: 'Caesar replied that he acted by virtue of the will of their father Auletes, who had put his children under the guardianship of the',
+      },
+      {
+        ref: 'DAR 236.3',
+        names: 'Caesar',
+        text: 'raising it upon his Herculean shoulders, sought the apartments of Caesar.',
+      },
+      {
+        ref: 'DAR 237.1',
+        names: 'Caesar',
+        text: 'Caesar at length decreed that the brother and sister should occupy the throne jointly, according to the intent of the will.',
+      },
+      {
+        ref: 'DAR 237.2',
+        names: 'Caesar',
+        text: 'The war growing more threatening, Caesar sent into all the neighboring countries for help.',
+      },
+      {
+        ref: 'DAR 238.2',
+        names: 'Caesar',
+        text: 'The passion which Caesar had conceived for Cleopatra, by whom he had one son, is assigned by the historian as the sole reason of',
+      },
+      {
+        ref: 'DAR 238.4',
+        names: 'Caesar',
+        text: 'Some apply it further back in Caesar’s life, and think they find a fulfillment in his quarrel with Pompey.',
+      },
+      {
+        ref: 'DAR 239.2',
+        names: 'Caesar',
+        text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
+      },
+      {
+        ref: 'DAR 239.4',
+        names: 'Caesar',
+        text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
+      },
+      {
+        ref: 'DAR 247.1',
+        names: 'Julius Caesar',
+        text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
+      },
+      {
+        ref: 'SDP 210.1',
+        names: 'Cæsar',
+        text: 'Crassus controlled the money, Pompey had the army, and Cæsar was the master mind.',
+      },
+      {
+        ref: 'SDP 211.2',
+        names: 'Cæsar',
+        text: 'Cæsar entered Alexandria shortly after and espoused the cause of Cleopatra who had been obliged to flee from',
+      },
+      {
+        ref: 'SDP 212.1',
+        names: 'Cæsar',
+        text: 'Cæsar as a general stood in a position to accomplish for the fourth kingdom what Nebuchadnezzar, Cyrus, and Alexander had done for the former',
+      },
+      {
+        ref: 'SDP 212.2',
+        names: 'Cæsar',
+        text: 'Leaving Egypt, Cæsar passed along the coast of Palestine and Asia Minor, receiving the submission of all peoples with such rapidity that he sent',
+      },
+      {
+        ref: 'SDP 212.3',
+        names: 'Cæsar',
+        text: 'Cæsar was an organizer as well as a warrior, and displayed greater liberality and breadth of ideas than any previous ruler.',
+      },
+      {
+        ref: 'SDP 213.1',
+        names: 'Julius Cæsar',
+        text: 'It was the year 44 B. C. when the plans of Julius Cæsar were cut short by his untimely death.',
+        dated: {
+          words: '44 B. C.',
+          year: {
+            year: 44,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 238.4',
-          by: 'Uriah Smith',
-          text: 'Some apply it further back in Caesar’s life, and think they find a fulfillment in his quarrel with Pompey.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:18',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'SDP 213.2',
+        names: 'Cæsar',
+        text: 'own sword and died; Octavius, an adopted son of Julius Cæsar, alone remained.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.2',
-          by: 'Uriah Smith',
-          text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:19',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.4',
-          by: 'Uriah Smith',
-          text: 'Augustus Caesar succeeded his uncle, Julius, by whom he had been adopted as his successor.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 240.4',
-          by: 'Uriah Smith',
-          text: 'Tiberius Caesar next appeared after Augustus Caesar on the Roman throne.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:21',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 243.2',
-          by: 'Uriah Smith',
-          text: 'Luke informs us (3: 1-3) that in the fifteenth year of the reign of Tiberius Caesar John the Baptist commenced his ministry.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:22',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-        cites: 'Newton',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 244.2',
-          by: 'Uriah Smith',
-          text: 'ruled over the Roman empire; namely, Julius, Augustus, and Tiberius Caesar.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:23',
-          symbol: 'The league made with him',
-          links: ['league-158'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 247.1',
-          by: 'Uriah Smith',
-          text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:25',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 249.3',
-          by: 'Uriah Smith',
-          text: 'Thirdly, when Antony arrived at Libya, he found that the forces which he had there left under Scarpus to guard the frontier, had declared for Caesar.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:26',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 250.1',
-          by: 'Uriah Smith',
-          text: 'Antony and Caesar were formerly in alliance.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:27',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 250.3',
-          by: 'Uriah Smith',
-          text: 'The first was fulfilled in the return of Caesar after his expedition against Egypt and Antony.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:28',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 574.1',
-          by: 'Uriah Smith',
-          text: 'that is, to “render to Caesar the things that are Caesar’s, and unto God the things that are God’s,” and lead it to form',
-        },
-        prophecy: {
-          verse: 'Revelation 13:11',
-          symbol: 'The beast from the earth with two horns like a lamb',
-          links: ['two-horned-beast', 'image-of-papacy'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 210.1',
-          by: 'S. N. Haskell',
-          text: 'As the republic lost power, a corporation composed of Cæsar, Pompey, and Crassus took the reins of government.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'Cæsar entered Alexandria shortly after and espoused the cause of Cleopatra who had been obliged to flee from MarginTell us therefore, What thinkest thou?',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 212.3',
-          by: 'S. N. Haskell',
-          text: 'Cæsar was an organizer as well as a warrior, and displayed greater liberality and breadth of ideas than any previous ruler.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 235.2',
-          by: 'S. N. Haskell',
-          text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:31',
-          symbol: 'The daily taken away and the abomination placed',
-          links: ['the-daily', 'little-horn-rome'],
-        },
+        ref: 'SDP 235.2',
+        names: 'Cæsar',
+        text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
         cites: 'Justin',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 228.1',
-          by: 'S. N. Haskell',
-          text: 'A new and unheard of power had arisen which could not be met and vanquished, as Cæsar had subdued the foes of Rome.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
+        ref: 'SSP 45.1',
+        names: 'Cæsar',
+        text: 'Cæsar ruled with unlimited power at Rome.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 324.2',
-          by: 'Alexander Keith',
-          text: 'year was estimated and fixed, in the time of Julius Cæsar, at 365¼ days—every fourth being leap year.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'SSP 228.1',
+        names: 'Cæsar',
+        text: 'A new and unheard of power had arisen which could not be met and vanquished, as Cæsar had subdued the foes of Rome.',
+      },
+      {
+        ref: 'SOT1 324.2',
+        names: 'Cæsar',
+        text: 'year was estimated and fixed, in the time of Julius Cæsar, at 365¼ days—every fourth being leap year.',
       },
     ],
     context:
@@ -3871,12 +2704,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Julius Caesar',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Julius_Caesar',
-        read: '2026-12-21',
-        note: 'Backs the context of Julius Caesar, 100 BC–44 BC.',
-      },
-      {
-        title: 'Julius Caesar',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Julius-Caesar',
         read: '2026-12-21',
         note: 'Backs the context of Julius Caesar, 100 BC–44 BC.',
       },
@@ -3901,108 +2728,64 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 238.2',
-          by: 'Uriah Smith',
-          text: 'Cleopatra afterward joined herself to Antony, the enemy of Augustus Caesar, and exerted her whole power against Rome.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 238.2',
+        names: 'Antony',
+        text: 'Cleopatra afterward joined herself to Antony, the enemy of Augustus Caesar, and exerted her whole power against Rome.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.4',
-          by: 'Uriah Smith',
-          text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 239.4',
+        names: 'Mark Antony',
+        text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 247.1',
-          by: 'Uriah Smith',
-          text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:25',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 247.1',
+        names: 'Mark Antony',
+        text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 249.3',
-          by: 'Uriah Smith',
-          text: 'The cause of Antony’s overthrow was the desertion of his allies and friends, those that fed of the portion of his meat.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:26',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 247.2',
+        names: 'Antony',
+        text: 'Antony assembled his fleet at Samos.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 250.1',
-          by: 'Uriah Smith',
-          text: 'Antony and Caesar were formerly in alliance.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:27',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 248.1',
+        names: 'Antony',
+        text: 'He had but half as many ships as Antony, and only eighty thousand foot.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 250.3',
-          by: 'Uriah Smith',
-          text: 'The first was fulfilled in the return of Caesar after his expedition against Egypt and Antony.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:28',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 248.2',
+        names: 'Antony',
+        text: 'Antony’s most experienced generals advised him not to hazard a battle by sea with his inexperienced mariners, but to send Cleopatra back to Egypt',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 213.2',
-          by: 'S. N. Haskell',
-          text: 'Lepidus, one of the second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 248.3',
+        names: 'Antony',
+        text: 'The world was the stake for which these stern warriors, Antony and 249 Caesar, now played.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 227.2',
-          by: 'S. N. Haskell',
-          text: '228 three hundred and sixty years, “a time,” after the victory of Octavius over Antony at Actium, which placed him as sole ruler on the Roman throne.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 249.3',
+        names: 'Antony',
+        text: 'The cause of Antony’s overthrow was the desertion of his allies and friends, those that fed of the portion of his meat.',
+      },
+      {
+        ref: 'DAR 250.1',
+        names: 'Antony',
+        text: 'Antony and Caesar were formerly in alliance.',
+      },
+      {
+        ref: 'DAR 250.3',
+        names: 'Antony',
+        text: 'The first was fulfilled in the return of Caesar after his expedition against Egypt and Antony.',
+      },
+      {
+        ref: 'SDP 213.2',
+        names: 'Antony',
+        text: 'Lepidus, one of the second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself',
+      },
+      {
+        ref: 'SDP 227.2',
+        names: 'Antony',
+        text: '228 three hundred and sixty years, “a time,” after the victory of Octavius over Antony at Actium, which placed him as sole ruler on the Roman throne.',
       },
     ],
     context:
@@ -4011,13 +2794,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Mark Antony',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Mark_Antony',
-        read: '2026-12-21',
-        note: 'Backs the context of Mark Antony, 83 BC–30 BC.',
-      },
-      {
-        title: 'Mark Antony Roman triumvir',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Mark-Antony-Roman-triumvir',
         read: '2026-12-21',
         note: 'Backs the context of Mark Antony, 83 BC–30 BC.',
       },
@@ -4041,17 +2817,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 235.4',
-          by: 'Uriah Smith',
-          text: 'Ptolemy Auletes died B. C. 51.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 235.4',
+        names: 'Ptolemy Auletes',
+        text: 'Ptolemy Auletes died B. C. 51.',
         dated: {
           words: 'B. C. 51',
           year: {
@@ -4059,6 +2827,11 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
             era: 'BC',
           },
         },
+      },
+      {
+        ref: 'DAR 236.2',
+        names: 'Auletes',
+        text: 'he acted by virtue of the will of their father Auletes, who had put his children under the guardianship of the senate and people',
       },
     ],
     context:
@@ -4090,17 +2863,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'city, enthroned Cleopatra and graced his triumph in Rome with Arsinoë, a representative of the royal family of the Ptolemies.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 211.2',
+        names: 'Arsinoë',
+        text: 'city, enthroned Cleopatra and graced his triumph in Rome with Arsinoë, a representative of the royal family of the Ptolemies.',
       },
     ],
     context:
@@ -4132,43 +2897,24 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 234.2',
-          by: 'Uriah Smith',
-          text: 'On Pompey’s return from his expedition against Mithridates, king of Pontus, two competitors, Hyrcanus and Aristobulus, were struggling for the crown of Judea.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:16',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 234.2',
+        names: 'Hyrcanus',
+        text: 'On Pompey’s return from his expedition against Mithridates, king of Pontus, two competitors, Hyrcanus and Aristobulus, were struggling for the crown of Judea.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 237.2',
-          by: 'Uriah Smith',
-          text: 'Antipater the Idumean joined him, with 3000 Jews.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 234.3',
+        names: 'Aristobulus',
+        text: 'Pompey, not to be deceived in this way with impunity, put Aristobulus, whom he had retained with him, in irons, and immediately marched against Jerusalem with his whole army.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 510.4',
-          by: 'Uriah Smith',
-          text: 'the seventieth year from the assumption of the diadem by Aristobulus I.”',
-        },
-        prophecy: {
-          verse: 'Revelation 12:4',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 237.2',
+        names: 'Antipater the Idumean',
+        text: 'Antipater the Idumean joined him, with 3000 Jews.',
+      },
+      {
+        ref: 'DAR 510.4',
+        names: 'Aristobulus',
+        text: 'the seventieth year from the assumption of the diadem by Aristobulus I.”',
       },
     ],
     context:
@@ -4208,17 +2954,33 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.5',
-          by: 'Uriah Smith',
-          text: 'Syria was conquered, and added to the Roman empire, when Pompey, B. C. 65, deprived Antiochus Asiaticus of his possessions, and reduced Syria to a Roman province.',
+        ref: 'DAR 154.2',
+        names: 'conquered Syria',
+        text: 'Rome conquered Syria B. C. 65, and made it a province.',
+        dated: {
+          words: 'B. C. 65',
+          year: {
+            year: 65,
+            era: 'BC',
+          },
         },
-        prophecy: {
-          verse: 'Daniel 11:16',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
+      },
+      {
+        ref: 'DAR 233.5',
+        names: 'Antiochus Asiaticus',
+        text: 'Syria was conquered, and added to the Roman empire, when Pompey, B. C. 65, deprived Antiochus Asiaticus of his possessions, and reduced Syria to a Roman province.',
+        dated: {
+          words: 'B. C. 65',
+          year: {
+            year: 65,
+            era: 'BC',
+          },
         },
+      },
+      {
+        ref: 'DAR 235.3',
+        names: 'conquest of Syria and Judea by the Romans',
+        text: 'Verse 16 brought us down to the conquest of Syria and Judea by the Romans.',
       },
     ],
     context:
@@ -4233,6 +2995,12 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Antiochus XIII Asiaticus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_XIII_Asiaticus',
+        read: '2026-12-21',
+        note: 'Backs the context of Pompey makes Syria a Roman province, 64 BC.',
+      },
+      {
+        title: 'Siege_of_Jerusalem_(63_BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)',
         read: '2026-12-21',
         note: 'Backs the context of Pompey makes Syria a Roman province, 64 BC.',
       },
@@ -4261,30 +3029,14 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 210.1',
-          by: 'S. N. Haskell',
-          text: 'As the republic lost power, a corporation composed of Cæsar, Pompey, and Crassus took the reins of government.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'SDP 210.1',
+        names: 'Cæsar, Pompey, and Crassus',
+        text: 'As the republic lost power, a corporation composed of Cæsar, Pompey, and Crassus took the reins of government.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'It was during the rule of the first triumvirate that Egypt, the kingdom of the south, was again entered by Rome.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 211.2',
+        names: 'first triumvirate',
+        text: 'It was during the rule of the first triumvirate that Egypt, the kingdom of the south, was again entered by Rome.',
       },
     ],
     context:
@@ -4299,13 +3051,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Marcus Licinius Crassus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Marcus_Licinius_Crassus',
-        read: '2026-12-21',
-        note: 'Backs the context of The first triumvirate, 60 BC–53 BC.',
-      },
-      {
-        title: 'Marcus Licinius Crassus',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Marcus-Licinius-Crassus',
         read: '2026-12-21',
         note: 'Backs the context of The first triumvirate, 60 BC–53 BC.',
       },
@@ -4329,17 +3074,22 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 240.4',
-          by: 'Uriah Smith',
-          text: 'as Augustus was about to nominate his successor, his wife, Livia, besought him to nominate Tiberius (her son by a former husband); but the',
+        ref: 'DAR 240.4',
+        names: 'Livia',
+        text: 'as Augustus was about to nominate his successor, his wife, Livia, besought him to nominate Tiberius (her son by a former husband); but the',
+      },
+      {
+        ref: 'DAR 241.5',
+        names: 'Livia',
+        text: 'On the death of Livia, A. D. 29, the only restraint upon his actions and those of the detestable Sejanus, was removed, and the',
+        dated: {
+          words: 'A. D. 29',
+          year: {
+            year: 29,
+            era: 'AD',
+          },
         },
-        prophecy: {
-          verse: 'Daniel 11:21',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        cites: 'Tacitus',
       },
     ],
     context:
@@ -4377,70 +3127,60 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 235.4',
-          by: 'Uriah Smith',
-          text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 236.3',
+        names: 'Cleopatra',
+        text: 'Cleopatra, aware of the foible of the great Roman conqueror, judged that the beauty of her presence would be more effectual in securing judgment',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 247.1',
-          by: 'Uriah Smith',
-          text: 'Antony was sent into Egypt on government business, but fell a victim to the arts and charms of Cleopatra, Egypt’s dissolute queen.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:25',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 237.1',
+        names: 'Cleopatra',
+        text: 'Pothinus, the chief minister of state, having been principally instrumental in expelling Cleopatra from the throne, feared the result of her restoration.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 249.3',
-          by: 'Uriah Smith',
-          text: 'First, Cleopatra, as already described, suddenly withdrew from the battle, taking sixty ships of the line with her.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:26',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 238.2',
+        names: 'Cleopatra',
+        text: 'The passion which Caesar had conceived for Cleopatra, by whom he had one son, is assigned by the historian as the sole reason of',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 250.3',
-          by: 'Uriah Smith',
-          text: 'his victories in a three-days’ triumph, — a triumph which Cleopatra herself would have graced, as one of the royal captives, had she not',
-        },
-        prophecy: {
-          verse: 'Daniel 11:28',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 247.1',
+        names: 'Cleopatra',
+        text: 'Antony was sent into Egypt on government business, but fell a victim to the arts and charms of Cleopatra, Egypt’s dissolute queen.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'DAR 247.2',
+        names: 'Cleopatra',
+        text: 'Surpassing all in magnificence came the galley of Cleopatra, floating like a palace of gold beneath a cloud of purple sails.',
+      },
+      {
+        ref: 'DAR 248.2',
+        names: 'Cleopatra',
+        text: 'battle by sea with his inexperienced mariners, but to send Cleopatra back to Egypt, and hasten at once into Thrace or Macedonia, and trust',
+      },
+      {
+        ref: 'DAR 248.3',
+        names: 'Cleopatra',
+        text: 'long doubtful, was at length decided by the course which Cleopatra pursued; for she, frightened at the din of battle, took to flight when',
+      },
+      {
+        ref: 'DAR 249.3',
+        names: 'Cleopatra',
+        text: 'First, Cleopatra, as already described, suddenly withdrew from the battle, taking sixty ships of the line with her.',
+      },
+      {
+        ref: 'DAR 250.3',
+        names: 'Cleopatra',
+        text: 'his victories in a three-days’ triumph, — a triumph which Cleopatra herself would have graced, as one of the royal captives, had she not',
+      },
+      {
+        ref: 'SDP 211.2',
+        names: 'Cleopatra',
+        text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
         cites: 'Dion',
+      },
+      {
+        ref: 'SDP 213.2',
+        names: 'Cleopatra',
+        text: 'second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself upon his own sword',
       },
     ],
     context:
@@ -4449,13 +3189,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Cleopatra',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Cleopatra',
-        read: '2026-12-21',
-        note: 'Backs the context of Cleopatra VII, 51 BC–30 BC.',
-      },
-      {
-        title: 'Cleopatra queen of Egypt',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Cleopatra-queen-of-Egypt',
         read: '2026-12-21',
         note: 'Backs the context of Cleopatra VII, 51 BC–30 BC.',
       },
@@ -4479,30 +3212,51 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 235.4',
-          by: 'Uriah Smith',
-          text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:17',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
+        ref: 'DAR 235.4',
+        names: 'Ptolemy and Cleopatra',
+        text: 'He left the crown and kingdom of Egypt to his eldest son and daughter, Ptolemy and Cleopatra.',
+      },
+      {
+        ref: 'DAR 236.1',
+        names: 'Ptolemy and Cleopatra',
+        text: 'Caesar therefore assumed the appointment which had been given to Pompey, as guardian of Ptolemy and Cleopatra.',
+      },
+      {
+        ref: 'DAR 236.2',
+        names: 'Ptolemy and Cleopatra',
+        text: 'In the most haughty manner he decreed that Ptolemy and Cleopatra should disband their armies, appear before him for a settlement of their differences, and abide by his decision.',
+      },
+      {
+        ref: 'DAR 236.3',
+        names: 'Appolodorus',
+        text: 'Laying herself at full length in a bundle of clothes, Appolodorus, her Sicilian servant, wrapped 237 it up in a cloth; tied it with',
+      },
+      {
+        ref: 'DAR 237.1',
+        names: 'Pothinus',
+        text: 'Pothinus, the chief minister of state, having been principally instrumental in expelling Cleopatra from the throne, feared the result of her restoration.',
+      },
+      {
+        ref: 'DAR 237.2',
+        names: 'Mithridates set out for Egypt',
+        text: 'Mithridates set out for Egypt with an army raised in Syria and Cilicia.',
+      },
+      {
+        ref: 'DAR 238.1',
+        names: 'B. C. 47',
+        text: 'Without this, he must have failed; with it, he completely subdued Egypt to his power, B. C. 47.',
+        dated: {
+          words: 'B. C. 47',
+          year: {
+            year: 47,
+            era: 'BC',
+          },
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SDP 211.2',
+        names: 'Ptolemy Dionysius',
+        text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
         cites: 'Dion',
       },
     ],
@@ -4541,17 +3295,9 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.2',
-          by: 'Uriah Smith',
-          text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:19',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 239.2',
+        names: 'Cato and Scipio',
+        text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
       },
     ],
     context:
@@ -4589,108 +3335,41 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 233.1',
-          by: 'Uriah Smith',
-          text: 'Egypt was entrusted by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and experienced minister of that court, his guardian.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:15',
-          symbol: 'The king of the south and the king of the north',
-          links: [],
-        },
+        ref: 'DAR 239.2',
+        names: 'Cassius',
+        text: 'Cassius, Brutus, and other conspirators rushed upon him, and he fell, pierced with twenty-three wounds.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.2',
-          by: 'Uriah Smith',
-          text: 'Cassius, Brutus, and other conspirators rushed upon him, and he fell, pierced with twenty-three wounds.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:19',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 239.4',
+        names: 'triumvirate',
+        text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 239.4',
-          by: 'Uriah Smith',
-          text: 'Combining with Mark Antony and Lepidus to avenge the death of Caesar, they formed what is called the triumvirate form of government.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 247.1',
+        names: 'Lepidus',
+        text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
+        shares: ['lepidus-guardian'],
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 247.1',
-          by: 'Uriah Smith',
-          text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:25',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 659.3',
+        names: 'triumvirate',
+        text: 'follows: (1) kingly; (2) consular; (3) decemvirate; (4) dictatorial; (5) triumvirate; (6) imperial; and (7) papal.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 659.3',
-          by: 'Uriah Smith',
-          text: 'follows: (1) kingly; (2) consular; (3) decemvirate; (4) dictatorial; (5) triumvirate; (6) imperial; and (7) papal.',
-        },
-        prophecy: {
-          verse: 'Revelation 17:8',
-          symbol: 'The woman on the scarlet beast',
-          links: ['harlot'],
-        },
+        ref: 'SDP 213.2',
+        names: 'Lepidus',
+        text: 'Lepidus, one of the second triumvirates, soon died; Antony, a second member, enamored by Cleopatra, entrapped in the net of Egyptian darkness, cast himself',
+        shares: ['lepidus-guardian'],
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 211.2',
-          by: 'S. N. Haskell',
-          text: 'It was during the rule of the first triumvirate that Egypt, the kingdom of the south, was again entered by Rome.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
+        ref: 'SSP 227.3',
+        names: 'triumvirate',
+        text: 'This was the triumvirate.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 227.3',
-          by: 'S. N. Haskell',
-          text: 'This was the triumvirate.',
-        },
-        prophecy: {
-          verse: 'Revelation 13:2',
-          symbol: 'The beast from the sea',
-          links: ['sea-beast'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 296.1',
-          by: 'S. N. Haskell',
-          text: 'the consuls, the tribunes, the decemvirs, and then to the triumvirs, and finally the revolution which turned it into an empire, had each placed',
-        },
-        prophecy: {
-          verse: 'Revelation 17',
-          symbol: 'The woman on the scarlet beast',
-          links: ['harlot'],
-        },
+        ref: 'SSP 296.1',
+        names: 'triumvirs',
+        text: 'the consuls, the tribunes, the decemvirs, and then to the triumvirs, and finally the revolution which turned it into an empire, had each placed',
       },
     ],
     context:
@@ -4728,43 +3407,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 140.2',
-          by: 'Uriah Smith',
-          text: '“When Herod died,” says a forcible writer, “he went down to the grave with infamy; and earth had one murderer, one persecutor, less, and hell one victim more.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
+        ref: 'DAR 140.2',
+        names: 'Herod',
+        text: '“When Herod died,” says a forcible writer, “he went down to the grave with infamy; and earth had one murderer, one persecutor, less, and hell one victim more.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 201.2',
-          by: 'Uriah Smith',
-          text: 'But Christ was born before the death of Herod; and it was afterward ascertained on the clearest evidence that the death of Herod occurred in April, U. C. 750.',
-        },
-        prophecy: {
-          verse: 'Daniel 9:25',
-          symbol: 'The seventy weeks',
-          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
-        },
+        ref: 'DAR 201.2',
+        names: 'Herod',
+        text: 'But Christ was born before the death of Herod; and it was afterward ascertained on the clearest evidence that the death of Herod occurred in April, U. C. 750.',
       },
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 510.4',
-          by: 'Uriah Smith',
-          text: 'after describing the siege of Jerusalem by the Romans and Herod, and its capitulation in the spring of B. C. 37, after an obstinate',
-        },
-        prophecy: {
-          verse: 'Revelation 12:4',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 510.4',
+        names: 'Herod',
+        text: 'after describing the siege of Jerusalem by the Romans and Herod, and its capitulation in the spring of B. C. 37, after an obstinate',
         dated: {
           words: 'B. C. 37',
           year: {
@@ -4774,82 +3429,24 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
         },
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 214.3',
-          by: 'S. N. Haskell',
-          text: 'was born in Bethlehem of Judea in the days of Herod the king behold, there came wise men from the east to Jerusalem, saying',
-        },
-        prophecy: {
-          verse: 'Daniel 11:20',
-          symbol: 'He that cometh against him: Rome',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 511.3',
+        names: 'Herod',
+        text: 'need be given to any one who has read how Herod, in a fiendish effort to destroy the infant Jesus, sent forth and slew',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 211.1',
-          by: 'S. N. Haskell',
-          text: 'There was in the days of Herod, the king of Judæa, a certain priest named Zacharias, of the course of Abia: and his wife',
-        },
-        prophecy: {
-          verse: 'Revelation 12',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'DAR 512.1',
+        names: 'Herod',
+        text: 'As we have said, Rome, in the person of Herod, attempted to destroy Jesus Christ when he sent forth and destroyed all the children',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 214.2',
-          by: 'S. N. Haskell',
-          text: 'Herod sat as king, but only by consent of the emperor, to whom he paid tribute.',
-        },
-        prophecy: {
-          verse: 'Revelation 12:3',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
+        ref: 'SSP 214.2',
+        names: 'Herod',
+        text: 'Herod sat as king, but only by consent of the emperor, to whom he paid tribute.',
       },
       {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 215.1',
-          by: 'S. N. Haskell',
-          text: 'The history of the decree of Herod, who caused the slaying of “all the children that were in Bethlehem, and in all the coasts',
-        },
-        prophecy: {
-          verse: 'Revelation 12:4',
-          symbol: 'The woman and the great red dragon',
-          links: ['dragon'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 242.2',
-          by: 'S. N. Haskell',
-          text: 'Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 354.2',
-          by: 'S. N. Haskell',
-          text: 'of Bethlehem, weeping for their children in the days of Herod, and was a type of every mother in Israel called to mourn the',
-        },
-        prophecy: {
-          verse: 'Revelation 21',
-          symbol: 'The new Jerusalem',
-          links: [],
-        },
+        ref: 'SSP 215.1',
+        names: 'Herod',
+        text: 'The history of the decree of Herod, who caused the slaying of “all the children that were in Bethlehem, and in all the coasts',
       },
     ],
     context:
@@ -4858,13 +3455,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Herod the Great',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Herod_the_Great',
-        read: '2026-12-21',
-        note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
-      },
-      {
-        title: 'Herod king of Judaea',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Herod-king-of-Judaea',
         read: '2026-12-21',
         note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
       },
@@ -4885,43 +3475,29 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
     },
     mentions: [
       {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 246.7',
-          by: 'Uriah Smith',
-          text: 'The war was the war between Egypt and Rome; and the battle was the battle of Actium.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:25',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
+        ref: 'DAR 246.7',
+        names: 'Actium',
+        text: 'The war was the war between Egypt and Rome; and the battle was the battle of Actium.',
       },
       {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 227.2',
-          by: 'S. N. Haskell',
-          text: '228 three hundred and sixty years, “a time,” after the victory of Octavius over Antony at Actium, which placed him as sole ruler on the Roman throne.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:45',
-          symbol: 'The time of the end: the kings of the south and north',
-          links: [],
-        },
+        ref: 'DAR 248.1',
+        names: 'Brundusium',
+        text: 'The season being far consumed in these preparations, Caesar made his rendezvous at Brundusium, and Antony at Corcyra, till the following year.',
       },
       {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 338.3',
-          by: 'Alexander Keith',
-          text: 'The pope sent a legate to the emperor ; but no army of Romans, in the hour of need, embarked anew from Brundusium to Byzantium.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
+        ref: 'DAR 248.2',
+        names: 'Ambracian Gulf',
+        text: 'The fleets at length entered the Ambracian Gulf in Epirus, and the land forces were drawn up on either shore in plain view.',
+      },
+      {
+        ref: 'DAR 248.3',
+        names: 'Ambracia',
+        text: '2, B. C. 31, at the mouth of the gulf of Ambracia, near the city of Actium.',
+      },
+      {
+        ref: 'SDP 227.2',
+        names: 'Actium',
+        text: '228 three hundred and sixty years, “a time,” after the victory of Octavius over Antony at Actium, which placed him as sole ruler on the Roman throne.',
       },
     ],
     context:
@@ -4930,12 +3506,6 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Battle of Actium',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Actium',
-        read: '2026-12-21',
-        note: 'Backs the context of Battle of Actium, 31 BC.',
-      },
-      {
-        title: 'Battle of Actium',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Actium',
         read: '2026-12-21',
         note: 'Backs the context of Battle of Actium, 31 BC.',
       },

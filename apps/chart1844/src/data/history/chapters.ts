@@ -1,4 +1,4 @@
-import type { CoverageChapter, HistoryRecord } from './schema.ts';
+import type { CoverageChapter, HistoryRecord, Mention } from './schema.ts';
 
 /** Where a refcode stands in its work: its page, then its paragraph on the page. */
 const placeOf = (ref: string) => {
@@ -27,20 +27,24 @@ const holding = <A extends { readonly from: number; readonly to: number }>(
   return ofWork.filter((range) => range.from <= at && at <= range.to);
 };
 
-/** The records each chapter names, and every mention that lies in no one chapter: a work's one chapter, or the one whose range holds the ref. */
+/** The records each chapter names, every mention with the chapter it lies in, and every mention that lies in no one chapter: a work's one chapter, or the one whose range holds the ref. */
 export const recordsByChapter = (
   chapters: ReadonlyArray<CoverageChapter>,
   records: ReadonlyArray<HistoryRecord>,
 ) => {
   const ranges = rangesOf(chapters);
   const named = new Map(chapters.map((chapter) => [chapter, new Set<string>()]));
+  const homes: Array<{ chapter: CoverageChapter; record: string; mention: Mention }> = [];
   const unplaced: string[] = [];
   for (const record of records)
     for (const mention of record.mentions) {
       const ofWork = ranges.get(mention.quote.work) ?? [];
       const found = holding(ofWork, placeOf(mention.quote.ref));
       if (found.length !== 1) unplaced.push(`${record.id} ${mention.quote.ref}`);
-      for (const range of found) named.get(range.chapter)?.add(record.id);
+      for (const { chapter } of found) {
+        named.get(chapter)?.add(record.id);
+        homes.push({ chapter, record: record.id, mention });
+      }
     }
-  return { named, unplaced };
+  return { named, homes, unplaced };
 };
