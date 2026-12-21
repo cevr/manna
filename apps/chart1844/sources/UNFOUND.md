@@ -34,3 +34,16 @@ Each chapter of `src/data/story/` says why God gave a time only where a source s
 - **Any pioneer after 1844 setting the coming on the fifteenth day of the seventh month.** None found. The fifteenth day is named for the advent only in Miller's letter of October 1844 (HST October 16, 1844, page 88.17); Snow set the tenth day (TRMC August 22, 1844, page 4.3).
 - **Smith or Haskell on Satan personating Christ, the shaking, the death decree or Jacob's trouble.** Not found in the passages searched; those events rest on Ellen White.
 - **The author of the Review serial "The Day of the Lord" (September 11, 1856), which makes the feast of tabernacles follow the third angel's message.** No byline in the corpus copy, so the data does not quote it.
+
+## The lives, the events and the landmarks
+
+The lives (`src/data/lives/`), the Bible's events (`src/data/events/`) and the landmarks of history (`src/data/landmarks/`) state a year only where Miller's table, a verse on it, or a pioneer's words give it. These were looked for and not found:
+
+- **A year for the births of Levi, Kohath and Amram.** Exodus 6:16-20 gives their whole lives, but no verse gives a father's age at the birth; Bliss places them only by Abulfaragi's tradition (ASC 59.6, 60.1), so the lives carry no year.
+- **Why Miller's table gives Jehoram five years where 2 Kings 8:17 gives eight, and where its interregnum of eleven years comes from.** The table cites the verse and "2 Kings, chapters 14 and 15" (MWV1 38) and says no more; both figures are kept as the table prints them, the verse's eight recorded beside the five.
+- **A year for Babel in the Bible.** Genesis 11 gives none; the event carries Bliss's A. M. 1897, the 140th year of Peleg, which he takes from Abulfaragi (ASC 49.2, 49.3).
+- **An event of A.D. 509 for `1290-snow` start and `1335-snow` start.** Snow says only "The periods must have begun in A D. 509" (HST April 3, 1844, page 69.4) and names no event of that year; no other source in hand does. Searched: the Advent Herald of 1844, TRMC, Uriah Smith's Daniel and the Revelation.
+- **An event of 1842 for `hosea-two-days` end.** Miller counts the two thousand years to 1842 so that 1843 is the first of the third thousand (ESH 39.2) and names no event of 1842.
+- **The dates of the Reformation: Wycliffe, Huss, and Luther's theses of 1517.** The Great Controversy tells them without a year, and Daniel and the Revelation gives only Wycliffe "born about 1324" (DAR 738.4); no landmark is dated by them. Searched: GC88, DAR, SSP, SDP, MWV2, ESH, the Signs and the Herald.
+- **The year of Constantine's conversion and of the division of Alexander's kingdom into four (Ipsus).** Daniel and the Revelation dates the conversion only by Mosheim (DAR 404.2) and names the four kingdoms without the year of their division; the landmarks carry Alexander's death (B. C. 323) and Constantine's Sunday law (A.D. 321) and his removal to Constantinople (A.D. 330) instead.
+- **The years of Attila's invasions of Gaul and Italy.** Haskell dates only his rule from 433 and his death in 453 (SSP 155.2, 157.1); the landmark carries his death.
