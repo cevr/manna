@@ -2072,6 +2072,83 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['every', 1, 21648],
     ],
   },
+  {
+    hymn: 429,
+    part: 1,
+    line: 4,
+    page: `${ENGRAVING}429.png`,
+    words: [
+      ['Sink', 4896],
+      ['heart', 4992],
+      ['and', 5088],
+      ['voice', 5184],
+      ['oppressed.', 5280],
+    ],
+    pieces: [['oppressed.', 1, 5376]],
+  },
+  {
+    hymn: 429,
+    part: 1,
+    line: 5,
+    page: `${ENGRAVING}429.png`,
+    words: [
+      ['I', 5664],
+      ['know', 5760],
+      ['not,', 5856],
+      ['O', 5952],
+      ['I', 6048],
+      ['know', 6144],
+      ['not', 6336],
+    ],
+  },
+  {
+    hymn: 429,
+    part: 1,
+    line: 6,
+    page: `${ENGRAVING}429.png`,
+    words: [
+      ['What', 6432],
+      ['holy', 6528],
+      ['joys', 6720],
+      ['are', 6816],
+      ['there;', 6912],
+    ],
+    pieces: [['holy', 1, 6672]],
+  },
+  {
+    hymn: 429,
+    part: 1,
+    line: 7,
+    page: `${ENGRAVING}429.png`,
+    words: [
+      ['What', 7200],
+      ['radiancy', 7296],
+      ['of', 7584],
+      ['glory,', 7680],
+    ],
+    pieces: [
+      ['radiancy', 1, 7392],
+      ['radiancy', 2, 7488],
+      ['glory,', 1, 7872],
+    ],
+  },
+  {
+    hymn: 233,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}233.png`,
+    words: [
+      ['Fill', 12672],
+      ['me,', 12768],
+      ['Radiancy', 12864],
+      ['divine;', 13152],
+    ],
+    pieces: [
+      ['Radiancy', 1, 12960],
+      ['Radiancy', 2, 13056],
+      ['divine;', 1, 13248],
+    ],
+  },
 ];
 
 /**
@@ -2084,7 +2161,11 @@ export const HELD: ReadonlyArray<Underlay> = [
  * note fewer. Of the cut at sounded vowel pairs (hc-short): 189:3:1-2 sing
  * Every in one once re-ly-ing is cut in three, since the stanza's notes end
  * before its last word's Bb; 194:3:7 falls a note late once be-yond in line 5
- * is cut in two, line 6 holding Hu over its five-note run.
+ * is cut in two, line 6 holding Hu over its five-note run; 70:3:1-2 sing
+ * Is-ra-el in three where the page sings Is-rael in two (Israel is sung both
+ * ways and no rule tells which); 137:3:3 gives rais-ing's melisma to "ing"
+ * once De-i-ty is cut in three, since the stanza's notes take the refrain's
+ * first F#.
  */
 export const LOST: ReadonlyArray<Underlay> = [
   {
@@ -2185,6 +2266,64 @@ export const LOST: ReadonlyArray<Underlay> = [
       ['timeless', 1, 19104],
       ['presence', 1, 19296],
       ['proving', 1, 19488],
+    ],
+  },
+  {
+    hymn: 70,
+    part: 3,
+    line: 1,
+    page: `${ENGRAVING}070.png`,
+    words: [
+      ['Praise', 14208],
+      ['ye', 14400],
+      ['the', 14496],
+      ['Spirit,', 14592],
+      ['Comforter', 14976],
+      ['of', 15264],
+      ['Israel,', 15360],
+    ],
+    pieces: [
+      ['Spirit,', 1, 14784],
+      ['Comforter', 1, 15072],
+      ['Comforter', 2, 15168],
+      ['Israel,', 1, 15552],
+    ],
+  },
+  {
+    hymn: 70,
+    part: 3,
+    line: 2,
+    page: `${ENGRAVING}070.png`,
+    words: [
+      ['Sent', 15744],
+      ['of', 15936],
+      ['the', 16032],
+      ['Father', 16128],
+      ['and', 16512],
+      ['the', 16608],
+      ['Son', 16704],
+      ['to', 16800],
+      ['bless', 16896],
+      ['us;', 17088],
+    ],
+    pieces: [['Father', 1, 16320]],
+  },
+  {
+    hymn: 137,
+    part: 3,
+    line: 3,
+    page: `${ENGRAVING}137.png`,
+    words: [
+      ['Prayer', 23328],
+      ['and', 23520],
+      ['praising', 23616],
+      ['all', 23904],
+      ['men', 24096],
+      ['raising,', 24192],
+    ],
+    pieces: [
+      ['praising', 1, 23808],
+      ['raising,', 1, 24384],
     ],
   },
 ];

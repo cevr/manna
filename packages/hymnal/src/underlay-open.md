@@ -18,19 +18,33 @@ roy-al, joy-ous, Is-ra-el, sci-ence, Mes-si-ah, re-ly-ing, un-dy-ing) is now
 cut at the vowel pair the page prints apart (`splitGroups` in
 `src/syllables.ts`). Before, it printed whole or in one piece fewer than it
 was counted, so the line had a syllable too few and a neighbour held its note.
-The cut moves 91 lines in 58 hymns (59 hymn files). Its implementor read 47
-against the page: 44 drawn from the moved lines (seed 20261225, one per
-hymn, with 229:1:5 drawn but unreadable because its MIDI is not the printed tune) and 3
-beside them. Of those 47:
+A -cy the dictionary lacks now takes its -ce's counts plus one: radiancy is
+[4, 3] from radiance, where the syllable package gave 4 alone, and both pages
+that print it (233 stanza 3, 429 stanza 1) sing ra-dian-cy in three. The two
+change 92 lines in 59 hymns. Its implementor read 68 of them, or lines in
+their stanzas, against the page:
 
-- 28 are now laid as printed that were not; 16 of them are pinned in `HELD`.
-- 7 are on the same notes as before, with the page's hyphen now printed.
-- 9 are wrong both ways (below).
-- 3 are lost (`LOST`); 1 of them was in the draw.
+- 45 were drawn from the moved lines, one per hymn (seed 20261225).
+- 3 were read beside the draw in round 1.
+- 20 were found in round 2: every word cut into fewer pieces than on main,
+  and every moved line with no changed word. 229 is readable: its MIDI is
+  the printed tune, so 229:1:5 from the draw is read too.
 
-Those 47 lines are all that were read; the other moved lines are unread. No
-stanza falls a level. 115 stanzas 1 and 4, 189 stanza 3 and 194 stanza 3 rise
-from chords per line to chords on syllables.
+|                                       | Drawn (45) | All read (68) |
+| ------------------------------------- | ---------- | ------------- |
+| Wrong to right                        | 27         | 37            |
+| Same notes, page's hyphen now printed | 7          | 7             |
+| Wrong both ways                       | 10         | 18            |
+| Right to wrong                        | 1          | 6             |
+
+Two of the wrong-both-ways lines (102:2:4, 168:2:7) are cut losses: main
+printed the word as the page does and head does not. 21 lines are pinned in
+`HELD`: 18 now laid as printed, and 429:1:4-6 laid again as on main. The
+other moved lines were not read.
+
+No part falls a level. Five parts rise from chords per line to chords on
+syllables: 115 stanza 1 and its refrain (115 has three stanzas), 189 stanza
+3, 194 stanza 3 and 233 stanza 3.
 
 - 189 stanza 3 lines 1-2 (`LOST`): page Ev F., ery F, need G, His F, hand
   D, sup F, ply G, ing Bb; Ev A., ery G, good F, in G, Him A, I C, see Bb.
@@ -43,27 +57,69 @@ from chords per line to chords on syllables.
   is laid as printed. But line 6 holds Hu over the five-note run A-G-F-G-A
   (the page has Hu A-G, man F-G, life A), and lines 7 and 8 fall a note late.
   Cause: a melisma laid on another syllable.
-- Wrong both ways, as each was read:
+- 70 stanza 3 lines 1-2 (`LOST`): page Is Ab, rael G; Sent C, of C, the C,
+  Fa C.-Bb, ther Bb, as main. Head sings Is-ra-el in three, el on line 2's
+  first C, so line 2 falls a note late. Cause: a word counted long of the
+  page. Israel is [3, 2] and sung both ways (in three on 67, 170 and 682), and
+  nothing in the text tells which.
+- 137 stanza 3 line 3 (`LOST`): page rais D-C, ing B, as main. Head sings
+  rais D, ing C-B. With De-i-ty in line 2 now cut in three, as the page
+  prints it, the stanza has one free note fewer. Its notes run on into the
+  refrain's first F#, so line 4 (page Wor A, ship B, Him A, God G, on F#, high
+  E) is wrong both ways. Cause: a line's last note given to the next.
+- Cut losses: main printed these as the page does, head does not.
   - 102:2:4: head sings Is-ra-el in three, where the page has Is-rael on
-    C-Bb-A and F.
+    C-Bb-A and F. The cause is Israel sung both ways, as at 70:3:1.
+  - 168:2:7: head sings un-hur-ry-ing in four; the page sings un-hur-rying in
+    three. unhurrying has no dictionary entry, and the syllable package counts
+    it 4. The count is wrong there; main's cut matched the page only because
+    it could not open "yi".
+- 429 stanza 1: the verifier found lines 4-7 wrong at the first head
+  (0ae29c8e0), with op-pressed printed whole on one quarter. radiancy in line
+  7 was counted 4 where the page sings 3, so the stanza had one syllable more
+  than its notes. Main paid for it by printing beyond whole in line 8. Once
+  be-yond took two notes, the cheapest share was "press" in oppressed. A word
+  with a held -ed may share any piece after its first, because its count
+  without syncope (2) is short of its pieces (3). With radiancy counted [4, 3],
+  lines 4-6 are laid as on main and lines 7-8 as printed; all four of lines
+  4-7 are pinned in `HELD`. Still open: a held -ed word lets its stem share,
+  so one word's cut can still pay for another's.
+- Wrong both ways, as each was read:
   - 149:1:1: Da F-E-F where the page has Da F-E and vid's F-G.
-  - 168:2:7: un-hur-ry-ing in four; the page sings un-hur-rying in three.
-  - 194:3:8: Peo A-G, ple F-G; base holds Peo over A-G-F.
+  - 189:2:3: page Mer F., cy F, high G, er F, than D, the F, heav G, en Bb;
+    the line's notes start late on both, and head sings higher and heaven in
+    one.
+  - 194:3:6 and 194:3:8: Hu over A-G-F-G-A (6), Peo A-G, ple F-G (8); the
+    page has Hu A-G, man F-G and Peo A-G, ple F-G.
   - 211:2:6: listed below.
+  - 229 stanza 1 lines 1-5: the page sings pow'r on one A ("All
+    hail the power of Jesus' name"; the other stanzas' line 1 has 8
+    syllables). Both lay power in two, and every line after starts a note off.
+    At head this keeps one guitar clash that main did not: guitar-fit's
+    176-350 range has 279 where main has 278. The clash is 229 S1 L5 "the" on
+    F at tick 6960, half a beat. In that bar the voices are soprano G-F
+    eighths over alto E-D, tenor C and bass C, so the guitar's C is right and
+    the F is a passing eighth: on the page it is the second note of di's G-F.
+    The clash comes from that line's wrong laying. Main hid the F inside
+    royal's four-note melisma.
   - 231:1:5: roy-al splen-dor with al C, splen B; the page has al C-B,
     splen C.
   - 273:4:3: yond G-F, the E; the page has yond G, the F-E.
   - 451:2:3: joy A, ous F-D-C; the page has joy A-F, ous D-C.
+  - 606:1:6: head sings Of-fer-ing in three (Of F, fer F-G-Ab, ing Bb); the
+    page prints Of-fering in two (Of F, fering F-G-Ab, each Bb, the Bb, bloom
+    Ab, or Bb-Ab-Bb, blight C). Main was off too, Of on G.
   - 612:1:5: the held over E-A; the page has the E, roy A, al E.
-- Words sung both ways, left as they were: every, heaven, power, glorious,
-  heavenly, given, blessed (429:2:8), our and hour. Grouped by word, the
-  lines that count one syllable more or fewer than stanza 1's same line are
-  mostly every (41), heaven (37), power (28), glorious and heavenly (16
-  each). For these words, a rule that took the line count from the other
-  stanzas whose words are certain lost HELD 76:2:3 and 446:1:4. Under it,
-  flick-er-ing is sung in two where the other stanzas hold a melisma on
-  that note. So the line count of the other stanzas does not tell the two
-  ways apart, and the page's hyphens are not in the source text.
+- Words sung both ways, left as they were: every, heaven, power (229:1:1
+  sings pow'r in one), glorious, heavenly, given, offering, Israel, blessed
+  (429:2:8), our and hour. Grouped by word, the lines that count one syllable
+  more or fewer than stanza 1's same line are mostly every (41), heaven (37),
+  power (28), glorious and heavenly (16 each). A rule that took the line
+  count for these words from the other stanzas whose words are certain lost
+  HELD 76:2:3 and 446:1:4: under it, flick-er-ing is sung in two where the
+  other stanzas hold a melisma on that note. So the other stanzas' line count
+  does not tell the two ways apart, and the page's hyphens are not in the
+  source text.
 
 ## Losses of the held "-ed" price
 
