@@ -57,7 +57,8 @@ syllables: 115 stanza 1 and its refrain (115 has three stanzas), 189 stanza
   is laid as printed. But line 6 holds Hu over the five-note run A-G-F-G-A
   (the page has Hu A-G, man F-G, life A), and lines 7 and 8 fall a note late.
   Cause: a melisma laid on another syllable.
-- 70 stanza 3 lines 1-2 (`LOST`): page Is Ab, rael G; Sent C, of C, the C,
+- 70 stanza 3 lines 1-2 (line 2 in `LOST`; line 1's words fall on the page's
+  ticks, so only Israel's extra piece differs, which a pin cannot hold): page Is Ab, rael G; Sent C, of C, the C,
   Fa C.-Bb, ther Bb, as main. Head sings Is-ra-el in three, el on line 2's
   first C, so line 2 falls a note late. Cause: a word counted long of the
   page. Israel is [3, 2] and sung both ways (in three on 67, 170 and 682), and

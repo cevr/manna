@@ -2161,8 +2161,8 @@ export const HELD: ReadonlyArray<Underlay> = [
  * note fewer. Of the cut at sounded vowel pairs (hc-short): 189:3:1-2 sing
  * Every in one once re-ly-ing is cut in three, since the stanza's notes end
  * before its last word's Bb; 194:3:7 falls a note late once be-yond in line 5
- * is cut in two, line 6 holding Hu over its five-note run; 70:3:1-2 sing
- * Is-ra-el in three where the page sings Is-rael in two (Israel is sung both
+ * is cut in two, line 6 holding Hu over its five-note run; 70:3:2 falls a
+ * note late once 70:3:1 sings Is-ra-el in three where the page sings Is-rael in two (Israel is sung both
  * ways and no rule tells which); 137:3:3 gives rais-ing's melisma to "ing"
  * once De-i-ty is cut in three, since the stanza's notes take the refrain's
  * first F#.
@@ -2266,27 +2266,6 @@ export const LOST: ReadonlyArray<Underlay> = [
       ['timeless', 1, 19104],
       ['presence', 1, 19296],
       ['proving', 1, 19488],
-    ],
-  },
-  {
-    hymn: 70,
-    part: 3,
-    line: 1,
-    page: `${ENGRAVING}070.png`,
-    words: [
-      ['Praise', 14208],
-      ['ye', 14400],
-      ['the', 14496],
-      ['Spirit,', 14592],
-      ['Comforter', 14976],
-      ['of', 15264],
-      ['Israel,', 15360],
-    ],
-    pieces: [
-      ['Spirit,', 1, 14784],
-      ['Comforter', 1, 15072],
-      ['Comforter', 2, 15168],
-      ['Israel,', 1, 15552],
     ],
   },
   {
