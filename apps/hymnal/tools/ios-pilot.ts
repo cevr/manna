@@ -320,6 +320,7 @@ await $`xcrun simctl boot ${udid}`.nothrow().quiet();
 await $`xcrun simctl bootstatus ${udid} -b`.quiet();
 try {
   await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
+  await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
   await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
   if (runs('pilot')) {
     for (const scheme of ['light', 'dark'] as const) {
@@ -434,7 +435,7 @@ try {
     );
   }
   const d = { udid, drive, driveWhile, screenshot, report, open };
-  /** The steps after the pilot's own, in order; each begins with the built app installed, so none hangs on what a step before it left uninstalled (tuner ends by uninstalling it). */
+  /** The steps after the pilot's own, in order; each begins with the built app installed afresh, its store empty, so none hangs on what a step or a run before it left: an app uninstalled (tuner ends so), chords left on (pager ends so). */
   const after: ReadonlyArray<readonly [string, () => Promise<void>]> = [
     ['lists', () => iosListsSteps({ udid, drive, report, shots })],
     ['player', () => playerChecks(d)],
@@ -461,6 +462,8 @@ try {
   ];
   for (const [name, step] of after)
     if (runs(name)) {
+      await drive(['close']);
+      await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
       await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
       await step();
     }

@@ -54,11 +54,11 @@ const seconds = (value: string | undefined) => {
 };
 const printed = (n: Node | undefined) => Number(/^(\d+) of 695/.exec(n?.value ?? '')?.[1] ?? -1);
 
-/** Hymn 100's real recording, fetched once into the scratch folder. */
+/** Hymn 100's real recording, fetched once into the scratch folder and read back through a handle of its own: a `Bun.file` asked for before its file is written reads empty after. */
 const recording = async () => {
-  const file = Bun.file(`${scratch}/100.mp3`);
-  if (!(await file.exists())) await Bun.write(file, await fetch(audioUrl(100)));
-  return new Uint8Array(await file.arrayBuffer());
+  const path = `${scratch}/100.mp3`;
+  if (!(await Bun.file(path).exists())) await Bun.write(path, await fetch(audioUrl(100)));
+  return new Uint8Array(await Bun.file(path).arrayBuffer());
 };
 
 /** A small file every hymn but 100 is served: an ID3 header and silence. */
@@ -310,17 +310,19 @@ async function downloadAllCheck(d: IosDrive, k: Kit, server: Server) {
   server.state.delay = 0;
 }
 
-/** Every request failing: the failure is told. */
+/** Every request failing: the failure is told, and once every save has been tried `Cancel download` goes by itself (there is nothing left to cancel). */
 async function failureCheck(d: IosDrive, k: Kit, server: Server) {
   server.state.failing = true;
   await k.row('Download all recordings');
   const ns = await k.until((n) => find(n, FAILURE) !== undefined, 15000);
   const alert = find(ns, FAILURE);
-  await k.row('Cancel download');
+  const drained = !(
+    await k.until((n) => find(n, 'Cancel download', 'Button') === undefined, 20000)
+  ).some((n) => n.label === 'Cancel download' && n.type === 'Button');
   d.report(
     'offline: a failed save is told as an alert',
-    alert !== undefined,
-    `failure=${alert ? `${alert.type} "${alert.label}"` : 'none'}`,
+    alert !== undefined && drained,
+    `failure=${alert ? `${alert.type} "${alert.label}"` : 'none'}; every save tried and Cancel download gone=${drained}`,
   );
   server.state.failing = false;
 }

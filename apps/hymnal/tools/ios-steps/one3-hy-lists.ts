@@ -389,14 +389,16 @@ async function favouriteButton(kit: Kit) {
         String(Math.round(r.y + r.height / 2)),
       ]);
   };
-  /** The star's middle: the accent while it is filled, the ground while it is an outline. */
+  /** The star's middle: the accent while it is filled, the button's own fill (read inside its round, off the star) while it is an outline. */
   const star = async (name: string) => {
     const r = (await button())?.rect;
     if (!r) return 'none';
-    const at = await pixel(await shot(name), r.x + r.width / 2, r.y + r.height / 2);
+    const s = await shot(name);
+    const at = await pixel(s, r.x + r.width / 2, r.y + r.height / 2);
+    const fill = await pixel(s, r.x + r.width * 0.25, r.y + r.height * 0.75);
     if (near(at, hex(theme.light.accent))) return 'filled';
-    if (near(at, hex(theme.light.ground))) return 'outline';
-    return at.join(',');
+    if (near(at, fill) && !near(fill, hex(theme.light.accent))) return 'outline';
+    return `${at.join(',')} on ${fill.join(',')}`;
   };
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
   await drive(['open', 'im.cvr.hymnal.one3', '--relaunch']);
@@ -1221,8 +1223,10 @@ async function reducedMotion(kit: Kit) {
     rest !== undefined && at.length > 0 && Math.max(...at) - Math.min(...at) <= 16,
     `rest=${Math.round(rest?.y ?? 0)} ${rowFrames.length} frames, label y across them=${[...new Set(at)].join(',')}`,
   );
-  await pan(200, 400, 2000, 300);
-  await Bun.sleep(1200);
+  for (let flings = 0; flings < 3; flings++) {
+    await drive(['gesture', 'fling', 'down', '200', '250', '500']);
+    await Bun.sleep(1200);
+  }
   all = await raw();
   const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
   const tileFrames = await recorded('reduced-tiles', async () => {
