@@ -119,6 +119,21 @@ describe('the matcher of the said guard', () => {
     expect(unsaid('A pair of Huns die.', heard)).toEqual(['A pair']);
   });
 
+  test('a multiple written as a word is a claim, and is read by value', () => {
+    const heard = 'Attila, king of the Huns, died in 453.';
+    expect(unsaid('Attila doubles the tribute.', heard)).toEqual(['doubles']);
+    expect(unsaid('Attila pays double.', heard)).toEqual(['double']);
+    expect(unsaid('Babylon receives double for her sins.', 'Babylon is fallen')).toEqual([
+      'double',
+    ]);
+    expect(unsaid('Attila triples the tribute.', heard)).toEqual(['triples']);
+    expect(unsaid('Attila pays a triple tribute.', heard)).toEqual(['triple']);
+    expect(unsaid('Attila pays treble.', heard)).toEqual(['treble']);
+    expect(unsaid('A couple of Huns die.', heard)).toEqual(['A couple']);
+    expect(unsaid('It receives double.', 'double unto her double')).toEqual([]);
+    expect(unsaid('The tribute is doubled.', 'two times the tribute')).toEqual([]);
+  });
+
   test('these number words are read by value', () => {
     expect(unsaid('He falls twice.', 'he fell two times')).toEqual([]);
     expect(unsaid('He is avenged sevenfold.', 'seven times')).toEqual([]);

@@ -6,7 +6,7 @@ export type Figure = { readonly value: number; readonly ordinal: boolean; readon
 /**
  * A number word: a unit, teen, tens or ordinal (`small`); a score compound such as threescore (`score`), which takes a
  * unit or teen after "and"; a multiplier such as hundred, dozen or million (`scale`); or a word that is a number on
- * its own and joins no other (`alone`: once, twice, thrice, and a number word's -fold).
+ * its own and joins no other (`alone`: once, twice, thrice, double, triple and their kin, and a number word's -fold).
  */
 type Word = {
   readonly kind: 'small' | 'score' | 'scale' | 'alone';
@@ -61,6 +61,7 @@ const PLACES = [
 const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 const SCALES: ReadonlyArray<readonly [string, number]> = [
   ['pair', 2],
+  ['couple', 2],
   ['dozen', 12],
   ['score', 20],
   ['hundred', 100],
@@ -73,6 +74,14 @@ const ALONE: ReadonlyArray<readonly [string, number]> = [
   ['once', 1],
   ['twice', 2],
   ['thrice', 3],
+  ['double', 2],
+  ['doubles', 2],
+  ['doubled', 2],
+  ['triple', 3],
+  ['triples', 3],
+  ['tripled', 3],
+  ['treble', 3],
+  ['quadruple', 4],
 ];
 
 const entry = (kind: Word['kind'], value: number, ordinal = false): Word => ({
@@ -84,8 +93,9 @@ const entry = (kind: Word['kind'], value: number, ordinal = false): Word => ({
 /**
  * Every number word and the value it stands for: the one mapping by which a word and a figure carry each other.
  * The units one to nineteen and their ordinals, the tens and theirs, the score compounds twoscore to ninescore, the
- * multipliers pair, dozen, score, hundred, thousand, million, billion and trillion (and the ordinals hundredth and
- * thousandth), and once, twice and thrice. `numberWord` adds each cardinal's -fold.
+ * multipliers pair, couple, dozen, score, hundred, thousand, million, billion and trillion (and the ordinals hundredth
+ * and thousandth), once, twice and thrice, and the multiples double, triple, treble and quadruple. `numberWord` adds
+ * each cardinal's -fold.
  */
 export const NUMBER_WORDS: ReadonlyMap<string, Word> = new Map<string, Word>([
   ...SMALL.slice(1).map((each, index) => [each, entry('small', index + 1)] as const),
