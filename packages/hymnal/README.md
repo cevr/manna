@@ -159,7 +159,10 @@ every `LAW` line in `src/underlay-fixture.ts` is still laid off its printed
 page, and every `ALONE` hymn's verse 1, read alone, still loses its
 opening. A fix that lays one as the page does moves it to `HELD` in the same
 commit, where `src/underlay.test.ts` keeps it; a verse that keeps its
-opening moves to `OPENINGS` there the same way. A vowel drops (heav'n-ly,
+opening moves to `OPENINGS` there the same way. `src/underlay-open.md` lists
+the lines known off the page that no case pins yet, each with its page
+reading and cause, and each line a change lost (`LOST`), which the open law
+holds off the page beside `LAW` until a fix lays it as printed. A vowel drops (heav'n-ly,
 `dropsFor` in `src/align.ts`) only where the verse, laid with every vowel
 sung, shows a phrase too short for its words: a syllable sung on the note
 before it where no dropped vowel allows it (across words, or inside a word

@@ -349,7 +349,7 @@ describe('the chords over every compiled hymn', () => {
       });
     }
     expect(faults).toEqual([]);
-    expect(lit).toBe(15312);
+    expect(lit).toBe(15316);
   });
 });
 
