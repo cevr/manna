@@ -700,6 +700,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'ssp',
+          ref: 'SSP 112.2',
+          by: 'S. N. Haskell',
+          text: 'This carries us through the period known as the triumph of paganism, corresponding to the Smyrna church.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:2',
+          symbol: 'The first seal: the white horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
           work: 'psc',
           ref: 'PSC 146.3',
           by: 'Josiah Litch',
@@ -730,6 +743,52 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, persecution',
         url: 'https://www.britannica.com/topic/persecution',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'vespasian',
+    name: 'Vespasian',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 69,
+        era: 'AD',
+      },
+      to: {
+        year: 79,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 251.1',
+          by: 'Uriah Smith',
+          text: 'Under Vespasian the Romans invaded Judea, and took the cities of Galilee, Chorazin, Bethsaida, and Capernaum, where Christ had been rejected.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:28',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      "Titus Flavius Vespasianus was a general of plain Italian family whom Nero sent in 67 to put down the Jewish revolt in Judea. While he was reducing Galilee and the country around Jerusalem, Rome passed through the civil wars of the year of the four emperors, and in 69 his legions in the East proclaimed him emperor. He went to Rome and left the siege of Jerusalem to his son Titus, who took the city in 70. His ten years' reign restored order and the treasury after Nero, began the Colosseum, and founded the Flavian dynasty that his sons Titus and Domitian continued.",
+    references: [
+      {
+        title: 'Wikipedia, Vespasian',
+        url: 'https://en.wikipedia.org/wiki/Vespasian',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Vespasian',
+        url: 'https://www.britannica.com/biography/Vespasian',
         read: '2026-12-21',
       },
     ],
@@ -1079,6 +1138,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 21',
           symbol: 'The new Jerusalem',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 221.2',
+          by: 'Alexander Keith',
+          text: 'and the power of the Roman empire, after the subversion of Jerusalem, extended over the world, and was unchallenged by a single foe.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
         },
       },
     ],
@@ -1785,6 +1857,52 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'clement-alexandria',
+    name: 'Clement of Alexandria',
+    kind: 'person',
+    when: {
+      from: {
+        year: 150,
+        era: 'AD',
+      },
+      to: {
+        year: 215,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 229.2',
+          by: 'S. N. Haskell',
+          text: 'Here it was that such men as Origen and Clement, recognized Fathers of the church, adopted the philosophy of the Greeks, and applied to',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Titus Flavius Clemens, known as Clement of Alexandria, was a Christian teacher of the late second century who headed the catechetical school of Alexandria, the great Greek city of Egypt and a centre of learning. Trained in Greek philosophy, he held that it had prepared the Greeks for Christ as the law had prepared the Jews, and he wrote to show the faith to educated pagans in their own terms. Origen, his pupil, carried the school's method of reading Scripture through allegory further. Writers in the 1800s often named the two as the source of the mingling of philosophy with the church's teaching.",
+    references: [
+      {
+        title: 'Wikipedia, Clement of Alexandria',
+        url: 'https://en.wikipedia.org/wiki/Clement_of_Alexandria',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Clement of Alexandria',
+        url: 'https://www.britannica.com/biography/Clement-of-Alexandria',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'origen',
     name: 'Origen',
     kind: 'person',
@@ -1865,12 +1983,16 @@ export const empire: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
-    id: 'council-caesarea',
-    name: 'Council of Caesarea on Easter',
+    id: 'paschal-councils',
+    name: 'The second-century councils on the date of Easter',
     kind: 'council',
     when: {
       from: {
-        year: 195,
+        year: 190,
+        era: 'AD',
+      },
+      to: {
+        year: 198,
         era: 'AD',
       },
       circa: true,
@@ -1899,7 +2021,7 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
     ],
     context:
-      'In the 190s bishops held councils in several places, including Caesarea in Palestine under Bishop Theophilus, to settle when Easter should be kept, against the Asian custom of keeping it on the 14th of Nisan whatever the weekday. Pope Victor of Rome threatened to cut off the Asian churches. Later chronicles say these councils also fixed the date of the crucifixion, a claim historians treat with caution.',
+      "Late in the second century the churches disagreed over when to keep the yearly feast of Christ's death and resurrection: the churches of Asia Minor kept it on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome and most others kept it on the following Sunday. Pope Victor of Rome, about 190, asked the bishops to meet in councils, and synods in Palestine under Theophilus of Caesarea and Narcissus of Jerusalem, as well as in Rome, Pontus and Gaul, sided with the Sunday practice. The Christian historian Eusebius records these councils in his Church History, book five. Later chronologers quoted the Palestinian council for its view of the date of the crucifixion.",
     references: [
       {
         title: 'Wikipedia, Quartodecimanism',
@@ -2442,7 +2564,7 @@ export const empire: ReadonlyArray<HistoryRecord> = [
   },
   {
     id: 'heruli',
-    name: 'Heruli',
+    name: 'Heruli, with the Rugians and Scyrri',
     kind: 'power',
     when: {
       from: {
@@ -2605,9 +2727,22 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'keith-signs',
-          ref: 'SOT1 260.5',
+          ref: 'SOT1 254.2',
           by: 'Alexander Keith',
-          text: 'Italy; and in this promiscuous multitude the names of the Heruli, the Scyrri, the Alani, the Turcilingi, and the Rugians, appear to have predominated.',
+          text: 'of the bravest subjects of Attila—the Gepidae, the Ostrogoths, the Rugians, the Burgundians, the Suevi, the Alani—assembled in the plains of Liguria, (PIEDMONT,) and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 260.4',
+          by: 'Alexander Keith',
+          text: 'province, and Edecon, a valiant chieftain of the tribe of Scyrri, returned at the same time from Constantinople to the royal camp.',
         },
         prophecy: {
           verse: 'Revelation 8',
@@ -2617,11 +2752,21 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
     ],
     context:
-      "The Heruli were a Germanic people who appear in the third century raiding the Black Sea and Aegean. Many served as soldiers in the Roman army, and the troops who raised Odoacer to power in Italy in 476 were largely Heruli and allied tribes, so that his realm is often called the kingdom of the Heruli. That rule ended when Theodoric's Ostrogoths killed Odoacer in 493; Heruli fought on as mercenaries for Justinian and then vanish from the record.",
+      "The Heruli were a Germanic people who appear in the third century raiding the Black Sea and Aegean, and who with the Rugians, Sciri and Turcilingi of the middle Danube served in large numbers as soldiers of the western empire after Attila's realm fell apart. In 476 these troops in Italy demanded a third of the land and, when refused, made Odoacer, himself of Scirian descent, their king, so that his realm is often called the kingdom of the Heruli. That rule ended when Theodoric's Ostrogoths overthrew Odoacer between 489 and 493. Heruli fought on as mercenaries for Justinian in the sixth century and then vanish from the record.",
     references: [
       {
         title: 'Wikipedia, Heruli',
         url: 'https://en.wikipedia.org/wiki/Heruli',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Rugii',
+        url: 'https://en.wikipedia.org/wiki/Rugii',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Sciri',
+        url: 'https://en.wikipedia.org/wiki/Sciri',
         read: '2026-12-21',
       },
     ],
@@ -4440,6 +4585,52 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 2:1',
           symbol: 'The church of Ephesus',
           links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 224.2',
+          by: 'S. N. Haskell',
+          text: 'It was about the year 312, when, confronted by bitter foes, whose strength he recognized, this rising light assumed a policy never before followed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 57.1',
+          by: 'S. N. Haskell',
+          text: 'The church between 312 and 538 a. d. joined hands with the civil power.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 147.2',
+          by: 'Josiah Litch',
+          text: 'or less rigor, until the days of Constantine, A. D. 312, During that period, it is probable that one third of the Christians who',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 312',
+          year: {
+            year: 312,
+            era: 'AD',
+          },
         },
       },
       {
@@ -6439,6 +6630,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sdp',
+          ref: 'SDP 94.1',
+          by: 'S. N. Haskell',
+          text: 'Judgment came to Rome when these barbarians overran the empire with fire and sword, and the kingdom was divided into ten parts.',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.2',
+          by: 'S. N. Haskell',
+          text: 'the vision of Daniel 7, the Roman kingdom would be divided into ten parts, represented by the ten horns of the fourth beast, and',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
           ref: 'SDP 235.1',
           by: 'S. N. Haskell',
           text: 'It is the period during which the little horn, that plucked up three of the ten divisions of the Roman empire, should bear sway.',
@@ -8075,9 +8292,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'ssp',
-          ref: 'SSP 168.1',
+          ref: 'SSP 161.2',
           by: 'S. N. Haskell',
-          text: '169 Finally in 677 a thirty years’ truce was signed by the Greeks and Saracens at Damascus.',
+          text: 'and which finally centered about Constantinople, the capital of the Eastern Empire, show, with equal clearness, the wonderful foresight and wisdom of the Saviour.',
         },
         prophecy: {
           verse: 'Revelation 9',
@@ -8090,12 +8307,26 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           work: 'ssp',
           ref: 'SSP 172.2',
           by: 'S. N. Haskell',
-          text: 'demanded and obtained, as a wife, the daughter of the Greek emperor, and the princess left her home in Constantinople to live in the',
+          text: 'Othman of Nicomedia, which was the eastern frontier of the Greek Empire, Gibbon continues: “The annals of the twenty-seven years of his reign would',
         },
         prophecy: {
           verse: 'Revelation 9:12',
           symbol: 'The fifth trumpet, the first woe',
           links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 191.1',
+          by: 'S. N. Haskell',
+          text: 'events which occurred in connection with the downfall of the Greek Empire and the setting up of the Ottoman power, clearly portraying the four',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
         },
       },
       {
@@ -8365,6 +8596,32 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'mwv2',
+          ref: 'MWV2 118.2',
+          by: 'William Miller',
+          text: 'rather see the Turkish turban on the throne of the Eastern Empire, than the Pope’s tiara.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'mwv2',
+          ref: 'MWV2 120.2',
+          by: 'William Miller',
+          text: 'composed, which had in vain 121 attempted to subdue the Eastern Empire at Constantinople, and made but little progress in conquering Europe, now to',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
           work: 'psc',
           ref: 'PSC 154.1',
           by: 'Josiah Litch',
@@ -8544,216 +8801,6 @@ export const empire: ReadonlyArray<HistoryRecord> = [
         title:
           'Edward Gibbon, The History of the Decline and Fall of the Roman Empire, chapters 48 to 68',
         url: 'https://www.gutenberg.org/ebooks/731',
-        read: '2026-12-21',
-      },
-    ],
-    differs: [],
-  },
-  {
-    id: 'odoacer-peoples',
-    name: 'The Heruli, Rugians and Scyrri',
-    kind: 'power',
-    when: {
-      from: {
-        year: 400,
-        era: 'AD',
-      },
-      to: {
-        year: 493,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 63.1',
-          by: 'Uriah Smith',
-          text: 'as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
-        },
-        prophecy: {
-          verse: 'Daniel 2:41',
-          symbol: 'The feet and toes of iron and clay',
-          links: ['ten-kingdoms'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 118.2',
-          by: 'Uriah Smith',
-          text: 'Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:7',
-          symbol: 'The fourth beast with ten horns',
-          links: ['beast-fourth', 'ten-kingdoms'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 118.4',
-          by: 'Uriah Smith',
-          text: 'The three horns plucked up before it were the Heruli, the Ostrogoths, and the Vandals.',
-        },
-        prophecy: {
-          verse: 'Daniel 7:8',
-          symbol: 'The little horn and the three horns plucked up',
-          links: ['little-horn-papal'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 129.2',
-          by: 'Uriah Smith',
-          text: 'powers, or horns, plucked up before the papacy, were the Heruli, the Vandals, and the Ostrogoths; and this position rests upon the following statements',
-        },
-        prophecy: {
-          verse: 'Daniel 7:23',
-          symbol: 'The fourth beast and its horns',
-          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 254.2',
-          by: 'Uriah Smith',
-          text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
-        },
-        prophecy: {
-          verse: 'Daniel 11:30',
-          symbol: 'Rome against the king of the south',
-          links: ['little-horn-rome'],
-        },
-        cites: 'Justin',
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 465.3',
-          by: 'Uriah Smith',
-          text: 'consummation), about this time, I say, Odoacer, chief of the Heruli, — a barbarian remnant of the host of Attila, left on the Alpine',
-        },
-        prophecy: {
-          verse: 'Revelation 8:12',
-          symbol: 'The fourth trumpet',
-          links: [],
-        },
-        cites: 'Elliott',
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 94.2',
-          by: 'S. N. Haskell',
-          text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
-        },
-        prophecy: {
-          verse: 'Daniel 7',
-          symbol: 'The four beasts',
-          links: [],
-        },
-        cites: 'Justin',
-      },
-      {
-        quote: {
-          work: 'sdp',
-          ref: 'SDP 230.1',
-          by: 'S. N. Haskell',
-          text: 'The Vandals, who settled in Africa, were among the followers of Arius, and so also were the Heruli and Ostrogoths who settled in Italy.',
-        },
-        prophecy: {
-          verse: 'Daniel 11',
-          symbol: 'The kings of the north and south',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 159.2',
-          by: 'S. N. Haskell',
-          text: 'by faith an Arian, and his kingdom, that of the Heruli, was the first of the horns, according to Daniel 7:8, to be plucked',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 192.1',
-          by: 'S. N. Haskell',
-          text: 'The ten tribes, namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the',
-        },
-        prophecy: {
-          verse: 'Revelation 11',
-          symbol: 'The two witnesses',
-          links: ['1260'],
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 229.1',
-          by: 'S. N. Haskell',
-          text: 'The Heruli, the Vandals, and the Ostrogoths were of the Arian faith and opposed to the bishop of Rome.',
-        },
-        prophecy: {
-          verse: 'Revelation 13',
-          symbol: 'The beast from the sea and the beast from the earth',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 254.2',
-          by: 'Alexander Keith',
-          text: 'of the bravest subjects of Attila—the Gepidae, the Ostrogoths, the Rugians, the Burgundians, the Suevi, the Alani—assembled in the plains of Liguria, (PIEDMONT,) and',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 260.4',
-          by: 'Alexander Keith',
-          text: 'province, and Edecon, a valiant chieftain of the tribe of Scyrri, returned at the same time from Constantinople to the royal camp.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-    ],
-    context:
-      "The Heruli, Rugians, Sciri and Turcilingi were Germanic peoples from the middle Danube who served in large numbers as soldiers of the western empire after the collapse of Attila's realm. In 476 these troops in Italy, under Odoacer, himself of Scirian descent, demanded a third of the land and, when refused, made him king. The Ostrogoths under Theodoric overthrew Odoacer between 489 and 493.",
-    references: [
-      {
-        title: 'Wikipedia, Heruli',
-        url: 'https://en.wikipedia.org/wiki/Heruli',
-        read: '2026-12-21',
-      },
-      {
-        title: 'Wikipedia, Rugii',
-        url: 'https://en.wikipedia.org/wiki/Rugii',
-        read: '2026-12-21',
-      },
-      {
-        title: 'Wikipedia, Sciri',
-        url: 'https://en.wikipedia.org/wiki/Sciri',
         read: '2026-12-21',
       },
     ],
@@ -9733,9 +9780,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'keith-signs',
-          ref: 'SOT1 232.2',
+          ref: 'SOT1 231.7',
           by: 'Alexander Keith',
-          text: 'The flourishing city of Mentz was surprised and destroyed ; and many thousand Christians were inhumanly massacred in the church.',
+          text: 'This memorable passage of the Suevi, the Vandals, the Alani, and the Burgundians, who never afterwards retreated, may be considered as the fall of',
         },
         prophecy: {
           verse: 'Revelation 11',
@@ -10338,6 +10385,19 @@ export const empire: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 11',
           symbol: 'The kings of the north and south',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: 'A force of Romans, the largest Belisarius could command from the weakened empire, aided by recruits from the east, landed in Africa.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
         },
       },
       {
@@ -11493,9 +11553,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
-          ref: 'DAR 659.3',
+          ref: 'DAR 659.2',
           by: 'Uriah Smith',
-          text: '(3) decemvirate; (4) dictatorial; (5) triumvirate; (6) imperial; and (7) papal.',
+          text: 'Time passed on, and it degenerated into popery, and again assumed its bloodthirsty and oppressive character, and then it constituted the beast that “yet',
         },
         prophecy: {
           verse: 'Revelation 17:8',
@@ -12326,9 +12386,9 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'psc',
-          ref: 'PSC 161.1',
+          ref: 'PSC 160.1',
           by: 'Josiah Litch',
-          text: 'Sackcloth signifies darkness, and is a fit emblem, 162 to represent the state of the Bible during the dark night of papal rule.',
+          text: 'hundred and sixty years; that is, during the reign of popery.',
         },
         prophecy: {
           verse: 'Revelation 11:15',
@@ -12752,26 +12812,41 @@ export const empire: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
-          ref: 'SSTR 18.2',
+          ref: 'SSTR 15.2',
           by: 'James White',
-          text: 'The nations from the Volga to the Atlantic were assembled on the plain of Chalons.',
+          text: '451, between the invasion of Africa by Genseric, and of Gaul by Attila.',
         },
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
           links: [],
         },
+        cites: 'Gibbon',
       },
       {
         quote: {
           work: 'prex2',
-          ref: 'PREX2 149.2',
+          ref: 'PREX2 146.3',
           by: 'Josiah Litch',
-          text: 'The nations from the Volga to the Atlantic were assembled on the plain of Chalons.',
+          text: '451, between the invasion of Africa by Genseric, and of Gaul by Attila.',
         },
         prophecy: {
           verse: 'Revelation 8:8',
           symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 245.4',
+          by: 'Alexander Keith',
+          text: '451, between the invasion of Africa by Genseric, and of Gaul by Attila.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -13462,6 +13537,27 @@ export const empire: ReadonlyArray<HistoryRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.2',
+          by: 'S. N. Haskell',
+          text: 'it. The ten divisions were formed before  a. d. 476. Between a. d. 533, when Justinian published his decree, recognizing the',
+        },
+        prophecy: {
+          verse: 'Revelation 17:10',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+        dated: {
+          words: 'a. d. 476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
       },
       {
         quote: {

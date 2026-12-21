@@ -7,6 +7,7 @@ import { modern } from './modern.ts';
 import { reformation } from './reformation.ts';
 import type { HistoryRecord } from './schema.ts';
 
+export { coverage, namedWriters, trumpetWritings } from './coverage.ts';
 export { historyWorks } from './works.ts';
 
 /** Every record of history the pioneers name, oldest first by era. */

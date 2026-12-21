@@ -23,7 +23,7 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           work: 'dar',
           ref: 'DAR 268.2',
           by: 'Uriah Smith',
-          text: 'Massacres and the reign of terror became the most horrid.” — Smith’s Key to Revelation, p. 323.',
+          text: '26, 1792, an open profession of atheism was made by the National Convention; and corresponding societies and atheistical clubs were everywhere fearlessly held in the French nation.',
         },
         prophecy: {
           verse: 'Daniel 11:37',
@@ -37,7 +37,7 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           work: 'dar',
           ref: 'DAR 269.1',
           by: 'Uriah Smith',
-          text: 'desired to show themselves equal to all the hights of the Revolution.” — Scott’s Life of Napoleon.',
+          text: 'To this person, as the fittest representative of that reason whom they worshiped, the National Convention of France rendered public homage.',
         },
         prophecy: {
           verse: 'Daniel 11:38',
@@ -979,9 +979,42 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
-          ref: 'DAR 275.1',
+          ref: 'DAR 144.1',
           by: 'Uriah Smith',
-          text: 'of February, 1798, when Rome fell into the hands of Berthier, the general of the French.',
+          text: 'Commencing in 1798, where the first great blow fell upon the papacy, what have been the chief characteristics of its history?',
+        },
+        prophecy: {
+          verse: 'Daniel 7:27',
+          symbol: 'The judgment and the kingdom given to the saints',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 264.2',
+          by: 'Uriah Smith',
+          text: 'application is correct, the time of the end commenced in 1798; for there, as already noticed, the papacy was overthrown by the French, and',
+        },
+        prophecy: {
+          verse: 'Daniel 11:35',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 273.4',
+          by: 'Uriah Smith',
+          text: 'up between Egypt and France, and Turkey and France, in 1798, which year, as we have seen, marked the beginning of the time of',
         },
         prophecy: {
           verse: 'Daniel 11:40',
@@ -992,26 +1025,258 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
-          ref: 'DAR 525.3',
+          ref: 'DAR 305.3',
           by: 'Uriah Smith',
-          text: 'It was inflicted when the pope was taken prisoner by Berthier, the French general, and the papal government was for a time abolished, in 1798.',
+          text: 'The time of the end, as has already been shown, commenced in 1798.',
+        },
+        prophecy: {
+          verse: 'Daniel 12:4',
+          symbol: 'Knowledge increased at the time of the end',
+          links: [],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 313.2',
+          by: 'Uriah Smith',
+          text: 'Counting back, then, 1290 years from 1798, we have the year 508, where it has been shown that paganism was taken away, thirty years',
+        },
+        prophecy: {
+          verse: 'Daniel 12:11',
+          symbol: 'The 1290 and 1335 days',
+          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 358.5',
+          by: 'Uriah Smith',
+          text: 'its supremacy, or from A. D. 538 to A. D. 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:18',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: 'A. D. 1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 363.2',
+          by: 'Uriah Smith',
+          text: 'If the dates of the preceding churches have been correctly fixed, the period covered by the church of Sardis must commence about the year 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 3:1',
+          symbol: 'The church of Sardis',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 421.6',
+          by: 'Uriah Smith',
+          text: 'Let it be noticed that this darkness also falls within the 422 time specified in the prophecy for the occurrence of this sign; namely, between the years 1755 and 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 489.1',
+          by: 'Uriah Smith',
+          text: 'It ended A. D. 1798, where the 1260 years of papal rule expired.',
+        },
+        prophecy: {
+          verse: 'Revelation 10:1',
+          symbol: 'The angel with the little book',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 500.6',
+          by: 'Uriah Smith',
+          text: 'days, or years, would bring us down to A. D. 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:7',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+        dated: {
+          words: 'A. D. 1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 513.2',
+          by: 'Uriah Smith',
+          text: 'years, which marked the end of the papal supremacy in 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:7',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 524.8',
+          by: 'Uriah Smith',
+          text: 'Both these specifications were fulfilled in the captivity and exile of the pope, and the temporary overthrow of the papacy by France in 1798.',
         },
         prophecy: {
           verse: 'Revelation 13:1',
           symbol: 'The beast from the sea',
           links: ['sea-beast'],
         },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 529.8',
+          by: 'Uriah Smith',
+          text: 'the temporary overthrow of the popedom by the French in 1798, then we have the time definitely specified when we are to look for',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
       },
       {
         quote: {
           work: 'sdp',
-          ref: 'SDP 244.2',
+          ref: 'SDP 13.2',
           by: 'S. N. Haskell',
-          text: 'It was Berthier, who in 1798 made the pope a prisoner, thus fulfilling the prophecy concerning the 1260 years of papal supremacy.',
+          text: 'It began in 1798, and though “none of the wicked shall understand,” yet “the wise shall understand.”',
+        },
+        prophecy: {
+          verse: 'Daniel 1',
+          symbol: "Daniel's captivity in Babylon",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 97.1',
+          by: 'S. N. Haskell',
+          text: 'It continued until 1798, when his dominion was taken away.',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 242.3',
+          by: 'S. N. Haskell',
+          text: 'The French Revolution of 1798, the Massacre of St. Bartholomew, and the Reign of Terror tell the dreadful story of destruction.',
         },
         prophecy: {
           verse: 'Daniel 11',
           symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 245.3',
+          by: 'S. N. Haskell',
+          text: 'At the time of the end (1798) the kings of the north and the south again contended.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 263.2',
+          by: 'S. N. Haskell',
+          text: '264 half” ended in 1798.',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
           links: [],
         },
         dated: {
@@ -1038,14 +1303,120 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'ssp',
+          ref: 'SSP 120.1',
+          by: 'S. N. Haskell',
+          text: 'd., and continued twelve hundred and sixty years, or until 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 195.2',
+          by: 'S. N. Haskell',
+          text: 'This power was established in Rome in 538 a. d. on the ruins of the Western Empire, and continued until 1798 a. d.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+        dated: {
+          words: '1798 a. d.',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 203.1',
+          by: 'S. N. Haskell',
+          text: 'The Revolution of 1798 is spoken of as “a great earthquake,” in which the “tenth part of the city fell.”',
+        },
+        prophecy: {
+          verse: 'Revelation 11:9',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
           ref: 'SSP 232.1',
           by: 'S. N. Haskell',
-          text: 'the closing year of the forty and two months, Pope Pius VI, the representative of that power which had crowned and uncrowned kings, which',
+          text: 'conscience sake was in Seville, Spain, in 1776; and in 1798, the closing year of the forty and two months, Pope Pius VI, the',
         },
         prophecy: {
           verse: 'Revelation 13',
           symbol: 'The beast from the sea and the beast from the earth',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 247.1',
+          by: 'S. N. Haskell',
+          text: 'Between 1798 and the close of time, the wound of the beast is fully healed, and he renews his work of oppression through the powers of the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 14',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 307.1',
+          by: 'S. N. Haskell',
+          text: 'The wounding of the head of the beast in 1798, the beginning of the time of the end, dethroned the woman for a time',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 167.1',
+          by: 'Josiah Litch',
+          text: 'In 1798, Rome was taken by the French, the pope deposed, and carried away captive to France, where he died in exile the next year.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
     ],
@@ -1387,6 +1758,47 @@ export const modern: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 7',
           symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 29.1',
+          by: 'James White',
+          text: 'In our own days the Iron crown of Italy was on the head of another ‘emperor.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.2',
+          by: 'Josiah Litch',
+          text: 'In our own days the iron crown of Italy was on the head of another ‘emperor.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 269.2',
+          by: 'Alexander Keith',
+          text: 'In our own days the iron crown of Italy was on the head of another “ emperor.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -1848,6 +2260,49 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, American Bible Society',
         url: 'https://en.wikipedia.org/wiki/American_Bible_Society',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'bucharest-1812',
+    name: 'Russia gains Bessarabia: the peace of Bucharest',
+    kind: 'decree',
+    when: {
+      from: {
+        year: 1812,
+        era: 'AD',
+        date: '05-28',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 285.5',
+          by: 'Uriah Smith',
+          text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Alexander I ruled Russia from 1801 to 1825, the years of the wars with Napoleon. From 1806 to 1812 Russia also fought the Ottoman empire along the Danube, and in May 1812, with Napoleon's invasion only weeks away, Alexander's general Kutuzov made the peace of Bucharest, by which the Turks gave up Bessarabia, the land between the Prut and the Dniester, while Russia handed back most of the rest of Moldavia and Wallachia. It was one step in the long southward push that took Russia from the Sea of Azov under Peter the Great and the Crimea under Catherine to the Black Sea's western shore, the road that the powers of the 1800s feared would end at Constantinople.",
+    references: [
+      {
+        title: 'Wikipedia, Treaty of Bucharest (1812)',
+        url: 'https://en.wikipedia.org/wiki/Treaty_of_Bucharest_(1812)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Alexander I of Russia',
+        url: 'https://en.wikipedia.org/wiki/Alexander_I_of_Russia',
         read: '2026-12-21',
       },
     ],
@@ -2737,6 +3192,47 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'bosporus-hailstorm',
+    name: "Commodore Porter's hailstorm on the Bosporus",
+    kind: 'other',
+    when: {
+      from: {
+        year: 1831,
+        era: 'AD',
+      },
+      to: {
+        year: 1835,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 654.2',
+          by: 'Uriah Smith',
+          text: 'predicted, may be inferred from the following sketch of a hailstorm on the Bosporus, by our countryman, the late Commodore Porter, in his Letters',
+        },
+        prophecy: {
+          verse: 'Revelation 16:17',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+    ],
+    context:
+      'David Porter was an American naval officer, a commodore in the War of 1812, who represented the United States to the Ottoman government at Constantinople from 1831, first as chargé d\'affaires and from 1839 as minister, until his death there in 1843. His letters from those years were published in New York in 1835 as Constantinople and Its Environs, written by "an American long resident at Constantinople". In one of them he describes a storm on the Bosporus in which balls of ice of half a pound and more fell on his boat, split an oar, killed two boatmen in a nearby village and stripped the trees. Smith quotes the letter to show what hail falling "about the weight of a talent" in the seventh plague might be.',
+    references: [
+      {
+        title: 'Wikipedia, David Porter (naval officer)',
+        url: 'https://en.wikipedia.org/wiki/David_Porter_(naval_officer)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'mehemet-ali',
     name: 'Mehemet Ali and the Syrian crisis',
     kind: 'other',
@@ -2858,7 +3354,7 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       },
     ],
     context:
-      "Mehemet Ali, an Albanian officer, made himself master of Egypt in 1805 and modernized its army and economy. In 1831 his son Ibrahim invaded Syria and twice defeated the sultan's armies; in 1839 the Ottoman army was destroyed at Nezib and the Ottoman fleet went over to Egypt, and the empire seemed at his mercy. The great powers except France intervened to save the sultan, and in 1841 Mehemet Ali gave up Syria in return for the hereditary rule of Egypt.",
+      "Mehemet Ali, an Albanian officer, made himself master of Egypt in 1805 and modernized its army and economy. In 1831 his son Ibrahim invaded Syria and twice defeated the sultan's armies. In 1838 he told the foreign consuls that he would pay no more tribute and meant to rule as an independent sovereign, and the ambassadors of the powers held the sultan back from war for a year; in 1839 the Ottoman army was destroyed at Nezib and the Ottoman fleet went over to Egypt, and the empire seemed at his mercy. The great powers except France intervened to save the sultan, and in 1841 Mehemet Ali gave up Syria in return for the hereditary rule of Egypt.",
     references: [
       {
         title: 'Wikipedia, Muhammad Ali of Egypt',
@@ -3053,6 +3549,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'DAR 744.1',
           by: 'Uriah Smith',
           text: 'William Miller, the greatest reformer of modern times, born in Massachusetts in 1782, was of poor but honorable parentage.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 100.1',
+          by: 'S. N. Haskell',
+          text: 'A. D. It was at this latter date that the first angel of Revelation fourteen proclaimed the hour of God’s judgment.',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
         },
       },
       {
@@ -3326,11 +3835,24 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           work: 'ssp',
           ref: 'SSP 124.2',
           by: 'S. N. Haskell',
-          text: 'all directions, so from one center in the sky, the stars fell in showers in every direction.',
+          text: 'ever been recorded is that of the 13th of November, 1833, the whole firmament, over all the United States, being then for hours in',
         },
         prophecy: {
           verse: 'Revelation 6:13',
           symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 126.1',
+          by: 'S. N. Haskell',
+          text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
+        },
+        prophecy: {
+          verse: 'Revelation 6',
+          symbol: 'The seven seals',
           links: ['seven-seals'],
         },
       },
@@ -3349,7 +3871,7 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       },
     ],
     context:
-      "Before dawn on 13 November 1833 the Leonid meteor shower appeared over North America as a storm of tens of thousands of shooting stars an hour, seen from the Atlantic coast to the Rockies; many people thought the end of the world had come. Denison Olmsted of Yale gathered reports and showed that the meteors came from one point in the sky, the start of the scientific study of meteor showers, which were later traced to a comet's debris returning about every thirty-three years. Adventist writers took the display as the falling of the stars foretold in Matthew 24 and Revelation 6.",
+      "Before dawn on 13 November 1833 the Leonid meteor shower appeared over North America as a storm of tens of thousands of shooting stars an hour, seen from the Atlantic coast to the Rockies; many people thought the end of the world had come. Denison Olmsted of Yale gathered reports and showed that the meteors came from one point in the sky, the start of the scientific study of meteor showers, which were later traced to a comet's debris returning about every thirty-three years. Adventist writers took the display as the falling of the stars foretold in Matthew 24 and Revelation 6.  Smith also names the earlier Leonid storm of November 1799, which Alexander von Humboldt watched from Cumaná in South America.",
     references: [
       {
         title: 'Wikipedia, Leonids',
@@ -3838,6 +4360,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'sstr',
+          ref: 'SSTR 67.1',
+          by: 'James White',
+          text: 'The great powers.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
           work: 'prex2',
           ref: 'PREX2 189.1',
           by: 'Josiah Litch',
@@ -4277,6 +4812,65 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'sunday-movement',
+    name: 'The union of the churches and the Sunday movement in America',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1846,
+        era: 'AD',
+      },
+      to: {
+        year: 1892,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 562.2',
+          by: 'Uriah Smith',
+          text: 'as early as the year 1850, these positions respecting a union of the churches and a grand Sunday movement were taken.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 730.4',
+          by: 'Uriah Smith',
+          text: 'just previous to his death, prepared a paper for the Evangelical Alliance, which was read at a meeting of that association.',
+        },
+      },
+    ],
+    context:
+      'In 1846 Protestants from Britain, America and Europe formed the Evangelical Alliance in London to show the unity of the churches against Catholicism and unbelief, and its American branch was organized in 1867. From the 1850s, Sabbath committees such as the New York Sabbath Committee of 1857 worked to enforce the Sunday laws of the states against Sunday trade, travel and amusements, by tracts, sermons and lawsuits. The National Reform Association, founded in 1863, sought to write God and Christianity into the Constitution, and the American Sabbath Union of 1888 pressed Congress for a national Sunday law. Adventists read this joint movement of the churches toward the civil power as the forming of the image to the beast of Revelation 13.',
+    references: [
+      {
+        title: 'Wikipedia, Evangelical Alliance',
+        url: 'https://en.wikipedia.org/wiki/Evangelical_Alliance',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Sabbatarianism',
+        url: 'https://en.wikipedia.org/wiki/Sabbatarianism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Blue law',
+        url: 'https://en.wikipedia.org/wiki/Blue_law',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'modern-spiritualism',
     name: 'Modern Spiritualism',
     kind: 'founding',
@@ -4398,6 +4992,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           ref: 'DAR 733.1',
           by: 'Uriah Smith',
           text: 'Spiritualism. — Says Samuel Smucker in his Memorable Scenes in French History, p. 116: “We find in the records of that period, materials and',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 116.1',
+          by: 'S. N. Haskell',
+          text: 'Herein lies the explanation of spirit manifestations.',
+        },
+        prophecy: {
+          verse: 'Daniel 8',
+          symbol: 'The ram, the he-goat and the little horn',
+          links: [],
         },
       },
       {
@@ -4560,6 +5167,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 7:1',
           symbol: 'The sealing',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 506.2',
+          by: 'Uriah Smith',
+          text: '“The Nations Were Angry.” — Commencing with the wonderful revolution in Europe in 1848, that spontaneous outburst of violence among the nations, their anger',
+        },
+        prophecy: {
+          verse: 'Revelation 11:18',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
       {
@@ -5285,6 +5905,49 @@ export const modern: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'leonids-1866',
+    name: 'The meteor shower of November 1866',
+    kind: 'natural-sign',
+    when: {
+      from: {
+        year: 1866,
+        era: 'AD',
+        date: '11-14',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 425.5',
+          by: 'Uriah Smith',
+          text: 'But in the year 1866, another remarkable occurrence of this kind took place, this 426 time in the East, nearly as magnificent in some',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+      },
+    ],
+    context:
+      'The Leonid meteors return in strength about every thirty-three years, when the earth passes through the dense stream of debris left by the comet Tempel-Tuttle. Astronomers who had studied the storm of 1833 predicted a return for November 1866, and on the night of 13 to 14 November thousands of meteors an hour were seen across Britain and Europe, with a lesser display over America the following year. The prediction and its fulfilment confirmed that meteor showers are periodic and tied to comets, a finding the Italian astronomer Giovanni Schiaparelli made in 1866 and 1867.',
+    references: [
+      {
+        title: 'Wikipedia, Leonids',
+        url: 'https://en.wikipedia.org/wiki/Leonids',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Meteor shower',
+        url: 'https://en.wikipedia.org/wiki/Meteor_shower',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'vatican-council',
     name: 'First Vatican Council and papal infallibility',
     kind: 'council',
@@ -5384,6 +6047,19 @@ export const modern: ReadonlyArray<HistoryRecord> = [
             year: 1870,
             era: 'AD',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 227.1',
+          by: 'S. N. Haskell',
+          text: 'was published; in 325 was convened at Nice the first ecumenical council which formulated a creed for the world.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
         },
       },
       {
@@ -5876,6 +6552,96 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Alexander Graham Bell',
         url: 'https://en.wikipedia.org/wiki/Alexander_Graham_Bell',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'labor-capital',
+    name: 'Labor against capital: unions, trusts and the strikes of the 1890s',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1877,
+        era: 'AD',
+      },
+      to: {
+        year: 1905,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 542.2',
+          by: 'Uriah Smith',
+          text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 736.1',
+          by: 'Uriah Smith',
+          text: 'agitation is appearing more and more in the strained relation between labor and capital, all the time growing greater, the multiplication of “orders” among',
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 239.2',
+          by: 'S. N. Haskell',
+          text: 'The organization of society into guilds, trusts, rings, corporations, and unions, is a reflection of the spirit of the educational system.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 308.1',
+          by: 'S. N. Haskell',
+          text: 'The distinction between the rich and the poor, becomes more marked; the corporations and trusts control the money, the produce, and the laboring classes.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'In the decades after the American Civil War, factories, railroads and great companies grew fast, and owners joined their firms into trusts and pools while workers organized in unions such as the Knights of Labor and, from 1886, the American Federation of Labor. The railroad strike of 1877, the Haymarket bombing in Chicago in 1886 and the Homestead steel strike of 1892 ended in shooting, and the depression that began in 1893 brought mass unemployment and marches of the jobless on Washington. In 1894 the Pullman strike and the railway boycott that supported it stopped the trains of much of the country until President Cleveland sent federal troops to Chicago and the courts jailed the union leader Eugene Debs. In those years unions used the boycott, refusing to work for or trade with an employer or anyone who dealt with him, and the anthracite coal strike of 1902 again set capital and labor face to face.',
+    references: [
+      {
+        title: 'Wikipedia, Pullman Strike',
+        url: 'https://en.wikipedia.org/wiki/Pullman_Strike',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Labor history of the United States',
+        url: 'https://en.wikipedia.org/wiki/Labor_history_of_the_United_States',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Gilded Age',
+        url: 'https://en.wikipedia.org/wiki/Gilded_Age',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Pullman Strike',
+        url: 'https://www.britannica.com/event/Pullman-Strike',
         read: '2026-12-21',
       },
     ],
@@ -6404,6 +7170,47 @@ export const modern: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Henry W. Blair',
         url: 'https://en.wikipedia.org/wiki/Henry_W._Blair',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'worlds-fair-1893',
+    name: "The Chicago World's Fair and its Sunday closing",
+    kind: 'decree',
+    when: {
+      from: {
+        year: 1892,
+        era: 'AD',
+      },
+      to: {
+        year: 1893,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 573.4',
+          by: 'Uriah Smith',
+          text: 'When the managers of the World’s Fair of 1893, in Chicago, asked Congress for an appropriation in their 574 behalf, churchmen brought their influence',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+    ],
+    context:
+      "The World's Columbian Exposition was held in Chicago from May to October 1893 to mark four hundred years since Columbus reached America. When its managers asked Congress for money, church groups and Sunday-rest societies pressed for a condition, and in August 1892 Congress granted five million souvenir half dollars on the terms that the fair be closed on Sundays. The vote was the first time Congress had legislated on Sunday observance in that way, and Seventh-day Adventists and others protested it as a step toward a national religious law. After lawsuits and a reversal by the fair's managers, the gates were opened on most Sundays in the summer of 1893, though many exhibitors closed their stands.",
+    references: [
+      {
+        title: "Wikipedia, World's Columbian Exposition",
+        url: "https://en.wikipedia.org/wiki/World's_Columbian_Exposition",
         read: '2026-12-21',
       },
     ],

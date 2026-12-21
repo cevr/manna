@@ -387,6 +387,109 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'assyria',
+    name: 'Assyria',
+    kind: 'power',
+    when: {
+      from: {
+        year: 2025,
+        era: 'BC',
+      },
+      to: {
+        year: 609,
+        era: 'BC',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 43.2',
+          by: 'Uriah Smith',
+          text: 'It appears that Nimrod 44 also founded the city of Nineveh, which afterward became the capital of Syria.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:36',
+          symbol: 'The great image',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 72.2',
+          by: 'Uriah Smith',
+          text: 'Chaldea and Assyria are still the first divisions of the image; Media and Persia, the second; Macedonia, Greece, Thrace, Asia Minor, and Egypt, the third.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:44',
+          symbol: 'The stone cut out without hands',
+          links: ['stone-kingdom'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 77.1',
+          by: 'S. N. Haskell',
+          text: 'century B. C., when Israel was taken captive by the Assyrians, they were scattered through the cities of the Medes.',
+        },
+        prophecy: {
+          verse: 'Daniel 6',
+          symbol: "Daniel in the lions' den under Darius",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 90.1',
+          by: 'S. N. Haskell',
+          text: 'independent kingdom, while it was still a subject province of Assyria, Habakkuk, a prophet of Israel, had been given a view of its work',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 161.1',
+          by: 'S. N. Haskell',
+          text: 'Likewise Assyria, Babylon, Greece, and Rome; whatever the nation and whatever its place in time, its history is noted by the divine historian only',
+        },
+        prophecy: {
+          verse: 'Daniel 11:2',
+          symbol: 'The kings of Persia',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Assyria was the kingdom of the upper Tigris, with its capitals at Ashur and later Nineveh, whose kings from the ninth century BC built the first great empire of the Near East. Tiglath-pileser III, Shalmaneser V, Sargon II and Sennacherib conquered Syria, took Samaria and carried the northern kingdom of Israel into exile in 722 BC, and held Babylon as a subject province, often against its revolts. After the death of Ashurbanipal the empire broke up: Nabopolassar made Babylon independent in 626 BC, Babylonians and Medes destroyed Nineveh in 612 BC, and the last Assyrian army was beaten at Carchemish in 605 BC by Nebuchadnezzar.',
+    references: [
+      {
+        title: 'Wikipedia, Assyria',
+        url: 'https://en.wikipedia.org/wiki/Assyria',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Neo-Assyrian Empire',
+        url: 'https://en.wikipedia.org/wiki/Neo-Assyrian_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Assyria',
+        url: 'https://www.britannica.com/place/Assyria',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'babylon',
     name: 'Babylon',
     kind: 'power',
@@ -1034,6 +1137,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 11:7',
           symbol: 'The king of the south and the king of the north',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 532.2',
+          by: 'Uriah Smith',
+          text: 'The four parts of the great image of Daniel 2 represent four kingdoms, — Babylon, or Chaldea, Medo-Persia, Greece, and Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
         },
       },
       {
@@ -1849,6 +1965,295 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Daniel 12:4',
           symbol: 'Knowledge increased at the time of the end',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 12.3',
+          by: 'S. N. Haskell',
+          text: 'From his own day, when Babylon bore universal sway, until nations should be no more, Daniel was shown the world’s history.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:9',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 14.1',
+          by: 'S. N. Haskell',
+          text: 'The Hebrew prophet Daniel, was in the schools of Chaldea three years, during which time God revealed to the wise men of Babylon the',
+        },
+        prophecy: {
+          verse: 'Revelation 1',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 148.2',
+          by: 'S. N. Haskell',
+          text: 'This lesson was taught by Nebuchadnezzar, the Babylonian monarch.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 225.1',
+          by: 'S. N. Haskell',
+          text: '226 of them in the order of their existence, were Babylon, Medo-Persia, Greece, and Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:1',
+          symbol: 'The beast from the sea',
+          links: ['sea-beast'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 240.1',
+          by: 'S. N. Haskell',
+          text: '241 of Babylon, Persia and Greece, in the once free and liberty loving America, will be the complete healing of the deadly wound.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:12',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 244.3',
+          by: 'S. N. Haskell',
+          text: 'when surrounded on all sides by the concentrated iniquity of Babylon, Persia, Greece, and Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:18',
+          symbol: 'The number of the beast',
+          links: ['sea-beast', 'rome-666'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 253.1',
+          by: 'S. N. Haskell',
+          text: 'In the time of Babylonian supremacy it was the avowed object of Satan to hide the everlasting Gospel beneath a flood of false worship',
+        },
+        prophecy: {
+          verse: 'Revelation 14',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 291.1',
+          by: 'S. N. Haskell',
+          text: 'The picture is that of the orgies of ancient Babylon or the mysteries of Greece.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:1',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 295.1',
+          by: 'S. N. Haskell',
+          text: 'This was true in all the heathen kingdoms, Babylon, Persia, Greece, and Rome, until after the birth of Christ.',
+        },
+        prophecy: {
+          verse: 'Revelation 17',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.2',
+          by: 'S. N. Haskell',
+          text: 'Henceforth lordly Rome, which, like Babylon of old, had prided itself upon the fact that it was the master of the world, was guided and controlled by a prostitute woman.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:10',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 301.2',
+          by: 'S. N. Haskell',
+          text: 'completion, he built, sixteen hundred years later, the city of Babylon, which became the capital of the world.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 303.1',
+          by: 'S. N. Haskell',
+          text: 'complete ruin, and travellers to-day corroborate the words of Isaiah, “Babylon, the glory of kingdoms, the beauty of the Chaldees’ excellency, shall be as',
+        },
+        prophecy: {
+          verse: 'Revelation 18:4',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 1.1',
+          by: 'James White',
+          text: 'The great leading features of Daniel’s visions were the four great governments of antiquity, beginning with the Babylonian, and ending with the Roman, in its papal form.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 26.1',
+          by: 'James White',
+          text: 'She who had ruled over the nations sat in the dust, like a second Babylon, and there was no throne, where the Caesars had reigned.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 53.1',
+          by: 'James White',
+          text: 'In the prophetic description of the fall of Babylon, they who rode on horses are described as holding the bow and the lance; but',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: 'their strength, but were they more solid than those of Babylon, I could oppose an engine of superior power; the position and management of',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 132.1',
+          by: 'Josiah Litch',
+          text: 'The great leading features of Daniel’s visions were the four great governments of antiquity, beginning with the Babylonian, and ending with the Roman, in its papal form.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 157.1',
+          by: 'Josiah Litch',
+          text: 'She who had ruled over the nations sat in the dust, like a second Babylon, and there was no throne, where the Cæsars had reigned.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 184.3',
+          by: 'Josiah Litch',
+          text: 'In the prophetic description of the full of Babylon, they who rode on horses are described as holding the bow and the lance; but',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: 'their strength, but were they more solid than those of Babylon, I could oppose an engine of superior power; the position and management of',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Daubuz',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 264.2',
+          by: 'Alexander Keith',
+          text: 'like a second Babylon, and there was no throne, where the Cæsars had reigned.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 343.2',
+          by: 'Alexander Keith',
+          text: 'In the prophetic description of the fall of Babylon, they who rode on horses are described as holding the bow and the lance; but',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
           links: [],
         },
       },
@@ -3087,6 +3492,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 9:10',
           symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.3',
+          by: 'Uriah Smith',
+          text: 'And the eastern city of the Caesars became the seat of the Ottoman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
           links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
@@ -4953,6 +5371,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
+          ref: 'SSTR 51.4',
+          by: 'James White',
+          text: 'And the eastern 52 city of the Caesars became the seat of the Ottoman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
           ref: 'SSTR 52.3',
           by: 'James White',
           text: 'Gibbon describes the first invasion of the Roman territories by the Turks, thus: “The myriads of Turkish horse overspread a frontier of six hundred',
@@ -5108,6 +5539,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 9:10',
           symbol: 'Five months',
           links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.2',
+          by: 'Josiah Litch',
+          text: 'And the eastern city of the Cæsars became the seat of the Ottoman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
         },
       },
       {
@@ -6030,7 +6474,7 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           work: 'dar',
           ref: 'DAR 21.2',
           by: 'Uriah Smith',
-          text: 'of Babylon, at the commencement of the seventy years’ captivity, B. C. 606.',
+          text: 'of Nebuchadnezzar, king of Babylon, at the commencement of the seventy years’ captivity, B. C. 606.',
         },
         dated: {
           words: 'B. C. 606',
@@ -6115,6 +6559,32 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'dar',
+          ref: 'DAR 189.1',
+          by: 'Uriah Smith',
+          text: 'Nor was he mistaken in regard to the ending of the seventy years’ captivity.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:22',
+          symbol: "Daniel's prayer and the seventy weeks",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 197.1',
+          by: 'Uriah Smith',
+          text: 'We then inquire, When and how was Jerusalem restored after the seventy years’ captivity?',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
           work: 'sdp',
           ref: 'SDP 14.1',
           by: 'S. N. Haskell',
@@ -6131,6 +6601,32 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
             year: 607,
             era: 'BC',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 163.2',
+          by: 'S. N. Haskell',
+          text: 'One reason why the Jews were slow about withdrawing from ancient Babylon was because the children and youth had been neglected during the seventy years’ captivity.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:2',
+          symbol: 'The kings of Persia',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 309.3',
+          by: 'S. N. Haskell',
+          text: 'The Jews in ancient Babylon near the close of the seventy years’ captivity, symbolized the people of God in modern Babylon as the time of the plagues draws near.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
         },
       },
     ],
@@ -7316,6 +7812,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           },
         },
       },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 14.3',
+          by: 'S. N. Haskell',
+          text: 'There is a Hebrew maxim which says that “Jerusalem was destroyed because the education of her children was neglected.”',
+        },
+        prophecy: {
+          verse: 'Daniel 1',
+          symbol: "Daniel's captivity in Babylon",
+          links: [],
+        },
+      },
     ],
     context:
       "After Zedekiah rebelled, relying on Egypt, Nebuchadnezzar besieged Jerusalem for about eighteen months. The walls were breached in 587 or 586 BC; the temple of Solomon and the city were burned, Zedekiah was blinded and taken to Babylon, and much of the population was deported. Older chronologies, Ussher's and Prideaux's, date the fall to 588 BC. Judah ceased to be a kingdom and became a Babylonian province under Gedaliah.",
@@ -7338,6 +7847,65 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       },
     ],
     landmark: 'jerusalem-falls',
+  },
+  {
+    id: 'tyre-nebuchadnezzar',
+    name: "Nebuchadnezzar's siege of Tyre",
+    kind: 'battle',
+    when: {
+      from: {
+        year: 586,
+        era: 'BC',
+      },
+      to: {
+        year: 573,
+        era: 'BC',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 253.2',
+          by: 'Uriah Smith',
+          text: 'The news of the destruction of Tyre by Nebuchadnezzar, is said to be brought to them from Chittim, the islands and coasts of the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 50.2',
+          by: 'S. N. Haskell',
+          text: 'To illustrate: For thirteen years the city of Tyre resisted every effort made by Nebuchadnezzar.',
+        },
+        prophecy: {
+          verse: 'Daniel 4:1',
+          symbol: "Nebuchadnezzar's tree dream",
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Tyre was the leading city of the Phoenicians, a trading people of the Lebanese coast whose ships carried goods across the Mediterranean and who founded Carthage. After Nebuchadnezzar took Jerusalem in 586 BC he laid siege to Tyre, whose island town could be supplied from the sea, and the Jewish historian Josephus, quoting Phoenician records, gives the siege thirteen years. It ended about 573 BC with Tyre accepting Babylonian overlordship and a king of Babylon's choosing rather than with its capture. Its trade recovered under the Persians, and it stayed a great port until Alexander came.",
+    references: [
+      {
+        title: 'Wikipedia, Siege of Tyre (586–573 BC)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Tyre_(586%E2%80%93573_BC)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Tyre',
+        url: 'https://www.britannica.com/place/Tyre',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'evil-merodach',
@@ -10967,6 +11535,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
+          ref: 'DAR 197.2',
+          by: 'Uriah Smith',
+          text: 'house of God, B. C. 536 (Ezra 1:1-4); (2) The decree of Darius for the prosecution of that work, which had been hindered, B.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
           ref: 'DAR 222.3',
           by: 'Uriah Smith',
           text: 'These were, (1) Cambyses, son of Cyrus; (2) Smerdis, an impostor; (3) Darius Hystaspes.',
@@ -11425,86 +12006,6 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 169.1',
-          by: 'S. N. Haskell',
-          text: 'During the years 716 and 718 a Saracen army again overran Asia Minor, crossed the Hellespont, and for the first time, landed on European soil.',
-        },
-        prophecy: {
-          verse: 'Revelation 9',
-          symbol: 'The fifth and sixth trumpets',
-          links: ['trumpet-5', 'trumpet-6'],
-        },
-      },
-      {
-        quote: {
-          work: 'sstr',
-          ref: 'SSTR 4.1',
-          by: 'James White',
-          text: 'troops which had been posted to defend the straits of Thermopylae, retire, as they were directed, without attempting to disturb the secure and rapid',
-        },
-        prophecy: {
-          verse: 'Revelation 8:6',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-        cites: 'Gibbon, Vol. 5, p',
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 135.1',
-          by: 'Josiah Litch',
-          text: 'troops which had been posted to defend the straits of Thermopylæ, retired, as they were directed, without attempting to disturb the secure and rapid',
-        },
-        prophecy: {
-          verse: 'Revelation 8:6',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-        cites: 'Gibbon, vol. V',
-      },
-      {
-        quote: {
-          work: 'prex2',
-          ref: 'PREX2 148.4',
-          by: 'Josiah Litch',
-          text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
-        },
-        prophecy: {
-          verse: 'Revelation 8:8',
-          symbol: 'The second trumpet',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 247.3',
-          by: 'Alexander Keith',
-          text: 'From the Hellespont to Thermopylæ, and the suburbs of Constantinople, he ravaged, without resistance and without mercy, the provinces of Thrace and Macedonia.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 319.4',
-          by: 'Alexander Keith',
-          text: 'Whatever yet adhered to the Greek Empire in Thrace, Macedonia, and Thessaly, acknowledged a Turkish master; an obsequious bishop led him through the Straits of Thermopylæ into Greeee.',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-      },
     ],
     context:
       "In 480 BC Xerxes crossed the Hellespont on bridges of boats with the largest army the ancient world had seen; Herodotus numbered it in millions, modern estimates in the low hundreds of thousands. At the pass of Thermopylae the Spartan king Leonidas and his small force held it for three days before they were outflanked and killed, and the Persians burned Athens. The Greek fleet under Themistocles then destroyed much of the Persian navy in the straits of Salamis, and Xerxes went back to Asia. In 479 BC the Greeks defeated the army he left behind at Plataea, ending Persia's attempts to conquer Greece.",
@@ -11920,7 +12421,7 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           work: 'sdp',
           ref: 'SDP 187.2',
           by: 'S. N. Haskell',
-          text: 'philosophy of the Greeks, and its result is death; for Greek philosophy is but a continuation of the philosophy used to deceive MarginDaniel 11:2-4.',
+          text: 'The spirit which wishes to exalt self is imitating the philosophy of the Greeks, and its result is death; for Greek philosophy is but',
         },
         prophecy: {
           verse: 'Daniel 11:2',
@@ -11933,7 +12434,7 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           work: 'sdp',
           ref: 'SDP 229.2',
           by: 'S. N. Haskell',
-          text: 'the same methods which were common in the study of Homer and other Greek writers.',
+          text: 'Origen and Clement, recognized Fathers of the church, adopted the philosophy of the Greeks, and applied to the study of the Bible the same',
         },
         prophecy: {
           verse: 'Daniel 11',
@@ -11970,6 +12471,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'ssp',
+          ref: 'SSP 50.1',
+          by: 'S. N. Haskell',
+          text: 'were no longer true prophets, false teachings spread rapidly; the philosophy of the Greeks led to a false interpretation of the Scriptures, and the',
+        },
+        prophecy: {
+          verse: 'Revelation 2:8',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
           ref: 'SSP 227.1',
           by: 'S. N. Haskell',
           text: 'The teachers of Greek philosophy followed in the wake of the Alexandrian conquests.',
@@ -11978,6 +12492,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 13',
           symbol: 'The beast from the sea and the beast from the earth',
           links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 292.2',
+          by: 'S. N. Haskell',
+          text: 'The church tolerated those who held false doctrines, and certain sects of philosophers who applied the reason of the Greeks to the study of God’s Word.',
+        },
+        prophecy: {
+          verse: 'Revelation 17',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
         },
       },
     ],
@@ -12447,9 +12974,9 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
-          ref: 'DAR 285.5',
+          ref: 'DAR 286.2',
           by: 'Uriah Smith',
-          text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
+          text: 'All the cajolery and flattery that Alexander practiced upon me was to gain my consent to effect that object.',
         },
         prophecy: {
           verse: 'Daniel 11:45',
@@ -12659,6 +13186,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           verse: 'Daniel 2:39',
           symbol: 'The breast of silver and the belly of brass',
           links: ['image-media-persia', 'image-grecia'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 148.5',
+          by: 'Uriah Smith',
+          text: 'Alexander first vanquished the generals of Darius at the River Granicus in Phrygia; he next attacked and totally routed Darius at the passes of',
+        },
+        prophecy: {
+          verse: 'Daniel 8:6',
+          symbol: 'The rough goat and its great and four horns',
+          links: ['goat'],
         },
       },
     ],
@@ -13089,6 +13629,19 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'dar',
+          ref: 'DAR 532.2',
+          by: 'Uriah Smith',
+          text: 'The four parts of the great image of Daniel 2 represent four kingdoms, — Babylon, or Chaldea, Medo-Persia, Greece, and Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
           work: 'sdp',
           ref: 'SDP 30.2',
           by: 'S. N. Haskell',
@@ -13510,6 +14063,84 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
           links: [],
         },
       },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 225.1',
+          by: 'S. N. Haskell',
+          text: '226 of them in the order of their existence, were Babylon, Medo-Persia, Greece, and Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:1',
+          symbol: 'The beast from the sea',
+          links: ['sea-beast'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 227.1',
+          by: 'S. N. Haskell',
+          text: 'Through Greece, “the prince of the power of the air,” the “old dragon,” who was cast into the earth, attempted a new scheme for enslaving the truth.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 240.1',
+          by: 'S. N. Haskell',
+          text: '241 of Babylon, Persia and Greece, in the once free and liberty loving America, will be the complete healing of the deadly wound.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:12',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 244.3',
+          by: 'S. N. Haskell',
+          text: 'on all sides by the concentrated iniquity of Babylon, Persia, Greece, and Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:18',
+          symbol: 'The number of the beast',
+          links: ['sea-beast', 'rome-666'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 291.1',
+          by: 'S. N. Haskell',
+          text: 'The picture is that of the orgies of ancient Babylon or the mysteries of Greece.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:1',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 295.1',
+          by: 'S. N. Haskell',
+          text: 'This was true in all the heathen kingdoms, Babylon, Persia, Greece, and Rome, until after the birth of Christ.',
+        },
+        prophecy: {
+          verse: 'Revelation 17',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
     ],
     context:
       'Macedon was a kingdom north of Greece that under Philip II (359-336 BC) became master of the Greek cities. His son Alexander led Greeks and Macedonians against Persia and won its whole empire, so that Greek became the common tongue of the East. After his death the empire split among his generals into the Hellenistic kingdoms, chiefly the Ptolemies in Egypt, the Seleucids in Syria and Asia, and the Antigonids in Macedon. Rome absorbed them one by one between 168 and 30 BC, when Egypt, the last, fell after Actium.',
@@ -13691,6 +14322,62 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Battle of Issus',
         url: 'https://www.britannica.com/event/Battle-of-Issus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'tyre-332',
+    name: "Alexander's siege of Tyre",
+    kind: 'battle',
+    when: {
+      from: {
+        year: 332,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 117.2',
+          by: 'Uriah Smith',
+          text: 'to the temple of Jupiter Ammon in Libya; and his returning from thence to Tyre, a journey of three hundred leagues at least, and',
+        },
+        prophecy: {
+          verse: 'Daniel 7:6',
+          symbol: 'The leopard with four wings and four heads',
+          links: ['beast-leopard'],
+        },
+        cites: 'Rollin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 185.2',
+          by: 'S. N. Haskell',
+          text: 'It was Granicus, Asia Minor, Issus, Tyre, Gaza, with the surrender of all Egypt; Arbela, Babylon, Susa, Bactria, and India-all in the space of eight short years.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'After his victory at Issus in 333 BC Alexander marched down the coast of Syria, and the cities of Phoenicia opened their gates except island Tyre, which refused to admit him. He besieged it for about seven months in 332 BC, building a causeway from the mainland across the strait, and took it by storm in the summer. Thousands of its people were killed and many more sold as slaves, a warning to every city on his road. He went on to take Gaza and enter Egypt without a fight.',
+    references: [
+      {
+        title: 'Wikipedia, Siege of Tyre (332 BC)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Siege of Tyre 332 BC',
+        url: 'https://www.britannica.com/event/Siege-of-Tyre-332-BC',
         read: '2026-12-21',
       },
     ],

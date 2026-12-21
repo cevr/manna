@@ -713,6 +713,19 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           links: ['league-158'],
         },
       },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 202.3',
+          by: 'S. N. Haskell',
+          text: 'heir to the throne of Egypt, and the kings of Macedon and Syria planned his overthrow and the division of his empire.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
     ],
     context:
       "The Seleucid kingdom was founded by Seleucus I, who won Babylon in 312 BC and later most of Alexander's Asian conquests, ruling from Antioch in Syria. It fought the Ptolemies of Egypt in six Syrian Wars for Palestine, which it finally won in 200 BC. Defeated by Rome in 190 BC and losing its eastern provinces to the Parthians, it shrank to Syria and was annexed by Pompey in 63 BC. Smith reads its kings as the king of the north of Daniel 11.",
@@ -3649,7 +3662,7 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           work: 'dar',
           ref: 'DAR 249.3',
           by: 'Uriah Smith',
-          text: 'Secondly, the land army, disgusted with the infatuation of Antony, went over to Caesar, who received them with open arms.',
+          text: 'Thirdly, when Antony arrived at Libya, he found that the forces which he had there left under Scarpus to guard the frontier, had declared for Caesar.',
         },
         prophecy: {
           verse: 'Daniel 11:26',
@@ -3688,12 +3701,91 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
           work: 'dar',
           ref: 'DAR 574.1',
           by: 'Uriah Smith',
-          text: 'the principles of the gospel; that is, to “render to Caesar the things that are Caesar’s, and unto God the things that are God’s,”',
+          text: 'that is, to “render to Caesar the things that are Caesar’s, and unto God the things that are God’s,” and lead it to form',
         },
         prophecy: {
           verse: 'Revelation 13:11',
           symbol: 'The beast from the earth with two horns like a lamb',
           links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 210.1',
+          by: 'S. N. Haskell',
+          text: 'As the republic lost power, a corporation composed of Cæsar, Pompey, and Crassus took the reins of government.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 211.2',
+          by: 'S. N. Haskell',
+          text: 'Cæsar entered Alexandria shortly after and espoused the cause of Cleopatra who had been obliged to flee from MarginTell us therefore, What thinkest thou?',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 212.3',
+          by: 'S. N. Haskell',
+          text: 'Cæsar was an organizer as well as a warrior, and displayed greater liberality and breadth of ideas than any previous ruler.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:17',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.2',
+          by: 'S. N. Haskell',
+          text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 228.1',
+          by: 'S. N. Haskell',
+          text: 'A new and unheard of power had arisen which could not be met and vanquished, as Cæsar had subdued the foes of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 324.2',
+          by: 'Alexander Keith',
+          text: 'year was estimated and fixed, in the time of Julius Cæsar, at 365¼ days—every fourth being leap year.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
         },
       },
     ],

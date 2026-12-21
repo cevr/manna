@@ -7,7 +7,9 @@ import { chartElements, periods } from '../index.ts';
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { lineOf, present, quoteProblems, unless } from '../lives/check.ts';
-import { history } from './index.ts';
+import { recordsByChapter } from './chapters.ts';
+import { coverage, history, namedWriters } from './index.ts';
+import { historyWorks } from './works.ts';
 import { HistoryRecord } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -90,6 +92,33 @@ describe('the records of history', () => {
       ];
     });
     expect(problems).toEqual([]);
+  });
+
+  test('every mention lies in one chapter of the coverage, and a chapter names records or says why it names none', () => {
+    const { named, unplaced } = recordsByChapter(coverage, history);
+    expect(unplaced).toEqual([]);
+    expect(
+      coverage.flatMap((chapter) => {
+        const count = named.get(chapter)?.size ?? 0;
+        if (count === 0 && !('none' in chapter)) return [chapter.title + ': no record and no why'];
+        if (count > 0 && 'none' in chapter) return [chapter.title + ': records beside a why'];
+        return [];
+      }),
+    ).toEqual([]);
+  });
+
+  test('every writer James White names is found or listed unfound, and what was mined is a work of the data', () => {
+    const workIds = new Set(historyWorks.map((work) => work.id));
+    expect(
+      namedWriters.flatMap((writer) =>
+        writer.mined.filter((id) => !workIds.has(id) && !sources.byWork.has(id)),
+      ),
+    ).toEqual([]);
+    expect(
+      namedWriters
+        .filter((writer) => writer.mined.length === 0 && writer.found.trim().length === 0)
+        .map((writer) => writer.name),
+    ).toEqual([]);
   });
 
   test('every linked id is a record of the page', () => {

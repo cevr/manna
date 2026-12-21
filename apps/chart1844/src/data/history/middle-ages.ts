@@ -566,6 +566,133 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'year-508',
+    name: 'The year 508: the last strongholds of paganism yield',
+    kind: 'other',
+    when: {
+      from: {
+        year: 508,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.3',
+          by: 'Uriah Smith',
+          text: 'As we approach the year A. D. 508, we behold a grand crisis ripening between Catholicism and the pagan influences still existing in the empire.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 508',
+          year: {
+            year: 508,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 313.2',
+          by: 'Uriah Smith',
+          text: 'For the historical events showing how this was accomplished in 508, see on chapter 11:31.',
+        },
+        prophecy: {
+          verse: 'Daniel 12:11',
+          symbol: 'The 1290 and 1335 days',
+          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 314.2',
+          by: 'Uriah Smith',
+          text: 'with the 1290 years, which commenced, as shown above, in 508.',
+        },
+        prophecy: {
+          verse: 'Daniel 12:12',
+          symbol: 'The 1290 and 1335 days',
+          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        },
+        dated: {
+          words: '508',
+          year: {
+            year: 508,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 233.2',
+          by: 'S. N. Haskell',
+          text: 'The last contest with paganism was in 508 when the Britons accepted Christianity; the “daily” spoken of in Daniel had been taken away.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '508',
+          year: {
+            year: 508,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 264.2',
+          by: 'S. N. Haskell',
+          text: 'time that the daily is taken away,” that is, from 508 A. D., “there shall be a thousand two hundred and ninety days” until',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+        dated: {
+          words: '508 A. D.',
+          year: {
+            year: 508,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Smith and Haskell date the taking away of "the daily", which they read as paganism, to 508, and gather several events around that year. In 507 Clovis, the Frankish king who had been baptized a Catholic, defeated the Arian Visigoths under Alaric II at Vouillé near Poitiers and drove them from most of Gaul. In 508 the eastern emperor Anastasius sent him the insignia of an honorary consul, which tied the strongest western king to Constantinople and to the Catholic party. The years around 500 also saw the bishops of Rome press their claim over the western church, while pagan worship survived only in pockets in the countryside and on the edges of Britain.',
+    references: [
+      {
+        title: 'Wikipedia, Battle of Vouillé',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Vouill%C3%A9',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Clovis I',
+        url: 'https://en.wikipedia.org/wiki/Clovis_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Clovis I',
+        url: 'https://www.britannica.com/biography/Clovis-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'christian-era',
     name: 'The Christian era (Anno Domini)',
     kind: 'other',
@@ -1231,6 +1358,27 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         },
         cites: 'Justin',
       },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.2',
+          by: 'S. N. Haskell',
+          text: 'were formed before a. d. 476. Between  a. d. 533, when Justinian published his decree, recognizing the head of the Roman',
+        },
+        prophecy: {
+          verse: 'Revelation 17:10',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+        dated: {
+          words: 'a. d. 533',
+          year: {
+            year: 533,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
     ],
     context:
       "In 533 Justinian wrote to Pope John II recognizing the bishop of Rome as head of all the holy churches and asking his support for the emperor's confession of faith against the eastern dissenters. The letter, with the pope's reply, was entered in Justinian's Code in 534. Writers on prophecy read it as the decree that gave the papacy its supremacy, put in force when the Ostrogoths were driven from Rome in 538.",
@@ -1379,6 +1527,47 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
+          ref: 'DAR 129.1',
+          by: 'Uriah Smith',
+          text: 'reached this position, as will hereafter appear, in A. D. 538; and the plucking up of the three horns took place before this, and',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.2',
+          by: 'Uriah Smith',
+          text: 'The man of sin was raised to his presumptuous throne by the defeat of the Arian Goths, who then held possession of Rome, in A. D. 538.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
           ref: 'DAR 261.2',
           by: 'Uriah Smith',
           text: 'On his approach toward Rome, several cities forsook Vitijes, their Gothic and heretical sovereign, and joined the armies of the Catholic emperor.',
@@ -1404,6 +1593,421 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       },
       {
         quote: {
+          work: 'dar',
+          ref: 'DAR 313.2',
+          by: 'Uriah Smith',
+          text: 'of the abomination of desolation, or the papal power, in 538, and consequently extends to 1828 But while we find nothing in the latter',
+        },
+        prophecy: {
+          verse: 'Daniel 12:11',
+          symbol: 'The 1290 and 1335 days',
+          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 354.5',
+          by: 'Uriah Smith',
+          text: 'D. 323, to the establishment of the papacy, A. D. 538.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:12',
+          symbol: 'The church of Pergamos',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 358.5',
+          by: 'Uriah Smith',
+          text: 'with the setting up of the papacy, 359 A. D. 538, the most natural division to be assigned to the church of Thyatira would',
+        },
+        prophecy: {
+          verse: 'Revelation 2:18',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 405.2',
+          by: 'Uriah Smith',
+          text: 'Constantine and the establishment of the papacy in A. D. 538 may be justly noted as the time when the darkest errors and grossest',
+        },
+        prophecy: {
+          verse: 'Revelation 6:5',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 408.2',
+          by: 'Uriah Smith',
+          text: 'its unrebuked, unrestrained, and persecuting rule, commencing about A. D. 538, and extending to the time when the Reformers commenced their work of exposing',
+        },
+        prophecy: {
+          verse: 'Revelation 6:7',
+          symbol: 'The fourth seal: the pale horse',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 425.2',
+          by: 'Uriah Smith',
+          text: 'The days, commencing in A. D. 538, ended in 1798; but before they ended, the spirit of persecution had been restrained by the Reformation',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 500.6',
+          by: 'Uriah Smith',
+          text: 'If we are correct in fixing upon A. D. 538 as the time of the commencement of the papal supremacy, the forty-two months, being',
+        },
+        prophecy: {
+          verse: 'Revelation 11:7',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 512.2',
+          by: 'Uriah Smith',
+          text: 'the wilderness at the time the papacy was established, in 538, where it was nourished by the 513 word of God and the ministration',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 514.4',
+          by: 'Uriah Smith',
+          text: 'of time before the church went into the wilderness in 538, cannot be his fall from heaven before the creation of the world; though',
+        },
+        prophecy: {
+          verse: 'Revelation 12:7',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 546.3',
+          by: 'Uriah Smith',
+          text: 'letter of Justinian, which was made effective in A. D. 538, constituting the pope the head of the church and the corrector of heretics.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: 'in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian, the emperor, whose seat was at Constantinople, working through the',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        dated: {
+          words: '538 A. D.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 95.3',
+          by: 'S. N. Haskell',
+          text: 'This was A. D. 538, when the last of the three horns was plucked up and the decree Justinian made in 533 went into effect.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:20',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 233.1',
+          by: 'S. N. Haskell',
+          text: 'Justinian was the reigning emperor, and most of the work was done by Belisarius, this same general, between the years 533 and 538.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.1',
+          by: 'S. N. Haskell',
+          text: 'As the year 457 B. C. was an important date in Jewish history, so 538 A. D. is a milepost in the history of the Christian church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '538 A. D.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 263.2',
+          by: 'S. N. Haskell',
+          text: 'This prophetic period of twelve hundred and sixty years began in 538; the law of God was changed, and the Sabbath of the decalogue was trampled under foot of men.',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+        dated: {
+          words: '538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 57.1',
+          by: 'S. N. Haskell',
+          text: 'The church between 312 and 538 a. d. joined hands with the civil power.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: '538 a. d.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 120.1',
+          by: 'S. N. Haskell',
+          text: 'prophet” It began with the establishment of the papacy in 538 a. d., and continued twelve hundred and sixty years, or until 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: '538 a. d.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'Ostrogoths were of short duration, having been, before the year 538, “plucked up” to make way for the enthroning of the ecclesiastical power, according',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 220.2',
+          by: 'S. N. Haskell',
+          text: 'The papacy was established at Rome in 538 a. d. for twelve hundred and sixty years,-the “thousand two hundred and three score days” of',
+        },
+        prophecy: {
+          verse: 'Revelation 12:10',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+        dated: {
+          words: '538 a. d.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'The decree could not go into effect until 538 a. d., when the last of the MarginThere are seven kings: five are fallen, and',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+        dated: {
+          words: '538 a. d.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.2',
+          by: 'S. N. Haskell',
+          text: '538, when the last obstacle in the form of a rival power was taken out of the way in Italy, the woman mounted the beast.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:10',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 148.1',
+          by: 'Josiah Litch',
+          text: 'This trumpet ceased sounding about A. D. 538.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 149.1',
+          by: 'Josiah Litch',
+          text: 'This trumpet sounded about 538, when the bishop of Rome obtained the supremacy in the church, and began to prohibit the laity from reading',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
           work: 'psc',
           ref: 'PSC 154.1',
           by: 'Josiah Litch',
@@ -1413,6 +2017,26 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 9:1',
           symbol: 'The fifth trumpet, the first woe',
           links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'This took place A. D. 538.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
         },
       },
     ],
@@ -2741,7 +3365,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       },
     ],
     context:
-      'Mohammed was born at Mecca about 570, an orphan of the Quraysh tribe, and worked as a merchant. About 610 he began to preach that he had received revelations from God through the angel Gabriel, calling his people from idols to the one God. Opposed at Mecca, he and his followers moved to Medina in 622, fought the Meccans at Badr and Uhud, and took Mecca in 630. When he died in 632 most of Arabia acknowledged him.',
+      'Mohammed was born at Mecca about 570, an orphan of the Quraysh tribe, and worked as a merchant. About 610 he began to preach that he had received revelations from God through the angel Gabriel, calling his people from idols to the one God. Opposed at Mecca, he and his followers moved to Medina in 622, fought the Meccans at Badr and Uhud, fought the Jewish tribes of Medina and in 628 the Jews of the oasis of Khaibar, and took Mecca in 630. When he died in 632 most of Arabia acknowledged him.',
     references: [
       {
         title: 'Wikipedia, Muhammad',
@@ -3420,7 +4044,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'ssp',
           ref: 'SSP 163.2',
           by: 'S. N. Haskell',
-          text: 'His flight, from Mecca, called the Hegira, [a. d.622] is the era of his glory, and the date from which the Mohammedans compute their time.',
+          text: 'This was the beginning of Islamism.',
         },
         prophecy: {
           verse: 'Revelation 9',
@@ -3561,6 +4185,20 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
+          ref: 'SSTR 42.3',
+          by: 'James White',
+          text: 'of Gaul, from the civil and religious yoke of the Koran; that protected the majesty of Rome, and delayed the servitude of Constantinople; that',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
           ref: 'SSTR 44.2',
           by: 'James White',
           text: 'To assume the turban is proverbial to turn Mussulman.',
@@ -3574,9 +4212,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'sstr',
-          ref: 'SSTR 47.5',
+          ref: 'SSTR 46.2',
           by: 'James White',
-          text: 'Mahomet until near the close of the 13th century, the Mahometans were divided into various factions, under several leaders, with no general civil government',
+          text: 'were united in the successors of Mahomet; and if the Koran was the rule of their actions, they were the supreme judges and interpreters',
         },
         prophecy: {
           verse: 'Revelation 9:10',
@@ -3652,6 +4290,20 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'prex2',
+          ref: 'PREX2 173.3',
+          by: 'Josiah Litch',
+          text: 'of Gaul, from the civil and religious yoke of the Koran; that protected the majesty of Rome, and delayed the servitude of Constantinople; that',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
           ref: 'PREX2 175.4',
           by: 'Josiah Litch',
           text: 'To assume the turban, is proverbially to turn Mussulman.',
@@ -3659,6 +4311,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
         prophecy: {
           verse: 'Revelation 9:7',
           symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 178.2',
+          by: 'Josiah Litch',
+          text: 'were united in the successors of Mahomet; and if the Koran was the rule of their actions, they were the supreme judges and interpreters',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
           links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
         },
       },
@@ -3757,9 +4422,9 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'keith-signs',
-          ref: 'SOT1 303.3',
+          ref: 'SOT1 302.3',
           by: 'Alexander Keith',
-          text: 'The prophetic character or delineation of the Mahometan religion, and of the Turkish power, have not to be viewed as novel topics by the',
+          text: 'The Turks, like the Saracens, adopted the moslem faith ; and the Sultans succeeded to the caliphs as the vicegerents of the prophet.',
         },
         prophecy: {
           verse: 'Revelation 8',
@@ -4682,7 +5347,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'sstr',
           ref: 'SSTR 46.2',
           by: 'James White',
-          text: 'with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality and independence.',
+          text: 'of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality',
         },
         prophecy: {
           verse: 'Revelation 9:10',
@@ -4826,7 +5491,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'prex2',
           ref: 'PREX2 178.2',
           by: 'Josiah Litch',
-          text: 'with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality and independence.',
+          text: 'of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality',
         },
         prophecy: {
           verse: 'Revelation 9:10',
@@ -5159,6 +5824,105 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'arab-egypt-africa',
+    name: 'The Arabs take Egypt and North Africa',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 639,
+        era: 'AD',
+      },
+      to: {
+        year: 709,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 167.1',
+          by: 'S. N. Haskell',
+          text: 'In 638 the conquest of Egypt was begun.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        dated: {
+          words: '638',
+          year: {
+            year: 638,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 37.4',
+          by: 'James White',
+          text: 'The Greeks of Egypt, whose numbers could scarcely equal a tenth of the nation, were overwhelmed by the universal defection.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 169.1',
+          by: 'Josiah Litch',
+          text: 'The Greeks of Egypt, whose numbers could scarcely equal a tenth of the nation, were overwhelmed by the universal defection.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 290.4',
+          by: 'Alexander Keith',
+          text: 'After the conquest of Spain, when the Saracens, having passed the Pyrenees, “proceeded',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+    ],
+    context:
+      'In 639 the Arab general Amr ibn al-As invaded Egypt with a small army; he defeated the eastern Roman forces at Heliopolis in 640 and took Alexandria by treaty in 641 and again in 646, after a Roman fleet had briefly recovered it. Under the caliph Othman the Arabs pushed west along the African coast from 647, and after long fighting with the Romans and the Berber peoples, whom older writers called Moors, they took Carthage in 698 and reached the Atlantic. In 711 an army of Berbers under Tariq crossed the strait that bears his name, Gibraltar, and overthrew the Visigothic kingdom of Spain.',
+    references: [
+      {
+        title: 'Wikipedia, Muslim conquest of Egypt',
+        url: 'https://en.wikipedia.org/wiki/Muslim_conquest_of_Egypt',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Muslim conquest of the Maghreb',
+        url: 'https://en.wikipedia.org/wiki/Muslim_conquest_of_the_Maghreb',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          "Haskell dates the beginning of the conquest of Egypt to 638 and Othman's attempt on Africa to 647.",
+        reference:
+          'Amr ibn al-As entered Egypt in December 639; the first Arab raid into Africa under Othman was in 647.',
+      },
+    ],
+  },
+  {
     id: 'uthman',
     name: 'Caliph Othman',
     kind: 'reign',
@@ -5284,6 +6048,98 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'greek-fire',
+    name: 'Greek fire and the Arab sieges of Constantinople',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 674,
+        era: 'AD',
+      },
+      to: {
+        year: 718,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 168.1',
+          by: 'S. N. Haskell',
+          text: 'But they had underestimated the strength of the fortress, and were dismayed by the use of fire, recently introduced into Grecian warfare.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 53.1',
+          by: 'James White',
+          text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 184.3',
+          by: 'Josiah Litch',
+          text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 343.2',
+          by: 'Alexander Keith',
+          text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Greek fire was an incendiary liquid that the eastern Roman navy sprayed from siphons on the prows of its ships; it burned on water and could hardly be put out. Tradition credits its invention to Kallinikos, an architect who fled to Constantinople from Syria about 672, and its formula was kept a state secret so closely that it is still not known. It helped break the Arab blockades of Constantinople in the 670s and the great Umayyad siege by land and sea in 717 and 718, after which the caliphs never again came so near to taking the city. Writers on the fifth trumpet cite these failures as the limit set on the Saracen locusts, who could torment but not kill the empire.',
+    references: [
+      {
+        title: 'Wikipedia, Greek fire',
+        url: 'https://en.wikipedia.org/wiki/Greek_fire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Siege of Constantinople (717–718)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Constantinople_(717%E2%80%93718)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Siege of Constantinople (674–678)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Constantinople_(674%E2%80%93678)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'moorish-spain',
     name: 'The Moors in Spain and their learning',
     kind: 'power',
@@ -5299,6 +6155,19 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       circa: false,
     },
     mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 238.3',
+          by: 'S. N. Haskell',
+          text: 'God made use of the Moors who had accepted Mohammedanism to help deliver his people.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:33',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
       {
         quote: {
           work: 'ssp',
@@ -5398,6 +6267,120 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           'Salerno is in southern Italy, near Naples; its medical school drew on Arabic learning but was not in Spain.',
       },
     ],
+  },
+  {
+    id: 'iconoclasm',
+    name: 'The controversy over images',
+    kind: 'other',
+    when: {
+      from: {
+        year: 726,
+        era: 'AD',
+      },
+      to: {
+        year: 843,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 405.3',
+          by: 'Uriah Smith',
+          text: 'Hence also the celibacy of priests, the worship of images and relics, which in process of time almost utterly destroyed the Christian religion, or',
+        },
+        prophecy: {
+          verse: 'Revelation 6:5',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+        cites: 'Mosheim',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 439.5',
+          by: 'Uriah Smith',
+          text: 'The worshiper of images could say, This idol before me is my god; his name is god, and these are his precepts.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 487.3',
+          by: 'Uriah Smith',
+          text: 'wood, may find a fulfillment in the saint worship and image worship of the Roman Catholic Church; while of murders, sorceries (pretended miracles through',
+        },
+        prophecy: {
+          verse: 'Revelation 9:20',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 29.1',
+          by: 'James White',
+          text: 'more appropriately pertaining to other prophecies, the defence of the worship of images first brought the spiritual and temporal powers of the pope and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.2',
+          by: 'Josiah Litch',
+          text: 'more appropriately pertaining to other prophecies, the defence of the worship of images first brought the spiritual and temporal powers of the pope and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 268.4',
+          by: 'Alexander Keith',
+          text: 'more appropriately pertaining to other prophecies, the defence of the worship of images first brought the spiritual and temporal powers of the pope and',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 726 or 730 the eastern emperor Leo III began to forbid the veneration of icons, the painted images of Christ and the saints, and his son Constantine V pressed the ban hard. The popes of Rome condemned the emperors' policy, and the quarrel helped loosen Rome's ties to Constantinople and turn the popes toward the Franks for protection. The second council of Nicaea in 787 restored images, a second ban followed under Leo V, and in 843 the empress Theodora restored them for good, an event the eastern church still keeps as the Triumph of Orthodoxy.",
+    references: [
+      {
+        title: 'Wikipedia, Byzantine Iconoclasm',
+        url: 'https://en.wikipedia.org/wiki/Byzantine_Iconoclasm',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, iconoclasm Christianity',
+        url: 'https://www.britannica.com/topic/iconoclasm-Christianity',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'tours-732',
@@ -9709,7 +10692,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'sstr',
           ref: 'SSTR 53.1',
           by: 'James White',
-          text: 'Of the Spahis, particularly, some have red and some have yellow standards, and others red or yellow mixed with other colors.',
+          text: 'as Mr. Daubuz observes, ‘has a literal accomplishment; for the Othmans, from the first time of their appearance, have affected to wear such warlike',
         },
         prophecy: {
           verse: 'Revelation 9:17',
@@ -9801,7 +10784,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           work: 'prex2',
           ref: 'PREX2 184.3',
           by: 'Josiah Litch',
-          text: 'Of the Spahis, particularly, some have red and some have yellow standards, and others red or yellow mixed with other colors.',
+          text: 'as Mr. Daubuz observes, ‘has a literal accomplishment; for the Othmans, from the first time of their appearance, have affected to wear such warlike',
         },
         prophecy: {
           verse: 'Revelation 9:17',
@@ -10415,6 +11398,57 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'murad-i',
+    name: 'Murad I takes Adrianople',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1362,
+        era: 'AD',
+      },
+      to: {
+        year: 1389,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 318.6',
+          by: 'Alexander Keith',
+          text: '“ The Turkish scimitar,” (a great sword was given him,) “ was wielded with the same spirit by Amurath the First, the son of Orchan.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Murad I, called Amurath by the older English writers, succeeded his father Orhan as Ottoman ruler in 1362, a few years after the Turks had first gained a foothold in Europe at Gallipoli in 1354. About 1369 he made Adrianople, the second city of Thrace, his capital in Europe, and from there his armies brought Bulgaria, Macedonia and much of Serbia under tribute, while the Byzantine emperors became his vassals. He organized the janissaries, an infantry raised from Christian captives. He was killed on the field of Kosovo in 1389, in the battle that broke the Serbian princes, and his son Bayezid, called the Thunderbolt, followed him.',
+    references: [
+      {
+        title: 'Wikipedia, Murad I',
+        url: 'https://en.wikipedia.org/wiki/Murad_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Kosovo',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Kosovo',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Murad I',
+        url: 'https://www.britannica.com/biography/Murad-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'adrianople',
     name: 'Adrianople',
     kind: 'place',
@@ -10764,6 +11798,48 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           "No city named Coria is known among Murad II's sieges; in 1446 he stormed the wall at the isthmus of Corinth, and in 1448 he fought Hunyadi at Kosovo.",
       },
     ],
+  },
+  {
+    id: 'siege-1422',
+    name: "Murad II's siege of Constantinople, 1422",
+    kind: 'battle',
+    when: {
+      from: {
+        year: 1422,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 330.2',
+          by: 'Alexander Keith',
+          text: 'After a siege of two months, Amurath was recalled to Boursa by a domestic revolt, which had been kindled by Greek treachery, and was',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 1422 the young sultan Murad II besieged Constantinople in revenge for the Byzantine court's support of a pretender, his uncle Mustafa, against him. The city's land walls held through the summer, and in September Murad lifted the siege when a revolt broke out in Anatolia behind him around his younger brother, also called Mustafa, whom the Greeks were said to have stirred up; the revolt ended with the brother's death. Constantinople bought peace by paying tribute and giving up most of its remaining towns, and it was left alone for some thirty years until Murad's son Mohammed II took it in 1453.",
+    references: [
+      {
+        title: 'Wikipedia, Siege of Constantinople (1422)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Constantinople_(1422)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Murad II',
+        url: 'https://en.wikipedia.org/wiki/Murad_II',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
   },
   {
     id: 'deacozes-1449',
@@ -11430,7 +12506,7 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       },
     ],
     context:
-      'Sultan Mehmed II besieged Constantinople from April 1453 with a great army and huge cannon that battered the land walls, while ships were hauled overland into the Golden Horn. On 29 May 1453 the Turks broke in near the Gate of St Romanus; Constantine XI died fighting, and the city was sacked. Mehmed made it his capital, and Hagia Sophia became a mosque. The fall ended the Roman empire in the East.',
+      'Sultan Mehmed II first cut Constantinople off from the Black Sea in 1452 by building the fortress of Rumeli Hisar on the Bosphorus. He besieged the city from April 1453 with a great army and huge cannon, while fewer than eight thousand defenders, Genoese volunteers under Giovanni Giustiniani among them, held the land walls, and the Genoese colony of Galata across the Golden Horn kept a doubtful neutrality. Ships were hauled overland into the Golden Horn, and on 29 May the Turks broke in near the Gate of St Romanus; Constantine XI died fighting, and the city was sacked. The grand vizier Halil Pasha, Calil of older writers, who had urged peace with the Greeks, was put to death soon after. Mehmed made the city his capital and Hagia Sophia a mosque, and the fall ended the Roman empire in the East.',
     references: [
       {
         title: 'Wikipedia, Fall of Constantinople',
@@ -11445,6 +12521,16 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Encyclopaedia Britannica, Fall of Constantinople 1453',
         url: 'https://www.britannica.com/event/Fall-of-Constantinople-1453',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Giovanni Giustiniani',
+        url: 'https://en.wikipedia.org/wiki/Giovanni_Giustiniani',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Rumelihisarı',
+        url: 'https://en.wikipedia.org/wiki/Rumelihisar%C4%B1',
         read: '2026-12-21',
       },
     ],
@@ -11497,54 +12583,6 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
       {
         title: 'Wikipedia, Siege of Belgrade (1456)',
         url: 'https://en.wikipedia.org/wiki/Siege_of_Belgrade_(1456)',
-        read: '2026-12-21',
-      },
-    ],
-    differs: [],
-  },
-  {
-    id: 'siege-1453-defenders',
-    name: 'The defence of Constantinople, 1453',
-    kind: 'other',
-    when: {
-      from: {
-        year: 1453,
-        era: 'AD',
-      },
-      circa: false,
-    },
-    mentions: [
-      {
-        quote: {
-          work: 'keith-signs',
-          ref: 'SOT1 334.6',
-          by: 'Alexander Keith',
-          text: 'commanded to assemble in the spring on a spot named Asomaton, about five miles from the Greek metropolis.”*',
-        },
-        prophecy: {
-          verse: 'Revelation 8',
-          symbol: 'The seven trumpets',
-          links: [],
-        },
-        cites: 'Gibbon',
-      },
-    ],
-    context:
-      'Before the siege, Mehmed II built in 1452 the fortress of Rumeli Hisar on the Bosphorus to cut the city off from the Black Sea. Constantinople was defended by fewer than eight thousand men, including Genoese volunteers under Giovanni Giustiniani, while the Genoese colony of Galata across the Golden Horn kept a doubtful neutrality. The grand vizier Halil Pasha, Calil of older writers, had urged peace with the Greeks and was executed after the city fell.',
-    references: [
-      {
-        title: 'Wikipedia, Fall of Constantinople',
-        url: 'https://en.wikipedia.org/wiki/Fall_of_Constantinople',
-        read: '2026-12-21',
-      },
-      {
-        title: 'Wikipedia, Giovanni Giustiniani',
-        url: 'https://en.wikipedia.org/wiki/Giovanni_Giustiniani',
-        read: '2026-12-21',
-      },
-      {
-        title: 'Wikipedia, Rumelihisarı',
-        url: 'https://en.wikipedia.org/wiki/Rumelihisar%C4%B1',
         read: '2026-12-21',
       },
     ],
@@ -11812,6 +12850,52 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'alexander-vi',
+    name: 'Pope Alexander VI (Rodrigo Borgia)',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1492,
+        era: 'AD',
+      },
+      to: {
+        year: 1503,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 357.6',
+          by: 'Alexander Keith',
+          text: 'Alexander VI., the last pope of the fifteenth century, having become the head of the church by bribery and largesses to the cardinals of',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Rodrigo Borgia, a Spaniard and nephew of an earlier pope, was elected Pope Alexander VI in 1492, by most accounts through bribing the cardinals. He openly advanced his children, among them Cesare and Lucrezia Borgia, used the wealth and arms of the church to build them principalities in central Italy, and lived as a worldly Renaissance prince. Savonarola preached against him in Florence and was burned in 1498. He died in August 1503 after a fever that struck him and Cesare together, which rumor at once said was poison meant for a cardinal and drunk by mistake; historians think malaria more likely. His reign became a byword for the corruption that the Reformation attacked fourteen years later.',
+    references: [
+      {
+        title: 'Wikipedia, Pope Alexander VI',
+        url: 'https://en.wikipedia.org/wiki/Pope_Alexander_VI',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Alexander VI',
+        url: 'https://www.britannica.com/biography/Alexander-VI',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'discovery-of-america',
     name: 'The discovery and conquest of the Americas',
     kind: 'other',
@@ -12006,6 +13090,47 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'calvin',
+    name: 'John Calvin and Geneva',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1509,
+        era: 'AD',
+      },
+      to: {
+        year: 1564,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 742.2',
+          by: 'Uriah Smith',
+          text: 'John Calvin, an eminent reformer, and founder of the religious sect known as Calvinists, was born in 1509.',
+        },
+      },
+    ],
+    context:
+      "John Calvin was a French lawyer's son, trained in law and the new humanist learning, who joined the reform about 1533 and had to flee France. In 1536 he published at Basel the first edition of his Institutes of the Christian Religion, the most widely read statement of Protestant teaching, and the same year was drawn into the reform of Geneva. Expelled in 1538, he spent three years at Strasbourg ministering to French refugees and taking part in the colloquies with Catholic theologians at Worms and Regensburg, then returned to Geneva in 1541 and led its church until his death in 1564. His academy trained preachers for France, the Netherlands, Scotland and England, and the Reformed churches that followed his teaching came to be called Calvinist.",
+    references: [
+      {
+        title: 'Wikipedia, John Calvin',
+        url: 'https://en.wikipedia.org/wiki/John_Calvin',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, John Calvin',
+        url: 'https://www.britannica.com/biography/John-Calvin',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'henry-viii',
     name: 'Henry VIII and the break with Rome',
     kind: 'reign',
@@ -12078,27 +13203,6 @@ export const middleAges: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 14:6',
           symbol: 'The first angel',
           links: ['first-angel'],
-        },
-      },
-      {
-        quote: {
-          work: 'dar',
-          ref: 'DAR 742.2',
-          by: 'Uriah Smith',
-          text: 'John Calvin, an eminent reformer, and founder of the religious sect known as Calvinists, was born in 1509.',
-        },
-      },
-      {
-        quote: {
-          work: 'ssp',
-          ref: 'SSP 78.1',
-          by: 'S. N. Haskell',
-          text: 'Gaussen, finding that many mature minds claimed that prophecy could not be interpreted, gave the message of the soon coming of Christ to the children of Geneva.',
-        },
-        prophecy: {
-          verse: 'Revelation 3',
-          symbol: 'The seven churches',
-          links: ['seven-churches'],
         },
       },
     ],

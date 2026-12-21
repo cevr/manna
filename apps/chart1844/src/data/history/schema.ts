@@ -82,3 +82,37 @@ export const HistoryRecord = Schema.Struct({
   landmark: Schema.optionalKey(Schema.String),
 });
 export type HistoryRecord = typeof HistoryRecord.Type;
+
+/**
+ * A chapter of a book mined whole, or a part of a work read for the trumpets: its paragraphs from the first ref to
+ * the last, and why it holds no record when it holds none. A chapter with no range is one whose paragraphs lie among
+ * the others' (the study questions after each of Haskell's chapters).
+ */
+export const CoverageChapter = Schema.Struct({
+  work: Schema.String,
+  title: Schema.String,
+  from: Schema.optionalKey(Schema.String),
+  to: Schema.optionalKey(Schema.String),
+  paragraphs: Schema.Int.check(Schema.isGreaterThan(0)),
+  none: Schema.optionalKey(Schema.String),
+});
+export type CoverageChapter = typeof CoverageChapter.Type;
+
+/** A writer James White names on the trumpets: where he names him, the work, where it was found, and the works of the data mined from it. */
+export const NamedWriter = Schema.Struct({
+  name: Schema.String,
+  work: Schema.String,
+  named: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  found: Schema.String,
+  mined: Schema.Array(Schema.String),
+});
+export type NamedWriter = typeof NamedWriter.Type;
+
+/** A piece on the trumpets the corpus holds in the Review or beside it, and how it was handled. */
+export const TrumpetWriting = Schema.Struct({
+  title: Schema.String,
+  author: Schema.String,
+  where: Schema.String,
+  handled: Schema.String,
+});
+export type TrumpetWriting = typeof TrumpetWriting.Type;

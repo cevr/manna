@@ -713,6 +713,53 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'suleiman',
+    name: 'Suleiman the Magnificent',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1520,
+        era: 'AD',
+      },
+      to: {
+        year: 1566,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'keith-signs',
+          ref: 'SOT1 318.4',
+          by: 'Alexander Keith',
+          text: 'years, is occupied from the elevation of Othman to the death of Soliman, by a race of warlike and active princes, who impressed their',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      "Suleiman I, called in the West the Magnificent and by the Turks the Lawgiver, was the tenth Ottoman sultan and ruled from 1520 to 1566, the longest reign of the dynasty. He took Belgrade in 1521 and Rhodes in 1522, broke the Hungarian kingdom at Mohács in 1526 and besieged Vienna in 1529, and his fleets under Barbarossa held much of the Mediterranean. He also took Baghdad and Iraq from Persia and gave the empire a body of law. Gibbon, whom Keith quotes, counts the line of able sultans from Othman down to his death in 1566, after which the empire's slow decline was usually dated.",
+    references: [
+      {
+        title: 'Wikipedia, Suleiman the Magnificent',
+        url: 'https://en.wikipedia.org/wiki/Suleiman_the_Magnificent',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Suleyman the Magnificent',
+        url: 'https://www.britannica.com/biography/Suleyman-the-Magnificent',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'worms-1521',
     name: 'Diet and Edict of Worms',
     kind: 'decree',
@@ -2735,6 +2782,64 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
     differs: [],
   },
   {
+    id: 'peter-the-great',
+    name: 'Peter the Great and the "will" ascribed to him',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1682,
+        era: 'AD',
+      },
+      to: {
+        year: 1725,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 285.1',
+          by: 'Uriah Smith',
+          text: 'This desire on the part of Russia has been cherished as a sacred legacy since the days of Peter the Great.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Peter I of Russia became tsar as a boy in 1682, at first sharing the throne with his half-brother Ivan V under the regency of their sister Sophia; he took power himself in 1689 and ruled alone from Ivan\'s death in 1696 until his own death in 1725. He built a navy, won the Baltic coast from Sweden in the Great Northern War, founded St. Petersburg, took Azov from the Turks for a time, and turned Russia toward the sea and the West. The "last will and testament" that Smith quotes, with its articles telling his heirs to take Constantinople and the Indies and to set the powers of Europe against one another, is a forgery: it first appeared in print in France in 1812, in a book written to support Napoleon\'s war on Russia, and was reprinted through the 1800s whenever Russia moved toward Constantinople. Historians agree Peter left no such plan, though Russian rulers from Catherine the Great onward did press south against the Ottoman empire.',
+    references: [
+      {
+        title: 'Wikipedia, Peter the Great',
+        url: 'https://en.wikipedia.org/wiki/Peter_the_Great',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Testament of Peter the Great',
+        url: 'https://en.wikipedia.org/wiki/Testament_of_Peter_the_Great',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Peter I',
+        url: 'https://www.britannica.com/biography/Peter-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          'Smith has Peter become sole emperor of Russia in 1688, at sixteen, and reign thirty-seven years, to 1725, and he quotes the "will" as Peter\'s own.',
+        reference:
+          'Peter was crowned co-tsar in 1682, took power in 1689 and ruled alone from 1696; the "will" is a forgery first printed in France in 1812.',
+      },
+    ],
+  },
+  {
     id: 'prussia',
     name: 'Prussia',
     kind: 'power',
@@ -3321,6 +3426,39 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'ssp',
+          ref: 'SSP 125.1',
+          by: 'S. N. Haskell',
+          text: 'Since 1755 the inhabitants of the earth have been living under the sixth seal.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:14',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: '1755',
+          year: {
+            year: 1755,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 126.1',
+          by: 'S. N. Haskell',
+          text: 'We cannot lose ourselves; for the dates 1755, 1780, and 1833, are as clearly marked as the close of the twelve hundred and sixty',
+        },
+        prophecy: {
+          verse: 'Revelation 6',
+          symbol: 'The seven seals',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
           ref: 'SSP 286.1',
           by: 'S. N. Haskell',
           text: '“A great earthquake, such as was not since men were upon the earth,” shakes the earth to its very foundation.',
@@ -3490,14 +3628,21 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
-          ref: 'DAR 421.5',
+          ref: 'DAR 421.4',
           by: 'Uriah Smith',
-          text: '“There was also a remarkable darkness at Detroit and vicinity, Oct.',
+          text: 'The next most notable dark day, compared with that of 1780, was in 1762.',
         },
         prophecy: {
           verse: 'Revelation 6:12',
           symbol: 'The sixth seal: the signs in the sun, moon and stars',
           links: ['seven-seals'],
+        },
+        dated: {
+          words: '1762',
+          year: {
+            year: 1762,
+            era: 'AD',
+          },
         },
       },
     ],
@@ -3946,6 +4091,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
       {
         quote: {
           work: 'dar',
+          ref: 'DAR 361.2',
+          by: 'Uriah Smith',
+          text: 'In 1780, eighteen years before the close of this period, the predicted signs in the sun and moon were fulfilled.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:18',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
           ref: 'DAR 413.3',
           by: 'Uriah Smith',
           text: 'the sun became black as sackcloth of hair, and the moon became as blood; 13.',
@@ -3954,6 +4112,59 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
           verse: 'Revelation 6:12',
           symbol: 'The sixth seal: the signs in the sun, moon and stars',
           links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 467.1',
+          by: 'Uriah Smith',
+          text: '‘She saw her glories star by star expire,’  till not even a single star remained, to glimmer on the vacant and dark night.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 67.1',
+          by: 'S. N. Haskell',
+          text: 'In 1780 the sun was darkened.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:24',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: '1780',
+          year: {
+            year: 1780,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 73.3',
+          by: 'S. N. Haskell',
+          text: 'The Constitution was adopted in 1789; the sun was darkened in 1780.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: '1780',
+          year: {
+            year: 1780,
+            era: 'AD',
+          },
         },
       },
       {
@@ -4026,6 +4237,19 @@ export const reformation: ReadonlyArray<HistoryRecord> = [
             year: 1780,
             era: 'AD',
           },
+        },
+      },
+      {
+        quote: {
+          work: 'psc',
+          ref: 'PSC 161.1',
+          by: 'Josiah Litch',
+          text: 'Sackcloth signifies darkness, and is a fit emblem, 162 to represent the state of the Bible during the dark night of papal rule.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:15',
+          symbol: 'The seventh trumpet',
+          links: ['trumpet-7', 'woe-3'],
         },
       },
     ],
