@@ -2,7 +2,10 @@ import { Schema } from 'effect';
 
 import type { Reference } from '../lives/schema.ts';
 
-/** What an address gave the day it was asked for: its status, its address after redirects, and its title. */
+/**
+ * What an address gave the day it was asked for: its status, its address after redirects, its title, and how it was
+ * read. A page that refuses a program (the site answers 403) is opened and read in the browser.
+ */
 export const ReadPage = Schema.Struct({
   address: Schema.String,
   status: Schema.Int,
@@ -10,6 +13,7 @@ export const ReadPage = Schema.Struct({
   title: Schema.String,
   disambiguation: Schema.Boolean,
   read: Schema.String,
+  by: Schema.Literals(['script', 'browser']),
 });
 export type ReadPage = typeof ReadPage.Type;
 

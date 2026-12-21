@@ -117,6 +117,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Susa (Shushan), c. 4200 BC–1200 AD.',
       },
+      {
+        title: 'Susa',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Susa',
+        read: '2026-12-21',
+        note: 'Backs the context of Susa (Shushan), c. 4200 BC–1200 AD, but dates the digging of the palace about 1881.',
+      },
     ],
     differs: [],
   },
@@ -153,6 +159,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         title: 'Bactria',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Bactria',
+        read: '2026-12-21',
+        note: 'Backs the context of Bactria, c. 2500 BC–10 BC.',
+      },
+      {
+        title: 'Bactria',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Bactria',
         read: '2026-12-21',
         note: 'Backs the context of Bactria, c. 2500 BC–10 BC.',
       },
@@ -908,11 +920,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 37.2',
         names: 'Babylon',
         text: 'The history of the city of Babylon is put on record because it is God’s object lesson to the world of to-day.',
-      },
-      {
-        ref: 'SDP 38.1',
-        names: 'Chaldea',
-        text: 'As God called Abraham out from the idolatry of Chaldea, and made him the father of the Hebrew nation; as he delivered to that',
       },
       {
         ref: 'SDP 39.1',
@@ -5473,6 +5480,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Pharaoh Necho II, 610 BC–595 BC.',
       },
+      {
+        title: 'Necho II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Necho-II',
+        read: '2026-12-21',
+        note: "Backs the context of Pharaoh Necho II, 610 BC–595 BC, but gives 608 BC for Josiah's death.",
+      },
     ],
     differs: [],
   },
@@ -6078,6 +6091,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         title: 'Nebuchadnezzar II',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Nebuchadnezzar_II',
+        read: '2026-12-21',
+        note: 'Backs the context of Nebuchadnezzar II, 605 BC–562 BC.',
+      },
+      {
+        title: 'Nebuchadnezzar II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Nebuchadnezzar-II',
         read: '2026-12-21',
         note: 'Backs the context of Nebuchadnezzar II, 605 BC–562 BC.',
       },
@@ -6705,6 +6724,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Croesus, 560 BC–546 BC.',
       },
+      {
+        title: 'Croesus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Croesus',
+        read: '2026-12-21',
+        note: 'Backs the context of Croesus, 560 BC–546 BC.',
+      },
     ],
     differs: [],
   },
@@ -7280,6 +7305,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         title: 'Nabonidus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Nabonidus',
+        read: '2026-12-21',
+        note: 'Backs the context of Nabonidus, 556 BC–539 BC.',
+      },
+      {
+        title: 'Nabonidus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Nabonidus',
         read: '2026-12-21',
         note: 'Backs the context of Nabonidus, 556 BC–539 BC.',
       },
@@ -8310,6 +8341,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Persian empire, 550 BC–330 BC.',
       },
+      {
+        title: 'Achaemenid Empire',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Achaemenian-Empire',
+        read: '2026-12-21',
+        note: 'Backs the context of Persian empire, 550 BC–330 BC, but for what it says of 334, which the part read does not give.',
+      },
     ],
     differs: [],
   },
@@ -8548,6 +8585,13 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Fall_of_Babylon',
         read: '2026-12-21',
         note: 'Backs the context of Cyrus takes Babylon, 539 BC.',
+      },
+      {
+        title: 'Babylon',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/place/Babylon-ancient-city-Mesopotamia-Asia',
+        read: '2026-12-21',
+        note: 'Backs the context of Cyrus takes Babylon, 539 BC, but for what it says of 538, which the part read does not give.',
       },
     ],
     differs: [
@@ -9108,6 +9152,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Persepolis, 518 BC–330 BC.',
       },
+      {
+        title: 'Persepolis',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Persepolis',
+        read: '2026-12-21',
+        note: 'Backs the context of Persepolis, 518 BC–330 BC, but for what it says of 518, which the part read does not give.',
+      },
     ],
     differs: [],
   },
@@ -9141,6 +9191,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Pontifex_maximus',
         read: '2026-12-21',
         note: 'Backs the context of Pontifex Maximus, 509 BC–1450 AD.',
+      },
+      {
+        title: 'Pontifex maximus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/pontifex-maximus',
+        read: '2026-12-21',
+        note: 'Backs the context of Pontifex Maximus, 509 BC–1450 AD, but does not name Gratian.',
       },
     ],
     differs: [],
@@ -9263,6 +9319,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         title: 'Xerxes I',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Xerxes_I',
+        read: '2026-12-21',
+        note: 'Backs the context of Xerxes I, 486 BC–465 BC.',
+      },
+      {
+        title: 'Xerxes I |Persia, Biography, Accomplishments, & Facts',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Xerxes-I',
         read: '2026-12-21',
         note: 'Backs the context of Xerxes I, 486 BC–465 BC.',
       },
@@ -9983,6 +10045,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Artaxerxes_II',
         read: '2026-12-21',
         note: 'Backs the context of Artaxerxes II Mnemon, 404 BC–358 BC.',
+      },
+      {
+        title: 'Artaxerxes II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Artaxerxes-II',
+        read: '2026-12-21',
+        note: "Backs the context of Artaxerxes II Mnemon, 404 BC–358 BC, but gives 386 BC for the King's Peace.",
       },
     ],
     differs: [],
@@ -11381,6 +11449,13 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Battle of the Granicus, 334 BC.',
       },
+      {
+        title: 'Battle of the Granicus',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-the-Granicus-334',
+        read: '2026-12-21',
+        note: 'Backs the context of Battle of the Granicus, 334 BC.',
+      },
     ],
     differs: [],
   },
@@ -11548,6 +11623,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       {
         title: 'Battle of Gaugamela',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Gaugamela',
+        read: '2026-12-21',
+        note: 'Backs the context of Battle of Arbela (Gaugamela), 331 BC.',
+      },
+      {
+        title: 'Battle of Gaugamela',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Gaugamela',
         read: '2026-12-21',
         note: 'Backs the context of Battle of Arbela (Gaugamela), 331 BC.',
       },

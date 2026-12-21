@@ -989,7 +989,7 @@ export const namedWriters: ReadonlyArray<NamedWriter> = [
     work: 'An attack on Miller for dating the fall of the Ottoman empire to 1840',
     named: ['SSTR 59.1'],
     found:
-      'UNFOUND: no title or date is given; searched the corpus and the web for Balch, Providence, Miller and the Ottoman empire in 1840 and 1841.',
+      'UNFOUND as his own work; his words are first carried in 1841: The Second Report of the General Conference of Christians Expecting the Advent (Lowell, June 1841), a Google Books scan (https://books.google.com/books?id=Mj5VAAAAcAAJ), p. 10 by the last review of this data, and the Advent papers of 1842 at archive.org (SignsOfTheTimesAndExpositorOfProphecy1842V3N13-24Great), which say he attacked Miller for saying the empire "fell last year". No title is given there. Searched with none found: Google Books, the full text of archive.org and the British Newspaper Archive for 1841 and 1842.',
     mined: [],
   },
   {
@@ -997,7 +997,7 @@ export const namedWriters: ReadonlyArray<NamedWriter> = [
     work: 'Leader after the taking of Acre, November 1840',
     named: ['SSTR 58.1', 'SSTR 60.1', 'SSTR 60.3'],
     found:
-      "UNFOUND: the 1840 issues are held only in the subscription British Newspaper Archive; White's quotation is recorded from his tract.",
+      "Found: the Morning Herald (London), Tuesday, 1 December 1840, p. 4, in the British Newspaper Archive (https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002408%2F18401201&page=4&article=021), its opening lines read in the archive's search result, the page itself behind its sign-in. The same leader is reprinted in the English Chronicle and the London Evening Standard of that day and the Liverpool Standard of 4 December. It prints 'We have captured St. Jean d'Acre'; White's tract has 'We (the allies) have conquered'.",
     mined: [],
   },
   {
@@ -1005,7 +1005,7 @@ export const namedWriters: ReadonlyArray<NamedWriter> = [
     work: 'Official note of August 22, 1840 on the ultimatum to Mehemet Ali',
     named: ['SSTR 61.3'],
     found:
-      "UNFOUND: no open scan of the 1840 Moniteur Ottoman was found; White's quotation is recorded from his tract.",
+      "UNFOUND in its own pages: no scan of the 1840 gazette was found. The English text White quotes is the Turkish Manifesto of the Morning Post (London), 19 September 1840, p. 3 (https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000174%2F18400919&page=3&article=007), its lines read in the archive's search result; the London Evening Standard of 18 September 1840, p. 3, names it a manifesto of the Porte in the Moniteur Ottoman of 22 August, tantamount to a declaration of war against Mehemet Ali.",
     mined: [],
   },
   {
@@ -1013,7 +1013,7 @@ export const namedWriters: ReadonlyArray<NamedWriter> = [
     work: 'Letter from Constantinople of August 27, 1840, printed September 18, 1840',
     named: ['SSTR 64.3'],
     found:
-      "UNFOUND: the 1840 issues are held only in the subscription British Newspaper Archive; White's quotation is recorded from his tract.",
+      "Found: the Morning Chronicle (London), Friday, 18 September 1840, p. 2, under Turkey, in the British Newspaper Archive (https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000082%2F18400918&page=2&article=003), its lines on the Cyclops steamer and Mehemet Ali's tour through Lower Egypt read in the archive's search result, the page itself behind its sign-in.",
     mined: [],
   },
   {
@@ -1021,7 +1021,7 @@ export const namedWriters: ReadonlyArray<NamedWriter> = [
     work: "Cox's Miscellany, p. 27, on the first four trumpets",
     named: ['ARSH February 9,  1864, page 83.21'],
     found:
-      'UNFOUND: no work of that title is in the corpus, and a web search finds none; the Synopsis gives only the title and page.',
+      'UNFOUND: the full text of archive.org has the title once, in the Synopsis itself (Review and Herald, 9 February 1864); Google Books has no work of that title before 1864. The Synopsis gives only the title and page.',
     mined: [],
   },
 ];

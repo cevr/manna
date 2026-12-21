@@ -62,12 +62,13 @@ const readPage = (address: string, keep: Option.Option<string>) =>
       title: titleOf(page),
       disambiguation: disambiguates(page),
       read: today,
+      by: 'script',
     } satisfies ReadPage;
   });
 
 /**
  * Asks once for every address the records of history cite that has no good entry yet, with a pause between, and writes
- * what each gave to src/data/history/reads.json. `--all` asks for every address again; `--keep <dir>` also saves the
+ * what each gave to src/data/history/reads.json. `--all` asks again for every address but those read in the browser; `--keep <dir>` also saves the
  * pages, to read a context against its page.
  */
 const refs = Effect.gen(function* () {
@@ -85,7 +86,12 @@ const refs = Effect.gen(function* () {
   const cited = [...new Set(history.flatMap((record) => record.references.map(addressOf)))].sort();
   const good = new Map(
     held
-      .filter((page) => !args.includes('--all') && page.status === 200 && !page.disambiguation)
+      .filter(
+        (page) =>
+          (page.by === 'browser' || !args.includes('--all')) &&
+          page.status === 200 &&
+          !page.disambiguation,
+      )
       .map((page) => [page.address, page]),
   );
   const pages: Array<ReadPage> = [];

@@ -436,6 +436,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Seleucid kingdom, 312 BC–63 BC.',
       },
+      {
+        title: 'Seleucid empire',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Seleucid-Empire',
+        read: '2026-12-21',
+        note: 'Backs the context of Seleucid kingdom, 312 BC–63 BC.',
+      },
     ],
     differs: [],
   },
@@ -655,6 +661,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Ptolemy I Soter, 305 BC–282 BC.',
       },
+      {
+        title: 'Ptolemy I Soter',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Ptolemy-I-Soter',
+        read: '2026-12-21',
+        note: 'Backs the context of Ptolemy I Soter, 305 BC–282 BC.',
+      },
     ],
     differs: [],
   },
@@ -744,6 +756,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       {
         title: 'Seleucus I Nicator',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_I_Nicator',
+        read: '2026-12-21',
+        note: 'Backs the context of Seleucus I Nicator, 305 BC–281 BC.',
+      },
+      {
+        title: 'Seleucus I Nicator',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Seleucus-I-Nicator',
         read: '2026-12-21',
         note: 'Backs the context of Seleucus I Nicator, 305 BC–281 BC.',
       },
@@ -971,6 +989,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       {
         title: 'Antiochus I Soter',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_I_Soter',
+        read: '2026-12-21',
+        note: 'Backs the context of Antiochus I Soter, 281 BC–261 BC.',
+      },
+      {
+        title: 'Antiochus I Soter',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-I-Soter',
         read: '2026-12-21',
         note: 'Backs the context of Antiochus I Soter, 281 BC–261 BC.',
       },
@@ -1301,6 +1325,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Parthians, 247 BC–224 AD.',
       },
+      {
+        title: 'Parthia',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Parthia',
+        read: '2026-12-21',
+        note: 'Backs the context of Parthians, 247 BC–224 AD, but for what it says of 53, which the part read does not give.',
+      },
     ],
     differs: [],
   },
@@ -1614,6 +1644,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       {
         title: 'Antiochus III the Great',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_III_the_Great',
+        read: '2026-12-21',
+        note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
+      },
+      {
+        title: 'Antiochus III the Great',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-III-the-Great',
         read: '2026-12-21',
         note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
       },
@@ -2125,6 +2162,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Antiochus IV Epiphanes, 175 BC–164 BC.',
       },
+      {
+        title: 'Antiochus IV Epiphanes',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-IV-Epiphanes',
+        read: '2026-12-21',
+        note: 'Backs the context of Antiochus IV Epiphanes, 175 BC–164 BC.',
+      },
     ],
     differs: [],
   },
@@ -2271,6 +2315,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Maccabean_Revolt',
         read: '2026-12-21',
         note: 'Backs the context of The Maccabean revolt, 167 BC–160 BC.',
+      },
+      {
+        title: 'Maccabees',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Maccabees',
+        read: '2026-12-21',
+        note: 'Backs the context of The Maccabean revolt, 167 BC–160 BC, but for what it says of 160 and 63, which the part read does not give.',
       },
     ],
     differs: [],
@@ -2697,6 +2747,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Julius Caesar, 100 BC–44 BC.',
       },
+      {
+        title: 'Julius Caesar',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Julius-Caesar-Roman-ruler',
+        read: '2026-12-21',
+        note: 'Backs the context of Julius Caesar, 100 BC–44 BC.',
+      },
     ],
     differs: [],
     landmark: 'julius-caesar',
@@ -2786,6 +2843,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Mark_Antony',
         read: '2026-12-21',
         note: 'Backs the context of Mark Antony, 83 BC–30 BC.',
+      },
+      {
+        title: 'Mark Antony',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Mark-Antony-Roman-triumvir',
+        read: '2026-12-21',
+        note: 'Backs the context of Mark Antony, 83 BC–30 BC, but for what it says of 32, which the part read does not give.',
       },
     ],
     differs: [],
@@ -3214,6 +3278,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Cleopatra VII, 51 BC–30 BC.',
       },
+      {
+        title: 'Cleopatra',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Cleopatra-queen-of-Egypt',
+        read: '2026-12-21',
+        note: 'Backs the context of Cleopatra VII, 51 BC–30 BC.',
+      },
     ],
     differs: [],
   },
@@ -3485,6 +3556,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
       },
+      {
+        title: 'Herod',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Herod-king-of-Judaea',
+        read: '2026-12-21',
+        note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
+      },
     ],
     differs: [],
   },
@@ -3538,6 +3616,13 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       {
         title: 'Battle of Actium',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Actium',
+        read: '2026-12-21',
+        note: 'Backs the context of Battle of Actium, 31 BC.',
+      },
+      {
+        title: 'Battle of Actium',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Actium-ancient-Roman-history',
         read: '2026-12-21',
         note: 'Backs the context of Battle of Actium, 31 BC.',
       },

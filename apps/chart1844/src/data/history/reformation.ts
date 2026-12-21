@@ -449,6 +449,13 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Charles V, 1519 AD–1556 AD.',
       },
+      {
+        title: 'Charles V',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Charles-V-Holy-Roman-emperor',
+        read: '2026-12-21',
+        note: 'Backs the context of Charles V, 1519 AD–1556 AD, but for what it says of 1555, which the part read does not give.',
+      },
     ],
     differs: [],
   },
@@ -515,6 +522,13 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       {
         title: 'Suleiman the Magnificent',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Suleiman_the_Magnificent',
+        read: '2026-12-21',
+        note: 'Backs the context of Suleiman the Magnificent, 1520 AD–1566 AD.',
+      },
+      {
+        title: 'Suleyman the Magnificent',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Suleyman-the-Magnificent',
         read: '2026-12-21',
         note: 'Backs the context of Suleiman the Magnificent, 1520 AD–1566 AD.',
       },
@@ -1049,6 +1063,12 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Protestantism, 1529 AD–1890 AD.',
       },
+      {
+        title: 'Protestantism',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Protestantism',
+        read: '2026-12-21',
+        note: 'Backs the context of Protestantism, 1529 AD–1890 AD.',
+      },
     ],
     differs: [],
   },
@@ -1269,6 +1289,12 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       {
         title: 'Lady Jane Grey',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Lady_Jane_Grey',
+        read: '2026-12-21',
+        note: 'Backs the context of Lady Jane Grey, 1537 AD–1554 AD.',
+      },
+      {
+        title: 'Lady Jane Grey',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Lady-Jane-Grey',
         read: '2026-12-21',
         note: 'Backs the context of Lady Jane Grey, 1537 AD–1554 AD.',
       },
@@ -1705,6 +1731,12 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of Russia, 1547 AD–1917 AD.',
       },
+      {
+        title: 'Russia',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Russia',
+        read: '2026-12-21',
+        note: 'Backs the context of Russia, 1547 AD–1917 AD, but for what it says of 1547, which the part read does not give.',
+      },
     ],
     differs: [],
   },
@@ -2031,6 +2063,13 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         read: '2026-12-21',
         note: 'Backs the context of The massacre of St Bartholomew, 1572 AD.',
       },
+      {
+        title: 'Massacre of Saint Bartholomew’s Day',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day',
+        read: '2026-12-21',
+        note: 'Backs the context of The massacre of St Bartholomew, 1572 AD.',
+      },
     ],
     differs: [],
   },
@@ -2067,6 +2106,12 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Jamestown,_Virginia',
         read: '2026-12-21',
         note: 'Backs the context of Jamestown, 1607 AD.',
+      },
+      {
+        title: 'Jamestown',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Jamestown-Virginia',
+        read: '2026-12-21',
+        note: 'Backs the context of Jamestown, 1607 AD, but for what it says of 1619, which the part read does not give.',
       },
     ],
     differs: [],
@@ -2155,6 +2200,12 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       {
         title: 'John Bunyan',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/John_Bunyan',
+        read: '2026-12-21',
+        note: 'Backs the context of John Bunyan, 1628 AD–1688 AD.',
+      },
+      {
+        title: 'John Bunyan',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/John-Bunyan',
         read: '2026-12-21',
         note: 'Backs the context of John Bunyan, 1628 AD–1688 AD.',
       },
@@ -2316,6 +2367,13 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       {
         title: 'Louis XIV',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Louis_XIV',
+        read: '2026-12-21',
+        note: 'Backs the context of Louis XIV, 1643 AD–1715 AD.',
+      },
+      {
+        title: 'Louis XIV',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Louis-XIV-king-of-France',
         read: '2026-12-21',
         note: 'Backs the context of Louis XIV, 1643 AD–1715 AD.',
       },
