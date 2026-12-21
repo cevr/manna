@@ -23,6 +23,7 @@ import { chartWorks } from './charts/works.ts';
 import { works as periodWorks } from './works.ts';
 import { toComeWorks } from './to-come/index.ts';
 import { livesWorks } from './lives/works.ts';
+import { historyWorks } from './history/works.ts';
 
 export { chartElements } from './charts/index.ts';
 export { questions, toCome } from './to-come/index.ts';
@@ -34,6 +35,7 @@ export const works: ReadonlyArray<Work> = [
   ...chartWorks,
   ...toComeWorks,
   ...livesWorks,
+  ...historyWorks,
 ];
 
 /** Every prophetic period Miller and Snow reckoned to 1843 and 1844, and the later revisions of them. */

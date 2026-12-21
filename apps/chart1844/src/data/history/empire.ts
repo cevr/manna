@@ -1,0 +1,10154 @@
+import type { HistoryRecord } from './schema.ts';
+
+/** The records of history from Augustus to the fall of the western empire in 476. */
+export const empire: ReadonlyArray<HistoryRecord> = [
+  {
+    id: 'temple-of-janus',
+    name: 'Temple of Janus shut',
+    kind: 'other',
+    when: {
+      from: {
+        year: 29,
+        era: 'BC',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 240.2',
+          by: 'Uriah Smith',
+          text: 'In his reign, the temple of Janus was for the third time shut since the foundation of Rome, signifying that all the world was',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      'The doors of the shrine of Janus in the Roman Forum stood open in war and were shut when Rome was at peace everywhere. Tradition said they had been shut only twice before Augustus, who closed them three times, first in 29 BC after Actium. Christian writers like Orosius linked this peace with the birth of Christ.',
+    references: [
+      {
+        title: 'Wikipedia, Temple of Janus (Roman Forum)',
+        url: 'https://en.wikipedia.org/wiki/Temple_of_Janus_(Roman_Forum)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'augustus',
+    name: 'Augustus Caesar',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 27,
+        era: 'BC',
+      },
+      to: {
+        year: 14,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 238.2',
+          by: 'Uriah Smith',
+          text: 'Cleopatra afterward joined herself to Antony, the enemy of Augustus Caesar, and exerted her whole power against Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:17',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 239.4',
+          by: 'Uriah Smith',
+          text: 'Augustus Caesar succeeded his uncle, Julius, by whom he had been adopted as his successor.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 240.4',
+          by: 'Uriah Smith',
+          text: 'Tiberius Caesar next appeared after Augustus Caesar on the Roman throne.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 243.2',
+          by: 'Uriah Smith',
+          text: 'from his elevation to the throne to reign jointly with Augustus, his step-father, in August, A. D. 12.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:22',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 12',
+          year: {
+            year: 12,
+            era: 'AD',
+          },
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 244.2',
+          by: 'Uriah Smith',
+          text: 'noticed, who successively ruled over the Roman empire; namely, Julius, Augustus, and Tiberius Caesar.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:23',
+          symbol: 'The league made with him',
+          links: ['league-158'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 247.1',
+          by: 'Uriah Smith',
+          text: 'Mark Antony, Augustus Caesar, and Lepidus constituted the Triumvirate which had sworn to avenge the death of Julius Caesar.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.2',
+          by: 'Uriah Smith',
+          text: 'Bishop Newton remarks that the last emperor of Western Rome was Momyllus, who in derision was called Augustulus, or the “diminutive Augustus.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 35.5',
+          by: 'S. N. Haskell',
+          text: 'And it came to pass in those days, that there went out a decree from Cæsar Augustus, that all the world should be taxed.',
+        },
+        prophecy: {
+          verse: 'Daniel 2',
+          symbol: 'The great image',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 129.1',
+          by: 'S. N. Haskell',
+          text: 'MarginAnd it came to pass in those days, that there went out a decree from Cæsar Augustus, that all the world should be taxed.',
+        },
+        prophecy: {
+          verse: 'Daniel 9',
+          symbol: "Daniel's prayer and the seventy weeks",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 208.2',
+          by: 'S. N. Haskell',
+          text: 'The very name Augustus, which was applied to a long line of emperors, meant divine.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 214.3',
+          by: 'S. N. Haskell',
+          text: 'be taxed in obedience to the command of this same Augustus, was born a Saviour, even Christ the Lord.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 224.1',
+          by: 'S. N. Haskell',
+          text: 'Consequently he associated with himself a man by the name of Maximian, giving him the title of Augustus.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 227.2',
+          by: 'S. N. Haskell',
+          text: '228 three hundred and sixty years, “a time,” after the victory of Octavius over Antony at Actium, which placed him as sole ruler on the Roman throne.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 214.1',
+          by: 'S. N. Haskell',
+          text: '“There appeared another wonder in heaven;” it was the opposing power of Satan embodied in the ruling monarchy of earth-the empire of Rome, with Cæsar Augustus at its head.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:9',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 242.2',
+          by: 'S. N. Haskell',
+          text: 'eye of the government as truly as the enrollment of Augustus Cæsar, the taxgatherer of Rome, brought the parents of Jesus to the attention',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Octavian, grand-nephew and heir of Julius Caesar, defeated Antony and Cleopatra at Actium in 31 BC and in 27 BC received the name Augustus, becoming the first Roman emperor while keeping the forms of the republic. His long rule brought peace after a century of civil war, the Pax Romana, and much building in Rome. The taxing decree of Luke 2 is set in his reign. He died in AD 14.',
+    references: [
+      {
+        title: 'Wikipedia, Augustus',
+        url: 'https://en.wikipedia.org/wiki/Augustus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Augustus Roman emperor',
+        url: 'https://www.britannica.com/biography/Augustus-Roman-emperor',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'varus-teutoburg',
+    name: 'Defeat of Varus in Germany',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 9,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 241.2',
+          by: 'Uriah Smith',
+          text: 'After the defeat of Varus and his legions, he was sent to check the progress of the victorious Germans, and acted in that war with equal spirit and prudence.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      'In AD 9 German tribes led by Arminius destroyed three Roman legions under Quinctilius Varus in the Teutoburg forest, and Augustus is said to have cried, "Varus, give me back my legions." Rome gave up the plan of a province to the Elbe. Augustus\'s stepson Drusus had campaigned in Germany until his death in 9 BC, and Drusus\'s son Germanicus led avenging campaigns from AD 14 to 16; Germanicus died in the East in 19, many suspecting poison. The Rhine remained the frontier between the Roman empire and free Germany for centuries after.',
+    references: [
+      {
+        title: 'Wikipedia, Battle of the Teutoburg Forest',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Germanicus',
+        url: 'https://en.wikipedia.org/wiki/Germanicus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Nero Claudius Drusus',
+        url: 'https://en.wikipedia.org/wiki/Nero_Claudius_Drusus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'sejanus',
+    name: 'Sejanus',
+    kind: 'person',
+    when: {
+      from: {
+        year: 14,
+        era: 'AD',
+      },
+      to: {
+        year: 31,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 204.1',
+          by: 'Uriah Smith',
+          text: 'V and AElius Sejanus (u. c.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 241.5',
+          by: 'Uriah Smith',
+          text: 'including the suspicious death of Germanicus, the detestable administration of Sejanus, the poisoning of Drusus, with all the extraordinary mixture of tyranny with occasional',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Tacitus',
+      },
+    ],
+    context:
+      'Lucius Aelius Sejanus was prefect of the praetorian guard under Tiberius and, after the emperor withdrew to Capri, the most powerful man in Rome. In AD 31 he held the consulship with Tiberius himself, but that October Tiberius denounced him to the senate and he was executed with many of his followers. Old writers date the crucifixion by that consulship of Tiberius and Sejanus.',
+    references: [
+      {
+        title: 'Wikipedia, Sejanus',
+        url: 'https://en.wikipedia.org/wiki/Sejanus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'tiberius',
+    name: 'Tiberius',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 14,
+        era: 'AD',
+      },
+      to: {
+        year: 37,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 204.1',
+          by: 'Uriah Smith',
+          text: 'Cassiodorius Senator, about A. D. 514: ‘In the consulate of Tiberius Caesar Aug.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 240.4',
+          by: 'Uriah Smith',
+          text: 'Tiberius Caesar next appeared after Augustus Caesar on the Roman throne.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 242.4',
+          by: 'Uriah Smith',
+          text: 'and in fulfillment we should look for the arms of Tiberius, the overflower, to be overflown, or, in other words, for him to suffer',
+        },
+        prophecy: {
+          verse: 'Daniel 11:22',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 244.2',
+          by: 'Uriah Smith',
+          text: 'successively ruled over the Roman empire; namely, Julius, Augustus, and Tiberius Caesar.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:23',
+          symbol: 'The league made with him',
+          links: ['league-158'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 216.1',
+          by: 'S. N. Haskell',
+          text: 'Most of the life of the Saviour was spent during the reign of Tiberius, the successor of Augustus, whom Gabriel described to Daniel as a “vile person.”',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 216.2',
+          by: 'S. N. Haskell',
+          text: '217 Christ’s ministry was during the reign of Tiberius, and while that vile person worked, planned, mistrusted, and killed, the Man of God went',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      "Tiberius, stepson and adopted son of Augustus, was Roman emperor from AD 14 to 37. Capable but suspicious, he left Rome for Capri in 26 and let his prefect Sejanus run affairs until he had him executed for conspiracy in 31. Luke dates John the Baptist's preaching to his fifteenth year, and Jesus was crucified under his governor Pontius Pilate.",
+    references: [
+      {
+        title: 'Wikipedia, Tiberius',
+        url: 'https://en.wikipedia.org/wiki/Tiberius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Tiberius',
+        url: 'https://www.britannica.com/biography/Tiberius',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'caligula',
+    name: 'Caligula and the death of Tiberius',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 37,
+        era: 'AD',
+      },
+      to: {
+        year: 41,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 240.2',
+          by: 'Uriah Smith',
+          text: 'anger nor in battle, but peacefully in his bed, at Nola, whither he had gone to seek repose and health, A. D. 14, in',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 241.5',
+          by: 'Uriah Smith',
+          text: 'and dissolute retirement, A. D. 26, to the isle of Capreae, in the 242 bay of Naples, never to return to Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Tacitus',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 243.1',
+          by: 'Uriah Smith',
+          text: 'he stopped at a country house near the promontory of Micenum, where, on the 16th of March, 37, he sunk into a lethargy, in',
+        },
+        prophecy: {
+          verse: 'Daniel 11:22',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 12.1',
+          by: 'James White',
+          text: 'Apennines were felled; the arsenals and manufactories of Ravenna and Misenum were restored, Italy and Gaul vied with each other in liberal contributions to',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 143.2',
+          by: 'Josiah Litch',
+          text: 'Appenines were felled; the arsenals and manufactures of Ravenna and Misenum were restored; Italy and Gaul vied with each other in liberal contributions to',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'Tiberius died at Misenum on the Bay of Naples in March 37, aged seventy-seven; Tacitus says the prefect Macro had him smothered when he revived from a seeming death. His grand-nephew Gaius, nicknamed Caligula, succeeded and was at first popular, but his rule became cruel and erratic, and he was murdered by his guards in 41. Augustus had died at Nola in Campania in AD 14.',
+    references: [
+      {
+        title: 'Wikipedia, Caligula',
+        url: 'https://en.wikipedia.org/wiki/Caligula',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Naevius Sutorius Macro',
+        url: 'https://en.wikipedia.org/wiki/Naevius_Sutorius_Macro',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'pagan-persecutions',
+    name: 'Persecution under the pagan emperors',
+    kind: 'other',
+    when: {
+      from: {
+        year: 64,
+        era: 'AD',
+      },
+      to: {
+        year: 313,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 226.1',
+          by: 'S. N. Haskell',
+          text: 'just superiority above the imperfect heroism and profane philosophy of Trajan and the Antonines, the mature age of Constantine forfeited the reputation which he',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 45.1',
+          by: 'S. N. Haskell',
+          text: 'No hand was raised against the throne; and yet Christianity crept within those palace walls, and Paul preached to some of Nero’s household.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+    ],
+    context:
+      "The Christians of the Roman empire were persecuted from time to time from Nero's punishment of them for the fire of Rome in 64. Under Trajan, about 112, the rule was that Christians were not sought out but were executed if accused and they would not sacrifice. The first empire-wide persecutions came under Decius in 250 and Valerian in 257-258, and the last and greatest under Diocletian from 303. They ended with the toleration granted by Galerius in 311 and Constantine and Licinius in 313.",
+    references: [
+      {
+        title: 'Wikipedia, Persecution of Christians in the Roman Empire',
+        url: 'https://en.wikipedia.org/wiki/Persecution_of_Christians_in_the_Roman_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, persecution',
+        url: 'https://www.britannica.com/topic/persecution',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'titus-70',
+    name: 'Titus destroys Jerusalem',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 70,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 25.2',
+          by: 'Uriah Smith',
+          text: 'The second was under Zedekiah, when the city endured the most formidable siege it ever sustained, except that by Titus, in A. D. 70.',
+        },
+        prophecy: {
+          verse: 'Daniel 1:1',
+          symbol: "Daniel's captivity in Babylon",
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 70',
+          year: {
+            year: 70,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 101.1',
+          by: 'Uriah Smith',
+          text: 'drinks       But Timon’s silver treads upon his lips.”       — Shakespeare, “Titus Andronicus.”',
+        },
+        prophecy: {
+          verse: 'Daniel 5:30',
+          symbol: "The handwriting on the wall: Babylon's fall",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 202.1',
+          by: 'Uriah Smith',
+          text: 'end, though the outward observance was kept up till the destruction of Jerusalem, A. D. 70.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+        dated: {
+          words: 'A. D. 70',
+          year: {
+            year: 70,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 250.4',
+          by: 'Uriah Smith',
+          text: 'The next great enterprise of the Romans after the overthrow of Egypt, was the expedition against Judea, and the capture and destruction of Jerusalem.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:28',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.1',
+          by: 'Uriah Smith',
+          text: 'But it may be asked how this can be the papacy; since Christ spoke of it in connection with the destruction of Jerusalem.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 510.4',
+          by: 'Uriah Smith',
+          text: 'of the World, Vol. III, p. 181, after describing the siege of Jerusalem by the Romans and Herod, and its capitulation in the spring',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 609.4',
+          by: 'Uriah Smith',
+          text: 'That the coming of Christ is a spiritual, not a literal event, and was fulfilled at the destruction of Jerusalem, or is fulfilled in conversion, in death, in Spiritualism, etc.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 729.3',
+          by: 'Uriah Smith',
+          text: 'doomed city; nor our Lord, when he foretold the utter destruction of Jerusalem, and gave his people directions how to escape it.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 14.3',
+          by: 'S. N. Haskell',
+          text: 'There is a Hebrew maxim which says that “Jerusalem was destroyed because the education of her children was neglected.”',
+        },
+        prophecy: {
+          verse: 'Daniel 1',
+          symbol: "Daniel's captivity in Babylon",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 40.6',
+          by: 'S. N. Haskell',
+          text: 'Titus 3:1.',
+        },
+        prophecy: {
+          verse: 'Daniel 3:7',
+          symbol: 'The golden image on the plain of Dura',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 112.2',
+          by: 'S. N. Haskell',
+          text: 'Titus 3:9.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:12',
+          symbol: 'The daily taken away',
+          links: ['little-horn-rome', 'the-daily'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 130.2',
+          by: 'S. N. Haskell',
+          text: 'forty years the city was captured by the army of Titus, the temple was burned, and the Jews were scattered to the ends of',
+        },
+        prophecy: {
+          verse: 'Daniel 9:26',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 172.2',
+          by: 'S. N. Haskell',
+          text: 'severe temptation as a figure of the time before the destruction of Jerusalem; forty years sealed the fate of the Reformation in Germany; and',
+        },
+        prophecy: {
+          verse: 'Daniel 11:2',
+          symbol: 'The kings of Persia',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 190.1',
+          by: 'S. N. Haskell',
+          text: 'They had been warned against fleeing to Egypt for protection in the days of Nebuchadnezzar at the siege of Jerusalem.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 22.1',
+          by: 'S. N. Haskell',
+          text: 'The city of Jerusalem was destroyed by the army of Titus, and John was banished to the Isle of Patmos.',
+        },
+        prophecy: {
+          verse: 'Revelation 1',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 32.2',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:4.',
+        },
+        prophecy: {
+          verse: 'Revelation 1',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 43.1',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:13-16.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:2',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 48.1',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:9-11.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:10',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 51.2',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:9-13.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 69.1',
+          by: 'S. N. Haskell',
+          text: 'Titus 2:13.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:26',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 132.2',
+          by: 'S. N. Haskell',
+          text: 'Titus 2:14.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:2',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 143.1',
+          by: 'S. N. Haskell',
+          text: 'Titus 2:13.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:1',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 197.2',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:15.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:4',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 200.1',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:11.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:7',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 359.3',
+          by: 'S. N. Haskell',
+          text: 'Titus 1:2.',
+        },
+        prophecy: {
+          verse: 'Revelation 21',
+          symbol: 'The new Jerusalem',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Jewish revolt against Rome that broke out in AD 66 ended with the siege of Jerusalem by Titus, son of the emperor Vespasian, in 70. After months of siege and famine the Romans broke in, and the temple was burned in August; the city was razed and many thousands were killed or enslaved. Josephus, who watched from the Roman camp, wrote the history of the war. The arch of Titus in Rome shows the temple's treasures carried in triumph.",
+    references: [
+      {
+        title: 'Wikipedia, Siege of Jerusalem (70 CE)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Siege of Jerusalem 70',
+        url: 'https://www.britannica.com/event/Siege-of-Jerusalem-70',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'jerusalem-ad-70',
+  },
+  {
+    id: 'domitian',
+    name: 'Domitian',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 81,
+        era: 'AD',
+      },
+      to: {
+        year: 96,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 336.1',
+          by: 'Uriah Smith',
+          text: 'A. D. 94, as is generally supposed, under the emperor Domitian; and from this fact the date assigned to the writing of the Revelation',
+        },
+        prophecy: {
+          verse: 'Revelation 1:9',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 94',
+          year: {
+            year: 94,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      "Domitian, son of Vespasian and brother of Titus, was Roman emperor from 81 to 96. He governed efficiently but grew suspicious and cruel, demanded to be addressed as lord and god, and in his last years put to death or banished senators and some of his own family, among them Christians or Jewish sympathizers such as Flavius Clemens. Early Christian writers, Irenaeus and Eusebius, place John's exile to Patmos in his reign. He was murdered in 96.",
+    references: [
+      {
+        title: 'Wikipedia, Domitian',
+        url: 'https://en.wikipedia.org/wiki/Domitian',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Domitian',
+        url: 'https://www.britannica.com/biography/Domitian',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'patmos',
+  },
+  {
+    id: 'nicolaitans',
+    name: 'Nicolaitans',
+    kind: 'other',
+    when: {
+      from: {
+        year: 90,
+        era: 'AD',
+      },
+      to: {
+        year: 200,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 345.2',
+          by: 'Uriah Smith',
+          text: 'But this thou hast, that thou hatest the deeds of the Nicolaitanes, which I also hate.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:1',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 354.3',
+          by: 'Uriah Smith',
+          text: 'So hast thou also them that hold the doctrine of the Nicolaitanes, which thing I hate.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:12',
+          symbol: 'The church of Pergamos',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 377.1',
+          by: 'Uriah Smith',
+          text: 'They are not accused of harboring any Jezebel in their midst, or of countenancing the doctrines of Balaam or the Nicolaitanes.',
+        },
+        prophecy: {
+          verse: 'Revelation 3:14',
+          symbol: 'The church of Laodicea',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 46.2',
+          by: 'S. N. Haskell',
+          text: 'The Nicolaitanes, referred to in verse six, are said by Mosheim to have been a branch of the Gnostics, a sect living in Asia',
+        },
+        prophecy: {
+          verse: 'Revelation 2:4',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+        cites: 'Mosheim',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 57.2',
+          by: 'S. N. Haskell',
+          text: 'The doctrine of the Nicolaitanes, as described under the church of Ephesus, was a mingling of the pure teachings of Christ with the philosophy of the Greeks.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 58.2',
+          by: 'S. N. Haskell',
+          text: 'So hast thou also them that hold the doctrine of the Nicolaitanes, which thing I hate.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:15',
+          symbol: 'The church of Pergamos',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 292.3',
+          by: 'S. N. Haskell',
+          text: 'So hast thou also them that hold the doctrine of the Nicolaitanes, which thing I hate.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:5',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+    ],
+    context:
+      'The Nicolaitans are a sect condemned in the letters to Ephesus and Pergamos. Irenaeus and later church fathers connected them with Nicolas, one of the seven deacons of Acts 6, and said they taught that Christians might eat food offered to idols and live loosely. Nothing more certain is known of them, and later writers used the name for various errors.',
+    references: [
+      {
+        title: 'Wikipedia, Nicolaism',
+        url: 'https://en.wikipedia.org/wiki/Nicolaism',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'patmos',
+    name: 'Patmos',
+    kind: 'place',
+    when: {
+      from: {
+        year: 95,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 6.1',
+          by: 'Uriah Smith',
+          text: 'of Babylon twenty-five hundred years ago, and by John on Patmos eighteen hundred years ago; and these movements — hear it, ye children of',
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 326.3',
+          by: 'Uriah Smith',
+          text: 'written therein; for the time is at hand.’” — Thompson’s Patmos, pp. 28, 29.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:1',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 327.3',
+          by: 'Uriah Smith',
+          text: 'Miletus was nearer than any of the seven to Patmos, where John had his vision; and it was an important station for the church',
+        },
+        prophecy: {
+          verse: 'Revelation 1:4',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 335.3',
+          by: 'Uriah Smith',
+          text: 'of Jesus Christ, was in the isle, that is called Patmos, for the word of God, and for the testimony of Jesus Christ.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:9',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 338.4',
+          by: 'Uriah Smith',
+          text: 'is dated by the writer, John, in the Isle of Patmos, and upon the Lord’s day.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:10',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 511.3',
+          by: 'Uriah Smith',
+          text: 'response to the picture held up by the seer of Patmos, they would exclaim to the world, We are the nation which that picture',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 134.2',
+          by: 'S. N. Haskell',
+          text: 'This temple was opened to the wondering gaze of the lonely seer on the Isle of Patmos, and also to Moses on Mount Sinai.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:14',
+          symbol: 'The 2300 days and the sanctuary cleansed',
+          links: ['twenty-three-hundred', '2300-miller', '2300-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 156.1',
+          by: 'S. N. Haskell',
+          text: 'Then it was that he looked up and beheld the Son of God by his side, the same who appeared to John on the Isle of Patmos.',
+        },
+        prophecy: {
+          verse: 'Daniel 10',
+          symbol: "Daniel's last vision opened",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 265.1',
+          by: 'S. N. Haskell',
+          text: 'to him, together with the Revelation given to John on Patmos, and the warnings sent of God through the spirit of prophecy in the',
+        },
+        prophecy: {
+          verse: 'Daniel 12:13',
+          symbol: 'The 1290 and 1335 days',
+          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 3.4',
+          by: 'S. N. Haskell',
+          text: 'The “Story of the Seer of Patmos” is a treatise on the book of Revelation, given in a narrative style, interesting alike to old and young.',
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 11.2',
+          by: 'S. N. Haskell',
+          text: 'which give light upon the story of the Seer of Patmos.',
+        },
+        prophecy: {
+          verse: 'Revelation 1',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 30.1',
+          by: 'S. N. Haskell',
+          text: 'century, Gabriel was bidden to open to the Prophet on Patmos the signs, or symbols, by which John might understand the history of the',
+        },
+        prophecy: {
+          verse: 'Revelation 1',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 33.1',
+          by: 'S. N. Haskell',
+          text: 'of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:6',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 34.2',
+          by: 'S. N. Haskell',
+          text: 'To John on Patmos it was a day of holy joy.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:8',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 35.1',
+          by: 'S. N. Haskell',
+          text: 'of Jesus Christ, was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:9',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 44.1',
+          by: 'S. N. Haskell',
+          text: 'the light as it spread from that center, and from Patmos his heart turned to the believers on the mainland.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 92.1',
+          by: 'S. N. Haskell',
+          text: 'sweet to the prophet John, as he lived alone on Patmos; and the actual meeting with Christ in that first vision, which opened before',
+        },
+        prophecy: {
+          verse: 'Revelation 4',
+          symbol: 'The throne in heaven',
+          links: ['holy-place'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 145.1',
+          by: 'S. N. Haskell',
+          text: 'The prophet on Patmos was given a threefold view of events which would take place between the time in which he lived, and the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'To the prophet on Patmos, it had been revealed that “their power was to hurt men five months.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 181.1',
+          by: 'S. N. Haskell',
+          text: 'the apostles, and opened the eyes of the prophet on Patmos.',
+        },
+        prophecy: {
+          verse: 'Revelation 10:1',
+          symbol: 'The angel with the little book',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 224.2',
+          by: 'S. N. Haskell',
+          text: 'Patmos is described as a desolate, rocky MarginHe that is spiritual judgeth all things.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 270.1',
+          by: 'S. N. Haskell',
+          text: 'This company stand on a sea of glass, which, to the prophet on Patmos, looked like the smooth waters of the Mediterranean, reflecting the glories of a sunset.',
+        },
+        prophecy: {
+          verse: 'Revelation 15',
+          symbol: 'The seven last plagues prepared',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 289.1',
+          by: 'S. N. Haskell',
+          text: 'On the other hand, the history presented to John on the isle of Patmos was primarily an ecclesiastical history.',
+        },
+        prophecy: {
+          verse: 'Revelation 17',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 345.1',
+          by: 'S. N. Haskell',
+          text: 'The prophet on Patmos had been condemned, his name recorded on the books of Rome as a criminal and an exile; what joy, then',
+        },
+        prophecy: {
+          verse: 'Revelation 21',
+          symbol: 'The new Jerusalem',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 1.1',
+          by: 'James White',
+          text: 'Under that government John was in banishment on the isle of Patmos, “for the word of God, and the testimony of Jesus Christ.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 132.1',
+          by: 'Josiah Litch',
+          text: 'Under that government John was in banishment in the isle of Patmos, “for the word of God, and the testimony of Jesus Christ.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Patmos is a small, rocky island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor near Miletus. The Romans used such islands as places of banishment. A monastery of St John was founded there in 1088 over the cave where tradition says John received the Revelation, and travellers in the nineteenth century describe its single town on the heights above the harbor.',
+    references: [
+      {
+        title: 'Wikipedia, Patmos',
+        url: 'https://en.wikipedia.org/wiki/Patmos',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Patmos',
+        url: 'https://www.britannica.com/place/Patmos',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'origen',
+    name: 'Origen',
+    kind: 'person',
+    when: {
+      from: {
+        year: 185,
+        era: 'AD',
+      },
+      to: {
+        year: 253,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 4.1',
+          by: 'Uriah Smith',
+          text: 'The first is the mystical or spiritualizing system invented by Origen, to the shame of sound criticism and the curse of Christendom; the second',
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 388.5',
+          by: 'Uriah Smith',
+          text: 'only creature, but even a human being, especially one from Origen, who uses it of our Lord Jesus.”',
+        },
+        prophecy: {
+          verse: 'Revelation 4:6',
+          symbol: 'The throne in heaven',
+          links: ['holy-place'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 688.4',
+          by: 'Uriah Smith',
+          text: 'Origen was the most learned of the Fathers, and on such a point as this, the meaning of a Hebrew word, his testimony is 689 reliable.',
+        },
+        prophecy: {
+          verse: 'Revelation 20:1',
+          symbol: 'The thousand years',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 229.2',
+          by: 'S. N. Haskell',
+          text: 'Here it was that such men as Origen and Clement, recognized Fathers of the church, adopted the philosophy of the Greeks, and applied to',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Origen of Alexandria was the most learned Christian scholar of the third century, head of the catechetical school there and later at Caesarea. He compiled the Hexapla, comparing the Hebrew and Greek texts of the Old Testament side by side, and wrote commentaries and the defense Against Celsus. His allegorical method of reading Scripture shaped later interpretation. He was tortured in the persecution under Decius and died soon after.',
+    references: [
+      {
+        title: 'Wikipedia, Origen',
+        url: 'https://en.wikipedia.org/wiki/Origen',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Origen',
+        url: 'https://www.britannica.com/biography/Origen',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'council-caesarea',
+    name: 'Council of Caesarea on Easter',
+    kind: 'council',
+    when: {
+      from: {
+        year: 195,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 204.2',
+          by: 'Uriah Smith',
+          text: '“In this year, and in this day, agree also the Council of Cesarea, A. D. 196 or 198, the Alexandrian Chronicle, Maximus Monachus, Nicephorus',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+        dated: {
+          words: 'A. D. 196',
+          year: {
+            year: 196,
+            era: 'AD',
+          },
+        },
+        cites: 'Hales, Vol. I, pp',
+      },
+    ],
+    context:
+      'In the 190s bishops held councils in several places, including Caesarea in Palestine under Bishop Theophilus, to settle when Easter should be kept, against the Asian custom of keeping it on the 14th of Nisan whatever the weekday. Pope Victor of Rome threatened to cut off the Asian churches. Later chronicles say these councils also fixed the date of the crucifixion, a claim historians treat with caution.',
+    references: [
+      {
+        title: 'Wikipedia, Quartodecimanism',
+        url: 'https://en.wikipedia.org/wiki/Quartodecimanism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Easter controversy',
+        url: 'https://en.wikipedia.org/wiki/Easter_controversy',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'alemanni',
+    name: 'Alemanni',
+    kind: 'power',
+    when: {
+      from: {
+        year: 213,
+        era: 'AD',
+      },
+      to: {
+        year: 496,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 135.4',
+          by: 'Uriah Smith',
+          text: 'remarks on chap. 2:42, only in that he put the Allemanni in place 136 of the Huns, and the Bavarians in place of the',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 737.4',
+          by: 'Uriah Smith',
+          text: 'Some name the Huns as one of these divisions, others put the Alemanni in place of the Huns.',
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 8.1',
+          by: 'James White',
+          text: 'the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the approaching calamities, enjoyed a state of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 139.1',
+          by: 'Josiah Litch',
+          text: 'the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the approaching calamities, enjoyed a state of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Alemanni were a confederation of Germanic tribes on the upper Rhine and Danube, first named in 213, who raided Gaul and Italy for two centuries. They settled in Alsace and northern Switzerland in the fifth century. Clovis defeated them about 496, the battle tradition links to his conversion, and they came under Frankish rule; their name survives in the French word for Germany.',
+    references: [
+      {
+        title: 'Wikipedia, Alemanni',
+        url: 'https://en.wikipedia.org/wiki/Alemanni',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'porphyry',
+    name: 'Porphyry of Tyre',
+    kind: 'person',
+    when: {
+      from: {
+        year: 234,
+        era: 'AD',
+      },
+      to: {
+        year: 305,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 23.1',
+          by: 'Uriah Smith',
+          text: 'and literal predictions been fulfilled down to the time of Porphyry, A. D. 250, that he declared (the only loophole he could devise for',
+        },
+        dated: {
+          words: 'A. D. 250',
+          year: {
+            year: 250,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Porphyry was a Neoplatonist philosopher from Tyre who studied under Plotinus in Rome. Around 270 he wrote a long work Against the Christians, of which only fragments survive, quoted by Jerome and others. In it he argued that the book of Daniel was written in the time of Antiochus Epiphanes, after the events it describes. His work was later ordered burned by Christian emperors, but his reading of Daniel became the starting point of later critical scholarship.',
+    references: [
+      {
+        title: 'Wikipedia, Porphyry (philosopher)',
+        url: 'https://en.wikipedia.org/wiki/Porphyry_(philosopher)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Porphyry',
+        url: 'https://www.britannica.com/biography/Porphyry',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'goths',
+    name: 'Goths',
+    kind: 'power',
+    when: {
+      from: {
+        year: 238,
+        era: 'AD',
+      },
+      to: {
+        year: 711,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.2',
+          by: 'Uriah Smith',
+          text: 'Eastern Church, p. 151) says: “The whole of the vast Gothic population which descended on the Roman empire, so far as it was Christian',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.2',
+          by: 'Uriah Smith',
+          text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.4',
+          by: 'Uriah Smith',
+          text: 'it was literally fulfilled; for Rome was sacked by the Goths, and Vandals, and the imperial power of the West ceased through the conquest',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 270.2',
+          by: 'Uriah Smith',
+          text: 'To-day an immense multitude are assembled under its Gothic roofs, which, for the first time, will re-echo the voice of truth.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:38',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+        cites: 'Scott’s',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 455.5',
+          by: 'Uriah Smith',
+          text: 'The first sore and heavy judgment which fell on Western Rome in its downward course, was the war with the Goths under Alaric, who opened the way for later inroads.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 458.1',
+          by: 'Uriah Smith',
+          text: 'and the first trumpet refers to the ravages of the Goths under Alaric, in this we naturally look for the next succeeding act of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 464.2',
+          by: 'Uriah Smith',
+          text: '‘The royalty of Theodoric was proclaimed by the Goths (March 5, A. D. 493), with the tardy, reluctant, ambiguous consent of the emperor of the East.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 493',
+          year: {
+            year: 493,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'In the year 395, the Goths, with their renowned leader, Alaric, invaded the Eastern Roman Empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'The power here brought to view is distinguished from the Goths by the fact that its force was felt upon the sea instead of on the land.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 157.2',
+          by: 'S. N. Haskell',
+          text: 'A Roman, Attalus, was seated on the throne by Alaric, the Goth, and recognized as sovereign by the rightful heir to the throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 3.1',
+          by: 'James White',
+          text: 'The first sore and heavy judgment which fell on western Rome in its downward course, was the war with the Goths under Alaric, styled by himself, “the scourge of God.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 24.1',
+          by: 'James White',
+          text: 'passed for realizing the project, which the terror of the Goths had first suggested, of transferring the court of Rome to the shores of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 134.2',
+          by: 'Josiah Litch',
+          text: 'The first sore and heavy judgment which fell on western Rome in its downward course, was the war with the Goths under Alaric, styled by himself “the scourge of God.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 155.1',
+          by: 'Josiah Litch',
+          text: 'passed for realizing the project, which the terror of the Goths had first suggested, of transferring the court of Rome to the shores of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Goths were a Germanic people who moved from the Baltic to the Black Sea and from the 230s raided the Roman empire. In the fourth century they split into the Visigoths and the Ostrogoths. The Visigoths crossed the Danube in 376, beat the Romans at Adrianople and sacked Rome under Alaric in 410; the Ostrogoths ruled Italy under Theodoric. Both peoples were Arian Christians, converted by Ulfilas.',
+    references: [
+      {
+        title: 'Wikipedia, Goths',
+        url: 'https://en.wikipedia.org/wiki/Goths',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Goth',
+        url: 'https://www.britannica.com/topic/Goth',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'heruli',
+    name: 'Heruli',
+    kind: 'power',
+    when: {
+      from: {
+        year: 250,
+        era: 'AD',
+      },
+      to: {
+        year: 550,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.4',
+          by: 'Uriah Smith',
+          text: 'The three horns plucked up before it were the Heruli, the Ostrogoths, and the Vandals.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:8',
+          symbol: 'The little horn and the three horns plucked up',
+          links: ['little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 129.2',
+          by: 'Uriah Smith',
+          text: 'powers, or horns, plucked up before the papacy, were the Heruli, the Vandals, and the Ostrogoths; and this position rests upon the following statements',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.2',
+          by: 'Uriah Smith',
+          text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.3',
+          by: 'Uriah Smith',
+          text: 'consummation), about this time, I say, Odoacer, chief of the Heruli, — a barbarian remnant of the host of Attila, left on the Alpine',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandals, who settled in Africa, were among the followers of Arius, and so also were the Heruli and Ostrogoths who settled in Italy.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 159.2',
+          by: 'S. N. Haskell',
+          text: 'by faith an Arian, and his kingdom, that of the Heruli, was the first of the horns, according to Daniel 7:8, to be plucked',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'The ten tribes, namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'The Heruli, the Vandals, and the Ostrogoths were of the Arian faith and opposed to the bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Heruli were a Germanic people who appear in the third century raiding the Black Sea and Aegean. Many served as soldiers in the Roman army, and the troops who raised Odoacer to power in Italy in 476 were largely Heruli and allied tribes, so that his realm is often called the kingdom of the Heruli. That rule ended when Theodoric's Ostrogoths killed Odoacer in 493; Heruli fought on as mercenaries for Justinian and then vanish from the record.",
+    references: [
+      {
+        title: 'Wikipedia, Heruli',
+        url: 'https://en.wikipedia.org/wiki/Heruli',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'franks',
+    name: 'Franks',
+    kind: 'power',
+    when: {
+      from: {
+        year: 260,
+        era: 'AD',
+      },
+      to: {
+        year: 843,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'time of their establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'enumerated as follows: The Huns, the Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 128.3',
+          by: 'Uriah Smith',
+          text: 'up to have been the Greeks, the Lombards, and the Franks; and Sir Isaac Newton supposes they were the Exarchate of Ravenna, the Lombards',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 201.2',
+          by: 'Uriah Smith',
+          text: 'German Synod, in the time of Carolomannus, Duke of the Franks, which, in the preface, was said to be assembled ‘Anno ab incarnatione Dom.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 462.3',
+          by: 'Uriah Smith',
+          text: 'They traversed, both in their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'the Suevi, the Saxons, the Huns, the Burgundians, and the Franks, were by that time, or a few years later, settled within the borders',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 8.1',
+          by: 'James White',
+          text: 'peace of Germany was secured by the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 22.3',
+          by: 'James White',
+          text: 'their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 139.1',
+          by: 'Josiah Litch',
+          text: 'peace of Germany was secured by the attachment of the Franks, and the neutrality of the Alemanni, the subjects of Rome, unconscious of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 153.4',
+          by: 'Josiah Litch',
+          text: 'their march and in their return, the territories of the Franks; and they massacred their hostages as well as their captives.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Franks were a group of Germanic peoples on the lower Rhine who served and fought Rome and settled in northern Gaul in the fifth century. Clovis united them, defeated the last Roman ruler in Gaul in 486, and became a Catholic, not an Arian, about 496, winning the support of the Gallo-Roman bishops. His kingdom became France and Germany; under Charlemagne it ruled most of western Europe, and was divided among his grandsons in 843.',
+    references: [
+      {
+        title: 'Wikipedia, Franks',
+        url: 'https://en.wikipedia.org/wiki/Franks',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Frank people',
+        url: 'https://www.britannica.com/topic/Frank-people',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'diocletian-persecution',
+    name: 'The persecution under Diocletian',
+    kind: 'other',
+    when: {
+      from: {
+        year: 303,
+        era: 'AD',
+      },
+      to: {
+        year: 313,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 352.3',
+          by: 'Uriah Smith',
+          text: 'And it is a noticeable fact that the last and most bloody of the ten persecutions continued just ten years, under Diocletian, from A. D. 302 to A. D. 312.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:8',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: 'A. D. 302',
+          year: {
+            year: 302,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 224.1',
+          by: 'S. N. Haskell',
+          text: 'Some radical change was necessary to prevent complete disruption, and Diocletian, the reigning emperor, conceived the idea of partitioning the territory.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 51.2',
+          by: 'S. N. Haskell',
+          text: '52 the edict of persecution, by the emperor Diocletian, and his assistant, Galerius.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 53.2',
+          by: 'S. N. Haskell',
+          text: 'The ten years’ persecution, which took place during the reign of Diocletian, failed to accomplish the design of its instigator, and a wonderful reaction followed.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:11',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+    ],
+    context:
+      "Diocletian, emperor from 284 to 305, restored order to the empire by dividing its rule among four emperors and reforming taxes and the army. In February 303, urged on by his colleague Galerius, he issued edicts to destroy churches and scriptures, to imprison clergy and to force all to sacrifice. The Great Persecution was fiercest in the East and lasted until Galerius's edict of toleration in 311 and the Edict of Milan in 313. Church tradition counted ten persecutions under the pagan emperors, this the last and worst.",
+    references: [
+      {
+        title: 'Wikipedia, Diocletianic Persecution',
+        url: 'https://en.wikipedia.org/wiki/Diocletianic_Persecution',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Diocletian',
+        url: 'https://www.britannica.com/biography/Diocletian',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          'Smith gives the persecution under Diocletian ten years, from A. D. 302 to A. D. 312.',
+        reference:
+          "Diocletian's first edict was issued in February 303, and the persecution ended with the edicts of toleration of 311 and 313.",
+      },
+    ],
+  },
+  {
+    id: 'constantine',
+    name: 'Constantine the Great',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 306,
+        era: 'AD',
+      },
+      to: {
+        year: 337,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 127.3',
+          by: 'Uriah Smith',
+          text: 'a general council was called at Nicaea, by the emperor Constantine, A. D. 325, to consider and adjust it.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 325',
+          year: {
+            year: 325,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 154.6',
+          by: 'Uriah Smith',
+          text: 'The seat of government was removed by Constantine in A. D. 330 to Constantinople.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:9',
+          symbol: 'The little horn that waxed exceeding great',
+          links: ['little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 330',
+          year: {
+            year: 330,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 249.1',
+          by: 'Uriah Smith',
+          text: 'And it hence becomes a noteworthy fact that the seat of empire was removed from Rome to Constantinople by Constantine the Great in that very year.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 252.4',
+          by: 'Uriah Smith',
+          text: 'On the death of Constantine, the Roman empire was divided into three parts, between his three sons, Constantius, Constantine II, and Constans.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:29',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.2',
+          by: 'Uriah Smith',
+          text: 'from paganism to Christianity, as on the conversion, so-called, of Constantine, but such an eradication of paganism from all the elements of the empire',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 354.1',
+          by: 'Uriah Smith',
+          text: 'But we soon reach the days of Constantine, when the church presents a new phase, rendering a far different name and another message applicable to her history.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:8',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 354.5',
+          by: 'Uriah Smith',
+          text: 'by this church may be located from the days of Constantine, 355 or perhaps, rather, from his professed conversion to Christianity, A. D. 323',
+        },
+        prophecy: {
+          verse: 'Revelation 2:12',
+          symbol: 'The church of Pergamos',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 402.2',
+          by: 'Uriah Smith',
+          text: 'series of events reaching down perhaps to the time of Constantine, and the seven trumpets another series from that time farther on, cannot be',
+        },
+        prophecy: {
+          verse: 'Revelation 6:1',
+          symbol: 'The first seal: the white horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 404.2',
+          by: 'Uriah Smith',
+          text: 'its climax as we come down to the days of Constantine, the first so-called Christian emperor, whose conversion to Christianity is dated by Mosheim',
+        },
+        prophecy: {
+          verse: 'Revelation 6:3',
+          symbol: 'The second seal: the red horse',
+          links: ['seven-seals'],
+        },
+        cites: 'Mosheim',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 405.2',
+          by: 'Uriah Smith',
+          text: 'The time that intervened between the reign of Constantine and the establishment of the papacy in A. D. 538 may be justly noted as',
+        },
+        prophecy: {
+          verse: 'Revelation 6:5',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.5',
+          by: 'Uriah Smith',
+          text: 'The Roman empire, after Constantine, was divided into three parts; and hence the frequent remark, “a third part of men,” etc., in allusion to',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.4',
+          by: 'Uriah Smith',
+          text: 'died, but left no children to inherit his throne, and Constantine, his brother, succeeded to it. *Some historians have given this date as 1448',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'Eleven hundred years and more had now elapsed since her foundation by Constantine.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 224.2',
+          by: 'S. N. Haskell',
+          text: 'Constantine was a Cæsar in the western division of the empire, and marching toward the East, he subdued, one by one, all rivals in the government.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 225.3',
+          by: 'S. N. Haskell',
+          text: 'The clothing of paganism in Christian garments was never more complete than in the days of Constantine.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:23',
+          symbol: 'The league made with him',
+          links: ['league-158'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 227.2',
+          by: 'S. N. Haskell',
+          text: 'Constantine selected the site of Constantinople with more than human wisdom.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.2',
+          by: 'S. N. Haskell',
+          text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 245.3',
+          by: 'S. N. Haskell',
+          text: 'From the founding of Constantinople by Constantine in 330, the power which held that city had maintained control of the Mediterranean, for Constantinople is',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 50.1',
+          by: 'S. N. Haskell',
+          text: 'The foundation was laid during the two centuries preceding the reign of Constantine for those evils which were fully developed during the two centuries following.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:8',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 53.2',
+          by: 'S. N. Haskell',
+          text: 'Christianity for two or more centuries following the accession of Constantine the Great, to the Roman throne may be learned from the message delivered',
+        },
+        prophecy: {
+          verse: 'Revelation 2:11',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 55.2',
+          by: 'S. N. Haskell',
+          text: 'the fourth and fifth centuries, and for “Balac” is read “Constantine,” or “the Roman Emperor,” the exact history of the church is portrayed.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 149.1',
+          by: 'S. N. Haskell',
+          text: 'In the days of Constantine the empire was divided, Rome being the western capital, and Constantinople the eastern.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 149.2',
+          by: 'S. N. Haskell',
+          text: 'As early as the days of Constantine, hordes of barbarians pressed upon the frontiers of the Roman territory.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'Constantine, his successor, could claim no territory beyond the limits of the city, and the throne was already held by virtue of the grace of Amurath, the Turkish ruler.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'Constantine removed his capital from Rome to Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 292.3',
+          by: 'S. N. Haskell',
+          text: 'Through the days of Constantine she made greater advances until she took her seat on the beast.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:5',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 2.1',
+          by: 'James White',
+          text: 'The empire, after Constantine, was divided into three parts; and hence the frequent remark, “a third part of men,” etc., in allusion to the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.1',
+          by: 'James White',
+          text: 'But the imperial power had first been transferred to Constantinople, by Constantine; and it was afterwards divided between the east and the west.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 133.1',
+          by: 'Josiah Litch',
+          text: 'The empire, after Constantine, was divided into three parts; and hence the frequent remark, “a third part of men,“ etc, in allusion to the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.1',
+          by: 'Josiah Litch',
+          text: 'But the imperial power had first been transferred to Constantinople, by Constantine; and it was afterwards divided between the east and the west.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Constantine was proclaimed emperor by the army at York in 306 and won the West at the Milvian Bridge in 312, after a vision of the cross, by his own account. With Licinius he granted Christians freedom of worship in 313, made himself sole emperor in 324, called the Council of Nicaea in 325 and founded Constantinople as a new capital in 330. His law of 321 made the venerable day of the sun a day of rest for the courts and towns. He was baptized on his deathbed in 337.',
+    references: [
+      {
+        title: 'Wikipedia, Constantine the Great',
+        url: 'https://en.wikipedia.org/wiki/Constantine_the_Great',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Constantine I Roman emperor',
+        url: 'https://www.britannica.com/biography/Constantine-I-Roman-emperor',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'tripartite-division',
+    name: 'The empire divided in three',
+    kind: 'other',
+    when: {
+      from: {
+        year: 311,
+        era: 'AD',
+      },
+      to: {
+        year: 340,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 154.4',
+          by: 'Uriah Smith',
+          text: 'The great red dragon (Revelation 12:4) is said to have cast down a third part of the stars of heaven to the ground.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:9',
+          symbol: 'The little horn that waxed exceeding great',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 196.2',
+          by: 'Uriah Smith',
+          text: 'But more than this, the period of seventy weeks is divided into three grand divisions, and one of these is again divided, and the',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 225.2',
+          by: 'Uriah Smith',
+          text: 'annexed Macedon and Thrace to Syria, thus became possessor of three parts out of four of Alexander’s dominion, and established a more powerful kingdom',
+        },
+        prophecy: {
+          verse: 'Daniel 11:5',
+          symbol: 'The king of the south and the king of the north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 252.4',
+          by: 'Uriah Smith',
+          text: 'On the death of Constantine, the Roman empire was divided into three parts, between his three sons, Constantius, Constantine II, and Constans.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:29',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 455.1',
+          by: 'Uriah Smith',
+          text: 'blood, and they were cast upon the earth: and the third part of trees was burnt up, and all green grass was burnt up.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.4',
+          by: 'Uriah Smith',
+          text: 'And the second angel sounded, and as it were a great mountain burning with fire was cast into the sea: and the third part of the sea became blood; 9.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 460.2',
+          by: 'Uriah Smith',
+          text: 'as it were a lamp, and it fell upon the third part of the rivers, and upon the fountains of waters.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.1',
+          by: 'Uriah Smith',
+          text: 'And the fourth angel sounded, and the third part of the sun was smitten, and the third part of the moon, and the third',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 478.3',
+          by: 'Uriah Smith',
+          text: 'same they were afterward to slay (see verse 15); “the third part of men,” or third of the Roman empire, — the Greek division',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.1',
+          by: 'Uriah Smith',
+          text: 'And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, for to slay the third part of men.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'artillery and firearms of Mahomet, that the killing of the third part of men, i. e., the capture of Constantinople, and by consequence the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 484.1',
+          by: 'Uriah Smith',
+          text: 'By these three was the third part of men killed, by the fire, and by the smoke, and by the brimstone, which issued out of their mouths.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 510.3',
+          by: 'Uriah Smith',
+          text: 'And his tail drew the third part of the stars of heaven, and did cast them to the earth; and the dragon stood before',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 604.1',
+          by: 'Uriah Smith',
+          text: 'The great city, Babylon, is spoken of as composed of three divisions.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 652.7',
+          by: 'Uriah Smith',
+          text: 'And the great city was divided into three parts, and the cities of the nations fell: and great Babylon came in remembrance before God',
+        },
+        prophecy: {
+          verse: 'Revelation 16:17',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 188.2',
+          by: 'S. N. Haskell',
+          text: 'The Seleucus who gained the three divisions was succeeded by his son Antiochus Soter, who was killed by the Gauls in Asia Minor.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:4',
+          symbol: 'The mighty king and his kingdom divided to the four winds',
+          links: ['goat'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 78.3',
+          by: 'S. N. Haskell',
+          text: 'And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, for to slay the third part of men.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 149.1',
+          by: 'S. N. Haskell',
+          text: 'At the death of Constantine, three divisions were made in order to seat each one of his three sons on a throne; this triple',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 149.2',
+          by: 'S. N. Haskell',
+          text: 'blood, and they were cast upon the earth: and the third part of trees was burnt up, and all green grass was burnt up.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: '“The second angel sounded, and as it were a great mountain burning with fire was cast into the sea: and the third part of the sea became blood.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 154.1',
+          by: 'S. N. Haskell',
+          text: 'And the third part of the creatures which were in the sea, and had life, died; and the third part of the ships were destroyed.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.2',
+          by: 'S. N. Haskell',
+          text: 'as it were a lamp, and it fell upon the third part of the rivers, and upon the fountains of waters.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 157.2',
+          by: 'S. N. Haskell',
+          text: 'And the fourth angel sounded, and the third part of the sun was smitten, and the third part of the moon, and the third',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'And the four angels were loosed, which were prepared for an hour, and a day, and a month, and a year, for to slay the third part of men.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 176.2',
+          by: 'S. N. Haskell',
+          text: 'MarginBy these three was the third part of men killed, by the fire, and by the smoke, and by the brimstone, which issued out of their mouths.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 204.1',
+          by: 'S. N. Haskell',
+          text: 'the number of the subjects, or in other words, taking one-third part of His kingdom; when the judgment is ended, then is given to',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 214.2',
+          by: 'S. N. Haskell',
+          text: 'removing of the kings, the “dragon,” through Rome, cast the third part of the stars of heaven to the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:3',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 215.1',
+          by: 'S. N. Haskell',
+          text: 'And his tail drew the third part of the stars of heaven, and did cast them to the earth: and the dragon stood before',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 286.3',
+          by: 'S. N. Haskell',
+          text: 'And the great city was divided into three parts, and the cities of the nations fell: and great Babylon came in remembrance before God',
+        },
+        prophecy: {
+          verse: 'Revelation 16:18',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 2.1',
+          by: 'James White',
+          text: 'The empire, after Constantine, was divided into three parts; and hence the frequent remark, “a third part of men,” etc., in allusion to the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 2.5',
+          by: 'James White',
+          text: 'blood, and they were cast upon the earth; and the third part of trees was burnt up, and all green grass was burnt up.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 11.2',
+          by: 'James White',
+          text: 'burning with fire was cast into the sea; and the third part of the sea became blood; and the third part of the creatures',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 23.3',
+          by: 'James White',
+          text: '“And the fourth angel sounded, and the third part of the sun was smitten, and the third part of the moon, and the third',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 40.2',
+          by: 'James White',
+          text: 'On the sounding of the first angel, the third part of the trees was burnt up, and all green grass was burnt up.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 47.3',
+          by: 'James White',
+          text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire—the Greek division of it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.4',
+          by: 'James White',
+          text: 'Verse 15: “And the four angels were loosed, which were prepared for an hour, a day, a month, and a year, for to slay the third part of men.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.1',
+          by: 'James White',
+          text: 'Verse 18: “By these three was the third part of men killed, by the fire, and by the smoke, and by the brimstone, which issued out of their mouths.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 133.1',
+          by: 'Josiah Litch',
+          text: 'The empire, after Constantine, was divided into three parts; and hence the frequent remark, “a third part of men,“ etc, in allusion to the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 133.5',
+          by: 'Josiah Litch',
+          text: 'blood, and they were cast upon the earth; and the third part of trees was burnt up, and all green grass was burnt up.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 142.3',
+          by: 'Josiah Litch',
+          text: 'burning with fire was cast into the sea; and the third part of the sea Became blood; and the third part of the 143',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 154.3',
+          by: 'Josiah Litch',
+          text: 'Verse 12: “And the fourth angel sounded, and the third part of the sun was smitten, and the third part of the moon, and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 171.3',
+          by: 'Josiah Litch',
+          text: 'On the sounding of the first angel, the third part of the trees was burnt up, and all green grass was burnt up.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:4',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 178.5',
+          by: 'Josiah Litch',
+          text: 'Undoubtedly, the same they were afterwards to slay; [see verse 15.] “The third part of men,” or third of the Roman empire-the Greek division of it.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 181.5',
+          by: 'Josiah Litch',
+          text: 'Verse 15: “And the four angels were loosed, which were prepared for an hour, a day, a month, and a year, for to slay the third part of men.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.1',
+          by: 'Josiah Litch',
+          text: 'Verse 18: “By these three was the third part of men killed, by the fire, and by the smoke, and by the brimstone, which issued out of their mouths.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'After the abdication of Diocletian the empire was shared among several rulers; by 311 Constantine held the West, Licinius the Balkans and Maximin Daia the East. Constantine became sole ruler in 324, and at his death in 337 the empire was divided among his three sons. Commentators who read "the third part" of the trumpets as the Roman world built on these threefold divisions.',
+    references: [
+      {
+        title: 'Wikipedia, Licinius',
+        url: 'https://en.wikipedia.org/wiki/Licinius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Maximinus II',
+        url: 'https://en.wikipedia.org/wiki/Maximinus_II',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Tetrarchy',
+        url: 'https://en.wikipedia.org/wiki/Tetrarchy',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'ulfilas',
+    name: 'Ulfilas',
+    kind: 'person',
+    when: {
+      from: {
+        year: 311,
+        era: 'AD',
+      },
+      to: {
+        year: 383,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.2',
+          by: 'Uriah Smith',
+          text: 'Our first Teutonic version of the Scriptures was by an Arian missionary, Ulfilas.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+    ],
+    context:
+      'Ulfilas was a bishop of Gothic and Cappadocian descent consecrated about 341 to preach among the Goths north of the Danube. He invented an alphabet for Gothic and translated the Bible into it, the oldest book in a Germanic language. He taught the Arian view of Christ, and through him the Goths and their neighbours became Arian Christians.',
+    references: [
+      {
+        title: 'Wikipedia, Wulfila',
+        url: 'https://en.wikipedia.org/wiki/Wulfila',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Ulfilas',
+        url: 'https://www.britannica.com/biography/Ulfilas',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'constantine-conversion',
+    name: "Constantine's conversion",
+    kind: 'other',
+    when: {
+      from: {
+        year: 312,
+        era: 'AD',
+        date: '10-28',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 348.1',
+          by: 'Uriah Smith',
+          text: 'How many who professed Christianity during that period thus came short and were rejected, we know not; doubtless many.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:1',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+      },
+    ],
+    context:
+      "Before his battle with his rival Maxentius at the Milvian Bridge outside Rome on 28 October 312, Constantine is said to have seen a cross of light or a dream bidding him conquer by the sign of Christ. He won, and from then on favored the Christian church, granting freedom of worship in 313, gifts to the bishops and laws on its behalf. He kept the pagan title of chief priest and was baptized only on his deathbed in 337; his turning made Christianity the religion of the empire's rulers.",
+    references: [
+      {
+        title: 'Wikipedia, Battle of the Milvian Bridge',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_the_Milvian_Bridge',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Religious policies of Constantine the Great',
+        url: 'https://en.wikipedia.org/wiki/Religious_policies_of_Constantine_the_Great',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'arianism',
+    name: 'Arius and Arianism',
+    kind: 'other',
+    when: {
+      from: {
+        year: 318,
+        era: 'AD',
+      },
+      to: {
+        year: 589,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 127.3',
+          by: 'Uriah Smith',
+          text: 'Arius, parish priest of the ancient and influential church of Alexandria, sprung his doctrine upon the world, occasioning so fierce a controversy in the',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.2',
+          by: 'Uriah Smith',
+          text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 258.4',
+          by: 'Uriah Smith',
+          text: 'The bloody contest which placed him in the chair was decided by the interposition of an Arian king.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: 'and the reason for their overthrow was their adherence to Arianism in opposition to the orthodox Catholic faith.',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 229.1',
+          by: 'S. N. Haskell',
+          text: 'Athanasius, the leader of one faction, was archdeacon, and afterward bishop of Alexandria, and his opponent, Arius, was presbyter in the same city.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: '“The Arians, conscious that their reign had expired, resigned the temple to the Catholics, who rescued their saint from profane hands, performed the holy',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 232.2',
+          by: 'S. N. Haskell',
+          text: '“The Arians deplored the ruin of their church triumphant above a century in Africa; and they were justly provoked by the laws of the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:28',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 159.2',
+          by: 'S. N. Haskell',
+          text: 'Odoacer was by faith an Arian, and his kingdom, that of the Heruli, was the first of the horns, according to Daniel 7:8, to',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'The Heruli, the Vandals, and the Ostrogoths were of the Arian faith and opposed to the bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Arius, a priest of Alexandria, taught from about 318 that the Son of God was created by the Father and not of the same eternal being. The Council of Nicaea condemned him in 325, but his teaching was favored by several emperors and spread to the Goths through the missionary Ulfilas. The Goths, Vandals, Burgundians and Lombards who took the western provinces were Arians, divided by faith from their Catholic subjects. The Catholic Franks' victories and conversions such as the Visigoths' in 589 ended Arianism as a power.",
+    references: [
+      {
+        title: 'Wikipedia, Arianism',
+        url: 'https://en.wikipedia.org/wiki/Arianism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Arius',
+        url: 'https://en.wikipedia.org/wiki/Arius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Arianism',
+        url: 'https://www.britannica.com/topic/Arianism',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'sunday-law-321',
+    name: "Constantine's Sunday law",
+    kind: 'decree',
+    when: {
+      from: {
+        year: 321,
+        era: 'AD',
+        date: '03-07',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 227.1',
+          by: 'S. N. Haskell',
+          text: 'In 312 the edict of Milan granted universal toleration; in 321 the first law for the worship of Sunday was published; in 325 was',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '321',
+          year: {
+            year: 321,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      "On 7 March 321 Constantine ordered that on the venerable day of the sun judges and city people and all crafts should rest, though country people might freely work their fields. The law does not name Christ, and Constantine still honored the sun god, but it made the first day of the week the empire's day of rest. Later laws of Christian emperors and church councils, such as Laodicea about 364, added to the obligation.",
+    references: [
+      {
+        title: 'Wikipedia, Constantine the Great and Christianity',
+        url: 'https://en.wikipedia.org/wiki/Constantine_the_Great_and_Christianity',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Sunday',
+        url: 'https://en.wikipedia.org/wiki/Sunday',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Sunday day of week',
+        url: 'https://www.britannica.com/topic/Sunday-day-of-week',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'sunday-law-321',
+  },
+  {
+    id: 'council-nicaea',
+    name: 'Council of Nicaea',
+    kind: 'council',
+    when: {
+      from: {
+        year: 325,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 127.3',
+          by: 'Uriah Smith',
+          text: 'the Christian church that a general council was called at Nicaea, by the emperor Constantine, A. D. 325, to consider and adjust it.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 325',
+          year: {
+            year: 325,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 404.3',
+          by: 'Uriah Smith',
+          text: 'He legislated for the church, called the Council of Nicaea, and was most prominent in that Council.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:3',
+          symbol: 'The second seal: the red horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 721.3',
+          by: 'Uriah Smith',
+          text: 'And Cyprian, whose writings antedate any extant Greek manuscript (Ante-Nicene Library, Vol. XIII, p. 122), quotes the text as reading, “Blessed are they that do his commandments.”',
+        },
+        prophecy: {
+          verse: 'Revelation 22:13',
+          symbol: 'The river and tree of life',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 226.1',
+          by: 'S. N. Haskell',
+          text: 'same year of his reign in which he convened the Council of Nice, was polluted by the execution, or rather murder, of his eldest',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The first general council of the church met at Nicaea in Asia Minor in 325, called by the emperor Constantine to settle the dispute raised by Arius. About three hundred bishops attended; they condemned Arius and adopted a creed declaring the Son of one substance with the Father, and fixed a common reckoning for Easter. Arius and the bishops who would not sign were banished to Illyria, though the struggle over his teaching went on for the rest of the century.',
+    references: [
+      {
+        title: 'Wikipedia, First Council of Nicaea',
+        url: 'https://en.wikipedia.org/wiki/First_Council_of_Nicaea',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Council of Nicaea Christianity 325',
+        url: 'https://www.britannica.com/event/Council-of-Nicaea-Christianity-325',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'constantinople',
+    name: 'Constantinople',
+    kind: 'place',
+    when: {
+      from: {
+        year: 330,
+        era: 'AD',
+      },
+      to: {
+        year: 1453,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 132.2',
+          by: 'Uriah Smith',
+          text: 'I will therefore have you to repair forthwith to Constantinople, and there to remonstrate, both in my name and your own, against the violent',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 154.6',
+          by: 'Uriah Smith',
+          text: 'The seat of government was removed by Constantine in A. D. 330 to Constantinople.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:9',
+          symbol: 'The little horn that waxed exceeding great',
+          links: ['little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 330',
+          year: {
+            year: 330,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 249.1',
+          by: 'Uriah Smith',
+          text: 'And it hence becomes a noteworthy fact that the seat of empire was removed from Rome to Constantinople by Constantine the Great in that very year.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 252.4',
+          by: 'Uriah Smith',
+          text: 'The removal of the seat of empire to Constantinople was the signal for the downfall of the empire.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:29',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 253.3',
+          by: 'Uriah Smith',
+          text: 'In verse 29, the transfer of empire to Constantinople we understand to be mentioned.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.4',
+          by: 'Uriah Smith',
+          text: 'removal of the seat of empire from 255 Rome to Constantinople, which contributed its measure of influence to the downfall of Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 275.2',
+          by: 'Uriah Smith',
+          text: 'jealousy against France, artfully fostered by the English embassadors at Constantinople, and exasperated that Egypt, so long a semi-dependency of the Ottoman empire, should',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 285.2',
+          by: 'Uriah Smith',
+          text: '“To take every possible means of gaining Constantinople and the Indies (for he who rules there will be the true sovereign of the world)',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 355.3',
+          by: 'Uriah Smith',
+          text: 'and at that time many of them suffered martyrdom in Constantinople and Rome, where the bishops and popes began to exercise the power which',
+        },
+        prophecy: {
+          verse: 'Revelation 2:12',
+          symbol: 'The church of Pergamos',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.5',
+          by: 'Uriah Smith',
+          text: 'Constantius possessed the East, and fixed his residence at Constantinople, the metropolis of the empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.4',
+          by: 'Uriah Smith',
+          text: 'seat of universal empire shall be transferred from Rome to Constantinople; and they basely renounce the right of choosing their master, the only vestige',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 469.5',
+          by: 'Uriah Smith',
+          text: '“Constantinople was besieged, for the first time after the extinction of the Western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 476.2',
+          by: 'Uriah Smith',
+          text: 'constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire; and yet they were not',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 479.5',
+          by: 'Uriah Smith',
+          text: 'They seized upon and held several of the Greek provinces, but still Greek independence was maintained in Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.1',
+          by: 'Uriah Smith',
+          text: 'This period amounts to three hundred ninety-one years and fifteen days, during which Ottoman supremacy was to exist in Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.6',
+          by: 'Uriah Smith',
+          text: 'Some suppose 200,000 twice told is meant, and, following some historians, they find that number of Turkish warriors in the siege of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.1',
+          by: 'Uriah Smith',
+          text: 'Respecting the use of firearms by the Turks in their campaign against Constantinople, Elliott (Horae Apocalypticae, Vol. I, pp. 482-484) thus speaks: —',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 484.2',
+          by: 'Uriah Smith',
+          text: 'It was by means of these agents, — gunpowder, firearms, and cannon, — that Constantinople was finally overcome, and given into the hands of the Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 595.2',
+          by: 'Uriah Smith',
+          text: 'English and American publications on this doctrine have been sent to Holland, Germany, India, Ireland, Constantinople, Rome, and to nearly every missionary station on the globe.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 654.2',
+          by: 'Uriah Smith',
+          text: 'our countryman, the late Commodore Porter, in his Letters from Constantinople and its Environs, Vol. I, p. 44.',
+        },
+        prophecy: {
+          verse: 'Revelation 16:17',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: '538 A. D. Justinian, the emperor, whose seat was at Constantinople, working through the general Belisarius, was the power which overthrew the three kingdoms',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 95.3',
+          by: 'S. N. Haskell',
+          text: 'A church was organized, and for years this church of Rome ranked with the churches of Jerusalem, Constantinople, and others.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:20',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 225.3',
+          by: 'S. N. Haskell',
+          text: 'neglect of their master who resided in the new capital, Constantinople.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:23',
+          symbol: 'The league made with him',
+          links: ['league-158'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 227.2',
+          by: 'S. N. Haskell',
+          text: 'Constantine selected the site of Constantinople with more than human wisdom.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'itself, the northern kingdom, which now had its seat at Constantinople, was the Catholic faith, as proclaimed at Nice.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.2',
+          by: 'S. N. Haskell',
+          text: 'The seat of the pagan Roman government was removed to Constantinople, MarginEzra 7:11-26.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 245.3',
+          by: 'S. N. Haskell',
+          text: 'From the founding of Constantinople by Constantine in 330, the power which held that city had maintained control of the Mediterranean, for Constantinople is',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 246.1',
+          by: 'S. N. Haskell',
+          text: 'In 1453, however, Constantinople was captured, and has since remained in the hands of the Turks, the boldest advocates of the doctrine of Mohammed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 247.3',
+          by: 'S. N. Haskell',
+          text: 'The time will come when he will remove from Constantinople, and take up his abode in Palestine; that is, plant his tabernacle between the Mediterranean and Red Seas.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 251.1',
+          by: 'S. N. Haskell',
+          text: 'struggle between the north and the south, and pointed to Constantinople as the seat of contention in the last days.',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 53.2',
+          by: 'S. N. Haskell',
+          text: 'Constantinople, Jerusalem, Ephesus and Alexandria,-all contended for supremacy, but Rome, the seat of the dragon, was finally the acknowledged head of the Christian church.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:11',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 149.1',
+          by: 'S. N. Haskell',
+          text: 'In the days of Constantine the empire was divided, Rome being the western capital, and Constantinople the eastern.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 161.2',
+          by: 'S. N. Haskell',
+          text: 'eastern third of the world, and which finally centered about Constantinople, the capital of the Eastern Empire, show, with equal clearness, the wonderful foresight',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 169.2',
+          by: 'S. N. Haskell',
+          text: 'The failure of the Arabs to capture Constantinople during these years was due to the absence of a centralized government; for the Saracens were',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'Constantinople had numerous emperors, but the Greek government grew weaker, and the time of its destruction was stealthily approaching.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'the Greek emperor, and the princess left her home in Constantinople to live in the harem of the Turk.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 176.2',
+          by: 'S. N. Haskell',
+          text: 'There are four great waymarks in the world’s history connected with Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'Constantine removed his capital from Rome to Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 304.3',
+          by: 'S. N. Haskell',
+          text: 'Constantinople was for some time a rival of the rising queen; she, too, was seated upon seven hills; but finally, the rise of Mohammedanism',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 3.3',
+          by: 'James White',
+          text: 'from the woody shores of Dalmatia, to the walls of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon, Vol. 5, p',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 13.2',
+          by: 'James White',
+          text: 'The fleet that sailed from Constantinople to Carthage, consisted of eleven hundred and thirteen ships, and the number of soldiers and mariners exceeded one hundred thousand men.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 24.1',
+          by: 'James White',
+          text: 'to the shores of Africa, and transforming Carthage into another Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.3',
+          by: 'James White',
+          text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 42.3',
+          by: 'James White',
+          text: 'constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were not',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 48.2',
+          by: 'James White',
+          text: 'nothing; they “must go to the heads of religion at Constantinople,” that is, the Sultan.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 51.3',
+          by: 'James White',
+          text: 'This period amounts to three hundred and ninety-one years and fifteen days; during which Ottoman supremacy was to exist in Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 52.3',
+          by: 'James White',
+          text: 'Some suppose 200.000 twice told is meant, and then following some historians, find that number of Turkish warriors in the siege of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 53.1',
+          by: 'James White',
+          text: 'the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the more destructive implements',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: 'or stone of sufficient size to batter the walls of Constantinople?”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 134.4',
+          by: 'Josiah Litch',
+          text: 'from the woody shores of Dalmatia, to the walls of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon, vol. V',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 144.2',
+          by: 'Josiah Litch',
+          text: 'The fleet that sailed from Constantinople to Carthage, consisted of eleven hundred and thirteen ships, and the number of soldiers and mariners exceeded one hundred thousand men.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 155.1',
+          by: 'Josiah Litch',
+          text: 'to the shores of Africa, and transforming Carthage into another Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 162.3',
+          by: 'Josiah Litch',
+          text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 173.3',
+          by: 'Josiah Litch',
+          text: 'constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire, which yet they were not',
+        },
+        prophecy: {
+          verse: 'Revelation 8:5',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 179.4',
+          by: 'Josiah Litch',
+          text: 'they “must 180 go to the heads of religion at Constantinople,” that is the Sultan.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.1',
+          by: 'Josiah Litch',
+          text: 'This period amounts to three hundred and ninety-one years and fifteen days; during which Ottoman supremacy was to exist in Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.5',
+          by: 'Josiah Litch',
+          text: 'Some suppose 200,000 twice told is meant, and then following some historians, find that number of Turkish warriors in the siege of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:16',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 184.3',
+          by: 'Josiah Litch',
+          text: 'the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the more destructive implements',
+        },
+        prophecy: {
+          verse: 'Revelation 8:17',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: 'or stone of sufficient size to batter the walls of Constantinople?”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Daubuz',
+      },
+    ],
+    context:
+      'Constantinople was founded by Constantine on the site of Byzantium on the Bosporus and dedicated in 330 as the new capital of the Roman empire. For over a thousand years it was the capital of the eastern Roman, or Byzantine, empire and the largest and richest Christian city, defended by its land and sea walls. The Crusaders sacked it in 1204, and the Ottoman Turks took it in 1453 and made it their capital, Istanbul, which it remained until 1923.',
+    references: [
+      {
+        title: 'Wikipedia, Constantinople',
+        url: 'https://en.wikipedia.org/wiki/Constantinople',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Istanbul',
+        url: 'https://www.britannica.com/place/Istanbul',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'seat-of-empire-330',
+    name: 'The seat of empire moved to Constantinople',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 330,
+        era: 'AD',
+        date: '05-11',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 127.1',
+          by: 'Uriah Smith',
+          text: 'It was the seat of empire, the capital of the nations.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 249.1',
+          by: 'Uriah Smith',
+          text: 'And it hence becomes a noteworthy fact that the seat of empire was removed from Rome to Constantinople by Constantine the Great in that very year.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 252.4',
+          by: 'Uriah Smith',
+          text: 'The removal of the seat of empire to Constantinople was the signal for the downfall of the empire.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:29',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.4',
+          by: 'Uriah Smith',
+          text: 'pagan and all other opposing religions, it would signify the removal of the seat of empire from 255 Rome to Constantinople, which contributed its',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.2',
+          by: 'Uriah Smith',
+          text: 'But although the four angels were thus loosed by the voluntary submission of the Greeks, yet another doom awaited the seat of empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.2',
+          by: 'S. N. Haskell',
+          text: 'The seat of the pagan Roman government was removed to Constantinople, MarginEzra 7:11-26.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 1.2',
+          by: 'James White',
+          text: 'The first decisive step in the downfall of Rome, was the removal of the seat of empire from the west to the east.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 28.2',
+          by: 'James White',
+          text: 'the emperor of which, after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 51.4',
+          by: 'James White',
+          text: 'But, although the four angels were thus loosed by the voluntary submission of the Greeks, yet another doom awaited the seat of empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 132.2',
+          by: 'Josiah Litch',
+          text: 'The first decisive step, as has been already remarked, in the downfall of Rome, was the removal of the seat of empire from the west to the east.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.1',
+          by: 'Josiah Litch',
+          text: 'the emperor of which, after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.2',
+          by: 'Josiah Litch',
+          text: 'But, although the four angels were thus loosed by the voluntary submission of the Greeks, yet another doom awaited the seat of empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'On 11 May 330 Constantine dedicated his new city on the Bosporus as the capital of the empire, moving the court and building a senate house there. Rome kept its senate and the bishop of Rome his see, but the emperors no longer lived there. Writers on prophecy took the move as the step that left the city of Rome to the bishops, and the empire divided into East and West after 395.',
+    references: [
+      {
+        title: 'Wikipedia, Constantinople',
+        url: 'https://en.wikipedia.org/wiki/Constantinople',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Constantine the Great',
+        url: 'https://en.wikipedia.org/wiki/Constantine_the_Great',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'constantinople-330',
+  },
+  {
+    id: 'constantius-ii',
+    name: 'Constantius II and Constans',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 337,
+        era: 'AD',
+      },
+      to: {
+        year: 361,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 252.4',
+          by: 'Uriah Smith',
+          text: 'On the death of Constantine, the Roman empire was divided into three parts, between his three sons, Constantius, Constantine II, and Constans.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:29',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.5',
+          by: 'Uriah Smith',
+          text: 'This division of the Roman kingdom 458 was made at the death of Constantine, between his three sons, Constantius, Constantine II, and Constans.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "On Constantine's death in 337 his three sons divided the empire. Constantine II was killed fighting his brother Constans in 340, and Constans was overthrown by the usurper Magnentius in 350, leaving Constantius II sole emperor from 353 to 361. Constantius favoured the Arian party, exiling Athanasius and pressing councils to adopt creeds that avoided the Nicene term. He died marching against his cousin Julian.",
+    references: [
+      {
+        title: 'Wikipedia, Constantius II',
+        url: 'https://en.wikipedia.org/wiki/Constantius_II',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Constans',
+        url: 'https://en.wikipedia.org/wiki/Constans',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'barbarian-kingdoms',
+    name: 'The ten kingdoms of western Rome',
+    kind: 'power',
+    when: {
+      from: {
+        year: 351,
+        era: 'AD',
+      },
+      to: {
+        year: 483,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.5',
+          by: 'Uriah Smith',
+          text: 'Rome, before its division into ten kingdoms, lost that iron tenacity which it possessed to a superlative degree during the first centuries of its career.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 66.2',
+          by: 'Uriah Smith',
+          text: 'But the ten kingdoms did not become one.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:43',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 69.2',
+          by: 'Uriah Smith',
+          text: 'this side of the division of the Roman empire into ten kingdoms; which division was accomplished, as already noticed, between 351 and 483.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:44',
+          symbol: 'The stone cut out without hands',
+          links: ['stone-kingdom'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'As already noticed in chapter 2, Rome was divided into ten kingdoms, enumerated as follows: The Huns, the Ostrogoths, the Visigoths, the Franks, the',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 125.2',
+          by: 'Uriah Smith',
+          text: 'The rise of the ten horns, or the division of Rome into ten kingdoms, between the years A. D. 351 and 483, has already been noticed.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:21',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 351',
+          year: {
+            year: 351,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 126.3',
+          by: 'Uriah Smith',
+          text: 'Perhaps enough has already been said respecting the fourth beast (Rome) and the ten horns, or ten kingdoms, which arose therefrom.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 454.3',
+          by: 'Uriah Smith',
+          text: 'the breaking up of the old Roman empire into its ten divisions, of which, in the first four trumpets, we have a description.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 504.2',
+          by: 'Uriah Smith',
+          text: 'strength unto the [papal] beast;” or is one of the ten kingdoms that arose out of the Western empire of Rome, as indicated by',
+        },
+        prophecy: {
+          verse: 'Revelation 11:13',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 533.2',
+          by: 'Uriah Smith',
+          text: 'Rome, with the ten kingdoms into which it was divided, as represented by the ten toes of the image, the ten horns of the',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 660.2',
+          by: 'Uriah Smith',
+          text: 'The Ten Horns. — On this subject, see remarks on Daniel 7:8, where they are shown to represent the ten kingdoms 661 that arose out of the Roman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:12',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 737.4',
+          by: 'Uriah Smith',
+          text: 'The ten kingdoms which arose out of the old Roman empire, are symbolized by the ten horns on the fourth beast of Daniel 7.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.1',
+          by: 'S. N. Haskell',
+          text: 'It is the period during which the little horn, that plucked up three of the ten divisions of the Roman empire, should bear sway.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 159.2',
+          by: 'S. N. Haskell',
+          text: 'Rome was now broken into fragments, and the ten divisions presented to the prophet Daniel were each given power.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 228.1',
+          by: 'S. N. Haskell',
+          text: 'The pagan Roman Empire was broken into ten divisions as described in the MarginRuth 4:2.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.2',
+          by: 'S. N. Haskell',
+          text: 'These are the ten divisions of the Roman Empire, prophesied of in the eighth chapter of Revelation, and symbolized by the mixture of iron',
+        },
+        prophecy: {
+          verse: 'Revelation 17:10',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+    ],
+    context:
+      'Between the late fourth and the late fifth century the western Roman empire was overrun by Germanic and other peoples who set up their own kingdoms on its soil. Writers on prophecy from the 1700s on listed ten such kingdoms to match the ten horns and toes, the lists varying; Smith follows a list of Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons and Lombards, placing the division between 351 and 483. Historians date the main settlements from the Gothic crossing of the Danube in 376 to the end of the western emperors in 476. From these kingdoms grew the nations of western Europe.',
+    references: [
+      {
+        title: 'Wikipedia, Migration Period',
+        url: 'https://en.wikipedia.org/wiki/Migration_Period',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Migration Period',
+        url: 'https://www.britannica.com/event/Migration-Period',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'ten-kingdoms-483',
+  },
+  {
+    id: 'stilicho',
+    name: 'Stilicho',
+    kind: 'person',
+    when: {
+      from: {
+        year: 359,
+        era: 'AD',
+      },
+      to: {
+        year: 408,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 6.1',
+          by: 'James White',
+          text: '“When Stilicho seemed to abandon his sovereign in the unguarded palace of Milan, he had probably calculated the term of his absence, the distance',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 137.1',
+          by: 'Josiah Litch',
+          text: '“When Stilicho seemed to abandon his sovereign in the unguarded palace of Milan, he had probably calculated the term of his absence, the distance',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+    ],
+    context:
+      "Flavius Stilicho, a general of Vandal descent, governed the western empire for the boy emperor Honorius after 395. He fought Alaric to a standstill at Pollentia in 402 and Verona in 403, and destroyed Radagaisus's horde at Faesulae in 406. Suspected of plotting with Alaric, he was executed at Honorius's order in 408, leaving Italy without a defender.",
+    references: [
+      {
+        title: 'Wikipedia, Stilicho',
+        url: 'https://en.wikipedia.org/wiki/Stilicho',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Flavius Stilicho',
+        url: 'https://www.britannica.com/biography/Flavius-Stilicho',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'julian',
+    name: 'Julian the Apostate',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 361,
+        era: 'AD',
+      },
+      to: {
+        year: 363,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 127.1',
+          by: 'Uriah Smith',
+          text: '“All the inhabitants of the earth belong to her,” said Julian; and Claudian declared her to be “the fountain of laws.”',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+    ],
+    context:
+      'Julian, nephew of Constantine, was raised a Christian but turned to the old gods. Proclaimed emperor by his troops in Gaul in 360, he became sole ruler in 361 and tried to restore pagan worship, removing Christian privileges and even planning to rebuild the Jewish temple at Jerusalem. He was killed on campaign against Persia in 363, and the attempt to revive paganism died with him.',
+    references: [
+      {
+        title: 'Wikipedia, Julian (emperor)',
+        url: 'https://en.wikipedia.org/wiki/Julian_(emperor)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Julian Roman emperor',
+        url: 'https://www.britannica.com/biography/Julian-Roman-emperor',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'alaric',
+    name: 'Alaric',
+    kind: 'person',
+    when: {
+      from: {
+        year: 370,
+        era: 'AD',
+      },
+      to: {
+        year: 410,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.2',
+          by: 'Uriah Smith',
+          text: 'The first conqueror of Rome, Alaric, and the first conqueror of Africa, Genseric, were Arians.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 455.5',
+          by: 'Uriah Smith',
+          text: 'The first sore and heavy judgment which fell on Western Rome in its downward course, was the war with the Goths under Alaric, who opened the way for later inroads.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 458.1',
+          by: 'Uriah Smith',
+          text: 'first trumpet refers to the ravages of the Goths under Alaric, in this we naturally look for the next succeeding act of invasion which',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 466.1',
+          by: 'Uriah Smith',
+          text: 'but prematurely pronounced on the first taking of Rome by Alaric, — might be considered as at length accomplished: ‘Clarissimum terrarum lumen extinctum est,’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'In the year 395, the Goths, with their renowned leader, Alaric, invaded the Eastern Roman Empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 157.2',
+          by: 'S. N. Haskell',
+          text: 'A Roman, Attalus, was seated on the throne by Alaric, the Goth, and recognized as sovereign by the rightful heir to the throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 3.1',
+          by: 'James White',
+          text: 'The first sore and heavy judgment which fell on western Rome in its downward course, was the war with the Goths under Alaric, styled by himself, “the scourge of God.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 15.1',
+          by: 'James White',
+          text: 'by Gibbon, and associated in equal rank with those of Alaric and Genseric, in the decline and fall of the Roman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 134.2',
+          by: 'Josiah Litch',
+          text: 'The first sore and heavy judgment which fell on western Rome in its downward course, was the war with the Goths under Alaric, styled by himself “the scourge of God.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 146.2',
+          by: 'Josiah Litch',
+          text: 'by Gibbon, and associated in equal rank with those of Alaric and Genseric, in the decline and fall of the Roman empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'Alaric was the leader, and from 395 the king, of the Visigoths. After the death of Theodosius he ravaged Greece in 395-396 and twice invaded Italy, in 401-403 and from 408, held back for a time by the general Stilicho. When the emperor Honorius, safe in Ravenna, would not grant his demands, he besieged Rome three times and on 24 August 410 his Goths entered and sacked it for three days. He died later that year in southern Italy and was buried, legend says, under the bed of the river Busento.',
+    references: [
+      {
+        title: 'Wikipedia, Alaric I',
+        url: 'https://en.wikipedia.org/wiki/Alaric_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Alaric',
+        url: 'https://www.britannica.com/biography/Alaric',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'alaric-410',
+  },
+  {
+    id: 'huns',
+    name: 'Huns',
+    kind: 'power',
+    when: {
+      from: {
+        year: 370,
+        era: 'AD',
+      },
+      to: {
+        year: 469,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'respect to the time of their establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'Rome was divided into ten kingdoms, enumerated as follows: The Huns, the Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 135.4',
+          by: 'Uriah Smith',
+          text: 'that he put the Allemanni in place 136 of the Huns, and the Bavarians in place of the Lombards, a variation which can be',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 257.1',
+          by: 'Uriah Smith',
+          text: 'by the success of Vitalian, who, with an army of Huns and Bulgarians, for the most part idolaters, declared himself the champion of the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 461.3',
+          by: 'Uriah Smith',
+          text: 'he carried on at the head of his hordes of Huns.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 737.4',
+          by: 'Uriah Smith',
+          text: 'Some name the Huns as one of these divisions, others put the Alemanni in place of the Huns.',
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.2',
+          by: 'S. N. Haskell',
+          text: 'hundred years previous to the final downfall of Rome, the Huns, one of the wildest of the Scythian tribes, had pressed upon the empire',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 156.1',
+          by: 'S. N. Haskell',
+          text: '157 by the Visigoths, and the Huns retreated to northern Italy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the Franks, were by that time, or a few years',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 16.1',
+          by: 'James White',
+          text: 'world, prevented their designs, by exciting the king of the Huns (Attila) to invade the eastern empire: and a trifling incident soon became the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 24.1',
+          by: 'James White',
+          text: 'after the waters were made bitter, and when hordes of Huns mingled with other savages in the northern regions of Italy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 147.2',
+          by: 'Josiah Litch',
+          text: 'world, prevented their designs, by exciting the king of the Huns (Attila) to invade the eastern empire: and a trifling incident soon became the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 155.1',
+          by: 'Josiah Litch',
+          text: 'after the waters were made bitter, and when hordes of Huns mingled with other savages in the northern regions of Italy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Huns were nomadic horsemen from the steppes of Central Asia who appeared north of the Black Sea about 370, crushing the Alans and Ostrogoths and driving the Visigoths into the Roman empire. Under Attila in the 440s they ruled a great empire from the Rhine to the steppe, plundering the Balkans, Gaul and Italy. After Attila's death in 453 their subject peoples rose against his sons and the Hunnic empire broke up within a few years.",
+    references: [
+      {
+        title: 'Wikipedia, Huns',
+        url: 'https://en.wikipedia.org/wiki/Huns',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Hun people',
+        url: 'https://www.britannica.com/topic/Hun-people',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'ostrogoths',
+    name: 'Ostrogoths',
+    kind: 'power',
+    when: {
+      from: {
+        year: 370,
+        era: 'AD',
+      },
+      to: {
+        year: 553,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'to the time of their establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'divided into ten kingdoms, enumerated as follows: The Huns, the Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.4',
+          by: 'Uriah Smith',
+          text: 'The three horns plucked up before it were the Heruli, the Ostrogoths, and the Vandals.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:8',
+          symbol: 'The little horn and the three horns plucked up',
+          links: ['little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 129.2',
+          by: 'Uriah Smith',
+          text: 'before the papacy, were the Heruli, the Vandals, and the Ostrogoths; and this position rests upon the following statements of historians.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 261.2',
+          by: 'Uriah Smith',
+          text: 'into effect; for Rome and Italy were held by the Ostrogoths, who were Arians in faith, and strongly opposed to the religion of Justinian',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 464.2',
+          by: 'Uriah Smith',
+          text: '“A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by right of conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: 'the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian, the emperor, whose seat was at Constantinople, working',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        dated: {
+          words: '538 A. D.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandals, who settled in Africa, were among the followers of Arius, and so also were the Heruli and Ostrogoths who settled in Italy.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'The ten tribes, namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'The Heruli, the Vandals, and the Ostrogoths were of the Arian faith and opposed to the bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 27.1',
+          by: 'James White',
+          text: '“A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by the right of conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 158.1',
+          by: 'Josiah Litch',
+          text: '“A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by the right of conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Ostrogoths, the eastern Goths, lived north of the Black Sea until the Huns subdued them about 370. After Attila's empire fell they settled in the Balkans, and in 488 their king Theodoric, sent by the eastern emperor Zeno, invaded Italy and overthrew Odoacer. Theodoric's Arian kingdom of Italy flourished, but under Justinian the general Belisarius took Rome in 536, beat off their siege of it in 538, and by 553 the Ostrogothic kingdom was destroyed.",
+    references: [
+      {
+        title: 'Wikipedia, Ostrogoths',
+        url: 'https://en.wikipedia.org/wiki/Ostrogoths',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Ostrogoth',
+        url: 'https://www.britannica.com/topic/Ostrogoth',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'visigoths',
+    name: 'Visigoths',
+    kind: 'power',
+    when: {
+      from: {
+        year: 376,
+        era: 'AD',
+      },
+      to: {
+        year: 711,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'the time of their establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'ten kingdoms, enumerated as follows: The Huns, the Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.3',
+          by: 'Uriah Smith',
+          text: 'Between that time and A. D. 508, by alliances, capitulations, and conquests, the Arborici, the Roman garrisons in the West, Brittany, the Burgundians, and the Visigoths, were brought into subjection.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 156.1',
+          by: 'S. N. Haskell',
+          text: '157 by the Visigoths, and the Huns retreated to northern Italy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the Franks, were by',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 5.2',
+          by: 'James White',
+          text: 'custom, on a shield, and solemnly proclaimed king of the Visigoths.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 18.2',
+          by: 'James White',
+          text: 'An alliance was formed between the Romans and Visigoths.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 149.2',
+          by: 'Josiah Litch',
+          text: 'An alliance was formed between the Romans and Visigoths.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Visigoths, the western Goths, crossed the Danube into the Roman empire fleeing the Huns in 376 and destroyed a Roman army at Adrianople in 378. Under Alaric they sacked Rome in 410, and then settled in southern Gaul with their capital at Toulouse. Driven out of Gaul by the Franks in 507, they ruled Spain from Toledo, became Catholic in 589, and fell to the Muslim invasion of 711.',
+    references: [
+      {
+        title: 'Wikipedia, Visigoths',
+        url: 'https://en.wikipedia.org/wiki/Visigoths',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Visigoth',
+        url: 'https://www.britannica.com/topic/Visigoth',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'theodosius-i',
+    name: 'Theodosius I and the division of the empire',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 379,
+        era: 'AD',
+      },
+      to: {
+        year: 395,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.2',
+          by: 'Uriah Smith',
+          text: 'division into ten kingdoms, was divided into two parts, the Western and Eastern empires, corresponding to the two legs of the image; and as',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 455.5',
+          by: 'Uriah Smith',
+          text: 'After the death of Theodosius, the Roman emperor, in January, 395, before the end of the winter, the Goths under Alaric were in arms against the empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'injury, the haughty barbarian sent the ensigns of royalty to Honorius, the real emperor, who was trembling MarginThe lords of the heathen have broken',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'While Honorius, who had experienced the invasion of the Goths, was still nominally the emperor of Rome, the Vandals were making their presence felt in Spain.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.2',
+          by: 'S. N. Haskell',
+          text: 'Theodosius, the emperor of the East, bought peace by paying an annual tribute of three hundred and fifty pounds of gold, and bestowing the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 3.1',
+          by: 'James White',
+          text: 'After the death of Theodosius, the Roman emperor, in January, 395, before the end of the winter, the Goths, under Alaric, were in arms against the empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 16.1',
+          by: 'James White',
+          text: 'were already filled with the military and naval forces of Theodosius.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 134.2',
+          by: 'Josiah Litch',
+          text: 'After the death of Theodosius, the Roman emperor, in January, 395, before the end of the winter, the Goths, under Alaric, were in arms against the empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 147.2',
+          by: 'Josiah Litch',
+          text: 'were already filled with the military and naval forces of Theodosius.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Theodosius I, emperor from 379, settled the Goths within the empire after Adrianople and made Nicene Christianity the state religion, banning pagan sacrifice in 391-392. He was the last emperor to rule both halves of the empire. At his death in Milan in January 395 it was divided between his young sons, Arcadius in the East at Constantinople and Honorius in the West, and was never again united.',
+    references: [
+      {
+        title: 'Wikipedia, Theodosius I',
+        url: 'https://en.wikipedia.org/wiki/Theodosius_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Theodosius I',
+        url: 'https://www.britannica.com/biography/Theodosius-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'vulgate',
+    name: 'The Vulgate',
+    kind: 'other',
+    when: {
+      from: {
+        year: 382,
+        era: 'AD',
+      },
+      to: {
+        year: 405,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 119.4',
+          by: 'Uriah Smith',
+          text: 'Dr. Clarke says that the word “might be translated erected; so the Vulgate, positi sunt [were placed], and so all the versions.”',
+        },
+        prophecy: {
+          verse: 'Daniel 7:9',
+          symbol: 'The judgment and the Son of man',
+          links: [],
+        },
+        cites: 'Clarke',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 192.2',
+          by: 'Uriah Smith',
+          text: 'The idea of cutting off is preserved in the Vulgate, where the phrase is “abbreviatae sunt,” are shortened.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:24',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 215.1',
+          by: 'Uriah Smith',
+          text: 'By the River Hiddekel the Syriac understands the Euphrates; the Vulgate, Greek, and Arabic, the Tigris; hence Wintle concludes that the prophet had this',
+        },
+        prophecy: {
+          verse: 'Daniel 10:4',
+          symbol: "Daniel's last vision opened",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 341.3',
+          by: 'Uriah Smith',
+          text: 'thirty-one others; some editions; the Syriac, Coptic, AEthiopic, Armenian, Slavonic, Vulgate, Arethas, Andreas, and Primasius.',
+        },
+        prophecy: {
+          verse: 'Revelation 1:11',
+          symbol: "John's vision on Patmos",
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Vulgate is the Latin translation of the Bible made chiefly by Jerome, who began revising the Gospels at the request of Pope Damasus in 382 and then translated most of the Old Testament from Hebrew. It slowly replaced the older Latin versions and became the standard Bible of the western church in the Middle Ages. The Council of Trent declared it authentic in 1546.',
+    references: [
+      {
+        title: 'Wikipedia, Vulgate',
+        url: 'https://en.wikipedia.org/wiki/Vulgate',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Vulgate',
+        url: 'https://www.britannica.com/topic/Vulgate',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'vandals',
+    name: 'Vandals',
+    kind: 'power',
+    when: {
+      from: {
+        year: 400,
+        era: 'AD',
+      },
+      to: {
+        year: 534,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'of their establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'follows: The Huns, the Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.4',
+          by: 'Uriah Smith',
+          text: 'The three horns plucked up before it were the Heruli, the Ostrogoths, and the Vandals.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:8',
+          symbol: 'The little horn and the three horns plucked up',
+          links: ['little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 129.2',
+          by: 'Uriah Smith',
+          text: 'horns, plucked up before the papacy, were the Heruli, the Vandals, and the Ostrogoths; and this position rests upon the following statements of historians.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 253.3',
+          by: 'Uriah Smith',
+          text: 'We have but to think of the terrible onslaught of the Vandals upon Rome under the fierce Genseric, to answer readily in the affirmative.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.4',
+          by: 'Uriah Smith',
+          text: 'literally fulfilled; for Rome was sacked by the Goths, and Vandals, and the imperial power of the West ceased through the conquest of Rome',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 458.1',
+          by: 'Uriah Smith',
+          text: 'The next great invasion was that of “the terrible Genseric,” at the head of the Vandals.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.1',
+          by: 'Uriah Smith',
+          text: '“But, in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: 'which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian, the emperor, whose',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandals, who settled in Africa, were among the followers of Arius, and so also were the Heruli and Ostrogoths who settled in Italy.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: 'The Vandal army numbered 160,000 fighting men.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'While Honorius, who had experienced the invasion of the Goths, was still nominally the emperor of Rome, the Vandals were making their presence felt in Spain.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 154.1',
+          by: 'S. N. Haskell',
+          text: 'His vessels were manned with the bravest of the Vandals and Moors, who in the darkness of the night, towed a large number of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 157.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandal king, Genseric, was in the height of his power, and continued to ravage the southern coasts until the final overthrow, about twelve years later.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 157.2',
+          by: 'S. N. Haskell',
+          text: 'The Vandals tormented the government until life was a burden.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'ten tribes, namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the Franks',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'The Heruli, the Vandals, and the Ostrogoths were of the Arian faith and opposed to the bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: 'The Vandals, the Suevi, and the Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 12.2',
+          by: 'James White',
+          text: '“Italy continued to be long afflicted by the incessant depredations of the Vandal pirates.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 24.3',
+          by: 'James White',
+          text: 'It had survived the assaults of Goths and Vandals, and Huns.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: 'The Vandals, the Suevi, and the Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 143.3',
+          by: 'Josiah Litch',
+          text: '“Italy continued to be long afflicted by the incessant depredations of the Vandal pirates.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 155.3',
+          by: 'Josiah Litch',
+          text: 'It had survived the assaults of Goths and Vandals, and Huns.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Vandals were a Germanic people who crossed the Rhine in 406, passed through Gaul into Spain, and in 429 under Genseric crossed to North Africa. They took Carthage in 439, built a fleet that raided the Mediterranean, and sacked Rome in 455. Being Arians they persecuted the Catholic clergy of Africa. Justinian's general Belisarius destroyed their kingdom in 533-534.",
+    references: [
+      {
+        title: 'Wikipedia, Vandals',
+        url: 'https://en.wikipedia.org/wiki/Vandals',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Vandal people',
+        url: 'https://www.britannica.com/topic/Vandal-people',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'ravenna',
+    name: 'Ravenna',
+    kind: 'place',
+    when: {
+      from: {
+        year: 402,
+        era: 'AD',
+      },
+      to: {
+        year: 751,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 128.3',
+          by: 'Uriah Smith',
+          text: 'and Sir Isaac Newton supposes they were the Exarchate of Ravenna, the Lombards, and the Senate and Dukedom of Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.2',
+          by: 'Uriah Smith',
+          text: 'world to a poor dukedom tributary to the Exarch of Ravenna.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 659.3',
+          by: 'Uriah Smith',
+          text: 'years governed Rome under the title of the “Exarch of Ravenna.”',
+        },
+        prophecy: {
+          verse: 'Revelation 17:8',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'and advanced a constantly increasing army to the city of Ravenna, where the pusillanimous emperor had his capital.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.2',
+          by: 'James White',
+          text: 'the north might escape the knowledge of the court of Ravenna, till the dark cloud, which was collected along the coast of the Baltic',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 12.1',
+          by: 'James White',
+          text: 'of the Apennines were felled; the arsenals and manufactories of Ravenna and Misenum were restored, Italy and Gaul vied with each other in liberal',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 24.1',
+          by: 'James White',
+          text: 'And the marshes of Ravenna ceased to be a security, after the waters were made bitter, and when hordes of Huns mingled with other',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.3',
+          by: 'Josiah Litch',
+          text: 'the North might escape the knowledge of the court of Ravenna, till the dark cloud, 139 which was collected along the coast of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 143.2',
+          by: 'Josiah Litch',
+          text: 'of the Appenines were felled; the arsenals and manufactures of Ravenna and Misenum were restored; Italy and Gaul vied with each other in liberal',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 155.1',
+          by: 'Josiah Litch',
+          text: 'And the marshes of Ravenna ceased to be a security, after the waters were made bitter, and when hordes of Huns mingled with other',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Ravenna, a city near the Adriatic coast protected by marshes, became the capital of the western Roman empire in 402 when Honorius moved there from Milan. It was later the capital of Odoacer and of Theodoric's Ostrogothic kingdom, and after Justinian's reconquest the seat of the eastern empire's governor, the exarch, until the Lombards took it in 751. Its mosaics of the fifth and sixth centuries survive.",
+    references: [
+      {
+        title: 'Wikipedia, Ravenna',
+        url: 'https://en.wikipedia.org/wiki/Ravenna',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Ravenna Italy',
+        url: 'https://www.britannica.com/place/Ravenna-Italy',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'radagaisus',
+    name: 'Radagaisus',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 405,
+        era: 'AD',
+      },
+      to: {
+        year: 406,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 131.1',
+          by: 'Uriah Smith',
+          text: 'Machiavelli, in his History of Florence, p. 14, says: “Nearly all the wars which the northern barbarians carried on in Italy, it may be',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Machiavelli',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 737.5',
+          by: 'Uriah Smith',
+          text: 'Machiavelli, the historian of Florence, writing simply as a historian, names the Huns as one of the nations principally concerned in the breaking up of the Roman empire.',
+        },
+        cites: 'Machiavelli',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: 'title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched from the northern extremity of Germany almost to the gates',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: 'title of Khan of the Geougen, another barbarian, the haughty Rhodogast, or Radagaisus, marched from the northern extremities of Germany almost to the gates',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'Radagaisus, a pagan Gothic king, invaded Italy late in 405 with a great host of Goths and other peoples from beyond the Danube and besieged Florence. Stilicho surrounded his army on the hills of Faesulae in 406, starved it into surrender, and had him executed; thousands of his followers were sold as slaves. The next winter Vandals, Alans and Suevi crossed the frozen Rhine into Gaul.',
+    references: [
+      {
+        title: 'Wikipedia, Radagaisus',
+        url: 'https://en.wikipedia.org/wiki/Radagaisus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Radagaisus',
+        url: 'https://www.britannica.com/biography/Radagaisus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'burgundians',
+    name: 'Burgundians',
+    kind: 'power',
+    when: {
+      from: {
+        year: 406,
+        era: 'AD',
+      },
+      to: {
+        year: 534,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.1',
+          by: 'Uriah Smith',
+          text: 'Again he says (p. 547): “The Ostrogoths, the Burgundians, the Suevi, and the Vandals, who had listened to the eloquence of the Latin clergy',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.3',
+          by: 'Uriah Smith',
+          text: 'Between that time and A. D. 508, by alliances, capitulations, and conquests, the Arborici, the Roman garrisons in the West, Brittany, the Burgundians, and the Visigoths, were brought into subjection.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 462.3',
+          by: 'Uriah Smith',
+          text: '“One of his lieutenants chastised and almost exterminated the Burgundians of the Rhine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the Franks, were by that time, or a few years later, settled',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: 'The Vandals, the Suevi, and the Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 22.3',
+          by: 'James White',
+          text: '“‘One of his lieutenants chastised and almost exterminated the Burgundians of the Rhine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: 'The Vandals, the Suevi, and the Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 153.4',
+          by: 'Josiah Litch',
+          text: '“‘One of his lieutenants chastised and almost exterminated the Burgundians of the Rhine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Burgundians were an east Germanic people who settled on the middle Rhine around Worms about 411; the Huns, in Roman service, crushed them there in 437, an event remembered in the Nibelungen legend. The survivors were resettled in Savoy and built a kingdom along the Rhone around Lyon and Geneva, which issued a notable law code. The Franks conquered it in 534, and its name lives on in Burgundy.',
+    references: [
+      {
+        title: 'Wikipedia, Burgundians',
+        url: 'https://en.wikipedia.org/wiki/Burgundians',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Kingdom of the Burgundians',
+        url: 'https://en.wikipedia.org/wiki/Kingdom_of_the_Burgundians',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'rhine-crossing-406',
+    name: 'The crossing of the Rhine',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 406,
+        era: 'AD',
+        date: '12-31',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 8.1',
+          by: 'James White',
+          text: 'The flourishing city of Mentz was surprised and destroyed; and many thousand Christians were inhumanly massacred in the church.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 139.1',
+          by: 'Josiah Litch',
+          text: 'The flourishing city of Mentz was surprised and destroyed; and many thousand Christians were inhumanly massacred in the church.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'On the last day of 406, by the traditional date, a great mass of Vandals, Alans and Suevi crossed the Rhine near Mainz into Gaul, which the Roman frontier armies, stripped to defend Italy, could not hold. They ravaged Gaul for three years and in 409 passed into Spain. The crossing began the permanent settlement of barbarian peoples in the western provinces.',
+    references: [
+      {
+        title: 'Wikipedia, Crossing of the Rhine',
+        url: 'https://en.wikipedia.org/wiki/Crossing_of_the_Rhine',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'suevi',
+    name: 'Suevi',
+    kind: 'power',
+    when: {
+      from: {
+        year: 406,
+        era: 'AD',
+      },
+      to: {
+        year: 585,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'their establishment) as follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'Huns, the Ostrogoths, the Visigoths, the Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.1',
+          by: 'Uriah Smith',
+          text: 'Again he says (p. 547): “The Ostrogoths, the Burgundians, the Suevi, and the Vandals, who had listened to the eloquence of the Latin clergy',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the Franks, were by that time',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: 'The Vandals, the Suevi, and the Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: 'The Vandals, the Suevi, and the Burgundians, formed the strength of this mighty host; but the Alani, who had found a hospitable reception in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'The Suevi or Suebi were Germanic peoples who crossed the Rhine with the Vandals and Alans in 406 and settled in the northwest of Spain, in Galicia, where they founded a kingdom in 409. It was the first barbarian kingdom in the West to strike its own coins and, for a time, to become Catholic. The Visigoths conquered it in 585.',
+    references: [
+      {
+        title: 'Wikipedia, Suebi',
+        url: 'https://en.wikipedia.org/wiki/Suebi',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Kingdom of the Suebi',
+        url: 'https://en.wikipedia.org/wiki/Kingdom_of_the_Suebi',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'theodosius-ii',
+    name: 'Theodosius II',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 408,
+        era: 'AD',
+      },
+      to: {
+        year: 450,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 134.3',
+          by: 'Uriah Smith',
+          text: 'An edict of Theodosius II and of Valentinian III proclaimed the Roman bishop ‘rector of the whole church.’',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+    ],
+    context:
+      'Theodosius II became eastern Roman emperor as a child in 408 and reigned forty-two years, guided by his sister Pulcheria and his ministers. In his reign the great land walls of Constantinople were built, the Theodosian Code of laws was issued in 438, and tribute was paid to Attila to keep the Huns from the city. He died after a riding accident in 450.',
+    references: [
+      {
+        title: 'Wikipedia, Theodosius II',
+        url: 'https://en.wikipedia.org/wiki/Theodosius_II',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'sack-of-rome-410',
+    name: 'The sack of Rome by the Goths',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 410,
+        era: 'AD',
+        date: '08-24',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.1',
+          by: 'Uriah Smith',
+          text: 'And, in the pillage and fire of Rome, the streets of the city were filled with dead bodies; the flames consumed many public and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 466.1',
+          by: 'Uriah Smith',
+          text: 'Apocalyptic figure of the text, but prematurely pronounced on the first taking of Rome by Alaric, — might be considered as at length accomplished',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'On the death of Alaric, in 410, he was succeeded by his brother-in-law, Adolphus, who allied himself with the Romans; he assumed the character',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'The sack of Rome by the Goths had been a terrible calamity; but that by the Vandals, forty-five years later, was still worse.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 9.1',
+          by: 'James White',
+          text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: '410',
+          year: {
+            year: 410,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 140.1',
+          by: 'Josiah Litch',
+          text: 'After this invasion of the empire by Radagaisus, Alaric again returned, invaded Italy in 408, and in 410 he besieged, took, and sacked Rome, and died the same year.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: '410',
+          year: {
+            year: 410,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'On 24 August 410 the Visigoths of Alaric entered Rome through the Salarian Gate and plundered the city for three days, the first time in eight hundred years it had fallen to a foreign enemy. Churches were mostly spared, but the shock throughout the Roman world was immense; Jerome wept in Bethlehem, and Augustine began The City of God in answer to pagans who blamed the Christians. The emperor Honorius stayed safe behind the marshes of Ravenna throughout.',
+    references: [
+      {
+        title: 'Wikipedia, Sack of Rome (410)',
+        url: 'https://en.wikipedia.org/wiki/Sack_of_Rome_(410)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Sack of Rome 410',
+        url: 'https://www.britannica.com/event/Sack-of-Rome-410',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'valentinian-iii',
+    name: 'Valentinian III',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 425,
+        era: 'AD',
+      },
+      to: {
+        year: 455,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 134.3',
+          by: 'Uriah Smith',
+          text: 'An edict of Theodosius II and of Valentinian III proclaimed the Roman bishop ‘rector of the whole church.’',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 23.1',
+          by: 'James White',
+          text: '“‘In the space of twenty years since the death of Valentinian,’ [two years subsequent to the death of Attila,] ‘nine emperors had successively disappeared',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 154.1',
+          by: 'Josiah Litch',
+          text: '‘In the space of twenty years since the death of Valentinian,’ (two years subsequent to the death of Attila,) ‘nine emperors had successively disappeared',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Valentinian III became western emperor as a boy in 425, his mother Galla Placidia ruling for him and his general Aetius holding the empire together. In his reign the Vandals took Africa and Attila invaded Gaul and Italy. In 454 he murdered Aetius with his own hand, and the next year he was killed by Aetius's followers; within weeks Genseric sacked Rome.",
+    references: [
+      {
+        title: 'Wikipedia, Valentinian III',
+        url: 'https://en.wikipedia.org/wiki/Valentinian_III',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'genseric',
+    name: 'Genseric',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 428,
+        era: 'AD',
+      },
+      to: {
+        year: 477,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.2',
+          by: 'Uriah Smith',
+          text: 'The first conqueror of Rome, Alaric, and the first conqueror of Africa, Genseric, were Arians.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 253.3',
+          by: 'Uriah Smith',
+          text: 'We have but to think of the terrible onslaught of the Vandals upon Rome under the fierce Genseric, to answer readily in the affirmative.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 458.1',
+          by: 'Uriah Smith',
+          text: 'The history illustrative of the sounding of the second trumpet evidently relates to the invasion and conquest of Africa, and afterward of Italy, by the terrible Genseric.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.3',
+          by: 'Uriah Smith',
+          text: 'death of Attila, and much less 466 from that of Genseric (who, ere his death, had indeed visited and ravaged the eternal city in',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.1',
+          by: 'S. N. Haskell',
+          text: 'The Vandals were Arians, but Hilderis, the grandson of their chief warrior, the noted Genseric, favored the Catholic faith.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'In 428 the terrible Genseric became MarginThe nations shall see and be confounded at all their might.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        dated: {
+          words: '428',
+          year: {
+            year: 428,
+            era: 'AD',
+          },
+        },
+        cites: 'Appian',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 154.1',
+          by: 'S. N. Haskell',
+          text: 'Genseric asked and obtained a five days’ truce.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.1',
+          by: 'S. N. Haskell',
+          text: 'Genseric was again recognized as the tyrant of the sea.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 11.3',
+          by: 'James White',
+          text: 'It relates to the invasion and conquest of Africa, and afterward of Italy, by 12 the terrible Genseric.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 143.1',
+          by: 'Josiah Litch',
+          text: 'It relates to the invasion and conquest of Africa, and afterward of Italy, by the terrible Genseric.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Genseric, king of the Vandals from 428, led his people from Spain across to Africa in 429, took Carthage in 439 and built a sea power that ruled the western Mediterranean, taking Sicily, Sardinia, Corsica and the Balearics. In 455 he sacked Rome. He defeated the great fleets sent against him in 460 and 468, persecuted the Catholics as an Arian, and died, still undefeated, in 477.',
+    references: [
+      {
+        title: 'Wikipedia, Gaiseric',
+        url: 'https://en.wikipedia.org/wiki/Gaiseric',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Gaiseric',
+        url: 'https://www.britannica.com/biography/Gaiseric',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'attila',
+    name: 'Attila',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 434,
+        era: 'AD',
+      },
+      to: {
+        year: 453,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 460.1',
+          by: 'Uriah Smith',
+          text: 'deserved an equal rank with the names of Alaric and Attila.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 461.3',
+          by: 'Uriah Smith',
+          text: 'has allusion to the desolating wars and furious invasions of Attila against the Roman power, which he carried on at the head of his',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.3',
+          by: 'Uriah Smith',
+          text: 'Some twenty years or more from the death of Attila, and much less 466 from that of Genseric (who, ere his death, had indeed',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 470.2',
+          by: 'Uriah Smith',
+          text: '“It was not, like that designative of Attila, on a single spot that the star fell, but upon the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.2',
+          by: 'S. N. Haskell',
+          text: 'In 433 Attila and his brother became joint rulers of the barbarians, and in a treaty MarginThey make the king glad with their wickedness, and the princes with their lies.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+        dated: {
+          words: '433',
+          year: {
+            year: 433,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 156.1',
+          by: 'S. N. Haskell',
+          text: 'After concluding such a treaty with the emperor of the East, Attila gathered his hordes and marched into Gaul.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 15.1',
+          by: 'James White',
+          text: 'given in the third trumpet, and to the achievements of Attila, the third name mentioned by Gibbon, and associated in equal rank with those',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 32.1',
+          by: 'James White',
+          text: '“It was not, like that designative of Attila, on a single spot that the star fell, but upon the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 146.2',
+          by: 'Josiah Litch',
+          text: 'given in the third trumpet, and to the achievements of Attila, the third name mentioned by Gibbon, and associated in equal rank with those',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 163.3',
+          by: 'Josiah Litch',
+          text: '“It was not, like that designative of Attila, on a single spot that the star fell, but upon the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+    ],
+    context:
+      'Attila ruled the Huns from 434, alone from 445 after killing his brother Bleda, over an empire of many peoples north of the Danube. He ravaged the Balkans and forced heavy tribute from the eastern emperors, invaded Gaul in 451 and was checked at the Catalaunian Plains, then in 452 invaded Italy, destroying Aquileia, before turning back after meeting Pope Leo I. He died in 453 on his wedding night, of a burst blood vessel, and his empire fell apart.',
+    references: [
+      {
+        title: 'Wikipedia, Attila',
+        url: 'https://en.wikipedia.org/wiki/Attila',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Attila',
+        url: 'https://www.britannica.com/biography/Attila',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [
+      {
+        pioneer:
+          "Haskell writes that Attila and his brother became joint rulers in 433; James White's synopsis dates the second trumpet, the Huns under Attila, a. d. 433.",
+        reference: 'Historians date the joint rule of Attila and Bleda from 434.',
+      },
+    ],
+    landmark: 'attila-453',
+  },
+  {
+    id: 'papacy',
+    name: 'The papacy',
+    kind: 'power',
+    when: {
+      from: {
+        year: 440,
+        era: 'AD',
+      },
+      to: {
+        year: 1870,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.6',
+          by: 'Uriah Smith',
+          text: 'Yet such an effort is made by some — by Romanists universally, and by such Protestants as still cling to Romish errors.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.4',
+          by: 'Uriah Smith',
+          text: 'This little horn, as we shall have occasion to notice more fully hereafter, was the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:8',
+          symbol: 'The little horn and the three horns plucked up',
+          links: ['little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 122.1',
+          by: 'Uriah Smith',
+          text: 'the purpose of deliberately decreeing that the occupant of the papal throne, the man of sin, possesses this prerogative of God, and cannot err.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:11',
+          symbol: 'The judgment and the Son of man',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 125.2',
+          by: 'Uriah Smith',
+          text: 'The answer is, Yes; the spiritual kingdom of the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:21',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 126.3',
+          by: 'Uriah Smith',
+          text: 'As stated on verse 8, we find the fulfillment of the prophecy concerning this horn in the rise and work of the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 143.2',
+          by: 'Uriah Smith',
+          text: 'After beholding the dark and desolate picture of papal oppression upon the church, the prophet is permitted once more to turn his eyes upon',
+        },
+        prophecy: {
+          verse: 'Daniel 7:27',
+          symbol: 'The judgment and the kingdom given to the saints',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 153.1',
+          by: 'Uriah Smith',
+          text: 'We answer, Romanists take that view to avoid the application of the prophecy to themselves; and many Protestants follow them, in order to oppose',
+        },
+        prophecy: {
+          verse: 'Daniel 8:9',
+          symbol: 'The little horn that waxed exceeding great',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 157.2',
+          by: 'Uriah Smith',
+          text: 'meant; and by “the transgression of desolation” is meant the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:13',
+          symbol: 'The 2300 days and the sanctuary cleansed',
+          links: ['twenty-three-hundred', '2300-miller', '2300-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 192.2',
+          by: 'Uriah Smith',
+          text: 'version of Daniel (which is the version used in the Vatican copy of the Septuagint, as being the most faithful), it is rendered by',
+        },
+        prophecy: {
+          verse: 'Daniel 9:24',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 201.2',
+          by: 'Uriah Smith',
+          text: 'But it was not established till the time of Pope Eugenius IV, A. D. 1431, who ordered this era to be used in the',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+        dated: {
+          words: 'A. D. 1431',
+          year: {
+            year: 1431,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.2',
+          by: 'Uriah Smith',
+          text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.4',
+          by: 'Uriah Smith',
+          text: 'of the empire who were working in behalf of the papacy against the pagan and all other opposing religions, it would signify the removal',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 262.5',
+          by: 'Uriah Smith',
+          text: 'the holy Scriptures, and think more of the decrees of popes and the decisions of councils than they do of the word of God',
+        },
+        prophecy: {
+          verse: 'Daniel 11:32',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 263.3',
+          by: 'Uriah Smith',
+          text: 'The long period of papal persecution against those who were struggling to maintain the truth and instruct their fellow men in ways of righteousness, is here brought to view.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:33',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 263.5',
+          by: 'Uriah Smith',
+          text: 'In Revelation 12, where this same papal persecution is brought to view, we read that the earth helped the woman by opening her mouth',
+        },
+        prophecy: {
+          verse: 'Daniel 11:34',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 264.2',
+          by: 'Uriah Smith',
+          text: 'The religious state of that kingdom was fluctuating, it being sometimes under Protestant, and sometimes papal jurisdiction, according to the religion of the ruling house.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:35',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 264.4',
+          by: 'Uriah Smith',
+          text: 'The king here introduced cannot denote the same power which was last noticed, namely, the papal power; for the specifications will not hold good if applied to that power.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:36',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 275.1',
+          by: 'Uriah Smith',
+          text: 'The downfall of the papacy, which marked the termination of the 1260 years, and, according to verse 35, showed the commencement of the time',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 284.1',
+          by: 'Uriah Smith',
+          text: 'and Italy was busy with the matter of stripping the pope of his temporal power, and making Rome the capital of the nation.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 296.3',
+          by: 'Uriah Smith',
+          text: 'in the oppression and slaughter of the church by the papal power, is already past; while the time of trouble of Daniel 12:1, is',
+        },
+        prophecy: {
+          verse: 'Daniel 12:1',
+          symbol: 'Michael stands up',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 310.3',
+          by: 'Uriah Smith',
+          text: 'The 1260 years mark the period of papal supremacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 12:5',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 313.2',
+          by: 'Uriah Smith',
+          text: 'the setting up of the abomination of desolation, or the papal power, in 538, and consequently extends to 1828 But while we find nothing',
+        },
+        prophecy: {
+          verse: 'Daniel 12:11',
+          symbol: 'The 1290 and 1335 days',
+          links: ['daniel-twelve', '1290-miller', '1335-miller', '1290-snow', '1335-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 354.5',
+          by: 'Uriah Smith',
+          text: 'to Christianity, A. D. 323, to the establishment of the papacy, A. D. 538.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:12',
+          symbol: 'The church of Pergamos',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 358.5',
+          by: 'Uriah Smith',
+          text: 'been correctly located, terminating with the setting up of the papacy, 359 A. D. 538, the most natural division to be assigned to the',
+        },
+        prophecy: {
+          verse: 'Revelation 2:18',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 405.2',
+          by: 'Uriah Smith',
+          text: 'between the reign of Constantine and the establishment of the papacy in A. D. 538 may be justly noted as the time when the',
+        },
+        prophecy: {
+          verse: 'Revelation 6:5',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 408.2',
+          by: 'Uriah Smith',
+          text: 'It must refer to the time in which the papacy bore its unrebuked, unrestrained, and persecuting rule, commencing about A. D. 538, and extending',
+        },
+        prophecy: {
+          verse: 'Revelation 6:7',
+          symbol: 'The fourth seal: the pale horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 409.3',
+          by: 'Uriah Smith',
+          text: 'Following the period of the papal persecution, the time covered by this seal would commence when the Reformation began to undermine the antichristian papal',
+        },
+        prophecy: {
+          verse: 'Revelation 6:9',
+          symbol: 'The fifth seal: the souls under the altar',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 425.2',
+          by: 'Uriah Smith',
+          text: 'this side of the long and bloody persecution of the papal power.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 442.2',
+          by: 'Uriah Smith',
+          text: 'all Christendom, through the combined influences of paganism and the papacy, have been beguiled into the keeping of the first day.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.2',
+          by: 'Uriah Smith',
+          text: 'was impatient to exalt the saints and martyrs of the Catholic Church on the altars of Diana and Hercules.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 475.1',
+          by: 'Uriah Smith',
+          text: 'These were doubtless a class of monks, or some other division of the Roman Catholic Church.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 476.2',
+          by: 'Uriah Smith',
+          text: 'attacks, grievously to afflict an idolatrous church, of which the pope was the head.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 487.3',
+          by: 'Uriah Smith',
+          text: 'fulfillment in the saint worship and image worship of the Roman Catholic Church; while of murders, sorceries (pretended miracles through the agency of departed',
+        },
+        prophecy: {
+          verse: 'Revelation 9:20',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 489.1',
+          by: 'Uriah Smith',
+          text: 'In Daniel 11, from verse 30, the papal power is brought to view.',
+        },
+        prophecy: {
+          verse: 'Revelation 10:1',
+          symbol: 'The angel with the little book',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 498.2',
+          by: 'Uriah Smith',
+          text: 'holy city forty and two months during the period of papal supremacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:1',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 499.2',
+          by: 'Uriah Smith',
+          text: 'These days are the same as the forty-two months of the preceding verse, and refer to the period of papal triumph.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:3',
+          symbol: 'The holy city trodden and the witnesses 1260 days',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 500.6',
+          by: 'Uriah Smith',
+          text: 'D. 538 as the time of the commencement of the papal supremacy, the forty-two months, being 1260 prophetic days, or years, would bring us',
+        },
+        prophecy: {
+          verse: 'Revelation 11:7',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+        dated: {
+          words: '1260',
+          year: {
+            year: 1260,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 504.2',
+          by: 'Uriah Smith',
+          text: '(See chapter 17:18: “And the woman which thou sawest is that great city which reigneth over the kings [kingdoms] of the earth.”) That city is the papal Roman power.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:13',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 512.2',
+          by: 'Uriah Smith',
+          text: 'the church fled into the wilderness at the time the papacy was established, in 538, where it was nourished by the 513 word of',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 513.2',
+          by: 'Uriah Smith',
+          text: 'of the 1260 years, which marked the end of the papal supremacy in 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:7',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 518.1',
+          by: 'Uriah Smith',
+          text: 'By its false doctrines the papacy had so corrupted all nations as to have control absolutely, for long centuries, of the civil power.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 521.1',
+          by: 'Uriah Smith',
+          text: 'whole brought to view in its two phases, pagan and papal; hence these two symbols have each the seven heads and ten horns.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:1',
+          symbol: 'The beast from the sea',
+          links: ['sea-beast'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 527.3',
+          by: 'Uriah Smith',
+          text: 'The dragon, pagan Rome, and the leopard beast, papal Rome, present before us great organizations standing as the representatives of two great systems of false religion.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 580.1',
+          by: 'Uriah Smith',
+          text: 'the number of the beast, is the title which the pope applies to himself, and allows others to apply to him.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:18',
+          symbol: 'The number of the beast',
+          links: ['sea-beast', 'rome-666'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 590.2',
+          by: 'Uriah Smith',
+          text: 'This message warns against the worship of the beast, which refers, beyond question, to the papal beast.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 646.1',
+          by: 'Uriah Smith',
+          text: 'It is poured upon the seat of the beast, the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 16:10',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 657.2',
+          by: 'Uriah Smith',
+          text: 'That this apostate woman, as presented in this chapter, is a symbol of the Roman Catholic Church, is generally believed by Protestants.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:1',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 659.3',
+          by: 'Uriah Smith',
+          text: '(3) decemvirate; (4) dictatorial; (5) triumvirate; (6) imperial; and (7) papal.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:8',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 661.1',
+          by: 'Uriah Smith',
+          text: 'on verse 12: “The prediction defines the epoch of the papacy by the formation of the ten kingdoms of the Western empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:12',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 662.1',
+          by: 'Uriah Smith',
+          text: 'This chapter has, naturally, more especial reference to the old mother, or Catholic Babylon.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:15',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 663.2',
+          by: 'Uriah Smith',
+          text: 'Babylon is a term which embraces not only the Roman Catholic Church, but religious bodies which have sprung from her, bringing many of her errors and traditions along with them.',
+        },
+        prophecy: {
+          verse: 'Revelation 18:1',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 686.1',
+          by: 'Uriah Smith',
+          text: 'The papacy has long been in the field, and has come to the closing scenes in its career.',
+        },
+        prophecy: {
+          verse: 'Revelation 19:11',
+          symbol: 'The marriage supper and the rider on the white horse',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 738.4',
+          by: 'Uriah Smith',
+          text: 'Having openly preached against the corruptions of the Roman Church, he was displaced, the pope issuing several bulls against him for heresy.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 26.2',
+          by: 'S. N. Haskell',
+          text: 'The papal authorities could not, by the most careful inquiries, find out who had introduced the so-called heresy; and yet the work had been',
+        },
+        prophecy: {
+          verse: 'Daniel 1',
+          symbol: "Daniel's captivity in Babylon",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 41.1',
+          by: 'S. N. Haskell',
+          text: 'We sometimes call it papal; it is likewise Babylonian.',
+        },
+        prophecy: {
+          verse: 'Daniel 3',
+          symbol: 'The golden image on the plain of Dura',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 95.2',
+          by: 'S. N. Haskell',
+          text: 'This power was the little horn known as the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 112.2',
+          by: 'S. N. Haskell',
+          text: 'To John this transfer from paganism to the papacy is represented as a transfer of power from the dragon to the beast.',
+        },
+        prophecy: {
+          verse: 'Daniel 8:12',
+          symbol: 'The daily taken away',
+          links: ['little-horn-rome', 'the-daily'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 113.2',
+          by: 'S. N. Haskell',
+          text: 'daily sacrifice [pagan Rome] and the transgression of desolation [the papacy] to give both the sanctuary and the host to be trodden underfoot?”',
+        },
+        prophecy: {
+          verse: 'Daniel 8:21',
+          symbol: 'The rough goat and its four horns',
+          links: ['goat'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 208.2',
+          by: 'S. N. Haskell',
+          text: 'Although religion was subservient to the state, yet the form of religion in Rome played an important part in its history, especially in the second or papal phase.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'As Constantinople was the representative of this northern division in his day, so later, between 527 and 565, Justinian became champion of the Catholic cause.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: 'Belisarius was hastened in his march toward Carthage by enemies of Gelimer and friends of the Catholic creed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 232.2',
+          by: 'S. N. Haskell',
+          text: 'The loss of life was terrible in those wars for the supremacy of one creed above another, and the path to the papal crown was bloodstained.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:28',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 233.3',
+          by: 'S. N. Haskell',
+          text: 'the fountain of living waters, and 234 time when the papacy was formed, and who was the one who supported it by arms, should',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.1',
+          by: 'S. N. Haskell',
+          text: 'The latter, which witnessed the setting up of the papacy, is the date from which to reckon that other prophetic period, “a time and',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.2',
+          by: 'S. N. Haskell',
+          text: 'The fully developed papacy was not the work of one nor of two years any more than the universal power of Babylon, Medo-Persia, or Greece was an immediate acquisition.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 240.2',
+          by: 'S. N. Haskell',
+          text: 'Truth had been proclaimed within her borders, but again the papacy rose up to do according to his will.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:36',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 245.3',
+          by: 'S. N. Haskell',
+          text: 'About the time that the papacy was growing into a full-fledged monarchy, recognized among nations of the earth, another power had birth.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 250.2',
+          by: 'S. N. Haskell',
+          text: '251 finally blending with the truth in such a manner as to form the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 5',
+          by: 'S. N. Haskell',
+          text: 'the Sea,”227\nThe Law of God as Changed by the Papacy,231\nThe Three Messages,260\n“I Saw a Woman Sit upon a Scarlet Colored Beast,”291',
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 53.2',
+          by: 'S. N. Haskell',
+          text: 'The doctrine of Him who said, “He that is greatest among you shall be your servant,” was reversed, and the papal hierarchy grew apace.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:11',
+          symbol: 'The church of Smyrna',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 62.1',
+          by: 'S. N. Haskell',
+          text: 'Those who established a state religion, replacing paganism by the papacy, were most diligent workers.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:18',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 64.1',
+          by: 'S. N. Haskell',
+          text: 'half a time-the three and one half years of the papal supremacy, the period covered by the message to Thyatira.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 65.1',
+          by: 'S. N. Haskell',
+          text: 'But as there was a day of recompense with Jezebel, so there will be with the oppressive power of the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:21',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 67.1',
+          by: 'S. N. Haskell',
+          text: 'Justification by faith was the doctrine which broke the power of the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:24',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 70.1',
+          by: 'S. N. Haskell',
+          text: 'The period covered by Thyatira was the era of papal persecution.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 75.2',
+          by: 'S. N. Haskell',
+          text: 'itself aloft like a mighty oak, the rootlets of the papacy were planted with the oak, and soon the vine encircled the tree, and',
+        },
+        prophecy: {
+          verse: 'Revelation 3:1',
+          symbol: 'The church of Sardis',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 115.2',
+          by: 'S. N. Haskell',
+          text: 'This was the period when Christianity was replaced by the papacy, and man was exalted as vicegerent of God on earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:6',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 120.1',
+          by: 'S. N. Haskell',
+          text: 'Daniel the prophet” It began with the establishment of the papacy in 538 a. d., and continued twelve hundred and sixty years, or until',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+        dated: {
+          words: '538 a. d.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 159.2',
+          by: 'S. N. Haskell',
+          text: 'Within the next few years every obstacle was cleared away, and the papacy had a clear road to the throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 161.2',
+          by: 'S. N. Haskell',
+          text: 'still controlled affairs; and preceding the setting up of the papacy, the eye of the Infinite One saw those who would give the last',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 195.2',
+          by: 'S. N. Haskell',
+          text: 'The power which trod the people of God under foot for twelve hundred and sixty years was the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 197.2',
+          by: 'S. N. Haskell',
+          text: 'The organization of the order of Jesuits, in reality a papacy of the papacy, sent into the world a body of active workers, shrewd',
+        },
+        prophecy: {
+          verse: 'Revelation 11:4',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 203.1',
+          by: 'S. N. Haskell',
+          text: 'Not only was the reign of papal tyranny at an end, but the power of the monarchy was shaken; and the vast army of',
+        },
+        prophecy: {
+          verse: 'Revelation 11:9',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 214.1',
+          by: 'S. N. Haskell',
+          text: 'the Saviour; and in its modified form, known as the papacy, held the church of God in bondage for twelve hundred and sixty years.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:9',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 217.1',
+          by: 'S. N. Haskell',
+          text: 'The days of papal tyranny and persecution are shown when the “woman” was in the wilderness for twelve hundred and sixty years; and the',
+        },
+        prophecy: {
+          verse: 'Revelation 12',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 220.2',
+          by: 'S. N. Haskell',
+          text: 'The papacy was established at Rome in 538 a. d. for twelve hundred and sixty years,-the “thousand two hundred and three score days” of',
+        },
+        prophecy: {
+          verse: 'Revelation 12:10',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+        dated: {
+          words: '538 a. d.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 228.1',
+          by: 'S. N. Haskell',
+          text: 'This plucking up of three horns to give place to the papacy, the seventh head, is. made clear in the seventh chapter of Daniel.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 230.3',
+          by: 'S. N. Haskell',
+          text: 'Daniel 7:25 [Catholic Trans.]\n Hosea 4:17-19.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:6',
+          symbol: 'The beast from the sea',
+          links: ['sea-beast'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 235.1',
+          by: 'S. N. Haskell',
+          text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 240.1',
+          by: 'S. N. Haskell',
+          text: 'The professed Protestant nation is imitating the papal power of Rome, thus forming the image to the beast.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:12',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 243.2',
+          by: 'S. N. Haskell',
+          text: 'is worn on the insignia of the head of the papal hierarchy, is given, that men may be left without excuse.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:16',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 257.2',
+          by: 'S. N. Haskell',
+          text: 'This is the papacy renewed, the making of an image to the beast.',
+        },
+        prophecy: {
+          verse: 'Revelation 14',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 259.1',
+          by: 'S. N. Haskell',
+          text: 'commandment is the only one of the decalogue that the papacy has really thought to change, and those who in the face of light',
+        },
+        prophecy: {
+          verse: 'Revelation 14:9',
+          symbol: 'The third angel',
+          links: ['third-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 283.2',
+          by: 'S. N. Haskell',
+          text: 'Paganism (the dragon), the papacy (the beast), and fallen Protestantism (the false prophet), join hands.',
+        },
+        prophecy: {
+          verse: 'Revelation 16',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 298.1',
+          by: 'S. N. Haskell',
+          text: 'the empire, it was still the ruling principle; during the papacy, the seventh, it disappeared to all outward appearances, but was nevertheless the controlling',
+        },
+        prophecy: {
+          verse: 'Revelation 17',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 298.2',
+          by: 'S. N. Haskell',
+          text: 'Reformation, when the whore was hated by the horns, the papacy was crushed; but in the last days the principles of paganism as shown',
+        },
+        prophecy: {
+          verse: 'Revelation 17:11',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 300.1',
+          by: 'S. N. Haskell',
+          text: 'with the government of Rome, and was known as the papacy, God called her Babylon the Great, the Mother of Harlots, He showed by',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 1.1',
+          by: 'James White',
+          text: 'The great leading features of Daniel’s visions were the four great governments of antiquity, beginning with the Babylonian, and ending with the Roman, in its papal form.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 10.4',
+          by: 'James White',
+          text: '‘The public devotion of the age was impatient to exalt the saints and martyrs of the Catholic church on the altars of Diana and Hercules.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 29.1',
+          by: 'James White',
+          text: 'images first brought the spiritual and temporal powers of the pope and of the emperor into violent collision; and, by conferring on the pope',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.1',
+          by: 'James White',
+          text: '“We have passed the period, in the political history of the world, when the western empire was extinguished; and the way was thereby opened for the exaltation of the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 42.3',
+          by: 'James White',
+          text: 'attacks, grievously to afflict an idolatrous church, of which the pope was the head.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 132.1',
+          by: 'Josiah Litch',
+          text: 'The great leading features of Daniel’s visions were the four great governments of antiquity, beginning with the Babylonian, and ending with the Roman, in its papal form.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 142.1',
+          by: 'Josiah Litch',
+          text: '‘The public devotion of the age was impatient to exalt the saints and martyrs of the Catholic church on the altars of Diana and Hercules.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.2',
+          by: 'Josiah Litch',
+          text: 'images first brought the spiritual and temporal powers of the pope and of the emperor into violent collision; and, by conferring on the pope',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 162.1',
+          by: 'Josiah Litch',
+          text: '“We have passed the period, in the political history of the world, when the western empire was extinguished; and the way was thereby opened for the exaltation of the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 173.3',
+          by: 'Josiah Litch',
+          text: 'attacks, grievously to afflict an idolatrous church, of which the pope was the head.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:5',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      "The papacy is the office and government of the bishop of Rome as head of the Catholic Church. From Leo I in the 440s the popes claimed authority over the whole church as successors of Peter; as the western empire fell they became the chief power in Rome, and from 756 they ruled the Papal States in central Italy. At its medieval height under Gregory VII and Innocent III the papacy claimed authority over kings. The Reformation took much of northern Europe from it, the French Revolution's armies took the pope prisoner in 1798, and in 1870 the kingdom of Italy took Rome and ended the popes' temporal rule.",
+    references: [
+      {
+        title: 'Wikipedia, Papacy',
+        url: 'https://en.wikipedia.org/wiki/Papacy',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Papal States',
+        url: 'https://en.wikipedia.org/wiki/Papal_States',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, papacy',
+        url: 'https://www.britannica.com/topic/papacy',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'anglo-saxons',
+    name: 'Anglo-Saxons',
+    kind: 'power',
+    when: {
+      from: {
+        year: 450,
+        era: 'AD',
+      },
+      to: {
+        year: 1066,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'follows: The Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'Franks, the Vandals, the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 72.1',
+          by: 'S. N. Haskell',
+          text: 'It was in England that the first Anglo-Saxon branches of Protestantism had birth, and it was because of lack of freedom in the mother',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the Franks, were by that time, or a',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+    ],
+    context:
+      'The Angles, Saxons and Jutes were Germanic peoples from northern Germany and Denmark who settled in Britain from the middle of the fifth century, after the Roman legions had left. They drove the Britons west and set up kingdoms such as Kent, Wessex, Mercia and Northumbria, which were converted to Christianity from 597. Unified into England in the tenth century, their rule ended with the Norman conquest of 1066.',
+    references: [
+      {
+        title: 'Wikipedia, Anglo-Saxons',
+        url: 'https://en.wikipedia.org/wiki/Anglo-Saxons',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Anglo Saxon',
+        url: 'https://www.britannica.com/topic/Anglo-Saxon',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'chalcedon',
+    name: 'Council of Chalcedon',
+    kind: 'council',
+    when: {
+      from: {
+        year: 451,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 257.1',
+          by: 'Uriah Smith',
+          text: 'the satisfaction of the pope, and the establishment of the Council of Chalcedon, an orthodox treaty, reluctantly signed by the dying Anastasius, and more',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'The Council of Chalcedon, near Constantinople, met in 451 under the emperor Marcian and defined that Christ is one person in two natures, divine and human, following the Tome of Pope Leo I. It also gave the see of Constantinople rank next to Rome. The Monophysite churches of Egypt and Syria rejected it, a division that weakened the empire before the Arab conquests.',
+    references: [
+      {
+        title: 'Wikipedia, Council of Chalcedon',
+        url: 'https://en.wikipedia.org/wiki/Council_of_Chalcedon',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Council of Chalcedon',
+        url: 'https://www.britannica.com/event/Council-of-Chalcedon',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'chalons-451',
+    name: 'Battle of the Catalaunian Plains',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 451,
+        era: 'AD',
+        date: '06-20',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 18.2',
+          by: 'James White',
+          text: 'The nations from the Volga to the Atlantic were assembled on the plain of Chalons.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 149.2',
+          by: 'Josiah Litch',
+          text: 'The nations from the Volga to the Atlantic were assembled on the plain of Chalons.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In June 451, in Champagne in Gaul, the Roman general Aetius with the Visigoths under Theodoric I and other allies fought Attila's army in one of the bloodiest battles of the age. The Visigothic king was killed, but Attila was held and withdrew from Gaul. Aetius, the last great general of the West, was murdered by Valentinian III in 454.",
+    references: [
+      {
+        title: 'Wikipedia, Battle of the Catalaunian Plains',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_the_Catalaunian_Plains',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Battle of Chalons',
+        url: 'https://www.britannica.com/event/Battle-of-Chalons',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'italy-452',
+    name: 'Attila invades Italy',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 452,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 518.2',
+          by: 'Uriah Smith',
+          text: 'Tetzel, the indulgence-peddler, swelled and bellowed with wrath, and Pope Leo roared with rage; but all in vain.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 156.1',
+          by: 'S. N. Haskell',
+          text: 'Aquileia, the richest and most populous city of the Adriatic, fell, and the succeeding generation could scarcely discover the ruins, so complete was the overthrow.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 19.2',
+          by: 'James White',
+          text: 'He passed the Alps, invaded Italy, and besieged Aquileia with an innumerable host of barbarians.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 150.2',
+          by: 'Josiah Litch',
+          text: 'He passed the Alps, invaded Italy, and besieged Aquileia with an innumerable 151 host of barbarians.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 452 Attila crossed the Alps into Italy, besieged and destroyed Aquileia, whose people fled to the lagoons where Venice would rise, and took Milan and Pavia. An embassy including Pope Leo I met him by the Mincio, and he withdrew, his army weakened by famine and disease. Later tradition made Leo's persuasion the cause.",
+    references: [
+      {
+        title: 'Wikipedia, Attila',
+        url: 'https://en.wikipedia.org/wiki/Attila',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Aquileia',
+        url: 'https://en.wikipedia.org/wiki/Aquileia',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'sack-of-rome-455',
+    name: 'The Vandals sack Rome',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 455,
+        era: 'AD',
+        date: '06-02',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 151.1',
+          by: 'S. N. Haskell',
+          text: 'The pillage lasted fourteen days and nights; and all that yet remained of public or private wealth, of sacred or profane treasure, was diligently',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Appian',
+      },
+    ],
+    context:
+      'After the murder of Valentinian III in 455, Genseric sailed to Rome, and on 2 June his Vandals entered the city unopposed. Pope Leo I persuaded him to spare the people from slaughter and burning, but for fourteen days the Vandals plundered it thoroughly, carrying off treasures, among them those Titus had taken from Jerusalem, and thousands of captives, including the empress Eudoxia and her daughters. From this sack the word vandalism was later coined.',
+    references: [
+      {
+        title: 'Wikipedia, Sack of Rome (455)',
+        url: 'https://en.wikipedia.org/wiki/Sack_of_Rome_(455)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Sack of Rome 455',
+        url: 'https://www.britannica.com/event/Sack-of-Rome-455',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'genseric-455',
+  },
+  {
+    id: 'majorian-leo',
+    name: 'The fleets against Genseric (Majorian and Leo)',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 460,
+        era: 'AD',
+      },
+      to: {
+        year: 468,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.1',
+          by: 'Uriah Smith',
+          text: 'have reference to the desperate efforts which were made to dispossess Genseric of the sovereignty of the seas, the first by Majorian, the second',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Clarke',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 458.1',
+          by: 'Uriah Smith',
+          text: 'To cope with this sea monarch, the Roman emperor, Majorian, made extensive naval preparations.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.4',
+          by: 'Uriah Smith',
+          text: 'decree, to the emperor, Zeno, the son-in-law and successor of Leo, who had lately been restored, after a short rebellion, to the Byzantine throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 518.2',
+          by: 'Uriah Smith',
+          text: 'Tetzel, the indulgence-peddler, swelled and bellowed with wrath, and Pope Leo roared with rage; but all in vain.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 13.1',
+          by: 'James White',
+          text: 'A last and desperate attempt to dispossess Genseric of the sovereignty of the sea, was made in the year 468, by the emperor of the east.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.2',
+          by: 'James White',
+          text: 'to the emperor Zeno, the son in-law and successor of Leo, who had lately been restored, after a short rebellion, to the Byzantine throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 144.1',
+          by: 'Josiah Litch',
+          text: 'A last and desperate attempt to dispossess Genseric of the sovereignty of the sea, was made in the year 468, by the emperor of the east.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.2',
+          by: 'Josiah Litch',
+          text: 'decree, to the emperor Zeno, the son-in-law and successor of Leo, who had lately been restored, after a short rebellion, to the Byzantine throne.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Two great efforts were made to break the Vandal hold on the sea. The western emperor Majorian gathered a fleet in Spain in 460, but Genseric's agents burned or seized it in the harbor of Cartagena. In 468 the eastern emperor Leo I sent an immense fleet under Basiliscus, at a cost that emptied his treasury, but Genseric's fireships destroyed it off Cape Bon. The Vandals kept Africa and the islands until Justinian.",
+    references: [
+      {
+        title: 'Wikipedia, Majorian',
+        url: 'https://en.wikipedia.org/wiki/Majorian',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Cape Bon (468)',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Cape_Bon_(468)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'zeno',
+    name: 'Zeno, emperor of the East',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 474,
+        era: 'AD',
+      },
+      to: {
+        year: 491,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 132.1',
+          by: 'Uriah Smith',
+          text: 'Meanwhile Zeno, the emperor of the East, and friend of the pope, was anxious to drive Odoacer out of Italy (Machiavelli, p. 6), a',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Machiavelli',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.4',
+          by: 'Uriah Smith',
+          text: 'epistle was addressed, by their unanimous decree, to the emperor, Zeno, the son-in-law and successor of Leo, who had lately been restored, after a',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 158.2',
+          by: 'S. N. Haskell',
+          text: 'Zeno, ruler of the MarginI have set the point of the sword against all their gates, that their heart may faint, and their ruins',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.2',
+          by: 'James White',
+          text: 'epistle was addressed, by their unanimous decree, to the emperor Zeno, the son in-law and successor of Leo, who had lately been restored, after',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.2',
+          by: 'Josiah Litch',
+          text: 'epistle was addressed, by their unanimous decree, to the emperor Zeno, the son-in-law and successor of Leo, who had lately been restored, after a',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Zeno was an Isaurian general who became eastern Roman emperor in 474, was driven out by a revolt and returned in 476. In that year Odoacer, having deposed the last western emperor, sent him the imperial regalia. To rid the Balkans of the Ostrogoths, Zeno sent Theodoric to take Italy from Odoacer in 488. His edict of union, the Henotikon of 482, tried to reconcile the parties over Christ's natures and led to a schism with Rome.",
+    references: [
+      {
+        title: 'Wikipedia, Zeno (emperor)',
+        url: 'https://en.wikipedia.org/wiki/Zeno_(emperor)',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'fall-of-the-west-476',
+    name: 'The end of the western empire',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 476,
+        era: 'AD',
+        date: '09-04',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 60.1',
+          by: 'Uriah Smith',
+          text: 'Roman empire into ten parts was not accomplished previous to A. D. 476; consequently the kingdom of God could not have been set up',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+        dated: {
+          words: 'A. D. 476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 129.3',
+          by: 'Uriah Smith',
+          text: 'He took the throne of Italy, according to Gibbon (Decline and Fall of the Roman 130 Empire, Vol. III, pp. 510, 515), in 476.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: '476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 252.4',
+          by: 'Uriah Smith',
+          text: 'The barbarians of the North now began their incursions, and extended their conquests till the imperial power of the West expired in A. D. 476.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:29',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.2',
+          by: 'Uriah Smith',
+          text: 'Bishop Newton remarks that the last emperor of Western Rome was Momyllus, who in derision was called Augustulus, or the “diminutive Augustus.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 469.5',
+          by: 'Uriah Smith',
+          text: '“Constantinople was besieged, for the first time after the extinction of the Western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.1',
+          by: 'S. N. Haskell',
+          text: 'He lived to see the final extinction of the Roman Empire of the West in 476.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: '476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'The barbarians in 476 left Rome in a divided state.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+        dated: {
+          words: '476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.2',
+          by: 'James White',
+          text: '“‘Extinction of the western empire, A. D. 476 or A. D. 479.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.2',
+          by: 'Josiah Litch',
+          text: '“‘Extinction of the western empire, A. D. 476, or A. D. 479.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 476',
+          year: {
+            year: 476,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'In 475 the general Orestes set his young son Romulus on the western throne, nicknamed Augustulus, the little Augustus. In 476 the barbarian troops in Italy, refused a third of the land, rose under Odoacer, killed Orestes, and on 4 September 476 deposed Romulus, sending him to live in Campania. Odoacer sent the imperial insignia to Constantinople; no emperor reigned in the West after him, and the date is taken as the end of the western Roman empire.',
+    references: [
+      {
+        title: 'Wikipedia, Fall of the Western Roman Empire',
+        url: 'https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Romulus Augustulus',
+        url: 'https://en.wikipedia.org/wiki/Romulus_Augustulus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, fall of Rome',
+        url: 'https://www.britannica.com/event/fall-of-Rome',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'odoacer',
+    name: 'Odoacer',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 476,
+        era: 'AD',
+      },
+      to: {
+        year: 493,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 129.3',
+          by: 'Uriah Smith',
+          text: 'Odoacer, the leader of the Heruli, was the first of the barbarians who reigned over the Romans.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 254.4',
+          by: 'Uriah Smith',
+          text: 'of the West ceased through the conquest of Rome by Odoacer.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.2',
+          by: 'Uriah Smith',
+          text: 'We understand that this trumpet symbolizes the career of Odoacer, the barbarian monarch who was so intimately connected with the downfall of Western Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 158.2',
+          by: 'S. N. Haskell',
+          text: 'was refused, they united their forces under the leadership of Odoacer, the son of a barbarian, who had himself followed the great leader of',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.2',
+          by: 'James White',
+          text: 'But Odoacer resolved to abolish that useless and expensive office; and 26 such is the weight of antique prejudice, that it required some boldness',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.2',
+          by: 'Josiah Litch',
+          text: 'But Odoacer resolved to abolish that useless and expensive office; and such is the weight of antique prejudice, that it required some boldness and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Odoacer was a Germanic officer in the Roman army who led the barbarian troops in Italy in revolt in 476. He deposed the boy emperor Romulus Augustulus, sent the imperial regalia to Constantinople and ruled Italy as king, nominally under the eastern emperor; this is the usual date for the end of the western empire. An Arian, he let the Catholic church be but interfered in the papal election of 483. Theodoric the Ostrogoth defeated him and killed him with his own hand at Ravenna in 493.',
+    references: [
+      {
+        title: 'Wikipedia, Odoacer',
+        url: 'https://en.wikipedia.org/wiki/Odoacer',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Odoacer',
+        url: 'https://www.britannica.com/biography/Odoacer',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'odoacer-476',
+  },
+];

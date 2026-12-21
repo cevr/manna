@@ -1,0 +1,9206 @@
+import type { HistoryRecord } from './schema.ts';
+
+/** The records of history from the barbarian kingdoms to the eve of the Reformation: the papacy, the Saracens and the Turks. */
+export const middleAges: ReadonlyArray<HistoryRecord> = [
+  {
+    id: 'clovis',
+    name: 'Clovis',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 481,
+        era: 'AD',
+      },
+      to: {
+        year: 511,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.3',
+          by: 'Uriah Smith',
+          text: 'Up to the time of the conversion of Clovis, king of France, A. D. 496, the French and other 256 nations of Western Rome',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 496',
+          year: {
+            year: 496,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Clovis, king of the Salian Franks from 481, defeated the last Roman ruler in northern Gaul at Soissons in 486 and the Alemanni about 496. Unlike other Germanic kings he accepted Catholic, not Arian, baptism at Reims, most likely around 496 to 508, winning the bishops of Gaul to his side. In 507 he defeated the Visigoths at Vouillé and took most of southern Gaul. He made Paris his capital and died in 511; the kings of France later bore the title Most Christian King.',
+    references: [
+      {
+        title: 'Wikipedia, Clovis I',
+        url: 'https://en.wikipedia.org/wiki/Clovis_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Clovis I',
+        url: 'https://www.britannica.com/biography/Clovis-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'clovis-496',
+  },
+  {
+    id: 'basilius-483',
+    name: 'Basilius at the papal election of 483',
+    kind: 'decree',
+    when: {
+      from: {
+        year: 483,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 131.4',
+          by: 'Uriah Smith',
+          text: 'When, on the death of Pope Simplicius, A. D. 483, the clergy and people had assembled for the election of a new pope, suddenly',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 483',
+          year: {
+            year: 483,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      "When Pope Simplicius died in 483, Odoacer's praetorian prefect Basilius came to the assembly gathered to choose his successor. He produced a decree said to have been made at Simplicius's request, that no pope be chosen without the king's consent and forbidding the alienation of church lands. Felix III was elected, and a Roman synod under Pope Symmachus in 502 annulled Basilius's decree as a layman's act.",
+    references: [
+      {
+        title: 'Wikipedia, Pope Simplicius',
+        url: 'https://en.wikipedia.org/wiki/Pope_Simplicius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Pope Felix III',
+        url: 'https://en.wikipedia.org/wiki/Pope_Felix_III',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'anastasius-trisagion',
+    name: 'Anastasius and the Trisagion riots',
+    kind: 'other',
+    when: {
+      from: {
+        year: 491,
+        era: 'AD',
+      },
+      to: {
+        year: 518,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 256.3',
+          by: 'Uriah Smith',
+          text: 'He received adulation as the successor of St. Peter, and struck the key-note of papal assumption by presuming to excommunicate the emperor Anastasius.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 37.3',
+          by: 'James White',
+          text: 'war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the sword in one hand and the Koran in the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 168.4',
+          by: 'Josiah Litch',
+          text: 'war, and the church was distracted by the Nestorian and Monophysite sects, Mahomet, with the sword in one hand, and the koran in the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+    ],
+    context:
+      'Anastasius I, eastern emperor from 491 to 518, was an able financier but favored the Monophysites, who held that Christ had one nature. In 512 his order to add to the hymn called the Trisagion the words "who was crucified for us" set off riots in Constantinople, and the aged emperor appeared without his crown in the circus offering to abdicate. The general Vitalian rebelled in the name of the Catholic faith with an army of Huns and Bulgars and three times threatened the city.',
+    references: [
+      {
+        title: 'Wikipedia, Anastasius I Dicorus',
+        url: 'https://en.wikipedia.org/wiki/Anastasius_I_Dicorus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Vitalian (general)',
+        url: 'https://en.wikipedia.org/wiki/Vitalian_(general)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Trisagion',
+        url: 'https://en.wikipedia.org/wiki/Trisagion',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'theodoric',
+    name: 'Theodoric the Great',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 493,
+        era: 'AD',
+      },
+      to: {
+        year: 526,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.2',
+          by: 'Uriah Smith',
+          text: 'Theodoric, the great king of Italy, and hero of the ‘Nibelungen Lied,’ was an Arian.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 464.2',
+          by: 'Uriah Smith',
+          text: '“A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by right of conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 27.1',
+          by: 'James White',
+          text: '“A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by the right of conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 158.1',
+          by: 'Josiah Litch',
+          text: '“A new conqueror of Italy, Theodoric, the Ostrogoth, speedily arose, who unscrupulously assumed the purple, and reigned by the right of conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Theodoric, king of the Ostrogoths, grew up as a hostage at Constantinople. Sent by the emperor Zeno, he invaded Italy in 489 and after a long siege of Ravenna killed Odoacer in 493. As king he kept the Roman administration and senate, with Romans such as Cassiodorus and Boethius serving him, and allowed the Catholics freedom though he was an Arian. He appears in German legend as Dietrich of Bern. His kingdom was destroyed by Justinian's wars after his death in 526.",
+    references: [
+      {
+        title: 'Wikipedia, Theodoric the Great',
+        url: 'https://en.wikipedia.org/wiki/Theodoric_the_Great',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Theodoric king of the Ostrogoths',
+        url: 'https://www.britannica.com/biography/Theodoric-king-of-the-Ostrogoths',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'symmachus-pope',
+    name: 'Pope Symmachus',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 498,
+        era: 'AD',
+      },
+      to: {
+        year: 514,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 136.3',
+          by: 'Uriah Smith',
+          text: 'So St. Jerome quotes from Symmachus.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Jerome',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 207.2',
+          by: 'Uriah Smith',
+          text: 'Vatican copy of the Septuagint, which reads 2400, followed by Symmachus; and some copies noticed by Jerome, 2200, both evidently literal errors in excess',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+        cites: 'Hales',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 256.3',
+          by: 'Uriah Smith',
+          text: 'In 498, Symmachus ascended the pontifical throne as a recent convert from paganism.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      'Symmachus was elected pope in 498 at the same time as his rival Laurentius, and the riots between their factions in Rome lasted years, with Theodoric the Ostrogoth called on to judge. A synod of 502 declared that no one could judge the pope. His supporters forged documents in his defense, the Symmachian forgeries, to support that claim.',
+    references: [
+      {
+        title: 'Wikipedia, Pope Symmachus',
+        url: 'https://en.wikipedia.org/wiki/Pope_Symmachus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Laurentian schism',
+        url: 'https://en.wikipedia.org/wiki/Laurentian_schism',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'arthur',
+    name: 'King Arthur',
+    kind: 'person',
+    when: {
+      from: {
+        year: 500,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 256.2',
+          by: 'Uriah Smith',
+          text: 'In England, Arthur, the first Christian king, founded the Christian worship on the ruins of the pagan.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      'Arthur is the legendary British king who led the defense of Britain against the Saxons around 500. Early Welsh sources mention a war leader of that name and the battle of Mount Badon, but historians are not agreed that he lived. The tales of his court and knights grew from the twelfth century, and older historians such as Rapin treated him as a real Christian king.',
+    references: [
+      {
+        title: 'Wikipedia, King Arthur',
+        url: 'https://en.wikipedia.org/wiki/King_Arthur',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Arthurian legend',
+        url: 'https://www.britannica.com/topic/Arthurian-legend',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'belisarius',
+    name: 'Belisarius',
+    kind: 'person',
+    when: {
+      from: {
+        year: 500,
+        era: 'AD',
+      },
+      to: {
+        year: 565,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 134.2',
+          by: 'Uriah Smith',
+          text: 'that the Catholics everywhere hailed as deliverers the army of Belisarius, the general of Justinian.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 261.2',
+          by: 'Uriah Smith',
+          text: 'The management of the campaign was entrusted to Belisarius.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.1',
+          by: 'Uriah Smith',
+          text: 'The next revolution in Italy was in subjection to Belisarius, the general of Justinian, emperor of the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: 'emperor, whose seat was at Constantinople, working through the general Belisarius, was the power which overthrew the three kingdoms represented by the three horns',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.2',
+          by: 'S. N. Haskell',
+          text: 'The success of Justinian was due to the services, throughout the greater part of his reign, of the celebrated general Belisarius.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: 'A force of Romans, the largest Belisarius could command from the weakened empire, aided by recruits from the east, landed in Africa.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 28.1',
+          by: 'James White',
+          text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the east.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 159.1',
+          by: 'Josiah Litch',
+          text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+    ],
+    context:
+      "Belisarius was Justinian's greatest general. He destroyed the Vandal kingdom in Africa in 533-534, took Sicily and Rome from the Ostrogoths in 536 and held Rome through a siege of over a year until March 538, then took Ravenna in 540. Recalled and sent back with too few men, he fought on in Italy and later saved Constantinople from the Kutrigur Huns in 559. Later legend made him a blinded beggar, a story historians reject.",
+    references: [
+      {
+        title: 'Wikipedia, Belisarius',
+        url: 'https://en.wikipedia.org/wiki/Belisarius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Belisarius',
+        url: 'https://www.britannica.com/biography/Belisarius',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'christian-era',
+    name: 'The Christian era (Anno Domini)',
+    kind: 'other',
+    when: {
+      from: {
+        year: 525,
+        era: 'AD',
+      },
+      to: {
+        year: 742,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.1',
+          by: 'Uriah Smith',
+          text: 'At the opening of the Christian era, this empire took in the whole south of Europe, France, England, the greater part of the Netherlands',
+        },
+        prophecy: {
+          verse: 'Daniel 2:40',
+          symbol: 'The legs of iron',
+          links: ['image-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 69.2',
+          by: 'Uriah Smith',
+          text: 'Daniel 2, was set up at the commencement of the Christian era.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:44',
+          symbol: 'The stone cut out without hands',
+          links: ['stone-kingdom'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 127.1',
+          by: 'Uriah Smith',
+          text: 'they resided; and for the first few centuries of the Christian era, Rome was the largest, richest, and most powerful city in the world.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 197.3',
+          by: 'Uriah Smith',
+          text: 'fall 198 many years short of reaching even to the Christian era; besides, these decrees had reference principally to the restoration of the temple',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 402.2',
+          by: 'Uriah Smith',
+          text: 'The seals denote events of a religious character, and contain the history of the church from the opening of the Christian era to the coming of Christ.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:1',
+          symbol: 'The first seal: the white horse',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 446.2',
+          by: 'Uriah Smith',
+          text: 'far back at least as about the beginning of the Christian era, when these tribes were literally in existence.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:4',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 510.4',
+          by: 'Uriah Smith',
+          text: 'his attempt to destroy the man child, or before the Christian era, may denote a portion of the rulers of the Jewish people.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:4',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 514.4',
+          by: 'Uriah Smith',
+          text: 'and defeat of Satan, taking place this side of the Christian era, and not a great length of time before the church went into',
+        },
+        prophecy: {
+          verse: 'Revelation 12:7',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 224.1',
+          by: 'S. N. Haskell',
+          text: 'The close of the third century of the Christian era found the government of Rome greatly weakened.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 167.1',
+          by: 'S. N. Haskell',
+          text: 'd., the onward progress of the Saracens was checked by Charles Martel, in the battle of Tours, in France, and relinquishing the hope of',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+    ],
+    context:
+      "The Scythian monk Dionysius Exiguus, working in Rome, drew up an Easter table in 525 that numbered the years from the incarnation of Christ instead of from the persecutor Diocletian. Before that, Romans counted by consuls or from the founding of the city (A.U.C.). The Anno Domini count spread slowly, helped by Bede's use of it in the 730s, and the first council known to date itself by it was the Concilium Germanicum called by the Frankish ruler Carloman in 742 or 743. Dionysius placed the birth of Christ a few years too late; Herod died in 4 BC.",
+    references: [
+      {
+        title: 'Wikipedia, Anno Domini',
+        url: 'https://en.wikipedia.org/wiki/Anno_Domini',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Dionysius Exiguus',
+        url: 'https://en.wikipedia.org/wiki/Dionysius_Exiguus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Concilium Germanicum',
+        url: 'https://en.wikipedia.org/wiki/Concilium_Germanicum',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'justinian',
+    name: 'Justinian I',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 527,
+        era: 'AD',
+      },
+      to: {
+        year: 565,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 132.2',
+          by: 'Uriah Smith',
+          text: 'thus addressed him: “If the emperor [Justin, the predecessor of Justinian] does not think fit to revoke the edict which he has lately issued',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 201.2',
+          by: 'Uriah Smith',
+          text: 'and a Roman abbot, who flourished in the reign of Justinian, invented the Christian era.',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 257.1',
+          by: 'Uriah Smith',
+          text: 'dying Anastasius, and more faithfully performed by the uncle of Justinian.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 407.3',
+          by: 'Uriah Smith',
+          text: 'emperors from the days of Constantine until the reign of Justinian, when he gave the same judicial power to the bishop of Rome.” —',
+        },
+        prophecy: {
+          verse: 'Revelation 6:5',
+          symbol: 'The third seal: the black horse',
+          links: ['seven-seals'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 465.1',
+          by: 'Uriah Smith',
+          text: 'The next revolution in Italy was in subjection to Belisarius, the general of Justinian, emperor of the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 546.3',
+          by: 'Uriah Smith',
+          text: 'establishment of papal supremacy, dates from the famous letter of Justinian, which was made effective in A. D. 538, constituting the pope the head',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+        dated: {
+          words: 'A. D. 538',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 94.2',
+          by: 'S. N. Haskell',
+          text: 'Vandals in 534, and the Ostrogoths in 538 A. D. Justinian, the emperor, whose seat was at Constantinople, working through the general Belisarius, was',
+        },
+        prophecy: {
+          verse: 'Daniel 7',
+          symbol: 'The four beasts',
+          links: [],
+        },
+        dated: {
+          words: '538 A. D.',
+          year: {
+            year: 538,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 95.3',
+          by: 'S. N. Haskell',
+          text: 'This was A. D. 538, when the last of the three horns was plucked up and the decree Justinian made in 533 went into effect.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:20',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 230.1',
+          by: 'S. N. Haskell',
+          text: 'As Constantinople was the representative of this northern division in his day, so later, between 527 and 565, Justinian became champion of the Catholic cause.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        dated: {
+          words: '527',
+          year: {
+            year: 527,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 231.2',
+          by: 'S. N. Haskell',
+          text: 'holy rites, and loudly proclaimed the creed of Athanasius and Justinian.”',
+        },
+        prophecy: {
+          verse: 'Daniel 11:25',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 232.2',
+          by: 'S. N. Haskell',
+          text: '233 who remained plotted against the government and the general who represented Justinian.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:28',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 233.3',
+          by: 'S. N. Haskell',
+          text: 'legacy to later times, is the work of this same Justinian.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:30',
+          symbol: 'Rome against the king of the south',
+          links: ['little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 235.2',
+          by: 'S. N. Haskell',
+          text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 229.1',
+          by: 'S. N. Haskell',
+          text: 'laid the foundation of the papacy; but it remained for Justinian to complete the edifice in 533 a. d., by declaring that memorable decree',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+        dated: {
+          words: '533 a. d.',
+          year: {
+            year: 533,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.2',
+          by: 'S. N. Haskell',
+          text: '533, when Justinian published his decree, recognizing the head of the Roman diocese as head of the government of Rome, and a. d.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:10',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 28.1',
+          by: 'James White',
+          text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the east.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.1',
+          by: 'James White',
+          text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 159.1',
+          by: 'Josiah Litch',
+          text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 162.1',
+          by: 'Josiah Litch',
+          text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+        cites: 'Justin',
+      },
+    ],
+    context:
+      'Justinian I, emperor at Constantinople from 527, set out to restore the Roman empire. His generals Belisarius and Narses took Africa from the Vandals in 533-534 and Italy from the Ostrogoths after a war of nearly twenty years. He had Roman law collected in the Code and Digest, built Hagia Sophia, and pressed the church toward unity under imperial and papal authority. His wars and the great plague of 542 left the empire exhausted at his death in 565.',
+    references: [
+      {
+        title: 'Wikipedia, Justinian I',
+        url: 'https://en.wikipedia.org/wiki/Justinian_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Justinian I',
+        url: 'https://www.britannica.com/biography/Justinian-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'justinian-decree-533',
+    name: "Justinian's letter to the pope, 533",
+    kind: 'decree',
+    when: {
+      from: {
+        year: 533,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 141.1',
+          by: 'Uriah Smith',
+          text: 'The edict of the emperor Justinian, dated A. D. 533, made the bishop of Rome the head of all the churches.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        dated: {
+          words: 'A. D. 533',
+          year: {
+            year: 533,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 259.3',
+          by: 'Uriah Smith',
+          text: 'When Justinian was about to commence the Vandal war, A. D. 533, an enterprise of no small magnitude and difficulty, he wished to secure',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        dated: {
+          words: 'A. D. 533',
+          year: {
+            year: 533,
+            era: 'AD',
+          },
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 546.3',
+          by: 'Uriah Smith',
+          text: 'or the establishment of papal supremacy, dates from the famous letter of Justinian, which was made effective in A. D. 538, constituting the pope',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+        cites: 'Justin',
+      },
+    ],
+    context:
+      "In 533 Justinian wrote to Pope John II recognizing the bishop of Rome as head of all the holy churches and asking his support for the emperor's confession of faith against the eastern dissenters. The letter, with the pope's reply, was entered in Justinian's Code in 534. Writers on prophecy read it as the decree that gave the papacy its supremacy, put in force when the Ostrogoths were driven from Rome in 538.",
+    references: [
+      {
+        title: 'Wikipedia, Pope John II',
+        url: 'https://en.wikipedia.org/wiki/Pope_John_II',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Code of Justinian',
+        url: 'https://en.wikipedia.org/wiki/Code_of_Justinian',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'justinian-533',
+  },
+  {
+    id: 'siege-of-rome-538',
+    name: 'Vitiges besieges Rome',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 537,
+        era: 'AD',
+      },
+      to: {
+        year: 538,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 261.2',
+          by: 'Uriah Smith',
+          text: 'On his approach toward Rome, several cities forsook Vitijes, their Gothic and heretical sovereign, and joined the armies of the Catholic emperor.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 276.2',
+          by: 'Uriah Smith',
+          text: 'After a continuance of sixty days, Napoleon raised the siege, sounded, for the first time in his career, the note of retreat, and on',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 536 Belisarius entered Rome for Justinian, and the Ostrogothic king Vitiges besieged him there with a large army from March 537. Belisarius held the city's walls for a year, and in March 538 the Goths, wasted by hunger and disease and threatened by a Roman force behind them, broke camp and withdrew. The war in Italy went on until 553, but the Goths never again ruled Rome for long.",
+    references: [
+      {
+        title: 'Wikipedia, Siege of Rome (537–538)',
+        url: 'https://en.wikipedia.org/wiki/Siege_of_Rome_(537%E2%80%93538)',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Witiges',
+        url: 'https://en.wikipedia.org/wiki/Witiges',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'ostrogoths-538',
+  },
+  {
+    id: 'vigilius',
+    name: 'Pope Vigilius',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 537,
+        era: 'AD',
+      },
+      to: {
+        year: 555,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 262.1',
+          by: 'Uriah Smith',
+          text: 'After solemnly invoking the Holy Ghost, says Gibbon, they elected the deacon Vigilius, who, by a bribe of two hundred pounds of gold, had purchased the honor.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+        cites: 'Gibbon',
+      },
+    ],
+    context:
+      'Vigilius, a Roman deacon, became pope in 537 after Belisarius, on the orders of the empress Theodora, deposed Pope Silverius on a charge of plotting with the Goths. Silverius died in exile. Vigilius was later summoned to Constantinople and held there for years by Justinian, who pressed him to condemn the Three Chapters; he wavered, and died on his way home in 555.',
+    references: [
+      {
+        title: 'Wikipedia, Pope Vigilius',
+        url: 'https://en.wikipedia.org/wiki/Pope_Vigilius',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'roman-senate-ends',
+    name: 'The end of the Roman senate and consulship',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 541,
+        era: 'AD',
+      },
+      to: {
+        year: 603,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 128.3',
+          by: 'Uriah Smith',
+          text: 'they were the Exarchate of Ravenna, the Lombards, and the Senate and Dukedom of Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 233.1',
+          by: 'Uriah Smith',
+          text: 'the young king of Egypt was entrusted by the Roman Senate to M. Emilius Lepidus, who appointed Aristomenes, an old and experienced minister of',
+        },
+        prophecy: {
+          verse: 'Daniel 11:15',
+          symbol: 'The king of the south and the king of the north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 236.2',
+          by: 'Uriah Smith',
+          text: 'who had put his children under the guardianship of the senate and people of Rome, the whole authority of which was now vested in',
+        },
+        prophecy: {
+          verse: 'Daniel 11:17',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 239.2',
+          by: 'Uriah Smith',
+          text: 'to be far away; for, taking his seat in the senate chamber, upon his throne of gold, to receive at the hands of that',
+        },
+        prophecy: {
+          verse: 'Daniel 11:19',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 239.4',
+          by: 'Uriah Smith',
+          text: 'Having subsequently firmly established himself in the empire, the senate conferred upon him the title of Augustus, and the other members of the Triumvirate',
+        },
+        prophecy: {
+          verse: 'Daniel 11:20',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 241.2',
+          by: 'Uriah Smith',
+          text: 'he affected to decline, until repeatedly solicited by the servile senate.”',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 245.2',
+          by: 'Uriah Smith',
+          text: '“The decree of the senate concerning a league of assistance and friendship with the nation of the Jews.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:23',
+          symbol: 'The league made with him',
+          links: ['league-158'],
+        },
+        cites: 'Prideaux',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 258.4',
+          by: 'Uriah Smith',
+          text: 'The senate is so far under his power that on suspicion that the interests of the See of Rome demand it, they excommunicate the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 270.4',
+          by: 'Uriah Smith',
+          text: 'Fall before the august Senate of Freedom, Vail of Reason.’',
+        },
+        prophecy: {
+          verse: 'Daniel 11:38',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 462.4',
+          by: 'Uriah Smith',
+          text: 'The Western emperor with the senate and people of Rome, humbly and fearfully deprecated the wrath of Attila.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.2',
+          by: 'Uriah Smith',
+          text: 'The symbols, sun, moon, and stars — for they are undoubtedly here used as symbols — evidently denote the great luminaries of the Roman government, — its emperors, senators, and consuls.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 545.2',
+          by: 'Uriah Smith',
+          text: 'of Congress, foreign ambassadors, and ex-members of the United States Senate.”',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 659.3',
+          by: 'Uriah Smith',
+          text: 'Kings, consuls, decemvirs, dictators, and triumvirs had passed away in John’s day.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:8',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 81.1',
+          by: 'S. N. Haskell',
+          text: 'stories of trusts, monopolies, and corporations, its bribery in the senate and outside the senate, is the history of Babylon, for Rome was one',
+        },
+        prophecy: {
+          verse: 'Daniel 6',
+          symbol: "Daniel in the lions' den under Darius",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 204.1',
+          by: 'S. N. Haskell',
+          text: 'At the end of two hundred and fifty years the kings were dethroned, and the rule of consuls substituted.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 205.2',
+          by: 'S. N. Haskell',
+          text: 'men who soon played into the hands of the Roman senate.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:15',
+          symbol: 'The king of the south and the king of the north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 212.3',
+          by: 'S. N. Haskell',
+          text: 'He was nearing the pinnacle of earthly fame when he fell, pierced by a score of daggers, in the presence of the senate which he controlled.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:17',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 225.3',
+          by: 'S. N. Haskell',
+          text: 'The dignity of the senate and people of Rome received a fatal blow, and they were thereafter subject alike to the insults or neglect',
+        },
+        prophecy: {
+          verse: 'Daniel 11:23',
+          symbol: 'The league made with him',
+          links: ['league-158'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'The senate yielded without reluctance, and Alaric placed the purple robe of the emperor on Attalus, the prefect of the city.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 155.2',
+          by: 'S. N. Haskell',
+          text: 'There was still a senate at Rome, and it purchased peace of the Huns.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 227.3',
+          by: 'S. N. Haskell',
+          text: '228 began with a king, but the people were able to dethrone the monarch; the wealthy ruled for a time as consuls; but there was discord and weakness.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:2',
+          symbol: 'The beast from the sea',
+          links: ['sea-beast'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 296.1',
+          by: 'S. N. Haskell',
+          text: 'The changes from the rule of a king to the consuls, the tribunes, the decemvirs, and then to the triumvirs, and finally the revolution',
+        },
+        prophecy: {
+          verse: 'Revelation 17',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 20.1',
+          by: 'James White',
+          text: '“‘The western emperor, with the senate and people of Rome, embraced the most salutary resolution of deprecating, by a solemn and suppliant embassy, the wrath of Attila.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 25.2',
+          by: 'James White',
+          text: 'his own disgrace; and he signified his resignation to the senate; and that assembly, in their last act of obedience to a Roman prince',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 60.5',
+          by: 'James White',
+          text: 'Mehemet Ali Pacha, in a note addressed to the foreign consuls, declared that in future he would pay no tribute to 61 the Porte',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 151.1',
+          by: 'Josiah Litch',
+          text: '“‘The western emperor, with the senate and people of Rome, embraced the most salutary resolution of deprecating, by a solemn and suppliant embassy, the wrath of Attila.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 156.2',
+          by: 'Josiah Litch',
+          text: 'his own disgrace; and he signified his resignation to the senate; and that assembly, in their last act of obedience to a Roman prince',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 192.4',
+          by: 'Josiah Litch',
+          text: 'Mehemet Ali Pacha, in a note addressed to the foreign consuls, declared that in future he would pay no tribute to the Porte, and',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "After the Gothic wars, during which Rome changed hands several times and was nearly emptied, the eunuch general Narses defeated the Goths in 552 and governed Italy. The consulship, held for over a thousand years, was last given to a private man, Basilius, in 541, and the senate disappears from the record after 603. Writers on prophecy read the extinction of emperors, consuls and senate as the darkening of Rome's sun, moon and stars.",
+    references: [
+      {
+        title: 'Wikipedia, Roman Senate',
+        url: 'https://en.wikipedia.org/wiki/Roman_Senate',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Narses',
+        url: 'https://en.wikipedia.org/wiki/Narses',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Roman consul',
+        url: 'https://en.wikipedia.org/wiki/Roman_consul',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'bavarians',
+    name: 'Bavarians',
+    kind: 'power',
+    when: {
+      from: {
+        year: 550,
+        era: 'AD',
+      },
+      to: {
+        year: 788,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 135.4',
+          by: 'Uriah Smith',
+          text: 'the Allemanni in place 136 of the Huns, and the Bavarians in place of the Lombards, a variation which can be easily accounted for.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+    ],
+    context:
+      'The Bavarians, the Baiuvarii, appear in the sixth century as a people settled between the Alps and the Danube, formed from several Germanic groups. Ruled by dukes of the Agilolfing family under Frankish overlordship, they kept their own laws and became Catholic. Charlemagne deposed their last independent duke, Tassilo III, in 788.',
+    references: [
+      {
+        title: 'Wikipedia, Bavarii',
+        url: 'https://en.wikipedia.org/wiki/Bavarii',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Duchy of Bavaria',
+        url: 'https://en.wikipedia.org/wiki/Duchy_of_Bavaria',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'lombards',
+    name: 'Lombards',
+    kind: 'power',
+    when: {
+      from: {
+        year: 568,
+        era: 'AD',
+      },
+      to: {
+        year: 774,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons, and Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 118.2',
+          by: 'Uriah Smith',
+          text: 'the Suevi, the Burgundians, the Heruli, the Anglo-Saxons, and the Lombards.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:7',
+          symbol: 'The fourth beast with ten horns',
+          links: ['beast-fourth', 'ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 128.3',
+          by: 'Uriah Smith',
+          text: 'three kingdoms plucked up to have been the Greeks, the Lombards, and the Franks; and Sir Isaac Newton supposes they were the Exarchate of',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'The ten tribes, namely, the Ostrogoths, the Lombards, the Heruli, the Vandals, the Visigoths, the Suevi, the Saxons, the Huns, the Burgundians, and the',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 19.2',
+          by: 'James White',
+          text: 'Attila spread his ravages over the rich plains of modern Lombardy; which are divided by the Po, and bounded by the Alps and Apennines.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 23.4',
+          by: 'James White',
+          text: 'The plains of Lombardy were ravaged by a foreign foe: and from thence new enemies arose to bring to an end the strife of the world with the imperial city.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 150.2',
+          by: 'Josiah Litch',
+          text: 'Attila spread his ravages over the rich plains of modern Lombardy; which are divided by the Po, and bounded by the Alps and Appenine.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 154.4',
+          by: 'Josiah Litch',
+          text: 'The plains of Lombardy were ravaged by a foreign foe: and from thence new enemies arose to bring to an end the strife of the world with the imperial city.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Lombards were a Germanic people who invaded Italy in 568, a few years after Justinian's reconquest, and took most of the north, which is named Lombardy after them, and duchies in the center and south. Their kingdom, with its capital at Pavia, pressed on Rome, and the popes called in the Franks against them. Charlemagne conquered the kingdom in 774.",
+    references: [
+      {
+        title: 'Wikipedia, Lombards',
+        url: 'https://en.wikipedia.org/wiki/Lombards',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Lombard people',
+        url: 'https://www.britannica.com/topic/Lombard-people',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'mohammed',
+    name: 'Mohammed',
+    kind: 'person',
+    when: {
+      from: {
+        year: 570,
+        era: 'AD',
+      },
+      to: {
+        year: 632,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 470.1',
+          by: 'Uriah Smith',
+          text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mohammed as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 473.2',
+          by: 'Uriah Smith',
+          text: 'Such is a suitable symbol of the religion of Mohammed, of itself, or as compared with the pure light of the gospel of Jesus.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:2',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 474.1',
+          by: 'Uriah Smith',
+          text: 'After the death of Mohammed, he was succeeded in the command by Abubeker, A. D. 632, who, as soon as he had fairly established',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.1',
+          by: 'Uriah Smith',
+          text: 'When Mohammed entered Medina (A. D. 622), and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.6',
+          by: 'Uriah Smith',
+          text: 'The Breastplate. — “The cuirass (or breastplate) was in use among the Arabs in the days of Mohammed.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 478.5',
+          by: 'Uriah Smith',
+          text: 'From the death of Mohammed until near the close of the thirteenth century, the Mohammedans were divided into various factions under several leaders, with',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'smoke and the sulphur,’ to the artillery and firearms of Mahomet, that the killing of the third part of men, i. e., the capture',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 246.1',
+          by: 'S. N. Haskell',
+          text: 'By the power of the sword the followers of Mohammed strove to enter Europe.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 162.2',
+          by: 'S. N. Haskell',
+          text: 'This man was Mohammed, the son of Abdallah, and the founder of a MarginBecause thy rage against me and thy tumult is come up',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 163.1',
+          by: 'S. N. Haskell',
+          text: 'Mohammed was acquainted with them all as he mingled in the thoroughfares of Mecca, and in his journeys to Damascus, and seaports of Syria.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 165.2',
+          by: 'S. N. Haskell',
+          text: 'When Mohammed first advocated MarginAnd he opened the bottomless pit; and there arose a smoke out of the pit, as the smoke of a',
+        },
+        prophecy: {
+          verse: 'Revelation 9:2',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 166.2',
+          by: 'S. N. Haskell',
+          text: 'be slain without mercy, unless they accepted the faith of Mohammed and paid tribute.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 169.2',
+          by: 'S. N. Haskell',
+          text: 'The crown worn by the Arab, was the turban which was unfurled when Mohammed became prince of Medina, and “to assume which is proverbially to turn Mussulman.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'the armies for so many years after the death of Mohammed; but it is especially applicable to Othman, the founder of the Ottoman Empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'Asia Minor was completely in his hands, and the seven churches referred to in the first chapter of Revelation were desecrated by the religion of Mohammed.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.5',
+          by: 'James White',
+          text: 'an obscure citizen of Mecca, inviting him to 32 acknowledge Mahomet as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 39.1',
+          by: 'James White',
+          text: 'fourteen hundred mosques, for the exercise of the religion of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 40.3',
+          by: 'James White',
+          text: 'After the death of Mahomet, he was succeeded in the command by Abubeker, A. D. 632, who, as soon as he had fairly established',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 43.2',
+          by: 'James White',
+          text: '‘Whosoever falls in battle,’ says Mahomet, ‘his sins are forgiven at the day of judgment: at the day of judgment his wounds shall be',
+        },
+        prophecy: {
+          verse: 'Revelation 9:6',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 44.2',
+          by: 'James White',
+          text: 'When Mahomet entered Medina, (A. D. 622,) and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 45.4',
+          by: 'James White',
+          text: '“The cuirass (or breastplate) was in use among the Arabs in the days of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 46.2',
+          by: 'James White',
+          text: '“The authority of the companions of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: 'Mahomet was satisfied with the answer to his first question, which he eagerly pressed on the artist,—“Am I able to cast a cannon capable',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 163.2',
+          by: 'Josiah Litch',
+          text: 'from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 170.1',
+          by: 'Josiah Litch',
+          text: 'fourteen hundred mosques, for the exercise of the religion of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:3',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 171.4',
+          by: 'Josiah Litch',
+          text: 'After the death of Mahomet, he was succeeded in the command by Abubeker, A. D. 632; who, as soon as he had fairly established',
+        },
+        prophecy: {
+          verse: 'Revelation 8:4',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 174.2',
+          by: 'Josiah Litch',
+          text: '‘Whosoever falls in battle,’ says Mahomet, ‘his sins are forgiven at the day of judgment: at the day of judgment his wounds shall be',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 175.4',
+          by: 'Josiah Litch',
+          text: 'When Mahomet entered Medina, (A. D. 622,) and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 176.5',
+          by: 'Josiah Litch',
+          text: '“The cuirass (or breastplate) was in use among the Arabs in the days of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 178.2',
+          by: 'Josiah Litch',
+          text: '“The authority of the companions of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: 'Mahomet was satisfied with the answer to his first question, which he eagerly pressed on the artist,—“Am I able to cast a cannon capable',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Daubuz',
+      },
+    ],
+    context:
+      'Mohammed was born at Mecca about 570, an orphan of the Quraysh tribe, and worked as a merchant. About 610 he began to preach that he had received revelations from God through the angel Gabriel, calling his people from idols to the one God. Opposed at Mecca, he and his followers moved to Medina in 622, fought the Meccans at Badr and Uhud, and took Mecca in 630. When he died in 632 most of Arabia acknowledged him.',
+    references: [
+      {
+        title: 'Wikipedia, Muhammad',
+        url: 'https://en.wikipedia.org/wiki/Muhammad',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Muhammad',
+        url: 'https://www.britannica.com/biography/Muhammad',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'exarchate-ravenna',
+    name: 'Exarchate of Ravenna',
+    kind: 'power',
+    when: {
+      from: {
+        year: 584,
+        era: 'AD',
+      },
+      to: {
+        year: 751,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 128.3',
+          by: 'Uriah Smith',
+          text: 'the Franks; and Sir Isaac Newton supposes they were the Exarchate of Ravenna, the Lombards, and the Senate and Dukedom of Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 463.2',
+          by: 'Uriah Smith',
+          text: 'of the world to a poor dukedom tributary to the Exarch of Ravenna.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 659.3',
+          by: 'Uriah Smith',
+          text: 'of sixty years governed Rome under the title of the “Exarch of Ravenna.”',
+        },
+        prophecy: {
+          verse: 'Revelation 17:8',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+    ],
+    context:
+      "After Justinian's reconquest of Italy and the Lombard invasion, the eastern emperors governed what they kept in Italy through an exarch at Ravenna, a governor holding both civil and military power, from about 584. The exarchate included Ravenna, Rome, Naples and a corridor between. The Lombards took Ravenna in 751, and the Franks gave the lands to the pope in 756, the beginning of the Papal States.",
+    references: [
+      {
+        title: 'Wikipedia, Exarchate of Ravenna',
+        url: 'https://en.wikipedia.org/wiki/Exarchate_of_Ravenna',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, exarchate of Ravenna',
+        url: 'https://www.britannica.com/place/exarchate-of-Ravenna',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'chosroes-heraclius',
+    name: 'Chosroes II and Heraclius',
+    kind: 'battle',
+    when: {
+      from: {
+        year: 602,
+        era: 'AD',
+      },
+      to: {
+        year: 628,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 459.5',
+          by: 'Uriah Smith',
+          text: 'The army of Heraclius and the fleet of Marcellinus either joined or seconded the imperial lieutenant',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 469.5',
+          by: 'Uriah Smith',
+          text: '“Constantinople was besieged, for the first time after the extinction of the Western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 164.1',
+          by: 'S. N. Haskell',
+          text: 'The rapid progress which attended the Saracen arms was due, in great measure, to the strife between the Romans and Chosroes, the head of the modern Persian Empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 13.2',
+          by: 'James White',
+          text: 'The army of Heraclius, and the fleet of Marcellinus, either joined or seconded the imperial lieutenant.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.3',
+          by: 'James White',
+          text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 144.2',
+          by: 'Josiah Litch',
+          text: 'The army of Heraclius, and the fleet of Marcellinus, either joined or seconded the imperial lieutenant.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 162.3',
+          by: 'Josiah Litch',
+          text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+        cites: 'Justin',
+      },
+    ],
+    context:
+      'Chosroes II, king of Sasanian Persia, used the murder of the emperor Maurice in 602 as cause for war, and his armies took Syria, Jerusalem in 614 with the true cross, and Egypt, while the Avars and Persians besieged Constantinople itself in 626. The emperor Heraclius, who had overthrown Phocas in 610, struck back through Armenia into Persia and won at Nineveh in 627; Chosroes was deposed and killed in 628. Both empires were left exhausted just before the Arab conquests.',
+    references: [
+      {
+        title: 'Wikipedia, Byzantine–Sasanian War of 602–628',
+        url: 'https://en.wikipedia.org/wiki/Byzantine%E2%80%93Sasanian_War_of_602%E2%80%93628',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Heraclius',
+        url: 'https://en.wikipedia.org/wiki/Heraclius',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Khosrow II',
+        url: 'https://en.wikipedia.org/wiki/Khosrow_II',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'phocas',
+    name: 'Phocas and the title of universal bishop',
+    kind: 'decree',
+    when: {
+      from: {
+        year: 602,
+        era: 'AD',
+      },
+      to: {
+        year: 610,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 261.1',
+          by: 'Uriah Smith',
+          text: 'Phocas, in 606, suppressed the claim of the bishop of Constantinople, and vindicated that of the bishop of Rome.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+    ],
+    context:
+      'Phocas, a centurion, led a mutiny in 602, had the emperor Maurice and his sons killed and ruled the eastern empire with great cruelty until Heraclius overthrew him in 610. He was on good terms with Rome: about 607 he recognized the church of Rome as head of all the churches against the claims of the patriarch of Constantinople, and he gave the Pantheon to Pope Boniface IV to be a church. Some older writers took his decree as the start of the papal supremacy.',
+    references: [
+      {
+        title: 'Wikipedia, Phocas',
+        url: 'https://en.wikipedia.org/wiki/Phocas',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Phocas',
+        url: 'https://www.britannica.com/biography/Phocas',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'islam',
+    name: 'Islam (Mohammedanism)',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 610,
+        era: 'AD',
+      },
+      to: {
+        year: 1890,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 276.1',
+          by: 'Uriah Smith',
+          text: 'had intrenched themselves at St. Jean d’Acre, while swarms of Mussulmans gathered in the mountains of Samaria, ready to swoop down upon the French',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 291.4',
+          by: 'Uriah Smith',
+          text: 'Fanatical Moslems seem seized with a frenzy to destroy all the Armenian men and take their wives and children to slavery or a more lamentable fate.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 470.4',
+          by: 'Uriah Smith',
+          text: 'the Roman empire would not have opened a door for Mohammedanism, or for the progress of the Saracenic armed propagators of an imposture, though',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 473.2',
+          by: 'Uriah Smith',
+          text: 'which the winds, particularly from the southwest, diffuse in Arabia, Mohammedanism spread from thence its pestilential influence, — arose as suddenly and spread as',
+        },
+        prophecy: {
+          verse: 'Revelation 9:2',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 474.2',
+          by: 'Uriah Smith',
+          text: 'skulls, and give them no quarter till they either turn Mohammedans or pay tribute.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.1',
+          by: 'Uriah Smith',
+          text: 'To assume the turban is proverbially to turn Mussulman.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 478.5',
+          by: 'Uriah Smith',
+          text: 'Mohammed until near the close of the thirteenth century, the Mohammedans were divided into various factions under several leaders, with no general civil government',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.2',
+          by: 'Uriah Smith',
+          text: 'The first woe was to continue from the rise of Mohammedanism until the end of the five months.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.3',
+          by: 'Uriah Smith',
+          text: 'subverted, and her religion trampled in the dust by the Moslem conquerors.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 485.1',
+          by: 'Uriah Smith',
+          text: 'This supremacy of the Mohammedans over the Greeks was to continue, as already noticed, three hundred and ninety-one years and fifteen days.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 527.4',
+          by: 'Uriah Smith',
+          text: 'Mohammedanism is an effete system, which has ceased to be any important factor in the world’s progress.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 595.3',
+          by: 'Uriah Smith',
+          text: 'He declares he has preached among Jews, Turks, Mohammedans, Parsees, Hindoos, Chaldeans, Yeseedes, Syrians, Sabeans, to pashas, sheiks, shahs, the kings of Organtsh and',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+        cites: 'Scott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 648.6',
+          by: 'Uriah Smith',
+          text: 'The millions of Mohammedans of Persia, Afghanistan, Toorkistan, and India will rush to the field of conquest in behalf of their religion.',
+        },
+        prophecy: {
+          verse: 'Revelation 16:12',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 732.2',
+          by: 'Uriah Smith',
+          text: 'Besides these 800,000,000 heathen, there are 110,000,000 Mohammedans and 240,000,000 of other false systems of religion, leaving only 100,000,000 nominal Protestants.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 193.1',
+          by: 'S. N. Haskell',
+          text: 'This will again be seen in the Mohammedan work of the Middle Ages during the supremacy of the fourth beast.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:6',
+          symbol: 'The king of the south and the king of the north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 238.3',
+          by: 'S. N. Haskell',
+          text: 'God made use of the Moors who had accepted Mohammedanism to help deliver his people.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:33',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 244.1',
+          by: 'S. N. Haskell',
+          text: 'On the way he captured Malta, and then gained a victory over the Mohammedans of Egypt near the pyramids.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 245.3',
+          by: 'S. N. Haskell',
+          text: 'This new work of Satan came in the form of Mohammedanism, which to-day holds about one sixth of the world’s population in its grasp.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 163.2',
+          by: 'S. N. Haskell',
+          text: 'His flight, from Mecca, called the Hegira, [a. d.622] is the era of his glory, and the date from which the Mohammedans compute their time.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 165.2',
+          by: 'S. N. Haskell',
+          text: 'To every man was offered death, or the acceptance of the Mohammedan doctrine.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:2',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 169.2',
+          by: 'S. N. Haskell',
+          text: 'The crown worn by the Arab, was the turban which was unfurled when Mohammed became prince of Medina, and “to assume which is proverbially to turn Mussulman.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'A regular standing army of twenty-five thousand Moslems was organized by the son of Othman.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 192.1',
+          by: 'S. N. Haskell',
+          text: 'The smoke from the “bottomless pit” beclouded the eastern sky, and the consideration of the Eastern Empire necessitates a study of Mohammedanism instead of Christianity.',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 220.2',
+          by: 'S. N. Haskell',
+          text: 'In the East, this flood was “smoke” from the “bottomless pit” in the form of Mohammedanism; in the West, it was the papacy.',
+        },
+        prophecy: {
+          verse: 'Revelation 12:10',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 304.3',
+          by: 'S. N. Haskell',
+          text: 'was seated upon seven hills; but finally, the rise of Mohammedanism in the East so occupied the eastern division of the empire that Rome',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 339.1',
+          by: 'S. N. Haskell',
+          text: 'and the city itself is in the hands of the Mohammedans, the smoke of the bottomless pit.',
+        },
+        prophecy: {
+          verse: 'Revelation 21',
+          symbol: 'The new Jerusalem',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 32.4',
+          by: 'James White',
+          text: 'the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators of an imposture, though',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 39.2',
+          by: 'James White',
+          text: 'The progress of the Mahometan religion diffused over this ample space a general resemblance of manners and opinions; the language and laws of the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 40.4',
+          by: 'James White',
+          text: 'skulls, and give them no quarter till they either turn Mahometans or pay tribute.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 44.2',
+          by: 'James White',
+          text: 'To assume the turban is proverbial to turn Mussulman.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 47.5',
+          by: 'James White',
+          text: 'Mahomet until near the close of the 13th century, the Mahometans were divided into various factions, under several leaders, with no general civil government',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.5',
+          by: 'James White',
+          text: 'The first woe was to continue from the rise of Mahometanism until the end of the five months.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: 'A founder of cannon, a Dane or Hungarian, who had been almost starved in the Greek service, deserted to the Moslems, and was liberally entertained by the Turkish sultan.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 164.1',
+          by: 'Josiah Litch',
+          text: 'the Roman empire would not have opened a door for Mahometanism, or for the progress of the Saracenic armed propagators of an imposture, though',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 170.2',
+          by: 'Josiah Litch',
+          text: 'The progress of the Mahometan religion diffused over this ample space a general resemblance of manners and opinions: the language and laws of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:3',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 171.5',
+          by: 'Josiah Litch',
+          text: 'skulls, and give them no quarter till they either turn Mahometans or pay tribute.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:4',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 175.4',
+          by: 'Josiah Litch',
+          text: 'To assume the turban, is proverbially to turn Mussulman.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: 'A founder of cannon, a Dane or Hungarian, who had been almost starved in the Greek service, deserted to the Moslems, and was liberally entertained by the Turkish sultan.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Daubuz',
+      },
+    ],
+    context:
+      'Islam was founded by Mohammed, who from about 610 preached at Mecca that he had received revelations from the one God, later gathered as the Koran. After his flight to Medina in 622 he built a community and state, and by his death in 632 most of Arabia followed him. Under the caliphs the Arabs conquered Syria, Persia, Egypt, North Africa and Spain within a century, and later the Turks carried Islam into Asia Minor and the Balkans.',
+    references: [
+      {
+        title: 'Wikipedia, Islam',
+        url: 'https://en.wikipedia.org/wiki/Islam',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Spread of Islam',
+        url: 'https://en.wikipedia.org/wiki/Spread_of_Islam',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Islam',
+        url: 'https://www.britannica.com/topic/Islam',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'hegira-622',
+    name: 'The Hegira',
+    kind: 'other',
+    when: {
+      from: {
+        year: 622,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 278.3',
+          by: 'Uriah Smith',
+          text: 'Ottoman emperors to permit the caravans with the pilgrims for Mecca to have a free passage.”',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 470.1',
+          by: 'Uriah Smith',
+          text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mohammed as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.1',
+          by: 'Uriah Smith',
+          text: 'When Mohammed entered Medina (A. D. 622), and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.6',
+          by: 'Uriah Smith',
+          text: 'In the battle of Ohud (the second which Mohammed fought) with the Koreish of Mecca (A. D. 624), ‘seven hundred of them were armed with cuirasses.’”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 247.1',
+          by: 'S. N. Haskell',
+          text: 'the Turks who pass in caravans on their way to Mecca.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 162.2',
+          by: 'S. N. Haskell',
+          text: 'Near the close of the sixth century there was born in Mecca, of the princes of Arabia, a man who claimed direct descent from Ishmael, the son of Abraham.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 163.1',
+          by: 'S. N. Haskell',
+          text: 'Mohammed was acquainted with them all as he mingled in the thoroughfares of Mecca, and in his journeys to Damascus, and seaports of Syria.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 169.2',
+          by: 'S. N. Haskell',
+          text: 'The crown worn by the Arab, was the turban which was unfurled when Mohammed became prince of Medina, and “to assume which is proverbially to turn Mussulman.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 31.5',
+          by: 'James White',
+          text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to 32 acknowledge Mahomet as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 39.1',
+          by: 'James White',
+          text: 'One hundred years after his flight from Mecca, the arms and the reign of his successors extended from India to the Atlantic Ocean.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 40.4',
+          by: 'James White',
+          text: 'which they had kindled in every province; the camp of Medina was successively filled with the intrepid bands of the Saracens, who panted for',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 44.2',
+          by: 'James White',
+          text: 'When Mahomet entered Medina, (A. D. 622,) and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 45.4',
+          by: 'James White',
+          text: 'In the battle of Ohud (the second which Mahomet fought) with the Koreish of Mecca, (A.D. 624,) ‘seven hundred of them were armed with cuirasses.’',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 163.2',
+          by: 'Josiah Litch',
+          text: 'power, he received an epistle from an obscure citizen of Mecca, inviting him to acknowledge Mahomet as the apostle of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 170.1',
+          by: 'Josiah Litch',
+          text: 'One hundred years after his flight from Mecca, the arms and the reign of his successors extended from India to the Atlantic Ocean.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:3',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 171.5',
+          by: 'Josiah Litch',
+          text: 'which they had kindled in every province; the camp of Medina was successively filled with the intrepid bands of the Saracens, who panted for',
+        },
+        prophecy: {
+          verse: 'Revelation 8:4',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 175.4',
+          by: 'Josiah Litch',
+          text: 'When Mahomet entered Medina, (A. D. 622,) and was first received as its prince, ‘a turban was unfurled before him to supply the deficiency of a standard.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 176.5',
+          by: 'Josiah Litch',
+          text: 'In the battle of Ohud (the second which Mahomet fought) with the Koreish of Mecca, (A. D. 624.) ‘seven hundred of them were armed with cuirasses.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "In 622 Mohammed and his followers left Mecca, where the Quraysh, the city's ruling tribe, opposed him, and went to Yathrib, renamed Medina. The Hegira, the emigration, marks the beginning of the Muslim calendar. From Medina Mohammed fought the Quraysh, losing at Uhud in 625, and took Mecca in 630, making its shrine the Kaaba the center of Islam.",
+    references: [
+      {
+        title: 'Wikipedia, Hijrah',
+        url: 'https://en.wikipedia.org/wiki/Hijrah',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Hijrah Islam',
+        url: 'https://www.britannica.com/topic/Hijrah-Islam',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'hegira-622',
+  },
+  {
+    id: 'abu-bakr',
+    name: 'Abu Bakr',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 632,
+        era: 'AD',
+      },
+      to: {
+        year: 634,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 474.1',
+          by: 'Uriah Smith',
+          text: 'death of Mohammed, he was succeeded in the command by Abubeker, A. D. 632, who, as soon as he had fairly established his authority',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 632',
+          year: {
+            year: 632,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 166.1',
+          by: 'S. N. Haskell',
+          text: 'Arabia were gathered for the conquest of Syria, the caliph Abubeker instructed the chiefs of the army as follows: “When you fight the battles',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 40.3',
+          by: 'James White',
+          text: 'death of Mahomet, he was succeeded in the command by Abubeker, A. D. 632, who, as soon as he had fairly established his authority',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: 'A. D. 632',
+          year: {
+            year: 632,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 171.4',
+          by: 'Josiah Litch',
+          text: 'death of Mahomet, he was succeeded in the command by Abubeker, A. D. 632; who, as soon as he had fairly established his authority',
+        },
+        prophecy: {
+          verse: 'Revelation 8:4',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        dated: {
+          words: 'A. D. 632',
+          year: {
+            year: 632,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      "Abu Bakr, Mohammed's father-in-law and earliest follower, became the first caliph when the prophet died in 632. He put down the revolts of the Arab tribes, and then sent armies into Syria and Iraq, with orders, as reported, to spare women, children, fruit trees and the monks in their cells. He died in 634, and Omar continued the conquests.",
+    references: [
+      {
+        title: 'Wikipedia, Abu Bakr',
+        url: 'https://en.wikipedia.org/wiki/Abu_Bakr',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Abu Bakr',
+        url: 'https://www.britannica.com/biography/Abu-Bakr',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'saracens',
+    name: 'The Saracens and the Arab conquests',
+    kind: 'power',
+    when: {
+      from: {
+        year: 632,
+        era: 'AD',
+      },
+      to: {
+        year: 1258,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 278.3',
+          by: 'Uriah Smith',
+          text: 'On this passage Adam Clarke has the following note: “These and other Arabians, they [the Turks] have never been able to subdue.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+        cites: 'Clarke',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 280.4',
+          by: 'Uriah Smith',
+          text: 'and the Ethiopians,” “the Cushim,” says Dr. Clarke, “the unconquered Arabs,” who have sought the friendship of the Turks, and many of whom are',
+        },
+        prophecy: {
+          verse: 'Daniel 11:43',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+        cites: 'Clarke',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 469.3',
+          by: 'Uriah Smith',
+          text: 'sixth trumpets, or the first and second woes, to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 473.4',
+          by: 'Uriah Smith',
+          text: 'filled the world with darkness and delusion; and swarms of Saracens, like locusts, overspread the earth, and speedily extended their ravages over the Roman',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 474.1',
+          by: 'Uriah Smith',
+          text: 'his authority and government, despatched a circular letter to the Arabian tribes, from which the following is an extract: —',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 476.4',
+          by: 'Uriah Smith',
+          text: 'all that they held dear constantly endangered, and the savage Saracens domineered over them, or left them only to a momentary repose, ever liable',
+        },
+        prophecy: {
+          verse: 'Revelation 9:6',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 476.6',
+          by: 'Uriah Smith',
+          text: '“The Arabian horse takes the lead throughout the world; and skill in horsemanship is the art and science of Arabia.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.4',
+          by: 'Uriah Smith',
+          text: 'The Arabs, unlike other men, had their hair as the hair of women, or uncut, as their practice is recorded by Pliny and others.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:8',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 477.6',
+          by: 'Uriah Smith',
+          text: 'The Breastplate. — “The cuirass (or breastplate) was in use among the Arabs in the days of Mohammed.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 478.6',
+          by: 'Uriah Smith',
+          text: 'Seignior, as he is indifferently called, is also 479 Supreme Caliph, or high priest, uniting in his person the highest spiritual dignity with the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.3',
+          by: 'Uriah Smith',
+          text: 'These sultanies were situated at Aleppo, Iconium, Damascus, and Bagdad.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.6',
+          by: 'Uriah Smith',
+          text: 'blood of 130,000 Christians was a grateful sacrifice to the Arabian Prophet.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 487.4',
+          by: 'Uriah Smith',
+          text: 'The hordes of Saracens and Turks were let loose as a scourge and punishment upon apostate Christendom.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:20',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 533.1',
+          by: 'Uriah Smith',
+          text: 'The symbols brought to view in Revelation 9, all are agreed in applying to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 594.4',
+          by: 'Uriah Smith',
+          text: '“The Arabs of this place have a book called ‘Seera,’ which treats of the second coming of Christ, and his reign in glory!',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 690.3',
+          by: 'Uriah Smith',
+          text: '2, it is applied to the barren wastes of the Arabian desert, and in Romans 10:7, to the grave; but the passage which specially',
+        },
+        prophecy: {
+          verse: 'Revelation 20:1',
+          symbol: 'The thousand years',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 78.3',
+          by: 'S. N. Haskell',
+          text: 'Cretes and Arabians, we do hear them speak in our tongues the wonderful works of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 164.1',
+          by: 'S. N. Haskell',
+          text: 'The Arabs, or the Saracens, had never exercised any influence in the earth.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 165.2',
+          by: 'S. N. Haskell',
+          text: 'In using this one figure the divine historian tells the whole story of the Saracen conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:2',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 166.2',
+          by: 'S. N. Haskell',
+          text: 'Syria was soon wholly in the hands of the Saracens.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 169.2',
+          by: 'S. N. Haskell',
+          text: 'The failure of the Arabs to capture Constantinople during these years was due to the absence of a centralized government; for the Saracens were',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'This character might in truth be imputed to the Arab caliphs, who directed the armies for so many years after the death of Mohammed',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'The Turkish power had been bound, in a measure, by Rome; for as long as Rome held Constantinople, the Saracen power was limited in the East.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 292.3',
+          by: 'S. N. Haskell',
+          text: 'In the ways hast thou sat for them, as the Arabian in the wilderness; and thou hast polluted the land with thy whoredoms and with thy wickedness.',
+        },
+        prophecy: {
+          verse: 'Revelation 17:5',
+          symbol: 'The woman on the scarlet beast',
+          links: ['harlot'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 303.1',
+          by: 'S. N. Haskell',
+          text: 'It shall never be inhabited, neither shall it be dwelt in from generation to generation: neither shall the Arabian pitch tent there; neither shall the shepherds make their fold there.',
+        },
+        prophecy: {
+          verse: 'Revelation 18:4',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 30.3',
+          by: 'James White',
+          text: 'sixth trumpets, or the first and second wo, to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 38.2',
+          by: 'James White',
+          text: 'filled the world with darkness and delusion; and swarms of Saracens, like locusts, overspread the earth, and speedily extended their ravages over the Roman',
+        },
+        prophecy: {
+          verse: 'Revelation 9:3',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 40.3',
+          by: 'James White',
+          text: 'his authority and government, despatched a circular letter to the Arabian tribes, of which the following is an extract:—“This is to acquaint you that',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 43.2',
+          by: 'James White',
+          text: 'that they held dear constantly endangered; and when the savage Saracens domineered over them, or left them only to a momentary repose, ever liable',
+        },
+        prophecy: {
+          verse: 'Revelation 9:6',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 43.4',
+          by: 'James White',
+          text: 'English 44 breed, is derived from a mixture of the Arabian blood; the Bedouins preserve with superstitious care the honors and the memory of',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 45.2',
+          by: 'James White',
+          text: 'The Arabs, unlike to other men, had their hair as the hair of women, or uncut, as their practice is recorded by Pliny and others.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:8',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 45.4',
+          by: 'James White',
+          text: '“The cuirass (or breastplate) was in use among the Arabs in the days of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:9',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 46.2',
+          by: 'James White',
+          text: 'with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality and independence.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 52.3',
+          by: 'James White',
+          text: 'blood of 130,000 Christians was a grateful sacrifice to the Arabian prophet.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 64.4',
+          by: 'James White',
+          text: 'Confiding in the valor of his Arab army, and in the strength of the fortifications which defend his capital, he seems determined to abide',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 161.3',
+          by: 'Josiah Litch',
+          text: 'sixth trumpets, or the first and second wo, to the Saracens and Turks.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 169.3',
+          by: 'Josiah Litch',
+          text: 'filled the world with darkness and delusion; and swarms of Saracens, like locusts, overspread the earth, 170 and speedily extended their ravages over the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:3',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 171.4',
+          by: 'Josiah Litch',
+          text: 'his authority and government, despatched a circular letter to the Arabian tribes, of which the following is an extract:—“This is to acquaint you that',
+        },
+        prophecy: {
+          verse: 'Revelation 8:4',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 174.2',
+          by: 'Josiah Litch',
+          text: 'that they held dear constantly endangered; and when the savage Saracens domineered over them, or left them only to a momentary repose, ever liable',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 175.2',
+          by: 'Josiah Litch',
+          text: 'the English breed, is derived from a mixture of the Arabian blood; the Bedouins preserve with superstitious care the honors and the memory of',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 176.3',
+          by: 'Josiah Litch',
+          text: 'The Arabs, unlike to other men, had their hair as the hair of women, or uncut, as their practice is recorded by Pliny and others.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 176.5',
+          by: 'Josiah Litch',
+          text: '“The cuirass (or breastplate) was in use among the Arabs in the days of Mahomet.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:9',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 178.2',
+          by: 'Josiah Litch',
+          text: 'with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality and independence.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.5',
+          by: 'Josiah Litch',
+          text: 'blood of 130,000 Christians was a grateful sacrifice to the Arabian prophet.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:16',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 196.2',
+          by: 'Josiah Litch',
+          text: 'Confiding in the valor of his Arab army, and in the strength of the fortifications which defend his capital, he seems determined to abide',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "After Mohammed's death the Arabs, called Saracens by the Christians, burst out of Arabia under the caliphs. Within a century they took Syria, Iraq, Persia, Egypt, North Africa and Spain, twice besieged Constantinople, and were stopped in France at Tours in 732. The Abbasid caliphs ruled from Baghdad from 762, but their empire broke into many states, and the Mongols sacked Baghdad and ended the caliphate there in 1258.",
+    references: [
+      {
+        title: 'Wikipedia, Early Muslim conquests',
+        url: 'https://en.wikipedia.org/wiki/Early_Muslim_conquests',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Abbasid Caliphate',
+        url: 'https://en.wikipedia.org/wiki/Abbasid_Caliphate',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Arab conquests',
+        url: 'https://www.britannica.com/event/Arab-conquests',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'uthman',
+    name: 'Caliph Othman',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 644,
+        era: 'AD',
+      },
+      to: {
+        year: 656,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 167.1',
+          by: 'S. N. Haskell',
+          text: 'from the Nile to the Atlantic, was attempted by the caliph Othman in 647; but the Moors were not conquered until the beginning of',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        dated: {
+          words: '647',
+          year: {
+            year: 647,
+            era: 'AD',
+          },
+        },
+      },
+    ],
+    context:
+      'Uthman, of the Umayyad clan of Mecca, was the third caliph, from 644 to 656. Under him the Arabs completed the conquest of Persia and pushed into North Africa, beginning in 647, and he had an authoritative text of the Koran compiled. Accused of favoring his kinsmen, he was murdered by rebels in Medina, which began the first civil war of Islam.',
+    references: [
+      {
+        title: 'Wikipedia, Uthman',
+        url: 'https://en.wikipedia.org/wiki/Uthman',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Uthman ibn Affan',
+        url: 'https://www.britannica.com/biography/Uthman-ibn-Affan',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'vicarius-filii-dei',
+    name: 'Vicarius Filii Dei',
+    kind: 'other',
+    when: {
+      from: {
+        year: 750,
+        era: 'AD',
+      },
+      to: {
+        year: 1890,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 136.3',
+          by: 'Uriah Smith',
+          text: 'Look at a few of the pope’s self-accepted titles: “Vicegerent of the Son of God,” “Our Lord God, the Pope,” “Another God upon earth,”',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 579.5',
+          by: 'Uriah Smith',
+          text: 'This number, some attempt to find in the word Lateinos, the “Latin” kingdom.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:18',
+          symbol: 'The number of the beast',
+          links: ['sea-beast', 'rome-666'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 243.2',
+          by: 'S. N. Haskell',
+          text: 'is acknowledged as the vicegerent of the Son of God (Vicarius Filii Dei), in his name carries the number six hundred and sixty-six, for',
+        },
+        prophecy: {
+          verse: 'Revelation 13:16',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+    ],
+    context:
+      'Vicarius Filii Dei, "vicar of the Son of God", is a Latin title for the pope found in the forged Donation of Constantine of the eighth century and used in some medieval and later writings; the usual titles were vicar of Peter and, from the thirteenth century, vicar of Christ. Its Roman numeral letters add to 666, a reckoning popular with Protestant writers from the 1600s; claims that it was set on the papal tiara are not borne out. Irenaeus in the second century had proposed the Greek word Lateinos.',
+    references: [
+      {
+        title: 'Wikipedia, Vicarius Filii Dei',
+        url: 'https://en.wikipedia.org/wiki/Vicarius_Filii_Dei',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'charlemagne',
+    name: 'Charlemagne',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 768,
+        era: 'AD',
+      },
+      to: {
+        year: 814,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 66.2',
+          by: 'Uriah Smith',
+          text: 'Charlemagne tried it.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:43',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 245.1',
+          by: 'S. N. Haskell',
+          text: 'He was proclaimed emperor in 1804, and, in imitation of Charlemagne, he received a crown from Pope Pius VII in Notre Dame.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 29.1',
+          by: 'James White',
+          text: 'In the year of our Lord 800, the pope conferred on Charlemagne the title of emperor of the Romans.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.2',
+          by: 'Josiah Litch',
+          text: 'In the year of our Lord 800, the pope conferred on Charlemagne the title of emperor of the Romans.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+    ],
+    context:
+      'Charlemagne, king of the Franks from 768, conquered the Lombards in Italy, the Saxons of Germany and much of central Europe, uniting most of western Christendom under one ruler. On Christmas Day 800 Pope Leo III crowned him emperor in Rome, reviving the title in the West. His court at Aachen encouraged learning, but after his death in 814 his empire was divided among his grandsons and never reunited.',
+    references: [
+      {
+        title: 'Wikipedia, Charlemagne',
+        url: 'https://en.wikipedia.org/wiki/Charlemagne',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Charlemagne',
+        url: 'https://www.britannica.com/biography/Charlemagne',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'france',
+    name: 'France',
+    kind: 'power',
+    when: {
+      from: {
+        year: 843,
+        era: 'AD',
+      },
+      to: {
+        year: 1890,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.1',
+          by: 'Uriah Smith',
+          text: 'era, this empire took in the whole south of Europe, France, England, the greater part of the Netherlands, Switzerland, and the south of Germany',
+        },
+        prophecy: {
+          verse: 'Daniel 2:40',
+          symbol: 'The legs of iron',
+          links: ['image-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'The connection between these and some of the modern nations of Europe, is still traceable in the names, as England, Burgundy, Lombardy, France, etc.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 137.2',
+          by: 'Uriah Smith',
+          text: 'A million of poor Waldenses perished in France; nine hundred thousand orthodox Christians were slain in less than thirty years after the institution of the order of the Jesuits.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 144.1',
+          by: 'Uriah Smith',
+          text: 'In the same year, France, by whose bayonets the pope was kept upon his throne, was crushed by Prussia, and the last prop was taken from under the papacy.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:27',
+          symbol: 'The judgment and the kingdom given to the saints',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 255.3',
+          by: 'Uriah Smith',
+          text: 'to the time of the conversion of Clovis, king of France, A. D. 496, the French and other 256 nations of Western Rome were',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 264.2',
+          by: 'Uriah Smith',
+          text: 'there, as already noticed, the papacy was overthrown by the French, and has never since been able to wield the power it before possessed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:35',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 265.1',
+          by: 'Uriah Smith',
+          text: 'A revolution exactly answering to this description did take place in France at the time indicated in the prophecy.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:36',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 268.2',
+          by: 'Uriah Smith',
+          text: '26, 1792, an open profession of atheism was made by the National Convention; and corresponding societies and atheistical clubs were everywhere fearlessly held in the French nation.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:37',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+        cites: 'Smith’s',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 268.8',
+          by: 'Uriah Smith',
+          text: 'Did such a change occur in France at this time? — It did.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:38',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 271.4',
+          by: 'Uriah Smith',
+          text: 'The system of paganism which had been introduced into France, as exemplified in the worship of the idol set up in the person of',
+        },
+        prophecy: {
+          verse: 'Daniel 11:39',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 273.4',
+          by: 'Uriah Smith',
+          text: 'calls for a conflict to spring up between Egypt and France, and Turkey and France, in 1798, which year, as we have seen, marked',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 278.2',
+          by: 'Uriah Smith',
+          text: 'The facts just stated relative to the campaign of the French against Turkey, and the repulse of the former at St. Jean d’Acre, were drawn chiefly from the Encyclopedia Americana.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 279.2',
+          by: 'Uriah Smith',
+          text: 'On the retreat of the French to Egypt, a Turkish fleet landed 18,000 men at Aboukir.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:42',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 280.3',
+          by: 'Uriah Smith',
+          text: '“History gives the following facts: When the French were driven out of Egypt, and the Turks took possession, the sultan permitted the Egyptians to',
+        },
+        prophecy: {
+          verse: 'Daniel 11:43',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 281.2',
+          by: 'Uriah Smith',
+          text: 'England and France, it is true, soon came to the help of Turkey; but she went forth in the manner described, and as is',
+        },
+        prophecy: {
+          verse: 'Daniel 11:44',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 282.2',
+          by: 'Uriah Smith',
+          text: 'And what are the facts? — In the war against France in 1798-1801, England and Russia assisted the sultan.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 414.4',
+          by: 'Uriah Smith',
+          text: 'Germany, Holland, France, Great Britain, and Ireland were all more or less agitated by the same great commotion of the elements.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 500.6',
+          by: 'Uriah Smith',
+          text: 'Did any kingdom, about 1798, manifest the same spirit? — Yes, France; in her national capacity she denied the being of God, and made war on the “Monarchy of heaven.”',
+        },
+        prophecy: {
+          verse: 'Revelation 11:7',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 502.2',
+          by: 'Uriah Smith',
+          text: 'They would see what war infidel France had made on the Bible, but would not be led nationally to engage in the wicked work',
+        },
+        prophecy: {
+          verse: 'Revelation 11:9',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 502.4',
+          by: 'Uriah Smith',
+          text: 'But the “triumphing of the wicked is short;” so was it in France, for their war on the Bible and Christianity well-nigh swallowed them all up.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:10',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 502.6',
+          by: 'Uriah Smith',
+          text: 'In 1793, a decree passed the French Assembly suppressing the Bible.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:11',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 503.2',
+          by: 'Uriah Smith',
+          text: 'Have the Scriptures attained to such a state of exaltation as here indicated, since France made war upon them? — They have.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:12',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 504.2',
+          by: 'Uriah Smith',
+          text: 'France is one of the “ten horns” that gave “their power and strength unto the [papal] beast;” or is one of the ten kingdoms',
+        },
+        prophecy: {
+          verse: 'Revelation 11:13',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 524.8',
+          by: 'Uriah Smith',
+          text: 'Both these specifications were fulfilled in the captivity and exile of the pope, and the temporary overthrow of the papacy by France in 1798.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:1',
+          symbol: 'The beast from the sea',
+          links: ['sea-beast'],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 529.3',
+          by: 'Uriah Smith',
+          text: 'De Tocqueville, a French writer, speaking of the separation of the United States from England, says: —',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 731.1',
+          by: 'Uriah Smith',
+          text: 'Pastors belonging to Protestant churches in France, Switzerland, Germany, and other continental countries, not only reject the fundamental doctrines of the faith, but also',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 81.1',
+          by: 'S. N. Haskell',
+          text: 'French history of the period of the Revolution repeats the story.',
+        },
+        prophecy: {
+          verse: 'Daniel 6',
+          symbol: "Daniel in the lions' den under Darius",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 240.2',
+          by: 'S. N. Haskell',
+          text: 'Such was the history of France.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:36',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 241.3',
+          by: 'S. N. Haskell',
+          text: 'This was the fittest representation France could find of the reason which they exalted.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:37',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 242.1',
+          by: 'S. N. Haskell',
+          text: 'ultimate result may be read in the awful annals of France.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 247.3',
+          by: 'S. N. Haskell',
+          text: 'Turkey, and, lest the crisis should be precipitated, England and France came to the rescue, and Russia was bidden to stand back.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 250.2',
+          by: 'S. N. Haskell',
+          text: 'of Righteousness shone forth; but again the darkness gathered, and France, that nation of Europe which was a battlefield where Protestantism contended with the',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 65.1',
+          by: 'S. N. Haskell',
+          text: 'The civil power of the papacy was broken in 1798, when Pope Pius VI. was taken prisoner by the French; but the influence continues.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:21',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 73.3',
+          by: 'S. N. Haskell',
+          text: 'was completely broken, and then the countries of southern Europe, France, Spain, Italy, and others, were free to choose between the principles of the',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 129.1',
+          by: 'S. N. Haskell',
+          text: 'From the days of Napoleon, France was divided in its opinions, and the desire for a representative government, was more than once made known.',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 167.1',
+          by: 'S. N. Haskell',
+          text: 'checked by Charles Martel, in the battle of Tours, in France, and relinquishing the hope of gaining Europe on the west, the Mohammedans retreated',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 197.2',
+          by: 'S. N. Haskell',
+          text: 'feature, and at the educational centers in England, Germany, and France the heralds of truth received their inspiration and their training.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:4',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 201.1',
+          by: 'S. N. Haskell',
+          text: 'as such by all historians, was felt throughout Europe; but France was unfortunate enough to have sown an abundance of seed, and consequently reaped',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 201.2',
+          by: 'S. N. Haskell',
+          text: 'The Reign of Terror had established itself in France.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:8',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 203.1',
+          by: 'S. N. Haskell',
+          text: 'The restoration of the Christian religion in France, marked the beginning of its modern history.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:9',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 232.1',
+          by: 'S. N. Haskell',
+          text: 'had extracted money from all nations, was captured by the French army, and died, shortly after, a prisoner, in fulfillment of the words “He',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.1',
+          by: 'S. N. Haskell',
+          text: 'France has never fully recovered; for she still bears arbitrary rule over her possessions.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 29.1',
+          by: 'James White',
+          text: 'That title was again transferred from the king of France to the 30 emperor of Germany.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 37.4',
+          by: 'James White',
+          text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 64.4',
+          by: 'James White',
+          text: '“By the French steamer of the 24th, we have advice from Egypt to the 16th.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.2',
+          by: 'Josiah Litch',
+          text: 'That title was again transferred from the king of France to the emperor of Germany.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 169.1',
+          by: 'Josiah Litch',
+          text: 'And even in the farthest extremity of continental Europe, the decline of the French monarchy invited the attacks of these insatiate fanatics.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 196.2',
+          by: 'Josiah Litch',
+          text: '“By the French steamer of the 24th, we have advices from Egypt to the 16th.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'France grew from the western part of the Frankish realm divided in 843 into the strongest kingdom of western Europe under the Capetian and Bourbon kings, the "eldest daughter" of the Catholic church. The Revolution of 1789 overthrew its monarchy, and under Napoleon it ruled much of Europe. In the nineteenth century it passed through restored kings, a second republic, the empire of Napoleon III and, after defeat by Prussia in 1870, the Third Republic.',
+    references: [
+      {
+        title: 'Wikipedia, France',
+        url: 'https://en.wikipedia.org/wiki/France',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, History of France',
+        url: 'https://en.wikipedia.org/wiki/History_of_France',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, France',
+        url: 'https://www.britannica.com/place/France',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'germany',
+    name: 'Germany',
+    kind: 'power',
+    when: {
+      from: {
+        year: 843,
+        era: 'AD',
+      },
+      to: {
+        year: 1890,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.1',
+          by: 'Uriah Smith',
+          text: 'greater part of the Netherlands, Switzerland, and the south of Germany, Hungary, Turkey, and Greece, not to speak of its possessions in Asia and',
+        },
+        prophecy: {
+          verse: 'Daniel 2:40',
+          symbol: 'The legs of iron',
+          links: ['image-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 201.2',
+          by: 'Uriah Smith',
+          text: 'sanctioned by any public Acts or Rescripts till the first German Synod, in the time of Carolomannus, Duke of the Franks, which, in the',
+        },
+        prophecy: {
+          verse: 'Daniel 9:25',
+          symbol: 'The seventy weeks',
+          links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 241.2',
+          by: 'Uriah Smith',
+          text: 'with great prudence and ability, concluding a war with the Germans in such a manner as to merit a triumph.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:21',
+          symbol: 'He that cometh against him: Rome',
+          links: ['little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 263.5',
+          by: 'Uriah Smith',
+          text: 'The German states espoused the Protestant cause, protected the reformers, and restrained the work of persecution so furiously carried on by the papal church.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:34',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 266.2',
+          by: 'Uriah Smith',
+          text: 'there have been, and still continue to be, in England, Germany, Spain, and elsewhere; but France stands apart in the world’s history as the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:36',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 414.4',
+          by: 'Uriah Smith',
+          text: 'Germany, Holland, France, Great Britain, and Ireland were all more or less agitated by the same great commotion of the elements.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 444.2',
+          by: 'Uriah Smith',
+          text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+        dated: {
+          words: '1870',
+          year: {
+            year: 1870,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 456.2',
+          by: 'Uriah Smith',
+          text: '“A furious tempest was excited among the nations of Germany, from the northern extremity of which the barbarians marched almost to the gates of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 518.2',
+          by: 'Uriah Smith',
+          text: 'And soon there was enough Protestant soil found in Switzerland, Germany, Holland, England, Norway, and Sweden, to swallow 519 up the flood of papal',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 570.4',
+          by: 'Uriah Smith',
+          text: 'In Switzerland and Germany also this question is before the people.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 595.2',
+          by: 'Uriah Smith',
+          text: 'It has been extensively agitated in Germany, particularly in the south part among the Moravians.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 652.4',
+          by: 'Uriah Smith',
+          text: 'De Wette, a German translator of the Bible, gives it the same turn as Stuart and the others.',
+        },
+        prophecy: {
+          verse: 'Revelation 16:12',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 731.1',
+          by: 'Uriah Smith',
+          text: 'Pastors belonging to Protestant churches in France, Switzerland, Germany, and other continental countries, not only reject the fundamental doctrines of the faith, but also',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 172.2',
+          by: 'S. N. Haskell',
+          text: 'Jerusalem; forty years sealed the fate of the Reformation in Germany; and it was forty years from the preaching of the sealing message until',
+        },
+        prophecy: {
+          verse: 'Daniel 11:2',
+          symbol: 'The kings of Persia',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 239.2',
+          by: 'S. N. Haskell',
+          text: 'Huss and Jerome in Bohemia lifted their voices against papal dogmas, and later Luther, the German monk, proclaimed liberty of conscience and salvation alone by faith in Jesus Christ.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 70.1',
+          by: 'S. N. Haskell',
+          text: 'Germany might have nourished it; England had an opportunity to cherish it; but it was in America that the new church found congenial environments',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 129.1',
+          by: 'S. N. Haskell',
+          text: '“In Saxony and in the minor states of Germany, disturbances were consequent on the tidings of the revolution at Paris.”',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 150.1',
+          by: 'S. N. Haskell',
+          text: 'between the territory of the Romans and the wilds of Germany, in the middle of a winter of uncommon severity, they came like the',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 197.2',
+          by: 'S. N. Haskell',
+          text: 'In Germany, the University of Wittenberg made the study of the Word its most prominent feature, and at the educational centers in England, Germany',
+        },
+        prophecy: {
+          verse: 'Revelation 11:4',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 222.1',
+          by: 'S. N. Haskell',
+          text: 'This was especially true among the German princes at the Diet of Spires, and the same spirit characterized William of Orange in the Netherlands',
+        },
+        prophecy: {
+          verse: 'Revelation 12',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 234.1',
+          by: 'S. N. Haskell',
+          text: 'The protest of the princes of Germany at the Diet of Spires, was like a pebble thrown into a lake; a wave was started',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 235.1',
+          by: 'S. N. Haskell',
+          text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 7.1',
+          by: 'James White',
+          text: 'haughty Rhodogast, or Radagaisus, marched from the northern extremity of Germany almost to the gates of Rome, and left the remains of his army',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 18.2',
+          by: 'James White',
+          text: 'The kings and nations of Germany and Scythia, from the Volga perhaps to the Danube, obeyed the warlike summons of Attila.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 29.1',
+          by: 'James White',
+          text: 'That title was again transferred from the king of France to the 30 emperor of Germany.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 138.2',
+          by: 'Josiah Litch',
+          text: 'haughty Rhodogast, or Radagaisus, marched from the northern extremities of Germany almost to the gates of Rome, and left the remains of his army',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 149.2',
+          by: 'Josiah Litch',
+          text: 'The kings and nations of Germany and Scythia, from the Volga perhaps to the Danube, obeyed the warlike summons of Attila.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 160.2',
+          by: 'Josiah Litch',
+          text: 'That title was again transferred from the king of France to the emperor of Germany.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:12',
+          symbol: 'The fourth trumpet',
+          links: [],
+        },
+        cites: 'Justin',
+      },
+    ],
+    context:
+      "The German lands were the eastern part of the Frankish realm, ruled from 962 as the Holy Roman Empire, a loose union of hundreds of states. The Reformation began there and the Thirty Years' War devastated it. Napoleon ended the old empire in 1806, and under Prussia's lead Germany was united as an empire in 1871, becoming the strongest power on the continent.",
+    references: [
+      {
+        title: 'Wikipedia, Germany',
+        url: 'https://en.wikipedia.org/wiki/Germany',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, German Empire',
+        url: 'https://en.wikipedia.org/wiki/German_Empire',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'nicholas-i',
+    name: 'Pope Nicholas I',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 858,
+        era: 'AD',
+      },
+      to: {
+        year: 867,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 136.3',
+          by: 'Uriah Smith',
+          text: 'Said Pope Nicholas to Emperor Michael, “The pope, who is called God by Constantine, can never be bound or released by man; for God cannot be judged by man.”',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+    ],
+    context:
+      'Nicholas I, pope from 858 to 867, held that the bishop of Rome had authority over all the church and over kings in matters of faith and morals. He compelled the Frankish king Lothair II to take back his lawful wife and quarrelled with the eastern emperor Michael III over the deposition of the patriarch Ignatius and the appointment of Photius, a breach that foreshadowed the schism of East and West. His letters to Michael asserted that the pope could be judged by no one.',
+    references: [
+      {
+        title: 'Wikipedia, Pope Nicholas I',
+        url: 'https://en.wikipedia.org/wiki/Pope_Nicholas_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Saint Nicholas I',
+        url: 'https://www.britannica.com/biography/Saint-Nicholas-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'england',
+    name: 'England (Great Britain)',
+    kind: 'power',
+    when: {
+      from: {
+        year: 927,
+        era: 'AD',
+      },
+      to: {
+        year: 1890,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.1',
+          by: 'Uriah Smith',
+          text: 'this empire took in the whole south of Europe, France, England, the greater part of the Netherlands, Switzerland, and the south of Germany, Hungary',
+        },
+        prophecy: {
+          verse: 'Daniel 2:40',
+          symbol: 'The legs of iron',
+          links: ['image-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 63.1',
+          by: 'Uriah Smith',
+          text: 'The connection between these and some of the modern nations of Europe, is still traceable in the names, as England, Burgundy, Lombardy, France, etc.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 99.3',
+          by: 'Uriah Smith',
+          text: 'It was written in 1852, and obtained the Newdegate prize for an English poem on the Feast of Belshazzar, at University College, Oxford: —',
+        },
+        prophecy: {
+          verse: 'Daniel 5:30',
+          symbol: "The handwriting on the wall: Babylon's fall",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 119.3',
+          by: 'Uriah Smith',
+          text: 'A sublimer description of a sublimer scene is not to be found in the English language.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:9',
+          symbol: 'The judgment and the Son of man',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 130.3',
+          by: 'Uriah Smith',
+          text: 'A pagan people took possession of Britain; Arian kings seized the greater part of the remaining 131 West; while the Lombards, long attached to',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 256.2',
+          by: 'Uriah Smith',
+          text: 'In England, Arthur, the first Christian king, founded the Christian worship on the ruins of the pagan.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:31',
+          symbol: 'The daily taken away and the abomination placed',
+          links: ['the-daily', 'little-horn-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 264.2',
+          by: 'Uriah Smith',
+          text: 'Especially was this the case in England.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:35',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 266.2',
+          by: 'Uriah Smith',
+          text: 'infidels, there have been, and still continue to be, in England, Germany, Spain, and elsewhere; but France stands apart in the world’s history as',
+        },
+        prophecy: {
+          verse: 'Daniel 11:36',
+          symbol: 'The king that does according to his will',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 274.3',
+          by: 'Uriah Smith',
+          text: 'The beginning of the year 1798 found France indulging in immense projects against the English.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 279.3',
+          by: 'Uriah Smith',
+          text: 'Meantime, the English government, as the ally of the Turks, had resolved to wrest Egypt from the French.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:42',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 281.2',
+          by: 'Uriah Smith',
+          text: 'England and France, it is true, soon came to the help of Turkey; but she went forth in the manner described, and as is',
+        },
+        prophecy: {
+          verse: 'Daniel 11:44',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 282.2',
+          by: 'Uriah Smith',
+          text: 'And what are the facts? — In the war against France in 1798-1801, England and Russia assisted the sultan.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+        dated: {
+          words: '1798',
+          year: {
+            year: 1798,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 346.3',
+          by: 'Uriah Smith',
+          text: 'Gill is one of the principal of the English commentators who adopt this view, that ‘they are prophetical of the churches of Christ in',
+        },
+        prophecy: {
+          verse: 'Revelation 2:1',
+          symbol: 'The church of Ephesus',
+          links: ['seven-churches'],
+        },
+        cites: 'Newton',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 414.4',
+          by: 'Uriah Smith',
+          text: 'Germany, Holland, France, Great Britain, and Ireland were all more or less agitated by the same great commotion of the elements.',
+        },
+        prophecy: {
+          verse: 'Revelation 6:12',
+          symbol: 'The sixth seal: the signs in the sun, moon and stars',
+          links: ['seven-seals'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 457.5',
+          by: 'Uriah Smith',
+          text: 'Constantine the Second held Britain, Gaul, and Spain.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:8',
+          symbol: 'The second trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 485.3',
+          by: 'Uriah Smith',
+          text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 503.2',
+          by: 'Uriah Smith',
+          text: 'Shortly after, the British Bible Society was organized (1804); then followed the American Bible Society (1817); and these, with their almost innumerable auxiliaries, are scattering the Bible everywhere.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:12',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+        dated: {
+          words: '1804',
+          year: {
+            year: 1804,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 518.2',
+          by: 'Uriah Smith',
+          text: 'there was enough Protestant soil found in Switzerland, Germany, Holland, England, Norway, and Sweden, to swallow 519 up the flood of papal fury, and',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 529.1',
+          by: 'Uriah Smith',
+          text: 'Governor Pownal, an English statesman, in 1780, while our Revolution was in progress, predicted that this country would become independent, and that a civilizing',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 594.1',
+          by: 'Uriah Smith',
+          text: 'In Advent Tracts, Vol. II, p. 135, Mourant Brock, an English writer, is quoted as saying: —',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 644.3',
+          by: 'Uriah Smith',
+          text: 'believe, the only instance of such an application in the English Version; in the original, however, it occurs frequently; showing that the term as',
+        },
+        prophecy: {
+          verse: 'Revelation 16:3',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 709.3',
+          by: 'Uriah Smith',
+          text: 'Twelve thousand furlongs, eight furlongs to the mile, equal fifteen hundred English miles.',
+        },
+        prophecy: {
+          verse: 'Revelation 21:15',
+          symbol: 'The new Jerusalem',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 721.3',
+          by: 'Uriah Smith',
+          text: 'On this point Alford’s Testament for English Readers has this note: “The difference in the readings is curious, being in the original that between',
+        },
+        prophecy: {
+          verse: 'Revelation 22:13',
+          symbol: 'The river and tree of life',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 732.1',
+          by: 'Uriah Smith',
+          text: 'Professor J. Cairus, D. D., of Berwick, England, draws the following picture of the present generation: “The advance, so rapid and wonderful, of science',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 81.1',
+          by: 'S. N. Haskell',
+          text: 'The history of England, the continental countries, and the United States today repeat the same story.',
+        },
+        prophecy: {
+          verse: 'Daniel 6',
+          symbol: "Daniel in the lions' den under Darius",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 128.1',
+          by: 'S. N. Haskell',
+          text: 'Messiah, in the Hebrew, and Christ, in the Greek, are the same as “anointed” in English.',
+        },
+        prophecy: {
+          verse: 'Daniel 9',
+          symbol: "Daniel's prayer and the seventy weeks",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 239.1',
+          by: 'S. N. Haskell',
+          text: 'Wycliffe, called “the Morning Star of the Reformation,” in the fourteenth century, translated the Bible into English.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 247.3',
+          by: 'S. N. Haskell',
+          text: 'trembled for Turkey, and, lest the crisis should be precipitated, England and France came to the rescue, and Russia was bidden to stand back.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 8.1',
+          by: 'S. N. Haskell',
+          text: 'We speak of the British lion, the Russian bear, the American eagle; and every intelligent person understands what is meant, because nations themselves have',
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 70.1',
+          by: 'S. N. Haskell',
+          text: 'The darkness was first broken when Wycliffe, “the morning star of the Reformation,” translated the Bible into the English language.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 129.1',
+          by: 'S. N. Haskell',
+          text: 'In 1833 the system of slavery in the British colonies was abolished.',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 162.1',
+          by: 'S. N. Haskell',
+          text: 'The north of Asia had sent forth its hordes of barbarians, who passed like waves of the sea over the entire continent of Europe, even to the British Isles.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 185.1',
+          by: 'S. N. Haskell',
+          text: 'In America the movement was led by William Miller, in England, by Edward Irving; in Asia, by Joseph Wolff, a Christian Jew; in Sweden',
+        },
+        prophecy: {
+          verse: 'Revelation 10',
+          symbol: 'The angel with the little book',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 197.2',
+          by: 'S. N. Haskell',
+          text: 'of God in the hands of the common people of England, until the full dawn of the Reformation, the restraint which had long been',
+        },
+        prophecy: {
+          verse: 'Revelation 11:4',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 201.2',
+          by: 'S. N. Haskell',
+          text: 'Before the terrors in France, little attention was given to foreign missions; but in 1804 the British Bible Society was organized.',
+        },
+        prophecy: {
+          verse: 'Revelation 11:8',
+          symbol: 'The beast from the bottomless pit and the witnesses slain',
+          links: ['1260'],
+        },
+        dated: {
+          words: '1804',
+          year: {
+            year: 1804,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 222.1',
+          by: 'S. N. Haskell',
+          text: 'William of Orange in the Netherlands, and some of the English rulers; and the help which the earth gave, was seen especially in the',
+        },
+        prophecy: {
+          verse: 'Revelation 12',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 235.1',
+          by: 'S. N. Haskell',
+          text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 236.1',
+          by: 'S. N. Haskell',
+          text: 'On the bleak New England shores, principles of Protestantism and republicanism struggled for existence.',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 254.1',
+          by: 'S. N. Haskell',
+          text: 'Miller, in America, Edward Irving, in England, Joseph Wolff, in Asia, with hundreds of colaborers, heralded to the world the glad news of the Saviour’s return.',
+        },
+        prophecy: {
+          verse: 'Revelation 14',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 305.2',
+          by: 'S. N. Haskell',
+          text: 'For years England, as a government, paid to Rome a tribute of a thousand marks.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 42.3',
+          by: 'James White',
+          text: 'I shall unfold the events that rescued our ancestors of Britain, and our neighbors of Gaul, from the civil and religious yoke of the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:5',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 43.4',
+          by: 'James White',
+          text: 'The merit of the Barb, the Spanish, and the English 44 breed, is derived from a mixture of the Arabian blood; the Bedouins preserve',
+        },
+        prophecy: {
+          verse: 'Revelation 9:7',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 60.2',
+          by: 'James White',
+          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 173.3',
+          by: 'Josiah Litch',
+          text: 'I shall unfold the events that rescued our ancestors of Britain, and our neighbors of Gaul, from the civil and religious yoke of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:5',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 175.2',
+          by: 'Josiah Litch',
+          text: 'The merit of the Barb, the Spanish, and the English breed, is derived from a mixture of the Arabian blood; the Bedouins preserve with',
+        },
+        prophecy: {
+          verse: 'Revelation 8:7',
+          symbol: 'The first trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 192.1',
+          by: 'Josiah Litch',
+          text: '“If the supremacy of the Sultan is hereafter to be maintained in Egypt, it must be maintained, we fear, by the unceasing intervention of England and Russia.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'England was united as a kingdom in the tenth century, broke with Rome under Henry VIII in the 1530s and became the leading Protestant power. Joined with Scotland as Great Britain in 1707, it won command of the seas and built an empire across India, Canada, Australia and Africa; by the nineteenth century it was the greatest power in the world and the chief guardian of the Ottoman empire against Russia. Its Bible societies and missionaries carried Protestant Christianity across that empire.',
+    references: [
+      {
+        title: 'Wikipedia, United Kingdom',
+        url: 'https://en.wikipedia.org/wiki/United_Kingdom',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, British Empire',
+        url: 'https://en.wikipedia.org/wiki/British_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, United Kingdom',
+        url: 'https://www.britannica.com/place/United-Kingdom',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'canute',
+    name: 'Canute the Great',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1016,
+        era: 'AD',
+      },
+      to: {
+        year: 1035,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 67.2',
+          by: 'Uriah Smith',
+          text: 'From the time of Canute to the present age, it has been the policy of reigning monarchs, the beaten path which they have trodden',
+        },
+        prophecy: {
+          verse: 'Daniel 2:43',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+    ],
+    context:
+      'Canute, a Danish prince, conquered England in 1016 and later became king of Denmark and Norway as well, ruling a North Sea empire. To secure his English throne he married Emma, the widow of the English king he had displaced. His empire did not survive his death in 1035, as his sons quarrelled and died young.',
+    references: [
+      {
+        title: 'Wikipedia, Cnut',
+        url: 'https://en.wikipedia.org/wiki/Cnut',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Canute I',
+        url: 'https://www.britannica.com/biography/Canute-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'royal-marriages',
+    name: "Royal intermarriage of Europe's dynasties",
+    kind: 'other',
+    when: {
+      from: {
+        year: 1016,
+        era: 'AD',
+      },
+      to: {
+        year: 1890,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 65.2',
+          by: 'Uriah Smith',
+          text: 'whereas thou sawest iron mixed with miry clay, they shall mingle themselves with the seed of men; but they shall not cleave one to',
+        },
+        prophecy: {
+          verse: 'Daniel 2:43',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 36.3',
+          by: 'S. N. Haskell',
+          text: 'whereas thou sawest iron mixed with miry clay, they shall mingle themselves with the seed of men: but they shall not cleave one to',
+        },
+        prophecy: {
+          verse: 'Daniel 2:41',
+          symbol: 'The feet and toes of iron and clay',
+          links: ['ten-kingdoms'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 194.1',
+          by: 'S. N. Haskell',
+          text: 'Worldly policy of intermarriage was followed, and as Spurrell renders verse 6, “After some years they [the kings of the north and the south]',
+        },
+        prophecy: {
+          verse: 'Daniel 11:6',
+          symbol: 'The king of the south and the king of the north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 159.3',
+          by: 'S. N. Haskell',
+          text: 'whereas thou sawest iron mixed with miry clay, they shall mingle themselves with the seed of men: but they shall not cleave one to',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "For centuries Europe's ruling houses joined their families by marriage, seeking alliances, inheritances and peace. The Habsburgs built an empire largely by marriage, and by the late nineteenth century Queen Victoria's children and grandchildren sat on or beside the thrones of Germany, Russia, Spain and other countries. Such ties did not prevent wars between the related houses, as the wars of succession and the First World War showed.",
+    references: [
+      {
+        title: 'Wikipedia, Royal intermarriage',
+        url: 'https://en.wikipedia.org/wiki/Royal_intermarriage',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Habsburg family',
+        url: 'https://en.wikipedia.org/wiki/Habsburg_family',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'euphrates-sultanies',
+    name: 'The four sultanies of the Euphrates',
+    kind: 'power',
+    when: {
+      from: {
+        year: 1037,
+        era: 'AD',
+      },
+      to: {
+        year: 1300,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 215.2',
+          by: 'Uriah Smith',
+          text: 'companions when the Lord met them on their way to Damascus.',
+        },
+        prophecy: {
+          verse: 'Daniel 10:4',
+          symbol: "Daniel's last vision opened",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 435.1',
+          by: 'Uriah Smith',
+          text: 'And after these things I saw four angels standing on the four corners of the earth, holding the four winds of the earth, that',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.1',
+          by: 'Uriah Smith',
+          text: 'Saying to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 636.3',
+          by: 'Uriah Smith',
+          text: 'As the first four angels of this series denoted a marked movement on the part of the people of God, the last two may',
+        },
+        prophecy: {
+          verse: 'Revelation 14:17',
+          symbol: 'The harvest and the vintage',
+          links: ['harvest'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 244.2',
+          by: 'S. N. Haskell',
+          text: 'Is not Calno as Carchemish? is not Hamath as Arpad? is not Samaria as Damascus?',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 78.3',
+          by: 'S. N. Haskell',
+          text: 'Saying to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 128.1',
+          by: 'S. N. Haskell',
+          text: 'of the signs mentioned in Revelation 6:12, 13, “I saw four angels standing on the four corners of the earth, holding the four winds',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 128.2',
+          by: 'S. N. Haskell',
+          text: 'organization of Protestant churches; MarginAnd after these things I saw four angels standing on the four corners of the earth, holding the four winds',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 132.2',
+          by: 'S. N. Haskell',
+          text: 'God: and he cried with a loud voice to the four angels, .. saying, ‘Hurt not the earth, neither the sea, nor the trees',
+        },
+        prophecy: {
+          verse: 'Revelation 7:2',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 163.1',
+          by: 'S. N. Haskell',
+          text: 'Mohammed was acquainted with them all as he mingled in the thoroughfares of Mecca, and in his journeys to Damascus, and seaports of Syria.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'before which Christ offers the prayers of saints,-saying, “Loose the four angels which are bound in the great river Euphrates.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 246.1',
+          by: 'S. N. Haskell',
+          text: 'And after these things I saw four angels standing on the four corners of the earth, holding the four winds of the earth, that',
+        },
+        prophecy: {
+          verse: 'Revelation 14:1',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 247.1',
+          by: 'S. N. Haskell',
+          text: 'In the year 1848, the four angels of the seventh chapter of Revelation took their stand upon the four corners of the earth, to',
+        },
+        prophecy: {
+          verse: 'Revelation 14',
+          symbol: "The three angels' messages",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.3',
+          by: 'James White',
+          text: 'Verse 14: “Saying to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:14',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.4',
+          by: 'James White',
+          text: 'Verse 15: “And the four angels were loosed, which were prepared for an hour, a day, a month, and a year, for to slay the third part of men.”',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 181.4',
+          by: 'Josiah Litch',
+          text: 'Verse 14: “Saying to the sixth angel which had the trumpet, Loose the four angels which are bound in the great river Euphrates.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:14',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 181.5',
+          by: 'Josiah Litch',
+          text: 'Verse 15: “And the four angels were loosed, which were prepared for an hour, a day, a month, and a year, for to slay the third part of men.”',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "The Seljuk Turks, from Central Asia, took Baghdad in 1055 and ruled the Muslim East as sultans in the caliph's name; their victory at Manzikert in 1071 opened Asia Minor, where the Sultanate of Rum ruled from Iconium (Konya). The Seljuk realm broke into rival sultanates, at Iconium, Aleppo, Damascus and in Iraq, before the Mongols overran them in the thirteenth century, leaving the frontier principalities among which the Ottomans rose. The Seljuk advance into Asia Minor was one of the causes of the First Crusade in 1096.",
+    references: [
+      {
+        title: 'Wikipedia, Seljuk Empire',
+        url: 'https://en.wikipedia.org/wiki/Seljuk_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Sultanate of Rum',
+        url: 'https://en.wikipedia.org/wiki/Sultanate_of_Rum',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'waldenses',
+    name: 'Waldenses',
+    kind: 'power',
+    when: {
+      from: {
+        year: 1170,
+        era: 'AD',
+      },
+      to: {
+        year: 1848,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 125.3',
+          by: 'Uriah Smith',
+          text: 'Witness the cruel persecutions of the Waldenses, the Albigenses, and Protestants in general, by the papal power.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:21',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 137.2',
+          by: 'Uriah Smith',
+          text: 'A million of poor Waldenses perished in France; nine hundred thousand orthodox Christians were slain in less than thirty years after the institution of the order of the Jesuits.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 263.1',
+          by: 'Uriah Smith',
+          text: 'Prominent among these stand the Waldenses, Albigenses, Huguenots, etc.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:32',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 359.3',
+          by: 'Uriah Smith',
+          text: '(See the ‘History of the Waldenses.’)”',
+        },
+        prophecy: {
+          verse: 'Revelation 2:18',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 517.1',
+          by: 'Uriah Smith',
+          text: 'caves and the hidden recesses of the valleys of the Piedmont may be taken as representative places, where the truth of the gospel was',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 26.2',
+          by: 'S. N. Haskell',
+          text: 'There were consecrated youth among the Waldenses who entered worldly universities, and, while gaining their education, scattered the seeds of the Reformation.',
+        },
+        prophecy: {
+          verse: 'Daniel 1',
+          symbol: "Daniel's captivity in Babylon",
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 238.1',
+          by: 'S. N. Haskell',
+          text: 'The Waldenses could trace their ancestry back to the days of Paul, and from Asia Minor, where that apostle first preached, to the wild',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 66.1',
+          by: 'S. N. Haskell',
+          text: 'Among these were the Waldenses of Italy, and others scattered all through Europe, who retained the Word of God, and trusted in His promises.',
+        },
+        prophecy: {
+          verse: 'Revelation 2',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 68.2',
+          by: 'S. N. Haskell',
+          text: 'As a beacon on a hill, seen from afar, the light shone from the valleys of the Piedmont.',
+        },
+        prophecy: {
+          verse: 'Revelation 2:25',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 6.1',
+          by: 'James White',
+          text: 'within the fortification of Asta, a town of Liguria or Piedmont, situate on the banks of the Tanarus.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 137.1',
+          by: 'Josiah Litch',
+          text: 'within the fortification of Asta, a town of Liguria or Piedmont, situate on the banks of the Tanarus.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:6',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Gibbon’s',
+      },
+    ],
+    context:
+      'The Waldenses took their name from Peter Waldo, a merchant of Lyon who about 1170 gave away his goods and sent out lay preachers with the Gospels in the common tongue. Condemned as heretics in 1184, they survived in the Alpine valleys of Piedmont and Dauphiné, holding to Scripture above church tradition. They joined the Reformation in 1532 and suffered massacres, notably the Piedmontese Easter of 1655. They gained civil rights in Piedmont only in 1848.',
+    references: [
+      {
+        title: 'Wikipedia, Waldensians',
+        url: 'https://en.wikipedia.org/wiki/Waldensians',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Waldenses',
+        url: 'https://www.britannica.com/topic/Waldenses',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'albigenses',
+    name: 'Albigenses and the Albigensian crusade',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1209,
+        era: 'AD',
+      },
+      to: {
+        year: 1229,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 125.3',
+          by: 'Uriah Smith',
+          text: 'Witness the cruel persecutions of the Waldenses, the Albigenses, and Protestants in general, by the papal power.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:21',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 137.3',
+          by: 'Uriah Smith',
+          text: 'In the year 1208 a crusade was proclaimed by Pope Innocent III against the Waldenses and Albigenses, in which a million men perished.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 263.1',
+          by: 'Uriah Smith',
+          text: 'Prominent among these stand the Waldenses, Albigenses, Huguenots, etc.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:32',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+    ],
+    context:
+      'The Albigenses, named after the town of Albi in southern France, were Cathars, who held a dualist faith opposed to the Catholic church. In 1209 Pope Innocent III proclaimed a crusade against them and their protectors; the war, marked by the massacre at Béziers, gave the north of France control of Languedoc. The Inquisition was set up to root out the remnants. Protestant writers of the nineteenth century often counted them with the Waldenses as witnesses against Rome.',
+    references: [
+      {
+        title: 'Wikipedia, Albigensian Crusade',
+        url: 'https://en.wikipedia.org/wiki/Albigensian_Crusade',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Catharism',
+        url: 'https://en.wikipedia.org/wiki/Catharism',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Albigensian Crusade',
+        url: 'https://www.britannica.com/event/Albigensian-Crusade',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'inquisition',
+    name: 'The Inquisition',
+    kind: 'founding',
+    when: {
+      from: {
+        year: 1231,
+        era: 'AD',
+      },
+      to: {
+        year: 1834,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 137.2',
+          by: 'Uriah Smith',
+          text: 'The Inquisition destroyed, by various tortures, one hundred and fifty thousand within thirty years.',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 548.4',
+          by: 'Uriah Smith',
+          text: 'through the operation of the same spirit that inspired a Fernando Nunez or a Torquemada.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.1',
+          by: 'S. N. Haskell',
+          text: 'Gallileo, who introduced the truth of astronomical discoveries into Italy, incurred the displeasure of Rome, and was pursued by the Inquisition.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The medieval Inquisition was set up by the popes in the thirteenth century, chiefly under Gregory IX from 1231, to judge heresy through tribunals of Dominican and Franciscan friars, who could hand the condemned to the secular power to be burned. The Spanish Inquisition, founded in 1478 under the crown, pursued converted Jews and Muslims and later Protestants, and the Roman Inquisition from 1542 guarded Italy. Torture was allowed in its trials. The Spanish Inquisition was abolished in 1834.',
+    references: [
+      {
+        title: 'Wikipedia, Inquisition',
+        url: 'https://en.wikipedia.org/wiki/Inquisition',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Spanish Inquisition',
+        url: 'https://en.wikipedia.org/wiki/Spanish_Inquisition',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, inquisition',
+        url: 'https://www.britannica.com/topic/inquisition',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'austria',
+    name: 'Austria',
+    kind: 'power',
+    when: {
+      from: {
+        year: 1276,
+        era: 'AD',
+      },
+      to: {
+        year: 1918,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 282.2',
+          by: 'Uriah Smith',
+          text: 'In the war between Turkey and Egypt in 1838-1840, England, Russia, Austria, and Prussia intervened in behalf of Turkey.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+        dated: {
+          words: '1838',
+          year: {
+            year: 1838,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 485.3',
+          by: 'Uriah Smith',
+          text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 530.2',
+          by: 'Uriah Smith',
+          text: 'The principal states that have lost territory are Turkey, Mexico, Austria, Denmark, and the Netherlands.”',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 244.1',
+          by: 'S. N. Haskell',
+          text: 'He defeated the Austrians and captured Milan; he forced the pope, and various cities of Italy, to purchase peace by giving up their art collections.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 131.1',
+          by: 'S. N. Haskell',
+          text: '132 and Austria were thoroughly disturbed by the movement for freedom and national unity.”',
+        },
+        prophecy: {
+          verse: 'Revelation 7',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 177.1',
+          by: 'S. N. Haskell',
+          text: 'At this juncture, England, Austria, Prussia and Russia, combined in the demand that the pasha should confine himself to Syria and Egypt.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 61.2',
+          by: 'James White',
+          text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty, for it',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 193.2',
+          by: 'Josiah Litch',
+          text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria and Prussia interposed, and determined on a settlement of the difficulty; for it',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'The Habsburg family ruled Austria from 1276 and through marriage and war gathered a great empire of Germans, Hungarians, Czechs, Poles, South Slavs and Italians, holding back the Turks at Vienna in 1529 and 1683. Leaders of the Catholic powers, its rulers were Holy Roman Emperors until 1806. Beaten by France and Prussia in the nineteenth century, it became the Dual Monarchy of Austria-Hungary in 1867 and fell in 1918.',
+    references: [
+      {
+        title: 'Wikipedia, Habsburg monarchy',
+        url: 'https://en.wikipedia.org/wiki/Habsburg_monarchy',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Austria-Hungary',
+        url: 'https://en.wikipedia.org/wiki/Austria-Hungary',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Austria',
+        url: 'https://www.britannica.com/place/Austria',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'osman-1299',
+    name: 'Othman attacks the Greeks',
+    kind: 'invasion',
+    when: {
+      from: {
+        year: 1299,
+        era: 'AD',
+        date: '07-27',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 478.5',
+          by: 'Uriah Smith',
+          text: 'Near the close of the thirteenth century, Othman founded a government which has since been known as the Ottoman government, or empire, extending over',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'the death of Mohammed; but it is especially applicable to Othman, the founder of the Ottoman Empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'To show that in 1299 power was given “to hurt men five months” we have the testimony of historians.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '1299',
+          year: {
+            year: 1299,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 47.5',
+          by: 'James White',
+          text: 'Near the close of the 13th century, Othman founded a government, which has since been known as the Ottoman government, or empire, extending over',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 179.2',
+          by: 'Josiah Litch',
+          text: 'Near the close of the 13th century, Othman founded a government, which has since been known as the Ottoman government, or empire, extending over',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Osman, the founder of the Ottoman dynasty, led a small Turkish principality in northwest Asia Minor on the borders of the Byzantine empire. Gibbon, following the Byzantine historian Pachymeres, dates his first invasion of the territory of Nicomedia to 27 July 1299; modern historians place his victory over a Byzantine force at Bapheus near Nicomedia in 1302. Osman's son Orhan took Bursa in 1326 and Nicomedia in 1337, and the Ottomans crossed into Europe in the 1350s.",
+    references: [
+      {
+        title: 'Wikipedia, Osman I',
+        url: 'https://en.wikipedia.org/wiki/Osman_I',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Battle of Bapheus',
+        url: 'https://en.wikipedia.org/wiki/Battle_of_Bapheus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Osman I',
+        url: 'https://www.britannica.com/biography/Osman-I',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'othman-1299',
+  },
+  {
+    id: 'ottoman-empire',
+    name: 'Ottoman empire',
+    kind: 'power',
+    when: {
+      from: {
+        year: 1299,
+        era: 'AD',
+      },
+      to: {
+        year: 1922,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 57.1',
+          by: 'Uriah Smith',
+          text: 'of the Netherlands, Switzerland, and the south of Germany, Hungary, Turkey, and Greece, not to speak of its possessions in Asia and Africa.',
+        },
+        prophecy: {
+          verse: 'Daniel 2:40',
+          symbol: 'The legs of iron',
+          links: ['image-rome'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 273.3',
+          by: 'Uriah Smith',
+          text: 'years wholly included within the dominions of the sultan of Turkey.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:40',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 278.2',
+          by: 'Uriah Smith',
+          text: 'The facts just stated relative to the campaign of the French against Turkey, and the repulse of the former at St. Jean d’Acre, were drawn chiefly from the Encyclopedia Americana.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 279.2',
+          by: 'Uriah Smith',
+          text: 'On the retreat of the French to Egypt, a Turkish fleet landed 18,000 men at Aboukir.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:42',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 280.3',
+          by: 'Uriah Smith',
+          text: 'When the French were driven out of Egypt, and the Turks took possession, the sultan permitted the Egyptians to reorganize their government as it',
+        },
+        prophecy: {
+          verse: 'Daniel 11:43',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 281.1',
+          by: 'Uriah Smith',
+          text: 'In another portion of his comment, he says: “If the Turkish power be understood, as in the preceding verses, it may mean that the',
+        },
+        prophecy: {
+          verse: 'Daniel 11:44',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 281.4',
+          by: 'Uriah Smith',
+          text: 'If the application to which we have given the preference in passing over these verses, is correct, we must look to Turkey to make the move here indicated.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 293.2',
+          by: 'Uriah Smith',
+          text: 'the glorious holy mountain; or, in other words, when the Turk, driven from Europe, shall hastily make Jerusalem his temporary seat of government.',
+        },
+        prophecy: {
+          verse: 'Daniel 12:1',
+          symbol: 'Michael stands up',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 444.2',
+          by: 'Uriah Smith',
+          text: 'The sudden conclusion of the Franco-German war of 1870 and the recent war between Turkey and Russia, may be cited as still later examples.',
+        },
+        prophecy: {
+          verse: 'Revelation 7:1',
+          symbol: 'The sealing',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 469.3',
+          by: 'Uriah Smith',
+          text: 'or the first and second woes, to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 474.4',
+          by: 'Uriah Smith',
+          text: 'the prophecy asserts is that the attacks of this desolating Turkish power are not directed against them but against another class.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:4',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 478.5',
+          by: 'Uriah Smith',
+          text: 'founded a government which has since been known as the Ottoman government, or empire, extending over all the principal Mohammedan tribes, consolidating them into',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.3',
+          by: 'Uriah Smith',
+          text: 'The Four Angels. — These were the four principal sultanies of which the Ottoman empire was composed, located in the country watered by the great river Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.6',
+          by: 'Uriah Smith',
+          text: 'describes the first invasion of the Roman territories by the Turks: “The myriads of Turkish horse overspread a frontier of six hundred miles, from',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 482.2',
+          by: 'Uriah Smith',
+          text: 'according to this view, would be accurately met in the Turkish uniform, which was composed largely of red, or scarlet, blue, and yellow.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 484.2',
+          by: 'Uriah Smith',
+          text: 'It was by means of these agents, — gunpowder, firearms, and cannon, — that Constantinople was finally overcome, and given into the hands of the Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 487.4',
+          by: 'Uriah Smith',
+          text: 'The hordes of Saracens and Turks were let loose as a scourge and punishment upon apostate Christendom.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:20',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 530.2',
+          by: 'Uriah Smith',
+          text: 'The principal states that have lost territory are Turkey, Mexico, Austria, Denmark, and the Netherlands.”',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 595.2',
+          by: 'Uriah Smith',
+          text: 'At the Turk’s Islands, it has been received to some extent among the Wesleyans.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 648.2',
+          by: 'Uriah Smith',
+          text: 'of the territory watered by that river, which is the Ottoman, or Turkish, empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 16:12',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 244.1',
+          by: 'S. N. Haskell',
+          text: 'Later, he defeated the Turks of Egypt at Aboukir.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 247.3',
+          by: 'S. N. Haskell',
+          text: 'Turkey is known universally as the “Sick Man of the East,” and the only reason he does not die is because intoxicants are administered',
+        },
+        prophecy: {
+          verse: 'Daniel 11:41',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 251.1',
+          by: 'S. N. Haskell',
+          text: 'Nations should turn their gaze toward the present occupants of that city and patiently await the removal of the Turk into the “glorious land.”',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 78.2',
+          by: 'S. N. Haskell',
+          text: 'In 1838 Josiah Litch and William Miller published an exposition of the ninth chapter of Revelation, in which it was predicted that the Ottoman Empire would fall in 1840.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+        dated: {
+          words: '1840',
+          year: {
+            year: 1840,
+            era: 'AD',
+          },
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 149.1',
+          by: 'S. N. Haskell',
+          text: 'While the three divisions are referred to, the first division into an eastern and western empire, is also preserved, until the capture of Constantinople by the Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 8',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 171.2',
+          by: 'S. N. Haskell',
+          text: 'it is especially applicable to Othman, the founder of the Ottoman Empire.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:11',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        cites: 'Gibbon',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'The successors of Othman, the founder of the Ottoman Empire, each pushed his conquests MarginThe residue of the number of archers, the mighty men',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 176.1',
+          by: 'S. N. Haskell',
+          text: 'The characteristics, given by the prophet in describing the Turkish forces under the second woe, are similar to the description of the cavalry who',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 176.2',
+          by: 'S. N. Haskell',
+          text: 'At the end of this period, Turkey would cease to be an independent power.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 186.1',
+          by: 'S. N. Haskell',
+          text: 'Said those who were proclaiming the second advent: “If the Turkish power ceases in 1840, that may be considered a sign that the correct',
+        },
+        prophecy: {
+          verse: 'Revelation 10',
+          symbol: 'The angel with the little book',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 191.1',
+          by: 'S. N. Haskell',
+          text: 'of the Greek Empire and the setting up of the Ottoman power, clearly portraying the four periods in Turkish history: first, its rise; second',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 284.1',
+          by: 'S. N. Haskell',
+          text: 'The Turkish power designated as the River Euphrates, which has separated between the East and the West, gives way; and like the rushing together',
+        },
+        prophecy: {
+          verse: 'Revelation 16:15',
+          symbol: 'The seven last plagues',
+          links: ['woe-3'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 30.3',
+          by: 'James White',
+          text: 'or the first and second wo, to the Saracens and Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 47.5',
+          by: 'James White',
+          text: 'founded a government, which has since been known as the Ottoman government, or empire, extending over all the principal Mahometan tribes, consolidating them into',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.5',
+          by: 'James White',
+          text: '“The four angels,” are the four principal sultanies of which the Ottoman empire is composed, located in the country of the Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 52.3',
+          by: 'James White',
+          text: 'describes the first invasion of the Roman territories by the Turks, thus: “The myriads of Turkish horse overspread a frontier of six hundred miles',
+        },
+        prophecy: {
+          verse: 'Revelation 9:16',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 53.1',
+          by: 'James White',
+          text: 'other arms than the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: 'A founder of cannon, a Dane or Hungarian, who had been almost starved in the Greek service, deserted to the Moslems, and was liberally entertained by the Turkish sultan.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 67.1',
+          by: 'James White',
+          text: 'Where was the Sultan’s independence that day?',
+        },
+        prophecy: {
+          verse: 'Revelation 11',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 161.3',
+          by: 'Josiah Litch',
+          text: 'or the first and second wo, to the Saracens and Turks.’',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 179.2',
+          by: 'Josiah Litch',
+          text: 'founded a government, which has since been known as the Ottoman government, or empire, extending over all the principal Mahommedan tribes, consolidating them into',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 182.1',
+          by: 'Josiah Litch',
+          text: '“The four angels,” are the four principal sultanies of which the Ottoman empire is composed, located in the country of the Euphrates.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.5',
+          by: 'Josiah Litch',
+          text: 'describes the first invasion of the Roman territories by the Turks, thus:—“The myriads of Turkish horse overspread a frontier of six hundred miles from',
+        },
+        prophecy: {
+          verse: 'Revelation 8:16',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 184.3',
+          by: 'Josiah Litch',
+          text: 'other arms than the arrow and the spear that the Turkish warriors encompassed Constantinople; and the breastplates of the horsemen, in reference to the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:17',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: 'A founder of cannon, a Dane or Hungarian, who had been almost starved in the Greek service, deserted to the Moslems, and was liberally entertained by the Turkish sultan.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Daubuz',
+      },
+    ],
+    context:
+      'The Ottoman Turks rose from a small principality in northwest Asia Minor founded by Osman about 1299. They crossed into Europe in the 1350s, took Constantinople in 1453 and under Selim I and Suleiman the Magnificent ruled Egypt, Arabia, the Balkans and Hungary, with the sultan as caliph of Islam. From the late seventeenth century they lost ground to Austria and Russia and in the nineteenth century were called the sick man of Europe, kept alive by the rivalries of the great powers. The empire ended in 1922 after defeat in the First World War.',
+    references: [
+      {
+        title: 'Wikipedia, Ottoman Empire',
+        url: 'https://en.wikipedia.org/wiki/Ottoman_Empire',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Ottoman Empire',
+        url: 'https://www.britannica.com/place/Ottoman-Empire',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'gunpowder',
+    name: 'Gunpowder and firearms',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1326,
+        era: 'AD',
+      },
+      to: {
+        year: 1453,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 482.2',
+          by: 'Uriah Smith',
+          text: 'of the verse undoubtedly has reference to the use of gunpowder and firearms for purposes of war, which were then but recently introduced.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 484.2',
+          by: 'Uriah Smith',
+          text: 'It was by means of these agents, — gunpowder, firearms, and cannon, — that Constantinople was finally overcome, and given into the hands of the Turks.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'Mohammed II. tested the loyalty of his soldiers, warned his ministers against the bribery of the Romans, studied the art of war and the use of firearms.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 176.1',
+          by: 'S. N. Haskell',
+          text: 'the scimiter of the Saracens, had been replaced by the firearms of the Turks, but the fury of the charge in the fifteenth century',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 53.1',
+          by: 'James White',
+          text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: '” ‘Among the implements of destruction, he studied with peculiar care the recent and tremendous discovery of the Latins, and his artillery surpassed whatever had yet appeared in the world.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 184.3',
+          by: 'Josiah Litch',
+          text: 'Brimstone, the flame of which is jacinth, was an ingredient both of the liquid fire and of gunpowder.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:17',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Keith',
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: '“‘Among the implements of destruction, he studied with peculiar care the recent and tremendous 186 discovery of the Latins, and his artillery surpassed whatever had yet appeared in the world.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Daubuz',
+      },
+    ],
+    context:
+      "Gunpowder, known in China for centuries, was used in European warfare from the 1320s. The Ottomans made great use of artillery; for the siege of Constantinople in 1453 the Hungarian founder Orban cast for Mehmed II huge bombards that threw stones of hundreds of pounds against the walls. Writers on the sixth trumpet read the fire, smoke and brimstone from the horses' mouths as the Turks' firearms.",
+    references: [
+      {
+        title: 'Wikipedia, History of gunpowder',
+        url: 'https://en.wikipedia.org/wiki/History_of_gunpowder',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Orban',
+        url: 'https://en.wikipedia.org/wiki/Orban',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'wycliffe',
+    name: 'John Wycliffe',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1328,
+        era: 'AD',
+      },
+      to: {
+        year: 1384,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 738.4',
+          by: 'Uriah Smith',
+          text: 'John de Wycliffe, born about 1324, styled the “Morning Star of the Reformation,” was an English divine, whose piety and talents procured him one',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 239.1',
+          by: 'S. N. Haskell',
+          text: 'Wycliffe, called “the Morning Star of the Reformation,” in the fourteenth century, translated the Bible into English.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 67.1',
+          by: 'S. N. Haskell',
+          text: 'when the morning star arises, so the early Reformers, from Wycliffe to Luther and his contemporaries, opened the Scriptures, and the first rays of',
+        },
+        prophecy: {
+          verse: 'Revelation 2:24',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 70.1',
+          by: 'S. N. Haskell',
+          text: 'The darkness was first broken when Wycliffe, “the morning star of the Reformation,” translated the Bible into the English language.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 197.2',
+          by: 'S. N. Haskell',
+          text: 'From the close of the fourteenth century, when Wycliffe’s translation placed the Word of God in the hands of the common people of England',
+        },
+        prophecy: {
+          verse: 'Revelation 11:4',
+          symbol: 'The two witnesses',
+          links: ['1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.2',
+          by: 'S. N. Haskell',
+          text: 'Wycliffe, Huss, Jerome, Luther, Melanchthon,-these, and hundreds of others, God used as a mouthpiece to proclaim the impending fall of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+    ],
+    context:
+      'John Wycliffe was an Oxford theologian who attacked the wealth of the church, the authority of the pope and the doctrine of transubstantiation, and held Scripture to be the only rule of faith. His followers, the Lollards, made the first complete English Bible in the 1380s. He died at Lutterworth in 1384; the Council of Constance condemned him, and in 1428 his bones were dug up, burned and thrown into the river Swift.',
+    references: [
+      {
+        title: 'Wikipedia, John Wycliffe',
+        url: 'https://en.wikipedia.org/wiki/John_Wycliffe',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, John Wycliffe',
+        url: 'https://www.britannica.com/biography/John-Wycliffe',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'adrianople',
+    name: 'Adrianople',
+    kind: 'place',
+    when: {
+      from: {
+        year: 1365,
+        era: 'AD',
+      },
+      to: {
+        year: 1453,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.2',
+          by: 'Uriah Smith',
+          text: 'Then the foundry was established at Adrianople, the cannon cast, the artillery prepared, and the siege began.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'Between 1360 and 1389, the third sovereign of the Turks, conquered, Thrace, and fixed the capital of his empire and his religion at Adrianople, almost within the shadow of Constantinople.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 54.2',
+          by: 'James White',
+          text: 'On this assurance a foundery was established at Adrianople; the metal was prepared; and at the end of three months Urban produced a piece',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 185.2',
+          by: 'Josiah Litch',
+          text: 'On this assurance a foundery was established at Adrianople; the metal was prepared; and at the end of three months Urban produced a piece',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+        cites: 'Daubuz',
+      },
+    ],
+    context:
+      'Adrianople, in Thrace, was taken by the Ottoman sultan Murad I in the 1360s and became the Ottoman capital in Europe until the conquest of Constantinople in 1453. Near it in 378 the Goths had destroyed a Roman army and killed the emperor Valens. Russian troops took it in 1829 and 1878.',
+    references: [
+      {
+        title: 'Wikipedia, Edirne',
+        url: 'https://en.wikipedia.org/wiki/Edirne',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Edirne',
+        url: 'https://www.britannica.com/place/Edirne',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'huss',
+    name: 'John Huss and Jerome of Prague',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1369,
+        era: 'AD',
+      },
+      to: {
+        year: 1416,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 738.5',
+          by: 'Uriah Smith',
+          text: 'John Huss, the celebrated reformer, was a native of Bohemia, born in 1370, and educated at the university at Prague, where he received the',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 239.2',
+          by: 'S. N. Haskell',
+          text: 'Huss and Jerome in Bohemia lifted their voices against papal dogmas, and later Luther, the German monk, proclaimed liberty of conscience and salvation alone by faith in Jesus Christ.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 117.1',
+          by: 'S. N. Haskell',
+          text: 'Such men as Huss and Jerome, Ridley, Cranmer, and Latimer, suffered for the Word of God.',
+        },
+        prophecy: {
+          verse: 'Revelation 6',
+          symbol: 'The seven seals',
+          links: ['seven-seals'],
+        },
+        cites: 'Jerome',
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.2',
+          by: 'S. N. Haskell',
+          text: 'Wycliffe, Huss, Jerome, Luther, Melanchthon,-these, and hundreds of others, God used as a mouthpiece to proclaim the impending fall of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+    ],
+    context:
+      "John Huss, rector of the university of Prague, preached Wycliffe's ideas in Czech and denounced indulgences. Summoned to the Council of Constance under a safe-conduct from the emperor Sigismund, he was condemned and burned on 6 July 1415; his friend Jerome of Prague was burned there in 1416. Bohemia rose in the Hussite wars that followed.",
+    references: [
+      {
+        title: 'Wikipedia, Jan Hus',
+        url: 'https://en.wikipedia.org/wiki/Jan_Hus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Jerome of Prague',
+        url: 'https://en.wikipedia.org/wiki/Jerome_of_Prague',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Jan Hus',
+        url: 'https://www.britannica.com/biography/Jan-Hus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'council-of-constance',
+    name: 'Council of Constance',
+    kind: 'council',
+    when: {
+      from: {
+        year: 1414,
+        era: 'AD',
+      },
+      to: {
+        year: 1418,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 738.6',
+          by: 'Uriah Smith',
+          text: 'This was not granted, but on his way home he was seized, carried to Constance, and after the martyrdom of Huss, threatened with like torments.',
+        },
+      },
+    ],
+    context:
+      "The Council of Constance met from 1414 to 1418 to end the Great Schism, in which two and then three men claimed to be pope. It deposed or accepted the resignation of the rivals and elected Martin V in 1417, and declared a council's authority above the pope's. It condemned Wycliffe and burned John Huss and Jerome of Prague.",
+    references: [
+      {
+        title: 'Wikipedia, Council of Constance',
+        url: 'https://en.wikipedia.org/wiki/Council_of_Constance',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Council of Constance',
+        url: 'https://www.britannica.com/event/Council-of-Constance',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'deacozes-1449',
+    name: "Constantine XI takes the throne by the sultan's leave",
+    kind: 'other',
+    when: {
+      from: {
+        year: 1449,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 479.5',
+          by: 'Uriah Smith',
+          text: 'Commencing July 27, 1299, the one hundred and fifty years reach to 1449.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+        cites: 'Litch',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 480.4',
+          by: 'Uriah Smith',
+          text: 'In the year 1449, John Palaeologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine, his brother, succeeded to',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.3',
+          by: 'Uriah Smith',
+          text: 'and charcoal;’ tells of its earlier use by the Sultan Amurath, and also, as before said, of Mahomet’s foundry of larger cannon at Adrianople',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 485.1',
+          by: 'Uriah Smith',
+          text: 'Commencing when the one hundred and fifty years ended, July 27, 1449, the period would end Aug.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.1',
+          by: 'S. N. Haskell',
+          text: 'It closed July 27, 1449.',
+        },
+        prophecy: {
+          verse: 'Revelation 9',
+          symbol: 'The fifth and sixth trumpets',
+          links: ['trumpet-5', 'trumpet-6'],
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'July 27,1299 plus 150 years-July 27, 1449.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 176.2',
+          by: 'S. N. Haskell',
+          text: 'The power which came on the stage of action July 27, 1449, was to bear sway for an hour and a day and a',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 49.5',
+          by: 'James White',
+          text: 'Commencing July 27th, 1299, the one hundred and fifty years reach to 1449.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:10',
+          symbol: 'Five months',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 50.6',
+          by: 'James White',
+          text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 57.2',
+          by: 'James White',
+          text: 'Commencing when the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:18',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 181.1',
+          by: 'Josiah Litch',
+          text: 'Commencing July 27th, 1299, the one hundred and fifty years reach to 1449.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:10',
+          symbol: 'The third trumpet',
+          links: [],
+        },
+        dated: {
+          words: '1449',
+          year: {
+            year: 1449,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 182.2',
+          by: 'Josiah Litch',
+          text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 189.1',
+          by: 'Josiah Litch',
+          text: 'Commencing when, the one hundred and fifty years ended, in 1449, the period would end August 11th, 1840.',
+        },
+        prophecy: {
+          verse: 'Revelation 8:18',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "When the Byzantine emperor John VIII Palaeologus died in 1448, his brother Constantine, called Dragases from his mother's family, succeeded. The empire was then little more than Constantinople, and he sent envoys to the Ottoman sultan Murad II (Amurath) for his consent, which Murad gave; Constantine was crowned at Mistra in January 1449. Older writers number him Constantine XIII. He fell defending the city in 1453.",
+    references: [
+      {
+        title: 'Wikipedia, Constantine XI Palaiologos',
+        url: 'https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Murad II',
+        url: 'https://en.wikipedia.org/wiki/Murad_II',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'deacozes-1449',
+  },
+  {
+    id: 'mehmed-ii',
+    name: 'Mohammed II takes Constantinople',
+    kind: 'fall',
+    when: {
+      from: {
+        year: 1453,
+        era: 'AD',
+        date: '05-29',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 285.3',
+          by: 'Uriah Smith',
+          text: 'Europe, and quiet their dissensions at the moment of the conquest of Constantinople (having excited war among the old states of Europe), by giving',
+        },
+        prophecy: {
+          verse: 'Daniel 11:45',
+          symbol: 'The time of the end: the kings of the south and north',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 470.3',
+          by: 'Uriah Smith',
+          text: 'years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute of the ransom of the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:1',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 481.2',
+          by: 'Uriah Smith',
+          text: 'died, and was succeeded in the empire, in 1451, by Mohammed II, who set his heart on securing Constantinople as the seat of his',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 483.3',
+          by: 'Uriah Smith',
+          text: 'by the Ottoman cannon, many breaches opened, and near the gate of St. Romanus, 484 four towers leveled with the ground:’ how, as ‘from',
+        },
+        prophecy: {
+          verse: 'Revelation 9:17',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+        cites: 'Elliott',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 246.1',
+          by: 'S. N. Haskell',
+          text: 'In 1453, however, Constantinople was captured, and has since remained in the hands of the Turks, the boldest advocates of the doctrine of Mohammed.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 172.2',
+          by: 'S. N. Haskell',
+          text: 'The death of Amurath in 1451, and the succession of Mohammed II., a wily man full of ambition and restless of restraint, did not retard the conquest.',
+        },
+        prophecy: {
+          verse: 'Revelation 9:12',
+          symbol: 'The fifth trumpet, the first woe',
+          links: ['trumpet-5', 'woe-1', 'fifth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 32.3',
+          by: 'James White',
+          text: 'years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or the ransom of the',
+        },
+        prophecy: {
+          verse: 'Revelation 9:13',
+          symbol: 'The sixth trumpet, the second woe',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'sstr',
+          ref: 'SSTR 51.4',
+          by: 'James White',
+          text: 'died, and was succeeded in the empire, in 1451, by Mahomet II., who set his heart on Constantinople, and determined to make it a',
+        },
+        prophecy: {
+          verse: 'Revelation 9:15',
+          symbol: 'An hour, a day, a month and a year',
+          links: ['trumpet-6', 'woe-2', 'sixth-trumpet'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 163.4',
+          by: 'Josiah Litch',
+          text: 'years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or the ransom of the',
+        },
+        prophecy: {
+          verse: 'Revelation 8:13',
+          symbol: 'Woe, woe, woe',
+          links: ['woe-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'prex2',
+          ref: 'PREX2 183.2',
+          by: 'Josiah Litch',
+          text: 'died, and was succeeded in the empire, in 1451, by Mahomet II., who set his heart on Constantinople, and determined to make it a',
+        },
+        prophecy: {
+          verse: 'Revelation 8:15',
+          symbol: 'The seven trumpets',
+          links: [],
+        },
+      },
+    ],
+    context:
+      'Sultan Mehmed II besieged Constantinople from April 1453 with a great army and huge cannon that battered the land walls, while ships were hauled overland into the Golden Horn. On 29 May 1453 the Turks broke in near the Gate of St Romanus; Constantine XI died fighting, and the city was sacked. Mehmed made it his capital, and Hagia Sophia became a mosque. The fall ended the Roman empire in the East.',
+    references: [
+      {
+        title: 'Wikipedia, Fall of Constantinople',
+        url: 'https://en.wikipedia.org/wiki/Fall_of_Constantinople',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Mehmed II',
+        url: 'https://en.wikipedia.org/wiki/Mehmed_II',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Fall of Constantinople 1453',
+        url: 'https://www.britannica.com/event/Fall-of-Constantinople-1453',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+    landmark: 'constantinople-1453',
+  },
+  {
+    id: 'luther',
+    name: 'Martin Luther',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1483,
+        era: 'AD',
+      },
+      to: {
+        year: 1546,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 4.1',
+          by: 'Uriah Smith',
+          text: 'system of literal interpretation, used by such men as Tyndale, Luther, and all the Reformers, and furnishing the basis for every advance step which',
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 139.1',
+          by: 'Uriah Smith',
+          text: 'Luther having said that the church (meaning the true church) never burned heretics, Bellarmine, understanding it of the Romish Church, made answer: “This argument',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 263.5',
+          by: 'Uriah Smith',
+          text: 'The great Reformation by Luther and his co-workers furnished the help here foretold.',
+        },
+        prophecy: {
+          verse: 'Daniel 11:34',
+          symbol: 'They that understand shall fall by the sword',
+          links: ['little-horn-papal', '1260'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 490.1',
+          by: 'Uriah Smith',
+          text: 'Luther and his coadjutors did not preach it.',
+        },
+        prophecy: {
+          verse: 'Revelation 10:1',
+          symbol: 'The angel with the little book',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 518.2',
+          by: 'Uriah Smith',
+          text: 'God raised up the noble Luther and his colaborers to expose the true character of the papacy, and break the power with which superstition',
+        },
+        prophecy: {
+          verse: 'Revelation 12:13',
+          symbol: 'The woman and the great red dragon',
+          links: ['dragon'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 536.3',
+          by: 'Uriah Smith',
+          text: 'A short time before the great Reformation in the days of Martin Luther, not four hundred years ago, this Western Hemisphere was discovered.',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 589.1',
+          by: 'Uriah Smith',
+          text: 'seem disposed to make quite a determined stand, claiming that Luther and his colaborers gave the first message, and that the two following messages',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 664.2',
+          by: 'Uriah Smith',
+          text: 'The Lutheran, the Presbyterian, and the Episcopalian churches are all branches of the [Roman] Catholic.',
+        },
+        prophecy: {
+          verse: 'Revelation 18:1',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 741.3',
+          by: 'Uriah Smith',
+          text: 'Martin Luther, the greatest of reformers, was born in Saxony, in 1483.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 239.2',
+          by: 'S. N. Haskell',
+          text: 'Huss and Jerome in Bohemia lifted their voices against papal dogmas, and later Luther, the German monk, proclaimed liberty of conscience and salvation alone by faith in Jesus Christ.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 252.1',
+          by: 'S. N. Haskell',
+          text: 'In the days of Luther and the Reformers the stream widened, and again the light flashed like streaks of lightning, piercing the darkness.',
+        },
+        prophecy: {
+          verse: 'Daniel 12',
+          symbol: 'The time of the end and the 1290 and 1335 days',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 67.1',
+          by: 'S. N. Haskell',
+          text: 'morning star arises, so the early Reformers, from Wycliffe to Luther and his contemporaries, opened the Scriptures, and the first rays of light brought',
+        },
+        prophecy: {
+          verse: 'Revelation 2:24',
+          symbol: 'The church of Thyatira',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 71.1',
+          by: 'S. N. Haskell',
+          text: 'In the days of Luther, Germany and the other countries of Europe, had an opportunity to develop this twofold nature of Protestantism.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 234.1',
+          by: 'S. N. Haskell',
+          text: 'The Reformation, in which Luther played such an important part, was more far reaching in its results than its most sanguine advocates could imagine',
+        },
+        prophecy: {
+          verse: 'Revelation 13',
+          symbol: 'The beast from the sea and the beast from the earth',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.2',
+          by: 'S. N. Haskell',
+          text: 'Wycliffe, Huss, Jerome, Luther, Melanchthon,-these, and hundreds of others, God used as a mouthpiece to proclaim the impending fall of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+    ],
+    context:
+      'Martin Luther was a German monk and professor at Wittenberg whose Ninety-five Theses against the sale of indulgences, posted in 1517, began the Protestant Reformation. He taught justification by faith alone and the authority of Scripture above popes and councils, refused to recant at the Diet of Worms in 1521 and was excommunicated. Hidden at the Wartburg he translated the New Testament into German. Protected by the princes of Saxony, he led the reform of the German churches until his death in 1546.',
+    references: [
+      {
+        title: 'Wikipedia, Martin Luther',
+        url: 'https://en.wikipedia.org/wiki/Martin_Luther',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Martin Luther',
+        url: 'https://www.britannica.com/biography/Martin-Luther',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'zwingli',
+    name: 'Ulrich Zwingli',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1484,
+        era: 'AD',
+      },
+      to: {
+        year: 1531,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 740.3',
+          by: 'Uriah Smith',
+          text: 'monks, but his attention being directed to the writings of Zwingli, after a diligent study of the Scriptures, he became a zealous advocate of',
+        },
+      },
+    ],
+    context:
+      "Ulrich Zwingli, priest of the Great Minster at Zurich from 1519, led the Reformation in German Switzerland, preaching through the Bible and abolishing the mass in 1525. He disagreed with Luther over the Lord's Supper at Marburg in 1529. He was killed in battle against the Catholic cantons at Kappel in 1531.",
+    references: [
+      {
+        title: 'Wikipedia, Huldrych Zwingli',
+        url: 'https://en.wikipedia.org/wiki/Huldrych_Zwingli',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Huldrych Zwingli',
+        url: 'https://www.britannica.com/biography/Huldrych-Zwingli',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'discovery-of-america',
+    name: 'The discovery and conquest of the Americas',
+    kind: 'other',
+    when: {
+      from: {
+        year: 1492,
+        era: 'AD',
+      },
+      to: {
+        year: 1541,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 529.5',
+          by: 'Uriah Smith',
+          text: 'Alfred Townsend, speaking of the misfortunes that have attended the other governments on this continent (New World and Old, p. 635), says: —',
+        },
+        prophecy: {
+          verse: 'Revelation 13:11',
+          symbol: 'The beast from the earth with two horns like a lamb',
+          links: ['two-horned-beast', 'image-of-papacy'],
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 246.1',
+          by: 'S. N. Haskell',
+          text: 'The discovery of America was due to the closing of the eastern passage to the rich islands of the Indian Ocean by the Mohammedans',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.1',
+          by: 'S. N. Haskell',
+          text: 'The treatment of Columbus by the Spanish government, one of the daughters of Rome, is an illustration of the tyranny exercised over body and mind.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+      },
+    ],
+    context:
+      "Christopher Columbus, sailing for Spain, reached the West Indies in October 1492. Spain followed with conquest: Balboa crossed Panama to the Pacific in 1513, Cortés overthrew the Aztec empire of Mexico from 1519, Pizarro the Inca empire of Peru from 1532, and De Soto explored the southeast of North America from 1539 to 1542. Spain's American empire poured silver into Europe, while its native peoples were decimated by war, forced labor and disease.",
+    references: [
+      {
+        title: 'Wikipedia, Christopher Columbus',
+        url: 'https://en.wikipedia.org/wiki/Christopher_Columbus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Spanish colonization of the Americas',
+        url: 'https://en.wikipedia.org/wiki/Spanish_colonization_of_the_Americas',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Christopher Columbus',
+        url: 'https://www.britannica.com/biography/Christopher-Columbus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'tyndale',
+    name: 'William Tyndale',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1494,
+        era: 'AD',
+      },
+      to: {
+        year: 1536,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 4.1',
+          by: 'Uriah Smith',
+          text: 'the system of literal interpretation, used by such men as Tyndale, Luther, and all the Reformers, and furnishing the basis for every advance step',
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 739.1',
+          by: 'Uriah Smith',
+          text: 'William Tyndale, an eminent English divine, was born about 1484.',
+        },
+      },
+    ],
+    context:
+      'William Tyndale was an English scholar who translated the New Testament from Greek into English, printed at Worms in 1526 and smuggled into England, where church authorities burned copies. He went on to translate much of the Old Testament from Hebrew. Betrayed in Antwerp, he was strangled and burned at Vilvoorde in 1536; much of his wording passed into the King James Version.',
+    references: [
+      {
+        title: 'Wikipedia, William Tyndale',
+        url: 'https://en.wikipedia.org/wiki/William_Tyndale',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, William Tyndale',
+        url: 'https://www.britannica.com/biography/William-Tyndale',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'melanchthon',
+    name: 'Philip Melanchthon and the Augsburg Confession',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1497,
+        era: 'AD',
+      },
+      to: {
+        year: 1560,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 741.3',
+          by: 'Uriah Smith',
+          text: 'The confession of Augsburg, the standard of their faith, was then drawn up.',
+        },
+      },
+      {
+        quote: {
+          work: 'sdp',
+          ref: 'SDP 239.3',
+          by: 'S. N. Haskell',
+          text: 'And that from a child thou hast known the holy scriptures, which are able to make thee wise unto 240 work of reform by Melanchthon, the noted teacher in Wittenberg.',
+        },
+        prophecy: {
+          verse: 'Daniel 11',
+          symbol: 'The kings of the north and south',
+          links: [],
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 306.2',
+          by: 'S. N. Haskell',
+          text: 'Wycliffe, Huss, Jerome, Luther, Melanchthon,-these, and hundreds of others, God used as a mouthpiece to proclaim the impending fall of Rome.',
+        },
+        prophecy: {
+          verse: 'Revelation 18',
+          symbol: 'Babylon fallen',
+          links: [],
+        },
+        cites: 'Jerome',
+      },
+    ],
+    context:
+      "Philip Melanchthon, professor of Greek at Wittenberg, was Luther's closest colleague and the systematic teacher of the Lutheran Reformation. He drafted the Augsburg Confession, presented to Charles V at the Diet of Augsburg in June 1530, the chief statement of Lutheran faith. Gentler than Luther, he sought agreement with the Reformed and even with Rome.",
+    references: [
+      {
+        title: 'Wikipedia, Philip Melanchthon',
+        url: 'https://en.wikipedia.org/wiki/Philip_Melanchthon',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, Augsburg Confession',
+        url: 'https://en.wikipedia.org/wiki/Augsburg_Confession',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'henry-viii',
+    name: 'Henry VIII and the break with Rome',
+    kind: 'reign',
+    when: {
+      from: {
+        year: 1509,
+        era: 'AD',
+      },
+      to: {
+        year: 1547,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 739.2',
+          by: 'Uriah Smith',
+          text: 'He was also a servile adherent of Henry VIII.',
+        },
+      },
+    ],
+    context:
+      'Henry VIII, king of England from 1509, broke with Rome when the pope would not annul his marriage to Catherine of Aragon. The Act of Supremacy of 1534 made the king head of the Church of England; with Thomas Cromwell he dissolved the monasteries, and an English Bible was set in the churches in 1538. In doctrine he remained largely Catholic, burning Protestants and Catholics alike.',
+    references: [
+      {
+        title: 'Wikipedia, Henry VIII',
+        url: 'https://en.wikipedia.org/wiki/Henry_VIII',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, English Reformation',
+        url: 'https://en.wikipedia.org/wiki/English_Reformation',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Henry VIII king of England',
+        url: 'https://www.britannica.com/biography/Henry-VIII-king-of-England',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'servetus',
+    name: 'Michael Servetus',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1511,
+        era: 'AD',
+      },
+      to: {
+        year: 1553,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 605.1',
+          by: 'Uriah Smith',
+          text: 'Witness the burning of Michael Servetus by the Protestants of Geneva with John Calvin at their head.',
+        },
+        prophecy: {
+          verse: 'Revelation 14:6',
+          symbol: 'The first angel',
+          links: ['first-angel'],
+        },
+      },
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 742.2',
+          by: 'Uriah Smith',
+          text: 'John Calvin, an eminent reformer, and founder of the religious sect known as Calvinists, was born in 1509.',
+        },
+      },
+      {
+        quote: {
+          work: 'ssp',
+          ref: 'SSP 78.1',
+          by: 'S. N. Haskell',
+          text: 'Gaussen, finding that many mature minds claimed that prophecy could not be interpreted, gave the message of the soon coming of Christ to the children of Geneva.',
+        },
+        prophecy: {
+          verse: 'Revelation 3',
+          symbol: 'The seven churches',
+          links: ['seven-churches'],
+        },
+      },
+    ],
+    context:
+      'Michael Servetus was a Spanish physician and theologian who denied the doctrine of the Trinity. Condemned by the Catholic Inquisition in France, he escaped, but was arrested in Geneva, where John Calvin led the church, tried for heresy and burned on 27 October 1553. His death was a scandal to some Protestants and became a classic case in arguments for religious toleration. Calvin, the reformer of Geneva, shaped the Reformed churches of France, the Netherlands, Scotland and New England.',
+    references: [
+      {
+        title: 'Wikipedia, Michael Servetus',
+        url: 'https://en.wikipedia.org/wiki/Michael_Servetus',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Wikipedia, John Calvin',
+        url: 'https://en.wikipedia.org/wiki/John_Calvin',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Michael Servetus',
+        url: 'https://www.britannica.com/biography/Michael-Servetus',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'fifth-lateran',
+    name: 'Fifth Lateran Council',
+    kind: 'council',
+    when: {
+      from: {
+        year: 1512,
+        era: 'AD',
+      },
+      to: {
+        year: 1517,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 136.3',
+          by: 'Uriah Smith',
+          text: 'A Venetian prelate in the fourth session of the Lateran, addressed the pope as follows: “Thou art our Shepherd, our Physician, in short, a second God upon earth.”',
+        },
+        prophecy: {
+          verse: 'Daniel 7:23',
+          symbol: 'The fourth beast and its horns',
+          links: ['beast-fourth', 'ten-kingdoms', 'little-horn-papal'],
+        },
+      },
+    ],
+    context:
+      'The Fifth Lateran Council met in the Lateran palace in Rome from 1512 to 1517 under Popes Julius II and Leo X, called against a rival council backed by France. It confirmed papal authority over councils, approved an agreement with France, and spoke of church reform without carrying it out. The speeches at its sessions praised the pope in lofty terms; a few months after it closed, Luther posted his theses.',
+    references: [
+      {
+        title: 'Wikipedia, Fifth Council of the Lateran',
+        url: 'https://en.wikipedia.org/wiki/Fifth_Council_of_the_Lateran',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, Fifth Lateran Council',
+        url: 'https://www.britannica.com/event/Fifth-Lateran-Council',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'knox',
+    name: 'John Knox',
+    kind: 'person',
+    when: {
+      from: {
+        year: 1514,
+        era: 'AD',
+      },
+      to: {
+        year: 1572,
+        era: 'AD',
+      },
+      circa: true,
+    },
+    mentions: [
+      {
+        quote: {
+          work: 'dar',
+          ref: 'DAR 742.3',
+          by: 'Uriah Smith',
+          text: 'John Knox, the celebrated Scotch reformer, was born in 1505, and was educated at St. Andrew’s University.',
+        },
+      },
+    ],
+    context:
+      'John Knox, a Scottish priest turned Protestant, served as a galley slave of the French, ministered in England under Edward VI and in Geneva with Calvin. Returning to Scotland in 1559 he led the Reformation there; the Scottish parliament abolished papal authority in 1560, and he opposed the Catholic Mary, Queen of Scots, from the pulpit of St Giles. He died in Edinburgh in 1572.',
+    references: [
+      {
+        title: 'Wikipedia, John Knox',
+        url: 'https://en.wikipedia.org/wiki/John_Knox',
+        read: '2026-12-21',
+      },
+      {
+        title: 'Encyclopaedia Britannica, John Knox',
+        url: 'https://www.britannica.com/biography/John-Knox',
+        read: '2026-12-21',
+      },
+    ],
+    differs: [],
+  },
+];

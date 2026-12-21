@@ -16,6 +16,7 @@ import {
   works,
 } from '../src/data/index.ts';
 import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
+import { historyQuotes } from '../src/data/history/index.ts';
 import type { Work } from '../src/schema.ts';
 
 /** Why the sources could not be pulled. */
@@ -64,6 +65,7 @@ const refsOf = (work: Work) =>
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.quotes)),
         ...bases,
         ...livesQuotes,
+        ...historyQuotes,
       ]
         .filter((cited) => cited.work === work.id)
         .map((cited) => cited.ref),

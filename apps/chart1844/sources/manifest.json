@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 38
+    "paragraphs": 665
   },
   {
     "file": "corpus/pff3.txt",
@@ -329,8 +329,8 @@
     "title": "The Sounding of the Seven Trumpets of Revelation 8 and 9",
     "url": "https://egwwritings.org/read?panels=p1560",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-21",
+    "paragraphs": 86
   },
   {
     "file": "corpus/sdp.txt",
@@ -339,7 +339,7 @@
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 8
+    "paragraphs": 245
   },
   {
     "file": "corpus/ssp.txt",
@@ -348,7 +348,7 @@
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 8
+    "paragraphs": 201
   },
   {
     "file": "corpus/cis.txt",
@@ -421,6 +421,15 @@
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
     "paragraphs": 25
+  },
+  {
+    "file": "corpus/prex2.txt",
+    "work": "prex2",
+    "title": "Prophetic Expositions, vol. 2",
+    "url": "https://egwwritings.org/read?panels=p1030",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-21",
+    "paragraphs": 83
   },
   {
     "file": "kjv.txt",
