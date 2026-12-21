@@ -58,6 +58,7 @@ const ENDINGS: ReadonlyArray<readonly [RegExp, (stem: string) => number]> = [
   [/less$/, () => 1],
   [/ful$/, () => 1],
   [/ly$/, () => 1],
+  [/(?<=c)y$/, () => 1],
   [/er$/, () => 1],
   [/ing$/, () => 1],
   [/some$/, () => 1],

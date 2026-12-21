@@ -11,6 +11,16 @@ const cuts = (words: string) =>
   });
 
 describe('Syllables.counts', () => {
+  it.effect('counts a -cy the dictionary lacks from its -ce, so radiancy may be ra-dian-cy', () =>
+    Effect.sync(() => {
+      expect(['radiancy', 'Radiancy,'].map((w) => Syllables.counts(w))).toEqual([
+        [4, 3],
+        [4, 3],
+      ]);
+      expect(Syllables.split('radiancy', 3)).toEqual(['ra', 'dian', 'cy']);
+    }),
+  );
+
   it.effect('counts as sung, the likeliest first', () =>
     Effect.sync(() => {
       expect(Syllables.counts('Almighty,')).toEqual([3]);
