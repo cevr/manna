@@ -7,7 +7,9 @@ The facts behind the chart of the 1843 and 1844 reckonings. It covers every prop
 - `src/schema.ts` defines the types as Effect Schema:
   - a `Period` gives its length and unit, its start and end, the reckoning its author used, the arithmetic as he did it, who reckoned it, where it was first printed, its quotations, the periods it leans on, what became of it (`standing`), and a depth ladder (one line, one paragraph, the full argument);
   - a `Witness` is a turn, a chart or a testimony;
-  - a `Work` is a source.
+  - a `Work` is a source;
+  - a `StoryChapter` is one chapter of the story the page tells, oldest first: its title, the year or span it stands at (none before the earth), the records it lights on the chart, and its lines, each a plain sentence or two of our own (`what` happened, or `why` God gave it) with the quotations and Scriptures it rests on.
+- `src/data/story/` holds the story: the war in heaven and why God gave time, then creation, the fall and each time from where it begins, to 1844 and the hand-off to the events to come.
 - `src/data/` holds the records; `src/data/index.ts` lists them.
 - `src/reckon.ts` counts a start and a length to an end. It counts four ways, as the authors did:
   - `subtract`: Miller's, length − years B.C.;
@@ -25,6 +27,14 @@ The facts behind the chart of the 1843 and 1844 reckonings. It covers every prop
 - each Scripture is word for word in the KJV;
 - the work where a period was first printed carries that year;
 - who wrote it and when, where only the live corpus shows it (`src/basis.ts`): the jubilee reckoning of October 2, 1844 is signed "C. S." (HST October 2, 1844, page 69.19), the 2520 years of January 10, 1856 are headed "BY H. EDSON", and Miller's _Evidences from Scripture and History_ was printed in 1833 (MWM 106.2). `scripts/pull.ts` writes each basis paragraph to `sources/` with the rest.
+
+The story is held to the same law, and more:
+
+- each chapter quotes a source, and each `why` line is tied to a quotation or Scripture (a why no source gives is left out and listed in `sources/UNFOUND.md`);
+- each record a chapter lights exists, and every period and every chart-element group is lit by some chapter;
+- the chapters before the earth come first with no year, then the rest by start year, the last at 1844; no chapter carries a year after 1844, by its `at` or in its words;
+- every work it quotes carries a year no later than 1890;
+- each chapter's own words (quotations excluded) are 40 to 90 words and read at or below the US eighth grade, by the Flesch-Kincaid formula in the test.
 
 `bun run test:slow` also runs `manna check` over every quotation, against the live corpus.
 

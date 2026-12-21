@@ -32,8 +32,8 @@
     "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 5",
     "url": "https://egwwritings.org/read?panels=p1655",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-20",
+    "paragraphs": 2
   },
   {
     "file": "corpus/signs-1840.txt",
@@ -104,8 +104,8 @@
     "title": "The Probability of the Second Coming of Christ About A.D. 1843",
     "url": "https://egwwritings.org/read?panels=p1194",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-20",
+    "paragraphs": 2
   },
   {
     "file": "corpus/apec.txt",
@@ -257,8 +257,8 @@
     "title": "The Great Controversy (1888 ed.)",
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 46
+    "retrieved": "2026-12-20",
+    "paragraphs": 59
   },
   {
     "file": "corpus/present-truth.txt",
@@ -383,8 +383,8 @@
     "title": "Patriarchs and Prophets",
     "url": "https://egwwritings.org/read?panels=p84",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-20",
+    "paragraphs": 8
   },
   {
     "file": "corpus/ltms-5.txt",
@@ -419,7 +419,7 @@
     "title": "The Holy Bible, King James Version",
     "url": "manna:verse",
     "via": "manna verse --json, the KJV of manna's bible.db",
-    "retrieved": "2026-12-18",
-    "paragraphs": 136
+    "retrieved": "2026-12-20",
+    "paragraphs": 148
   }
 ]
