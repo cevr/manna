@@ -6,7 +6,7 @@
 | --- | -------------------------------------------------------------- | ------------------------------------------------------------------------- | ---- | -------------- | ------ |
 | A1  | A word pressed: it is felt, and the voice stops after the hold | `src/word.tsx:7-8,16,19-20,22-25,30`, `native/voice/deep/Voice.swift:2-3` | hs-a | unit test      | open   |
 | A2  | What a word says                                               | `src/word.tsx:11-12`                                                      | hs-a | simulator      | open   |
-| A3  | Left of the port                                               | `exact/voice.d.ts:1`, `package.json:2`, `src/left.ts:1`                   | hs-b | unit test      | remove |
+| A3  | Left of the port                                               | `exact/voice.d.ts:1`, `package.json:3`, `src/left.ts:1`                   | hs-b | unit test      | remove |
 
 ## Not a behaviour
 

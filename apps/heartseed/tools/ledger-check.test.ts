@@ -39,7 +39,7 @@ describe('ledger-check', () => {
         'feel src/word.tsx:30',
         'handler src/word.tsx:21',
         'leftover exact/voice.d.ts:1',
-        'leftover package.json:2',
+        'leftover package.json:3',
         'leftover src/left.ts:1',
         'native native/voice/deep/Voice.swift:2',
         'native src/word.tsx:22',
