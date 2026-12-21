@@ -5659,6 +5659,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'Barbarian warfare is terrible; the crushing of a nation calls out the armory of heaven, and angels veil their faces from the scenes of cruelty and bloodshed.',
       },
       {
+        ref: 'SSP 162.1',
+        names: 'barbarian hordes',
+        text: 'The barbarian hordes had spent their strength in the overthrow of the Western Empire, and had, in the course of a few years, laid aside their savage ways,',
+      },
+      {
         ref: 'SSP 195.1',
         names: 'three barbarian tribes',
         text: 'chapter of that prophecy, the power which plucked up the three barbarian tribes before referred to, “shall speak great words against the Most High',
@@ -7164,11 +7169,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 485.1',
         names: 'Greeks',
         text: 'This supremacy of the Mohammedans over the Greeks was to continue, as already noticed, three hundred and ninety-one years and fifteen days.',
-      },
-      {
-        ref: 'SDP 210.2',
-        names: 'Eastern empire',
-        text: 'Antioch and every fortified station of the Eastern empire crumbled as he advanced.',
       },
       {
         ref: 'SDP 226.1',
@@ -13460,6 +13460,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'out of the list first given; namely, the Heruli under Odoacer, the Vandals, and the Ostrogoths.” — Vol. III, p. 152, note 1.',
       },
       {
+        ref: 'DAR 136.2',
+        names: 'A. D. 493',
+        text: 'three horns plucked up were the powers named; viz., the Heruli in A. D. 493, the Vandals in 534, and the Ostrogoths in 538.',
+      },
+      {
         ref: 'DAR 254.4',
         names: 'Odoacer',
         text: 'of the West ceased through the conquest of Rome by Odoacer.',
@@ -13775,6 +13780,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'SSP 159.2',
+        names: '476',
+        text: 'With the year 476, which marks the fall of Rome, begins the history of the Middle Ages.',
       },
       {
         ref: 'SSP 160.1',

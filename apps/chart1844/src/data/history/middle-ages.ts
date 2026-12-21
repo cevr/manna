@@ -1194,6 +1194,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         shares: ['vandals'],
       },
       {
+        ref: 'DAR 136.2',
+        names: '534',
+        text: '493, the Vandals in 534, and the Ostrogoths in 538.',
+      },
+      {
         ref: 'DAR 259.3',
         names: 'Vandal war',
         text: 'When Justinian was about to commence the Vandal war, A. D. 533, an enterprise of no small magnitude and difficulty, he wished to secure',
@@ -1228,6 +1233,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
           },
         },
         cites: 'Justin',
+      },
+      {
+        ref: 'SDP 232.2',
+        names: 'wars for the supremacy of one creed',
+        text: 'The loss of life was terrible in those wars for the supremacy of one creed above another, and the path to the papal crown was bloodstained.',
       },
     ],
     context:
@@ -2092,6 +2102,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       circa: false,
     },
     mentions: [
+      {
+        ref: 'DAR 465.1',
+        names: 'He defeated the Goths',
+        text: 'He defeated the Goths (A.',
+      },
       {
         ref: 'SOT1 266.3',
         names: 'Totila',
@@ -5804,6 +5819,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 238.3',
         names: 'Moors',
         text: 'God made use of the Moors who had accepted Mohammedanism to help deliver his people.',
+      },
+      {
+        ref: 'SDP 246.1',
+        names: 'extended into Spain',
+        text: 'The western horn of the Crescent, the Moslem symbol, was extended into Spain in the early part of the eighth century, and for a time all Europe was',
       },
       {
         ref: 'SSP 167.1',

@@ -421,6 +421,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         names: 'Macedon and Syria',
         text: 'heir to the throne of Egypt, and the kings of Macedon and Syria planned his overthrow and the division of his empire.',
       },
+      {
+        ref: 'SDP 210.2',
+        names: 'Eastern empire',
+        text: 'Antioch and every fortified station of the Eastern empire crumbled as he advanced.',
+      },
     ],
     context:
       "The Seleucid kingdom was founded by Seleucus I, who won Babylon in 312 BC and later most of Alexander's Asian conquests, ruling from Antioch in Syria. It fought the Ptolemies of Egypt in six Syrian Wars for Palestine, which it finally won in 200 BC. Defeated by Rome in 190 BC and losing its eastern provinces to the Parthians, it shrank to Syria and was annexed by Pompey in 63 BC. Smith reads its kings as the king of the north of Daniel 11.",
@@ -1063,6 +1068,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 471.1',
         names: 'Scipio and Hannibal',
         text: '“‘Since the days of Scipio and Hannibal, no bolder enterprise has been attempted than that which Heraclius achieved for the deliverance of the empire.',
+      },
+      {
+        ref: 'SDP 204.3',
+        names: 'for one hundred years Rome fought for supremacy',
+        text: 'Carthage, a rival city on the south of the Mediterranean, was the first point of attack, and for one hundred years Rome fought for supremacy.',
       },
       {
         ref: 'SSTR 33.1',
@@ -2200,6 +2210,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         text: 'Rome had previously conquered Macedon and Thrace.',
         shares: ['grecia'],
       },
+      {
+        ref: 'SDP 205.2',
+        names: 'Macedonians who were able to govern themselves were carried to Rome',
+        text: 'A few years later all those Macedonians who were able to govern themselves were carried to Rome, while those left were inexperienced men who soon played into the',
+      },
     ],
     context:
       "At Pydna in northern Greece, on 22 June 168 BC, the Roman army of Lucius Aemilius Paullus destroyed the Macedonian phalanx of King Perseus. Perseus was captured and paraded in Rome, and the Antigonid kingdom of Macedon was broken into four republics, made a Roman province in 146 BC. The battle showed the Roman legion's superiority over the phalanx and left Rome the arbiter of the Greek East.",
@@ -2891,6 +2906,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         names: 'Aristobulus',
         text: 'the seventieth year from the assumption of the diadem by Aristobulus I.”',
       },
+      {
+        ref: 'SDP 210.2',
+        names: 'rulers of the Jews',
+        text: 'Pompey, called upon to decide between rulers of the Jews, entered Jerusalem, and, as in times past, the knowledge of the God of Israel was made known to',
+      },
     ],
     context:
       "After the Hasmonean queen Salome Alexandra died in 67 BC, her sons Hyrcanus II and Aristobulus II fought over the kingship of Judea. Both appealed to Pompey, who in 63 BC took Jerusalem from Aristobulus's party and set up Hyrcanus as high priest under Rome. The Idumean Antipater, Hyrcanus's adviser, gained power through Rome, and his son Herod became king.",
@@ -2956,6 +2976,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 235.3',
         names: 'conquest of Syria and Judea by the Romans',
         text: 'Verse 16 brought us down to the conquest of Syria and Judea by the Romans.',
+      },
+      {
+        ref: 'SDP 210.2',
+        names: 'entire kingdom of the Seleucidæ fell at his feet',
+        text: 'The Roman army, with Pompey as leader, swept through Asia Minor and Syria, and the entire kingdom of the Seleucidæ fell at his feet.',
       },
     ],
     context:

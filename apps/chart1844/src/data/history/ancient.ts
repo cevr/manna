@@ -10995,6 +10995,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'When Darius fell, Alexander saw the field cleared of his last formidable foe.',
       },
       {
+        ref: 'DAR 148.5',
+        names: 'generals of Darius',
+        text: 'Alexander first vanquished the generals of Darius at the River Granicus in Phrygia; he next attacked and totally routed Darius at the passes of Issus in Cilicia, and',
+      },
+      {
         ref: 'SDP 107.1',
         names: 'Darius',
         text: 'No historian has ever given a more graphic account of the contest between the Greeks under Alexander the Great and the Persians under Darius.',
@@ -11803,6 +11808,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
+        ref: 'DAR 148.5',
+        names: 'River Granicus',
+        text: 'Alexander first vanquished the generals of Darius at the River Granicus in Phrygia; he next attacked and totally routed Darius at the passes of Issus in Cilicia, and',
+      },
+      {
         ref: 'SDP 107.2',
         names: 'Granicus',
         text: 'The first successful battle fought by the Grecians against the Medes was on the banks of the Granicus, a stream of Asia Minor.',
@@ -11848,6 +11858,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Issus',
         text: 'first, from the extremity of Cilicia, where the battle of Issus was fought, to the temple of Jupiter Ammon in Libya; and his returning',
         cites: 'Rollin',
+      },
+      {
+        ref: 'DAR 148.5',
+        names: 'passes of Issus',
+        text: 'Granicus in Phrygia; he next attacked and totally routed Darius at the passes of Issus in Cilicia, and afterward on the plains of Arbela in Syria.',
       },
       {
         ref: 'SDP 107.2',
@@ -11955,6 +11970,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
             era: 'BC',
           },
         },
+      },
+      {
+        ref: 'DAR 148.5',
+        names: 'plains of Arbela',
+        text: 'Darius at the passes of Issus in Cilicia, and afterward on the plains of Arbela in Syria.',
       },
       {
         ref: 'DAR 149.1',

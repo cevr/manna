@@ -19,6 +19,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
+        ref: 'DAR 265.1',
+        names: 'revolution of 1793',
+        text: 'Their efforts culminated in the revolution of 1793, when the Bible was discarded, and the existence of the Deity denied, as the voice of the nation.',
+      },
+      {
         ref: 'DAR 265.3',
         names: 'regenerate nation',
         text: '“It was not enough, they said, for a regenerate nation to have dethroned earthly kings, unless she stretched out the arm of defiance toward',
@@ -1384,6 +1389,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
       circa: false,
     },
     mentions: [
+      {
+        ref: 'DAR 273.4',
+        names: '1798',
+        text: 'to spring up between Egypt and France, and Turkey and France, in 1798, which year, as we have seen, marked the beginning of the time of the end;',
+      },
       {
         ref: 'DAR 273.5',
         names: 'a state of open hostility between France and Egypt',
@@ -6397,6 +6407,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 307.8',
         names: 'monstrous telescopes',
         text: 'Represents the monstrous telescopes of the last quarter of a century, by which such marvelous discoveries in the heavens have been made.',
+      },
+      {
+        ref: 'DAR 309.2',
+        names: 'the telescope on the infinitely great',
+        text: 'central fires; it opens upon the two infinities those two windows, — the telescope on the infinitely great, the microscope on the infinitely little; and it finds in',
       },
     ],
     context:
