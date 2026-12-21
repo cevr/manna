@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noNodeBuiltinImport, effect/noGlobals, effect/noNullish -- a repo tool at a host boundary: it reads the app's files and the ledger synchronously, prints its report, and exits with a code. */
+/* oxlint-disable effect/noNodeBuiltinImport, effect/noGlobals -- a repo tool at a host boundary: it reads the app's files and the ledger synchronously, prints its report, and exits with a code. */
 
 /**
  * The One 3 ledger's completeness check for Heartseed: it extracts every
