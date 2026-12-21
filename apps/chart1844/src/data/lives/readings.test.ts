@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { readingProblems } from './check.ts';
-import { lives, steps } from './index.ts';
+import { birth, israel, lives, reigns, rowsApart, steps } from './index.ts';
 import type { Reading } from './schema.ts';
 
 const reading = (overrides: Partial<Reading>): Reading => ({
@@ -119,6 +119,18 @@ describe('a reading gives a figure its own quotes or verses print, by a reader w
         }),
       ),
     ).toEqual(["eber: Eber's years after the birth of Peleg reads 430, the axis's own figure"]);
+  });
+
+  test('every reading of the line from Joshua to Christ', () => {
+    const problems = [
+      ...[...reigns, ...israel, birth].flatMap((record) =>
+        record.readings.flatMap((each) => readingProblems(record.id, each)),
+      ),
+      ...rowsApart.flatMap((apart) =>
+        apart.readings.flatMap((each) => readingProblems(apart.row, each)),
+      ),
+    ];
+    expect(problems).toEqual([]);
   });
 
   test('every reading of the lives, the rows of the table, the events and the landmarks', () => {

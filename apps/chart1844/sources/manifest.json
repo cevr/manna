@@ -60,7 +60,7 @@
     "url": "https://egwwritings.org/read?panels=p1320",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 6
+    "paragraphs": 8
   },
   {
     "file": "corpus/mwv2.txt",
@@ -69,7 +69,7 @@
     "url": "https://egwwritings.org/read?panels=p1321",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 29
+    "paragraphs": 30
   },
   {
     "file": "corpus/ltsgj.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 46
+    "paragraphs": 47
   },
   {
     "file": "corpus/pff3.txt",
@@ -420,7 +420,7 @@
     "url": "https://egwwritings.org/read?panels=p959",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 25
+    "paragraphs": 79
   },
   {
     "file": "corpus/tbi.txt",
@@ -429,7 +429,7 @@
     "url": "https://egwwritings.org/read?panels=p1381",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-21",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "kjv.txt",
@@ -438,6 +438,6 @@
     "url": "manna:verse",
     "via": "manna verse --json, the KJV of manna's bible.db",
     "retrieved": "2026-12-21",
-    "paragraphs": 298
+    "paragraphs": 529
   }
 ]
