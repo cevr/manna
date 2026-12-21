@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { numbersIn } from './figures.ts';
+import { NUMBER_WORDS, numbersIn } from './figures.ts';
 import { unsaid } from './said.ts';
 
 describe('the matcher of the said guard', () => {
@@ -100,5 +100,84 @@ describe('the matcher of the said guard', () => {
     expect(numbersIn('The Flood116572500').map((n) => n.value)).toEqual([116572500]);
     expect(numbersIn('a man and a woman').map((n) => n.value)).toEqual([]);
     expect(numbersIn('A. D. 1798, 22d of the month').map((n) => n.value)).toEqual([1798, 22]);
+  });
+
+  test('a number word the old matcher did not read is a claim (N8a, N8c, N8d, N8e)', () => {
+    const heard = 'Attila, king of the Huns, died in 453.';
+    expect(unsaid('Attila dies sevenfold.', heard)).toEqual(['sevenfold']);
+    expect(unsaid('Attila dies twice.', heard)).toEqual(['twice']);
+    expect(unsaid('Attila, king of a dozen Huns, dies.', heard)).toEqual(['a dozen']);
+    expect(unsaid('Attila, king of a million Huns, dies.', heard)).toEqual(['a million']);
+  });
+
+  test('the five sentences of the verifier, each with a number no source gives', () => {
+    const heard = 'Attila, king of the Huns, died in 453.';
+    expect(unsaid('Attila dies once.', heard)).toEqual(['once']);
+    expect(unsaid('Attila dies thrice.', heard)).toEqual(['thrice']);
+    expect(unsaid('A score of Huns die.', heard)).toEqual(['A score']);
+    expect(unsaid('Attila is struck tenfold.', heard)).toEqual(['tenfold']);
+    expect(unsaid('A pair of Huns die.', heard)).toEqual(['A pair']);
+  });
+
+  test('these number words are read by value', () => {
+    expect(unsaid('He falls twice.', 'he fell two times')).toEqual([]);
+    expect(unsaid('He is avenged sevenfold.', 'seven times')).toEqual([]);
+    expect(unsaid('A dozen come.', 'the 12 came')).toEqual([]);
+    expect(unsaid('A million perish.', '1,000,000 perished')).toEqual([]);
+    expect(unsaid('It falls once.', 'one time')).toEqual([]);
+    expect(numbersIn('sixscore and two years').map((n) => n.value)).toEqual([122]);
+    expect(
+      numbersIn('an hundredfold, some sixtyfold, some thirtyfold').map((n) => n.value),
+    ).toEqual([100, 60, 30]);
+    expect(numbersIn('two dozen and a score').map((n) => n.value)).toEqual([24, 20]);
+    expect(numbersIn('three million and a half').map((n) => n.value)).toEqual([3000000]);
+  });
+
+  test("the KJV's score compounds are one number", () => {
+    expect(unsaid('Ten years.', 'threescore and ten years')).toEqual(['Ten']);
+    expect(unsaid('The seventy years.', 'threescore and ten years')).toEqual([]);
+    expect(numbersIn('threescore and fifteen years').map((n) => n.value)).toEqual([75]);
+    expect(numbersIn('fourscore and three years old').map((n) => n.value)).toEqual([83]);
+    expect(numbersIn('threescore and five years').map((n) => n.value)).toEqual([65]);
+    expect(numbersIn('an hundred and twenty years').map((n) => n.value)).toEqual([120]);
+    expect(numbersIn('threescore and twelve').map((n) => n.value)).toEqual([72]);
+  });
+
+  test("every number word, and each one's -fold, in a sentence with no source is a claim", () => {
+    const words = [
+      ...NUMBER_WORDS.keys(),
+      ...[...NUMBER_WORDS]
+        .filter(([, word]) => !word.ordinal && word.kind !== 'alone')
+        .map(([word]) => `${word}fold`),
+      ...[
+        'once',
+        'twice',
+        'thrice',
+        'pair',
+        'dozen',
+        'score',
+        'million',
+        'billion',
+        'sixscore',
+        'tenfold',
+      ],
+    ];
+    expect(
+      words.filter((word) => unsaid(`It comes ${word} times.`, 'It came.').length === 0),
+    ).toEqual([]);
+  });
+
+  test("a name with an accented capital or a prefix such as d' is a claim (N13, N14)", () => {
+    const heard = 'Attila, king of the Huns, died in 453.';
+    expect(unsaid('Attila dies in Éire.', heard)).toEqual(['Éire']);
+    expect(unsaid("Attila dies at d'Orléans.", heard)).toEqual(['Orléans']);
+    expect(unsaid("Attila dies at d'Orléans.", 'Attila died at Orléans.')).toEqual([]);
+    expect(unsaid('Julius Cæsar dies.', 'Julius Cæsar died')).toEqual([]);
+    expect(unsaid('Julius Cæsar dies.', 'Julius Caesar died')).toEqual(['Cæsar']);
+  });
+
+  test('a name is carried by its possessive or -s plural, not by an -es form', () => {
+    expect(unsaid('The Greek empire falls.', 'the Greeks fell')).toEqual([]);
+    expect(unsaid('The Greek empire falls.', 'the Greekes fell')).toEqual(['Greek']);
   });
 });

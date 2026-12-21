@@ -3,9 +3,16 @@ import { Option } from 'effect';
 /** A number a text prints: its value, whether it counts a place (eleventh, 22d) and the words that print it. */
 export type Figure = { readonly value: number; readonly ordinal: boolean; readonly text: string };
 
-type Word =
-  | { readonly kind: 'small'; readonly value: number; readonly ordinal: boolean }
-  | { readonly kind: 'scale'; readonly value: number; readonly ordinal: boolean };
+/**
+ * A number word: a unit, teen, tens or ordinal (`small`); a score compound such as threescore (`score`), which takes a
+ * unit or teen after "and"; a multiplier such as hundred, dozen or million (`scale`); or a word that is a number on
+ * its own and joins no other (`alone`: once, twice, thrice, and a number word's -fold).
+ */
+type Word = {
+  readonly kind: 'small' | 'score' | 'scale' | 'alone';
+  readonly value: number;
+  readonly ordinal: boolean;
+};
 
 const SMALL = [
   'zero',
@@ -52,45 +59,74 @@ const PLACES = [
   'nineteenth',
 ];
 const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const SCORES = new Map([
-  ['twoscore', 40],
-  ['threescore', 60],
-  ['fourscore', 80],
-]);
+const SCALES: ReadonlyArray<readonly [string, number]> = [
+  ['pair', 2],
+  ['dozen', 12],
+  ['score', 20],
+  ['hundred', 100],
+  ['thousand', 1000],
+  ['million', 1_000_000],
+  ['billion', 1_000_000_000],
+  ['trillion', 1_000_000_000_000],
+];
+const ALONE: ReadonlyArray<readonly [string, number]> = [
+  ['once', 1],
+  ['twice', 2],
+  ['thrice', 3],
+];
 
-/** Every number word and the value it stands for: the one mapping by which a word and a figure carry each other. */
+const entry = (kind: Word['kind'], value: number, ordinal = false): Word => ({
+  kind,
+  value,
+  ordinal,
+});
+
+/**
+ * Every number word and the value it stands for: the one mapping by which a word and a figure carry each other.
+ * The units one to nineteen and their ordinals, the tens and theirs, the score compounds twoscore to ninescore, the
+ * multipliers pair, dozen, score, hundred, thousand, million, billion and trillion (and the ordinals hundredth and
+ * thousandth), and once, twice and thrice. `numberWord` adds each cardinal's -fold.
+ */
 export const NUMBER_WORDS: ReadonlyMap<string, Word> = new Map<string, Word>([
-  ...SMALL.slice(1).map(
-    (word, index) => [word, { kind: 'small', value: index + 1, ordinal: false }] as const,
-  ),
-  ...PLACES.slice(1).map(
-    (word, index) => [word, { kind: 'small', value: index + 1, ordinal: true }] as const,
-  ),
+  ...SMALL.slice(1).map((each, index) => [each, entry('small', index + 1)] as const),
+  ...PLACES.slice(1).map((each, index) => [each, entry('small', index + 1, true)] as const),
+  ...TENS.map((each, index) => [each, entry('small', 20 + index * 10)] as const),
   ...TENS.map(
-    (word, index) => [word, { kind: 'small', value: 20 + index * 10, ordinal: false }] as const,
+    (each, index) => [each.replace(/y$/, 'ieth'), entry('small', 20 + index * 10, true)] as const,
   ),
-  ...TENS.map(
-    (word, index) =>
-      [
-        word.replace(/y$/, 'ieth'),
-        { kind: 'small', value: 20 + index * 10, ordinal: true },
-      ] as const,
+  ...SMALL.slice(2, 10).map(
+    (each, index) => [`${each}score`, entry('score', (index + 2) * 20)] as const,
   ),
-  ...[...SCORES].map(([word, value]) => [word, { kind: 'small', value, ordinal: false }] as const),
-  ['hundred', { kind: 'scale', value: 100, ordinal: false }],
-  ['hundredth', { kind: 'scale', value: 100, ordinal: true }],
-  ['thousand', { kind: 'scale', value: 1000, ordinal: false }],
-  ['thousandth', { kind: 'scale', value: 1000, ordinal: true }],
+  ...SCALES.map(([each, value]) => [each, entry('scale', value)] as const),
+  ['hundredth', entry('scale', 100, true)],
+  ['thousandth', entry('scale', 1000, true)],
+  ...ALONE.map(([each, value]) => [each, entry('alone', value)] as const),
 ]);
 
-const isUnit = (word: Word) => word.kind === 'small' && word.value < 10;
-const isTens = (word: Word) => word.kind === 'small' && word.value >= 20 && word.value % 10 === 0;
+/** The number a word stands for: a word of `NUMBER_WORDS`, or a cardinal of it with -fold (sevenfold, an hundredfold), alone. */
+export const numberWord = (text: string): Option.Option<Word> => {
+  const lower = text.toLowerCase();
+  return Option.orElse(Option.fromUndefinedOr(NUMBER_WORDS.get(lower)), () =>
+    Option.map(
+      Option.filter(
+        Option.fromUndefinedOr(NUMBER_WORDS.get(lower.replace(/fold$/, ''))),
+        (stem) => lower.endsWith('fold') && !stem.ordinal && stem.kind !== 'alone',
+      ),
+      (stem) => entry('alone', stem.value),
+    ),
+  );
+};
+
+const isUnit = (each: Word) => each.kind === 'small' && each.value < 10;
+const isUnder20 = (each: Word) => each.kind === 'small' && each.value < 20;
+const isTens = (each: Word) => each.kind === 'small' && each.value >= 20 && each.value % 10 === 0;
 
 /** Whether a number word may follow another in one number, with "and" between them or not. */
 const follows = (previous: Word, next: Word, joined: boolean) => {
-  if (next.kind === 'scale')
-    return !joined && (previous.kind === 'small' || previous.value < next.value);
+  if (previous.kind === 'alone' || next.kind === 'alone') return false;
+  if (next.kind === 'scale') return !joined && previous.value < next.value;
   if (previous.kind === 'scale') return true;
+  if (previous.kind === 'score') return joined && isUnder20(next);
   if (isTens(previous) && isUnit(next)) return true;
   return joined && isUnit(previous) && isTens(next);
 };
@@ -107,8 +143,8 @@ type Token = {
 type Count = { readonly total: number; readonly current: number; readonly last: Word };
 
 const counted = (count: Count, word: Word): Count => {
-  if (word.kind === 'scale' && word.value === 1000) {
-    return { total: count.total + Math.max(count.current, 1) * 1000, current: 0, last: word };
+  if (word.kind === 'scale' && word.value >= 1000) {
+    return { total: count.total + Math.max(count.current, 1) * word.value, current: 0, last: word };
   }
   if (word.kind === 'scale')
     return { ...count, current: Math.max(count.current, 1) * word.value, last: word };
@@ -129,9 +165,7 @@ const tokensOf = (text: string): ReadonlyArray<Token> =>
 const tokenAt = (tokens: ReadonlyArray<Token>, at: number) => Option.fromUndefinedOr(tokens[at]);
 
 const wordAt = (tokens: ReadonlyArray<Token>, at: number) =>
-  Option.flatMap(tokenAt(tokens, at), (token) =>
-    Option.fromUndefinedOr(NUMBER_WORDS.get(token.word.toLowerCase())),
-  );
+  Option.flatMap(tokenAt(tokens, at), (token) => numberWord(token.word));
 
 const gapAfter = (text: string, tokens: ReadonlyArray<Token>, at: number) =>
   text.slice(

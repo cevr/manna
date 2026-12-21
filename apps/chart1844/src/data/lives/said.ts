@@ -32,7 +32,7 @@ const ALIASES = new Map([
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const wholeWord = (form: string, flags = '') =>
-  new RegExp(`(^|[^A-Za-z])${escape(form)}(es|s|['’]s|['’])?(?![A-Za-z])`, flags);
+  new RegExp(`(^|[^\\p{L}])${escape(form)}(s|['’]s|['’])?(?![\\p{L}])`, `u${flags}`);
 
 /**
  * Whether the heard words carry a name: the name itself, without its plural or possessive ending, or its alias, as
@@ -53,15 +53,19 @@ const saidName = (word: string, heard: string, opens: boolean) => {
 
 type Claim = { readonly word: string; readonly opens: boolean };
 
-/** The capitalised words of a text and whether each opens one of its sentences, but a plain function word that does. */
+/**
+ * The capitalised words of a text (in any script, and after a d', l' or o' prefix) and whether each opens one of its
+ * sentences, but a plain function word that does.
+ */
 const namesOf = (text: string): ReadonlyArray<Claim> =>
-  text
-    .split(/[.!?]/)
-    .flatMap((part) =>
-      [...part.matchAll(/[A-Za-z0-9'’]+/g)]
-        .map((match, index) => ({ word: match[0], opens: index === 0 }))
-        .filter(({ word, opens }) => /^[A-Z]/.test(word) && !(opens && PLAIN.has(word))),
-    );
+  text.split(/[.!?]/).flatMap((part) =>
+    [...part.matchAll(/[\p{L}\p{N}'’]+/gu)]
+      .map((match, index) => ({
+        word: match[0].replace(/^\p{Ll}['’](?=\p{Lu})/u, ''),
+        opens: index === 0,
+      }))
+      .filter(({ word, opens }) => /^\p{Lu}/u.test(word) && !(opens && PLAIN.has(word))),
+  );
 
 /**
  * The names and numbers of a sentence that the heard words do not carry: each number, whole, unless the heard words
