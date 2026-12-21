@@ -11,7 +11,8 @@
  * as a finger does, as v2's Pressable does (One 3's button clicks only for
  * a still press under about half a second), and tells the seek the press
  * began (One 3's button gives no `pointerdown` on iOS). A box with no chord
- * keeps a chord row's height.
+ * keeps a chord row's height: a zero-width space at the chord's line
+ * height, so it grows with the system's text size as the chords do.
  */
 
 import * as Chord from '@manna/hymnal/chord';
@@ -59,7 +60,12 @@ export function ChordName({
     fontStyle: 'normal',
     color: 'var(--chord)',
   } as const;
-  if (chords.length === 0) return <span style={{ ...look, paddingRight: 6 }} />;
+  if (chords.length === 0)
+    return (
+      <span aria-hidden style={{ ...look, paddingRight: 6 }}>
+        {'\u200b'}
+      </span>
+    );
   const names = chords.map((chord) => Chord.format(chord, chordKey)).join(' ');
   const slop = pick(onWeb, NO_SLOP, chordSlop(text.chords.lineHeight));
   return (

@@ -35,6 +35,7 @@ import { readingStyle, type ReadingStyle } from '~/reader/reading';
 import { currentOf, sungName } from '../follow/current';
 import { PAGE_FOOT, PAGE_TOP, type Paint, useLineFollow } from '../follow/follow';
 import { WithIntro } from '../follow/Intro';
+import { useTextScale } from '../lists/scale';
 import { settings } from '../state/store';
 import { sansFamily, serifFamily } from '../ui/platform';
 import { AboutLine } from './AboutLine';
@@ -216,8 +217,9 @@ const fontFamily = (font: ReadingStyle['font']) => {
   return sansFamily;
 };
 
-/** A line with chords: boxes on their foot with room between. */
-const boxedLook = { alignItems: 'flex-end', columnGap: 5, rowGap: 6, marginBottom: 8 } as const;
+/** A line with chords: boxes on their foot with room between, the room grown with the system's text size as v2's `5 * fontScale`. */
+const boxedLook = (scale: number) =>
+  ({ alignItems: 'flex-end', columnGap: 5 * scale, rowGap: 6, marginBottom: 8 }) as const;
 
 /** The line's first word hangs out of the indent its wrapped rest sits at. */
 const hangOf = (w: number, text: ReadingStyle) => {
@@ -289,6 +291,7 @@ function Line({
 }) {
   const follow = useLineFollow(index);
   const seek = useSeekTreatment(index);
+  const scale = useTextScale();
   const starts = startsOf(words);
   const marking: Marking = {
     paint: follow.paint,
@@ -338,7 +341,7 @@ function Line({
           display: 'flex',
           flexDirection: 'row',
           flexWrap: 'wrap',
-          ...boxedLook,
+          ...boxedLook(scale),
         }}
       >
         {words.map((word, w) => (

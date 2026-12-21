@@ -8,7 +8,8 @@
  * finger) in the dot, and a barre as one bar across the strings it holds.
  *
  * The box is one image to assistive technology, read as its words
- * (`describe` in `src/hymns/shapes.ts`); its parts are hidden.
+ * (`describe` in `src/hymns/shapes.ts`); its parts are hidden, each text
+ * on its own, since on iOS a hidden view's texts are still read.
  */
 
 import { Option } from 'effect';
@@ -108,6 +109,7 @@ export function ChordBox({
         ))}
         {!fromNut && (
           <span
+            aria-hidden
             data-testid={`${testID}-first`}
             style={{
               ...at(0, MARKS + FRET_GAP / 2 - 9),
@@ -134,7 +136,9 @@ export function ChordBox({
               width: (b.to - b.from) * STRING_GAP + DOT,
             }}
           >
-            <span style={finger}>{b.finger}</span>
+            <span aria-hidden style={finger}>
+              {b.finger}
+            </span>
           </div>
         ))}
         {fingering.strings.flatMap((play, s) => {
@@ -149,7 +153,9 @@ export function ChordBox({
                 width: DOT,
               }}
             >
-              <span style={finger}>{play.finger}</span>
+              <span aria-hidden style={finger}>
+                {play.finger}
+              </span>
             </div>,
           ];
         })}
@@ -163,6 +169,7 @@ function Mark({ play, string }: { readonly play: Play; readonly string: number }
   if (play._tag === 'Fretted') return [];
   return (
     <span
+      aria-hidden
       style={{
         ...at(xOf(string) - DOT / 2, 0),
         width: DOT,
