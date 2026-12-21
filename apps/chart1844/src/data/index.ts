@@ -28,7 +28,10 @@ export { chartElements } from './charts/index.ts';
 export { questions, toCome } from './to-come/index.ts';
 export { story } from './story/index.ts';
 
-/** Every work the data quotes: the periods' and witnesses', the chart elements', then the events to come's. */
+/**
+ * Every work the data quotes: the periods' and witnesses', the chart elements', the events to come's, then those
+ * only the lives, the Bible's events and the landmarks quote.
+ */
 export const works: ReadonlyArray<Work> = [
   ...periodWorks,
   ...chartWorks,

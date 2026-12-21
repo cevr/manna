@@ -1,0 +1,94 @@
+import { Option } from 'effect';
+
+import { present } from './check.ts';
+import { numbersIn } from './figures.ts';
+
+/** The words that may open a sentence without being a claim of the sources: articles, prepositions, conjunctions and pronouns. */
+const PLAIN = new Set([
+  'A',
+  'An',
+  'The',
+  'In',
+  'By',
+  'After',
+  'At',
+  'From',
+  'On',
+  'He',
+  'His',
+  'It',
+  'They',
+]);
+
+/** Another form of a name a pioneer uses for the same people or person. */
+const ALIASES = new Map([
+  ['Roman', 'Rome'],
+  ['Romans', 'Rome'],
+  ['Jesus', 'Christ'],
+  ['Turks', 'Turk'],
+  ['Turkish', 'Turk'],
+]);
+
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const wholeWord = (form: string, flags = '') =>
+  new RegExp(`(^|[^A-Za-z])${escape(form)}(es|s|['’]s|['’])?(?![A-Za-z])`, flags);
+
+/**
+ * Whether the heard words carry a name: the name itself, without its plural or possessive ending, or its alias, as
+ * a whole word (a figure run against it, as in Miller's table, is no part of it) in its own case or in capitals, or
+ * in any case where the word only opens a sentence, with a plural or possessive ending or not.
+ */
+const saidName = (word: string, heard: string, opens: boolean) => {
+  const bare = word.replace(/['’]s?$/, '');
+  return [bare, bare.replace(/s$/, ''), ...Option.toArray(present(ALIASES.get(word)))]
+    .filter((form) => form.length > 0)
+    .some(
+      (form) =>
+        wholeWord(form).test(heard) ||
+        wholeWord(form.toUpperCase()).test(heard) ||
+        (opens && wholeWord(form, 'i').test(heard)),
+    );
+};
+
+type Claim = { readonly word: string; readonly opens: boolean };
+
+/** The capitalised words of a text and whether each opens one of its sentences, but a plain function word that does. */
+const namesOf = (text: string): ReadonlyArray<Claim> =>
+  text
+    .split(/[.!?]/)
+    .flatMap((part) =>
+      [...part.matchAll(/[A-Za-z0-9'’]+/g)]
+        .map((match, index) => ({ word: match[0], opens: index === 0 }))
+        .filter(({ word, opens }) => /^[A-Z]/.test(word) && !(opens && PLAIN.has(word))),
+    );
+
+/**
+ * The names and numbers of a sentence that the heard words do not carry: each number, whole, unless the heard words
+ * print the same value counted the same way (seven and 7, eleventh and 11th); each word "half" unless heard whole;
+ * each capitalised word unless heard whole or named in `by` (who says it), but for a plain function word opening a
+ * sentence. A figure in `by` (a periodical's date) carries nothing.
+ */
+export const unsaid = (sentence: string, heard: string, by = ''): ReadonlyArray<string> => {
+  const spoken = numbersIn(heard);
+  const numbers = numbersIn(sentence);
+  const unsaidNumbers = numbers
+    .filter(
+      (figure) =>
+        !spoken.some((each) => each.value === figure.value && each.ordinal === figure.ordinal),
+    )
+    .map((figure) => figure.text);
+  const rest = numbers.reduce(
+    (text, figure) => text.replace(figure.text, ' '.repeat(figure.text.length)),
+    sentence,
+  );
+  const unsaidNames = namesOf(rest)
+    .filter(({ word, opens }) => !saidName(word, `${heard} \n ${by}`, opens))
+    .map(({ word }) => word);
+  const unsaidHalves = [...rest.matchAll(/(?<![A-Za-z])half(?![A-Za-z])/gi)]
+    .map((match) => match[0])
+    .filter(() => !/(^|[^A-Za-z])half(?![A-Za-z])/i.test(heard));
+  return [...unsaidNames, ...unsaidHalves, ...unsaidNumbers].sort(
+    (a, b) => sentence.indexOf(a) - sentence.indexOf(b),
+  );
+};
