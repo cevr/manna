@@ -4,7 +4,15 @@ import { describe, expect, test } from 'bun:test';
 
 import { loadSources, sourcesDir } from '../../corpus.ts';
 import { chartElements, periods } from '../index.ts';
-import { edgeOf, lineOf, printsYear, quoteProblems, scriptureProblems } from '../lives/check.ts';
+import {
+  edgeOf,
+  lineOf,
+  printsYear,
+  quoteProblems,
+  referenceProblems,
+  scriptureProblems,
+  unless,
+} from '../lives/check.ts';
 import { events } from '../events/index.ts';
 import { lives, steps } from '../lives/index.ts';
 import { Landmark } from '../lives/schema.ts';
@@ -100,19 +108,53 @@ describe('the landmarks of history', () => {
     expect(order).toEqual(order.toSorted((a, b) => a - b));
   });
 
-  test('a quotation of every landmark prints its year, and every quotation and verse is found word for word', () => {
-    expect(
-      landmarks
-        .filter((landmark) => !printsYear(landmark.quotes, { year: landmark.at.year }))
-        .map((landmark) => landmark.id),
-    ).toEqual([]);
+  test('a quotation of every landmark prints its year, or a landmark dated by reference names the year in a reference note and stands at no period', () => {
+    const problems = landmarks.flatMap((landmark) => {
+      if (landmark.datedBy !== 'reference')
+        return unless(
+          printsYear(landmark.quotes, { year: landmark.at.year }),
+          `${landmark.id}: no quotation prints ${landmark.at.year}`,
+        );
+      const notes = (landmark.references ?? []).map((reference) => ({ text: reference.note }));
+      return [
+        ...unless(
+          printsYear(notes, { year: landmark.at.year }),
+          `${landmark.id}: no reference note gives ${landmark.at.year}`,
+        ),
+        ...unless(
+          landmark.kind === 'world' && landmark.pillars.length === 0,
+          `${landmark.id}: a pillar dated by reference`,
+        ),
+      ];
+    });
+    expect(problems).toEqual([]);
+  });
+
+  test("every quotation, a reading's too, and every verse is found word for word, and every reading records a different figure", () => {
+    const readings = landmarks.flatMap((landmark) => landmark.readings ?? []);
     expect([
       ...landmarks.flatMap((landmark) =>
         landmark.quotes.flatMap((quote) => quoteProblems(sources, quote)),
       ),
+      ...readings.flatMap((reading) =>
+        reading.quotes.flatMap((quote) => quoteProblems(sources, quote)),
+      ),
       ...landmarks.flatMap((landmark) =>
         landmark.scriptures.flatMap((verse) => scriptureProblems(sources, verse)),
       ),
+      ...readings
+        .filter((reading) => reading.axis === reading.reads || reading.quotes.length === 0)
+        .map((reading) => reading.figure),
     ]).toEqual([]);
+  });
+
+  test('every reference names its source and says what it backs', () => {
+    expect(
+      landmarks.flatMap((landmark) =>
+        (landmark.references ?? []).flatMap((reference) =>
+          referenceProblems(landmark.id, reference),
+        ),
+      ),
+    ).toEqual([]);
   });
 });

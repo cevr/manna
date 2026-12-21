@@ -12,6 +12,9 @@ And the time that Solomon reigned in Jerusalem over all Israel [was] forty years
 @ 1 Kings 12:19 | kjv.11.12.19 | manna:verse
 So Israel rebelled against the house of David unto this day.
 
+@ 1 Kings 12:20 | kjv.11.12.20 | manna:verse
+And it came to pass, when all Israel heard that Jeroboam was come again, that they sent and called him unto the congregation, and made him king over all Israel: there was none that followed the house of David, but the tribe of Judah only.
+
 @ 1 Kings 15:10 | kjv.11.15.10 | manna:verse
 And forty and one years reigned he in Jerusalem. And his mother's name [was] Maachah, the daughter of Abishalom.
 
@@ -114,6 +117,9 @@ Nevertheless we, according to his promise, look for new heavens and a new earth,
 @ 2 Samuel 5:4 | kjv.10.5.4 | manna:verse
 David [was] thirty years old when he began to reign, [and] he reigned forty years.
 
+@ 2 Samuel 5:5 | kjv.10.5.5 | manna:verse
+In Hebron he reigned over Judah seven years and six months: and in Jerusalem he reigned thirty and three years over all Israel and Judah.
+
 @ 2 Thessalonians 2:8 | kjv.53.2.8 | manna:verse
 And then shall that Wicked be revealed, whom the Lord shall consume with the spirit of his mouth, and shall destroy with the brightness of his coming:
 
@@ -128,6 +134,9 @@ And afterward they desired a king: and God gave unto them Saul the son of Cis, a
 
 @ Acts 2:1 | kjv.44.2.1 | manna:verse
 ¶ And when the day of Pentecost was fully come, they were all with one accord in one place.
+
+@ Acts 2:4 | kjv.44.2.4 | manna:verse
+And they were all filled with the Holy Ghost, and began to speak with other tongues, as the Spirit gave them utterance.
 
 @ Acts 7:4 | kjv.44.7.4 | manna:verse
 Then came he out of the land of the Chaldaeans, and dwelt in Charran: and from thence, when his father was dead, he removed him into this land, wherein ye now dwell.
@@ -168,6 +177,9 @@ But thou, O Daniel, shut up the words, and seal the book, [even] to the time of 
 @ Daniel 12:7 | kjv.27.12.7 | manna:verse
 And I heard the man clothed in linen, which [was] upon the waters of the river, when he held up his right hand and his left hand unto heaven, and sware by him that liveth for ever that [it shall be] for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these [things] shall be finished.
 
+@ Daniel 1:6 | kjv.27.1.6 | manna:verse
+Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:
+
 @ Daniel 2:28 | kjv.27.2.28 | manna:verse
 But there is a God in heaven that revealeth secrets, and maketh known to the king Nebuchadnezzar what shall be in the latter days. Thy dream, and the visions of thy head upon thy bed, are these;
 
@@ -203,6 +215,9 @@ These great beasts, which are four, [are] four kings, [which] shall arise out of
 
 @ Daniel 7:22 | kjv.27.7.22 | manna:verse
 Until the Ancient of days came, and judgment was given to the saints of the most High; and the time came that the saints possessed the kingdom.
+
+@ Daniel 7:24 | kjv.27.7.24 | manna:verse
+And the ten horns out of this kingdom [are] ten kings [that] shall arise: and another shall rise after them; and he shall be diverse from the first, and he shall subdue three kings.
 
 @ Daniel 7:25 | kjv.27.7.25 | manna:verse
 And he shall speak [great] words against the most High, and shall wear out the saints of the most High, and think to change times and laws: and they shall be given into his hand until a time and times and the dividing of time.
@@ -240,6 +255,9 @@ The ram which thou sawest having [two] horns [are] the kings of Media and Persia
 @ Daniel 8:21 | kjv.27.8.21 | manna:verse
 And the rough goat [is] the king of Grecia: and the great horn that [is] between his eyes [is] the first king.
 
+@ Daniel 8:22 | kjv.27.8.22 | manna:verse
+Now that being broken, whereas four stood up for it, four kingdoms shall stand up out of the nation, but not in his power.
+
 @ Daniel 8:25 | kjv.27.8.25 | manna:verse
 And through his policy also he shall cause craft to prosper in his hand; and he shall magnify [himself] in his heart, and by peace shall destroy many: he shall also stand up against the Prince of princes; but he shall be broken without hand.
 
@@ -254,6 +272,9 @@ Seventy weeks are determined upon thy people and upon thy holy city, to finish t
 
 @ Daniel 9:25 | kjv.27.9.25 | manna:verse
 Know therefore and understand, [that] from the going forth of the commandment to restore and to build Jerusalem unto the Messiah the Prince [shall be] seven weeks, and threescore and two weeks: the street shall be built again, and the wall, even in troublous times.
+
+@ Daniel 9:26 | kjv.27.9.26 | manna:verse
+And after threescore and two weeks shall Messiah be cut off, but not for himself: and the people of the prince that shall come shall destroy the city and the sanctuary; and the end thereof [shall be] with a flood, and unto the end of the war desolations are determined.
 
 @ Daniel 9:27 | kjv.27.9.27 | manna:verse
 And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make [it] desolate, even until the consummation, and that determined shall be poured upon the desolate.
@@ -272,6 +293,12 @@ And it came to pass at the end of the four hundred and thirty years, even the se
 
 @ Exodus 19:1 | kjv.2.19.1 | manna:verse
 ¶ In the third month, when the children of Israel were gone forth out of the land of Egypt, the same day came they [into] the wilderness of Sinai.
+
+@ Exodus 20:1 | kjv.2.20.1 | manna:verse
+¶ And God spake all these words, saying,
+
+@ Exodus 20:11 | kjv.2.20.11 | manna:verse
+For [in] six days the LORD made heaven and earth, the sea, and all that in them [is], and rested the seventh day: wherefore the LORD blessed the sabbath day, and hallowed it.
 
 @ Exodus 25:18 | kjv.2.25.18 | manna:verse
 And thou shalt make two cherubims [of] gold, [of] beaten work shalt thou make them, in the two ends of the mercy seat.
@@ -303,11 +330,17 @@ And the LORD said unto him, Go through the midst of the city, through the midst 
 @ Ezra 1:2 | kjv.15.1.2 | manna:verse
 Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which [is] in Judah.
 
+@ Ezra 1:3 | kjv.15.1.3 | manna:verse
+Who [is there] among you of all his people? his God be with him, and let him go up to Jerusalem, which [is] in Judah, and build the house of the LORD God of Israel, (he [is] the God,) which [is] in Jerusalem.
+
 @ Ezra 6:15 | kjv.15.6.15 | manna:verse
 And this house was finished on the third day of the month Adar, which was in the sixth year of the reign of Darius the king.
 
 @ Ezra 6:7 | kjv.15.6.7 | manna:verse
 Let the work of this house of God alone; let the governor of the Jews and the elders of the Jews build this house of God in his place.
+
+@ Ezra 7:12 | kjv.15.7.12 | manna:verse
+Artaxerxes, king of kings, unto Ezra the priest, a scribe of the law of the God of heaven, perfect [peace], and at such a time.
 
 @ Ezra 7:13 | kjv.15.7.13 | manna:verse
 I make a decree, that all they of the people of Israel, and [of] his priests and Levites, in my realm, which are minded of their own freewill to go up to Jerusalem, go with thee.
@@ -377,6 +410,9 @@ Therefore is the name of it called Babel; because the LORD did there confound th
 
 @ Genesis 12:4 | kjv.1.12.4 | manna:verse
 ¶ So Abram departed, as the LORD had spoken unto him; and Lot went with him: and Abram [was] seventy and five years old when he departed out of Haran.
+
+@ Genesis 12:5 | kjv.1.12.5 | manna:verse
+And Abram took Sarai his wife, and Lot his brother's son, and all their substance that they had gathered, and the souls that they had gotten in Haran; and they went forth to go into the land of Canaan; and into the land of Canaan they came.
 
 @ Genesis 1:1 | kjv.1.1.1 | manna:verse
 ¶ In the beginning God created the heaven and the earth.
@@ -482,6 +518,9 @@ And Enos lived ninety years, and begat Cainan:
 
 @ Genesis 7:11 | kjv.1.7.11 | manna:verse
 ¶ In the six hundredth year of Noah's life, in the second month, the seventeenth day of the month, the same day were all the fountains of the great deep broken up, and the windows of heaven were opened.
+
+@ Genesis 7:23 | kjv.1.7.23 | manna:verse
+And every living substance was destroyed which was upon the face of the ground, both man, and cattle, and the creeping things, and the fowl of the heaven; and they were destroyed from the earth: and Noah only remained [alive], and they that [were] with him in the ark.
 
 @ Genesis 7:6 | kjv.1.7.6 | manna:verse
 And Noah [was] six hundred years old when the flood of waters was upon the earth.
@@ -648,8 +687,14 @@ And Jesus said unto them, ‹See ye not all these things? verily I say unto you,
 @ Matthew 24:36 | kjv.40.24.36 | manna:verse
 ‹But of that day and hour knoweth no [man], no, not the angels of heaven, but my Father only.›
 
+@ Matthew 2:1 | kjv.40.2.1 | manna:verse
+¶ Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,
+
 @ Matthew 2:16 | kjv.40.2.16 | manna:verse
 ¶ Then Herod, when he saw that he was mocked of the wise men, was exceeding wroth, and sent forth, and slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently enquired of the wise men.
+
+@ Matthew 3:13 | kjv.40.3.13 | manna:verse
+¶ Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.
 
 @ Matthew 3:16 | kjv.40.3.16 | manna:verse
 And Jesus, when he was baptized, went up straightway out of the water: and, lo, the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him:

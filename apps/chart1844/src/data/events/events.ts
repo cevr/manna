@@ -17,10 +17,16 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'creation',
     name: 'Creation',
-    what: 'God makes the heavens and the earth in six days and rests on the seventh.',
+    what: 'God makes the heaven and the earth in six days and rests on the seventh.',
     at: axis(0),
     by: MILLER,
-    scriptures: [kjv('Genesis 1:1', 'In the beginning God created the heaven and the earth.')],
+    scriptures: [
+      kjv('Genesis 1:1', 'In the beginning God created the heaven and the earth.'),
+      kjv(
+        'Exodus 20:11',
+        'For [in] six days the LORD made heaven and earth, the sea, and all that in them [is], and rested the seventh day',
+      ),
+    ],
     quotes: [],
     period: { period: '6000-miller', role: 'start' },
     readings: [],
@@ -28,10 +34,14 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'flood',
     name: 'The flood',
-    what: 'The waters cover the earth; Noah, his family and the animals with him in the ark are saved.',
+    what: 'The fountains of the great deep are broken up and every living substance is destroyed; only Noah and those with him in the ark remain alive.',
     at: axis(1656),
     by: MILLER,
     scriptures: [
+      kjv(
+        'Genesis 7:23',
+        'and Noah only remained [alive], and they that [were] with him in the ark.',
+      ),
       kjv(
         'Genesis 7:11',
         "In the six hundredth year of Noah's life, in the second month, the seventeenth day of the month, the same day were all the fountains of the great deep broken up",
@@ -43,13 +53,13 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'babel',
     name: 'Babel',
-    what: 'The builders of the tower are given many languages and scattered over the earth.',
+    what: 'At Babel the LORD confounds the language of all the earth and scatters them abroad upon the face of it.',
     at: axis(1897),
     by: BLISS,
     scriptures: [
       kjv(
         'Genesis 11:9',
-        'Therefore is the name of it called Babel; because the LORD did there confound the language of all the earth',
+        'Therefore is the name of it called Babel; because the LORD did there confound the language of all the earth: and from thence did the LORD scatter them abroad upon the face of all the earth.',
       ),
     ],
     quotes: [
@@ -70,14 +80,18 @@ export const events: ReadonlyArray<BibleEvent> = [
   },
   {
     id: 'call-of-abraham',
-    name: 'The call of Abraham',
-    what: 'Abram leaves Haran for Canaan at seventy-five, after his father dies, and the promise is given him.',
+    name: 'The call of Abram',
+    what: 'Abram leaves Haran for the land of Canaan at seventy-five, in the year his father Terah dies.',
     at: axis(2084),
     by: MILLER,
     scriptures: [
       kjv(
         'Genesis 12:4',
         'and Abram [was] seventy and five years old when he departed out of Haran.',
+      ),
+      kjv(
+        'Genesis 12:5',
+        'and they went forth to go into the land of Canaan; and into the land of Canaan they came.',
       ),
     ],
     quotes: [
@@ -94,7 +108,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'jacob-into-egypt',
     name: 'Jacob goes into Egypt',
-    what: 'In the second year of the famine Jacob, at a hundred and thirty, goes down with his family to Joseph in Egypt.',
+    what: 'After two years of famine Jacob, a hundred and thirty years old, goes down into Egypt with all his seed.',
     at: axis(2299),
     by: BLISS,
     scriptures: [
@@ -142,7 +156,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'sinai',
     name: 'The law at Sinai',
-    what: 'Fifty days after the exodus God speaks the law from Mount Sinai.',
+    what: 'In the third month after the exodus God speaks the law from Mount Sinai.',
     at: axis(2514),
     by: BLISS,
     scriptures: [
@@ -150,6 +164,7 @@ export const events: ReadonlyArray<BibleEvent> = [
         'Exodus 19:1',
         'In the third month, when the children of Israel were gone forth out of the land of Egypt, the same day came they [into] the wilderness of Sinai.',
       ),
+      kjv('Exodus 20:1', 'And God spake all these words, saying,'),
     ],
     quotes: [
       cite(
@@ -169,8 +184,8 @@ export const events: ReadonlyArray<BibleEvent> = [
   },
   {
     id: 'into-canaan',
-    name: 'Into Canaan',
-    what: 'After forty years in the wilderness Israel crosses the Jordan into Canaan under Joshua.',
+    name: 'Israel comes up out of Jordan',
+    what: 'After forty years in the wilderness the children of Israel come up out of Jordan.',
     at: axis(2554),
     by: MILLER,
     scriptures: [
@@ -178,6 +193,7 @@ export const events: ReadonlyArray<BibleEvent> = [
         'Joshua 4:19',
         'And the people came up out of Jordan on the tenth [day] of the first month, and encamped in Gilgal',
       ),
+      kjv('Joshua 5:6', 'For the children of Israel walked forty years in the wilderness'),
     ],
     quotes: [
       cite('mwv1', 'MWV1 37', MILLER, '21.Wilderness4025541603'),
@@ -193,7 +209,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'saul',
     name: 'Saul made king',
-    what: 'Israel asks for a king, and Saul is made king at Gilgal.',
+    what: 'Saul is made king before the LORD in Gilgal.',
     at: axis(3051),
     by: MILLER,
     scriptures: [kjv('1 Samuel 11:15', 'and there they made Saul king before the LORD in Gilgal')],
@@ -210,13 +226,17 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'david',
     name: 'David made king',
-    what: 'After Saul dies David reigns, first at Hebron and then over all Israel at Jerusalem.',
+    what: 'After Saul, David reigns seven years and six months at Hebron, then thirty-three years over all Israel and Judah at Jerusalem.',
     at: axis(3091),
     by: MILLER,
     scriptures: [
       kjv(
         '2 Samuel 5:4',
         'David [was] thirty years old when he began to reign, [and] he reigned forty years.',
+      ),
+      kjv(
+        '2 Samuel 5:5',
+        'In Hebron he reigned over Judah seven years and six months: and in Jerusalem he reigned thirty and three years over all Israel and Judah.',
       ),
     ],
     quotes: [cite('mwv1', 'MWV1 38', MILLER, '1.Kings-Saul4030911066')],
@@ -246,11 +266,15 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'kingdom-divided',
     name: 'The kingdom divided',
-    what: 'After Solomon dies the ten tribes break away under Jeroboam, and Rehoboam keeps Judah.',
+    what: 'Israel rebels against the house of David and makes Jeroboam king; only the tribe of Judah follows the house of David.',
     at: axis(3171),
     by: MILLER,
     scriptures: [
       kjv('1 Kings 12:19', 'So Israel rebelled against the house of David unto this day.'),
+      kjv(
+        '1 Kings 12:20',
+        'when all Israel heard that Jeroboam was come again, that they sent and called him unto the congregation, and made him king over all Israel: there was none that followed the house of David, but the tribe of Judah only.',
+      ),
     ],
     quotes: [cite('mwv1', 'MWV1 38', MILLER, '3.Solomon403171986')],
     readings: [],
@@ -258,7 +282,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'samaria-falls',
     name: 'Samaria falls',
-    what: 'The king of Assyria takes Samaria and carries Israel, the ten tribes, away.',
+    what: 'The king of Assyria takes Samaria and carries Israel away into Assyria.',
     at: axis(3438),
     by: "Miller's table, with 2 Kings 18:10",
     scriptures: [
@@ -266,6 +290,7 @@ export const events: ReadonlyArray<BibleEvent> = [
         '2 Kings 18:10',
         'in the sixth year of Hezekiah, that [is] the ninth year of Hoshea king of Israel, Samaria was taken.',
       ),
+      kjv('2 Kings 17:6', 'the king of Assyria took Samaria, and carried Israel away into Assyria'),
     ],
     quotes: [cite('mwv1', 'MWV1 38', MILLER, '15.Ahaz163433724')],
     reckoned: {
@@ -301,13 +326,17 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'decree-of-cyrus',
     name: 'The decree of Cyrus',
-    what: 'Cyrus, king of Persia, lets the Jews go home to build the house of God at Jerusalem.',
+    what: 'Cyrus, king of Persia, bids his people go up to Jerusalem and build the house of the LORD.',
     at: axis(3631),
     by: MILLER,
     scriptures: [
       kjv(
         'Ezra 1:2',
-        'he hath charged me to build him an house at Jerusalem, which [is] in Judah.',
+        'Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the kingdoms of the earth; and he hath charged me to build him an house at Jerusalem, which [is] in Judah.',
+      ),
+      kjv(
+        'Ezra 1:3',
+        'let him go up to Jerusalem, which [is] in Judah, and build the house of the LORD God of Israel',
       ),
     ],
     quotes: [
@@ -346,7 +375,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'decree-of-darius',
     name: 'The decree of Darius',
-    what: 'Darius confirms the decree of Cyrus, and the work on the temple goes on.',
+    what: 'Darius orders that the work on the house of God, which had been hindered, go on.',
     at: axis(3638),
     by: SMITH,
     scriptures: [
@@ -368,7 +397,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'temple-rebuilt',
     name: 'The temple rebuilt',
-    what: 'The second temple is finished in the sixth year of Darius.',
+    what: 'The house is finished on the third day of the month Adar, in the sixth year of Darius.',
     at: axis(3641),
     by: BLISS,
     scriptures: [
@@ -390,10 +419,18 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'decree-of-artaxerxes',
     name: 'The decree of Artaxerxes',
-    what: 'Artaxerxes sends Ezra to restore the law and the people at Jerusalem: the start of the 2300 days and the seventy weeks.',
+    what: 'Artaxerxes sends Ezra with all of Israel minded to go up to Jerusalem: the start of the 2300 days and the seventy weeks.',
     at: axis(3700),
     by: MILLER,
-    scriptures: [kjv('Ezra 7:13', 'I make a decree, that all they of the people of Israel')],
+    scriptures: [
+      kjv('Ezra 7:13', 'I make a decree, that all they of the people of Israel'),
+      kjv('Ezra 7:12', 'Artaxerxes, king of kings, unto Ezra the priest'),
+      kjv(
+        'Ezra 7:13',
+        'which are minded of their own freewill to go up to Jerusalem, go with thee.',
+      ),
+      kjv('Daniel 9:24', 'Seventy weeks are determined upon thy people and upon thy holy city'),
+    ],
     quotes: [],
     period: { period: '2300-miller', role: 'start' },
     readings: [],
@@ -418,7 +455,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'birth-of-christ',
     name: 'The birth of Christ',
-    what: 'Jesus is born at Bethlehem.',
+    what: 'Jesus is born at Bethlehem of Judaea.',
     at: axis(4157),
     by: MILLER,
     scriptures: [
@@ -426,6 +463,7 @@ export const events: ReadonlyArray<BibleEvent> = [
         'Luke 2:7',
         'And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger',
       ),
+      kjv('Matthew 2:1', 'Now when Jesus was born in Bethlehem of Judaea'),
     ],
     quotes: [
       cite(
@@ -450,11 +488,15 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'baptism',
     name: 'The baptism of Jesus',
-    what: 'Jesus is baptized by John and anointed by the Holy Spirit, at the end of the sixty-nine weeks.',
+    what: 'Jesus comes from Galilee to John at the Jordan, is baptized and anointed by the Holy Spirit.',
     at: axis(4184),
     by: EGW,
     scriptures: [
       kjv('Matthew 3:16', 'And Jesus, when he was baptized, went up straightway out of the water'),
+      kjv(
+        'Matthew 3:13',
+        'Then cometh Jesus from Galilee to Jordan unto John, to be baptized of him.',
+      ),
     ],
     quotes: [
       cite(
@@ -469,7 +511,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'cross',
     name: 'The cross',
-    what: 'Jesus is crucified in the midst of the seventieth week, and the sacrifices lose their meaning.',
+    what: "Jesus is crucified; by Miller's reckoning the seventy weeks end at the cross.",
     at: axis(4190),
     by: MILLER,
     scriptures: [kjv('John 19:30', 'and he bowed his head, and gave up the ghost.')],
@@ -497,7 +539,7 @@ export const events: ReadonlyArray<BibleEvent> = [
   {
     id: 'pentecost',
     name: 'Pentecost',
-    what: 'Fifty days after the cross the Holy Spirit is poured out on the disciples at Jerusalem.',
+    what: 'Fifty days after the cross the disciples are all filled with the Holy Ghost.',
     at: axis(4190),
     by: MILLER,
     scriptures: [
@@ -505,6 +547,7 @@ export const events: ReadonlyArray<BibleEvent> = [
         'Acts 2:1',
         'And when the day of Pentecost was fully come, they were all with one accord in one place.',
       ),
+      kjv('Acts 2:4', 'And they were all filled with the Holy Ghost'),
     ],
     quotes: [],
     reckoned: {
@@ -557,8 +600,8 @@ export const events: ReadonlyArray<BibleEvent> = [
   },
   {
     id: 'jerusalem-ad-70',
-    name: 'Jerusalem destroyed by Rome',
-    what: 'The Romans under Titus take Jerusalem and the temple burns, as Jesus foretold.',
+    name: 'Jerusalem destroyed by the Romans',
+    what: 'Jerusalem falls to the Romans under Titus, and the temple burns, as the Lord had said.',
     at: axis(4227),
     by: SMITH,
     scriptures: [
@@ -567,13 +610,33 @@ export const events: ReadonlyArray<BibleEvent> = [
         'There shall not be left here one stone upon another, that shall not be thrown down.',
       ),
     ],
-    quotes: [cite('dar', 'DAR 251.2', SMITH, 'Jerusalem fell in A. D. 70.')],
+    quotes: [
+      cite('dar', 'DAR 251.2', SMITH, 'Jerusalem fell in A. D. 70.'),
+      cite(
+        'dar',
+        'DAR 251.2',
+        SMITH,
+        'The frantic efforts of the Jews to extinguish the flames were seconded by Titus himself, but all in vain.',
+      ),
+      cite(
+        'dar',
+        'DAR 251.2',
+        SMITH,
+        'but the Lord had said that there should not remain one stone upon another which should not be thrown down.',
+      ),
+      cite(
+        'dar',
+        'DAR 251.2',
+        SMITH,
+        'As an honor to himself, the Roman commander had determined to save the temple',
+      ),
+    ],
     readings: [],
   },
   {
     id: 'patmos',
     name: 'John on Patmos',
-    what: 'John, banished to the isle of Patmos, is given the Revelation.',
+    what: 'John, in the isle of Patmos, is given the Revelation of Jesus Christ.',
     at: axis(4253),
     by: 'Review and Herald, April 21, 1851',
     scriptures: [

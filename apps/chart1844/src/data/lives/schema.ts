@@ -38,6 +38,19 @@ export const Reading = Schema.Struct({
 });
 export type Reading = typeof Reading.Type;
 
+/**
+ * A reference history, apart from the pioneers' words: a primary source, the historian a pioneer cites, or a
+ * reference work, read on `read`. `source` is its URL or a citation; `note` says in one line what it backs.
+ * A record's year still comes from a pioneer unless the record says it is dated by reference.
+ */
+export const Reference = Schema.Struct({
+  title: Schema.String.check(Schema.isNonEmpty()),
+  source: Schema.String.check(Schema.isNonEmpty()),
+  read: Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/)),
+  note: Schema.String.check(Schema.isNonEmpty()),
+});
+export type Reference = typeof Reference.Type;
+
 /** How a life whose father has no year is placed: its age at the start or end of a row of Miller's table. */
 export const Placed = Schema.Struct({
   step: Schema.String,
@@ -138,6 +151,7 @@ export const BibleEvent = Schema.Struct({
   period: Schema.optionalKey(PeriodEdge),
   reckoned: Schema.optionalKey(Reckoned),
   readings: Schema.Array(Reading),
+  references: Schema.optionalKey(Schema.Array(Reference)),
 });
 export type BibleEvent = typeof BibleEvent.Type;
 
@@ -151,7 +165,9 @@ export type Pillar = typeof Pillar.Type;
 /**
  * An event of history the pioneers name with its date: a pillar of the prophetic periods it starts, ends or marks
  * (`pillar`), or a landmark of the world's history a prophecy points to (`world`), with the chart elements whose
- * symbol it fulfils. The quotations name the event and its year.
+ * symbol it fulfils. The quotations name the event and its year; a landmark the pioneers name without a year
+ * carries `datedBy: 'reference'`, and a reference's note gives the year. `readings` records another pioneer's
+ * figure, `references` the reference histories that back its sentence.
  */
 export const Landmark = Schema.Struct({
   id: Schema.String,
@@ -163,5 +179,8 @@ export const Landmark = Schema.Struct({
   fulfils: Schema.Array(Schema.String),
   scriptures: Schema.Array(Scripture),
   quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
+  readings: Schema.optionalKey(Schema.Array(Reading)),
+  references: Schema.optionalKey(Schema.Array(Reference)),
+  datedBy: Schema.optionalKey(Schema.Literal('reference')),
 });
 export type Landmark = typeof Landmark.Type;

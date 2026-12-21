@@ -6,7 +6,7 @@ import type { Era, Period, Quote, Scripture } from '../../schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from '../../sources.ts';
 import { works } from '../index.ts';
 import { eraOf } from './axis.ts';
-import type { AxisYear } from './schema.ts';
+import type { AxisYear, Reference } from './schema.ts';
 
 /** No problem when the check holds, else the one problem named. */
 export const unless = (holds: boolean, problem: string): ReadonlyArray<string> =>
@@ -28,6 +28,24 @@ export const axisProblems = (label: string, at: AxisYear): ReadonlyArray<string>
     Option.getOrElse(Option.map(figure, String), () => '-');
   return unless(same, `${label}: A.M. ${at.am} recorded as ${shown(year)} ${shown(era)}`);
 };
+
+/**
+ * What is wrong with a reference history: no title, no URL or citation (an http address, or a citation of a work
+ * and its place), no date it was read, or no note of what it backs.
+ */
+export const referenceProblems = (label: string, reference: Reference): ReadonlyArray<string> => [
+  ...unless(reference.title.trim().length > 0, `${label}: a reference with no title`),
+  ...unless(
+    /^https?:\/\/\S+$/.test(reference.source.replace(/^[^,]*,\s*/, '')) ||
+      reference.source.trim().split(/\s+/).length >= 3,
+    `${label}: ${reference.title} has no URL or citation`,
+  ),
+  ...unless(
+    /^\d{4}-\d{2}-\d{2}$/.test(reference.read),
+    `${label}: ${reference.title} has no date read`,
+  ),
+  ...unless(reference.note.trim().length > 0, `${label}: ${reference.title} backs nothing`),
+];
 
 /** A year of the era as one number on a line with no year zero, for ordering. */
 export const lineOf = (at: { readonly year: number; readonly era: Era }) =>
@@ -68,7 +86,7 @@ export const scriptureProblems = (read: Sources, scripture: Scripture): Readonly
  * run together as Miller's table prints them inside a row of figures.
  */
 export const printsYear = (
-  quotes: ReadonlyArray<Quote>,
+  quotes: ReadonlyArray<{ readonly text: string }>,
   at: { readonly am?: number; readonly year?: number },
 ): boolean => {
   const year = present(at.year);

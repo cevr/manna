@@ -17,7 +17,10 @@ export const livesQuotes: ReadonlyArray<Quote> = [
   ...steps.flatMap((step) => [step.row, ...readingQuotes(step.readings)]),
   ...anchors.flatMap((anchor) => anchor.differs?.quotes ?? []),
   ...events.flatMap((event) => [...event.quotes, ...readingQuotes(event.readings)]),
-  ...landmarks.flatMap((landmark) => landmark.quotes),
+  ...landmarks.flatMap((landmark) => [
+    ...landmark.quotes,
+    ...readingQuotes(landmark.readings ?? []),
+  ]),
 ];
 
 /** Every verse the lives, Miller's table, the events and the landmarks cite. */
@@ -25,5 +28,8 @@ export const livesScriptures: ReadonlyArray<Scripture> = [
   ...lives.flatMap((life) => [...life.scriptures, ...readingVerses(life.readings)]),
   ...steps.flatMap((step) => [...step.scriptures, ...readingVerses(step.readings)]),
   ...events.flatMap((event) => [...event.scriptures, ...readingVerses(event.readings)]),
-  ...landmarks.flatMap((landmark) => landmark.scriptures),
+  ...landmarks.flatMap((landmark) => [
+    ...landmark.scriptures,
+    ...readingVerses(landmark.readings ?? []),
+  ]),
 ];
