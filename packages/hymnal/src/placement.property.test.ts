@@ -247,6 +247,53 @@ describe('R1 over drawn lines', () => {
       }),
   );
 
+  it.effect(
+    'confirms every grid its leans confirm whatever their first notes hold, and one a turn alone outvotes',
+    () =>
+      Effect.sync(() => {
+        const random = seeded(20261220);
+        const found: string[] = [];
+        for (let n = 0; n < 400 && found.length < 10; n++) {
+          const { grid } = draw(random);
+          const one: Placement.Grid = { ...grid, meters: grid.meters.slice(0, 1) };
+          const lines = Array.from({ length: 2 + Math.floor(random() * 6) }, (_, l) => {
+            let at = l * 8 * TPB;
+            return Array.from({ length: 2 + Math.floor(random() * 6) }, () => {
+              const length = (1 + Math.floor(random() * 6)) * (TPB / 2);
+              const first = (1 + Math.floor(random() * (length / (TPB / 2)))) * (TPB / 2);
+              const s = { start: at, length, key: undefined, first };
+              at += length;
+              return s;
+            });
+          });
+          const leans = lines.map((line) => line.map(({ first: _, ...s }) => s));
+          if (Placement.confirms(one, leans) && !Placement.confirms(one, lines))
+            found.push(`melody ${n}: its leans confirm the grid and its first notes undo it`);
+        }
+        const four: Placement.Grid = {
+          ticksPerBeat: TPB,
+          meters: [{ tick: 0, numerator: 4, denominator: 4 }],
+          tonic: 0,
+        };
+        const at = (start: number, length: number, first = length): Placement.Syllable => ({
+          start: start * TPB,
+          length: length * TPB,
+          key: undefined,
+          first: first * TPB,
+        });
+        const turned = [
+          [at(1, 1), at(2, 1)],
+          [at(31, 2, 0.5), at(33, 1)],
+        ];
+        const leaned = turned.map((line) => line.map(({ first: _, ...s }) => s));
+        expect({
+          found,
+          leaned: Placement.confirms(four, leaned),
+          heard: Placement.confirms(four, turned),
+        }).toEqual({ found: [], leaned: false, heard: true });
+      }),
+  );
+
   it.effect('finds the next strong beat as the beat grid reads each tick', () =>
     Effect.sync(() => {
       const random = seeded(7);
@@ -337,7 +384,10 @@ const loaded = Effect.gen(function* () {
           meters.push(...midi.timeSignatures.slice(1).map((m) => ({ ...m, tick: units(m.tick) })));
         }
         const grid: Placement.Grid = { ticksPerBeat: PER_BEAT, meters, tonic: 0 };
-        const confirmed = Placement.confirms(grid, Placement.judgedLines(hymn));
+        const confirmed = Placement.confirms(
+          grid,
+          Placement.judgedLines(hymn, melodyOf({ hymn, bytes })),
+        );
         return { hymn, bytes, grid, confirmed } satisfies Loaded;
       }),
     { concurrency: 16 },
@@ -463,7 +513,7 @@ const UNIT_SLACK = PER_BEAT / 16;
 
 /** The melody of each hymn's sung file in the timing's units, each key a degree above its tonic. */
 const melodies = new Map<number, Placement.Note[]>();
-const melodyOf = ({ hymn, bytes }: Loaded): Placement.Note[] => {
+const melodyOf = ({ hymn, bytes }: Pick<Loaded, 'hymn' | 'bytes'>): Placement.Note[] => {
   const found = melodies.get(hymn.number);
   if (found !== undefined) return found;
   const { score } = Sung.of(Effect.runSync(Midi.parse(bytes)), hymn.verses.text);
@@ -577,6 +627,23 @@ describe('R1 over the compiled set', () => {
           expect(unconfirmed).toContain(n);
         expect(unconfirmed).not.toContain(373);
         expect(unconfirmed.length).toBeLessThan(120);
+      }).pipe(Effect.provide(BunServices.layer)),
+  );
+
+  it.effect(
+    "confirms 423's bars and strikes its line 8 Gm after the sung Ab in stanzas 1, 3 and 4",
+    () =>
+      Effect.gen(function* () {
+        const hymn = (yield* loaded).find((h) => h.hymn.number === 423);
+        const gm = (stanza: number) => {
+          const part = hymn?.hymn.stanzas[stanza];
+          const syllable = part?._tag === 'Sung' ? part.lines[7]?.[1] : undefined;
+          return (syllable?.guitar ?? []).map((c) => [c.at, c.chord.root, c.chord.quality]);
+        };
+        expect({ confirmed: hymn?.confirmed, gm: [0, 2, 3].map(gm) }).toEqual({
+          confirmed: true,
+          gm: [[[1, 4, 'm']], [[1, 4, 'm']], [[1, 4, 'm']]],
+        });
       }).pipe(Effect.provide(BunServices.layer)),
   );
 

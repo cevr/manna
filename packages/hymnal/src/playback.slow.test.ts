@@ -543,7 +543,13 @@ const placementFaults = (
       ticksPerBeat: 96,
       meters: grid.meters.map((m) => ({ ...m, tick: (m.tick * 96) / grid.ticksPerBeat })),
     },
-    Placement.judgedLines(file),
+    Placement.judgedLines(
+      file,
+      score.melody.map((note) => ({
+        start: Math.round((note.start * 96) / score.ticksPerBeat),
+        end: Math.round((note.end * 96) / score.ticksPerBeat),
+      })),
+    ),
   );
   const tonic = Chord.pitchClass(file.key.tonic);
   let lines = 0;

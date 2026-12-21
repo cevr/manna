@@ -39,6 +39,8 @@ export interface Syllable {
   readonly length: number;
   /** The melody's MIDI key at its start, when the tune has a note there. */
   readonly key: number | undefined;
+  /** How long its first note is held, in ticks, when it is known: a bar grid is judged on it (`confirms`). */
+  readonly first?: number;
 }
 
 export interface Change {
@@ -216,31 +218,25 @@ const strongEvery = (grid: Grid, meter: TimeSignature) =>
 /**
  * The ticks a line's melody leans on: each syllable held two beats or more
  * (one dotted beat in a compound meter), and the line's last, where its
- * phrase comes to rest.
+ * phrase comes to rest. A turn, a run of notes shorter than a beat under
+ * one syllable, is heard as a lean (`turns` true) or as notes the tune
+ * passes through: then only a syllable whose first note is held a beat or
+ * more leans.
  */
-const accentsOf = (grid: Grid, lines: readonly (readonly Syllable[])[]): number[] =>
+const accentsOf = (grid: Grid, lines: readonly (readonly Syllable[])[], turns: boolean): number[] =>
   lines.flatMap((line) =>
     line.flatMap((s, k) => {
       const meter = meterAt(grid, s.start).meter;
-      const long = beatTicks(grid, meter) * (isCompound(meter) ? 1 : 2);
-      return k === line.length - 1 || s.length >= long - slackOf(grid) ? [s.start] : [];
+      const beat = beatTicks(grid, meter);
+      const long = beat * (isCompound(meter) ? 1 : 2);
+      const slack = slackOf(grid);
+      const held = turns || (s.first ?? s.length) >= beat - slack;
+      return k === line.length - 1 || (s.length >= long - slack && held) ? [s.start] : [];
     }),
   );
 
-/**
- * Whether a melody confirms the grid's bars: its accents (`accentsOf`) fall
- * on the grid's strong beats at least as often as on the strong beats of any
- * other bar, shifted by any eighth: every meter's whose strong beats are as
- * far apart as the grid's or further, so a denser grid never wins by
- * density alone. A file whose tick 0 is not a printed downbeat, or whose
- * meter is not the printed one, puts its strong beats where the tune does
- * not lean, and some other bar fits the tune better. A melody with fewer
- * than two accents confirms nothing: every bar, shifted, puts a strong beat
- * on a lone accent, so each ties with the grid's and the accent tells no
- * bar's length.
- */
-export const confirms = (grid: Grid, lines: readonly (readonly Syllable[])[]): boolean => {
-  const accents = accentsOf(grid, lines);
+/** Whether the accents fall on the grid's strong beats at least as often as on any other bar's (`confirms`). */
+const leansOn = (grid: Grid, accents: readonly number[]): boolean => {
   if (accents.length < 2) return false;
   const slack = slackOf(grid);
   const onGrid = accents.filter((tick) => beatAt(grid, tick).strong).length;
@@ -262,17 +258,39 @@ export const confirms = (grid: Grid, lines: readonly (readonly Syllable[])[]): b
 };
 
 /**
- * The lines a compiled hymn's bar grid is judged on, each its sung
- * syllables in the timing's units: stanza 1's played lines, and the
- * refrain's when it is sung right after stanza 1.
+ * Whether a melody confirms the grid's bars: its accents (`accentsOf`) fall
+ * on the grid's strong beats at least as often as on the strong beats of any
+ * other bar, shifted by any eighth: every meter's whose strong beats are as
+ * far apart as the grid's or further, so a denser grid never wins by
+ * density alone. A file whose tick 0 is not a printed downbeat, or whose
+ * meter is not the printed one, puts its strong beats where the tune does
+ * not lean, and some other bar fits the tune better. A melody with fewer
+ * than two accents confirms nothing: every bar, shifted, puts a strong beat
+ * on a lone accent, so each ties with the grid's and the accent tells no
+ * bar's length. It confirms when either hearing of the melody's turns
+ * (`accentsOf`) does: a turn may be sung as a lean or passed through, so
+ * neither hearing alone outvotes the bars.
  */
-export const judgedLines = (hymn: Hymn): Syllable[][] => {
+export const confirms = (grid: Grid, lines: readonly (readonly Syllable[])[]): boolean =>
+  leansOn(grid, accentsOf(grid, lines, true)) || leansOn(grid, accentsOf(grid, lines, false));
+
+/**
+ * The lines a compiled hymn's bar grid is judged on, each its sung
+ * syllables in the timing's units, with the length of each one's first
+ * note in `melody` (the sung file's melody in the timing's units): stanza
+ * 1's played lines, and the refrain's when it is sung right after stanza 1.
+ */
+export const judgedLines = (
+  hymn: Hymn,
+  melody: readonly Pick<Note, 'start' | 'end'>[],
+): Syllable[][] => {
   const timing = hymn.timing;
   if (timing === undefined) return [];
   const all = sung(hymn);
   const end = all.findIndex((line) => line.verse !== 1 && line.verse !== 'refrain');
   const order = hymn.refrain?.order;
   const after = order === 'after-each' || order === 'first-and-after-each';
+  const slack = PER_BEAT / 16;
   return all.slice(0, end === -1 ? all.length : end).flatMap((line, i) => {
     const time = timing.lines[i];
     const refrainFirst = line.verse === 'refrain' && !all.slice(0, i).some((l) => l.verse === 1);
@@ -283,7 +301,16 @@ export const judgedLines = (hymn: Hymn): Syllable[][] => {
     const out = syllables.flatMap((s, k): Syllable[] => {
       const start = time.syllables[k];
       if (s.notes === 0 || start === undefined) return [];
-      return [{ start, length: Math.round(s.beats * PER_BEAT), key: undefined }];
+      const note = melody.find((one) => Math.abs(one.start - start) <= slack);
+      const length = Math.round(s.beats * PER_BEAT);
+      return [
+        {
+          start,
+          length,
+          key: undefined,
+          first: note === undefined ? length : note.end - note.start,
+        },
+      ];
     });
     return out.length === 0 ? [] : [out];
   });

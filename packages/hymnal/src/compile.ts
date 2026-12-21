@@ -33,7 +33,8 @@
  *   the chord held over from the line before over its first syllables. The
  *   strong beats are the file's bars counted from its first tick, so the
  *   chords move only when the hymn's melody confirms those bars
- *   (`Placement.confirms`, judged on stanza 1 and the refrain after it): a
+ *   (`Placement.confirms`, judged on stanza 1 and the refrain after it, each
+ *   turn heard both as a lean and as notes passed through): a
  *   file whose first tick is not the printed downbeat, or whose meter is not
  *   the printed one, keeps every guitar chord where it plays it. A change
  *   also stays where the file plays it when the move would leave the chord
@@ -821,7 +822,11 @@ export const compilePlacements = (
     };
     const unlaid = Arr.map(aligned, (one) => bare(score, one));
     const outline = build(unlaid, (one) => one.lines);
-    const confirmed = Placement.confirms(grid, Placement.judgedLines(outline));
+    const melody = score.melody.map((note) => ({
+      start: Math.round((note.start * PER_BEAT) / score.ticksPerBeat),
+      end: Math.round((note.end * PER_BEAT) / score.ticksPerBeat),
+    }));
+    const confirmed = Placement.confirms(grid, Placement.judgedLines(outline, melody));
     const stored = aligned[from];
     const own = stanzas[from]?.length ?? 0;
     const tick = (time: number) => (time * score.ticksPerBeat) / PER_BEAT;

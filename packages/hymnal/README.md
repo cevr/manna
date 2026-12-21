@@ -713,7 +713,11 @@ and the census catches each one.
 
 `compilePlacements` derives On the beat, Simpler and As the file plays from
 one original alignment. The default uses R1 only when the melody confirms
-the file's grid. Simpler then folds changes shorter than one felt beat;
+the file's grid (`Placement.confirms`, on stanza 1's sung syllables). A turn,
+a run of notes shorter than a beat under one syllable, is heard both as a
+lean and as notes the tune passes through, and either hearing confirms: a
+turn off the beat (423's line 8) does not outvote the bars its held notes
+lean on. Simpler then folds changes shorter than one felt beat;
 when the grid is unconfirmed it folds the unchanged file anchors. A first
 change that remains shorter than a beat takes the next surviving chord at
 its own position. As the file plays keeps the original guitar projection.
