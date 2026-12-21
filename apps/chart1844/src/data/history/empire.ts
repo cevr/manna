@@ -1526,6 +1526,302 @@ export const empire: ReadonlyArray<NamedRecord> = [
     differs: [],
   },
   {
+    id: 'sasanian-empire',
+    name: 'Sasanian empire',
+    kind: 'power',
+    when: {
+      from: {
+        year: 224,
+        era: 'AD',
+      },
+      to: {
+        year: 651,
+        era: 'AD',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 469.5',
+        names: 'Persia',
+        text: '“Constantinople was besieged, for the first time after the extinction of the Western empire, by Chosroes, the king of Persia.”',
+      },
+      {
+        ref: 'DAR 470.1',
+        names: 'Persian',
+        text: '“While the Persian monarch contemplated the wonders of his art and power, he received an epistle from an obscure citizen of Mecca, inviting him',
+      },
+      {
+        ref: 'DAR 470.3',
+        names: 'Persian',
+        text: 'The experience of six years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute of',
+      },
+      {
+        ref: 'DAR 470.4',
+        names: 'Persia',
+        text: '“The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
+      },
+      {
+        ref: 'DAR 471.1',
+        names: 'Persia',
+        text: 'and the mountains of Armenia, penetrated into the heart of Persia, and recalled the armies of the great king to the defense of their',
+      },
+      {
+        ref: 'DAR 471.2',
+        names: 'Persians',
+        text: 'which might be broken or torn, were taken from the Persians; the greatest part of their army was cut in pieces, and the victors',
+      },
+      {
+        ref: 'DAR 471.3',
+        names: 'Persian',
+        text: 'the dark and delusive Mohammedan creed, speedily overspread both the Persian and the Roman empire.',
+      },
+      {
+        ref: 'DAR 471.4',
+        names: 'Persians',
+        text: 'Arabs the same provinces which he had rescued from the Persians.”',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'DAR 472.2',
+        names: 'Persian',
+        text: 'And the fall of Chosroes, the Persian king, may well be represented as the opening of the bottomless pit, inasmuch as it prepared the',
+      },
+      {
+        ref: 'DAR 477.7',
+        names: 'Persians',
+        text: 'Nor was it less successful against the Romans than the Persians.”',
+      },
+      {
+        ref: 'DAR 483.2',
+        names: 'Persians',
+        text: 'In the course of them, Goths, Huns, Avars, Persians, Bulgarians, Saracens, Russians, and indeed the Ottoman Turks themselves, had made their hostile assaults, or laid siege against it.',
+        cites: 'Elliott',
+      },
+      {
+        ref: 'SSP 162.2',
+        names: 'Persian',
+        text: 'In Arabia were gathered, at this time, Christians, Jews, Persian fire-worshipers, and representatives of all sects and beliefs.',
+      },
+      {
+        ref: 'SSP 164.1',
+        names: 'Persian',
+        text: 'The rapid progress which attended the Saracen arms was due, in great measure, to the strife between the Romans and Chosroes, the head of the modern Persian Empire.',
+      },
+      {
+        ref: 'SSP 165.2',
+        names: 'Persia',
+        text: 'In the course of a few years, Persia, Syria, Egypt, Africa and Spain had been conquered by Saracen arms.',
+      },
+      {
+        ref: 'SSTR 31.3',
+        names: 'Persia',
+        text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
+        cites: 'Justin',
+      },
+      {
+        ref: 'SSTR 31.5',
+        names: 'Persian',
+        text: '“‘While the Persian monarch contemplated the wonders of his art and power, he received an epistle from an obscure citizen of Mecca, inviting him',
+      },
+      {
+        ref: 'SSTR 32.3',
+        names: 'Persian',
+        text: 'The experience of six years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or',
+      },
+      {
+        ref: 'SSTR 32.4',
+        names: 'Persia',
+        text: '“The king of Persia despised the obscure Saracen, 33 and derided the message of the pretended prophet of Mecca.',
+      },
+      {
+        ref: 'SSTR 33.1',
+        names: 'Persians',
+        text: 'He permitted the Persians to oppress for a while the provinces, and to insult with impunity the capital of the east; while the Roman',
+      },
+      {
+        ref: 'SSTR 34.2',
+        names: 'Persian',
+        text: 'the dark and delusive Mahometan creed, speedily overspread both the Persian and Roman empires.',
+      },
+      {
+        ref: 'SSTR 34.4',
+        names: 'Persian',
+        text: 'Of the Persian spoils the most valuable 35 portion had been expended in the war, distributed to the soldiers, or buried by an unlucky',
+      },
+      {
+        ref: 'SSTR 36.2',
+        names: 'Persia',
+        text: '” ‘While Chosroes of Persia was pursuing his dreams of recovering and enlarging the empire of Cyrus, and Heraclius was gallantly defending the empire',
+      },
+      {
+        ref: 'SSTR 36.3',
+        names: 'Persian',
+        text: 'were honored—and when the ‘mutual destruction’ of the Roman and Persian empires prepared the way of the fanatic robbers—or opened the bottomless pit, from',
+      },
+      {
+        ref: 'SSTR 45.6',
+        names: 'Persia',
+        text: 'The morning of the succeeding day determined the fate of Persia.',
+      },
+      {
+        ref: 'PREX2 162.3',
+        names: 'Persia',
+        text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
+        cites: 'Justin',
+      },
+      {
+        ref: 'PREX2 163.2',
+        names: 'Persian',
+        text: '“‘While the Persian monarch con tern plated the wonders of his art and power, he received an epistle from an obscure citizen of Mecca',
+      },
+      {
+        ref: 'PREX2 163.4',
+        names: 'Persian',
+        text: 'The experience of six years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or',
+      },
+      {
+        ref: 'PREX2 164.1',
+        names: 'Persia',
+        text: '“The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
+      },
+      {
+        ref: 'PREX2 164.2',
+        names: 'Persians',
+        text: 'He permitted the Persians to oppress for a while the provinces, and to insult with impunity the capital of the east; while the Roman',
+      },
+      {
+        ref: 'PREX2 165.2',
+        names: 'Persian',
+        text: 'dark and delusive 166 Mahometan creed, speedily overspread both the Persian and Roman empires.',
+      },
+      {
+        ref: 'PREX2 166.2',
+        names: 'Persian',
+        text: 'Of the Persian spoils the most valuable portion had been expended in the war, distributed to the soldiers, or buried by an unlucky tempest in the waves of the Euxine.',
+        cites: 'Gibbon',
+      },
+      {
+        ref: 'PREX2 167.2',
+        names: 'Persia',
+        text: '“‘While Chosroes of Persia was pursuing his dreams of recovering and enlarging the empire of Cyrus, and Heraclius was gallantly defending the empire of',
+      },
+      {
+        ref: 'PREX2 168.1',
+        names: 'Persian',
+        text: 'were honored-and when the ‘mutual destruction’ of the Roman and Persian empires prepared the way of the fanatic robbers,-or opened the bottomless pit, from',
+      },
+      {
+        ref: 'PREX2 177.2',
+        names: 'Persia',
+        text: 'The morning of the succeeding day determined the fate of Persia.’',
+      },
+      {
+        ref: 'SOT1 274.3',
+        names: 'Persia',
+        text: 'Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.',
+      },
+      {
+        ref: 'SOT1 274.4',
+        names: 'Persian',
+        text: 'and Edessa were successively besieged, reduced, and destroyed by the Persian monarch: he passed the Euphrates, occupied the Syrian cities, Hierapolis, Chalcis, and Berrhœa',
+      },
+      {
+        ref: 'SOT1 275.2',
+        names: 'Persian',
+        text: 'Bosphorus ; Chalcedon surrendered after a long siege, and a Persian camp was maintained for ten years in the province of Constantinople.*',
+      },
+      {
+        ref: 'SOT1 275.5',
+        names: 'Persian',
+        text: '“ While the Persian monarch contemplated the wonders of his art and power, he received an epistle from an obscure citizen of Mecca, inviting',
+      },
+      {
+        ref: 'SOT1 276.2',
+        names: 'Persian',
+        text: 'The experience of six years at length persuaded the Persian monarch to renounce the conquest of Constantinople, and to specify the annual tribute or',
+      },
+      {
+        ref: 'SOT1 276.3',
+        names: 'Persia',
+        text: 'The king of Persia despised the obscure Saracen, and derided the message of the pretended prophet of Mecca.',
+      },
+      {
+        ref: 'SOT1 276.4',
+        names: 'Persians',
+        text: 'He permitted the Persians to oppress for a while the provinces, and to insult with impunity the capital of the east ; while the',
+      },
+      {
+        ref: 'SOT1 277.2',
+        names: 'Persians',
+        text: 'which might be broken or torn, were taken from the Persians; the greatest part of their army was cut in pieces, and the victors',
+      },
+      {
+        ref: 'SOT1 278.4',
+        names: 'Persian',
+        text: 'the dark and delusive Mahometan creed, speedily overspread both the Persian and Roman empires.',
+      },
+      {
+        ref: 'SOT1 278.6',
+        names: 'Persian',
+        text: 'Of the Persian spoils the most valuable portion had been expended in the war, distributed to the soldiers, or buried by',
+      },
+      {
+        ref: 'SOT1 279.2',
+        names: 'Persians',
+        text: 'Arabs the same provinces which he had rescued from the Persians.',
+      },
+      {
+        ref: 'SOT1 279.3',
+        names: 'Persia',
+        text: 'On the one hand they entered into the already vanquished and dismembered kingdom of Persia, and, on the other, into the exhausted provinces of the Roman empire.',
+      },
+      {
+        ref: 'SOT1 280.2',
+        names: 'Persians',
+        text: 'his mission; and the first expedition of Heraclius against the Persians, (A. D. 622,) is coeval with the commencement of the Hegira, or Mahometan',
+        dated: {
+          words: 'A. D. 622',
+          year: {
+            year: 622,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'SOT1 281.2',
+        names: 'Persia',
+        text: 'While Chosroes of Persia was pursuing his dreams of recovering and enlarging the empire of Cyrus, and Heraclius was gallantly defending the empire of',
+      },
+      {
+        ref: 'SOT1 282.3',
+        names: 'Persian',
+        text: 'were hon-oured-and when the mutual destruction of the Roman and Persian empires prepared the way of the fanatic robbers,—or opened the bottomless pit, from',
+      },
+      {
+        ref: 'SOT1 296.2',
+        names: 'Persia',
+        text: 'The morning of the succeeding day determined the fate of Persia.”* With a touch of the hand the Arab horses dart away with the swiftness of the wind.',
+      },
+      {
+        ref: 'SOT1 337.2',
+        names: 'Persians',
+        text: 'It had hitherto defied Goths, Persians, Avars, Saracens, and Turks.',
+      },
+    ],
+    context:
+      "The Sasanian empire ruled Persia from 224, when Ardashir I overthrew the last Parthian king, until the Arab conquest ended it in 651. Its kings held Ctesiphon on the Tigris, upheld the Zoroastrian faith, and were for four centuries the great rival of Rome and Constantinople. Under Chosroes II its armies took Syria, Jerusalem and Egypt, but the long war with Heraclius left it exhausted. The Arabs broke its army at al-Qadisiyyah within ten years of that war's end, and its last king, Yazdegerd III, was killed in 651.",
+    references: [
+      {
+        title: 'Sasanian Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Sasanian_Empire',
+        read: '2026-12-21',
+        note: 'Backs the context of Sasanian empire, 224 AD–651 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
     id: 'porphyry',
     name: 'Porphyry of Tyre',
     kind: 'person',

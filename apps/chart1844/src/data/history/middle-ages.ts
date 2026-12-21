@@ -10994,11 +10994,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'Their influence in every age has exalted the courage of the Saracens and Turks.',
       },
       {
-        ref: 'SOT1 299.3',
-        names: 'Turkish',
-        text: 'The revolt of the provinces circumscribed their dominions within the walls of Bagdad.”*—“ The African and the Turkish guards drew their swords against',
-      },
-      {
         ref: 'SOT1 302.3',
         names: 'Turks',
         text: 'The Turks, like the Saracens, adopted the moslem faith ; and the Sultans succeeded to the caliphs as the vicegerents of the prophet.',
