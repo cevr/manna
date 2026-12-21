@@ -21,47 +21,104 @@ word at one place. The compile lays that word in exactly that count. A record
 whose place is not in the text, or whose count the word cannot be cut into,
 fails the compile (`src/page-count.ts`).
 
-The pilot (hc-page) read 89 places on 21 engravings:
+The file holds 386 records in 196 hymns. Every candidate (a line one
+syllable off stanza 1's same line or the tune's notes, holding a word sung
+both ways: `scripts/cands.ts`) was read off its engraving, except three
+places with no engraving: 120:3:2, 327 and 355:5:3. 282 has no engraving
+either; it was read off the repo's photo (`data/photos/sdah-1985/282-1.jpg`),
+and its records name that photo as their page.
 
-- 40 at the known open cases (229, 70, 102, 144, 168, 189, 429, 606, 51).
-- 49 in 12 hymns drawn with seed 20261226 from the 304 off-by-one lines that
-  hold a both-ways word (`scripts/cands.ts`).
+| Who read (range) | Read | Kept | Held out | Hymns kept |
+| ---------------- | ---- | ---- | -------- | ---------- |
+| hc-page (pilot)  | 89   | 77   | 12       | 19         |
+| pc-a (1-175)     | 91   | 85   | 6        | 52         |
+| pc-b (176-350)   | 69   | 66   | 3        | 41         |
+| pc-c (351-520)   | 95   | 91   | 4        | 45         |
+| pc-d (521-695)   | 69   | 67   | 2        | 39         |
+| All              | 413  | 386  | 27       | 196        |
 
-77 records are kept. They move 55 lines in 18 hymns, and every one was read:
+hc-page-all drew 40 of the four readers' kept records (seed 20261221, ten a
+range) and read each on its engraving again: all 40 are true.
 
-|                 | Lines |
-| --------------- | ----- |
-| Wrong to right  | 25    |
-| Wrong both ways | 29    |
-| Right to wrong  | 1     |
+The pilot's 77 records moved 55 lines in 18 hymns: 25 wrong to right, 29
+wrong both ways, 1 right to wrong (376:3:3). The readers' 309 move 307 more
+lines in 151 hymns, every one read against its page, and compiled together
+they move exactly the lines each range moved alone:
 
-18 of the 25 lines now laid as printed are pinned in `HELD`. Two of them hold
-a word twice (229:3:1, 102:4:1), and five differ from the base only in a
-word's pieces, so none of those seven can be pinned. 606:1:1 moves from
-`LAW` and 70:3:2 from `LOST`. No part falls a level.
+|                 | Pilot | Readers |
+| --------------- | ----- | ------- |
+| Wrong to right  | 25    | 187     |
+| Wrong both ways | 29    | 118     |
+| Right to wrong  | 1     | 2       |
 
-- Lost: 376 stanza 3 line 3 (`LOST`). The page has This Eb, house Eb, of Ab,
-  prayer Ab-G, this F, home Eb, of C, rest C-Bb, as the base laid it. With
-  blessed sung in one in line 4, the stanza's freed note goes to For in line
-  2 as a three-note melisma, and lines 2-3 fall a note early. Cause: a
-  melisma laid on another syllable.
+No stanza or refrain falls a level. Of the readers' 187 lines now laid as
+printed, 164 are pinned in `HELD`, with 122:3:1, which leaves `LAW`: its
+words now start where the page's do, though Peace is still laid without its
+A-G slur. The other 23 are read right and left unpinned:
+
+- 13 differ from main only in a word's pieces, with every word starting on
+  the same note: 89:3:2, 227:2:1, 244:3:3, 397:4:3, 442:3:4, 445:1:6,
+  473:3:2, 483:2:3, 502:4:4, 537:1:2, 564:2:5, 592:3:5, 621:1:2.
+- 10 sing the right notes, but the splitter cuts the word away from the
+  page's hyphen, and a pin would hold the wrong cut: 217:2:3 (suf-fering for
+  suffer-ing), 252:4:1 (fi-lial for fil-ial), 257:2:4 (glo-rious for
+  glor-ious), 359:3:4 (Of-fering for Offer-ing), 409:1:3 (me-mory for
+  mem-ory), 415:2:2 (ga-thering), 423:3:1 and 423:3:3 (hov-ering,
+  cov-ering), 494:2:2 (Whe-reon for Where-on), 629:4:1 (je-wels for
+  jew-els).
+
+- Lost, and kept by the orchestrator's ruling because each record gains two
+  lines against one loss (`LOST`):
+  - 122:3:2. Hail takes Peace's slurred G, the last note of line 1, once
+    heaven-born is laid in two, and Sun's dotted C goes to "of". Cause: a
+    slur the aligner does not see. Hymn 122's records gain 122:2:1 and LAW
+    122:3:1.
+  - 497:4:5. The record 497:4:3 power in one (the page's pow'r on a C-Db
+    pair) frees a note, and the aligner gives it to "seek", which takes
+    three notes and shifts from, a and far. Cause: a freed note laid as a
+    melisma where the page has none. The record gains 497:4:3 and 497:4:4.
+  - 376:3:3 (pilot). With blessed sung in one in line 4, the stanza's freed
+    note goes to For in line 2 as a three-note melisma, and lines 2-3 fall
+    a note early.
 - Read, true, and held out of the data, because each would break the bar:
-  - 189 stanzas 2 and 3 and the refrain: higher and heaven in two (2:3),
-    Ev-ery twice (3:1-2), bless-ed (refrain 4). Each record drops its part
-    from chords on syllables to chords per line, or the hymn to words alone.
-    The tune file gives those parts fewer notes than the page sings: a MIDI
-    note missing.
-  - 51: Heaven in one (1:2 and refrain 2-3) and deep-ening (3:1). The
-    refrain's records move every stanza: with the refrain's free notes gone,
-    the aligner lays stanzas 2-4's first lines with a melisma on be-, er and
-    ing, and loses them. 51:1:2 alone moves line 3 late.
-  - 102 stanza 2: our in one, slum-bereth, Is-rael (2:3-4). Line 1, laid as
-    printed on main, takes a three-note melisma on "not".
-- Wrong both ways after the records, most often for the same reason as the
-  loss: a record frees or takes a note, and the aligner lays the difference
-  as a melisma where the page has none. 26 stanza 2 (glo-rious, vic-to-rious,
-  Heaven), 268:2:4 and 268:4:3-4, 376 stanza 5, 90:1:5 and 229:1:3-5 (pow'r
-  now right, but di-a-dem's run laid on di).
+  - A tie or slur the aligner does not see, so the note the record frees or
+    takes lands on a neighbour: 17:5:5 heavenly in two (light takes three
+    notes); 76:2:2 flickering in two (Thee's D-C tie; HELD 76:2:3 would go
+    red); 149:4:4 heaven and our in one (heaven's A-G pair; 149:4:3 goes
+    wrong); 182:2:4 every in two (182:2:1 goes wrong: the page sings ev and
+    ery under slurs); 342:3:3 difference in two (dif's slur's second note
+    slides into 342:3:4); 422:4:2 every in two (songs takes the freed note);
+    607:1:2 power in one (peo's C-Bb slur: 607:1:1 goes wrong and the key
+    fixture falls 75 to 74); 653:2:5 power in one (Thee's slur and me's tie
+    in stanza 1: 653:2:6 goes wrong).
+  - A missing or misplaced note in the tune file: 57:3:2 every in two
+    (stanza 3 line 1 is laid without its fermata note: 57:3:3 goes wrong);
+    449:2:2 flowers in one (the tune's eighths fall a place late: 449:2:1
+    goes wrong); 189 stanzas 2 and 3 and the refrain (pilot: higher, heaven,
+    every, blessed; the tune gives those parts fewer notes than the page
+    sings); 102 stanza 2 (pilot: our, slumbereth, Israel; 102:2:1 goes
+    wrong).
+  - A level fall: 91:2:2 glorious in two (stanza 2 falls from syllables to
+    lines); 391:4:3 hallowed in two (stanza 4 falls likewise).
+  - 51 (pilot): Heaven in one (1:2, refrain 2-3) and deepening in two
+    (3:1). The refrain's records move stanzas 2-4 right to wrong.
+- Words the splitter cannot cut as the page prints, so the compile refuses
+  the true record: hour in two at 219:3:7 (the page prints ho-ur) and rhythm
+  in two at 353:3:3 (rhy-thm).
+- 183 stanza 2 sings an echo, "(earth or heaven)", that the text lacks, so
+  183:2:2 is wrong both ways at any count.
+- 441:1:5 sings "man-y'a", many and a on one note; a record counts one word
+  and cannot join two.
+- A guitar clash a right laying exposes: 182:3:1, laid as printed once
+  every is sung in two, puts ery on the half-beat F where the guitar's C
+  sounds against the full G7/D. The kept clashes in guitar-fit read 164, 278, 229 and 106 across its four
+  ranges (main 164, 277, 235, 108), so 176-350 rises by this one (ceiling
+  280). It is the chord
+  placement's to answer, not the underlay's.
+- Wrong both ways after the records, most often for the loss's reason: a
+  record frees or takes a note, and the aligner lays the difference as a
+  melisma where the page has a slur elsewhere or none. The readers'
+  `readings.md` name each line's cause (run hymnchords, pc-a to pc-d).
 
 ## Losses of the cut at sounded vowel pairs
 

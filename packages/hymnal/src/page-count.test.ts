@@ -60,10 +60,16 @@ describe('PageCount.placesOf', () => {
     }),
   );
 
-  it.effect('keeps each record to the engraving of its own hymn, one record a place', () =>
+  it.effect("keeps each record to its own hymn's engraving or photo, one record a place", () =>
     Effect.sync(() => {
       const { places } = pageCountsFile;
-      expect(places.filter((p) => p.page !== `${String(p.hymn).padStart(3, '0')}.png`)).toEqual([]);
+      const own = (p: (typeof places)[number]) => {
+        const n = String(p.hymn).padStart(3, '0');
+        return (
+          p.page === `${n}.png` || new RegExp(`^photos/sdah-1985/${n}-\\d+\\.jpg$`).test(p.page)
+        );
+      };
+      expect(places.filter((p) => !own(p))).toEqual([]);
       const keys = places.map(
         (p) => `${p.hymn}:${p.part}:${p.line}:${p.word}:${'nth' in p ? p.nth : 1}`,
       );

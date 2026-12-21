@@ -1,6 +1,144 @@
 {
-  "print": "SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), each place read by eye: the word's printed hyphens and the notes under it give the count it is sung in there.",
+  "print": "SDAHImages engravings (github.com/adventHymnals/SDAHImages @24de4e75, docs/seventh-day-adventist-hymnal/SDAHimages/NNN.png), each place read by eye: the word's printed hyphens and the notes under it give the count it is sung in there. Hymn 282, which the engravings lack, is read off the repo's own photo (data/photos/sdah-1985/282-1.jpg), its page given as that path.",
   "places": [
+    {
+      "hymn": 5,
+      "part": 2,
+      "line": 5,
+      "word": "power,",
+      "count": 1,
+      "page": "005.png"
+    },
+    {
+      "hymn": 5,
+      "part": 2,
+      "line": 5,
+      "word": "hour",
+      "nth": 1,
+      "count": 1,
+      "page": "005.png"
+    },
+    {
+      "hymn": 5,
+      "part": 2,
+      "line": 5,
+      "word": "hour,",
+      "nth": 2,
+      "count": 1,
+      "page": "005.png"
+    },
+    {
+      "hymn": 5,
+      "part": 2,
+      "line": 6,
+      "word": "tower.",
+      "count": 1,
+      "page": "005.png"
+    },
+    {
+      "hymn": 6,
+      "part": 3,
+      "line": 4,
+      "word": "offerings",
+      "count": 2,
+      "page": "006.png"
+    },
+    {
+      "hymn": 6,
+      "part": 4,
+      "line": 1,
+      "word": "trembling",
+      "count": 2,
+      "page": "006.png"
+    },
+    {
+      "hymn": 7,
+      "part": 2,
+      "line": 8,
+      "word": "power",
+      "count": 1,
+      "page": "007.png"
+    },
+    {
+      "hymn": 7,
+      "part": 3,
+      "line": 6,
+      "word": "every",
+      "count": 2,
+      "page": "007.png"
+    },
+    {
+      "hymn": 7,
+      "part": 3,
+      "line": 7,
+      "word": "heaven",
+      "count": 1,
+      "page": "007.png"
+    },
+    {
+      "hymn": 8,
+      "part": 2,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "008.png"
+    },
+    {
+      "hymn": 9,
+      "part": 1,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "009.png"
+    },
+    {
+      "hymn": 9,
+      "part": 1,
+      "line": 3,
+      "word": "heavens",
+      "count": 1,
+      "page": "009.png"
+    },
+    {
+      "hymn": 9,
+      "part": 1,
+      "line": 7,
+      "word": "every",
+      "count": 2,
+      "page": "009.png"
+    },
+    {
+      "hymn": 9,
+      "part": 2,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "009.png"
+    },
+    {
+      "hymn": 11,
+      "part": 2,
+      "line": 8,
+      "word": "tower.",
+      "count": 1,
+      "page": "011.png"
+    },
+    {
+      "hymn": 17,
+      "part": 2,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "017.png"
+    },
+    {
+      "hymn": 17,
+      "part": 5,
+      "line": 4,
+      "word": "heavenly",
+      "count": 2,
+      "page": "017.png"
+    },
     {
       "hymn": 26,
       "part": 2,
@@ -66,12 +204,204 @@
       "page": "026.png"
     },
     {
+      "hymn": 28,
+      "part": 3,
+      "line": 3,
+      "word": "power",
+      "count": 2,
+      "page": "028.png"
+    },
+    {
+      "hymn": 29,
+      "part": 2,
+      "line": 1,
+      "word": "power",
+      "count": 1,
+      "page": "029.png"
+    },
+    {
+      "hymn": 34,
+      "part": 2,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "034.png"
+    },
+    {
+      "hymn": 40,
+      "part": 2,
+      "line": 1,
+      "word": "offering,",
+      "count": 2,
+      "page": "040.png"
+    },
+    {
+      "hymn": 41,
+      "part": 4,
+      "line": 4,
+      "word": "glorious",
+      "count": 2,
+      "page": "041.png"
+    },
+    {
+      "hymn": 54,
+      "part": 2,
+      "line": 3,
+      "word": "Our",
+      "count": 1,
+      "page": "054.png"
+    },
+    {
+      "hymn": 60,
+      "part": 2,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "060.png"
+    },
+    {
+      "hymn": 60,
+      "part": 3,
+      "line": 1,
+      "word": "Glorious",
+      "count": 2,
+      "page": "060.png"
+    },
+    {
+      "hymn": 60,
+      "part": 3,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "060.png"
+    },
+    {
+      "hymn": 60,
+      "part": 3,
+      "line": 6,
+      "word": "our",
+      "count": 1,
+      "page": "060.png"
+    },
+    {
+      "hymn": 65,
+      "part": 4,
+      "line": 3,
+      "word": "threatening",
+      "count": 2,
+      "page": "065.png"
+    },
+    {
+      "hymn": 66,
+      "part": 4,
+      "line": 3,
+      "word": "threatening",
+      "count": 2,
+      "page": "066.png"
+    },
+    {
+      "hymn": 67,
+      "part": 2,
+      "line": 2,
+      "word": "glorious",
+      "count": 2,
+      "page": "067.png"
+    },
+    {
       "hymn": 70,
       "part": 3,
       "line": 1,
       "word": "Israel",
       "count": 2,
       "page": "070.png"
+    },
+    {
+      "hymn": 71,
+      "part": 3,
+      "line": 5,
+      "word": "every",
+      "count": 2,
+      "page": "071.png"
+    },
+    {
+      "hymn": 71,
+      "part": 3,
+      "line": 7,
+      "word": "power!",
+      "count": 1,
+      "page": "071.png"
+    },
+    {
+      "hymn": 73,
+      "part": 3,
+      "line": 4,
+      "word": "power,",
+      "count": 1,
+      "page": "073.png"
+    },
+    {
+      "hymn": 82,
+      "part": 2,
+      "line": 1,
+      "word": "power,",
+      "count": 1,
+      "page": "082.png"
+    },
+    {
+      "hymn": 82,
+      "part": 2,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "082.png"
+    },
+    {
+      "hymn": 82,
+      "part": 2,
+      "line": 3,
+      "word": "wandering",
+      "count": 2,
+      "page": "082.png"
+    },
+    {
+      "hymn": 82,
+      "part": 3,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "082.png"
+    },
+    {
+      "hymn": 83,
+      "part": 2,
+      "line": 3,
+      "word": "chariots",
+      "count": 2,
+      "page": "083.png"
+    },
+    {
+      "hymn": 84,
+      "part": 4,
+      "line": 4,
+      "word": "power",
+      "count": 1,
+      "page": "084.png"
+    },
+    {
+      "hymn": 89,
+      "part": 3,
+      "line": 1,
+      "word": "glorious",
+      "count": 2,
+      "page": "089.png"
+    },
+    {
+      "hymn": 89,
+      "part": 3,
+      "line": 2,
+      "word": "power,",
+      "count": 1,
+      "page": "089.png"
     },
     {
       "hymn": 90,
@@ -130,6 +460,22 @@
       "page": "090.png"
     },
     {
+      "hymn": 93,
+      "part": 3,
+      "line": 4,
+      "word": "every",
+      "count": 2,
+      "page": "093.png"
+    },
+    {
+      "hymn": 96,
+      "part": 3,
+      "line": 4,
+      "word": "radiant",
+      "count": 2,
+      "page": "096.png"
+    },
+    {
       "hymn": 102,
       "part": 4,
       "line": 1,
@@ -146,6 +492,190 @@
       "nth": 2,
       "count": 2,
       "page": "102.png"
+    },
+    {
+      "hymn": 105,
+      "part": 2,
+      "line": 2,
+      "word": "various",
+      "count": 2,
+      "page": "105.png"
+    },
+    {
+      "hymn": 110,
+      "part": 4,
+      "line": 6,
+      "word": "our",
+      "count": 1,
+      "page": "110.png"
+    },
+    {
+      "hymn": 115,
+      "part": 3,
+      "line": 1,
+      "word": "Desire",
+      "count": 2,
+      "page": "115.png"
+    },
+    {
+      "hymn": 116,
+      "part": 2,
+      "line": 1,
+      "word": "heaven",
+      "count": 1,
+      "page": "116.png"
+    },
+    {
+      "hymn": 116,
+      "part": 2,
+      "line": 3,
+      "word": "Powers,",
+      "count": 1,
+      "page": "116.png"
+    },
+    {
+      "hymn": 116,
+      "part": 2,
+      "line": 6,
+      "word": "Every",
+      "count": 2,
+      "page": "116.png"
+    },
+    {
+      "hymn": 117,
+      "part": 3,
+      "line": 4,
+      "word": "heaven",
+      "count": 1,
+      "page": "117.png"
+    },
+    {
+      "hymn": 118,
+      "part": 4,
+      "line": 4,
+      "word": "over",
+      "count": 2,
+      "page": "118.png"
+    },
+    {
+      "hymn": 122,
+      "part": 2,
+      "line": 1,
+      "word": "heaven",
+      "count": 1,
+      "page": "122.png"
+    },
+    {
+      "hymn": 122,
+      "part": 2,
+      "line": 8,
+      "word": "our",
+      "count": 1,
+      "page": "122.png"
+    },
+    {
+      "hymn": 122,
+      "part": 3,
+      "line": 1,
+      "word": "heaven-born",
+      "count": 2,
+      "page": "122.png"
+    },
+    {
+      "hymn": 123,
+      "part": 3,
+      "line": 5,
+      "word": "our",
+      "count": 1,
+      "page": "123.png"
+    },
+    {
+      "hymn": 123,
+      "part": 3,
+      "line": 5,
+      "word": "costliest",
+      "count": 2,
+      "page": "123.png"
+    },
+    {
+      "hymn": 123,
+      "part": 4,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "123.png"
+    },
+    {
+      "hymn": 128,
+      "part": 2,
+      "line": 6,
+      "word": "Our",
+      "count": 1,
+      "page": "128.png"
+    },
+    {
+      "hymn": 130,
+      "part": 2,
+      "line": 3,
+      "word": "heavenly",
+      "count": 2,
+      "page": "130.png"
+    },
+    {
+      "hymn": 132,
+      "part": 2,
+      "line": 2,
+      "word": "heaven",
+      "count": 1,
+      "page": "132.png"
+    },
+    {
+      "hymn": 135,
+      "part": 2,
+      "line": 4,
+      "word": "wondering",
+      "count": 2,
+      "page": "135.png"
+    },
+    {
+      "hymn": 135,
+      "part": 3,
+      "line": 2,
+      "word": "given!",
+      "count": 1,
+      "page": "135.png"
+    },
+    {
+      "hymn": 135,
+      "part": 3,
+      "line": 4,
+      "word": "heaven.",
+      "count": 1,
+      "page": "135.png"
+    },
+    {
+      "hymn": 135,
+      "part": 4,
+      "line": 8,
+      "word": "Our",
+      "count": 1,
+      "page": "135.png"
+    },
+    {
+      "hymn": 140,
+      "part": 4,
+      "line": 6,
+      "word": "Calvary.",
+      "count": 3,
+      "page": "140.png"
+    },
+    {
+      "hymn": 143,
+      "part": 3,
+      "line": 3,
+      "word": "Radiant",
+      "count": 2,
+      "page": "143.png"
     },
     {
       "hymn": 144,
@@ -212,6 +742,126 @@
       "page": "144.png"
     },
     {
+      "hymn": 149,
+      "part": 2,
+      "line": 6,
+      "word": "our",
+      "count": 1,
+      "page": "149.png"
+    },
+    {
+      "hymn": 149,
+      "part": 3,
+      "line": 6,
+      "word": "obedient,",
+      "count": 3,
+      "page": "149.png"
+    },
+    {
+      "hymn": 150,
+      "part": 3,
+      "line": 1,
+      "word": "gathering",
+      "count": 2,
+      "page": "150.png"
+    },
+    {
+      "hymn": 157,
+      "part": 3,
+      "line": 1,
+      "word": "Calvary's",
+      "count": 2,
+      "page": "157.png"
+    },
+    {
+      "hymn": 159,
+      "part": 2,
+      "line": 4,
+      "word": "Calvary.",
+      "count": 3,
+      "page": "159.png"
+    },
+    {
+      "hymn": 160,
+      "part": 3,
+      "line": 3,
+      "word": "wondering",
+      "count": 2,
+      "page": "160.png"
+    },
+    {
+      "hymn": 160,
+      "part": 4,
+      "line": 4,
+      "word": "power",
+      "count": 1,
+      "page": "160.png"
+    },
+    {
+      "hymn": 161,
+      "part": 2,
+      "line": 2,
+      "word": "powers,",
+      "count": 1,
+      "page": "161.png"
+    },
+    {
+      "hymn": 164,
+      "part": 3,
+      "line": 3,
+      "word": "heaven,",
+      "count": 1,
+      "page": "164.png"
+    },
+    {
+      "hymn": 164,
+      "part": 4,
+      "line": 4,
+      "word": "heaven,",
+      "count": 1,
+      "page": "164.png"
+    },
+    {
+      "hymn": 165,
+      "part": 2,
+      "line": 4,
+      "word": "heaven",
+      "count": 2,
+      "page": "165.png"
+    },
+    {
+      "hymn": 166,
+      "part": 4,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "166.png"
+    },
+    {
+      "hymn": 166,
+      "part": 4,
+      "line": 2,
+      "word": "Following",
+      "count": 2,
+      "page": "166.png"
+    },
+    {
+      "hymn": 166,
+      "part": 4,
+      "line": 4,
+      "word": "Ours",
+      "count": 1,
+      "page": "166.png"
+    },
+    {
+      "hymn": 167,
+      "part": 2,
+      "line": 7,
+      "word": "our",
+      "count": 1,
+      "page": "167.png"
+    },
+    {
       "hymn": 168,
       "part": 1,
       "line": 8,
@@ -234,6 +884,86 @@
       "word": "unhurrying",
       "count": 3,
       "page": "168.png"
+    },
+    {
+      "hymn": 171,
+      "part": 3,
+      "line": 5,
+      "word": "conquerors,",
+      "count": 2,
+      "page": "171.png"
+    },
+    {
+      "hymn": 172,
+      "part": 3,
+      "line": 2,
+      "word": "glorious",
+      "count": 2,
+      "page": "172.png"
+    },
+    {
+      "hymn": 174,
+      "part": 2,
+      "line": 1,
+      "word": "heaven",
+      "count": 2,
+      "page": "174.png"
+    },
+    {
+      "hymn": 174,
+      "part": 2,
+      "line": 1,
+      "word": "angelic",
+      "count": 2,
+      "page": "174.png"
+    },
+    {
+      "hymn": 176,
+      "part": 2,
+      "line": 1,
+      "word": "glorious",
+      "count": 2,
+      "page": "176.png"
+    },
+    {
+      "hymn": 176,
+      "part": 2,
+      "line": 3,
+      "word": "radiant",
+      "count": 2,
+      "page": "176.png"
+    },
+    {
+      "hymn": 176,
+      "part": 4,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "176.png"
+    },
+    {
+      "hymn": 182,
+      "part": 3,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "182.png"
+    },
+    {
+      "hymn": 183,
+      "part": 2,
+      "line": 2,
+      "word": "heaven",
+      "count": 1,
+      "page": "183.png"
+    },
+    {
+      "hymn": 184,
+      "part": 2,
+      "line": 2,
+      "word": "power,",
+      "count": 1,
+      "page": "184.png"
     },
     {
       "hymn": 186,
@@ -268,6 +998,46 @@
       "page": "186.png"
     },
     {
+      "hymn": 191,
+      "part": 2,
+      "line": 8,
+      "word": "our",
+      "count": 1,
+      "page": "191.png"
+    },
+    {
+      "hymn": 191,
+      "part": 4,
+      "line": 6,
+      "word": "heaven",
+      "count": 1,
+      "page": "191.png"
+    },
+    {
+      "hymn": 191,
+      "part": 4,
+      "line": 6,
+      "word": "our",
+      "count": 1,
+      "page": "191.png"
+    },
+    {
+      "hymn": 194,
+      "part": 2,
+      "line": 8,
+      "word": "every",
+      "count": 2,
+      "page": "194.png"
+    },
+    {
+      "hymn": 210,
+      "part": 2,
+      "line": 4,
+      "word": "all-glorious,",
+      "count": 3,
+      "page": "210.png"
+    },
+    {
       "hymn": 214,
       "part": 1,
       "line": 1,
@@ -290,6 +1060,78 @@
       "word": "our",
       "count": 1,
       "page": "214.png"
+    },
+    {
+      "hymn": 215,
+      "part": 3,
+      "line": 2,
+      "word": "victorious,",
+      "count": 3,
+      "page": "215.png"
+    },
+    {
+      "hymn": 215,
+      "part": 4,
+      "line": 1,
+      "word": "glorious",
+      "count": 2,
+      "page": "215.png"
+    },
+    {
+      "hymn": 217,
+      "part": 2,
+      "line": 3,
+      "word": "suffering",
+      "count": 2,
+      "page": "217.png"
+    },
+    {
+      "hymn": 222,
+      "part": 3,
+      "line": 2,
+      "word": "glorious",
+      "count": 2,
+      "page": "222.png"
+    },
+    {
+      "hymn": 222,
+      "part": 3,
+      "line": 4,
+      "word": "Heaven",
+      "count": 1,
+      "page": "222.png"
+    },
+    {
+      "hymn": 227,
+      "part": 2,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "227.png"
+    },
+    {
+      "hymn": 227,
+      "part": 4,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "227.png"
+    },
+    {
+      "hymn": 228,
+      "part": 2,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "228.png"
+    },
+    {
+      "hymn": 228,
+      "part": 3,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "228.png"
     },
     {
       "hymn": 229,
@@ -334,6 +1176,168 @@
       "page": "229.png"
     },
     {
+      "hymn": 231,
+      "part": 3,
+      "line": 5,
+      "word": "power",
+      "count": 1,
+      "page": "231.png"
+    },
+    {
+      "hymn": 237,
+      "part": 3,
+      "line": 3,
+      "word": "radiance",
+      "count": 2,
+      "page": "237.png"
+    },
+    {
+      "hymn": 240,
+      "part": 3,
+      "line": 6,
+      "word": "heaven",
+      "count": 1,
+      "page": "240.png"
+    },
+    {
+      "hymn": 244,
+      "part": 3,
+      "line": 3,
+      "word": "glorious",
+      "count": 2,
+      "page": "244.png"
+    },
+    {
+      "hymn": 249,
+      "part": 3,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "249.png"
+    },
+    {
+      "hymn": 249,
+      "part": 3,
+      "line": 1,
+      "word": "blessed",
+      "count": 2,
+      "page": "249.png"
+    },
+    {
+      "hymn": 249,
+      "part": 3,
+      "line": 2,
+      "word": "Heavenly",
+      "count": 2,
+      "page": "249.png"
+    },
+    {
+      "hymn": 249,
+      "part": 3,
+      "line": 6,
+      "word": "Power",
+      "count": 1,
+      "page": "249.png"
+    },
+    {
+      "hymn": 252,
+      "part": 2,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "252.png"
+    },
+    {
+      "hymn": 252,
+      "part": 4,
+      "line": 1,
+      "word": "filial",
+      "count": 2,
+      "page": "252.png"
+    },
+    {
+      "hymn": 252,
+      "part": 5,
+      "line": 2,
+      "word": "heaven",
+      "count": 1,
+      "page": "252.png"
+    },
+    {
+      "hymn": 255,
+      "part": 2,
+      "line": 6,
+      "word": "our",
+      "nth": 1,
+      "count": 1,
+      "page": "255.png"
+    },
+    {
+      "hymn": 255,
+      "part": 2,
+      "line": 6,
+      "word": "our",
+      "nth": 2,
+      "count": 1,
+      "page": "255.png"
+    },
+    {
+      "hymn": 256,
+      "part": 4,
+      "line": 2,
+      "word": "power,",
+      "count": 1,
+      "page": "256.png"
+    },
+    {
+      "hymn": 257,
+      "part": 2,
+      "line": 4,
+      "word": "glorious",
+      "count": 2,
+      "page": "257.png"
+    },
+    {
+      "hymn": 257,
+      "part": 4,
+      "line": 3,
+      "word": "power",
+      "count": 1,
+      "page": "257.png"
+    },
+    {
+      "hymn": 258,
+      "part": 4,
+      "line": 2,
+      "word": "beloved,",
+      "count": 3,
+      "page": "258.png"
+    },
+    {
+      "hymn": 258,
+      "part": 4,
+      "line": 2,
+      "word": "pleased",
+      "count": 2,
+      "page": "258.png"
+    },
+    {
+      "hymn": 263,
+      "part": 4,
+      "line": 4,
+      "word": "holier",
+      "count": 2,
+      "page": "263.png"
+    },
+    {
+      "hymn": 264,
+      "part": 4,
+      "line": 2,
+      "word": "power?",
+      "count": 1,
+      "page": "264.png"
+    },
+    {
       "hymn": 268,
       "part": 2,
       "line": 1,
@@ -348,6 +1352,14 @@
       "word": "every",
       "count": 2,
       "page": "268.png"
+    },
+    {
+      "hymn": 270,
+      "part": 4,
+      "line": 2,
+      "word": "power",
+      "count": 1,
+      "page": "270.png"
     },
     {
       "hymn": 273,
@@ -382,6 +1394,342 @@
       "page": "273.png"
     },
     {
+      "hymn": 275,
+      "part": 4,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "275.png"
+    },
+    {
+      "hymn": 280,
+      "part": 3,
+      "line": 3,
+      "word": "requireth",
+      "count": 3,
+      "page": "280.png"
+    },
+    {
+      "hymn": 281,
+      "part": 2,
+      "line": 4,
+      "word": "wanderings",
+      "count": 2,
+      "page": "281.png"
+    },
+    {
+      "hymn": 281,
+      "part": 3,
+      "line": 3,
+      "word": "bitterest",
+      "count": 2,
+      "page": "281.png"
+    },
+    {
+      "hymn": 282,
+      "part": 3,
+      "line": 4,
+      "word": "heaven",
+      "count": 1,
+      "page": "photos/sdah-1985/282-1.jpg"
+    },
+    {
+      "hymn": 290,
+      "part": 2,
+      "line": 3,
+      "word": "Over",
+      "count": 2,
+      "page": "290.png"
+    },
+    {
+      "hymn": 292,
+      "part": 4,
+      "line": 6,
+      "word": "sheltering",
+      "count": 3,
+      "page": "292.png"
+    },
+    {
+      "hymn": 296,
+      "part": 3,
+      "line": 1,
+      "word": "tired",
+      "count": 1,
+      "page": "296.png"
+    },
+    {
+      "hymn": 306,
+      "part": 2,
+      "line": 2,
+      "word": "power",
+      "count": 1,
+      "page": "306.png"
+    },
+    {
+      "hymn": 311,
+      "part": 2,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "311.png"
+    },
+    {
+      "hymn": 314,
+      "part": 6,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "314.png"
+    },
+    {
+      "hymn": 314,
+      "part": 6,
+      "line": 2,
+      "word": "barrier",
+      "count": 2,
+      "page": "314.png"
+    },
+    {
+      "hymn": 316,
+      "part": 3,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "316.png"
+    },
+    {
+      "hymn": 325,
+      "part": 3,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "325.png"
+    },
+    {
+      "hymn": 325,
+      "part": 3,
+      "line": 8,
+      "word": "Heaven,",
+      "count": 1,
+      "page": "325.png"
+    },
+    {
+      "hymn": 334,
+      "part": 2,
+      "line": 6,
+      "word": "Wandering",
+      "count": 2,
+      "page": "334.png"
+    },
+    {
+      "hymn": 336,
+      "part": 3,
+      "line": 2,
+      "word": "power",
+      "count": 1,
+      "page": "336.png"
+    },
+    {
+      "hymn": 336,
+      "part": 6,
+      "line": 2,
+      "word": "power",
+      "count": 1,
+      "page": "336.png"
+    },
+    {
+      "hymn": 344,
+      "part": 3,
+      "line": 2,
+      "word": "heavenly",
+      "count": 2,
+      "page": "344.png"
+    },
+    {
+      "hymn": 344,
+      "part": 4,
+      "line": 2,
+      "word": "given",
+      "count": 1,
+      "page": "344.png"
+    },
+    {
+      "hymn": 344,
+      "part": 4,
+      "line": 4,
+      "word": "heaven.",
+      "count": 1,
+      "page": "344.png"
+    },
+    {
+      "hymn": 350,
+      "part": 3,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "350.png"
+    },
+    {
+      "hymn": 350,
+      "part": 3,
+      "line": 1,
+      "word": "mutual",
+      "count": 2,
+      "page": "350.png"
+    },
+    {
+      "hymn": 350,
+      "part": 3,
+      "line": 2,
+      "word": "Our",
+      "count": 1,
+      "page": "350.png"
+    },
+    {
+      "hymn": 350,
+      "part": 3,
+      "line": 2,
+      "word": "mutual",
+      "count": 2,
+      "page": "350.png"
+    },
+    {
+      "hymn": 351,
+      "part": 2,
+      "line": 6,
+      "word": "every",
+      "count": 2,
+      "page": "351.png"
+    },
+    {
+      "hymn": 353,
+      "part": 3,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "353.png"
+    },
+    {
+      "hymn": 353,
+      "part": 3,
+      "line": 3,
+      "word": "hours;",
+      "count": 1,
+      "page": "353.png"
+    },
+    {
+      "hymn": 354,
+      "part": 2,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "354.png"
+    },
+    {
+      "hymn": 359,
+      "part": 3,
+      "line": 4,
+      "word": "Offering",
+      "count": 2,
+      "page": "359.png"
+    },
+    {
+      "hymn": 359,
+      "part": 3,
+      "line": 6,
+      "word": "Heaven",
+      "count": 1,
+      "page": "359.png"
+    },
+    {
+      "hymn": 360,
+      "part": 3,
+      "line": 3,
+      "word": "radiance",
+      "count": 2,
+      "page": "360.png"
+    },
+    {
+      "hymn": 360,
+      "part": 4,
+      "line": 6,
+      "word": "heavenly",
+      "count": 2,
+      "page": "360.png"
+    },
+    {
+      "hymn": 362,
+      "part": 1,
+      "line": 2,
+      "word": "victorious,",
+      "count": 3,
+      "page": "362.png"
+    },
+    {
+      "hymn": 362,
+      "part": 4,
+      "line": 1,
+      "word": "glorious",
+      "count": 2,
+      "page": "362.png"
+    },
+    {
+      "hymn": 362,
+      "part": 5,
+      "line": 2,
+      "word": "victory!",
+      "count": 3,
+      "page": "362.png"
+    },
+    {
+      "hymn": 363,
+      "part": 1,
+      "line": 8,
+      "word": "Every",
+      "count": 2,
+      "page": "363.png"
+    },
+    {
+      "hymn": 363,
+      "part": 2,
+      "line": 8,
+      "word": "our",
+      "count": 1,
+      "page": "363.png"
+    },
+    {
+      "hymn": 370,
+      "part": 3,
+      "line": 6,
+      "word": "Inspired",
+      "count": 2,
+      "page": "370.png"
+    },
+    {
+      "hymn": 372,
+      "part": 4,
+      "line": 2,
+      "word": "heavenly",
+      "count": 2,
+      "page": "372.png"
+    },
+    {
+      "hymn": 372,
+      "part": 4,
+      "line": 3,
+      "word": "desired",
+      "count": 2,
+      "page": "372.png"
+    },
+    {
+      "hymn": 375,
+      "part": 2,
+      "line": 5,
+      "word": "every",
+      "count": 2,
+      "page": "375.png"
+    },
+    {
       "hymn": 376,
       "part": 3,
       "line": 4,
@@ -396,6 +1744,174 @@
       "word": "ourselves",
       "count": 2,
       "page": "376.png"
+    },
+    {
+      "hymn": 378,
+      "part": 3,
+      "line": 3,
+      "word": "power",
+      "count": 1,
+      "page": "378.png"
+    },
+    {
+      "hymn": 378,
+      "part": 4,
+      "line": 2,
+      "word": "heaven",
+      "count": 1,
+      "page": "378.png"
+    },
+    {
+      "hymn": 387,
+      "part": 1,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "387.png"
+    },
+    {
+      "hymn": 387,
+      "part": 3,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "387.png"
+    },
+    {
+      "hymn": 389,
+      "part": 2,
+      "line": 5,
+      "word": "given",
+      "count": 1,
+      "page": "389.png"
+    },
+    {
+      "hymn": 389,
+      "part": 2,
+      "line": 6,
+      "word": "heaven.",
+      "count": 1,
+      "page": "389.png"
+    },
+    {
+      "hymn": 389,
+      "part": 3,
+      "line": 3,
+      "word": "glorious",
+      "count": 2,
+      "page": "389.png"
+    },
+    {
+      "hymn": 391,
+      "part": 4,
+      "line": 3,
+      "word": "hours",
+      "count": 1,
+      "page": "391.png"
+    },
+    {
+      "hymn": 391,
+      "part": 4,
+      "line": 3,
+      "word": "blessed",
+      "count": 1,
+      "page": "391.png"
+    },
+    {
+      "hymn": 393,
+      "part": 3,
+      "line": 3,
+      "word": "rapturous",
+      "count": 2,
+      "page": "393.png"
+    },
+    {
+      "hymn": 393,
+      "part": 3,
+      "line": 4,
+      "word": "heavenly",
+      "count": 2,
+      "page": "393.png"
+    },
+    {
+      "hymn": 393,
+      "part": 3,
+      "line": 5,
+      "word": "heavenly",
+      "count": 2,
+      "page": "393.png"
+    },
+    {
+      "hymn": 396,
+      "part": 2,
+      "line": 5,
+      "word": "powers",
+      "count": 1,
+      "page": "396.png"
+    },
+    {
+      "hymn": 397,
+      "part": 4,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "397.png"
+    },
+    {
+      "hymn": 397,
+      "part": 4,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "397.png"
+    },
+    {
+      "hymn": 402,
+      "part": 2,
+      "line": 2,
+      "word": "memorial",
+      "count": 3,
+      "page": "402.png"
+    },
+    {
+      "hymn": 404,
+      "part": 3,
+      "line": 4,
+      "word": "ourselves",
+      "count": 2,
+      "page": "404.png"
+    },
+    {
+      "hymn": 408,
+      "part": 3,
+      "line": 5,
+      "word": "every",
+      "count": 2,
+      "page": "408.png"
+    },
+    {
+      "hymn": 409,
+      "part": 1,
+      "line": 3,
+      "word": "memory",
+      "count": 2,
+      "page": "409.png"
+    },
+    {
+      "hymn": 409,
+      "part": 1,
+      "line": 4,
+      "word": "sufferings",
+      "count": 2,
+      "page": "409.png"
+    },
+    {
+      "hymn": 409,
+      "part": 2,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "409.png"
     },
     {
       "hymn": 411,
@@ -430,6 +1946,102 @@
       "page": "411.png"
     },
     {
+      "hymn": 415,
+      "part": 2,
+      "line": 2,
+      "word": "gathering",
+      "count": 2,
+      "page": "415.png"
+    },
+    {
+      "hymn": 415,
+      "part": 2,
+      "line": 3,
+      "word": "power",
+      "count": 2,
+      "page": "415.png"
+    },
+    {
+      "hymn": 415,
+      "part": 3,
+      "line": 4,
+      "word": "Every",
+      "count": 2,
+      "page": "415.png"
+    },
+    {
+      "hymn": 418,
+      "part": 3,
+      "line": 3,
+      "word": "powers",
+      "count": 1,
+      "page": "418.png"
+    },
+    {
+      "hymn": 420,
+      "part": 2,
+      "line": 2,
+      "word": "glorious",
+      "count": 2,
+      "page": "420.png"
+    },
+    {
+      "hymn": 422,
+      "part": 2,
+      "line": 3,
+      "word": "heavenly",
+      "count": 2,
+      "page": "422.png"
+    },
+    {
+      "hymn": 422,
+      "part": 2,
+      "line": 4,
+      "word": "heavenly",
+      "count": 2,
+      "page": "422.png"
+    },
+    {
+      "hymn": 422,
+      "part": 3,
+      "line": 3,
+      "word": "heavenly",
+      "count": 2,
+      "page": "422.png"
+    },
+    {
+      "hymn": 422,
+      "part": 3,
+      "line": 4,
+      "word": "heavenly",
+      "count": 2,
+      "page": "422.png"
+    },
+    {
+      "hymn": 423,
+      "part": 3,
+      "line": 1,
+      "word": "hovering,",
+      "count": 2,
+      "page": "423.png"
+    },
+    {
+      "hymn": 423,
+      "part": 3,
+      "line": 3,
+      "word": "covering,",
+      "count": 2,
+      "page": "423.png"
+    },
+    {
+      "hymn": 424,
+      "part": 4,
+      "line": 6,
+      "word": "tower;",
+      "count": 1,
+      "page": "424.png"
+    },
+    {
       "hymn": 429,
       "part": 2,
       "line": 7,
@@ -462,12 +2074,268 @@
       "page": "429.png"
     },
     {
+      "hymn": 432,
+      "part": 3,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "432.png"
+    },
+    {
+      "hymn": 439,
+      "part": 2,
+      "line": 1,
+      "word": "warrior",
+      "count": 2,
+      "page": "439.png"
+    },
+    {
       "hymn": 440,
       "part": 3,
       "line": 1,
       "word": "lingering",
       "count": 2,
       "page": "440.png"
+    },
+    {
+      "hymn": 441,
+      "part": 3,
+      "line": 5,
+      "word": "trials",
+      "count": 2,
+      "page": "441.png"
+    },
+    {
+      "hymn": 441,
+      "part": 4,
+      "line": 5,
+      "word": "our",
+      "count": 1,
+      "page": "441.png"
+    },
+    {
+      "hymn": 442,
+      "part": 3,
+      "line": 1,
+      "word": "our",
+      "count": 1,
+      "page": "442.png"
+    },
+    {
+      "hymn": 442,
+      "part": 3,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "442.png"
+    },
+    {
+      "hymn": 442,
+      "part": 3,
+      "line": 4,
+      "word": "heavenly",
+      "count": 2,
+      "page": "442.png"
+    },
+    {
+      "hymn": 445,
+      "part": 1,
+      "line": 2,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 1,
+      "line": 4,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 1,
+      "line": 6,
+      "word": "every",
+      "count": 2,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 1,
+      "line": 7,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 1,
+      "line": 8,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 2,
+      "line": 2,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 2,
+      "line": 4,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 2,
+      "line": 8,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 3,
+      "line": 2,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 3,
+      "line": 4,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 3,
+      "line": 5,
+      "word": "There'll",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 445,
+      "part": 3,
+      "line": 8,
+      "word": "Heaven",
+      "count": 1,
+      "page": "445.png"
+    },
+    {
+      "hymn": 446,
+      "part": 3,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "446.png"
+    },
+    {
+      "hymn": 450,
+      "part": 3,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "450.png"
+    },
+    {
+      "hymn": 450,
+      "part": 3,
+      "line": 2,
+      "word": "conquerors",
+      "count": 2,
+      "page": "450.png"
+    },
+    {
+      "hymn": 452,
+      "part": 3,
+      "line": 3,
+      "word": "heavenly",
+      "count": 3,
+      "page": "452.png"
+    },
+    {
+      "hymn": 452,
+      "part": 3,
+      "line": 3,
+      "word": "ravished",
+      "count": 2,
+      "page": "452.png"
+    },
+    {
+      "hymn": 461,
+      "part": 3,
+      "line": 1,
+      "word": "hour",
+      "count": 1,
+      "page": "461.png"
+    },
+    {
+      "hymn": 461,
+      "part": 3,
+      "line": 1,
+      "word": "hastening",
+      "count": 2,
+      "page": "461.png"
+    },
+    {
+      "hymn": 464,
+      "part": 2,
+      "line": 2,
+      "word": "fiery",
+      "count": 2,
+      "page": "464.png"
+    },
+    {
+      "hymn": 473,
+      "part": 3,
+      "line": 2,
+      "word": "heaven;",
+      "count": 1,
+      "page": "473.png"
+    },
+    {
+      "hymn": 473,
+      "part": 3,
+      "line": 4,
+      "word": "given;",
+      "count": 1,
+      "page": "473.png"
+    },
+    {
+      "hymn": 483,
+      "part": 2,
+      "line": 3,
+      "word": "power",
+      "count": 1,
+      "page": "483.png"
+    },
+    {
+      "hymn": 484,
+      "part": 2,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "484.png"
+    },
+    {
+      "hymn": 484,
+      "part": 2,
+      "line": 3,
+      "word": "trial,",
+      "count": 2,
+      "page": "484.png"
     },
     {
       "hymn": 486,
@@ -484,6 +2352,78 @@
       "word": "hour.",
       "count": 1,
       "page": "486.png"
+    },
+    {
+      "hymn": 494,
+      "part": 2,
+      "line": 2,
+      "word": "Whereon",
+      "count": 2,
+      "page": "494.png"
+    },
+    {
+      "hymn": 494,
+      "part": 2,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "494.png"
+    },
+    {
+      "hymn": 497,
+      "part": 4,
+      "line": 3,
+      "word": "power",
+      "count": 1,
+      "page": "497.png"
+    },
+    {
+      "hymn": 498,
+      "part": 3,
+      "line": 2,
+      "word": "given,",
+      "count": 1,
+      "page": "498.png"
+    },
+    {
+      "hymn": 498,
+      "part": 3,
+      "line": 3,
+      "word": "blessed",
+      "count": 2,
+      "page": "498.png"
+    },
+    {
+      "hymn": 498,
+      "part": 3,
+      "line": 4,
+      "word": "heaven.",
+      "count": 1,
+      "page": "498.png"
+    },
+    {
+      "hymn": 499,
+      "part": 1,
+      "line": 3,
+      "word": "privilege",
+      "count": 3,
+      "page": "499.png"
+    },
+    {
+      "hymn": 499,
+      "part": 3,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "499.png"
+    },
+    {
+      "hymn": 502,
+      "part": 4,
+      "line": 4,
+      "word": "heaven",
+      "count": 1,
+      "page": "502.png"
     },
     {
       "hymn": 506,
@@ -590,6 +2530,304 @@
       "page": "509.png"
     },
     {
+      "hymn": 525,
+      "part": 2,
+      "line": 1,
+      "word": "hour,",
+      "count": 1,
+      "page": "525.png"
+    },
+    {
+      "hymn": 527,
+      "part": 2,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "527.png"
+    },
+    {
+      "hymn": 527,
+      "part": 4,
+      "line": 3,
+      "word": "heaven",
+      "count": 1,
+      "page": "527.png"
+    },
+    {
+      "hymn": 527,
+      "part": 4,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "527.png"
+    },
+    {
+      "hymn": 527,
+      "part": 5,
+      "line": 4,
+      "word": "suffering",
+      "count": 2,
+      "page": "527.png"
+    },
+    {
+      "hymn": 534,
+      "part": 3,
+      "line": 4,
+      "word": "our",
+      "count": 1,
+      "page": "534.png"
+    },
+    {
+      "hymn": 534,
+      "part": 4,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "534.png"
+    },
+    {
+      "hymn": 534,
+      "part": 5,
+      "line": 3,
+      "word": "heavenly",
+      "count": 2,
+      "page": "534.png"
+    },
+    {
+      "hymn": 535,
+      "part": 3,
+      "line": 3,
+      "word": "Every",
+      "count": 2,
+      "page": "535.png"
+    },
+    {
+      "hymn": 535,
+      "part": 3,
+      "line": 3,
+      "word": "hour",
+      "count": 1,
+      "page": "535.png"
+    },
+    {
+      "hymn": 536,
+      "part": 3,
+      "line": 4,
+      "word": "honoring",
+      "count": 2,
+      "page": "536.png"
+    },
+    {
+      "hymn": 537,
+      "part": 1,
+      "line": 2,
+      "word": "heavenly",
+      "count": 2,
+      "page": "537.png"
+    },
+    {
+      "hymn": 537,
+      "part": 2,
+      "line": 2,
+      "word": "bowers",
+      "count": 2,
+      "page": "537.png"
+    },
+    {
+      "hymn": 541,
+      "part": 2,
+      "line": 4,
+      "word": "hungering",
+      "count": 2,
+      "page": "541.png"
+    },
+    {
+      "hymn": 545,
+      "part": 3,
+      "line": 4,
+      "word": "power",
+      "count": 1,
+      "page": "545.png"
+    },
+    {
+      "hymn": 554,
+      "part": 3,
+      "line": 5,
+      "word": "glorious",
+      "count": 2,
+      "page": "554.png"
+    },
+    {
+      "hymn": 559,
+      "part": 2,
+      "line": 4,
+      "word": "blessed",
+      "count": 2,
+      "page": "559.png"
+    },
+    {
+      "hymn": 559,
+      "part": 3,
+      "line": 4,
+      "word": "heaven,",
+      "count": 2,
+      "page": "559.png"
+    },
+    {
+      "hymn": 562,
+      "part": 5,
+      "line": 2,
+      "word": "ourselves",
+      "count": 2,
+      "page": "562.png"
+    },
+    {
+      "hymn": 564,
+      "part": 2,
+      "line": 5,
+      "word": "beloved,",
+      "count": 2,
+      "page": "564.png"
+    },
+    {
+      "hymn": 565,
+      "part": 3,
+      "line": 3,
+      "word": "victory",
+      "count": 2,
+      "page": "565.png"
+    },
+    {
+      "hymn": 569,
+      "part": 4,
+      "line": 4,
+      "word": "heaven",
+      "count": 1,
+      "page": "569.png"
+    },
+    {
+      "hymn": 574,
+      "part": 4,
+      "line": 2,
+      "word": "broadening",
+      "count": 2,
+      "page": "574.png"
+    },
+    {
+      "hymn": 576,
+      "part": 3,
+      "line": 4,
+      "word": "gloriously",
+      "count": 3,
+      "page": "576.png"
+    },
+    {
+      "hymn": 581,
+      "part": 2,
+      "line": 4,
+      "word": "Suffering",
+      "count": 2,
+      "page": "581.png"
+    },
+    {
+      "hymn": 581,
+      "part": 2,
+      "line": 4,
+      "word": "ours;",
+      "count": 1,
+      "page": "581.png"
+    },
+    {
+      "hymn": 583,
+      "part": 3,
+      "line": 7,
+      "word": "heaven,",
+      "count": 2,
+      "page": "583.png"
+    },
+    {
+      "hymn": 589,
+      "part": 2,
+      "line": 2,
+      "word": "heaven",
+      "count": 1,
+      "page": "589.png"
+    },
+    {
+      "hymn": 591,
+      "part": 3,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "591.png"
+    },
+    {
+      "hymn": 592,
+      "part": 3,
+      "line": 5,
+      "word": "wanderings",
+      "count": 2,
+      "page": "592.png"
+    },
+    {
+      "hymn": 595,
+      "part": 1,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "595.png"
+    },
+    {
+      "hymn": 595,
+      "part": 3,
+      "line": 1,
+      "word": "our",
+      "nth": 1,
+      "count": 1,
+      "page": "595.png"
+    },
+    {
+      "hymn": 595,
+      "part": 3,
+      "line": 1,
+      "word": "our",
+      "nth": 2,
+      "count": 1,
+      "page": "595.png"
+    },
+    {
+      "hymn": 595,
+      "part": 3,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "595.png"
+    },
+    {
+      "hymn": 595,
+      "part": 4,
+      "line": 3,
+      "word": "Obedience",
+      "count": 3,
+      "page": "595.png"
+    },
+    {
+      "hymn": 605,
+      "part": 2,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "605.png"
+    },
+    {
+      "hymn": 605,
+      "part": 3,
+      "line": 1,
+      "word": "victory",
+      "count": 2,
+      "page": "605.png"
+    },
+    {
       "hymn": 606,
       "part": 1,
       "line": 1,
@@ -620,6 +2858,246 @@
       "word": "Calvaries",
       "count": 2,
       "page": "606.png"
+    },
+    {
+      "hymn": 607,
+      "part": 3,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "607.png"
+    },
+    {
+      "hymn": 607,
+      "part": 3,
+      "line": 3,
+      "word": "our",
+      "count": 1,
+      "page": "607.png"
+    },
+    {
+      "hymn": 607,
+      "part": 4,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "607.png"
+    },
+    {
+      "hymn": 608,
+      "part": 3,
+      "line": 8,
+      "word": "conquering",
+      "count": 2,
+      "page": "608.png"
+    },
+    {
+      "hymn": 609,
+      "part": 5,
+      "line": 1,
+      "word": "glorious",
+      "count": 2,
+      "page": "609.png"
+    },
+    {
+      "hymn": 609,
+      "part": 6,
+      "line": 1,
+      "word": "illustrious",
+      "count": 3,
+      "page": "609.png"
+    },
+    {
+      "hymn": 609,
+      "part": 6,
+      "line": 3,
+      "word": "victory",
+      "count": 2,
+      "page": "609.png"
+    },
+    {
+      "hymn": 616,
+      "part": 3,
+      "line": 3,
+      "word": "powers",
+      "count": 1,
+      "page": "616.png"
+    },
+    {
+      "hymn": 619,
+      "part": 2,
+      "line": 8,
+      "word": "heavenly",
+      "count": 2,
+      "page": "619.png"
+    },
+    {
+      "hymn": 621,
+      "part": 1,
+      "line": 2,
+      "word": "power;",
+      "count": 1,
+      "page": "621.png"
+    },
+    {
+      "hymn": 621,
+      "part": 2,
+      "line": 2,
+      "word": "our",
+      "count": 1,
+      "page": "621.png"
+    },
+    {
+      "hymn": 625,
+      "part": 4,
+      "line": 3,
+      "word": "heaven",
+      "count": 1,
+      "page": "625.png"
+    },
+    {
+      "hymn": 625,
+      "part": 4,
+      "line": 4,
+      "word": "higher",
+      "count": 2,
+      "page": "625.png"
+    },
+    {
+      "hymn": 629,
+      "part": 4,
+      "line": 1,
+      "word": "jewels",
+      "count": 2,
+      "page": "629.png"
+    },
+    {
+      "hymn": 629,
+      "part": 4,
+      "line": 4,
+      "word": "heaven",
+      "count": 1,
+      "page": "629.png"
+    },
+    {
+      "hymn": 630,
+      "part": 2,
+      "line": 6,
+      "word": "glorious",
+      "count": 2,
+      "page": "630.png"
+    },
+    {
+      "hymn": 630,
+      "part": 3,
+      "line": 6,
+      "word": "given,",
+      "count": 1,
+      "page": "630.png"
+    },
+    {
+      "hymn": 630,
+      "part": 3,
+      "line": 8,
+      "word": "heaven.",
+      "count": 1,
+      "page": "630.png"
+    },
+    {
+      "hymn": 633,
+      "part": 2,
+      "line": 3,
+      "word": "traveling",
+      "count": 2,
+      "page": "633.png"
+    },
+    {
+      "hymn": 633,
+      "part": 2,
+      "line": 3,
+      "word": "over",
+      "count": 2,
+      "page": "633.png"
+    },
+    {
+      "hymn": 633,
+      "part": 3,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "633.png"
+    },
+    {
+      "hymn": 634,
+      "part": 3,
+      "line": 2,
+      "word": "required",
+      "count": 2,
+      "page": "634.png"
+    },
+    {
+      "hymn": 634,
+      "part": 3,
+      "line": 2,
+      "word": "every",
+      "count": 2,
+      "page": "634.png"
+    },
+    {
+      "hymn": 640,
+      "part": 3,
+      "line": 1,
+      "word": "gardeners",
+      "count": 2,
+      "page": "640.png"
+    },
+    {
+      "hymn": 644,
+      "part": 4,
+      "line": 4,
+      "word": "sufferer",
+      "count": 2,
+      "page": "644.png"
+    },
+    {
+      "hymn": 646,
+      "part": 2,
+      "line": 1,
+      "word": "every",
+      "count": 2,
+      "page": "646.png"
+    },
+    {
+      "hymn": 646,
+      "part": 2,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "646.png"
+    },
+    {
+      "hymn": 648,
+      "part": 2,
+      "line": 4,
+      "word": "suffering;",
+      "count": 3,
+      "page": "648.png"
+    },
+    {
+      "hymn": 657,
+      "part": 2,
+      "line": 1,
+      "word": "blessed;",
+      "count": 1,
+      "page": "657.png"
+    },
+    {
+      "hymn": 657,
+      "part": 4,
+      "line": 3,
+      "word": "every",
+      "count": 2,
+      "page": "657.png"
     }
   ]
 }
