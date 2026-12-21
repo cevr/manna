@@ -455,20 +455,41 @@ const vowelGroups = (letters: string): Nucleus[] => {
   return silentE ? groups.slice(0, -1) : groups;
 };
 
-/** Splits vowel groups at hiatus pairs, leftmost first, until there are `count` nuclei. */
+/**
+ * Splits vowel groups at hiatus pairs, leftmost first, until there are
+ * `count` nuclei. Where the hiatus pairs give too few, a second pass opens
+ * the pairs a count of more syllables can only mean sounded apart, as the
+ * page prints them: ia or ie after t, c, s or x (sci-ence, Mes-si-ah; such
+ * an i is palatal in pre-cious, which the count keeps whole), a y between
+ * vowels (taking the next vowel after e or i, be-yond; staying with the
+ * vowel before after a, o or u, roy-al, joy-ous), a y before i (ly-ing), and
+ * ae or ei (Is-ra-el, De-i-ty). Without it the word prints in fewer pieces
+ * than it is counted, and the line loses a syllable to its neighbours.
+ */
 const splitGroups = (letters: string, groups: readonly Nucleus[], count: number): Nucleus[] => {
   const out = [...groups];
-  for (let i = 0; i < out.length && out.length < count; i++) {
-    const group = out[i];
-    if (group === undefined) continue;
-    for (let cut = group.start + 1; cut < group.end; cut++) {
-      const pair = letters.slice(cut - 1, cut + 1);
-      const palatal = /^i/.test(pair) && /[tcsx]/.test(letters[cut - 2] ?? '');
-      if (!HIATUS.has(pair) || palatal) continue;
-      out.splice(i, 1, { start: group.start, end: cut }, { start: cut, end: group.end });
-      break;
+  const pass = (cutAt: (pair: string, cut: number) => number | undefined) => {
+    for (let i = 0; i < out.length && out.length < count; i++) {
+      const group = out[i];
+      if (group === undefined) continue;
+      for (let cut = group.start + 1; cut < group.end; cut++) {
+        const at = cutAt(letters.slice(cut - 1, cut + 1), cut);
+        if (at === undefined || at <= group.start || at >= group.end) continue;
+        out.splice(i, 1, { start: group.start, end: at }, { start: at, end: group.end });
+        break;
+      }
     }
-  }
+  };
+  const palatal = (pair: string, cut: number) =>
+    /^i/.test(pair) && /[tcsx]/.test(letters[cut - 2] ?? '');
+  pass((pair, cut) => (HIATUS.has(pair) && !palatal(pair, cut) ? cut : undefined));
+  pass((pair, cut) => {
+    if (pair === 'ia' || pair === 'ie' || pair === 'ae' || pair === 'ei') return cut;
+    if (pair[1] === 'y' && /[aeiou]/.test(letters[cut + 1] ?? ''))
+      return /[ei]/.test(pair[0] ?? '') ? cut : cut + 1;
+    if (pair[1] === 'i' && pair[0] === 'y') return cut;
+    return undefined;
+  });
   return out;
 };
 

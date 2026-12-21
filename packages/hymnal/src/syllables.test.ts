@@ -170,6 +170,57 @@ describe('Syllables.split, hyphened words and -led', () => {
 });
 
 describe('Syllables.split', () => {
+  it.effect('cuts a vowel pair the count sounds apart where the page does', () =>
+    Effect.sync(() => {
+      expect(
+        cuts('beyond royal joyous Israel science Messiah relying undying loyal voyage Deity'),
+      ).toEqual([
+        'be-yond',
+        'roy-al',
+        'joy-ous',
+        'Is-ra-el',
+        'sci-ence',
+        'Mes-si-ah',
+        're-ly-ing',
+        'un-dy-ing',
+        'loy-al',
+        'voy-age',
+        'De-i-ty',
+      ]);
+    }),
+  );
+
+  it.effect(
+    'cuts every word of the text whose count needs a sounded pair into that many pieces',
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const text = yield* fs.readFileString(
+          new URL('../data/source-text.json', import.meta.url).pathname,
+        );
+        const groups = (word: string) => {
+          const letters = word.toLowerCase();
+          const found = letters.match(/[aeiouy]+/g)?.length ?? 0;
+          return found > 1 && /[^aeiouy]e$/.test(letters) && !/[^aeiouy]le$/.test(letters)
+            ? found - 1
+            : found;
+        };
+        const words = [...new Set(text.replace(/\\[nrt]/g, ' ').match(/[A-Za-z]+/g) ?? [])].filter(
+          (word) => /ia|ie|ae|ei|[aeiou]y[aeiou]|yi/i.test(word),
+        );
+        const short = words.flatMap((word) => {
+          const count = Math.max(1, ...Syllables.sungCounts(word));
+          const pieces = Syllables.split(word, count);
+          const whole = pieces.join('') === word && pieces.every((p) => /[aeiouy]/i.test(p));
+          return count > groups(word) && (pieces.length !== count || !whole)
+            ? [`${word} ${count}: ${pieces.join('-')}`]
+            : [];
+        });
+        expect(words.length).toBeGreaterThan(100);
+        expect(short).toEqual([]);
+      }).pipe(Effect.provide(BunServices.layer)),
+  );
+
   it.effect('keeps an "-ed" the text does not mark with its word, and cuts one it marks', () =>
     Effect.sync(() => {
       expect(cuts('That saved a wretch')).toEqual(['That', 'saved', 'a', 'wretch']);
