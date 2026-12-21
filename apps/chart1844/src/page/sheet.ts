@@ -124,7 +124,7 @@ export const hitAt = <B extends Boxed>(
   boxes: ReadonlyArray<B>,
   x: number,
   y: number,
-): Option.Option<B> => Arr.findFirst(tapOrder(boxes), (box) => contains(box.rect, x, y));
+): Option.Option<B> => Arr.head(tapOrder(boxes.filter((box) => contains(box.rect, x, y))));
 
 /** The point of `rect` nearest its centre that a tap takes to it, if any; `boxes` are all those on the table. */
 export const freePoint = <B extends Boxed>(
