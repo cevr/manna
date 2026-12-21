@@ -36,14 +36,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Bessus was the Persian satrap of Bactria and Nabarzanes a high officer of Darius III. After Gaugamela they seized the fleeing king and, as Alexander closed in, in 330 BC stabbed him and left him dying. Bessus proclaimed himself king as Artaxerxes V, but he was handed over to Alexander in 329 BC and put to death; Nabarzanes surrendered and was pardoned.',
     references: [
       {
-        title: 'Wikipedia, Bessus',
-        url: 'https://en.wikipedia.org/wiki/Bessus',
+        title: 'Bessus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Bessus',
         read: '2026-12-21',
+        note: 'Backs the context of Bessus and Nabarzanes, 330 BC–329 BC.',
       },
       {
-        title: 'Wikipedia, Nabarzanes',
-        url: 'https://en.wikipedia.org/wiki/Nabarzanes',
+        title: 'Nabarzanes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nabarzanes',
         read: '2026-12-21',
+        note: 'Backs the context of Bessus and Nabarzanes, 330 BC–329 BC.',
       },
     ],
     differs: [],
@@ -95,9 +97,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'In 327 BC Alexander crossed the Hindu Kush into the Indus valley, and in 326 he defeated King Porus at the Hydaspes river. When he wanted to press on to the Ganges, his exhausted army mutinied at the Hyphasis and he turned back. He sailed down the Indus and led part of the army home through the Gedrosian desert, where many died, reaching Persia in 324 BC.',
     references: [
       {
-        title: 'Wikipedia, Indian campaign of Alexander the Great',
-        url: 'https://en.wikipedia.org/wiki/Indian_campaign_of_Alexander_the_Great',
+        title: 'Indian campaign of Alexander the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Indian_campaign_of_Alexander_the_Great',
         read: '2026-12-21',
+        note: "Backs the context of Alexander's campaign in India, 327 BC–325 BC.",
       },
     ],
     differs: [],
@@ -149,14 +152,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Roxana was a Bactrian noblewoman whom Alexander married in 327 BC. Her son, Alexander IV, was born after his father's death in 323 and named joint king with Alexander's half-brother Philip Arrhidaeus, but the generals ruled. Cassander held mother and son captive in Macedon and had both murdered about 310 BC, ending the house of Alexander.",
     references: [
       {
-        title: 'Wikipedia, Roxana',
-        url: 'https://en.wikipedia.org/wiki/Roxana',
+        title: 'Roxana',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roxana',
         read: '2026-12-21',
+        note: 'Backs the context of Roxana and Alexander IV, 327 BC–310 BC.',
       },
       {
-        title: 'Wikipedia, Alexander IV of Macedon',
-        url: 'https://en.wikipedia.org/wiki/Alexander_IV_of_Macedon',
+        title: 'Alexander IV of Macedon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Alexander_IV_of_Macedon',
         read: '2026-12-21',
+        note: 'Backs the context of Roxana and Alexander IV, 327 BC–310 BC.',
       },
     ],
     differs: [],
@@ -205,9 +210,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Alexander died in Nebuchadnezzar's old palace at Babylon on 10 or 11 June 323 BC, after a fever of some days that followed heavy drinking at a banquet. Ancient writers suspected poison, and modern ones suggest malaria or typhoid. He left a half-brother of weak mind and an unborn son, and his generals divided the rule, beginning forty years of wars among the successors.",
     references: [
       {
-        title: 'Wikipedia, Death of Alexander the Great',
-        url: 'https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great',
+        title: 'Death of Alexander the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Death_of_Alexander_the_Great',
         read: '2026-12-21',
+        note: "Backs the context of Alexander's death at Babylon, 323 BC.",
       },
     ],
     differs: [],
@@ -573,22 +579,26 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "After Alexander's death in 323 BC his generals, the Diadochi, fought for his empire for over twenty years. At Ipsus in Phrygia in 301 BC Seleucus, Lysimachus and Cassander defeated Antigonus, who died there, and his lands were shared out. The empire was then held in four main parts: Cassander had Macedon and Greece, Lysimachus Thrace and much of Asia Minor, Seleucus Syria and the East, and Ptolemy Egypt. Within twenty years Lysimachus's kingdom was absorbed, leaving three great Hellenistic monarchies.",
     references: [
       {
-        title: 'Wikipedia, Diadochi',
-        url: 'https://en.wikipedia.org/wiki/Diadochi',
+        title: 'Diadochi',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Diadochi',
         read: '2026-12-21',
+        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
       },
       {
-        title: 'Wikipedia, Battle of Ipsus',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Ipsus',
+        title: 'Battle of Ipsus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Ipsus',
         read: '2026-12-21',
+        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of Ipsus',
-        url: 'https://www.britannica.com/event/Battle-of-Ipsus',
+        title: 'Battle of Ipsus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Ipsus',
         read: '2026-12-21',
+        note: "Backs the context of The division of Alexander's empire (Ipsus), 323 BC–301 BC.",
       },
     ],
     differs: [],
+    landmark: 'four-kingdoms-301',
   },
   {
     id: 'philip-arrhidaeus',
@@ -624,9 +634,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Philip Arrhidaeus was a half-brother of Alexander the Great, said to be of weak mind, whom the Macedonian army proclaimed king after Alexander's death in 323 BC, jointly with the infant Alexander IV. The regents and generals governed in their names while they fought each other. In 317 BC Olympias, Alexander's mother, had him put to death.",
     references: [
       {
-        title: 'Wikipedia, Philip III of Macedon',
-        url: 'https://en.wikipedia.org/wiki/Philip_III_of_Macedon',
+        title: 'Philip III of Macedon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Philip_III_of_Macedon',
         read: '2026-12-21',
+        note: 'Backs the context of Philip III Arrhidaeus, 323 BC–317 BC.',
       },
     ],
     differs: [],
@@ -731,14 +742,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "The Seleucid kingdom was founded by Seleucus I, who won Babylon in 312 BC and later most of Alexander's Asian conquests, ruling from Antioch in Syria. It fought the Ptolemies of Egypt in six Syrian Wars for Palestine, which it finally won in 200 BC. Defeated by Rome in 190 BC and losing its eastern provinces to the Parthians, it shrank to Syria and was annexed by Pompey in 63 BC. Smith reads its kings as the king of the north of Daniel 11.",
     references: [
       {
-        title: 'Wikipedia, Seleucid Empire',
-        url: 'https://en.wikipedia.org/wiki/Seleucid_Empire',
+        title: 'Seleucid Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucid_Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucid kingdom, 312 BC–63 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Seleucid kingdom',
-        url: 'https://www.britannica.com/place/Seleucid-kingdom',
+        title: 'Seleucid kingdom',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Seleucid-kingdom',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucid kingdom, 312 BC–63 BC.',
       },
     ],
     differs: [],
@@ -842,14 +855,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "The Ptolemaic kingdom was the Macedonian dynasty that ruled Egypt from Ptolemy I's coronation in 305 BC to Cleopatra's death in 30 BC, with Alexandria, its Library and Museum, as the Greek capital. The kings, all named Ptolemy, often married their sisters and took the place of the pharaohs. For a century they held Palestine, which they lost to the Seleucids in 200 BC; from then on they leaned more and more on Rome. Smith reads them as the king of the south of Daniel 11.",
     references: [
       {
-        title: 'Wikipedia, Ptolemaic Kingdom',
-        url: 'https://en.wikipedia.org/wiki/Ptolemaic_Kingdom',
+        title: 'Ptolemaic Kingdom',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemaic_Kingdom',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemaic kingdom of Egypt, 305 BC–30 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Ptolemaic dynasty',
-        url: 'https://www.britannica.com/topic/Ptolemaic-dynasty',
+        title: 'Ptolemaic dynasty',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Ptolemaic-dynasty',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemaic kingdom of Egypt, 305 BC–30 BC.',
       },
     ],
     differs: [],
@@ -901,14 +916,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Ptolemy, son of Lagus, a Macedonian general and friend of Alexander, took Egypt as his share after Alexander's death and seized Alexander's body for burial there. He made himself king in 305 BC and founded the dynasty that ruled Egypt for three centuries, with Alexandria as its capital, where he began the Museum and the Library. He held Palestine and Coele-Syria against his rivals. In Smith's reading he is the first king of the south of Daniel 11.",
     references: [
       {
-        title: 'Wikipedia, Ptolemy I Soter',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_I_Soter',
+        title: 'Ptolemy I Soter',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_I_Soter',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy I Soter, 305 BC–282 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Ptolemy I Soter',
-        url: 'https://www.britannica.com/biography/Ptolemy-I-Soter',
+        title: 'Ptolemy I Soter',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Ptolemy-I-Soter',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy I Soter, 305 BC–282 BC.',
       },
     ],
     differs: [],
@@ -1085,14 +1102,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Seleucus was one of Alexander's officers who after his death won Babylon in 312 BC, the start of the Seleucid era used for centuries in the East. He took the eastern provinces as far as India, helped defeat Antigonus at Ipsus in 301 BC, and founded Antioch in Syria and Seleucia on the Tigris. His Seleucid kingdom, the king of the north of Daniel 11 in Smith's reading, was the largest of the successor states. He was murdered in 281 BC by Ptolemy Ceraunus.",
     references: [
       {
-        title: 'Wikipedia, Seleucus I Nicator',
-        url: 'https://en.wikipedia.org/wiki/Seleucus_I_Nicator',
+        title: 'Seleucus I Nicator',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_I_Nicator',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucus I Nicator, 305 BC–281 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Seleucus I Nicator',
-        url: 'https://www.britannica.com/biography/Seleucus-I-Nicator',
+        title: 'Seleucus I Nicator',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Seleucus-I-Nicator',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucus I Nicator, 305 BC–281 BC.',
       },
     ],
     differs: [],
@@ -1170,9 +1189,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Laodice was the first wife of Antiochus II, put aside when he married Berenice of Egypt. When Antiochus died in 246 BC, apparently at her hands, she had Berenice and her infant son killed at Antioch so that her own son Seleucus II would reign. The murders brought Berenice's brother Ptolemy III into Syria with an army.",
     references: [
       {
-        title: 'Wikipedia, Laodice I',
-        url: 'https://en.wikipedia.org/wiki/Laodice_I',
+        title: 'Laodice I',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Laodice_I',
         read: '2026-12-21',
+        note: 'Backs the context of Laodice I, c. 285 BC–236 BC.',
       },
     ],
     differs: [],
@@ -1224,24 +1244,28 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "The Ptolemies made Alexandria the learned capital of the Greek world: Ptolemy I or his son Ptolemy II Philadelphus founded the Museum and its great library, which gathered hundreds of thousands of scrolls. The city's Jewish community, writing in Greek, produced the Septuagint, and the Jewish philosopher Philo explained the Scriptures as allegories of Greek philosophy. Christian teachers there, Clement and Origen, followed his method in the catechetical school of the second and third centuries. Much of the library was lost in fires and wars, from Caesar's siege of 48 BC to the destruction of the Serapeum in 391.",
     references: [
       {
-        title: 'Wikipedia, Library of Alexandria',
-        url: 'https://en.wikipedia.org/wiki/Library_of_Alexandria',
+        title: 'Library of Alexandria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Library_of_Alexandria',
         read: '2026-12-21',
+        note: 'Backs the context of The library of Alexandria, c. 285 BC–391 AD.',
       },
       {
-        title: 'Wikipedia, Catechetical School of Alexandria',
-        url: 'https://en.wikipedia.org/wiki/Catechetical_School_of_Alexandria',
+        title: 'Catechetical School of Alexandria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Catechetical_School_of_Alexandria',
         read: '2026-12-21',
+        note: 'Backs the context of The library of Alexandria, c. 285 BC–391 AD.',
       },
       {
-        title: 'Wikipedia, Philo',
-        url: 'https://en.wikipedia.org/wiki/Philo',
+        title: 'Philo',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Philo',
         read: '2026-12-21',
+        note: 'Backs the context of The library of Alexandria, c. 285 BC–391 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Library of Alexandria',
-        url: 'https://www.britannica.com/topic/Library-of-Alexandria',
+        title: 'Library of Alexandria',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Library-of-Alexandria',
         read: '2026-12-21',
+        note: 'Backs the context of The library of Alexandria, c. 285 BC–391 AD.',
       },
     ],
     differs: [],
@@ -1332,14 +1356,17 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Ptolemy II, son of Ptolemy I, ruled Egypt at the height of its Hellenistic wealth, enlarging the Library and Museum of Alexandria and building the Pharos lighthouse. He fought the Seleucids in the first two Syrian Wars. To end the second he gave his daughter Berenice in marriage to Antiochus II about 252 BC, with a great dowry. Tradition credits him with ordering the Greek translation of the Law, the beginning of the Septuagint.',
     references: [
       {
-        title: 'Wikipedia, Ptolemy II Philadelphus',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_II_Philadelphus',
+        title: 'Ptolemy II Philadelphus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_II_Philadelphus',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy II Philadelphus, 283 BC–246 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Ptolemy II Philadelphus',
-        url: 'https://www.britannica.com/biography/Ptolemy-II-Philadelphus',
+        title: 'Ptolemy II Philadelphus',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Ptolemy-II-Philadelphus',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy II Philadelphus, 283 BC–246 BC.',
       },
     ],
     differs: [],
@@ -1378,14 +1405,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Antiochus I, son of Seleucus I, ruled the Seleucid kingdom from his father's murder in 281 BC. He won the name Soter, saviour, by defeating the Gauls, or Galatians, who had invaded Asia Minor, in the so-called Elephant Battle about 275 BC, and fought the First Syrian War against Ptolemy II. He died in 261 BC; later tradition, which some modern writers follow, says he fell in battle with the Gauls.",
     references: [
       {
-        title: 'Wikipedia, Antiochus I Soter',
-        url: 'https://en.wikipedia.org/wiki/Antiochus_I_Soter',
+        title: 'Antiochus I Soter',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_I_Soter',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus I Soter, 281 BC–261 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Antiochus I Soter',
-        url: 'https://www.britannica.com/biography/Antiochus-I-Soter',
+        title: 'Antiochus I Soter',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-I-Soter',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus I Soter, 281 BC–261 BC.',
       },
     ],
     differs: [],
@@ -1463,9 +1492,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Berenice, daughter of Ptolemy II, was married to the Seleucid king Antiochus II about 252 BC to seal a peace, and was called Phernophorus, the dowry-bringer, for her great dowry. After her husband's death in 246 BC she and her young son were murdered at Antioch by agents of Laodice, the wife he had divorced, before her brother Ptolemy III could reach her. Ptolemy III avenged her by invading the Seleucid kingdom in the Third Syrian War and marching as far as the Euphrates.",
     references: [
       {
-        title: 'Wikipedia, Berenice Phernophorus',
-        url: 'https://en.wikipedia.org/wiki/Berenice_Phernophorus',
+        title: 'Berenice Phernophorus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Berenice_Phernophorus',
         read: '2026-12-21',
+        note: 'Backs the context of Berenice Phernophorus, c. 280 BC–246 BC.',
       },
     ],
     differs: [],
@@ -1543,19 +1573,22 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Carthage, a Phoenician city in today's Tunisia, ruled the western Mediterranean's trade and fought Rome in three Punic wars. In the second, Hannibal crossed the Alps and won great victories in Italy, but Rome outlasted him and won at Zama in 202 BC. In the third, Rome besieged Carthage and razed it in 146 BC, the same year it destroyed Corinth. Rome founded a new Carthage on the site a century later, which the Vandals took in 439.",
     references: [
       {
-        title: 'Wikipedia, Punic Wars',
-        url: 'https://en.wikipedia.org/wiki/Punic_Wars',
+        title: 'Punic Wars',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Punic_Wars',
         read: '2026-12-21',
+        note: 'Backs the context of Carthage and the Punic wars, 264 BC–146 BC.',
       },
       {
-        title: 'Wikipedia, Ancient Carthage',
-        url: 'https://en.wikipedia.org/wiki/Ancient_Carthage',
+        title: 'Ancient Carthage',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ancient_Carthage',
         read: '2026-12-21',
+        note: 'Backs the context of Carthage and the Punic wars, 264 BC–146 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Punic Wars',
-        url: 'https://www.britannica.com/event/Punic-Wars',
+        title: 'Punic Wars',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Punic-Wars',
         read: '2026-12-21',
+        note: 'Backs the context of Carthage and the Punic wars, 264 BC–146 BC.',
       },
     ],
     differs: [],
@@ -1620,9 +1653,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Antiochus II, called Theos (god), was a Seleucid king who fought Ptolemy II in the Second Syrian War. The peace was sealed by his marriage to Ptolemy's daughter Berenice about 252 BC, for which he put away his first wife Laodice. He later went back to Laodice and died at Ephesus in 246 BC, it was said poisoned by her, setting off a war over the succession.",
     references: [
       {
-        title: 'Wikipedia, Antiochus II Theos',
-        url: 'https://en.wikipedia.org/wiki/Antiochus_II_Theos',
+        title: 'Antiochus II Theos',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_II_Theos',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus II Theos, 261 BC–246 BC.',
       },
     ],
     differs: [],
@@ -1839,14 +1873,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'The Septuagint is the old Greek translation of the Hebrew Scriptures, made in Alexandria for the Greek-speaking Jews of Egypt. Legend in the Letter of Aristeas says seventy-two elders translated the Law for Ptolemy II Philadelphus; the Pentateuch was done in the third century BC and the rest over the next century or two. It was the Bible of the early church, and its Daniel and Esther carry additions not in the Hebrew.',
     references: [
       {
-        title: 'Wikipedia, Septuagint',
-        url: 'https://en.wikipedia.org/wiki/Septuagint',
+        title: 'Septuagint',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Septuagint',
         read: '2026-12-21',
+        note: 'Backs the context of The Septuagint, c. 250 BC–100 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Septuagint',
-        url: 'https://www.britannica.com/topic/Septuagint',
+        title: 'Septuagint',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Septuagint',
         read: '2026-12-21',
+        note: 'Backs the context of The Septuagint, c. 250 BC–100 BC.',
       },
     ],
     differs: [],
@@ -1898,14 +1934,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "The Parthians were an Iranian people who broke away from the Seleucid kingdom about 247 BC and under the Arsacid kings built an empire from the Euphrates to the Indus. Their mounted archers destroyed Crassus's Roman army at Carrhae in 53 BC, and they stood as Rome's great rival in the East for nearly three centuries. They were overthrown in AD 224 by the Persian Sasanians.",
     references: [
       {
-        title: 'Wikipedia, Parthian Empire',
-        url: 'https://en.wikipedia.org/wiki/Parthian_Empire',
+        title: 'Parthian Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Parthian_Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Parthians, 247 BC–224 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Parthia',
-        url: 'https://www.britannica.com/place/Parthia',
+        title: 'Parthia',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Parthia',
         read: '2026-12-21',
+        note: 'Backs the context of Parthians, 247 BC–224 AD.',
       },
     ],
     differs: [],
@@ -1970,14 +2008,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Ptolemy III, called Euergetes (benefactor), came to the throne of Egypt in 246 BC and at once invaded the Seleucid kingdom to avenge his sister Berenice, the Third Syrian War. He marched as far as Babylon and brought back great plunder, including, an inscription says, Egyptian gods the Persians had carried away, which earned his title. A revolt in Egypt called him home, and peace came in 241 BC.',
     references: [
       {
-        title: 'Wikipedia, Ptolemy III Euergetes',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_III_Euergetes',
+        title: 'Ptolemy III Euergetes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_III_Euergetes',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy III Euergetes, 246 BC–222 BC.',
       },
       {
-        title: 'Wikipedia, Third Syrian War',
-        url: 'https://en.wikipedia.org/wiki/Third_Syrian_War',
+        title: 'Third Syrian War',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Third_Syrian_War',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy III Euergetes, 246 BC–222 BC.',
       },
     ],
     differs: [],
@@ -2068,9 +2108,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Seleucus II, son of Antiochus II and Laodice, came to the throne in 246 BC amid the Third Syrian War, losing much of his kingdom to Ptolemy III; a fleet he sent was wrecked in a storm. He then fought a war with his own brother Antiochus Hierax, and the Parthians and Bactrians broke away. He died after a fall from his horse in 225 BC.',
     references: [
       {
-        title: 'Wikipedia, Seleucus II Callinicus',
-        url: 'https://en.wikipedia.org/wiki/Seleucus_II_Callinicus',
+        title: 'Seleucus II Callinicus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_II_Callinicus',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucus II Callinicus, 246 BC–225 BC.',
       },
     ],
     differs: [],
@@ -2135,9 +2176,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Attalus I made Pergamum in northwest Asia Minor a kingdom after defeating the invading Galatians, and was Rome's ally against Philip V of Macedon and against the Seleucids. His successors kept the alliance, and Attalus III left the kingdom to Rome in his will in 133 BC, when it became the province of Asia. Pergamum under the Attalids was famed for its library and for the Great Altar of Zeus.",
     references: [
       {
-        title: 'Wikipedia, Attalus I',
-        url: 'https://en.wikipedia.org/wiki/Attalus_I',
+        title: 'Attalus I',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Attalus_I',
         read: '2026-12-21',
+        note: 'Backs the context of Attalus of Pergamum, 241 BC–197 BC.',
       },
     ],
     differs: [],
@@ -2176,9 +2218,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Seleucus III, called Ceraunus (thunderbolt), elder son of Seleucus II, reigned only three years. Campaigning in Asia Minor against Attalus of Pergamum, he was murdered by his officers in 223 BC, and his younger brother Antiochus III succeeded. His brief reign left the Seleucid realm weakened, and his cousin Achaeus soon set himself up as king in Asia Minor.',
     references: [
       {
-        title: 'Wikipedia, Seleucus III Ceraunus',
-        url: 'https://en.wikipedia.org/wiki/Seleucus_III_Ceraunus',
+        title: 'Seleucus III Ceraunus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_III_Ceraunus',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucus III Ceraunus, 225 BC–223 BC.',
       },
     ],
     differs: [],
@@ -2289,14 +2332,17 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Antiochus III restored the Seleucid kingdom, winning back the eastern provinces in a long campaign to Bactria and India. Defeated by Ptolemy IV at Raphia in 217 BC, he beat the Egyptians at Panium in 200 and took Palestine for good. Invading Greece, he was driven out by Rome at Thermopylae in 191 and crushed at Magnesia in 190 BC; the Peace of Apamea cost him Asia Minor and a huge indemnity. He was killed in 187 robbing a temple in Elymais to pay it.',
     references: [
       {
-        title: 'Wikipedia, Antiochus III the Great',
-        url: 'https://en.wikipedia.org/wiki/Antiochus_III_the_Great',
+        title: 'Antiochus III the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_III_the_Great',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Antiochus III the Great',
-        url: 'https://www.britannica.com/biography/Antiochus-III-the-Great',
+        title: 'Antiochus III the Great',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-III-the-Great',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus III the Great, 222 BC–187 BC.',
       },
     ],
     differs: [],
@@ -2387,14 +2433,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Philip V, king of Macedon, allied with Hannibal against Rome in 215 BC and, about 202, made a pact with Antiochus III to divide the lands of the boy king Ptolemy V. Rome made war on him and defeated him at Cynoscephalae in 197 BC, freeing the Greek cities from Macedon. He was the father of Perseus, the last king, defeated at Pydna.',
     references: [
       {
-        title: 'Wikipedia, Philip V of Macedon',
-        url: 'https://en.wikipedia.org/wiki/Philip_V_of_Macedon',
+        title: 'Philip V of Macedon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Philip_V_of_Macedon',
         read: '2026-12-21',
+        note: 'Backs the context of Philip V of Macedon, 221 BC–179 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Philip V',
-        url: 'https://www.britannica.com/biography/Philip-V',
+        title: 'Philip V',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Philip-V',
         read: '2026-12-21',
+        note: 'Backs the context of Philip V of Macedon, 221 BC–179 BC.',
       },
     ],
     differs: [],
@@ -2500,14 +2548,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Ptolemy IV Philopator was a weak king of Egypt dominated by his ministers Sosibius and Agathocles. His army, strengthened by native Egyptians, defeated Antiochus III at Raphia near Gaza in 217 BC, one of the great battles of the age. Ancient writers, followed by 3 Maccabees, tell that he then tried to enter the Jerusalem temple. His reign closed in luxury and native revolts, and he died in 204 BC.',
     references: [
       {
-        title: 'Wikipedia, Ptolemy IV Philopator',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_IV_Philopator',
+        title: 'Ptolemy IV Philopator',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_IV_Philopator',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy IV Philopator, 221 BC–204 BC.',
       },
       {
-        title: 'Wikipedia, Battle of Raphia',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Raphia',
+        title: 'Battle of Raphia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Raphia',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy IV Philopator, 221 BC–204 BC.',
       },
     ],
     differs: [],
@@ -2546,9 +2596,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Agathocles was a courtier of Ptolemy IV who, with his sister Agathoclea, the king's mistress, ruled through him. At the king's death in 204 BC they hid it, had the queen murdered and made themselves regents for the child Ptolemy V. The Alexandrian mob rose in 203 BC and tore them to pieces.",
     references: [
       {
-        title: 'Wikipedia, Agathocles (Egyptian courtier)',
-        url: 'https://en.wikipedia.org/wiki/Agathocles_(Egyptian_courtier)',
+        title: 'Agathocles (Egyptian courtier)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Agathocles_(Egyptian_courtier)',
         read: '2026-12-21',
+        note: 'Backs the context of Agathocles, minister of Egypt, 205 BC–203 BC.',
       },
     ],
     differs: [],
@@ -2613,9 +2664,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Ptolemy V came to the throne of Egypt at about five years old in 204 BC, and his reign began with palace murders and revolts. Antiochus III and Philip V of Macedon agreed to divide his overseas lands, and Antiochus took Palestine in 200 BC. Egypt appealed to Rome, which set itself up as the boy's guardian; Antiochus married his daughter Cleopatra to him in 193. The Rosetta Stone records a decree of his coronation in 196 BC.",
     references: [
       {
-        title: 'Wikipedia, Ptolemy V Epiphanes',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_V_Epiphanes',
+        title: 'Ptolemy V Epiphanes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_V_Epiphanes',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy V Epiphanes, 204 BC–180 BC.',
       },
     ],
     differs: [],
@@ -2654,9 +2706,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Aristomenes was an Acarnanian in Egyptian service who became chief minister for the young Ptolemy V after the fall of Agathocles. He governed well for some years and put down conspiracies, among them that of Scopas, but was forced to drink poison about 192 BC when the king grew tired of his counsel. The Greek historian Polybius, the chief source for his career, praised his early government of Egypt.',
     references: [
       {
-        title: 'Wikipedia, Aristomenes of Acarnania',
-        url: 'https://en.wikipedia.org/wiki/Aristomenes_of_Acarnania',
+        title: 'Aristomenes of Acarnania',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aristomenes_of_Acarnania',
         read: '2026-12-21',
+        note: 'Backs the context of Aristomenes of Egypt, 202 BC–192 BC.',
       },
     ],
     differs: [],
@@ -2717,14 +2770,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Scopas was an Aetolian general in Egyptian service who recovered Judea for Ptolemy V in 201 BC. In 200 BC Antiochus III routed him at Panium, near the sources of the Jordan, and besieged him in Sidon, where famine forced him to surrender. Palestine passed from the Ptolemies to the Seleucids, and the Jews welcomed Antiochus.',
     references: [
       {
-        title: 'Wikipedia, Battle of Panium',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Panium',
+        title: 'Battle of Panium',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Panium',
         read: '2026-12-21',
+        note: 'Backs the context of Scopas and the battle of Panium, 200 BC.',
       },
       {
-        title: 'Wikipedia, Scopas of Aetolia',
-        url: 'https://en.wikipedia.org/wiki/Scopas_of_Aetolia',
+        title: 'Scopas of Aetolia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Scopas_of_Aetolia',
         read: '2026-12-21',
+        note: 'Backs the context of Scopas and the battle of Panium, 200 BC.',
       },
     ],
     differs: [],
@@ -2770,14 +2825,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'At Magnesia in western Asia Minor, late in 190 BC, the Roman army under Lucius Cornelius Scipio, with his brother Africanus and King Eumenes of Pergamum, routed the far larger army of Antiochus III. By the Peace of Apamea in 188 BC Antiochus gave up all Asia Minor beyond the Taurus, his elephants and fleet, paid fifteen thousand talents, and gave hostages, among them his son, later Antiochus IV. Scipio took the name Asiaticus.',
     references: [
       {
-        title: 'Wikipedia, Battle of Magnesia',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Magnesia',
+        title: 'Battle of Magnesia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Magnesia',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Magnesia and Peace of Apamea, 190 BC–188 BC.',
       },
       {
-        title: 'Wikipedia, Treaty of Apamea',
-        url: 'https://en.wikipedia.org/wiki/Treaty_of_Apamea',
+        title: 'Treaty of Apamea',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Treaty_of_Apamea',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Magnesia and Peace of Apamea, 190 BC–188 BC.',
       },
     ],
     differs: [],
@@ -2855,14 +2912,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Seleucus IV, son of Antiochus III, inherited a kingdom burdened by the tribute owed to Rome under the Peace of Apamea. 2 Maccabees tells that he sent his minister Heliodorus to seize the treasure of the Jerusalem temple and that Heliodorus was driven off by a vision. Heliodorus murdered him in 175 BC, and his brother Antiochus IV took the throne.',
     references: [
       {
-        title: 'Wikipedia, Seleucus IV Philopator',
-        url: 'https://en.wikipedia.org/wiki/Seleucus_IV_Philopator',
+        title: 'Seleucus IV Philopator',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Seleucus_IV_Philopator',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucus IV Philopator and Heliodorus, 187 BC–175 BC.',
       },
       {
-        title: 'Wikipedia, Heliodorus (minister)',
-        url: 'https://en.wikipedia.org/wiki/Heliodorus_(minister)',
+        title: 'Heliodorus (minister)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Heliodorus_(minister)',
         read: '2026-12-21',
+        note: 'Backs the context of Seleucus IV Philopator and Heliodorus, 187 BC–175 BC.',
       },
     ],
     differs: [],
@@ -2940,14 +2999,17 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Antiochus IV, a Seleucid king called Epiphanes (god manifest) and nicknamed Epimanes (the madman), invaded Egypt in 169 and 168 BC; the second time a Roman envoy, Popillius Laenas, drew a circle round him in the sand and made him promise to withdraw. In 167 BC he plundered the Jerusalem temple, set up the worship of Zeus in it and forbade the Jewish law, provoking the Maccabean revolt. He died on campaign in Persia in 164 BC. Many interpreters read him as the little horn of Daniel 8, a reading Smith rejects.',
     references: [
       {
-        title: 'Wikipedia, Antiochus IV Epiphanes',
-        url: 'https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes',
+        title: 'Antiochus IV Epiphanes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus IV Epiphanes, 175 BC–164 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Antiochus IV Epiphanes',
-        url: 'https://www.britannica.com/biography/Antiochus-IV-Epiphanes',
+        title: 'Antiochus IV Epiphanes',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Antiochus-IV-Epiphanes',
         read: '2026-12-21',
+        note: 'Backs the context of Antiochus IV Epiphanes, 175 BC–164 BC.',
       },
     ],
     differs: [],
@@ -2999,19 +3061,22 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "When Antiochus IV came to the throne in 175 BC, Jason, brother of the high priest Onias III, bought the high priesthood from him with a large sum and leave to make Jerusalem a Greek city, with a gymnasium where young priests exercised in Greek fashion. Three years later Menelaus outbid him, and Onias was murdered. The struggle between the Hellenizers and loyal Jews led to Antiochus's attack on Jerusalem and the temple and so to the Maccabean revolt, as told in 2 Maccabees.",
     references: [
       {
-        title: 'Wikipedia, Jason (high priest)',
-        url: 'https://en.wikipedia.org/wiki/Jason_(high_priest)',
+        title: 'Jason (high priest)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Jason_(high_priest)',
         read: '2026-12-21',
+        note: 'Backs the context of Jason and the Hellenizing high priests, 175 BC–164 BC.',
       },
       {
-        title: 'Wikipedia, Onias III',
-        url: 'https://en.wikipedia.org/wiki/Onias_III',
+        title: 'Onias III',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Onias_III',
         read: '2026-12-21',
+        note: 'Backs the context of Jason and the Hellenizing high priests, 175 BC–164 BC.',
       },
       {
-        title: 'Wikipedia, Menelaus (High Priest)',
-        url: 'https://en.wikipedia.org/wiki/Menelaus_(High_Priest)',
+        title: 'Menelaus (High Priest)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Menelaus_(High_Priest)',
         read: '2026-12-21',
+        note: 'Backs the context of Jason and the Hellenizing high priests, 175 BC–164 BC.',
       },
     ],
     differs: [],
@@ -3054,14 +3119,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "At Pydna in northern Greece, on 22 June 168 BC, the Roman army of Lucius Aemilius Paullus destroyed the Macedonian phalanx of King Perseus. Perseus was captured and paraded in Rome, and the Antigonid kingdom of Macedon was broken into four republics, made a Roman province in 146 BC. The battle showed the Roman legion's superiority over the phalanx and left Rome the arbiter of the Greek East.",
     references: [
       {
-        title: 'Wikipedia, Battle of Pydna',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Pydna',
+        title: 'Battle of Pydna',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Pydna',
         read: '2026-12-21',
+        note: 'Backs the context of Rome conquers Macedon (Pydna), 168 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of Pydna',
-        url: 'https://www.britannica.com/event/Battle-of-Pydna',
+        title: 'Battle of Pydna',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Pydna',
         read: '2026-12-21',
+        note: 'Backs the context of Rome conquers Macedon (Pydna), 168 BC.',
       },
     ],
     differs: [],
@@ -3155,14 +3222,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "In 167 BC the priest Mattathias and his sons began a revolt against Antiochus IV's suppression of Judaism. His son Judas Maccabeus defeated several Seleucid armies, retook Jerusalem and rededicated the temple in December 164 BC, the feast of Hanukkah. Judas was killed in 160 BC, but his brothers carried on and the family, the Hasmoneans, ruled Judea as high priests and kings until Rome came in 63 BC.",
     references: [
       {
-        title: 'Wikipedia, Maccabean Revolt',
-        url: 'https://en.wikipedia.org/wiki/Maccabean_Revolt',
+        title: 'Maccabean Revolt',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Maccabean_Revolt',
         read: '2026-12-21',
+        note: 'Backs the context of The Maccabean revolt, 167 BC–160 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Maccabean revolt',
-        url: 'https://www.britannica.com/event/Maccabean-revolt',
+        title: 'Maccabean revolt',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Maccabean-revolt',
         read: '2026-12-21',
+        note: 'Backs the context of The Maccabean revolt, 167 BC–160 BC.',
       },
     ],
     differs: [],
@@ -3309,14 +3378,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "In 161 BC Judas Maccabeus sent envoys to Rome, and the senate made a treaty of friendship and alliance with the Jewish nation, recorded in 1 Maccabees 8 and Josephus. Rome was then extending its influence in the East by backing the enemies of the Seleucid and Macedonian kings. The treaty gave the Jews little help at the time, as Judas fell in battle soon after, but it was renewed by his brothers and drew Judea into Rome's sphere a century before Pompey took Jerusalem.",
     references: [
       {
-        title: 'Wikipedia, Roman–Jewish treaty (161 BC)',
-        url: 'https://en.wikipedia.org/wiki/Roman%E2%80%93Jewish_treaty_(161_BC)',
+        title: 'Roman–Jewish treaty (161 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roman%E2%80%93Jewish_treaty_(161_BC)',
         read: '2026-12-21',
+        note: 'Backs the context of The league of the Jews with Rome, 161 BC.',
       },
       {
-        title: 'Wikipedia, Judas Maccabeus',
-        url: 'https://en.wikipedia.org/wiki/Judas_Maccabeus',
+        title: 'Judas Maccabeus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Judas_Maccabeus',
         read: '2026-12-21',
+        note: 'Backs the context of The league of the Jews with Rome, 161 BC.',
       },
     ],
     differs: [
@@ -3401,14 +3472,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Mithridates VI, king of Pontus on the Black Sea, was Rome's most stubborn enemy in the East, massacring the Romans of Asia in 88 BC and fighting three wars until Pompey defeated him; he died in 63 BC. His son Pharnaces II tried to win back the kingdom during Rome's civil war, but Julius Caesar crushed him at Zela in 47 BC in a five-day campaign, reported to Rome in three words, veni, vidi, vici. His wars and Rome's answer to them brought Asia Minor and Syria firmly under Roman rule.",
     references: [
       {
-        title: 'Wikipedia, Mithridates VI Eupator',
-        url: 'https://en.wikipedia.org/wiki/Mithridates_VI_Eupator',
+        title: 'Mithridates VI Eupator',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Mithridates_VI_Eupator',
         read: '2026-12-21',
+        note: 'Backs the context of Mithridates VI of Pontus, 120 BC–63 BC.',
       },
       {
-        title: 'Wikipedia, Battle of Zela',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Zela',
+        title: 'Battle of Zela',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Zela',
         read: '2026-12-21',
+        note: 'Backs the context of Mithridates VI of Pontus, 120 BC–63 BC.',
       },
     ],
     differs: [],
@@ -3519,19 +3592,22 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Gnaeus Pompeius, Pompey the Great, cleared the Mediterranean of pirates in 67 BC and ended the Mithridatic war, then reorganized the East, making Syria a Roman province. In 63 BC he besieged Jerusalem, took the temple mount and entered the holy of holies, making Judea a client of Rome. Allied and then at war with Julius Caesar, he was defeated at Pharsalus in 48 BC and fled to Egypt, where he was murdered as he landed.',
     references: [
       {
-        title: 'Wikipedia, Pompey',
-        url: 'https://en.wikipedia.org/wiki/Pompey',
+        title: 'Pompey',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Pompey',
         read: '2026-12-21',
+        note: 'Backs the context of Pompey the Great, 106 BC–48 BC.',
       },
       {
-        title: 'Wikipedia, Battle of Pharsalus',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Pharsalus',
+        title: 'Battle of Pharsalus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Pharsalus',
         read: '2026-12-21',
+        note: 'Backs the context of Pompey the Great, 106 BC–48 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Pompey the Great',
-        url: 'https://www.britannica.com/biography/Pompey-the-Great',
+        title: 'Pompey the Great',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Pompey-the-Great',
         read: '2026-12-21',
+        note: 'Backs the context of Pompey the Great, 106 BC–48 BC.',
       },
     ],
     differs: [],
@@ -3793,14 +3869,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Gaius Julius Caesar conquered Gaul between 58 and 50 BC, crossed the Rubicon into Italy in 49 and defeated Pompey at Pharsalus in 48. Following Pompey to Egypt he took the side of Cleopatra, then beat Pharnaces at Zela and the Pompeians in Africa and Spain. Made dictator for life, he reformed the calendar, the Julian calendar, but was murdered in the senate house by Brutus, Cassius and others on the Ides of March, 44 BC. His name became the title of the Roman emperors.',
     references: [
       {
-        title: 'Wikipedia, Julius Caesar',
-        url: 'https://en.wikipedia.org/wiki/Julius_Caesar',
+        title: 'Julius Caesar',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Julius_Caesar',
         read: '2026-12-21',
+        note: 'Backs the context of Julius Caesar, 100 BC–44 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Julius Caesar',
-        url: 'https://www.britannica.com/biography/Julius-Caesar',
+        title: 'Julius Caesar',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Julius-Caesar',
         read: '2026-12-21',
+        note: 'Backs the context of Julius Caesar, 100 BC–44 BC.',
       },
     ],
     differs: [],
@@ -3931,14 +4009,17 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Marcus Antonius was Caesar's lieutenant who, with Octavian and Lepidus, formed the Second Triumvirate in 43 BC and defeated Caesar's murderers at Philippi in 42. Ruling the East, he became Cleopatra's partner, though married to Octavian's sister Octavia, whom he divorced in 32 BC. Rome declared war on Cleopatra; after Actium Antony fled to Egypt and killed himself in 30 BC.",
     references: [
       {
-        title: 'Wikipedia, Mark Antony',
-        url: 'https://en.wikipedia.org/wiki/Mark_Antony',
+        title: 'Mark Antony',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Mark_Antony',
         read: '2026-12-21',
+        note: 'Backs the context of Mark Antony, 83 BC–30 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Mark Antony Roman triumvir',
-        url: 'https://www.britannica.com/biography/Mark-Antony-Roman-triumvir',
+        title: 'Mark Antony Roman triumvir',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Mark-Antony-Roman-triumvir',
         read: '2026-12-21',
+        note: 'Backs the context of Mark Antony, 83 BC–30 BC.',
       },
     ],
     differs: [],
@@ -3984,9 +4065,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Ptolemy XII, nicknamed Auletes (the flute-player), held Egypt's throne by buying Rome's favor. Driven out by the Alexandrians in 58 BC, he was restored in 55 BC by the Roman governor of Syria, Gabinius. In his will he left the kingdom to his children Cleopatra and Ptolemy XIII under the guardianship of the Roman people.",
     references: [
       {
-        title: 'Wikipedia, Ptolemy XII Auletes',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_XII_Auletes',
+        title: 'Ptolemy XII Auletes',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_XII_Auletes',
         read: '2026-12-21',
+        note: 'Backs the context of Ptolemy XII Auletes, 80 BC–51 BC.',
       },
     ],
     differs: [],
@@ -4025,9 +4107,10 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Arsinoe IV, younger sister of Cleopatra VII, was proclaimed queen by the Alexandrians during Caesar's war there in 48-47 BC. Captured, she was led in Caesar's triumph in Rome in 46 BC, but the crowd's sympathy spared her life, and she lived in exile at Ephesus. Mark Antony had her killed there in 41 BC at Cleopatra's urging.",
     references: [
       {
-        title: 'Wikipedia, Arsinoe IV',
-        url: 'https://en.wikipedia.org/wiki/Arsinoe_IV',
+        title: 'Arsinoe IV',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Arsinoe_IV',
         read: '2026-12-21',
+        note: 'Backs the context of Arsinoe IV, c. 68 BC–41 BC.',
       },
     ],
     differs: [],
@@ -4092,19 +4175,22 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "After the Hasmonean queen Salome Alexandra died in 67 BC, her sons Hyrcanus II and Aristobulus II fought over the kingship of Judea. Both appealed to Pompey, who in 63 BC took Jerusalem from Aristobulus's party and set up Hyrcanus as high priest under Rome. The Idumean Antipater, Hyrcanus's adviser, gained power through Rome, and his son Herod became king.",
     references: [
       {
-        title: 'Wikipedia, Hyrcanus II',
-        url: 'https://en.wikipedia.org/wiki/Hyrcanus_II',
+        title: 'Hyrcanus II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Hyrcanus_II',
         read: '2026-12-21',
+        note: 'Backs the context of Hyrcanus and Aristobulus, 67 BC–63 BC.',
       },
       {
-        title: 'Wikipedia, Aristobulus II',
-        url: 'https://en.wikipedia.org/wiki/Aristobulus_II',
+        title: 'Aristobulus II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aristobulus_II',
         read: '2026-12-21',
+        note: 'Backs the context of Hyrcanus and Aristobulus, 67 BC–63 BC.',
       },
       {
-        title: 'Wikipedia, Antipater the Idumaean',
-        url: 'https://en.wikipedia.org/wiki/Antipater_the_Idumaean',
+        title: 'Antipater the Idumaean',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Antipater_the_Idumaean',
         read: '2026-12-21',
+        note: 'Backs the context of Hyrcanus and Aristobulus, 67 BC–63 BC.',
       },
     ],
     differs: [],
@@ -4139,14 +4225,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "In 64 BC Pompey, settling the East after the Mithridatic war, deposed Antiochus XIII Asiaticus, one of the last Seleucid claimants, and made Syria a Roman province, ending the Seleucid dynasty. The next year he intervened in the Hasmonean quarrel and took Jerusalem. Syria, with its capital at Antioch, became Rome's main base against Parthia.",
     references: [
       {
-        title: 'Wikipedia, Roman Syria',
-        url: 'https://en.wikipedia.org/wiki/Roman_Syria',
+        title: 'Roman Syria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roman_Syria',
         read: '2026-12-21',
+        note: 'Backs the context of Pompey makes Syria a Roman province, 64 BC.',
       },
       {
-        title: 'Wikipedia, Antiochus XIII Asiaticus',
-        url: 'https://en.wikipedia.org/wiki/Antiochus_XIII_Asiaticus',
+        title: 'Antiochus XIII Asiaticus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Antiochus_XIII_Asiaticus',
         read: '2026-12-21',
+        note: 'Backs the context of Pompey makes Syria a Roman province, 64 BC.',
       },
     ],
     differs: [
@@ -4203,19 +4291,23 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'In 60 BC Julius Caesar, Pompey and Marcus Crassus, the richest man in Rome, made a private alliance to control Roman politics, called the first triumvirate. Caesar got the consulship and then the command in Gaul, Pompey land for his veterans, and Crassus favours for his business friends. Crassus was killed fighting the Parthians at Carrhae in 53 BC, and the rivalry of Caesar and Pompey led to civil war in 49 BC.',
     references: [
       {
-        title: 'Wikipedia, First Triumvirate',
-        url: 'https://en.wikipedia.org/wiki/First_Triumvirate',
+        title: 'First Triumvirate',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/First_Triumvirate',
         read: '2026-12-21',
+        note: 'Backs the context of The first triumvirate, 60 BC–53 BC.',
       },
       {
-        title: 'Wikipedia, Marcus Licinius Crassus',
-        url: 'https://en.wikipedia.org/wiki/Marcus_Licinius_Crassus',
+        title: 'Marcus Licinius Crassus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Marcus_Licinius_Crassus',
         read: '2026-12-21',
+        note: 'Backs the context of The first triumvirate, 60 BC–53 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Marcus Licinius Crassus',
-        url: 'https://www.britannica.com/biography/Marcus-Licinius-Crassus',
+        title: 'Marcus Licinius Crassus',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Marcus-Licinius-Crassus',
         read: '2026-12-21',
+        note: 'Backs the context of The first triumvirate, 60 BC–53 BC.',
       },
     ],
     differs: [],
@@ -4254,14 +4346,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "Livia Drusilla was the wife of Augustus and mother, by her first husband, of Tiberius and Drusus. She was influential throughout her husband's reign and was suspected by ancient writers of clearing her son's way to the throne. After Augustus's death she remained powerful under Tiberius until her own death in AD 29.",
     references: [
       {
-        title: 'Wikipedia, Livia',
-        url: 'https://en.wikipedia.org/wiki/Livia',
+        title: 'Livia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Livia',
         read: '2026-12-21',
+        note: 'Backs the context of Livia, 58 BC–29 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Livia Drusilla',
-        url: 'https://www.britannica.com/biography/Livia-Drusilla',
+        title: 'Livia Drusilla',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Livia-Drusilla',
         read: '2026-12-21',
+        note: 'Backs the context of Livia, 58 BC–29 AD.',
       },
     ],
     differs: [],
@@ -4353,14 +4447,17 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Cleopatra VII was the last Ptolemaic ruler of Egypt, able, learned and the only one of her line to speak Egyptian. She held her throne through Julius Caesar, by whom she had a son, and then through Mark Antony, whom she married and who gave her and her children eastern lands. Defeated with Antony at Actium in 31 BC, she killed herself in 30 BC, and Egypt became a Roman province.',
     references: [
       {
-        title: 'Wikipedia, Cleopatra',
-        url: 'https://en.wikipedia.org/wiki/Cleopatra',
+        title: 'Cleopatra',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cleopatra',
         read: '2026-12-21',
+        note: 'Backs the context of Cleopatra VII, 51 BC–30 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Cleopatra queen of Egypt',
-        url: 'https://www.britannica.com/biography/Cleopatra-queen-of-Egypt',
+        title: 'Cleopatra queen of Egypt',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Cleopatra-queen-of-Egypt',
         read: '2026-12-21',
+        note: 'Backs the context of Cleopatra VII, 51 BC–30 BC.',
       },
     ],
     differs: [],
@@ -4413,14 +4510,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "When Caesar came to Alexandria after Pharsalus, Egypt was split between the boy king Ptolemy XIII, ruled by his minister Pothinus and general Achillas, and his sister Cleopatra, whom they had driven out. Cleopatra had herself carried to Caesar, the story says in a bedroll by Apollodorus, and Caesar backed her. Besieged in the palace quarter through the winter, he held out until relief came; Ptolemy XIII drowned in the Nile in 47 BC, and Cleopatra ruled with Rome's support.",
     references: [
       {
-        title: 'Wikipedia, Siege of Alexandria (47 BC)',
-        url: 'https://en.wikipedia.org/wiki/Siege_of_Alexandria_(47_BC)',
+        title: 'Siege of Alexandria (47 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Alexandria_(47_BC)',
         read: '2026-12-21',
+        note: "Backs the context of Caesar's Alexandrian war, 48 BC–47 BC.",
       },
       {
-        title: 'Wikipedia, Ptolemy XIII Theos Philopator',
-        url: 'https://en.wikipedia.org/wiki/Ptolemy_XIII_Theos_Philopator',
+        title: 'Ptolemy XIII Theos Philopator',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ptolemy_XIII_Theos_Philopator',
         read: '2026-12-21',
+        note: "Backs the context of Caesar's Alexandrian war, 48 BC–47 BC.",
       },
     ],
     differs: [],
@@ -4459,14 +4558,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "After Pharsalus the followers of Pompey regrouped in Africa under Metellus Scipio and Cato with King Juba. Caesar beat them at Thapsus in 46 BC, and Cato killed himself at Utica. Pompey's sons and Labienus raised Spain, and at Munda in 45 BC Caesar won his last and hardest battle, ending the civil war.",
     references: [
       {
-        title: 'Wikipedia, Battle of Thapsus',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Thapsus',
+        title: 'Battle of Thapsus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Thapsus',
         read: '2026-12-21',
+        note: "Backs the context of Caesar's wars in Africa and Spain, 46 BC–45 BC.",
       },
       {
-        title: 'Wikipedia, Battle of Munda',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Munda',
+        title: 'Battle of Munda',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Munda',
         read: '2026-12-21',
+        note: "Backs the context of Caesar's wars in Africa and Spain, 46 BC–45 BC.",
       },
     ],
     differs: [],
@@ -4596,14 +4697,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "After Caesar's murder, Octavian, Antony and Lepidus took power together in 43 BC as triumvirs, proscribing their enemies, among them Cicero. In 42 BC they defeated Caesar's murderers Brutus and Cassius at Philippi in Macedonia; both killed themselves. Lepidus was pushed aside in 36 BC, leaving Octavian in the West and Antony in the East.",
     references: [
       {
-        title: 'Wikipedia, Second Triumvirate',
-        url: 'https://en.wikipedia.org/wiki/Second_Triumvirate',
+        title: 'Second Triumvirate',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Second_Triumvirate',
         read: '2026-12-21',
+        note: 'Backs the context of Second Triumvirate and Philippi, 43 BC–36 BC.',
       },
       {
-        title: 'Wikipedia, Battle of Philippi',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Philippi',
+        title: 'Battle of Philippi',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Philippi',
         read: '2026-12-21',
+        note: 'Backs the context of Second Triumvirate and Philippi, 43 BC–36 BC.',
       },
     ],
     differs: [],
@@ -4753,14 +4856,17 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       'Herod, an Idumean, was made king of Judea by the Roman senate in 40 BC and took Jerusalem in 37 BC. A ruthless but able ruler under Rome, he rebuilt the temple on a grand scale and built Caesarea and the fortresses of Masada and Herodium. He had several of his own family killed. He died in 4 BC, which places the birth of Jesus a little before that year.',
     references: [
       {
-        title: 'Wikipedia, Herod the Great',
-        url: 'https://en.wikipedia.org/wiki/Herod_the_Great',
+        title: 'Herod the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Herod_the_Great',
         read: '2026-12-21',
+        note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Herod king of Judaea',
-        url: 'https://www.britannica.com/biography/Herod-king-of-Judaea',
+        title: 'Herod king of Judaea',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Herod-king-of-Judaea',
         read: '2026-12-21',
+        note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
       },
     ],
     differs: [],
@@ -4822,14 +4928,16 @@ export const hellenistic: ReadonlyArray<HistoryRecord> = [
       "On 2 September 31 BC, off Actium on the Ambracian Gulf of western Greece, Octavian's fleet under Agrippa defeated the fleet of Antony and Cleopatra. Cleopatra's ships broke away and Antony followed, and his army surrendered. Egypt fell the next year, leaving Octavian sole master of the Roman world, and Rome's civil wars were over.",
     references: [
       {
-        title: 'Wikipedia, Battle of Actium',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Actium',
+        title: 'Battle of Actium',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Actium',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Actium, 31 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of Actium',
-        url: 'https://www.britannica.com/event/Battle-of-Actium',
+        title: 'Battle of Actium',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Actium',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Actium, 31 BC.',
       },
     ],
     differs: [],

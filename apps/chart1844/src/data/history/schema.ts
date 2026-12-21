@@ -1,7 +1,7 @@
 import { Schema } from 'effect';
 
 import { Quote } from '../../schema.ts';
-import { EraYear } from '../lives/schema.ts';
+import { EraYear, Reference } from '../lives/schema.ts';
 
 /** What a record of history is: a person, an event of one of these kinds, a power or a place. */
 export const HistoryKind = Schema.Literals([
@@ -51,14 +51,6 @@ export const Mention = Schema.Struct({
   cites: Schema.optionalKey(Schema.String),
 });
 export type Mention = typeof Mention.Type;
-
-/** A work of reference the context rests on: its title, where it is read, and the day it was read. */
-export const Reference = Schema.Struct({
-  title: Schema.String,
-  url: Schema.String,
-  read: Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/)),
-});
-export type Reference = typeof Reference.Type;
 
 /** Where a pioneer's year or claim and the reference history differ: both stated, neither corrected. */
 export const Difference = Schema.Struct({ pioneer: Schema.String, reference: Schema.String });

@@ -70,7 +70,7 @@ describe('the records of history', () => {
           (record) =>
             sentences(record.context) < 3 ||
             record.references.length === 0 ||
-            record.references.some((reference) => !/^https:\/\//.test(reference.url)),
+            record.references.some((reference) => !/https:\/\//.test(reference.source)),
         )
         .map((record) => record.id),
     ).toEqual([]);

@@ -221,14 +221,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Susa, the Bible's Shushan, was an ancient city of Elam in what is now southwest Iran, on the river Karkheh near the Ulai canal. Darius I made it one of the capitals of the Persian empire and built a great palace there, where the book of Esther is set. Alexander took it in 331 BC; it lived on through the Parthian and Sasanian periods and declined after the Mongols. French excavations from the 1880s uncovered its palace.",
     references: [
       {
-        title: 'Wikipedia, Susa',
-        url: 'https://en.wikipedia.org/wiki/Susa',
+        title: 'Susa',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Susa',
         read: '2026-12-21',
+        note: 'Backs the context of Susa (Shushan), c. 4200 BC–1200 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Susa ancient city Iran',
-        url: 'https://www.britannica.com/place/Susa-ancient-city-Iran',
+        title: 'Susa ancient city Iran',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Susa-ancient-city-Iran',
         read: '2026-12-21',
+        note: 'Backs the context of Susa (Shushan), c. 4200 BC–1200 AD.',
       },
     ],
     differs: [],
@@ -280,14 +282,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Bactria was the land between the Hindu Kush and the Oxus river, in today's northern Afghanistan, a rich satrapy of the Persian empire. Alexander spent two hard years subduing it and its neighbor Sogdiana, and married the Bactrian Roxana. After his death it became a Greek kingdom, the Greco-Bactrian kingdom, cut off from the West until nomads overran it in the second century BC.",
     references: [
       {
-        title: 'Wikipedia, Bactria',
-        url: 'https://en.wikipedia.org/wiki/Bactria',
+        title: 'Bactria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Bactria',
         read: '2026-12-21',
+        note: 'Backs the context of Bactria, c. 2500 BC–10 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Bactria',
-        url: 'https://www.britannica.com/place/Bactria',
+        title: 'Bactria',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Bactria',
         read: '2026-12-21',
+        note: 'Backs the context of Bactria, c. 2500 BC–10 BC.',
       },
     ],
     differs: [],
@@ -374,14 +378,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Genesis names Nimrod as a mighty hunter whose kingdom began with Babel, Erech, Accad and Calneh in the land of Shinar. History knows the beginnings of Babylon only as a small town mentioned in the late third millennium BC, which grew into a capital under the Amorite dynasty of Hammurabi in the 1700s BC. Nineteenth-century writers often identified Nimrod with Babylonian heroes or kings, an identification no record confirms.',
     references: [
       {
-        title: 'Wikipedia, Nimrod',
-        url: 'https://en.wikipedia.org/wiki/Nimrod',
+        title: 'Nimrod',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nimrod',
         read: '2026-12-21',
+        note: 'Backs the context of Nimrod and the founding of Babylon, c. 2200 BC.',
       },
       {
-        title: 'Wikipedia, Babylon',
-        url: 'https://en.wikipedia.org/wiki/Babylon',
+        title: 'Babylon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Babylon',
         read: '2026-12-21',
+        note: 'Backs the context of Nimrod and the founding of Babylon, c. 2200 BC.',
       },
     ],
     differs: [],
@@ -472,19 +478,22 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Assyria was the kingdom of the upper Tigris, with its capitals at Ashur and later Nineveh, whose kings from the ninth century BC built the first great empire of the Near East. Tiglath-pileser III, Shalmaneser V, Sargon II and Sennacherib conquered Syria, took Samaria and carried the northern kingdom of Israel into exile in 722 BC, and held Babylon as a subject province, often against its revolts. After the death of Ashurbanipal the empire broke up: Nabopolassar made Babylon independent in 626 BC, Babylonians and Medes destroyed Nineveh in 612 BC, and the last Assyrian army was beaten at Carchemish in 605 BC by Nebuchadnezzar.',
     references: [
       {
-        title: 'Wikipedia, Assyria',
-        url: 'https://en.wikipedia.org/wiki/Assyria',
+        title: 'Assyria',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Assyria',
         read: '2026-12-21',
+        note: 'Backs the context of Assyria, c. 2025 BC–609 BC.',
       },
       {
-        title: 'Wikipedia, Neo-Assyrian Empire',
-        url: 'https://en.wikipedia.org/wiki/Neo-Assyrian_Empire',
+        title: 'Neo-Assyrian Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Neo-Assyrian_Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Assyria, c. 2025 BC–609 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Assyria',
-        url: 'https://www.britannica.com/place/Assyria',
+        title: 'Assyria',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Assyria',
         read: '2026-12-21',
+        note: 'Backs the context of Assyria, c. 2025 BC–609 BC.',
       },
     ],
     differs: [],
@@ -2262,19 +2271,23 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Babylon was a city on the Euphrates in southern Mesopotamia, capital of an old kingdom under Hammurabi and, from 626 to 539 BC, of the Neo-Babylonian or Chaldean empire. Under Nabopolassar and Nebuchadnezzar it overthrew Assyria and ruled from the Persian Gulf to the borders of Egypt. The city was famed for its double walls, its temple of Marduk with its ziggurat, and its wealth. Cyrus of Persia took it in 539 BC, and it slowly declined under the Persians, Alexander and the Seleucids until it was deserted.',
     references: [
       {
-        title: 'Wikipedia, Babylon',
-        url: 'https://en.wikipedia.org/wiki/Babylon',
+        title: 'Babylon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Babylon',
         read: '2026-12-21',
+        note: 'Backs the context of Babylon, c. 1894 BC–539 BC.',
       },
       {
-        title: 'Wikipedia, Neo-Babylonian Empire',
-        url: 'https://en.wikipedia.org/wiki/Neo-Babylonian_Empire',
+        title: 'Neo-Babylonian Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Neo-Babylonian_Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Babylon, c. 1894 BC–539 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Babylon ancient city Mesopotamia Asia',
-        url: 'https://www.britannica.com/place/Babylon-ancient-city-Mesopotamia-Asia',
+        title: 'Babylon ancient city Mesopotamia Asia',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/place/Babylon-ancient-city-Mesopotamia-Asia',
         read: '2026-12-21',
+        note: 'Backs the context of Babylon, c. 1894 BC–539 BC.',
       },
     ],
     differs: [],
@@ -2391,14 +2404,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Bel, meaning lord, was the title of Marduk, the chief god of Babylon. His great temple Esagila stood in the city, with the seven-stage ziggurat Etemenanki beside it, which Herodotus calls the temple of Belus and which many have linked with the tower of Babel. Each new year the king took the hand of Bel's statue in a festival that renewed his right to rule. Nebuchadnezzar's inscriptions name Marduk as his lord, and Daniel's Babylonian name Belteshazzar was formed on Bel.",
     references: [
       {
-        title: 'Wikipedia, Marduk',
-        url: 'https://en.wikipedia.org/wiki/Marduk',
+        title: 'Marduk',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Marduk',
         read: '2026-12-21',
+        note: 'Backs the context of Bel (Marduk), god of Babylon, c. 1800 BC–100 AD.',
       },
       {
-        title: 'Wikipedia, Etemenanki',
-        url: 'https://en.wikipedia.org/wiki/Etemenanki',
+        title: 'Etemenanki',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Etemenanki',
         read: '2026-12-21',
+        note: 'Backs the context of Bel (Marduk), god of Babylon, c. 1800 BC–100 AD.',
       },
     ],
     differs: [],
@@ -2596,19 +2611,23 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Carthage, on the coast of today's Tunisia, was founded by Phoenicians from Tyre, by tradition in 814 BC, and became the head of a trading empire in the western Mediterranean until Rome destroyed it in 146 BC. Refounded as a Roman colony, it was the capital of Roman Africa and a great Christian center. Genseric's Vandals seized it by surprise on 19 October 439 and made its harbor the base of their fleet; Belisarius retook it in 533, and the Arabs destroyed it in 698.",
     references: [
       {
-        title: 'Wikipedia, Carthage',
-        url: 'https://en.wikipedia.org/wiki/Carthage',
+        title: 'Carthage',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Carthage',
         read: '2026-12-21',
+        note: 'Backs the context of Carthage, 814 BC–698 AD.',
       },
       {
-        title: 'Wikipedia, Ancient Carthage',
-        url: 'https://en.wikipedia.org/wiki/Ancient_Carthage',
+        title: 'Ancient Carthage',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ancient_Carthage',
         read: '2026-12-21',
+        note: 'Backs the context of Carthage, 814 BC–698 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Carthage ancient city Tunisia',
-        url: 'https://www.britannica.com/place/Carthage-ancient-city-Tunisia',
+        title: 'Carthage ancient city Tunisia',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/place/Carthage-ancient-city-Tunisia',
         read: '2026-12-21',
+        note: 'Backs the context of Carthage, 814 BC–698 AD.',
       },
     ],
     differs: [],
@@ -2656,14 +2675,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Ancient legend named Caranus, a descendant of Heracles from Argos, as the first king of Macedon, dating him to the eighth or ninth century BC. The tale says an oracle told him to follow goats, and he founded his capital where they led him, at Edessa, renamed Aegae, from the Greek word for goats. Aegae, at modern Vergina, stayed the royal burial place; Philip II was murdered there in 336 BC. Historians treat Caranus as a later invention, the dynasty's founder in older tradition being Perdiccas I.",
     references: [
       {
-        title: 'Wikipedia, Caranus of Macedon',
-        url: 'https://en.wikipedia.org/wiki/Caranus_of_Macedon',
+        title: 'Caranus of Macedon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Caranus_of_Macedon',
         read: '2026-12-21',
+        note: 'Backs the context of Caranus and the goats of Aegae, c. 808 BC.',
       },
       {
-        title: 'Wikipedia, Aigai',
-        url: 'https://en.wikipedia.org/wiki/Aigai',
+        title: 'Aigai',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aigai',
         read: '2026-12-21',
+        note: 'Backs the context of Caranus and the goats of Aegae, c. 808 BC.',
       },
     ],
     differs: [],
@@ -2702,19 +2723,22 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Delphi, on the slopes of Mount Parnassus in central Greece, held the temple of Apollo where a priestess, the Pythia, gave oracles believed to come from the god, said by ancient writers to be inspired by vapours rising from a cleft in the rock. Cities and kings consulted it for centuries before war, colonizing or lawmaking. Its influence faded under Rome, and the oracle fell silent after the Christian emperor Theodosius banned pagan worship in the 390s.',
     references: [
       {
-        title: 'Wikipedia, Delphi',
-        url: 'https://en.wikipedia.org/wiki/Delphi',
+        title: 'Delphi',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Delphi',
         read: '2026-12-21',
+        note: 'Backs the context of The oracle of Delphi, c. 800 BC–390 AD.',
       },
       {
-        title: 'Wikipedia, Pythia',
-        url: 'https://en.wikipedia.org/wiki/Pythia',
+        title: 'Pythia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Pythia',
         read: '2026-12-21',
+        note: 'Backs the context of The oracle of Delphi, c. 800 BC–390 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Delphi',
-        url: 'https://www.britannica.com/place/Delphi',
+        title: 'Delphi',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Delphi',
         read: '2026-12-21',
+        note: 'Backs the context of The oracle of Delphi, c. 800 BC–390 AD.',
       },
     ],
     differs: [],
@@ -5836,19 +5860,22 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Rome began as a city on the Tiber, by tradition founded in 753 BC, and became a republic about 509 BC. It conquered Italy, then Carthage, the Greek kingdoms and Gaul, and under Augustus, from 27 BC, became an empire ruled by one man from Britain to Mesopotamia. Its roads, law and army held the Mediterranean world in the Pax Romana for two centuries. Weakened by civil war, plague and pressure on its frontiers, it was split into eastern and western halves; the western empire ended in 476, while the eastern, ruled from Constantinople, lasted until 1453.',
     references: [
       {
-        title: 'Wikipedia, Roman Empire',
-        url: 'https://en.wikipedia.org/wiki/Roman_Empire',
+        title: 'Roman Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Roman_Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Roman empire, 753 BC–476 AD.',
       },
       {
-        title: 'Wikipedia, Ancient Rome',
-        url: 'https://en.wikipedia.org/wiki/Ancient_Rome',
+        title: 'Ancient Rome',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ancient_Rome',
         read: '2026-12-21',
+        note: 'Backs the context of Roman empire, 753 BC–476 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, Roman Empire',
-        url: 'https://www.britannica.com/place/Roman-Empire',
+        title: 'Roman Empire',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Roman-Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Roman empire, 753 BC–476 AD.',
       },
     ],
     differs: [],
@@ -5908,9 +5935,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Nabonassar was king of Babylon from 747 to 734 BC, while Tiglath-pileser III of Assyria was rising to power. His reign became a fixed point of ancient chronology: the astronomer Ptolemy's list of kings, the Canon of Ptolemy, counts its years from the Era of Nabonassar, beginning 26 February 747 BC. Babylonian astronomical records kept from his time onward allow later historians to date the kings exactly.",
     references: [
       {
-        title: 'Wikipedia, Nabonassar',
-        url: 'https://en.wikipedia.org/wiki/Nabonassar',
+        title: 'Nabonassar',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nabonassar',
         read: '2026-12-21',
+        note: 'Backs the context of Nabonassar and his era, 747 BC–734 BC.',
       },
     ],
     differs: [],
@@ -5950,9 +5978,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Tiglath-pileser III reorganized the Assyrian army and state and began the great age of Assyrian conquest. He subdued Babylonia, Syria and the kingdom of Israel, deporting whole populations, and in 729 BC took the crown of Babylon himself. The Bible names him in 2 Kings 15-16 as taking tribute from Menahem and taking Galilee and Gilead.',
     references: [
       {
-        title: 'Wikipedia, Tiglath-Pileser III',
-        url: 'https://en.wikipedia.org/wiki/Tiglath-Pileser_III',
+        title: 'Tiglath-Pileser III',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Tiglath-Pileser_III',
         read: '2026-12-21',
+        note: 'Backs the context of Tiglath-pileser III, 745 BC–727 BC.',
       },
     ],
     differs: [],
@@ -6018,9 +6047,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Marduk-apla-iddina II, the Bible's Merodach-baladan, was a Chaldean chief who ruled Babylon twice in defiance of Assyria, from 722 to 710 and briefly in 703 BC. Seeking allies against Assyria he sent envoys to Hezekiah of Judah, as 2 Kings 20 and Isaiah 39 tell. Sargon II and then Sennacherib drove him out, and he died in exile in Elam.",
     references: [
       {
-        title: 'Wikipedia, Marduk-apla-iddina II',
-        url: 'https://en.wikipedia.org/wiki/Marduk-apla-iddina_II',
+        title: 'Marduk-apla-iddina II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Marduk-apla-iddina_II',
         read: '2026-12-21',
+        note: 'Backs the context of Merodach-baladan, 722 BC–710 BC.',
       },
     ],
     differs: [],
@@ -6060,9 +6090,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Sargon II was king of Assyria, under whom the conquest of Samaria and the deportation of the northern kingdom of Israel were completed around 720 BC. He fought Merodach-baladan for Babylon and built a new capital, Dur-Sharrukin. Isaiah 20:1 is the only place the Bible names him, and he was unknown to history apart from it until his palace was dug up in the 1840s.',
     references: [
       {
-        title: 'Wikipedia, Sargon II',
-        url: 'https://en.wikipedia.org/wiki/Sargon_II',
+        title: 'Sargon II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Sargon_II',
         read: '2026-12-21',
+        note: 'Backs the context of Sargon II, 722 BC–705 BC.',
       },
     ],
     differs: [],
@@ -6102,14 +6133,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Sennacherib was king of Assyria, son of Sargon II, who made Nineveh his splendid capital. In 701 BC he invaded Judah and besieged Jerusalem in Hezekiah\'s reign, and his own annals boast of shutting Hezekiah up "like a bird in a cage". Babylon revolted repeatedly against him, and in 689 BC he sacked and flooded the city. He was murdered by his sons in 681 BC.',
     references: [
       {
-        title: 'Wikipedia, Sennacherib',
-        url: 'https://en.wikipedia.org/wiki/Sennacherib',
+        title: 'Sennacherib',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Sennacherib',
         read: '2026-12-21',
+        note: 'Backs the context of Sennacherib, 705 BC–681 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Sennacherib',
-        url: 'https://www.britannica.com/biography/Sennacherib',
+        title: 'Sennacherib',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Sennacherib',
         read: '2026-12-21',
+        note: 'Backs the context of Sennacherib, 705 BC–681 BC.',
       },
     ],
     differs: [],
@@ -6175,14 +6208,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Nabopolassar was a Chaldean leader who made himself king of Babylon in 626 BC and threw off Assyrian rule. Allied with Cyaxares of the Medes he destroyed Nineveh in 612 BC and broke the last Assyrian resistance at Harran. He founded the Neo-Babylonian dynasty, and his son Nebuchadnezzar, sent at the head of his army, won at Carchemish in 605 just before his death.',
     references: [
       {
-        title: 'Wikipedia, Nabopolassar',
-        url: 'https://en.wikipedia.org/wiki/Nabopolassar',
+        title: 'Nabopolassar',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nabopolassar',
         read: '2026-12-21',
+        note: 'Backs the context of Nabopolassar, 626 BC–605 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Nabopolassar',
-        url: 'https://www.britannica.com/biography/Nabopolassar',
+        title: 'Nabopolassar',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Nabopolassar',
         read: '2026-12-21',
+        note: 'Backs the context of Nabopolassar, 626 BC–605 BC.',
       },
     ],
     differs: [],
@@ -6242,14 +6277,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Cyaxares was king of the Medes who made them a great power, reorganizing their army. Allied with Babylon he destroyed Nineveh in 612 BC and divided the Assyrian empire with Nabopolassar. He fought a long war with Lydia, ended in 585 BC by the eclipse that halted the battle of the Halys. The Greek writer Xenophon also names a later Cyaxares, son of Astyages, whom some identify with Darius the Mede.',
     references: [
       {
-        title: 'Wikipedia, Cyaxares',
-        url: 'https://en.wikipedia.org/wiki/Cyaxares',
+        title: 'Cyaxares',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cyaxares',
         read: '2026-12-21',
+        note: 'Backs the context of Cyaxares the Mede, 625 BC–585 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Cyaxares',
-        url: 'https://www.britannica.com/biography/Cyaxares',
+        title: 'Cyaxares',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Cyaxares',
         read: '2026-12-21',
+        note: 'Backs the context of Cyaxares the Mede, 625 BC–585 BC.',
       },
     ],
     differs: [],
@@ -6336,14 +6373,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Nineveh, on the Tigris, was the capital of Assyria at its height under Sennacherib and Ashurbanipal. In 612 BC an alliance of the Medes under Cyaxares and the Babylonians under Nabopolassar besieged and sacked it. The Assyrian empire collapsed within a few years, leaving Babylon and Media to divide its lands, with Egypt contesting Syria until Carchemish in 605 BC. The fall had been foretold by the prophet Nahum.',
     references: [
       {
-        title: 'Wikipedia, Battle of Nineveh (612 BC)',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)',
+        title: 'Battle of Nineveh (612 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)',
         read: '2026-12-21',
+        note: 'Backs the context of Nineveh falls, 612 BC.',
       },
       {
-        title: 'Wikipedia, Nineveh',
-        url: 'https://en.wikipedia.org/wiki/Nineveh',
+        title: 'Nineveh',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nineveh',
         read: '2026-12-21',
+        note: 'Backs the context of Nineveh falls, 612 BC.',
       },
     ],
     differs: [],
@@ -6403,14 +6442,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Necho II was a king of Egypt's 26th dynasty who tried to save Assyria and win Syria for Egypt. On his way north in 609 BC he killed King Josiah of Judah at Megiddo and later set Jehoiakim on Judah's throne. Nebuchadnezzar crushed his army at Carchemish in 605 BC, ending Egypt's hold on Syria. Herodotus says he also began a canal from the Nile to the Red Sea and sent a fleet around Africa.",
     references: [
       {
-        title: 'Wikipedia, Necho II',
-        url: 'https://en.wikipedia.org/wiki/Necho_II',
+        title: 'Necho II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Necho_II',
         read: '2026-12-21',
+        note: 'Backs the context of Pharaoh Necho II, 610 BC–595 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Necho II',
-        url: 'https://www.britannica.com/biography/Necho-II',
+        title: 'Necho II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Necho-II',
         read: '2026-12-21',
+        note: 'Backs the context of Pharaoh Necho II, 610 BC–595 BC.',
       },
     ],
     differs: [],
@@ -6445,14 +6486,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'At Carchemish on the upper Euphrates, in the summer of 605 BC, the Babylonian army under the crown prince Nebuchadnezzar destroyed the army of Pharaoh Necho II and the last Assyrian forces. The battle decided that Babylon, not Egypt, would rule Syria and Palestine. Jeremiah 46 dates a prophecy against Egypt by it, in the fourth year of Jehoiakim.',
     references: [
       {
-        title: 'Wikipedia, Battle of Carchemish',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Carchemish',
+        title: 'Battle of Carchemish',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Carchemish',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Carchemish, 605 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of Carchemish',
-        url: 'https://www.britannica.com/event/Battle-of-Carchemish',
+        title: 'Battle of Carchemish',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Carchemish',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Carchemish, 605 BC.',
       },
     ],
     differs: [],
@@ -6634,14 +6677,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In 605 BC, after his victory over Egypt at Carchemish, Nebuchadnezzar marched through Syria and Judah, and Jehoiakim of Judah became his vassal. Hostages from the royal family and nobles, Daniel among them by the Bible's account, were taken to Babylon. Babylonian records date the campaign to 605 BC; older chronologies like Ussher's and Prideaux's place it in 606 BC. Judah stayed subject to Babylon until its revolts brought the further captivities of 597 and 586 BC.",
     references: [
       {
-        title: 'Wikipedia, Jehoiakim',
-        url: 'https://en.wikipedia.org/wiki/Jehoiakim',
+        title: 'Jehoiakim',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Jehoiakim',
         read: '2026-12-21',
+        note: "Backs the context of Nebuchadnezzar's first siege of Jerusalem, 605 BC.",
       },
       {
-        title: 'Wikipedia, Siege of Jerusalem (597 BC)',
-        url: 'https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(597_BC)',
+        title: 'Siege of Jerusalem (597 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(597_BC)',
         read: '2026-12-21',
+        note: "Backs the context of Nebuchadnezzar's first siege of Jerusalem, 605 BC.",
       },
     ],
     differs: [
@@ -7707,14 +7752,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Nebuchadnezzar II was the second and greatest king of the Neo-Babylonian empire, son of Nabopolassar. In 605 BC he defeated Egypt at Carchemish and became king the same year on his father's death; he went on to take Jerusalem in 597 and destroy it in 587/586. He rebuilt Babylon on a vast scale, with its walls, the Ishtar Gate and great temples, and its royal inscriptions boast of his building. Babylon was then the first city of the Near East, and his long reign of forty-three years was its height.",
     references: [
       {
-        title: 'Wikipedia, Nebuchadnezzar II',
-        url: 'https://en.wikipedia.org/wiki/Nebuchadnezzar_II',
+        title: 'Nebuchadnezzar II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nebuchadnezzar_II',
         read: '2026-12-21',
+        note: 'Backs the context of Nebuchadnezzar II, 605 BC–562 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Nebuchadnezzar II',
-        url: 'https://www.britannica.com/biography/Nebuchadnezzar-II',
+        title: 'Nebuchadnezzar II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Nebuchadnezzar-II',
         read: '2026-12-21',
+        note: 'Backs the context of Nebuchadnezzar II, 605 BC–562 BC.',
       },
     ],
     differs: [
@@ -7763,9 +7810,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'In 597 BC Nebuchadnezzar besieged Jerusalem after Jehoiakim withheld tribute. Jehoiakim died during the siege, and his young son Jehoiachin surrendered after a short reign. The Babylonian Chronicle records the city taken on 2 Adar (16 March 597 BC); the king, his court, craftsmen and treasures of the temple were carried to Babylon, and Zedekiah was set up as a vassal king.',
     references: [
       {
-        title: 'Wikipedia, Siege of Jerusalem (597 BC)',
-        url: 'https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(597_BC)',
+        title: 'Siege of Jerusalem (597 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(597_BC)',
         read: '2026-12-21',
+        note: 'Backs the context of The captivity of Jehoiachin, 597 BC.',
       },
     ],
     differs: [
@@ -7830,14 +7878,17 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "After Zedekiah rebelled, relying on Egypt, Nebuchadnezzar besieged Jerusalem for about eighteen months. The walls were breached in 587 or 586 BC; the temple of Solomon and the city were burned, Zedekiah was blinded and taken to Babylon, and much of the population was deported. Older chronologies, Ussher's and Prideaux's, date the fall to 588 BC. Judah ceased to be a kingdom and became a Babylonian province under Gedaliah.",
     references: [
       {
-        title: 'Wikipedia, Siege of Jerusalem (587 BC)',
-        url: 'https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)',
+        title: 'Siege of Jerusalem (587 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)',
         read: '2026-12-21',
+        note: 'Backs the context of Nebuchadnezzar destroys Jerusalem, 587 BC–586 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Siege of Jerusalem 587 586 BC',
-        url: 'https://www.britannica.com/event/Siege-of-Jerusalem-587-586-BC',
+        title: 'Siege of Jerusalem 587 586 BC',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/event/Siege-of-Jerusalem-587-586-BC',
         read: '2026-12-21',
+        note: 'Backs the context of Nebuchadnezzar destroys Jerusalem, 587 BC–586 BC.',
       },
     ],
     differs: [
@@ -7895,14 +7946,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Tyre was the leading city of the Phoenicians, a trading people of the Lebanese coast whose ships carried goods across the Mediterranean and who founded Carthage. After Nebuchadnezzar took Jerusalem in 586 BC he laid siege to Tyre, whose island town could be supplied from the sea, and the Jewish historian Josephus, quoting Phoenician records, gives the siege thirteen years. It ended about 573 BC with Tyre accepting Babylonian overlordship and a king of Babylon's choosing rather than with its capture. Its trade recovered under the Persians, and it stayed a great port until Alexander came.",
     references: [
       {
-        title: 'Wikipedia, Siege of Tyre (586–573 BC)',
-        url: 'https://en.wikipedia.org/wiki/Siege_of_Tyre_(586%E2%80%93573_BC)',
+        title: 'Siege of Tyre (586–573 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Tyre_(586%E2%80%93573_BC)',
         read: '2026-12-21',
+        note: "Backs the context of Nebuchadnezzar's siege of Tyre, c. 586 BC–573 BC.",
       },
       {
-        title: 'Encyclopaedia Britannica, Tyre',
-        url: 'https://www.britannica.com/place/Tyre',
+        title: 'Tyre',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Tyre',
         read: '2026-12-21',
+        note: "Backs the context of Nebuchadnezzar's siege of Tyre, c. 586 BC–573 BC.",
       },
     ],
     differs: [],
@@ -7994,9 +8047,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Amel-Marduk, the Bible's Evil-merodach, was Nebuchadnezzar's son and successor. He released the exiled king Jehoiachin of Judah from prison and gave him a place at his table, as 2 Kings 25 records. Babylonian sources call his rule lawless, and after about two years he was murdered by his brother-in-law Neriglissar in 560 BC.",
     references: [
       {
-        title: 'Wikipedia, Amel-Marduk',
-        url: 'https://en.wikipedia.org/wiki/Amel-Marduk',
+        title: 'Amel-Marduk',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Amel-Marduk',
         read: '2026-12-21',
+        note: 'Backs the context of Evil-merodach (Amel-Marduk), 562 BC–560 BC.',
       },
     ],
     differs: [],
@@ -8036,14 +8090,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Croesus was the last king of Lydia in western Asia Minor, whose wealth from gold and his coinage became proverbial. He conquered the Greek cities of Ionia and was allied with Babylon and Egypt against the rising Persia. Herodotus tells that the Delphic oracle promised he would destroy a great empire if he attacked Persia; he did, and the empire he destroyed was his own when Cyrus took Sardis around 546 BC.',
     references: [
       {
-        title: 'Wikipedia, Croesus',
-        url: 'https://en.wikipedia.org/wiki/Croesus',
+        title: 'Croesus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Croesus',
         read: '2026-12-21',
+        note: 'Backs the context of Croesus, 560 BC–546 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Croesus',
-        url: 'https://www.britannica.com/biography/Croesus',
+        title: 'Croesus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Croesus',
         read: '2026-12-21',
+        note: 'Backs the context of Croesus, 560 BC–546 BC.',
       },
     ],
     differs: [],
@@ -8082,14 +8138,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Neriglissar, a Babylonian general and son-in-law of Nebuchadnezzar, seized the throne in 560 BC by murdering Amel-Marduk (Evil-merodach). He reigned about four years and campaigned in Cilicia. His young son Labashi-Marduk (Laborosoarchod in the Greek writers) reigned only a few months in 556 BC before being killed in a palace plot that brought Nabonidus to power. These quick turnovers show the dynasty weakening after Nebuchadnezzar.',
     references: [
       {
-        title: 'Wikipedia, Neriglissar',
-        url: 'https://en.wikipedia.org/wiki/Neriglissar',
+        title: 'Neriglissar',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Neriglissar',
         read: '2026-12-21',
+        note: 'Backs the context of Neriglissar, 560 BC–556 BC.',
       },
       {
-        title: 'Wikipedia, Labashi-Marduk',
-        url: 'https://en.wikipedia.org/wiki/Labashi-Marduk',
+        title: 'Labashi-Marduk',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Labashi-Marduk',
         read: '2026-12-21',
+        note: 'Backs the context of Neriglissar, 560 BC–556 BC.',
       },
     ],
     differs: [],
@@ -8666,14 +8724,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Cyrus II, a Persian of the Achaemenid house, rose against his Median overlord Astyages about 550 BC and joined Media and Persia under one crown. He conquered Croesus of Lydia about 546 and Babylon in 539 BC, making the largest empire the world had yet seen. His policy of letting deported peoples return home, recorded on the Cyrus Cylinder, matches the decree for the Jews in Ezra 1. He died in battle in Central Asia in 530 BC and was succeeded by his son Cambyses.',
     references: [
       {
-        title: 'Wikipedia, Cyrus the Great',
-        url: 'https://en.wikipedia.org/wiki/Cyrus_the_Great',
+        title: 'Cyrus the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cyrus_the_Great',
         read: '2026-12-21',
+        note: 'Backs the context of Cyrus the Great, 559 BC–530 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Cyrus the Great',
-        url: 'https://www.britannica.com/biography/Cyrus-the-Great',
+        title: 'Cyrus the Great',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Cyrus-the-Great',
         read: '2026-12-21',
+        note: 'Backs the context of Cyrus the Great, 559 BC–530 BC.',
       },
     ],
     differs: [],
@@ -8760,14 +8820,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Nabonidus was the last king of the Neo-Babylonian empire, a noble not of Nebuchadnezzar's line who came to the throne after the murder of Labashi-Marduk. He favored the moon god Sin and spent years at Tayma in Arabia, leaving his son Belshazzar to rule Babylon, which estranged the priests of Marduk. Greek writers call him Labynetus. When Cyrus invaded in 539 BC, Nabonidus was defeated, captured and, by later accounts, spared and sent away.",
     references: [
       {
-        title: 'Wikipedia, Nabonidus',
-        url: 'https://en.wikipedia.org/wiki/Nabonidus',
+        title: 'Nabonidus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nabonidus',
         read: '2026-12-21',
+        note: 'Backs the context of Nabonidus, 556 BC–539 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Nabonidus',
-        url: 'https://www.britannica.com/biography/Nabonidus',
+        title: 'Nabonidus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Nabonidus',
         read: '2026-12-21',
+        note: 'Backs the context of Nabonidus, 556 BC–539 BC.',
       },
     ],
     differs: [],
@@ -9179,14 +9241,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Belshazzar was the eldest son of Nabonidus, the last king of Babylon. Cuneiform texts show that while Nabonidus stayed for about ten years at the oasis of Tayma in Arabia, Belshazzar governed Babylon and held royal authority. For centuries he was known only from Daniel, and critics doubted he had existed, until the Nabonidus Cylinder naming him was found in 1854. He is thought to have died when the Persians took the city in 539 BC.',
     references: [
       {
-        title: 'Wikipedia, Belshazzar',
-        url: 'https://en.wikipedia.org/wiki/Belshazzar',
+        title: 'Belshazzar',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Belshazzar',
         read: '2026-12-21',
+        note: 'Backs the context of Belshazzar, c. 553 BC–539 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Belshazzar',
-        url: 'https://www.britannica.com/biography/Belshazzar',
+        title: 'Belshazzar',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Belshazzar',
         read: '2026-12-21',
+        note: 'Backs the context of Belshazzar, c. 553 BC–539 BC.',
       },
     ],
     differs: [],
@@ -9238,14 +9302,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In Xenophon's Cyropaedia, Abradates is a king or prince of Susa, allied at first with Babylon, who went over to Cyrus with his chariots after Cyrus treated his captive wife Panthea with honour. He fell fighting for Cyrus against Croesus, and Panthea killed herself over his body. The Cyropaedia is a romance as much as a history, and no other source names him.",
     references: [
       {
-        title: 'Wikipedia, Abradatas',
-        url: 'https://en.wikipedia.org/wiki/Abradatas',
+        title: 'Abradatas',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Abradatas',
         read: '2026-12-21',
+        note: 'Backs the context of Abradates of Susa, c. 550 BC–546 BC.',
       },
       {
-        title: 'Wikipedia, Cyropaedia',
-        url: 'https://en.wikipedia.org/wiki/Cyropaedia',
+        title: 'Cyropaedia',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cyropaedia',
         read: '2026-12-21',
+        note: 'Backs the context of Abradates of Susa, c. 550 BC–546 BC.',
       },
     ],
     differs: [],
@@ -10532,14 +10598,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'The Persian or Achaemenid empire was founded by Cyrus when he joined the Medes and Persians under his rule about 550 BC. Its kings ruled from the Aegean and Egypt to the Indus, through satraps over provinces, with capitals at Susa, Persepolis, Ecbatana and Babylon, and a royal road and couriers linking them. The Greek wars of Darius and Xerxes failed, and the empire fell to Alexander of Macedon between 334 and 330 BC.',
     references: [
       {
-        title: 'Wikipedia, Achaemenid Empire',
-        url: 'https://en.wikipedia.org/wiki/Achaemenid_Empire',
+        title: 'Achaemenid Empire',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Achaemenid_Empire',
         read: '2026-12-21',
+        note: 'Backs the context of Persian empire, 550 BC–330 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Achaemenian dynasty',
-        url: 'https://www.britannica.com/place/Achaemenian-dynasty',
+        title: 'Achaemenian dynasty',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Achaemenian-dynasty',
         read: '2026-12-21',
+        note: 'Backs the context of Persian empire, 550 BC–330 BC.',
       },
     ],
     differs: [],
@@ -10734,14 +10802,17 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In October 539 BC the Persian army under Cyrus, having beaten the Babylonians at Opis, entered Babylon with little fighting. Herodotus and Xenophon tell that the Persians turned the Euphrates aside and came in along the riverbed during a festival; the Nabonidus Chronicle simply records the city taken without battle. King Nabonidus was captured, and his son Belshazzar, who had governed the city, disappears from the record. The fall ended the Neo-Babylonian empire; older chronologies like Prideaux's date it 538 BC.",
     references: [
       {
-        title: 'Wikipedia, Fall of Babylon',
-        url: 'https://en.wikipedia.org/wiki/Fall_of_Babylon',
+        title: 'Fall of Babylon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Fall_of_Babylon',
         read: '2026-12-21',
+        note: 'Backs the context of Cyrus takes Babylon, 539 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Babylon ancient city Mesopotamia Asia',
-        url: 'https://www.britannica.com/place/Babylon-ancient-city-Mesopotamia-Asia',
+        title: 'Babylon ancient city Mesopotamia Asia',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/place/Babylon-ancient-city-Mesopotamia-Asia',
         read: '2026-12-21',
+        note: 'Backs the context of Cyrus takes Babylon, 539 BC.',
       },
     ],
     differs: [
@@ -10923,9 +10994,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Daniel names Darius the Mede as the one who received the kingdom when Babylon fell. No inscription of the time names him, and historians identify him variously: with Gubaru, the governor Cyrus set over Babylon; with Cyrus himself; or, following Xenophon, with Cyaxares II, the uncle of Cyrus, as nineteenth-century writers like Prideaux and Smith did. The question is still open.',
     references: [
       {
-        title: 'Wikipedia, Darius the Mede',
-        url: 'https://en.wikipedia.org/wiki/Darius_the_Mede',
+        title: 'Darius the Mede',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Darius_the_Mede',
         read: '2026-12-21',
+        note: 'Backs the context of Darius the Mede (Cyaxares II), c. 539 BC–538 BC.',
       },
     ],
     differs: [],
@@ -11347,14 +11419,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'The Euphrates, the longest river of western Asia, ran through the middle of Babylon, under its walls. Herodotus and Xenophon say that Cyrus, to take the city, dug channels to draw off the river into a basin or trench, so that his soldiers waded in along the bed while the Babylonians feasted. Babylonian documents record no siege, and some historians doubt the story, but it was the accepted account in the nineteenth century.',
     references: [
       {
-        title: 'Wikipedia, Euphrates',
-        url: 'https://en.wikipedia.org/wiki/Euphrates',
+        title: 'Euphrates',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Euphrates',
         read: '2026-12-21',
+        note: 'Backs the context of Euphrates turned from its course, 539 BC.',
       },
       {
-        title: 'Wikipedia, Fall of Babylon',
-        url: 'https://en.wikipedia.org/wiki/Fall_of_Babylon',
+        title: 'Fall of Babylon',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Fall_of_Babylon',
         read: '2026-12-21',
+        note: 'Backs the context of Euphrates turned from its course, 539 BC.',
       },
     ],
     differs: [],
@@ -11471,14 +11545,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Cambyses II, son of Cyrus, was the second king of the Persian empire. He conquered Egypt in 525 BC after the battle of Pelusium, and Herodotus paints him as cruel and impious there. While he was away, a man claiming to be his brother Bardiya (Smerdis) seized the throne, and Cambyses died on his way home in 522 BC. Some writers, following Xenophon, call Cyrus's father Cambyses too (Cambyses I).",
     references: [
       {
-        title: 'Wikipedia, Cambyses II',
-        url: 'https://en.wikipedia.org/wiki/Cambyses_II',
+        title: 'Cambyses II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Cambyses_II',
         read: '2026-12-21',
+        note: 'Backs the context of Cambyses II, 530 BC–522 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Cambyses II',
-        url: 'https://www.britannica.com/biography/Cambyses-II',
+        title: 'Cambyses II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Cambyses-II',
         read: '2026-12-21',
+        note: 'Backs the context of Cambyses II, 530 BC–522 BC.',
       },
     ],
     differs: [],
@@ -11576,14 +11652,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Darius I, son of Hystaspes, seized the Persian throne in 522 BC and spent his first years putting down revolts across the empire, Babylon's among them, as his Behistun inscription records. He organized the empire into satrapies, built Persepolis and a canal from the Nile to the Red Sea, and allowed the rebuilding of the Jerusalem temple, finished in his sixth year. His army was beaten by the Athenians at Marathon in 490 BC, and he died preparing a new invasion of Greece.",
     references: [
       {
-        title: 'Wikipedia, Darius the Great',
-        url: 'https://en.wikipedia.org/wiki/Darius_the_Great',
+        title: 'Darius the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Darius_the_Great',
         read: '2026-12-21',
+        note: 'Backs the context of Darius I Hystaspes, 522 BC–486 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Darius I',
-        url: 'https://www.britannica.com/biography/Darius-I',
+        title: 'Darius I',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Darius-I',
         read: '2026-12-21',
+        note: 'Backs the context of Darius I Hystaspes, 522 BC–486 BC.',
       },
     ],
     differs: [],
@@ -11645,14 +11723,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In 522 BC a man claiming to be Bardiya (Smerdis), the brother of Cambyses, ruled Persia for about seven months. Darius I's Behistun inscription says he was really Gaumata, a Magian priest, impersonating the real Bardiya whom Cambyses had secretly killed. Darius and six nobles killed him and Darius took the throne; some historians think the man was the true Bardiya and Darius the usurper. Many readers identify him with the Artaxerxes of Ezra 4:7.",
     references: [
       {
-        title: 'Wikipedia, Bardiya',
-        url: 'https://en.wikipedia.org/wiki/Bardiya',
+        title: 'Bardiya',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Bardiya',
         read: '2026-12-21',
+        note: 'Backs the context of Smerdis the Magian, 522 BC.',
       },
       {
-        title: 'Wikipedia, Darius the Great',
-        url: 'https://en.wikipedia.org/wiki/Darius_the_Great',
+        title: 'Darius the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Darius_the_Great',
         read: '2026-12-21',
+        note: 'Backs the context of Smerdis the Magian, 522 BC.',
       },
     ],
     differs: [],
@@ -11691,9 +11771,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Herodotus tells that when Babylon revolted against Darius I, a Persian noble named Zopyrus cut off his own nose and ears, went over to the Babylonians as a deserter abused by Darius, won their trust, and opened the gates to the Persians. Darius then had part of the walls pulled down. The Behistun inscription records two Babylonian revolts early in Darius's reign, in 522 and 521 BC.",
     references: [
       {
-        title: 'Wikipedia, Zopyrus',
-        url: 'https://en.wikipedia.org/wiki/Zopyrus',
+        title: 'Zopyrus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Zopyrus',
         read: '2026-12-21',
+        note: 'Backs the context of Zopyrus at Babylon, 521 BC–520 BC.',
       },
     ],
     differs: [],
@@ -11745,14 +11826,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Persepolis was the ceremonial capital of the Persian kings, begun by Darius I about 518 BC in the highlands of Fars, with great audience halls and reliefs of tribute-bearers from every nation. Alexander took it in 330 BC and burned the palace, whether in revenge for Xerxes' burning of Athens or in a drunken revel, as the ancient writers differ. Its ruins still stand in southwest Iran.",
     references: [
       {
-        title: 'Wikipedia, Persepolis',
-        url: 'https://en.wikipedia.org/wiki/Persepolis',
+        title: 'Persepolis',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Persepolis',
         read: '2026-12-21',
+        note: 'Backs the context of Persepolis, 518 BC–330 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Persepolis',
-        url: 'https://www.britannica.com/place/Persepolis',
+        title: 'Persepolis',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Persepolis',
         read: '2026-12-21',
+        note: 'Backs the context of Persepolis, 518 BC–330 BC.',
       },
     ],
     differs: [],
@@ -11791,14 +11874,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "The pontifex maximus was the head of the college of priests that oversaw Rome's state religion, an office held by leading senators such as Julius Caesar, and from Augustus onward always by the emperor. The emperor Gratian refused the title about 382. In later centuries the popes were called supreme pontiff, and by the fifteenth century they used the Latin title pontifex maximus itself on coins and inscriptions. Protestant writers saw in this a continuity between pagan Rome's religion and the papacy.",
     references: [
       {
-        title: 'Wikipedia, Pontifex maximus',
-        url: 'https://en.wikipedia.org/wiki/Pontifex_maximus',
+        title: 'Pontifex maximus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Pontifex_maximus',
         read: '2026-12-21',
+        note: 'Backs the context of Pontifex Maximus, 509 BC–1450 AD.',
       },
       {
-        title: 'Encyclopaedia Britannica, pontifex maximus',
-        url: 'https://www.britannica.com/topic/pontifex-maximus',
+        title: 'pontifex maximus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/pontifex-maximus',
         read: '2026-12-21',
+        note: 'Backs the context of Pontifex Maximus, 509 BC–1450 AD.',
       },
     ],
     differs: [],
@@ -11944,14 +12029,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Xerxes I, son of Darius, put down revolts in Egypt and Babylon and in 480 BC led a vast army and fleet against Greece. He won at Thermopylae and burned Athens, but his fleet was beaten at Salamis that year and his army at Plataea in 479. He spent his later years building at Persepolis and was murdered in 465 BC. He is generally identified with the Ahasuerus of the book of Esther.',
     references: [
       {
-        title: 'Wikipedia, Xerxes I',
-        url: 'https://en.wikipedia.org/wiki/Xerxes_I',
+        title: 'Xerxes I',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Xerxes_I',
         read: '2026-12-21',
+        note: 'Backs the context of Xerxes I, 486 BC–465 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Xerxes I',
-        url: 'https://www.britannica.com/biography/Xerxes-I',
+        title: 'Xerxes I',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Xerxes-I',
         read: '2026-12-21',
+        note: 'Backs the context of Xerxes I, 486 BC–465 BC.',
       },
     ],
     differs: [],
@@ -12011,24 +12098,28 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In 480 BC Xerxes crossed the Hellespont on bridges of boats with the largest army the ancient world had seen; Herodotus numbered it in millions, modern estimates in the low hundreds of thousands. At the pass of Thermopylae the Spartan king Leonidas and his small force held it for three days before they were outflanked and killed, and the Persians burned Athens. The Greek fleet under Themistocles then destroyed much of the Persian navy in the straits of Salamis, and Xerxes went back to Asia. In 479 BC the Greeks defeated the army he left behind at Plataea, ending Persia's attempts to conquer Greece.",
     references: [
       {
-        title: 'Wikipedia, Second Persian invasion of Greece',
-        url: 'https://en.wikipedia.org/wiki/Second_Persian_invasion_of_Greece',
+        title: 'Second Persian invasion of Greece',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Second_Persian_invasion_of_Greece',
         read: '2026-12-21',
+        note: 'Backs the context of Xerxes invades Greece, 480 BC–479 BC.',
       },
       {
-        title: 'Wikipedia, Battle of Thermopylae',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Thermopylae',
+        title: 'Battle of Thermopylae',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Thermopylae',
         read: '2026-12-21',
+        note: 'Backs the context of Xerxes invades Greece, 480 BC–479 BC.',
       },
       {
-        title: 'Wikipedia, Battle of Salamis',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Salamis',
+        title: 'Battle of Salamis',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Salamis',
         read: '2026-12-21',
+        note: 'Backs the context of Xerxes invades Greece, 480 BC–479 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Greco Persian Wars',
-        url: 'https://www.britannica.com/event/Greco-Persian-Wars',
+        title: 'Greco Persian Wars',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Greco-Persian-Wars',
         read: '2026-12-21',
+        note: 'Backs the context of Xerxes invades Greece, 480 BC–479 BC.',
       },
     ],
     differs: [],
@@ -12107,14 +12198,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Artaxerxes I, called Longimanus (long-handed), was the son of Xerxes and came to the throne after his father's murder. He put down a revolt in Egypt supported by Athens, and the Peace of Callias around 449 BC ended the wars with the Greeks. Ezra went to Jerusalem with a royal letter in his seventh year, 458/457 BC, and Nehemiah in his twentieth to rebuild its walls.",
     references: [
       {
-        title: 'Wikipedia, Artaxerxes I',
-        url: 'https://en.wikipedia.org/wiki/Artaxerxes_I',
+        title: 'Artaxerxes I',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Artaxerxes_I',
         read: '2026-12-21',
+        note: 'Backs the context of Artaxerxes I Longimanus, 465 BC–424 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Artaxerxes I',
-        url: 'https://www.britannica.com/biography/Artaxerxes-I',
+        title: 'Artaxerxes I',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Artaxerxes-I',
         read: '2026-12-21',
+        note: 'Backs the context of Artaxerxes I Longimanus, 465 BC–424 BC.',
       },
     ],
     differs: [],
@@ -12360,14 +12453,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In the seventh year of Artaxerxes I, 458 or 457 BC by modern reckoning, the scribe Ezra went from Babylon to Jerusalem with a royal letter, given in Ezra 7, authorizing him to lead back exiles, carry gifts to the temple and set up magistrates under the law of God. Persian kings commonly supported local temples and laws to keep their provinces loyal. Nehemiah followed in Artaxerxes' twentieth year to rebuild the walls.",
     references: [
       {
-        title: 'Wikipedia, Ezra',
-        url: 'https://en.wikipedia.org/wiki/Ezra',
+        title: 'Ezra',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ezra',
         read: '2026-12-21',
+        note: "Backs the context of Artaxerxes' commission to Ezra, 458 BC–457 BC.",
       },
       {
-        title: 'Wikipedia, Artaxerxes I',
-        url: 'https://en.wikipedia.org/wiki/Artaxerxes_I',
+        title: 'Artaxerxes I',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Artaxerxes_I',
         read: '2026-12-21',
+        note: "Backs the context of Artaxerxes' commission to Ezra, 458 BC–457 BC.",
       },
     ],
     differs: [],
@@ -12512,24 +12607,28 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Plato, an Athenian disciple of Socrates, founded the Academy at Athens about 387 BC and wrote dialogues teaching that the true realities are eternal forms beyond the senses and that the soul is immortal. His pupil Aristotle, who tutored the young Alexander of Macedon from 343 BC, founded the Lyceum and wrote on logic, nature, ethics and politics. Their thought, with the poems of Homer that Greeks studied as the foundation of their education, shaped the learning of the whole Hellenistic and Roman world. Christian teachers at Alexandria and later the medieval schoolmen built much of their theology on Plato and Aristotle.',
     references: [
       {
-        title: 'Wikipedia, Plato',
-        url: 'https://en.wikipedia.org/wiki/Plato',
+        title: 'Plato',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Plato',
         read: '2026-12-21',
+        note: 'Backs the context of Greek philosophy: Plato and Aristotle, 427 BC–322 BC.',
       },
       {
-        title: 'Wikipedia, Aristotle',
-        url: 'https://en.wikipedia.org/wiki/Aristotle',
+        title: 'Aristotle',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aristotle',
         read: '2026-12-21',
+        note: 'Backs the context of Greek philosophy: Plato and Aristotle, 427 BC–322 BC.',
       },
       {
-        title: 'Wikipedia, Ancient Greek philosophy',
-        url: 'https://en.wikipedia.org/wiki/Ancient_Greek_philosophy',
+        title: 'Ancient Greek philosophy',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Ancient_Greek_philosophy',
         read: '2026-12-21',
+        note: 'Backs the context of Greek philosophy: Plato and Aristotle, 427 BC–322 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Plato',
-        url: 'https://www.britannica.com/biography/Plato',
+        title: 'Plato',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Plato',
         read: '2026-12-21',
+        note: 'Backs the context of Greek philosophy: Plato and Aristotle, 427 BC–322 BC.',
       },
     ],
     differs: [],
@@ -12589,9 +12688,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Darius II, called Nothus (the bastard) as the son of Artaxerxes I by a Babylonian concubine, took the throne in 423 BC after a struggle among the king's sons. In his reign Persia used its gold to back Sparta against Athens in the last years of the Peloponnesian War. Revolts in Egypt began to tear it away from the empire near the end of his reign.",
     references: [
       {
-        title: 'Wikipedia, Darius II',
-        url: 'https://en.wikipedia.org/wiki/Darius_II',
+        title: 'Darius II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Darius_II',
         read: '2026-12-21',
+        note: 'Backs the context of Darius II Nothus, 423 BC–404 BC.',
       },
     ],
     differs: [],
@@ -12637,14 +12737,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Artaxerxes II, called Mnemon (the mindful), had the longest reign of the Persian kings. His brother Cyrus the Younger rebelled with Greek mercenaries and was killed at Cunaxa in 401 BC, after which the Ten Thousand marched home, as Xenophon tells. Egypt broke free during his reign, but through the King's Peace of 387 BC he regained the Greek cities of Asia.",
     references: [
       {
-        title: 'Wikipedia, Artaxerxes II',
-        url: 'https://en.wikipedia.org/wiki/Artaxerxes_II',
+        title: 'Artaxerxes II',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Artaxerxes_II',
         read: '2026-12-21',
+        note: 'Backs the context of Artaxerxes II Mnemon, 404 BC–358 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Artaxerxes II',
-        url: 'https://www.britannica.com/biography/Artaxerxes-II',
+        title: 'Artaxerxes II',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Artaxerxes-II',
         read: '2026-12-21',
+        note: 'Backs the context of Artaxerxes II Mnemon, 404 BC–358 BC.',
       },
     ],
     differs: [],
@@ -12683,9 +12785,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'The Aetolian League was a federation of the cities of Aetolia in western Greece, at its strongest in the third century BC. It helped Rome against Philip V, then, dissatisfied, invited Antiochus III into Greece in 192 BC. After Antiochus was driven out, Rome forced it into a subject alliance in 189 BC.',
     references: [
       {
-        title: 'Wikipedia, Aetolian League',
-        url: 'https://en.wikipedia.org/wiki/Aetolian_League',
+        title: 'Aetolian League',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aetolian_League',
         read: '2026-12-21',
+        note: 'Backs the context of Aetolian League, 370 BC–189 BC.',
       },
     ],
     differs: [],
@@ -12731,9 +12834,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Artaxerxes III, called Ochus before his reign, secured his throne by killing many of his relatives and restored the strength of the Persian empire. He reconquered Egypt in 343 BC and put down revolts in Phoenicia and Asia Minor. He was poisoned in 338 BC by his minister, the eunuch Bagoas, the year Philip of Macedon defeated the Greeks at Chaeronea.',
     references: [
       {
-        title: 'Wikipedia, Artaxerxes III',
-        url: 'https://en.wikipedia.org/wiki/Artaxerxes_III',
+        title: 'Artaxerxes III',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Artaxerxes_III',
         read: '2026-12-21',
+        note: 'Backs the context of Artaxerxes III Ochus, 358 BC–338 BC.',
       },
     ],
     differs: [],
@@ -12779,9 +12883,10 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "Arses, crowned as Artaxerxes IV, was the youngest son of Artaxerxes III and was raised to the throne by the eunuch Bagoas after his father's murder. When he tried to free himself from Bagoas, he too was poisoned, in 336 BC. Bagoas then placed a distant royal relative on the throne, Darius III.",
     references: [
       {
-        title: 'Wikipedia, Artaxerxes IV',
-        url: 'https://en.wikipedia.org/wiki/Artaxerxes_IV',
+        title: 'Artaxerxes IV',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Artaxerxes_IV',
         read: '2026-12-21',
+        note: 'Backs the context of Arses (Artaxerxes IV), 338 BC–336 BC.',
       },
     ],
     differs: [],
@@ -13147,14 +13252,17 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Alexander III of Macedon became king at twenty when his father Philip II was murdered in 336 BC. Leading the Greeks against Persia, he won at the Granicus (334), Issus (333) and Gaugamela (331), took Egypt, Babylon and Persepolis, and marched as far as the Indus. He founded many cities called Alexandria and spread Greek language and culture across the East. He died in Babylon in June 323 BC, aged thirty-two, leaving no grown heir, and his generals soon carved his empire into rival kingdoms.',
     references: [
       {
-        title: 'Wikipedia, Alexander the Great',
-        url: 'https://en.wikipedia.org/wiki/Alexander_the_Great',
+        title: 'Alexander the Great',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Alexander_the_Great',
         read: '2026-12-21',
+        note: 'Backs the context of Alexander the Great, 336 BC–323 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Alexander the Great',
-        url: 'https://www.britannica.com/biography/Alexander-the-Great',
+        title: 'Alexander the Great',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/biography/Alexander-the-Great',
         read: '2026-12-21',
+        note: 'Backs the context of Alexander the Great, 336 BC–323 BC.',
       },
     ],
     differs: [],
@@ -13206,14 +13314,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Darius III, called Codomannus, was the last king of the Achaemenid Persian empire. Raised to the throne by Bagoas, he soon had him poisoned. Alexander of Macedon defeated his armies at the Granicus, at Issus in 333 BC and at Gaugamela (Arbela) in 331 BC. He fled east and in 330 BC was murdered by his own satrap Bessus, after which Alexander claimed the Persian throne.',
     references: [
       {
-        title: 'Wikipedia, Darius III',
-        url: 'https://en.wikipedia.org/wiki/Darius_III',
+        title: 'Darius III',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Darius_III',
         read: '2026-12-21',
+        note: 'Backs the context of Darius III Codomannus, 336 BC–330 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Darius III',
-        url: 'https://www.britannica.com/biography/Darius-III',
+        title: 'Darius III',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Darius-III',
         read: '2026-12-21',
+        note: 'Backs the context of Darius III Codomannus, 336 BC–330 BC.',
       },
     ],
     differs: [],
@@ -14146,19 +14256,23 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'Macedon was a kingdom north of Greece that under Philip II (359-336 BC) became master of the Greek cities. His son Alexander led Greeks and Macedonians against Persia and won its whole empire, so that Greek became the common tongue of the East. After his death the empire split among his generals into the Hellenistic kingdoms, chiefly the Ptolemies in Egypt, the Seleucids in Syria and Asia, and the Antigonids in Macedon. Rome absorbed them one by one between 168 and 30 BC, when Egypt, the last, fell after Actium.',
     references: [
       {
-        title: 'Wikipedia, Macedonia (ancient kingdom)',
-        url: 'https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)',
+        title: 'Macedonia (ancient kingdom)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)',
         read: '2026-12-21',
+        note: 'Backs the context of Macedonian (Grecian) empire, 336 BC–30 BC.',
       },
       {
-        title: 'Wikipedia, Hellenistic period',
-        url: 'https://en.wikipedia.org/wiki/Hellenistic_period',
+        title: 'Hellenistic period',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Hellenistic_period',
         read: '2026-12-21',
+        note: 'Backs the context of Macedonian (Grecian) empire, 336 BC–30 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Macedonia ancient kingdom Europe',
-        url: 'https://www.britannica.com/place/Macedonia-ancient-kingdom-Europe',
+        title: 'Macedonia ancient kingdom Europe',
+        source:
+          'Encyclopaedia Britannica, https://www.britannica.com/place/Macedonia-ancient-kingdom-Europe',
         read: '2026-12-21',
+        note: 'Backs the context of Macedonian (Grecian) empire, 336 BC–30 BC.',
       },
     ],
     differs: [],
@@ -14232,14 +14346,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "In May 334 BC, soon after crossing the Hellespont into Asia, Alexander attacked the Persian satraps' army drawn up behind the river Granicus in northwest Asia Minor. He led the cavalry across the river himself and nearly lost his life; the Persians were routed and their Greek mercenaries massacred. It was the first of his three great victories over Persia and opened Asia Minor to him.",
     references: [
       {
-        title: 'Wikipedia, Battle of the Granicus',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_the_Granicus',
+        title: 'Battle of the Granicus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_the_Granicus',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of the Granicus, 334 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of the Granicus',
-        url: 'https://www.britannica.com/event/Battle-of-the-Granicus',
+        title: 'Battle of the Granicus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-the-Granicus',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of the Granicus, 334 BC.',
       },
     ],
     differs: [],
@@ -14315,14 +14431,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'At Issus, on the coast where Asia Minor meets Syria, Alexander met Darius III in November 333 BC. Though outnumbered, the Macedonians routed the Persians, and Darius fled, leaving his mother, wife and daughters as captives. The victory opened Syria, Phoenicia and Egypt to Alexander.',
     references: [
       {
-        title: 'Wikipedia, Battle of Issus',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Issus',
+        title: 'Battle of Issus',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Issus',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Issus, 333 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of Issus',
-        url: 'https://www.britannica.com/event/Battle-of-Issus',
+        title: 'Battle of Issus',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Issus',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Issus, 333 BC.',
       },
     ],
     differs: [],
@@ -14371,14 +14489,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       'After his victory at Issus in 333 BC Alexander marched down the coast of Syria, and the cities of Phoenicia opened their gates except island Tyre, which refused to admit him. He besieged it for about seven months in 332 BC, building a causeway from the mainland across the strait, and took it by storm in the summer. Thousands of its people were killed and many more sold as slaves, a warning to every city on his road. He went on to take Gaza and enter Egypt without a fight.',
     references: [
       {
-        title: 'Wikipedia, Siege of Tyre (332 BC)',
-        url: 'https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)',
+        title: 'Siege of Tyre (332 BC)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)',
         read: '2026-12-21',
+        note: "Backs the context of Alexander's siege of Tyre, 332 BC.",
       },
       {
-        title: 'Encyclopaedia Britannica, Siege of Tyre 332 BC',
-        url: 'https://www.britannica.com/event/Siege-of-Tyre-332-BC',
+        title: 'Siege of Tyre 332 BC',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Siege-of-Tyre-332-BC',
         read: '2026-12-21',
+        note: "Backs the context of Alexander's siege of Tyre, 332 BC.",
       },
     ],
     differs: [],
@@ -14480,14 +14600,16 @@ export const ancient: ReadonlyArray<HistoryRecord> = [
       "At Gaugamela, near Arbela east of the Tigris, Alexander's army of about forty-seven thousand met the much larger army of Darius III on 1 October 331 BC. Alexander's cavalry charge broke through toward Darius, who fled, and the Persian army collapsed. After the battle Babylon, Susa and Persepolis opened to Alexander, and the Persian empire was in practice his.",
     references: [
       {
-        title: 'Wikipedia, Battle of Gaugamela',
-        url: 'https://en.wikipedia.org/wiki/Battle_of_Gaugamela',
+        title: 'Battle of Gaugamela',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Battle_of_Gaugamela',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Arbela (Gaugamela), 331 BC.',
       },
       {
-        title: 'Encyclopaedia Britannica, Battle of Gaugamela',
-        url: 'https://www.britannica.com/event/Battle-of-Gaugamela',
+        title: 'Battle of Gaugamela',
+        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Battle-of-Gaugamela',
         read: '2026-12-21',
+        note: 'Backs the context of Battle of Arbela (Gaugamela), 331 BC.',
       },
     ],
     differs: [],
