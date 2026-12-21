@@ -15,11 +15,13 @@ note.
 
 Pricing an unmarked "-ed" sung on its own note as the hold of that note,
 without the repeat price (`sustain` in `src/align.ts`), moves 234 lines in
-103 hymns. 71 were read against the page: 60 drawn from the moved lines
-(seed 20261222, one per hymn) and 11 beside them or laid differently by the
-two versions of the price. 38 are now laid as printed that were not (15 of
-them pinned in `HELD`), 30 are wrong both ways (below), 1 is right both ways
-and 2 are lost.
+103 hymns. Its implementor read 71 against the page: 60 drawn from the moved
+lines (seed 20261222, one per hymn) and 11 beside them or laid differently by
+the two versions of the price. Of those, 38 are now laid as printed that were
+not (15 of them pinned in `HELD`), 30 are wrong both ways (below), 1 is right
+both ways and 2 are lost. The verifier drew and read 17 other moved lines: 9
+now laid as printed, 7 wrong both ways and 1 lost (440:2:6). Those 88 lines
+are all that were read; the other moved lines are unread.
 
 - 412 stanza 4 line 2 (`LOST`): page Jus F, ti F, fied E, by F., His Db.,
   life Eb, pure Eb, and D, clean Eb. With line 1's "reconciled" now laid as
@@ -31,6 +33,11 @@ and 2 are lost.
   slur and holding "and" cost alike, and the tie breaks the other way once
   line 1 ("renewed") is laid as printed. Cause: a melisma laid on another
   syllable.
+- 440 stanza 2 line 6 (`LOST`, found by the verifier, read by the
+  implementor): page And F# (bar 15, beat 4, where stanza 1's "This" sits),
+  nev D, er A, part G-F#, a E, gain D. The compile now lays And A-F#: with
+  "loved" in line 5 holding A-B, not A-B-A, the A that ends line 5 goes to
+  line 6. Cause: a line's last note given to the next line.
 - 194 stanza 3 drops from chords on syllables to chords per line: one
   syllable now shares its note inside its word, so the stanza's notes per
   syllable pass the line level's bound (78 over 59, against 1.3). Its line 7

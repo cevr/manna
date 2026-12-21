@@ -1809,7 +1809,8 @@ export const HELD: ReadonlyArray<Underlay> = [
  * note was priced as the hold (hc-ed): each now lays a syllable off the page,
  * the page's reading pinned here. 412:4:2 takes line 1's slur tail once line
  * 1 is laid right; 392:4:2 breaks an even tie between holding sin's slur and
- * holding "and" the other way.
+ * holding "and" the other way; 440:2:6 takes the A that ends line 5 once
+ * "loved" holds one note fewer.
  */
 export const LOST: ReadonlyArray<Underlay> = [
   {
@@ -1844,6 +1845,22 @@ export const LOST: ReadonlyArray<Underlay> = [
       ['destroyed,', 16032],
     ],
     pieces: [['destroyed,', 1, 16128]],
+  },
+  {
+    hymn: 440,
+    part: 2,
+    line: 6,
+    page: `${ENGRAVING}440.png`,
+    words: [
+      ['And', 13728],
+      ['never', 13824],
+      ['part', 14016],
+      ['again.', 14112],
+    ],
+    pieces: [
+      ['never', 1, 13920],
+      ['again.', 1, 14208],
+    ],
   },
 ];
 
