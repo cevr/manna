@@ -31,6 +31,7 @@ type Rect = { x: number; y: number; width: number; height: number };
 type Node = {
   type?: string;
   label?: string;
+  identifier?: string;
   value?: string;
   ref?: string;
   rect?: Rect;
@@ -511,6 +512,26 @@ const nameShares = (frames: Bitmap[], scale: number, middle: number, colour: Rgb
   return counts.map((n) => share(n, before, after));
 };
 
+/** A frame with the page's find capsule read as it stands shut: the capsule goes at once as the panel comes, over ground the panel barely changes, so its going reads as a panel most of the way solid. */
+const withoutCapsule = (
+  frame: Bitmap,
+  shut: Bitmap,
+  capsule: Rect | undefined,
+  top: number,
+  scale: number,
+): Bitmap => {
+  if (capsule === undefined) return frame;
+  const [left, right] = [(capsule.x - 3) * scale, (capsule.x + capsule.width + 3) * scale];
+  const [above, below] = [
+    (capsule.y - top - 3) * scale,
+    (capsule.y - top + capsule.height + 3) * scale,
+  ];
+  return {
+    ...frame,
+    at: (x, y) => (x >= left && x <= right && y >= above && y <= below ? shut : frame).at(x, y),
+  };
+};
+
 /** The panel's open and close, filmed with Reduce Motion as it stands, read by `app-one3/dials/film.ts`: its width on the frames it is seen in (half solid where drawn), its fade (the frames between 5 and 95 % solid), its rows' stagger (the frames between each row's name a quarter seen). */
 async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
   const ns = await r.all();
@@ -519,6 +540,7 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   const button = (await r.key())?.rect;
   await r.press(button);
   await r.gone('Key', 'Slider', 3000);
+  const capsule = (await r.all()).find((n) => n.identifier === 'find-capsule')?.rect;
   const top = capo.y - 50;
   const crop = { x: 0, y: top, width: 402, height: key.y + key.height + 40 - top };
   const scale = 3;
@@ -527,8 +549,13 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   const closeFrames = await film(d.udid, `${name}-close`, scale, crop, () => r.press(button), 700);
   const shut = openFrames[0] ?? closeFrames.at(-1);
   const shown = openFrames.at(-1) ?? closeFrames[0];
-  const opening = shut && shown ? readFilm(openFrames, shut, shown, line * scale) : [];
-  const closing = shut && shown ? readFilm(closeFrames, shut, shown, line * scale) : [];
+  const read = (frames: Bitmap[]) => {
+    if (!shut || !shown) return [];
+    const clear = (f: Bitmap) => withoutCapsule(f, shut, capsule, top, scale);
+    return readFilm(frames.map(clear), shut, clear(shown), line * scale);
+  };
+  const opening = read(openFrames);
+  const closing = read(closeFrames);
   const seen = seenOf(opening);
   const widths = seen.map((f) => f.width);
   const muted = hex(theme.light.muted);
@@ -546,22 +573,50 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   };
 }
 
+/** The middle of three films' numbers. */
+const middle = (v: ReadonlyArray<number>) =>
+  v.toSorted((a, b) => a - b)[Math.floor(v.length / 2)] ?? 0;
+
+/**
+ * Three films of the panel, always three, read as one: the narrowest and the
+ * widest it is seen in any of them, and the middle of their fades and
+ * staggers. The simulator's recorder drops frames on a busy Mac, and one
+ * dropped at the open's start hides the spring's narrowest width; a panel
+ * that does not spring is narrow in no film.
+ */
+async function filmsOfPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
+  const films: Array<Awaited<ReturnType<typeof filmPanel>>> = [];
+  for (const n of [1, 2, 3]) {
+    await r.openDials();
+    films.push(await filmPanel(d, r, `${name}-${n}`));
+  }
+  const narrowest = films.toSorted((a, b) => a.least - b.least)[0];
+  return {
+    least: Math.min(...films.map((f) => f.least)),
+    most: Math.max(...films.map((f) => f.most)),
+    openFade: middle(films.map((f) => f.openFade)),
+    closeFade: middle(films.map((f) => f.closeFade)),
+    first: narrowest?.first ?? [],
+    stagger: middle(films.map((f) => f.stagger)),
+    frames: films.map((f) => f.frames).join(' + '),
+    each: films.map((f) => `${f.least.toFixed(2)}/${f.closeFade}/${f.stagger}`).join(' '),
+  };
+}
+
 /** The dials' popover's motion: a spring out of the key button and a fade over the whole close; with Reduce Motion, turned on while the app runs, a fade alone at an even pace; the rows from the bottom up, none with Reduce Motion. */
 async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
   const { report, udid } = d;
   await r.hymn();
   await r.chordsOn();
-  await r.openDials();
-  const moving = await filmPanel(d, r, 'dials-panel');
+  const moving = await filmsOfPanel(d, r, 'dials-panel');
   report(
     "dials: the dials' panel springs out of the key button and fades over the whole close; its rows fade in from the bottom up",
     moving.least < 0.8 && moving.most < 1.06 && moving.closeFade >= 6 && moving.stagger >= 1,
-    `widths while seen ${moving.least.toFixed(2)}..${moving.most.toFixed(2)} of its rest; first seen ${moving.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${moving.openFade} close ${moving.closeFade}; capo row half-seen ${moving.stagger} frames after the key row (${moving.frames} frames at 60/s)`,
+    `widths while seen ${moving.least.toFixed(2)}..${moving.most.toFixed(2)} of its rest; first seen ${moving.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${moving.openFade} close ${moving.closeFade}; capo row half-seen ${moving.stagger} frames after the key row (${moving.frames} frames at 60/s); each film's least width/close fade/stagger ${moving.each}`,
   );
   await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool true`.quiet();
   await Bun.sleep(1500);
-  await r.openDials();
-  const still = await filmPanel(d, r, 'dials-panel-reduced');
+  const still = await filmsOfPanel(d, r, 'dials-panel-reduced');
   await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
   report(
     "dials: with Reduce Motion, turned on while the app runs, the dials' panel fades alone, at its size, in about 150 ms, its rows at once",
@@ -570,7 +625,7 @@ async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
       still.openFade >= 2 &&
       still.openFade <= 12 &&
       Math.abs(still.stagger) <= 1,
-    `widths while seen ${still.least.toFixed(2)}..${still.most.toFixed(2)} of its rest; first seen ${still.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${still.openFade} close ${still.closeFade}; rows half-seen ${still.stagger} frames apart`,
+    `widths while seen ${still.least.toFixed(2)}..${still.most.toFixed(2)} of its rest; first seen ${still.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${still.openFade} close ${still.closeFade}; rows half-seen ${still.stagger} frames apart; each film's least width/close fade/stagger ${still.each}`,
   );
 }
 

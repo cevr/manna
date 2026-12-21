@@ -316,12 +316,20 @@ if (!Bun.argv.includes('--no-build')) {
   if (built.exitCode !== 0)
     throw new Error(`the pilot's iOS build failed: ${built.stderr.toString().slice(-600)}`);
 }
+/** The built app installed afresh, its store empty, and the simulator's display settings at their defaults, whatever a step or a run before left: a step that throws leaves its Reduce Motion, text size and appearance on. */
+const afresh = async () => {
+  await drive(['close']);
+  await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
+  await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
+  await $`xcrun simctl ui ${udid} content_size large`.quiet();
+  await $`xcrun simctl ui ${udid} appearance light`.quiet();
+  await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
+};
+
 await $`xcrun simctl boot ${udid}`.nothrow().quiet();
 await $`xcrun simctl bootstatus ${udid} -b`.quiet();
 try {
-  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
-  await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-  await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
+  await afresh();
   if (runs('pilot')) {
     for (const scheme of ['light', 'dark'] as const) {
       await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
@@ -435,7 +443,7 @@ try {
     );
   }
   const d = { udid, drive, driveWhile, screenshot, report, open };
-  /** The steps after the pilot's own, in order; each begins with the built app installed afresh, its store empty, so none hangs on what a step or a run before it left: an app uninstalled (tuner ends so), chords left on (pager ends so). */
+  /** The steps after the pilot's own, in order; each begins `afresh`, so none hangs on what a step before it left: an app uninstalled (tuner ends so), chords left on (pager ends so), Reduce Motion on (a step that threw). */
   const after: ReadonlyArray<readonly [string, () => Promise<void>]> = [
     ['lists', () => iosListsSteps({ udid, drive, report, shots })],
     ['player', () => playerChecks(d)],
@@ -462,9 +470,7 @@ try {
   ];
   for (const [name, step] of after)
     if (runs(name)) {
-      await drive(['close']);
-      await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-      await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
+      await afresh();
       await step();
     }
 } finally {
