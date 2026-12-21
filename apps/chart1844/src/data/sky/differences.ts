@@ -1,0 +1,428 @@
+import { cite, herald } from '../cite.ts';
+import { BLISS } from '../lives/works.ts';
+import { ezraSeven, lunarCanon, phaseTable, solarCanon } from './references.ts';
+import type { Difference } from './schema.ts';
+
+const HALES = 'William Hales, in the Signs of the Times';
+const DECEMBER_5 = 'Signs of the Times, December 5, 1843';
+const december5 = (page: string, by: string, text: string) =>
+  cite('signs-1843-winter', herald('December 5,  1843', page), by, text);
+
+const WITHIN_A_DAY = december5(
+  '134.15',
+  DECEMBER_5,
+  'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
+);
+const A_DAY_OR_TWO = december5(
+  '136.8',
+  HALES,
+  'there is sometimes a variation of a day or two in their computations of the days of the week',
+);
+const NOT_EXACTLY = december5(
+  '135.6',
+  'Humphrey Prideaux, in the Signs of the Times',
+  'they did not always do it exactly, but often varied from the astronomical truth therein.',
+);
+
+/** Every place a claim and the computed tables do not meet, both kept and neither corrected. */
+export const differences: ReadonlyArray<Difference> = [
+  {
+    id: 'canon-year-seven-and-457',
+    of: [
+      {
+        claim: 'andrews-canon-457',
+        ask: 0,
+        says: 'the seventh year of Artaxerxes in the year B.C. 457;',
+      },
+      {
+        claim: 'smith-canon-457',
+        ask: 0,
+        says: 'the seventh year of Artaxerxes in the year B. C. 457;',
+      },
+      { claim: 'institute-canon-457', ask: 0, says: 'is placed in B.C.457 by Ptolemy’s canon' },
+      {
+        claim: 'loughborough-canon-457',
+        ask: 0,
+        says: '457 without first demonstrating the inaccuracy of Ptolemy’s Canon.',
+      },
+      {
+        claim: 'haskell-eclipses-457',
+        ask: 0,
+        says: 'the date 457 B. C. as the seventh of Artaxerxes',
+      },
+      { claim: 'ferguson-seventh-year', ask: 0, says: 'is pinned down to the 4256th year' },
+    ],
+    computed:
+      "By the canon's own Egyptian year, 290 of Nabonassar, the seventh year of Artaxerxes runs from December to December, 459 to 458 B.C.",
+    answers: [],
+    references: [
+      ezraSeven(
+        "The canon counts by the Egyptian year from the Thoth 1 before a king's first Persian year; Artaxerxes' seventh is year 290 of Nabonassar, December 459 to December 458 B.C. By the Jewish year from autumn to autumn the seventh year runs from the autumn of 458 to the autumn of 457 B.C., and Ezra's journey falls in 457 B.C.",
+      ),
+    ],
+  },
+  {
+    id: 'canon-year-seven-on-december-16',
+    of: [
+      {
+        claim: 'herald-seventh-of-the-canon',
+        ask: 0,
+        says: 'the 7th of Artaxerxes, began “Dec. 16,” of the Julian year, 457 B. C.',
+      },
+    ],
+    computed:
+      'The first of Thoth of year 290 of Nabonassar is 16 December 459 B.C.: the same day of the month, in an earlier year.',
+    answers: [],
+    references: [
+      ezraSeven(
+        "Xerxes' fifteenth year is year 277 of Nabonassar, so Artaxerxes' seventh is year 290. The first of Thoth fell in December in that century.",
+      ),
+    ],
+  },
+  {
+    id: 'seventh-year-autumn-457-or-458',
+    of: [
+      {
+        claim: 'snow-autumn-457',
+        ask: 0,
+        says: 'must have commenced in the autumn of B. C. 457.',
+      },
+    ],
+    computed:
+      'By the Jewish year with an accession year the seventh year is 458 to 457 B.C.: it ends in the autumn in which Snow begins it.',
+    answers: [
+      cite(
+        'herald-1844-spring',
+        herald('April 3,  1844', '69.3'),
+        'The Advent Herald, April 3, 1844',
+        'Dr.Hales begins this year B.C.458.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.2',
+        'The Jubilee Standard, May 29, 1845',
+        'His seventh year would commence in B. C. 458, (not earlier than Ab, the fifth month,) and end B. C. 457.',
+      ),
+    ],
+    references: [
+      ezraSeven(
+        'By the Jewish reckoning, with an accession year from December 465 B.C., the seventh year ran from the autumn of 458 to the autumn of 457 B.C.',
+      ),
+    ],
+  },
+  {
+    id: 'eclipse-of-xerxes-463-or-464',
+    of: [
+      {
+        claim: 'jubilee-eclipse-of-xerxes',
+        ask: 0,
+        says: 'Eclipse of the sun, April 30, B. C. 464',
+      },
+      {
+        claim: 'gross-eclipse-of-xerxes',
+        ask: 0,
+        says: 'who died in B. C. 464, as is established by an eclipse',
+      },
+    ],
+    computed:
+      'The eclipse of the sun of that date is that of 30 April 463 B.C. The eclipse of May 464 B.C. fell in the night at Susa and could not be seen there.',
+    answers: [
+      cite(
+        'asc',
+        'ASC 40',
+        'William Hales, in Bliss',
+        '463.S.April 30. Aft. 3; dig. 11; Egyptians revolt from the Persians.',
+      ),
+    ],
+    references: [
+      solarCanon('-0499--0400')(
+        'A total eclipse of the sun on 30 April 463 B.C. and a partial one in May 464 B.C., greatest at 22:40 Universal Time, which is night at Susa.',
+      ),
+      ezraSeven(
+        'Xerxes was dead by January 464 B.C., when a papyrus of Elephantine is dated in the accession of Artaxerxes.',
+      ),
+    ],
+  },
+  {
+    id: 'passover-of-herods-death',
+    of: [
+      { claim: 'hales-herod-passover', ask: 1, says: 'which fell that year on the 12th of April;' },
+    ],
+    computed:
+      'The fourteenth counted from the crescent is Wednesday 11 April; the passover meal of that evening begins the fifteenth, the 12th of April.',
+    answers: [WITHIN_A_DAY],
+    references: [],
+  },
+  {
+    id: 'friday-passover-of-31',
+    of: [
+      { claim: 'smith-four-passovers', ask: 0, says: 'his fourth and last, A. D. 31.' },
+      {
+        claim: 'smith-four-passovers',
+        ask: 1,
+        says: 'At the last-mentioned Passover he was crucified.',
+      },
+      { claim: 'snow-passover-31', ask: 0, says: 'the Passover occurred on that day in A. D. 31.' },
+    ],
+    computed:
+      'In A. D. 31 the fourteenth is Tuesday 27 March, or a moon later, by the Caraite reckoning, Wednesday 25 April. In both the day before the Sabbath is two days or more away.',
+    answers: [A_DAY_OR_TWO, WITHIN_A_DAY, NOT_EXACTLY],
+    references: [phaseTable('0001')('Full moons of A. D. 31: 27 March, 25 April and 25 May.')],
+  },
+  {
+    id: 'full-moon-of-31-tuesday-or-thursday',
+    of: [
+      { claim: 'hales-full-moon-31', ask: 2, says: 'so that it might have happened on Thursday.' },
+      {
+        claim: 'smith-paschal-moon-thursday',
+        ask: 1,
+        says: 'the true paschal full moon should come not on the day of the crucifixion, but the day before',
+      },
+    ],
+    computed:
+      'The full moon of A. D. 31 fell on Tuesday 27 March, as Newton, Ferguson and Lamy reckoned it.',
+    answers: [
+      december5('136.8', HALES, 'This shows the uncertainty of the precise day of full moon.'),
+      december5(
+        '136.8',
+        HALES,
+        'which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+      ),
+    ],
+    references: [phaseTable('0001')('Full moon on 27 March A. D. 31 at 10:55 Universal Time.')],
+  },
+  {
+    id: 'passion-on-25-march',
+    of: [
+      {
+        claim: 'bliss-passion-25-march',
+        ask: 0,
+        says: 'suffered on the eighth of the Calends of April, (twenty-fifth March,)',
+      },
+    ],
+    computed: 'The fourteenth and the full moon of A. D. 31 are Tuesday 27 March.',
+    answers: [
+      cite(
+        'dar',
+        'DAR 204.2',
+        'William Hales, in Smith',
+        'some reckoning it the 10th of the calends of April, others the 13th.',
+      ),
+    ],
+    references: [],
+  },
+  {
+    id: 'full-moon-of-33-friday-or-thursday',
+    of: [
+      {
+        claim: 'bacon-friday-33',
+        ask: 1,
+        says: 'the true Paschal moon was the day before, Thursday',
+      },
+    ],
+    computed: 'The full moon of A. D. 33 fell on Friday 3 April.',
+    answers: [
+      cite(
+        'asc',
+        'ASC 177.3',
+        BLISS,
+        'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday;',
+      ),
+    ],
+    references: [
+      lunarCanon('0001-0100')(
+        'The moon was full, and partly eclipsed, on Friday 3 April A. D. 33 at 14:48 Universal Time, in the afternoon at Jerusalem.',
+      ),
+    ],
+  },
+  {
+    id: 'only-friday-by-the-crescent',
+    of: [
+      { claim: 'snow-rabbinical-33', ask: 1, says: 'and not for several years before and after.' },
+    ],
+    computed:
+      'Of the years 26 to 36 the fourteenth after the equinox falls on Friday in two: 30, 33. In 30 the full moon itself fell on Thursday.',
+    answers: [
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '149.5'),
+        'Signs of the Times, July 12, 1843',
+        'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
+      ),
+    ],
+    references: [],
+  },
+  {
+    id: 'only-friday-by-the-full-moon',
+    of: [
+      { claim: 'signs-ferguson-33', ask: 1, says: 'for nearly twenty years before and after' },
+      {
+        claim: 'jubilee-rabbinical-33',
+        ask: 1,
+        says: 'and not for several years before or after.',
+      },
+    ],
+    computed:
+      'Of the years 26 to 36 the full moon after the equinox falls on Friday, by the time of Jerusalem, in two: 33, 36.',
+    answers: [],
+    references: [
+      phaseTable('0001')('Full moon on 30 March A. D. 36 at 14:11 Universal Time, a Friday.'),
+    ],
+  },
+  {
+    id: 'eclipses-of-33',
+    of: [
+      {
+        claim: 'signs-only-friday-1842',
+        ask: 1,
+        says: 'there could not have been an eclipse that year',
+      },
+    ],
+    computed:
+      'The sun had two eclipses in A. D. 33, on 19 March, 12 September. The first could not be seen at Jerusalem, and the second covered a small part of the sun there.',
+    answers: [
+      cite(
+        'mwv1',
+        'MWV1 248.2',
+        'James Ferguson, in Miller',
+        'there could be no total eclipse of the sun at Jerusalem, in a natural way, in that year.',
+      ),
+    ],
+    references: [
+      solarCanon('0001-0100')(
+        'A. D. 33 had a total eclipse of the sun on 19 March and an annular one on 12 September.',
+      ),
+    ],
+  },
+  {
+    id: 'caraite-passover-of-30',
+    of: [
+      { claim: 'signs-caraite-30', ask: 2, says: 'it will bring us to Friday of the next moon.' },
+    ],
+    computed:
+      'The next fourteenth of A. D. 30 is Saturday 6 May, and the full moon falls early that morning.',
+    answers: [WITHIN_A_DAY],
+    references: [phaseTable('0001')('Full moon on 6 May A. D. 30 at 03:00 Universal Time.')],
+  },
+  {
+    id: 'weekdays-of-april-and-may-31',
+    of: [
+      { claim: 'jubilee-crucified-26-may', ask: 0, says: 'Tuesday, April 25th.' },
+      { claim: 'jubilee-crucified-26-may', ask: 1, says: 'Thursday, May 25th.' },
+      { claim: 'jubilee-crucified-26-may', ask: 2, says: 'Friday, May 26th, A. D. 31.' },
+      { claim: 'jubilee-crucified-26-may', ask: 3, says: 'May 26th, A. D. 31.' },
+    ],
+    computed:
+      'In A. D. 31 the days are Wednesday 25 April, Friday 25 May and Saturday 26 May. The fourteenth of that moon is Friday 25 May.',
+    answers: [],
+    references: [phaseTable('0001')('Full moons of A. D. 31: 27 March, 25 April and 25 May.')],
+  },
+  {
+    id: 'caraite-passover-of-33',
+    of: [
+      {
+        claim: 'jubilee-crucified-26-may',
+        ask: 4,
+        says: 'The Caraite passover in that year would be on the 3rd day of May.',
+      },
+    ],
+    computed:
+      'The fourteenth counted from the crescent is Saturday 2 May; the full moon fell on the 3rd.',
+    answers: [WITHIN_A_DAY],
+    references: [],
+  },
+  {
+    id: 'passover-of-1844-on-1-may',
+    of: [
+      { claim: 'review-tenth-day-1844', ask: 1, says: 'bringing the passover on the 1st of May' },
+    ],
+    computed:
+      'Counted from the crescent of the 18th of April the fourteenth begins at sunset on the 1st of May, and its daylight is Thursday 2 May.',
+    answers: [],
+    references: [],
+  },
+  {
+    id: 'seventh-month-of-1844-on-12-october',
+    of: [
+      {
+        claim: 'smith-seventh-month-1844',
+        ask: 0,
+        says: 'the seventh month began on October 12',
+      },
+    ],
+    computed:
+      'The crescent was first to be seen at Jerusalem on the evening of Sunday 13 October, 40 hours after the new moon of the night of October 11 to 12.',
+    answers: [
+      cite(
+        'review-1857-smith',
+        'ARSH September 3,  1857, page 138.18',
+        'The Review and Herald, September 3, 1857',
+        'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
+      ),
+    ],
+    references: [
+      phaseTable('1801')(
+        'New moon on 11 October 1844 at 23:25 Universal Time, which is early on the 12th at Jerusalem.',
+      ),
+    ],
+  },
+  {
+    id: 'tenth-day-of-1844-on-22-october',
+    of: [
+      {
+        claim: 'review-tenth-day-1844',
+        ask: 3,
+        says: 'the tenth day of the seventh month synchronized with the 22nd of that month.',
+      },
+      {
+        claim: 'smith-seventh-month-1844',
+        ask: 1,
+        says: 'the tenth day of that month fell on October 22.',
+      },
+      {
+        claim: 'white-tenth-day-1844',
+        ask: 0,
+        says: 'which in the year 1844 fell upon the 22d of October',
+      },
+    ],
+    computed:
+      'Counted from the crescent of the evening of the 13th the tenth day begins at sunset on October 22, and its daylight is Wednesday 23 October. The pioneers count the 13th itself as the first day.',
+    answers: [
+      cite(
+        'review-1857-smith',
+        'ARSH September 3,  1857, page 138.18',
+        'The Review and Herald, September 3, 1857',
+        'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
+      ),
+    ],
+    references: [],
+  },
+  {
+    id: 'tenth-day-of-1886',
+    of: [{ claim: 'waggoner-tenth-day-1886', ask: 0, says: 'came on October 10;' }],
+    computed:
+      'By the fixed calendar of the Rabbinical Jews the tenth day of the seventh month was 9 October 1886.',
+    answers: [],
+    references: [],
+  },
+  {
+    id: 'full-moon-of-the-dark-day',
+    of: [{ claim: 'bliss-dark-day', ask: 0, says: 'As this is the day of the full moon' }],
+    computed: 'The moon was full on Thursday 18 May, the day before the dark day.',
+    answers: [
+      cite(
+        'gsam',
+        'GSAM 94.3',
+        'John N. Loughborough',
+        'It was no eclipse, as the moon had fulled the day before.',
+      ),
+      cite(
+        'prex1',
+        'PREX1 155.3',
+        'Josiah Litch',
+        'the moon, although it fulled the 18th, the day before the dark day',
+      ),
+    ],
+    references: [phaseTable('1701')('Full moon on 18 May 1780 at 11:03 Universal Time.')],
+  },
+];
