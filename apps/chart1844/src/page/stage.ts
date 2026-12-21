@@ -691,7 +691,7 @@ export const mountStage = async (
     );
     if (turning === undefined) {
       surface.draw(buffer.data, drawStill(placedBy, camBy, reveal, now), width, height, dpr);
-      return moving || (trace.id !== '' && now - trace.from < 1500);
+      return moving || (!options.reduced && trace.id !== '' && now - trace.from < 1500);
     }
     lastTaken = undefined;
     const progress = options.reduced ? 1 : clamp01((now - turning.started) / 1500);

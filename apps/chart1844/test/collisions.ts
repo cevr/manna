@@ -2,7 +2,7 @@
 
 import type { Page } from '@playwright/test';
 
-/** Waits until the drawing has stopped moving and every finite animation and transition is done. */
+/** Waits until the drawing has stopped moving, and brings every finite animation and transition to its end. */
 export const quiet = async (page: Page) => {
   const still = () =>
     page.waitForFunction(
@@ -13,12 +13,11 @@ export const quiet = async (page: Page) => {
   await still();
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? 0))
-        .map((animation) => animation.finished.catch(() => animation)),
-    );
+    const finite = document
+      .getAnimations()
+      .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime ?? 0));
+    for (const animation of finite) animation.finish();
+    await Promise.all(finite.map((animation) => animation.finished.catch(() => animation)));
   });
   await still();
 };
