@@ -676,7 +676,9 @@ export const mountStage = async (
     last = now;
     let moving = false;
     for (const of of ['scroll', 'plumb'] as const) {
-      const next = options.reduced ? targets[of] : approach(frames[of], targets[of], dt);
+      const next = options.reduced
+        ? targets[of]
+        : approach(frames[of], targets[of], dt, Math.max(width, height));
       if (next !== targets[of]) moving = true;
       frames[of] = next;
     }
