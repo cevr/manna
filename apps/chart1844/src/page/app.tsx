@@ -217,6 +217,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const loose = () => {
     bound = -1;
   };
+  const rest = () => {
+    if (bound < 0) return;
+    bound = -1;
+    tourScroll();
+  };
 
   const mode = createMemo(() => {
     const now = state();
@@ -346,6 +351,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
       el.addEventListener('wheel', onWheel, { passive: true });
       el.addEventListener('wheel', loose, { passive: true });
       el.addEventListener('touchmove', loose, { passive: true });
+      el.addEventListener('pointerdown', loose, { passive: true });
+      el.addEventListener('keydown', loose, { passive: true });
+      el.addEventListener('scrollend', rest, { passive: true });
     }
     return () => {
       gone = true;
@@ -356,6 +364,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
         el.removeEventListener('wheel', onWheel);
         el.removeEventListener('wheel', loose);
         el.removeEventListener('touchmove', loose);
+        el.removeEventListener('pointerdown', loose);
+        el.removeEventListener('keydown', loose);
+        el.removeEventListener('scrollend', rest);
       }
       for (const made of Option.toArray(untrack(stage))) made.destroy();
       for (const made of Option.toArray(untrack(plate))) made.destroy();

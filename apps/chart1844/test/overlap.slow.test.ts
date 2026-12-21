@@ -14,13 +14,14 @@
  */
 
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
-import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import type { Browser, BrowserContext, Page } from '@playwright/test';
 
 import { journey, TO_COME } from '../src/page/journey.ts';
 import { collisions, openingFaults, quiet } from './collisions.ts';
 import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { serveDist } from '../scripts/serve.ts';
+import { launch } from './chromium.ts';
 
 const SAFE = ['--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu'] as const;
 const VIEWS = ['scroll', 'plumb', 'chart'] as const;
@@ -57,9 +58,7 @@ let server: ReturnType<typeof serveDist>;
 
 beforeAll(async () => {
   server = serveDist();
-  browser = await chromium.launch({
-    args: [...SAFE, '--use-angle=swiftshader', '--enable-features=Vulkan'],
-  });
+  browser = await launch([...SAFE, '--use-angle=swiftshader', '--enable-features=Vulkan']);
 });
 
 afterAll(async () => {
