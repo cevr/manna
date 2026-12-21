@@ -3612,9 +3612,12 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     it to One 3; `bun tools/ledger-check.ts` reads the sources and names
     each control, string, state, timing, stored key and native call no row
     cites by file and line (what it reads is shared with the hymnal's,
-    `@manna/sim/ledger`, and extended in `tools/more.ts`). The converting
-    units run it; it is no part of the gate, since an edit that moves a
-    cited line asks for the row to be cited again.
+    `@manna/sim/ledger`, and extended in `tools/more.ts`). It also
+    names a row taken out and a row whose cited lines read otherwise than
+    when it was last read (`tools/held.ts`; `--stamp` writes the ledger's
+    list anew once they are read). The converting units run it; it is no
+    part of the gate, since an edit that moves a cited line asks for the row
+    to be cited again.
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/heartseed` at the repository root. A new test file at the

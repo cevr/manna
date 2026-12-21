@@ -13,22 +13,28 @@
  * `@manna/sim/ledger`, shared with the hymnal's check, and those of
  * `./more.ts`; those two files say what each class sees and does not.
  *
- * Beside them, `leftover` is what the ended move to another framework left:
+ * Beside them, `./held.ts` compares the ledger's own list of its rows with
+ * the rows it has and the lines they cite, so a row taken out is named even
+ * when other rows cite all it cited, and a cited line that reads otherwise
+ * names its row. `leftover` is what the ended move to another framework left:
  * each file under `exact/`, each `scripts/exact-*` file, each line of
- * `package.json` naming `exact/`, and each source line naming that port.
+ * `package.json` naming `exact/`, and each line of a source or of `vite/**`
+ * naming that port.
  *
- * `bun tools/ledger-check.ts [<ledger>]` from `apps/heartseed`; the ledger
- * defaults to `one3-ledger.md`. It prints each item no row covers as
+ * `bun tools/ledger-check.ts [<ledger>] [--stamp]` from `apps/heartseed`; the
+ * ledger defaults to `one3-ledger.md`, and `--stamp` writes its `Rows held`
+ * anew, then checks. It prints each item no row covers as
  * `uncovered <class> <file>:<line> <text>`, and each "Not a behaviour"
  * entry with no reason as `unreasoned <entry>`. A line added above a cited
  * one moves it, so a change to a v2 source moves its citations too.
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { type Item, type Report, report, squeeze } from '@manna/sim/ledger';
+import { type Item, type Report, readLedger, report, squeeze, uncovered } from '@manna/sim/ledger';
 
+import { stamped, unheld } from './held.ts';
 import { extractAll } from './more.ts';
 
 const LEFTOVER = /\bExact\b/;
@@ -60,6 +66,10 @@ const leftovers = (root: string): ReadonlyArray<Item> => {
     ...glob(root, 'package.json').flatMap((file) =>
       matching(file, readFileSync(join(root, file), 'utf8'), /"\.\/exact\//),
     ),
+    ...glob(root, 'vite/**/*.ts')
+      .filter((file) => file !== 'vite/app.ts')
+      .sort()
+      .flatMap((file) => matching(file, readFileSync(join(root, file), 'utf8'), LEFTOVER)),
   ];
 };
 
@@ -72,13 +82,34 @@ export const extract = (root: string): ReadonlyArray<Item> => [
   ...leftovers(root),
 ];
 
-/** The check's report lines and whether it passed. */
-export const check = (root: string, ledgerText: string): Report =>
-  report(extract(root), ledgerText);
+const removing = (ledgerText: string): string =>
+  ledgerText
+    .split('\n')
+    .filter((line) => !/^\| *[A-Z]\d/.test(line) || /\| *remove *\|$/.test(line))
+    .join('\n');
+
+/** The check's report lines and whether it passed. A `leftover` is held by a row marked `remove` alone. */
+export const check = (root: string, ledgerText: string): Report => {
+  const items = extract(root);
+  const parts = items.filter((item) => item.cls !== 'leftover');
+  const left = items.filter((item) => item.cls === 'leftover');
+  const lines = [
+    ...report(parts, ledgerText).lines,
+    ...uncovered(left, readLedger(removing(ledgerText))).map(
+      (item) => `uncovered leftover ${item.file}:${item.line} ${item.text}`,
+    ),
+    ...unheld(root, ledgerText),
+  ];
+  return { ok: lines.length === 0, lines };
+};
 
 if (import.meta.main) {
   const root = join(import.meta.dir, '..');
-  const ledgerPath = process.argv[2] ?? join(root, 'one3-ledger.md');
+  const asked = process.argv.slice(2);
+  const ledgerPath =
+    asked.find((argument) => !argument.startsWith('--')) ?? join(root, 'one3-ledger.md');
+  if (asked.includes('--stamp'))
+    writeFileSync(ledgerPath, stamped(root, readFileSync(ledgerPath, 'utf8')));
   const result = check(root, readFileSync(ledgerPath, 'utf8'));
   for (const line of result.lines) console.log(line);
   console.log(
