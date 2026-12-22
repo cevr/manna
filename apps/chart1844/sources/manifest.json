@@ -6,7 +6,7 @@
     "url": "https://egwwritings.org/read?panels=p1635",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 8
+    "paragraphs": 10
   },
   {
     "file": "corpus/herald-1844-spring.txt",
@@ -15,7 +15,7 @@
     "url": "https://egwwritings.org/read?panels=p1652",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 10
+    "paragraphs": 34
   },
   {
     "file": "corpus/herald-1844-autumn.txt",
@@ -24,7 +24,7 @@
     "url": "https://egwwritings.org/read?panels=p1648",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 14
+    "paragraphs": 66
   },
   {
     "file": "corpus/signs-1843.txt",
@@ -33,7 +33,7 @@
     "url": "https://egwwritings.org/read?panels=p1655",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 2
+    "paragraphs": 17
   },
   {
     "file": "corpus/signs-1840.txt",
@@ -42,7 +42,7 @@
     "url": "https://egwwritings.org/read?panels=p1653",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 4
+    "paragraphs": 9
   },
   {
     "file": "corpus/esh.txt",
@@ -60,7 +60,7 @@
     "url": "https://egwwritings.org/read?panels=p1320",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 9
+    "paragraphs": 19
   },
   {
     "file": "corpus/mwv2.txt",
@@ -69,7 +69,7 @@
     "url": "https://egwwritings.org/read?panels=p1321",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 30
+    "paragraphs": 32
   },
   {
     "file": "corpus/ltsgj.txt",
@@ -132,7 +132,7 @@
     "url": "https://egwwritings.org/read?panels=p1086",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 4
   },
   {
     "file": "corpus/tsam.txt",
@@ -141,7 +141,7 @@
     "url": "https://egwwritings.org/read?panels=p1203",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 12
+    "paragraphs": 18
   },
   {
     "file": "corpus/review-1856-vol7.txt",
@@ -168,7 +168,7 @@
     "url": "https://egwwritings.org/read?panels=p1693",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 12
   },
   {
     "file": "corpus/review-1859-smith.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 51
+    "paragraphs": 61
   },
   {
     "file": "corpus/pff3.txt",
@@ -258,7 +258,7 @@
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 69
+    "paragraphs": 84
   },
   {
     "file": "corpus/present-truth.txt",
@@ -339,7 +339,7 @@
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 9
+    "paragraphs": 12
   },
   {
     "file": "corpus/ssp.txt",
@@ -357,7 +357,7 @@
     "url": "https://egwwritings.org/read?panels=p1127",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 5
+    "paragraphs": 8
   },
   {
     "file": "corpus/slh.txt",
@@ -582,7 +582,7 @@
     "url": "https://egwwritings.org/read?panels=p959",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 81
+    "paragraphs": 149
   },
   {
     "file": "corpus/tbi.txt",
@@ -591,7 +591,160 @@
     "url": "https://egwwritings.org/read?panels=p1381",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 2
+    "paragraphs": 8
+  },
+  {
+    "file": "corpus/signs-1842.txt",
+    "work": "signs-1842",
+    "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 3",
+    "url": "https://egwwritings.org/read?panels=p1657",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 15
+  },
+  {
+    "file": "corpus/signs-1843-winter.txt",
+    "work": "signs-1843-winter",
+    "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 6",
+    "url": "https://egwwritings.org/read?panels=p1654",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 47
+  },
+  {
+    "file": "corpus/jubilee-standard.txt",
+    "work": "jubilee-standard",
+    "title": "The Jubilee Standard, vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1637",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 20
+  },
+  {
+    "file": "corpus/review-1852.txt",
+    "work": "review-1852",
+    "title": "The Advent Review, and Sabbath Herald, vol. 3",
+    "url": "https://egwwritings.org/read?panels=p1645",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 6
+  },
+  {
+    "file": "corpus/tthds.txt",
+    "work": "tthds",
+    "title": "The 2300 Days and the Sanctuary",
+    "url": "https://egwwritings.org/read?panels=p1343",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/review-1854.txt",
+    "work": "review-1854",
+    "title": "The Advent Review, and Sabbath Herald, vol. 6",
+    "url": "https://egwwritings.org/read?panels=p1642",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 13
+  },
+  {
+    "file": "corpus/review-1854-winter.txt",
+    "work": "review-1854-winter",
+    "title": "The Advent Review, and Sabbath Herald, vol. 4",
+    "url": "https://egwwritings.org/read?panels=p1644",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/review-1854-spring.txt",
+    "work": "review-1854-spring",
+    "title": "The Advent Review, and Sabbath Herald, vol. 5",
+    "url": "https://egwwritings.org/read?panels=p1643",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 7
+  },
+  {
+    "file": "corpus/review-1863.txt",
+    "work": "review-1863",
+    "title": "The Advent Review, and Sabbath Herald, vol. 21",
+    "url": "https://egwwritings.org/read?panels=p1682",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/review-1865-spring.txt",
+    "work": "review-1865-spring",
+    "title": "The Advent Review, and Sabbath Herald, vol. 25",
+    "url": "https://egwwritings.org/read?panels=p1678",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/signs-1887.txt",
+    "work": "signs-1887",
+    "title": "The Signs of the Times, vol. 13",
+    "url": "https://egwwritings.org/read?panels=p1540",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/prex1.txt",
+    "work": "prex1",
+    "title": "Prophetic Expositions, vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1029",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 23
+  },
+  {
+    "file": "corpus/s23d.txt",
+    "work": "s23d",
+    "title": "The Sanctuary and Twenty-three Hundred Days",
+    "url": "https://egwwritings.org/read?panels=p1200",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 16
+  },
+  {
+    "file": "corpus/stthd.txt",
+    "work": "stthd",
+    "title": "The Sanctuary and the Twenty-three Hundred Days of Daniel 8:14",
+    "url": "https://egwwritings.org/read?panels=p1408",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 7
+  },
+  {
+    "file": "corpus/luj.txt",
+    "work": "luj",
+    "title": "Looking Unto Jesus",
+    "url": "https://egwwritings.org/read?panels=p1317",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 10
+  },
+  {
+    "file": "corpus/lifsk.txt",
+    "work": "lifsk",
+    "title": "Life Sketches",
+    "url": "https://egwwritings.org/read?panels=p1463",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
+  },
+  {
+    "file": "corpus/gsam.txt",
+    "work": "gsam",
+    "title": "The Great Second Advent Movement: Its Rise and Progress",
+    "url": "https://egwwritings.org/read?panels=p1140",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 11
   },
   {
     "file": "kjv.txt",
@@ -600,6 +753,6 @@
     "url": "manna:verse",
     "via": "manna verse --json, the KJV of manna's bible.db",
     "retrieved": "2026-12-22",
-    "paragraphs": 775
+    "paragraphs": 789
   }
 ]

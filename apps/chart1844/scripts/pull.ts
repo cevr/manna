@@ -16,6 +16,7 @@ import {
   works,
 } from '../src/data/index.ts';
 import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
+import { skyQuotes, skyScriptures } from '../src/data/sky/cited.ts';
 import type { Work } from '../src/schema.ts';
 
 /** Why the sources could not be pulled. */
@@ -64,6 +65,7 @@ const refsOf = (work: Work) =>
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.quotes)),
         ...bases,
         ...livesQuotes,
+        ...skyQuotes,
       ]
         .filter((cited) => cited.work === work.id)
         .map((cited) => cited.ref),
@@ -154,6 +156,7 @@ const pull = Effect.gen(function* () {
         ...questions.flatMap((question) => question.scriptures),
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.scriptures)),
         ...livesScriptures,
+        ...skyScriptures,
       ].map((scripture) => scripture.ref),
     ),
   ].toSorted();

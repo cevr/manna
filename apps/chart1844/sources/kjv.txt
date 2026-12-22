@@ -1251,6 +1251,9 @@ For thus Amos saith, Jeroboam shall die by the sword, and Israel shall surely be
 @ Amos 7:9 | kjv.30.7.9 | manna:verse
 And the high places of Isaac shall be desolate, and the sanctuaries of Israel shall be laid waste; and I will rise against the house of Jeroboam with the sword.
 
+@ Amos 8:9 | kjv.30.8.9 | manna:verse
+And it shall come to pass in that day, saith the Lord GOD, that I will cause the sun to go down at noon, and I will darken the earth in the clear day:
+
 @ Daniel 10:1 | kjv.27.10.1 | manna:verse
 ¶ In the third year of Cyrus king of Persia a thing was revealed unto Daniel, whose name was called Belteshazzar; and the thing [was] true, but the time appointed [was] long: and he understood the thing, and had understanding of the vision.
 
@@ -1395,6 +1398,9 @@ And after threescore and two weeks shall Messiah be cut off, but not for himself
 @ Daniel 9:27 | kjv.27.9.27 | manna:verse
 And he shall confirm the covenant with many for one week: and in the midst of the week he shall cause the sacrifice and the oblation to cease, and for the overspreading of abominations he shall make [it] desolate, even until the consummation, and that determined shall be poured upon the desolate.
 
+@ Deuteronomy 16:1 | kjv.5.16.1 | manna:verse
+¶ Observe the month of Abib, and keep the passover unto the LORD thy God: for in the month of Abib the LORD thy God brought thee forth out of Egypt by night.
+
 @ Deuteronomy 34:7 | kjv.5.34.7 | manna:verse
 And Moses [was] an hundred and twenty years old when he died: his eye was not dim, nor his natural force abated.
 
@@ -1481,6 +1487,12 @@ This Ezra went up from Babylon; and he [was] a ready scribe in the law of Moses,
 
 @ Ezra 7:7 | kjv.15.7.7 | manna:verse
 And there went up [some] of the children of Israel, and of the priests, and the Levites, and the singers, and the porters, and the Nethinims, unto Jerusalem, in the seventh year of Artaxerxes the king.
+
+@ Ezra 7:8 | kjv.15.7.8 | manna:verse
+And he came to Jerusalem in the fifth month, which [was] in the seventh year of the king.
+
+@ Ezra 7:9 | kjv.15.7.9 | manna:verse
+For upon the first [day] of the first month began he to go up from Babylon, and on the first [day] of the fifth month came he to Jerusalem, according to the good hand of his God upon him.
 
 @ Galatians 3:17 | kjv.48.3.17 | manna:verse
 And this I say, [that] the covenant, that was confirmed before of God in Christ, the law, which was four hundred and thirty years after, cannot disannul, that it should make the promise of none effect.
@@ -1791,8 +1803,14 @@ I beheld the earth, and, lo, [it was] without form, and void; and the heavens, a
 @ Joel 2:23 | kjv.29.2.23 | manna:verse
 Be glad then, ye children of Zion, and rejoice in the LORD your God: for he hath given you the former rain moderately, and he will cause to come down for you the rain, the former rain, and the latter rain in the first [month].
 
+@ Joel 2:31 | kjv.29.2.31 | manna:verse
+The sun shall be turned into darkness, and the moon into blood, before the great and the terrible day of the LORD come.
+
 @ Joel 3:16 | kjv.29.3.16 | manna:verse
 The LORD also shall roar out of Zion, and utter his voice from Jerusalem; and the heavens and the earth shall shake: but the LORD [will be] the hope of his people, and the strength of the children of Israel.
+
+@ John 19:14 | kjv.43.19.14 | manna:verse
+And it was the preparation of the passover, and about the sixth hour: and he saith unto the Jews, Behold your King!
 
 @ John 19:30 | kjv.43.19.30 | manna:verse
 When Jesus therefore had received the vinegar, he said, ‹It is finished:› and he bowed his head, and gave up the ghost.
@@ -1968,8 +1986,14 @@ And if ye will not yet for all this hearken unto me, then I will punish you seve
 @ Leviticus 26:28 | kjv.3.26.28 | manna:verse
 Then I will walk contrary unto you also in fury; and I, even I, will chastise you seven times for your sins.
 
+@ Luke 23:45 | kjv.42.23.45 | manna:verse
+And the sun was darkened, and the veil of the temple was rent in the midst.
+
 @ Luke 2:7 | kjv.42.2.7 | manna:verse
 And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.
+
+@ Luke 3:1 | kjv.42.3.1 | manna:verse
+¶ Now in the fifteenth year of the reign of Tiberius Caesar, Pontius Pilate being governor of Judaea, and Herod being tetrarch of Galilee, and his brother Philip tetrarch of Ituraea and of the region of Trachonitis, and Lysanias the tetrarch of Abilene,
 
 @ Luke 3:23 | kjv.42.3.23 | manna:verse
 And Jesus himself began to be about thirty years of age, being (as was supposed) the son of Joseph, which was [the son] of Heli,
@@ -2024,6 +2048,12 @@ Which was [the son] of Enos, which was [the son] of Seth, which was [the son] of
 
 @ Malachi 4:1 | kjv.39.4.1 | manna:verse
 ¶ For, behold, the day cometh, that shall burn as an oven; and all the proud, yea, and all that do wickedly, shall be stubble: and the day that cometh shall burn them up, saith the LORD of hosts, that it shall leave them neither root nor branch.
+
+@ Mark 15:33 | kjv.41.15.33 | manna:verse
+¶ And when the sixth hour was come, there was darkness over the whole land until the ninth hour.
+
+@ Mark 15:42 | kjv.41.15.42 | manna:verse
+¶ And now when the even was come, because it was the preparation, that is, the day before the sabbath,
 
 @ Mark 1:15 | kjv.41.1.15 | manna:verse
 And saying, ‹The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel.›
@@ -2082,8 +2112,14 @@ And Jesus said unto them, ‹See ye not all these things? verily I say unto you,
 @ Matthew 24:24 | kjv.40.24.24 | manna:verse
 ‹For there shall arise false Christs, and false prophets, and shall shew great signs and wonders; insomuch that, if [it were] possible, they shall deceive the very elect.›
 
+@ Matthew 24:29 | kjv.40.24.29 | manna:verse
+‹Immediately after the tribulation of those days shall the sun be darkened, and the moon shall not give her light, and the stars shall fall from heaven, and the powers of the heavens shall be shaken:›
+
 @ Matthew 24:36 | kjv.40.24.36 | manna:verse
 ‹But of that day and hour knoweth no [man], no, not the angels of heaven, but my Father only.›
+
+@ Matthew 27:45 | kjv.40.27.45 | manna:verse
+Now from the sixth hour there was darkness over all the land unto the ninth hour.
 
 @ Matthew 2:1 | kjv.40.2.1 | manna:verse
 ¶ Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king, behold, there came wise men from the east to Jerusalem,
@@ -2102,6 +2138,12 @@ And Jesus, when he was baptized, went up straightway out of the water: and, lo, 
 
 @ Nahum 1:1 | kjv.34.1.1 | manna:verse
 ¶ The burden of Nineveh. The book of the vision of Nahum the Elkoshite.
+
+@ Nehemiah 1:1 | kjv.16.1.1 | manna:verse
+¶ The words of Nehemiah the son of Hachaliah. And it came to pass in the month Chisleu, in the twentieth year, as I was in Shushan the palace,
+
+@ Nehemiah 2:1 | kjv.16.2.1 | manna:verse
+¶ And it came to pass in the month Nisan, in the twentieth year of Artaxerxes the king, [that] wine [was] before him: and I took up the wine, and gave [it] unto the king. Now I had not been [beforetime] sad in his presence.
 
 @ Numbers 33:38 | kjv.4.33.38 | manna:verse
 And Aaron the priest went up into mount Hor at the commandment of the LORD, and died there, in the fortieth year after the children of Israel were come out of the land of Egypt, in the first [day] of the fifth month.

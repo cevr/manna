@@ -84,6 +84,18 @@ Cyrus, the nephew of Darius, was his contemporary in Persia, and successor in Ba
 @ ASC 138.3 | p959.761 | https://egwwritings.org/read?panels=p959.761
 As Cyrus was the more conspicuous of the two, and shortly became the sole ruler of the Medo-Persian empire, his reign alone is referred to in the Canon of Ptolemy, where it is given as nine years. The Scriptures speak of him as the successor of Darius, and date his first year from Darius’ death.
 
+@ ASC 141.3 | p959.777 | https://egwwritings.org/read?panels=p959.777
+“This is the person who is called Cambyses by the Greeks. He reigned seven years and five smonths; and during the whole of that time the building of the temple was interrupted.”-Dr. A. Clark.
+
+@ ASC 141.4 | p959.778 | https://egwwritings.org/read?panels=p959.778
+Ptolemy mentions an eclipse of the moon, in the seventh year of Cambyses, which, according to modern astronomical calculation, took place in the night following the 16th of July, in the year of the Julian period 4191, at the beginning of the second year of the sixty-fourth Olympiad. As the vulgar era is dated from January 1st, 4714, of the Julian period, it follows that this eclipse was B. C. 523.
+
+@ ASC 141.5 | p959.779 | https://egwwritings.org/read?panels=p959.779
+The date of this eclipse, decided by the unerring record of astronomy, is undisputed. Consequently, as Petavius observes, it is “the cardinal point and foundation, on which depend the arrangement of preceding and succeeding 142 times, and the concord of sacred and profane history.” (De Doct. Temp., Lib. X., c. 14.)
+
+@ ASC 142.1 | p959.782 | https://egwwritings.org/read?panels=p959.782
+Of the accuracy with which the dates of eclipses may be settled, Prof. Mitchell says:
+
 @ ASC 142.3 | p959.784 | https://egwwritings.org/read?panels=p959.784
 As this was in the seventh year of Cambyses, his first year must have been in B. C. 529, and the first of Cyrus, when terminate seventy years from the fourth of Jehoiakin, B. C. 536. The Bible, therefore, gives us the chronology of the world, till we come to a period the distance from which to the present time is easily calculated, and fixed beyond dispute. Consequently, we are favored with an inspired chronology of the world, so far as an inspired chronology would be of any use to us: for at this point the light of history is emitted with so much clearness. in connection with the 143 certain deductions of astronomy, that its further continuance would have been absolutely useless.
 
@@ -92,6 +104,12 @@ In this we see the wisdom and goodness of God. That we should be furnished with 
 
 @ ASC 145.1 | p959.795 | https://egwwritings.org/read?panels=p959.795
 When the Jews began again to build, Tatnai, and others, demanded their right so to do, and wrote to that effect to Babylon, when, search being made, the decree of Cyrus was found; and Tatnai and others were forbidden to molest them.” “And the house was finished on the third day of the month Adar, which was in the sixth year of Darius, the king.” “And the children of the captivity kept the passover upon the fourteenth day of the first month,” Ezra 6:15, 19, seventy years from the time the city was smitten, B. C. 586, in the eleventh year of Zedekiah, and the nineteenth of Nebuchadnezzar. B. C. 516.
+
+@ ASC 145.2 | p959.796 | https://egwwritings.org/read?panels=p959.796
+An eclipse of the moon, observed in the twentieth year of Darius, is found, by astronomical calculation, to have occurred B. C. 502.
+
+@ ASC 145.3 | p959.797 | https://egwwritings.org/read?panels=p959.797
+Another of the moon, observed in his thirty-first year, is found to have been B. C. 491.
 
 @ ASC 145.4 | p959.798 | https://egwwritings.org/read?panels=p959.798
 The reign of Darius, including that of the conspirators, was, according to Ptolemy’s Canon, thirty-six years, and closed B. C. 486.
@@ -102,11 +120,242 @@ Xerxes, his son, succeeded Darius, and, according to Ptolemy’s Canon, reigned 
 @ ASC 145.6 | p959.800 | https://egwwritings.org/read?panels=p959.800
 Artaxerxes. He was succeeded by his son, Artaxerxes Longimanus-the long-handed,-who, according to Dr. Prideaux, (Hist. Jews, 146 vol. 1, page 222,) was the Ahasuerus of Esther; and according to Ptolemy’s Canon, reigned forty-one years from B. C. 464.
 
+@ ASC 146.1 | p959.803 | https://egwwritings.org/read?panels=p959.803
+“Now it came to pass in the days of Ahasuerus, (this is Ahasuerus which reigned from India even unto Ethiopia, over an hundred and seven and twenty provinces,) ...in the third year of his reign, he made a feast unto all his princes, and his servants.” Vashti, the queen, was deposed, for refusing to come into the feast, and show the princes her beauty. Esther 1:1, 3-22. B. C. 462.
+
+@ ASC 146.2 | p959.804 | https://egwwritings.org/read?panels=p959.804
+“Now, after these things, in the reign of Artaxerxes, king of Persia,” ...“Ezra went up from Babylon; and he was a ready scribe in the law of Moses.... And there went up some of the children of Israel ...unto Jerusalem, in the seventh year of the king. And he came to Jerusalem in the fifth month of the seventh year of the king. For upon the first day of the first month, began he to go up from Babylon, and on the first day of the fifth month, came he to Jerusalem, according to the good hand of his God upon him.” Ezra 7:1, 6-9. He “departed from the river of Ahava, on the twelfth day of the first month, to go unto Jerusalem.” 8:31. B. C. 458.
+
+@ ASC 146.3 | p959.805 | https://egwwritings.org/read?panels=p959.805
+Ezra went up to Jerusalem accompanied by 1754 persons, and this is a copy of the letter that the king, Artaxerxes, gave unto him.
+
+@ ASC 150.2 | p959.822 | https://egwwritings.org/read?panels=p959.822
+At the request of Esther, the queen, the king issued a counter decree, “in the third month, which is Sivan, on the three and twentieth day thereof,” giving permission to the Jews, that on “the thirteenth day of the twelfth month, which is the month Adar,” 8:9, 12, the Jews should destroy all who should assault them, which gave “the Jews rule over those that hated them.” They smote their enemies with a great slaughter, “on the thirteenth day of the month Adar; and on the fourteenth day of the same, rested they, and made it a day of feasting and gladness.” Esther 9:1-17. B. C. 452.
+
+@ ASC 151.1 | p959.824 | https://egwwritings.org/read?panels=p959.824
+“It came to pass in the month Chisleu, in the twentieth year,” when Nehemiah “was in Shushan, the palace,” that he inquired of his brethren concerning the Jews that had escaped, which were left of the captivity, and concerning Jerusalem. “And they said unto me, the remnant that are left of the captivity there in the province, are in great affliction and reproach: the wall of Jerusalem also is broken down, and the gates thereof are burned with fire.” Nehemiah 1:1-3. B. C. 445.
+
+@ ASC 151.2 | p959.825 | https://egwwritings.org/read?panels=p959.825
+“And it came to pass in the month Nisan, in the twentieth year of Artaxerxes,” that Nehemiah requested of the king permission to go to the city of his “fathers’ sepulchres,” to “build it.” 2:1, 5. The king granted his request, and gave him a letter to “Asaph, the keeper of the king’s forest,” to give him “timber to make beams for the gates of the palace which appertained to the house, and for the wall of the city, and for the house” that Nehemiah should “enter into.” v. 8. So Nehemiah went up to Jerusalem, and was “governor in the land of Judah, from the twentieth year even unto the two and thirtieth year of Artaxerxes the king, that is twelve years.” 5:14. “So the wall was finished in the twenty and fifth day of the month Elul, in fifty and two days.” 6:15.
+
+@ ASC 153.3 | p959.838 | https://egwwritings.org/read?panels=p959.838
+Darius. Bagoas, after the murder of Arses, placed on the throne Codomanus, a descendant of Nothus. On ascending the throne, he assumed the name of Darius, being the third of that name who occupied the Persian throne. In the second year of this Darius, Alexander the Great crossed the Hellespont for the invasion of Asia; and, with only 30,000 foot, and 5000 horse, he encountered the Persian army at the river Granicus, and gained a victory over more than five times his number. In his third year, Darius, with an army of 600,000, was defeated by Alexander, at Issus, in Cilicia. The next year, Darius, with about a million of men, was defeated by Alexander, in the decisive battle of Arbela, and was soon after killed, having reigned, according to Ptolemy’s Canon, four years, to B. C. 331.
+
+@ ASC 153.4 | p959.839 | https://egwwritings.org/read?panels=p959.839
+The battle of Arbela marks the end of the 154 Persian, and the succession of the Grecian empire. The time of this battle is marked with absolute certainty; for Plutarch records an eclipse of the moon eleven days before that battle. By astronomical calculation it is found that the moon was eclipsed in the meridian of Arbela, on the night of September 20th, B. C. 331, and A. J. P. 4383; so that this battle must have been fought on the first of October of that year.
+
+@ ASC 154.1 | p959.842 | https://egwwritings.org/read?panels=p959.842
+Alexander. According to the Canon of Ptolemy, Alexander’s reign continued eight years; but it is there dated from nearly a year previous to the battle of Arbela, and therefore it extends only to B. C. 324.
+
+@ ASC 157.1 | p959.862 | https://egwwritings.org/read?panels=p959.862
+“Now, when the kingdom was established before Antiochus, he thought to reign over Egypt, that he might have dominion over two realms, ...and made war against Ptolemee, king of Egypt.... And after that Antiochus had smitten Egypt, he returned again in the hundred and forty and third year, and went up against Israel and Jerusalem with a great multitude, and entered proudly into the sanctuary, and took away the golden altar, and the candlestick of light, and all the vessels thereof.” vs. 16-21. B. C. 170.
+
 @ ASC 157.2 | p959.863 | https://egwwritings.org/read?panels=p959.863
 This brings us to the time when “the Romans gained their first foot-hold in the Macedonian Empire,” by the battle of Pydna, “of which we are able to fix its date with precision, by the total eclipse of the moon, which took place the evening before the battle, Tuesday, June 21st, P. M., 8 h. 2 m. A. J. P. 2546.” Dr. Jarvis. B. C. 168.
 
+@ ASC 157.3 | p959.864 | https://egwwritings.org/read?panels=p959.864
+In this same year, as Antiochus was on his way to Egypt, “when within four miles of Alexandria, he was met at Eleusis, by the Roman ambassadors, at the head of whom 158 was Popilius Lænas, with whom he had been acquainted, during a residence of thirteen years at Rome. Rejoiced to see him, Antiochus stretched out his arms to embrace him; but the Roman, rejecting his salute, first sternly demanded an answer to the written orders of the Senate, which he presented. The king declaring that he would deliberate on their contents with his friends, Popilius traced a circle round the king, on the sand, with his rod, saying, ‘I require an answer before you quit this circle;’ then Antiochus, with a faltering accent, replied, ‘I will obey the Senate;’ and immediately withdrew his army from Egypt.” Dr. Hales’ Chro., vol. ii., p. 595.
+
+@ ASC 16.4 | p959.88 | https://egwwritings.org/read?panels=p959.88
+With these numbers, the Moon’s age, for any day in any year, is found by adding the Epact for the year, the number of the month from March inclusive, and the day of the month. If the sum is less than 30, it is the moon’s age for that day; if it is greater, its remainder, when divided by 30, is its age.
+
+@ ASC 16.5 | p959.89 | https://egwwritings.org/read?panels=p959.89
+Thus, to find the moon’s age on the 19th of May, 1780-the Dark Day-we find, first, the Golden Number: (1780+1) ÷ 19 = 93, with a remainder of 14 for the number sought. Then find the Epact: 14 × 11 ÷ 30 = 5, with a remainder 17 of 4. Then 4 + 30 - 11 = 23, the Epact sought. Then 23 + 3 + 19 = 45. And 45 + 30 = 1, with a remainder of 15, for the age of the moon at that date. As this is the day of the full moon, and as an eclipse of the sun can only occur at the new moon, the darkness on that occasion could not be the result of an eclipse of that luminary.
+
+@ ASC 164.1 | p959.905 | https://egwwritings.org/read?panels=p959.905
+At the death of Cleopatra, Egypt fell into possession of Augustus Cæsar, who had defeated her and Mark Anthony at the battle of Actium, eleven months previous.
+
+@ ASC 164.2 | p959.906 | https://egwwritings.org/read?panels=p959.906
+Augustus Cæsar. The reign of Augustus Cæsar is dated by chronologers from the battle of Actium, when Egypt became subject to Rome. The time of this battle, and consequently that of the commencement of the reign of Augustus, is accurately marked by an eclipse of the sun, which occurred twelve days previously, and which is ascertained astronomically to have been on the 20th of August, A. J. P. 4683, or B. C. 31. Consequently, the battle was fought on the 2nd of September following. Dio, who affirms that “the day of 165 this eventful action was the second of September, observes, that he was so particular in mentioning the very day, because the whole sovereignty was then, for the first time, in Cæsar’s hands, and the years of his monarchy were counted from it.”-See Dr. Jarvis’ Ch. Hist., p. 197.
+
+@ ASC 165.1 | p959.909 | https://egwwritings.org/read?panels=p959.909
+Herod was at this time king at Jerusalem. “His accession is dated by Josephus, in the consulate of Marcus Agrippa, and Caninius Gallus, B. C. 37; and in the [third year of the] 185th Olympus.”-Hales. After two years’ preparation, in the twentieth year of his reign, he began to repair the Jewish temple. 14It was not completed till A. D. 62. B. C. 17.
+
 @ ASC 165.3 | p959.911 | https://egwwritings.org/read?panels=p959.911
 Cyrenius, a Roman senator and procurator, or collector of the emperor’s revenue, was employed to make the enrolment preparatory to the taxing. “This we learn from the joint testimony of Justin Martyr, Julian the Apostate, 166 and Eusebius, when Saturninus was president of Syria, to whom it is attributed by Tertullian, and in the thirty-third year of Herod’s reign, or B. C. 5, the year of Christ’s birth, according to Eusebius.”-Dr. Hales. Four years before the Vulgar Era, or B. C. 5.
+
+@ ASC 166.1 | p959.914 | https://egwwritings.org/read?panels=p959.914
+In order to destroy the infant Jesus, Herod “slew all the children that were in Bethlehem, and in all the coasts thereof, from two years old and under, according to the time which he had diligently inquired of the wise men.” Matthew 2:16. This occurred a short time before Herod’s death, the time of which is determined by a lunar eclipse, a few days previous. (See p. 29.) March 13th. B. C. 4.
+
+@ ASC 166.2 | p959.915 | https://egwwritings.org/read?panels=p959.915
+“And when he [the child Jesus] was twelve years old, they went up to Jerusalem, after the custom of the feast,” and he astonished the doctors by his “understanding and answers.” Luke 2:42-47 A. D. 8.
+
+@ ASC 166.4 | p959.917 | https://egwwritings.org/read?panels=p959.917
+The reign of Augustus is reckoned forty-three years in the Canon of Ptolemy; but that dates, not from the battle of Actium, but from the death of Cleopatra, B. C. 30. Reckoning 167 from the battle of Actium, it would lack but a few days of being forty-four years. Josephus reckons his reign fifty-seven and a half years, but dates from the death of Julius Cæsar, A. J. P. 4668. Following the Canon of Ptolemy, and dating from the death of Cleopatra, forty-three years extend to A. J. P. 4727. As the Vulgar Era is reckoned from January 1st, A. J. P. 4714, which is A. D. 1, it follows that the reign of Augustus extended to A. D. 14.
+
+@ ASC 167.1 | p959.920 | https://egwwritings.org/read?panels=p959.920
+At the death of Augustus Cæsar, a portion of the imperial army, called the Pannonean legions, refused to acknowledge the authority of Tiberius as successor to Augustus, and were in a state of revolt, till an eclipse-which occurred a few days after the death of Augustus-frightened them into their duty. This eclipse occurred September 27th, U. C. 767. A. D. 14.
+
+@ ASC 167.2 | p959.921 | https://egwwritings.org/read?panels=p959.921
+Tiberius Cæsar succeeded Augustus, and reigned, according to the Canon, twenty-two years, to A. D. 36.
+
+@ ASC 172.1 | p959.946 | https://egwwritings.org/read?panels=p959.946
+“A total eclipse of the moon may occasion a privation of her light for an hour and a half, during her total immersion in the shadow; whereas, a total eclipse of the sun can never last in any particular place above four minutes, when the moon is nearest to the earth, and her shadow thickest.
+
+@ ASC 172.2 | p959.947 | https://egwwritings.org/read?panels=p959.947
+“Hence it appears, that the darkness which ‘overspread the whole land of Judea,’ at the 173 time of our Lord’s crucifixion, was preternatural, or miraculous, in its extent; and ‘from the sixth until the ninth hour,’ or from noon till three in the afternoon, in its duration, and also in its time, about full moon, when the moon could not possibly eclipse the sun. The time it happened, and the fact itself, are recorded in a curious and valuable passage of a respectable Roman Consul, Aurelius Cassiodorius Senator, about A. D. 514.
+
+@ ASC 173.1 | p959.950 | https://egwwritings.org/read?panels=p959.950
+“‘In the consulate of Tiberius Cæsar Aug. V. and Ælius Sejanus, (U. C. 784, A. D. 31,) our Lord Jesus Christ suffered on the eighth of the Calends of April, (twenty-fifth March,) when there happened such an eclipse of the sun as was never before nor since.’
+
+@ ASC 173.2 | p959.951 | https://egwwritings.org/read?panels=p959.951
+“In this year, and in this day, agree also the Council of Cæsarea, A. D. 196, or 198; the Alexandrian Chronicle, Maximus Monachus, Nicephorus Constantinus, Cedrenus; and in this year, but on different days, concur Eusebius and Epiphanius, followed by Kepler, Bucher, Patinus, and Petavius, some reckoning it the tenth of the Calends of April, others the thirteenth. Amidst this variety of days, we may look on the twenty-sixth or twenty-seventh of March as the most probable.
+
+@ ASC 173.3 | p959.952 | https://egwwritings.org/read?panels=p959.952
+“And, indeed, that the passover of the crucifixion was an early one, may be collected from the circumstance of ‘the servants and officers having made a fire of coals in the hall of the high priest’s house, for it was cold, at which they and Peter warmed themselves.” 174 John 18:19. Luke 22:55. Mark 14:54. Whereas, the passovers of the two ensuing years, A. D. 32, April 14, and A. D. 33, April 3, were later in the season, and probably milder.
+
+@ ASC 177.1 | p959.967 | https://egwwritings.org/read?panels=p959.967
+“Ignatius and Eusebius both assign three years for the duration of our Lord’s public ministry.”
+
+@ ASC 177.2 | p959.968 | https://egwwritings.org/read?panels=p959.968
+“Eusebius dates the first half of the Passion Week of Years as beginning with our Lord’s baptism, and ending with his crucifixion. The same period, precisely, is recorded by Peter, as including our Lord’s personal ministry: ‘All the time that the Lord Jesus went in and out among us, beginning from the baptism of [or by] John, until the day that he was taken up from us,’ at his ascension, which was only forty-three days after the crucifixion. Acts 1:21, 22. And the remaining half of the Passion Week ended with the martyrdom of Stephen, in the seventh, or last year, of the week. For it is remarkable, that the year after, A. D. 35, began a new era in the church, namely, the conversion of Saul, or Paul, the apostle, by the personal appearance of Christ to him on the road to Damascus, when he received his mission to the Gentiles, after the Jewish Sanhedrim had formally rejected Christ by persecuting his disciples. Acts 9:1-18. And the remainder of the Acts principally records the circumstances of his mission to the Gentiles, and the churches he founded among them.” Hales, vol. i., pp. 176-7, 199, 200, 205-6.
+
+@ ASC 177.3 | p959.969 | https://egwwritings.org/read?panels=p959.969
+In the thirteenth century, Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday; and this circumstance led him, and several others, Scaliger, Usher, Pearson, etc., to conclude that this was the year of the crucifixion. The accuracy of the astronomical calculation has been repeatedly verified; and “this circumstance,” says Dr. Hales, “proves that it was not the year of the crucifixion; for the true Paschal moon was the day before, Thursday, when Christ celebrated the Passover with his disciples.” Vol. ii., page 205.
+
+@ ASC 178.1 | p959.972 | https://egwwritings.org/read?panels=p959.972
+The Saviour eat the passover the night previous to his crucifixion, which took place on Friday, for “that day was the preparation, and the Sabbath drew on.” Luke 23:54. On the third day following-on the first day of the week, he rose triumphant from the tomb-the pledge of the resurrection of the dead.
+
+@ ASC 181.6 | p959.1001 | https://egwwritings.org/read?panels=p959.1001
+Vespasian, after a contest between the contending parties of Galba, Otho, and Vitellius, which raged until the decisive battle of Cremona, Oct. 18, succeeded to the throne, A. D. 69.
+
+@ ASC 182.1 | p959.1003 | https://egwwritings.org/read?panels=p959.1003
+Titus, son of Vespasian, who had been left to carry on the war, advanced with an army of 60,000 against Jerusalem, at the time of the Passover, which began that year, April 14,-forty years after the Saviour had told the Jews, they should have only the sign of Jonas, the prophet. The date of the destruction of Jerusalem is astronomically ascertained, by the date of the lunar eclipse the year previous, on the night of the battle of Cremona. The temple was burnt Sunday, Aug. 5th, and the upper city, Sunday, Sept 2. A. D. 70.
+
+@ ASC 182.2 | p959.1004 | https://egwwritings.org/read?panels=p959.1004
+Cit[Original illegible]s succeeded Vespasian, after ten years from the death of Nero, according to the Canon, and reigned three years, from A. D. 78.
+
+@ ASC 22.5 | p959.124 | https://egwwritings.org/read?panels=p959.124
+“3. Livy records, in the consulate of Livius Salinator and Valerius Messaia, u. c. 566, a total eclipse of the sun, which, by astronomical calculation, happened b. c. 188, July 17, morn. 8h. 38m. dig. 103/4: but the sum of these years gives b. c. 754, complete, or b. c. 753, current.-Livy, lib. xxxviii. 36.
+
+@ ASC 22.6 | p959.125 | https://egwwritings.org/read?panels=p959.125
+“4. Livy also records, that, in the consulate of Paulus Æmilius and Licinius Crassus, u. c. 23 586, Sulpitius Gallus, a military tribune, predicted an eclipse of the moon, to happen on the ensuing night, from the second to the fourth hour, which accordingly happened the night before the famous battle of Pydna, in which Perseus, king of Macedon, was defeated; and this encouraged the Romans, and dispirited the Macedonians. And, by astronomical calculation, there was an eclipse of the moon, b. c. 168, June 21, which began, aft. 6h. 14m., and lasted four hours; 15 dig. The total immersion, or eclipse, began 7h. 32m., or in the second hour of the night, and lasted till the fourth hour, exactly agreeing with the prediction of Gallus, which identifies the eclipses, and shows considerable skill, on his part, at that early age. It also proves that Livy was incorrect, in assigning the night of the eclipse, ‘pridie nonas Septembris.’ The context, in the preceding chapter, shows that the season of the year was rather about the summer solstice.-Livy, lib.xliv.37. But the sum of these years gives b. c. 754, complete, or b. c. 753, current, for the date of the foundation of Rome, according to the Varronian computation, which is infallibly established by means of these eclipses.”-Hales, vol. i., pp. 249-50.
+
+@ ASC 23 | p959.128 | https://egwwritings.org/read?panels=p959.128
+The Era of Nabonassar
+
+@ ASC 24.2 | p959.133 | https://egwwritings.org/read?panels=p959.133
+“It began, therefore, with the reign of Nabonassar, Feb. 26, b. c. 747. The form of year employed therein is the movable year of 365 days, consisting of 12 equal months of 30 days, and five supernumerary days; which was the year in common use, as we have seen, among the Chaldeans, Egyptians, Armenians, Persians, and the principal Oriental nations, from the earliest times.”-Ib., vol. i., p. 268.
+
+@ ASC 24.3 | p959.134 | https://egwwritings.org/read?panels=p959.134
+As the year of this era is a fraction of a day less than a solar year, it would fall back of the true year one day in every four years, so that in the course of 100 years its commencement would be 25 days earlier in the solar year than at the commencement of that period; and after 1461 years it would fall back through all the seasons, and anticipate the solar time by an entire year. To reduce these to common years, it is therefore necessary to take into consideration this difference in their commencement. Chronological tables give their adjustment. Says Dr. Hales:-
+
+@ ASC 24.4 | p959.135 | https://egwwritings.org/read?panels=p959.135
+“The commencement of the era of Nabonassar, b. c. 747, is critically defined, both from history and astronomy.
+
+@ ASC 25.1 | p959.139 | https://egwwritings.org/read?panels=p959.139
+“2. Censorinus, in the valuable synchronisms mentioned before, states that the 986th Nabonassarean year began the 7th of the Calends of July, or June 25th, in the year a. d. 238, in which he published his work. Therefore that Nabonassarean year did not end till June 25 of the next Julian year, a. d. 238; which, subtracted from 986, gives the commencement of the era, b. c. 747.
+
+@ ASC 25.2 | p959.140 | https://egwwritings.org/read?panels=p959.140
+“3. According to Ptolemy, Hipparchus selected three ancient eclipses of the moon, out of those observed at Babylon, and brought from thence; of which the first happened in the first year, and the two others in the second year of Mardok Empadus, the fifth king in succession from Nabonassar. This proves, decisively, that the era of Nabonassar was in established use before the time of Hipparchus, though he did not give the collected years from the beginning of the era. These, probably, were not reckoned up in the original Chaldean Era, which only marked the succession of kings, and the number of years which each reigned. The collected years 26 might have been added afterwards by the Egyptian astronomers.
+
+@ ASC 26.1 | p959.143 | https://egwwritings.org/read?panels=p959.143
+“4. Ptolemy himself mentions a lunar eclipse of 7 digits, in the 7th year of Ptolemy Philometor, and 574th year from Nabonassar, which happened on the 27th of the Egyptian month Phamenoth, and lasted from the eighth to the tenth hour. In that year, the 27th of Phamenoth was the first of May. And, by astronomical calculation, there was a lunar eclipse of the 7 dig. 26 min., on May 1, b. c. 174, which lasted two hours fifty minutes; and this year, b. c. 174, added to 573 years complete, gives b. c. 747, for the commencement of the Era.”-Hales, vol. i., pp. 269-70.
+
+@ ASC 26.2 | p959.144 | https://egwwritings.org/read?panels=p959.144
+The historical catalogue of the reigns of the kings of the Nabonassarian Era, commencing with Nabonassar, is called Ptolemy’s Canon, from Claudius Ptolemæus, a celebrated Alexandrian mathematician, who continued the Canon down to his own time, a. d. 137. This ancient Canon,-of which three ancient MS. copies have been found, all of which entirely agree except in the spelling of some names,-gives the names, and the length of the reigns, of all the successive Chaldean, Persian, Grecian, Egyptian and Roman kings, from b. c. 747 to a. d. 137.
+
+@ ASC 26.3 | p959.145 | https://egwwritings.org/read?panels=p959.145
+“To the authenticity of these copies of the Canon,” says Dr. Hales, “the strongest testimony is given by their exact agreement throughout with above twenty dates and computations 27 of eclipses in Ptolemy’s Almagest, recited by Jackson, as he himself acknowledges.”-Vol. i., p. 450.
+
+@ ASC 27.1 | p959.148 | https://egwwritings.org/read?panels=p959.148
+“From its great use as an astronomical era, confirmed by unerring characters of eclipses, this Canon justly obtained the highest authority among historians also. It has most deservedly been esteemed an invaluable treasure, ‘omni auro pretiosior,’ as Calvisius says, and of the greatest use in Chronology, without which, as Marsham observes, there could scarcely be any transition from sacred to profane history; and by means of it some important dates are supplied in sacred Chronology, that could not otherwise be ascertained. It fills up especially an important chasm, from the reign of Nebuchadnezzar to the reign of Cyrus, without which the term of the seventy years of the Babylonish captivity, ending with the latter, could not be easily adjusted.”-An. Chro., vol. i., p. 280.
+
+@ ASC 29.1 | p959.158 | https://egwwritings.org/read?panels=p959.158
+“Dionysius was led to date the year of the Nativity, u. c. 753, from the Evangelist Luke’s account that John the Baptist began his ministry ‘in the fifteenth year of the reign of Tiberius Cæsar;’ and that Jesus, at his baptism, ‘was beginning to be about thirty years of age.’ Luke 3:1-23. For Tiberius succeeded Augustus at his death, Aug. 19, u. c. 767; and, therefore, his fifteenth year was u. c. 782; from which, subtracting the assumed year of the nativity, u. c. 753, the remainder was twenty-nine years complete, or thirty years current.
+
+@ ASC 29.2 | p959.159 | https://egwwritings.org/read?panels=p959.159
+“But this date of the nativity is at variance with Matthew’s account that Christ was born ‘two years and under’ before Herod’s death; which followed shortly after his massacre of the infants, at Bethelehem, of that description. Matthew 2:1-27. And Herod’s death was also shortly after the lunar eclipse of March 13, u. c. 750, between that and the passover, which fell that year on the 12th of April; as may be collected from Josephus, Ant. 17, cap. 6-8; Bell. Judges 1, cap. 13, 4-8.
+
+@ ASC 29.3 | p959.160 | https://egwwritings.org/read?panels=p959.160
+“And that Herod’s death is rightly assigned to the year u. c. 750, is confirmed from the duration of his reign: for Josephus states, that, ‘by the interest of Anthony, Herod was appointed king by the Roman Senate, in the 30 184th Olympiad, when Caius Domitius Calvinus, the second time, and Caius Asinius Pollio, were consuls,’ u. c. 714.-Antiq., 14, 14, 5. And that he was established in the kingdom by the death of his rival, Antigonus, who had been set up by the Parthians; ‘when Marcus Agrippa and Caninius Gallus were consuls,’ u. c. 717.-Antiq., 14, 16, 4. And he adds, that Herod reigned thirty-seven years from his first appointment by the Senate, and thirty-four years from the death of Antigonus.-Antiq., 17, 8, 1; and Bell. Judges 1, 33, 8. Now, if we take these as current years, according to the usage of Josephus, 4“Thus Josephus, in one passage, states that Herod died on the fifth day after the execution of his son Antipater (Ant. 17, 8, 1); in another, ‘five days after.’-Bell. Judges 1, 33, 8.” the death of Herod was u. c. 714+36=u. c 717+33=u. c. 750, as before. Such a critical conformity of astronomical and historical evidence, both furnished by an author the most competent to procure genuine information, establishes both, and decides the question that Herod could not have died later than the year u. c. 750; though Lardner professed himself ‘unable to determine’ between that year, or u. c. 751.-See his ‘Credibility,’ vol. i., Append., p. 428, edit. 1788.
+
+@ ASC 30.1 | p959.163 | https://egwwritings.org/read?panels=p959.163
+“Christ’s birth, therefore, could not have been earlier than u. c. 748, nor later than u. c. 749. And if we assume the latter year, as most conformable to the whole tenor of sacred history, with Chrysostom, Petavius, Prideaux, 31 Playfair, etc., this would give Christ’s age, at his baptism, about thirty-four years; contrary to Luke’s account.
+
+@ ASC 31.1 | p959.166 | https://egwwritings.org/read?panels=p959.166
+“In order, therefore, to reconcile the two Evangelists together, in this most important point, which forms the basis of the whole scheme of Gospel chronology, either the 15th of Tiberius must be antedated, or the age of Christ, at his baptism, enlarged; or perhaps both: for the 15th of Tiberius, reckoned from the death of Augustus, Aug. 19, u. c. 767, is indisputably fixed, by means of the great lunar eclipse, soon after Sept. 27, u. c. 767, which contributed to quell the dangerous mutiny of the Pannonian Legions, on the death of Augustus, and to induce them to swear fidelity to Tiberius, recorded by Tacitus, (Annal. 1, 28; and Dio. Lib. 57, p. 604.)
+
+@ ASC 31.2 | p959.167 | https://egwwritings.org/read?panels=p959.167
+“But there were different computations of the reigns, both of Augustus and Tiberius, in circulation. Some writers computed the reign of Augustus from the year of Julius Cæsar’s death, u. c. 710; as Josephus, who reckons it fifty-seven years, six months, and two days.-Ant. 17, 2, 2; and Bell. Judges 2, 9, 1. Some from the year after, u. c. 711, the date of his first consulate, when he wanted but one day to complete his twentieth year; and therefore reckoning his reign fifty-six years.-Vell. Paterc. 2, 65. Others, forty-six years, four months, and one day.-Clem. Alex. Strom. 1, p. 339. Others, from the year of the battle of Actium, u. c. 723, reckoning it forty-four 32 years. Others, from the Actian Era, u. c. 724, commencing from the death of Anthony and Cleopatra; as Ptolemy, in his Canon, who dates it forty-three years, and is followed by Clem. Alex. Strom., p. 339.
+
+@ ASC 32.1 | p959.170 | https://egwwritings.org/read?panels=p959.170
+“Some also reckoned the reign of Tiberius twenty-six years, six months, nineteen days.-Clem. Alex. Strom., 1, p. 339. Others, twenty-two years, five months, three days.-Jos., Ant. 18, 7, 10. And Ptolemy, in his Canon, twenty-two years; which is adopted by Clemens Alexandrinus. And the cause of this difference we learn from the testimony of the Roman and Grecian historians, Velleius Paterculus, (the contemporary of Tiberius,) Tacitus, Suetonius, and Dia Cassius; who all agree that Tiberius was admitted by Augustus ‘colleague of the empire,’ or partner in the government, and in the ‘administration of [the imperial] provinces,’ [among which was Judea,] and in ‘the command of the armies,’ two or three years before his death; either in u. c. 764, or more probably u. c. 765; and this partnership was confirmed by a decree of the Senate. But the 15th of Tiberius, reckoned from u. c. 765, would be u. c. 780; from which subtracting the year of Christ’s nativity, u. c. 749, the remainder, thirty-one years, more or less, sufficiently agrees with the latitude of the expression, ‘about thirty years of age.’
+
+@ ASC 32.2 | p959.171 | https://egwwritings.org/read?panels=p959.171
+“This solution agrees with the other historical characters of Luke 3:1, 2.”-Hales, vol. i., pp. 189-192.
+
+@ ASC 33.1 | p959.173 | https://egwwritings.org/read?panels=p959.173
+Although it is now settled by all astronomers, and as clearly demonstrated as any mathematical certainty, that the nativity of our Saviour occurred about four years before the date from which the Christian Era is reckoned, the Vulgar Era must continue to date from the incorrectly assumed Epoch of the Nativity; for a departure from this, so as to reckon from the actual birth of Christ, would disarrange all our chronological tables. Chronologers have, therefore, adopted the easier method of continuing the era as it was commenced, and assigning the birth of Christ to its true date, between four and five years antecedent to the point from which the Vulgar Era is reckoned.
+
+@ ASC 38 | p959.203 | https://egwwritings.org/read?panels=p959.203
+ECLIPSES
+
+@ ASC 38.1 | p959.204 | https://egwwritings.org/read?panels=p959.204
+In considering the elements of Chronology the importance of eclipses should not be overlooked. Says Dr. Hales:-
+
+@ ASC 38.2 | p959.205 | https://egwwritings.org/read?panels=p959.205
+“Eclipses are justly reckoned among the surest and most unerring characters of Chronology; for they can be calculated with great exactness, backwards as well as forwards; and there is such a variety of distinct circumstances of the time when, and the place where, they were seen-of the duration, or beginning, middle, or end, of every eclipse, and of the quantity, or number of digits eclipsed-that there is no danger of confounding any two eclipses together, where the circumstances attending each are noticed with any tolerable degree of precision.”-An. Chro., vol. i., p. 180.
+
+@ ASC 38.3 | p959.206 | https://egwwritings.org/read?panels=p959.206
+The precise date of the battle of Arbela, is 39 settled by an eclipse of the moon, Sept. 20th, b. c. 331, which Plutarch describes as occurring eleven days previously. The battle of Actium, the year of the destruction of Jerusalem, the battle of Pharsalia, and many other very important chronological dates, are thus definitely settled.
+
+@ ASC 39 | p959.210 | https://egwwritings.org/read?panels=p959.210
+
+b. c.
+753.S.April 21. Old calculation; the day of the foundation of Rome.-Plutarch.
+721.M.March 19. Aft. 10, 34; total; first year of Mardok Empad, king of Babylon.-Ptolemy.
+720.M.March 8. Aft. 11, 56; dig. 3[Original illegible]; second of Mardok Empad.-Ptolemy.
+715.S.May 26. Aft. 5, 12; dig. 9 1-5; death of Romulus.-Livy.
+621.M.April 21. Morn. 6, 22; dig. 2.5; fifth of Nabopolassar.-Ptolemy.
+603.S.May 18. Morn. 9, 30; total; eclipse of Thales, according to Costard, Montucla, Kennedy, and Hales.
+547.S.Oct. 22. Aft. 0, 35; total; when Cyrus took Larissa in Media.-Xenophon. Anab.
+523.M.July 17. Morn. 0, 12; dig. 7.5; seventh of Cambyses.-Ptolemy.
+502.M.Nov. 19. Morn. 8, 21; dig. 2; twentieth of Darius Hystaspes.
+491.M.April 25. Morn. 0, 12; dig. 1; thirty-first of Darius Hystaspes.
+481.S.April 19. Aft. 2, 27; dig. 7; when Xerxes left Susa to invade Greece.-Herodotus.
+480.S.Oct. 2. Aft. 2; dig. 8; soon after the battle of Salamis.-Herodotus.
+
+
+@ ASC 39.1 | p959.209 | https://egwwritings.org/read?panels=p959.209
+Dr. Hales gives the following eclipses, which, happening in connection with historical events, are found by astronomical calculation to have occurred in the years assigned:-
+
+@ ASC 40 | p959.212 | https://egwwritings.org/read?panels=p959.212
+
+478.S.Feb. 13. Aft. 2; dig. 11.5; year after the Persian war.
+463.S.April 30. Aft. 3; dig. 11; Egyptians revolt from the Persians.
+431.S.Aug. 3. Aft. 5, 53; total; first year of the Peloponnesian war.-Thucydides.
+424.S.March 22. Morn. 6, 34; dig. 9; eighth year of the war.-Thucydides.
+415.M.Aug. 27. Aft. 10, 15; total; nineteenth year of the war; defeat of Nicias and the Athenians at Syracuse.-Thucydides.
+406.M.April 15. Aft. 8, 50; total; twenty-sixth year of the war.
+404.S.Sept. 2. Morn. 9, 16; last year of the war.-Xenophon.
+394.S.Aug. 14. Morn. 9, 17; dig. 11; Conon defeats the Lacedæmonians in a sea-fight at Cnidus.-Xenophon.
+331.M.Sept. 20. Aft. 6, 35; total; eleven days before the battle of Arbela.-Plutarch.
+200.M.March 19. Morn. 2, 48; total. Ptolemy.
+Sept. 11. Morn. 2, 15; total.
+First year of the Macedonian war.
+190.S.March 14. Morn. 0; dig. 11; first year of the Syrian war.
+188.S.July 17. Morn. 8, 38; dig. 10; three days supplication decreed at Rome.-Livy, 34, 36.
+168.M.June 21. Aft. 8, 2; total; night before the battle of Pydna, and end of the Macedonian war.-Livy.
+63.M.Oct. 27. Aft. 6, 22; total; Jerusalem taken by Pompey this year.
+48.M.Jan. 18. Aft. 10; total; battle of Pharsalia; death of Pompey this year.
+45.M.Nov. 7. Morn. 2; total; first Julian year.
+31.S.Aug. 20. Sunset; great eclipse; battle of Actium, Sept. 3.
+4.M.March 13. Morn. 2, 45; dig. 6; before Herod the Greats death.-Josephus.
+
+
+@ ASC 41 | p959.214 | https://egwwritings.org/read?panels=p959.214
+
+a. d.
+14.M.Sept. 27. Morn. 5; total; mutiny of the Pannonian legions, quelled thereby, after the death of Augustus.-Tacitus, Annal. 1.
+29.S.Nov. 24. Morn. 9, 30; total; death of John Baptist this year.
+31.M.April 25. Aft. 9; dig. 4; month after the crucifixion.
+33.S.Sept. 12. Morn. 10, 30; annular.
+45.S.Aug. 1. Morn, 10; dig. 5; birth-day of the Emperor Claudius.
+49.M.Dec. 31. Aft. 9, 30; total.
+59.S.April 30. Aft. 1; central; Nero murdered his mother, Agrippina, this year.
+09.M.Oct. 18. Aft. 10; dig. 11; night of the battle of Cremona, between the armies of Vespasian and Vitellius.-Dio. lib. 65; Tacit. Hist. 3, 23. The year before the destruction of Jerusalem by Titus, a. d. 70, hereby ascertained.-An. Chron. vol. i., pp. 181-183.
+
 
 @ ASC 42.3 | p959.220 | https://egwwritings.org/read?panels=p959.220
 “Adam lived an hundred and thirty years, and begat a son, in his own likeness, after his image, and called his name Seth.” 5:3. A. M. 131.
