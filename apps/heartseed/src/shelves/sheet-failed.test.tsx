@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noNullish, effect/noAsyncFunction, effect/noThrowStatement, effect/noNewError, eslint/no-await-in-loop -- a React screen test: it drives the sheet in happy-dom through React's promise-based `act` over the device's disk, one case after another in order, reads an absent line as null, and refuses a write by throwing from the stand-in disk as a refused device write does. */
+/* oxlint-disable effect/noAsyncFunction, effect/noThrowStatement, effect/noNewError -- a React screen test: it drives the sheet in happy-dom through React's promise-based `act` over the device's disk, one case after another, and refuses a write by throwing from the stand-in disk as a refused device write does. */
 
 /**
  * The Add a list sheet's plants that the device refuses, through its rig
