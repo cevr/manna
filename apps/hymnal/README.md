@@ -64,13 +64,22 @@ serves the recordings from the Mac and stops the server to take the
 network away.
 
 The simulator drive is `tools/ios-pilot.ts` with its steps in
-`tools/ios-steps`. A step touches the simulator only through the pilot's
-`drive`, or `driveWhile` to read the screen while a finger holds: both
-wait out a busy runner, and throw on a touch the driver refuses or one off
-the screen (`tools/ios-touch.ts`), which the driver answers `Tapped`.
-`infra/ios-drive.test.ts` (test:infra) fails when a step spawns the driver
-itself. The pilot installs the app afresh and resets the display settings
-before each step, so a step runs alone or after any other.
+`tools/ios-steps`. Every touch goes through the pilot's `drive`, or
+`driveWhile` to read the screen while a finger holds
+(`tools/ios-drive.ts`): both wait out a busy runner, and throw on a touch
+the driver refuses, one the drive cannot read, or one that starts or ends
+off the screen (`tools/ios-touch.ts`), which the driver answers `Tapped`.
+A step, and every module it imports, starts no process: only the
+`tools/ios-*.ts` modules listed in `infra/ios-drive.test.ts` (test:infra)
+do, each only the commands the list writes out, and `infra/ios-guard.ts`
+reads the whole import graph for any other. A new command goes on that
+list. A check read from films judges three, all of which must be right
+(`tools/ios-takes.ts`). A press beside a link to a web page goes through
+`pressBeside` (`tools/ios-beside.ts`), which sends it only when the tree
+has it inside its button and off every link, and after every step the pilot
+fails if a browser is in front. The pilot installs the app afresh and
+resets the display settings before each step, so a step runs alone or after
+any other.
 
 ## The reader
 

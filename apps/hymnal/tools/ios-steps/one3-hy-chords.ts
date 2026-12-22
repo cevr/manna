@@ -19,7 +19,8 @@
  */
 
 import * as Chord from '@manna/hymnal/chord';
-import { $ } from 'bun';
+import { openLink, appearance } from '../ios-sim';
+import { describePoint } from '../ios-describe';
 import { Option } from 'effect';
 
 import { describe as told, fingeringOf } from '../../src/hymns/shapes';
@@ -94,18 +95,18 @@ const kit = (d: IosDrive) => {
     await Bun.sleep(1200);
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(1200);
   };
   /** The element at a node's centre as idb reads it: its hint (`help`), which agent-device does not read. */
   const hintOf = async (n: Node | undefined) => {
-    const [x, y] = centre(n?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
-    let out = await $`idb ui describe-point --udid ${udid} --json ${x} ${y}`.nothrow().quiet();
+    const [x = 0, y = 0] = centre(n?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
+    let out = await describePoint(udid, x, y);
     for (let tries = 0; tries < 3 && out.exitCode !== 0; tries++) {
       await Bun.sleep(1000);
-      out = await $`idb ui describe-point --udid ${udid} --json ${x} ${y}`.nothrow().quiet();
+      out = await describePoint(udid, x, y);
     }
     try {
       const read: { help?: string | null } = JSON.parse(out.stdout.toString());
@@ -131,7 +132,7 @@ const kit = (d: IosDrive) => {
 
 export async function chordsChecks(d: IosDrive) {
   const k = kit(d);
-  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await appearance(d.udid, 'light');
   await d.open();
   const db = await pageChord(k);
   await sheetChecks(k, db);

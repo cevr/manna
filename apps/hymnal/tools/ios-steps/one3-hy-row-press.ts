@@ -19,8 +19,10 @@
  * kinds.
  */
 
-import { $ } from 'bun';
-
+import { pressBeside } from '../ios-beside';
+import { inHymnal } from '../ios-describe';
+import { openLink, appearance, terminated } from '../ios-sim';
+import { storeSet } from '../ios-store';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 import { DRIFT_MS, driftArgs, onTitle } from './press';
@@ -51,11 +53,11 @@ interface Kind {
   readonly reads: string;
   readonly drag: 1 | -1;
   readonly opened: (after: Array<Node>) => boolean;
+  /** The button's own name when it stands beside links to pages outside the app: its presses go through `pressBeside`. */
+  readonly beside?: string;
   /** Puts back what an opening press opened, so the control shows again where it stood; with none, the app is opened afresh. */
   readonly undo?: () => Promise<void>;
 }
-
-const app = 'im.cvr.hymnal.one3';
 
 const kit = (d: IosDrive) => {
   const { udid, drive, open } = d;
@@ -86,7 +88,7 @@ const kit = (d: IosDrive) => {
     await Bun.sleep(900);
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(1200);
@@ -123,15 +125,43 @@ const kit = (d: IosDrive) => {
   /** The app's store set, while it is closed, to the 50 hymns 1 to 50 in Recent, no favourite and the Sections tab, so the Recent screen scrolls. */
   const recentFifty = async () => {
     await drive(['close']);
-    await $`xcrun simctl terminate ${udid} ${app}`.nothrow().quiet();
-    const dir = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
-      .toString()
-      .trim();
+    await terminated(udid);
     const recent = JSON.stringify(Array.from({ length: 50 }, (_, i) => i + 1));
-    await $`sqlite3 ${dir}/Library/one-kv-hymnal.sqlite ${`CREATE TABLE IF NOT EXISTS one_kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL); DELETE FROM one_kv; INSERT INTO one_kv (key, value) VALUES ('lists.recent', '${recent}'), ('lists.favourites', '[]'), ('home.tab', '"Sections"');`}`.quiet();
+    await storeSet(
+      udid,
+      { 'lists.recent': recent, 'lists.favourites': '[]', 'home.tab': '"Sections"' },
+      true,
+    );
   };
   const stillOn = async (label: string, type?: string) => still(named(await all(), label, type));
-  return { drive, all, named, until, still, stillOn, link, home, back, raise, recentFifty };
+  const beside = (label: string, args: Array<string>, leaves = false) =>
+    pressBeside({ all, drive, inHymnal: () => inHymnal(udid) }, label, args, leaves);
+  /** A still press at the middle of the button `label`, which stands beside links out of the app. */
+  const stillBeside = async (label: string) => {
+    const r = named(await all(), label, 'Button')?.rect;
+    if (r)
+      await beside(label, [
+        'press',
+        String(Math.round(r.x + r.width / 2)),
+        String(Math.round(r.y + r.height / 2)),
+      ]);
+    await Bun.sleep(900);
+  };
+  return {
+    drive,
+    all,
+    named,
+    until,
+    still,
+    stillOn,
+    beside,
+    stillBeside,
+    link,
+    home,
+    back,
+    raise,
+    recentFifty,
+  };
 };
 type Kit = ReturnType<typeof kit>;
 
@@ -275,7 +305,8 @@ const kinds = (k: Kit): Array<Kind> => [
     inset: 24,
     drag: 1,
     opened: (a) => a.some((x) => (x.label ?? '').length > 2000),
-    undo: () => k.stillOn('Gemma Terms of Use', 'Button'),
+    undo: () => k.stillBeside('Gemma Terms of Use'),
+    beside: 'Gemma Terms of Use',
   },
   {
     name: "a hymn's row in About this hymn",
@@ -395,7 +426,9 @@ const presser = (d: IosDrive, k: Kit, kind: Kind) => {
     const began = kind.opened(await k.all());
     const rest = await atRest(d);
     const [x, y] = at(target.rect);
-    await d.drive(driftArgs(x, y, by, DRIFT_MS));
+    const args = driftArgs(x, y, by, DRIFT_MS);
+    if (kind.beside === undefined) await d.drive(args);
+    else await k.beside(kind.beside, args, Math.abs(by) === DRAG);
     const after = await k.until(kind.opened, 2500);
     const opened = kind.opened(after);
     left = target;
@@ -539,7 +572,7 @@ async function pressedLook(d: IosDrive, k: Kit) {
 export async function rowPressChecks(d: IosDrive) {
   const k = kit(d);
   const only = Bun.env['IOS_PRESS_ONLY']?.split(',');
-  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await appearance(d.udid, 'light');
   await k.recentFifty();
   const readOnly = Bun.env['IOS_PRESS_READ_ONLY'] === '1';
   if (!readOnly && (!only || only.includes('pressed look'))) await pressedLook(d, k);

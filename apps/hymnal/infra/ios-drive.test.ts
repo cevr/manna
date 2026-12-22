@@ -1,54 +1,194 @@
-/* oxlint-disable effect/noNodeBuiltinImport -- a source scan: it reads the pilot's and its steps' files from disk. */
+/* oxlint-disable effect/noNodeBuiltinImport, effect/noAsyncFunction, effect/noNewPromise, effect/noNewError -- a source scan and the drive's own seam: it reads the pilot's and its steps' files from disk, and stands in for a drive that answers in promises. */
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 
 import { describe, expect, it } from 'effect-bun-test';
 import { Effect } from 'effect';
 
-import { onScreen, screen, touchPoints } from '../tools/ios-touch.ts';
+import { pressBeside } from '../tools/ios-beside.ts';
+import { clearOf, onScreen, screen, touchPoints } from '../tools/ios-touch.ts';
+import { type Starter, processFindings } from './ios-guard.ts';
 
 const tools = new URL('../tools/', import.meta.url).pathname;
 const steps = readdirSync(`${tools}ios-steps`)
   .filter((f) => f.endsWith('.ts'))
-  .map((f) => ({ file: `ios-steps/${f}`, text: readFileSync(`${tools}ios-steps/${f}`, 'utf8') }));
-const pilot = readFileSync(`${tools}ios-pilot.ts`, 'utf8');
+  .map((f) => `${tools}ios-steps/${f}`);
 
-/** The ways a steps file could reach agent-device, or touch the simulator, around the pilot's drive. */
-const around = [
-  /AGENT_DEVICE/,
-  /['"`]agent-device['"`]/,
-  /--session/,
-  /idb ui (tap|swipe|text|key|button)/,
+/** Every module allowed to start a process, with the commands it may start. */
+const starters = new Map<string, Starter>(
+  Object.entries({
+    'ios-drive.ts': {
+      runs: "The drive: agent-device on the pilot's simulator, the one place a touch is sent from.",
+      commands: ['agent-device * *'],
+    },
+    'ios-film.ts': {
+      runs: "The film recorder: simctl's screen recorder, which films and touches nothing.",
+      commands: ['xcrun simctl io * recordVideo --codec=h264 --force *'],
+    },
+    'ios-describe.ts': {
+      runs: "The describe reader: idb's two describe commands, which only read.",
+      commands: [
+        'idb ui describe-point --udid * --json * *',
+        'idb ui describe-all --udid * --json',
+      ],
+    },
+    'ios-words.ts': {
+      runs: 'The words reader: the Swift compiler over its own source, then the tool that makes, which reads a picture.',
+      commands: ['xcrun swiftc -O */words.swift -o */words', '*/words *'],
+    },
+    'ios-pictures.ts': {
+      runs: 'The pictures: a screenshot taken, and pictures and films converted by sips and ffmpeg.',
+      commands: [
+        'xcrun simctl io * screenshot *',
+        'sips -s format bmp * --out *',
+        'sips -c * * --cropOffset * * * --out *',
+        'ffmpeg -loglevel error -y -i * -vf * *',
+      ],
+    },
+    'ios-store.ts': {
+      runs: "The app's store: sqlite3 over its key-value file, to set and read what the app keeps.",
+      commands: ['sqlite3 * *', 'sqlite3 -readonly * *'],
+    },
+    'ios-sim.ts': {
+      runs: "The simulator's settings: simctl to boot it, install the app, open the app's own links, and set text size, appearance and preferences.",
+      commands: [
+        'xcrun simctl list devices --json',
+        'xcrun simctl boot *',
+        'xcrun simctl bootstatus * -b',
+        'xcrun simctl shutdown *',
+        'xcrun simctl openurl * *',
+        'xcrun simctl ui * content_size *',
+        'xcrun simctl ui * appearance *',
+        'xcrun simctl spawn * defaults write com.apple.Accessibility ReduceMotionEnabled -bool *',
+        'xcrun simctl spawn * defaults read com.apple.keyboard.preferences *',
+        'xcrun simctl spawn * defaults delete com.apple.keyboard.preferences *',
+        'xcrun simctl spawn * defaults write com.apple.keyboard.preferences * -bool *',
+        'xcrun simctl install * *',
+        'xcrun simctl uninstall * *',
+        'xcrun simctl terminate * *',
+        'xcrun simctl get_app_container * * data',
+        'xcrun simctl privacy * grant microphone *',
+        'xcrun simctl keychain * add-root-cert *',
+        'xcrun simctl spawn * log show --last 2m --style compact --predicate *',
+      ],
+    },
+    'ios-files.ts': {
+      runs: "The steps' files on this Mac: a silent recording, a test certificate, a file's attribute and property list, and the app's build.",
+      commands: [
+        'ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=44100:cl=stereo -t 200 -b:a 64k *',
+        'openssl req -x509 -newkey rsa:2048 -nodes -keyout * -out * -days 30 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1,DNS:localhost -addext extendedKeyUsage=serverAuth -addext basicConstraints=critical,CA:TRUE',
+        'xattr -p * *',
+        'plutil -extract * json -o - *',
+        'bun run build:app-one3:ios',
+      ],
+      fetches: true,
+    },
+  }).map(([file, starter]) => [`${tools}${file}`, starter]),
+);
+
+/** Each way a step could start a process past the drive: the step's text, and the modules it brings with it. */
+const ways: ReadonlyArray<readonly [string, string, Record<string, string>?]> = [
+  ['agent-device spawned', "Bun.spawn(['agent-device', 'press', '10', '20']);"],
+  ['a tagged $ press', "import { $ } from 'bun';\nawait $`agent-device press 10 20`;"],
+  [
+    'idb by $, its flags before the verb',
+    "import { $ } from 'bun';\nawait $`idb ui --udid X tap 10 20`;",
+  ],
+  [
+    'idb, its verb in a variable',
+    "import { $ } from 'bun';\nconst v = 'tap';\nawait $`idb ui ${v} 10 20`;",
+  ],
+  ['simctl io tap by $', "import { $ } from 'bun';\nawait $`xcrun simctl io X tap 10 20`;"],
+  [
+    'a helper the step imports',
+    "import { tap } from './helper';\ntap();",
+    { 'helper.ts': "export const tap = () => Bun.spawn(['agent-device', 'press', '1', '2']);" },
+  ],
+  ['a program named as it runs', "Bun.spawn([['agent', 'device'].join('-'), 'press', '1', '2']);"],
+  [
+    'a program in a variable by $',
+    "import { $ } from 'bun';\nconst bin = 'agent-device';\nawait $`${bin} press 1 2`;",
+  ],
+  ['sh -c', "import { $ } from 'bun';\nawait $`sh -c ${'agent-device press 1 2'}`;"],
+  [
+    'a re-export two files deep',
+    "import { tap } from './one';\ntap();",
+    {
+      'one.ts': "export { tap } from './two';",
+      'two.ts': "export * from './three';",
+      'three.ts': "export const tap = () => Bun.spawn(['idb', 'ui', 'tap', '1', '2']);",
+    },
+  ],
+  [
+    'a spawn in a class method',
+    "class Finger {\n  tap() {\n    return Bun.spawnSync(['agent-device', 'press', '1', '2']);\n  }\n}\nnew Finger().tap();",
+  ],
+  [
+    'the host looked up by name',
+    "globalThis['Bun']['spawn'](['agent-device', 'press', '1', '2']);",
+  ],
+  [
+    'an import under another name',
+    "import { spawn as read } from 'node:child_process';\nread('agent-device', ['press', '1', '2']);",
+  ],
+  [
+    'its words held as JSON',
+    "import argv from './argv.json';\nconst { spawn } = Bun;\nspawn(argv);",
+    { 'argv.json': '["agent-device","press","1","2"]' },
+  ],
+  [
+    'bun imported whole',
+    "import * as b from 'bun';\nb.spawn(['agent-device', 'press', '1', '2']);",
+  ],
+  [
+    'imported as it runs',
+    "const c = await import('node:child_process');\nc.execSync('agent-device press 1 2');",
+  ],
+  ['text run as code', "[]['constructor']['constructor']('return Bun')().spawn(['agent-device']);"],
+  ["the driver's own daemon asked", "await fetch('http://127.0.0.1:4310/press');"],
 ];
 
-describe('the One 3 iOS steps touch the simulator only through the drive', () => {
-  it.effect('no steps file spawns agent-device, names its session, or touches by idb', () =>
+describe('the One 3 iOS steps start no process of their own', () => {
+  it.effect('the pilot, its steps and all they import start only the listed commands', () =>
     Effect.sync(() => {
-      expect(steps.length).toBeGreaterThan(10);
-      expect(
-        steps.flatMap(({ file, text }) =>
-          around.filter((r) => r.test(text)).map((r) => `${file} ${r.source}`),
-        ),
-      ).toEqual([]);
+      expect(steps.length).toBeGreaterThan(15);
+      const { findings, reached } = processFindings([`${tools}ios-pilot.ts`, ...steps], starters);
+      expect(findings).toEqual([]);
+      expect([...starters.keys()].filter((file) => !reached.includes(file))).toEqual([]);
     }),
   );
 
-  it.effect('every process a steps file spawns is a screen recording', () =>
+  it.effect('a step that reads a file and drives through its drive is let pass', () =>
     Effect.sync(() => {
-      const spawned = steps.flatMap(({ file, text }) =>
-        [...text.matchAll(/Bun\.spawn\(\s*\[([^\]]*)\]/g)].map((m) => ({ file, argv: m[1] ?? '' })),
-      );
-      expect(spawned.filter(({ argv }) => !/'simctl',\s*'io',.*'recordVideo'/s.test(argv))).toEqual(
-        [],
-      );
+      const file = `${tools}ios-steps/plain.ts`;
+      const step =
+        "export const s = async (d: { drive: (a: string[]) => Promise<string> }) => {\n  await d.drive(['back']);\n  return Bun.file('/x').text();\n};";
+      expect(processFindings([file], starters, new Map([[file, step]])).findings).toEqual([]);
     }),
   );
 
-  it.effect('the pilot sends agent-device commands from its drive and its held drive alone', () =>
+  for (const [name, step, beside = {}] of ways)
+    it.effect(`a step is refused: ${name}`, () =>
+      Effect.sync(() => {
+        const file = `${tools}ios-steps/way-round.ts`;
+        const written = new Map([
+          [file, step],
+          ...Object.entries(beside).map(
+            ([other, text]) => [`${tools}ios-steps/${other}`, text] as const,
+          ),
+        ]);
+        expect(processFindings([file], starters, written).findings).not.toEqual([]);
+      }),
+    );
+
+  it.effect('a listed module is refused a command off its list', () =>
     Effect.sync(() => {
-      expect([...pilot.matchAll(/\$`\$\{ad\}/g)].length).toBe(1);
-      expect([...pilot.matchAll(/Bun\.spawn\(\[ad,/g)].length).toBe(1);
-      expect(pilot.match(/agent-device'/g)?.length).toBe(1);
+      const film = `${tools}ios-film.ts`;
+      const tap = "import { $ } from 'bun';\nexport const t = () => $`idb ui tap 1 2`;";
+      expect(processFindings([film], starters, new Map([[film, tap]])).findings).toEqual([
+        `${film}: runs idb ui tap 1 2`,
+        `${film}: never runs xcrun simctl io * recordVideo --codec=h264 --force *`,
+      ]);
     }),
   );
 });
@@ -62,9 +202,11 @@ describe("the drive's touches stay on the screen", () => {
         [200, 400],
         [200, 2400],
       ]);
-      expect(touchPoints(['gesture', 'fling', 'up', '200', '600', '500'])).toEqual([[200, 600]]);
+      expect(touchPoints(['gesture', 'fling', 'up', '200', '600', '500'])).toEqual([
+        [200, 600],
+        [200, 100],
+      ]);
       expect(touchPoints(['gesture', 'pinch', '0.5', '200', '500'])).toEqual([[200, 500]]);
-      expect(touchPoints(['gesture', 'pinch', '2'])).toEqual([]);
       expect(touchPoints(['press', 'label="Sound"'])).toEqual([]);
       expect(touchPoints(['gesture', 'drag', '@e1', '@e2', '1000', '250', '0'])).toEqual([]);
     }),
@@ -83,6 +225,96 @@ describe("the drive's touches stay on the screen", () => {
           onScreen(['press', String(screen.width), String(screen.height)]),
         ).not.toThrow();
         expect(() => onScreen(['gesture', 'pan', '300', '500', '-250', '0', '300'])).not.toThrow();
+      }),
+  );
+
+  it.effect('throws on a touch it cannot read, and on one that ends off the screen', () =>
+    Effect.sync(() => {
+      for (const args of [
+        ['press', 'NaN', '10'],
+        ['press', '10'],
+        ['press', '10', ''],
+        ['press', '@none'],
+        ['longpress', '10', '20', '-5'],
+        ['gesture', 'swipe', 'left', '-5', '10'],
+        ['gesture', 'fling', 'up', '200', '600', '-500'],
+        ['gesture', 'pan', '200', '400', '0'],
+        ['open', 'https://ai.google.dev/gemma/prohibited_use_policy'],
+        ['open', 'com.apple.mobilesafari'],
+        ['tap', '10', '20'],
+      ])
+        expect(() => onScreen(args)).toThrow(/the drive does not take/);
+      expect(touchPoints(['press', '10', '20', '--double-tap'])).toEqual([[10, 20]]);
+      expect(() => onScreen(['back', '--settle'])).not.toThrow();
+      expect(() => onScreen(['swipe', '200', '500', '200', '-90'])).toThrow(/at 200,-90/);
+      expect(() => onScreen(['gesture', 'fling', 'up', '200', '400', '500'])).toThrow(
+        /at 200,-100/,
+      );
+    }),
+  );
+});
+
+describe('a press beside a link out of the app', () => {
+  const button = { x: 16, y: 828.7, width: 370, height: 18 };
+  const link = { x: 16, y: 802.7, width: 180, height: 18 };
+  it.effect('is sent only inside its button, its whole way off every link', () =>
+    Effect.sync(() => {
+      const ok = ['gesture', 'pan', '56', '838', '0', '8', '250'];
+      expect(() => clearOf(ok, button, [link])).not.toThrow();
+      expect(() =>
+        clearOf(['gesture', 'pan', '56', '838', '0', '-20', '250'], button, [link]),
+      ).toThrow(/outside its button/);
+      expect(() => clearOf(['press', '56', '815'], button, [link])).toThrow(/outside its button/);
+      expect(() => clearOf(['press', 'label="Gemma Terms of Use"'], button, [link])).toThrow(
+        /no frame/,
+      );
+      expect(() => clearOf(['press', '56', '838'], button, [{ ...link, y: 825 }])).toThrow(
+        /on a link's frame/,
+      );
+    }),
+  );
+  it.effect('may end off its button when it is a drag, though never across a link', () =>
+    Effect.sync(() => {
+      const up = ['gesture', 'pan', '56', '838', '0', '-80', '250'];
+      const down = ['gesture', 'pan', '56', '838', '0', '30', '250'];
+      expect(() => clearOf(up, button, [link], true)).toThrow(/on a link's frame/);
+      expect(() => clearOf(down, button, [link], true)).not.toThrow();
+      expect(() =>
+        clearOf(['gesture', 'pan', '300', '838', '0', '-80', '250'], button, [link], true),
+      ).not.toThrow();
+    }),
+  );
+
+  const tree = (at: number) => [
+    { type: 'Button', label: 'Terms', rect: { ...button, y: at } },
+    { type: 'Link', label: 'Policy', rect: link },
+  ];
+  const sent = (at: number, front: () => Promise<void>) => {
+    const log: string[] = [];
+    const drive = async (args: string[]) => {
+      log.push(args.join(' '));
+      return 'Tapped';
+    };
+    const press = () =>
+      pressBeside({ all: async () => tree(at), drive, inHymnal: front }, 'Terms', [
+        'press',
+        '56',
+        '838',
+      ]);
+    return { log, press };
+  };
+  it.effect(
+    'is never sent once its button has moved off it, and fails when it leaves the app',
+    () =>
+      Effect.promise(async () => {
+        const still = sent(button.y, async () => {});
+        await still.press();
+        expect(still.log).toEqual(['press 56 838']);
+        const moved = sent(button.y - 60, async () => {});
+        await expect(moved.press()).rejects.toThrow(/outside its button/);
+        expect(moved.log).toEqual([]);
+        const away = sent(button.y, () => Promise.reject(new Error('Safari is in front')));
+        await expect(away.press()).rejects.toThrow(/Safari/);
       }),
   );
 });

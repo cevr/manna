@@ -16,8 +16,8 @@
  * light and dark. Each check prints one line, `ok` or `FAIL`.
  */
 
-import { $ } from 'bun';
-
+import { openLink, contentSize, appearance } from '../ios-sim';
+import { folder } from '../ios-files';
 import { theme } from '../../src/theme';
 import { wordReader } from '../ios-words';
 import type { IosDrive } from './one3-hy-player';
@@ -81,7 +81,7 @@ const endsCut = (lines: Line[], title: string) =>
 
 export async function barTitleChecks(d: IosDrive) {
   const { udid, drive, report, open } = d;
-  await $`mkdir -p ${shots}`.quiet();
+  await folder(shots);
   const words = await wordReader(shots);
   const all = async (): Promise<Node[]> =>
     (await drive(['snapshot', '--raw']))
@@ -115,7 +115,7 @@ export async function barTitleChecks(d: IosDrive) {
   /** Hymn `n` opened by its link from a fresh home. */
   const page = async (n: number) => {
     await open();
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(udid, `hymnal://hymns/${n}`);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     return until(`Play hymn ${n}`, 10000);
@@ -174,21 +174,21 @@ export async function barTitleChecks(d: IosDrive) {
   };
   for (const [size, content] of SIZES)
     for (const scheme of ['light', 'dark'] as const) {
-      await $`xcrun simctl ui ${udid} content_size ${content}`.quiet();
-      await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
+      await contentSize(udid, content);
+      await appearance(udid, scheme);
       for (const hymn of PLAYING) {
         await play(hymn.number);
         await drive(['gesture', 'pan', '300', '500', '-250', '0', '300']);
         await Bun.sleep(2200);
         await look(hymn, hymn.next, 'a swipe', scheme, size);
-        await $`xcrun simctl openurl ${udid} hymnal://hymns/${LINKED}`.nothrow().quiet();
+        await openLink(udid, `hymnal://hymns/${LINKED}`);
         await Bun.sleep(1200);
         await drive(['alert', 'accept']);
         await look(hymn, LINKED, 'its link', scheme, size);
         await drive(['press', `label="Pause hymn ${hymn.number}"`]);
       }
     }
-  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
-  await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
+  await contentSize(udid, 'large');
+  await appearance(udid, 'light');
   if (silenced) await soundOn();
 }

@@ -37,7 +37,19 @@
  *   between words grows with them, as v2's `5 * fontScale`.
  */
 
-import { $ } from 'bun';
+import {
+  openLink,
+  contentSize,
+  appearance,
+  installed,
+  uninstalled,
+  terminated,
+  container,
+  trusted,
+} from '../ios-sim';
+import { storeSet } from '../ios-store';
+import { describePoint, describeAll } from '../ios-describe';
+import { folder, silence, localCertificate } from '../ios-files';
 import * as Chord from '@manna/hymnal/chord';
 import { Option } from 'effect';
 
@@ -59,9 +71,6 @@ type Node = {
   rect?: Rect;
 };
 
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 const scratch = `${Bun.env['TMPDIR'] ?? '/tmp'}/one3-hy-chord-rows`;
 const NOTICE = 'No chords for this hymn yet.';
 const HINT = 'Shows how to play it';
@@ -150,21 +159,17 @@ const kit = (d: IosDrive) => {
     await Bun.sleep(1000);
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(1200);
   };
   /** The element VoiceOver's hit test finds at `x`, `y` (idb), its label, type and hint. */
   const at = async (x: number, y: number) => {
-    let out = await $`idb ui describe-point --udid ${udid} --json ${Math.round(x)} ${Math.round(y)}`
-      .nothrow()
-      .quiet();
+    let out = await describePoint(udid, x, y);
     for (let tries = 0; tries < 4 && out.exitCode !== 0; tries++) {
       await Bun.sleep(1000);
-      out = await $`idb ui describe-point --udid ${udid} --json ${Math.round(x)} ${Math.round(y)}`
-        .nothrow()
-        .quiet();
+      out = await describePoint(udid, x, y);
     }
     try {
       const read: { AXLabel?: string | null; type?: string; help?: string | null } = JSON.parse(
@@ -182,7 +187,7 @@ const kit = (d: IosDrive) => {
   /** The held seek's status as VoiceOver reads it, `none` when it is not shown. */
   const status = async () => {
     const rows: Array<{ AXUniqueId?: string; AXLabel?: string }> = await new Response(
-      (await $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet()).stdout.toString(),
+      (await describeAll(udid)).stdout.toString(),
     )
       .json()
       .catch(() => []);
@@ -209,16 +214,8 @@ const kit = (d: IosDrive) => {
   /** The app shut, `values` (keys to JSON) written into its store (One's key-value SQLite, as the Settings screens would keep them), and the app opened again. */
   const stored = async (values: Record<string, string>) => {
     await drive(['close']);
-    await $`xcrun simctl terminate ${udid} ${app}`.nothrow().quiet();
-    const db = `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout.toString().trim()}/Library/one-kv-hymnal.sqlite`;
-    const sql = [
-      'CREATE TABLE IF NOT EXISTS one_kv (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);',
-      ...Object.entries(values).map(
-        ([key, value]) =>
-          `INSERT OR REPLACE INTO one_kv (key, value) VALUES ('${key}', '${value}');`,
-      ),
-    ].join(' ');
-    await $`sqlite3 ${db} ${sql}`.quiet();
+    await terminated(udid);
+    await storeSet(udid, values, false);
     await d.open();
   };
   const hymn = async (n: number) => {
@@ -476,10 +473,9 @@ async function notice(k: Kit) {
 
 /** A silent recording as long as hymn 100's, made once in the scratch folder, so the drive plays nothing aloud. */
 const recording = async () => {
-  await $`mkdir -p ${scratch}`.quiet();
+  await folder(scratch);
   const path = `${scratch}/silent.mp3`;
-  if (!(await Bun.file(path).exists()))
-    await $`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=44100:cl=stereo -t 200 -b:a 64k ${path}`.quiet();
+  if (!(await Bun.file(path).exists())) await silence(path);
   return new Uint8Array(await Bun.file(path).arrayBuffer());
 };
 
@@ -492,9 +488,8 @@ const recording = async () => {
 const certificate = async (udid: string) => {
   const key = `${scratch}/origin-key.pem`;
   const cert = `${scratch}/origin-cert.pem`;
-  if (!(await Bun.file(cert).exists()))
-    await $`openssl req -x509 -newkey rsa:2048 -nodes -keyout ${key} -out ${cert} -days 30 -subj /CN=127.0.0.1 -addext subjectAltName=IP:127.0.0.1,DNS:localhost -addext extendedKeyUsage=serverAuth -addext basicConstraints=critical,CA:TRUE`.quiet();
-  await $`xcrun simctl keychain ${udid} add-root-cert ${cert}`.quiet();
+  if (!(await Bun.file(cert).exists())) await localCertificate(key, cert);
+  await trusted(udid, cert);
   return { key: Bun.file(key), cert: Bun.file(cert) };
 };
 
@@ -529,8 +524,7 @@ const serve = async (udid: string) => {
 };
 
 /** The app's documents folder in the simulator. */
-const documents = async (udid: string) =>
-  `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.nothrow().quiet()).stdout.toString().trim()}/Documents`;
+const documents = async (udid: string) => `${await container(udid)}/Documents`;
 
 /** Hymn 100 played: whether it plays, the key button's width as it was asked, and the fallback notice it shows. */
 async function played(k: Kit) {
@@ -554,8 +548,8 @@ async function recordingKey(k: Kit) {
   const server = await serve(k.udid);
   try {
     await k.drive(['close']);
-    await $`xcrun simctl uninstall ${k.udid} ${app}`.nothrow().quiet();
-    await $`xcrun simctl install ${k.udid} ${built}`.quiet();
+    await uninstalled(k.udid);
+    await installed(k.udid);
     await Bun.write(`${await documents(k.udid)}/hymnal-recordings-origin`, server.origin);
     await k.d.open();
     await k.stored({ chords: 'false', 'move.100': '{"transpose":1,"capo":0}' });
@@ -681,7 +675,7 @@ const rowsOf = (ns: Node[]) =>
 /** F18: hymn 100's boxed lines at the default and the largest text size. */
 async function textSize(k: Kit) {
   const read = async (size: string) => {
-    await $`xcrun simctl ui ${k.udid} content_size ${size}`.quiet();
+    await contentSize(k.udid, size);
     await k.d.open();
     await k.hymn(100);
     await Bun.sleep(1000);
@@ -689,7 +683,7 @@ async function textSize(k: Kit) {
   };
   const small = await read('large');
   const big = await read('accessibility-extra-extra-extra-large');
-  await $`xcrun simctl ui ${k.udid} content_size large`.quiet();
+  await contentSize(k.udid, 'large');
   const s = small[0];
   const growth = (big[0]?.height ?? 0) / Math.max(1, s?.height ?? 1);
   const even = big.every((l) =>
@@ -727,8 +721,8 @@ const checks: ReadonlyArray<readonly [string, (k: Kit) => Promise<void>]> = [
 
 export async function chordRowsChecks(d: IosDrive) {
   const k = kit(d);
-  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
-  await $`xcrun simctl ui ${d.udid} content_size large`.nothrow().quiet();
+  await appearance(d.udid, 'light');
+  await contentSize(d.udid, 'large');
   await d.open();
   for (const [name, check] of checks) if (only === undefined || only.includes(name)) await check(k);
   await k.stored({ 'move.100': STILL });

@@ -20,8 +20,11 @@
  * the screens coming back after a relaunch. Each check prints one line.
  */
 
-import { $ } from 'bun';
-
+import { pressBeside } from '../ios-beside';
+import { inHymnal } from '../ios-describe';
+import { openLink, contentSize, appearance, installed, uninstalled } from '../ios-sim';
+import { app } from '../ios-touch';
+import { stored as storeValue } from '../ios-store';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 import { drifted, onTitle } from './press';
@@ -38,10 +41,6 @@ type Node = {
   selected?: boolean;
   rect?: Rect;
 };
-
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 
 const hex = (c: string): Rgb => [
   Number.parseInt(c.slice(1, 3), 16),
@@ -92,6 +91,13 @@ const kit = (d: IosDrive) => {
     else if (n?.rect) await drive(['press', ...centre(n.rect)]);
     await Bun.sleep(700);
   };
+  /** Presses the button `label`, which stands beside links out of the app, at its middle. */
+  const tapBeside = async (label: string) => {
+    const rect = find(await all(), label, 'Button')?.rect ?? { x: 0, y: 0, width: 0, height: 0 };
+    const hands = { all, drive, inHymnal: () => inHymnal(udid) };
+    await pressBeside(hands, label, ['press', ...centre(rect)]);
+    await Bun.sleep(700);
+  };
   const press = async (label: string) => {
     await drive(['press', `label="${label}"`]);
     await Bun.sleep(600);
@@ -103,7 +109,7 @@ const kit = (d: IosDrive) => {
     await Bun.sleep(600);
   };
   const link = async (url: string) => {
-    await $`xcrun simctl openurl ${udid} ${url}`.nothrow().quiet();
+    await openLink(udid, url);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await Bun.sleep(1200);
@@ -113,21 +119,12 @@ const kit = (d: IosDrive) => {
     await Bun.sleep(600);
   };
   /** The value the app stored under `key`, read from its key-value store (`none` before the first write). */
-  const stored = async (key: string) => {
-    const data = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
-      .toString()
-      .trim();
-    const out =
-      await $`sqlite3 -readonly ${data}/Library/one-kv-hymnal.sqlite ${`SELECT value FROM one_kv WHERE key='${key}';`}`
-        .nothrow()
-        .quiet();
-    return out.stdout.toString().trim() || 'none';
-  };
+  const stored = async (key: string) => storeValue(udid, key);
   /** The pilot installed again, its stored settings and lists gone. */
   const fresh = async () => {
     await drive(['close']);
-    await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-    await $`xcrun simctl install ${udid} ${built}`.quiet();
+    await uninstalled(udid);
+    await installed(udid);
   };
   /** The pilot launched again on whichever home tab it kept, its Settings button shown. */
   const relaunch = async () => {
@@ -160,6 +157,7 @@ const kit = (d: IosDrive) => {
     until,
     row,
     tap,
+    tapBeside,
     press,
     link,
     reach,
@@ -175,7 +173,7 @@ type Kit = ReturnType<typeof kit>;
 
 export async function settingsChecks(d: IosDrive) {
   const k = kit(d);
-  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await appearance(d.udid, 'light');
   await k.fresh();
   await d.open();
   await gearCheck(k);
@@ -187,7 +185,7 @@ export async function settingsChecks(d: IosDrive) {
   await readingChecks(k);
   await readingCap(k);
   await persistCheck(k);
-  await $`xcrun simctl ui ${d.udid} content_size large`.nothrow().quiet();
+  await contentSize(d.udid, 'large');
   await k.fresh();
 }
 
@@ -282,9 +280,9 @@ async function aboutAppCheck(k: Kit) {
   );
   const terms = (of: Node[]) => of.some((n) => (n.label ?? '').length > 2000);
   const shut = terms(ns);
-  await k.tap(find(ns, 'Gemma Terms of Use', 'Button'));
+  await k.tapBeside('Gemma Terms of Use');
   const shown = terms(await k.all());
-  await k.tap(find(await k.all(), 'Gemma Terms of Use', 'Button'));
+  await k.tapBeside('Gemma Terms of Use');
   const hidden = terms(await k.all());
   report(
     'settings: About credits and links, the Gemma Terms shown in place and hidden',
@@ -538,12 +536,10 @@ async function readingCap(k: Kit) {
     return height;
   };
   const large = await measure('large');
-  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`
-    .nothrow()
-    .quiet();
+  await contentSize(udid, 'accessibility-extra-extra-extra-large');
   const big = await measure('largest');
   await headLineWraps(k);
-  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
+  await contentSize(udid, 'large');
   report(
     "reading: at the largest text size the size dial's A grows only to v2's cap of 1.3",
     large > 0 && big / large > 1.15 && big / large <= 1.4,

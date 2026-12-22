@@ -15,12 +15,16 @@
  * check prints one line, `ok` or `FAIL`, named `dials: …`.
  */
 
-import { $ } from 'bun';
+import { openLink, contentSize, appearance, reduceMotion } from '../ios-sim';
+import { everyTake, recorderStop } from '../ios-takes';
+import { describePoint, describeAll } from '../ios-describe';
+import { type Bitmap, bitmap } from '../ios-bitmap';
+import { filmed } from '../ios-film';
 import { Option } from 'effect';
 
 import { ITEM, itemsOf, ORIGIN_X, overOf, slotOf } from '../../src/player/wheel';
 import { theme } from '../../src/theme';
-import { midFade, readFilm, seenOf } from '../../app-one3/dials/film';
+import { midFade, type Read, readFilm, seenOf } from '../../app-one3/dials/film';
 import type { IosDrive } from './one3-hy-player';
 
 /** The dials' stop, in points: `src/player/dial.ts`'s `DETENT`, which the tools' typecheck cannot import (its `~` paths are the app's). A drift shows as a drag that lands off its stop. */
@@ -47,26 +51,6 @@ const sum = (c: Rgb) => c[0] + c[1] + c[2];
 const centre = (r: Rect) =>
   [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)] as const;
 
-/** A BMP's pixels (as `ffmpeg` and `sips` write them), read at device pixels. */
-const bitmap = async (path: string) => {
-  const b = Buffer.from(await Bun.file(path).arrayBuffer());
-  const offset = b.readUInt32LE(10);
-  const width = b.readInt32LE(18);
-  const rawHeight = b.readInt32LE(22);
-  const height = Math.abs(rawHeight);
-  const bpp = b.readUInt16LE(28) / 8;
-  const stride = Math.ceil((width * bpp) / 4) * 4;
-  const at = (px: number, py: number): Rgb => {
-    const x = Math.min(width - 1, Math.max(0, Math.round(px)));
-    const y = Math.min(height - 1, Math.max(0, Math.round(py)));
-    const row = rawHeight > 0 ? height - 1 - y : y;
-    const i = offset + row * stride + x * bpp;
-    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0];
-  };
-  return { width, height, at };
-};
-type Bitmap = Awaited<ReturnType<typeof bitmap>>;
-
 /**
  * The screen filmed while `act` runs and `ms` after it, as frames at 60 a
  * second cut to `crop` (points; the video is at device pixels, `scale` to a
@@ -81,33 +65,9 @@ const film = async (
   act: () => Promise<unknown>,
   ms: number,
 ): Promise<Bitmap[]> => {
-  const dir = `${Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`}/${name}-${Date.now()}`;
-  await $`mkdir -p ${dir}`.quiet();
-  const video = `${dir}.mp4`;
-  const recorder = Bun.spawn(
-    ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video],
-    {
-      stdout: 'ignore',
-      stderr: 'ignore',
-    },
-  );
-  await Bun.sleep(1500);
-  await act();
-  await Bun.sleep(ms);
-  recorder.kill('SIGINT');
-  await recorder.exited;
   const px = (n: number) => Math.round(n * scale);
-  const cut = `fps=60,crop=${px(crop.width)}:${px(crop.height)}:${px(crop.x)}:${px(crop.y)}`;
-  await $`ffmpeg -loglevel error -y -i ${video} -vf ${cut} ${dir}/%04d.bmp`.nothrow().quiet();
-  const names = (await $`ls ${dir}`.quiet()).stdout
-    .toString()
-    .trim()
-    .split('\n')
-    .filter((f) => f.endsWith('.bmp'))
-    .sort();
-  const frames: Bitmap[] = [];
-  for (const f of names) frames.push(await bitmap(`${dir}/${f}`));
-  return frames;
+  const filter = `fps=60,crop=${px(crop.width)}:${px(crop.height)}:${px(crop.x)}:${px(crop.y)}`;
+  return filmed({ udid, name, filter }, act, ms, bitmap);
 };
 
 /** The pilot's tree, its reads, and the hymn page each check starts from. */
@@ -138,7 +98,7 @@ const reader = ({ udid, drive, open }: IosDrive) => {
   const hymn = async () => {
     await open();
     await until('Hymns', undefined, 8000);
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
+    await openLink(udid, 'hymnal://hymns/100');
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await until('Play hymn 100', 'Button', 8000);
@@ -176,10 +136,10 @@ const reader = ({ udid, drive, open }: IosDrive) => {
   };
   /** An element's hint (`help`) and custom actions as idb reads the whole screen, found by its label: agent-device reads neither. */
   const told = async (label: string) => {
-    let out = await $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet();
+    let out = await describeAll(udid);
     for (let tries = 0; tries < 3 && out.exitCode !== 0; tries++) {
       await Bun.sleep(1000);
-      out = await $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet();
+      out = await describeAll(udid);
     }
     try {
       const read: { help?: string | null; custom_actions?: string[]; AXLabel?: string | null }[] =
@@ -193,10 +153,10 @@ const reader = ({ udid, drive, open }: IosDrive) => {
   /** The element at a node's centre as idb reads it: its hint (`help`) and its custom actions, which agent-device does not read. */
   const described = async (n: Node | undefined) => {
     const [x, y] = centre(n?.rect ?? { x: 0, y: 0, width: 0, height: 0 });
-    let out = await $`idb ui describe-point --udid ${udid} --json ${x} ${y}`.nothrow().quiet();
+    let out = await describePoint(udid, x, y);
     for (let tries = 0; tries < 3 && out.exitCode !== 0; tries++) {
       await Bun.sleep(1000);
-      out = await $`idb ui describe-point --udid ${udid} --json ${x} ${y}`.nothrow().quiet();
+      out = await describePoint(udid, x, y);
     }
     try {
       const read: { help?: string | null; custom_actions?: string[]; AXLabel?: string | null } =
@@ -553,6 +513,14 @@ const withoutSpecks = (frame: Bitmap, shut: Bitmap, scale: number): Bitmap => {
   };
 };
 
+/** The recorder's stop in a read film of the panel, while the panel fades. */
+const stopOf = (reads: ReadonlyArray<Read>) =>
+  recorderStop(
+    reads,
+    (r) => r.share > 0.05 && r.share < 0.95,
+    (a, b) => a.share === b.share && a.width === b.width,
+  );
+
 /** The panel's open and close, filmed with Reduce Motion as it stands, read by `app-one3/dials/film.ts`: its width on the frames it is seen in (half solid where drawn), its fade (the frames between 5 and 95 % solid), its rows' stagger (the frames between each row's name a quarter seen). */
 async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
   const ns = await r.all();
@@ -592,62 +560,65 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
     first: seen.slice(0, 3),
     stagger: capoRow - keyRow,
     frames: opening.length,
+    unread: stopOf(opening) ?? stopOf(closing),
   };
 }
 
-/** The middle of three films' numbers. */
-const middle = (v: ReadonlyArray<number>) =>
-  v.toSorted((a, b) => a - b)[Math.floor(v.length / 2)] ?? 0;
+type Panel = Awaited<ReturnType<typeof filmPanel>>;
 
-/**
- * Three films of the panel, always three, read as one: the narrowest and the
- * widest it is seen in any of them, and the middle of their fades and
- * staggers. The simulator's recorder drops frames on a busy Mac, and one
- * dropped at the open's start hides the spring's narrowest width; a panel
- * that does not spring is narrow in no film.
- */
-async function filmsOfPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
-  const films: Array<Awaited<ReturnType<typeof filmPanel>>> = [];
-  for (const n of [1, 2, 3]) {
+/** Three films of the panel, each one's readings held to `right`. */
+const filmsOfPanel = (
+  d: IosDrive,
+  r: ReturnType<typeof reader>,
+  name: string,
+  right: (film: Panel) => boolean,
+) =>
+  everyTake(async (n) => {
     await r.openDials();
-    films.push(await filmPanel(d, r, `${name}-${n}`));
-  }
-  const narrowest = films.toSorted((a, b) => a.least - b.least)[0];
-  return {
-    least: Math.min(...films.map((f) => f.least)),
-    most: Math.max(...films.map((f) => f.most)),
-    openFade: middle(films.map((f) => f.openFade)),
-    closeFade: middle(films.map((f) => f.closeFade)),
-    first: narrowest?.first ?? [],
-    stagger: middle(films.map((f) => f.stagger)),
-    frames: films.map((f) => f.frames).join(' + '),
-    each: films.map((f) => `${f.least.toFixed(2)}/${f.closeFade}/${f.stagger}`).join(' '),
-  };
-}
+    const f = await filmPanel(d, r, `${name}-${n}`);
+    const first = f.first.map((s) => `${s.width.toFixed(2)}@${s.share.toFixed(2)}`).join(' ');
+    const ok = right(f);
+    return {
+      ok,
+      unread: ok ? undefined : f.unread,
+      seen: `widths while seen ${f.least.toFixed(2)}..${f.most.toFixed(2)} of its rest, first ${first}, mid-fade open ${f.openFade} close ${f.closeFade}, capo row half-seen ${f.stagger} frames after the key row, ${f.frames} frames`,
+    };
+  });
 
 /** The dials' popover's motion: a spring out of the key button and a fade over the whole close; with Reduce Motion, turned on while the app runs, a fade alone at an even pace; the rows from the bottom up, none with Reduce Motion. */
 async function panelMotion(d: IosDrive, r: ReturnType<typeof reader>) {
   const { report, udid } = d;
   await r.hymn();
   await r.chordsOn();
-  const moving = await filmsOfPanel(d, r, 'dials-panel');
+  const moving = await filmsOfPanel(
+    d,
+    r,
+    'dials-panel',
+    (f) => f.least < 0.8 && f.most < 1.06 && f.closeFade >= 6 && f.stagger >= 1,
+  );
   report(
     "dials: the dials' panel springs out of the key button and fades over the whole close; its rows fade in from the bottom up",
-    moving.least < 0.8 && moving.most < 1.06 && moving.closeFade >= 6 && moving.stagger >= 1,
-    `widths while seen ${moving.least.toFixed(2)}..${moving.most.toFixed(2)} of its rest; first seen ${moving.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${moving.openFade} close ${moving.closeFade}; capo row half-seen ${moving.stagger} frames after the key row (${moving.frames} frames at 60/s); each film's least width/close fade/stagger ${moving.each}`,
+    moving.ok,
+    moving.seen,
   );
-  await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool true`.quiet();
+  await reduceMotion(udid, true);
   await Bun.sleep(1500);
-  const still = await filmsOfPanel(d, r, 'dials-panel-reduced');
-  await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
+  const still = await filmsOfPanel(
+    d,
+    r,
+    'dials-panel-reduced',
+    (f) =>
+      f.least > 0.98 &&
+      f.most < 1.02 &&
+      f.openFade >= 2 &&
+      f.openFade <= 12 &&
+      Math.abs(f.stagger) <= 1,
+  );
+  await reduceMotion(udid, false);
   report(
     "dials: with Reduce Motion, turned on while the app runs, the dials' panel fades alone, at its size, in about 150 ms, its rows at once",
-    still.least > 0.98 &&
-      still.most < 1.02 &&
-      still.openFade >= 2 &&
-      still.openFade <= 12 &&
-      Math.abs(still.stagger) <= 1,
-    `widths while seen ${still.least.toFixed(2)}..${still.most.toFixed(2)} of its rest; first seen ${still.first.map((f) => `${f.width.toFixed(2)}@${f.share.toFixed(2)}`).join(' ')}; frames mid-fade open ${still.openFade} close ${still.closeFade}; rows half-seen ${still.stagger} frames apart; each film's least width/close fade/stagger ${still.each}`,
+    still.ok,
+    still.seen,
   );
 }
 
@@ -716,13 +687,13 @@ async function wheelWords(d: IosDrive, r: ReturnType<typeof reader>) {
 /** At the largest accessibility text size: the sheet's dial texts grown to v2's cap of 1.3 and no further, the KEY wheel's words to 1.15, each inside its pill. */
 async function textSize(d: IosDrive, r: ReturnType<typeof reader>) {
   const { report, udid } = d;
-  await $`xcrun simctl ui ${udid} content_size large`.quiet();
+  await contentSize(udid, 'large');
   const usual = await sheetSizes(r);
   const usualWords = await wheelWords(d, r);
-  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
+  await contentSize(udid, 'accessibility-extra-extra-extra-large');
   const largest = await sheetSizes(r);
   const words = await wheelWords(d, r);
-  await $`xcrun simctl ui ${udid} content_size large`.quiet();
+  await contentSize(udid, 'large');
   const grown = largest.readOut / (usual.readOut || 1);
   report(
     "dials: at the largest text size the sheet's dial texts grow to v2's cap of 1.3, the chip and the row held round them",
@@ -942,8 +913,7 @@ async function filmWheel(d: IosDrive, r: ReturnType<typeof reader>, name: string
 /** The notch's swell, the key button's spring-out and the wheel's spring, each with Reduce Motion off and then on. */
 async function smallMotion(d: IosDrive, r: ReturnType<typeof reader>) {
   const { report, udid } = d;
-  const rm = (on: boolean) =>
-    $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${on}`.quiet();
+  const rm = (on: boolean) => reduceMotion(udid, on);
   await r.hymn();
   await r.chordsOn();
   const wheelMoving = await filmWheel(d, r, 'dials-wheel');
@@ -990,7 +960,7 @@ async function chordsOnPages(d: IosDrive, r: ReturnType<typeof reader>) {
   await r.hymn();
   await r.chordsOn();
   const link = async (n: number) => {
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(udid, `hymnal://hymns/${n}`);
     await Bun.sleep(800);
     await drive(['alert', 'accept']);
     return (await r.until(`Play hymn ${n}`, 'Button', 8000)) !== undefined;
@@ -1014,7 +984,7 @@ async function chordsOnPages(d: IosDrive, r: ReturnType<typeof reader>) {
 
 export async function dialsChecks(d: IosDrive) {
   const r = reader(d);
-  await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+  await appearance(d.udid, 'light');
   await chordsOnPages(d, r);
   await barDials(d, r);
   await pagePress(d, r);
@@ -1028,9 +998,9 @@ export async function dialsChecks(d: IosDrive) {
   await smallMotion(d, r);
   await textSize(d, r);
   for (const scheme of ['light', 'dark'] as const) {
-    await $`xcrun simctl ui ${d.udid} appearance ${scheme}`.quiet();
+    await appearance(d.udid, scheme);
     await shadow(d, r, scheme);
   }
   await keyMidPlay(d, r);
-  await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+  await appearance(d.udid, 'light');
 }

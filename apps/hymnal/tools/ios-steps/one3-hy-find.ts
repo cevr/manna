@@ -21,8 +21,17 @@
  * step names) runs only those steps.
  */
 
-import { $ } from 'bun';
-
+import {
+  openLink,
+  contentSize,
+  appearance,
+  reduceMotion,
+  keyboardPreference,
+  keyboardPreferenceSet,
+} from '../ios-sim';
+import { describeAll } from '../ios-describe';
+import { type Bitmap, bitmap } from '../ios-bitmap';
+import { filmed } from '../ios-film';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 import { drifted, onTitle } from './press';
@@ -65,58 +74,13 @@ const centre = (r: Rect) =>
   [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)] as const;
 const none: Rect = { x: 0, y: 0, width: 0, height: 0 };
 
-/** A BMP's pixels (as `ffmpeg` writes them), read at device pixels. */
-const bitmap = async (path: string) => {
-  const b = Buffer.from(await Bun.file(path).arrayBuffer());
-  const offset = b.readUInt32LE(10);
-  const width = b.readInt32LE(18);
-  const rawHeight = b.readInt32LE(22);
-  const height = Math.abs(rawHeight);
-  const bpp = b.readUInt16LE(28) / 8;
-  const stride = Math.ceil((width * bpp) / 4) * 4;
-  const at = (px: number, py: number): Rgb => {
-    const x = Math.min(width - 1, Math.max(0, Math.round(px)));
-    const y = Math.min(height - 1, Math.max(0, Math.round(py)));
-    const row = rawHeight > 0 ? height - 1 - y : y;
-    const i = offset + row * stride + x * bpp;
-    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0];
-  };
-  return { width, height, at };
-};
-type Bitmap = Awaited<ReturnType<typeof bitmap>>;
-
 /** The screen filmed while `act` runs and `ms` after it, as frames at 60 a second, scaled to the screen's 402 points' width. */
 const film = async (
   udid: string,
   name: string,
   act: () => Promise<unknown>,
   ms: number,
-): Promise<Bitmap[]> => {
-  const dir = `${Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`}/${name}-${Date.now()}`;
-  await $`mkdir -p ${dir}`.quiet();
-  const video = `${dir}.mp4`;
-  const recorder = Bun.spawn(
-    ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video],
-    { stdout: 'ignore', stderr: 'ignore' },
-  );
-  await Bun.sleep(1500);
-  await act();
-  await Bun.sleep(ms);
-  recorder.kill('SIGINT');
-  await recorder.exited;
-  await $`ffmpeg -loglevel error -y -i ${video} -vf fps=60,scale=402:-1 ${dir}/%04d.bmp`
-    .nothrow()
-    .quiet();
-  const names = (await $`ls ${dir}`.quiet()).stdout
-    .toString()
-    .trim()
-    .split('\n')
-    .filter((f) => f.endsWith('.bmp'))
-    .sort();
-  const frames: Bitmap[] = [];
-  for (const f of names) frames.push(await bitmap(`${dir}/${f}`));
-  return frames;
-};
+): Promise<Bitmap[]> => filmed({ udid, name, filter: 'fps=60,scale=402:-1' }, act, ms, bitmap);
 
 /** The pilot's tree and its reads. */
 const kitOf = (d: IosDrive) => {
@@ -154,7 +118,7 @@ const kitOf = (d: IosDrive) => {
   /** Hymn `n`'s page by its link, sent once the list is up. */
   const hymn = async (n: number) => {
     await home();
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(udid, `hymnal://hymns/${n}`);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     return until((ns) => named(ns, `Play hymn ${n}`, 'Button') !== undefined, 8000);
@@ -165,10 +129,10 @@ const kitOf = (d: IosDrive) => {
     'none';
   /** An element's hint (`help`) as idb reads the whole screen, found by its label: agent-device does not read it. */
   const hint = async (label: string) => {
-    let out = await $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet();
+    let out = await describeAll(udid);
     for (let tries = 0; tries < 3 && out.exitCode !== 0; tries++) {
       await Bun.sleep(1000);
-      out = await $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet();
+      out = await describeAll(udid);
     }
     try {
       const read: { help?: string | null; AXLabel?: string | null }[] = JSON.parse(
@@ -208,7 +172,7 @@ async function folded(d: IosDrive, k: Kit) {
 async function foldedGlass(d: IosDrive, k: Kit) {
   const { report, udid, screenshot } = d;
   for (const scheme of ['light', 'dark'] as const) {
-    await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
+    await appearance(udid, scheme);
     const ns = await k.home();
     const capsule = k.byId(ns, 'find-capsule')?.rect ?? none;
     const shot = await screenshot(`find-folded-${scheme}`, 402);
@@ -221,7 +185,7 @@ async function foldedGlass(d: IosDrive, k: Kit) {
       `capsule ${Math.round(capsule.x)},${Math.round(capsule.y)} ${capsule.width}x${capsule.height} pixels ${seen.map((c) => c.join(',')).join(' ')} glass ${glassOver(scheme).join(',')}`,
     );
   }
-  await $`xcrun simctl ui ${udid} appearance light`.quiet();
+  await appearance(udid, 'light');
 }
 
 /** Whether Search and the `#` read as the folded bar's: buttons named, the `#` not expanded. */
@@ -654,9 +618,9 @@ const capsuleLeft = (frame: Bitmap, y: number, glass: Rgb) => {
 async function motion(d: IosDrive, k: Kit) {
   const { report, udid } = d;
   const glass = glassOver('light');
-  await keyboardPrefs(udid, 'true');
+  for (const key of KEYBOARD_KEYS) await keyboardPreferenceSet(udid, key, 'true');
   for (const reduced of [false, true]) {
-    await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${reduced}`.quiet();
+    await reduceMotion(udid, reduced);
     await Bun.sleep(1200);
     let ns = await k.home();
     const row = k.rows(ns).find((n) => (n.rect?.y ?? 0) > 300);
@@ -683,8 +647,8 @@ async function motion(d: IosDrive, k: Kit) {
         `capsule top ${docked} → ${over}, ${between} frames between; capsule left ${lefts[0]} → ${lefts.at(-1)}, ${grown} frames between`,
       );
   }
-  await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
-  await keyboardPrefs(udid, 'false');
+  await reduceMotion(udid, false);
+  for (const key of KEYBOARD_KEYS) await keyboardPreferenceSet(udid, key, 'false');
 }
 
 /** The section headings the results draw among their rows. */
@@ -773,35 +737,26 @@ const findSteps: ReadonlyArray<readonly [string, (d: IosDrive, k: Kit) => Promis
  * was after.
  */
 const KEYBOARD_KEYS = ['HardwareKeyboardLastSeen', 'AutomaticMinimizationEnabled'] as const;
-const KEYBOARD_DOMAIN = 'com.apple.keyboard.preferences';
-const prefs = (udid: string, args: string[]) =>
-  $`xcrun simctl spawn ${udid} defaults ${args}`.nothrow().quiet();
-/** Each keyboard key set to `on` (`true`: the software keyboard stays down). */
-const keyboardPrefs = async (udid: string, on: 'true' | 'false') => {
-  for (const key of KEYBOARD_KEYS) await prefs(udid, ['write', KEYBOARD_DOMAIN, key, '-bool', on]);
-};
 
 export async function findChecks(d: IosDrive) {
   const k = kitOf(d);
   const only = (Bun.env['IOS_FIND_ONLY'] ?? '').split(',').filter(Boolean);
   const was: { key: string; value: string | undefined }[] = [];
   for (const key of KEYBOARD_KEYS) {
-    const read = await prefs(d.udid, ['read', KEYBOARD_DOMAIN, key]);
-    was.push({ key, value: read.exitCode === 0 ? read.stdout.toString().trim() : undefined });
+    was.push({ key, value: await keyboardPreference(d.udid, key) });
+    await keyboardPreferenceSet(d.udid, key, 'false');
   }
-  await keyboardPrefs(d.udid, 'false');
-  await $`xcrun simctl ui ${d.udid} content_size large`.quiet();
-  await $`xcrun simctl ui ${d.udid} appearance light`.quiet();
+  await contentSize(d.udid, 'large');
+  await appearance(d.udid, 'light');
   try {
     for (const [name, step] of findSteps)
       if (only.length === 0 || only.includes(name)) await step(d, k);
   } finally {
     for (const { key, value } of was)
-      await prefs(
+      await keyboardPreferenceSet(
         d.udid,
-        value === undefined
-          ? ['delete', KEYBOARD_DOMAIN, key]
-          : ['write', KEYBOARD_DOMAIN, key, '-bool', value === '1' ? 'true' : 'false'],
+        key,
+        value === undefined ? undefined : value === '1' ? 'true' : 'false',
       );
   }
 }

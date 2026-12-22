@@ -9,8 +9,7 @@
  * accent; with hymn 5 playing the mark moves to another tile.
  */
 
-import { $ } from 'bun';
-
+import { openLink, appearance } from '../ios-sim';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 
@@ -69,7 +68,7 @@ export async function nowMarkChecks({ udid, drive, screenshot, report, open }: I
     };
   };
   const play = async (n: number) => {
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(udid, `hymnal://hymns/${n}`);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     await until(`Play hymn ${n}`, 10000);
@@ -80,7 +79,7 @@ export async function nowMarkChecks({ udid, drive, screenshot, report, open }: I
     return playing;
   };
 
-  await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
+  await appearance(udid, 'light');
   await open();
   const idle = await tiles('idle');
   report(
@@ -102,7 +101,7 @@ export async function nowMarkChecks({ udid, drive, screenshot, report, open }: I
     second && five.marked.length === 1 && five.outlined && five.marked[0] !== hundred.marked[0],
     `playing=${second} marked=${five.marked.join(' | ') || 'none'} was=${hundred.marked.join(' | ') || 'none'} outlined=${five.outlined}`,
   );
-  await $`xcrun simctl openurl ${udid} hymnal://hymns/5`.nothrow().quiet();
+  await openLink(udid, 'hymnal://hymns/5');
   await Bun.sleep(1200);
   await drive(['alert', 'accept']);
   await drive(['press', 'label="Pause hymn 5"']);

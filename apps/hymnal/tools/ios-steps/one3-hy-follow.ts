@@ -19,8 +19,10 @@
  * starts from the reader's default settings (chords off, Sound on).
  */
 
-import { $ } from 'bun';
-
+import { openLink, appearance, reduceMotion, installed, uninstalled } from '../ios-sim';
+import { everyTake, recorderStop } from '../ios-takes';
+import { type Bitmap, bitmap } from '../ios-bitmap';
+import { filmed } from '../ios-film';
 import type { IosDrive } from './one3-hy-player';
 
 type Rgb = readonly [number, number, number];
@@ -28,26 +30,6 @@ type Rect = { x: number; y: number; width: number; height: number };
 type Node = { type?: string; label?: string; value?: string; identifier?: string; rect?: Rect };
 
 const near = (a: Rgb, b: Rgb, by: number) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= by);
-
-/** A BMP's pixels (as `ffmpeg` writes them), read at its own pixels. */
-const bitmap = async (path: string) => {
-  const b = Buffer.from(await Bun.file(path).arrayBuffer());
-  const offset = b.readUInt32LE(10);
-  const width = b.readInt32LE(18);
-  const rawHeight = b.readInt32LE(22);
-  const height = Math.abs(rawHeight);
-  const bpp = b.readUInt16LE(28) / 8;
-  const stride = Math.ceil((width * bpp) / 4) * 4;
-  const at = (px: number, py: number): Rgb => {
-    const x = Math.min(width - 1, Math.max(0, Math.round(px)));
-    const y = Math.min(height - 1, Math.max(0, Math.round(py)));
-    const row = rawHeight > 0 ? height - 1 - y : y;
-    const i = offset + row * stride + x * bpp;
-    return [b[i + 2] ?? 0, b[i + 1] ?? 0, b[i] ?? 0];
-  };
-  return { width, height, at };
-};
-type Bitmap = Awaited<ReturnType<typeof bitmap>>;
 
 /** The screen's width in points. */
 const WIDE = 402;
@@ -60,32 +42,8 @@ const film = async (
   act: () => Promise<unknown>,
   ms: number,
 ) => {
-  const dir = `${Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`}/${name}-${Date.now()}`;
-  await $`mkdir -p ${dir}`.quiet();
-  const video = `${dir}.mp4`;
-  const recorder = Bun.spawn(
-    ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video],
-    { stdout: 'ignore', stderr: 'ignore' },
-  );
-  await Bun.sleep(1500);
-  await act();
-  await Bun.sleep(ms);
-  recorder.kill('SIGINT');
-  await recorder.exited;
   const part = [crop.width, crop.height, crop.x, crop.y].map((v) => `iw*${v}/${WIDE}`).join(':');
-  await $`ffmpeg -loglevel error -y -i ${video} -vf fps=60,crop=${part} ${dir}/%04d.bmp`
-    .nothrow()
-    .quiet();
-  const names = (await $`ls ${dir}`.quiet()).stdout
-    .toString()
-    .trim()
-    .split('\n')
-    .filter((f) => f.endsWith('.bmp'))
-    .sort();
-  const frames: Bitmap[] = [];
-  for (const f of names) frames.push(await bitmap(`${dir}/${f}`));
-  await $`rm -r ${dir} ${video}`.nothrow().quiet();
-  return frames;
+  return filmed({ udid, name, filter: `fps=60,crop=${part}` }, act, ms, bitmap);
 };
 
 /** The count-in's row over `line`: its marks, 8 points wide at rest, each 6 apart. */
@@ -108,10 +66,6 @@ const markWidth = (frame: Bitmap, row: Rect, ink: Rgb) => {
   }
   return (widest * row.width) / frame.width;
 };
-
-const app = 'im.cvr.hymnal.one3';
-const built = new URL('../../app-one3/.one/native/ios-simulator/Hymnal.app', import.meta.url)
-  .pathname;
 
 const words695 = [
   'Praise God from whom all blessings flow;',
@@ -140,7 +94,7 @@ const kitOf = ({ udid, drive, report, open }: IosDrive) => {
   /** Hymn `n` opened from a fresh home, Sound set to `sound`. */
   const hymn = async (n: number, sound: boolean) => {
     await open();
-    await $`xcrun simctl openurl ${udid} hymnal://hymns/${n}`.nothrow().quiet();
+    await openLink(udid, `hymnal://hymns/${n}`);
     await Bun.sleep(1200);
     await drive(['alert', 'accept']);
     const ns = await until(has(`Play hymn ${n}`), 10000);
@@ -259,37 +213,43 @@ const introduced = async (k: Kit) => {
   await k.pause(100);
 };
 
-/** The count-in filmed three times, always three, with Reduce Motion `reduced`: its marks' widest in any film and their resting width. A pulse is widest as it starts, and the simulator's recorder drops frames on a busy Mac; a mark that does not pulse is wide in no film. */
+/** The count-in filmed with Reduce Motion `reduced`, each film judged by its marks' resting and widest widths. */
 const pulse = async (k: Kit, reduced: boolean) => {
-  await $`xcrun simctl spawn ${k.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${reduced}`.quiet();
-  const films: Array<Array<number>> = [];
-  for (const n of [1, 2, 3]) {
+  await reduceMotion(k.udid, reduced);
+  const { ok, seen } = await everyTake(async (n) => {
     const line = (await k.hymn(100, false)).find((node) => node.label === first100)?.rect;
-    if (line) {
-      const row = marksOver(line);
-      const name = `follow-countin-${reduced}-${n}`;
-      const frames = await film(k.udid, name, row, () => k.play(100), 3500);
-      films.push(frames.map((frame) => markWidth(frame, row, ink)));
-    }
+    if (!line) return { ok: false, seen: 'no first line on the page' };
+    const row = marksOver(line);
+    const frames = await film(
+      k.udid,
+      `follow-countin-${reduced}-${n}`,
+      row,
+      () => k.play(100),
+      3500,
+    );
     await k.pause(100);
-  }
-  const widths = films.flat();
-  const rest = widths.filter((w) => w >= 6).toSorted((a, b) => a - b)[0] ?? 0;
-  const widest = Math.max(0, ...widths);
-  const each = films.map((film) => Math.max(0, ...film).toFixed(1)).join(', ');
-  const seen = `${films.map((film) => film.length).join(' + ')} frames, mark at rest ${rest.toFixed(1)} widest ${widest.toFixed(1)} points, by film ${each}`;
-  if (reduced)
-    k.report(
-      'follow: under Reduce Motion the count-in marks light with no pulse',
-      rest >= 6 && widest <= rest + 1,
-      seen,
+    const widths = frames.map((frame) => markWidth(frame, row, ink));
+    const rest = widths.filter((w) => w >= 6).toSorted((a, b) => a - b)[0] ?? 0;
+    const widest = Math.max(0, ...widths);
+    const ok = rest >= 6 && (reduced ? widest <= rest + 1 : widest >= rest * 1.3);
+    const stop = recorderStop(
+      widths,
+      (w) => w > rest + 0.5,
+      (a, b) => a === b,
     );
-  else
-    k.report(
-      'follow: each count-in mark pulses as it lights, growing past its rest and back',
-      rest >= 6 && widest >= rest * 1.3,
-      seen,
-    );
+    return {
+      ok,
+      unread: ok ? undefined : stop,
+      seen: `${frames.length} frames, mark at rest ${rest.toFixed(1)} widest ${widest.toFixed(1)} points`,
+    };
+  });
+  k.report(
+    reduced
+      ? 'follow: under Reduce Motion the count-in marks light with no pulse'
+      : 'follow: each count-in mark pulses as it lights, growing past its rest and back',
+    ok,
+    seen,
+  );
 };
 
 /** Taps the middle of `rect`. */
@@ -353,7 +313,7 @@ const chordLink = `hymnal://chord?${String(
 /** A chord link sent while hymn 181 (no chords) is open opens the chord sheet over it, as v2's does. No `alert accept` follows the link: with no system prompt up, agent-device accepts the open sheet, closing it. */
 const chordLinked = async (k: Kit) => {
   await k.hymn(181, false);
-  await $`xcrun simctl openurl ${k.udid} ${chordLink}`.nothrow().quiet();
+  await openLink(k.udid, chordLink);
   const ns = await k.until((all) => has('Sheet Grabber')(all) && has('Done', 'Button')(all), 6000);
   const sheet = has('Sheet Grabber')(ns) && has('Done', 'Button')(ns);
   const over = has('Does Jesus Care?')(ns);
@@ -369,9 +329,9 @@ const chordLinked = async (k: Kit) => {
 export async function followChecks(d: IosDrive) {
   const k = kitOf(d);
   await d.drive(['close']);
-  await $`xcrun simctl uninstall ${d.udid} ${app}`.nothrow().quiet();
-  await $`xcrun simctl install ${d.udid} ${built}`.quiet();
-  await $`xcrun simctl ui ${d.udid} appearance light`.nothrow().quiet();
+  await uninstalled(d.udid);
+  await installed(d.udid);
+  await appearance(d.udid, 'light');
   await counted(k);
   await followed(k);
   await introduced(k);
@@ -379,6 +339,6 @@ export async function followChecks(d: IosDrive) {
   await pulse(k, false);
   await pulse(k, true);
   await chordPressed(k);
-  await $`xcrun simctl spawn ${d.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
+  await reduceMotion(d.udid, false);
   await k.drive(['press', 'label="Sound"']);
 }

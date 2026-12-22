@@ -20,13 +20,26 @@
  * `player`, `bar-title`, `dials`, `find`, `now-mark`, `settings`, `chords`,
  * `follow`, `pager`, `reader-head`, `press`, `tuner`, `offline`, `chord-rows`, `switch`) runs only those
  * checks.
- * `AGENT_DEVICE` names the agent-device binary (default `agent-device`).
  */
 
-import { $ } from 'bun';
-
+import {
+  simulatorId,
+  booted,
+  shutDown,
+  openLink,
+  contentSize,
+  appearance,
+  reduceMotion,
+  installed,
+  uninstalled,
+  container,
+} from './ios-sim';
+import { shotTo, asBitmap } from './ios-pictures';
+import { folder, appBuilt } from './ios-files';
+import { strayed } from './ios-describe';
+import { driveOf } from './ios-drive';
 import { theme } from '../src/theme';
-import { onScreen } from './ios-touch';
+import { app } from './ios-touch';
 import { barTitleChecks } from './ios-steps/one3-hy-bar-title';
 import { chordRowsChecks } from './ios-steps/one3-hy-chord-rows';
 import { chordsChecks } from './ios-steps/one3-hy-chords';
@@ -45,111 +58,14 @@ import { switchChecks } from './ios-steps/one3-hy-switch';
 import { tunerChecks } from './ios-steps/one3-hy-native';
 
 const hymnal = new URL('..', import.meta.url).pathname;
-const app = 'im.cvr.hymnal.one3';
-const ad = Bun.env['AGENT_DEVICE'] ?? 'agent-device';
 const shots = Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`;
 const simulator = Bun.env['IOS_PILOT_SIMULATOR'] ?? 'verify-hymnal-one3';
 const steps = Bun.env['IOS_PILOT_STEPS']?.split(',');
 /** Whether the checks named `name` run (`IOS_PILOT_STEPS`; all when it is unset). */
 const runs = (name: string) => steps === undefined || steps.includes(name);
 
-const devices: { devices: Record<string, { name: string; udid: string }[]> } = JSON.parse(
-  (await $`xcrun simctl list devices --json`.quiet()).stdout.toString(),
-);
-const udid: string | undefined = Object.values(devices.devices)
-  .flat()
-  .find((d) => d.name === simulator)?.udid;
-if (udid === undefined) throw new Error(`no simulator named ${simulator}`);
-const pin = ['--session', `ios-pilot-${simulator}`, '--udid', udid, '--platform', 'ios'];
-/** The runner's answer to a command sent while a command before it (a heavy snapshot's capture) still runs past its watchdog: the command was never run. */
-const busy = /The iOS runner is still finishing a previous command/;
-/** The commands that touch the app: the driver's answer to each must be its success. */
-const touches = new Set([
-  'press',
-  'click',
-  'longpress',
-  'gesture',
-  'swipe',
-  'scroll',
-  'type',
-  'fill',
-  'back',
-  'pinch',
-]);
-/** Throws when the driver answered the touch `args` with anything but its success. */
-const touched = (args: string[], out: string) => {
-  if (touches.has(args[0] ?? '') && out.startsWith('Error'))
-    throw new Error(`driver refused ${args.join(' ')}: ${out.split('\n')[0]}`);
-};
-/**
- * Runs agent-device `args` on the pilot's simulator and answers what it
- * printed. A touch outside the screen throws before it is sent. A command
- * the runner refuses as busy never ran, so it waits for the runner to be
- * free (until the runner itself calls its work wedged) and sends it once
- * more, printing how many refusals it waited out; a touch the driver answers
- * with anything but its success throws, naming the answer, so no check
- * reads a touch that never happened as the app's.
- */
-const drive = async (args: string[]) => {
-  onScreen(args);
-  let refused = 0;
-  for (;;) {
-    const r = await $`${ad} ${args} ${pin}`.nothrow().quiet();
-    const out = (r.stdout.toString() + r.stderr.toString()).trim();
-    if (busy.test(out)) {
-      refused++;
-      await Bun.sleep(500);
-      continue;
-    }
-    if (refused > 0)
-      console.log(`driver: ${args.slice(0, 2).join(' ')} waited out ${refused} busy refusals`);
-    touched(args, out);
-    return out;
-  }
-};
-/**
- * Runs the touch `args` as the drive does, and `during` once `after` ms
- * have passed while the touch still runs, answering what `during` saw and
- * what the driver printed. A touch the runner refused as busy never ran, so
- * `during` read nothing held: the touch and its read are sent again once the
- * runner is free. A touch that ended before `after` was not held while
- * `during` read, so it throws, as a refused touch does.
- */
-const driveWhile = async <A>(args: string[], after: number, during: () => Promise<A>) => {
-  onScreen(args);
-  let refused = 0;
-  for (;;) {
-    const held = Bun.spawn([ad, ...args, ...pin], { stdout: 'pipe', stderr: 'pipe' });
-    const answer = Promise.all([
-      new Response(held.stdout).text(),
-      new Response(held.stderr).text(),
-      held.exited,
-    ]).then(([o, e]) => (o + e).trim());
-    const early = await Promise.race([answer, Bun.sleep(after).then(() => undefined)]);
-    if (early !== undefined && busy.test(early)) {
-      refused++;
-      await Bun.sleep(500);
-      continue;
-    }
-    if (refused > 0)
-      console.log(`driver: ${args.slice(0, 2).join(' ')} waited out ${refused} busy refusals`);
-    if (early !== undefined) {
-      touched(args, early);
-      throw new Error(
-        `${args.join(' ')} ended before ${after} ms, so nothing was read while it held: ${early.split('\n')[0]}`,
-      );
-    }
-    const seen = await during();
-    const out = await answer;
-    if (busy.test(out)) {
-      refused++;
-      await Bun.sleep(500);
-      continue;
-    }
-    touched(args, out);
-    return { seen, out };
-  }
-};
+const udid = await simulatorId(simulator);
+const { drive, driveWhile } = driveOf(simulator, udid);
 
 type Rgb = readonly [number, number, number];
 const hex = (c: string): Rgb => [
@@ -163,8 +79,8 @@ const near = (a: Rgb, b: Rgb) => a.every((v, i) => Math.abs(v - (b[i] ?? 0)) <= 
 const screenshot = async (name: string, pointWidth: number) => {
   const png = `${shots}/${name}.png`;
   const bmp = `${shots}/${name}.bmp`;
-  await $`xcrun simctl io ${udid} screenshot ${png}`.quiet();
-  await $`sips -s format bmp ${png} --out ${bmp}`.quiet();
+  await shotTo(udid, png);
+  await asBitmap(png, bmp);
   const b = Buffer.from(await Bun.file(bmp).arrayBuffer());
   const offset = b.readUInt32LE(10);
   const width = b.readInt32LE(18);
@@ -191,8 +107,7 @@ const rawNodes = async (): Promise<Node[]> =>
     .map((l) => JSON.parse(l));
 
 /** The find's test seam in the simulator's copy of the app: a file in its documents holding how long to hold back the hymns about the query, in ms (`find/pause.ios.ts`). */
-const pauseSeam = async () =>
-  `${(await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout.toString().trim()}/Documents/hymnal-about-pause`;
+const pauseSeam = async () => `${await container(udid)}/Documents/hymnal-about-pause`;
 
 /**
  * The results of "love" dragged slowly up 300 points over 5 s, begun once
@@ -310,34 +225,33 @@ const inkHeight = (
   return bottom < top ? 0 : (bottom - top + 1) / shot.scale;
 };
 
-await $`mkdir -p ${shots}`.quiet();
+await folder(shots);
 if (!Bun.argv.includes('--no-build')) {
-  const built = await $`bun run build:app-one3:ios`.cwd(hymnal).nothrow().quiet();
+  const built = await appBuilt(hymnal);
   if (built.exitCode !== 0)
     throw new Error(`the pilot's iOS build failed: ${built.stderr.toString().slice(-600)}`);
 }
 /** The built app installed afresh, its store empty, and the simulator's display settings at their defaults, whatever a step or a run before left: a step that throws leaves its Reduce Motion, text size and appearance on. */
 const afresh = async () => {
   await drive(['close']);
-  await $`xcrun simctl uninstall ${udid} ${app}`.nothrow().quiet();
-  await $`xcrun simctl spawn ${udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool false`.quiet();
-  await $`xcrun simctl ui ${udid} content_size large`.quiet();
-  await $`xcrun simctl ui ${udid} appearance light`.quiet();
-  await $`xcrun simctl install ${udid} ${hymnal}/app-one3/.one/native/ios-simulator/Hymnal.app`.quiet();
+  await uninstalled(udid);
+  await reduceMotion(udid, false);
+  await contentSize(udid, 'large');
+  await appearance(udid, 'light');
+  await installed(udid);
 };
 
-await $`xcrun simctl boot ${udid}`.nothrow().quiet();
-await $`xcrun simctl bootstatus ${udid} -b`.quiet();
+await booted(udid);
 try {
   await afresh();
   if (runs('pilot')) {
     for (const scheme of ['light', 'dark'] as const) {
-      await $`xcrun simctl ui ${udid} appearance ${scheme}`.quiet();
+      await appearance(udid, scheme);
       await open();
       /** Hymn 100 is open once its page's navigation bar shows (the home list has none): the system asks before it opens the link, so its prompt is accepted until then, and the link is sent again once if it never came. */
       const hymnShown = async () => (await nodes()).some((n) => n.type === 'NavigationBar');
       for (let sent = 0; sent < 2 && !(await hymnShown()); sent++) {
-        await $`xcrun simctl openurl ${udid} hymnal://hymns/100`.nothrow().quiet();
+        await openLink(udid, 'hymnal://hymns/100');
         for (let i = 0; i < 20 && !(await hymnShown()); i++) {
           await drive(['alert', 'accept']);
           await Bun.sleep(500);
@@ -385,7 +299,7 @@ try {
         `bar=${bar === undefined ? 'none' : 'shown'} pixels=${seen.map((c) => c.join(',')).join(' ')} ground=${ground.join(',')}`,
       );
     }
-    await $`xcrun simctl ui ${udid} appearance light`.quiet();
+    await appearance(udid, 'light');
     await open();
     const search = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
     await drive(['press', `@${search?.ref ?? 'none'}`]);
@@ -417,7 +331,7 @@ try {
       `return keys=${ret.join(',') || 'none'} of ${keys.length} keys`,
     );
 
-    await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
+    await contentSize(udid, 'accessibility-extra-extra-extra-large');
     await open();
     const searchBig = (await nodes()).find((n) => n.label === 'Search' && n.type === 'Button');
     await drive(['press', `@${searchBig?.ref ?? 'none'}`]);
@@ -472,11 +386,14 @@ try {
     if (runs(name)) {
       await afresh();
       await step();
+      const stray = await strayed(udid);
+      if (stray !== undefined)
+        report(`${name}: the step ends with no other app in front`, false, stray);
     }
 } finally {
-  await $`xcrun simctl ui ${udid} content_size large`.nothrow().quiet();
-  await $`xcrun simctl ui ${udid} appearance light`.nothrow().quiet();
+  await contentSize(udid, 'large').nothrow();
+  await appearance(udid, 'light').nothrow();
   await drive(['close']);
-  await $`xcrun simctl shutdown ${udid}`.nothrow().quiet();
+  await shutDown(udid);
 }
 process.exit(failed === 0 ? 0 : 1);
