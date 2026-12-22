@@ -320,3 +320,29 @@ export const namedAfter: ReadonlyArray<{
   { ref: '2 Chronicles 19:2', words: 'him', known: 'king Jehoshaphat' },
   { ref: '2 Chronicles 25:7', words: 'him', known: 'Amaziah' },
 ];
+
+/**
+ * The denials that leave the act of their verse or paragraph standing, each read there alone: one that asks ("are they not
+ * written?"), one that says who alone, when or how, one of two that undo each other, or an act denied before the one told.
+ */
+export const undenied: ReadonlyArray<{ readonly ref: string; readonly words: string }> = [
+  { ref: '2 Chronicles 9:29', words: '[are] they not written' },
+  { ref: '2 Chronicles 12:15', words: '[are] they not written' },
+  {
+    ref: '2 Chronicles 24:22',
+    words: 'remembered not the kindness which Jehoiada his father had done to him, but',
+  },
+  { ref: '1 Kings 12:20', words: 'there was none that followed the house of David, but' },
+  {
+    ref: 'Matthew 24:2',
+    words: 'There shall not be left here one stone upon another, that shall not be thrown down',
+  },
+  { ref: 'MWV1 37', words: 'did not begin until' },
+  { ref: 'MWV2 99.1', words: 'without resistance' },
+  {
+    ref: 'DAR 251.2',
+    words: 'should not remain one stone upon another which should not be thrown down',
+  },
+  { ref: 'DAR 480.4', words: 'would not venture to ascend the throne without the consent' },
+  { ref: 'CIS 195.2', words: 'it was not until' },
+];

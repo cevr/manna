@@ -10,6 +10,7 @@ import {
   GroundsFile,
   groundProblems,
   isWholeClause,
+  leavesOut,
   listProblems,
   sentencesOf,
   unpassed,
@@ -155,6 +156,28 @@ describe('the grounds of the printed sentences', () => {
 
   test('a clause in which a person and a king he is tied to do something to each other has its passage', () => {
     expect(unpassed(grounds, undated, passages)).toEqual([]);
+  });
+
+  test('a denial is found however it is printed, and one read to leave an act standing only where it was read', () => {
+    const denied = (ref: string, words: string) =>
+      leavesOut(ref, words, 'Jeroboam recovers strength again');
+    const verse = texts.get('2 Chronicles 13:20') ?? '';
+    expect(denied('2 Chronicles 13:20', verse)).toBe(true);
+    for (const word of [
+      'cannot',
+      'can not',
+      'NEITHER',
+      'nor',
+      'None',
+      'No',
+      'never',
+      'Nothing',
+      'without',
+    ])
+      expect([word, denied('MWV1 39', `They ${word} be reconciled`)]).toEqual([word, true]);
+    expect(denied('MWV1 244', 'No. I. Extract from Ferguson')).toBe(false);
+    expect(denied('2 Chronicles 9:29', '[are] they not written')).toBe(false);
+    expect(denied('2 Chronicles 9:30', '[are] they not written')).toBe(true);
   });
 
   test('a false act, turned roles, a verse of another king, an unread change and a missing ground are each found', () => {

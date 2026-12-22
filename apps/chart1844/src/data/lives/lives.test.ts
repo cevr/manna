@@ -3,7 +3,8 @@ import { Effect, FileSystem, Match, Option, Path, Schema } from 'effect';
 import { describe, expect, test } from 'bun:test';
 
 import { loadSources, sourcesDir } from '../../corpus.ts';
-import { periods } from '../index.ts';
+import type { Quote } from '../../schema.ts';
+import { periods, works } from '../index.ts';
 import { CHRIST_AM } from './axis.ts';
 import {
   axisProblems,
@@ -17,20 +18,25 @@ import { anchors, lives, reigns, rowsApart, steps } from './index.ts';
 import { lineQuotes, lineScriptures } from './line/cited.ts';
 import grounds from './line/grounds.json' with { type: 'json' };
 import printed from './printed.json' with { type: 'json' };
+import { laidOut } from './laid.ts';
 import {
   digestOfNote,
   noteProblems,
-  PRINTER,
+  PRINTERS,
   printedNotes,
   readingsPage,
+  recordProblems,
+  undeniedProblems,
   wholeProblems,
   type Held,
   type Rest,
 } from './printed.ts';
+import { authorProblems, cutProblems, isCutAtMarks, quotesIn, versesIn } from './quoted.ts';
+import { printedFrom, recordsOf } from './records.ts';
 import { Anchor, Life, Step, type AxisYear } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const [sources, chart, page, printer] = await Effect.runPromise(
+const [sources, chart, page, printer, groundsText, printedText] = await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -39,7 +45,9 @@ const [sources, chart, page, printer] = await Effect.runPromise(
       yield* loadSources,
       yield* fs.readFileString(path.join(sourcesDir(path), 'charts', '1850.transcription.md')),
       yield* read('readings.md'),
-      yield* fs.readFileString(PRINTER),
+      (yield* Effect.forEach(PRINTERS, (name) => fs.readFileString(name))).join(''),
+      yield* read('line/grounds.json'),
+      yield* read('printed.json'),
     ] as const;
   }).pipe(Effect.provide(BunServices.layer)),
 );
@@ -57,6 +65,11 @@ const held: Held = {
   ),
 };
 
+const records = recordsOf(printedFrom);
+const relaid = (text: string) =>
+  `${laidOut(Schema.decodeSync(Schema.fromJsonString(Schema.Json))(text))}\n`;
+const [quotes, verses] = [quotesIn(printedFrom), versesIn(printedFrom)];
+const workById = new Map(works.map((work) => [work.id, work]));
 const lifeById = new Map(lives.map((life) => [life.id, life]));
 const stepById = new Map(steps.map((step) => [step.id, step]));
 const periodById = new Map(periods.map((period) => [period.id, period]));
@@ -344,8 +357,137 @@ describe('what the tables print beside the sentences', () => {
     expect(wholeProblems(printed, printer)).toEqual([]);
   });
 
+  test('every record is as it was last read, in each field it has', () => {
+    expect(recordProblems(printed, records)).toEqual([]);
+  });
+
+  test('the two files are laid out as the script and the formatter write them', () => {
+    expect([groundsText, printedText].map(relaid)).toEqual([groundsText, printedText]);
+  });
+
+  test('a denial read to leave an act standing is in its source, and a sentence or a note rests on it', () => {
+    expect(undeniedProblems(grounds, printed, held)).toEqual([]);
+    expect(undeniedProblems([], { notes: [] }, held)).not.toEqual([]);
+  });
+
+  test('the name printed beside a quotation is the author of its book, its paper, or the speaker its paragraph was read to have', () => {
+    expect(authorProblems(quotes, workById, held.paragraphs)).toEqual([]);
+  });
+
+  test('a name of another author, a name kept from a letter by the paper, and a reading no quotation needs are each found', () => {
+    const named = (ref: string, by: string) =>
+      authorProblems(
+        quotes.map((quote): Quote =>
+          Option.getOrElse(
+            Option.liftPredicate({ ...quote, by }, (each) => each.ref === ref),
+            () => quote,
+          ),
+        ),
+        workById,
+        held.paragraphs,
+      );
+    const found = (problem: string) => [expect.stringContaining(problem)];
+    expect(named('MWV1 39', 'Sylvester Bliss')[0]).toBe(
+      "MWV1 39 is William Miller's, not Sylvester Bliss's",
+    );
+    expect(named('HST November 27,  1844, page 123.1', 'William Miller')).toEqual(
+      found("is Josiah Litch's"),
+    );
+    expect(named('MWV1 244.1', 'William Miller')).toEqual(found("is James Ferguson's"));
+    expect(authorProblems([], workById, held.paragraphs)).toContainEqual(
+      found('needs its speaker')[0],
+    );
+  });
+
+  test('a printed verse is cut at its marks, or was read as it is cut', () => {
+    expect(cutProblems(verses, held.verses)).toEqual([]);
+  });
+
+  test('a verse cut inside a clause, or before the "but not" that denies its end, is found', () => {
+    const cutAt = (ref: string, words: string) => isCutAtMarks(held.verses.get(ref) ?? '', words);
+    expect(
+      cutAt(
+        '1 Kings 15:28',
+        'Even in the third year of Asa king of Judah did Baasha slay him, and reigned',
+      ),
+    ).toBe(false);
+    expect(
+      cutAt('1 Kings 15:28', 'Even in the third year of Asa king of Judah did Baasha slay him'),
+    ).toBe(true);
+    expect(
+      cutAt(
+        'Daniel 8:22',
+        'Now that being broken, whereas four stood up for it, four kingdoms shall stand up out of the nation',
+      ),
+    ).toBe(false);
+    expect(cutProblems([], held.verses)).not.toEqual([]);
+  });
+
+  test('a year of a reign, an age, a count and the length of a person are each worked by the rule, not only stated', () => {
+    const manasseh = (nth: number, word: string) => {
+      const rest: Rest = { on: 'nth', ref: 'row-manasseh in 677 BC', words: String(nth) };
+      const note = {
+        kind: 'row reading',
+        of: ['row-manasseh 0'],
+        beside: '',
+        says: `its ${word} year`,
+      };
+      const read = { ...note, parts: [{ says: note.says, rests: [rest] }] };
+      return noteProblems(
+        { notes: [{ ...read, digest: digestOfNote(read) }] },
+        [{ ...note, of: 'row-manasseh 0', references: [] }],
+        held,
+      );
+    };
+    expect(manasseh(19, 'nineteenth')).toEqual([]);
+    expect(manasseh(18, 'eighteenth')).toEqual([
+      expect.stringContaining('not year 18 of the reign'),
+    ]);
+    expect(manasseh(19, 'eighteenth')).toEqual([
+      expect.stringContaining('is numbered by nothing it rests on'),
+      expect.stringContaining('does not print year 19'),
+    ]);
+    const ahab = printed.notes.filter((each) => each.of.includes('reign-ahab-of-israel 1'));
+    const fewer = (word: string) => {
+      const edit = (text: string) => text.replace('two fewer', `${word} fewer`);
+      const read = ahab.map((each) => ({
+        ...each,
+        says: edit(each.says),
+        parts: each.parts.map((part) => ({ ...part, says: edit(part.says) })),
+      }));
+      return noteProblems(
+        { notes: read.map((each) => ({ ...each, digest: digestOfNote(each) })) },
+        printedNotes
+          .filter((each) => each.of === 'reign-ahab-of-israel 1' && each.kind === 'reign reading')
+          .map((each) => ({ ...each, says: edit(each.says) })),
+        held,
+      );
+    };
+    expect(fewer('two')).toEqual([]);
+    expect(fewer('three')).toContainEqual(expect.stringContaining('is counted by nothing'));
+    const length = (years: string) => {
+      const notes = printed.notes.filter(
+        (each) => each.of.includes('judge-samson') && each.kind === 'person length',
+      );
+      const read = notes.map((each) => ({
+        ...each,
+        says: years,
+        parts: each.parts.map((part) => ({ ...part, says: years })),
+      }));
+      return noteProblems(
+        { notes: read.map((each) => ({ ...each, digest: digestOfNote(each) })) },
+        printedNotes
+          .filter((each) => each.kind === 'person length' && each.of === 'judge-samson')
+          .map((each) => ({ ...each, says: years })),
+        held,
+      );
+    };
+    expect(length('20 years')).toEqual([]);
+    expect(length('40 years')).toEqual([expect.stringContaining('does not print 40')]);
+  });
+
   test('readings.md prints every sentence beside what it rests on, as the two files have it', () => {
-    expect(page).toBe(readingsPage(grounds, printed));
+    expect(page).toBe(readingsPage(grounds, printed, records));
   });
 
   test('a note edited alone, a part of it left out, words cut from a clause or left out of the source, a dropped "not", a wrong sum and an unnamed reference are each found', () => {
@@ -369,7 +511,7 @@ describe('what the tables print beside the sentences', () => {
       const here = printedNotes
         .filter((note) => note.kind.endsWith('reading') && note.of === of)
         .map((note) => ({ ...note, says: says(note.says) }));
-      return noteProblems({ whole: {}, notes }, here, held);
+      return noteProblems({ notes }, here, held);
     };
     const same = (rest: Rest) => rest;
     const swap = (from: string, to: string) => (words: string) => words.replace(from, to);
@@ -399,7 +541,7 @@ describe('what the tables print beside the sentences', () => {
     expect(
       problemsOf(jotham, (rest) => ({ ...rest, on: 'outside', ref: 'A History' })),
     ).toContainEqual(found('is no reference printed with it'));
-    expect(noteProblems({ whole: {}, notes: [] }, printedNotes.slice(0, 1), held)).toEqual([
+    expect(noteProblems({ notes: [] }, printedNotes.slice(0, 1), held)).toEqual([
       found('was never read'),
     ]);
   });

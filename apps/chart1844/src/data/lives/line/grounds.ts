@@ -18,7 +18,7 @@ import { fatherIs, namesOfReign, once } from './namesakes.ts';
 import { reigns } from './reigns.ts';
 import type { Texts } from './laws.ts';
 import type { Birth, NamesakeVerse, Passage, Reign, Undated } from './schema.ts';
-import { bare, namedAfter, phrases, silent, told, wordsFor } from './words.ts';
+import { bare, namedAfter, phrases, silent, told, undenied, wordsFor } from './words.ts';
 
 const Words = Schema.Struct({ ref: Schema.String, words: Schema.String });
 
@@ -806,22 +806,16 @@ export const isWholeClause = (verse: string, words: string): boolean => {
   );
 };
 /** Whether words hold a "not" that ours do not. */
-export const leavesOut = (theirs: string, ours: string): boolean =>
-  (theirs.replace(UNDENYING, '').match(NEGATIONS) ?? []).length >
-  (ours.match(NEGATIONS) ?? []).length;
-const NEGATIONS = /(?<![A-Za-z])(?:not|neither|nor|no|none|never)(?![A-Za-z])/g;
-/**
- * A "not" that leaves the act standing: one that asks ("are they not written in the book?"); one that says who alone
- * ("there was none that followed David, but Judah only"), when ("not until his death") or how ("not without his consent");
- * and two that undo each other ("not one stone which should not be thrown down").
- */
-const UNDENYING =
-  /are they not|there was none (?=[^;:.]*, but the )|not (?=(?:[^,;:.]* )?until )|not (?=[^;:.]* without )|not [^;:.]* (?:that|which) (?:shall|should) not /g;
-/** The words less an act they deny to tell the one after its "but": "remembered not the kindness, but slew his son". */
-const lessDenied = ({ text, does }: Read) => {
-  const at = Math.max(find(text, does.words), 0);
-  return `${text.slice(0, at).replace(/^.* but /, '')}${text.slice(at)}`.replace(UNDENYING, '');
-};
+export const leavesOut = (ref: string, theirs: string, ours: string): boolean =>
+  denials(lessUndenied(ref, theirs)).length > denials(ours).length;
+const NEGATIONS =
+  /(?<![A-Za-z])(?:not|cannot|neither|nor|no(?!\. [IVX\d])|none|never|nothing|without)(?![A-Za-z])/gi;
+const denials = (words: string): ReadonlyArray<string> => words.match(NEGATIONS) ?? [];
+/** The words of a verse or paragraph less the denials that were read, there and nowhere else, to leave the act standing. */
+const lessUndenied = (ref: string, words: string): string =>
+  undenied
+    .filter((each) => each.ref === ref)
+    .reduce((left, each) => left.replace(plain(each.words), ''), plain(words));
 /**
  * What is wrong with the words a clause rests on: a verse the record does not quote, or an act the quotation does not reach;
  * words cut out of a clause; or a "not" of theirs that ours do not say.
@@ -829,8 +823,8 @@ const lessDenied = ({ text, does }: Read) => {
 const spanProblems = (claim: Claim, read: Read, about: About): ReadonlyArray<string> => {
   const quoted = about.sentence.quoted.filter((each) => each.ref === claim.ref);
   const told = [read.does.words, ...read.parts.map((part) => part.words)];
-  const theirs = lessDenied(read).match(NEGATIONS) ?? [];
-  const ours = claim.says.match(NEGATIONS) ?? [];
+  const theirs = denials(lessUndenied(claim.ref, claim.words));
+  const ours = denials(claim.says);
   return [
     ...unless(
       quoted.some((each) => told.every((words) => plain(each.text).includes(words))),

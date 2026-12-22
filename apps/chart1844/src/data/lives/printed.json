@@ -12,7 +12,341 @@
     "names that follow their pronoun": "f12680d399c79ed2",
     "words on no verse": "bff6d3837da2a1ab",
     "nouns and joining words": "fab25f7078bef54a",
-    "the printer": "fd28bfc1ed3eed44"
+    "denials that leave the act standing": "4ba8de3e6d654060",
+    "speakers in the books of others": "f50e3c74865ce0ca",
+    "verses cut inside a clause": "a6f43da01ad0a9a0",
+    "the printer": "80427063478441f7"
+  },
+  "records": {
+    "adam life": "b14fe7b1c2547dbb",
+    "seth life": "10d4a3536ff596ab",
+    "enos life": "115391e70b9b7460",
+    "cainan life": "59769e973154a782",
+    "mahalaleel life": "65b48ae561f96110",
+    "jared life": "8151c15ffe917ed9",
+    "enoch life": "531048fdb7971e29",
+    "methuselah life": "0267417546f656e1",
+    "lamech life": "7f71e8639ca8ea71",
+    "noah life": "3d262ac29a4dd6db",
+    "shem life": "3c617de8469c0301",
+    "arphaxad life": "215c128ab762c2a3",
+    "salah life": "4e88d901f4303e2d",
+    "eber life": "e82e12f25ddedd7c",
+    "peleg life": "976be1755097378c",
+    "reu life": "b9cc2009bd666fee",
+    "serug life": "66f0846a84959b63",
+    "nahor life": "ce4aea4d1a2d6116",
+    "terah life": "20df263596b1441d",
+    "abraham life": "e60efdec44c5644c",
+    "isaac life": "fab1540ce5201465",
+    "jacob life": "ce24e16d8e0c123c",
+    "joseph life": "c706732e6d2fd1b7",
+    "levi life": "e1615108cbdef624",
+    "kohath life": "37a03fb8d5f5d8cd",
+    "amram life": "ac7d645b4fac0d0a",
+    "moses life": "5b2331813b3bfe43",
+    "aaron life": "be28731b018030ac",
+    "joshua life": "b775587b300e683f",
+    "row-adam row": "a166dcf6d81cce31",
+    "row-seth row": "3983e738dbfecfe0",
+    "row-enos row": "cf85b877ad42f8c1",
+    "row-cainan row": "bc5ba383df14f95e",
+    "row-mahalaleel row": "a4e4bd56ca3f633e",
+    "row-jared row": "c9531a81c187609b",
+    "row-enoch row": "67651e0dd81d7116",
+    "row-methuselah row": "c19e127176e7c5b3",
+    "row-lamech row": "91697fe7d96be534",
+    "row-noah-to-flood row": "03427414594a5be0",
+    "row-flood row": "c42f57022ef2aaae",
+    "row-shem row": "7765896d93ea496d",
+    "row-arphaxad row": "8d6184cd755e4dad",
+    "row-salah row": "f61a411474b00c77",
+    "row-eber row": "0eb858df10b15ba7",
+    "row-peleg row": "adaa0cbf35affe0d",
+    "row-reu row": "a2a6f3db62e9bbb1",
+    "row-serug row": "d7cd220b565f1389",
+    "row-nahor row": "966da19186ad9817",
+    "row-terah row": "d77eca0ae73f1673",
+    "row-exode row": "74130d74e80c3120",
+    "row-wilderness row": "35a1a483dfcf3b54",
+    "row-joshua row": "4886bbe52dd6e0fe",
+    "row-elders row": "049babc572c021bc",
+    "row-cushan row": "cfc0f9246e7ea397",
+    "row-othniel row": "fc56fd8b28e498be",
+    "row-eglon row": "d8eaf8c80cabfb31",
+    "row-ehud row": "198c2fd0ff73ad4c",
+    "row-jabin row": "12c97ca176ee4346",
+    "row-barak row": "d8780142e741a1a9",
+    "row-midian row": "de65d3639d8fcb95",
+    "row-gideon row": "c427ac8c45854588",
+    "row-abimelech row": "8bb1b26616d4e728",
+    "row-tola row": "cd2b373abe9c44c7",
+    "row-jair row": "e179bf4697af186c",
+    "row-philistines-ammon row": "4994f6e0944cb1f6",
+    "row-jephthah row": "2e8b6cbc3175112f",
+    "row-ibzan row": "267063f39c40d563",
+    "row-elon row": "acc40e49ed0a6cf5",
+    "row-abdon row": "09b1033030588db4",
+    "row-philistines row": "92edf9f69dd6b3e7",
+    "row-eli row": "357ea22e583334c2",
+    "row-samuel row": "0995a74393ee973b",
+    "row-saul row": "fb09f149acbfa3f1",
+    "row-david row": "046cffc1f3fafca6",
+    "row-solomon row": "36682d035a77bee1",
+    "row-rehoboam row": "55741356928d0a02",
+    "row-abijam row": "26323a8153bbf333",
+    "row-asa row": "a752991089a797c4",
+    "row-jehoshaphat row": "d15f1d60ebe158aa",
+    "row-jehoram row": "de2c039a7918994f",
+    "row-ahaziah row": "7238627f4f05690e",
+    "row-athaliah row": "5c8f56bef8a59d6f",
+    "row-joash row": "f3124fbb2ca185b1",
+    "row-amaziah row": "41085fbd8845f7b7",
+    "row-interregnum row": "68e4bf6bee1c2f5c",
+    "row-azariah row": "2074ce1c9b643ab3",
+    "row-jotham row": "8963a32010c0c4b7",
+    "row-ahaz row": "56892af2fee7e590",
+    "row-hezekiah row": "c43193598ae672d0",
+    "row-manasseh row": "60003a478f3a5ae8",
+    "row-amon row": "81ba98174f11c835",
+    "row-josiah row": "810256b8ee634817",
+    "row-jehoahaz row": "924c68540e17d476",
+    "row-jehoiakim row": "defa773a6730be31",
+    "row-captivity row": "13d1b46bdef842b9",
+    "row-cyrus row": "97f2c5f49df05619",
+    "row-cambyses row": "66aec82761123bca",
+    "row-darius row": "852ef74e28165d07",
+    "row-xerxes row": "17c87f9ed70c13b8",
+    "row-artaxerxes row": "5c438f55d76fc82b",
+    "row-to-christ row": "5a951ab35f553819",
+    "row-to-1840 row": "cad57778d5c904ec",
+    "row-to-1843 row": "fa71e1ea4a5acb4a",
+    "creation event": "7d184bff39aeda06",
+    "flood event": "ae885e87ab5a4dfd",
+    "babel event": "525ea77c61d87372",
+    "call-of-abraham event": "bf2fcd6c52803d30",
+    "jacob-into-egypt event": "6e86ac67ccdbde02",
+    "exodus event": "f3454e5a32bd3d7b",
+    "sinai event": "a7c60b024d4d423e",
+    "into-canaan event": "7a1a6850cafd0211",
+    "saul event": "f1531a156ed40917",
+    "david event": "1feb7b6f9988cead",
+    "temple-built event": "ae8191cf90ed71f4",
+    "kingdom-divided event": "9d05e4657ef12b9e",
+    "samaria-falls event": "7a5b206cbac38883",
+    "jerusalem-falls event": "d1d9e906f86ab374",
+    "decree-of-cyrus event": "ed3944ea3962a0ee",
+    "decree-of-darius event": "2660b7d066dc3443",
+    "temple-rebuilt event": "37fe572676e1b322",
+    "decree-of-artaxerxes event": "f58e81e1ee7205a6",
+    "malachi event": "f60b5a0f00eb5204",
+    "birth-of-christ event": "38a9e08546fc15ea",
+    "baptism event": "f7c6175cdbcc2b8b",
+    "cross event": "f3c7d5e9314ae246",
+    "pentecost event": "c0997e79f91ab0dc",
+    "stephen event": "b3b0b0b0bdb11ea4",
+    "jerusalem-ad-70 event": "1038c580a681cf09",
+    "patmos event": "0915f3dee8ea32f4",
+    "landmark-creation landmark": "dc862b54e20eb202",
+    "hoshea-bound landmark": "858c0dc1cb28b8d0",
+    "manasseh-captive landmark": "772425bf44a996db",
+    "captivity-607 landmark": "b89fd53b92c2d28b",
+    "nebuchadnezzar landmark": "69075671abfba069",
+    "babylon-falls landmark": "abf0453315eec532",
+    "decree-457 landmark": "5adf7ac1a8d4b3f4",
+    "arbela landmark": "34a80253405f6727",
+    "alexander-dies landmark": "67addd9c8555d468",
+    "four-kingdoms-301 landmark": "17987e863e5d4e74",
+    "pydna landmark": "1a1f8f4c1929b194",
+    "league-158 landmark": "011e5c182f88dd62",
+    "julius-caesar landmark": "a136822a1ef7a585",
+    "actium landmark": "48c8891292dbf85f",
+    "into-galilee landmark": "6881a192a20abb35",
+    "baptism-27 landmark": "3831658d87d4f4f7",
+    "cross-31 landmark": "a52a0f2e7df4736d",
+    "cross-33 landmark": "77e1324b4f19bcc4",
+    "stephen-34 landmark": "bba70fefd217f7c9",
+    "sunday-law-321 landmark": "7e31f608b7900797",
+    "constantine-converted landmark": "1a025802986c13bd",
+    "constantinople-330 landmark": "3f80138d10046b64",
+    "alaric-410 landmark": "6ab2538480d3e1d4",
+    "attila-gaul-451 landmark": "cdce21933c4964b4",
+    "attila-italy-452 landmark": "d27cecf2d9873ea0",
+    "attila-453 landmark": "bec70ecef7729c58",
+    "genseric-455 landmark": "8e3b7ae66935a0bf",
+    "odoacer-476 landmark": "d56bc6f525e38852",
+    "ten-kingdoms-483 landmark": "6e57a8797cd98c74",
+    "clovis-496 landmark": "a6fbcddf3876e551",
+    "daily-508 landmark": "9fea8abd90782a44",
+    "justinian-533 landmark": "6c2a73af446346e5",
+    "ostrogoths-538 landmark": "e32116b760695ac1",
+    "hegira-622 landmark": "a4484faa27c414ad",
+    "othman-1299 landmark": "3ea9ffac011cd0b8",
+    "deacozes-1449 landmark": "4a231e64fc32e665",
+    "constantinople-1453 landmark": "835b15f17c46a85b",
+    "luther-theses-1517 landmark": "d8802e242768cd08",
+    "lisbon-1755 landmark": "87d6ae6533d3086d",
+    "dark-day-1780 landmark": "649aaff79d2a4adf",
+    "revolution-1793 landmark": "c8277f61c9cbe196",
+    "berthier-1798 landmark": "b4224e89c7452106",
+    "napoleon-1799 landmark": "c7fa183c84c214c2",
+    "stars-1833 landmark": "ae219e06392d0514",
+    "ottoman-1840 landmark": "e9aa069179731d8b",
+    "jewish-year-1843 landmark": "6b2d3d8fac83e0f0",
+    "october-22-1844 landmark": "bcba90cbe682ed7b",
+    "reign-joshua reign": "6351bccbe73b7ac2",
+    "reign-cushan reign": "2a09dc9bd163ae24",
+    "reign-othniel reign": "5ad0df021becec17",
+    "reign-eglon reign": "16220146a4d23bc3",
+    "reign-ehud reign": "eaf375ff6945b848",
+    "reign-jabin reign": "2e5505ea2d5e83f7",
+    "reign-barak reign": "e627229786eac1ef",
+    "reign-midian reign": "d7a54bf099de65dc",
+    "reign-gideon reign": "352441f4818a164a",
+    "reign-abimelech reign": "247d10ee6fdd9667",
+    "reign-tola reign": "8615bc6da102bd1f",
+    "reign-jair reign": "4995752db7077952",
+    "reign-philistines-ammon reign": "b5904c8c644cb243",
+    "reign-jephthah reign": "2e42ae1040812090",
+    "reign-ibzan reign": "14696413475a69e7",
+    "reign-elon reign": "7d4a2e362c54d421",
+    "reign-abdon reign": "0102622ca0a0fcbb",
+    "reign-philistines reign": "2a2f599da61edb14",
+    "reign-eli reign": "fa10fe7cf0847334",
+    "reign-samuel reign": "575f2a2105edd6d7",
+    "reign-saul reign": "4632c6eb9ebaa2e2",
+    "reign-david reign": "cae4753165fd792c",
+    "reign-solomon reign": "9895051e1d385e05",
+    "reign-rehoboam reign": "abf61e70d8da7919",
+    "reign-abijam reign": "2d182e5a94c363d1",
+    "reign-asa reign": "c452d86b7e5421ac",
+    "reign-jehoshaphat reign": "853d95190d089b23",
+    "reign-jehoram reign": "1f6da8f531b3ce94",
+    "reign-ahaziah reign": "6ee7af03f231e3bd",
+    "reign-athaliah reign": "04ee9fa09cb26f49",
+    "reign-joash reign": "01936e8b41e59cf8",
+    "reign-amaziah reign": "fd85802e1c5a59ac",
+    "reign-azariah reign": "75320f7a1395748d",
+    "reign-jotham reign": "d6d8c89b587d44df",
+    "reign-ahaz reign": "f0144daa0547175c",
+    "reign-hezekiah reign": "82167e73e9954adb",
+    "reign-manasseh reign": "c523ed68617e980b",
+    "reign-amon reign": "b1fa0d80e23bbb57",
+    "reign-josiah reign": "ee75f22f3c4bd42f",
+    "reign-jehoahaz reign": "8dd4236a229b5b59",
+    "reign-jehoiakim reign": "c41ca2f5cea76474",
+    "reign-captivity reign": "6b807ba6eea0826b",
+    "reign-cyrus reign": "3a55425ed3a6a3b6",
+    "reign-cambyses reign": "02b9384c4e113539",
+    "reign-darius reign": "faa9bfb06079ba9a",
+    "reign-xerxes reign": "fa0279b1a5960cdd",
+    "reign-artaxerxes reign": "635b226e514cf53d",
+    "reign-jehoiachin reign": "2c8777cfadbc1acf",
+    "reign-zedekiah reign": "64ec802838c3d204",
+    "reign-jeroboam-of-israel reign": "941344eda3bf2b38",
+    "reign-nadab-of-israel reign": "beac439d7e40c51e",
+    "reign-baasha-of-israel reign": "d7a3a67319262f08",
+    "reign-elah-of-israel reign": "ff8c45abba4f1a6e",
+    "reign-zimri-of-israel reign": "e82c67953fe675d3",
+    "reign-omri-of-israel reign": "4285f0a452e1c0a0",
+    "reign-ahab-of-israel reign": "d4bf6484d7c3f87c",
+    "reign-ahaziah-of-israel reign": "c17992f1c27f7483",
+    "reign-jehoram-of-israel reign": "87ef1c9c11ad5208",
+    "reign-jehu-of-israel reign": "e92ebf74d81223ce",
+    "reign-jehoahaz-of-israel reign": "7a0941b195f6482f",
+    "reign-jehoash-of-israel reign": "b73f4e13aa090b71",
+    "reign-jeroboam-ii-of-israel reign": "81ccaf80f50a6a08",
+    "reign-zachariah-of-israel reign": "7f48c4e7cec54fd5",
+    "reign-shallum-of-israel reign": "24405be1d7044bff",
+    "reign-menahem-of-israel reign": "88dc27198c64290b",
+    "reign-pekahiah-of-israel reign": "48e10b644b74c1a7",
+    "reign-pekah-of-israel reign": "e4990bfb338716a8",
+    "reign-hoshea-of-israel reign": "0c372fbe667c863b",
+    "row-elders apart": "7d22a7d00e822b20",
+    "row-interregnum apart": "664d1089080ecb90",
+    "row-to-christ apart": "8f5eff9a54d51e5e",
+    "row-to-1840 apart": "a94004e8a05d647f",
+    "row-to-1843 apart": "8e57e6b359d980de",
+    "christ birth": "a9d86998964d1e8c",
+    "matthew genealogy": "3d64bd2e1ea2c37d",
+    "luke genealogy": "ca79f21dc2d73a6f",
+    "sync-jeroboam-abijam synchronism": "02045686d703c342",
+    "sync-jeroboam-asa synchronism": "d719e032fb1ce97c",
+    "sync-asa-nadab synchronism": "e84e1789da4534bf",
+    "sync-asa-baasha synchronism": "1ea69284499c473c",
+    "sync-asa-elah synchronism": "685f3ffc63c6fedc",
+    "sync-asa-zimri synchronism": "7cfd19a4e6a59126",
+    "sync-asa-omri synchronism": "0f4aa8838cbb5a42",
+    "sync-asa-ahab synchronism": "7dcb886f2e65019a",
+    "sync-ahab-jehoshaphat synchronism": "5df687ef9f35ed70",
+    "sync-jehoshaphat-ahaziah synchronism": "f8d78366ed3a01e7",
+    "sync-jehoshaphat-jehoram synchronism": "51e917850a8ed66d",
+    "sync-jehoram-jehoram synchronism": "29264a4bd9744b30",
+    "sync-joram-jehoram synchronism": "30058eba4a215491",
+    "sync-joram-ahaziah synchronism": "2d9e9fb055e75996",
+    "sync-joram-ahaziah-eleventh synchronism": "24b5c14f87c350e6",
+    "sync-jehu-joash synchronism": "e0a075879b1c8574",
+    "sync-joash-jehoahaz synchronism": "03c1cd0372fa471f",
+    "sync-joash-jehoash synchronism": "84572d28786833e4",
+    "sync-jehoash-amaziah synchronism": "570d2df5cb6ed75a",
+    "sync-amaziah-jeroboam synchronism": "5d6bb67998bcf474",
+    "sync-jeroboam-azariah synchronism": "e44d78bd46d2add0",
+    "sync-azariah-zachariah synchronism": "53c25ca3378e12e7",
+    "sync-azariah-shallum synchronism": "bb4874599d6b4dbc",
+    "sync-azariah-menahem synchronism": "67b96d806353607b",
+    "sync-azariah-pekahiah synchronism": "2c7e4b27de58517c",
+    "sync-azariah-pekah synchronism": "6cdc4f963907f49d",
+    "sync-pekah-jotham synchronism": "1f45ad14ab59cf9a",
+    "sync-pekah-ahaz synchronism": "a689b8f468b5677d",
+    "sync-jotham-hoshea synchronism": "976e995e4f45cd7f",
+    "sync-ahaz-hoshea synchronism": "deb4173b0a7dbdee",
+    "sync-hoshea-hezekiah synchronism": "f951f6a0caefb2c8",
+    "counting rule": "af063c0fbe29dc5d",
+    "judge-shamgar person": "51c699e27276c650",
+    "judge-samson person": "0b0addbd82f49059",
+    "rival-ish-bosheth person": "f6e1ca6346a69484",
+    "rival-tibni person": "ebc37c329ca5a2e6",
+    "prophet-nathan person": "a4993da5433f39a6",
+    "prophet-gad person": "d846f7678aa9e3c3",
+    "prophet-asaph person": "17a2d29cffaf1b78",
+    "prophet-heman person": "4b9d2d347582a257",
+    "prophet-jeduthun person": "b1874fd8880cb061",
+    "prophet-ahijah person": "a11d45c81d1979c3",
+    "prophet-shemaiah person": "81f574221e73351c",
+    "prophet-iddo person": "b4f62f8476da1b5c",
+    "prophet-out-of-judah person": "cb36d7de9de1c4f7",
+    "prophet-azariah person": "b62065d141fa7982",
+    "prophet-hanani person": "914dac4974e4716d",
+    "prophet-jehu person": "45ec7b0342227b77",
+    "prophet-elijah person": "5a3758cc00109eb9",
+    "prophet-sent-to-ahab person": "0e57845e115046d1",
+    "prophet-micaiah person": "e3d20d45d129f435",
+    "prophet-jahaziel person": "42db77d9264b278c",
+    "prophet-eliezer person": "553277b837d8fd2b",
+    "prophet-elisha person": "c3d9d45020cfb6bb",
+    "prophet-zechariah-son-of-jehoiada person": "480920abe98938a3",
+    "prophet-man-of-god-to-amaziah person": "f09fde87820e469c",
+    "prophet-sent-to-amaziah person": "8fe282856ed1ffe7",
+    "prophet-jonah person": "0cb89eb517269ac3",
+    "prophet-amos person": "ac7f9662e6cd72f7",
+    "prophet-hosea person": "5a4218b8576e96a6",
+    "prophet-zechariah-under-uzziah person": "3143cc09806bce55",
+    "prophet-isaiah person": "047608567c6fb93e",
+    "prophet-micah person": "433ef4c0a0888724",
+    "prophet-oded person": "416be726b2e93c89",
+    "prophet-huldah person": "1f1bee210feed28d",
+    "prophet-zephaniah person": "237ce22d645a54f1",
+    "prophet-jeremiah person": "a673ef2d317311b8",
+    "prophet-urijah person": "227db40be26a879f",
+    "prophet-daniel person": "52dbef73f79d7a96",
+    "prophet-ezekiel person": "7ba48767e427320c",
+    "prophet-haggai person": "68db393d478e8b5c",
+    "prophet-zechariah person": "096ef47ebfd6a5bc",
+    "prophet-joel person": "a2694abf885ff24e",
+    "prophet-obadiah person": "d95df8586fcc3b80",
+    "prophet-nahum person": "be4ba4d53d96fe33",
+    "prophet-habakkuk person": "2f1850b080564428",
+    "prophet-malachi person": "da739afe7272f0fd"
   },
   "notes": [
     {
@@ -26,7 +360,8 @@
           "rests": [
             { "on": "quote", "ref": "ASC 42.3", "words": "A. M. 131" },
             { "on": "quote", "ref": "ASC 42.3", "words": "and called his name Seth" },
-            { "on": "axis", "ref": "seth.born", "words": "130" }
+            { "on": "axis", "ref": "seth.born", "words": "130" },
+            { "on": "nth", "ref": "adam.born + 1 in 1", "words": "1" }
           ]
         },
         {
@@ -37,7 +372,7 @@
           ]
         }
       ],
-      "digest": "56796b78596f9ba5"
+      "digest": "0fd6182ddbbe5797"
     },
     {
       "kind": "life reading",
@@ -65,7 +400,7 @@
             },
             { "on": "axis", "ref": "row-flood.years", "words": "1" },
             { "on": "axis", "ref": "arphaxad.born", "words": "1659" },
-            { "on": "axis", "ref": "shem.born - noah.born", "words": "503" }
+            { "on": "age", "ref": "noah in shem.born", "words": "503" }
           ]
         },
         {
@@ -81,7 +416,7 @@
           ]
         }
       ],
-      "digest": "1685c6574f9d2ef7"
+      "digest": "b3536c3f80ca7df5"
     },
     {
       "kind": "life reading",
@@ -147,7 +482,7 @@
               "ref": "Genesis 11:32",
               "words": "And the days of Terah were two hundred and five years"
             },
-            { "on": "axis", "ref": "abraham.born - terah.born", "words": "130" }
+            { "on": "age", "ref": "terah in abraham.born", "words": "130" }
           ]
         },
         {
@@ -158,7 +493,7 @@
               "ref": "Genesis 11:26",
               "words": "And Terah lived seventy years, and begat Abram"
             },
-            { "on": "own", "ref": "", "words": "the count of the note: 130 less 70 is sixty" }
+            { "on": "count", "ref": "abraham.born - terah.born - 70", "words": "60" }
           ]
         },
         {
@@ -172,7 +507,7 @@
           ]
         }
       ],
-      "digest": "786183382789cb42"
+      "digest": "977cf34652a2fa37"
     },
     {
       "kind": "life unplaced",
@@ -310,16 +645,10 @@
         },
         {
           "says": "which leaves 215 years from Jacob's going down to the exodus",
-          "rests": [
-            {
-              "on": "own",
-              "ref": "",
-              "words": "the count of the note: 430 less Bliss's 215 is 215"
-            }
-          ]
+          "rests": [{ "on": "count", "ref": "row-exode.years - 215", "words": "215" }]
         }
       ],
-      "digest": "f5f5b1a21ce5df19"
+      "digest": "dfd5098e593ecdf9"
     },
     {
       "kind": "row reading",
@@ -384,7 +713,8 @@
               "ref": "MWV1 39",
               "words": "I have therefore followed two witnesses instead of one"
             },
-            { "on": "axis", "ref": "row-solomon.from + 3 - row-exode.to", "words": "620" }
+            { "on": "axis", "ref": "row-solomon.from + 3 - row-exode.to", "words": "620" },
+            { "on": "nth", "ref": "row-solomon in row-exode.to + 620", "words": "4" }
           ]
         },
         {
@@ -398,7 +728,7 @@
           ]
         }
       ],
-      "digest": "2495c360fb14d777"
+      "digest": "b082362da2a27f90"
     },
     {
       "kind": "row reading",
@@ -439,14 +769,14 @@
     {
       "kind": "row reading",
       "of": ["row-manasseh 0"],
-      "beside": "the year of Manasseh's reign that 677 B.C. falls in: 18 on the axis, 22 by William Miller",
-      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its eighteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
+      "beside": "the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller",
+      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
       "parts": [
         {
-          "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its eighteenth year",
+          "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year",
           "rests": [
             { "on": "axis", "ref": "row-manasseh.fromBC", "words": "695" },
-            { "on": "axis", "ref": "695 - 677", "words": "18" }
+            { "on": "nth", "ref": "row-manasseh in 677 BC", "words": "19" }
           ]
         },
         {
@@ -461,10 +791,13 @@
         },
         {
           "says": "Both give the year 677; only the year of the reign differs",
-          "rests": [{ "on": "own", "ref": "", "words": "the note's own comparison of the two" }]
+          "rests": [
+            { "on": "quote", "ref": "LTSGJ 18.1", "words": "in the year before Christ 677" },
+            { "on": "own", "ref": "", "words": "the note's own comparison of the two" }
+          ]
         }
       ],
-      "digest": "7cc8ed731fda15f8"
+      "digest": "b8b6664dea8fc708"
     },
     {
       "kind": "row reading",
@@ -477,7 +810,7 @@
           "rests": [
             { "on": "axis", "ref": "row-captivity.fromBC", "words": "596" },
             { "on": "axis", "ref": "row-jehoiakim.toBC", "words": "596" },
-            { "on": "axis", "ref": "row-cyrus.fromBC", "words": "526" }
+            { "on": "nth", "ref": "row-cyrus in 526 BC", "words": "1" }
           ]
         },
         {
@@ -488,11 +821,11 @@
               "ref": "LTSGJ 30.1",
               "words": "which 607 years taken from 2450 years"
             },
-            { "on": "axis", "ref": "row-jehoiakim.fromBC", "words": "607" }
+            { "on": "nth", "ref": "row-jehoiakim in 607 BC", "words": "1" }
           ]
         }
       ],
-      "digest": "fcfdb90725079c56"
+      "digest": "357cf42e84ce4233"
     },
     {
       "kind": "event what",
@@ -2942,7 +3275,8 @@
               "ref": "MWV1 39",
               "words": "I have therefore followed two witnesses instead of one"
             },
-            { "on": "axis", "ref": "row-solomon.from + 3 - row-exode.to", "words": "620" }
+            { "on": "axis", "ref": "row-solomon.from + 3 - row-exode.to", "words": "620" },
+            { "on": "nth", "ref": "row-solomon in row-exode.to + 620", "words": "4" }
           ]
         },
         {
@@ -2956,7 +3290,7 @@
           ]
         }
       ],
-      "digest": "777e239c659d88d9"
+      "digest": "c010d2ea43c66213"
     },
     {
       "kind": "reign reading",
@@ -3219,7 +3553,7 @@
               "ref": "2 Kings 8:17",
               "words": "Thirty and two years old was he when he began to reign; and he reigned eight years in Jerusalem"
             },
-            { "on": "own", "ref": "", "words": "the count of the note: 32 and 8 is forty" }
+            { "on": "count", "ref": "32 + 8", "words": "40" }
           ]
         },
         {
@@ -3237,7 +3571,7 @@
           "rests": [{ "on": "own", "ref": "", "words": "what the record itself does" }]
         }
       ],
-      "digest": "e6201023c1857454"
+      "digest": "d702c8ecf144e867"
     },
     {
       "kind": "reign reading",
@@ -3470,14 +3804,14 @@
     {
       "kind": "reign reading",
       "of": ["reign-manasseh 0"],
-      "beside": "the year of Manasseh's reign that 677 B.C. falls in: 18 on the axis, 22 by William Miller",
-      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its eighteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
+      "beside": "the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller",
+      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
       "parts": [
         {
-          "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its eighteenth year",
+          "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year",
           "rests": [
             { "on": "axis", "ref": "row-manasseh.fromBC", "words": "695" },
-            { "on": "axis", "ref": "695 - 677", "words": "18" }
+            { "on": "nth", "ref": "row-manasseh in 677 BC", "words": "19" }
           ]
         },
         {
@@ -3492,10 +3826,13 @@
         },
         {
           "says": "Both give the year 677; only the year of the reign differs",
-          "rests": [{ "on": "own", "ref": "", "words": "the note's own comparison of the two" }]
+          "rests": [
+            { "on": "quote", "ref": "LTSGJ 18.1", "words": "in the year before Christ 677" },
+            { "on": "own", "ref": "", "words": "the note's own comparison of the two" }
+          ]
         }
       ],
-      "digest": "d4d2467cc3007654"
+      "digest": "da005b951a855417"
     },
     {
       "kind": "reign reading",
@@ -3600,7 +3937,7 @@
           "rests": [
             { "on": "axis", "ref": "row-captivity.fromBC", "words": "596" },
             { "on": "axis", "ref": "row-jehoiakim.toBC", "words": "596" },
-            { "on": "axis", "ref": "row-cyrus.fromBC", "words": "526" }
+            { "on": "nth", "ref": "row-cyrus in 526 BC", "words": "1" }
           ]
         },
         {
@@ -3611,11 +3948,11 @@
               "ref": "LTSGJ 30.1",
               "words": "which 607 years taken from 2450 years"
             },
-            { "on": "axis", "ref": "row-jehoiakim.fromBC", "words": "607" }
+            { "on": "nth", "ref": "row-jehoiakim in 607 BC", "words": "1" }
           ]
         }
       ],
-      "digest": "e8641a5747c1aaa3"
+      "digest": "5560e6f2be08b142"
     },
     {
       "kind": "reign reading",
@@ -3962,10 +4299,13 @@
         },
         {
           "says": "The table counts only the years to the seventh",
-          "rests": [{ "on": "axis", "ref": "row-artaxerxes.years", "words": "7" }]
+          "rests": [
+            { "on": "axis", "ref": "row-artaxerxes.years", "words": "7" },
+            { "on": "nth", "ref": "row-artaxerxes in row-artaxerxes.to - 1", "words": "7" }
+          ]
         }
       ],
-      "digest": "4d9b8919fe666c0e"
+      "digest": "dd313dc6d8aa946c"
     },
     {
       "kind": "reign reading",
@@ -4046,7 +4386,7 @@
       "parts": [
         {
           "says": "Counted on from Miller's Jehoiakim, the eleventh year of Zedekiah is 586 B.C",
-          "rests": [{ "on": "axis", "ref": "596 + 1 - 11", "words": "586" }]
+          "rests": [{ "on": "nth", "ref": "row-jehoiakim.to in 586 BC", "words": "11" }]
         },
         {
           "says": "Smith gives 588 B.C",
@@ -4059,7 +4399,7 @@
           ]
         }
       ],
-      "digest": "1e0dbfdb16d4ef59"
+      "digest": "f6d7234606f4b573"
     },
     {
       "kind": "reign reading",
@@ -4500,11 +4840,16 @@
               "on": "verse",
               "ref": "1 Kings 16:29",
               "words": "and Ahab the son of Omri reigned over Israel in Samaria twenty and two years"
+            },
+            {
+              "on": "count",
+              "ref": "reign-ahab-of-israel.years + reign-ahab-of-israel.from - reign-ahaziah-of-israel.from",
+              "words": "2"
             }
           ]
         }
       ],
-      "digest": "a8ed5c5b47a5937f"
+      "digest": "9c140fc79041182d"
     },
     {
       "kind": "reign reading",
@@ -4593,10 +4938,17 @@
         },
         {
           "says": "two more than the verse gives Jehoram",
-          "rests": [{ "on": "verse", "ref": "2 Kings 3:1", "words": "and reigned twelve years" }]
+          "rests": [
+            { "on": "verse", "ref": "2 Kings 3:1", "words": "and reigned twelve years" },
+            {
+              "on": "count",
+              "ref": "reign-jehu-of-israel.from - reign-jehoram-of-israel.from - reign-jehoram-of-israel.years",
+              "words": "2"
+            }
+          ]
         }
       ],
-      "digest": "4b82901133a875f0"
+      "digest": "540659b0e5e12257"
     },
     {
       "kind": "reign reading",
@@ -4650,7 +5002,12 @@
         {
           "says": "three fewer than the verse gives",
           "rests": [
-            { "on": "verse", "ref": "2 Kings 13:1", "words": "[and reigned] seventeen years" }
+            { "on": "verse", "ref": "2 Kings 13:1", "words": "[and reigned] seventeen years" },
+            {
+              "on": "count",
+              "ref": "reign-jehoahaz-of-israel.years + reign-jehoahaz-of-israel.from - reign-jehoash-of-israel.from",
+              "words": "3"
+            }
           ]
         },
         {
@@ -4660,11 +5017,16 @@
               "on": "quote",
               "ref": "ASC 103.1",
               "words": "would synchronize with the thirty-ninth of Jehoash, of Judah"
+            },
+            {
+              "on": "nth",
+              "ref": "reign-jehoash-of-israel in reign-jehoash-of-israel.from",
+              "words": "1"
             }
           ]
         }
       ],
-      "digest": "1419eb95554092e3"
+      "digest": "243691c3676687f2"
     },
     {
       "kind": "reign reading",
@@ -4718,11 +5080,16 @@
         {
           "says": "two more than the verse gives",
           "rests": [
-            { "on": "verse", "ref": "2 Kings 13:10", "words": "[and reigned] sixteen years" }
+            { "on": "verse", "ref": "2 Kings 13:10", "words": "[and reigned] sixteen years" },
+            {
+              "on": "count",
+              "ref": "reign-jeroboam-ii-of-israel.from - reign-jehoash-of-israel.from - reign-jehoash-of-israel.years",
+              "words": "2"
+            }
           ]
         }
       ],
-      "digest": "f5831e4f366afdd2"
+      "digest": "923bfbfe0a8e9dca"
     },
     {
       "kind": "reign reading",
@@ -4881,11 +5248,20 @@
         {
           "says": "one more than the verse gives",
           "rests": [
-            { "on": "verse", "ref": "2 Kings 15:17", "words": "[and reigned] ten years in Samaria" }
+            {
+              "on": "verse",
+              "ref": "2 Kings 15:17",
+              "words": "[and reigned] ten years in Samaria"
+            },
+            {
+              "on": "count",
+              "ref": "reign-pekahiah-of-israel.from - reign-menahem-of-israel.from - reign-menahem-of-israel.years",
+              "words": "1"
+            }
           ]
         }
       ],
-      "digest": "484f885e60a726c0"
+      "digest": "855112b2fbc5c155"
     },
     {
       "kind": "reign reading",
@@ -4939,21 +5315,21 @@
         {
           "says": "On Miller's rows the sixth of Hezekiah is 3438, and Hoshea begun in the twelfth year of Ahaz is then in his eleventh",
           "rests": [
-            { "on": "axis", "ref": "reign-hezekiah.from + 5", "words": "3438" },
+            { "on": "nth", "ref": "reign-hezekiah in 3438", "words": "6" },
             {
               "on": "verse",
               "ref": "2 Kings 17:1",
               "words": "In the twelfth year of Ahaz king of Judah began Hoshea the son of Elah to reign in Samaria over Israel nine years"
             },
-            { "on": "axis", "ref": "3438 - reign-hoshea-of-israel.from + 1", "words": "11" }
+            { "on": "nth", "ref": "reign-hoshea-of-israel in 3438", "words": "11" }
           ]
         },
         {
           "says": "his own ninth is 3436",
-          "rests": [{ "on": "axis", "ref": "reign-hoshea-of-israel.from + 8", "words": "3436" }]
+          "rests": [{ "on": "nth", "ref": "reign-hoshea-of-israel in 3436", "words": "9" }]
         }
       ],
-      "digest": "048d3c756f939ef1"
+      "digest": "846fe649902fd1b3"
     },
     {
       "kind": "reign reading",
@@ -4963,13 +5339,20 @@
       "parts": [
         {
           "says": "The same two years",
-          "rests": [{ "on": "own", "ref": "", "words": "it points to the note before it" }]
+          "rests": [
+            {
+              "on": "count",
+              "ref": "reign-hezekiah.from + 5 - reign-hoshea-of-israel.from - 8",
+              "words": "2"
+            },
+            { "on": "own", "ref": "", "words": "it points to the note before it" }
+          ]
         },
         {
           "says": "the fourth of Hezekiah is 3436 on Miller's rows, the ninth of Hoshea and not the seventh",
           "rests": [
-            { "on": "axis", "ref": "reign-hezekiah.from + 3", "words": "3436" },
-            { "on": "axis", "ref": "3436 - reign-hoshea-of-israel.from + 1", "words": "9" },
+            { "on": "nth", "ref": "reign-hezekiah in 3436", "words": "4" },
+            { "on": "nth", "ref": "reign-hoshea-of-israel in 3436", "words": "9" },
             {
               "on": "verse",
               "ref": "2 Kings 18:9",
@@ -4978,7 +5361,7 @@
           ]
         }
       ],
-      "digest": "348a11fe5336e2aa"
+      "digest": "689d97ccf7a1ac0c"
     },
     {
       "kind": "apart reason",
@@ -5051,15 +5434,16 @@
         {
           "says": "From here to Samuel each year from creation in Bliss stands seven before Miller's",
           "rests": [
+            { "on": "count", "ref": "row-elders.years - 11", "words": "7" },
             {
               "on": "own",
               "ref": "",
-              "words": "the count of the note: 18 less 11 is seven, and the two tables agree in each row from here to Samuel"
+              "words": "the two tables agree in each row from here to Samuel"
             }
           ]
         }
       ],
-      "digest": "a94cefc740e8dba2"
+      "digest": "202a079467072c8d"
     },
     {
       "kind": "apart reading",
@@ -5122,8 +5506,8 @@
               "words": "In the fifteenth year of Amaziah the son of Joash king of Judah Jeroboam the son of Joash king of Israel began to reign in Samaria"
             },
             {
-              "on": "axis",
-              "ref": "reign-amaziah.to - reign-jeroboam-ii-of-israel.from",
+              "on": "nth",
+              "ref": "reign-jeroboam-ii-of-israel in reign-amaziah.to - 1",
               "words": "15"
             }
           ]
@@ -5139,7 +5523,7 @@
           ]
         }
       ],
-      "digest": "7d1e584531c56efe"
+      "digest": "1dc54700ae7d6805"
     },
     {
       "kind": "apart reason",
@@ -5155,11 +5539,12 @@
               "ref": "MWV1 39",
               "words": "Artaxerxes Longimanus73700457Ezra 7:10-13Birth of Christ 1See Extract from Ferguson’s Astronomy"
             },
-            { "on": "quote", "ref": "MWV1 39", "words": "Also Prideaux’s Connection" }
+            { "on": "quote", "ref": "MWV1 39", "words": "Also Prideaux’s Connection" },
+            { "on": "nth", "ref": "row-artaxerxes in row-artaxerxes.to - 1", "words": "7" }
           ]
         }
       ],
-      "digest": "c9e1e5e3b42af8c9"
+      "digest": "ae29052b712ad205"
     },
     {
       "kind": "apart reason",
@@ -5213,11 +5598,12 @@
               "on": "axis",
               "ref": "reign-asa.from - reign-jeroboam-of-israel.from - 19",
               "words": "1"
-            }
+            },
+            { "on": "nth", "ref": "reign-jeroboam-of-israel in reign-asa.from - 1", "words": "20" }
           ]
         }
       ],
-      "digest": "5d27f1573d9aa7ca"
+      "digest": "d43adcb622880262"
     },
     {
       "kind": "synchronism differs",
@@ -5238,11 +5624,16 @@
               "on": "axis",
               "ref": "reign-jehoshaphat.from - reign-ahab-of-israel.from - 3",
               "words": "1"
+            },
+            {
+              "on": "nth",
+              "ref": "reign-ahab-of-israel in reign-jehoshaphat.from - 1",
+              "words": "4"
             }
           ]
         }
       ],
-      "digest": "2d1444df92fb613e"
+      "digest": "1cf40ae0b7b5be23"
     },
     {
       "kind": "synchronism differs",
@@ -5273,6 +5664,11 @@
               "on": "axis",
               "ref": "reign-jehoram.from + 1 - reign-jehoram-of-israel.from",
               "words": "9"
+            },
+            {
+              "on": "nth",
+              "ref": "reign-jehoram in reign-jehoram-of-israel.from + 9",
+              "words": "2"
             }
           ]
         },
@@ -5281,7 +5677,7 @@
           "rests": [{ "on": "own", "ref": "", "words": "what the record itself does" }]
         }
       ],
-      "digest": "43cd86e8305c6fdd"
+      "digest": "e3af8b5fbdca7ac9"
     },
     {
       "kind": "synchronism differs",
@@ -5414,11 +5810,12 @@
               "on": "axis",
               "ref": "reign-ahaz.from - reign-pekah-of-israel.from - 16",
               "words": "1"
-            }
+            },
+            { "on": "nth", "ref": "reign-pekah-of-israel in reign-ahaz.from - 1", "words": "17" }
           ]
         }
       ],
-      "digest": "3adfae2206c6fe1e"
+      "digest": "f23af35ef7bf6e59"
     },
     {
       "kind": "synchronism differs",
@@ -5532,6 +5929,11 @@
               "on": "verse",
               "ref": "Matthew 1:17",
               "words": "So all the generations from Abraham to David [are] fourteen generations; and from David until the carrying away into Babylon [are] fourteen generations"
+            },
+            {
+              "on": "own",
+              "ref": "",
+              "words": "first and second are the order of the fourteens in the verse"
             }
           ]
         },
@@ -5543,11 +5945,8 @@
               "ref": "Matthew 1:17",
               "words": "and from David until the carrying away into Babylon [are] fourteen generations"
             },
-            {
-              "on": "own",
-              "ref": "",
-              "words": "the count of the names: fourteen from David end with Josias"
-            }
+            { "on": "axis", "ref": "matthew.Josias - matthew.David + 1", "words": "14" },
+            { "on": "own", "ref": "", "words": "second is the order of the fourteens in the verse" }
           ]
         },
         {
@@ -5557,11 +5956,12 @@
               "on": "verse",
               "ref": "Matthew 1:11",
               "words": "And Josias begat Jechonias and his brethren, about the time they were carried away to Babylon"
-            }
+            },
+            { "on": "own", "ref": "", "words": "third is the order of the fourteens in the verse" }
           ]
         }
       ],
-      "digest": "01ac6b059be05834"
+      "digest": "c36c9c28fdb7ce77"
     },
     {
       "kind": "differs note",
@@ -6078,6 +6478,38 @@
         }
       ],
       "digest": "bda235922d285e29"
+    },
+    {
+      "kind": "person length",
+      "of": ["judge-samson"],
+      "beside": "Samson",
+      "says": "20 years",
+      "parts": [
+        {
+          "says": "20 years",
+          "rests": [
+            {
+              "on": "verse",
+              "ref": "Judges 15:20",
+              "words": "And he judged Israel in the days of the Philistines twenty years"
+            }
+          ]
+        }
+      ],
+      "digest": "7e5c5fdf90045cef"
+    },
+    {
+      "kind": "person length",
+      "of": ["rival-ish-bosheth"],
+      "beside": "Ishbosheth",
+      "says": "2 years",
+      "parts": [
+        {
+          "says": "2 years",
+          "rests": [{ "on": "verse", "ref": "2 Samuel 2:10", "words": "and reigned two years" }]
+        }
+      ],
+      "digest": "af24c6e742ada2a1"
     }
   ]
 }

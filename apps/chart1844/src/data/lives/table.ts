@@ -803,10 +803,10 @@ export const steps: ReadonlyArray<Step> = [
     readings: [
       {
         figure: "the year of Manasseh's reign that 677 B.C. falls in",
-        axis: 18,
+        axis: 19,
         reads: 22,
         by: MILLER,
-        note: "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its eighteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
+        note: "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
         quotes: [
           cite(
             'ltsgj',

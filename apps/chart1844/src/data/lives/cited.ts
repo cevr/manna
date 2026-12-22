@@ -5,6 +5,7 @@ import { landmarks } from '../landmarks/index.ts';
 import { anchors } from './anchors.ts';
 import { lineQuotes, lineScriptures, namesakeScriptures } from './line/cited.ts';
 import { lives } from './lives.ts';
+import { speakers } from './quoted.ts';
 import printed from './printed.json' with { type: 'json' };
 import type { Reading } from './schema.ts';
 import { steps } from './table.ts';
@@ -39,6 +40,7 @@ export const livesQuotes: ReadonlyArray<Quote> = [
     ...readingQuotes(landmark.readings ?? []),
   ]),
   ...lineQuotes,
+  ...speakers.map(({ work, at, by, words }) => ({ work, ref: at, by, text: words })),
   ...noteQuotes,
 ];
 

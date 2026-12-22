@@ -13,18 +13,26 @@ import { present, unless } from './check.ts';
 import { birth } from './line/birth.ts';
 import { genealogies } from './line/genealogies.ts';
 import { counting, israel, synchronisms } from './line/israel.ts';
+import { nthYear } from './line/counting.ts';
+import { namesOf } from './line/persons.ts';
 import type { Reign } from './line/schema.ts';
 import { reigns, rowsApart } from './line/reigns.ts';
 import { leavesOut, isWholeClause, type Grounded } from './line/grounds.ts';
 import { undated } from './line/undated.ts';
 import * as lists from './line/words.ts';
+import { numbersIn } from './figures.ts';
 import { lives } from './lives.ts';
+import { cuts, speakers } from './quoted.ts';
+import type { PrintedRecord } from './records.ts';
 import type { AxisYear, Reading, Reference } from './schema.ts';
 import { steps } from './table.ts';
 
 /**
  * What a part of a note rests on: a `verse`, whole clauses of it; a `quote` of a pioneer or a chronologer, word for word
- * at its reference; a sum on the `axis`, as "reign-asa.from - 1", and what it comes to; a reference history `outside` the
+ * at its reference; a sum on the `axis`, as "reign-asa.from - 1", and what it comes to; an `nth` year of a reign, as
+ * "row-manasseh in 677 BC", and which year of it that is by the tables' rule of counting; the `age` of a
+ * life in a year, as "noah in shem.born"; a `count` the part prints, as a sum
+ * and what it comes to; a reference history `outside` the
  * committed sources, by its title; or our `own` word for a silence, a comparison or a count, said why.
  */
 const Rest = Schema.Struct({
@@ -53,15 +61,21 @@ export const ReadNote = Schema.Struct({
 });
 export type ReadNote = typeof ReadNote.Type;
 
-/** The file printed.json: the digest of each thing that is read whole (each kind of label, the word lists, the printer), and the notes. */
+/**
+ * The file printed.json: the digest of each thing that is read whole (each kind of label, the word lists, the printer), of
+ * each record with all its fields, and the notes.
+ */
 export const ReadFile = Schema.Struct({
   whole: Schema.Record(Schema.String, Schema.String),
+  records: Schema.Record(Schema.String, Schema.String),
   notes: Schema.Array(ReadNote),
 });
 export type ReadFile = typeof ReadFile.Type;
 export const PrintedFile = Schema.fromJsonString(ReadFile);
-/** The script that prints the tables. */
-export const PRINTER = new URL('../../../scripts/lives-table.ts', import.meta.url).pathname;
+/** The files that print the tables: the script, the pages and the sum that is worked on them. */
+export const PRINTERS = ['../../../scripts/lives-table.ts', 'pages.ts', 'line/counting.ts'].map(
+  (name) => new URL(name, import.meta.url).pathname,
+);
 
 /** A note as the tables print it. */
 export type Printed = {
@@ -192,6 +206,14 @@ export const printedNotes: ReadonlyArray<Printed> = [
     ),
   ]),
   ...readingNotes('birth', birth.id, birth.readings),
+  ...undated.flatMap((person) =>
+    note(
+      'person length',
+      person.id,
+      person.name,
+      Option.map(present(person.years), (years) => `${years} years`),
+    ),
+  ),
 ];
 
 const lines = (label: string, rows: ReadonlyArray<ReadonlyArray<string>>) =>
@@ -256,6 +278,18 @@ export const wordLists: ReadonlyArray<readonly [string, ReadonlyArray<string>]> 
     lists.silent.map((each) => [each]),
   ),
   lines('nouns and joining words', [[[...lists.bare].join(' ')]]),
+  lines(
+    'denials that leave the act standing',
+    lists.undenied.map((each) => [each.ref, each.words]),
+  ),
+  lines(
+    'speakers in the books of others',
+    speakers.map((each) => [each.ref, each.by, `named at ${each.at}`, each.words]),
+  ),
+  lines(
+    'verses cut inside a clause',
+    cuts.map((each) => [each.ref, each.text]),
+  ),
 ];
 
 const shaOf = (lines: ReadonlyArray<string>) =>
@@ -272,6 +306,11 @@ export const digestOfNote = ({ kind, of, beside, says, parts }: Omit<ReadNote, '
       ...part.rests.flatMap((rest) => [rest.on, rest.ref, rest.words]),
     ]),
   ]);
+/** The digest of each record the tables print, over every field it has. */
+export const digestsOfRecords = (
+  records: ReadonlyArray<PrintedRecord>,
+): Readonly<Record<string, string>> =>
+  Object.fromEntries(records.map(({ key, fields }) => [key, shaOf(fields)]));
 /** The digest of each thing that is read whole: every list of labels or words, and the printer's own text. */
 export const wholeOf = (printer: string): Readonly<Record<string, string>> =>
   Object.fromEntries([
@@ -295,16 +334,44 @@ const axisYears = new Map<string, number>([
   ]),
   [`${birth.id}.at`, birth.at.am],
 ]);
-/** What a sum on the axis comes to: terms of a record's year or a number, with + and - between them. */
+/** The place of each name in its genealogy, the first being 1, as "matthew.Josias". */
+const places = new Map<string, number>(
+  genealogies.flatMap((genealogy) =>
+    namesOf(genealogy).map(({ name }, index) => [`${genealogy.id}.${name}`, index + 1] as const),
+  ),
+);
+/** What a sum on the axis comes to: terms of a record's year, a name's place or a number, with + and - between them. */
 export const axisOf = (sum: string): number =>
   `+ ${sum}`
     .split(/ (?=[+-] )/)
     .map((term) => {
       const [sign, name = ''] = term.split(' ');
-      const value = axisYears.get(name) ?? Number(name);
+      const value = axisYears.get(name) ?? places.get(name) ?? Number(name);
       return Number(`${sign}1`) * value;
     })
     .reduce((left, value) => left + value, 0);
+
+/** A year on the axis: a year before Christ, "677 BC", counted from a row that has one, or a sum. */
+const yearNamed = (year: string): number =>
+  Option.match(present(/^(\d+) BC$/.exec(year)?.[1]), {
+    onNone: () => axisOf(year),
+    onSome: (before) => axisOf(`row-cyrus.from + row-cyrus.fromBC - ${before}`),
+  });
+/**
+ * Whether a year is the nth of a reign, by the rule the tables print and count by: "row-manasseh in 677 BC", or where the
+ * reign is counted from another year, "row-jehoiakim.to in 586 BC".
+ */
+const isNth = (named: string, nth: number): boolean => {
+  const [reign = '', year = ''] = named.split(' in ');
+  return nthYear(axisOf(reign.replace(/^[\w-]+$/, '$&.from')), nth) === yearNamed(year);
+};
+/** Whether a life is so many years old in a year, "noah in shem.born", as Genesis 7:6 and 7:11 count Noah's six hundredth. */
+const isAge = (named: string, age: number): boolean => {
+  const [life = '', year = ''] = named.split(' in ');
+  return axisOf(`${life}.born + ${age}`) === yearNamed(year);
+};
+const prints = (text: string, value: number, ordinal: boolean): boolean =>
+  numbersIn(text).some((figure) => figure.value === value && figure.ordinal === ordinal);
 
 /** Miller's table is figures in rows, with no clauses to keep whole. */
 const IN_ROWS = /^(?:MWV1 3[6-9]|1850 c50-[\w-]+)$/;
@@ -341,7 +408,7 @@ const restProblems = (
         isWholeClause(verse, words),
         `${ref}: "${words}" is not whole clauses of the verse`,
       ),
-      ...unless(!leavesOut(words, says), `"${says}" leaves out a "not" of "${words}"`),
+      ...unless(!leavesOut(ref, words, says), `"${says}" leaves out a "not" of "${words}"`),
     ];
   if (on === 'quote')
     return [
@@ -351,14 +418,82 @@ const restProblems = (
         IN_ROWS.test(ref) || isWholePart(paragraph, words),
         `${ref}: "${words}" is cut inside a clause`,
       ),
-      ...unless(!leavesOut(words, says), `"${says}" leaves out a "not" of "${words}"`),
+      ...unless(!leavesOut(ref, words, says), `"${says}" leaves out a "not" of "${words}"`),
     ];
   if (on === 'axis')
     return unless(String(axisOf(ref)) === words, `${ref} is ${axisOf(ref)}, not ${words}`);
+  if (on === 'nth')
+    return [
+      ...unless(isNth(ref, Number(words)), `${ref}: not year ${words} of the reign`),
+      ...unless(prints(says, Number(words), true), `"${says}" does not print year ${words}`),
+    ];
+  if (on === 'age')
+    return [
+      ...unless(isAge(ref, Number(words)), `${ref}: not ${words} years old`),
+      ...unless(prints(says, Number(words), true), `"${says}" does not print year ${words}`),
+    ];
+  if (on === 'count')
+    return [
+      ...unless(String(axisOf(ref)) === words, `${ref} is ${axisOf(ref)}, not ${words}`),
+      ...unless(prints(says, Number(words), false), `"${says}" does not print ${words}`),
+    ];
   if (on === 'outside')
     return unless(printed.references.includes(ref), `"${ref}" is no reference printed with it`);
   return unless(on === 'own' && words.trim() !== '', `"${says}" is ours, and no word why`);
 };
+/**
+ * A place a part prints, as "nineteenth", that nothing it rests on numbers: no verse or quotation that prints it, no `nth`
+ * year and no `age`, a sum on the axis being no count of years; nor our own word, where the part speaks of no year or rests
+ * on nothing else.
+ */
+const unnumbered = ({ says, rests }: ReadNote['parts'][number]): ReadonlyArray<string> => {
+  const isOrder = !/\byears?\b/.test(says);
+  const numbers = ({ on, words }: Rest, value: number): boolean => {
+    if (on === 'nth' || on === 'age') return Number(words) === value;
+    if (on === 'own') return isOrder || rests.every((each) => each.on === on);
+    if (on === 'verse' || on === 'quote')
+      return numbersIn(words).some((each) => each.value === value);
+    return on === 'outside';
+  };
+  return numbersIn(says)
+    .filter(({ ordinal, value }) => ordinal && !rests.some((rest) => numbers(rest, value)))
+    .map(({ text }) => `"${says}": "${text}" is numbered by nothing it rests on`);
+};
+const REFERENCES = /(?:\d )?[A-Z][a-z]+ \d+:\d+(?:[-, ]+(?:and )?\d+)*/g;
+/** A number a part prints on our own word, or as so many more or fewer, that no figure, verse, quotation or `count` it rests on has. */
+const uncounted = ({ says, rests }: ReadNote['parts'][number]): ReadonlyArray<string> => {
+  const has = (value: number, among: ReadonlyArray<Rest>) =>
+    among.some(({ words }) => numbersIn(words).some((each) => each.value === value));
+  const ours = rests.some(({ on }) => on === 'own');
+  const counted = numbersIn(says.replace(REFERENCES, ''))
+    .filter(({ value, ordinal }) => ours && !ordinal && value > 1)
+    .filter(
+      ({ value }) =>
+        !has(
+          value,
+          rests.filter(({ on }) => on !== 'own'),
+        ),
+    );
+  const differing = numbersIn(/[\w-]+(?= (?:more|fewer) than)/.exec(says)?.[0] ?? '').filter(
+    ({ value }) =>
+      !has(
+        value,
+        rests.filter(({ on }) => on === 'count'),
+      ),
+  );
+  return [...counted, ...differing].map(
+    ({ text }) => `"${says}": "${text}" is counted by nothing it rests on`,
+  );
+};
+/** The length of a person's rule that a verse it rests on does not print. */
+const unlike = (kind: string, { says, rests }: ReadNote['parts'][number]): ReadonlyArray<string> =>
+  numbersIn(says)
+    .filter(() => kind === 'person length')
+    .flatMap(({ value, text }) =>
+      rests
+        .filter(({ words }) => !prints(words, value, false))
+        .map(({ ref, words }) => `${ref}: "${words}" does not print ${text}`),
+    );
 const JOINER = /^[\s,;:.]*(?:(?:and|but)(?= ))?[\s,;:.]*$/;
 /** The words of a note that stand in no part of it, the marks and the "and" between two parts left out. */
 const unread = (says: string, parts: ReadNote['parts']): ReadonlyArray<string> => {
@@ -377,7 +512,7 @@ const unread = (says: string, parts: ReadNote['parts']): ReadonlyArray<string> =
  * words its source has not, on words cut out of a clause or on a sum that comes to something else.
  */
 export const noteProblems = (
-  file: ReadFile,
+  file: Pick<ReadFile, 'notes'>,
   printed: ReadonlyArray<Printed>,
   held: Held,
 ): ReadonlyArray<string> => {
@@ -406,21 +541,53 @@ export const noteProblems = (
               here.beside === each.beside,
               `"${here.beside}" was not beside it when it was read`,
             ),
-            ...each.parts.flatMap((part) =>
-              part.rests.flatMap((rest) => restProblems(rest, part.says, here, held)),
-            ),
+            ...each.parts.flatMap((part) => [
+              ...unnumbered(part),
+              ...uncounted(part),
+              ...unlike(here.kind, part),
+              ...part.rests.flatMap((rest) => restProblems(rest, part.says, here, held)),
+            ]),
           ].map((problem) => `${here.kind} ${here.of}: ${problem}`),
         ),
       ),
     ]),
   ];
 };
-/** What changed among the things read whole since they were last read. */
-export const wholeProblems = (file: ReadFile, printer: string): ReadonlyArray<string> => {
-  const now = wholeOf(printer);
-  return [...new Set([...Object.keys(now), ...Object.keys(file.whole)])]
-    .filter((label) => now[label] !== file.whole[label])
+type Digests = Readonly<Record<string, string>>;
+const changed = (now: Digests, read: Digests): ReadonlyArray<string> =>
+  [...new Set([...Object.keys(now), ...Object.keys(read)])]
+    .filter((label) => now[label] !== read[label])
     .map((label) => `${label}: changed since it was read: run read-grounds.ts`);
+/** What changed among the things read whole since they were last read. */
+export const wholeProblems = (
+  file: Pick<ReadFile, 'whole'>,
+  printer: string,
+): ReadonlyArray<string> => changed(wholeOf(printer), file.whole);
+/** The records changed in any field since they were last read. */
+export const recordProblems = (
+  file: Pick<ReadFile, 'records'>,
+  records: ReadonlyArray<PrintedRecord>,
+): ReadonlyArray<string> => changed(digestsOfRecords(records), file.records);
+/** The denials read to leave an act standing that their source has not, or that no sentence and no note rests on. */
+export const undeniedProblems = (
+  grounds: ReadonlyArray<Grounded>,
+  file: Pick<ReadFile, 'notes'>,
+  held: Held,
+): ReadonlyArray<string> => {
+  const used = [
+    ...grounds.flatMap((each) => each.claims),
+    ...file.notes.flatMap((each) => each.parts.flatMap((part) => part.rests)),
+  ];
+  return lists.undenied.flatMap(({ ref, words }) =>
+    unless(
+      [
+        held.verses.get(ref) ?? '',
+        ...(held.paragraphs.get(ref) ?? []).map((each) => each.text),
+      ].some((text) => text.includes(words)) &&
+        used.some((each) => each.ref === ref && each.words.includes(words)),
+      `${ref} "${words}": nothing rests on it`,
+    ),
+  );
 };
 
 const quoted = (words: string) => `"${words}"`;
@@ -446,6 +613,9 @@ const claimText = (claim: Grounded['claims'][number]) =>
 const restText = ({ on, ref, words }: Rest) =>
   new Map([
     ['axis', `the axis, ${ref} = ${words}`],
+    ['age', `the age, ${ref} = year ${words}`],
+    ['nth', `the rule of counting, ${ref} = year ${words}`],
+    ['count', `the count, ${ref} = ${words}`],
     ['outside', `no committed source: ${ref}`],
     ['own', `our own word: ${words}`],
   ]).get(on) ?? `${ref} ${quoted(words)}`;
@@ -455,7 +625,11 @@ const block = (text: ReadonlyArray<string>) => ['', '```text', ...text, '```', '
  * The page readings.md: every printed sentence beside the words it rests on, for a reader to read the pair. Each line of a
  * pair carries the digest of its sentence, so a digest written anew always shows the pair it was written for.
  */
-export const readingsPage = (grounds: ReadonlyArray<Grounded>, file: ReadFile): string =>
+export const readingsPage = (
+  grounds: ReadonlyArray<Grounded>,
+  file: ReadFile,
+  records: ReadonlyArray<PrintedRecord>,
+): string =>
   [
     '# Every sentence the tables print, beside the words it rests on',
     '',
@@ -476,6 +650,12 @@ export const readingsPage = (grounds: ReadonlyArray<Grounded>, file: ReadFile): 
           part.rests.map((rest) => `${each.digest}   ${quoted(part.says)} on ${restText(rest)}`),
         ),
       ]),
+    ),
+    '## The records, with every field a table can print',
+    ...block(
+      records.flatMap(({ key, fields }) =>
+        [key, ...fields].map((line) => `${file.records[key] ?? ''} ${line}`),
+      ),
     ),
     '## The labels and the word lists, read whole',
     ...[...labels, ...wordLists].flatMap(([label, each]) => [
