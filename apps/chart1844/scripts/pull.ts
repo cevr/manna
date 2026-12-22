@@ -17,6 +17,7 @@ import {
 } from '../src/data/index.ts';
 import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
 import { signedPieces } from '../src/data/to-come/signed.ts';
+import { skyQuotes, skyScriptures } from '../src/data/sky/cited.ts';
 import type { Work } from '../src/schema.ts';
 
 /** Why the sources could not be pulled. */
@@ -66,6 +67,7 @@ const refsOf = (work: Work) =>
         ...bases,
         ...livesQuotes,
         ...signedPieces.map((piece) => piece.signature),
+        ...skyQuotes,
       ]
         .filter((cited) => cited.work === work.id)
         .map((cited) => cited.ref),
@@ -156,6 +158,7 @@ const pull = Effect.gen(function* () {
         ...questions.flatMap((question) => question.scriptures),
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.scriptures)),
         ...livesScriptures,
+        ...skyScriptures,
       ].map((scripture) => scripture.ref),
     ),
   ].toSorted();
