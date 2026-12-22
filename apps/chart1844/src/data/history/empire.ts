@@ -21,7 +21,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The doors of the shrine of Janus in the Roman Forum stood open in war and were shut when Rome was at peace everywhere. Tradition said they had been shut only twice before Augustus, who closed them three times, first in 29 BC. Christian writers like Orosius linked this peace with the birth of Christ.',
+      'The Temple of Janus stood in the Roman Forum; its double doors, called the gates of war, stood open in time of war and were closed in peace. They were closed in 241 BC after the First Punic War, and again in 29 BC, and Augustus records that he shut them three times. The Christian writer Orosius links one of his closings with the birth of Christ, but modern scholars almost all reject that.',
     references: [
       {
         title: 'Temple of Janus (Roman Forum)',
@@ -183,7 +183,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Octavian, grand-nephew and heir of Julius Caesar, defeated Antony and Cleopatra at Actium in 31 BC and in 27 BC received the name Augustus, becoming the first Roman emperor while keeping the forms of the republic. His long rule brought peace after a century of civil war, the Pax Romana, and much building in Rome. The taxing decree of Luke 2 is set in his reign. He died in AD 14.',
+      'Octavian, whom his great-uncle Julius Caesar named his heir, defeated Antony at Actium in 31 BC, and as Augustus was the first Roman emperor from 27 BC. He brought the Roman world the peace called the Pax Romana. In 2 BC the senate gave him the title father of the country. He died at Nola on 19 August AD 14.',
     references: [
       {
         title: 'Augustus',
@@ -224,7 +224,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Marcus Vipsanius Agrippa was the general and friend of Octavian, later Augustus, and commanded his fleet at Actium in 31 BC. He married Augustus's daughter Julia and shared his powers as his likely successor, but died in 12 BC. Tiberius, who had first been married to Agrippa's daughter, was then made to marry Julia.",
+      'Marcus Vipsanius Agrippa was a Roman general, a close friend and the son-in-law of Augustus, and commanded his fleet at Actium in 31 BC. His last service was to begin the conquest of the upper Danube; he died in Campania in 12 BC. He was a husband of Julia the Elder, who later married the emperor Tiberius.',
     references: [
       {
         title: 'Marcus Vipsanius Agrippa',
@@ -290,7 +290,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Alans were an Iranian nomad people of the steppe north of the Black Sea, named by Roman writers in the first century. When the Huns broke the Goths around 375, many Alans moved west with the Germanic tribes. They crossed the Rhine in 406 with the Vandals and Suebi. Some settled in Gaul, and others went on with the Vandals to Spain and North Africa.',
+      'The Alans were an Iranian nomad people of the steppe north of the Black Sea, named by Roman writers in the first century. After the Huns beat the Goths about 375, many of them went west with Germanic tribes. They crossed the Rhine in 406 with the Vandals and Suebi. Some settled in Gaul, and others followed the Vandals and Suebi into Spain in 409, and there was a kingdom of the Vandals and Alans in North Africa.',
     references: [
       {
         title: 'Alans',
@@ -326,7 +326,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In AD 9 German tribes led by Arminius destroyed three Roman legions under Quinctilius Varus in the Teutoburg forest, and Augustus is said to have cried, "Varus, give me back my legions." Rome gave up the plan of a province to the Elbe. Augustus\'s stepson Drusus had campaigned in Germany until his death in 9 BC, and Drusus\'s son Germanicus led avenging campaigns from AD 14 to 16; Germanicus died in the East in 19, many suspecting poison. The Rhine remained the frontier between the Roman empire and free Germany for centuries after.',
+      'In AD 9 German tribes led by Arminius destroyed three Roman legions under Quinctilius Varus in the Teutoburg Forest, and "Varus, give me back my legions!" is the cry put in the mouth of Augustus. Drusus had won a series of victories in Germany before his death in a riding accident in 9 BC. Germanicus fought Arminius from AD 14 to 16, against the advice of Augustus to keep the Rhine as the boundary, and died at Antioch in AD 19.',
     references: [
       {
         title: 'Battle of the Teutoburg Forest',
@@ -337,12 +337,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
       {
         title: 'Germanicus',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Germanicus',
-        read: '2026-12-21',
-        note: 'Backs the context of Defeat of Varus in Germany, 9 AD.',
-      },
-      {
-        title: 'Nero Claudius Drusus',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Nero_Claudius_Drusus',
         read: '2026-12-21',
         note: 'Backs the context of Defeat of Varus in Germany, 9 AD.',
       },
@@ -378,7 +372,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Lucius Aelius Sejanus was prefect of the praetorian guard under Tiberius and, after the emperor withdrew to Capri, the most powerful man in Rome. In AD 31 he held the consulship with Tiberius himself, but that October Tiberius denounced him to the senate and he was executed with many of his followers. Old writers date the crucifixion by that consulship of Tiberius and Sejanus.',
+      'Lucius Aelius Sejanus was a soldier and confidant of the emperor Tiberius; when Tiberius withdrew to Capri in AD 26 he was left in control of the government, and was the most feared man in Rome. In AD 31 he shared the consulship with Tiberius, but on 18 October a letter from Tiberius called him to the senate, and he fell from power and was put to death. His father Strabo had been prefect of the Praetorian Guard.',
     references: [
       {
         title: 'Sejanus',
@@ -495,7 +489,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Tiberius, stepson and adopted son of Augustus, was Roman emperor from AD 14 to 37. Capable but suspicious, he left Rome for Capri in 26 and let his prefect Sejanus run affairs until he had him executed for conspiracy in 31. Luke dates John the Baptist's preaching to his fifteenth year, and Jesus was crucified under his governor Pontius Pilate.",
+      'Tiberius, the adopted son of Augustus, was the second Roman emperor, from AD 14 to 37. In AD 26 he moved to the island of Capri, and in 31 he had Sejanus, who held power for him in Rome, executed for treason. Luke 3 dates the public ministry of John the Baptist from his fifteenth year, and Jesus was put to death in his reign by the governor Pontius Pilate.',
     references: [
       {
         title: 'Tiberius',
@@ -536,7 +530,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Tiberius died at Misenum on the Bay of Naples in March 37, aged seventy-seven; Tacitus says the prefect Macro had him smothered when he revived from a seeming death. His grand-nephew Gaius, nicknamed Caligula, succeeded and was at first popular, but his rule became cruel and erratic, and he was murdered by his guards in 41. Augustus had died at Nola in Campania in AD 14.',
+      'Tiberius died on 16 March 37; Tacitus says that Macro had the old emperor smothered when the reports of his death proved too early. Gaius, called Caligula, was hailed emperor by the Praetorian guard at Misenum at the age of 24, stayed popular with the masses, and was murdered in January 41 by a plot of officers, senators and courtiers. Augustus had died at Nola in AD 14.',
     references: [
       {
         title: 'Caligula',
@@ -669,7 +663,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Christians of the Roman empire were persecuted from time to time from Nero's punishment of them for the fire of Rome in 64. Under Trajan, about 112, the rule was that Christians were not sought out but were executed if accused and they would not sacrifice. The first empire-wide persecutions came under Decius in 250 and Valerian in 257-258, and the last and greatest under Diocletian from 303. They ended with the toleration granted by Galerius in 311 and Constantine and Licinius in 313.",
+      "The first persecution of Christians by the Roman government came under Nero in 64, after the great fire of Rome, and stayed within the city. Trajan's letters with Pliny show that Christians were being put to death as such, though no law of the whole empire made their faith a crime. An edict of Decius in 250 brought the first persecution of the whole empire; another began under Valerian, and the last and most severe was Diocletian's, from 303. Galerius ended it with an edict of toleration in 311, and Constantine and Licinius issued the Edict of Milan.",
     references: [
       {
         title: 'Persecution of Christians in the Roman Empire',
@@ -709,7 +703,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Titus Flavius Vespasianus was a general of plain Italian family whom Nero sent in 67 to put down the Jewish revolt in Judea. While he was reducing Galilee and the country around Jerusalem, Rome passed through the civil wars of the year of the four emperors, and in 69 his legions in the East proclaimed him emperor. He went to Rome and left the siege of Jerusalem to his son Titus, who took the city in 70. His ten years' reign restored order and the treasury after Nero, began the Colosseum, and founded the Flavian dynasty that his sons Titus and Domitian continued.",
+      "Vespasian, a man of humble birth, was sent in 66 to put down the Jewish revolt in Judea. In the civil war of the Year of the Four Emperors the legions of Egypt and Judaea declared him emperor on 1 July 69. His son Titus took Jerusalem and destroyed the temple in 70. He ruled until 79, set the empire's finances in order, began the Colosseum and founded the Flavian dynasty; his sons Titus and Domitian followed him.",
     references: [
       {
         title: 'Vespasian',
@@ -745,7 +739,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Josephus says that Terentius Rufus was left to command the Roman army in Jerusalem after the city was sacked. When Simon bar Giora came out of hiding at the temple site, Rufus had him seized and sent to Titus. He is said to have had the Temple Mount ploughed up to find other hiding places. It is uncertain how he is related to the later governor Tineius Rufus, whom Jewish tradition calls Turnus Rufus the Evil.',
+      'Josephus says that after the sack of Jerusalem Terentius Rufus was left there to command the Roman army. When Simon bar Giora came out of hiding, Rufus had him seized and sent to Titus. He is said to have had the Temple Mount ploughed up to find other hiding places. Jewish sources call another man, the later governor Tineius Rufus, Turnus Rufus the Evil.',
     references: [
       {
         title: 'Quintus Tineius Rufus (consul 127)',
@@ -905,7 +899,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Jewish revolt against Rome that broke out in AD 66 ended with the siege of Jerusalem by Titus, son of the emperor Vespasian, in 70. After months of siege and famine the Romans broke in, and the temple was burned in August; the city was razed and many thousands were killed or enslaved. Josephus, who watched from the Roman camp, wrote the history of the war. The arch of Titus in Rome shows the temple's treasures carried in triumph.",
+      'In 70 the Romans under Titus, son of the emperor Vespasian, besieged Jerusalem, the chief stronghold of the Jewish revolt that had broken out in 66. In the month of Av, July or August, they took the Temple Mount and destroyed the temple, and then most of the city; many of its people were killed or enslaved. Josephus, a captured Jewish commander, watched the siege from the Roman side and wrote the story of the war. Rome marked the fall of the city with the Arch of Titus, whose reliefs show the seven-branched candlestick carried in triumph.',
     references: [
       {
         title: 'Siege of Jerusalem (70 CE)',
@@ -970,7 +964,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Domitian, son of Vespasian and brother of Titus, was Roman emperor from 81 to 96. He governed efficiently but grew suspicious and cruel, demanded to be addressed as lord and god, and in his last years put to death or banished senators and some of his own family, among them Christians or Jewish sympathizers such as Flavius Clemens. Many writers place John's exile to Patmos in his reign. He was murdered in 96.",
+      'Domitian, the youngest son of Vespasian and brother of Titus, was Roman emperor from 81 to 96. He governed efficiently, but gave offense by having himself addressed as lord and god, and had at least twenty of his opponents in the senate put to death, and three of his own family, Flavius Clemens among them. John is held to have been exiled to Patmos during a persecution in his reign. Officials of his court murdered him on 18 September 96.',
     references: [
       {
         title: 'Domitian',
@@ -1037,7 +1031,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Nicolaitans are a sect condemned in the letters to Ephesus and Pergamos. Irenaeus and later church fathers connected them with Nicolas, one of the seven deacons of Acts 6, and said they taught that Christians might eat food offered to idols and live loosely. Nothing more certain is known of them, and later writers used the name for various errors.',
+      'The Nicolaitans were an early Christian sect named twice in Revelation, in the messages to the churches of Ephesus and Pergamos. Several church fathers derive the name from Nicolas, one of the seven deacons of Acts 6, and charge the sect with eating things offered to idols. Other early writers held that they took his name falsely, and some scholars look to another Nicholas.',
     references: [
       {
         title: 'Nicolaism',
@@ -1248,7 +1242,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Patmos is a small Greek island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor. Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the emperors. A monastery of St John stands on the island, and visitors are shown a cave where he is said to have received the Revelation.',
+      'Patmos is a Greek island in the Aegean Sea, one of the northernmost of the Dodecanese, off the west coast of Turkey. Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the empire. The Monastery of Saint John the Theologian stands on the island, and visitors are shown a cave where he is said to have received his Revelation.',
     references: [
       {
         title: 'Patmos',
@@ -1289,17 +1283,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'From the accession of Nerva in 96 to the death of Marcus Aurelius in 180, Rome was ruled by the so-called five good emperors, Nerva, Trajan, Hadrian, Antoninus Pius and Marcus Aurelius, each adopting his successor, an age Gibbon called the happiest in the history of mankind. Trajan carried the empire to its widest extent in 117. Marcus Aurelius, a Stoic philosopher, spent his reign fighting on the Danube; under him Christians suffered local persecution. His son Commodus, murdered in 192, ended the line.',
+      'The emperors from 96 to 180, Nerva, Trajan, Hadrian, Antoninus Pius and Marcus Aurelius, are known as the "Five Good Emperors", a name that goes back to Machiavelli. Trajan ruled from 98 to 117, Hadrian to 138, and Antoninus Pius to 161. Marcus Aurelius was a Stoic philosopher; in those centuries the persecution of Christians was mostly the work of local officials. The dynasty ended when Commodus was murdered in 192.',
     references: [
       {
         title: 'Nerva–Antonine dynasty',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty',
-        read: '2026-12-21',
-        note: 'Backs the context of The Antonine emperors, 96 AD–192 AD.',
-      },
-      {
-        title: 'Five Good Emperors',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Five_Good_Emperors',
         read: '2026-12-21',
         note: 'Backs the context of The Antonine emperors, 96 AD–192 AD.',
       },
@@ -1336,7 +1324,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Gnostics were members of various religious movements of the second and third centuries that taught salvation through secret knowledge, gnosis. Most held that the material world was the work of a lower god and that Christ was a heavenly being who only seemed to take a body. Teachers such as Valentinus and Basilides drew many followers, and church writers such as Irenaeus wrote at length against them. Mosheim and other historians counted the Nicolaitans among their forerunners.',
+      'Gnosticism is the name for various religious movements of the early Christian era, above all the second century, that sought gnosis, a hidden knowledge gained by sharing in the divine. Cerinthus, like the Gnostics, took Christ for a heavenly spirit apart from the man Jesus, and thought a demiurge had made the material world. Valentinus and Basilides were Gnostic teachers in Alexandria, and Bishop Irenaeus of Lyon wrote five books against them about the year 180. One Gnostic sect, the Borborites, was said to descend from the Nicolaitans.',
     references: [
       {
         title: 'Gnosticism',
@@ -1376,7 +1364,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Titus Flavius Clemens, known as Clement of Alexandria, was a Christian teacher of the late second century who headed the catechetical school of Alexandria, the great Greek city of Egypt and a centre of learning. Trained in Greek philosophy, he held that it had prepared the Greeks for Christ as the law had prepared the Jews, and he wrote to show the faith to educated pagans in their own terms. Origen, his pupil, carried the school's method of reading Scripture through allegory further. Writers in the 1800s often named the two as the source of the mingling of philosophy with the church's teaching.",
+      'Clement of Alexandria was a theologian and philosopher of the church and a teacher at the Catechetical School there. He held that Greek philosophy, like the law of Moses for the Jews, was a preparation that led to the truth in Christ. Origen was among his pupils.',
     references: [
       {
         title: 'Clement of Alexandria',
@@ -1437,7 +1425,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Origen of Alexandria was the most learned Christian scholar of the third century, head of the catechetical school there and later at Caesarea. He compiled the Hexapla, comparing the Hebrew and Greek texts of the Old Testament side by side, and wrote commentaries and the defense Against Celsus. His allegorical method of reading Scripture shaped later interpretation. He was tortured in the persecution under Decius and died soon after.',
+      'Origen was made a catechist at the Catechetical School of Alexandria at eighteen, and later set up a Christian school in Caesarea. He made the Hexapla, a comparison of the Old Testament in Hebrew and Greek translations in six columns, and wrote Against Celsus about 248. He taught that Scripture could be read in three ways, and explained some Old Testament passages as allegory. In the persecution under Decius in 250 he was imprisoned and tortured, and died several years later.',
     references: [
       {
         title: 'Origen',
@@ -1485,7 +1473,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Late in the second century the churches disagreed over when to keep the yearly feast of Christ's death and resurrection: the churches of Asia Minor kept it on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome and most others kept it on the following Sunday. Pope Victor of Rome, about 190, asked the bishops to meet in councils, and synods in Palestine under Theophilus of Caesarea and Narcissus of Jerusalem, as well as in Rome, Pontus and Gaul, sided with the Sunday practice. The Christian historian Eusebius records these councils in his Church History, book five. Smith quotes Dr. Hales, who cites the council of Caesarea among the witnesses to the date of the crucifixion.",
+      'In the second century Christians in Asia Minor kept Easter on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome kept it on a Sunday. Synods on the question met in Palestine, Pontus and Osrhoene, and in Rome and Gaul; the one in Rome, under Victor, was held in 193. The Palestinian bishops Narcissus and Theophilus wrote in favor of the Sunday, which they held to come from the apostles.',
     references: [
       {
         title: 'Quartodecimanism',
@@ -1530,7 +1518,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Cyprian, a wealthy teacher of rhetoric, was baptized about 245 and became bishop of Carthage about 249. He hid during the persecution of Decius in 250 and afterward wrote on the unity of the church and on the readmission of those who had lapsed. In the persecution of Valerian he was tried and beheaded outside Carthage on 14 September 258, before a large crowd of his flock.',
+      'Cyprian, a teacher of rhetoric in Carthage, was baptized about 245, gave part of his wealth to the poor, and was elected bishop of Carthage by April 249. The persecution of Decius began in 250; in his exile Cyprian wrote On the Unity of the Catholic Church, and on his return On the Fallen. Under Valerian a new persecution broke out, and Cyprian died on 14 September 258.',
     references: [
       {
         title: 'Cyprian',
@@ -1590,7 +1578,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Alemanni were a confederation of Germanic tribes on the upper Rhine and Danube, first named in 213, who raided Gaul and Italy for two centuries. They settled in Alsace and northern Switzerland in the fifth century. Clovis defeated them about 496, the battle tradition links to his conversion, and they came under Frankish rule; their name survives in the French word for Germany.',
+      'The Alemanni were a confederation of Germanic peoples east of the upper Rhine, met with in the wars of the emperor Caracalla in 213, who by about 260 had taken over a large stretch of land. They settled roughly where Alemannic German is still spoken, in Alsace, Switzerland and southwestern Germany. Clovis, king of the Franks, conquered them in 496, and the French name for Germany, Allemagne, comes from theirs.',
     references: [
       {
         title: 'Alemanni',
@@ -1899,7 +1887,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Sasanian empire ruled Persia from 224, when Ardashir I overthrew the last Parthian king, until the Arab conquest ended it in 651. Its kings held Ctesiphon on the Tigris, upheld the Zoroastrian faith, and were for four centuries the great rival of Rome and Constantinople. Under Chosroes II its armies took Syria, Jerusalem and Egypt, but the long war with Heraclius left it exhausted. The Arabs broke its army at al-Qadisiyyah within ten years of that war's end, and its last king, Yazdegerd III, was killed in 651.",
+      'The Sasanian empire of Iran was founded by Ardashir I, who overthrew the last Parthian king, and lasted from 224 to 651. Its capital was Ctesiphon, and like the Parthians it was in constant war with Rome. It was at its height under Khosrow II, but the Byzantine emperor Heraclius invaded its lands in 627, and in 636 the Muslims beat its army at al-Qadisiyyah. Its last king, Yazdegerd III, fled from place to place until he was killed in 651.',
     references: [
       {
         title: 'Sasanian Empire',
@@ -1940,7 +1928,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Porphyry was a Neoplatonist philosopher from Tyre who studied under Plotinus in Rome. He wrote a long work Against the Christians, of which only fragments survive, quoted by Jerome and others. In it he argued that the book of Daniel was written in the time of Antiochus Epiphanes, after the events it describes. His work was later ordered burned by Christian emperors, but his reading of Daniel became the starting point of later critical scholarship.',
+      "Porphyry was a Neoplatonist philosopher, born about 234, perhaps at Tyre, who edited the works of Plotinus and wrote his life. He wrote Against the Christians, of which only remains are left. He argued that the Book of Daniel was not Daniel's but written in the time of the Maccabees.",
     references: [
       {
         title: 'Porphyry (philosopher)',
@@ -2601,7 +2589,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Goths were a Germanic people who moved from the Baltic to the Black Sea and from the 230s raided the Roman empire. In the fourth century they split into the Visigoths and the Ostrogoths. The Visigoths crossed the Danube in 376, beat the Romans at Adrianople and sacked Rome under Alaric in 410; the Ostrogoths ruled Italy under Theodoric. Both peoples were Arian Christians, converted by Ulfilas.',
+      'The Goths were a Germanic people who played a great part in the fall of the Western Roman empire; by about 300 they were spread near the Black Sea. The names Visigoths and Ostrogoths have been read as Goths of the west and of the east. In 376 Fritigern asked to settle his people south of the Danube, in 378 the Goths beat and killed the emperor Valens at Adrianople, and in 410 Alaric sacked Rome; later the Ostrogoths under Theodoric had a kingdom in Italy. The bishop Ulfilas converted them little by little in the fourth century.',
     references: [
       {
         title: 'Goths',
@@ -2750,7 +2738,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Heruli were a Germanic people who appear in the third century raiding the Black Sea and Aegean, and who with the Rugians, Sciri and Turcilingi of the middle Danube served in large numbers as soldiers of the western empire after Attila's realm fell apart. In 476 these troops in Italy demanded a third of the land and, when refused, made Odoacer, himself of Scirian descent, their king, so that his realm is often called the kingdom of the Heruli. That rule ended when Theodoric's Ostrogoths overthrew Odoacer between 489 and 493. Heruli fought on as mercenaries for Justinian in the sixth century and then vanish from the record.",
+      "The Heruli were one of the smaller Germanic peoples; after Attila's death they, the Rugi and the Sciri set up short-lived kingdoms on the middle Danube. Heruli, Sciri, Turcilingi and Rugii served under Odoacer, a Roman military leader in Italy, and took part in his overthrow of the emperor there in 476. That rule ended on 15 March 493, when Theodoric murdered Odoacer and set up the Ostrogothic kingdom. In 566, after the death of Justinian, the Heruli in northern Italy declared their leader Sinduald king.",
     references: [
       {
         title: 'Heruli',
@@ -2877,7 +2865,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Franks were a group of Germanic peoples on the lower Rhine who served and fought Rome and settled in northern Gaul in the fifth century. Clovis united them, defeated the last Roman ruler in Gaul in 486, and became a Catholic, not an Arian, about 496, winning the support of the Gallo-Roman bishops. His kingdom became France and Germany; under Charlemagne it ruled most of western Europe, and was divided among his grandsons in 843.',
+      "The Franks were a Germanic people who appear in the third century around the lower Rhine and later conquered northern Gaul. Clovis took the kingdom of Soissons about 486, and in 496 was baptized a Catholic, when the other Germanic peoples were mostly Arian, which made for good relations between the church and the Franks. His successors became the emperors of the west when the pope crowned Charlemagne in 800, and in 843 a treaty divided the empire among Charlemagne's grandsons.",
     references: [
       {
         title: 'Franks',
@@ -2917,7 +2905,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Diocletian, a soldier from Dalmatia, became emperor in 284 after half a century of civil war. In 286 he made his fellow officer Maximian a second Augustus to rule the West, and in 293 each took a junior emperor, a Caesar, Galerius in the East and Constantius Chlorus in the West, the arrangement called the tetrarchy. He reformed the army, provinces, taxes and coinage and ruled like an eastern monarch. In 305 he and Maximian abdicated, and the system soon broke down in civil war from which Constantine emerged.',
+      'Diocletian, born in Dalmatia, was Roman emperor from 284 to 305 and gave the empire good government again after the disorder of the third century. In 286 he made his fellow officer Maximian co-emperor, and the tetrarchy he set up divided the rule between two senior emperors, the augusti, and their junior partners, the caesares, Galerius and Constantius Chlorus. In 305 he and Maximian abdicated; civil wars then did away with most of the claimants, until Constantine was left in control of the whole empire about 324.',
     references: [
       {
         title: 'Tetrarchy',
@@ -2928,12 +2916,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
       {
         title: 'Diocletian',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Diocletian',
-        read: '2026-12-21',
-        note: 'Backs the context of Diocletian and the tetrarchy, 284 AD–305 AD.',
-      },
-      {
-        title: 'Maximian',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Maximian',
         read: '2026-12-21',
         note: 'Backs the context of Diocletian and the tetrarchy, 284 AD–305 AD.',
       },
@@ -2991,7 +2973,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Diocletian, emperor from 284 to 305, restored order to the empire by dividing its rule among four emperors and reforming taxes and the army. In February 303, urged on by his colleague Galerius, he issued edicts to destroy churches and scriptures, to imprison clergy and to force all to sacrifice. The Great Persecution was fiercest in the East and lasted until Galerius's edict of toleration in 311 and the Edict of Milan in 313. Church tradition counted ten persecutions under the pagan emperors, this the last and worst.",
+      'Diocletian, emperor from 284 to 305, restored efficient government to the empire. On 23 February 303, at the urging of Galerius, he began a general persecution in which churches were destroyed and Christians who would not sacrifice were tortured and killed. Galerius ended it in the East with the edict of toleration of 311, and the Edict of Milan of 313 is the usual mark of its end. It was the last and most severe persecution of Christians in the empire.',
     references: [
       {
         title: 'Diocletianic Persecution',
@@ -3333,7 +3315,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantine was proclaimed emperor by the army at York in 306 and won the West at the Milvian Bridge in 312, after a vision of the cross, by his own account. With Licinius he granted Christians freedom of worship in 313, made himself sole emperor in 324, called the Council of Nicaea in 325 and founded Constantinople as a new capital in 330. His law of 321 made the venerable day of the sun a day of rest for the courts and towns. He was baptized on his deathbed in 337.',
+      'Constantine was proclaimed emperor by his army at York in 306, invaded Italy in 312 and defeated Maxentius at the Milvian Bridge; Eusebius tells that he had seen a cross of light in the heavens, above the sun. In 324 he became sole emperor and wrote letters urging his subjects to become Christians. In 321 he made Sunday, by law, a day of rest for all citizens. He was baptized just before his death in 337.',
     references: [
       {
         title: 'Constantine the Great',
@@ -3404,17 +3386,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'After the abdication of Diocletian the empire was shared among several rulers; by 311 Constantine held the West, Licinius the Balkans and Maximin Daia the East. Constantine became sole ruler in 324, and at his death in 337 the empire was divided among his three sons. Commentators who read "the third part" of the trumpets as the Roman world built on these threefold divisions.',
+      "In 308 Galerius gave Licinius the rank of Augustus, with the Balkan provinces; Constantine's victory over Maxentius in 312 left him the west, and Licinius had the east after the death of Maximinus Daza. In 324 Constantine defeated Licinius and joined the two halves of the empire under himself alone. In 337 his three surviving sons were declared emperors together.",
     references: [
       {
         title: 'Licinius',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Licinius',
-        read: '2026-12-21',
-        note: 'Backs the context of The empire divided in three, 311 AD–340 AD.',
-      },
-      {
-        title: 'Maximinus II',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Maximinus_II',
         read: '2026-12-21',
         note: 'Backs the context of The empire divided in three, 311 AD–340 AD.',
       },
@@ -3450,14 +3426,8 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ulfilas was a bishop of Gothic and Cappadocian descent consecrated about 341 to preach among the Goths north of the Danube. He invented an alphabet for Gothic and translated the Bible into it, the oldest book in a Germanic language. He taught the Arian view of Christ, and through him the Goths and their neighbours became Arian Christians.',
+      'Ulfilas, of Cappadocian descent, became bishop of the Gothic Christians in 341 and worked among the Goths north of the Danube. He is credited with the Gothic alphabet and made the first translation of the Bible into a Germanic language. He taught an Arian form of Christianity, which he carried to the Visigoths.',
     references: [
-      {
-        title: 'Wulfila',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Wulfila',
-        read: '2026-12-21',
-        note: 'Backs the context of Ulfilas, c. 311 AD–383 AD.',
-      },
       {
         title: 'Ulfilas',
         source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Ulfilas',
@@ -3544,7 +3514,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Before his battle with his rival Maxentius at the Milvian Bridge outside Rome on 28 October 312, Constantine is said to have seen a cross of light or a dream bidding him conquer by the sign of Christ. He won, and from then on favored the Christian church, granting freedom of worship in 313, gifts to the bishops and laws on its behalf. He kept the pagan title of chief priest and was baptized only on his deathbed in 337; his turning made Christianity the religion of the empire's rulers.",
+      'Constantine beat Maxentius at the Milvian Bridge on 28 October 312, and the Christian writers Eusebius and Lactantius make the battle the start of his conversion. The next year he and Licinius issued the Edict of Milan, which gave Christianity recognition and toleration in the Roman empire. He was baptized at Nicomedia when deathly ill; his victory had cleared the way for Christianity to become the leading religion of the empire.',
     references: [
       {
         title: 'Battle of the Milvian Bridge',
@@ -3596,7 +3566,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In 313 Constantine and Licinius, meeting at Milan, agreed to grant Christians and all others freedom to follow the religion each chose, and to return confiscated church property. The agreement, known as the edict of Milan, ended the persecution of the church throughout the empire. It followed Constantine's victory at the Milvian Bridge in October 312.",
+      'In 313 Constantine and Licinius issued the Edict of Milan, which recognized and tolerated Christianity; the earlier edict of Galerius had not given Christians back their confiscated property. It allowed religious freedom more broadly within the empire. In October of the year before, Constantine had defeated Maxentius at the Milvian Bridge.',
     references: [
       {
         title: 'Edict of Milan',
@@ -3794,17 +3764,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Arius, a priest of Alexandria, taught from about 318 that the Son of God was created by the Father and not of the same eternal being. The Council of Nicaea condemned him in 325, but his teaching was favored by several emperors and spread to the Goths through the missionary Ulfilas. The Goths, Vandals, Burgundians and Lombards who took the western provinces were Arians, divided by faith from their Catholic subjects. The Catholic Franks' victories and conversions such as the Visigoths' in 589 ended Arianism as a power.",
+      'Arius, a Christian priest of Alexandria, taught that the Father and the Son did not always exist together from eternity. The Council of Nicaea condemned him in 325, but Ulfilas taught his doctrine to the Goths, and two emperors, Constantius II and Valens, held to it or near it. It spread from the Goths to other Germanic peoples, the Vandals, Lombards and Burgundians. The rulers of Visigothic Spain were Arian until 589.',
     references: [
       {
         title: 'Arianism',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Arianism',
-        read: '2026-12-21',
-        note: 'Backs the context of Arius and Arianism, c. 318 AD–589 AD.',
-      },
-      {
-        title: 'Arius',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Arius',
         read: '2026-12-21',
         note: 'Backs the context of Arius and Arianism, c. 318 AD–589 AD.',
       },
@@ -3844,23 +3808,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On 7 March 321 Constantine ordered that on the venerable day of the sun judges and city people and all crafts should rest, though country people might freely work their fields. The law does not name Christ, and Constantine still honored the sun god, but it made the first day of the week the empire's day of rest. Later laws of Christian emperors and church councils, such as Laodicea about 364, added to the obligation.",
+      'On 7 March 321 Constantine made Sunday, by decree, the Roman day of rest. The words of the law call it the venerable day of the sun. In 363 the Council of Laodicea forbade Christians to keep the Jewish Sabbath and urged them to work on Saturday and rest on Sunday.',
     references: [
-      {
-        title: 'Constantine the Great and Christianity',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Constantine_the_Great_and_Christianity',
-        read: '2026-12-21',
-        note: "Backs the context of Constantine's Sunday law, 321 AD.",
-      },
       {
         title: 'Sunday',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Sunday',
-        read: '2026-12-21',
-        note: "Backs the context of Constantine's Sunday law, 321 AD.",
-      },
-      {
-        title: 'Sunday day of week',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/topic/Sunday-day-of-week',
         read: '2026-12-21',
         note: "Backs the context of Constantine's Sunday law, 321 AD.",
       },
@@ -3946,7 +3898,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The first general council of the church met at Nicaea in Asia Minor in 325, called by the emperor Constantine to settle the dispute raised by Arius. About three hundred bishops attended; they condemned Arius and adopted a creed declaring the Son of one substance with the Father, and fixed a common reckoning for Easter. Arius and the bishops who would not sign were banished to Illyria, though the struggle over his teaching went on for the rest of the century.',
+      'The emperor Constantine called the bishops of the church to a council at Nicaea, which sat from May to the end of July 325. It judged the teaching of Arius a heresy and wrote a creed in which the Son is of one substance with the Father. Arius, Theonas and Secundus would not sign it, and were put out of the church and exiled to Illyria.',
     references: [
       {
         title: 'First Council of Nicaea',
@@ -5121,7 +5073,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantinople was founded by Constantine on the site of Byzantium on the Bosporus and dedicated in 330 as the new capital of the Roman empire. For over a thousand years it was the capital of the eastern Roman, or Byzantine, empire and the largest and richest Christian city, defended by its land and sea walls. The Crusaders sacked it in 1204, and the Ottoman Turks took it in 1453 and made it their capital, Istanbul, which it remained until 1923.',
+      'Constantinople, once Byzantium, became the capital of the Byzantine empire in 330 under Constantine the Great. In the late empire it was the largest and richest city of the eastern Mediterranean, and for nine centuries the capital of Christian civilization. Latin Crusaders sacked it in 1204, the Ottomans conquered it on 29 May 1453, and as Istanbul it was their capital until the Republic of Turkey moved the seat to Ankara in 1923.',
     references: [
       {
         title: 'Constantinople',
@@ -5173,7 +5125,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Rouran, whom Gibbon calls the Geougen, were a nomad confederation that ruled the Mongolian steppe from the late fourth century. Their leader Shelun, Gibbon's Toulun, took the title of khagan about 402, the first known use of the title. Their power drove other peoples westward, and when the Turks overthrew them in 552-555, some fled west and may have been the Avars who reached Europe.",
+      'The Rouran were one of the nomad peoples of the Mongolian steppe who raided the northern borders of China. Their rulers bore the title khagan, taken over from the Xianbei; Shelun was the first of them. The Turks defeated them when they were at the peak of their might; some scholars hold that they then fled west and became the Avars, which many others contest.',
     references: [
       {
         title: 'Rouran Khaganate',
@@ -5347,7 +5299,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 11 May 330 Constantine dedicated his new city on the Bosporus as the capital of the empire, moving the court and building a senate house there. Rome kept its senate and the bishop of Rome his see, but the emperors no longer lived there. Writers on prophecy took the move as the step that left the city of Rome to the bishops, and the empire divided into East and West after 395.',
+      'On 11 May 330 Constantine dedicated the city he had founded in 324, and it was named Constantinopolis, the city of Constantine. The new city raised the prestige of its own bishop, later the Ecumenical Patriarch, and stood beside Rome as a center of Christianity. It was the capital of the Byzantine empire from 395 to 1204 and from 1261 to 1453.',
     references: [
       {
         title: 'Constantinople',
@@ -5388,7 +5340,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The church at Rome was keeping 25 December as the birth of Christ by 336, a date that fell near the Roman winter feasts of the Saturnalia and of the Unconquered Sun. Holly, mistletoe, candles and feasting came into Christmas from Roman and northern European winter customs, Easter eggs from spring customs of northern Europe, and Halloween's games from the Celtic feast of Samhain joined to All Hallows' Eve. The Scottish minister Alexander Hislop's The Two Babylons of 1858 argued that such customs came down from the religion of ancient Babylon, a claim widely repeated by Protestant writers though historians do not accept its chain of descent.",
+      'Rome kept the birth of Christ on 25 December by 336, the day of a Roman winter solstice feast and near the Saturnalia, the feast of Saturn that began on 17 December. Mistletoe came into Christmas from Celtic winter custom and Advent candles recall the torches of the Romans, while many customs of Halloween are thought to come from the Celtic feast of Samhain. The Two Babylons, by the Scottish theologian Alexander Hislop, began as a pamphlet of 1853.',
     references: [
       {
         title: 'Christmas',
@@ -5445,7 +5397,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On Constantine's death in 337 his three sons divided the empire. Constantine II was killed fighting his brother Constans in 340, and Constans was overthrown by the usurper Magnentius in 350, leaving Constantius II sole emperor from 353 to 361. Constantius favoured the Arian party, exiling Athanasius and pressing councils to adopt creeds that avoided the Nicene term. He died marching against his cousin Julian.",
+      "On 9 September 337, after Constantine's death, his sons Constantine II, Constantius II and Constans were proclaimed augusti and shared out the empire. Constantine II was killed in battle by the forces of Constans in 340, the usurper Magnentius overthrew Constans in 350, and Constantius beat Magnentius for good in 353. Constantius was at odds with Constans, who stood by the Nicene faith and Athanasius; he himself came to prefer a creed between the Nicene one and Arianism. He died on 3 November 361.",
     references: [
       {
         title: 'Constantius II',
@@ -5766,7 +5718,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Between the late fourth and the late fifth century the western Roman empire was overrun by Germanic and other peoples who set up their own kingdoms on its soil. Writers on prophecy have listed ten such kingdoms to match the ten horns and toes, the lists varying; Smith follows a list of Huns, Ostrogoths, Visigoths, Franks, Vandals, Suevi, Burgundians, Heruli, Anglo-Saxons and Lombards, placing the division between 351 and 483. Historians date the main settlements from the Gothic crossing of the Danube in 376 to the end of the western emperors in 476. From these kingdoms grew the nations of western Europe.',
+      'The fall of the Western Roman empire left Germanic peoples in control of most of its lands. Among them were the Visigoths and Ostrogoths, the Vandals, the Anglo-Saxons, the Lombards, the Suebi, the Burgundians, the Alemanni and the Franks. The Goths crossed the Danube in 376, and the Vandals, Alans and Suebi crossed the Rhine in 406; the western empire ended in 476. The large migrations of the age settled its former territories with tribes and set up post-Roman kingdoms there.',
     references: [
       {
         title: 'Migration Period',
@@ -5828,7 +5780,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Flavius Stilicho, a general of Vandal descent, governed the western empire for the boy emperor Honorius after 395. He fought Alaric to a standstill at Pollentia in 402 and Verona in 403, and destroyed Radagaisus's horde at Faesulae in 406. Suspected of plotting with Alaric, he was executed at Honorius's order in 408, leaving Italy without a defender.",
+      'Flavius Stilicho, half Roman and half Vandal by birth, was made guardian of the young Honorius by the last emperor of a united Rome in 395, and was regent for him. He met the Goths of Alaric at Pollentia in 402 and beat off an Ostrogothic invasion of Italy in 406. In 408, when his army was disaffected, Honorius put him in prison at Ravenna and had him beheaded on 22 August.',
     references: [
       {
         title: 'Stilicho',
@@ -5868,7 +5820,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Julian, nephew of Constantine, was raised a Christian but turned to the old gods. Proclaimed emperor by his troops in Gaul in 360, he became sole ruler in 361 and tried to restore pagan worship, removing Christian privileges and even planning to rebuild the Jewish temple at Jerusalem. He was killed on campaign against Persia in 363, and the attempt to revive paganism died with him.',
+      'Julian, a nephew of Constantine the Great, was brought up in the Christian faith. He became sole emperor at the end of 361, announced publicly that he had turned to paganism, and is remembered as Julian the Apostate. He was fatally wounded in 363 on a campaign against Persia, which cut short his attempt to revive paganism.',
     references: [
       {
         title: 'Julian (emperor)',
@@ -6210,7 +6162,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Alaric was the leader, and from 395 the king, of the Visigoths. After the death of Theodosius he ravaged Greece in 395-396 and twice invaded Italy, in 401-403 and from 408, held back for a time by the general Stilicho. When the emperor Honorius, safe in Ravenna, would not grant his demands, he besieged Rome three times and on 24 August 410 his Goths entered and sacked it for three days. He died later that year in southern Italy and was buried, legend says, under the bed of the river Busento.',
+      'Alaric was chief of the Visigoths from 395, or their king, as modern writers have it. In 401 he invaded Italy, but the Roman general Flavius Stilicho defeated him at Pollentia in April 402 and forced him to leave the peninsula. On 24 August 410 his forces began a sack of Rome that lasted three days, while the emperor Honorius was safe in Ravenna. He soon took ill and died at Consentia in Bruttium; legend says he was buried under the bed of the river Busento.',
     references: [
       {
         title: 'Alaric I',
@@ -6500,7 +6452,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Huns were nomadic horsemen from the steppes of Central Asia who appeared north of the Black Sea about 370, crushing the Alans and Ostrogoths and driving the Visigoths into the Roman empire. Under Attila in the 440s they ruled a great empire from the Rhine to the steppe, plundering the Balkans, Gaul and Italy. After Attila's death in 453 their subject peoples rose against his sons and the Hunnic empire broke up within a few years.",
+      'The Huns were a nomadic people from beyond the Volga who came into southeastern Europe about 370, and beat first the Alans, then most of the eastern and western Goths, many of whom fled into the Roman empire. Attila widened their empire with invasions of the southern Balkans, Greece, Gaul and Italy. After he died in 453 the Hunnic empire faced a struggle for power with its Germanic vassals.',
     references: [
       {
         title: 'Huns',
@@ -6665,7 +6617,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Ostrogoths, the eastern Goths, lived north of the Black Sea until the Huns subdued them in the 370s. After Attila's empire fell they settled in the Balkans, and in 488 their king Theodoric, sent by the eastern emperor Zeno, invaded Italy and overthrew Odoacer. Theodoric's Arian kingdom of Italy flourished, but under Justinian the general Belisarius took Rome in 536, beat off their siege of it in 538, and by 553 the Ostrogothic kingdom was destroyed.",
+      'The Ostrogoths are believed to have been among the first Goths whom the Huns subdued. Their history as a people of their own begins after the death of Attila in 453; settled in the Balkans, they set out in 488 under Theodoric the Great, by commission of the emperor Zeno, and took Italy from Odoacer. Theodoric, an Arian, allowed freedom of religion; under King Vitiges they besieged the general Belisarius in Rome in the Gothic War, a siege which ended in March 538.',
     references: [
       {
         title: 'Ostrogoths',
@@ -6705,7 +6657,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Epiphanius of Salamis, writing about 375, describes the Collyridians, a group of women who offered cakes to the Virgin Mary as a goddess, which he condemned. He is almost the only source for them, and many scholars doubt that such a sect ever existed. The Council of Ephesus in 431 named Mary Theotokos, bearer of God.',
+      'The Collyridians were an ancient group said to have worshipped Mary as a goddess; Epiphanius of Salamis claimed that they offered her baked cakes, and the name comes from the Greek for such a cake. He is the only source for the sect, and some have seen in that a reason to doubt that it ever existed. In 431 the Council of Ephesus declared Mary Theotokos, God-bearer or Mother of God.',
     references: [
       {
         title: 'Collyridianism',
@@ -6791,7 +6743,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Visigoths, the western Goths, crossed the Danube into the Roman empire fleeing the Huns in 376 and destroyed a Roman army at Adrianople in 378. Under Alaric they sacked Rome in 410, and then settled in southern Gaul with their capital at Toulouse. Driven out of Gaul by the Franks in 507, they ruled Spain from Toledo, became Catholic in 589, and fell to the Muslim invasion of 711.',
+      'The Visigoths were settled farmers in Dacia when the Huns drove them over the Danube into the Roman empire in 376; ill-treated there, they revolted and beat the emperor Valens at Adrianople in 378. Under Alaric they sacked Rome in 410, and in 418 they were settled in southern Gaul with Toulouse as their capital. The Franks under Clovis defeated them at Vouillé in 507; they then ruled in Spain from Toledo until the Muslims overcame them in 711.',
     references: [
       {
         title: 'Visigoths',
@@ -6936,7 +6888,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Theodosius I, emperor from 379, settled the Goths within the empire after Adrianople and made Nicene Christianity the state religion, banning pagan sacrifice in 391-392. He was the last emperor to rule both halves of the empire. At his death in Milan in January 395 it was divided between his young sons, Arcadius in the East at Constantinople and Honorius in the West, and was never again united.',
+      'Theodosius I was made emperor of the East in 379, after Valens fell in battle with the Goths at Adrianople. A supporter of the Nicene Creed, he sought to bring the empire to one faith and closed many pagan temples; he was the last emperor to rule the whole of it. When he died in 395 the empire was split, and his sons Arcadius and Honorius ruled the East and the West.',
     references: [
       {
         title: 'Theodosius I',
@@ -6997,7 +6949,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Vulgate is the Latin translation of the Bible made chiefly by Jerome, who began revising the Gospels at the request of Pope Damasus in 382 and then translated most of the Old Testament from Hebrew. It slowly replaced the older Latin versions and became the standard Bible of the western church in the Middle Ages. The Council of Trent declared it authentic in 1546.',
+      'The Vulgate is a Latin Bible, largely the work of Jerome, whom Pope Damasus I commissioned in 382 to revise the old Latin Gospels, and it is usually counted the first Latin Old Testament made directly from the Hebrew. The Western Church took it up little by little as its Bible. In 1546 the Council of Trent made it the one Latin authority for the Bible.',
     references: [
       {
         title: 'Vulgate',
@@ -7043,7 +6995,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Boniface, Roman count of Africa, was a leading general of the western empire under the regent Galla Placidia. Tradition, followed by Procopius and Gibbon, says that, deceived by his rival Aetius into thinking himself condemned, he invited the Vandals into Africa in 429, though modern historians doubt the story. He fought Genseric unsuccessfully, returned to Italy, and died in 432 of a wound from a battle with Aetius.',
+      'Count Boniface was a Roman general and governor of the diocese of Africa, one of the rivals for power under the regent Galla Placidia. Some sources say that he invited the Vandals to Africa, though in recent years this has been doubted. He led his forces against Aetius at the battle of Rimini in 432, and died that year.',
     references: [
       {
         title: 'Bonifacius',
@@ -7054,12 +7006,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
       {
         title: 'Flavius_Aetius',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Flavius_Aetius',
-        read: '2026-12-21',
-        note: 'Backs the context of Count Boniface, c. 390 AD–432 AD.',
-      },
-      {
-        title: 'Procopius',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Procopius',
         read: '2026-12-21',
         note: 'Backs the context of Count Boniface, c. 390 AD–432 AD.',
       },
@@ -8296,18 +8242,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'After the death of Theodosius I in 395 the Roman empire was ruled for good by two courts, and the eastern half, governed from Constantinople, outlived the western by nearly a thousand years. Its people called themselves Romans, but its language and church were Greek, so the writers of the 1800s, following Gibbon, called it the Greek or Lower empire; modern historians call it Byzantine. Under Justinian in the 500s it won back Italy and Africa, then lost Syria, Egypt and Africa to the Arabs in the 600s, and most of Asia Minor to the Seljuk Turks after Manzikert in 1071. The Crusaders took Constantinople in 1204, and the restored empire of the Palaeologi shrank to the capital and a few provinces as the Ottomans spread through Anatolia and the Balkans. Its end came when Mehmed II took Constantinople on 29 May 1453.',
+      'After the death of Theodosius I in 395 the Roman empire was divided, and its eastern part, centered on Constantinople, went on as the Byzantine empire. Its people regarded themselves as Romans; early modern scholars gave it many names, among them the Eastern Empire, the Low Empire and the Empire of the Greeks. Justinian I briefly won back much of Italy and the western coast of the Mediterranean, but Syria and Egypt were lost to the Arabs in the 630s and 640s, and the Seljuks won the battle of Manzikert in 1071. The Fourth Crusade sacked Constantinople in 1204 and broke the empire into Greek and Latin states; later the Ottomans subdued Anatolia and, from 1354, spread into Europe. On 29 May 1453 Mehmed II captured the city, and the last emperor, Constantine XI, died in the fighting.',
     references: [
       {
         title: 'Byzantine Empire',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Byzantine_Empire',
-        read: '2026-12-21',
-        note: 'Backs the context of The Greek, or eastern Roman, empire, 395 AD–1453 AD.',
-      },
-      {
-        title:
-          'Edward Gibbon, The History of the Decline and Fall of the Roman Empire, chapters 48 to 68',
-        source: 'https://www.gutenberg.org/ebooks/731',
         read: '2026-12-21',
         note: 'Backs the context of The Greek, or eastern Roman, empire, 395 AD–1453 AD.',
       },
@@ -8748,7 +8687,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Vandals were a Germanic people who crossed the Rhine in 406, passed through Gaul into Spain, and in 429 under Genseric crossed to North Africa. They took Carthage in 439, built a fleet that raided the Mediterranean, and sacked Rome in 455. Being Arians they persecuted the Catholic clergy of Africa. Justinian's general Belisarius destroyed their kingdom in 533-534.",
+      'The Vandals were a Germanic people who crossed the Rhine into Gaul in 406, and in 429, under their king Genseric, left Spain for North Africa. By 439 they had a kingdom in Roman Africa, with Sicily, Corsica, Sardinia, Malta and the Balearic Islands, and in 455 they sacked Rome. They were Arians, and their differences with their Catholic and Donatist subjects caused constant tension. The forces of Justinian I won Africa back in the war of 533 to 534, and their king Gelimer surrendered to Belisarius.',
     references: [
       {
         title: 'Vandals',
@@ -8929,7 +8868,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Ravenna, a city near the Adriatic coast protected by marshes, became the capital of the western Roman empire in 402 when Honorius moved there from Milan. It was later the capital of Odoacer and of Theodoric's Ostrogothic kingdom, and after Justinian's reconquest the seat of the eastern empire's governor, the exarch, until the Lombards took it in 751. Its mosaics of the fifth and sixth centuries survive.",
+      'In 402 the emperor Honorius took up residence in Ravenna, a seaport on the Adriatic, and it became in fact the capital of the Western Roman empire. It was later the capital of the Ostrogothic kingdom of Italy, then the seat of the exarch, the Byzantine governor of Italy, until it fell to the Lombards about 751. It has early Christian and Byzantine mosaics.',
     references: [
       {
         title: 'Ravenna',
@@ -9025,7 +8964,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Radagaisus, a pagan Gothic king, invaded Italy late in 405 with a great host of Goths and other peoples from beyond the Danube and besieged Florence. Stilicho surrounded his army on the hills of Faesulae in 406, starved it into surrender, and had him executed; thousands of his followers were sold as slaves. The next winter Vandals, Alans and Suevi crossed the frozen Rhine into Gaul.',
+      'Radagaisus was a Gothic king who led an invasion of Italy late in 405, and his forces attacked Florence. Stilicho overcame him at Faesulae in August 406 and he was executed; so many of his followers were sold as slaves that the market broke down for a time. The Vandals, Alans and Suevi were in Gaul between their crossing of the Rhine and their invasion of Spain in 409.',
     references: [
       {
         title: 'Radagaisus',
@@ -9143,7 +9082,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Burgundians were an east Germanic people who settled on the middle Rhine around Worms about 411; the Huns, in Roman service, crushed them there in 437, an event remembered in the Nibelungen legend. The survivors were resettled in Sapaudia (Savoy) and built a kingdom along the Rhone around Lyon and Geneva, which issued a notable law code. The Franks conquered it in 534, and its name lives on in Burgundy.',
+      'The Burgundians were a Germanic people whom the Romans allowed to settle on the west bank of the Rhine, probably near Worms; led by Gundahar, they were slaughtered by the Romans and Huns in 436. In 443 the empire settled Burgundians in Sapaudia, by Lake Geneva; they later moved their capital from Geneva to Lyon, and the law code of the Burgundians is linked with their king Gundobad. Their kingdom was joined to the Frankish empire in 534, and Burgundy has its name from them.',
     references: [
       {
         title: 'Burgundians',
@@ -9236,7 +9175,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Suevi or Suebi were Germanic peoples who crossed the Rhine with the Vandals and Alans in 406 and settled in the northwest of Spain, in Galicia, where they founded a kingdom in 409. It was the first barbarian kingdom in the West to strike its own coins and, for a time, to become Catholic. The Visigoths conquered it in 585.',
+      'The Suevi or Suebi were Germanic peoples who crossed the Rhine with the Vandals and Alans about the end of 405 and set up a kingdom in Gallaecia, in the northwest of the Iberian Peninsula, about 409. Their king Rechiar, who came to the throne in 448, was the first Germanic king of the Nicene faith and the first to mint coins in his own name. The kingdom kept its independence until the Visigoths annexed it in 585.',
     references: [
       {
         title: 'Suebi',
@@ -9317,7 +9256,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On the last day of 406, by the traditional date, a great mass of Vandals, Alans and Suevi crossed the Rhine near Mainz into Gaul, which the Roman frontier armies, stripped to defend Italy, could not hold. They ravaged Gaul for three years and in 409 passed into Spain. The crossing began the permanent settlement of barbarian peoples in the western provinces.',
+      'On 31 December 406, by the traditional date, a mixed host of Vandals, Alans and Suebi crossed the Rhine into Gaul, when the garrisons of that frontier had been weakened or withdrawn to protect Italy. In September or October 409, says the bishop Hydatius, they crossed into Spain. It is argued that they came less in flight from the Huns than to plunder and settle in Gaul.',
     references: [
       {
         title: 'Crossing of the Rhine',
@@ -9351,7 +9290,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantine III was a common soldier whom the army in Britain declared emperor in 407. He crossed at once to Gaul with the field army of Britain to meet the Germanic invaders who had passed the Rhine, and set up his capital at Arles. He gained control over Gaul and Spain, and was recognised as co-emperor from 409 until 411.',
+      'Constantine III was a common soldier who was declared emperor in Roman Britain in 407. He crossed at once to Gaul with the mobile troops of Britain to face the Germanic invaders who had passed the Rhine, and set up his capital at Arles. He held Gaul and Hispania, and was recognised as co-emperor from 409 until 411.',
     references: [
       {
         title: 'Constantine III (Western Roman emperor)',
@@ -9421,7 +9360,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Theodosius II became eastern Roman emperor as a child in 408 and reigned forty-two years, guided by his sister Pulcheria and his ministers. In his reign the great land walls of Constantinople were built, the Theodosian Code of laws was issued in 438, and tribute was paid to Attila to keep the Huns from the city. He died after a riding accident in 450.',
+      'Theodosius II became sole emperor of the eastern half of the Roman empire on 1 May 408, a boy of seven; Pulcheria was his sister. In his reign the Theodosian walls of Constantinople were built and the Theodosian Code was published, in 438, and the payment to the Huns was doubled as Attila and Bleda rose to power. He died on 28 July 450 of a fall from his horse.',
     references: [
       {
         title: 'Theodosius II',
@@ -9460,7 +9399,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Priscus Attalus was a Roman senator and prefect of Rome who was twice proclaimed emperor of the West against Honorius, in 409 and again in 414. Both times the Visigoths raised him, first under Alaric and then under Athaulf. Alaric put him down again when he sought terms with the court at Ravenna, and Athaulf's people left him behind when they withdrew into Spain. He was then captured and shown at Rome.",
+      "Priscus Attalus was a Roman senator and prefect of Rome who was twice proclaimed emperor of the West against Honorius, in 409 and again in 414. Both times the Visigoths raised him, first under Alaric and then under Athaulf. Alaric put him down again when he sought terms with the court at Ravenna, and Athaulf's people left him behind when they withdrew into Spain. He died after 416.",
     references: [
       {
         title: 'Priscus Attalus',
@@ -9499,7 +9438,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Ataulf, Alaric's brother-in-law, succeeded him as king of the Visigoths in 410 and led them out of Italy into Gaul in 412. In 414 at Narbonne he married Galla Placidia, the emperor Honorius's sister, taken captive at Rome, and he is reported to have wished to restore the Roman name with Gothic strength. He was murdered at Barcelona in 415; his successors settled the Visigoths in southern Gaul and Spain as federates of the empire.",
+      'Ataulf succeeded Alaric as king of the Visigoths, who went from Italy to Gaul in 412. On 1 January 414 he married Galla Placidia, the captive half-sister of the emperor Honorius, at Narbonne. He was killed in Hispania in 415; he had been in alliance with Honorius against two rival emperors in Gaul.',
     references: [
       {
         title: 'Ataulf',
@@ -9618,17 +9557,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 24 August 410 the Visigoths of Alaric entered Rome through the Salarian Gate and plundered the city for three days, the first time in eight hundred years it had fallen to a foreign enemy. Churches were mostly spared, but the shock throughout the Roman world was immense; Jerome wept in Bethlehem, and Augustine began The City of God in answer to pagans who blamed the Christians. The emperor Honorius stayed safe behind the marshes of Ravenna throughout.',
+      'On 24 August 410 the Visigoths led by Alaric entered Rome through the Salarian Gate and pillaged it for three days. It was the first time in almost 800 years that the city had fallen to a foreign enemy, and the shock was great; Jerome lamented it in Bethlehem, and Augustine wrote The City of God in defense of Christianity. Honorius had moved the western capital to Ravenna, which its swamps made easier to defend.',
     references: [
       {
         title: 'Sack of Rome (410)',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Sack_of_Rome_(410)',
-        read: '2026-12-21',
-        note: 'Backs the context of The sack of Rome by the Goths, 410 AD.',
-      },
-      {
-        title: 'Sack of Rome (410 CE)',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/event/Sack-of-Rome-410',
         read: '2026-12-21',
         note: 'Backs the context of The sack of Rome by the Goths, 410 AD.',
       },
@@ -9684,7 +9617,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Valentinian III became western emperor as a boy in 425, his mother Galla Placidia ruling for him and his general Aetius holding the empire together. In his reign the Vandals took Africa and Attila invaded Gaul and Italy. In 454 he murdered Aetius with his own hand, and the next year he was killed by Aetius's followers; within weeks Genseric sacked Rome.",
+      "Valentinian III, the son of Galla Placidia and Constantius III, was Roman emperor in the West from 425 to 455. In his reign the Vandals took Carthage, in 439, and Attila invaded Italy, in 452. He murdered Aetius on 21 September 454 and was killed in turn by men of that general's bodyguard; a few days later Genseric's Vandals captured Rome and sacked it for two weeks.",
     references: [
       {
         title: 'Valentinian III',
@@ -10060,7 +9993,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Genseric, king of the Vandals from 428, led his people from Spain across to Africa in 429, took Carthage in 439 and built a sea power that ruled the western Mediterranean, taking Sicily, Sardinia, Corsica and the Balearics. In 455 he sacked Rome. He defeated the great fleets sent against him in 460 and 468, persecuted the Catholics as an Arian, and died, still undefeated, in 477.',
+      'Genseric was king of the Vandals and Alans from 428 to 477; in May 429 he crossed the Straits of Gibraltar with his whole people, and in October 439 he took Carthage. In 455 he sacked Rome and seized the Balearic Islands, Sardinia, Corsica and Malta, and his fleet came to control much of the western Mediterranean. He beat back the great attempts to recover North Africa made by Majorian in 460 and Basiliscus in 468.',
     references: [
       {
         title: 'Gaiseric',
@@ -10120,7 +10053,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The fifth-century church split over how Christ's divine and human natures are joined. The Council of Ephesus in 431 condemned Nestorius, patriarch of Constantinople, and his followers formed the Church of the East in Persia. The Council of Chalcedon in 451 defined two natures in one person, which the Monophysites, strong in Egypt, Syria and Armenia, rejected. The emperors' efforts to force agreement alienated these provinces, which some historians count among the reasons they fell so quickly to the Arabs in the 630s and 640s.",
+      'Nestorianism is the name for teachings that dwell on two natures in Christ, the human and the divine. The Council of Ephesus condemned Nestorius, patriarch of Constantinople, in 431, and the Church of the East is sometimes known as the Nestorian Church. The Council of Chalcedon in 451 defined that Jesus is one person with two natures, and the Oriental Orthodox refuse its decrees. These divisions weakened the eastern provinces of the Byzantine empire and made the later Sasanian and Arab invasions easier.',
     references: [
       {
         title: 'Nestorianism',
@@ -10652,20 +10585,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Attila ruled the Huns from 434, alone from 445 after killing his brother Bleda, over an empire of many peoples north of the Danube. He ravaged the Balkans and forced heavy tribute from the eastern emperors, invaded Gaul in 451 and was checked at the Catalaunian Plains, then in 452 invaded Italy, destroying Aquileia, before turning back after meeting Pope Leo I. He died in 453 on his wedding night, of a burst blood vessel, and his empire fell apart.',
+      'Attila ruled the Huns from 434 or 435, together with his brother Bleda until Bleda died in 445. In 450 he announced that he would attack the Visigoths of Toulouse; he fought at the Catalaunian Plains, and in 452 he invaded and ravaged Italy, besieged Aquileia, and met Pope Leo I, a meeting told of in legend. He died early in 453, and after a revolt led by his adviser Ardaric the Hunnic empire quickly collapsed.',
     references: [
       {
         title: 'Attila',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Attila',
         read: '2026-12-21',
         note: 'Backs the context of Attila, 434 AD–453 AD.',
-      },
-      {
-        title: 'Attila',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Attila-king-of-the-Huns',
-        read: '2026-12-21',
-        note: 'Backs the context of Attila, 434 AD–453 AD, but for what it says of 451 and 452, which the part read does not give.',
       },
     ],
     differs: [
@@ -13038,7 +12964,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The papacy is the office and government of the bishop of Rome as head of the Catholic Church. From Leo I in the 440s the popes claimed authority over the whole church as successors of Peter; as the western empire fell they became the chief power in Rome, and from 756 they ruled the Papal States in central Italy. At its medieval height under Gregory VII and Innocent III the papacy claimed authority over kings. The Reformation took much of northern Europe from it, the French Revolution's armies took the pope prisoner in 1798, and in 1870 the kingdom of Italy took Rome and ended the popes' temporal rule.",
+      'The papacy is the office of the pope, the bishop of Rome and head of the Catholic Church. The title of pope was kept in the West for the bishop of Rome from the time of Leo I (440-461), and from 756 to 1870 the popes ruled the Papal States in Italy. The popes contended with the emperors, above all under Gregory VII and Alexander III, and in 1207 Innocent III laid England under interdict until King John made his kingdom a fief of the pope. The French Revolution touched the papal lands and the church, and in 1870 Italy annexed the Papal States.',
     references: [
       {
         title: 'Papacy',
@@ -13090,7 +13016,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In 441-442 and again in 447 Attila's Huns invaded the eastern empire's Balkan provinces, destroying cities along the Danube and through Thrace, and in 447, after an earthquake had thrown down part of the walls of Constantinople, they reached the outskirts of the capital, which the prefect hastily rebuilt. The emperor Theodosius II bought peace with a large payment and a yearly tribute of over two thousand pounds of gold, and gave up a strip of land south of the Danube. The Balkan provinces were left wasted, and Attila turned west to Gaul in 451.",
+      "Attila and Bleda invaded the Balkans in 441, and in 447 Attila again rode south into the Eastern Roman empire; the Huns destroyed a Roman army outside Constantinople, but the city's double walls stopped them. The peace of 448 laid on the empire a yearly tribute of 2,100 pounds of gold and the loss of a strip of land south of the Danube. The Huns had gone through the Balkans unopposed as far as Thermopylae; in 450 Attila turned to plans against the Visigoths of Toulouse.",
     references: [
       {
         title: 'Attila',
@@ -13150,7 +13076,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Angles, Saxons and Jutes were Germanic peoples from northern Germany and Denmark who settled in Britain from the middle of the fifth century, after the Roman legions had left. They drove the Britons west and set up kingdoms such as Kent, Wessex, Mercia and Northumbria, which were converted to Christianity from 597. Unified into England in the tenth century, their rule ended with the Norman conquest of 1066.',
+      'The Saxons, Angles and Jutes came to Britain from what are now northern Germany and Jutland in Denmark. The Saxons settled in Wessex, Sussex and Essex; Mercia, Kent and Northumbria had their own forms of Old English, and Christian missionaries came to Kent in 597. The Anglo-Saxon period began about 450 and ended with the Norman Conquest in 1066.',
     references: [
       {
         title: 'Anglo-Saxons',
@@ -13199,7 +13125,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Justa Grata Honoria, sister of the western emperor Valentinian III, was disgraced for an affair and betrothed against her will to a senator. In 450 she sent her ring to Attila asking for his help, and he claimed her as his bride with half the western empire as dowry, a pretext for his invasions of Gaul and Italy. She was never handed over, and her fate after 450 is unknown.',
+      'Justa Grata Honoria, sister of the emperor Valentinian III, was to be betrothed by force to a Roman senator. In 450 she sent her ring to Attila with a plea for help, and he asked for half of the western empire as her dowry. In 452 he invaded Italy to renew his claim to her.',
     references: [
       {
         title: 'Justa Grata Honoria',
@@ -13285,7 +13211,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In June 451, in Champagne in Gaul, the Roman general Aetius with the Visigoths under Theodoric I and other allies fought Attila's army in one of the bloodiest battles of the age. The Visigothic king was killed, but Attila was held and withdrew from Gaul. Aetius, the last great general of the West, was murdered by Valentinian III in 454.",
+      'On 20 June 451, on the Catalaunian Plains in Gaul, the Roman general Flavius Aetius and the Visigothic king Theodoric I fought side by side against the Huns under Attila. The battle checked the advance of the Huns in Europe, though some consider that Attila was already on his way out of Gaul. It has been argued that it led to the downfall of Valentinian III, by way of the murder of Aetius.',
     references: [
       {
         title: 'Battle of the Catalaunian Plains',
@@ -13324,7 +13250,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Council of Chalcedon, near Constantinople, met in 451 under the emperor Marcian and defined that Christ is one person in two natures, divine and human, following the Tome of Pope Leo I. It also gave the see of Constantinople rank next to Rome. The Monophysite churches of Egypt and Syria rejected it, a division that weakened the empire before the Arab conquests.',
+      'The Council of Chalcedon met in 451 under the emperor Marcian; the Tome of Pope Leo I had set out that there are two distinct natures in Christ, against the doctrine that he had only one. In a canon whose validity is disputed it also raised the see of Constantinople to the second place after the bishop of Rome. The churches of Alexandria and Antioch were split over it, and the divisions weakened the eastern provinces before the Sasanian and Arab invasions.',
     references: [
       {
         title: 'Council of Chalcedon',
@@ -13430,17 +13356,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In 452 Attila crossed the Alps into Italy, besieged and destroyed Aquileia, whose people fled to the lagoons where Venice would rise, and took Milan and Pavia. An embassy including Pope Leo I met him by the Mincio, and he withdrew, his army weakened by famine and disease. Later tradition made Leo's persuasion the cause.",
+      'In 452 Attila came back to claim Honoria as his bride and ravaged Italy, and people who fled his attacks to islands in the lagoon began what would become Venice. He halted at the River Po, where disease and starvation may have taken hold in his camp; Pope Leo I met him at the Mincio, near Mantua, and obtained his promise to withdraw. The meeting of Leo and Attila passed into legend.',
     references: [
       {
         title: 'Attila',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Attila',
-        read: '2026-12-21',
-        note: 'Backs the context of Attila invades Italy, 452 AD.',
-      },
-      {
-        title: 'Aquileia',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Aquileia',
         read: '2026-12-21',
         note: 'Backs the context of Attila invades Italy, 452 AD.',
       },
@@ -13486,7 +13406,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'After the murder of Valentinian III in 455, Genseric sailed to Rome, and on 2 June his Vandals entered the city unopposed. Pope Leo I persuaded him to spare the people from slaughter and burning, but for fourteen days the Vandals plundered it thoroughly, carrying off treasures, among them those Titus had taken from Jerusalem, and thousands of captives, including the empress Eudoxia and her daughters. From this sack the word vandalism was later coined.',
+      "Valentinian III was murdered on 16 March 455, and in that year the Vandals under their king Genseric sacked Rome. Pope Leo I persuaded him to spare those who did not resist and to keep the buildings from fire, but he carried off slaves and treasure, with the menorah of the Second Temple, and took Eudoxia and her daughters captive. The word vandalism comes from the Vandals' name.",
     references: [
       {
         title: 'Sack of Rome (455)',
@@ -13547,17 +13467,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ricimer, a general of Suevic and Visigothic royal blood, was the real master of the western empire from 456 to his death in 472. Unable as a barbarian and an Arian to take the throne himself, he made and unmade emperors: he deposed Avitus, raised and then killed Majorian, set up Libius Severus, accepted Anthemius sent from Constantinople, and in 472 besieged Rome, killed Anthemius and made Olybrius emperor. He died a few weeks later, and the West had only four years more of emperors.',
+      'Ricimer, a general of Suevic and Visigothic descent, ruled what was left of the Western Roman empire from 456, after he defeated Avitus, to his death in 472. As a Germanic tribesman and an Arian he could not take the throne himself; he chose Libius Severus as emperor, and besieged Anthemius in Rome. He died on 19 August 472, six weeks after he put Anthemius down.',
     references: [
       {
         title: 'Ricimer',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Ricimer',
-        read: '2026-12-21',
-        note: 'Backs the context of Ricimer and the last western emperors, 456 AD–472 AD.',
-      },
-      {
-        title: 'Anthemius',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Anthemius',
         read: '2026-12-21',
         note: 'Backs the context of Ricimer and the last western emperors, 456 AD–472 AD.',
       },
@@ -13710,7 +13624,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Two great efforts were made to break the Vandal hold on the sea. The western emperor Majorian gathered a fleet in Spain in 460, but Genseric's agents burned or seized it in the harbor of Cartagena. In 468 the eastern emperor Leo I sent an immense fleet under Basiliscus, at a cost that emptied his treasury, but Genseric's fireships destroyed it off Cape Bon. The Vandals kept Africa and the islands until Justinian.",
+      'The Vandals under Genseric had set up their kingdom in Africa by 435. They bribed traitors and destroyed the fleet that the western emperor Majorian had gathered in 460 against them, in the battle of Cartagena, and he went back to Italy. In 468 Basiliscus led a joint expedition of the western and eastern empires against Carthage; near Cape Bon, with the wind in their favor, the Vandals threw his fleet into disorder with fireships.',
     references: [
       {
         title: 'Majorian',
@@ -13797,7 +13711,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Zeno was an Isaurian general who became eastern Roman emperor in 474, was driven out by a revolt and returned in 476. In that year Odoacer, having deposed the last western emperor, sent him the imperial regalia. To rid the Balkans of the Ostrogoths, Zeno sent Theodoric to take Italy from Odoacer in 488. His edict of union, the Henotikon of 482, tried to reconcile the parties over Christ's natures and led to a schism with Rome.",
+      'Zeno was emperor of the Roman East from 474 to 475 and again from 476 to 491. In his time Odoacer deposed the last western emperor, Romulus Augustulus, and sent the imperial regalia to Constantinople. He made a lasting peace with Theodoric by sending him to Italy, where Theodoric defeated Odoacer and set up the Ostrogothic kingdom. His Henotikon, or Act of Union, of 482 tried to mediate between the Chalcedonian and Miaphysite views of the nature of Christ.',
     references: [
       {
         title: 'Zeno (emperor)',
@@ -13961,17 +13875,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Odoacer was a Germanic officer in the Roman army who led the barbarian troops in Italy in revolt in 476. He deposed the boy emperor Romulus Augustulus, sent the imperial regalia to Constantinople and ruled Italy as king, nominally under the eastern emperor; this is the usual date for the end of the western empire. An Arian, he let the Catholic church be but interfered in the papal election of 483. Theodoric the Ostrogoth defeated him and killed him with his own hand at Ravenna in 493.',
+      'Odoacer, an officer of the Roman army, led a revolt of Herulian, Rugian and Scirian troops, who proclaimed him king on 23 August 476. He deposed the child emperor Romulus Augustulus on 4 September and ruled Italy until 493, though he styled himself a client of the eastern emperor Zeno. He was an Arian Christian. Zeno promised Italy to Theodoric the Great if he would remove Odoacer; in February 493 the two agreed to rule Ravenna together, and Theodoric then killed him.',
     references: [
       {
         title: 'Odoacer',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Odoacer',
-        read: '2026-12-21',
-        note: 'Backs the context of Odoacer, 476 AD–493 AD.',
-      },
-      {
-        title: 'Pope_Felix_III',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Pope_Felix_III',
         read: '2026-12-21',
         note: 'Backs the context of Odoacer, 476 AD–493 AD.',
       },
@@ -14561,7 +14469,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 475 the general Orestes set his young son Romulus on the western throne, nicknamed Augustulus, the little Augustus. In 476 the barbarian troops in Italy, refused a third of the land, rose under Odoacer, killed Orestes, and on 4 September 476 deposed Romulus, sending him to live in Campania. Odoacer sent the imperial insignia to Constantinople; no emperor reigned in the West after him, and the date is taken as the end of the western Roman empire.',
+      'Romulus, nicknamed Augustulus, reigned from 31 October 475 as the last Roman emperor of the West; his father Orestes set him on the throne while he was still a minor, and he was little more than a figurehead. In 476 the barbarian allies in Italy asked for land and Orestes refused it; on 4 September Odoacer deposed Romulus and proclaimed himself ruler of Italy, and Romulus went to Campania. Odoacer sent the imperial insignia to Constantinople, and by convention the Western Roman empire is held to have ended that day.',
     references: [
       {
         title: 'Fall of the Western Roman Empire',

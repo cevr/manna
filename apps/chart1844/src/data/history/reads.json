@@ -1,14 +1,5 @@
 [
   {
-    "address": "https://en.wikipedia.org/wiki/%C3%88re_des_attentats",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/%C3%88re_des_attentats",
-    "title": "Ère des attentats - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake",
@@ -85,15 +76,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Achaemenid_Empire",
     "title": "Achaemenid Empire - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Adams_Power_Plant_Transformer_House",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Adams_Power_Plant_Transformer_House",
-    "title": "Adams Power Plant Transformer House - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -369,28 +351,10 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Anthemius",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Anthemius",
-    "title": "Anthemius - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Anthony_of_Saxony",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Anthony,_King_of_Saxony",
     "title": "Anthony, King of Saxony - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Anti-Socialist_Laws",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Anti-Socialist_Laws",
-    "title": "Anti-Socialist Laws - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -432,28 +396,10 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Antiochus_XIII_Asiaticus",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Antiochus_XIII_Asiaticus",
-    "title": "Antiochus XIII Asiaticus - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Antipater_the_Idumaean",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Antipater_the_Idumaean",
     "title": "Antipater the Idumaean - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Aquileia",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Aquileia",
-    "title": "Aquileia - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -490,24 +436,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Aristotle",
     "title": "Aristotle - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Arius",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Arius",
-    "title": "Arius - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Armstrong_gun",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Armstrong_gun",
-    "title": "Armstrong gun - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -720,15 +648,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Battle_of_Ankara",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Battle_of_Ankara",
-    "title": "Battle of Ankara - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Battle_of_Bapheus",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Battle_of_Bapheus",
@@ -742,15 +661,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Battle_of_Cape_Bon_(468)",
     "title": "Battle of Cape Bon (468) - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Battle_of_Chaeronea_(338_BC)",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Battle_of_Chaeronea_(338_BC)",
-    "title": "Battle of Chaeronea (338 BC) - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -819,15 +729,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Battle_of_Manzikert",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Battle_of_Manzikert",
-    "title": "Battle of Manzikert - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Battle_of_Munda",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Battle_of_Munda",
@@ -841,15 +742,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Battle_of_Nahavand",
     "title": "Battle of Nahavand - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Battle_of_Navarino",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Battle_of_Navarino",
-    "title": "Battle of Navarino - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -958,15 +850,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Battle_of_Uhud",
     "title": "Battle of Uhud - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Battle_of_Varna",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Battle_of_Varna",
-    "title": "Battle of Varna - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -1161,15 +1044,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/British_Empire",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/British_Empire",
-    "title": "British Empire - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/British_and_Foreign_Bible_Society",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/British_and_Foreign_Bible_Society",
@@ -1192,15 +1066,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Burgundians",
     "title": "Burgundians - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Buyid_dynasty",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Buyid_dynasty",
-    "title": "Buyid dynasty - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -1377,15 +1242,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Christianity_in_the_United_States",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Christianity_in_the_United_States",
-    "title": "Christianity in the United States - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Christmas",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Christmas",
@@ -1494,15 +1350,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Concordat_of_1801",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Concordat_of_1801",
-    "title": "Concordat of 1801 - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Congress_of_Berlin",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Congress_of_Berlin",
@@ -1543,15 +1390,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Constantine_the_Great",
     "title": "Constantine the Great - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Constantine_the_Great_and_Christianity",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Constantine_the_Great_and_Christianity",
-    "title": "Constantine the Great and Christianity - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -1890,15 +1728,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Drake_Well",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Drake_Well",
-    "title": "Drake Well - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Duchy_of_Bavaria",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Duchy_of_Bavaria",
@@ -1980,28 +1809,10 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Edict_of_Worms",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Diet_of_Worms#Edict_of_Worms",
-    "title": "Diet of Worms - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Edirne",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Edirne",
     "title": "Edirne - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Edmunds_Act",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Edmunds_Act",
-    "title": "Edmunds Act - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -2178,15 +1989,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Fenian_Brotherhood",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Fenian_Brotherhood",
-    "title": "Fenian Brotherhood - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Fernando_%C3%81lvarez_de_Toledo,_3rd_Duke_of_Alba",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Fernando_%C3%81lvarez_de_Toledo,_3rd_Duke_of_Alba",
@@ -2254,15 +2056,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/First_Vatican_Council",
     "title": "First Vatican Council - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Five_Good_Emperors",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty#The_Five_Good_Emperors",
-    "title": "Nerva–Antonine dynasty - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -2502,15 +2295,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/German_Empire",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/German_Empire",
-    "title": "German Empire - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Germanicus",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Germanicus",
@@ -2619,15 +2403,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Great_Meteor_Storm_of_1833",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Leonids#1800s",
-    "title": "Leonids - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Great_Trek",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Great_Trek",
@@ -2731,15 +2506,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Heraclius",
     "title": "Heraclius - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Herbert_Spencer",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Herbert_Spencer",
-    "title": "Herbert Spencer - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -3114,15 +2880,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Jerome_of_Prague",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Jerome_of_Prague",
-    "title": "Jerome of Prague - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Johann_Tetzel",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Johann_Tetzel",
@@ -3190,15 +2947,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/John_Rogers_(clergyman_and_martyr)",
     "title": "John Rogers (clergyman and martyr) - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/John_Tyndall",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/John_Tyndall",
-    "title": "John Tyndall - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -3447,15 +3195,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Liberty_(Adventist_magazine)",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Review_and_Herald_Publishing_Association",
-    "title": "Review and Herald Publishing Association - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Library_of_Alexandria",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Library_of_Alexandria",
@@ -3537,15 +3276,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Louis-Alexandre_Berthier",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Louis-Alexandre_Berthier",
-    "title": "Louis-Alexandre Berthier - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Louis_XIV",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Louis_XIV",
@@ -3559,15 +3289,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
     "title": "Louisiana Purchase - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Maccabean_Revolt",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Maccabean_Revolt",
-    "title": "Maccabean Revolt - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -3690,24 +3411,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Maximian",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Maximian",
-    "title": "Maximian - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Maximinus_II",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Maximinus_Daza",
-    "title": "Maximinus Daza - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Mayflower",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Mayflower",
@@ -3739,15 +3442,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Mendicant_orders",
     "title": "Mendicant orders - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Menelaus_(High_Priest)",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Menelaus_(High_Priest)",
-    "title": "Menelaus (High Priest) - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -4068,15 +3762,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Nero_Claudius_Drusus",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Nero_Claudius_Drusus",
-    "title": "Nero Claudius Drusus - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty",
@@ -4189,15 +3874,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Odoacer",
     "title": "Odoacer - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Ohio_River",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Ohio_River",
-    "title": "Ohio River - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -4324,15 +4000,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Oxford_Martyrs",
     "title": "Oxford Martyrs - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Pacific_Press_Publishing_Association",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Pacific_Press_Publishing_Association",
-    "title": "Pacific Press Publishing Association - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -4720,15 +4387,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Priscus_Attalus",
     "title": "Priscus Attalus - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Procopius",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Procopius",
-    "title": "Procopius - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -5139,15 +4797,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/SS_Great_Britain",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/SS_Great_Britain",
-    "title": "SS Great Britain - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Sabbatarianism",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Sabbatarianism",
@@ -5233,15 +4882,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Scopas_of_Aetolia",
     "title": "Scopas of Aetolia - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Second_Great_Awakening",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Second_Great_Awakening",
-    "title": "Second Great Awakening - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -5418,15 +5058,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Siege_of_Baghdad_(1258)",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Siege_of_Baghdad",
-    "title": "Siege of Baghdad - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Siege_of_Banu_Qurayza",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Siege_of_Banu_Qurayza",
@@ -5436,28 +5067,10 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Siege_of_Belgrade_(1456)",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Siege_of_Belgrade_(1456)",
-    "title": "Siege of Belgrade (1456) - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Siege_of_Constantinople_(1422)",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Siege_of_Constantinople_(1422)",
     "title": "Siege of Constantinople (1422) - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Siege_of_Constantinople_(674%E2%80%93678)",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Siege_of_Constantinople_(674%E2%80%93678)",
-    "title": "Siege of Constantinople (674–678) - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -5652,15 +5265,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway",
-    "title": "Stockton and Darlington Railway - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Suebi",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Suebi",
@@ -5809,15 +5413,6 @@
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Third_Crusade",
     "title": "Third Crusade - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://en.wikipedia.org/wiki/Third_Syrian_War",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Syrian_Wars#Third_Syrian_War_(246–241_BC)",
-    "title": "Syrian Wars - Wikipedia",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -6264,15 +5859,6 @@
     "by": "script"
   },
   {
-    "address": "https://en.wikipedia.org/wiki/Wulfila",
-    "status": 200,
-    "final": "https://en.wikipedia.org/wiki/Ulfilas",
-    "title": "Ulfilas - Wikipedia",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://en.wikipedia.org/wiki/Xerxes_I",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Xerxes_I",
@@ -6318,15 +5904,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/biography/Abu-Bakr",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Abu-Bakr",
-    "title": "Abu Bakr | Biography & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Alaric",
     "status": 200,
     "final": "https://www.britannica.com/biography/Alaric",
@@ -6354,15 +5931,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/biography/Antiochus-I-Soter",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Antiochus-I-Soter",
-    "title": "Antiochus I Soter | Seleucid King & Founder of Antioch | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Antiochus-III-the-Great",
     "status": 200,
     "final": "https://www.britannica.com/biography/Antiochus-III-the-Great",
@@ -6372,28 +5940,10 @@
     "by": "browser"
   },
   {
-    "address": "https://www.britannica.com/biography/Antiochus-IV-Epiphanes",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Antiochus-IV-Epiphanes",
-    "title": "Antiochus IV Epiphanes | Biography, Reign, Jerusalem, Revolt, & Death | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Artaxerxes-II",
     "status": 200,
     "final": "https://www.britannica.com/biography/Artaxerxes-II",
     "title": "Artaxerxes II | King of Persia & Great Reformer | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Attila-king-of-the-Huns",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Attila-king-of-the-Huns",
-    "title": "Attila | Biography, King, Battles, Death, & Facts | Britannica",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "browser"
@@ -6660,15 +6210,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/biography/John-Wycliffe",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/John-Wycliffe",
-    "title": "John Wycliffe | Biography, Bible, Beliefs, Reformation, Legacy, Death, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Julian-Roman-emperor",
     "status": 200,
     "final": "https://www.britannica.com/biography/Julian-Roman-emperor",
@@ -6676,15 +6217,6 @@
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Julius-Caesar-Roman-ruler",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Julius-Caesar-Roman-ruler",
-    "title": "Julius Caesar | Conquests, Death, Assassination, Cleopatra, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
   },
   {
     "address": "https://www.britannica.com/biography/Justinian-I",
@@ -6714,15 +6246,6 @@
     "by": "browser"
   },
   {
-    "address": "https://www.britannica.com/biography/Lady-Jane-Grey",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Lady-Jane-Grey",
-    "title": "Lady Jane Grey | Biography, Facts, Family Tree, & Execution | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Lajos-Kossuth",
     "status": 200,
     "final": "https://www.britannica.com/biography/Lajos-Kossuth",
@@ -6739,15 +6262,6 @@
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Louis-XIV-king-of-France",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Louis-XIV-king-of-France",
-    "title": "Louis XIV | Facts, Biography, Children, & Death | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
   },
   {
     "address": "https://www.britannica.com/biography/Mark-Antony-Roman-triumvir",
@@ -6777,24 +6291,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/biography/Muhammad",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Muhammad",
-    "title": "Muhammad | Biography, History, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Nabonidus",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Nabonidus",
-    "title": "Nabonidus | Babylonian Ruler, Last King | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Nabopolassar",
     "status": 200,
     "final": "https://www.britannica.com/biography/Nabopolassar",
@@ -6820,24 +6316,6 @@
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Nebuchadnezzar-II",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Nebuchadnezzar-II",
-    "title": "Nebuchadnezzar II | Biography, Accomplishments, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Necho-II",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Necho-II",
-    "title": "Necho II | Pharaoh, Sais, Assyrian War | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
   },
   {
     "address": "https://www.britannica.com/biography/Origen",
@@ -6867,24 +6345,6 @@
     "by": "browser"
   },
   {
-    "address": "https://www.britannica.com/biography/Ptolemy-I-Soter",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Ptolemy-I-Soter",
-    "title": "Ptolemy I Soter | Macedonian King of Egypt, Wife, Alexander the Great, & Satrap | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Saint-Nicholas-I",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Saint-Nicholas-I",
-    "title": "Saint Nicholas I | Pope, Defender of Papal Authority | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/biography/Seleucus-I-Nicator",
     "status": 200,
     "final": "https://www.britannica.com/biography/Seleucus-I-Nicator",
@@ -6901,15 +6361,6 @@
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/biography/Suleyman-the-Magnificent",
-    "status": 200,
-    "final": "https://www.britannica.com/biography/Suleyman-the-Magnificent",
-    "title": "Suleyman the Magnificent | Biography, Facts, Empire, Accomplishments, & History | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
   },
   {
     "address": "https://www.britannica.com/biography/Theodoric-king-of-Italy",
@@ -7092,24 +6543,6 @@
     "by": "browser"
   },
   {
-    "address": "https://www.britannica.com/event/French-Revolution",
-    "status": 200,
-    "final": "https://www.britannica.com/event/French-Revolution",
-    "title": "French Revolution | History, Summary, Timeline, Causes, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/event/Greco-Persian-Wars",
-    "status": 200,
-    "final": "https://www.britannica.com/event/Greco-Persian-Wars",
-    "title": "Greco-Persian Wars | Definition, Battles, Summary, Facts, Effects, & History | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://www.britannica.com/event/Iconoclastic-Controversy",
     "status": 200,
     "final": "https://www.britannica.com/event/Iconoclastic-Controversy",
@@ -7117,15 +6550,6 @@
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "browser"
-  },
-  {
-    "address": "https://www.britannica.com/event/Lisbon-earthquake-of-1755",
-    "status": 200,
-    "final": "https://www.britannica.com/event/Lisbon-earthquake-of-1755",
-    "title": "Lisbon earthquake of 1755 | Great Lisbon Quake, Tsunami & Fire | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
   },
   {
     "address": "https://www.britannica.com/event/Massacre-of-Saint-Bartholomews-Day",
@@ -7164,15 +6588,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/event/Sack-of-Rome-410",
-    "status": 200,
-    "final": "https://www.britannica.com/event/Sack-of-Rome-410",
-    "title": "Sack of Rome (410 CE) | Significance, Visigoths, & Description | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/event/Siege-of-Jerusalem-70",
     "status": 200,
     "final": "https://www.britannica.com/event/Siege-of-Jerusalem-70",
@@ -7191,15 +6606,6 @@
     "by": "browser"
   },
   {
-    "address": "https://www.britannica.com/place/Bactria",
-    "status": 200,
-    "final": "https://www.britannica.com/place/Bactria",
-    "title": "Bactria | Map, History, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/place/Carthage-ancient-city-Tunisia",
     "status": 200,
     "final": "https://www.britannica.com/place/Carthage-ancient-city-Tunisia",
@@ -7213,15 +6619,6 @@
     "status": 200,
     "final": "https://www.britannica.com/place/Edirne",
     "title": "Edirne | Turkey, Map, & Population | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
-    "address": "https://www.britannica.com/place/Exarchate-of-Ravenna",
-    "status": 200,
-    "final": "https://www.britannica.com/place/Exarchate-of-Ravenna",
-    "title": "Exarchate of Ravenna | ancient province, Italy | Britannica",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "browser"
@@ -7281,24 +6678,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/place/Roman-Empire",
-    "status": 200,
-    "final": "https://www.britannica.com/place/Roman-Empire",
-    "title": "Roman Empire | Definition, History, Time Period, Map, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/place/Russia",
-    "status": 200,
-    "final": "https://www.britannica.com/place/Russia",
-    "title": "Russia | History, Flag, Population, Map, President, & Facts | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "browser"
-  },
-  {
     "address": "https://www.britannica.com/place/Seleucid-Empire",
     "status": 200,
     "final": "https://www.britannica.com/place/Seleucid-Empire",
@@ -7339,15 +6718,6 @@
     "status": 200,
     "final": "https://www.britannica.com/topic/Arianism",
     "title": "Arianism | Definition, History, Christology, & Controversy | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
-    "address": "https://www.britannica.com/topic/Arthurian-legend",
-    "status": 200,
-    "final": "https://www.britannica.com/topic/Arthurian-legend",
-    "title": "Arthurian legend | Definition, Summary, Characters, Books, & Facts | Britannica",
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "script"
@@ -7461,15 +6831,6 @@
     "by": "script"
   },
   {
-    "address": "https://www.britannica.com/topic/Sunday-day-of-week",
-    "status": 200,
-    "final": "https://www.britannica.com/topic/Sunday-day-of-week",
-    "title": "Sunday | Rest, Worship, Reflection | Britannica",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
-  },
-  {
     "address": "https://www.britannica.com/topic/Umayyad-dynasty-Islamic-history",
     "status": 200,
     "final": "https://www.britannica.com/topic/Umayyad-dynasty-Islamic-history",
@@ -7522,15 +6883,6 @@
     "disambiguation": false,
     "read": "2026-12-21",
     "by": "browser"
-  },
-  {
-    "address": "https://www.gutenberg.org/ebooks/731",
-    "status": 200,
-    "final": "https://www.gutenberg.org/ebooks/731",
-    "title": "History of the Decline and Fall of the Roman Empire — Volume 1 by Edward Gibbon | Project Gutenberg",
-    "disambiguation": false,
-    "read": "2026-12-21",
-    "by": "script"
   },
   {
     "address": "https://www.mentalfloss.com/history/strange-dark-days-in-history",

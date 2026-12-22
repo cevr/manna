@@ -27,7 +27,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In 1517 the Dominican friar Johann Tetzel was preaching an indulgence near Saxony to raise money for rebuilding St Peter's in Rome. On 31 October Martin Luther, professor at Wittenberg, sent his Ninety-five Theses against the abuse of indulgences to the archbishop of Mainz, and by tradition posted them on the church door. Printed and spread across Germany within weeks, they began the Reformation; Luther's prince, Elector Frederick the Wise of Saxony, protected him.",
+      "The Dominican friar Johann Tetzel was commissioned to preach an indulgence in 1517, which was to pay for the rebuilding of St. Peter's in Rome, and many people from Wittenberg went to nearby cities to buy it. On 31 October Martin Luther sent a letter to the archbishop of Mainz, under whose authority it was sold, and by tradition posted his theses on the church door at Wittenberg. His Ninety-five Theses were a list of propositions for a debate among scholars.",
     references: [
       {
         title: 'Ninety-five Theses',
@@ -401,7 +401,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Reformation began when Martin Luther challenged the sale of indulgences in 1517 and spread through Germany, Switzerland under Zwingli and Calvin, Scandinavia, England and Scotland. It taught salvation by faith and the authority of Scripture over the pope, and broke the unity of western Christendom. Rome answered with the Council of Trent and the Counter-Reformation, and the wars of religion that followed ended with the Peace of Westphalia in 1648.',
+      "The Reformation is commonly said to have begun on 31 October 1517 with Martin Luther's Ninety-five Theses on indulgences and papal power; other branches of it go back to Huldrych Zwingli and John Calvin. It took Scripture alone as its authority and taught justification by faith, and it divided Western Christendom between Roman Catholicism and the new Protestant churches. The Catholic answer was the Counter-Reformation, with the Council of Trent; one end proposed for the Reformation is the Peace of Westphalia of 1648.",
     references: [
       {
         title: 'Reformation',
@@ -441,7 +441,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Charles V of Habsburg inherited Spain with its American empire, the Netherlands, Austria and much of Italy, and was elected Holy Roman Emperor in 1519. He sought to hold all of this as one Catholic empire, fighting France for Italy and the Turks in the east, and faced Luther at the Diet of Worms in 1521. Unable to crush the Protestant princes, he accepted the Peace of Augsburg in 1555 and abdicated in 1556, dividing his lands between his son Philip II and his brother Ferdinand.',
+      'Charles V was Holy Roman emperor from 1519 to 1556 and inherited lands from Spain, the Netherlands and Austria to Naples and Spanish America. In 1521 he called Martin Luther to the Diet of Worms, and much of his reign went to wars with France. He conceded the Peace of Augsburg, and by his abdications in 1556 divided his lands between his son Philip II of Spain and his brother Ferdinand.',
     references: [
       {
         title: 'Charles V, Holy Roman Emperor',
@@ -482,7 +482,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Hernán Cortés was the Spanish conquistador whose expedition brought down the Aztec Empire. He had gone from Spain to Hispaniola and then to Cuba, and in 1519 was chosen captain of the third expedition to the mainland, which he partly paid for himself. Through him large parts of what is now Mexico came under the king of Castile.',
+      'Hernán Cortés was the Spanish conquistador whose expedition brought down the Aztec empire. In 1511 he took part in the conquest of Cuba, and in 1519 he was chosen to lead the third expedition to the mainland, which he partly paid for. Through him large parts of what is now Mexico came under the king of Castile.',
     references: [
       {
         title: 'Hernán Cortés',
@@ -517,18 +517,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Suleiman I, called in the West the Magnificent and by the Turks the Lawgiver, was the tenth Ottoman sultan and ruled from 1520 to 1566, the longest reign of the dynasty. He took Belgrade in 1521 and Rhodes in 1522, broke the Hungarian kingdom at Mohács in 1526 and besieged Vienna in 1529, and his fleets under Barbarossa held much of the Mediterranean. He also took Baghdad and Iraq from Persia and gave the empire a body of law. Gibbon, whom Keith quotes, counts the line of able sultans from Othman down to his death in 1566, after which the empire's slow decline was usually dated.",
+      'Suleiman I, known as the Magnificent in the West and as the Lawgiver to his own subjects, was Ottoman sultan from 1520 to 1566. He took Belgrade in 1521 and Rhodes in 1522, broke the strength of Hungary at Mohács in 1526 and laid siege to Vienna in 1529, and made Barbarossa commander of his navy. The Ottomans also won most of Iraq from the Persians, with Baghdad. The time after his death is held by most scholars to have been one of crisis and adaptation rather than simple decline.',
     references: [
       {
         title: 'Suleiman the Magnificent',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Suleiman_the_Magnificent',
-        read: '2026-12-21',
-        note: 'Backs the context of Suleiman the Magnificent, 1520 AD–1566 AD.',
-      },
-      {
-        title: 'Suleyman the Magnificent',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Suleyman-the-Magnificent',
         read: '2026-12-21',
         note: 'Backs the context of Suleiman the Magnificent, 1520 AD–1566 AD.',
       },
@@ -559,17 +552,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "At the imperial diet held at Worms in April 1521 Luther, summoned before the young emperor Charles V, refused to recant his writings unless convinced by Scripture and plain reason. The emperor's Edict of Worms, issued in May, declared him an outlaw and banned his books, but it could not be enforced in most of Germany. In the Netherlands, Charles's own lands, a series of edicts against heresy followed, under which many Protestants were executed.",
+      'Luther was summoned to the diet of Worms, held in 1521 under the emperor Charles V, to renounce or affirm his views, and from 16 to 18 April he defended them and would not recant. The Edict of Worms of 25 May declared him a heretic and an enemy of the state, but because of public support for him and the shelter of certain princes it was never enforced in Germany. In the Netherlands under the Habsburgs it was at first enforced against his most active supporters.',
     references: [
       {
         title: 'Diet of Worms',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Diet_of_Worms',
-        read: '2026-12-21',
-        note: 'Backs the context of Diet and Edict of Worms, 1521 AD.',
-      },
-      {
-        title: 'Edict of Worms',
-        source: 'Wikipedia, https://en.wikipedia.org/wiki/Edict_of_Worms',
         read: '2026-12-21',
         note: 'Backs the context of Diet and Edict of Worms, 1521 AD.',
       },
@@ -599,7 +586,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Francisco Pizarro was the Spanish conquistador who brought down the Inca Empire. He had crossed the Isthmus of Panama with Balboa, and after two failed voyages to Peru he won leave from the crown of Castile in 1529 to conquer it. He found Peru in civil war, founded San Miguel de Piura and captured the emperor Atahualpa at Cajamarca.',
+      'Francisco Pizarro was the Spanish conquistador who brought down the Inca empire. In 1513 he crossed the Isthmus of Panama with Balboa, and in 1529 the crown of Castile gave him leave to conquer Peru, on his third expedition. He found Peru in civil war, founded San Miguel de Piura and captured the emperor Atahualpa at Cajamarca in November 1532.',
     references: [
       {
         title: 'Francisco Pizarro',
@@ -1055,7 +1042,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The name Protestant comes from the protest of the Lutheran princes at the Diet of Speyer in 1529 against the order to enforce the Edict of Worms. Protestant churches, Lutheran, Reformed, Anglican and later Baptist, Methodist and others, prevailed in northern Germany, Denmark, Norway, Sweden, the Netherlands, Britain and North America. In the nineteenth century the United States was overwhelmingly Protestant, and Protestant missions spread worldwide.',
+      'The first to be called Protestants were six princes of the Holy Roman Empire and the rulers of fourteen imperial cities, who protested against the edict of the Diet of Speyer in 1529. Lutheran churches spread from Germany into Denmark, Norway, Sweden, Finland and Iceland, and Calvinist churches in Germany, Hungary, the Netherlands, Scotland, Switzerland, France and Poland; the Anglican, Methodist and Baptist churches are counted in it too. Protestant missions carried it to Asia, Africa and Latin America.',
     references: [
       {
         title: 'Protestantism',
@@ -1097,7 +1084,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'At the imperial diet held at Speyer in 1526 the German princes were left to order religion in their own lands as each answered to God and the emperor. When the Catholic majority at the second diet of Speyer in 1529 revoked that freedom and forbade further reform, six Lutheran princes, among them Elector John of Saxony and Philip of Hesse, and fourteen imperial cities presented a formal protest on 19 April 1529. From it the followers of the Reformation came to be called Protestants.',
+      'In 1526 the Diet of Speyer had suspended the Edict of Worms and left each prince to hold what belief he could justify before God and his king. On 19 April 1529, at the second diet there, six princes, among them the Elector John of Saxony and Philip of Hesse, and fourteen imperial cities protested against the ban on Luther and his works. They were the first to be called Protestants.',
     references: [
       {
         title: 'Protestation at Speyer',
@@ -1187,7 +1174,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Thomas Bilney, an early Cambridge reformer, was burned in 1531 under Henry VIII. Under Mary I the leaders of the English Reformation died at the stake: John Rogers, editor of the Matthew Bible, was the first in February 1555; Bishop John Hooper at Gloucester; the preacher John Bradford at Smithfield; Bishops Hugh Latimer and Nicholas Ridley together at Oxford in October 1555; and Archbishop Thomas Cranmer, author of the Prayer Book, at Oxford in March 1556. John Foxe's Acts and Monuments of 1563, the Book of Martyrs, told their stories for generations of English readers.",
+      "Thomas Bilney, an English priest and reformer, died a martyr on 19 August 1531. John Rogers, a translator of the Bible, was executed at Smithfield in February 1555; the bishops Hugh Latimer and Nicholas Ridley and Archbishop Thomas Cranmer were also martyred, and Bishop John Hooper was imprisoned. Their stories were told in John Foxe's Book of Martyrs, or Acts and Monuments, first printed in 1563.",
     references: [
       {
         title: 'Thomas Cranmer',
@@ -1239,7 +1226,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'William of Orange, called the Silent, a great noble of the Netherlands under Philip II of Spain, led the revolt of the Dutch provinces against Spanish rule and the persecution of Protestants from 1568. He became a Calvinist and championed toleration. The northern provinces declared their independence of Philip in 1581, and William was assassinated at Delft in 1584 by a Catholic who sought the reward Philip had offered. The Dutch Republic became a refuge for persecuted believers, among them the English Pilgrims.',
+      "William of Orange, called the Silent, led the Dutch revolt against the Spanish Habsburgs that began the Eighty Years' War, from 1568 to 1648. In 1573 he joined the Calvinist Church. Philip II of Spain declared him an outlaw in 1580 and offered 25,000 crowns for his death, and Balthasar Gérard assassinated him at Delft in 1584. By the peace of 1648 the northern Netherlands became the independent Dutch Republic.",
     references: [
       {
         title: 'William the Silent',
@@ -1284,17 +1271,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Lady Jane Grey, a learned young Protestant and cousin of Edward VI, was proclaimed queen in July 1553 under Edward's will, but Mary Tudor's supporters prevailed within nine days. Jane was imprisoned and, after a rebellion in her favor, beheaded in February 1554 at sixteen. Her story was told by Protestant writers such as John Foxe as that of an innocent martyr.",
+      'Lady Jane Grey, a cousin of Edward VI whom he named in his will as his heir, was proclaimed queen on 10 July 1553, but Mary Tudor took the throne after nine days. Jane was imprisoned in the Tower of London on 19 July and beheaded there on 12 February 1554. Protestants held her a martyr, and John Foxe wrote of her in his Book of Martyrs.',
     references: [
       {
         title: 'Lady Jane Grey',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Lady_Jane_Grey',
-        read: '2026-12-21',
-        note: 'Backs the context of Lady Jane Grey, 1537 AD–1554 AD.',
-      },
-      {
-        title: 'Lady Jane Grey',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/biography/Lady-Jane-Grey',
         read: '2026-12-21',
         note: 'Backs the context of Lady Jane Grey, 1537 AD–1554 AD.',
       },
@@ -1324,7 +1305,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Hernando de Soto was a Spanish explorer who had taken part in the conquest of Peru. From 1539 he led an expedition through what is now the southeastern United States. His company reached and crossed the Mississippi, and he died beside that river in 1542.',
+      'Hernando de Soto was a Spanish explorer who had taken part in the conquests of Central America and Peru. In 1539 he explored what became the southeastern United States. He is the first European documented as having crossed the Mississippi River, and he was buried in it in 1542.',
     references: [
       {
         title: 'Hernando de Soto',
@@ -1397,7 +1378,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Society of Jesus was founded by the Spanish soldier Ignatius of Loyola and approved by Pope Paul III in 1540. Bound by a vow of obedience to the pope, the Jesuits became the chief agents of the Counter-Reformation, through their colleges, missions in Asia and the Americas, and work as confessors to Catholic rulers. Accused of political intrigue, they were expelled from Portugal, France and Spain and suppressed by the pope in 1773, then restored in 1814.',
+      'The Society of Jesus, founded by the Spanish priest Ignatius of Loyola with six companions, was approved by Pope Paul III in 1540. It had a leading part in the Counter-Reformation and sent missions to North America. Portugal, France and Spain had driven the Jesuits out by 1767 and Pope Clement XIV suppressed the order in 1773; it was restored in 1814.',
     references: [
       {
         title: 'Society of Jesus',
@@ -1467,7 +1448,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Edward VI, son of Henry VIII, came to the throne at nine in 1547. Under his regents, and with Archbishop Cranmer, England became Protestant: the Book of Common Prayer was issued in 1549 and 1552 and images removed from churches. He died of illness at fifteen in 1553, and his attempt to leave the crown to Lady Jane Grey failed.',
+      'Edward VI succeeded his father Henry VIII on the throne of England on 28 January 1547, at the age of nine. Archbishop Thomas Cranmer had a strong influence on his Protestantism, and the Book of Common Prayer of 1552 was a decisive move toward Protestant uniformity. He died on 6 July 1553, aged 15, and had passed over his sisters in favor of Lady Jane Grey.',
     references: [
       {
         title: 'Edward VI of England',
@@ -1723,19 +1704,13 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Russia grew from the principality of Moscow, whose rulers took the title of tsar in 1547, into the largest state in the world, stretching to the Pacific. From Peter the Great it was a European power, and from Catherine the Great it pushed south against the Ottoman empire toward the Black Sea, the Balkans and Constantinople, claiming to protect the Orthodox Christians under the sultan. The other powers, chiefly Britain, resisted this drive, the Eastern Question of the nineteenth century.',
+      'Moscow became the leading Russian principality in the fifteenth century under Ivan III; the tsardom lasted from 1547 to 1721, and in the seventeenth century it took Siberia and reached the Pacific. Peter the Great made it an empire and a great power in Europe, and Catherine waged war on the Ottoman empire for land near the Black Sea. In the war of 1828 to 1829 it posed as protector of the Greek Orthodox, and in the late 1870s it fought the Ottomans again in the Balkans.',
     references: [
       {
         title: 'Russian Empire',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Russian_Empire',
         read: '2026-12-21',
         note: 'Backs the context of Russia, 1547 AD–1917 AD.',
-      },
-      {
-        title: 'Russia',
-        source: 'Encyclopaedia Britannica, https://www.britannica.com/place/Russia',
-        read: '2026-12-21',
-        note: 'Backs the context of Russia, 1547 AD–1917 AD, but for what it says of 1547, which the part read does not give.',
       },
     ],
     differs: [],
@@ -1788,7 +1763,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Under Mary I, who restored Catholicism in England after 1553, about 280 Protestants were burned for heresy between 1555 and 1558, many at Smithfield in London. Among them were the bishops Latimer and Ridley and Archbishop Cranmer, burned at Oxford. John Foxe's Book of Martyrs, published in 1563, made their stories known to generations of English readers, and the burnings shaped English Protestant feeling for centuries.",
+      "The Marian martyrs, some fifty Protestants and religious reformers, were executed at Smithfield in the reign of Mary I, from 1553 to 1558. Protestants were also put to death in England under Henry VIII, and in smaller numbers under Edward VI, Elizabeth I and James I. The list of those who suffered is drawn from Foxe's Book of Martyrs.",
     references: [
       {
         title: 'Marian persecutions',
@@ -1831,7 +1806,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The treaties signed at Cateau-Cambrésis in April 1559 ended the long wars between France and Spain over Italy, leaving Spain dominant there. Both kings, Henry II and Philip II, were then free to turn against Protestantism at home, and the treaty was followed by harsher persecution in France and the Netherlands and soon by the French Wars of Religion. Henry II died that July of a wound taken at a tournament held to celebrate the peace.',
+      'The Treaty of Cateau-Cambrésis of April 1559 ended the Italian Wars, which had begun in 1494, between Henry II of France and Philip II of Spain. Philip answered the rise of Calvinism in the Netherlands with repression, which led to war there in 1568, and in France the Wars of Religion broke out in 1562. On 1 July, at a tournament held to celebrate the peace, King Henry was mortally hurt by the splinter of a lance.',
     references: [
       {
         title: 'Peace of Cateau-Cambrésis',
@@ -1865,7 +1840,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Portuguese set up an Inquisition at Goa, their capital in India, in 1560, chiefly against converted Hindus and Jews suspected of keeping their old faith and against Syrian Christians. It held autos-da-fé and was notorious for its prisons; the French physician Charles Dellon described his own imprisonment there in 1687. It was suppressed in 1774, restored, and finally abolished in 1812.',
+      'The Inquisition of Goa, a branch of the Portuguese Inquisition, was set up in India in 1560; it was aimed first at Jews who had been made Christians by force, and later mostly at Hindus. The French physician Charles Dellon was arrested and tortured by it, and published a book on what he had gone through in 1687. It stopped from 1774 to 1778, was set up again, and was finally abolished in 1812.',
     references: [
       {
         title: 'Goa Inquisition',
@@ -1909,7 +1884,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Huguenots were the Protestants of France, Calvinists whose churches grew quickly in the 1550s among nobles and townsmen. From 1562 to 1598 France was torn by the Wars of Religion between them and the Catholic party, with the Massacre of St Bartholomew's Day in 1572 the worst slaughter. The Edict of Nantes in 1598 gave them toleration, but Louis XIV revoked it in 1685, and hundreds of thousands fled abroad.",
+      "The Huguenots were French Protestants who held to the Reformed, or Calvinist, tradition. From 1562 to 1598 they and the Catholics fought the French Wars of Religion, in which came the massacre of St. Bartholomew's Day in 1572. In 1598 Henry IV issued the Edict of Nantes, which granted them substantial rights; Louis XIV revoked it in 1685, and hundreds of thousands of Protestants left the country.",
     references: [
       {
         title: 'Huguenots',
@@ -1955,7 +1930,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Galileo Galilei, professor at Padua, turned the new telescope to the sky in 1609-1610 and found the moons of Jupiter and the phases of Venus, evidence he used for Copernicus's teaching that the earth moves round the sun. In 1616 the church forbade that teaching, and after his Dialogue of 1632 the Roman Inquisition tried him in 1633, forced him to recant and kept him under house arrest at his villa near Florence until his death in 1642. The church lifted its ban on books teaching the earth's motion in 1758 and acknowledged its error over Galileo in 1992.",
+      'In 1610 Galileo Galilei published what he had seen with his telescope, among it the moons of Jupiter, and he observed that Venus showed phases. The Inquisition put an injunction on him in 1616; his Dialogue came out in 1632, and in 1633 the Roman Inquisition tried him and sentenced him to house arrest, and he died on 8 January 1642. In 1758 the Catholic Church dropped its general ban on books that taught that the earth moves, and in 1992 Pope John Paul II acknowledged that the Inquisition had erred.',
     references: [
       {
         title: 'Galileo Galilei',
@@ -2000,7 +1975,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Fernando Álvarez de Toledo, Duke of Alba, was sent by Philip II of Spain in 1567 to put down unrest and Protestantism in the Netherlands. His Council of Troubles, called the Council of Blood, condemned over a thousand people to death and confiscated many estates, and he executed the counts Egmont and Horn. His severity and taxes drove the Dutch into open revolt, and he was recalled in 1573.',
+      'The Duke of Alba, governor-general of the Netherlands under Philip II of Spain, set up a special tribunal there on 9 September 1567 to punish the leaders of the political and religious troubles. This Council of Troubles condemned thousands and came to be known as the Council of Blood, and two heads of the Flemish nobility, the counts of Egmont and Horn, were among those arrested. Alba went back to Spain in 1573.',
     references: [
       {
         title: 'Fernando Álvarez de Toledo, 3rd Duke of Alba',
@@ -2055,7 +2030,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On the night of 23-24 August 1572, during the celebrations in Paris for the marriage of the Protestant Henry of Navarre to the king's sister, the Huguenot leader Admiral Coligny and thousands of Protestants were killed by order of the court of Charles IX and his mother Catherine de' Medici. The killings spread to other cities, with perhaps ten thousand or more dead in France. Pope Gregory XIII had a Te Deum sung and a medal struck in thanks, and the massacre became for Protestants the symbol of papal persecution.",
+      "The massacre of the Huguenots began in Paris in the night of 23 to 24 August 1572, two days after an attempt on the life of their leader, Admiral Gaspard de Coligny, and a few days after the Protestant Henry of Navarre had married the king's sister; it is traditionally laid to Queen Catherine de' Medici. It was a wave of Catholic mob violence against the French Calvinists in the Wars of Religion. Pope Gregory XIII ordered a Te Deum sung in thanksgiving and had a medal struck.",
     references: [
       {
         title: "St. Bartholomew's Day massacre",
@@ -2099,7 +2074,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Jamestown in Virginia, founded in May 1607 by the Virginia Company of London, was the first permanent English settlement in North America. After years of starvation and conflict with the Powhatan peoples, it survived through tobacco growing. The first elected assembly in English America met there in 1619, the year the first enslaved Africans were brought to Virginia.',
+      'Jamestown in Virginia, founded on 14 May 1607 by the Virginia Company of London, was the first permanent English settlement in North America. In its early years it went through starvation, disease and conflicts with the Powhatan tribes. The General Assembly met there in 1619, the first representative assembly in America, and the first Africans came to English North America that year.',
     references: [
       {
         title: 'Jamestown, Virginia',
@@ -2150,7 +2125,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Pilgrims were English Separatists who, persecuted at home, fled to Leiden in Holland in 1609 and in 1620 sailed in the Mayflower to found Plymouth Colony in Massachusetts. They governed themselves under the Mayflower Compact. The Puritans who founded Massachusetts Bay from 1630 followed, seeking to build a commonwealth by their own church order.',
+      'The Pilgrims were English Separatists who had fled persecution in England for Holland, sailed on the Mayflower and founded Plymouth Colony, in what is now Massachusetts; the ship lay in the harbor there through the winter of 1620 to 1621. They signed the Mayflower Compact. The Puritans later set up the Massachusetts Bay Colony, which became the more powerful.',
     references: [
       {
         title: 'Pilgrims (Plymouth Colony)',
@@ -2195,7 +2170,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "John Bunyan was a tinker and Baptist preacher of Bedford in England who, after the restoration of Charles II, was jailed for twelve years from 1660 for preaching without the Church of England's license. In prison and after he wrote Grace Abounding and The Pilgrim's Progress, published in 1678, which became one of the most read books in English. The Pilgrim's Progress was translated into many languages and was for centuries the most widely read English book after the Bible.",
+      "John Bunyan was an English minister and preacher, the tinker of Bedford, who was arrested in 1660, after the Restoration of Charles II, for a religious service not in the form of the Church of England, and spent 12 years in prison. In jail he wrote Grace Abounding and probably began The Pilgrim's Progress, which was published in 1678. The Pilgrim's Progress is held to express the religious outlook of the Puritans better than any other book.",
     references: [
       {
         title: 'John Bunyan',
@@ -2236,7 +2211,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Roger Williams was expelled from the Massachusetts Bay Colony by its Puritan leaders for teaching against enforced conformity in religion. In January 1636 he slipped away in a blizzard and went on foot through deep snow. That year he founded Providence Plantations as a refuge for liberty of conscience, and it became the colony of Rhode Island.',
+      'Roger Williams was expelled from the Massachusetts Bay Colony by its Puritan leaders for his religious views. When the sheriff came for him in January 1636 he had slipped away three days before in a blizzard. That year he founded Providence Plantations as a refuge for liberty of conscience, and it became the colony of Rhode Island.',
     references: [
       {
         title: 'Roger Williams',
@@ -2276,7 +2251,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 1636 the Puritan minister Thomas Hooker led his congregation from Newtown (Cambridge) in Massachusetts through the wilderness to found Hartford on the Connecticut River, wanting a broader suffrage than Massachusetts allowed. In a sermon of 1638 he taught that the foundation of authority is in the free consent of the people, and the Fundamental Orders adopted by the Connecticut towns in 1639 have been called the first written constitution of a self-governing people. Connecticut was later joined with the New Haven colony under a royal charter of 1662.',
+      'Thomas Hooker, a minister who was at odds with the Puritan leaders of Massachusetts and wanted a wider suffrage, went with his company from Newtown through the wilderness to Hartford in 1636 and founded the colony of Connecticut. In a sermon he taught that authority rests on the free consent of the people, and in January 1639 the settlements ratified the Fundamental Orders, which John Fiske called the first written constitution to create a government. In 1662 the colony asked the king for a royal charter, which secured its right to govern itself in the same form.',
     references: [
       {
         title: 'Thomas Hooker',
@@ -2316,7 +2291,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In England the Puritans sought to purify the Church of England of what they saw as the remnants of popery, and many suffered under Archbishop Laud in the 1630s. The civil war between Charles I and Parliament, beginning in 1642, ended in the king's execution in 1649 and a Commonwealth without a king, ruled from 1653 by Oliver Cromwell as Lord Protector, under which Protestant sects had wide toleration though Catholics and the Prayer Book were suppressed. After Cromwell's death the monarchy was restored in 1660 and the Church of England with it, and dissenters were again persecuted.",
+      'The Puritans sought to rid the Church of England of what they held to be Roman Catholic practices. War between Charles I and Parliament broke out in 1642; the king was executed in January 1649, and the Commonwealth followed, which Oliver Cromwell ruled as Lord Protector from December 1653 to his death in 1658. The monarchy was restored in 1660, and after the Act of Uniformity of 1662 almost all the Puritan clergy left the church.',
     references: [
       {
         title: 'Commonwealth of England',
@@ -2362,18 +2337,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Louis XIV, king of France for seventy-two years, made his court at Versailles the model of absolute monarchy. His wars to extend France's borders and to put his grandson on the throne of Spain led the other powers of Europe to unite against him, and they held him back. The France he left was the greatest power in Europe but deep in debt.",
+      'Louis XIV, the Sun King, was king of France from 1643 to 1715, an absolute monarch who ruled a strong centralized state from Versailles. France under him was the leading power in Europe, and most of its wars turned on his aggressiveness. He revoked the Edict of Nantes in 1685, and the War of the Spanish Succession followed the death of Charles II of Spain in 1700.',
     references: [
       {
         title: 'Louis XIV',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Louis_XIV',
-        read: '2026-12-21',
-        note: 'Backs the context of Louis XIV, 1643 AD–1715 AD.',
-      },
-      {
-        title: 'Louis XIV',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/biography/Louis-XIV-king-of-France',
         read: '2026-12-21',
         note: 'Backs the context of Louis XIV, 1643 AD–1715 AD.',
       },
@@ -2418,7 +2386,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Puritan colony of Massachusetts Bay allowed no rival churches. In 1651 the Baptist Obadiah Holmes was publicly whipped in Boston for holding a meeting, and between 1659 and 1661 four Quakers, among them Mary Dyer, were hanged on Boston Common for returning after banishment. King Charles II stopped the executions in 1661.',
+      'The settlement of Boston was founded in 1630 by the Puritans of the Massachusetts Bay Colony. In 1651 the Baptist minister Obadiah Holmes was publicly whipped there, and from 1659 to 1661 Quakers were executed in Massachusetts, among them Mary Dyer on 1 June 1660. In 1661 King Charles II forbade the colony to put anyone to death for being a Quaker.',
     references: [
       {
         title: 'Boston martyrs',
@@ -2458,7 +2426,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Dutch East India Company planted a station at the Cape of Good Hope in 1652, and Dutch and French Huguenot settlers spread inland. Britain took the Cape in 1795 and again in 1806. Many of the Dutch-speaking Boers, resenting British rule and the end of slavery, went north in the Great Trek of the 1830s and founded their own republics, the Transvaal and the Orange Free State. The discovery of diamonds and gold from the 1860s drew in more settlers and sharpened the conflict with Britain.',
+      'The Dutch East India Company had a colony at the Cape of Good Hope from 1652, which drew some French Huguenot settlers. The British colony at the Cape existed from 1795 to 1802 and again from 1806. The Great Trek led to the founding of the Boer republics, among them the Transvaal and the Orange Free State. The discovery of diamonds near Kimberley and gold in the Transvaal brought instability back.',
     references: [
       {
         title: 'Dutch Cape Colony',
@@ -2519,7 +2487,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Peter I of Russia became tsar as a boy in 1682, at first sharing the throne with his half-brother Ivan V under the regency of their sister Sophia; he took power himself in 1689 and ruled alone from Ivan\'s death in 1696 until his own death in 1725. He built a navy, won the Baltic coast from Sweden in the Great Northern War, founded St. Petersburg, took Azov from the Turks for a time, and turned Russia toward the sea and the West. The "last will and testament" that Smith quotes, with its articles telling his heirs to take Constantinople and the Indies and to set the powers of Europe against one another, is a forgery: it first appeared in print in France in 1812, in a book written to support Napoleon\'s war on Russia, and was reprinted through the nineteenth century whenever Russia moved toward Constantinople. Historians agree Peter left no such plan, though Russian rulers from Catherine the Great onward did press south against the Ottoman empire.',
+      "Peter I became tsar of Russia in 1682, at first together with his half-brother Ivan V, who died in 1696, and was the first emperor of Russia from 1721 to his death in 1725. After his victory over Sweden in the Great Northern War Russia took much of the eastern Baltic coast, and he had the Russian Navy founded. He set out to capture the Ottoman fortress of Azov, and his visits to the West persuaded him that its customs were in several ways better than Russia's. The Will of Peter the Great was forged in Paris at Napoleon's command when he invaded Russia in 1812. It claims to hold a plan to subdue Europe.",
     references: [
       {
         title: 'Peter the Great',
@@ -2563,7 +2531,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'An Ottoman army under the grand vizier Kara Mustafa besieged Vienna for two months in 1683. On 12 September a German and Polish army under John III Sobieski, king of Poland, beat it near the city. The war that followed lasted until 1699 and lost the Ottomans most of Hungary, and some historians count the battle as the turning point of their long struggle with the Habsburgs.',
+      'An Ottoman army under the grand vizier Kara Mustafa besieged Vienna for two months in 1683. On 12 September a coalition of Imperial German and Polish forces under King John III Sobieski fought it at Kahlenberg, near the city. The war went on until 1699 and cost the Ottomans most of Hungary, and some historians hold that the battle was the turning point in their wars with the Habsburgs.',
     references: [
       {
         title: 'Battle of Vienna',
@@ -2597,7 +2565,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "James Oglethorpe was a British soldier and member of parliament who founded the colony of Georgia. He had led a parliamentary inquiry into the debtors' prisons, and he hoped to resettle Britain's worthy poor in the New World. The colony was also to stand as a buffer between the Carolinas and Spanish Florida.",
+      "James Oglethorpe was a British army officer and politician who founded the Province of Georgia. He turned to the state of the debtors' prisons in the late 1720s, after a friend died in one, and hoped to resettle Britain's worthy poor in the New World. The new colony was also to be a buffer between the Carolinas and Spanish Florida.",
     references: [
       {
         title: 'James Oglethorpe',
@@ -2681,7 +2649,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Prussia, ruled by the Hohenzollern family from Berlin, became a kingdom in 1701 and a great power under Frederick the Great in the eighteenth century. Defeated by Napoleon in 1806, it rebuilt its army and helped win at Waterloo. Under Bismarck it beat Austria in 1866 and France in 1870-1871 and united Germany into an empire with the Prussian king as emperor.',
+      'From 1701 Prussia was a kingdom under the Hohenzollern dynasty, with Berlin as its capital, and it rose in power above all under Frederick the Great. Its troops under Marshal Blücher had a crucial part in the victory over Napoleon at Waterloo in 1815. It was the force behind the North German Confederation of 1866, and after the war of 1870 to 1871, into which Bismarck had drawn France, that became the German Empire.',
     references: [
       {
         title: 'Kingdom of Prussia',
@@ -2767,7 +2735,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'John Wesley, an Anglican priest, after a conversion experience in 1738 began field preaching across Britain with his brother Charles and George Whitefield, organizing converts into societies. The Methodist movement grew into separate churches, especially in America, where by the 1840s the Methodists were the largest denomination. Wesley also made his own translation of the New Testament with notes in 1755.',
+      'John Wesley, an Anglican clergyman, founded the Methodist movement in the Church of England with his brother Charles; George Whitefield was another of its early leaders. He and his assistant preachers gathered the converts into societies, and after his death Methodism became a church of its own. He wrote Explanatory Notes Upon the New Testament, and in 1784 ordained preachers for America, a large step toward the break with the Church of England.',
     references: [
       {
         title: 'John Wesley',
@@ -2830,7 +2798,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "George Whitefield, a friend of the Wesleys at Oxford, was the great open-air preacher of the eighteenth-century revival in Britain and in the American Great Awakening, crossing the Atlantic many times; he died at Newburyport, Massachusetts, in 1770. John Fletcher, a Swiss-born vicar of Madeley in Shropshire, was Wesley's saintly colleague and defender of his teaching, who died in 1785. Whitefield parted from Wesley over predestination but stayed his friend.",
+      'George Whitefield was an Anglican priest and itinerant preacher, one of the founders of Methodism, who came to North America in 1738 and preached the revivals that became part of the Great Awakening; he died at Newburyport, Massachusetts, on 30 September 1770. John Fletcher, the Swiss-born vicar of Madeley in Shropshire, was the man John Wesley had chosen to lead the Methodists after him, but he died first, in 1785. Whitefield held the doctrine of predestination and disagreed over it with the Wesley brothers.',
     references: [
       {
         title: 'George Whitefield',
@@ -2904,7 +2872,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Thomas Paine, the pamphleteer of the American Revolution, wrote The Age of Reason in 1794-1795 in France, a deist attack on the Bible that was widely read and denounced. A century later Robert Ingersoll, a lawyer and Republican orator, toured America lecturing against the Bible and Christianity, drawing great crowds as "the great agnostic" until his death in 1899. Both were read by Christian writers as signs of the spread of infidelity.',
+      "Thomas Paine, whose pamphlets, above all Common Sense, had stirred the American call for independence, wrote the first part of The Age of Reason, a deist work, in 1793 and 1794. Robert Ingersoll, an American lawyer and orator who lived from 1833 to 1899, was nicknamed the Great Agnostic, and used Paine's work in his lectures. He was called the most noted of American infidels, though he had been brought up in a devout Christian home.",
     references: [
       {
         title: 'Thomas Paine',
@@ -2964,7 +2932,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In eighteenth-century France a circle of writers, the philosophes, attacked the church and the privileges of the old order in the name of reason. Voltaire mocked revealed religion and campaigned against intolerance; Diderot and d'Alembert edited the Encyclopédie from 1751; Rousseau taught the sovereignty of the people and natural religion. Their ideas prepared the minds of the generation that made the Revolution.",
+      'Voltaire was a writer and philosopher of the French Enlightenment who openly criticized intolerance and the established religions. The Encyclopédie was published in France between 1751 and 1772, and Rousseau argued that sovereignty should be in the hands of the people. The faith of the encyclopedians in reason and knowledge helped to shape the questions that the French Revolution took up.',
     references: [
       {
         title: 'Voltaire',
@@ -3096,18 +3064,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On the morning of 1 November 1755, All Saints' Day, a great earthquake centred in the Atlantic southwest of Portugal destroyed most of Lisbon, then one of Europe's richest cities. Fires and a tsunami followed, and between thirty and fifty thousand people died in the city by modern estimates, older accounts giving far more. The shocks and waves were felt through Europe as far as Finland and in North Africa, where thousands died in Morocco, and some sources add Greenland and the Caribbean. The disaster shook Europe's thinking: Voltaire wrote on it, and the Marquis of Pombal rebuilt Lisbon on a new plan.",
+      'On the morning of 1 November 1755, the Feast of All Saints, a great earthquake struck the Iberian Peninsula and Northwest Africa. With the fires and tsunami that followed it almost completely destroyed Lisbon, where an estimated 30,000 to 40,000 people died. Its shocks were felt as far as Finland and in North Africa, and by some sources in Greenland and the Caribbean, and some 10,000 more may have died in Morocco. Voltaire used it in Candide and in a poem on the disaster.',
     references: [
       {
         title: '1755 Lisbon earthquake',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/1755_Lisbon_earthquake',
-        read: '2026-12-21',
-        note: 'Backs the context of The Lisbon earthquake, 1755 AD.',
-      },
-      {
-        title: 'Lisbon earthquake of 1755',
-        source:
-          'Encyclopaedia Britannica, https://www.britannica.com/event/Lisbon-earthquake-of-1755',
         read: '2026-12-21',
         note: 'Backs the context of The Lisbon earthquake, 1755 AD.',
       },
@@ -3138,7 +3099,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Catherine II, empress of Russia from 1762 to 1796, fought two wars with the Ottoman empire. The treaty of Küçük Kaynarca in 1774 gave Russia a foothold on the Black Sea and a claim to protect the sultan\'s Orthodox subjects, and in 1783 she annexed the Crimea. Her "Greek project" dreamed of restoring a Christian empire at Constantinople under her grandson.',
+      'Catherine II, called the Great, was empress of Russia from 1762 to 1796. The Treaty of Küçük Kaynarca of 21 July 1774 gave Russia land on the Black Sea coast and the position of protector of the Orthodox Christians in the Ottoman empire; in 1783 Russia annexed the Crimea. It was her policy against the Ottomans to foster the Christians under Turkish rule.',
     references: [
       {
         title: 'Catherine the Great',
@@ -3192,7 +3153,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 19 October 1762 a strange darkness fell over Detroit. The merchant James Stirling wrote that the sun looked red as blood and more than three times as large as usual, that candles had to be lit in the day, and that a dark rain with a sulphurous smell turned a piece of paper black. Another merchant, John Porteous, reported it so dark that a man could not often be told from a woman at ten yards on the street.',
+      'On 19 October 1762 a strange darkness fell over Detroit. The merchant James Stirling wrote that the sun looked red as blood and over three times its usual size, that candles had to be lit in the day, and that a dark rain with a sulfurous smell turned a piece of paper black. Another merchant, John Porteous, reported it so dark that a man could not often be told from a woman at ten yards on the street.',
     references: [
       {
         title: '8 Strange Dark Days Throughout History (Mental Floss)',
@@ -3268,7 +3229,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The thirteen British colonies of North America rose against parliament's taxes, war broke out in 1775, and on 4 July 1776 Congress declared independence. The Articles of Confederation, adopted by Congress in 1777 and ratified in 1781, joined the states in a loose league. With French help the Americans won at Yorktown in 1781, and the Treaty of Paris of 1783 recognized the United States. In 1780 the former governor Thomas Pownall wrote in England that the new nation would grow into a great power.",
+      'The First Continental Congress met in 1774 with delegates of twelve of the Thirteen Colonies, Georgia joined in 1775, and on 4 July 1776 the Declaration of Independence was adopted. Congress approved the Articles of Confederation in November 1777, and they were the first constitution of the United States, from 1781 to 1789. In 1781 French and American forces under Washington won the siege of Yorktown, and on 3 September 1783 the British recognized the independence of the United States in the Treaty of Paris. The former governor Thomas Pownall had opposed the taxing of the colonies by Parliament.',
     references: [
       {
         title: 'American Revolution',
@@ -3857,7 +3818,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The United States declared independence from Britain in 1776 and, under the Constitution of 1789, became a federal republic without a king or an established church. In the nineteenth century it grew from thirteen states on the Atlantic coast to a continental nation, through the Louisiana Purchase, the war with Mexico and settlement of the West, and its population rose from four million in 1790 to over sixty million by 1890. After the Civil War of 1861-1865 ended slavery, it became one of the world's great industrial powers.",
+      'The Lee Resolution of 2 July 1776 declared the United States independent of Great Britain, and the new Constitution came in 1789. It spread westward by purchase, settlement and conquest: the Louisiana Purchase of 1803 from France nearly doubled its territory, and it fought Mexico from 1846 to 1848. Division over slavery led eleven Southern states to secede, and the Civil War followed, from 1861 to 1865; since about 1890 its economy has been the largest in the world.',
     references: [
       {
         title: 'United States',
@@ -3898,7 +3859,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the last years before the Revolution, Paris society was taken with wonder-workers: Franz Mesmer, who claimed to heal by animal magnetism from 1778, the adventurer Count Cagliostro, who held séances and founded an Egyptian freemasonry, and the legendary Count of Saint Germain. Cagliostro was caught up in the Affair of the Diamond Necklace of 1785, a fraud on Cardinal de Rohan that disgraced the queen; he was later imprisoned by the Roman Inquisition and died in 1795. Smith quotes the tale that Cagliostro let the cardinal sup with men already dead.',
+      'Count Alessandro di Cagliostro was the alias of Giuseppe Balsamo, an Italian occultist, self-styled magician and trickster, who lived from 1743 to 1795. By 1785 he was in Paris, where he became embroiled in the Affair of the Diamond Necklace, in which Cardinal de Rohan was told that Queen Marie Antoinette secretly wanted a costly necklace. The German physician Franz Mesmer, another figure of those years, lived from 1734 to 1815.',
     references: [
       {
         title: 'Alessandro Cagliostro',
@@ -4160,7 +4121,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 19 May 1780 an unusual darkness covered New England and parts of New York and Canada from mid-morning, so that candles were lit at noon, birds went to roost and many feared the day of judgment had come; the following night was also unusually dark, and the moon when seen looked red. In the Connecticut legislature Abraham Davenport refused to adjourn, a scene Whittier later put in verse. Modern study of tree rings traces the darkness chiefly to smoke from great forest fires in Ontario, combined with fog and cloud.',
+      "On 19 May 1780 the daytime sky darkened over New England and parts of eastern Canada, so that candles were needed from noon on; fowls went to their roosts, and at night the moon was seen to be red. In Connecticut Abraham Davenport, a member of the governor's council, stood against adjournment when his colleagues feared that it was the Day of Judgment, and John Greenleaf Whittier later wrote a poem on it. The darkness is now put down to smoke from forest fires, thick fog and cloud, and tree rings show a fire in Ontario in 1780.",
     references: [
       {
         title: "New England's Dark Day",
@@ -4302,7 +4263,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Constitution of the United States was drawn up at Philadelphia in 1787 and took effect in 1789, setting up a federal republic with divided powers. Article VI forbade any religious test for federal office, and the First Amendment, ratified in 1791 with the rest of the Bill of Rights, forbade Congress to make any law respecting an establishment of religion or prohibiting its free exercise. It was the first national charter to separate church and state.',
+      'The Constitution of the United States was drawn up at a convention in Philadelphia in 1787; nine states had ratified it by June 1788, and the new government was to begin on 4 March 1789. It forbids any religious test for office, and the First Amendment keeps Congress from making laws respecting an establishment of religion or prohibiting its free exercise. The Bill of Rights, its first ten amendments, was ratified in 1791.',
     references: [
       {
         title: 'United States Constitution',
