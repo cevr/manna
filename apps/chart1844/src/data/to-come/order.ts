@@ -1,4 +1,12 @@
-import type { ToComeEvent } from '../../schema.ts';
+import { Option } from 'effect';
+
+import type { Bearing, Relation, ToComeEvent } from '../../schema.ts';
+
+/** Every relation a bearing's words can be read to give: its own, and the other where they are read two ways. */
+export const relationsOf = (bearing: Bearing): ReadonlyArray<Relation> => [
+  bearing.relation,
+  ...Option.toArray(Option.fromUndefinedOr(bearing.alsoRead)).map((other) => other.relation),
+];
 
 /** How one bearing sets a pair of events: which of the two it has open first, that both go together, that one lies within the other, or that no order is stated. */
 type Side =
@@ -21,18 +29,20 @@ const statedIn = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<Stated> =>
       const of = (side: Side): ReadonlyArray<Stated> => [
         { pair, events: [event.id, bearing.event], side },
       ];
-      switch (bearing.relation) {
-        case 'before':
-          return of({ kind: 'before', first: event.id });
-        case 'after':
-          return of({ kind: 'before', first: bearing.event });
-        case 'during':
-          return of({ kind: 'within', first: bearing.event });
-        case 'at the same time':
-          return of({ kind: 'together' });
-        case 'order not stated':
-          return of({ kind: 'unstated' });
-      }
+      return relationsOf(bearing).flatMap((relation) => {
+        switch (relation) {
+          case 'before':
+            return of({ kind: 'before', first: event.id });
+          case 'after':
+            return of({ kind: 'before', first: bearing.event });
+          case 'during':
+            return of({ kind: 'within', first: bearing.event });
+          case 'at the same time':
+            return of({ kind: 'together' });
+          case 'order not stated':
+            return of({ kind: 'unstated' });
+        }
+      });
     }),
   );
 

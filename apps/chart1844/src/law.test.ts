@@ -6,9 +6,27 @@ import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
 import { EDSON } from './data/cite.ts';
 import { unsaid } from './data/lives/said.ts';
-import { openingOrder } from './data/to-come/order.ts';
+import { openingOrder, relationsOf } from './data/to-come/order.ts';
 import { orderWords } from './data/to-come/order-words.ts';
-import { isOnePassage, readingProblems } from './data/to-come/reading.ts';
+import {
+  borrowedProblems,
+  cutProblems,
+  eventReadingProblems,
+  isOnePassage,
+  otherReadingProblems,
+  passagesNaming,
+  readingProblems,
+} from './data/to-come/reading.ts';
+import corpusForms from './data/to-come/corpus-forms.json' with { type: 'json' };
+import {
+  excludedBy,
+  isSearchedBy,
+  searchPhrases,
+  searchTerms,
+  wordsWith,
+  type SearchTerm,
+} from './data/to-come/search.ts';
+import { footOf, signedPieces, type Signed } from './data/to-come/signed.ts';
 import {
   chartElements,
   periods,
@@ -37,6 +55,7 @@ import {
   type Relation,
   type Scripture,
   type StoryLine,
+  type WebWork,
 } from './schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from './sources.ts';
 
@@ -142,6 +161,20 @@ describe('the data', () => {
       [...works.map((work) => `corpus/${work.id}.txt`), 'kjv.txt'].toSorted(),
     );
   });
+
+  law(
+    'a work read from a scan is committed from that scan, its text read against the page images',
+    (_, read) => {
+      const scanned = works.filter((work): work is WebWork => 'archive' in work);
+      const entries = scanned.map((work) => read.manifest.find((entry) => entry.work === work.id));
+      expect(entries.map((entry) => entry?.url)).toEqual(
+        scanned.map((work) => `https://archive.org/details/${work.archive}`),
+      );
+      expect(
+        entries.filter((entry) => !entry?.via.includes('read against its page image')),
+      ).toEqual([]);
+    },
+  );
 });
 
 const periodById = new Map(periods.map((period) => [period.id, period]));
@@ -663,14 +696,37 @@ const opposite = (relation: Relation): Relation => {
   return relation;
 };
 
-/** The bearings between two events, each with its relation as the first of them has it. */
+/** The bearings between two events, each with its relation as the first of them has it, and one read two ways once for each. */
 const bearingsBetween = (events: ReadonlyArray<ToComeEvent>, a: string, b: string) =>
   events.flatMap((event) =>
+    event.bearings.flatMap((bearing) =>
+      relationsOf(bearing).flatMap((relation) => {
+        if (event.id === a && bearing.event === b) return [{ ...bearing, relation }];
+        if (event.id === b && bearing.event === a)
+          return [{ ...bearing, relation: opposite(relation) }];
+        return [];
+      }),
+    ),
+  );
+
+/** The bearings read two ways that their difference does not tell so: its note without both of the words they are read from. */
+const untoldReadings = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> =>
+  events.flatMap((event) =>
     event.bearings.flatMap((bearing) => {
-      if (event.id === a && bearing.event === b) return [bearing];
-      if (event.id === b && bearing.event === a)
-        return [{ ...bearing, relation: opposite(bearing.relation) }];
-      return [];
+      const { alsoRead, reading } = bearing;
+      if (!alsoRead) return [];
+      const notes = events.flatMap((each) =>
+        (each.differs ?? [])
+          .filter((difference) =>
+            [each.id, difference.event].every((id) => id === event.id || id === bearing.event),
+          )
+          .map((difference) => difference.note),
+      );
+      return [bearing.note, ...notes].flatMap((note) =>
+        [alsoRead.words, reading?.second ?? '', 'can be read']
+          .filter((words) => !note.includes(words))
+          .map((words) => `${event.id}, ${bearing.event}, ${bearing.by}: “${words}” is not told`),
+      );
     }),
   );
 
@@ -720,6 +776,89 @@ const differenceProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<s
       ];
     }),
   ]);
+};
+
+const SIGNED = /\bsigned “([^”]*)”/;
+
+/** The names a signature prints: each between commas, without the “for” of one who signs for another, and without the office. */
+const namesIn = (signature: string): ReadonlyArray<string> =>
+  signature
+    .split(',')
+    .map((name) =>
+      name
+        .replaceAll(/\s+/g, ' ')
+        .trim()
+        .replace(/^for /, '')
+        .replace(/\bGen\.\s?Conf\.\s?Com\.$/, '')
+        .trim(),
+    )
+    .filter((name) => name.length > 0);
+
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((word) => `${word.slice(0, 1)}.`)
+    .join(' ');
+
+/** Whether a piece is signed by more than one, so that who speaks is known by its signature alone. */
+const isBody = (piece: Signed) => namesIn(piece.signature.text).length > 1;
+
+/**
+ * What is wrong with who signed what the events quote: a signature that is not the paragraph after the piece, that is
+ * short of a name its paragraph prints, or whose one name or initials are not the speaker's; or a
+ * bearing on a signed piece whose note does not give its signature whole, or gives one no record holds.
+ */
+const signatureProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  pieces: ReadonlyArray<Signed>,
+): ReadonlyArray<string> => {
+  const numberOf = (work: string, ref: string) =>
+    Option.match(over.paragraph(work, ref), {
+      onNone: () => Number.NaN,
+      onSome: (paragraph) => Number(paragraph.id.split('.').at(-1)),
+    });
+  return [
+    ...pieces.flatMap((piece) => footOf(piece).flatMap(over.quoteProblems)),
+    ...pieces
+      .filter(({ work, ref, closes, signature }) => {
+        const last = closes ?? { work, ref };
+        const page = (at: string) => at.replace(/\.\d+$/, '');
+        return (
+          numberOf(signature.work, signature.ref) !== numberOf(last.work, last.ref) + 1 ||
+          page(last.ref) !== page(ref) ||
+          numberOf(last.work, last.ref) < numberOf(work, ref)
+        );
+      })
+      .map((piece) => `${piece.signature.ref} does not follow ${piece.ref}`),
+    ...pieces.flatMap(({ by, signature }) => {
+      const printed = Option.match(over.paragraph(signature.work, signature.ref), {
+        onNone: () => [],
+        onSome: (paragraph) => namesIn(paragraph.text),
+      });
+      const names = namesIn(signature.text);
+      const [only] = names;
+      return [
+        ...printed
+          .filter((name) => !names.includes(name))
+          .map((name) => `${signature.ref} is signed by ${name} too`),
+        ...[`${signature.ref} is signed ${only}, not ${by}`].filter(
+          () => names.length === 1 && only !== by && only !== initialsOf(by),
+        ),
+      ];
+    }),
+    ...events.flatMap((event) =>
+      event.bearings.flatMap((bearing) => {
+        const piece = pieces.find(
+          (each) =>
+            (isBody(each) && each.by === bearing.by) ||
+            bearing.quotes.some((quote) => quote.work === each.work && quote.ref === each.ref),
+        );
+        const given = SIGNED.exec(bearing.note)?.[1];
+        if (given === piece?.signature.text && (!piece || piece.by === bearing.by)) return [];
+        return [`${event.id} ${bearing.relation} ${bearing.event}: signed “${given ?? ''}”`];
+      }),
+    ),
+  ];
 };
 
 const linkable = new Set([...periods, ...witnesses, ...chartElements].map((record) => record.id));
@@ -775,16 +914,21 @@ describe('the events to come after 1844', () => {
       'at the same time',
       'order not stated',
     ] as const;
-    const turned = toCome.flatMap((event) =>
-      event.bearings.flatMap((bearing, index) => {
-        const withBearing = (now: Bearing) =>
-          readingProblems(
-            toCome.map((each) => {
-              if (each !== event) return each;
-              return { ...event, bearings: event.bearings.with(index, now) };
-            }),
+    const asRead = toCome.map((event) => ({
+      event,
+      problems: eventReadingProblems(toCome, event, orderWords),
+    }));
+    const turned = toCome.flatMap((event) => {
+      const others = asRead.filter((each) => each.event !== event).flatMap((each) => each.problems);
+      return event.bearings.flatMap((bearing, index) => {
+        const withBearing = (now: Bearing) => [
+          ...others,
+          ...eventReadingProblems(
+            toCome,
+            { ...event, bearings: event.bearings.with(index, now) },
             orderWords,
-          );
+          ),
+        ];
         const alone = relations
           .filter((relation) => relation !== bearing.relation)
           .map((relation) => ({
@@ -805,8 +949,8 @@ describe('the events to come after 1844', () => {
             }),
           },
         ];
-      }),
-    );
+      });
+    });
     expect(turned.length).toBeGreaterThan(toCome.length);
     expect(turned.filter((each) => each.problems.length === 0).map((each) => each.name)).toEqual(
       [],
@@ -836,6 +980,283 @@ describe('the events to come after 1844', () => {
     expect(said(`“${michael.text}`)).toEqual(caught);
     expect(said(`${michael.text}”`)).toEqual(caught);
     expect(said(`“So it is,” ${michael.text}`)).toEqual([]);
+  });
+
+  const pulled = {
+    paragraph: (work: string, ref: string) => paragraphNamed(sources.byWork.get(work) ?? [], ref),
+    verses: sources.verses,
+  };
+
+  test("the words every order is read from are their writer's own in the paragraph they are quoted from", () => {
+    expect(borrowedProblems(toCome, pulled)).toEqual([]);
+  });
+
+  test.each([
+    ['gc88', 'GC88 613.1', 'At that time shall Michael stand up', 'At that time', 2],
+    [
+      'review-1900',
+      'ARSH October 9,  1900, page 649.5',
+      'the hour of his judgment is come',
+      'is come',
+      1,
+    ],
+    ['gc88', 'GC88 661.2', 'lived not again until the thousand years were finished', 'until', 2],
+    ['ssp', 'SSP 246.1', 'all the world wondered after the beast', 'after', 1],
+    ['rdac', 'RDAC 31.1', 'then shall appear the sign of the Son of man in heaven', 'then', 1],
+    ['gc88', 'GC88 613.2', 'Then Jesus ceases his intercession', 'Then', 0],
+    ['ssp', 'SSP 267.1', 'The judgment work continues until the sealing angel returns', 'until', 0],
+  ] as const)(
+    'a quotation cut from %s, %s, “%s”, is judged by where “%s” stands there',
+    (work, ref, text, carries, count) => {
+      const [event] = toCome;
+      expect(event).toBeTruthy();
+      if (!event) return;
+      const by = 'probe';
+      const quotes = [{ work, ref, by, text }];
+      expect(quotes.flatMap(over.quoteProblems)).toEqual([]);
+      const reading = { first: text, carries, second: text };
+      const relation = 'before' as const;
+      const bearing = { relation, event: event.id, by, note: by, quotes, reading };
+      expect(borrowedProblems([{ ...event, bearings: [bearing] }], pulled)).toHaveLength(count);
+    },
+  );
+
+  test('a piece known by its signature is given with every name signed under it, as its next paragraph prints them', () => {
+    expect(signedPieces.map((piece) => piece.by)).toContain('The General Conference Committee');
+    expect(signatureProblems(toCome, signedPieces)).toEqual([]);
+  });
+
+  test('a signature short of a name, of another paragraph, or on no record is caught', () => {
+    const [piece] = signedPieces;
+    expect(piece).toBeTruthy();
+    if (!piece) return;
+    const withNote = (note: (was: string) => string) =>
+      toCome.map((event) => ({
+        ...event,
+        bearings: event.bearings.map((bearing) => {
+          if (bearing.by !== piece.by) return bearing;
+          return { ...bearing, note: note(bearing.note) };
+        }),
+      }));
+    for (const name of ['John Byington, ', ', Geo. W. Amadon']) {
+      const short = piece.signature.text.replace(name, '');
+      const signed = { ...piece, signature: { ...piece.signature, text: short } };
+      expect(
+        signatureProblems(
+          withNote((was) => was.replace(piece.signature.text, short)),
+          signedPieces.map((each) => {
+            if (each === piece) return signed;
+            return each;
+          }),
+        ),
+      ).toEqual([`${piece.signature.ref} is signed by ${name.replaceAll(/^, |, $/g, '')} too`]);
+    }
+    const elsewhere = { ...piece, ref: piece.signature.ref };
+    expect(
+      signatureProblems(
+        withNote((was) => was.replace('James White, for ', '')),
+        signedPieces,
+      ),
+    ).toHaveLength(1);
+    expect(
+      signatureProblems(
+        withNote((was) => was.replace(SIGNED, 'unsigned')),
+        signedPieces,
+      ),
+    ).toHaveLength(1);
+    expect(signatureProblems(toCome, [])).toHaveLength(signedPieces.length);
+    expect(signatureProblems(toCome, [elsewhere])).toContain(
+      `${piece.signature.ref} does not follow ${piece.signature.ref}`,
+    );
+  });
+
+  test('no quotation is cut so that the “which” its order is read from hangs on other words than its writer’s', () => {
+    expect(cutProblems(toCome, pulled)).toEqual([]);
+  });
+
+  test('a quotation cut at “when they are sealed”, so that the sealing and not the blessing would enable, is caught', () => {
+    const withCut = toCome.map((event) => ({
+      ...event,
+      bearings: event.bearings.map((bearing) => ({
+        ...bearing,
+        quotes: bearing.quotes.map((quote) => {
+          if (quote.ref !== 'AERS 226.1') return quote;
+          return { ...quote, text: quote.text.replace(/^.*(?=when they are sealed)/, '') };
+        }),
+      })),
+    }));
+    expect(cutProblems(withCut, pulled)).toEqual([
+      expect.stringContaining('AERS 226.1: cut inside what “which will enable them'),
+    ]);
+  });
+
+  test('wherever Waggoner’s words on the times of refreshing stand, they say it is the blessing of the Spirit that is given', () => {
+    const lists = toCome.flatMap((event) => [
+      event.quotes,
+      ...event.lines.map((line) => line.quotes),
+      ...(event.places ?? []).map((place) => place.quotes),
+      ...event.bearings.map((bearing) => bearing.quotes),
+      ...(event.differs ?? []).flatMap((difference) =>
+        difference.sides.map((side) => [side.quote]),
+      ),
+    ]);
+    const shown = lists
+      .map((quotes) => quotes.filter((quote) => quote.ref === 'AERS 226.1'))
+      .filter((quotes) => quotes.length > 0)
+      .map((quotes) => quotes.map((quote) => quote.text).join(' '));
+    expect(shown.length).toBeGreaterThan(3);
+    expect(shown.filter((text) => !text.includes('the blessing of the Spirit'))).toEqual([]);
+  });
+
+  test('of the texts on the sealing and the close of probation, two name the latter rain, and no more', () => {
+    expect(
+      passagesNaming(toCome, pulled, ['sealing', 'close-of-probation'], 'loud-cry').toSorted(),
+    ).toEqual(['AERS 226.1', 'GC88 613.2']);
+  });
+
+  test('a pair whose texts are said to name no third event is caught when a pulled paragraph names it', () => {
+    const [silent] = toCome.filter((event) => event.id === 'sealing');
+    const bearing = silent?.bearings.find((each) =>
+      each.quotes.some((quote) => quote.ref === 'S144 4.2'),
+    );
+    expect(silent && bearing).toBeTruthy();
+    if (!silent || !bearing) return;
+    const only = [
+      { ...silent, bearings: [bearing] },
+      ...toCome.filter((event) => event.id === 'loud-cry'),
+    ];
+    const pair = ['sealing', 'close-of-probation'] as const;
+    expect(passagesNaming(only, pulled, pair, 'loud-cry')).toEqual([]);
+    const saying = {
+      ...pulled,
+      paragraph: (work: string, ref: string) =>
+        Option.map(pulled.paragraph(work, ref), (paragraph) => ({
+          ...paragraph,
+          text: `${paragraph.text} The latter rain falls.`,
+        })),
+    };
+    expect(passagesNaming(only, saying, pair, 'loud-cry')).toEqual(['S144 4.2']);
+  });
+
+  const formsOf = (term: SearchTerm): ReadonlyArray<string> =>
+    Object.keys(new Map(Object.entries(corpusForms)).get(term.stem) ?? {});
+
+  test('every word of the searched works that begins with a stem is searched, or left out by name', () => {
+    expect(searchTerms.map((term) => term.stem).toSorted()).toEqual(
+      Object.keys(corpusForms).toSorted(),
+    );
+    const missed = searchTerms.flatMap((term) =>
+      formsOf(term)
+        .filter((word) => isSearchedBy(term, word) === excludedBy(term).includes(word))
+        .map((word) => `${term.stem}: ${word}`),
+    );
+    expect(missed).toEqual([]);
+  });
+
+  test('a word left out of the search is a word of the works, left out once, with its reason, and is in no paragraph the sealing or the close of probation is drawn from', () => {
+    const drawnFrom = toCome
+      .flatMap((event) => event.bearings.map((bearing) => ({ from: event.id, bearing })))
+      .filter(({ from, bearing }) =>
+        [from, bearing.event].every((id) =>
+          ['sealing', 'close-of-probation', 'michael-stands-up'].includes(id),
+        ),
+      )
+      .flatMap(({ bearing }) => bearing.quotes)
+      .map((quote) =>
+        Option.match(pulled.paragraph(quote.work, quote.ref), {
+          onNone: () => quote.text,
+          onSome: ({ text }) => text,
+        }),
+      );
+    const wrong = searchTerms.flatMap((term) => {
+      const out = excludedBy(term);
+      const used = new Set(drawnFrom.flatMap((text) => wordsWith(term.stem, text)));
+      return [
+        ...out.filter((word) => !formsOf(term).includes(word)),
+        ...out.filter((word, index) => out.indexOf(word) !== index),
+        ...out.filter((word) => used.has(word)),
+        ...term.excluded.filter(({ reason }) => reason.trim().length < 6).map(() => term.stem),
+        ...[...used].filter((word) => !formsOf(term).includes(word)),
+      ].map((word) => `${term.stem}: ${word}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  test('every name the data has for the sealing, the close of probation and the standing up of Michael is one the search finds', () => {
+    const finds = (name: string) =>
+      searchPhrases.some((phrase) => name.toLowerCase().includes(phrase)) ||
+      searchTerms.some((term) =>
+        wordsWith(term.stem, name).some((word) => isSearchedBy(term, word)),
+      );
+    const names = toCome
+      .filter((event) => ['sealing', 'close-of-probation', 'michael-stands-up'].includes(event.id))
+      .flatMap((event) => event.names);
+    expect(names.length).toBeGreaterThan(40);
+    expect(names.filter((name) => !finds(name))).toEqual([]);
+  });
+
+  const readTwoWays = toCome.flatMap((event) =>
+    event.bearings.filter((bearing) => bearing.alsoRead).map((bearing) => ({ event, bearing })),
+  );
+
+  test('words that can be read two ways stand on both sides, with the words for each, and their difference tells it', () => {
+    expect(
+      readTwoWays.flatMap(({ bearing }) => bearing.quotes.map((quote) => quote.ref)),
+    ).toContain('EW 48.1');
+    expect(otherReadingProblems(toCome, orderWords)).toEqual([]);
+    expect(untoldReadings(toCome)).toEqual([]);
+    expect(differenceProblems(toCome)).toEqual([]);
+  });
+
+  test('words read two ways, drawn under one side alone, are caught', () => {
+    expect(readTwoWays.length).toBeGreaterThan(0);
+    for (const { event, bearing } of readTwoWays) {
+      for (const relation of relationsOf(bearing)) {
+        const oneSided = toCome.map((each) => ({
+          ...each,
+          differs: (each.differs ?? []).map((difference) => ({
+            ...difference,
+            sides: difference.sides.filter(
+              (side) =>
+                side.relation !== relation ||
+                !bearing.quotes.some((quote) => isSameQuote(quote, side.quote)),
+            ),
+          })),
+        }));
+        expect(differenceProblems(oneSided)).toContain(
+          `${event.id}, ${bearing.event}: no side is ${bearing.by}'s ${relation}`,
+        );
+      }
+      const { differs: _event, ...bare } = event;
+      const other = toCome.find((each) => each.id === bearing.event);
+      expect(other).toBeTruthy();
+      if (!other) continue;
+      const { differs: _other, ...rest } = other;
+      const alone = [
+        { ...bare, bearings: [bearing] },
+        { ...rest, bearings: [] },
+      ];
+      expect(openingOrder(alone).differ(event.id, other.id)).toBe(true);
+      expect(openingOrder(alone).together(event.id, other.id)).toBe(false);
+      expect(openingOrder(alone).opensFirst(event.id, other.id)).toBe(false);
+    }
+  });
+
+  test('a second reading that is the first again, not in the quotations, or with no word of its order is caught', () => {
+    const [found] = readTwoWays;
+    expect(found).toBeTruthy();
+    if (!found) return;
+    const withOther = (alsoRead: NonNullable<Bearing['alsoRead']>) =>
+      otherReadingProblems(
+        [{ ...found.event, bearings: [{ ...found.bearing, alsoRead }] }],
+        orderWords,
+      );
+    const words = found.bearing.alsoRead?.words ?? '';
+    expect(withOther({ relation: found.bearing.relation, words })).toContain(
+      `${found.event.id}, ${found.bearing.event}, ${found.bearing.by}: it is read the same way twice`,
+    );
+    expect(withOther({ relation: 'before', words: 'before the sealing' })).toHaveLength(1);
+    expect(withOther({ relation: 'before', words: 'will pardon all' })).toHaveLength(1);
   });
 
   test('a bearing drawn from two passages, or from two writers, is caught', () => {

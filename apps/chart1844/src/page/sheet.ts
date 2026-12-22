@@ -55,7 +55,7 @@ export const onTable = (sheet: Rect, box: Box): Rect => ({
 
 /** Where an element lies on the sheets laid out: one rectangle for each chart that draws it. */
 export const placesOf = (
-  element: ChartElement,
+  element: Pick<ChartElement, 'placements'>,
   sheets: Sheets,
 ): ReadonlyArray<{ readonly chart: ChartId; readonly rect: Rect }> => {
   const rects = sheetRects(sheets);

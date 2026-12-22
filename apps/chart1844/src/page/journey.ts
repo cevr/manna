@@ -1,7 +1,7 @@
 import { Array as Arr, Option } from 'effect';
 
-import { entries, entryById } from './records.ts';
-import { tour, type Step } from './tour.ts';
+import type { DrawnStep } from '../records/drawn-types.ts';
+import { entries, entryById, steps as tour } from './records.ts';
 import { CREATION, END, instant, scale, yearLabel } from './time.ts';
 
 /** The station past the rule, where the axis ends and the events to come stand in their order. */
@@ -26,7 +26,7 @@ export interface Station {
   readonly kind: StationKind;
   readonly t: number;
   readonly ids: ReadonlyArray<string>;
-  readonly step: Option.Option<Step>;
+  readonly step: Option.Option<DrawnStep>;
   readonly frame: Span;
   readonly highlight: ReadonlyArray<string>;
   readonly at: number;
@@ -86,7 +86,7 @@ interface Draft {
   readonly t: number;
   readonly rank: number;
   readonly ids: ReadonlyArray<string>;
-  readonly step: Option.Option<Step>;
+  readonly step: Option.Option<DrawnStep>;
 }
 
 const begins: ReadonlyArray<Draft> = Object.values(

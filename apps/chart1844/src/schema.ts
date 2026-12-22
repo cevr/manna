@@ -127,17 +127,30 @@ export const Witness = Schema.Struct({
 });
 export type Witness = typeof Witness.Type;
 
-/** A work quoted from: its corpus book, its author, and its year (none when its copy prints none) with what the year rests on. */
-export const Work = Schema.Struct({
+const workFields = {
   id: Schema.String,
   code: Schema.String,
-  bookId: Schema.Int,
   title: Schema.String,
   author: Schema.String,
   voice: Schema.Literals(['SOP', 'PIONEER', 'SECONDARY']),
   year: Schema.optionalKey(Schema.Int),
   yearBasis: Schema.String,
+};
+
+/** A work of the manna EGW corpus: its book there, its author, and its year (none when its copy prints none) with what the year rests on. */
+export const CorpusWork = Schema.Struct({ ...workFields, bookId: Schema.Int });
+export type CorpusWork = typeof CorpusWork.Type;
+
+/** A work the corpus lacks, read from an archive.org scan: its identifier, the page a paragraph's ref names is read on its scan, and its text is the scan's OCR read against the page images. */
+export const WebWork = Schema.Struct({
+  ...workFields,
+  archive: Schema.String,
+  ocr: Schema.Literal(true),
 });
+export type WebWork = typeof WebWork.Type;
+
+/** A work quoted from: a book of the corpus or a scan on archive.org. */
+export const Work = Schema.Union([CorpusWork, WebWork]);
 export type Work = typeof Work.Type;
 
 /** One of the two charts: the 1843 chart of Fitch and Hale, or the 1850 chart of Otis Nichols. */
@@ -291,9 +304,14 @@ const Words = Schema.String.check(Schema.isNonEmpty());
 export const Reading = Schema.Struct({ first: Words, carries: Words, second: Words });
 export type Reading = typeof Reading.Type;
 
+/** The other way a bearing's own words can be read: the relation they give then, and the words of its quotations that bear it. */
+export const OtherReading = Schema.Struct({ relation: Relation, words: Words });
+export type OtherReading = typeof OtherReading.Type;
+
 /**
  * What a pioneer says of where an event stands to another, in one passage: its quotations are of one paragraph, or of
  * paragraphs that adjoin. `reading` names the words in them that give the order, and only `order not stated` has none.
+ * `alsoRead` is given where the words can be read two ways: the bearing then stands on both sides, and neither is preferred.
  */
 export const Bearing = Schema.Struct({
   relation: Relation,
@@ -302,6 +320,7 @@ export const Bearing = Schema.Struct({
   note: Schema.String,
   quotes: Schema.Array(Quote),
   reading: Schema.optionalKey(Reading),
+  alsoRead: Schema.optionalKey(OtherReading),
 });
 export type Bearing = typeof Bearing.Type;
 

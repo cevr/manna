@@ -269,4 +269,97 @@ export const toComeWorks: ReadonlyArray<Work> = [
     yearBasis:
       'Title page: "BY ELD. J. H. WAGGONER", second edition, Battle Creek, 1872 (1476.4 to 1476.7).',
   },
+  {
+    id: 'advent-review-1850-september',
+    code: 'ADRE',
+    bookId: 1640,
+    title: 'The Advent Review, vol. 1',
+    author: 'Hiram Edson',
+    voice: 'PIONEER',
+    year: 1850,
+    yearBasis:
+      'The number of September 1850; the piece ends "HIRAM EDSON. Port Gibson, N. Y. Sept. 1850." (1640.756).',
+  },
+  {
+    id: 'home-missionary-1893-november',
+    code: 'HOMI',
+    bookId: 1134,
+    title: 'The Home Missionary, vol. 5',
+    author: 'A. T. Jones',
+    voice: 'PIONEER',
+    year: 1893,
+    yearBasis:
+      'The Extra of November 1893; the corpus heads "Health Reform by Faith" with its code for A. T. Jones, ATJ (1134.689).',
+  },
+  {
+    id: 'vegw',
+    code: 'VEGW',
+    bookId: 1420,
+    title: 'The Visions of Mrs. E. G. White',
+    author: 'Uriah Smith',
+    voice: 'PIONEER',
+    yearBasis: 'No imprint in the corpus copy; its title page reads "By U. SMITH" (1420.5).',
+  },
+  {
+    id: 'sm-1',
+    code: '1SM',
+    bookId: 98,
+    title: 'Selected Messages, Book 1',
+    author: 'Ellen G. White',
+    voice: 'SOP',
+    yearBasis:
+      'A compilation published after her death from her manuscripts and articles; the corpus copy gives each piece its own source.',
+  },
+  {
+    id: 'bearf',
+    code: 'BEARF',
+    bookId: 1437,
+    title: 'A Brief Exposition of the Angels of Revelation 14',
+    author: 'James White',
+    voice: 'PIONEER',
+    yearBasis:
+      'No imprint in the corpus copy; the corpus names James White as its author, and its text no other.',
+  },
+  {
+    id: 'slg',
+    code: 'SLG',
+    bookId: 957,
+    title: 'A Seal of the Living God',
+    author: 'Joseph Bates',
+    voice: 'PIONEER',
+    year: 1849,
+    yearBasis:
+      'Title page: "By Joseph Bates/et al", New Bedford, 1849 (957.4, 957.5); its preface is signed "J. Bates." (SLG 1.3).',
+  },
+  {
+    id: 'mbsg',
+    code: 'MBSG',
+    bookId: 1015,
+    title: 'Mark of the Beast, and Seal of the Living God',
+    author: 'R. F. Cottrell',
+    voice: 'PIONEER',
+    yearBasis: 'No imprint in the corpus copy; under its title stands R. F. Cottrell (1015.3).',
+  },
+  {
+    id: 's144',
+    code: 'S144',
+    bookId: 1282,
+    title: 'A Study of the 144,000',
+    author: 'Uriah Smith',
+    voice: 'PIONEER',
+    year: 1897,
+    yearBasis:
+      'Headed "By Uriah Smith" (1282.3); the edition’s note has it from the Review and Herald of August 10, 1897 (1282.4).',
+  },
+  {
+    id: 'review-1856-autumn',
+    code: 'ARSH',
+    bookId: 1675,
+    title: 'Advent Review, and Sabbath Herald, vol. 8',
+    author: 'James White',
+    voice: 'PIONEER',
+    year: 1856,
+    yearBasis:
+      'The issue of October 30, 1856; the article "The Philadelphia Church" is signed "J. W." at its foot (1675.8008).',
+  },
 ];

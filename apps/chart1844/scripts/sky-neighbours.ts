@@ -37,6 +37,7 @@ const write = Effect.gen(function* () {
   const nameless: Nameless[] = [];
   const missing: string[] = [];
   for (const work of works) {
+    if (!('bookId' in work)) continue;
     const refs = new Set(cited.filter((each) => each.work === work.id).map(({ ref }) => ref));
     const rows = yield* Schema.decodeUnknownEffect(Rows)(
       db

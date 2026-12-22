@@ -3,7 +3,7 @@ import { Array as Arr, Option } from 'effect';
 import { chartElements } from '../data/charts/index.ts';
 import { periods, witnesses } from '../data/index.ts';
 import type { Box, Period, Quote, Scripture, Witness } from '../schema.ts';
-import { CREATION, END, instant, yearLabel } from './time.ts';
+import { CREATION, END, instant, yearLabel } from '../page/time.ts';
 
 /** A row of arithmetic as the page performs it: the figure, and what it counts. */
 export interface CalcRow {
