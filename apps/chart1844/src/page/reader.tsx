@@ -17,7 +17,7 @@ import {
   type Said,
 } from './bodies-browser.ts';
 import { arrived } from './loader.ts';
-import { entryById, HANDS, type Depth, type Entry } from './records.ts';
+import { entryById, HANDS, wordsFileOf, type Depth, type Entry } from './records.ts';
 import { Sources } from './source.tsx';
 import { sourcesAnnouncement } from './sources-browser.ts';
 import { DEPTHS } from './url.ts';
@@ -337,7 +337,7 @@ export const Reader = (props: {
   const registry = useRegistry();
   const arrival = useAtomValue(() => bodyOf(entry().id));
   const here = () => arrived(arrival());
-  const again = () => registry.refresh(bodiesOf(entry().kind));
+  const again = () => registry.refresh(bodiesOf(wordsFileOf(entry())));
   const readsSources = () => Option.isSome(here()) && reaches(props.depth(), 'source');
   const reckonings = () =>
     Option.match(here(), { onNone: () => [], onSome: (body) => body.reckonings });

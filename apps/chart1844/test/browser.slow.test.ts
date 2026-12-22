@@ -2307,7 +2307,7 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     const asked: string[] = [];
     page.on('request', (request) => {
       const file = new URL(request.url()).pathname.split('/').at(-1) ?? '';
-      if (file.endsWith('.json')) asked.push(file.split('-')[0] ?? '');
+      if (file.endsWith('.json')) asked.push(file.replace(/-.{8}\.json$/, ''));
     });
     const sent = Promise.withResolvers<void>();
     await page.route(`**/${name}-*.json`, async (route) => {
@@ -2367,13 +2367,15 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
   );
 
   test('opened from the story among the events to come, waits and then reads', async () => {
-    const { page, sent } = await holding('event');
+    const { page, asked, sent } = await holding('event');
     await page.goto(at('chapter=to-come'));
     const station = page.locator('.procession .station-btn').first();
     await station.waitFor();
     const id = (await station.getAttribute('data-id')) ?? '';
+    expect(asked).toEqual([]);
     await station.tap();
     await waitsThenReads(page, id, sent);
+    expect(asked).toEqual([`event-${id}`]);
     await page.close();
   });
 
@@ -2388,7 +2390,7 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     await page.close();
   });
 
-  test('one side of a difference names the other, which opens without another fetch', async () => {
+  test('one side of a difference names the other, and each is fetched when it is opened, and once', async () => {
     const [one, other] = Option.getOrThrow(
       Option.fromUndefinedOr(
         toCome
@@ -2401,6 +2403,7 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     await page.goto(at(`view=scroll&at=${one}&depth=argument`));
     const bearings = page.locator('.reader .bearings');
     await bearings.waitFor();
+    expect(asked).toEqual([`event-${one}`]);
     expect(await bearings.textContent()).toContain(Option.getOrThrow(entryById(other)).title);
     expect(await bearings.textContent()).toContain(differencesOf(one)[0]?.note ?? '-');
     await page.locator('.reader .close').tap();
@@ -2409,7 +2412,10 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     expect(await page.locator('.reader .line').textContent()).toBe(
       Option.getOrThrow(entryById(other)).line,
     );
-    expect(asked.filter((name) => name === 'event').length).toBe(1);
+    expect(asked.filter((name) => name.startsWith('event'))).toEqual([
+      `event-${one}`,
+      `event-${other}`,
+    ]);
     await page.close();
   });
 

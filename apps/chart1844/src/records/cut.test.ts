@@ -3,14 +3,13 @@ import { Array as Arr, Option, Schema } from 'effect';
 
 import { bodyOf, filesOf, proofs } from './bodies.ts';
 import { Bodies, JourneyWords, Proofs, quotesFrom } from './body.ts';
+import { wordsFileOf } from './drawn-types.ts';
 import { drawn } from './drawn.ts';
 import { answer, epilogue, tour } from './tour.ts';
 import { entries, type Entry } from './whole.ts';
 import { bodyWords } from './words.ts';
 
 const Json = Schema.fromJsonString(Schema.Unknown);
-
-const KINDS = ['period', 'witness', 'element', 'event', 'question'] as const;
 
 const files = filesOf(
   '- c50-one | One (reprint)\n- c43-two | Two\nRead at https://a.host/scan.jpg\n',
@@ -20,8 +19,8 @@ const fileOf = (name: string) => Option.getOrThrow(Option.fromUndefinedOr(files.
 
 /** Every body as the page reads it from its file. */
 const bodies = new Map(
-  KINDS.flatMap((kind) =>
-    Schema.decodeSync(Bodies)(fileOf(kind)).map((body) => [body.id, body] as const),
+  [...new Set(entries.map(wordsFileOf))].flatMap((name) =>
+    Schema.decodeSync(Bodies)(fileOf(name)).map((body) => [body.id, body] as const),
   ),
 );
 const drawnById = new Map(drawn.records.map((record) => [record.id, record]));
@@ -32,6 +31,16 @@ describe('the records cut in two', () => {
   test('every record is drawn once and has one body, in the order of the data', () => {
     expect(drawn.records.map((record) => record.id)).toEqual(entries.map((entry) => entry.id));
     expect([...bodies.keys()].toSorted()).toEqual(entries.map((entry) => entry.id).toSorted());
+  });
+
+  test('an event to come is alone in its file, so opening it fetches no other', () => {
+    const events = entries.filter((entry) => entry.kind === 'event');
+    expect(events.length).toBeGreaterThan(20);
+    for (const event of events)
+      expect(Schema.decodeSync(Bodies)(fileOf(`event-${event.id}`)).map(({ id }) => id)).toEqual([
+        event.id,
+      ]);
+    expect(files.has('event')).toBe(false);
   });
 
   test('what is drawn is the record, field by field', () => {

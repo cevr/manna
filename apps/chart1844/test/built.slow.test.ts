@@ -13,6 +13,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
+import { toCome } from '../src/data/index.ts';
 import { bodyWords } from '../src/records/words.ts';
 import { drawn } from '../src/records/drawn.ts';
 import { filesOf } from '../src/records/bodies.ts';
@@ -42,22 +43,28 @@ const opening = [
 ].map((match) => readFileSync(join(dist, match[1] ?? '')));
 
 /**
- * The most each file of the records' words may weigh gzipped, in bytes: the weight of 22 December
- * 2026 and 5%. Only the reader who opens a record of a kind pays for its file, and once; a file
- * that outgrows this is due to be cut finer.
+ * The most each file of words that several records or places share may weigh gzipped, in bytes: the
+ * weight of 22 December 2026 and 5%. Only the reader who opens something in it pays for a file, and
+ * once; a file that outgrows this is due to be cut finer.
  */
 const FILE_BUDGETS = new Map(
   Object.entries({
     period: 17_872,
     witness: 5_635,
     element: 20_362,
-    event: 22_672,
     question: 6_182,
     story: 6_151,
     journey: 5_037,
     '1850': 4_963,
   }),
 );
+
+/**
+ * The most the file of any one event to come may weigh gzipped, in bytes: the heaviest's weight on
+ * 22 December 2026, the sealing's of 6,385, and 5%. No one fetch a reader asks for is heavy; an
+ * event that outgrows this is due to be cut by depth.
+ */
+const EVENT_BUDGET = 6_704;
 
 const recordFiles = filesOf(readFileSync(join(charts, '1850.transcription.md'), 'utf8'));
 
@@ -106,18 +113,28 @@ describe('what the page downloads to open', () => {
     expect(held).toEqual([]);
   });
 
-  test('the words of each kind of record are one built file, under its size', () => {
+  test('each file of words is one built file, byte for byte', () => {
     const built = files.filter((file) => file.endsWith('.json'));
     expect(built.length).toBe(recordFiles.size);
-    expect([...FILE_BUDGETS.keys()].toSorted()).toEqual([...recordFiles.keys()].toSorted());
     const astray = [...recordFiles].filter(([name, text]) => {
       const own = built.filter((file) => basename(file).startsWith(`${name}-`));
       return own.filter((file) => readFileSync(file, 'utf8') === text).length !== 1;
     });
     expect(astray.map(([name]) => name)).toEqual([]);
+  });
+
+  test('no file of words weighs more than its ceiling, nor any event more than the one they share', () => {
+    const events = toCome.map((event) => `event-${event.id}`);
+    expect([...FILE_BUDGETS.keys(), ...events].toSorted()).toEqual(
+      [...recordFiles.keys()].toSorted(),
+    );
+    const ceilings = new Map([
+      ...FILE_BUDGETS,
+      ...events.map((name) => [name, EVENT_BUDGET] as const),
+    ]);
     const over = [...recordFiles].filter(
       ([name, text]) =>
-        Bun.gzipSync(Buffer.from(text), { level: 6 }).length > (FILE_BUDGETS.get(name) ?? 0),
+        Bun.gzipSync(Buffer.from(text), { level: 6 }).length > (ceilings.get(name) ?? 0),
     );
     expect(over.map(([name]) => name)).toEqual([]);
   });

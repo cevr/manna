@@ -17,6 +17,15 @@ export const shortName = (who: string): string => {
   return name.split(' ').at(-1) ?? name;
 };
 
+/**
+ * The file of words a record's body is in: an event to come has one of its own, for its words are
+ * many and grow, and any other record shares its kind's.
+ */
+export const wordsFileOf = ({ id, kind }: { readonly id: string; readonly kind: Kind }): string => {
+  if (kind === 'event') return `event-${id}`;
+  return kind;
+};
+
 /** What the page draws of a record before it is opened: its name, its place and its links, and none of its words. */
 export interface DrawnRecord {
   readonly id: string;

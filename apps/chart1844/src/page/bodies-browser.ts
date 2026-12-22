@@ -4,13 +4,13 @@ import addresses from 'virtual:record-files';
 
 import { Bodies, JourneyWords, Printed1850, Proofs, type Body } from '../records/body.ts';
 import { announced, arrivalOf, onDemand, sentenceOf, type Arrival } from './loader.ts';
-import { entryById, type Entry } from './records.ts';
+import { entryById, wordsFileOf, type Entry } from './records.ts';
 
 export type { Block, Body, Calc, OnChart, Proof, Reckoning, Said, Words } from '../records/body.ts';
 
 const served = new Map(addresses);
 
-/** The bodies of the records of a kind, fetched when one of them is first opened. */
+/** The bodies in a file of words (`wordsFileOf`), fetched when a record in it is first opened. */
 export const bodiesOf = onDemand('record', served, Schema.decodeUnknownOption(Bodies));
 
 const journeyFile = onDemand('words', served, Schema.decodeUnknownOption(JourneyWords));
@@ -35,7 +35,7 @@ export const bodyOf = Atom.family((id: string) =>
     Option.match(entryById(id), {
       onNone: () => ({ _tag: 'failed' }),
       onSome: (entry: Entry) =>
-        arrivalOf(get(bodiesOf(entry.kind)), (bodies) =>
+        arrivalOf(get(bodiesOf(wordsFileOf(entry))), (bodies) =>
           Arr.findFirst(bodies, (body) => body.id === id),
         ),
     }),

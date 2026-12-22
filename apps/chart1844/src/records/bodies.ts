@@ -13,6 +13,7 @@ import {
   type Proof,
   type Said,
 } from './body.ts';
+import { wordsFileOf } from './drawn-types.ts';
 import { differencesOf } from './procession.ts';
 import { answer, epilogue, tour, type Block as TourBlock } from './tour.ts';
 import { elementsOf, entries, reckoningsOf, workOf, type Entry } from './whole.ts';
@@ -119,14 +120,14 @@ const printedOf = (transcription: string) =>
   );
 
 /**
- * Every file of words the page fetches, by its name: the bodies of each kind of record, the
- * proofs of the story, the words of the journey, and what the 1850 chart prints, from its
- * `transcription`. The build writes each as a file of its own.
+ * Every file of words the page fetches, by its name: the bodies of the records
+ * (`wordsFileOf`), the proofs of the story, the words of the journey, and what the 1850 chart
+ * prints, from its `transcription`. The build writes each as a file of its own.
  */
 export const filesOf = (transcription: string): ReadonlyMap<string, string> =>
   new Map([
-    ...Object.entries(Arr.groupBy(entries, (entry) => entry.kind)).map(
-      ([kind, each]) => [kind, Schema.encodeSync(Bodies)(each.map(bodyOf))] as const,
+    ...Object.entries(Arr.groupBy(entries, wordsFileOf)).map(
+      ([name, each]) => [name, Schema.encodeSync(Bodies)(each.map(bodyOf))] as const,
     ),
     ['story', Schema.encodeSync(Proofs)(proofs)] as const,
     ['journey', Schema.encodeSync(JourneyWords)(words)] as const,
