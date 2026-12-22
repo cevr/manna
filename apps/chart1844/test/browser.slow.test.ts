@@ -2493,4 +2493,56 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
       await page.close();
     },
   );
+
+  test('the journey file at its last stop, opened by its address, is told of from the margin: coming, not come, not come again, here', async () => {
+    const { page } = await holding('none');
+    const answers = [500, 500, 200].map((status) => ({
+      status,
+      sent: Promise.withResolvers<void>(),
+    }));
+    const waiting = [...answers];
+    await page.route('**/journey-*.json', async (route) => {
+      const answer = Option.getOrThrow(Option.fromUndefinedOr(waiting.shift()));
+      await answer.sent.promise;
+      if (answer.status === 200) return route.continue();
+      return route.fulfill({ status: answer.status });
+    });
+    await page.addInitScript(() => {
+      const said: string[] = [];
+      Object.assign(window, { said });
+      new MutationObserver(() => {
+        const words = document.querySelector('.end-margin [role=status]')?.textContent ?? '';
+        if (words !== '' && words !== said.at(-1)) said.push(words);
+      }).observe(document, { childList: true, characterData: true, subtree: true });
+    });
+    const told = (count: number) =>
+      page.waitForFunction(
+        (wanted) => (window as unknown as { said: string[] }).said.length === wanted,
+        count,
+      );
+    await page.goto(at(`view=scroll&step=${String(END_STEP)}`));
+    const margin = page.locator('.end-margin');
+    await margin.waitFor();
+    await told(1);
+    answers[0]?.sent.resolve();
+    await told(2);
+    for (const [turn, answer] of answers.slice(1).entries()) {
+      await margin.getByRole('button', { name: 'Try again' }).tap();
+      await told(3 + turn * 2);
+      answer.sent.resolve();
+      await told(4 + turn * 2);
+    }
+    await margin.locator('.cite').first().waitFor({ state: 'attached' });
+    const region = margin.getByRole('status');
+    expect(await region.count()).toBe(1);
+    expect(await page.evaluate(() => (window as unknown as { said: string[] }).said)).toEqual([
+      'Fetching the words after 1844.',
+      'The words after 1844 did not load.',
+      'Fetching the words after 1844.',
+      'The words after 1844 did not load.',
+      'Fetching the words after 1844.',
+      'The words after 1844 loaded.',
+    ]);
+    await page.close();
+  });
 });

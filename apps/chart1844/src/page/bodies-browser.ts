@@ -47,6 +47,14 @@ export const bodyAnnouncement = Atom.family((id: string) =>
   announced(sentenceOf('the record', bodyOf(id))),
 );
 
+/** The words of the live region in the margin of the journey's last stop while its words are fetched. */
+export const journeyAnnouncement = announced(
+  sentenceOf(
+    'the words after 1844',
+    Atom.make((get) => arrivalOf(get(journeyWords), Option.some)),
+  ),
+);
+
 /** The words of the chart view's live region while the 1850 sheet's are fetched. */
 export const printedAnnouncement = announced(
   sentenceOf(

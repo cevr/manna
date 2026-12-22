@@ -60,9 +60,9 @@ const FILE_BUDGETS = new Map(
 );
 
 /**
- * The most the file of any one event to come may weigh gzipped, in bytes: the heaviest's weight on
- * 22 December 2026, the sealing's of 6,385, and 5%. No one fetch a reader asks for is heavy; an
- * event that outgrows this is due to be cut by depth.
+ * The most the file of any one event to come may weigh gzipped, in bytes: one bound for them all,
+ * set on 22 December 2026 with room for the sources then about to join the heaviest. No one fetch a
+ * reader asks for is heavy; an event that outgrows this is due to be cut by depth.
  */
 const EVENT_BUDGET = 6_704;
 

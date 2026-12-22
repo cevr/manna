@@ -4,7 +4,7 @@ import { Option } from 'effect';
 import { createEffect, createMemo, createSignal, onSettled, untrack } from 'solid-js';
 
 import { busyOf, Waiting } from './arriving.tsx';
-import { journeyWords } from './bodies-browser.ts';
+import { journeyAnnouncement, journeyWords } from './bodies-browser.ts';
 import { leafOf, leavesOf } from './leaves.ts';
 import { arrivalOf, arrived } from './loader.ts';
 import { pastTheRule } from './records.ts';
@@ -63,6 +63,7 @@ export const EndMargin = () => {
 
   const registry = useRegistry();
   const words = useAtomValue(() => journeyWords);
+  const said = useAtomValue(() => journeyAnnouncement);
   const arrival = createMemo(() => arrivalOf(words(), (all) => Option.some(all.epilogue)));
   const quotes = () => Option.getOrElse(arrived(arrival()), () => []);
 
@@ -206,6 +207,9 @@ export const EndMargin = () => {
       onPointerUp={onUp}
       onPointerCancel={onUp}
     >
+      <p class="sources-status" role="status">
+        {said()}
+      </p>
       <div class="end-verse">
         <Verse scripture={pastTheRule} />
       </div>
