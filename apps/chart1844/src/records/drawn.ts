@@ -58,11 +58,20 @@ const boxOf = ({ x, y, w, h }: BoxAt): BoxAt => ({
   h: tenth(h),
 });
 
-/** A strand's run as a path: level to its bend, through it, and level on. */
-const pathOf = ({ x0, y0, x1, y1, bend: [from, to] }: Link): string => {
-  const [a, b, middle] = [tenth(y0), tenth(y1), tenth((from + to) / 2)];
-  return `M${tenth(x0)} ${a}H${tenth(from)}C${middle} ${a} ${middle} ${b} ${tenth(to)} ${b}H${tenth(x1)}`;
-};
+/** A strand's runs as one path, each level to its bend, through it, and level on; a stretch two runs share is drawn once, so its dashes do not fill each other in. */
+const pathOf = (links: ReadonlyArray<Link>): string =>
+  links
+    .map(({ x0, y0, x1, y1, bend: [from, to] }, at) => {
+      const [a, b, middle] = [tenth(y0), tenth(y1), tenth((from + to) / 2)];
+      const before = links.slice(0, at);
+      const left = before.some((link) => link.x0 === x0 && link.y0 === y0 && link.bend[0] === from);
+      const right = before.some((link) => link.x1 === x1 && link.y1 === y1 && link.bend[1] === to);
+      const start =
+        [`M${tenth(x0)} ${a}H${tenth(from)}`, `M${tenth(from)} ${a}`][Number(left)] ?? '';
+      const end = [`H${tenth(x1)}`, ''][Number(right)] ?? '';
+      return `${start}C${middle} ${a} ${middle} ${b} ${tenth(to)} ${b}${end}`;
+    })
+    .join('');
 
 const drawnEvent = (event: Placed): DrawnEvent => ({
   id: event.id,
@@ -99,10 +108,7 @@ const braid: DrawnBraid = {
   strands: STRANDS.map(({ line, name }) => ({
     line,
     name,
-    path: plan.links
-      .filter((link) => link.line === line)
-      .map(pathOf)
-      .join(''),
+    path: pathOf(plan.links.filter((link) => link.line === line)),
     y: tenth(plan.roots.find((root) => root.line === line)?.y ?? 0),
     ends: Math.max(
       ...plan.events.filter((event) => event.lines.includes(line)).map((event) => event.row),

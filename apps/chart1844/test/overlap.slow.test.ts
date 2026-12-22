@@ -116,7 +116,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
   });
 
   test('the events to come: nothing in the sideways scroller is cut for good, and the keyboard scrolls it', async () => {
-    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=webgl2`);
+    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=2d`);
     const braid = page.locator('.procession .braid');
     await braid.waitFor({ state: 'visible', timeout: 3000 });
     await quiet(page);
@@ -140,7 +140,9 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       held.style.cssText = 'overflow:hidden;width:60px;white-space:nowrap';
       held.innerHTML = '<span class="held">cut by a box that does not scroll</span>';
       el.prepend(held);
+      held.scrollIntoView({ block: 'center' });
     });
+    await quiet(page);
     expect((await collisions(page)).filter((hit) => hit.includes('span.held'))).toContainEqual(
       expect.stringContaining('cut by div.'),
     );
