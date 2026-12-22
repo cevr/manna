@@ -15,7 +15,7 @@ import {
   type Entry,
   type Reckoning,
 } from './records.ts';
-import { Source } from './source.tsx';
+import { Sources, SourcesStatus } from './source.tsx';
 import { DEPTHS } from './url.ts';
 
 const DEPTH_NAME: Record<Depth, string> = {
@@ -245,6 +245,10 @@ export const Reader = (props: {
   readonly close: () => void;
 }) => {
   const entry = props.entry;
+  const shownSources = () => {
+    if (reaches(props.depth(), 'source')) return entry().id;
+    return '';
+  };
   return (
     <section class="reader" aria-labelledby="reader-title" data-hand={entry().hand}>
       <header class="reader-head">
@@ -386,11 +390,10 @@ export const Reader = (props: {
           </section>
         </Show>
         <Show when={reaches(props.depth(), 'source')}>
-          <section class="sources" aria-label="The source paragraphs">
-            <For each={entry().cited}>{(cited) => <Source entry={entry()} cited={cited} />}</For>
-          </section>
+          <Sources entry={entry()} />
         </Show>
       </div>
+      <SourcesStatus id={shownSources()} />
     </section>
   );
 };

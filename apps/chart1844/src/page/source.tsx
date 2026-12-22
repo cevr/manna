@@ -1,11 +1,17 @@
-import { useAtomRefresh, useAtomValue } from '@manna/atom-solid';
+import { useAtomValue, useRegistry } from '@manna/atom-solid';
 import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
-import * as AsyncResult from 'effect/reactivity/AsyncResult';
+import { createEffect } from 'solid-js';
 
-import { paragraphNamed } from '../sources.ts';
+import { holdPlace, placeIn } from './held-place.ts';
 import { quotesFrom, workOf, type Cited, type Entry } from './records.ts';
-import { paragraphUrl, sourceOf } from './sources-browser.ts';
+import {
+  announcementOf,
+  arrivingOf,
+  paragraphUrl,
+  sourceOf,
+  type Arrival,
+} from './sources-browser.ts';
 
 /** A work's title, author and year, or its id where the data holds no such work. */
 const nameOf = (id: string) =>
@@ -16,33 +22,43 @@ const nameOf = (id: string) =>
   });
 
 /**
+ * The reader's one live region for its sources: it stands empty from the reader's opening, and
+ * its words change as the paragraphs of the record `id` are fetched, arrive or fail.
+ */
+export const SourcesStatus = (props: { readonly id: string }) => {
+  const words = useAtomValue(() => announcementOf(props.id));
+  return (
+    <p class="sources-status" role="status">
+      {words()}
+    </p>
+  );
+};
+
+/**
  * A source paragraph a record cites. The record's own quotations from it stand at once; the
  * paragraph takes their place when its work arrives, and a work that does not arrive says so and
  * offers another try.
  */
-export const Source = (props: { readonly entry: Entry; readonly cited: Cited }) => {
-  const source = () => sourceOf(props.cited.work);
-  const result = useAtomValue(source);
-  const refresh = useAtomRefresh(source);
-  const paragraph = () =>
-    Option.flatMap(AsyncResult.value(result()), (paragraphs) =>
-      paragraphNamed(paragraphs, props.cited.ref),
-    );
-  const state = () => {
-    if (Option.isSome(paragraph())) return 'loaded';
-    if (result().waiting || AsyncResult.isInitial(result())) return 'loading';
-    return 'failed';
-  };
+const Source = (props: {
+  readonly entry: Entry;
+  readonly cited: Cited;
+  readonly arrival: Arrival;
+  readonly again: () => void;
+}) => {
   let article: Option.Option<HTMLElement> = Option.none();
+  const paragraph = () => {
+    if (props.arrival._tag === 'loaded') return Option.some(props.arrival.paragraph);
+    return Option.none();
+  };
   const again = () => {
     for (const element of Option.toArray(article)) element.focus({ preventScroll: true });
-    refresh();
+    props.again();
   };
   return (
     <article
       class="source"
-      data-state={state()}
-      aria-busy={(['false', 'true'] as const)[Number(state() === 'loading')]}
+      data-state={props.arrival._tag}
+      aria-busy={(['false', 'true'] as const)[Number(props.arrival._tag === 'loading')]}
       tabindex={-1}
       ref={(element) => {
         article = Option.some(element);
@@ -60,12 +76,10 @@ export const Source = (props: { readonly entry: Entry; readonly cited: Cited }) 
               {(quote) => <blockquote>{quote.text}</blockquote>}
             </For>
             <Show
-              when={state() === 'failed'}
+              when={props.arrival._tag === 'failed'}
               fallback={<p class="source-note">Fetching the whole paragraph…</p>}
             >
-              <p class="source-note" role="status">
-                The whole paragraph did not load.
-              </p>
+              <p class="source-note">The whole paragraph did not load.</p>
               <button type="button" class="source-again" onClick={again}>
                 Try again
               </button>
@@ -83,5 +97,47 @@ export const Source = (props: { readonly entry: Entry; readonly cited: Cited }) 
         )}
       </Show>
     </article>
+  );
+};
+
+/**
+ * Every source paragraph a record cites. One press of Try again asks for every work that did not
+ * arrive, and the reader's place is held as paragraphs above it arrive: the browser's own
+ * anchoring is off for the list, so one hand holds it, in browsers with none too.
+ */
+export const Sources = (props: { readonly entry: Entry }) => {
+  const registry = useRegistry();
+  const arriving = useAtomValue(() => arrivingOf(props.entry.id));
+  let list: Option.Option<HTMLElement> = Option.none();
+  const again = () => {
+    const failed = arriving().filter((each) => each.arrival._tag === 'failed');
+    for (const work of new Set(failed.map((each) => each.cited.work)))
+      registry.refresh(sourceOf(work));
+  };
+  const arrivalOf = (cited: Cited): Arrival =>
+    arriving().find((each) => each.cited === cited)?.arrival ?? { _tag: 'loading' };
+  createEffect(
+    () => {
+      arriving();
+      return Option.flatMap(list, placeIn);
+    },
+    (place) => {
+      for (const held of Option.toArray(place)) holdPlace(held);
+    },
+  );
+  return (
+    <section
+      class="sources"
+      aria-label="The source paragraphs"
+      ref={(element) => {
+        list = Option.some(element);
+      }}
+    >
+      <For each={props.entry.cited}>
+        {(cited) => (
+          <Source entry={props.entry} cited={cited} arrival={arrivalOf(cited)} again={again} />
+        )}
+      </For>
+    </section>
   );
 };
