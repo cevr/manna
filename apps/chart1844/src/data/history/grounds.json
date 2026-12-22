@@ -2324,6 +2324,24 @@
       "digest": "55ab6ef2a386358e"
     },
     {
+      "says": "The oldest list of his battles ends with Badon, and a chronicle of the tenth century puts that battle in 516 to 518.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/King_Arthur",
+          "words": "listing twelve battles that Arthur fought. These culminate in the Battle of Badon"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/King_Arthur",
+          "words": "The Annales date this battle to 516–518"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/King_Arthur",
+          "words": "the 10th-century Annales Cambriae, which also links Arthur with the Battle of Badon"
+        }
+      ],
+      "digest": "88cdf7695b864a1d"
+    },
+    {
       "says": "Most modern historians of the period do not think that he was a historical figure, and his story comes mainly from Welsh mythology, English folklore and invention.",
       "grounds": [
         {
@@ -21393,6 +21411,16 @@
         }
       ],
       "digest": "943189abde1caf24"
+    },
+    {
+      "says": "His whole New Testament was printed at Worms in 1526.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/William_Tyndale",
+          "words": "A full edition of the New Testament was produced in 1526 by printer Peter Schöffer the Younger in Worms"
+        }
+      ],
+      "digest": "17d402c64a215242"
     },
     {
       "says": "He went on to the Old Testament, and his translations were the first in English made directly from Hebrew and Greek.",

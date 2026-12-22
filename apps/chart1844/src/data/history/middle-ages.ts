@@ -472,7 +472,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'King Arthur was a legendary king of Britain; one school of thought took him for a real Romano-British leader who fought the Anglo-Saxons in the late fifth to early sixth century. Most modern historians of the period do not think that he was a historical figure, and his story comes mainly from Welsh mythology, English folklore and invention. He was once commonly accepted as a historic person, and from the early twelfth century there are reports of a popular belief that he would return.',
+      'King Arthur was a legendary king of Britain; one school of thought took him for a real Romano-British leader who fought the Anglo-Saxons in the late fifth to early sixth century. The oldest list of his battles ends with Badon, and a chronicle of the tenth century puts that battle in 516 to 518. Most modern historians of the period do not think that he was a historical figure, and his story comes mainly from Welsh mythology, English folklore and invention. He was once commonly accepted as a historic person, and from the early twelfth century there are reports of a popular belief that he would return.',
     references: [
       {
         title: 'King Arthur',
@@ -12954,7 +12954,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'William Tyndale was an English scholar who began in 1523 to translate the New Testament from the Greek; it was smuggled into England, and in October 1526 Bishop Tunstall condemned it and had copies burned in public. He went on to the Old Testament, and his translations were the first in English made directly from Hebrew and Greek. On 6 October 1536, at Vilvoorde, he was strangled at the stake and his body burned; much of the wording of the King James Version is his.',
+      'William Tyndale was an English scholar who began in 1523 to translate the New Testament from the Greek; it was smuggled into England, and in October 1526 Bishop Tunstall condemned it and had copies burned in public. His whole New Testament was printed at Worms in 1526. He went on to the Old Testament, and his translations were the first in English made directly from Hebrew and Greek. On 6 October 1536, at Vilvoorde, he was strangled at the stake and his body burned; much of the wording of the King James Version is his.',
     references: [
       {
         title: 'William Tyndale',
