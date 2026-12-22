@@ -12,22 +12,30 @@
  * on the story, scrolled chapter by chapter to the events to come, each chapter its own link, its
  * words never on the chart's names, its proofs a tap away, to the chart and back to the same
  * chapter; a link to a view opens the whole span with every line a target; the wheel and the keys travel time forward and back;
- * past the rule the events to come stand as an order with no years. It needs `bun run build` first, and
+ * past the rule the events to come stand as an order with no years. A source's paragraph is fetched
+ * with its work when first shown and once only; its quotation stands meanwhile, and one that does
+ * not arrive says so and comes on another try. It needs `bun run build` first, and
  * Playwright's Chromium.
  */
 
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
-import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
-import { entries } from '../src/page/records.ts';
+import { quotesFrom } from '../src/records/body.ts';
+import { differencesOf } from '../src/records/procession.ts';
+import { tour } from '../src/records/tour.ts';
+import { entries, entryById, type Cited } from '../src/records/whole.ts';
+import { entries as drawnEntries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
 import { story, toCome, works } from '../src/data/index.ts';
 import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
+import { paragraphsOf } from '../src/sources.ts';
+import { launch } from './chromium.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
 const VIEWS = ['scroll', 'plumb', 'chart'] as const;
@@ -78,8 +86,8 @@ let server: ReturnType<typeof serveDist>;
 beforeAll(async () => {
   server = serveDist();
   [browser, silent] = await Promise.all([
-    chromium.launch({ args: [...SAFE, '--use-angle=swiftshader', '--enable-features=Vulkan'] }),
-    chromium.launch({ args: [...SAFE] }),
+    launch([...SAFE, '--use-angle=swiftshader', '--enable-features=Vulkan']),
+    launch([...SAFE]),
   ]);
 });
 
@@ -188,6 +196,48 @@ const opened = async (setting: Setting, from: Browser = browser) => {
   return { context, page, errors };
 };
 
+/** Every committed source paragraph, by its work and refcode, its spacing made one space. */
+const COMMITTED = new Map(
+  (
+    await Promise.all(
+      [...new Set(entries.flatMap((entry) => entry.cited.map((each) => each.work)))].map(
+        async (work) =>
+          paragraphsOf(
+            await Bun.file(`${import.meta.dir}/../sources/corpus/${work}.txt`).text(),
+          ).map(
+            (paragraph) =>
+              [`${work} ${paragraph.ref}`, paragraph.text.replace(/\s+/g, ' ')] as const,
+          ),
+      ),
+    )
+  ).flat(),
+);
+
+/** The paragraph a cited refcode names in the committed source files. */
+const committed = (each: Cited) =>
+  Option.getOrThrow(Option.fromUndefinedOr(COMMITTED.get(`${each.work} ${each.ref}`)));
+
+/** Waits for every source paragraph of the open record and holds each to the committed one, word for word. */
+const readsItsSources = async (page: Page, id: string) => {
+  const wanted = Option.getOrThrow(entryById(id)).cited;
+  await page.waitForFunction(
+    (count) =>
+      document.querySelectorAll('.reader .source[data-state=loaded]').length === count &&
+      document.querySelectorAll('.reader .source').length === count,
+    wanted.length,
+    { timeout: 3000 },
+  );
+  const shown = await page
+    .locator('.reader .source')
+    .evaluateAll((sources) =>
+      sources.map((source) => [
+        source.querySelector('.ref')?.textContent ?? '',
+        (source.querySelector(':scope > p')?.textContent ?? '').replace(/\s+/g, ' '),
+      ]),
+    );
+  expect(shown).toEqual(wanted.map((each) => [each.ref, committed(each)]));
+};
+
 /** Reads the open record through every depth, each chosen by keyboard or by tap, and closes it the same way. */
 const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
   await page.locator('.reader').waitFor({ state: 'attached', timeout: 2000 });
@@ -204,6 +254,7 @@ const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
       .locator(`.reading[data-depth=${depth}]`)
       .waitFor({ state: 'attached', timeout: 2000 });
   }
+  await readsItsSources(page, id);
   if (by === 'keyboard') await page.keyboard.press('Escape');
   else await page.locator('.reader .close').tap();
   await page.locator('.reader').waitFor({ state: 'detached', timeout: 2000 });
@@ -327,6 +378,22 @@ describe.each(thorough)('every record at $width wide, $draw, $view, $scheme', (s
   });
 });
 
+test('a test that runs out of time leaves both browsers to the tests after it', async () => {
+  const children = Bun.spawnSync(['pgrep', '-P', String(process.pid)])
+    .stdout.toString()
+    .split('\n')
+    .filter((pid) => pid !== '')
+    .map(Number);
+  expect(children.length).toBeGreaterThan(0);
+  for (const pid of children) process.kill(pid, 'SIGTERM');
+  for (const each of [browser, silent]) {
+    const page = await each.newPage();
+    await page.goto(`${server.url.href}?view=scroll&draw=2d`);
+    await page.locator('.chart').waitFor({ timeout: 3000 });
+    await page.close();
+  }
+});
+
 describe.each([
   { ...WIDTHS[1], draw: 'webgpu', view: 'scroll', scheme: 'light', reduced: true },
   { ...WIDTHS[0], draw: 'webgpu', view: 'chart', scheme: 'dark', reduced: true },
@@ -350,7 +417,7 @@ describe.each([
   { width: 1024, height: 768, view: 'scroll' },
   { width: 390, height: 844, view: 'scroll' },
 ] as const)('the opening at $width by $height, $view', (size) => {
-  const placed = layout(entries, { view: size.view, width: size.width, height: size.height });
+  const placed = layout(drawnEntries, { view: size.view, width: size.width, height: size.height });
   const drawn = [...placed.lines.map((line) => line.id), ...placed.bands.map((band) => band.id)];
 
   test('every line and band opens its record from where the arrival shows it', async () => {
@@ -415,7 +482,10 @@ describe.each([
         index === 0 ? null : String(index),
       );
       const step = station.step.pipe((each) => (each._tag === 'Some' ? [each.value] : []));
-      if (step.some((each) => each.blocks.some((block) => block.kind === 'calc')))
+      const blocks = tour.flatMap((each) =>
+        step.some((here) => here.id === each.id) ? each.blocks : [],
+      );
+      if (blocks.some((block) => block.kind === 'calc'))
         await page
           .locator('.leaders .leader')
           .first()
@@ -1434,9 +1504,17 @@ describe.each([
       ...works.flatMap((work) => Option.toArray(Option.fromUndefinedOr(work.year)).map(String)),
       ...Object.values(NAV),
     ];
-    const shown = await page.evaluate(() => {
+    await page.evaluate(() => {
       for (const proof of document.querySelectorAll<HTMLDetailsElement>('.chapter details'))
         proof.open = true;
+    });
+    await page.waitForFunction(
+      (proved) => document.querySelectorAll('.proofs[aria-busy="false"]').length === proved,
+      story
+        .flatMap((chapter) => chapter.lines)
+        .filter((line) => line.quotes.length + line.scriptures.length > 0).length,
+    );
+    const shown = await page.evaluate(() => {
       const texts: string[] = [];
       for (const section of document.querySelectorAll('.chapter')) {
         const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
@@ -1873,6 +1951,33 @@ describe.each([
   });
 });
 
+describe.each([
+  { width: 390, height: 844, draw: '2d' },
+  { width: 1440, height: 900, draw: 'webgpu' },
+] as const)('a link to a step at $width wide, $draw', (size) => {
+  test('the tour follows the scroll that stops it on its way', async () => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      reducedMotion: 'no-preference',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?step=8&draw=${size.draw}`);
+    await page.waitForFunction(() => (document.querySelector('.scroller')?.scrollTop ?? 0) > 0);
+    const to = journey.stations[5];
+    expect(to).toBeDefined();
+    await page.evaluate(
+      (at) => {
+        const el = document.querySelector('.scroller');
+        if (el !== null) el.scrollTop = at * el.clientHeight;
+      },
+      (to?.at ?? 0) + 0.001,
+    );
+    await page.locator(`.chart[data-at="${to?.id ?? ''}"]`).waitFor({ timeout: 3000 });
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('step') === '5');
+    await context.close();
+  });
+});
+
 describe('the ground on the tour at 390 by 844', () => {
   test.each(journey.stations.map((_station, step) => step).slice(1))(
     'yields to the drawing at step %p',
@@ -1994,4 +2099,515 @@ describe.each([
       await context.close();
     },
   );
+});
+
+/** A work two records cite, each with a paragraph of its own, and what the page should show of the first. */
+const SHARED = { work: 'trmc', first: '2300-snow', second: '6000-snow' } as const;
+const first = Option.getOrThrow(entryById(SHARED.first));
+const cited = Option.getOrThrow(
+  Option.fromUndefinedOr(
+    first.cited.find((each) => each.work === SHARED.work && quotesFrom(first, each).length > 0),
+  ),
+);
+const quoted = quotesFrom(first, cited).map((quote) => quote.text);
+
+/** A record's source paragraph on the page, by its refcode. */
+const sourceOn = (page: Page, ref: string) =>
+  page.locator('.reader .source').filter({ has: page.locator(`.ref:text-is("${ref}")`) });
+
+describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
+  let context: BrowserContext;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: size,
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    await context.route('**/*.jpg', (route) => route.abort());
+    const page = await context.newPage();
+    await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    await page.close();
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  const arrive = async () => {
+    const page = await context.newPage();
+    page.setDefaultTimeout(4500);
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const name = new URL(request.url()).pathname.split('/').at(-1) ?? '';
+      if (name.endsWith('.txt')) asked.push(name);
+    });
+    return { page, asked, ofWork: () => asked.filter((n) => n.startsWith(`${SHARED.work}-`)) };
+  };
+  const address = (depth: string) =>
+    `${server.url.href}?view=scroll&draw=2d&at=${SHARED.first}&depth=${depth}`;
+
+  test('is fetched when first shown, its quotation standing meanwhile, and its work only once', async () => {
+    const { page, asked, ofWork } = await arrive();
+    const gate = Promise.withResolvers<void>();
+    await page.route(`**/${SHARED.work}-*.txt`, async (route) => {
+      await gate.promise;
+      await route.continue();
+    });
+    await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    expect(asked).toEqual([]);
+
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    const source = sourceOn(page, cited.ref);
+    await source.and(page.locator('[data-state=loading]')).waitFor();
+    expect(await source.locator('blockquote').allTextContents()).toEqual(quoted);
+    expect(await source.locator('.source-note').textContent()).toContain('Fetching');
+
+    gate.resolve();
+    await source.and(page.locator('[data-state=loaded]')).waitFor();
+    expect((await source.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(committed(cited));
+    expect(ofWork().length).toBe(1);
+
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, SHARED.second, 'tap');
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    const others = Option.getOrThrow(entryById(SHARED.second)).cited.filter(
+      (each) => each.work === SHARED.work && !first.cited.some((own) => own.ref === each.ref),
+    );
+    expect(others.length).toBeGreaterThan(0);
+    for (const other of others) {
+      const next = sourceOn(page, other.ref);
+      await next.and(page.locator('[data-state=loaded]')).waitFor();
+      expect((await next.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(committed(other));
+    }
+    expect(ofWork().length).toBe(1);
+    await page.close();
+  });
+
+  test('that does not arrive says so beside its quotation, and comes on another try', async () => {
+    const { page, ofWork } = await arrive();
+    await page.route(`**/${SHARED.work}-*.txt`, (route) => route.abort());
+    await page.goto(address('source'));
+    const source = sourceOn(page, cited.ref);
+    await source.and(page.locator('[data-state=failed]')).waitFor();
+    expect(await source.locator('blockquote').allTextContents()).toEqual(quoted);
+    expect(await source.locator('.source-note').textContent()).toContain('did not load');
+    expect(ofWork().length).toBe(1);
+
+    await page.unroute(`**/${SHARED.work}-*.txt`);
+    await source.getByRole('button', { name: 'Try again' }).tap();
+    await source.and(page.locator('[data-state=loaded]')).waitFor();
+    expect((await source.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(committed(cited));
+    expect(await source.evaluate((node) => document.activeElement === node)).toBe(true);
+    expect(ofWork().length).toBe(2);
+    await page.close();
+  });
+
+  test('is announced from one region that stands before the fetch: coming, arrived, not arrived', async () => {
+    const { page } = await arrive();
+    let gate = Promise.withResolvers<'continue' | 'abort'>();
+    await page.route('**/*.txt', async (route) => route[await gate.promise]());
+    await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    await page.locator('.reader .close').tap();
+    await page.locator('.reader').waitFor({ state: 'hidden' });
+    await fromIndex(page, SHARED.first, 'tap');
+    const region = page.locator('.reader [role=status]');
+    await region.waitFor({ state: 'attached', timeout: 2000 });
+    expect(await region.textContent()).toBe('');
+    await region.evaluate((node) => {
+      const said: string[] = [];
+      Object.assign(window, { said, region: node });
+      new MutationObserver(() => said.push(node.textContent ?? '')).observe(node, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    });
+    const said = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
+    const says = (words: string) =>
+      page.waitForFunction(
+        (wanted) => document.querySelector('.reader [role=status]')?.textContent?.includes(wanted),
+        words,
+      );
+
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    await says('Fetching');
+    gate.resolve('abort');
+    await says('did not load');
+    expect(await said()).toEqual([
+      'Fetching the source paragraphs.',
+      `${String(first.cited.length)} of ${String(first.cited.length)} source paragraphs did not load.`,
+    ]);
+
+    gate = Promise.withResolvers();
+    await page.locator('.reader .source-again').first().tap();
+    await says('Fetching');
+    gate.resolve('continue');
+    await says('have loaded');
+    expect((await said()).slice(2)).toEqual([
+      'Fetching the source paragraphs.',
+      'The source paragraphs have loaded.',
+    ]);
+    expect(await region.count()).toBe(1);
+    expect(
+      await region.evaluate((node) => (window as unknown as { region: Element }).region === node),
+    ).toBe(true);
+    await page.close();
+  });
+
+  test('blocked with every other, comes with them all on one press of Try again', async () => {
+    const { page } = await arrive();
+    await page.route('**/*.txt', (route) => route.abort());
+    await page.goto(address('source'));
+    const failed = page.locator('.reader .source[data-state=failed]');
+    await failed.nth(first.cited.length - 1).waitFor();
+    await page.unroute('**/*.txt');
+    await failed.nth(2).getByRole('button', { name: 'Try again' }).tap();
+    await readsItsSources(page, SHARED.first);
+    await page.close();
+  });
+
+  test.each(
+    [3, first.cited.length - 1].flatMap((place) => [
+      { place, forced: 'none', anchoring: "with the browser's own scroll anchoring off" },
+      { place, forced: 'auto', anchoring: "with the browser's own scroll anchoring" },
+    ]),
+  )(
+    'arriving above source $place moves nothing being read, $anchoring',
+    async ({ place, forced }) => {
+      const { page } = await arrive();
+      const reading = Option.getOrThrow(Option.fromUndefinedOr(first.cited[place]));
+      const gates = new Map(first.cited.map((each) => [each.work, Promise.withResolvers<void>()]));
+      await page.route('**/*.txt', async (route) => {
+        const name = new URL(route.request().url()).pathname.split('/').at(-1) ?? '';
+        const work = [...gates.keys()].find((each) => name.startsWith(`${each}-`)) ?? '';
+        await gates.get(work)?.promise;
+        await route.continue();
+      });
+      await page.goto(address('source'));
+      if (forced === 'none')
+        await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
+      const source = sourceOn(page, reading.ref);
+      await source.and(page.locator('[data-state=loading]')).waitFor();
+      const top = () => source.evaluate((node) => node.getBoundingClientRect().top);
+      await source.evaluate((node) => {
+        const panel = node.closest('.reader-panel');
+        if (panel === null) return;
+        panel.scrollTop +=
+          node.getBoundingClientRect().top - panel.getBoundingClientRect().top - 60;
+      });
+      await source.evaluate((node) =>
+        Promise.all(
+          (node.closest('.sources')?.getAnimations() ?? []).map((entrance) => entrance.finished),
+        ),
+      );
+      const before = await top();
+      const drift: number[] = [];
+      const above = new Set(first.cited.slice(0, place).map((each) => each.work));
+      for (const [work, gate] of gates) {
+        if (work === reading.work || !above.has(work)) continue;
+        gate.resolve();
+        const count = first.cited.filter((each) => each.work === work).length;
+        await page.waitForFunction(
+          ([refs, wanted]) =>
+            [...document.querySelectorAll('.reader .source[data-state=loaded] .ref')].filter(
+              (ref) => refs.includes(ref.textContent ?? ''),
+            ).length === wanted,
+          [
+            first.cited.filter((each) => each.work === work).map((each) => each.ref),
+            count,
+          ] as const,
+        );
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        drift.push(Math.abs((await top()) - before));
+      }
+      expect(drift.length).toBeGreaterThan(1);
+      expect(drift.filter((moved) => moved > 2)).toEqual([]);
+      await page.close();
+    },
+  );
+});
+
+describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
+  let context: BrowserContext;
+
+  beforeAll(async () => {
+    context = await browser.newContext({ viewport: size, hasTouch: true, reducedMotion: 'reduce' });
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  /** A page whose file of `name` waits for `sent`, and the names of the word files it asks for. */
+  const holding = async (name: string) => {
+    const page = await context.newPage();
+    page.setDefaultTimeout(4500);
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const file = new URL(request.url()).pathname.split('/').at(-1) ?? '';
+      if (file.endsWith('.json')) asked.push(file.replace(/-.{8}\.json$/, ''));
+    });
+    const sent = Promise.withResolvers<void>();
+    await page.route(`**/${name}-*.json`, async (route) => {
+      await sent.promise;
+      await route.continue();
+    });
+    return { page, asked, sent };
+  };
+
+  const at = (query: string) => `${server.url.href}?draw=2d&${query}`;
+
+  /** Holds the open record to its name alone until its file is sent, then to its own line. */
+  const waitsThenReads = async (page: Page, id: string, sent: PromiseWithResolvers<void>) => {
+    const entry = Option.getOrThrow(entryById(id));
+    const reader = page.locator('.reader');
+    await reader.locator('.reading[aria-busy=true]').waitFor();
+    expect(await reader.locator('h2').first().textContent()).toBe(entry.title);
+    expect(await reader.locator('.source-note').textContent()).toBe('Fetching the record…');
+    expect(await reader.locator('.line').count()).toBe(0);
+    sent.resolve();
+    await reader.locator('.reading[aria-busy=false] .line').waitFor();
+    expect(await reader.locator('.line').textContent()).toBe(entry.line);
+    expect(await reader.locator('.source-note').count()).toBe(0);
+  };
+
+  const WAYS = {
+    'its address': async (page: Page) => {
+      await page.goto(at('view=scroll&at=2300-snow'));
+      return '2300-snow';
+    },
+    'a tap on its line': async (page: Page) => {
+      await page.goto(at('view=scroll'));
+      await page.locator('.chart[data-mode="Exploring"]').waitFor();
+      await settled(page);
+      await tapWhere(page, page.locator('.stage-labels button[data-id="2300-snow"]').first());
+      return '2300-snow';
+    },
+    'the Index': async (page: Page) => {
+      await page.goto(at('view=scroll'));
+      await fromIndex(page, '2300-snow', 'tap');
+      return '2300-snow';
+    },
+    'the Index by keyboard': async (page: Page) => {
+      await page.goto(at('view=scroll'));
+      await fromIndex(page, '2300-snow', 'keyboard');
+      return '2300-snow';
+    },
+  } as const;
+
+  test.each(Object.keys(WAYS) as ReadonlyArray<keyof typeof WAYS>)(
+    'opened by %s, waits under its name and then reads',
+    async (way) => {
+      const { page, sent } = await holding('period');
+      await waitsThenReads(page, await WAYS[way](page), sent);
+      await page.close();
+    },
+  );
+
+  test('opened from the story among the events to come, waits and then reads', async () => {
+    const { page, asked, sent } = await holding('event');
+    await page.goto(at('chapter=to-come'));
+    const station = page.locator('.procession .station-btn').first();
+    await station.waitFor();
+    const id = (await station.getAttribute('data-id')) ?? '';
+    expect(asked).toEqual([]);
+    await station.tap();
+    await waitsThenReads(page, id, sent);
+    expect(asked.filter((name) => name.startsWith('event'))).toEqual([`event-${id}`]);
+    await page.close();
+  });
+
+  test('a question opened from its event, waits and then reads', async () => {
+    const { page, sent } = await holding('question');
+    await page.goto(at('chapter=to-come'));
+    const question = page.locator('.procession .asked-btn').first();
+    await question.waitFor();
+    const id = (await question.getAttribute('data-id')) ?? '';
+    await question.tap();
+    await waitsThenReads(page, id, sent);
+    await page.close();
+  });
+
+  test('a bearing read two ways is shown with both relations', async () => {
+    const twice = Option.getOrThrow(
+      Option.fromUndefinedOr(
+        toCome.find((event) => event.bearings.some((bearing) => bearing.alsoRead)),
+      ),
+    );
+    const { page, sent } = await holding('event');
+    sent.resolve();
+    await page.goto(at(`view=scroll&at=${twice.id}&depth=argument`));
+    const relations = page.locator('.reader .bearings .relation');
+    await relations.first().waitFor();
+    expect(await relations.allTextContents()).toEqual(
+      twice.bearings.map((bearing) =>
+        bearing.alsoRead
+          ? `${bearing.relation}, or ${bearing.alsoRead.relation}`
+          : bearing.relation,
+      ),
+    );
+    await page.close();
+  });
+
+  test('one side of a difference names the other, and each is fetched when it is opened, and once', async () => {
+    const [one, other] = Option.getOrThrow(
+      Option.fromUndefinedOr(
+        toCome
+          .flatMap((event) => event.bearings.map((bearing) => [event.id, bearing.event] as const))
+          .find(([from, to]) => differencesOf(from).length > 0 && differencesOf(to).length > 0),
+      ),
+    );
+    const { page, asked, sent } = await holding('event');
+    sent.resolve();
+    await page.goto(at(`view=scroll&at=${one}&depth=argument`));
+    const bearings = page.locator('.reader .bearings');
+    await bearings.waitFor();
+    expect(asked).toEqual([`event-${one}`]);
+    expect(await bearings.textContent()).toContain(Option.getOrThrow(entryById(other)).title);
+    expect(await bearings.textContent()).toContain(differencesOf(one)[0]?.note ?? '-');
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, other, 'tap');
+    await page.locator('.reader .line').waitFor();
+    expect(await page.locator('.reader .line').textContent()).toBe(
+      Option.getOrThrow(entryById(other)).line,
+    );
+    expect(asked.filter((name) => name.startsWith('event'))).toEqual([
+      `event-${one}`,
+      `event-${other}`,
+    ]);
+    await page.close();
+  });
+
+  test('back and forward open it again, and its kind is fetched once', async () => {
+    const { page, asked, sent } = await holding('period');
+    await page.goto(at('view=scroll'));
+    await fromIndex(page, '2300-snow', 'tap');
+    await page.locator('.reader .reading[aria-busy=true]').waitFor();
+    await page.goBack();
+    await page.locator('.reader').waitFor({ state: 'hidden' });
+    await page.goForward();
+    await waitsThenReads(page, '2300-snow', sent);
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, '6000-snow', 'tap');
+    await page.locator('.reader .line').waitFor();
+    expect(await page.locator('.reader .line').textContent()).toBe(
+      Option.getOrThrow(entryById('6000-snow')).line,
+    );
+    await page.goBack();
+    await page.locator('.reader').waitFor({ state: 'hidden' });
+    expect(asked.filter((name) => name === 'period').length).toBe(1);
+    await page.close();
+  });
+
+  test('refused, says so aloud and in place, and one press of Try again brings it', async () => {
+    const { page } = await holding('none');
+    await page.route('**/period-*.json', (route) => route.abort());
+    await page.goto(at('view=scroll&at=2300-snow'));
+    const reader = page.locator('.reader');
+    await reader.locator('.source-again').waitFor();
+    expect(await reader.locator('.source-note').textContent()).toBe('The record did not load.');
+    expect(await reader.locator('h2').first().textContent()).toBe(
+      Option.getOrThrow(entryById('2300-snow')).title,
+    );
+    const says = (words: string) =>
+      page.waitForFunction(
+        (want) => document.querySelector('.reader .sources-status')?.textContent === want,
+        words,
+      );
+    await says('The record did not load.');
+    await page.unroute('**/period-*.json');
+    await reader.getByRole('button', { name: 'Try again' }).tap();
+    await reader.locator('.line').waitFor();
+    await says('The record loaded.');
+    expect(
+      await page.evaluate(() => document.activeElement?.classList.contains('reading') ?? false),
+    ).toBe(true);
+    await page.close();
+  });
+
+  test.each([
+    ['story', 'chapter=decree-457', '.chapter[data-station="decree-457"] .proofs', '.ref'],
+    ['journey', 'view=scroll&step=2', '.scene[data-active="yes"]', '.verse, .cite'],
+    ['1850', 'view=chart&sheet=1850', '.awaiting-1850', ''],
+  ] as const)(
+    'the %s file refused says so, and Try again brings it',
+    async (name, query, box, words) => {
+      const { page } = await holding('none');
+      await page.route(`**/${name}-*.json`, (route) => route.abort());
+      await page.goto(at(query));
+      if (name === 'story')
+        await page.locator('.chapter[data-station="decree-457"] .proof-tap').first().tap();
+      const place = page.locator(box).first();
+      await place.locator('.source-again').first().waitFor();
+      expect(await place.locator('.source-note').first().textContent()).toContain('did not load');
+      await page.unroute(`**/${name}-*.json`);
+      await place.locator('.source-again').first().tap();
+      await page.waitForFunction(
+        (where) =>
+          document.querySelector(where)?.getAttribute('aria-busy') === 'false' &&
+          document.querySelector(`${where} .source-again`) === null,
+        box,
+      );
+      if (words !== '') await place.locator(words).first().waitFor({ state: 'attached' });
+      await page.close();
+    },
+  );
+
+  test('the journey file at its last stop, opened by its address, is told of from the margin: coming, not come, not come again, here', async () => {
+    const { page } = await holding('none');
+    const answers = [500, 500, 200].map((status) => ({
+      status,
+      sent: Promise.withResolvers<void>(),
+    }));
+    const waiting = [...answers];
+    await page.route('**/journey-*.json', async (route) => {
+      const answer = Option.getOrThrow(Option.fromUndefinedOr(waiting.shift()));
+      await answer.sent.promise;
+      if (answer.status === 200) return route.continue();
+      return route.fulfill({ status: answer.status });
+    });
+    await page.addInitScript(() => {
+      const said: string[] = [];
+      Object.assign(window, { said });
+      new MutationObserver(() => {
+        const words = document.querySelector('.end-margin [role=status]')?.textContent ?? '';
+        if (words !== '' && words !== said.at(-1)) said.push(words);
+      }).observe(document, { childList: true, characterData: true, subtree: true });
+    });
+    const told = (count: number) =>
+      page.waitForFunction(
+        (wanted) => (window as unknown as { said: string[] }).said.length === wanted,
+        count,
+      );
+    await page.goto(at(`view=scroll&step=${String(END_STEP)}`));
+    const margin = page.locator('.end-margin');
+    await margin.waitFor();
+    await told(1);
+    answers[0]?.sent.resolve();
+    await told(2);
+    for (const [turn, answer] of answers.slice(1).entries()) {
+      await margin.getByRole('button', { name: 'Try again' }).tap();
+      await told(3 + turn * 2);
+      answer.sent.resolve();
+      await told(4 + turn * 2);
+    }
+    await margin.locator('.cite').first().waitFor({ state: 'attached' });
+    const region = margin.getByRole('status');
+    expect(await region.count()).toBe(1);
+    expect(await page.evaluate(() => (window as unknown as { said: string[] }).said)).toEqual([
+      'Fetching the words after 1844.',
+      'The words after 1844 did not load.',
+      'Fetching the words after 1844.',
+      'The words after 1844 did not load.',
+      'Fetching the words after 1844.',
+      'The words after 1844 loaded.',
+    ]);
+    await page.close();
+  });
 });

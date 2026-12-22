@@ -34,13 +34,17 @@ export const between = (a: Frame, b: Frame, k: number): Frame => ({
   c: a.c + (b.c - a.c) * k,
 });
 
-/** A frame eased toward another over `dt` seconds. */
-export const approach = (from: Frame, to: Frame, dt: number): Frame => {
+/**
+ * A frame eased toward another over `dt` seconds, on a screen whose framed stretch is `strip`
+ * pixels long: it arrives once what is left to move is under half a pixel.
+ */
+export const approach = (from: Frame, to: Frame, dt: number, strip: number): Frame => {
   const k = 1 - Math.exp(-dt * 5.5);
   const next = between(from, to, k);
+  const px = strip / to.span;
   const close =
-    Math.abs(next.u0 - to.u0) < 1e-6 &&
-    Math.abs(next.span / to.span - 1) < 1e-4 &&
+    Math.abs(next.u0 - to.u0) * px < 0.5 &&
+    Math.abs(next.span - to.span) * px < 0.5 &&
     Math.abs(next.c - to.c) < 0.3;
   if (close) return to;
   return next;

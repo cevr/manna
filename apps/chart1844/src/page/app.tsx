@@ -1,4 +1,4 @@
-import { useAtomSet, useAtomValue } from '@manna/atom-solid';
+import { useAtomSet, useAtomValue, useRegistry } from '@manna/atom-solid';
 import * as UrlAtom from '@manna/url-state/atom';
 import { Toggle } from '@manna/ui/toggle';
 import { ToggleGroup } from '@manna/ui/toggle-group';
@@ -9,10 +9,13 @@ import * as Atom from 'effect/reactivity/Atom';
 import { createEffect, createMemo, createSignal, onSettled, untrack } from 'solid-js';
 
 import scanUrl from '../../sources/charts/1843.jpg?url';
-import { chartElements } from '../data/charts/index.ts';
-import type { Box, ChartElement } from '../schema.ts';
+import type { DrawnStep } from '../records/drawn-types.ts';
+import type { Box } from '../schema.ts';
 import { Actor } from './actor.tsx';
+import { Awaited, busyOf } from './arriving.tsx';
+import { journeyWords, type Block, type Calc, type Words } from './bodies-browser.ts';
 import type { View as Axis } from './layout.ts';
+import { arrivalOf, arrived, type Arrival } from './loader.ts';
 import { drawThread, mountLeaders, type Leaders } from './leaders.ts';
 import { spawnView, ViewEvent, viewOf, type ViewActor } from './machine.ts';
 import { mountPlate, type Plate } from './plate.ts';
@@ -22,17 +25,16 @@ import {
   entries,
   entryById,
   HANDS,
-  shortName,
+  pastTheRule,
   type Depth,
   type Entry,
   type Hand,
 } from './records.ts';
-import { Redrawn1850 } from './redrawn.tsx';
+import { Awaiting1850, Redrawn1850 } from './redrawn.tsx';
 import { placesOf, shareOut, sheetRects, tapOrder, type Rect, type Sheets } from './sheet.ts';
 import { mountStage, type Focus, type Stage } from './stage.ts';
 import { roam } from './table.ts';
 import { CREATION, END } from './time.ts';
-import { answer, detailOf, pastTheRule, type Block, type Calc, type Step } from './tour.ts';
 import {
   eraAt,
   journey,
@@ -129,10 +131,13 @@ const SKIPS = stations.flatMap((station, index) =>
 );
 
 /** The record a scene's leaders run to: its own record when the axis draws it, else the first it lights. */
-const leaderOf = (step: Step): string => {
+const leaderOf = (step: DrawnStep): string => {
   const drawn = (id: string) => Option.exists(entryById(id), (entry) => Option.isSome(entry.span));
   return Option.getOrElse(Arr.findFirst([step.record, ...step.highlight], drawn), () => '');
 };
+
+/** A part of the page that stands at rest with words that are on their way: the page does not stand still until they are here. */
+const ARRIVING = ':is(.scene, .end-margin, .awaiting-1850)[aria-busy="true"]';
 
 /** The page: the story unless a link asks for the chart, a record or a step of the tour. */
 export const App = () => {
@@ -217,6 +222,11 @@ const Page = (props: { readonly actor: ViewActor }) => {
   const loose = () => {
     bound = -1;
   };
+  const rest = () => {
+    if (bound < 0) return;
+    bound = -1;
+    tourScroll();
+  };
 
   const mode = createMemo(() => {
     const now = state();
@@ -291,6 +301,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
           ground: () => made.ground(),
           at: (t: number, id: string) => made.locate(t, id),
           still: () =>
+            Option.isNone(Option.fromNullishOr(document.querySelector(ARRIVING))) &&
             (untrack(view) === 'chart' || made.still()) &&
             Option.match(untrack(plate), {
               onNone: () => untrack(scanLost),
@@ -346,6 +357,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
       el.addEventListener('wheel', onWheel, { passive: true });
       el.addEventListener('wheel', loose, { passive: true });
       el.addEventListener('touchmove', loose, { passive: true });
+      el.addEventListener('pointerdown', loose, { passive: true });
+      el.addEventListener('keydown', loose, { passive: true });
+      el.addEventListener('scrollend', rest, { passive: true });
     }
     return () => {
       gone = true;
@@ -356,6 +370,9 @@ const Page = (props: { readonly actor: ViewActor }) => {
         el.removeEventListener('wheel', onWheel);
         el.removeEventListener('wheel', loose);
         el.removeEventListener('touchmove', loose);
+        el.removeEventListener('pointerdown', loose);
+        el.removeEventListener('keydown', loose);
+        el.removeEventListener('scrollend', rest);
       }
       for (const made of Option.toArray(untrack(stage))) made.destroy();
       for (const made of Option.toArray(untrack(plate))) made.destroy();
@@ -595,7 +612,7 @@ const Page = (props: { readonly actor: ViewActor }) => {
   };
 
   /** From a box on the chart into its element: the camera flies to the box, then out to the axis, where its span draws itself. */
-  const flyInto = (element: ChartElement, rect: Rect) => {
+  const flyInto = (element: { readonly id: string }, rect: Rect) => {
     if (dragged()) return;
     const id = element.id;
     const made = untrack(plate);
@@ -911,13 +928,15 @@ const Page = (props: { readonly actor: ViewActor }) => {
  */
 const hotspotsOf = (sheets: Sheets) => {
   const boxes = shareOut(
-    chartElements.flatMap((element) =>
-      placesOf(element, sheets).map((place, index) => ({
-        element,
-        place,
-        index,
-        rect: place.rect,
-      })),
+    entries.flatMap((entry) =>
+      Option.toArray(entry.element).flatMap((element) =>
+        placesOf(element, sheets).map((place, index) => ({
+          element: { id: entry.id, title: entry.title, periods: element.periods },
+          place,
+          index,
+          rect: place.rect,
+        })),
+      ),
     ),
   );
   const order = tapOrder(boxes);
@@ -932,7 +951,7 @@ const hotspotsOf = (sheets: Sheets) => {
 const Hotspots = (props: {
   readonly sheets: Sheets;
   readonly open: string;
-  readonly pick: (element: ChartElement, rect: Rect) => void;
+  readonly pick: (element: { readonly id: string }, rect: Rect) => void;
 }) => (
   <For each={hotspotsOf(props.sheets)}>
     {(each) => (
@@ -983,6 +1002,9 @@ const TableTools = (props: {
     <button type="button" class="ctl" onClick={() => props.whole()}>
       Whole chart
     </button>
+    <Show when={props.sheets !== '1843'}>
+      <Awaiting1850 />
+    </Show>
   </div>
 );
 
@@ -1024,9 +1046,6 @@ const boxOn1843 = (id: string): Option.Option<Box> =>
       ),
   );
 
-/** Who a record is in a word: the reckoner's name for a period, the charts for an element. */
-const whoseOf = (entry: Entry) => choose(entry.kind === 'period', shortName(entry.who), entry.mark);
-
 /** Where time stands: the year, and the kingdom of the charts it lies in. */
 const Readout = (props: { readonly now: () => number; readonly whole: boolean }) => (
   <p class="readout" aria-live="off">
@@ -1042,11 +1061,13 @@ const Readout = (props: { readonly now: () => number; readonly whole: boolean })
 /** The records a station announces as their start passes: each by name, whose reckoning, and its scripture. */
 const Begins = (props: {
   readonly ids: ReadonlyArray<string>;
+  readonly verses: () => Arrival<Words['verses']>;
+  readonly again: () => void;
   readonly read: (id: string) => void;
 }) => {
   const shown = props.ids.flatMap((id) => Option.toArray(entryById(id)));
-  const verse = Arr.findFirst(shown, (entry) => entry.scriptures.length > 0).pipe(
-    Option.flatMap((entry) => Arr.head(entry.scriptures)),
+  const versed = Arr.findFirst(shown, (entry) => Option.isSome(entry.scripture)).pipe(
+    Option.filter(() => shown.length <= 3),
   );
   return (
     <>
@@ -1064,9 +1085,9 @@ const Begins = (props: {
                 <span class="hand-mark" data-hand={entry.hand} aria-hidden="true" />
                 <span class="begin-title">{entry.title}</span>
                 <span class="begin-who">
-                  {whoseOf(entry)}
-                  <Show when={Option.getOrUndefined(Arr.head(entry.scriptures))}>
-                    {(first) => <span class="begin-ref"> · {first().ref}</span>}
+                  {entry.whose}
+                  <Show when={Option.getOrUndefined(entry.scripture)}>
+                    {(ref) => <span class="begin-ref"> · {ref()}</span>}
                   </Show>
                 </span>
               </button>
@@ -1074,8 +1095,14 @@ const Begins = (props: {
           )}
         </For>
       </ul>
-      <Show when={shown.length <= 3}>
-        <Show when={Option.getOrUndefined(verse)}>{(first) => <Verse scripture={first()} />}</Show>
+      <Show when={Option.getOrUndefined(versed)}>
+        {(entry) => (
+          <Awaited what="the verse" arrival={props.verses()} again={props.again}>
+            {(verses) => (
+              <Show when={verses()[entry().id]}>{(verse) => <Verse scripture={verse()} />}</Show>
+            )}
+          </Awaited>
+        )}
       </Show>
     </>
   );
@@ -1094,8 +1121,15 @@ const StationView = (props: {
 }) => {
   const station = props.station;
   const step = Option.getOrUndefined(station.step);
-  const crop = Option.orElse(Option.flatMap(station.step, detailOf), () =>
-    Option.map(cropOf(station.ids), (found) => ({ ...found, element: '' })),
+  const registry = useRegistry();
+  const words = useAtomValue(() => journeyWords);
+  const arrival = createMemo(() => arrivalOf(words(), Option.some));
+  const again = () => registry.refresh(journeyWords);
+  const blocksOf = (id: string) =>
+    arrivalOf(words(), (all) => Option.fromUndefinedOr(all.steps[id]));
+  const crop = Option.orElse(
+    Option.flatMap(station.step, (found) => Option.fromUndefinedOr(found.detail)),
+    () => Option.map(cropOf(station.ids), (found) => ({ ...found, element: '' })),
   );
   return (
     <section
@@ -1105,6 +1139,8 @@ const StationView = (props: {
       data-kind={station.kind}
       data-station={station.id}
       data-end={yesNo(step?.end === true)}
+      data-awaits
+      aria-busy={busyOf(arrival())}
       aria-label={readout(station.t)}
     >
       <div class="scene-body" aria-live="polite">
@@ -1112,18 +1148,29 @@ const StationView = (props: {
           <Readout now={props.now} whole={station.kind === 'whole'} />
           <Show when={station.kind === 'whole'}>
             <h2 class="scene-heading opening-q">How long?</h2>
-            <Verse scripture={answer} />
+            <Awaited what="the answer" arrival={arrival()} again={again}>
+              {(all) => <Verse scripture={all().answer} />}
+            </Awaited>
           </Show>
           <Show when={station.kind === 'begins'}>
-            <Begins ids={station.ids} read={props.read} />
+            <Begins
+              ids={station.ids}
+              verses={() => arrivalOf(words(), (all) => Option.some(all.verses))}
+              again={again}
+              read={props.read}
+            />
           </Show>
           <Show when={step}>
             {(shown) => (
               <>
                 <h2 class="scene-heading">{shown().heading}</h2>
-                <For each={shown().blocks.filter((block) => block.kind !== 'calc')}>
-                  {(block) => <BlockView block={block} />}
-                </For>
+                <Awaited what="the words" arrival={blocksOf(shown().id)} again={again}>
+                  {(blocks) => (
+                    <For each={blocks().filter((block) => block.kind !== 'calc')}>
+                      {(block) => <BlockView block={block} />}
+                    </For>
+                  )}
+                </Awaited>
               </>
             )}
           </Show>
@@ -1131,7 +1178,11 @@ const StationView = (props: {
         <div class="scene-sum">
           <Show when={step}>
             {(shown) => (
-              <For each={shown().blocks.filter((block) => block.kind === 'calc')}>
+              <For
+                each={Option.getOrElse(arrived(blocksOf(shown().id)), () => []).filter(
+                  (block) => block.kind === 'calc',
+                )}
+              >
                 {(block) => <BlockView block={block} />}
               </For>
             )}

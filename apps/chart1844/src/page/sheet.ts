@@ -55,7 +55,7 @@ export const onTable = (sheet: Rect, box: Box): Rect => ({
 
 /** Where an element lies on the sheets laid out: one rectangle for each chart that draws it. */
 export const placesOf = (
-  element: ChartElement,
+  element: Pick<ChartElement, 'placements'>,
   sheets: Sheets,
 ): ReadonlyArray<{ readonly chart: ChartId; readonly rect: Rect }> => {
   const rects = sheetRects(sheets);
@@ -124,7 +124,7 @@ export const hitAt = <B extends Boxed>(
   boxes: ReadonlyArray<B>,
   x: number,
   y: number,
-): Option.Option<B> => Arr.findFirst(tapOrder(boxes), (box) => contains(box.rect, x, y));
+): Option.Option<B> => Arr.head(tapOrder(boxes.filter((box) => contains(box.rect, x, y))));
 
 /** The point of `rect` nearest its centre that a tap takes to it, if any; `boxes` are all those on the table. */
 export const freePoint = <B extends Boxed>(

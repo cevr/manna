@@ -1,7 +1,8 @@
 import { Option } from 'effect';
 
 import { questions, toCome } from '../data/index.ts';
-import { openingOrder } from '../data/to-come/order.ts';
+import { openingOrder, relationsOf } from '../data/to-come/order.ts';
+import type { Bearing } from '../schema.ts';
 
 /** Events read one after another. */
 type Chain = ReadonlyArray<string>;
@@ -135,6 +136,9 @@ export const besideName = (groups: ReadonlyArray<Chain>): string => {
   if (pairsAcross(groups).every(([a, b]) => order.together(a, b))) return 'at the same time';
   return 'side by side, in no one stated order';
 };
+
+/** How a bearing's relation is told: both, where its words can be read two ways. */
+export const relationSaid = (bearing: Bearing): string => relationsOf(bearing).join(', or ');
 
 /** What the pioneers place differently against an event, whichever of the two records it, with the other event's title. */
 export const differencesOf = (
