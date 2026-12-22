@@ -83,17 +83,17 @@ export const runProblems = (
       ),
     ...readings.flatMap((reading) => {
       const { refs, same, work } = reading;
-      const read = quotes.filter(
-        ({ quote }) =>
-          quote.work === work &&
-          refs.includes(quote.ref) &&
-          (!reading.says || reading.says.includes(quote.text)),
-      );
+      const read = (
+        reading.says ??
+        quotes
+          .filter(({ quote }) => quote.work === work && refs.includes(quote.ref))
+          .map(({ quote }) => quote.text)
+      ).map(runsOf);
       const printed = paragraphs.filter(
         (each) =>
           each.work !== work &&
           !later(each.work, work) &&
-          read.some(({ runs }) => sharedRun(each.runs, runs).length > 0),
+          read.some((runs) => sharedRun(each.runs, runs).length > 0),
       );
       const named = printed.some((each) => each.work === same?.work && each.ref === same.ref);
       return unless(
