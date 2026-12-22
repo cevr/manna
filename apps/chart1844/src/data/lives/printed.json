@@ -15,7 +15,12 @@
     "denials that leave the act standing": "4ba8de3e6d654060",
     "speakers in the books of others": "f50e3c74865ce0ca",
     "verses cut inside a clause": "a6f43da01ad0a9a0",
-    "the printer": "f599b02958ce043f"
+    "printer apps/chart1844/scripts/lives-table.ts": "cf9abe12d88ca969",
+    "printer apps/chart1844/src/data/lives/line/counting.ts": "a43426294e804d13",
+    "printer apps/chart1844/src/data/lives/line/persons.ts": "83c67a574db94c94",
+    "printer apps/chart1844/src/data/lives/pages.ts": "4c9875523b598c9f",
+    "printer apps/chart1844/src/data/lives/present.ts": "44400dc1f35a2105",
+    "printer apps/chart1844/src/data/lives/records.ts": "4914acd6c9ee00be"
   },
   "records": {
     "adam life": "b14fe7b1c2547dbb",

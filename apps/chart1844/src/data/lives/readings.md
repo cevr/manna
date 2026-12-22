@@ -3925,6 +3925,17 @@ da739afe7272f0fd person: id prophet-malachi | name Malachi | role prophet | who 
 da739afe7272f0fd person.scriptures.0: ref Malachi 1:1 | text The burden of the word of the LORD to Israel by Malachi.
 ```
 
+## The modules that print the tables, each read whole
+
+```text
+cf9abe12d88ca969 apps/chart1844/scripts/lives-table.ts
+a43426294e804d13 apps/chart1844/src/data/lives/line/counting.ts
+83c67a574db94c94 apps/chart1844/src/data/lives/line/persons.ts
+4c9875523b598c9f apps/chart1844/src/data/lives/pages.ts
+44400dc1f35a2105 apps/chart1844/src/data/lives/present.ts
+4914acd6c9ee00be apps/chart1844/src/data/lives/records.ts
+```
+
 ## The labels and the word lists, read whole
 
 ### names of lives

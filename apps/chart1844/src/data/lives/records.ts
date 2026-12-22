@@ -2,13 +2,13 @@ import { Option, Predicate } from 'effect';
 
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
-import { present } from './check.ts';
 import { birth } from './line/birth.ts';
 import { genealogies } from './line/genealogies.ts';
 import { counting, israel, synchronisms } from './line/israel.ts';
 import { reigns, rowsApart } from './line/reigns.ts';
 import { undated } from './line/undated.ts';
 import { lives } from './lives.ts';
+import { present } from './present.ts';
 import { steps } from './table.ts';
 
 /** Every record the tables are printed from. `pages.ts` prints these and nothing else. */

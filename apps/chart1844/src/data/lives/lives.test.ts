@@ -14,7 +14,7 @@ import {
   scriptureProblems,
   unless,
 } from './check.ts';
-import { anchors, lives, reigns, rowsApart, steps } from './index.ts';
+import { anchors, birth, lives, reigns, rowsApart, steps } from './index.ts';
 import { lineQuotes, lineScriptures } from './line/cited.ts';
 import grounds from './line/grounds.json' with { type: 'json' };
 import printed from './printed.json' with { type: 'json' };
@@ -23,7 +23,6 @@ import { pagesOf } from './pages.ts';
 import {
   digestOfNote,
   noteProblems,
-  PRINTERS,
   printedNotes,
   readingsPage,
   recordProblems,
@@ -32,6 +31,7 @@ import {
   type Held,
   type Rest,
 } from './printed.ts';
+import { importsOf, isRecords, printers } from './printers.ts';
 import { authorProblems, cutProblems, isCutAtMarks, quotesIn, versesIn } from './quoted.ts';
 import {
   isFields,
@@ -44,7 +44,7 @@ import {
 import { Anchor, Life, Step, type AxisYear } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const [sources, chart, page, printer, printedText] = await Effect.runPromise(
+const [sources, chart, page, printing, printedText] = await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -53,7 +53,7 @@ const [sources, chart, page, printer, printedText] = await Effect.runPromise(
       yield* loadSources,
       yield* fs.readFileString(path.join(sourcesDir(path), 'charts', '1850.transcription.md')),
       yield* read('readings.md'),
-      (yield* Effect.forEach(PRINTERS, (name) => fs.readFileString(name))).join(''),
+      yield* printers,
       yield* read('printed.json'),
     ] as const;
   }).pipe(Effect.provide(BunServices.layer)),
@@ -391,7 +391,12 @@ const print = (from: PrintedFrom) => Object.values(pagesOf(from)).join('\n');
 const tagged = traced(printedFrom);
 const digest = traced(printedFrom);
 const [text, taggedRecords] = [print(tagged.from), recordsOf(digest.from)];
-const own = new Set([...wordsIn(printer), ...[...tagged.read.values()].flatMap(wordsIn)]);
+/** The modules whose own words stand on the pages. The others print a record's words or none. */
+const WORDED = /\/(?:pages|counting|lives-table)\.ts$/;
+const own = new Set([
+  ...printing.filter(({ name }) => WORDED.test(name)).flatMap(({ source }) => wordsIn(source)),
+  ...[...tagged.read.values()].flatMap(wordsIn),
+]);
 
 /**
  * What a table prints that no digest holds: a field that is in no record's lines, and a word that is in no field and not
@@ -447,8 +452,31 @@ describe('what the tables print beside the sentences', () => {
     expect(noteProblems(printed, printedNotes, held)).toEqual([]);
   });
 
-  test('the labels, the word lists and the printer are as they were last read', () => {
-    expect(wholeProblems(printed, printer)).toEqual([]);
+  test('the labels, the word lists and each module that prints are as they were last read', () => {
+    expect(wholeProblems(printed, printing)).toEqual([]);
+  });
+
+  test('a module a printer takes a value from is itself a printer, unless it gives the records alone', () => {
+    const lib = (name: string) => `apps/chart1844/src/data/lives/${name}`;
+    expect(printing.map(({ name }) => name)).toEqual(
+      expect.arrayContaining(['pages.ts', 'records.ts', 'line/persons.ts'].map(lib)),
+    );
+    expect(printing.map(({ name }) => name)).not.toContain(lib('line/birth.ts'));
+    expect(isRecords([birth, reigns])).toBe(true);
+    expect(isRecords([birth, 'Christ'])).toBe(false);
+    expect(isRecords([])).toBe(false);
+    const from = (source: string) =>
+      importsOf(new URL('pages.ts', import.meta.url).pathname, source).map((file) =>
+        file.replace(/^.*\//, ''),
+      );
+    expect(
+      from(
+        "import { Option } from 'effect'; import type { Life } from './schema.ts'; import { axis } from './axis.ts'; import './laid.ts'; export * from './works.ts'; const said = await import('./said.ts'); console.log(axis, Option);",
+      ),
+    ).toEqual(['axis.ts', 'laid.ts', 'works.ts', 'said.ts']);
+    expect(wholeProblems(printed, [...printing, { name: 'helper.ts', source: '' }])).toEqual([
+      expect.stringContaining('printer helper.ts: changed since it was read'),
+    ]);
   });
 
   test('every record is as it was last read, in each field it has', () => {

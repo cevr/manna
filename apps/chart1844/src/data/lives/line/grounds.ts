@@ -805,7 +805,13 @@ export const isWholeClause = (verse: string, words: string): boolean => {
     (rest === '' || !MARK.test(words.slice(-1)))
   );
 };
-/** Whether words hold a "not" that ours do not. */
+/** What a failure of the "not" law adds: which words it reads a denial by. */
+export const DENIED_IN =
+  'deny it by not, cannot, neither, nor, no, none, never, nothing or without; a denial in other words is refused: reword it';
+/**
+ * Whether words hold a "not" that ours do not. A denial must be carried by one of the words listed in `NEGATIONS`: a true one
+ * in other words ("fails to agree with", "refuses to be reconciled with") is refused, and is to be reworded.
+ */
 export const leavesOut = (ref: string, theirs: string, ours: string): boolean =>
   denials(lessUndenied(ref, theirs)).length > denials(ours).length;
 const NEGATIONS =
@@ -836,7 +842,7 @@ const spanProblems = (claim: Claim, read: Read, about: About): ReadonlyArray<str
     ),
     ...unless(
       theirs.length <= ours.length,
-      `"${claim.says}" leaves out a "${theirs.join('", "')}" of "${claim.words}"`,
+      `"${claim.says}" leaves out a "${theirs.join('", "')}" of "${claim.words}": ${DENIED_IN}`,
     ),
   ];
 };

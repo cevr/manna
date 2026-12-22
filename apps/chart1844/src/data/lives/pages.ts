@@ -1,10 +1,10 @@
 import { Array as Arr, Option } from 'effect';
 
 import type { Quote, Scripture } from '../../schema.ts';
-import { present } from './check.ts';
 import { workedOn } from './line/counting.ts';
 import { namesOf, undatedRuns } from './line/persons.ts';
 import type { Genealogy, PersonLink, ReferenceReading, Reign } from './line/schema.ts';
+import { present } from './present.ts';
 import type { PrintedFrom } from './records.ts';
 import type { AxisYear, Life, Reading, Reference } from './schema.ts';
 

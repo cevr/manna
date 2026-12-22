@@ -175,6 +175,8 @@ describe('the grounds of the printed sentences', () => {
       'without',
     ])
       expect([word, denied('MWV1 39', `They ${word} be reconciled`)]).toEqual([word, true]);
+    expect(denied('MWV1 39', 'They fail to agree')).toBe(false);
+    expect(leavesOut('MWV1 39', 'They cannot agree', 'They fail to agree')).toBe(true);
     expect(denied('MWV1 244', 'No. I. Extract from Ferguson')).toBe(false);
     expect(denied('2 Chronicles 9:29', '[are] they not written')).toBe(false);
     expect(denied('2 Chronicles 9:30', '[are] they not written')).toBe(true);
@@ -221,7 +223,7 @@ describe('the grounds of the printed sentences', () => {
     expect(problemsOf(jonah, swap('reign-jeroboam-ii', 'reign-jeroboam'))).not.toEqual([]);
     const amaziah = 'prophet-man-of-god-to-amaziah who';
     expect(problemsOf(amaziah, swap('the LORD is not with', 'the LORD is with'))).toContainEqual(
-      expect.stringContaining('leaves out a "not"'),
+      expect.stringMatching(/leaves out a "not".*a denial in other words is refused: reword it/),
     );
     expect(
       problemsOf('reign-pekahiah-of-israel who', swap('"words":"he"', '"words":"Pekah"')),

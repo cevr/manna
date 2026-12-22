@@ -2,14 +2,8 @@ import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { Console, Data, Effect, FileSystem, Option, Schema, Stdio } from 'effect';
 
-import {
-  digestOfNote,
-  digestsOfRecords,
-  PrintedFile,
-  PRINTERS,
-  readingsPage,
-  wholeOf,
-} from '../printed.ts';
+import { digestOfNote, digestsOfRecords, PrintedFile, readingsPage, wholeOf } from '../printed.ts';
+import { printers } from '../printers.ts';
 import { printedFrom, recordsOf } from '../records.ts';
 import { laidOut } from '../laid.ts';
 import { digestOf, GroundsFile } from './grounds.ts';
@@ -40,9 +34,7 @@ const program = Effect.gen(function* () {
   const printed = yield* fs
     .readFileString(PRINTED)
     .pipe(Effect.flatMap(Schema.decodeEffect(PrintedFile)));
-  const whole = wholeOf(
-    (yield* Effect.forEach(PRINTERS, (path) => fs.readFileString(path))).join(''),
-  );
+  const whole = wholeOf(yield* printers);
   const records = recordsOf(printedFrom);
   const digests = digestsOfRecords(records);
   const known = new Set([

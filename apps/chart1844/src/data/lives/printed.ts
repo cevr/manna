@@ -17,13 +17,14 @@ import { nthYear } from './line/counting.ts';
 import { namesOf } from './line/persons.ts';
 import type { Reign } from './line/schema.ts';
 import { reigns, rowsApart } from './line/reigns.ts';
-import { leavesOut, isWholeClause, type Grounded } from './line/grounds.ts';
+import { DENIED_IN, leavesOut, isWholeClause, type Grounded } from './line/grounds.ts';
 import { undated } from './line/undated.ts';
 import * as lists from './line/words.ts';
 import { numbersIn } from './figures.ts';
 import { once } from './line/namesakes.ts';
 import { lives } from './lives.ts';
 import { cuts, speakers } from './quoted.ts';
+import type { Printer } from './printers.ts';
 import type { PrintedRecord } from './records.ts';
 import type { AxisYear, Reading, Reference } from './schema.ts';
 import { steps } from './table.ts';
@@ -63,7 +64,7 @@ export const ReadNote = Schema.Struct({
 export type ReadNote = typeof ReadNote.Type;
 
 /**
- * The file printed.json: the digest of each thing that is read whole (each kind of label, the word lists, the printer), of
+ * The file printed.json: the digest of each thing that is read whole (each kind of label, the word lists, each printer), of
  * each record with all its fields, and the notes.
  */
 export const ReadFile = Schema.Struct({
@@ -73,10 +74,6 @@ export const ReadFile = Schema.Struct({
 });
 export type ReadFile = typeof ReadFile.Type;
 export const PrintedFile = Schema.fromJsonString(ReadFile);
-/** The files that print the tables: the script, the pages and the sum that is worked on them. */
-export const PRINTERS = ['../../../scripts/lives-table.ts', 'pages.ts', 'line/counting.ts'].map(
-  (name) => new URL(name, import.meta.url).pathname,
-);
 
 /** A note as the tables print it. */
 export type Printed = {
@@ -312,11 +309,12 @@ export const digestsOfRecords = (
   records: ReadonlyArray<PrintedRecord>,
 ): Readonly<Record<string, string>> =>
   Object.fromEntries(records.map(({ key, fields }) => [key, shaOf(fields)]));
-/** The digest of each thing that is read whole: every list of labels or words, and the printer's own text. */
-export const wholeOf = (printer: string): Readonly<Record<string, string>> =>
+const PRINTER = 'printer ';
+/** The digest of each thing that is read whole: every list of labels or words, and the text of each module that prints. */
+export const wholeOf = (printers: ReadonlyArray<Printer>): Readonly<Record<string, string>> =>
   Object.fromEntries([
     ...[...labels, ...wordLists].map(([label, each]) => [label, shaOf(each)] as const),
-    ['the printer', shaOf([printer])] as const,
+    ...printers.map(({ name, source }) => [`${PRINTER}${name}`, shaOf([source])] as const),
   ]);
 
 const axisYears = new Map<string, number>([
@@ -410,7 +408,10 @@ const restProblems = (
         isWholeClause(verse, words),
         `${ref}: "${words}" is not whole clauses of the verse`,
       ),
-      ...unless(!leavesOut(ref, words, says), `"${says}" leaves out a "not" of "${words}"`),
+      ...unless(
+        !leavesOut(ref, words, says),
+        `"${says}" leaves out a "not" of "${words}": ${DENIED_IN}`,
+      ),
     ];
   if (on === 'quote')
     return [
@@ -420,7 +421,10 @@ const restProblems = (
         IN_ROWS.test(ref) || isWholePart(paragraph, words),
         `${ref}: "${words}" is cut inside a clause`,
       ),
-      ...unless(!leavesOut(ref, words, says), `"${says}" leaves out a "not" of "${words}"`),
+      ...unless(
+        !leavesOut(ref, words, says),
+        `"${says}" leaves out a "not" of "${words}": ${DENIED_IN}`,
+      ),
     ];
   if (on === 'axis')
     return unless(String(axisOf(ref)) === words, `${ref} is ${axisOf(ref)}, not ${words}`);
@@ -563,8 +567,8 @@ const changed = (now: Digests, read: Digests): ReadonlyArray<string> =>
 /** What changed among the things read whole since they were last read. */
 export const wholeProblems = (
   file: Pick<ReadFile, 'whole'>,
-  printer: string,
-): ReadonlyArray<string> => changed(wholeOf(printer), file.whole);
+  printers: ReadonlyArray<Printer>,
+): ReadonlyArray<string> => changed(wholeOf(printers), file.whole);
 /** The records changed in any field since they were last read. */
 export const recordProblems = (
   file: Pick<ReadFile, 'records'>,
@@ -658,6 +662,12 @@ export const readingsPage = (
       records.flatMap(({ key, fields }) =>
         [key, ...fields].map((line) => `${file.records[key] ?? ''} ${line}`),
       ),
+    ),
+    '## The modules that print the tables, each read whole',
+    ...block(
+      Object.entries(file.whole)
+        .filter(([label]) => label.startsWith(PRINTER))
+        .map(([label, digest]) => `${digest} ${label.slice(PRINTER.length)}`),
     ),
     '## The labels and the word lists, read whole',
     ...[...labels, ...wordLists].flatMap(([label, each]) => [
