@@ -13,7 +13,8 @@ import {
   scriptureProblems,
   unless,
 } from './check.ts';
-import { anchors, lives, steps } from './index.ts';
+import { anchors, lives, reigns, rowsApart, steps } from './index.ts';
+import { lineQuotes, lineScriptures } from './line/cited.ts';
 import { Anchor, Life, Step, type AxisYear } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -255,6 +256,36 @@ describe("Miller's table, row by row", () => {
       ...quotes.flatMap((quote) => quoteProblems(sources, quote)),
       ...scriptures.flatMap((each) => scriptureProblems(sources, each)),
     ]).toEqual([]);
+  });
+
+  test('every quotation and verse of the line from Joshua to Christ is word for word in its committed source', () => {
+    expect([
+      ...new Set([
+        ...lineQuotes.flatMap((quote) => quoteProblems(sources, quote)),
+        ...lineScriptures.flatMap((each) => scriptureProblems(sources, each)),
+      ]),
+    ]).toEqual([]);
+  });
+
+  test('every record of a row names it as his table prints it, on the page of its row', () => {
+    const pages = new Map(
+      (sources.byWork.get('mwv1') ?? []).map((paragraph) => [paragraph.ref, paragraph.text]),
+    );
+    const claims = [
+      ...reigns.flatMap(({ placed, printed }) => {
+        if (placed.by !== 'row') return [];
+        return [{ row: placed.row, printed }];
+      }),
+      ...rowsApart,
+    ];
+    const problems = claims.flatMap(({ row, printed }) => {
+      const page = pages.get(stepById.get(row)?.row.ref ?? '') ?? '';
+      return unless(
+        Option.exists(present(printed), (name) => name.length > 0 && page.includes(name)),
+        `${row}: ${printed} is not printed there`,
+      );
+    });
+    expect(problems).toEqual([]);
   });
 
   test('a reading that differs records a different figure', () => {

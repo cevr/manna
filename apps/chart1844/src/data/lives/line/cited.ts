@@ -1,0 +1,48 @@
+import { Option } from 'effect';
+
+import type { Quote, Scripture } from '../../../schema.ts';
+import type { Reading } from '../schema.ts';
+import {
+  birth,
+  genealogies,
+  israel,
+  kin,
+  reigns,
+  rowsApart,
+  synchronisms,
+  undated,
+} from './index.ts';
+
+/** Every record of the line from Joshua to Christ that cites quotations, verses and readings of its own. */
+const citing: ReadonlyArray<{
+  readonly quotes: ReadonlyArray<Quote>;
+  readonly scriptures: ReadonlyArray<Scripture>;
+  readonly readings: ReadonlyArray<Reading>;
+}> = [...reigns, ...israel, ...rowsApart, birth];
+
+/** Every quotation the line from Joshua to Christ cites. */
+export const lineQuotes: ReadonlyArray<Quote> = citing.flatMap((record) => [
+  ...record.quotes,
+  ...record.readings.flatMap((reading) => reading.quotes),
+]);
+
+/** Every verse the line from Joshua to Christ cites. */
+export const lineScriptures: ReadonlyArray<Scripture> = [
+  ...citing.flatMap((record) => [
+    ...record.scriptures,
+    ...record.readings.flatMap((reading) => reading.scriptures),
+  ]),
+  ...synchronisms.map((synchronism) => synchronism.scripture),
+  ...undated.flatMap((person) => [
+    ...person.scriptures,
+    ...person.under.flatMap((tie) => tie.scriptures),
+  ]),
+  ...kin.flatMap((person) => person.scriptures),
+  ...genealogies.flatMap((genealogy) => [
+    ...genealogy.verses.map((verse) => verse.scripture),
+    ...Option.toArray(Option.fromUndefinedOr(genealogy.divisions)).map(
+      (divisions) => divisions.scripture,
+    ),
+    ...genealogy.differs.flatMap((differ) => differ.scriptures),
+  ]),
+];

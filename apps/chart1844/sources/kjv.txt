@@ -1,13 +1,73 @@
 # The King James Version, from manna verse
 
+@ 1 Chronicles 1:27 | kjv.13.1.27 | manna:verse
+Abram; the same [is] Abraham.
+
+@ 1 Chronicles 25:1 | kjv.13.25.1 | manna:verse
+¶ Moreover David and the captains of the host separated to the service of the sons of Asaph, and of Heman, and of Jeduthun, who should prophesy with harps, with psalteries, and with cymbals: and the number of the workmen according to their service was:
+
+@ 1 Chronicles 25:2 | kjv.13.25.2 | manna:verse
+Of the sons of Asaph; Zaccur, and Joseph, and Nethaniah, and Asarelah, the sons of Asaph under the hands of Asaph, which prophesied according to the order of the king.
+
+@ 1 Chronicles 25:3 | kjv.13.25.3 | manna:verse
+Of Jeduthun: the sons of Jeduthun; Gedaliah, and Zeri, and Jeshaiah, Hashabiah, and Mattithiah, six, under the hands of their father Jeduthun, who prophesied with a harp, to give thanks and to praise the LORD.
+
+@ 1 Chronicles 25:5 | kjv.13.25.5 | manna:verse
+All these [were] the sons of Heman the king's seer in the words of God, to lift up the horn. And God gave to Heman fourteen sons and three daughters.
+
+@ 1 Chronicles 29:26 | kjv.13.29.26 | manna:verse
+Thus David the son of Jesse reigned over all Israel.
+
+@ 1 Chronicles 2:4 | kjv.13.2.4 | manna:verse
+And Tamar his daughter in law bare him Pharez and Zerah. All the sons of Judah [were] five.
+
+@ 1 Chronicles 3:10 | kjv.13.3.10 | manna:verse
+¶ And Solomon's son [was] Rehoboam, Abia his son, Asa his son, Jehoshaphat his son,
+
+@ 1 Chronicles 3:11 | kjv.13.3.11 | manna:verse
+Joram his son, Ahaziah his son, Joash his son,
+
+@ 1 Chronicles 3:12 | kjv.13.3.12 | manna:verse
+Amaziah his son, Azariah his son, Jotham his son,
+
+@ 1 Chronicles 3:13 | kjv.13.3.13 | manna:verse
+Ahaz his son, Hezekiah his son, Manasseh his son,
+
+@ 1 Chronicles 3:14 | kjv.13.3.14 | manna:verse
+Amon his son, Josiah his son.
+
+@ 1 Chronicles 3:15 | kjv.13.3.15 | manna:verse
+And the sons of Josiah [were], the firstborn Johanan, the second Jehoiakim, the third Zedekiah, the fourth Shallum.
+
+@ 1 Chronicles 3:16 | kjv.13.3.16 | manna:verse
+And the sons of Jehoiakim: Jeconiah his son, Zedekiah his son.
+
+@ 1 Chronicles 3:17 | kjv.13.3.17 | manna:verse
+And the sons of Jeconiah; Assir, Salathiel his son,
+
+@ 1 Chronicles 3:19 | kjv.13.3.19 | manna:verse
+And the sons of Pedaiah [were], Zerubbabel, and Shimei: and the sons of Zerubbabel; Meshullam, and Hananiah, and Shelomith their sister:
+
+@ 1 Chronicles 3:20 | kjv.13.3.20 | manna:verse
+And Hashubah, and Ohel, and Berechiah, and Hasadiah, Jushabhesed, five.
+
+@ 1 Chronicles 3:5 | kjv.13.3.5 | manna:verse
+And these were born unto him in Jerusalem; Shimea, and Shobab, and Nathan, and Solomon, four, of Bathshua the daughter of Ammiel:
+
 @ 1 Corinthians 15:52 | kjv.46.15.52 | manna:verse
 In a moment, in the twinkling of an eye, at the last trump: for the trumpet shall sound, and the dead shall be raised incorruptible, and we shall be changed.
 
 @ 1 Corinthians 6:3 | kjv.46.6.3 | manna:verse
 Know ye not that we shall judge angels? how much more things that pertain to this life?
 
+@ 1 Kings 11:29 | kjv.11.11.29 | manna:verse
+And it came to pass at that time when Jeroboam went out of Jerusalem, that the prophet Ahijah the Shilonite found him in the way; and he had clad himself with a new garment; and they two [were] alone in the field:
+
 @ 1 Kings 11:42 | kjv.11.11.42 | manna:verse
 And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.
+
+@ 1 Kings 12:15 | kjv.11.12.15 | manna:verse
+Wherefore the king hearkened not unto the people; for the cause was from the LORD, that he might perform his saying, which the LORD spake by Ahijah the Shilonite unto Jeroboam the son of Nebat.
 
 @ 1 Kings 12:19 | kjv.11.12.19 | manna:verse
 So Israel rebelled against the house of David unto this day.
@@ -15,23 +75,155 @@ So Israel rebelled against the house of David unto this day.
 @ 1 Kings 12:20 | kjv.11.12.20 | manna:verse
 And it came to pass, when all Israel heard that Jeroboam was come again, that they sent and called him unto the congregation, and made him king over all Israel: there was none that followed the house of David, but the tribe of Judah only.
 
+@ 1 Kings 12:22 | kjv.11.12.22 | manna:verse
+But the word of God came unto Shemaiah the man of God, saying,
+
+@ 1 Kings 12:23 | kjv.11.12.23 | manna:verse
+Speak unto Rehoboam, the son of Solomon, king of Judah, and unto all the house of Judah and Benjamin, and to the remnant of the people, saying,
+
+@ 1 Kings 13:1 | kjv.11.13.1 | manna:verse
+¶ And, behold, there came a man of God out of Judah by the word of the LORD unto Bethel: and Jeroboam stood by the altar to burn incense.
+
+@ 1 Kings 14:2 | kjv.11.14.2 | manna:verse
+And Jeroboam said to his wife, Arise, I pray thee, and disguise thyself, that thou be not known to be the wife of Jeroboam; and get thee to Shiloh: behold, there [is] Ahijah the prophet, which told me that [I should be] king over this people.
+
+@ 1 Kings 14:20 | kjv.11.14.20 | manna:verse
+And the days which Jeroboam reigned [were] two and twenty years: and he slept with his fathers, and Nadab his son reigned in his stead.
+
+@ 1 Kings 14:21 | kjv.11.14.21 | manna:verse
+¶ And Rehoboam the son of Solomon reigned in Judah. Rehoboam [was] forty and one years old when he began to reign, and he reigned seventeen years in Jerusalem, the city which the LORD did choose out of all the tribes of Israel, to put his name there. And his mother's name [was] Naamah an Ammonitess.
+
+@ 1 Kings 14:31 | kjv.11.14.31 | manna:verse
+And Rehoboam slept with his fathers, and was buried with his fathers in the city of David. And his mother's name [was] Naamah an Ammonitess. And Abijam his son reigned in his stead.
+
+@ 1 Kings 15:1 | kjv.11.15.1 | manna:verse
+¶ Now in the eighteenth year of king Jeroboam the son of Nebat reigned Abijam over Judah.
+
 @ 1 Kings 15:10 | kjv.11.15.10 | manna:verse
 And forty and one years reigned he in Jerusalem. And his mother's name [was] Maachah, the daughter of Abishalom.
+
+@ 1 Kings 15:11 | kjv.11.15.11 | manna:verse
+And Asa did [that which was] right in the eyes of the LORD, as [did] David his father.
 
 @ 1 Kings 15:2 | kjv.11.15.2 | manna:verse
 Three years reigned he in Jerusalem. And his mother's name [was] Maachah, the daughter of Abishalom.
 
+@ 1 Kings 15:25 | kjv.11.15.25 | manna:verse
+¶ And Nadab the son of Jeroboam began to reign over Israel in the second year of Asa king of Judah, and reigned over Israel two years.
+
+@ 1 Kings 15:27 | kjv.11.15.27 | manna:verse
+And Baasha the son of Ahijah, of the house of Issachar, conspired against him; and Baasha smote him at Gibbethon, which [belonged] to the Philistines; for Nadab and all Israel laid siege to Gibbethon.
+
+@ 1 Kings 15:28 | kjv.11.15.28 | manna:verse
+Even in the third year of Asa king of Judah did Baasha slay him, and reigned in his stead.
+
+@ 1 Kings 15:33 | kjv.11.15.33 | manna:verse
+In the third year of Asa king of Judah began Baasha the son of Ahijah to reign over all Israel in Tirzah, twenty and four years.
+
+@ 1 Kings 15:8 | kjv.11.15.8 | manna:verse
+And Abijam slept with his fathers; and they buried him in the city of David: and Asa his son reigned in his stead.
+
+@ 1 Kings 15:9 | kjv.11.15.9 | manna:verse
+¶ And in the twentieth year of Jeroboam king of Israel reigned Asa over Judah.
+
+@ 1 Kings 16:10 | kjv.11.16.10 | manna:verse
+And Zimri went in and smote him, and killed him, in the twenty and seventh year of Asa king of Judah, and reigned in his stead.
+
+@ 1 Kings 16:15 | kjv.11.16.15 | manna:verse
+¶ In the twenty and seventh year of Asa king of Judah did Zimri reign seven days in Tirzah. And the people [were] encamped against Gibbethon, which [belonged] to the Philistines.
+
+@ 1 Kings 16:16 | kjv.11.16.16 | manna:verse
+And the people [that were] encamped heard say, Zimri hath conspired, and hath also slain the king: wherefore all Israel made Omri, the captain of the host, king over Israel that day in the camp.
+
+@ 1 Kings 16:18 | kjv.11.16.18 | manna:verse
+And it came to pass, when Zimri saw that the city was taken, that he went into the palace of the king's house, and burnt the king's house over him with fire, and died,
+
+@ 1 Kings 16:21 | kjv.11.16.21 | manna:verse
+Then were the people of Israel divided into two parts: half of the people followed Tibni the son of Ginath, to make him king; and half followed Omri.
+
+@ 1 Kings 16:22 | kjv.11.16.22 | manna:verse
+But the people that followed Omri prevailed against the people that followed Tibni the son of Ginath: so Tibni died, and Omri reigned.
+
+@ 1 Kings 16:23 | kjv.11.16.23 | manna:verse
+In the thirty and first year of Asa king of Judah began Omri to reign over Israel, twelve years: six years reigned he in Tirzah.
+
+@ 1 Kings 16:24 | kjv.11.16.24 | manna:verse
+And he bought the hill Samaria of Shemer for two talents of silver, and built on the hill, and called the name of the city which he built, after the name of Shemer, owner of the hill, Samaria.
+
+@ 1 Kings 16:29 | kjv.11.16.29 | manna:verse
+¶ And in the thirty and eighth year of Asa king of Judah began Ahab the son of Omri to reign over Israel: and Ahab the son of Omri reigned over Israel in Samaria twenty and two years.
+
+@ 1 Kings 16:31 | kjv.11.16.31 | manna:verse
+And it came to pass, as if it had been a light thing for him to walk in the sins of Jeroboam the son of Nebat, that he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, and went and served Baal, and worshipped him.
+
+@ 1 Kings 16:7 | kjv.11.16.7 | manna:verse
+And also by the hand of the prophet Jehu the son of Hanani came the word of the LORD against Baasha, and against his house, even for all the evil that he did in the sight of the LORD, in provoking him to anger with the work of his hands, in being like the house of Jeroboam; and because he killed him.
+
+@ 1 Kings 16:8 | kjv.11.16.8 | manna:verse
+In the twenty and sixth year of Asa king of Judah began Elah the son of Baasha to reign over Israel in Tirzah, two years.
+
+@ 1 Kings 16:9 | kjv.11.16.9 | manna:verse
+And his servant Zimri, captain of half [his] chariots, conspired against him, as he was in Tirzah, drinking himself drunk in the house of Arza steward of [his] house in Tirzah.
+
+@ 1 Kings 17:1 | kjv.11.17.1 | manna:verse
+¶ And Elijah the Tishbite, [who was] of the inhabitants of Gilead, said unto Ahab, [As] the LORD God of Israel liveth, before whom I stand, there shall not be dew nor rain these years, but according to my word.
+
+@ 1 Kings 1:39 | kjv.11.1.39 | manna:verse
+And Zadok the priest took an horn of oil out of the tabernacle, and anointed Solomon. And they blew the trumpet; and all the people said, God save king Solomon.
+
+@ 1 Kings 1:45 | kjv.11.1.45 | manna:verse
+And Zadok the priest and Nathan the prophet have anointed him king in Gihon: and they are come up from thence rejoicing, so that the city rang again. This [is] the noise that ye have heard.
+
+@ 1 Kings 20:13 | kjv.11.20.13 | manna:verse
+And, behold, there came a prophet unto Ahab king of Israel, saying, Thus saith the LORD, Hast thou seen all this great multitude? behold, I will deliver it into thine hand this day; and thou shalt know that I [am] the LORD.
+
+@ 1 Kings 22:15 | kjv.11.22.15 | manna:verse
+¶ So he came to the king. And the king said unto him, Micaiah, shall we go against Ramothgilead to battle, or shall we forbear? And he answered him, Go, and prosper: for the LORD shall deliver [it] into the hand of the king.
+
+@ 1 Kings 22:17 | kjv.11.22.17 | manna:verse
+And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd: and the LORD said, These have no master: let them return every man to his house in peace.
+
+@ 1 Kings 22:41 | kjv.11.22.41 | manna:verse
+¶ And Jehoshaphat the son of Asa began to reign over Judah in the fourth year of Ahab king of Israel.
+
 @ 1 Kings 22:42 | kjv.11.22.42 | manna:verse
 Jehoshaphat [was] thirty and five years old when he began to reign; and he reigned twenty and five years in Jerusalem. And his mother's name [was] Azubah the daughter of Shilhi.
+
+@ 1 Kings 22:51 | kjv.11.22.51 | manna:verse
+Ahaziah the son of Ahab began to reign over Israel in Samaria the seventeenth year of Jehoshaphat king of Judah, and reigned two years over Israel.
+
+@ 1 Kings 22:8 | kjv.11.22.8 | manna:verse
+And the king of Israel said unto Jehoshaphat, [There is] yet one man, Micaiah the son of Imlah, by whom we may enquire of the LORD: but I hate him; for he doth not prophesy good concerning me, but evil. And Jehoshaphat said, Let not the king say so.
+
+@ 1 Kings 2:12 | kjv.11.2.12 | manna:verse
+¶ Then sat Solomon upon the throne of David his father; and his kingdom was established greatly.
 
 @ 1 Kings 6:1 | kjv.11.6.1 | manna:verse
 ¶ And it came to pass in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt, in the fourth year of Solomon's reign over Israel, in the month Zif, which [is] the second month, that he began to build the house of the LORD.
 
+@ 1 Kings 6:14 | kjv.11.6.14 | manna:verse
+So Solomon built the house, and finished it.
+
+@ 1 Samuel 10:21 | kjv.9.10.21 | manna:verse
+When he had caused the tribe of Benjamin to come near by their families, the family of Matri was taken, and Saul the son of Kish was taken: and when they sought him, he could not be found.
+
 @ 1 Samuel 11:15 | kjv.9.11.15 | manna:verse
 And all the people went to Gilgal; and there they made Saul king before the LORD in Gilgal; and there they sacrificed sacrifices of peace offerings before the LORD; and there Saul and all the men of Israel rejoiced greatly.
 
+@ 1 Samuel 1:9 | kjv.9.1.9 | manna:verse
+¶ So Hannah rose up after they had eaten in Shiloh, and after they had drunk. Now Eli the priest sat upon a seat by a post of the temple of the LORD.
+
+@ 1 Samuel 3:20 | kjv.9.3.20 | manna:verse
+And all Israel from Dan even to Beersheba knew that Samuel [was] established [to be] a prophet of the LORD.
+
+@ 1 Samuel 4:17 | kjv.9.4.17 | manna:verse
+And the messenger answered and said, Israel is fled before the Philistines, and there hath been also a great slaughter among the people, and thy two sons also, Hophni and Phinehas, are dead, and the ark of God is taken.
+
 @ 1 Samuel 4:18 | kjv.9.4.18 | manna:verse
 And it came to pass, when he made mention of the ark of God, that he fell from off the seat backward by the side of the gate, and his neck brake, and he died: for he was an old man, and heavy. And he had judged Israel forty years.
+
+@ 1 Samuel 7:15 | kjv.9.7.15 | manna:verse
+And Samuel judged Israel all the days of his life.
 
 @ 1 Samuel 7:2 | kjv.9.7.2 | manna:verse
 And it came to pass, while the ark abode in Kirjathjearim, that the time was long; for it was twenty years: and all the house of Israel lamented after the LORD.
@@ -45,11 +237,137 @@ Then we which are alive [and] remain shall be caught up together with them in th
 @ 2 Chronicles 12:13 | kjv.14.12.13 | manna:verse
 ¶ So king Rehoboam strengthened himself in Jerusalem, and reigned: for Rehoboam [was] one and forty years old when he began to reign, and he reigned seventeen years in Jerusalem, the city which the LORD had chosen out of all the tribes of Israel, to put his name there. And his mother's name [was] Naamah an Ammonitess.
 
+@ 2 Chronicles 12:15 | kjv.14.12.15 | manna:verse
+Now the acts of Rehoboam, first and last, [are] they not written in the book of Shemaiah the prophet, and of Iddo the seer concerning genealogies? And [there were] wars between Rehoboam and Jeroboam continually.
+
+@ 2 Chronicles 13:1 | kjv.14.13.1 | manna:verse
+¶ Now in the eighteenth year of king Jeroboam began Abijah to reign over Judah.
+
+@ 2 Chronicles 13:22 | kjv.14.13.22 | manna:verse
+And the rest of the acts of Abijah, and his ways, and his sayings, [are] written in the story of the prophet Iddo.
+
+@ 2 Chronicles 15:1 | kjv.14.15.1 | manna:verse
+¶ And the Spirit of God came upon Azariah the son of Oded:
+
+@ 2 Chronicles 15:2 | kjv.14.15.2 | manna:verse
+And he went out to meet Asa, and said unto him, Hear ye me, Asa, and all Judah and Benjamin; The LORD [is] with you, while ye be with him; and if ye seek him, he will be found of you; but if ye forsake him, he will forsake you.
+
+@ 2 Chronicles 16:1 | kjv.14.16.1 | manna:verse
+¶ In the six and thirtieth year of the reign of Asa Baasha king of Israel came up against Judah, and built Ramah, to the intent that he might let none go out or come in to Asa king of Judah.
+
+@ 2 Chronicles 16:7 | kjv.14.16.7 | manna:verse
+¶ And at that time Hanani the seer came to Asa king of Judah, and said unto him, Because thou hast relied on the king of Syria, and not relied on the LORD thy God, therefore is the host of the king of Syria escaped out of thine hand.
+
+@ 2 Chronicles 18:3 | kjv.14.18.3 | manna:verse
+And Ahab king of Israel said unto Jehoshaphat king of Judah, Wilt thou go with me to Ramothgilead? And he answered him, I [am] as thou [art], and my people as thy people; and [we will be] with thee in the war.
+
+@ 2 Chronicles 18:7 | kjv.14.18.7 | manna:verse
+And the king of Israel said unto Jehoshaphat, [There is] yet one man, by whom we may enquire of the LORD: but I hate him; for he never prophesied good unto me, but always evil: the same [is] Micaiah the son of Imla. And Jehoshaphat said, Let not the king say so.
+
+@ 2 Chronicles 19:2 | kjv.14.19.2 | manna:verse
+And Jehu the son of Hanani the seer went out to meet him, and said to king Jehoshaphat, Shouldest thou help the ungodly, and love them that hate the LORD? therefore [is] wrath upon thee from before the LORD.
+
+@ 2 Chronicles 1:1 | kjv.14.1.1 | manna:verse
+¶ And Solomon the son of David was strengthened in his kingdom, and the LORD his God [was] with him, and magnified him exceedingly.
+
+@ 2 Chronicles 20:14 | kjv.14.20.14 | manna:verse
+¶ Then upon Jahaziel the son of Zechariah, the son of Benaiah, the son of Jeiel, the son of Mattaniah, a Levite of the sons of Asaph, came the Spirit of the LORD in the midst of the congregation;
+
+@ 2 Chronicles 20:15 | kjv.14.20.15 | manna:verse
+And he said, Hearken ye, all Judah, and ye inhabitants of Jerusalem, and thou king Jehoshaphat, Thus saith the LORD unto you, Be not afraid nor dismayed by reason of this great multitude; for the battle [is] not yours, but God's.
+
+@ 2 Chronicles 20:37 | kjv.14.20.37 | manna:verse
+Then Eliezer the son of Dodavah of Mareshah prophesied against Jehoshaphat, saying, Because thou hast joined thyself with Ahaziah, the LORD hath broken thy works. And the ships were broken, that they were not able to go to Tarshish.
+
+@ 2 Chronicles 21:12 | kjv.14.21.12 | manna:verse
+¶ And there came a writing to him from Elijah the prophet, saying, Thus saith the LORD God of David thy father, Because thou hast not walked in the ways of Jehoshaphat thy father, nor in the ways of Asa king of Judah,
+
+@ 2 Chronicles 21:5 | kjv.14.21.5 | manna:verse
+Jehoram [was] thirty and two years old when he began to reign, and he reigned eight years in Jerusalem.
+
+@ 2 Chronicles 22:2 | kjv.14.22.2 | manna:verse
+Forty and two years old [was] Ahaziah when he began to reign, and he reigned one year in Jerusalem. His mother's name also [was] Athaliah the daughter of Omri.
+
+@ 2 Chronicles 24:1 | kjv.14.24.1 | manna:verse
+¶ Joash [was] seven years old when he began to reign, and he reigned forty years in Jerusalem. His mother's name also [was] Zibiah of Beersheba.
+
+@ 2 Chronicles 24:20 | kjv.14.24.20 | manna:verse
+And the Spirit of God came upon Zechariah the son of Jehoiada the priest, which stood above the people, and said unto them, Thus saith God, Why transgress ye the commandments of the LORD, that ye cannot prosper? because ye have forsaken the LORD, he hath also forsaken you.
+
+@ 2 Chronicles 24:22 | kjv.14.24.22 | manna:verse
+Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The LORD look upon [it], and require [it].
+
+@ 2 Chronicles 25:15 | kjv.14.25.15 | manna:verse
+Wherefore the anger of the LORD was kindled against Amaziah, and he sent unto him a prophet, which said unto him, Why hast thou sought after the gods of the people, which could not deliver their own people out of thine hand?
+
+@ 2 Chronicles 25:7 | kjv.14.25.7 | manna:verse
+But there came a man of God to him, saying, O king, let not the army of Israel go with thee; for the LORD [is] not with Israel, [to wit, with] all the children of Ephraim.
+
+@ 2 Chronicles 25:9 | kjv.14.25.9 | manna:verse
+And Amaziah said to the man of God, But what shall we do for the hundred talents which I have given to the army of Israel? And the man of God answered, The LORD is able to give thee much more than this.
+
+@ 2 Chronicles 26:1 | kjv.14.26.1 | manna:verse
+¶ Then all the people of Judah took Uzziah, who [was] sixteen years old, and made him king in the room of his father Amaziah.
+
+@ 2 Chronicles 26:3 | kjv.14.26.3 | manna:verse
+Sixteen years old [was] Uzziah when he began to reign, and he reigned fifty and two years in Jerusalem. His mother's name also [was] Jecoliah of Jerusalem.
+
+@ 2 Chronicles 26:5 | kjv.14.26.5 | manna:verse
+And he sought God in the days of Zechariah, who had understanding in the visions of God: and as long as he sought the LORD, God made him to prosper.
+
+@ 2 Chronicles 28:1 | kjv.14.28.1 | manna:verse
+¶ Ahaz [was] twenty years old when he began to reign, and he reigned sixteen years in Jerusalem: but he did not [that which was] right in the sight of the LORD, like David his father:
+
+@ 2 Chronicles 28:5 | kjv.14.28.5 | manna:verse
+Wherefore the LORD his God delivered him into the hand of the king of Syria; and they smote him, and carried away a great multitude of them captives, and brought [them] to Damascus. And he was also delivered into the hand of the king of Israel, who smote him with a great slaughter.
+
+@ 2 Chronicles 28:6 | kjv.14.28.6 | manna:verse
+¶ For Pekah the son of Remaliah slew in Judah an hundred and twenty thousand in one day, [which were] all valiant men; because they had forsaken the LORD God of their fathers.
+
+@ 2 Chronicles 28:9 | kjv.14.28.9 | manna:verse
+But a prophet of the LORD was there, whose name [was] Oded: and he went out before the host that came to Samaria, and said unto them, Behold, because the LORD God of your fathers was wroth with Judah, he hath delivered them into your hand, and ye have slain them in a rage [that] reacheth up unto heaven.
+
+@ 2 Chronicles 29:30 | kjv.14.29.30 | manna:verse
+Moreover Hezekiah the king and the princes commanded the Levites to sing praise unto the LORD with the words of David, and of Asaph the seer. And they sang praises with gladness, and they bowed their heads and worshipped.
+
 @ 2 Chronicles 33:11 | kjv.14.33.11 | manna:verse
 ¶ Wherefore the LORD brought upon them the captains of the host of the king of Assyria, which took Manasseh among the thorns, and bound him with fetters, and carried him to Babylon.
 
+@ 2 Chronicles 35:15 | kjv.14.35.15 | manna:verse
+And the singers the sons of Asaph [were] in their place, according to the commandment of David, and Asaph, and Heman, and Jeduthun the king's seer; and the porters [waited] at every gate; they might not depart from their service; for their brethren the Levites prepared for them.
+
+@ 2 Chronicles 36:20 | kjv.14.36.20 | manna:verse
+And them that had escaped from the sword carried he away to Babylon; where they were servants to him and his sons until the reign of the kingdom of Persia:
+
 @ 2 Chronicles 36:21 | kjv.14.36.21 | manna:verse
 To fulfil the word of the LORD by the mouth of Jeremiah, until the land had enjoyed her sabbaths: [for] as long as she lay desolate she kept sabbath, to fulfil threescore and ten years.
+
+@ 2 Chronicles 36:22 | kjv.14.36.22 | manna:verse
+¶ Now in the first year of Cyrus king of Persia, that the word of the LORD [spoken] by the mouth of Jeremiah might be accomplished, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and [put it] also in writing, saying,
+
+@ 2 Chronicles 36:9 | kjv.14.36.9 | manna:verse
+Jehoiachin [was] eight years old when he began to reign, and he reigned three months and ten days in Jerusalem: and he did [that which was] evil in the sight of the LORD.
+
+@ 2 Chronicles 9:29 | kjv.14.9.29 | manna:verse
+Now the rest of the acts of Solomon, first and last, [are] they not written in the book of Nathan the prophet, and in the prophecy of Ahijah the Shilonite, and in the visions of Iddo the seer against Jeroboam the son of Nebat?
+
+@ 2 Kings 10:28 | kjv.12.10.28 | manna:verse
+Thus Jehu destroyed Baal out of Israel.
+
+@ 2 Kings 10:36 | kjv.12.10.36 | manna:verse
+And the time that Jehu reigned over Israel in Samaria [was] twenty and eight years.
+
+@ 2 Kings 10:9 | kjv.12.10.9 | manna:verse
+And it came to pass in the morning, that he went out, and stood, and said to all the people, Ye [be] righteous: behold, I conspired against my master, and slew him: but who slew all these?
+
+@ 2 Kings 11:1 | kjv.12.11.1 | manna:verse
+¶ And when Athaliah the mother of Ahaziah saw that her son was dead, she arose and destroyed all the seed royal.
+
+@ 2 Kings 11:2 | kjv.12.11.2 | manna:verse
+But Jehosheba, the daughter of king Joram, sister of Ahaziah, took Joash the son of Ahaziah, and stole him from among the king's sons [which were] slain; and they hid him, [even] him and his nurse, in the bedchamber from Athaliah, so that he was not slain.
+
+@ 2 Kings 11:21 | kjv.12.11.21 | manna:verse
+Seven years old [was] Jehoash when he began to reign.
 
 @ 2 Kings 11:3 | kjv.12.11.3 | manna:verse
 And he was with her hid in the house of the LORD six years. And Athaliah did reign over the land.
@@ -57,17 +375,98 @@ And he was with her hid in the house of the LORD six years. And Athaliah did rei
 @ 2 Kings 12:1 | kjv.12.12.1 | manna:verse
 ¶ In the seventh year of Jehu Jehoash began to reign; and forty years reigned he in Jerusalem. And his mother's name [was] Zibiah of Beersheba.
 
+@ 2 Kings 13:1 | kjv.12.13.1 | manna:verse
+¶ In the three and twentieth year of Joash the son of Ahaziah king of Judah Jehoahaz the son of Jehu began to reign over Israel in Samaria, [and reigned] seventeen years.
+
+@ 2 Kings 13:10 | kjv.12.13.10 | manna:verse
+¶ In the thirty and seventh year of Joash king of Judah began Jehoash the son of Jehoahaz to reign over Israel in Samaria, [and reigned] sixteen years.
+
+@ 2 Kings 13:14 | kjv.12.13.14 | manna:verse
+Now Elisha was fallen sick of his sickness whereof he died. And Joash the king of Israel came down unto him, and wept over his face, and said, O my father, my father, the chariot of Israel, and the horsemen thereof.
+
+@ 2 Kings 13:9 | kjv.12.13.9 | manna:verse
+And Jehoahaz slept with his fathers; and they buried him in Samaria: and Joash his son reigned in his stead.
+
+@ 2 Kings 14:1 | kjv.12.14.1 | manna:verse
+¶ In the second year of Joash son of Jehoahaz king of Israel reigned Amaziah the son of Joash king of Judah.
+
+@ 2 Kings 14:17 | kjv.12.14.17 | manna:verse
+And Amaziah the son of Joash king of Judah lived after the death of Jehoash son of Jehoahaz king of Israel fifteen years.
+
+@ 2 Kings 14:19 | kjv.12.14.19 | manna:verse
+Now they made a conspiracy against him in Jerusalem: and he fled to Lachish; but they sent after him to Lachish, and slew him there.
+
 @ 2 Kings 14:2 | kjv.12.14.2 | manna:verse
 He was twenty and five years old when he began to reign, and reigned twenty and nine years in Jerusalem. And his mother's name [was] Jehoaddan of Jerusalem.
+
+@ 2 Kings 14:21 | kjv.12.14.21 | manna:verse
+And all the people of Judah took Azariah, which [was] sixteen years old, and made him king instead of his father Amaziah.
+
+@ 2 Kings 14:23 | kjv.12.14.23 | manna:verse
+¶ In the fifteenth year of Amaziah the son of Joash king of Judah Jeroboam the son of Joash king of Israel began to reign in Samaria, [and reigned] forty and one years.
+
+@ 2 Kings 14:25 | kjv.12.14.25 | manna:verse
+He restored the coast of Israel from the entering of Hamath unto the sea of the plain, according to the word of the LORD God of Israel, which he spake by the hand of his servant Jonah, the son of Amittai, the prophet, which [was] of Gathhepher.
+
+@ 2 Kings 15:1 | kjv.12.15.1 | manna:verse
+¶ In the twenty and seventh year of Jeroboam king of Israel began Azariah son of Amaziah king of Judah to reign.
+
+@ 2 Kings 15:10 | kjv.12.15.10 | manna:verse
+And Shallum the son of Jabesh conspired against him, and smote him before the people, and slew him, and reigned in his stead.
+
+@ 2 Kings 15:13 | kjv.12.15.13 | manna:verse
+Shallum the son of Jabesh began to reign in the nine and thirtieth year of Uzziah king of Judah; and he reigned a full month in Samaria.
+
+@ 2 Kings 15:14 | kjv.12.15.14 | manna:verse
+For Menahem the son of Gadi went up from Tirzah, and came to Samaria, and smote Shallum the son of Jabesh in Samaria, and slew him, and reigned in his stead.
+
+@ 2 Kings 15:17 | kjv.12.15.17 | manna:verse
+In the nine and thirtieth year of Azariah king of Judah began Menahem the son of Gadi to reign over Israel, [and reigned] ten years in Samaria.
+
+@ 2 Kings 15:19 | kjv.12.15.19 | manna:verse
+[And] Pul the king of Assyria came against the land: and Menahem gave Pul a thousand talents of silver, that his hand might be with him to confirm the kingdom in his hand.
 
 @ 2 Kings 15:2 | kjv.12.15.2 | manna:verse
 Sixteen years old was he when he began to reign, and he reigned two and fifty years in Jerusalem. And his mother's name [was] Jecholiah of Jerusalem.
 
+@ 2 Kings 15:23 | kjv.12.15.23 | manna:verse
+In the fiftieth year of Azariah king of Judah Pekahiah the son of Menahem began to reign over Israel in Samaria, [and reigned] two years.
+
+@ 2 Kings 15:25 | kjv.12.15.25 | manna:verse
+But Pekah the son of Remaliah, a captain of his, conspired against him, and smote him in Samaria, in the palace of the king's house, with Argob and Arieh, and with him fifty men of the Gileadites: and he killed him, and reigned in his room.
+
+@ 2 Kings 15:27 | kjv.12.15.27 | manna:verse
+In the two and fiftieth year of Azariah king of Judah Pekah the son of Remaliah began to reign over Israel in Samaria, [and reigned] twenty years.
+
+@ 2 Kings 15:29 | kjv.12.15.29 | manna:verse
+In the days of Pekah king of Israel came Tiglathpileser king of Assyria, and took Ijon, and Abelbethmaachah, and Janoah, and Kedesh, and Hazor, and Gilead, and Galilee, all the land of Naphtali, and carried them captive to Assyria.
+
+@ 2 Kings 15:30 | kjv.12.15.30 | manna:verse
+And Hoshea the son of Elah made a conspiracy against Pekah the son of Remaliah, and smote him, and slew him, and reigned in his stead, in the twentieth year of Jotham the son of Uzziah.
+
+@ 2 Kings 15:32 | kjv.12.15.32 | manna:verse
+¶ In the second year of Pekah the son of Remaliah king of Israel began Jotham the son of Uzziah king of Judah to reign.
+
 @ 2 Kings 15:33 | kjv.12.15.33 | manna:verse
 Five and twenty years old was he when he began to reign, and he reigned sixteen years in Jerusalem. And his mother's name [was] Jerusha, the daughter of Zadok.
 
+@ 2 Kings 15:5 | kjv.12.15.5 | manna:verse
+And the LORD smote the king, so that he was a leper unto the day of his death, and dwelt in a several house. And Jotham the king's son [was] over the house, judging the people of the land.
+
+@ 2 Kings 15:8 | kjv.12.15.8 | manna:verse
+¶ In the thirty and eighth year of Azariah king of Judah did Zachariah the son of Jeroboam reign over Israel in Samaria six months.
+
+@ 2 Kings 16:1 | kjv.12.16.1 | manna:verse
+¶ In the seventeenth year of Pekah the son of Remaliah Ahaz the son of Jotham king of Judah began to reign.
+
 @ 2 Kings 16:2 | kjv.12.16.2 | manna:verse
 Twenty years old [was] Ahaz when he began to reign, and reigned sixteen years in Jerusalem, and did not [that which was] right in the sight of the LORD his God, like David his father.
+
+@ 2 Kings 16:7 | kjv.12.16.7 | manna:verse
+So Ahaz sent messengers to Tiglathpileser king of Assyria, saying, I [am] thy servant and thy son: come up, and save me out of the hand of the king of Syria, and out of the hand of the king of Israel, which rise up against me.
+
+@ 2 Kings 17:1 | kjv.12.17.1 | manna:verse
+¶ In the twelfth year of Ahaz king of Judah began Hoshea the son of Elah to reign in Samaria over Israel nine years.
 
 @ 2 Kings 17:4 | kjv.12.17.4 | manna:verse
 And the king of Assyria found conspiracy in Hoshea: for he had sent messengers to So king of Egypt, and brought no present to the king of Assyria, as [he had done] year by year: therefore the king of Assyria shut him up, and bound him in prison.
@@ -75,26 +474,116 @@ And the king of Assyria found conspiracy in Hoshea: for he had sent messengers t
 @ 2 Kings 17:6 | kjv.12.17.6 | manna:verse
 In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria, and placed them in Halah and in Habor [by] the river of Gozan, and in the cities of the Medes.
 
+@ 2 Kings 18:1 | kjv.12.18.1 | manna:verse
+¶ Now it came to pass in the third year of Hoshea son of Elah king of Israel, [that] Hezekiah the son of Ahaz king of Judah began to reign.
+
 @ 2 Kings 18:10 | kjv.12.18.10 | manna:verse
 And at the end of three years they took it: [even] in the sixth year of Hezekiah, that [is] the ninth year of Hoshea king of Israel, Samaria was taken.
 
 @ 2 Kings 18:2 | kjv.12.18.2 | manna:verse
 Twenty and five years old was he when he began to reign; and he reigned twenty and nine years in Jerusalem. His mother's name also [was] Abi, the daughter of Zachariah.
 
+@ 2 Kings 18:4 | kjv.12.18.4 | manna:verse
+He removed the high places, and brake the images, and cut down the groves, and brake in pieces the brasen serpent that Moses had made: for unto those days the children of Israel did burn incense to it: and he called it Nehushtan.
+
+@ 2 Kings 18:5 | kjv.12.18.5 | manna:verse
+He trusted in the LORD God of Israel; so that after him was none like him among all the kings of Judah, nor [any] that were before him.
+
+@ 2 Kings 18:9 | kjv.12.18.9 | manna:verse
+¶ And it came to pass in the fourth year of king Hezekiah, which [was] the seventh year of Hoshea son of Elah king of Israel, [that] Shalmaneser king of Assyria came up against Samaria, and besieged it.
+
+@ 2 Kings 1:17 | kjv.12.1.17 | manna:verse
+So he died according to the word of the LORD which Elijah had spoken. And Jehoram reigned in his stead in the second year of Jehoram the son of Jehoshaphat king of Judah; because he had no son.
+
+@ 2 Kings 1:2 | kjv.12.1.2 | manna:verse
+And Ahaziah fell down through a lattice in his upper chamber that [was] in Samaria, and was sick: and he sent messengers, and said unto them, Go, enquire of Baalzebub the god of Ekron whether I shall recover of this disease.
+
+@ 2 Kings 1:6 | kjv.12.1.6 | manna:verse
+And they said unto him, There came a man up to meet us, and said unto us, Go, turn again unto the king that sent you, and say unto him, Thus saith the LORD, [Is it] not because [there is] not a God in Israel, [that] thou sendest to enquire of Baalzebub the god of Ekron? therefore thou shalt not come down from that bed on which thou art gone up, but shalt surely die.
+
+@ 2 Kings 1:8 | kjv.12.1.8 | manna:verse
+And they answered him, [He was] an hairy man, and girt with a girdle of leather about his loins. And he said, It [is] Elijah the Tishbite.
+
+@ 2 Kings 20:1 | kjv.12.20.1 | manna:verse
+¶ In those days was Hezekiah sick unto death. And the prophet Isaiah the son of Amoz came to him, and said unto him, Thus saith the LORD, Set thine house in order; for thou shalt die, and not live.
+
+@ 2 Kings 20:21 | kjv.12.20.21 | manna:verse
+And Hezekiah slept with his fathers: and Manasseh his son reigned in his stead.
+
 @ 2 Kings 21:1 | kjv.12.21.1 | manna:verse
 ¶ Manasseh [was] twelve years old when he began to reign, and reigned fifty and five years in Jerusalem. And his mother's name [was] Hephzibah.
+
+@ 2 Kings 21:18 | kjv.12.21.18 | manna:verse
+And Manasseh slept with his fathers, and was buried in the garden of his own house, in the garden of Uzza: and Amon his son reigned in his stead.
 
 @ 2 Kings 21:19 | kjv.12.21.19 | manna:verse
 ¶ Amon [was] twenty and two years old when he began to reign, and he reigned two years in Jerusalem. And his mother's name [was] Meshullemeth, the daughter of Haruz of Jotbah.
 
+@ 2 Kings 21:2 | kjv.12.21.2 | manna:verse
+And he did [that which was] evil in the sight of the LORD, after the abominations of the heathen, whom the LORD cast out before the children of Israel.
+
+@ 2 Kings 21:23 | kjv.12.21.23 | manna:verse
+And the servants of Amon conspired against him, and slew the king in his own house.
+
+@ 2 Kings 21:24 | kjv.12.21.24 | manna:verse
+And the people of the land slew all them that had conspired against king Amon; and the people of the land made Josiah his son king in his stead.
+
 @ 2 Kings 22:1 | kjv.12.22.1 | manna:verse
 ¶ Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem. And his mother's name [was] Jedidah, the daughter of Adaiah of Boscath.
+
+@ 2 Kings 22:14 | kjv.12.22.14 | manna:verse
+So Hilkiah the priest, and Ahikam, and Achbor, and Shaphan, and Asahiah, went unto Huldah the prophetess, the wife of Shallum the son of Tikvah, the son of Harhas, keeper of the wardrobe; (now she dwelt in Jerusalem in the college;) and they communed with her.
+
+@ 2 Kings 22:3 | kjv.12.22.3 | manna:verse
+And it came to pass in the eighteenth year of king Josiah, [that] the king sent Shaphan the son of Azaliah, the son of Meshullam, the scribe, to the house of the LORD, saying,
+
+@ 2 Kings 23:15 | kjv.12.23.15 | manna:verse
+Moreover the altar that [was] at Bethel, [and] the high place which Jeroboam the son of Nebat, who made Israel to sin, had made, both that altar and the high place he brake down, and burned the high place, [and] stamped [it] small to powder, and burned the grove.
+
+@ 2 Kings 23:17 | kjv.12.23.17 | manna:verse
+Then he said, What title [is] that that I see? And the men of the city told him, [It is] the sepulchre of the man of God, which came from Judah, and proclaimed these things that thou hast done against the altar of Bethel.
+
+@ 2 Kings 23:29 | kjv.12.23.29 | manna:verse
+In his days Pharaohnechoh king of Egypt went up against the king of Assyria to the river Euphrates: and king Josiah went against him; and he slew him at Megiddo, when he had seen him.
+
+@ 2 Kings 23:30 | kjv.12.23.30 | manna:verse
+And his servants carried him in a chariot dead from Megiddo, and brought him to Jerusalem, and buried him in his own sepulchre. And the people of the land took Jehoahaz the son of Josiah, and anointed him, and made him king in his father's stead.
 
 @ 2 Kings 23:31 | kjv.12.23.31 | manna:verse
 ¶ Jehoahaz [was] twenty and three years old when he began to reign; and he reigned three months in Jerusalem. And his mother's name [was] Hamutal, the daughter of Jeremiah of Libnah.
 
+@ 2 Kings 23:33 | kjv.12.23.33 | manna:verse
+And Pharaohnechoh put him in bands at Riblah in the land of Hamath, that he might not reign in Jerusalem; and put the land to a tribute of an hundred talents of silver, and a talent of gold.
+
+@ 2 Kings 23:34 | kjv.12.23.34 | manna:verse
+And Pharaohnechoh made Eliakim the son of Josiah king in the room of Josiah his father, and turned his name to Jehoiakim, and took Jehoahaz away: and he came to Egypt, and died there.
+
 @ 2 Kings 23:36 | kjv.12.23.36 | manna:verse
 Jehoiakim [was] twenty and five years old when he began to reign; and he reigned eleven years in Jerusalem. And his mother's name [was] Zebudah, the daughter of Pedaiah of Rumah.
+
+@ 2 Kings 24:12 | kjv.12.24.12 | manna:verse
+And Jehoiachin the king of Judah went out to the king of Babylon, he, and his mother, and his servants, and his princes, and his officers: and the king of Babylon took him in the eighth year of his reign.
+
+@ 2 Kings 24:15 | kjv.12.24.15 | manna:verse
+And he carried away Jehoiachin to Babylon, and the king's mother, and the king's wives, and his officers, and the mighty of the land, [those] carried he into captivity from Jerusalem to Babylon.
+
+@ 2 Kings 24:17 | kjv.12.24.17 | manna:verse
+And the king of Babylon made Mattaniah his father's brother king in his stead, and changed his name to Zedekiah.
+
+@ 2 Kings 24:18 | kjv.12.24.18 | manna:verse
+Zedekiah [was] twenty and one years old when he began to reign, and he reigned eleven years in Jerusalem. And his mother's name [was] Hamutal, the daughter of Jeremiah of Libnah.
+
+@ 2 Kings 24:6 | kjv.12.24.6 | manna:verse
+So Jehoiakim slept with his fathers: and Jehoiachin his son reigned in his stead.
+
+@ 2 Kings 24:8 | kjv.12.24.8 | manna:verse
+¶ Jehoiachin [was] eighteen years old when he began to reign, and he reigned in Jerusalem three months. And his mother's name [was] Nehushta, the daughter of Elnathan of Jerusalem.
+
+@ 2 Kings 25:2 | kjv.12.25.2 | manna:verse
+And the city was besieged unto the eleventh year of king Zedekiah.
+
+@ 2 Kings 25:4 | kjv.12.25.4 | manna:verse
+And the city was broken up, and all the men of war [fled] by night by the way of the gate between two walls, which [is] by the king's garden: (now the Chaldees [were] against the city round about:) and [the king] went the way toward the plain.
 
 @ 2 Kings 25:8 | kjv.12.25.8 | manna:verse
 ¶ And in the fifth month, on the seventh [day] of the month, which [is] the nineteenth year of king Nebuchadnezzar king of Babylon, came Nebuzaradan, captain of the guard, a servant of the king of Babylon, unto Jerusalem:
@@ -102,11 +591,50 @@ Jehoiakim [was] twenty and five years old when he began to reign; and he reigned
 @ 2 Kings 25:9 | kjv.12.25.9 | manna:verse
 And he burnt the house of the LORD, and the king's house, and all the houses of Jerusalem, and every great [man's] house burnt he with fire.
 
+@ 2 Kings 3:1 | kjv.12.3.1 | manna:verse
+¶ Now Jehoram the son of Ahab began to reign over Israel in Samaria the eighteenth year of Jehoshaphat king of Judah, and reigned twelve years.
+
+@ 2 Kings 3:13 | kjv.12.3.13 | manna:verse
+And Elisha said unto the king of Israel, What have I to do with thee? get thee to the prophets of thy father, and to the prophets of thy mother. And the king of Israel said unto him, Nay: for the LORD hath called these three kings together, to deliver them into the hand of Moab.
+
+@ 2 Kings 3:6 | kjv.12.3.6 | manna:verse
+¶ And king Jehoram went out of Samaria the same time, and numbered all Israel.
+
+@ 2 Kings 8:16 | kjv.12.8.16 | manna:verse
+¶ And in the fifth year of Joram the son of Ahab king of Israel, Jehoshaphat [being] then king of Judah, Jehoram the son of Jehoshaphat king of Judah began to reign.
+
 @ 2 Kings 8:17 | kjv.12.8.17 | manna:verse
 Thirty and two years old was he when he began to reign; and he reigned eight years in Jerusalem.
 
+@ 2 Kings 8:18 | kjv.12.8.18 | manna:verse
+And he walked in the way of the kings of Israel, as did the house of Ahab: for the daughter of Ahab was his wife: and he did evil in the sight of the LORD.
+
+@ 2 Kings 8:25 | kjv.12.8.25 | manna:verse
+¶ In the twelfth year of Joram the son of Ahab king of Israel did Ahaziah the son of Jehoram king of Judah begin to reign.
+
 @ 2 Kings 8:26 | kjv.12.8.26 | manna:verse
 Two and twenty years old [was] Ahaziah when he began to reign; and he reigned one year in Jerusalem. And his mother's name [was] Athaliah, the daughter of Omri king of Israel.
+
+@ 2 Kings 9:1 | kjv.12.9.1 | manna:verse
+¶ And Elisha the prophet called one of the children of the prophets, and said unto him, Gird up thy loins, and take this box of oil in thine hand, and go to Ramothgilead:
+
+@ 2 Kings 9:14 | kjv.12.9.14 | manna:verse
+So Jehu the son of Jehoshaphat the son of Nimshi conspired against Joram. (Now Joram had kept Ramothgilead, he and all Israel, because of Hazael king of Syria.
+
+@ 2 Kings 9:2 | kjv.12.9.2 | manna:verse
+And when thou comest thither, look out there Jehu the son of Jehoshaphat the son of Nimshi, and go in, and make him arise up from among his brethren, and carry him to an inner chamber;
+
+@ 2 Kings 9:24 | kjv.12.9.24 | manna:verse
+And Jehu drew a bow with his full strength, and smote Jehoram between his arms, and the arrow went out at his heart, and he sunk down in his chariot.
+
+@ 2 Kings 9:27 | kjv.12.9.27 | manna:verse
+But when Ahaziah the king of Judah saw [this], he fled by the way of the garden house. And Jehu followed after him, and said, Smite him also in the chariot. [And they did so] at the going up to Gur, which [is] by Ibleam. And he fled to Megiddo, and died there.
+
+@ 2 Kings 9:29 | kjv.12.9.29 | manna:verse
+And in the eleventh year of Joram the son of Ahab began Ahaziah to reign over Judah.
+
+@ 2 Kings 9:6 | kjv.12.9.6 | manna:verse
+And he arose, and went into the house; and he poured the oil on his head, and said unto him, Thus saith the LORD God of Israel, I have anointed thee king over the people of the LORD, [even] over Israel.
 
 @ 2 Peter 3:10 | kjv.61.3.10 | manna:verse
 But the day of the Lord will come as a thief in the night; in the which the heavens shall pass away with a great noise, and the elements shall melt with fervent heat, the earth also and the works that are therein shall be burned up.
@@ -116,6 +644,21 @@ Nevertheless we, according to his promise, look for new heavens and a new earth,
 
 @ 2 Peter 3:8 | kjv.61.3.8 | manna:verse
 ¶ But, beloved, be not ignorant of this one thing, that one day [is] with the Lord as a thousand years, and a thousand years as one day.
+
+@ 2 Samuel 12:1 | kjv.10.12.1 | manna:verse
+¶ And the LORD sent Nathan unto David. And he came unto him, and said unto him, There were two men in one city; the one rich, and the other poor.
+
+@ 2 Samuel 24:11 | kjv.10.24.11 | manna:verse
+For when David was up in the morning, the word of the LORD came unto the prophet Gad, David's seer, saying,
+
+@ 2 Samuel 2:10 | kjv.10.2.10 | manna:verse
+Ishbosheth Saul's son [was] forty years old when he began to reign over Israel, and reigned two years. But the house of Judah followed David.
+
+@ 2 Samuel 5:13 | kjv.10.5.13 | manna:verse
+And David took [him] more concubines and wives out of Jerusalem, after he was come from Hebron: and there were yet sons and daughters born to David.
+
+@ 2 Samuel 5:14 | kjv.10.5.14 | manna:verse
+And these [be] the names of those that were born unto him in Jerusalem; Shammua, and Shobab, and Nathan, and Solomon,
 
 @ 2 Samuel 5:4 | kjv.10.5.4 | manna:verse
 David [was] thirty years old when he began to reign, [and] he reigned forty years.
@@ -150,6 +693,12 @@ And they stoned Stephen, calling upon [God], and saying, Lord Jesus, receive my 
 @ Acts 8:4 | kjv.44.8.4 | manna:verse
 ¶ Therefore they that were scattered abroad went every where preaching the word.
 
+@ Amos 1:1 | kjv.30.1.1 | manna:verse
+¶ The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake.
+
+@ Daniel 10:1 | kjv.27.10.1 | manna:verse
+¶ In the third year of Cyrus king of Persia a thing was revealed unto Daniel, whose name was called Belteshazzar; and the thing [was] true, but the time appointed [was] long: and he understood the thing, and had understanding of the vision.
+
 @ Daniel 11:23 | kjv.27.11.23 | manna:verse
 And after the league [made] with him he shall work deceitfully: for he shall come up, and shall become strong with a small people.
 
@@ -180,6 +729,12 @@ But thou, O Daniel, shut up the words, and seal the book, [even] to the time of 
 @ Daniel 12:7 | kjv.27.12.7 | manna:verse
 And I heard the man clothed in linen, which [was] upon the waters of the river, when he held up his right hand and his left hand unto heaven, and sware by him that liveth for ever that [it shall be] for a time, times, and an half; and when he shall have accomplished to scatter the power of the holy people, all these [things] shall be finished.
 
+@ Daniel 1:1 | kjv.27.1.1 | manna:verse
+¶ In the third year of the reign of Jehoiakim king of Judah came Nebuchadnezzar king of Babylon unto Jerusalem, and besieged it.
+
+@ Daniel 1:21 | kjv.27.1.21 | manna:verse
+And Daniel continued [even] unto the first year of king Cyrus.
+
 @ Daniel 1:6 | kjv.27.1.6 | manna:verse
 Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:
 
@@ -206,6 +761,9 @@ And whereas thou sawest iron mixed with miry clay, they shall mingle themselves 
 
 @ Daniel 2:44 | kjv.27.2.44 | manna:verse
 And in the days of these kings shall the God of heaven set up a kingdom, which shall never be destroyed: and the kingdom shall not be left to other people, [but] it shall break in pieces and consume all these kingdoms, and it shall stand for ever.
+
+@ Daniel 2:48 | kjv.27.2.48 | manna:verse
+Then the king made Daniel a great man, and gave him many great gifts, and made him ruler over the whole province of Babylon, and chief of the governors over all the wise [men] of Babylon.
 
 @ Daniel 5:30 | kjv.27.5.30 | manna:verse
 ¶ In that night was Belshazzar the king of the Chaldeans slain.
@@ -321,6 +879,12 @@ And Amram took him Jochebed his father's sister to wife; and she bare him Aaron 
 @ Exodus 7:7 | kjv.2.7.7 | manna:verse
 And Moses [was] fourscore years old, and Aaron fourscore and three years old, when they spake unto Pharaoh.
 
+@ Ezekiel 1:2 | kjv.26.1.2 | manna:verse
+In the fifth [day] of the month, which [was] the fifth year of king Jehoiachin's captivity,
+
+@ Ezekiel 1:3 | kjv.26.1.3 | manna:verse
+The word of the LORD came expressly unto Ezekiel the priest, the son of Buzi, in the land of the Chaldeans by the river Chebar; and the hand of the LORD was there upon him.
+
 @ Ezekiel 4:6 | kjv.26.4.6 | manna:verse
 And when thou hast accomplished them, lie again on thy right side, and thou shalt bear the iniquity of the house of Judah forty days: I have appointed thee each day for a year.
 
@@ -336,6 +900,12 @@ Thus saith Cyrus king of Persia, The LORD God of heaven hath given me all the ki
 @ Ezra 1:3 | kjv.15.1.3 | manna:verse
 Who [is there] among you of all his people? his God be with him, and let him go up to Jerusalem, which [is] in Judah, and build the house of the LORD God of Israel, (he [is] the God,) which [is] in Jerusalem.
 
+@ Ezra 3:2 | kjv.15.3.2 | manna:verse
+Then stood up Jeshua the son of Jozadak, and his brethren the priests, and Zerubbabel the son of Shealtiel, and his brethren, and builded the altar of the God of Israel, to offer burnt offerings thereon, as [it is] written in the law of Moses the man of God.
+
+@ Ezra 4:24 | kjv.15.4.24 | manna:verse
+Then ceased the work of the house of God which [is] at Jerusalem. So it ceased unto the second year of the reign of Darius king of Persia.
+
 @ Ezra 6:15 | kjv.15.6.15 | manna:verse
 And this house was finished on the third day of the month Adar, which was in the sixth year of the reign of Darius the king.
 
@@ -347,6 +917,9 @@ Artaxerxes, king of kings, unto Ezra the priest, a scribe of the law of the God 
 
 @ Ezra 7:13 | kjv.15.7.13 | manna:verse
 I make a decree, that all they of the people of Israel, and [of] his priests and Levites, in my realm, which are minded of their own freewill to go up to Jerusalem, go with thee.
+
+@ Ezra 7:6 | kjv.15.7.6 | manna:verse
+This Ezra went up from Babylon; and he [was] a ready scribe in the law of Moses, which the LORD God of Israel had given: and the king granted him all his request, according to the hand of the LORD his God upon him.
 
 @ Ezra 7:7 | kjv.15.7.7 | manna:verse
 And there went up [some] of the children of Israel, and of the priests, and the Levites, and the singers, and the porters, and the Nethinims, unto Jerusalem, in the seventh year of Artaxerxes the king.
@@ -423,6 +996,9 @@ And Abram took Sarai his wife, and Lot his brother's son, and all their substanc
 @ Genesis 1:29 | kjv.1.1.29 | manna:verse
 ¶ And God said, Behold, I have given you every herb bearing seed, which [is] upon the face of all the earth, and every tree, in the which [is] the fruit of a tree yielding seed; to you it shall be for meat.
 
+@ Genesis 21:3 | kjv.1.21.3 | manna:verse
+And Abraham called the name of his son that was born unto him, whom Sarah bare to him, Isaac.
+
 @ Genesis 21:5 | kjv.1.21.5 | manna:verse
 And Abraham was an hundred years old, when his son Isaac was born unto him.
 
@@ -434,6 +1010,12 @@ And these [are] the days of the years of Abraham's life which he lived, an hundr
 
 @ Genesis 2:2 | kjv.1.2.2 | manna:verse
 And on the seventh day God ended his work which he had made; and he rested on the seventh day from all his work which he had made.
+
+@ Genesis 35:22 | kjv.1.35.22 | manna:verse
+And it came to pass, when Israel dwelt in that land, that Reuben went and lay with Bilhah his father's concubine: and Israel heard [it]. Now the sons of Jacob were twelve:
+
+@ Genesis 35:23 | kjv.1.35.23 | manna:verse
+The sons of Leah; Reuben, Jacob's firstborn, and Simeon, and Levi, and Judah, and Issachar, and Zebulun:
 
 @ Genesis 35:28 | kjv.1.35.28 | manna:verse
 And the days of Isaac were an hundred and fourscore years.
@@ -498,6 +1080,9 @@ And all the days of Methuselah were nine hundred sixty and nine years: and he di
 @ Genesis 5:28 | kjv.1.5.28 | manna:verse
 ¶ And Lamech lived an hundred eighty and two years, and begat a son:
 
+@ Genesis 5:29 | kjv.1.5.29 | manna:verse
+And he called his name Noah, saying, This [same] shall comfort us concerning our work and toil of our hands, because of the ground which the LORD hath cursed.
+
 @ Genesis 5:3 | kjv.1.5.3 | manna:verse
 And Adam lived an hundred and thirty years, and begat [a son] in his own likeness, after his image; and called his name Seth:
 
@@ -534,11 +1119,23 @@ And Noah [was] six hundred years old when the flood of waters was upon the earth
 @ Genesis 9:29 | kjv.1.9.29 | manna:verse
 And all the days of Noah were nine hundred and fifty years: and he died.
 
+@ Habakkuk 1:1 | kjv.35.1.1 | manna:verse
+¶ The burden which Habakkuk the prophet did see.
+
 @ Habakkuk 2:2 | kjv.35.2.2 | manna:verse
 And the LORD answered me, and said, Write the vision, and make [it] plain upon tables, that he may run that readeth it.
 
 @ Habakkuk 2:3 | kjv.35.2.3 | manna:verse
 For the vision [is] yet for an appointed time, but at the end it shall speak, and not lie: though it tarry, wait for it; because it will surely come, it will not tarry.
+
+@ Haggai 1:1 | kjv.37.1.1 | manna:verse
+¶ In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the LORD by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying,
+
+@ Haggai 1:14 | kjv.37.1.14 | manna:verse
+And the LORD stirred up the spirit of Zerubbabel the son of Shealtiel, governor of Judah, and the spirit of Joshua the son of Josedech, the high priest, and the spirit of all the remnant of the people; and they came and did work in the house of the LORD of hosts, their God,
+
+@ Haggai 1:15 | kjv.37.1.15 | manna:verse
+In the four and twentieth day of the sixth month, in the second year of Darius the king.
 
 @ Hebrews 8:5 | kjv.58.8.5 | manna:verse
 Who serve unto the example and shadow of heavenly things, as Moses was admonished of God when he was about to make the tabernacle: for, See, saith he, [that] thou make all things according to the pattern shewed to thee in the mount.
@@ -549,14 +1146,26 @@ And after the second veil, the tabernacle which is called the Holiest of all;
 @ Hebrews 9:7 | kjv.58.9.7 | manna:verse
 But into the second [went] the high priest alone once every year, not without blood, which he offered for himself, and [for] the errors of the people:
 
+@ Hosea 1:1 | kjv.28.1.1 | manna:verse
+¶ The word of the LORD that came unto Hosea, the son of Beeri, in the days of Uzziah, Jotham, Ahaz, [and] Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel.
+
 @ Hosea 6:2 | kjv.28.6.2 | manna:verse
 After two days will he revive us: in the third day he will raise us up, and we shall live in his sight.
 
 @ Isaiah 14:14 | kjv.23.14.14 | manna:verse
 I will ascend above the heights of the clouds; I will be like the most High.
 
+@ Isaiah 1:1 | kjv.23.1.1 | manna:verse
+¶ The vision of Isaiah the son of Amoz, which he saw concerning Judah and Jerusalem in the days of Uzziah, Jotham, Ahaz, [and] Hezekiah, kings of Judah.
+
 @ Isaiah 34:8 | kjv.23.34.8 | manna:verse
 For [it is] the day of the LORD'S vengeance, [and] the year of recompences for the controversy of Zion.
+
+@ Isaiah 6:1 | kjv.23.6.1 | manna:verse
+¶ In the year that king Uzziah died I saw also the Lord sitting upon a throne, high and lifted up, and his train filled the temple.
+
+@ Isaiah 7:3 | kjv.23.7.3 | manna:verse
+Then said the LORD unto Isaiah, Go forth now to meet Ahaz, thou, and Shearjashub thy son, at the end of the conduit of the upper pool in the highway of the fuller's field;
 
 @ Isaiah 7:8 | kjv.23.7.8 | manna:verse
 For the head of Syria [is] Damascus, and the head of Damascus [is] Rezin; and within threescore and five years shall Ephraim be broken, that it be not a people.
@@ -564,14 +1173,32 @@ For the head of Syria [is] Damascus, and the head of Damascus [is] Rezin; and wi
 @ Jeremiah 15:4 | kjv.24.15.4 | manna:verse
 And I will cause them to be removed into all kingdoms of the earth, because of Manasseh the son of Hezekiah king of Judah, for [that] which he did in Jerusalem.
 
+@ Jeremiah 1:1 | kjv.24.1.1 | manna:verse
+¶ The words of Jeremiah the son of Hilkiah, of the priests that [were] in Anathoth in the land of Benjamin:
+
+@ Jeremiah 1:2 | kjv.24.1.2 | manna:verse
+To whom the word of the LORD came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign.
+
+@ Jeremiah 1:3 | kjv.24.1.3 | manna:verse
+It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month.
+
 @ Jeremiah 25:11 | kjv.24.25.11 | manna:verse
 And this whole land shall be a desolation, [and] an astonishment; and these nations shall serve the king of Babylon seventy years.
+
+@ Jeremiah 26:20 | kjv.24.26.20 | manna:verse
+And there was also a man that prophesied in the name of the LORD, Urijah the son of Shemaiah of Kirjathjearim, who prophesied against this city and against this land according to all the words of Jeremiah:
+
+@ Jeremiah 26:21 | kjv.24.26.21 | manna:verse
+And when Jehoiakim the king, with all his mighty men, and all the princes, heard his words, the king sought to put him to death: but when Urijah heard it, he was afraid, and fled, and went into Egypt;
 
 @ Jeremiah 30:7 | kjv.24.30.7 | manna:verse
 Alas! for that day [is] great, so that none [is] like it: it [is] even the time of Jacob's trouble; but he shall be saved out of it.
 
 @ Jeremiah 4:23 | kjv.24.4.23 | manna:verse
 I beheld the earth, and, lo, [it was] without form, and void; and the heavens, and they [had] no light.
+
+@ Joel 1:1 | kjv.29.1.1 | manna:verse
+¶ The word of the LORD that came to Joel the son of Pethuel.
 
 @ Joel 2:23 | kjv.29.2.23 | manna:verse
 Be glad then, ye children of Zion, and rejoice in the LORD your God: for he hath given you the former rain moderately, and he will cause to come down for you the rain, the former rain, and the latter rain in the first [month].
@@ -582,8 +1209,17 @@ The LORD also shall roar out of Zion, and utter his voice from Jerusalem; and th
 @ John 19:30 | kjv.43.19.30 | manna:verse
 When Jesus therefore had received the vinegar, he said, ‹It is finished:› and he bowed his head, and gave up the ghost.
 
+@ Joshua 11:23 | kjv.6.11.23 | manna:verse
+So Joshua took the whole land, according to all that the LORD said unto Moses; and Joshua gave it for an inheritance unto Israel according to their divisions by their tribes. And the land rested from war.
+
+@ Joshua 1:1 | kjv.6.1.1 | manna:verse
+¶ Now after the death of Moses the servant of the LORD it came to pass, that the LORD spake unto Joshua the son of Nun, Moses' minister, saying,
+
 @ Joshua 24:29 | kjv.6.24.29 | manna:verse
 ¶ And it came to pass after these things, that Joshua the son of Nun, the servant of the LORD, died, [being] an hundred and ten years old.
+
+@ Joshua 3:17 | kjv.6.3.17 | manna:verse
+And the priests that bare the ark of the covenant of the LORD stood firm on dry ground in the midst of Jordan, and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan.
 
 @ Joshua 4:19 | kjv.6.4.19 | manna:verse
 And the people came up out of Jordan on the tenth [day] of the first month, and encamped in Gilgal, in the east border of Jericho.
@@ -591,17 +1227,32 @@ And the people came up out of Jordan on the tenth [day] of the first month, and 
 @ Joshua 5:6 | kjv.6.5.6 | manna:verse
 For the children of Israel walked forty years in the wilderness, till all the people [that were] men of war, which came out of Egypt, were consumed, because they obeyed not the voice of the LORD: unto whom the LORD sware that he would not shew them the land, which the LORD sware unto their fathers that he would give us, a land that floweth with milk and honey.
 
+@ Judges 10:1 | kjv.7.10.1 | manna:verse
+¶ And after Abimelech there arose to defend Israel Tola the son of Puah, the son of Dodo, a man of Issachar; and he dwelt in Shamir in mount Ephraim.
+
 @ Judges 10:2 | kjv.7.10.2 | manna:verse
 And he judged Israel twenty and three years, and died, and was buried in Shamir.
 
 @ Judges 10:3 | kjv.7.10.3 | manna:verse
 And after him arose Jair, a Gileadite, and judged Israel twenty and two years.
 
+@ Judges 10:7 | kjv.7.10.7 | manna:verse
+And the anger of the LORD was hot against Israel, and he sold them into the hands of the Philistines, and into the hands of the children of Ammon.
+
 @ Judges 10:8 | kjv.7.10.8 | manna:verse
 And that year they vexed and oppressed the children of Israel: eighteen years, all the children of Israel that [were] on the other side Jordan in the land of the Amorites, which [is] in Gilead.
 
+@ Judges 11:32 | kjv.7.11.32 | manna:verse
+So Jephthah passed over unto the children of Ammon to fight against them; and the LORD delivered them into his hands.
+
+@ Judges 11:33 | kjv.7.11.33 | manna:verse
+And he smote them from Aroer, even till thou come to Minnith, [even] twenty cities, and unto the plain of the vineyards, with a very great slaughter. Thus the children of Ammon were subdued before the children of Israel.
+
 @ Judges 12:11 | kjv.7.12.11 | manna:verse
 And after him Elon, a Zebulonite, judged Israel; and he judged Israel ten years.
+
+@ Judges 12:13 | kjv.7.12.13 | manna:verse
+And after him Abdon the son of Hillel, a Pirathonite, judged Israel.
 
 @ Judges 12:14 | kjv.7.12.14 | manna:verse
 And he had forty sons and thirty nephews, that rode on threescore and ten ass colts: and he judged Israel eight years.
@@ -609,11 +1260,29 @@ And he had forty sons and thirty nephews, that rode on threescore and ten ass co
 @ Judges 12:7 | kjv.7.12.7 | manna:verse
 And Jephthah judged Israel six years. Then died Jephthah the Gileadite, and was buried in [one of] the cities of Gilead.
 
+@ Judges 12:8 | kjv.7.12.8 | manna:verse
+¶ And after him Ibzan of Bethlehem judged Israel.
+
 @ Judges 12:9 | kjv.7.12.9 | manna:verse
 And he had thirty sons, and thirty daughters, [whom] he sent abroad, and took in thirty daughters from abroad for his sons. And he judged Israel seven years.
 
 @ Judges 13:1 | kjv.7.13.1 | manna:verse
 ¶ And the children of Israel did evil again in the sight of the LORD; and the LORD delivered them into the hand of the Philistines forty years.
+
+@ Judges 13:24 | kjv.7.13.24 | manna:verse
+¶ And the woman bare a son, and called his name Samson: and the child grew, and the LORD blessed him.
+
+@ Judges 15:16 | kjv.7.15.16 | manna:verse
+And Samson said, With the jawbone of an ass, heaps upon heaps, with the jaw of an ass have I slain a thousand men.
+
+@ Judges 15:20 | kjv.7.15.20 | manna:verse
+And he judged Israel in the days of the Philistines twenty years.
+
+@ Judges 2:7 | kjv.7.2.7 | manna:verse
+And the people served the LORD all the days of Joshua, and all the days of the elders that outlived Joshua, who had seen all the great works of the LORD, that he did for Israel.
+
+@ Judges 3:10 | kjv.7.3.10 | manna:verse
+And the Spirit of the LORD came upon him, and he judged Israel, and went out to war: and the LORD delivered Chushanrishathaim king of Mesopotamia into his hand; and his hand prevailed against Chushanrishathaim.
 
 @ Judges 3:11 | kjv.7.3.11 | manna:verse
 And the land had rest forty years. And Othniel the son of Kenaz died.
@@ -621,14 +1290,38 @@ And the land had rest forty years. And Othniel the son of Kenaz died.
 @ Judges 3:14 | kjv.7.3.14 | manna:verse
 So the children of Israel served Eglon the king of Moab eighteen years.
 
+@ Judges 3:15 | kjv.7.3.15 | manna:verse
+But when the children of Israel cried unto the LORD, the LORD raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthanded: and by him the children of Israel sent a present unto Eglon the king of Moab.
+
 @ Judges 3:30 | kjv.7.3.30 | manna:verse
 So Moab was subdued that day under the hand of Israel. And the land had rest fourscore years.
+
+@ Judges 3:31 | kjv.7.3.31 | manna:verse
+¶ And after him was Shamgar the son of Anath, which slew of the Philistines six hundred men with an ox goad: and he also delivered Israel.
 
 @ Judges 3:8 | kjv.7.3.8 | manna:verse
 ¶ Therefore the anger of the LORD was hot against Israel, and he sold them into the hand of Chushanrishathaim king of Mesopotamia: and the children of Israel served Chushanrishathaim eight years.
 
+@ Judges 3:9 | kjv.7.3.9 | manna:verse
+And when the children of Israel cried unto the LORD, the LORD raised up a deliverer to the children of Israel, who delivered them, [even] Othniel the son of Kenaz, Caleb's younger brother.
+
+@ Judges 4:1 | kjv.7.4.1 | manna:verse
+¶ And the children of Israel again did evil in the sight of the LORD, when Ehud was dead.
+
+@ Judges 4:2 | kjv.7.4.2 | manna:verse
+And the LORD sold them into the hand of Jabin king of Canaan, that reigned in Hazor; the captain of whose host [was] Sisera, which dwelt in Harosheth of the Gentiles.
+
 @ Judges 4:3 | kjv.7.4.3 | manna:verse
 And the children of Israel cried unto the LORD: for he had nine hundred chariots of iron; and twenty years he mightily oppressed the children of Israel.
+
+@ Judges 4:4 | kjv.7.4.4 | manna:verse
+¶ And Deborah, a prophetess, the wife of Lapidoth, she judged Israel at that time.
+
+@ Judges 4:6 | kjv.7.4.6 | manna:verse
+And she sent and called Barak the son of Abinoam out of Kedeshnaphtali, and said unto him, Hath not the LORD God of Israel commanded, [saying], Go and draw toward mount Tabor, and take with thee ten thousand men of the children of Naphtali and of the children of Zebulun?
+
+@ Judges 4:7 | kjv.7.4.7 | manna:verse
+And I will draw unto thee to the river Kishon Sisera, the captain of Jabin's army, with his chariots and his multitude; and I will deliver him into thine hand.
 
 @ Judges 5:31 | kjv.7.5.31 | manna:verse
 So let all thine enemies perish, O LORD: but [let] them that love him [be] as the sun when he goeth forth in his might. And the land had rest forty years.
@@ -636,11 +1329,23 @@ So let all thine enemies perish, O LORD: but [let] them that love him [be] as th
 @ Judges 6:1 | kjv.7.6.1 | manna:verse
 ¶ And the children of Israel did evil in the sight of the LORD: and the LORD delivered them into the hand of Midian seven years.
 
+@ Judges 8:11 | kjv.7.8.11 | manna:verse
+And Gideon went up by the way of them that dwelt in tents on the east of Nobah and Jogbehah, and smote the host: for the host was secure.
+
+@ Judges 8:12 | kjv.7.8.12 | manna:verse
+And when Zebah and Zalmunna fled, he pursued after them, and took the two kings of Midian, Zebah and Zalmunna, and discomfited all the host.
+
 @ Judges 8:28 | kjv.7.8.28 | manna:verse
 Thus was Midian subdued before the children of Israel, so that they lifted up their heads no more. And the country was in quietness forty years in the days of Gideon.
 
+@ Judges 9:1 | kjv.7.9.1 | manna:verse
+¶ And Abimelech the son of Jerubbaal went to Shechem unto his mother's brethren, and communed with them, and with all the family of the house of his mother's father, saying,
+
 @ Judges 9:22 | kjv.7.9.22 | manna:verse
 ¶ When Abimelech had reigned three years over Israel,
+
+@ Judges 9:6 | kjv.7.9.6 | manna:verse
+And all the men of Shechem gathered together, and all the house of Millo, and went, and made Abimelech king, by the plain of the pillar that [was] in Shechem.
 
 @ Leviticus 16:30 | kjv.3.16.30 | manna:verse
 For on that day shall [the priest] make an atonement for you, to cleanse you, [that] ye may be clean from all your sins before the LORD.
@@ -672,6 +1377,54 @@ Then I will walk contrary unto you also in fury; and I, even I, will chastise yo
 @ Luke 2:7 | kjv.42.2.7 | manna:verse
 And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn.
 
+@ Luke 3:23 | kjv.42.3.23 | manna:verse
+And Jesus himself began to be about thirty years of age, being (as was supposed) the son of Joseph, which was [the son] of Heli,
+
+@ Luke 3:24 | kjv.42.3.24 | manna:verse
+Which was [the son] of Matthat, which was [the son] of Levi, which was [the son] of Melchi, which was [the son] of Janna, which was [the son] of Joseph,
+
+@ Luke 3:25 | kjv.42.3.25 | manna:verse
+Which was [the son] of Mattathias, which was [the son] of Amos, which was [the son] of Naum, which was [the son] of Esli, which was [the son] of Nagge,
+
+@ Luke 3:26 | kjv.42.3.26 | manna:verse
+Which was [the son] of Maath, which was [the son] of Mattathias, which was [the son] of Semei, which was [the son] of Joseph, which was [the son] of Juda,
+
+@ Luke 3:27 | kjv.42.3.27 | manna:verse
+Which was [the son] of Joanna, which was [the son] of Rhesa, which was [the son] of Zorobabel, which was [the son] of Salathiel, which was [the son] of Neri,
+
+@ Luke 3:28 | kjv.42.3.28 | manna:verse
+Which was [the son] of Melchi, which was [the son] of Addi, which was [the son] of Cosam, which was [the son] of Elmodam, which was [the son] of Er,
+
+@ Luke 3:29 | kjv.42.3.29 | manna:verse
+Which was [the son] of Jose, which was [the son] of Eliezer, which was [the son] of Jorim, which was [the son] of Matthat, which was [the son] of Levi,
+
+@ Luke 3:30 | kjv.42.3.30 | manna:verse
+Which was [the son] of Simeon, which was [the son] of Juda, which was [the son] of Joseph, which was [the son] of Jonan, which was [the son] of Eliakim,
+
+@ Luke 3:31 | kjv.42.3.31 | manna:verse
+Which was [the son] of Melea, which was [the son] of Menan, which was [the son] of Mattatha, which was [the son] of Nathan, which was [the son] of David,
+
+@ Luke 3:32 | kjv.42.3.32 | manna:verse
+Which was [the son] of Jesse, which was [the son] of Obed, which was [the son] of Booz, which was [the son] of Salmon, which was [the son] of Naasson,
+
+@ Luke 3:33 | kjv.42.3.33 | manna:verse
+Which was [the son] of Aminadab, which was [the son] of Aram, which was [the son] of Esrom, which was [the son] of Phares, which was [the son] of Juda,
+
+@ Luke 3:34 | kjv.42.3.34 | manna:verse
+Which was [the son] of Jacob, which was [the son] of Isaac, which was [the son] of Abraham, which was [the son] of Thara, which was [the son] of Nachor,
+
+@ Luke 3:35 | kjv.42.3.35 | manna:verse
+Which was [the son] of Saruch, which was [the son] of Ragau, which was [the son] of Phalec, which was [the son] of Heber, which was [the son] of Sala,
+
+@ Luke 3:36 | kjv.42.3.36 | manna:verse
+Which was [the son] of Cainan, which was [the son] of Arphaxad, which was [the son] of Sem, which was [the son] of Noe, which was [the son] of Lamech,
+
+@ Luke 3:37 | kjv.42.3.37 | manna:verse
+Which was [the son] of Mathusala, which was [the son] of Enoch, which was [the son] of Jared, which was [the son] of Maleleel, which was [the son] of Cainan,
+
+@ Luke 3:38 | kjv.42.3.38 | manna:verse
+Which was [the son] of Enos, which was [the son] of Seth, which was [the son] of Adam, which was [the son] of God.
+
 @ Malachi 1:1 | kjv.39.1.1 | manna:verse
 ¶ The burden of the word of the LORD to Israel by Malachi.
 
@@ -680,6 +1433,54 @@ And she brought forth her firstborn son, and wrapped him in swaddling clothes, a
 
 @ Mark 1:15 | kjv.41.1.15 | manna:verse
 And saying, ‹The time is fulfilled, and the kingdom of God is at hand: repent ye, and believe the gospel.›
+
+@ Matthew 1:10 | kjv.40.1.10 | manna:verse
+And Ezekias begat Manasses; and Manasses begat Amon; and Amon begat Josias;
+
+@ Matthew 1:11 | kjv.40.1.11 | manna:verse
+And Josias begat Jechonias and his brethren, about the time they were carried away to Babylon:
+
+@ Matthew 1:12 | kjv.40.1.12 | manna:verse
+And after they were brought to Babylon, Jechonias begat Salathiel; and Salathiel begat Zorobabel;
+
+@ Matthew 1:13 | kjv.40.1.13 | manna:verse
+And Zorobabel begat Abiud; and Abiud begat Eliakim; and Eliakim begat Azor;
+
+@ Matthew 1:14 | kjv.40.1.14 | manna:verse
+And Azor begat Sadoc; and Sadoc begat Achim; and Achim begat Eliud;
+
+@ Matthew 1:15 | kjv.40.1.15 | manna:verse
+And Eliud begat Eleazar; and Eleazar begat Matthan; and Matthan begat Jacob;
+
+@ Matthew 1:16 | kjv.40.1.16 | manna:verse
+And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ.
+
+@ Matthew 1:17 | kjv.40.1.17 | manna:verse
+So all the generations from Abraham to David [are] fourteen generations; and from David until the carrying away into Babylon [are] fourteen generations; and from the carrying away into Babylon unto Christ [are] fourteen generations.
+
+@ Matthew 1:2 | kjv.40.1.2 | manna:verse
+Abraham begat Isaac; and Isaac begat Jacob; and Jacob begat Judas and his brethren;
+
+@ Matthew 1:3 | kjv.40.1.3 | manna:verse
+And Judas begat Phares and Zara of Thamar; and Phares begat Esrom; and Esrom begat Aram;
+
+@ Matthew 1:4 | kjv.40.1.4 | manna:verse
+And Aram begat Aminadab; and Aminadab begat Naasson; and Naasson begat Salmon;
+
+@ Matthew 1:5 | kjv.40.1.5 | manna:verse
+And Salmon begat Booz of Rachab; and Booz begat Obed of Ruth; and Obed begat Jesse;
+
+@ Matthew 1:6 | kjv.40.1.6 | manna:verse
+And Jesse begat David the king; and David the king begat Solomon of her [that had been the wife] of Urias;
+
+@ Matthew 1:7 | kjv.40.1.7 | manna:verse
+And Solomon begat Roboam; and Roboam begat Abia; and Abia begat Asa;
+
+@ Matthew 1:8 | kjv.40.1.8 | manna:verse
+And Asa begat Josaphat; and Josaphat begat Joram; and Joram begat Ozias;
+
+@ Matthew 1:9 | kjv.40.1.9 | manna:verse
+And Ozias begat Joatham; and Joatham begat Achaz; and Achaz begat Ezekias;
 
 @ Matthew 24:2 | kjv.40.24.2 | manna:verse
 And Jesus said unto them, ‹See ye not all these things? verily I say unto you, There shall not be left here one stone upon another, that shall not be thrown down.›
@@ -702,8 +1503,17 @@ And Jesus said unto them, ‹See ye not all these things? verily I say unto you,
 @ Matthew 3:16 | kjv.40.3.16 | manna:verse
 And Jesus, when he was baptized, went up straightway out of the water: and, lo, the heavens were opened unto him, and he saw the Spirit of God descending like a dove, and lighting upon him:
 
+@ Micah 1:1 | kjv.33.1.1 | manna:verse
+¶ The word of the LORD that came to Micah the Morasthite in the days of Jotham, Ahaz, [and] Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem.
+
+@ Nahum 1:1 | kjv.34.1.1 | manna:verse
+¶ The burden of Nineveh. The book of the vision of Nahum the Elkoshite.
+
 @ Numbers 33:39 | kjv.4.33.39 | manna:verse
 And Aaron [was] an hundred and twenty and three years old when he died in mount Hor.
+
+@ Obadiah 1:1 | kjv.31.1.1 | manna:verse
+¶ The vision of Obadiah. Thus saith the Lord GOD concerning Edom; We have heard a rumour from the LORD, and an ambassador is sent among the heathen, Arise ye, and let us rise up against her in battle.
 
 @ Revelation 10:6 | kjv.66.10.6 | manna:verse
 And sware by him that liveth for ever and ever, who created heaven, and the things that therein are, and the earth, and the things that therein are, and the sea, and the things which are therein, that there should be time no longer:
@@ -891,5 +1701,26 @@ And to them it was given that they should not kill them, but that they should be
 @ Revelation 9:7 | kjv.66.9.7 | manna:verse
 And the shapes of the locusts [were] like unto horses prepared unto battle; and on their heads [were] as it were crowns like gold, and their faces [were] as the faces of men.
 
+@ Ruth 4:18 | kjv.8.4.18 | manna:verse
+Now these [are] the generations of Pharez: Pharez begat Hezron,
+
+@ Ruth 4:19 | kjv.8.4.19 | manna:verse
+And Hezron begat Ram, and Ram begat Amminadab,
+
+@ Ruth 4:20 | kjv.8.4.20 | manna:verse
+And Amminadab begat Nahshon, and Nahshon begat Salmon,
+
+@ Ruth 4:21 | kjv.8.4.21 | manna:verse
+And Salmon begat Boaz, and Boaz begat Obed,
+
+@ Ruth 4:22 | kjv.8.4.22 | manna:verse
+And Obed begat Jesse, and Jesse begat David.
+
 @ Zechariah 14:4 | kjv.38.14.4 | manna:verse
 And his feet shall stand in that day upon the mount of Olives, which [is] before Jerusalem on the east, and the mount of Olives shall cleave in the midst thereof toward the east and toward the west, [and there shall be] a very great valley; and half of the mountain shall remove toward the north, and half of it toward the south.
+
+@ Zechariah 1:1 | kjv.38.1.1 | manna:verse
+¶ In the eighth month, in the second year of Darius, came the word of the LORD unto Zechariah, the son of Berechiah, the son of Iddo the prophet, saying,
+
+@ Zephaniah 1:1 | kjv.36.1.1 | manna:verse
+¶ The word of the LORD which came unto Zephaniah the son of Cushi, the son of Gedaliah, the son of Amariah, the son of Hizkiah, in the days of Josiah the son of Amon, king of Judah.
