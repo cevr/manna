@@ -19,7 +19,7 @@ The facts behind the chart of the 1843 and 1844 reckonings. It covers every prop
 
 ## The law
 
-`bun run test` (`src/law.test.ts`, in the gate) holds every record to its sources, read only from the files committed under `sources/`:
+`bun run test:law` (`src/law.test.ts`, in the gate) holds every record to its sources, read only from the files committed under `sources/`:
 
 - start + length = end, by the period's own reckoning;
 - the length is what its unit comes to (a time is 360 years, a month 30, a jubilee 50, an hour, a day, a month and a year 391 years 15 days);
@@ -37,6 +37,20 @@ The story is held to the same law, and more:
 - each chapter's own words (quotations excluded) are 40 to 90 words and read at or below the US eighth grade, by the Flesch-Kincaid formula in the test.
 
 `bun run test:slow` also runs `manna check` over every quotation, against the live corpus.
+
+## The unit tests
+
+The unit tests (`*.test.*`, not `*.slow.test.*`) run as parts, each a package script and a task of `turbo.json` that the commandless `test` task depends on, so the gate runs each as its own task and `bun run test:budget @manna/chart1844` times each alone (under 1 s):
+
+- `test:law`: `src/law.test.ts`, the events, the landmarks, and `scripts/parts.test.ts`, which holds that every unit-test file is in exactly one part, that no part names a path with no test, and that `test:slow` runs them all;
+- `test:sky`: `src/data/sky`; its two laws over the pulled paragraphs hold the count they read to the manifest's;
+- `test:lives`: the lives from Adam and their readings;
+- `test:line`: `src/data/lives/line`, the line from Joshua to Christ;
+- `test:page`: `src/page`, but the two files below;
+- `test:sheet`: `src/page/sheet.test.ts`, a grid of taps over the chart sheets;
+- `test:url`: `src/page/url.test.ts`, every record at every depth in every view.
+
+Every part at once: `bun run test --filter=@manna/chart1844` at the root, or `bun run --cwd ../.. test --filter=@manna/chart1844` from this folder. The package has no `test` script: turbo would run it beside the parts, and every test twice. A test file in a new folder under `src/data` is in no part until `package.json` names it, and `test:law` is red until then.
 
 ## Sources
 

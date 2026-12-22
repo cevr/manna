@@ -142,12 +142,14 @@ export const twoMouths = (quotes: ReadonlyArray<Quote>): ReadonlyArray<string> =
     plain(text)
       .toLowerCase()
       .replace(/[^a-z0-9]/g, '');
-  return quotes.flatMap((quote, index) =>
-    quotes
+  const said = quotes.map((quote) => ({ quote, words: letters(quote.text) }));
+  return said.flatMap(({ quote, words }, index) =>
+    said
       .slice(index + 1)
-      .filter((other) => letters(other.text) === letters(quote.text) && other.by !== quote.by)
+      .filter((other) => other.words === words && other.quote.by !== quote.by)
       .map(
-        (other) => `${quote.ref} and ${other.ref}: the same words by ${quote.by} and ${other.by}`,
+        ({ quote: other }) =>
+          `${quote.ref} and ${other.ref}: the same words by ${quote.by} and ${other.by}`,
       ),
   );
 };

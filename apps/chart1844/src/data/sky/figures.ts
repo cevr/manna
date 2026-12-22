@@ -23,10 +23,13 @@ const LOOKS: Readonly<Record<Figure, RegExp>> = {
 
 const folded = (text: string) => plain(text).toLowerCase();
 
-/** The figures of the kinds a difference asks for in a paragraph that names what it asks about, or none where it does not name it. */
-export const figuresIn = (text: string, { about, figures }: Difference): ReadonlyArray<string> => {
-  const read = folded(text);
-  if (!about.some((word) => read.includes(folded(word)))) return [];
+/** The figures of the kinds a difference asks for in a folded paragraph that names one of the folded words it asks about, or none where it names none. */
+const figuresRead = (
+  read: string,
+  about: ReadonlyArray<string>,
+  figures: Difference['figures'],
+): ReadonlyArray<string> => {
+  if (!about.some((word) => read.includes(word))) return [];
   return [
     ...new Set(
       figures.flatMap((kind) =>
@@ -52,9 +55,9 @@ export const raisedFor = (
 ): ReadonlyArray<Raised> => {
   const paragraphs = [
     ...[...sources.byWork].flatMap(([work, all]) =>
-      all.map(({ ref, text }) => ({ work, ref, text })),
+      all.map(({ ref, text }) => ({ work, ref, read: folded(text) })),
     ),
-    ...nameless.map(({ id, text, work }) => ({ work, ref: id, text })),
+    ...nameless.map(({ id, text, work }) => ({ work, ref: id, read: folded(text) })),
   ];
   return differences.flatMap((difference) => {
     const quotes = [
@@ -63,10 +66,13 @@ export const raisedFor = (
         .filter(({ id }) => difference.of.some(({ claim }) => claim === id))
         .flatMap((claim) => claim.quotes),
     ];
-    return paragraphs.flatMap(({ ref, text, work }) => {
+    const about = difference.about.map(folded);
+    return paragraphs.flatMap(({ read, ref, work }) => {
+      const figures = figuresRead(read, about, difference.figures);
+      if (figures.length === 0) return [];
       const said = quotes.filter((quote) => quote.work === work && quote.ref === ref);
       const words = said.map((quote) => folded(quote.text)).join(' | ');
-      const left = figuresIn(text, difference).filter((figure) => !words.includes(figure));
+      const left = figures.filter((figure) => !words.includes(figure));
       if (left.length === 0) return [];
       return [{ work, ref, to: difference.id, quoted: said.length > 0, left }];
     });
