@@ -1,8 +1,8 @@
 import { Array as Arr, Option } from 'effect';
 
-import { story } from '../data/index.ts';
-import type { Quote, Scripture, StoryChapter } from '../schema.ts';
-import { entryById, workOf } from './records.ts';
+import { drawn } from '../records/drawn.ts';
+import type { DrawnChapter } from '../records/drawn-types.ts';
+import { entryById } from './records.ts';
 import type { Focus } from './stage.ts';
 import { CREATION, END, instant, yearLabel } from './time.ts';
 
@@ -16,7 +16,7 @@ export type StoryKind = 'title' | 'chapter' | 'to-come';
 export interface StoryStation {
   readonly id: string;
   readonly kind: StoryKind;
-  readonly chapter: Option.Option<StoryChapter>;
+  readonly chapter: Option.Option<DrawnChapter>;
   readonly t: Option.Option<number>;
   readonly years: Option.Option<string>;
   readonly lights: ReadonlyArray<string>;
@@ -46,11 +46,11 @@ export const QUIET = 'quiet';
 
 const WHOLE: Focus = { from: CREATION, to: END, highlight: [] };
 
-const instantOf = (at: NonNullable<StoryChapter['at']>['start']) =>
+const instantOf = (at: NonNullable<DrawnChapter['at']>['start']) =>
   Math.min(END, instant({ year: at.year, era: at.era }));
 
 /** The years a chapter stands at, as the page names them: one year, or a span from its start to its end. */
-export const yearsOf = (chapter: StoryChapter): Option.Option<string> =>
+export const yearsOf = (chapter: Pick<DrawnChapter, 'at'>): Option.Option<string> =>
   Option.map(Option.fromUndefinedOr(chapter.at), (at) =>
     Option.match(Option.fromUndefinedOr(at.end), {
       onNone: () => yearLabel(instantOf(at.start)),
@@ -62,7 +62,7 @@ export const yearsOf = (chapter: StoryChapter): Option.Option<string> =>
  * Where the chart looks for a dated chapter: from the earliest to the latest of its own years and the spans of
  * the lines it lights, a twentieth wider each side, within creation and 1844.
  */
-export const frameOfChapter = (chapter: StoryChapter): Focus =>
+export const frameOfChapter = (chapter: DrawnChapter): Focus =>
   Option.match(Option.fromUndefinedOr(chapter.at), {
     onNone: () => ({ ...WHOLE, highlight: [QUIET] }),
     onSome: (at) => {
@@ -88,7 +88,7 @@ export const frameOfChapter = (chapter: StoryChapter): Focus =>
     },
   });
 
-const chapterStation = (chapter: StoryChapter): StoryStation => ({
+const chapterStation = (chapter: DrawnChapter): StoryStation => ({
   id: chapter.id,
   kind: 'chapter',
   chapter: Option.some(chapter),
@@ -109,7 +109,7 @@ export const stations: ReadonlyArray<StoryStation> = [
     lights: [],
     focus: { ...WHOLE, highlight: [QUIET] },
   },
-  ...story.map(chapterStation),
+  ...drawn.story.map(chapterStation),
   {
     id: TO_COME_ID,
     kind: 'to-come',
@@ -132,8 +132,10 @@ export const stationOf = (index: number): StoryStation =>
   Option.getOrThrow(Arr.get(stations, Math.min(stations.length - 1, Math.max(0, index))));
 
 /** The chapter a link names; the title and an unknown id read as the first chapter, the story's start. */
-export const chapterOf = (id: string): StoryChapter =>
-  Option.getOrElse(stationOf(stationIndex(id)).chapter, () => Option.getOrThrow(Arr.head(story)));
+export const chapterOf = (id: string): DrawnChapter =>
+  Option.getOrElse(stationOf(stationIndex(id)).chapter, () =>
+    Option.getOrThrow(Arr.head(drawn.story)),
+  );
 
 /** Whether a station is drawn off the axis: the title, the chapters before the earth, and the events to come. */
 export const offAxis = (station: StoryStation): boolean => Option.isNone(station.t);
@@ -234,22 +236,11 @@ export const restsOf = (
 ) =>
   tops.map((top, index) => ({ top, bottom: Math.max(top, top + (heights[index] ?? 0) - height) }));
 
-/** One proof of a sentence: a quotation with its author and reference, or Scripture with its reference. */
-export type Proof =
-  | {
-      readonly kind: 'quote';
-      readonly text: string;
-      readonly by: string;
-      readonly ref: string;
-      readonly year: Option.Option<number>;
-    }
-  | { readonly kind: 'scripture'; readonly text: string; readonly ref: string };
-
-/** A sentence of a chapter as the page shows it: whether it says why, its words, and its proofs. */
+/** A sentence of a chapter as the page shows it: whether it says why, its words, and whether it has proofs to open. */
 export interface Said {
   readonly why: boolean;
   readonly text: string;
-  readonly proofs: ReadonlyArray<Proof>;
+  readonly proved: boolean;
 }
 
 /** A chapter as the page shows it, built from the data alone: its years (or before the earth), title and sentences. */
@@ -261,22 +252,8 @@ export interface ChapterModel {
   readonly said: ReadonlyArray<Said>;
 }
 
-const quoteProof = (quote: Quote): Proof => ({
-  kind: 'quote',
-  text: quote.text,
-  by: quote.by,
-  ref: quote.ref,
-  year: Option.flatMap(workOf(quote.work), (work) => Option.fromUndefinedOr(work.year)),
-});
-
-const scriptureProof = (scripture: Scripture): Proof => ({
-  kind: 'scripture',
-  text: scripture.text,
-  ref: scripture.ref,
-});
-
 /** What the page shows of a chapter: nothing the data does not hold, but the mark of a chapter before the earth. */
-export const chapterModel = (chapter: StoryChapter): ChapterModel => ({
+export const chapterModel = (chapter: DrawnChapter): ChapterModel => ({
   id: chapter.id,
   when: Option.getOrElse(yearsOf(chapter), () => NAV.before),
   before: Option.isNone(Option.fromUndefinedOr(chapter.at)),
@@ -284,7 +261,7 @@ export const chapterModel = (chapter: StoryChapter): ChapterModel => ({
   said: chapter.lines.map((line) => ({
     why: line.kind === 'why',
     text: line.text,
-    proofs: [...line.quotes.map(quoteProof), ...line.scriptures.map(scriptureProof)],
+    proved: line.proved,
   })),
 });
 
