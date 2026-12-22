@@ -1,5 +1,5 @@
 import type { ToComeEvent } from '../../schema.ts';
-import { cite, EGW, review } from '../cite.ts';
+import { cite, EDSON, EGW, review } from '../cite.ts';
 import {
   ANDREWS,
   COMMITTEE,
@@ -222,6 +222,8 @@ export const sealing: ToComeEvent = {
   order: 4,
   names: [
     'the sealing time',
+    'securing the seal of the living God',
+    'receiving the seal of God',
     'the living righteous will receive the seal of God',
     'the servants of God are sealed',
     'sealed must now stand wholly by faith',
@@ -384,6 +386,56 @@ export const sealing: ToComeEvent = {
         first: 'they are sealed with the seal',
         carries: 'which will enable them to stand when',
         second: 'Jesus ceases his priestly work',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: EDSON,
+      note: 'Hiram Edson: may God help you by securing the seal of the living God before the last notes of the sealing angel die away, and the echo come back.',
+      quotes: [
+        cite(
+          'advent-review-1850-september',
+          'ADRE September 1850, page 16.6',
+          EDSON,
+          'by securing the seal of the living God, before the last notes of the sealing angel shall die away, and the doleful echo come back,',
+        ),
+        cite(
+          'advent-review-1850-september',
+          'ADRE September 1850, page 16.6',
+          EDSON,
+          '‘HE THAT IS FILTHY LET HIM BE FILTHY STILL.’',
+        ),
+      ],
+      reading: {
+        first: 'securing the seal of the living God',
+        carries: 'before',
+        second: 'HE THAT IS FILTHY LET HIM BE FILTHY STILL',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: JONES,
+      note: 'Jones: receiving the seal of God, with faith, prepares the character for the close of probation.',
+      quotes: [
+        cite(
+          'home-missionary-1893-november',
+          'HOMI November 1893, page 12.13',
+          JONES,
+          'receiving the seal of God, the perfect image of Jesus Christ, reflected in the character',
+        ),
+        cite(
+          'home-missionary-1893-november',
+          'HOMI November 1893, page 12.13',
+          JONES,
+          'this prepares the character for the close of probation.',
+        ),
+      ],
+      reading: {
+        first: 'receiving the seal of God',
+        carries: 'this prepares',
+        second: 'the close of probation',
       },
     },
     {
@@ -867,7 +919,7 @@ export const sealing: ToComeEvent = {
   differs: [
     {
       event: 'close-of-probation',
-      note: 'Ellen White has it both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, when Jesus leaves the sanctuary, they who are holy “will be sealed with the seal of the living God”. Waggoner has it both ways too: the saints sealed, and so enabled to stand when Jesus ceases his priestly work; and sealed when he leaves that station. Haskell has the sealing done before probation is closed. James White has the saints sealed as Christ ceases to offer his blood for sinners, and Smith has probation end with the sealing of the 144,000.',
+      note: 'Ellen White has it both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, when Jesus leaves the sanctuary, they who are holy “will be sealed with the seal of the living God”. Waggoner has it both ways too: the saints sealed, and so enabled to stand when Jesus ceases his priestly work; and sealed when he leaves that station. Haskell has the sealing done before probation is closed, Edson the seal secured before the word “HE THAT IS FILTHY LET HIM BE FILTHY STILL”, and Jones the seal received as what prepares for the close of probation. James White has the saints sealed as Christ ceases to offer his blood for sinners, and Smith has probation end with the sealing of the 144,000.',
       sides: [
         {
           relation: 'before',
@@ -921,6 +973,24 @@ export const sealing: ToComeEvent = {
             'AERS 226.1',
             J_H_WAGGONER,
             'when they are sealed with the seal of the living God (Revelation 7), which will enable them to stand when Jesus ceases his priestly work',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'advent-review-1850-september',
+            'ADRE September 1850, page 16.6',
+            EDSON,
+            '‘HE THAT IS FILTHY LET HIM BE FILTHY STILL.’',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'home-missionary-1893-november',
+            'HOMI November 1893, page 12.13',
+            JONES,
+            'this prepares the character for the close of probation.',
           ),
         },
         {
@@ -2386,6 +2456,7 @@ export const closeOfProbation: ToComeEvent = {
     'he leaves the sanctuary',
     'the probation of the world is finished',
     'throw down the censer',
+    'HE THAT IS FILTHY LET HIM BE FILTHY STILL',
     'His mediatorial work is over',
     'Jesus ceases his priestly work',
     'Jesus leaves the sanctuary',

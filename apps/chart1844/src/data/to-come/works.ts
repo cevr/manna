@@ -270,6 +270,28 @@ export const toComeWorks: ReadonlyArray<Work> = [
       'Title page: "BY ELD. J. H. WAGGONER", second edition, Battle Creek, 1872 (1476.4 to 1476.7).',
   },
   {
+    id: 'advent-review-1850-september',
+    code: 'ADRE',
+    bookId: 1640,
+    title: 'The Advent Review, vol. 1',
+    author: 'Hiram Edson',
+    voice: 'PIONEER',
+    year: 1850,
+    yearBasis:
+      'The number of September 1850; the piece ends "HIRAM EDSON. Port Gibson, N. Y. Sept. 1850." (1640.756).',
+  },
+  {
+    id: 'home-missionary-1893-november',
+    code: 'HOMI',
+    bookId: 1134,
+    title: 'The Home Missionary, vol. 5',
+    author: 'A. T. Jones',
+    voice: 'PIONEER',
+    year: 1893,
+    yearBasis:
+      'The Extra of November 1893; the corpus heads "Health Reform by Faith" with its code for A. T. Jones, ATJ (1134.689).',
+  },
+  {
     id: 'vegw',
     code: 'VEGW',
     bookId: 1420,

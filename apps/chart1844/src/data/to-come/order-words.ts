@@ -14,6 +14,7 @@ export const orderWords: OrderWords = {
     ['at', [{ kind: 'within', prints: ['wsf'] }]],
     ['at the same time', [{ kind: 'together', prints: ['fsw'] }]],
     ['synchronizes exactly with the period during which', [{ kind: 'within', prints: ['fws'] }]],
+    ['this prepares', [{ kind: 'sequence', prints: ['fws'] }]],
     ['prior to', [{ kind: 'sequence', prints: ['fws'] }]],
     ['those who have been', [{ kind: 'sequence', prints: ['swf'] }]],
     ['which will enable them to stand when', [{ kind: 'sequence', prints: ['fws'] }]],

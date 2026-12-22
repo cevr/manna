@@ -576,6 +576,24 @@
     "paragraphs": 2
   },
   {
+    "file": "corpus/advent-review-1850-september.txt",
+    "work": "advent-review-1850-september",
+    "title": "The Advent Review, vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1640",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/home-missionary-1893-november.txt",
+    "work": "home-missionary-1893-november",
+    "title": "The Home Missionary, vol. 5",
+    "url": "https://egwwritings.org/read?panels=p1134",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
     "file": "corpus/vegw.txt",
     "work": "vegw",
     "title": "The Visions of Mrs. E. G. White",
