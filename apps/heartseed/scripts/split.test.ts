@@ -120,13 +120,25 @@ interface Reach {
   readonly walked: ReadonlyArray<string>;
 }
 
+/** The modules a source of the app loads, each source read and parsed once however many walks pass it. */
+const loadsIn = (() => {
+  const read = new Map<string, ReadonlyArray<string>>();
+  return (file: string): ReadonlyArray<string> => {
+    const known = read.get(file);
+    if (known !== undefined) return known;
+    const loads = loadsOf(file, readFileSync(join(APP, file), 'utf8'));
+    read.set(file, loads);
+    return loads;
+  };
+})();
+
 /** What `entries` reach through their imports. */
 const reachOf = (entries: ReadonlyArray<string>): Reach => {
   const host = new Set<string>();
   const other = new Set<string>();
   const walked = new Set(entries);
   for (const file of walked) {
-    for (const name of loadsOf(file, readFileSync(join(APP, file), 'utf8'))) {
+    for (const name of loadsIn(file)) {
       const answers = answersOf(file, name);
       for (const each of answers) walked.add(each);
       if (isHost(name)) host.add(`${file} ${name}`);

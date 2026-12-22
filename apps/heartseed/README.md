@@ -2150,7 +2150,7 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   `virtual:heartseed-licence`, a happy-dom document which prefers reduced motion,
   so the parts read the rest state without paying for animation frames;
   the motion tests turn motion on themselves, `src/test/motion.ts`);
-  `test:infra`, `test:handbook-build`, `test:icon`, `test:home-icons`, `test:home-pixels`, `test:clock-reads`, `test:mirror` and `test:ledger` run with none.
+  `test:infra`, `test:handbook-build`, `test:icon`, `test:home-icons`, `test:home-pixels`, `test:split`, `test:clock-reads`, `test:mirror` and `test:ledger` run with none.
   No test asks the host what time it is. A test's instant is a `Time`
   (`src/test/clock.ts`), a number the test owns from `START`
   (2026-11-10T15:00Z) and moves only by its own commands; `clockOf(time)`
@@ -3518,15 +3518,13 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     one to find in the tree: neither `id=<id>` nor a numbered one of a
     family such as `break-8`, nor a clause asking for a hidden family's
     ids, nodes or elements or reading them unless it says they are hidden;
-    a row reads lines from the words' frames),
-    `scripts/split.test.ts` (no module both trees import reaches One, a React
-    Native package or a Swift file through its imports, nor does One 3's
-    store) and
+    a row reads lines from the words' frames) and
     `scripts/seed-search.test.ts` (the seed search's pure parts: the seed
     parameter found by name, the pin, the part's files, the search over a
     fake runner and the decision of which call to pin). It leaves `scripts/icon.test.ts` to `test:icon`,
     `scripts/home-icons.test.ts` to `test:home-icons`,
     `scripts/home-pixels.test.ts` to `test:home-pixels`,
+    `scripts/split.test.ts` to `test:split`,
     `scripts/clock-reads.test.ts` to `test:clock-reads`,
     `vite/devbundle.test.ts` to `test:devbundle` and `scripts/handbook`
     to `test:handbook-build`.
@@ -3588,6 +3586,10 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     exactly in at least 40 opaque pixels, has at most 12 seen pixels more
     than 3 from every blend of two expected colours, and fails the exact
     floor against the other scheme's colours.
+  - `test:split`: `scripts/split.test.ts`, with no preload: no module both
+    trees import reaches One, a React Native package or a Swift file through
+    its imports, nor does One 3's store. It is walked from the sources, each
+    read once.
   - `test:clock-reads`: `scripts/clock-reads.test.ts`, with no preload,
     the source rule over `scripts/clock-reads.ts`. Every `.ts` and `.tsx`
     file git lists in the package (tracked or untracked, never ignored)
