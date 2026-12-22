@@ -32,7 +32,9 @@ import { useSafeAreaInsets } from 'one';
 
 import { uprootList, uprootPassage } from '../app';
 import type { PlantStage } from '../field';
-import { Control, DRAWN, Icon, type Removal } from '../field/plot';
+import { Control, Icon } from '../field/plot';
+import type { Removal } from '../field/removal';
+import { DRAWN } from '../home/drawn';
 import type { Furrow, FurrowPlant } from '../home';
 import { listCaptionOf, listLineOf, type ListStart } from '../list';
 import { themed, useThemed } from '../look';

@@ -1,12 +1,57 @@
 import type { ToComeEvent } from '../../schema.ts';
 import { cite, EGW } from '../cite.ts';
-import { BATES, HASKELL, JAMES_WHITE, SMITH } from './names.ts';
+import { BATES, HASKELL, JAMES_WHITE, J_H_WAGGONER, LOUGHBOROUGH, SMITH } from './names.ts';
+import { JERUSALEM } from './places.ts';
 
 /** The trouble of Daniel 12:1 that follows the close of probation. */
 export const timeOfTrouble: ToComeEvent = {
   id: 'time-of-trouble',
   title: 'The time of trouble such as never was',
   order: 11,
+  names: [
+    'In that fearful time',
+    'a time of trouble such as never was',
+    'one great, final trouble',
+    'the time of trouble mentioned in Daniel',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Smith: it is national calamity.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 296.3',
+          SMITH,
+          'the time of trouble mentioned in Daniel is not a time of religious persecution, but of national calamity.',
+        ),
+      ],
+    },
+    {
+      line: 'church',
+      note: 'Ellen White: the righteous must live without an intercessor.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 614.1',
+          EGW,
+          'In that fearful time the righteous must live in the sight of a holy God without an intercessor.',
+        ),
+      ],
+    },
+    {
+      line: 'satan',
+      note: 'Ellen White: it is Satan who plunges the inhabitants of the earth into it.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 614.1',
+          EGW,
+          'Satan will then plunge the inhabitants of the earth into one great, final trouble.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -27,6 +72,11 @@ export const timeOfTrouble: ToComeEvent = {
           'Satan will then plunge the inhabitants of the earth into one great, final trouble.',
         ),
       ],
+      reading: {
+        first: 'he leaves the sanctuary',
+        carries: 'then',
+        second: 'one great, final trouble',
+      },
     },
   ],
   scriptures: [
@@ -84,20 +134,46 @@ export const sevenLastPlagues: ToComeEvent = {
   id: 'seven-last-plagues',
   title: 'The seven last plagues',
   order: 12,
-  bearings: [
+  names: [
+    'judgments which are to fall upon the world',
+    'the seven last plagues',
+    'These plagues',
+    'the outpouring of the plagues',
+    'all the others',
+  ],
+  lines: [
     {
-      relation: 'after',
-      event: 'close-of-probation',
-      by: EGW,
-      note: 'Ellen White: when Christ ceases his intercession the unmingled wrath is poured out.',
+      line: 'world',
+      note: 'Ellen White: the judgments fall upon the world.',
       quotes: [
         cite(
           'gc88',
           'GC88 627.2',
           EGW,
-          'The plagues upon Egypt when God was about to deliver Israel, were similar in character to those more terrible and extensive judgments',
+          'judgments which are to fall upon the world just before the final deliverance of God’s people.',
         ),
       ],
+    },
+  ],
+  bearings: [
+    {
+      relation: 'after',
+      event: 'close-of-probation',
+      by: EGW,
+      note: 'Ellen White: Jesus’ work is done in the sanctuary, and then come the plagues.',
+      quotes: [
+        cite(
+          'ew',
+          'EW 36.2',
+          EGW,
+          'the four angels would hold the four winds until Jesus’ work was done in the sanctuary, and then will come the seven last plagues.',
+        ),
+      ],
+      reading: {
+        first: 'Jesus’ work was done in the sanctuary',
+        carries: 'then',
+        second: 'the seven last plagues',
+      },
     },
     {
       relation: 'during',
@@ -105,8 +181,19 @@ export const sevenLastPlagues: ToComeEvent = {
       by: SMITH,
       note: 'Smith: the time of trouble includes the seven last plagues.',
       quotes: [
+        cite(
+          'dar',
+          'DAR 296.3',
+          SMITH,
+          'the time of trouble mentioned in Daniel is not a time of religious persecution, but of national calamity.',
+        ),
         cite('dar', 'DAR 296.3', SMITH, 'It includes the seven last plagues of Revelation 16'),
       ],
+      reading: {
+        first: 'the seven last plagues',
+        carries: 'It includes',
+        second: 'the time of trouble mentioned in Daniel',
+      },
     },
     {
       relation: 'before',
@@ -121,6 +208,11 @@ export const sevenLastPlagues: ToComeEvent = {
           'the seven last plagues were all in the future, and that they were all to be poured out before the first resurrection.',
         ),
       ],
+      reading: {
+        first: 'the seven last plagues',
+        carries: 'before',
+        second: 'the first resurrection',
+      },
     },
   ],
   scriptures: [
@@ -148,6 +240,12 @@ export const sevenLastPlagues: ToComeEvent = {
       'AWLF 1.10',
       JAMES_WHITE,
       'the seven last plagues were all in the future, and that they were all to be poured out before the first resurrection.',
+    ),
+    cite(
+      'gc88',
+      'GC88 627.2',
+      EGW,
+      'judgments which are to fall upon the world just before the final deliverance of God’s people.',
     ),
   ],
   growsFrom: ['woe-3', 'trumpet-7'],
@@ -188,40 +286,78 @@ export const deathDecree: ToComeEvent = {
   id: 'death-decree',
   title: 'The decree to put the Sabbath keepers to death',
   order: 13,
-  bearings: [
+  names: [
+    'demands the life',
+    'be issued against those who hallow the Sabbath',
+    'A decree went forth to slay',
+  ],
+  lines: [
     {
-      relation: 'after',
-      event: 'sunday-law',
-      by: EGW,
-      note: 'Ellen White: when religious and secular powers have joined to enforce Sunday, the few who refuse are made objects of universal execration.',
+      line: 'world',
+      note: 'Ellen White: a decree is issued against those who hallow the Sabbath.',
       quotes: [
         cite(
           'gc88',
           'GC88 615.1',
           EGW,
-          'the persistent refusal of a small minority to yield to the popular demand, will make them objects of universal execration.',
+          'a decree will finally be issued against those who hallow the Sabbath of the fourth commandment',
         ),
       ],
     },
+  ],
+  places: [
     {
-      relation: 'during',
-      event: 'time-of-trouble',
-      by: EGW,
-      note: 'Ellen White: when the protection of human laws is withdrawn, a movement for their destruction; a time is appointed in the decree.',
+      note: 'Ellen White: a simultaneous movement, in different lands.',
       quotes: [
         cite(
           'gc88',
           'GC88 635.1',
           EGW,
-          'When the protection of human laws shall be withdrawn from those who honor the law of God, there will be, in different lands, a simultaneous movement for their destruction.',
+          'there will be, in different lands, a simultaneous movement for their destruction.',
+        ),
+      ],
+    },
+  ],
+  bearings: [
+    {
+      relation: 'after',
+      event: 'sunday-law',
+      by: EGW,
+      note: 'Ellen White: religious and secular authorities have combined to enforce the observance of the Sunday, and finally a decree is issued against those who hallow the Sabbath.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 615.1',
+          EGW,
+          'religious and secular authorities have combined to enforce the observance of the Sunday',
         ),
         cite(
           'gc88',
-          'GC88 635.1',
+          'GC88 615.1',
           EGW,
-          'As the time appointed in the decree draws near, the people will conspire to root out the hated sect.',
+          'a decree will finally be issued against those who hallow the Sabbath of the fourth commandment',
         ),
       ],
+      reading: {
+        first: 'enforce the observance of the Sunday',
+        carries: 'finally',
+        second: 'be issued against those who hallow the Sabbath',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'seven-last-plagues',
+      by: EGW,
+      note: 'Early Writings: the plagues enraged the wicked, and then a decree went forth to slay the saints. The plagues have begun when the decree goes out.',
+      quotes: [
+        cite('ew', 'EW 36.2', EGW, 'These plagues enraged the wicked against the righteous'),
+        cite('ew', 'EW 36.2', EGW, 'A decree went forth to slay'),
+      ],
+      reading: {
+        first: 'These plagues',
+        carries: 'enraged the wicked',
+        second: 'A decree went forth to slay',
+      },
     },
   ],
   scriptures: [
@@ -249,16 +385,23 @@ export const deathDecree: ToComeEvent = {
       EGW,
       'As the time appointed in the decree draws near, the people will conspire to root out the hated sect.',
     ),
+    cite(
+      'ssp',
+      'SSP 242.1',
+      HASKELL,
+      'will be repeated by the powers that be, and the lives of the followers of God, those who have received His mark,-the seal of His law,-will be demanded.',
+    ),
   ],
   growsFrom: ['image-of-papacy'],
   depth: {
     line: 'The image causes “as many as would not worship the image of the beast” to be killed: a decree with a time appointed.',
     paragraph:
-      'Ellen White: those who refuse Sunday become objects of universal execration; the protection of law is withdrawn, a time is appointed in the decree, and the people conspire to strike in one night. Smith and Haskell were not found on the decree itself beyond Revelation 13:15.',
+      'Ellen White: those who refuse Sunday become objects of universal execration; the protection of law is withdrawn, a time is appointed in the decree, and the people conspire to strike in one night. Haskell: Satan, appearing as the Saviour, demands the life of all who have not the mark, and the decree of Xerxes is repeated. Smith was not found on the decree itself beyond Revelation 13:15.',
     argument: [
       'Ellen White: the persistent refusal of a small minority will make them objects of universal execration (GC88 615.1).',
       'When the protection of human laws shall be withdrawn, a simultaneous movement for their destruction (GC88 635.1).',
       'As the time appointed in the decree draws near, the people conspire to root out the hated sect (GC88 635.1).',
+      'Haskell: the lives of those who have received the seal of God’s law will be demanded (SSP 242.1).',
     ],
   },
 };
@@ -268,12 +411,11 @@ export const jacobsTrouble: ToComeEvent = {
   id: 'jacobs-trouble',
   title: 'The time of Jacob’s trouble',
   order: 14,
-  bearings: [
+  names: ['the time of Jacob’s trouble'],
+  lines: [
     {
-      relation: 'after',
-      event: 'death-decree',
-      by: EGW,
-      note: 'Ellen White tells the decree, then: the people of God will then be plunged into the time of Jacob’s trouble.',
+      line: 'church',
+      note: 'Ellen White: the people of God are plunged into it.',
       quotes: [
         cite(
           'gc88',
@@ -283,19 +425,42 @@ export const jacobsTrouble: ToComeEvent = {
         ),
       ],
     },
+  ],
+  bearings: [
+    {
+      relation: 'after',
+      event: 'death-decree',
+      by: EGW,
+      note: 'Ellen White: the decree went forth to slay the saints, which caused them to cry for deliverance; this was the time of Jacob’s trouble.',
+      quotes: [
+        cite('ew', 'EW 36.2', EGW, 'A decree went forth to slay'),
+        cite('ew', 'EW 36.2', EGW, 'which caused them to cry day and night for deliverance.'),
+        cite('ew', 'EW 36.2', EGW, 'This was the time of Jacob’s trouble.'),
+      ],
+      reading: {
+        first: 'A decree went forth to slay',
+        carries: 'which caused them to',
+        second: 'the time of Jacob’s trouble',
+      },
+    },
     {
       relation: 'during',
-      event: 'time-of-trouble',
-      by: EGW,
-      note: 'It is the distress of God’s people within the time of trouble.',
+      event: 'seven-last-plagues',
+      by: HASKELL,
+      note: 'Haskell: Jacob’s trouble is the time of the outpouring of the plagues.',
       quotes: [
         cite(
-          'gc88',
-          'GC88 616.1',
-          EGW,
-          'The people of God will then be plunged into those scenes of affliction and distress described by the prophet as the time of Jacob’s trouble.',
+          'ssp',
+          'SSP 261.1',
+          HASKELL,
+          'This is the time of Jacob’s trouble, spoken of by the prophets; it is the time of the outpouring of the plagues',
         ),
       ],
+      reading: {
+        first: 'the time of Jacob’s trouble',
+        carries: 'it is the time of',
+        second: 'the outpouring of the plagues',
+      },
     },
   ],
   scriptures: [
@@ -337,12 +502,16 @@ export const sixthPlague: ToComeEvent = {
   id: 'sixth-plague',
   title: 'The Euphrates dried up and the gathering to Armageddon',
   order: 15,
-  bearings: [
+  names: [
+    'spirits of devils',
+    'The drying up of the river',
+    'the sixth vial is poured out',
+    'the sixth plague',
+  ],
+  lines: [
     {
-      relation: 'after',
-      event: 'king-of-the-north',
-      by: SMITH,
-      note: 'Smith: the event under the sixth vial is the utter consumption of the Turkish power, the end of Daniel 11:45.',
+      line: 'world',
+      note: 'Smith: the river is the Turkish empire.',
       quotes: [
         cite(
           'dar',
@@ -353,10 +522,33 @@ export const sixthPlague: ToComeEvent = {
       ],
     },
     {
+      line: 'satan',
+      note: 'Smith: the spirits of devils go forth to deceive the kings of the earth.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 650.1',
+          SMITH,
+          'it is one province of these spirits of devils to deceive, for they go forth working miracles, and thereby deceive the kings of the earth',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Smith: the battle is fought near Jerusalem.',
+      quotes: [
+        cite('dar', 'DAR 648.6', SMITH, 'Where is the battle to be fought? — Near Jerusalem.'),
+      ],
+      at: JERUSALEM,
+    },
+  ],
+  bearings: [
+    {
       relation: 'during',
       event: 'seven-last-plagues',
       by: SMITH,
-      note: 'It is the sixth of the seven.',
+      note: 'Smith: the drying up of the river is the result of this plague, as in the case of all the others.',
       quotes: [
         cite(
           'dar',
@@ -364,7 +556,43 @@ export const sixthPlague: ToComeEvent = {
           SMITH,
           'The drying up of the river in this sense would be the consumption of the Turkish empire',
         ),
+        cite(
+          'dar',
+          'DAR 648.4',
+          SMITH,
+          'as the result of this plague, as in the case of all the others.',
+        ),
       ],
+      reading: {
+        first: 'The drying up of the river',
+        carries: 'as in the case of',
+        second: 'all the others',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'voice-of-god',
+      by: J_H_WAGGONER,
+      note: 'Waggoner: the nations are gathered when the sixth vial is poured out; the voice of God is heard at the pouring out of the seventh and last plague.',
+      quotes: [
+        cite(
+          'rdac',
+          'RDAC 31.1',
+          J_H_WAGGONER,
+          'when the sixth vial is poured out, under which the nations are gathered to battle',
+        ),
+        cite(
+          'rdac',
+          'RDAC 31.1',
+          J_H_WAGGONER,
+          'the pouring out of the seventh and last plague, when the voice of God is heard',
+        ),
+      ],
+      reading: {
+        first: 'the sixth vial is poured out',
+        carries: 'the seventh and last',
+        second: 'the voice of God is heard',
+      },
     },
   ],
   scriptures: [
@@ -385,6 +613,12 @@ export const sixthPlague: ToComeEvent = {
       'The drying up of the river in this sense would be the consumption of the Turkish empire',
     ),
     cite('dar', 'DAR 648.6', SMITH, 'Where is the battle to be fought? — Near Jerusalem.'),
+    cite(
+      'dar',
+      'DAR 650.1',
+      SMITH,
+      'it is one province of these spirits of devils to deceive, for they go forth working miracles, and thereby deceive the kings of the earth',
+    ),
   ],
   growsFrom: ['trumpet-6', 'sixth-trumpet', 'woe-3'],
   depth: {
@@ -404,12 +638,29 @@ export const voiceOfGod: ToComeEvent = {
   id: 'voice-of-god',
   title: 'The voice of God delivers his people',
   order: 16,
-  bearings: [
+  names: [
+    'The voice of God is heard from Heaven',
+    'the deliverance of his people',
+    'the voice of God is heard',
+    'delivered by the voice of God',
+    'God’s covenant of peace',
+  ],
+  lines: [
     {
-      relation: 'after',
-      event: 'jacobs-trouble',
-      by: EGW,
-      note: 'Ellen White: it is at midnight, as the decree is about to fall, that God manifests his power for the deliverance of his people.',
+      line: 'heaven',
+      note: 'Ellen White: the voice of God is heard from Heaven.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 640.2',
+          EGW,
+          'The voice of God is heard from Heaven, declaring the day and hour of Jesus’ coming, and delivering the everlasting covenant to his people.',
+        ),
+      ],
+    },
+    {
+      line: 'church',
+      note: 'Ellen White: his power is manifested for the deliverance of his people.',
       quotes: [
         cite(
           'gc88',
@@ -418,6 +669,28 @@ export const voiceOfGod: ToComeEvent = {
           'It is at midnight that God manifests his power for the deliverance of his people.',
         ),
       ],
+    },
+  ],
+  bearings: [
+    {
+      relation: 'after',
+      event: 'jacobs-trouble',
+      by: EGW,
+      note: 'Ellen White: in the time of Jacob’s trouble the saints cried out, and then were delivered by the voice of God.',
+      quotes: [
+        cite('ew', 'EW 36.2', EGW, 'This was the time of Jacob’s trouble.'),
+        cite(
+          'ew',
+          'EW 36.2',
+          EGW,
+          'Then all the saints cried out with anguish of spirit, and were delivered by the voice of God.',
+        ),
+      ],
+      reading: {
+        first: 'the time of Jacob’s trouble',
+        carries: 'then',
+        second: 'delivered by the voice of God',
+      },
     },
     {
       relation: 'before',
@@ -438,6 +711,11 @@ export const voiceOfGod: ToComeEvent = {
           'Soon there appears in the east a small black cloud, about half the size of a man’s hand.',
         ),
       ],
+      reading: {
+        first: 'The voice of God is heard from Heaven',
+        carries: 'soon',
+        second: 'a small black cloud',
+      },
     },
   ],
   scriptures: [
@@ -490,6 +768,39 @@ export const specialResurrection: ToComeEvent = {
   id: 'special-resurrection',
   title: 'The special resurrection',
   order: 17,
+  names: [
+    'the resurrection brought to view in the verse before us',
+    'gives up some of those who have slumbered',
+    'come forth from the tomb glorified',
+    'They are raised',
+    'the grave yields up a part of its dead',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Ellen White: those who died in the faith of the third angel’s message come forth glorified.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 637.1',
+          EGW,
+          'All who have died in the faith of the third angel’s message come forth from the tomb glorified',
+        ),
+      ],
+    },
+    {
+      line: 'world',
+      note: 'Smith: many of both righteous and wicked come up together.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 298.2',
+          SMITH,
+          'But in the resurrection brought to view in the verse before us, many of both righteous and wicked come up together.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'before',
@@ -504,19 +815,95 @@ export const specialResurrection: ToComeEvent = {
           'So just before his second coming the earth gives up some of those who have slumbered in its bosom.',
         ),
       ],
+      reading: {
+        first: 'gives up some of those who have slumbered',
+        carries: 'just before',
+        second: 'his second coming',
+      },
     },
     {
       relation: 'during',
       event: 'voice-of-god',
       by: EGW,
-      note: 'Ellen White: the graves open as the voice of God is heard.',
+      note: 'Ellen White: they come forth to hear God’s covenant of peace.',
       quotes: [
         cite(
           'gc88',
           'GC88 637.1',
           EGW,
-          'All who have died in the faith of the third angel’s message come forth from the tomb glorified',
+          'All who have died in the faith of the third angel’s message come forth from the tomb glorified, to hear God’s covenant of peace',
         ),
+      ],
+      reading: {
+        first: 'come forth from the tomb glorified',
+        carries: 'to hear',
+        second: 'God’s covenant of peace',
+      },
+    },
+    {
+      relation: 'during',
+      event: 'sixth-plague',
+      by: LOUGHBOROUGH,
+      note: 'Loughborough: they are raised under the sixth plague.',
+      quotes: [
+        cite(
+          'qsm',
+          'QSM 29.1',
+          LOUGHBOROUGH,
+          'They are raised under the sixth plague, and see the final outpouring of God’s judgments under the seventh plague',
+        ),
+      ],
+      reading: { first: 'They are raised', carries: 'raised under', second: 'the sixth plague' },
+    },
+    {
+      relation: 'after',
+      event: 'sixth-plague',
+      by: HASKELL,
+      note: 'Haskell: the grave yields up a part of its dead while the seventh plague is falling.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 254.1',
+          HASKELL,
+          'for upon the wicked the seventh plague is falling, and from it none escape.',
+        ),
+        cite(
+          'sdp',
+          'SDP 254.1',
+          HASKELL,
+          'Then it is that the grave yields up a part of its dead.',
+        ),
+      ],
+      reading: {
+        first: 'the seventh plague',
+        carries: 'Then it is that',
+        second: 'the grave yields up a part of its dead',
+      },
+    },
+  ],
+  differs: [
+    {
+      event: 'sixth-plague',
+      note: 'Loughborough has them raised under the sixth plague; Haskell has the grave yield up its dead as the seventh plague is falling.',
+      sides: [
+        {
+          relation: 'during',
+          quote: cite(
+            'qsm',
+            'QSM 29.1',
+            LOUGHBOROUGH,
+            'They are raised under the sixth plague, and see the final outpouring of God’s judgments under the seventh plague',
+          ),
+        },
+        {
+          relation: 'after',
+          quote: cite(
+            'sdp',
+            'SDP 254.1',
+            HASKELL,
+            'Then it is that the grave yields up a part of its dead.',
+          ),
+        },
       ],
     },
   ],
@@ -566,6 +953,43 @@ export const secondAdvent: ToComeEvent = {
   id: 'second-advent',
   title: 'The second coming of Christ',
   order: 18,
+  names: [
+    'He comes to the earth to gather His people',
+    'the second coming of Christ',
+    'the second advent of the Lord',
+    'the Saviour’s advent',
+    'he returns personally to this earth',
+    'a small black cloud',
+    'his second coming',
+    'their Lord in the air',
+    'the coming of Christ',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Haskell: he comes to gather his people.',
+      quotes: [
+        cite(
+          'cis',
+          'CIS 242.3',
+          HASKELL,
+          'When Christ leaves the heavenly sanctuary, it will be but a short time until He comes to the earth to gather His people.',
+        ),
+      ],
+    },
+    {
+      line: 'world',
+      note: 'Smith: it is literal, personal, visible, resulting in destruction to all his foes.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 609.4',
+          SMITH,
+          'the second coming of Christ is a future, definite event, literal, personal, visible, resulting in destruction to all his foes, and everlasting life to all his people!',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -577,9 +1001,14 @@ export const secondAdvent: ToComeEvent = {
           'dar',
           'DAR 296.1',
           SMITH,
-          'marking the introduction of this decisive period in human history, for some length of time before he returns personally to this earth.',
+          'he thus stands up, or takes the kingdom, marking the introduction of this decisive period in human history, for some length of time before he returns personally to this earth.',
         ),
       ],
+      reading: {
+        first: 'he thus stands up',
+        carries: 'before',
+        second: 'he returns personally to this earth',
+      },
     },
   ],
   scriptures: [
@@ -636,6 +1065,26 @@ export const firstResurrection: ToComeEvent = {
   id: 'first-resurrection',
   title: 'The first resurrection and the translation of the living',
   order: 19,
+  names: [
+    'the first resurrection',
+    'with the risen saints are caught up',
+    'his people to the city of God',
+    'they have been changed to immortality',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Ellen White: the living are made immortal and caught up with the risen saints.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 645.1',
+          EGW,
+          'now they are made immortal, and with the risen saints are caught up to meet their Lord in the air.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'during',
@@ -650,6 +1099,11 @@ export const firstResurrection: ToComeEvent = {
           'now they are made immortal, and with the risen saints are caught up to meet their Lord in the air.',
         ),
       ],
+      reading: {
+        first: 'with the risen saints are caught up',
+        carries: 'to meet',
+        second: 'their Lord in the air',
+      },
     },
   ],
   scriptures: [
@@ -699,6 +1153,26 @@ export const earthDesolate: ToComeEvent = {
   id: 'earth-desolate',
   title: 'The wicked slain and the earth left desolate',
   order: 20,
+  names: [
+    'the wicked are blotted from the face of the whole earth',
+    'the earth is emptied of its inhabitants',
+    'there are none remaining',
+    'the earth lies desolate',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Ellen White: the wicked are blotted from the face of the whole earth.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 657.1',
+          EGW,
+          'At the coming of Christ the wicked are blotted from the face of the whole earth',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'during',
@@ -713,6 +1187,30 @@ export const earthDesolate: ToComeEvent = {
           'At the coming of Christ the wicked are blotted from the face of the whole earth',
         ),
       ],
+      reading: {
+        first: 'the wicked are blotted from the face of the whole earth',
+        carries: 'at',
+        second: 'the coming of Christ',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'first-resurrection',
+      by: EGW,
+      note: 'Ellen White: Christ takes his people to the city of God, and the earth is emptied of its inhabitants.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 657.1',
+          EGW,
+          'Christ takes his people to the city of God, and the earth is emptied of its inhabitants.',
+        ),
+      ],
+      reading: {
+        first: 'his people to the city of God',
+        carries: 'takes',
+        second: 'the earth is emptied of its inhabitants',
+      },
     },
   ],
   scriptures: [

@@ -1,0 +1,161 @@
+import { Option } from 'effect';
+
+import type { Bearing, Quote, Relation, ToComeEvent } from '../../schema.ts';
+
+/** What the words of order say of two events: that one comes before the other, lies within it, or goes together with it. */
+type Kind = 'sequence' | 'within' | 'together';
+
+/** How the event that comes first (f), the words of order (w) and the other event (s) follow one another in print. */
+type Print = 'fws' | 'fsw' | 'wfs' | 'wsf' | 'sfw' | 'swf';
+
+/** One use of words of order: what they say, and each order of print in which they say it. */
+export interface Use {
+  readonly kind: Kind;
+  readonly prints: ReadonlyArray<Print>;
+}
+
+/** The words of order the law knows, and the words that name an event by the one numbered next after it. */
+export interface OrderWords {
+  readonly uses: ReadonlyMap<string, ReadonlyArray<Use>>;
+  readonly nextAfter: ReadonlyMap<string, string>;
+}
+
+const joined = (quotes: ReadonlyArray<Quote>) =>
+  quotes.map((quote) => quote.text.toLowerCase()).join(' \n ');
+
+/** Where words stand in the quotations, if they stand there whole and once. */
+const placeOf = (quotes: ReadonlyArray<Quote>, words: string) => {
+  const text = joined(quotes);
+  const at = text.indexOf(words.toLowerCase());
+  return Option.some(at).pipe(
+    Option.filter(() => at >= 0 && text.indexOf(words.toLowerCase(), at + 1) < 0),
+  );
+};
+
+const kindOf = (relation: Relation): Option.Option<Kind> => {
+  switch (relation) {
+    case 'before':
+    case 'after':
+      return Option.some('sequence');
+    case 'during':
+      return Option.some('within');
+    case 'at the same time':
+      return Option.some('together');
+    case 'order not stated':
+      return Option.none();
+  }
+};
+
+/** The event a bearing has first, or within the other, and the other. */
+const firstAndSecond = (event: string, bearing: Bearing): readonly [string, string] => {
+  if (bearing.relation === 'after') return [bearing.event, event];
+  return [event, bearing.event];
+};
+
+const isNamed = (
+  events: ReadonlyArray<ToComeEvent>,
+  order: OrderWords,
+  id: string,
+  words: string,
+) =>
+  order.nextAfter.get(words.toLowerCase()) === id ||
+  events.some((event) => event.id === id && event.names.includes(words));
+
+/** A refcode cut before its last number: the page or letter it is of, and the paragraph's place in it. */
+const placeInWork = (quote: Quote): readonly [string, number] => {
+  const number = /\d+$/.exec(quote.ref)?.[0] ?? '';
+  return [`${quote.work} ${quote.ref.slice(0, quote.ref.length - number.length)}`, Number(number)];
+};
+
+/** Whether quotations are one writer's, of one paragraph or of paragraphs that adjoin. */
+export const isOnePassage = (by: string, quotes: ReadonlyArray<Quote>) => {
+  const places = quotes.map(placeInWork);
+  const paragraphs = [...new Set(places.map(([, number]) => number))].toSorted((a, b) => a - b);
+  return (
+    quotes.length > 0 &&
+    quotes.every((quote) => quote.by === by) &&
+    new Set(places.map(([page]) => page)).size === 1 &&
+    paragraphs.every((number, index) => number === (paragraphs[0] ?? 0) + index)
+  );
+};
+
+/** A quotation's own words: without the words its writer quotes, whose marks it may open or close outside. */
+const withoutQuoted = (text: string) =>
+  text.replace(/^[^“”]*”/, ' ').replaceAll(/“[^”]*(?:”|$)/g, ' ');
+
+const isOwnWords = (quotes: ReadonlyArray<Quote>, words: string) =>
+  quotes.some((quote) => withoutQuoted(quote.text).toLowerCase().includes(words.toLowerCase()));
+
+/** What is wrong with the words a bearing's order is read from, by the uses `order` gives each word of order. */
+const wordsProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  event: string,
+  bearing: Bearing,
+  order: OrderWords,
+): ReadonlyArray<string> => {
+  const kind = kindOf(bearing.relation);
+  const { reading } = bearing;
+  if (Option.isNone(kind))
+    return ['an order read where none is stated'].filter(() => Boolean(reading));
+  if (!reading) return ['no words are named that say it'];
+  const [first, second] = firstAndSecond(event, bearing);
+  const sides = [reading.first, reading.second] as const;
+  const named = (one: string, other: string) =>
+    isNamed(events, order, one, sides[0]) && isNamed(events, order, other, sides[1]);
+  const isNaming = named(first, second) || (kind.value === 'together' && named(second, first));
+  const places = Option.all([
+    placeOf(bearing.quotes, reading.first),
+    placeOf(bearing.quotes, reading.carries),
+    placeOf(bearing.quotes, reading.second),
+  ]);
+  const uses = order.uses.get(reading.carries.toLowerCase()) ?? [];
+  const says = Option.exists(places, ([f, w, s]) => {
+    const print = [
+      { at: f, is: 'f' },
+      { at: w, is: 'w' },
+      { at: s, is: 's' },
+    ]
+      .toSorted((a, b) => a.at - b.at)
+      .map((each) => each.is)
+      .join('');
+    return uses.some(
+      (use) => use.kind === kind.value && use.prints.some((allowed) => allowed === print),
+    );
+  });
+  return [
+    ...[`“${reading.first}” does not name ${first}, or “${reading.second}” ${second}`].filter(
+      () => !isNaming,
+    ),
+    ...['its words do not each stand once in its quotations'].filter(() => Option.isNone(places)),
+    ...[`“${reading.carries}” stands in words quoted from another`].filter(
+      () => Option.isSome(places) && !isOwnWords(bearing.quotes, reading.carries),
+    ),
+    ...[`“${reading.carries}” does not say it`].filter(() => Option.isSome(places) && !says),
+  ];
+};
+
+/**
+ * What is wrong with how one event's bearings rest on their quotations: one drawn from two passages, one with no words
+ * of order named, or one whose words name other events or say another order. Of `events` it reads only their names.
+ */
+export const eventReadingProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  event: ToComeEvent,
+  order: OrderWords,
+): ReadonlyArray<string> =>
+  event.bearings.flatMap((bearing) =>
+    [
+      ...['it rests on more than one passage'].filter(
+        () => !isOnePassage(bearing.by, bearing.quotes),
+      ),
+      ...wordsProblems(events, event.id, bearing, order),
+    ].map(
+      (problem) => `${event.id} ${bearing.relation} ${bearing.event}, ${bearing.by}: ${problem}`,
+    ),
+  );
+
+/** What is wrong with how the bearings of every event rest on their quotations. */
+export const readingProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  order: OrderWords,
+): ReadonlyArray<string> => events.flatMap((event) => eventReadingProblems(events, event, order));

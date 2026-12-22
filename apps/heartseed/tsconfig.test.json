@@ -9,6 +9,7 @@
     "scripts/**/*.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
+    "tools/*.ts",
     "vite/**/*.ts"
   ],
   "exclude": ["node_modules", "dist", "ios", "android"]
