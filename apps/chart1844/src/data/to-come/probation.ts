@@ -1474,6 +1474,21 @@ export const michaelStandsUp: ToComeEvent = {
         ),
       ],
     },
+    {
+      relation: 'after',
+      event: 'sunday-law',
+      by: EGW,
+      note: 'Ellen White opens with the standing up of Michael, and tells it as the time when the final test has been brought upon the world.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.1',
+          EGW,
+          '“At that time shall Michael stand up, the great prince which standeth for the children of thy people;',
+        ),
+        cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
+      ],
+    },
   ],
   scriptures: [
     {
