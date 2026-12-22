@@ -17,9 +17,10 @@
     "test:lives": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/lives.test.ts ./src/data/lives/readings.test.ts ./src/data/lives/said-matcher.test.ts ./src/data/lives/said.test.ts",
     "test:line": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/line",
     "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/page/sheet.test.ts --path-ignore-patterns=src/page/url.test.ts ./src/page",
+    "test:records": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/records",
     "test:sheet": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/sheet.test.ts",
     "test:url": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/url.test.ts",
-    "test:slow": "bun run typecheck && bun run test:law && bun run test:sky && bun run test:lives && bun run test:line && bun run test:page && bun run test:sheet && bun run test:url && bun run build && bun test --pass-with-no-tests .slow.test.",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:sky && bun run test:lives && bun run test:line && bun run test:page && bun run test:records && bun run test:sheet && bun run test:url && bun run build && bun test --pass-with-no-tests .slow.test.",
     "pull": "bun scripts/pull.ts"
   },
   "dependencies": {
