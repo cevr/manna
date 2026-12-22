@@ -45,6 +45,7 @@ The unit tests (`*.test.*`, not `*.slow.test.*`) run as parts, each a package sc
 - `test:law`: `src/law.test.ts`, the events, the landmarks, and `scripts/parts.test.ts`, which holds that every unit-test file is in exactly one part, that no part names a path with no test, and that `test:slow` runs them all;
 - `test:sky`: `src/data/sky`; its two laws over the pulled paragraphs hold the count they read to the manifest's;
 - `test:lives`: the lives from Adam and their readings;
+- `test:history`: `src/data/history`, the outside history the pioneers name, its contexts and their grounds;
 - `test:line`: `src/data/lives/line`, the line from Joshua to Christ;
 - `test:page`: `src/page`, but the two files below;
 - `test:sheet`: `src/page/sheet.test.ts`, a grid of taps over the chart sheets;
