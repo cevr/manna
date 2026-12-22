@@ -340,6 +340,22 @@ describe('a step back over the device', () => {
     expect([unread, backKeys()]).toEqual([['Failed', 'unread'], []]);
   });
 
+  it('leaves out a step back stored under another’s key, by its instant or its verse, and keeps it stored', async () => {
+    const ear = grownTo('ear');
+    const at = ear.after - MINUTE;
+    const text = JSON.stringify({ reference: REFERENCE, at });
+    const strays = [`heartseed/back/${REFERENCE}/${at - 1}`, `heartseed/back/Made 9:9/${at}`];
+    device.launch([...ear.disk, ...strays.map((key) => [key, text] as const)]);
+    const seen = await quietly(
+      ear.after,
+      Effect.gen(function* () {
+        const { garden } = yield* launch;
+        return stageIn(yield* garden.view);
+      }),
+    );
+    expect([seen, ...strays.map((key) => device.disk.get(key))]).toEqual(['ear', text, text]);
+  });
+
   it('settles one ask once: answered twice it moves the verse once and gives the same answer twice', async () => {
     const ear = grownTo('ear');
     device.launch(ear.disk);

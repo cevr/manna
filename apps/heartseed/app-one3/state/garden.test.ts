@@ -259,6 +259,8 @@ describe('the plants over a store that refuses its reads', () => {
           'heartseed/recall/John 11:35/1100000000': '{"reference":',
           'heartseed/recall/Genesis 1:1/1150000000': LATE_TEXT.replace('1000000000', '1150000000'),
           'heartseed/back/John 11:35/1200000000': 'null',
+          'heartseed/back/John 11:35/1210000000': '{"reference":"John 11:35","at":1220000000}',
+          'heartseed/back/Genesis 1:1/1230000000': '{"reference":"John 11:35","at":1230000000}',
         };
         const phone = phoneWith({ ...BLADE, ...bad });
         yield* launch(phone, (live) =>

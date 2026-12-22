@@ -2,7 +2,7 @@
  * Minutes, the voice and the appearance over the One 3 store, through v2's
  * own services and over v2 stores written out as text: each under its key,
  * any text that is no choice read as the default, the older voice switch
- * read while no choice is stored, and a refused save shown for its launch
+ * read while no choice is stored or the choice is refused, and a refused save shown for its launch
  * alone.
  */
 
@@ -38,13 +38,30 @@ describe('Minutes, the voice and the appearance over the One 3 store', () => {
     Effect.runPromise(
       Effect.gen(function* () {
         const texts = [
-          [MINUTES, 0, 5, { '2': 2, '5': 5, '10': 10, '20': 20, '7': 5, '020': 5, ten: 5 }],
-          [CHOICE, 1, 'her', { off: 'off', her: 'her', him: 'him', Him: 'her', '': 'her' }],
+          [
+            MINUTES,
+            0,
+            5,
+            { '2': 2, '5': 5, '10': 10, '20': 20, '7': 5, '020': 5, ten: 5, ' 10 ': 5, '20\n': 5 },
+          ],
+          [
+            CHOICE,
+            1,
+            'her',
+            { off: 'off', her: 'her', him: 'him', Him: 'her', ' him ': 'her', '': 'her' },
+          ],
           [
             LOOK,
             2,
             'system',
-            { system: 'system', light: 'light', dark: 'dark', Dark: 'system', auto: 'system' },
+            {
+              system: 'system',
+              light: 'light',
+              dark: 'dark',
+              Dark: 'system',
+              ' dark ': 'system',
+              auto: 'system',
+            },
           ],
         ] as const;
         for (const [key, place, unset, cases] of texts) {
@@ -87,6 +104,29 @@ describe('Minutes, the voice and the appearance over the One 3 store', () => {
         yield* launch(phone, choose);
         expect(phone.disk.get(OLDER)).toBe('false');
         expect((yield* launch(phone, shown))[1]).toBe('him');
+      }),
+    ));
+
+  it('take the older voice switch for a launch whose read of the choice alone is refused, and Her for one whose read of the switch is', () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const cases = [
+          [{ [CHOICE]: 'him', [OLDER]: 'false' }, CHOICE, 'off', 'him'],
+          [{ [CHOICE]: 'him', [OLDER]: 'true' }, CHOICE, 'her', 'him'],
+          [{ [CHOICE]: 'him' }, CHOICE, 'her', 'him'],
+          [{ [OLDER]: 'false' }, CHOICE, 'off', 'off'],
+          [{ [OLDER]: 'false' }, OLDER, 'her', 'off'],
+          [{ [CHOICE]: 'him', [OLDER]: 'false' }, OLDER, 'him', 'him'],
+        ] as const;
+        for (const [stored, refused, during, after] of cases) {
+          const phone = phoneWith(stored);
+          phone.refuse('get', 1, refused);
+          const first = (yield* launch(phone, shown))[1];
+          phone.heal();
+          const next = (yield* launch(phone, shown))[1];
+          expect([stored, refused, first, next]).toEqual([stored, refused, during, after]);
+          expect(phone.count('set')).toBe(0);
+        }
       }),
     ));
 

@@ -69,6 +69,26 @@ describe('passages, lists and single verses over the One 3 store', () => {
       }),
     ));
 
+  it('lose the single verse taken out alone, wherever it stands among those held', () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const GAVE = { book: 43, chapter: 3, first: 16, last: 16 };
+        const GAVE_TEXT = '{"book":43,"chapter":3,"first":16,"last":16}';
+        const all = [HEART, WEPT, GAVE];
+        for (const out of all) {
+          const phone = phoneWith({ [SINGLES]: `[${HEART_TEXT},${WEPT_TEXT},${GAVE_TEXT}]` });
+          const singles = all.filter((each) => each !== out);
+          yield* launch(phone, (live) =>
+            Effect.gen(function* () {
+              expect(yield* live.on(live.passages.part(out))).toBe('Removed');
+              expect(yield* held(live)).toEqual({ ...nothing, singles });
+            }),
+          );
+          expect(yield* launch(phone, held)).toEqual({ ...nothing, singles });
+        }
+      }),
+    ));
+
   it('keep stored a list id this build does not know, unshown, through a remove and a plant', () =>
     Effect.runPromise(
       Effect.gen(function* () {
