@@ -56,6 +56,7 @@ const FILE_BUDGETS = new Map(
     story: 6_151,
     journey: 5_037,
     '1850': 4_963,
+    places: 3_102,
   }),
 );
 

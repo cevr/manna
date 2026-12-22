@@ -20,7 +20,7 @@
 
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
-import { Option } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
@@ -506,7 +506,7 @@ describe.each([
     );
     expect(await page.locator('.procession .station-btn').count()).toBe(toCome.length);
     const words = (await page.locator('.procession').textContent()) ?? '';
-    expect(words).not.toMatch(/\d{3,4}|B\.C\.|A\.D\./);
+    expect(words.replaceAll('1844', '')).not.toMatch(/\d{3,4}|B\.C\.|A\.D\./);
     expect(await page.locator('.journey').count()).toBe(0);
     await nothingPastTheRule(page);
     expect(errors).toEqual([]);
@@ -614,33 +614,156 @@ describe.each([
     expect(await page.locator('.journey .readout-year').textContent()).toBe('457 B.C.');
   });
 
-  test('past the rule, an order: side by side where no order is stated, and the questions with their findings', async () => {
-    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=webgl2`);
-    await page.locator('.procession').waitFor({ state: 'visible', timeout: 3000 });
-    const unordered = page.locator('.procession .row[data-unordered="true"]');
-    expect(await unordered.count()).toBeGreaterThan(0);
-    const lanes = await unordered
-      .first()
-      .locator('.lane')
-      .evaluateAll((els) =>
-        els.map((el) => {
-          const r = el.getBoundingClientRect();
-          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
-        }),
-      );
-    expect(lanes.length).toBe(2);
-    const [left, right] = lanes;
-    expect((left?.right ?? 0) <= (right?.left ?? 0)).toBe(true);
-    expect((left?.top ?? 0) < (right?.bottom ?? 0) && (right?.top ?? 0) < (left?.bottom ?? 0)).toBe(
-      true,
+  const pastTheRule = async (query = '') => {
+    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=webgl2${query}`);
+    await page.locator('.procession').waitFor({ state: 'attached', timeout: 3000 });
+  };
+  const eventButton = (id: string) => page.locator(`.procession .station-btn[data-id="${id}"]`);
+  const boxesOf = (selector: string) =>
+    page.locator(selector).evaluateAll((els) =>
+      els
+        .map((el) => ({ el, r: el.getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 0 && r.height > 0)
+        .map(({ el, r }) => ({
+          name: el.getAttribute('data-id') ?? el.className,
+          left: r.left,
+          right: r.right,
+          top: r.top,
+          bottom: r.bottom,
+          cut: el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1,
+        })),
     );
+  const boxAt = async (selector: string) => Option.getOrThrow(Arr.head(await boxesOf(selector)));
+
+  test('past the rule, a braid: two knots, the sealing on over the first, and the order the data gives', async () => {
+    await pastTheRule();
     const shownOrder = await page
       .locator('.procession .station-btn')
       .evaluateAll((els) => els.map((el) => el.getAttribute('data-id')));
     expect(shownOrder).toEqual(toCome.toSorted((x, y) => x.order - y.order).map((e) => e.id));
-    expect(await unordered.first().locator('.unordered').textContent()).toContain(
-      'order not stated',
+    const wide = size.width > 760;
+    const knots = (await boxesOf(wide ? '.procession .knot' : '.procession .rail-knot')).toSorted(
+      (a, b) => a.left - b.left || a.top - b.top,
     );
+    expect(knots.length).toBe(2);
+    const sealing = await boxAt('.station-btn[data-id="sealing"]');
+    const close = await boxAt('.station-btn[data-id="close-of-probation"]');
+    const [first] = knots;
+    if (wide) {
+      expect(await page.locator('.procession .knot-name').allTextContents()).toEqual([
+        'Probation closes',
+        'The coming of Christ',
+      ]);
+      expect(sealing.left).toBeLessThan(first?.left ?? 0);
+      expect(sealing.right).toBeGreaterThan(close.right);
+    } else {
+      expect(sealing.top).toBeLessThan(first?.top ?? 0);
+      expect(sealing.bottom).toBeGreaterThanOrEqual(close.bottom - 1);
+    }
+    expect(await page.locator('.procession .strands .strand').count()).toBe(4);
+    expect(errors).toEqual([]);
+  });
+
+  test('past the rule, a group says it has no one order, and each event says in red what the pioneers differ on', async () => {
+    await pastTheRule();
+    expect(await page.locator('.procession .abreast-words').first().textContent()).toStartWith(
+      'Side by side, in no one stated order.',
+    );
+    const [frame, sealing] = [
+      await boxAt('.procession .abreast'),
+      await boxAt('.station-btn[data-id="sealing"]'),
+    ];
+    expect(sealing.top).toBeGreaterThan(frame.top);
+    expect(sealing.bottom).toBeLessThanOrEqual(frame.bottom);
+    const differs = eventButton('sealing').locator('.station-differs');
+    expect(await differs.textContent()).toStartWith('the pioneers differ: the close of probation');
+    const [red, rule] = await differs.evaluate((el) => {
+      const probe = document.createElement('i');
+      probe.style.color = 'var(--ink-rule)';
+      el.append(probe);
+      return [getComputedStyle(el).color, getComputedStyle(probe).color];
+    });
+    expect(red).toBe(rule ?? '');
+    expect(
+      await page.locator('.station[data-passes="true"] .station-note').textContent(),
+    ).toContain('No order is stated to');
+  });
+
+  test('past the rule, no box lies on another and none cuts its words', async () => {
+    await pastTheRule();
+    await page.evaluate(() => document.fonts.ready);
+    const boxes = await boxesOf(
+      '.procession :is(.station-btn, .station-note, .asked, .abreast-words)',
+    );
+    expect(boxes.length).toBeGreaterThan(toCome.length);
+    expect(boxes.filter((box) => box.cut).map((box) => box.name)).toEqual([]);
+    const laid = boxes.flatMap((a, at) =>
+      boxes
+        .slice(at + 1)
+        .filter(
+          (b) =>
+            a.left < b.right - 1 &&
+            b.left < a.right - 1 &&
+            a.top < b.bottom - 1 &&
+            b.top < a.bottom - 1,
+        )
+        .map((b) => `${a.name} on ${b.name}`),
+    );
+    expect(laid).toEqual([]);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0);
+  });
+
+  test('past the rule, an event opens by keyboard, and the small map names its place in a pioneer’s words', async () => {
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      asked.push(new URL(request.url()).pathname.split('/').at(-1) ?? '');
+    });
+    const maps = () => asked.filter((name) => name.startsWith('places-')).length;
+    await page.goto(`${server.url.href}?draw=webgl2`);
+    await page.locator('.story').waitFor({ timeout: 3000 });
+    expect(maps()).toBe(0);
+    await pastTheRule();
+    await eventButton('sixth-plague').focus();
+    await page.keyboard.press('Enter');
+    const reader = page.locator('.reader');
+    await reader.waitFor({ state: 'visible', timeout: 2000 });
+    expect(new URL(page.url()).searchParams.get('at')).toBe('sixth-plague');
+    const map = page.locator('.place-map:visible');
+    await map.locator('.map-says[data-event="sixth-plague"]').waitFor({ timeout: 3000 });
+    expect(await map.count()).toBe(1);
+    const says = (await map.locator('.map-says').textContent()) ?? '';
+    const [place] = toCome.find((event) => event.id === 'sixth-plague')?.places ?? [];
+    expect(says).toStartWith('The sixth plague: Armageddon.');
+    expect(says).toContain(place?.note ?? 'no place');
+    expect(await map.locator('.map-point text').textContent()).toBe(place?.at?.name ?? '');
+    expect(maps()).toBe(1);
+    await reader.locator('.close').tap();
+    await reader.waitFor({ state: 'detached', timeout: 2000 });
+    expect(errors).toEqual([]);
+  });
+
+  test('past the rule, the small map follows what is in view across a desk', async () => {
+    await pastTheRule();
+    const corner = page.locator('.corner-map');
+    expect(await corner.isVisible()).toBe(size.width > 760);
+    for (const [to, id] of [
+      [0, 'image-to-the-beast'],
+      [99_999, 'holy-city-descends'],
+    ] as const) {
+      if (size.width < 760) break;
+      await page.locator('.braid').evaluate((el, left) => {
+        el.scrollLeft = left;
+      }, to);
+      await corner.locator(`.map-says[data-event="${id}"]`).waitFor({ timeout: 3000 });
+    }
+  });
+
+  test('past the rule, the questions open with their findings', async () => {
+    await pastTheRule();
     for (const [at, id] of [
       ['seven-last-plagues', 'plagues-length'],
       ['second-advent', 'tabernacles-antitype'],

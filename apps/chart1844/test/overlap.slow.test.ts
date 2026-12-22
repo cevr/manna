@@ -18,6 +18,7 @@ import { chromium, type Browser, type BrowserContext, type Page } from '@playwri
 
 import { journey, TO_COME } from '../src/page/journey.ts';
 import { collisions, openingFaults, quiet } from './collisions.ts';
+import { neverWhole } from './sideways.ts';
 import { layout } from '../src/page/layout.ts';
 import { entries } from '../src/page/records.ts';
 import { serveDist } from '../scripts/serve.ts';
@@ -112,6 +113,37 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     await page.locator('.chart[data-mode="Exploring"]').waitFor();
     await quiet(page);
     expect(await openingFaults(page, drawnIn('scroll'))).toEqual([]);
+  });
+
+  test('the events to come: nothing in the sideways scroller is cut for good, and the keyboard scrolls it', async () => {
+    await page.goto(`${server.url.href}?step=${String(journey.stations.length - 1)}&draw=webgl2`);
+    const braid = page.locator('.procession .braid');
+    await braid.waitFor({ state: 'visible', timeout: 3000 });
+    await quiet(page);
+    expect(await neverWhole(page, '.procession .braid')).toEqual([]);
+    if (!(await braid.evaluate((el) => el.scrollWidth > el.clientWidth))) return;
+    await braid.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(
+      () => (document.querySelector('.procession .braid')?.scrollLeft ?? 0) > 0,
+    );
+    await braid.evaluate((el) => {
+      const piece = document.createElement('p');
+      piece.dataset['piece'] = '';
+      piece.textContent = 'wider than the view';
+      piece.style.cssText = 'position:absolute;top:0;left:900px;width:3000px;margin:0';
+      el.firstElementChild?.append(piece);
+    });
+    expect(await neverWhole(page, '.procession .braid')).toEqual(['wider than the view']);
+    await page.locator('.procession-say').evaluate((el) => {
+      const held = document.createElement('div');
+      held.style.cssText = 'overflow:hidden;width:60px;white-space:nowrap';
+      held.innerHTML = '<span class="held">cut by a box that does not scroll</span>';
+      el.prepend(held);
+    });
+    expect((await collisions(page)).filter((hit) => hit.includes('span.held'))).toContainEqual(
+      expect.stringContaining('cut by div.'),
+    );
   });
 
   describe.each(AXES)('the journey in the %s view', (view) => {
