@@ -4,6 +4,7 @@ import {
   ANDREWS,
   BATES,
   COMMITTEE,
+  COTTRELL,
   HASKELL,
   JAMES_WHITE,
   JONES,
@@ -251,6 +252,7 @@ export const sealing: ToComeEvent = {
     'they are sealed with the seal',
     'all are sealed',
     'the saints are all sealed',
+    'The sealing of the saints',
   ],
   lines: [
     {
@@ -414,6 +416,25 @@ export const sealing: ToComeEvent = {
         first: 'they are sealed with the seal',
         carries: 'which will enable them to stand when',
         second: 'Jesus ceases his priestly work',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: COTTRELL,
+      note: 'R. F. Cottrell: the sealing of the saints is the last work done for them in their probationary state. He sets it inside that state, and does not name its close.',
+      quotes: [
+        cite(
+          'mbsg',
+          'MBSG 4.1',
+          COTTRELL,
+          'The sealing of the saints being the last work done for them in their probationary state, before their final deliverance,',
+        ),
+      ],
+      reading: {
+        first: 'The sealing of the saints',
+        carries: 'being the last work done for them in',
+        second: 'their probationary state',
       },
     },
     {
@@ -963,7 +984,7 @@ export const sealing: ToComeEvent = {
   differs: [
     {
       event: 'close-of-probation',
-      note: 'Ellen White has it both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, in a letter, the sealing is accomplished when Jesus steps out from between God and man. A passage of hers can be read either way: sins are pardoned now, “that they may be blotted out before He leaves the sanctuary”, and when Jesus leaves the sanctuary, of those who are holy and righteous, “they will be sealed with the seal of the living God”: as sealed at that time, or as standing sealed by then. Waggoner has it both ways too: the blessing of the Spirit, given to the saints when they are sealed, enabling them to stand when Jesus ceases his priestly work; and the saints sealed when he leaves that station. Haskell has the sealing done before probation is closed, and the censer cast to the earth when the angel returns with the message that all are sealed, Edson the seal secured before the word “HE THAT IS FILTHY LET HIM BE FILTHY STILL”, and Jones the seal received as what prepares for the close of probation. James White has the saints sealed as Christ ceases to offer his blood for sinners, and Smith has probation end with the sealing of the 144,000.',
+      note: 'Ellen White has it both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, in a letter, the sealing is accomplished when Jesus steps out from between God and man. A passage of hers can be read either way: sins are pardoned now, “that they may be blotted out before He leaves the sanctuary”, and when Jesus leaves the sanctuary, of those who are holy and righteous, “they will be sealed with the seal of the living God”: as sealed at that time, or as standing sealed by then. Waggoner has it both ways too: the blessing of the Spirit, given to the saints when they are sealed, enabling them to stand when Jesus ceases his priestly work; and the saints sealed when he leaves that station. Haskell has the sealing done before probation is closed, and the censer cast to the earth when the angel returns with the message that all are sealed, Edson the seal secured before the word “HE THAT IS FILTHY LET HIM BE FILTHY STILL”, Jones the seal received as what prepares for the close of probation, and Cottrell the sealing as the last work done for the saints in their probationary state. James White has the saints sealed as Christ ceases to offer his blood for sinners, and Smith has probation end with the sealing of the 144,000.',
       sides: [
         {
           relation: 'before',
@@ -1044,6 +1065,15 @@ export const sealing: ToComeEvent = {
             'HOMI November 1893, page 12.13',
             JONES,
             'this prepares the character for the close of probation.',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'mbsg',
+            'MBSG 4.1',
+            COTTRELL,
+            'The sealing of the saints being the last work done for them in their probationary state, before their final deliverance,',
           ),
         },
         {
@@ -2527,6 +2557,7 @@ export const closeOfProbation: ToComeEvent = {
     'ceases to offer his blood for sinners',
     'he leaves that station',
     'probation ends',
+    'their probationary state',
   ],
   lines: [
     {

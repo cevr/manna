@@ -28,6 +28,7 @@ export const orderWords: OrderWords = {
     ],
     ['now', [{ kind: 'sequence', prints: ['fws'] }]],
     ['before', [{ kind: 'sequence', prints: ['fws', 'wsf'] }]],
+    ['being the last work done for them in', [{ kind: 'sequence', prints: ['fws'] }]],
     ['but as', [{ kind: 'sequence', prints: ['fws'] }]],
     ['continues until', [{ kind: 'sequence', prints: ['fws'] }]],
     ['during the thousand years while', [{ kind: 'within', prints: ['fws'] }]],

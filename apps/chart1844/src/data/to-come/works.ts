@@ -332,6 +332,15 @@ export const toComeWorks: ReadonlyArray<Work> = [
       'Title page: "By Joseph Bates/et al", New Bedford, 1849 (957.4, 957.5); its preface is signed "J. Bates." (SLG 1.3).',
   },
   {
+    id: 'mbsg',
+    code: 'MBSG',
+    bookId: 1015,
+    title: 'Mark of the Beast, and Seal of the Living God',
+    author: 'R. F. Cottrell',
+    voice: 'PIONEER',
+    yearBasis: 'No imprint in the corpus copy; under its title stands R. F. Cottrell (1015.3).',
+  },
+  {
     id: 's144',
     code: 'S144',
     bookId: 1282,

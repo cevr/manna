@@ -630,6 +630,15 @@
     "paragraphs": 1
   },
   {
+    "file": "corpus/mbsg.txt",
+    "work": "mbsg",
+    "title": "Mark of the Beast, and Seal of the Living God",
+    "url": "https://egwwritings.org/read?panels=p1015",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
     "file": "corpus/s144.txt",
     "work": "s144",
     "title": "A Study of the 144,000",
