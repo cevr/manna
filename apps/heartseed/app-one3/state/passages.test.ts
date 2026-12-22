@@ -145,24 +145,31 @@ describe('the older one-verse passages of a v2 store', () => {
     'heartseed/back/John 11:35/1100000000': '{"kept":"as stored, a"}',
     'heartseed/recall/John 11:35/1000000000': '{"kept":"as stored, b"}',
   };
-  /** One-verse passages either side of a longer one, one of them twice and one already a single verse. */
+  const GAVE = { book: 43, chapter: 3, first: 16, last: 16 };
+  const GAVE_TEXT = '{"book":43,"chapter":3,"first":16,"last":16}';
+  /** One-verse passages either side of a longer one, one of them twice and one already a single verse, their order not the same read backwards. */
   const OLDER = {
     ...RECORDS,
-    [PASSAGES]: `[${WEPT_TEXT},${VINE_TEXT},${HEART_TEXT},${WEPT_TEXT}]`,
+    [PASSAGES]: `[${WEPT_TEXT},${VINE_TEXT},${HEART_TEXT},${WEPT_TEXT},${GAVE_TEXT}]`,
     [SINGLES]: `[${HEART_TEXT}]`,
   };
-  const moved = { ...nothing, passages: [VINE], singles: [HEART, WEPT] };
+  const moved = { ...nothing, passages: [VINE], singles: [HEART, WEPT, GAVE] };
   const after = {
     ...RECORDS,
     [PASSAGES]: `[${VINE_TEXT}]`,
-    [SINGLES]: `[${HEART_TEXT},${WEPT_TEXT}]`,
+    [SINGLES]: `[${HEART_TEXT},${WEPT_TEXT},${GAVE_TEXT}]`,
   };
 
   it('move to the single verses at the first launch, each once, after those held, and never again', () =>
     Effect.runPromise(
       Effect.gen(function* () {
         const phone = phoneWith(OLDER);
-        expect(yield* launch(phone, held)).toEqual(moved);
+        yield* launch(phone, (live) =>
+          Effect.gen(function* () {
+            expect(yield* held(live)).toEqual(moved);
+            expect(live.logs.filter((line) => line.includes(' passages.'))).toHaveLength(1);
+          }),
+        );
         expect(writes(phone)).toEqual([`set ${SINGLES}`, `set ${PASSAGES}`]);
         expect(storedIn(phone)).toEqual(after);
         expect(yield* launch(phone, held)).toEqual(moved);
@@ -200,7 +207,7 @@ describe('the older one-verse passages of a v2 store', () => {
         for (const key of [SINGLES, PASSAGES]) {
           const phone = phoneWith(OLDER);
           phone.refuse('set', 1, key);
-          const singles = [HEART];
+          const singles = [HEART, GAVE];
           yield* launch(phone, (live) =>
             Effect.gen(function* () {
               expect(yield* live.on(live.passages.plant(KNOWN))).toBe('Added');
@@ -214,14 +221,14 @@ describe('the older one-verse passages of a v2 store', () => {
           expect(storedIn(phone)).toEqual({
             ...after,
             [LISTS]: '[]',
-            [SINGLES]: `[${HEART_TEXT}]`,
+            [SINGLES]: `[${HEART_TEXT},${GAVE_TEXT}]`,
           });
           expect(yield* launch(phone, held)).toEqual({ ...moved, singles });
         }
       }),
     ));
 
-  it('are not lost when a passage is removed while their move is unfinished: refused with it, or taken after it', () =>
+  it('are not lost when a passage is removed while their move is unfinished: refused, or taken with them still stored there', () =>
     Effect.runPromise(
       Effect.gen(function* () {
         const phone = phoneWith(OLDER);
@@ -234,8 +241,12 @@ describe('the older one-verse passages of a v2 store', () => {
             expect(yield* live.on(live.passages.remove(VINE))).toBe('Removed');
           }),
         );
-        expect(storedIn(phone)).toEqual({ ...after, [PASSAGES]: '[]' });
+        expect(storedIn(phone)).toEqual({
+          ...OLDER,
+          [PASSAGES]: `[${WEPT_TEXT},${HEART_TEXT},${WEPT_TEXT},${GAVE_TEXT}]`,
+        });
         expect(yield* launch(phone, held)).toEqual({ ...moved, passages: [] });
+        expect(storedIn(phone)).toEqual({ ...after, [PASSAGES]: '[]' });
       }),
     ));
 

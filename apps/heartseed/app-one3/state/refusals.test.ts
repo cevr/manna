@@ -30,7 +30,7 @@ const faults = await Effect.runPromise(faultsOver(rigOn));
 
 describe('a save the phone refuses, over the One 3 store', () => {
   it('never shows again, at any launch, a verse the reader removed', () => {
-    expect(faults.walked).toBe(2078);
+    expect(faults.walked).toBe(2240);
     expect(faults.returned).toEqual([]);
   });
 

@@ -8,9 +8,11 @@
  *
  * It walks every sequence of four steps (a launch, a refusal of the next
  * write of the single verses or of the passages, a verse removed, a passage
- * added, a pick planted) from each stored start an earlier build may have
- * left, and one launch more, over the `Passages` service on the store a rig
- * gives. A plain model of what the reader holds judges each
+ * added, a pick planted), and every one of three that begins with a refusal
+ * and has another change in it (the passage removed, another single verse
+ * removed, a list planted or uprooted), from each stored start an earlier
+ * build may have left, and one launch more, over the `Passages` service on
+ * the store a rig gives. A plain model of what the reader holds judges each
  * step: the answer, the view, and what the stored keys say read together.
  */
 
@@ -19,6 +21,7 @@ import type * as KeyValueStore from 'effect/persistence/KeyValueStore';
 
 import {
   layer,
+  LISTS_KEY,
   Passages,
   PASSAGES_KEY,
   type PassagesView,
@@ -57,8 +60,11 @@ const SENT: Range = { book: 43, chapter: 3, first: 17, last: 17 };
 /** The pick of two verses, the first of them the verse the walk removes. */
 const PICK: Range = { ...GAVE, last: 17 };
 
-/** The passages an earlier build stored: two single verses, one of them twice, around a passage. */
-const OLDER = [GAVE, VINE, WEPT, GAVE];
+/** The passages an earlier build stored: two single verses, one of them twice, around a passage, their order not the same read backwards. */
+const OLDER = [GAVE, VINE, GAVE, WEPT];
+
+/** The Handbook list the walk plants, and uproots when it is held. */
+const LIST = 'bhb-1695';
 
 /** The single verses stored at the start: no key at all, or another verse and the one the walk removes. */
 const STARTS: ReadonlyArray<readonly [string, ReadonlyArray<Range>]> = [
@@ -67,16 +73,25 @@ const STARTS: ReadonlyArray<readonly [string, ReadonlyArray<Range>]> = [
 ];
 
 const STEPS = ['launch', 'refuse first', 'refuse second', 'remove', 'add', 'plant'] as const;
-type Step = (typeof STEPS)[number];
 
-/** Every sequence of `length` steps. */
-const sequences = (length: number): ReadonlyArray<ReadonlyArray<Step>> => {
+/** The other changes that write one key while a move may be unfinished: the passage removed, the single verse stored as such removed, the list planted or uprooted. */
+const OTHERS = ['drop', 'part', 'list'] as const;
+type Step = (typeof STEPS)[number] | (typeof OTHERS)[number];
+
+/** Every sequence of `length` steps out of `steps`. */
+const sequences = (
+  steps: ReadonlyArray<Step>,
+  length: number,
+): ReadonlyArray<ReadonlyArray<Step>> => {
   if (length === 0) return [[]];
-  return sequences(length - 1).flatMap((before) => STEPS.map((step) => [...before, step]));
+  return sequences(steps, length - 1).flatMap((before) => steps.map((step) => [...before, step]));
 };
 
-/** What the reader holds, by the answers given: the passages, the single verses, and the verses removed and not planted since. */
+const isOther = (step: Step) => OTHERS.some((other) => other === step);
+
+/** What the reader holds, by the answers given: the passages, the lists, the single verses, and the verses removed and not planted since. */
 interface Held {
+  readonly lists: ReadonlyArray<string>;
   readonly passages: ReadonlyArray<string>;
   readonly singles: ReadonlyArray<string>;
   readonly gone: ReadonlyArray<string>;
@@ -95,7 +110,7 @@ const meaning = (passages: ReadonlyArray<Range>, singles: ReadonlyArray<Range>) 
 });
 
 const textOf = (held: Omit<Held, 'gone'>) =>
-  `${held.passages.join(' ')} | ${held.singles.join(' ')}`;
+  `${held.passages.join(' ')} | ${held.lists.join(' ')} | ${held.singles.join(' ')}`;
 
 /** One change as the model judges it: the answer it earns over a store that takes every write, and what the reader then holds. */
 interface Verdict {
@@ -108,15 +123,44 @@ const judged = (held: Held, step: Step): Verdict => {
     const gave = nameOf(GAVE);
     if (!held.singles.includes(gave)) return { answer: 'Absent', after: held };
     const singles = held.singles.filter((each) => each !== gave);
-    return { answer: 'Removed', after: { ...held, singles, gone: [gave] } };
+    return { answer: 'Removed', after: { ...held, singles, gone: once([...held.gone, gave]) } };
+  }
+  if (step === 'drop') {
+    const at = held.passages.indexOf(nameOf(VINE));
+    if (at < 0) return { answer: 'Absent', after: held };
+    const passages = held.passages.filter((_, index) => index !== at);
+    return { answer: 'Removed', after: { ...held, passages } };
+  }
+  if (step === 'part') {
+    const heart = nameOf(HEART);
+    if (!held.singles.includes(heart)) return { answer: 'Absent', after: held };
+    const singles = held.singles.filter((each) => each !== heart);
+    return { answer: 'Removed', after: { ...held, singles, gone: [...held.gone, heart] } };
+  }
+  if (step === 'list' && held.lists.length > 0)
+    return { answer: 'Removed', after: { ...held, lists: [] } };
+  if (step === 'list') {
+    if (held.passages.length >= 3) return { answer: 'Full', after: held };
+    return { answer: 'Added', after: { ...held, lists: [LIST] } };
   }
   if (step === 'add') {
-    if (held.passages.length >= 3) return { answer: 'Full', after: held };
+    if (held.passages.length + held.lists.length >= 3) return { answer: 'Full', after: held };
     return { answer: 'Added', after: { ...held, passages: [...held.passages, nameOf(PSALM)] } };
   }
   const singles = once([...held.singles, nameOf(GAVE), nameOf(SENT)]);
   if (singles.length === held.singles.length) return { answer: 'Held', after: held };
-  return { answer: 'Added', after: { ...held, singles, gone: [] } };
+  return {
+    answer: 'Added',
+    after: { ...held, singles, gone: held.gone.filter((each) => !singles.includes(each)) },
+  };
+};
+
+/** The key each change writes: its write alone may fail it, whatever else is refused. A removal of the moved verse may write both. */
+const keysOf = (step: Step): ReadonlyArray<string> => {
+  if (step === 'remove') return [PASSAGES_KEY, SINGLES_KEY];
+  if (step === 'add' || step === 'drop') return [PASSAGES_KEY];
+  if (step === 'plant' || step === 'part') return [SINGLES_KEY];
+  return [LISTS_KEY];
 };
 
 /** The service's own change for `step`, the verse removed from the place the reader sees it in. */
@@ -127,6 +171,11 @@ const change = (
 ): Effect.Effect<string> => {
   if (step === 'add') return passages.add(PSALM);
   if (step === 'plant') return passages.join(PICK);
+  if (step === 'drop') return passages.remove(VINE);
+  if (step === 'part') return passages.part(HEART);
+  if (step === 'list' && view._tag === 'Read' && view.lists.includes(LIST))
+    return passages.uproot(LIST);
+  if (step === 'list') return passages.plant(LIST);
   if (view._tag === 'Read' && namesOf(view.passages).includes(nameOf(GAVE)))
     return passages.remove(GAVE);
   return passages.part(GAVE);
@@ -150,7 +199,7 @@ const played = (steps: ReadonlyArray<Step>): ReadonlyArray<Step> => {
   return [...steps.slice(0, at), 'launch', ...steps.slice(at), 'launch'];
 };
 
-const storedAt = (rig: Rig, key: string): ReadonlyArray<Range> =>
+const storedAt = <A>(rig: Rig, key: string): ReadonlyArray<A> =>
   Option.match(Option.fromUndefinedOr(rig.stored(key)), {
     onNone: () => [],
     onSome: (text) => JSON.parse(text),
@@ -164,7 +213,12 @@ export const faultsOver = (
     const returned: string[] = [];
     const doubled: string[] = [];
     const untrue: string[] = [];
-    const all = sequences(4).filter(isOwn);
+    const all = [
+      ...sequences(STEPS, 4),
+      ...sequences([...STEPS, ...OTHERS], 3).filter(
+        (steps) => steps.slice(0, 1).some(isRefusal) && steps.some(isOther),
+      ),
+    ].filter(isOwn);
     const met = new Set<string>();
 
     const walk = (start: string, singles: ReadonlyArray<Range>, sequence: ReadonlyArray<Step>) =>
@@ -173,7 +227,7 @@ export const faultsOver = (
           [PASSAGES_KEY]: JSON.stringify(OLDER),
           ...(singles.length > 0 && { [SINGLES_KEY]: JSON.stringify(singles) }),
         });
-        let held: Held = { ...meaning(OLDER, singles), gone: [] };
+        let held: Held = { ...meaning(OLDER, singles), lists: [], gone: [] };
         const done: string[] = [];
 
         const look = (view: PassagesView) => {
@@ -185,9 +239,13 @@ export const faultsOver = (
           if (once(verses).length < verses.length) doubled.push(at);
           const seen = {
             passages: namesOf(view.passages),
+            lists: view.lists,
             singles: namesOf(view.singles),
           };
-          const kept = meaning(storedAt(rig, PASSAGES_KEY), storedAt(rig, SINGLES_KEY));
+          const kept = {
+            ...meaning(storedAt<Range>(rig, PASSAGES_KEY), storedAt<Range>(rig, SINGLES_KEY)),
+            lists: storedAt<string>(rig, LISTS_KEY),
+          };
           if (textOf(seen) !== textOf(held))
             untrue.push(`${at}: shows ${textOf(seen)}, holds ${textOf(held)}`);
           if (textOf(kept) !== textOf(held))
@@ -196,10 +254,11 @@ export const faultsOver = (
 
         const take = (passages: Passages['Service'], step: Step) =>
           Effect.gen(function* () {
-            const before = rig.pending().length;
+            const before = rig.pending().filter((key) => keysOf(step).includes(key)).length;
             const answer = yield* change(passages, yield* passages.view, step);
             const want = judged(held, step);
-            const refused = rig.pending().length < before;
+            const refused =
+              rig.pending().filter((key) => keysOf(step).includes(key)).length < before;
             done.push(`${step} ${answer}`);
             if (answer === want.answer) held = want.after;
             else if (answer !== 'Failed' || !refused)
@@ -223,7 +282,7 @@ export const faultsOver = (
         );
         /** Whether an earlier walk launched over this store, with these refusals, holdings and steps to come: all that follows is then what it saw. */
         const isMet = (ahead: ReadonlyArray<Step>) => {
-          const keys = [PASSAGES_KEY, SINGLES_KEY].map(rig.stored);
+          const keys = [PASSAGES_KEY, LISTS_KEY, SINGLES_KEY].map(rig.stored);
           const key = JSON.stringify([keys, rig.pending(), held, ahead]);
           const known = met.has(key);
           met.add(key);
