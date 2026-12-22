@@ -13,6 +13,9 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
+import { bodyWords } from '../src/records/words.ts';
+import { drawn } from '../src/records/drawn.ts';
+import { filesOf } from '../src/records/bodies.ts';
 import { paragraphsOf } from '../src/sources.ts';
 
 const app = join(import.meta.dir, '..');
@@ -37,6 +40,26 @@ const OPENING_BUDGET = 245_000;
 const opening = [
   ...readFileSync(join(dist, 'index.html'), 'utf8').matchAll(/(?:src|href)="\.\/([^"]+\.js)"/g),
 ].map((match) => readFileSync(join(dist, match[1] ?? '')));
+
+/**
+ * The most each file of the records' words may weigh gzipped, in bytes: the weight of 22 December
+ * 2026 and 5%. Only the reader who opens a record of a kind pays for its file, and once; a file
+ * that outgrows this is due to be cut finer.
+ */
+const FILE_BUDGETS = new Map(
+  Object.entries({
+    period: 17_872,
+    witness: 5_635,
+    element: 20_362,
+    event: 22_672,
+    question: 6_182,
+    story: 6_151,
+    journey: 5_037,
+    '1850': 4_963,
+  }),
+);
+
+const recordFiles = filesOf(readFileSync(join(charts, '1850.transcription.md'), 'utf8'));
 
 const corpus = join(app, 'sources', 'corpus');
 const works = readdirSync(corpus).map((name) => ({
@@ -69,6 +92,34 @@ describe('what the page downloads to open', () => {
     });
     expect(works.length).toBeGreaterThan(0);
     expect(held.map((work) => work.name)).toEqual([]);
+  });
+
+  test('its scripts hold no word of a record beside its name, but the verse written past the rule', () => {
+    const script = opening
+      .map((bytes) => bytes.toString('utf8'))
+      .join('\n')
+      .replaceAll(/\\+(["'`$])/g, '$1');
+    const held = bodyWords.filter(
+      (words) => words !== drawn.pastTheRule.text && script.includes(words),
+    );
+    expect(bodyWords.length).toBeGreaterThan(1000);
+    expect(held).toEqual([]);
+  });
+
+  test('the words of each kind of record are one built file, under its size', () => {
+    const built = files.filter((file) => file.endsWith('.json'));
+    expect(built.length).toBe(recordFiles.size);
+    expect([...FILE_BUDGETS.keys()].toSorted()).toEqual([...recordFiles.keys()].toSorted());
+    const astray = [...recordFiles].filter(([name, text]) => {
+      const own = built.filter((file) => basename(file).startsWith(`${name}-`));
+      return own.filter((file) => readFileSync(file, 'utf8') === text).length !== 1;
+    });
+    expect(astray.map(([name]) => name)).toEqual([]);
+    const over = [...recordFiles].filter(
+      ([name, text]) =>
+        Bun.gzipSync(Buffer.from(text), { level: 6 }).length > (FILE_BUDGETS.get(name) ?? 0),
+    );
+    expect(over.map(([name]) => name)).toEqual([]);
   });
 
   test('each source is one built file, byte for byte', () => {

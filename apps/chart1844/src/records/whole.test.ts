@@ -3,7 +3,8 @@ import { Option } from 'effect';
 
 import { chartElements } from '../data/charts/index.ts';
 import { periods, questions, toCome } from '../data/index.ts';
-import { entries, entryById, quotesFrom } from './records.ts';
+import { quotesFrom } from './body.ts';
+import { entries, entryById } from './whole.ts';
 
 describe('the records', () => {
   test('every element of the charts is a record, with its notes', () => {

@@ -1,10 +1,14 @@
+import { useAtomValue, useRegistry } from '@manna/atom-solid';
 import { For, Show } from '@solidjs/web';
 import { Option } from 'effect';
-import { createEffect, createSignal, onSettled, untrack } from 'solid-js';
+import { createEffect, createMemo, createSignal, onSettled, untrack } from 'solid-js';
 
+import { busyOf, Waiting } from './arriving.tsx';
+import { journeyWords } from './bodies-browser.ts';
 import { leafOf, leavesOf } from './leaves.ts';
+import { arrivalOf, arrived } from './loader.ts';
+import { pastTheRule } from './records.ts';
 import { Cite, Verse } from './reader.tsx';
-import { epilogue, pastTheRule } from './tour.ts';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -57,6 +61,11 @@ export const EndMargin = () => {
   const [resting, setResting] = createSignal(true);
   let pressed: Option.Option<Press> = Option.none();
 
+  const registry = useRegistry();
+  const words = useAtomValue(() => journeyWords);
+  const arrival = createMemo(() => arrivalOf(words(), (all) => Option.some(all.epilogue)));
+  const quotes = () => Option.getOrElse(arrived(arrival()), () => []);
+
   const metrics = () =>
     Option.match(leaves, {
       onNone: () => ({ width: 1, height: 1, gap: 0, scroll: 1 }),
@@ -92,6 +101,8 @@ export const EndMargin = () => {
         behavior: choose<ScrollBehavior>(reduced(), 'auto', 'smooth'),
       });
   });
+
+  createEffect(quotes, () => measure());
 
   onSettled(() => {
     const watch = new ResizeObserver(measure);
@@ -185,6 +196,8 @@ export const EndMargin = () => {
       class="end-margin"
       aria-label="After 1844"
       tabindex="0"
+      data-awaits
+      aria-busy={busyOf(arrival())}
       data-wheel-rest={choose(resting(), 'yes', 'no')}
       onWheel={onWheel}
       onKeyDown={onKey}
@@ -196,12 +209,19 @@ export const EndMargin = () => {
       <div class="end-verse">
         <Verse scripture={pastTheRule} />
       </div>
+      <Show when={arrival()._tag !== 'loaded'}>
+        <Waiting
+          what="the words after 1844"
+          arrival={arrival()}
+          again={() => registry.refresh(journeyWords)}
+        />
+      </Show>
       <ol class="epilogue" ref={(el) => (leaves = Option.some(el))}>
-        <For each={epilogue}>
+        <For each={quotes()}>
           {(quote, index) => (
             <li
               style={{ '--i': String(index()) }}
-              data-finale={choose(index() === epilogue.length - 1, 'yes', 'no')}
+              data-finale={choose(index() === quotes().length - 1, 'yes', 'no')}
             >
               <Cite quote={quote} />
             </li>

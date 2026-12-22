@@ -24,7 +24,11 @@ import { Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
-import { entries, entryById, quotesFrom, type Cited } from '../src/page/records.ts';
+import { quotesFrom } from '../src/records/body.ts';
+import { differencesOf } from '../src/records/procession.ts';
+import { tour } from '../src/records/tour.ts';
+import { entries, entryById, type Cited } from '../src/records/whole.ts';
+import { entries as drawnEntries } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
 import { story, toCome, works } from '../src/data/index.ts';
 import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
@@ -396,7 +400,7 @@ describe.each([
   { width: 1024, height: 768, view: 'scroll' },
   { width: 390, height: 844, view: 'scroll' },
 ] as const)('the opening at $width by $height, $view', (size) => {
-  const placed = layout(entries, { view: size.view, width: size.width, height: size.height });
+  const placed = layout(drawnEntries, { view: size.view, width: size.width, height: size.height });
   const drawn = [...placed.lines.map((line) => line.id), ...placed.bands.map((band) => band.id)];
 
   test('every line and band opens its record from where the arrival shows it', async () => {
@@ -461,7 +465,10 @@ describe.each([
         index === 0 ? null : String(index),
       );
       const step = station.step.pipe((each) => (each._tag === 'Some' ? [each.value] : []));
-      if (step.some((each) => each.blocks.some((block) => block.kind === 'calc')))
+      const blocks = tour.flatMap((each) =>
+        step.some((here) => here.id === each.id) ? each.blocks : [],
+      );
+      if (blocks.some((block) => block.kind === 'calc'))
         await page
           .locator('.leaders .leader')
           .first()
@@ -1480,9 +1487,17 @@ describe.each([
       ...works.flatMap((work) => Option.toArray(Option.fromUndefinedOr(work.year)).map(String)),
       ...Object.values(NAV),
     ];
-    const shown = await page.evaluate(() => {
+    await page.evaluate(() => {
       for (const proof of document.querySelectorAll<HTMLDetailsElement>('.chapter details'))
         proof.open = true;
+    });
+    await page.waitForFunction(
+      (proved) => document.querySelectorAll('.proofs[aria-busy="false"]').length === proved,
+      story
+        .flatMap((chapter) => chapter.lines)
+        .filter((line) => line.quotes.length + line.scriptures.length > 0).length,
+    );
+    const shown = await page.evaluate(() => {
       const texts: string[] = [];
       for (const section of document.querySelectorAll('.chapter')) {
         const walk = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
@@ -2260,6 +2275,206 @@ describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
       }
       expect(drift.length).toBeGreaterThan(1);
       expect(drift.filter((moved) => moved > 2)).toEqual([]);
+      await page.close();
+    },
+  );
+});
+
+describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
+  let context: BrowserContext;
+
+  beforeAll(async () => {
+    context = await browser.newContext({ viewport: size, hasTouch: true, reducedMotion: 'reduce' });
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  /** A page whose file of `name` waits for `sent`, and the names of the word files it asks for. */
+  const holding = async (name: string) => {
+    const page = await context.newPage();
+    page.setDefaultTimeout(4500);
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const file = new URL(request.url()).pathname.split('/').at(-1) ?? '';
+      if (file.endsWith('.json')) asked.push(file.split('-')[0] ?? '');
+    });
+    const sent = Promise.withResolvers<void>();
+    await page.route(`**/${name}-*.json`, async (route) => {
+      await sent.promise;
+      await route.continue();
+    });
+    return { page, asked, sent };
+  };
+
+  const at = (query: string) => `${server.url.href}?draw=2d&${query}`;
+
+  /** Holds the open record to its name alone until its file is sent, then to its own line. */
+  const waitsThenReads = async (page: Page, id: string, sent: PromiseWithResolvers<void>) => {
+    const entry = Option.getOrThrow(entryById(id));
+    const reader = page.locator('.reader');
+    await reader.locator('.reading[aria-busy=true]').waitFor();
+    expect(await reader.locator('h2').first().textContent()).toBe(entry.title);
+    expect(await reader.locator('.source-note').textContent()).toBe('Fetching the record…');
+    expect(await reader.locator('.line').count()).toBe(0);
+    sent.resolve();
+    await reader.locator('.reading[aria-busy=false] .line').waitFor();
+    expect(await reader.locator('.line').textContent()).toBe(entry.line);
+    expect(await reader.locator('.source-note').count()).toBe(0);
+  };
+
+  const WAYS = {
+    'its address': async (page: Page) => {
+      await page.goto(at('view=scroll&at=2300-snow'));
+      return '2300-snow';
+    },
+    'a tap on its line': async (page: Page) => {
+      await page.goto(at('view=scroll'));
+      await page.locator('.chart[data-mode="Exploring"]').waitFor();
+      await settled(page);
+      await tapWhere(page, page.locator('.stage-labels button[data-id="2300-snow"]').first());
+      return '2300-snow';
+    },
+    'the Index': async (page: Page) => {
+      await page.goto(at('view=scroll'));
+      await fromIndex(page, '2300-snow', 'tap');
+      return '2300-snow';
+    },
+    'the Index by keyboard': async (page: Page) => {
+      await page.goto(at('view=scroll'));
+      await fromIndex(page, '2300-snow', 'keyboard');
+      return '2300-snow';
+    },
+  } as const;
+
+  test.each(Object.keys(WAYS) as ReadonlyArray<keyof typeof WAYS>)(
+    'opened by %s, waits under its name and then reads',
+    async (way) => {
+      const { page, sent } = await holding('period');
+      await waitsThenReads(page, await WAYS[way](page), sent);
+      await page.close();
+    },
+  );
+
+  test('opened from the story among the events to come, waits and then reads', async () => {
+    const { page, sent } = await holding('event');
+    await page.goto(at('chapter=to-come'));
+    const station = page.locator('.procession .station-btn').first();
+    await station.waitFor();
+    const id = (await station.getAttribute('data-id')) ?? '';
+    await station.tap();
+    await waitsThenReads(page, id, sent);
+    await page.close();
+  });
+
+  test('a question opened from its event, waits and then reads', async () => {
+    const { page, sent } = await holding('question');
+    await page.goto(at('chapter=to-come'));
+    const question = page.locator('.procession .asked-btn').first();
+    await question.waitFor();
+    const id = (await question.getAttribute('data-id')) ?? '';
+    await question.tap();
+    await waitsThenReads(page, id, sent);
+    await page.close();
+  });
+
+  test('one side of a difference names the other, which opens without another fetch', async () => {
+    const [one, other] = Option.getOrThrow(
+      Option.fromUndefinedOr(
+        toCome
+          .flatMap((event) => event.bearings.map((bearing) => [event.id, bearing.event] as const))
+          .find(([from, to]) => differencesOf(from).length > 0 && differencesOf(to).length > 0),
+      ),
+    );
+    const { page, asked, sent } = await holding('event');
+    sent.resolve();
+    await page.goto(at(`view=scroll&at=${one}&depth=argument`));
+    const bearings = page.locator('.reader .bearings');
+    await bearings.waitFor();
+    expect(await bearings.textContent()).toContain(Option.getOrThrow(entryById(other)).title);
+    expect(await bearings.textContent()).toContain(differencesOf(one)[0]?.note ?? '-');
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, other, 'tap');
+    await page.locator('.reader .line').waitFor();
+    expect(await page.locator('.reader .line').textContent()).toBe(
+      Option.getOrThrow(entryById(other)).line,
+    );
+    expect(asked.filter((name) => name === 'event').length).toBe(1);
+    await page.close();
+  });
+
+  test('back and forward open it again, and its kind is fetched once', async () => {
+    const { page, asked, sent } = await holding('period');
+    await page.goto(at('view=scroll'));
+    await fromIndex(page, '2300-snow', 'tap');
+    await page.locator('.reader .reading[aria-busy=true]').waitFor();
+    await page.goBack();
+    await page.locator('.reader').waitFor({ state: 'hidden' });
+    await page.goForward();
+    await waitsThenReads(page, '2300-snow', sent);
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, '6000-snow', 'tap');
+    await page.locator('.reader .line').waitFor();
+    expect(await page.locator('.reader .line').textContent()).toBe(
+      Option.getOrThrow(entryById('6000-snow')).line,
+    );
+    await page.goBack();
+    await page.locator('.reader').waitFor({ state: 'hidden' });
+    expect(asked.filter((name) => name === 'period').length).toBe(1);
+    await page.close();
+  });
+
+  test('refused, says so aloud and in place, and one press of Try again brings it', async () => {
+    const { page } = await holding('none');
+    await page.route('**/period-*.json', (route) => route.abort());
+    await page.goto(at('view=scroll&at=2300-snow'));
+    const reader = page.locator('.reader');
+    await reader.locator('.source-again').waitFor();
+    expect(await reader.locator('.source-note').textContent()).toBe('The record did not load.');
+    expect(await reader.locator('h2').first().textContent()).toBe(
+      Option.getOrThrow(entryById('2300-snow')).title,
+    );
+    const says = (words: string) =>
+      page.waitForFunction(
+        (want) => document.querySelector('.reader .sources-status')?.textContent === want,
+        words,
+      );
+    await says('The record did not load.');
+    await page.unroute('**/period-*.json');
+    await reader.getByRole('button', { name: 'Try again' }).tap();
+    await reader.locator('.line').waitFor();
+    await says('The record loaded.');
+    expect(
+      await page.evaluate(() => document.activeElement?.classList.contains('reading') ?? false),
+    ).toBe(true);
+    await page.close();
+  });
+
+  test.each([
+    ['story', 'chapter=decree-457', '.chapter[data-station="decree-457"] .proofs', '.ref'],
+    ['journey', 'view=scroll&step=2', '.scene[data-active="yes"]', '.verse, .cite'],
+    ['1850', 'view=chart&sheet=1850', '.awaiting-1850', ''],
+  ] as const)(
+    'the %s file refused says so, and Try again brings it',
+    async (name, query, box, words) => {
+      const { page } = await holding('none');
+      await page.route(`**/${name}-*.json`, (route) => route.abort());
+      await page.goto(at(query));
+      if (name === 'story')
+        await page.locator('.chapter[data-station="decree-457"] .proof-tap').first().tap();
+      const place = page.locator(box).first();
+      await place.locator('.source-again').first().waitFor();
+      expect(await place.locator('.source-note').first().textContent()).toContain('did not load');
+      await page.unroute(`**/${name}-*.json`);
+      await place.locator('.source-again').first().tap();
+      await page.waitForFunction(
+        (where) =>
+          document.querySelector(where)?.getAttribute('aria-busy') === 'false' &&
+          document.querySelector(`${where} .source-again`) === null,
+        box,
+      );
+      if (words !== '') await place.locator(words).first().waitFor({ state: 'attached' });
       await page.close();
     },
   );
