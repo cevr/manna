@@ -136,25 +136,30 @@ const wordsProblems = (
 };
 
 /**
- * What is wrong with how the bearings rest on their quotations: one drawn from two passages, one with no words of
- * order named, or one whose words name other events or say another order.
+ * What is wrong with how one event's bearings rest on their quotations: one drawn from two passages, one with no words
+ * of order named, or one whose words name other events or say another order. Of `events` it reads only their names.
  */
+export const eventReadingProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  event: ToComeEvent,
+  order: OrderWords,
+): ReadonlyArray<string> =>
+  event.bearings.flatMap((bearing) =>
+    [
+      ...['it rests on more than one passage'].filter(
+        () => !isOnePassage(bearing.by, bearing.quotes),
+      ),
+      ...wordsProblems(events, event.id, bearing, order),
+    ].map(
+      (problem) => `${event.id} ${bearing.relation} ${bearing.event}, ${bearing.by}: ${problem}`,
+    ),
+  );
+
+/** What is wrong with how the bearings of every event rest on their quotations. */
 export const readingProblems = (
   events: ReadonlyArray<ToComeEvent>,
   order: OrderWords,
-): ReadonlyArray<string> =>
-  events.flatMap((event) =>
-    event.bearings.flatMap((bearing) =>
-      [
-        ...['it rests on more than one passage'].filter(
-          () => !isOnePassage(bearing.by, bearing.quotes),
-        ),
-        ...wordsProblems(events, event.id, bearing, order),
-      ].map(
-        (problem) => `${event.id} ${bearing.relation} ${bearing.event}, ${bearing.by}: ${problem}`,
-      ),
-    ),
-  );
+): ReadonlyArray<string> => events.flatMap((event) => eventReadingProblems(events, event, order));
 
 /** What is wrong with the other way a bearing's words are read: the same relation again, or words that are not its writer's in its quotations or hold no word of that order. */
 export const otherReadingProblems = (

@@ -11,6 +11,7 @@ import { orderWords } from './data/to-come/order-words.ts';
 import {
   borrowedProblems,
   cutProblems,
+  eventReadingProblems,
   isOnePassage,
   otherReadingProblems,
   passagesNaming,
@@ -889,16 +890,21 @@ describe('the events to come after 1844', () => {
       'at the same time',
       'order not stated',
     ] as const;
-    const turned = toCome.flatMap((event) =>
-      event.bearings.flatMap((bearing, index) => {
-        const withBearing = (now: Bearing) =>
-          readingProblems(
-            toCome.map((each) => {
-              if (each !== event) return each;
-              return { ...event, bearings: event.bearings.with(index, now) };
-            }),
+    const asRead = toCome.map((event) => ({
+      event,
+      problems: eventReadingProblems(toCome, event, orderWords),
+    }));
+    const turned = toCome.flatMap((event) => {
+      const others = asRead.filter((each) => each.event !== event).flatMap((each) => each.problems);
+      return event.bearings.flatMap((bearing, index) => {
+        const withBearing = (now: Bearing) => [
+          ...others,
+          ...eventReadingProblems(
+            toCome,
+            { ...event, bearings: event.bearings.with(index, now) },
             orderWords,
-          );
+          ),
+        ];
         const alone = relations
           .filter((relation) => relation !== bearing.relation)
           .map((relation) => ({
@@ -919,8 +925,8 @@ describe('the events to come after 1844', () => {
             }),
           },
         ];
-      }),
-    );
+      });
+    });
     expect(turned.length).toBeGreaterThan(toCome.length);
     expect(turned.filter((each) => each.problems.length === 0).map((each) => each.name)).toEqual(
       [],

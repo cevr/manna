@@ -12,6 +12,7 @@ import {
   sheetRects,
   shareOut,
   tableOf,
+  tapOrder,
   toScreen,
   toTable,
 } from './sheet.ts';
@@ -126,10 +127,15 @@ describe('the sheets on the table', () => {
   test.each(['1843', '1850', 'both'] as const)(
     'every point inside a box on %s opens a record: a grid of points, each tap hits a box with its record',
     (sheets) => {
-      const boxes = shareOut(
-        chartElements.flatMap((element) =>
-          placesOf(element, sheets).map(({ rect }) => ({ id: element.id, rect })),
+      const boxes = tapOrder(
+        shareOut(
+          chartElements.flatMap((element) =>
+            placesOf(element, sheets).map(({ rect }) => ({ id: element.id, rect })),
+          ),
         ),
+      );
+      const recorded = new Set(
+        boxes.filter(({ id }) => Option.isSome(entryById(id))).map(({ id }) => id),
       );
       const table = tableOf(sheets);
       const steps = Array.from({ length: 241 }, (_, index) => index / 240);
@@ -141,10 +147,9 @@ describe('the sheets on the table', () => {
             ({ rect }) =>
               x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h,
           );
-          const opens = Option.exists(hitAt(boxes, x, y), (hit) =>
-            Option.isSome(entryById(hit.id)),
-          );
-          return [`${x.toFixed(3)},${y.toFixed(3)}`].filter(() => inside && !opens);
+          if (!inside) return [];
+          const opens = Option.exists(hitAt(boxes, x, y), (hit) => recorded.has(hit.id));
+          return [`${x.toFixed(3)},${y.toFixed(3)}`].filter(() => !opens);
         }),
       );
       expect(lost).toEqual([]);
