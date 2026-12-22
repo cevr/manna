@@ -20,6 +20,7 @@
  */
 
 import { pressBeside } from '../ios-beside';
+import { atRest } from '../ios-rest';
 import { inHymnal } from '../ios-describe';
 import { openLink, appearance, terminated } from '../ios-sim';
 import { storeSet } from '../ios-store';
@@ -390,28 +391,6 @@ interface Pressed {
   readonly at: string;
 }
 
-/** Waits, up to 3 s, until two screenshots 200 ms apart show the screen alike, so a press never lands while a sheet, an overlay or a page still moves (One drops a touch then); answers how long it waited, or that the screen never came to rest. */
-const atRest = async (d: IosDrive) => {
-  const grid = async (name: string) => {
-    const shot = await d.screenshot(name, 402).catch(() => undefined);
-    const points: Array<number> = [];
-    if (!shot) return points;
-    for (let y = 60; y < 860; y += 20)
-      for (let x = 10; x < 400; x += 20) points.push(...shot.at(x * shot.scale, y * shot.scale));
-    return points;
-  };
-  const start = Date.now();
-  let last = await grid('press-rest-a');
-  while (Date.now() - start < 3000) {
-    await Bun.sleep(200);
-    const next = await grid('press-rest-b');
-    if (next.every((v, i) => Math.abs(v - (last[i] ?? 0)) <= 2))
-      return `at rest after ${Date.now() - start} ms`;
-    last = next;
-  }
-  return 'never at rest in 3 s';
-};
-
 /** A kind's presser: each press finds the control again where the last left it, else reaches it afresh, and puts back what an opening press opened. */
 const presser = (d: IosDrive, k: Kit, kind: Kind) => {
   let left: Node | undefined;
@@ -434,7 +413,12 @@ const presser = (d: IosDrive, k: Kit, kind: Kind) => {
     left = target;
     if (opened && kind.undo) await kind.undo();
     else if (opened) left = undefined;
-    return { target, opened, after, at: `at ${x},${y}${began ? ', began open' : ''} (${rest})` };
+    return {
+      target,
+      opened,
+      after,
+      at: `at ${x},${y}${began ? ', began open' : ''} (${rest.said})`,
+    };
   };
 };
 

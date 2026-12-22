@@ -26,6 +26,7 @@ import { app } from '../ios-touch';
 import { describeAll } from '../ios-describe';
 import { type Bitmap, bitmap } from '../ios-bitmap';
 import { filmed } from '../ios-film';
+import { atRest } from '../ios-rest';
 import type { IosDrive } from './one3-hy-player';
 
 type Rgb = readonly [number, number, number];
@@ -207,6 +208,7 @@ const kitOf = ({ udid, drive, driveWhile, report, open, screenshot }: IosDrive) 
     status,
     whileHeld,
     screenshot,
+    atRest: () => atRest({ screenshot }),
   };
 };
 type Kit = ReturnType<typeof kitOf>;
@@ -272,16 +274,17 @@ const fromRecent = async (k: Kit) => {
   );
 };
 
-/** A pan from the screen's left edge on hymn 100 goes back to the list, never to hymn 99. */
+/** A pan from the screen's left edge on hymn 100 goes back to the list, never to hymn 99: begun once the page rests, since UIKit drops an edge pan while the page is still being pushed. */
 const edge = async (k: Kit) => {
   await k.hymn(100);
+  const { rested, said } = await k.atRest();
   await k.drive(['gesture', 'pan', '3', '500', '220', '0', '400']);
   await Bun.sleep(1500);
   const after = await k.shown();
   k.report(
     "pager: a pan from the screen's left edge goes back to the list, not to the hymn before",
-    after.home && after.number === 'none',
-    `after the edge pan: ${after.home ? 'the list' : `hymn ${after.number}`}`,
+    rested && after.home && after.number === 'none',
+    `the page ${said}; after the edge pan: ${after.home ? 'the list' : `hymn ${after.number}`}`,
   );
 };
 
