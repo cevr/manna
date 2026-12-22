@@ -72,6 +72,33 @@ import {
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
 const sources = await Effect.runPromise(loadSources.pipe(Effect.provide(BunServices.layer)));
 
+/** The paragraphs the manifest counts in the works, the verses apart. */
+const paragraphsHeld = sources.manifest
+  .filter((entry) => sources.byWork.has(entry.work))
+  .reduce((sum, entry) => sum + entry.paragraphs, 0);
+
+/** Records with a text, and how many of them have had it read. */
+const watched = <Told extends { readonly text: string }>(records: ReadonlyArray<Told>) => {
+  const read = new Set<number>();
+  const seen = records.map((record, index) => ({
+    ...record,
+    get text() {
+      read.add(index);
+      return record.text;
+    },
+  }));
+  return { seen, count: () => read.size };
+};
+
+/** The sources, and how many of their paragraphs have had their text read. */
+const watchedSources = () => {
+  const works = [...sources.byWork].map(([work, all]) => ({ work, ...watched(all) }));
+  return {
+    seen: { ...sources, byWork: new Map(works.map(({ seen, work }) => [work, seen])) },
+    count: () => works.reduce((sum, { count }) => sum + count(), 0),
+  };
+};
+
 const strict = { onExcessProperty: 'error' } as const;
 const bearable = {
   period: new Set(periods.map((each) => each.id)),
@@ -159,7 +186,9 @@ describe('the witness of the sky', () => {
   });
 
   test('twelve words in a row that two quotations or an earlier work share are one speaker’s, or a reading names where they are the same', () => {
-    expect(runProblems(spoken, readings, sources, works)).toEqual([]);
+    const { seen, count } = watchedSources();
+    expect(runProblems(spoken, readings, seen, works)).toEqual([]);
+    expect(count()).toBe(paragraphsHeld);
   });
 
   test('a text a paper printed once and three writers reprint is one witness with three reprints', () => {
@@ -378,9 +407,12 @@ describe('the witness of the sky', () => {
   });
 
   test('every paragraph held that names what a difference asks and gives a figure of its kind is quoted for it, or set down as read with why it is not entered', () => {
-    expect(figureProblems(raisedFor(claims, differences, sources, nameless), unentered)).toEqual(
+    const { seen, count } = watchedSources();
+    const unnamed = watched(nameless);
+    expect(figureProblems(raisedFor(claims, differences, seen, unnamed.seen), unentered)).toEqual(
       [],
     );
+    expect([count(), unnamed.count()]).toEqual([paragraphsHeld, nameless.length]);
   });
 
   test('the paragraph before and the one after each paragraph cited are held, or kept by their id where they have no reference', () => {
