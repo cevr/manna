@@ -49,8 +49,17 @@ const bitmap = async (path: string) => {
 };
 type Bitmap = Awaited<ReturnType<typeof bitmap>>;
 
-/** The screen filmed while `act` runs and `ms` after it, as frames at 60 a second, scaled to the screen's 402 points' width; the frames' folder and video removed after reading. */
-const film = async (udid: string, name: string, act: () => Promise<unknown>, ms: number) => {
+/** The screen's width in points. */
+const WIDE = 402;
+
+/** The part `crop` (in points) of the screen filmed while `act` runs and `ms` after it, as frames at 60 a second in the screen's own pixels; the frames' folder and video removed after reading. */
+const film = async (
+  udid: string,
+  name: string,
+  crop: Rect,
+  act: () => Promise<unknown>,
+  ms: number,
+) => {
   const dir = `${Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`}/${name}-${Date.now()}`;
   await $`mkdir -p ${dir}`.quiet();
   const video = `${dir}.mp4`;
@@ -63,7 +72,8 @@ const film = async (udid: string, name: string, act: () => Promise<unknown>, ms:
   await Bun.sleep(ms);
   recorder.kill('SIGINT');
   await recorder.exited;
-  await $`ffmpeg -loglevel error -y -i ${video} -vf fps=60,scale=402:-1 ${dir}/%04d.bmp`
+  const part = [crop.width, crop.height, crop.x, crop.y].map((v) => `iw*${v}/${WIDE}`).join(':');
+  await $`ffmpeg -loglevel error -y -i ${video} -vf fps=60,crop=${part} ${dir}/%04d.bmp`
     .nothrow()
     .quiet();
   const names = (await $`ls ${dir}`.quiet()).stdout
@@ -78,17 +88,25 @@ const film = async (udid: string, name: string, act: () => Promise<unknown>, ms:
   return frames;
 };
 
-/** The widest run of ink-dark pixels in the count-in's row over `line` (its marks, 8 points wide at rest, each 6 apart), in points. */
-const markWidth = (frame: Bitmap, line: Rect, ink: Rgb) => {
+/** The count-in's row over `line`: its marks, 8 points wide at rest, each 6 apart. */
+const marksOver = (line: Rect): Rect => ({
+  x: Math.round(line.x - 6),
+  y: Math.round(line.y - 22),
+  width: 76,
+  height: 16,
+});
+
+/** The widest run of ink-dark pixels in a frame of the count-in's row, in points: read at the screen's own pixels, since at one a point a mark's edges blur and an 11-point mark reads 10. */
+const markWidth = (frame: Bitmap, row: Rect, ink: Rgb) => {
   let widest = 0;
-  for (let y = Math.round(line.y - 22); y <= Math.round(line.y - 6); y++) {
+  for (let y = 0; y < frame.height; y++) {
     let run = 0;
-    for (let x = Math.round(line.x - 6); x <= Math.round(line.x + 70); x++) {
+    for (let x = 0; x < frame.width; x++) {
       run = near(frame.at(x, y), ink, 40) ? run + 1 : 0;
       widest = Math.max(widest, run);
     }
   }
-  return widest;
+  return (widest * row.width) / frame.width;
 };
 
 const app = 'im.cvr.hymnal.one3';
@@ -241,18 +259,25 @@ const introduced = async (k: Kit) => {
   await k.pause(100);
 };
 
-/** The count-in filmed with Reduce Motion `reduced`: its newly lit mark's widest and resting widths. */
+/** The count-in filmed three times, always three, with Reduce Motion `reduced`: its marks' widest in any film and their resting width. A pulse is widest as it starts, and the simulator's recorder drops frames on a busy Mac; a mark that does not pulse is wide in no film. */
 const pulse = async (k: Kit, reduced: boolean) => {
   await $`xcrun simctl spawn ${k.udid} defaults write com.apple.Accessibility ReduceMotionEnabled -bool ${reduced}`.quiet();
-  const line = (await k.hymn(100, false)).find((n) => n.label === first100)?.rect;
-  const frames = line
-    ? await film(k.udid, `follow-countin-${reduced}`, () => k.play(100), 3500)
-    : [];
-  const widths = line ? frames.map((frame) => markWidth(frame, line, ink)) : [];
+  const films: Array<Array<number>> = [];
+  for (const n of [1, 2, 3]) {
+    const line = (await k.hymn(100, false)).find((node) => node.label === first100)?.rect;
+    if (line) {
+      const row = marksOver(line);
+      const name = `follow-countin-${reduced}-${n}`;
+      const frames = await film(k.udid, name, row, () => k.play(100), 3500);
+      films.push(frames.map((frame) => markWidth(frame, row, ink)));
+    }
+    await k.pause(100);
+  }
+  const widths = films.flat();
   const rest = widths.filter((w) => w >= 6).toSorted((a, b) => a - b)[0] ?? 0;
   const widest = Math.max(0, ...widths);
-  await k.pause(100);
-  const seen = `${frames.length} frames, mark at rest ${rest} widest ${widest} points`;
+  const each = films.map((film) => Math.max(0, ...film).toFixed(1)).join(', ');
+  const seen = `${films.map((film) => film.length).join(' + ')} frames, mark at rest ${rest.toFixed(1)} widest ${widest.toFixed(1)} points, by film ${each}`;
   if (reduced)
     k.report(
       'follow: under Reduce Motion the count-in marks light with no pulse',
