@@ -1,3 +1,5 @@
+import { Array as Arr, Option } from 'effect';
+
 import type { Sources } from '../../corpus.ts';
 import type { Work } from '../../schema.ts';
 import type { Quote, Reading } from './schema.ts';
@@ -7,21 +9,38 @@ import { witnessName } from './speakers.ts';
 /** How many words in a row, the same in two writers, are the earlier writer's words in the later one's mouth. */
 const RUN = 12;
 
-const runsOf = (text: string): ReadonlyArray<string> => {
-  const words = text
+const wordsOf = (text: string): ReadonlyArray<string> =>
+  text
     .toLowerCase()
     .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
-    .split(' ');
+    .match(/[a-z0-9]+/g) ?? [];
+
+const runsOf = (text: string): ReadonlyArray<string> => {
+  const words = wordsOf(text);
   return words
     .slice(0, Math.max(0, words.length - RUN + 1))
     .map((_, index) => words.slice(index, index + RUN).join(' '));
 };
 
+/** Reads the runs of a text that are among `wanted`. A run is joined only where its first and last words are those of a wanted one. */
+const runsAmong = (wanted: ReadonlySet<string>) => {
+  const firsts = new Set([...wanted].map((run) => run.slice(0, run.indexOf(' '))));
+  const lasts = new Set([...wanted].map((run) => run.slice(run.lastIndexOf(' ') + 1)));
+  return (text: string): ReadonlySet<string> => {
+    const words = wordsOf(text);
+    const found = new Set<string>();
+    for (const [index, last] of words.slice(RUN - 1).entries()) {
+      if (!lasts.has(last) || !firsts.has(words[index] ?? '')) continue;
+      const run = words.slice(index, index + RUN).join(' ');
+      if (wanted.has(run)) found.add(run);
+    }
+    return found;
+  };
+};
+
 /** The first run of words two texts have in common, or none. */
 const sharedRun = (left: ReadonlySet<string>, right: ReadonlyArray<string>) =>
-  right.filter((run) => left.has(run)).slice(0, 1);
+  Option.toArray(Arr.findFirst(right, (run) => left.has(run)));
 
 /**
  * What is wrong between quotations that say the same twelve words in a row: two speakers of them, where no reading
@@ -37,10 +56,21 @@ export const runProblems = (
 ): ReadonlyArray<string> => {
   const quotes = spoken.map(([id, quote]) => {
     const runs = runsOf(quote.text);
-    return { id, quote, runs, has: new Set(runs) };
+    return { id, quote, runs, has: new Set(runs), witness: witnessName(quote.by) };
   });
+  const holders = new Map<string, Array<number>>();
+  for (const [index, { has }] of quotes.entries())
+    for (const run of has) holders.set(run, [...(holders.get(run) ?? []), index]);
+  const among = runsAmong(
+    new Set([
+      ...quotes.flatMap(({ runs }) => runs),
+      ...readings.flatMap(({ says = [] }) => says.flatMap(runsOf)),
+    ]),
+  );
   const paragraphs = [...sources.byWork].flatMap(([work, all]) =>
-    all.map(({ ref, text }) => ({ work, ref, runs: new Set(runsOf(text)) })),
+    all
+      .map(({ ref, text }) => ({ work, ref, runs: among(text) }))
+      .filter(({ runs }) => runs.size > 0),
   );
   const yearOf = new Map(works.map((work) => [work.id, work.year]));
   const later = (other: string, own: string) =>
@@ -55,13 +85,13 @@ export const runProblems = (
     );
   return [
     ...quotes.flatMap((one, index) =>
-      quotes
-        .slice(index + 1)
+      [...new Set(one.runs.flatMap((run) => holders.get(run) ?? []))]
+        .filter((at) => at > index)
+        .toSorted((a, b) => a - b)
+        .flatMap((at) => quotes.slice(at, at + 1))
         .filter(
-          ({ quote }) =>
-            witnessName(quote.by) !== witnessName(one.quote.by) &&
-            !joined(quote, one.quote) &&
-            !joined(one.quote, quote),
+          ({ quote, witness }) =>
+            witness !== one.witness && !joined(quote, one.quote) && !joined(one.quote, quote),
         )
         .flatMap((other) =>
           sharedRun(one.has, other.runs).map(
