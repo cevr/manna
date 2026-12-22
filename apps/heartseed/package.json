@@ -384,6 +384,7 @@
     "test:clock-reads": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/clock-reads.test.ts",
     "test:handbook-build": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/handbook",
     "test:mirror": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./infra",
+    "test:ledger": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./tools",
     "test:slow": "bun run typecheck && bun test --pass-with-no-tests .slow.test."
   },
   "dependencies": {

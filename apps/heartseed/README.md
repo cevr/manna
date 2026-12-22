@@ -2145,7 +2145,7 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   `virtual:heartseed-licence`, a happy-dom document which prefers reduced motion,
   so the parts read the rest state without paying for animation frames;
   the motion tests turn motion on themselves, `src/test/motion.ts`);
-  `test:infra`, `test:handbook-build`, `test:icon`, `test:home-icons`, `test:home-pixels`, `test:clock-reads` and `test:mirror` run with none.
+  `test:infra`, `test:handbook-build`, `test:icon`, `test:home-icons`, `test:home-pixels`, `test:clock-reads`, `test:mirror` and `test:ledger` run with none.
   No test asks the host what time it is. A test's instant is a `Time`
   (`src/test/clock.ts`), a number the test owns from `START`
   (2026-11-10T15:00Z) and moves only by its own commands; `clockOf(time)`
@@ -3606,6 +3606,18 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     the dry run over a fake Hugging Face, a fake bucket and a temp cache)
     and `infra/models/copy.test.ts` (which job and which layers
     `--dry-run` selects, the cache passed through, and the refused flags).
+  - `test:ledger`: `tools`, with no preload: `tools/ledger-check.test.ts`
+    holds the One 3 ledger's completeness check to a small fixture app.
+    `one3-ledger.md` lists every part of this app and the unit that carries
+    it to One 3; `bun tools/ledger-check.ts` reads the sources and names
+    each control, string, state, timing, stored key and native call no row
+    cites by file and line (what it reads is shared with the hymnal's,
+    `@manna/sim/ledger`, and extended in `tools/more.ts`). It also
+    names a row taken out and a row whose cited lines read otherwise than
+    when it was last read (`tools/held.ts`; `--stamp` writes the ledger's
+    list anew once they are read). The converting units run it; it is no
+    part of the gate, since an edit that moves a cited line asks for the row
+    to be cited again.
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/heartseed` at the repository root. A new test file at the
