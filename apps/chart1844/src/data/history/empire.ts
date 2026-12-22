@@ -21,7 +21,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Temple of Janus stood in the Roman Forum; its double doors, called the gates of war, stood open in time of war and were closed in peace. They were closed in 241 BC after the First Punic War, and again in 29 BC, and Augustus records that he shut them three times. The Christian writer Orosius links one of his closings with the birth of Christ, but modern scholars almost all reject that.',
+      'The Temple of Janus stood in the Roman Forum; its double doors, called the gates of war, stood open in time of war and were closed in peace. They were closed in 241 BC after the First Punic War, and again in 29 BC, and Augustus records that he shut them three times. The Christian writer Orosius links one of his closings with the birth of Christ, but Wikipedia says that modern scholars almost all reject that.',
     references: [
       {
         title: 'Temple of Janus (Roman Forum)',
@@ -1448,7 +1448,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the second century Christians in Asia Minor kept Easter on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome kept it on a Sunday. Synods on the question met in Palestine, Pontus and Osrhoene, and in Rome and Gaul; the one in Rome, under Victor, was held in 193. The Palestinian bishops Narcissus and Theophilus wrote in favor of the Sunday, which they held to come from the apostles.',
+      'In the second century Christians in Asia Minor kept Easter on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome kept it on a Sunday. Synods on the question met in Palestine, Pontus and Osrhoene, and in Rome and Gaul; Wikipedia dates the one in Rome, under Victor, to 193. The Palestinian bishops Narcissus and Theophilus wrote in favor of the Sunday, which they held to come from the apostles.',
     references: [
       {
         title: 'Quartodecimanism',
@@ -1957,13 +1957,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 133.1',
         names: 'Gothic',
         text: 'the court of Constantinople, and machinating the ruin of the Gothic empire in Italy.” — Id., p. 326.',
-        dated: {
-          words: '326',
-          year: {
-            year: 326,
-            era: 'AD',
-          },
-        },
       },
       {
         ref: 'DAR 134.2',
@@ -2953,7 +2946,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Diocletian, emperor from 284 to 305, restored efficient government to the empire. On 23 February 303, at the urging of Galerius, he began a general persecution in which churches were destroyed and Christians who would not sacrifice were tortured and executed. Galerius ended it in the East with the edict of toleration of 311, and the Edict of Milan of 313 is the usual mark of its end. It was the last and most severe persecution of Christians in the empire.',
+      'Diocletian, emperor from 284 to 305, restored efficient government to the empire. Wikipedia dates to 23 February 303 the start of a general persecution, urged on him by Galerius, in which churches were destroyed and Christians who would not sacrifice were tortured and executed. Wikipedia has Galerius end it in the East with the edict of toleration of 311, and names the Edict of Milan of 313 as the usual mark of its end. It was the last and most severe persecution of Christians in the empire.',
     references: [
       {
         title: 'Diocletianic Persecution',
@@ -3295,7 +3288,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantine was proclaimed emperor by his army at York in 306, invaded Italy in 312 and defeated Maxentius at the Milvian Bridge; Eusebius tells that he had seen a cross of light in the heavens, above the sun. In 313 the Edict of Milan, in whose proclamation he played a large part, made Christianity lawful and ended the persecution of Christians. In 324 he defeated Licinius and became sole emperor, and wrote letters urging his subjects to become Christians. In 321 he legislated for Sunday as a day of rest for all citizens. He called the Council of Nicaea in 325, which gave the Nicene Creed, and in 330 dedicated Constantinople, the old city of Byzantium, as his new capital. He was baptized just before his death in 337.',
+      'Constantine was proclaimed emperor by his army at York in 306, invaded Italy in 312 and defeated Maxentius at the Milvian Bridge; Eusebius tells that he had seen a cross of light in the heavens, above the sun. Wikipedia dates to 313 the Edict of Milan, in whose proclamation he played a large part, which made Christianity lawful and ended the persecution of Christians. In 324 he defeated Licinius and became sole emperor, and wrote letters urging his subjects to become Christians. In 321 he legislated for Sunday as a day of rest for all citizens. He called the Council of Nicaea in 325, which gave the Nicene Creed, and in 330 dedicated Constantinople, the old city of Byzantium, as his new capital. He was baptized just before his death in 337.',
     references: [
       {
         title: 'Constantine the Great',
@@ -3495,7 +3488,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantine beat Maxentius at the Milvian Bridge on 28 October 312, and the Christian writers Eusebius and Lactantius make the battle the start of his conversion. The next year, 313, he and Licinius issued the Edict of Milan, which gave Christianity recognition and toleration in the Roman empire. He was baptized at Nicomedia when deathly ill; his victory had cleared the way for Christianity to become the leading religion of the empire. He died on 22 May 337.',
+      'Wikipedia dates the victory of Constantine over Maxentius at the Milvian Bridge to 28 October 312, and the Christian writers Eusebius and Lactantius make the battle the start of his conversion. Wikipedia dates to the next year, 313, the Edict of Milan that he and Licinius issued, which gave Christianity recognition and toleration in the Roman empire. He was baptized at Nicomedia when deathly ill; his victory had cleared the way for Christianity to become the leading religion of the empire. He died on 22 May 337.',
     references: [
       {
         title: 'Battle of the Milvian Bridge',
@@ -3547,7 +3540,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 313 Constantine and Licinius issued the Edict of Milan, which recognized and tolerated Christianity; the earlier edict of Galerius had not given Christians back their confiscated property. It allowed religious freedom more broadly within the empire. On 28 October 312 Constantine had defeated Maxentius at the Milvian Bridge.',
+      'Wikipedia dates to 313 the Edict of Milan, by which Constantine and Licinius recognized and tolerated Christianity; the earlier edict of Galerius had not given Christians back their confiscated property. It allowed religious freedom more broadly within the empire. On 28 October 312 Constantine had defeated Maxentius at the Milvian Bridge.',
     references: [
       {
         title: 'Edict of Milan',
@@ -5055,7 +5048,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantinople, once Byzantium, became the capital of the Byzantine empire in 330 under Constantine the Great. It was built over six years and consecrated on 11 May 330, and Constantine called it New Rome. In the late empire it was the largest and richest city of the eastern Mediterranean, and for nine centuries the capital of Christian civilization. Latin Crusaders sacked it in 1204, the Ottomans conquered it on 29 May 1453, and as Istanbul it was their capital until the Republic of Turkey moved the seat to Ankara in 1923.',
+      'Constantinople, once Byzantium, became the capital of the Byzantine empire in 330 under Constantine the Great. It was built over six years and consecrated on 11 May 330, and Constantine called it New Rome. In the late empire it was the largest and richest city of the eastern Mediterranean, and for nine centuries the capital of Christian civilization. Latin Crusaders sacked it in 1204, Wikipedia dates its conquest by the Ottomans to 29 May 1453, and as Istanbul it was their capital until the Republic of Turkey moved the seat to Ankara in 1923.',
     references: [
       {
         title: 'Constantinople',
@@ -5281,7 +5274,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 11 May 330 Constantine dedicated the city he had founded in 324, and it was named Constantinopolis, the city of Constantine. The new city raised the prestige of its own bishop, later the Ecumenical Patriarch, and stood beside Rome as a center of Christianity. It was the capital of the Byzantine empire from 395 to 1204 and from 1261 to 1453.',
+      'On 11 May 330 Constantine dedicated the city he had founded in 324, and it was named Constantinopolis, the city of Constantine. The new city raised the prestige of its own bishop, later the Ecumenical Patriarch, and stood beside Rome as a center of Christianity. Wikipedia counts it the capital of the Byzantine empire from 395 to 1204 and from 1261 to 1453.',
     references: [
       {
         title: 'Constantinople',
@@ -5296,7 +5289,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of The seat of empire moved to Constantinople, 330 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Haskell dates the capture of Constantinople by the Turks July 27, 1449 (SSP 176.2).',
+        reference: 'Wikipedia dates it to 29 May 1453.',
+      },
+    ],
     landmark: 'constantinople-330',
   },
   {
@@ -6491,13 +6490,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 130.1',
         names: 'Ostrogoths',
         text: 'Again he says (p. 547): “The Ostrogoths, the Burgundians, the Suevi, and the Vandals, who had listened to the eloquence of the Latin clergy',
-        dated: {
-          words: '547',
-          year: {
-            year: 547,
-            era: 'AD',
-          },
-        },
       },
       {
         ref: 'DAR 132.1',
@@ -6978,7 +6970,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Count Boniface was a Roman general and governor of the diocese of Africa, one of the rivals for power under the regent Galla Placidia. Some sources say that he invited the Vandals to Africa, though in recent years this has been doubted. The Vandals crossed over to Africa in 429, taking advantage of a struggle for power. He led his forces against Aetius at the battle of Rimini in 432, and died that year.',
+      'Count Boniface was a Roman general and governor of the diocese of Africa, one of the rivals for power under the regent Galla Placidia. Wikipedia says that some sources have him invite the Vandals to Africa, though in recent years this has been doubted. The Vandals crossed over to Africa in 429, taking advantage of a struggle for power. He led his forces against Aetius at the battle of Rimini in 432, and died that year.',
     references: [
       {
         title: 'Bonifacius',
@@ -8683,7 +8675,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Vandals were a Germanic people who crossed the Rhine into Gaul in 406, and in 429, under their king Genseric, left Spain for North Africa. By 439 they had a kingdom in Roman Africa, with Sicily, Corsica, Sardinia, Malta and the Balearic Islands, and in 455 they sacked Rome. They were Arians, and their differences with their Catholic and Donatist subjects caused constant tension. The forces of Justinian I won Africa back in the war of 533 to 534, and their king Gelimer surrendered to Belisarius.',
+      'The Vandals were a Germanic people who crossed the Rhine into Gaul in 406, and Wikipedia dates to 429 their leaving of Spain for North Africa under their king Genseric. By 439 they had a kingdom in Roman Africa, with Sicily, Corsica, Sardinia, Malta and the Balearic Islands, and in 455 they sacked Rome. They were Arians, and their differences with their Catholic and Donatist subjects caused constant tension. The forces of Justinian I won Africa back in the war of 533 to 534, and their king Gelimer surrendered to Belisarius.',
     references: [
       {
         title: 'Vandals',
@@ -10581,7 +10573,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Attila ruled the Huns from 434 or 435, together with his brother Bleda until Bleda died in 445. Twice he crossed the Danube and plundered the Balkans, though the double walls of Constantinople stopped him. In 450 he announced that he would attack the Visigoths of Toulouse; he fought at the Catalaunian Plains, and in 452 he invaded and ravaged Italy, besieged Aquileia, and met Pope Leo I, a meeting told of in legend. In 451 he crossed the Rhine and marched into Roman Gaul as far as Orléans. He died early in 453, and after a revolt led by his adviser Ardaric the Hunnic empire quickly collapsed.',
+      "By Wikipedia's dates Attila ruled the Huns from 434 or 435, together with his brother Bleda until Bleda died in 445. Twice he crossed the Danube and plundered the Balkans, though the double walls of Constantinople stopped him. In 450 he announced that he would attack the Visigoths of Toulouse; he fought at the Catalaunian Plains, and in 452 he invaded and ravaged Italy, besieged Aquileia, and met Pope Leo I, a meeting told of in legend. In 451 he crossed the Rhine and marched into Roman Gaul as far as Orléans. He died early in 453, and after a revolt led by his adviser Ardaric the Hunnic empire quickly collapsed.",
     references: [
       {
         title: 'Attila',
@@ -10886,13 +10878,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 144.1',
         names: 'pope',
         text: 'July 21, 1870, in the great Ecumenical Council assembled at Rome, it was deliberately decreed, by a vote of 538 against 2, that the pope was infallible.',
-        dated: {
-          words: '538',
-          year: {
-            year: 538,
-            era: 'AD',
-          },
-        },
       },
       {
         ref: 'DAR 153.1',
@@ -13118,7 +13103,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Justa Grata Honoria, sister of the emperor Valentinian III, was to be betrothed by force to a Roman senator. In 450 she sent her ring to Attila with a plea for help, and he asked for half of the western empire as her dowry. In 452 he invaded Italy to renew his claim to her.',
+      'Justa Grata Honoria, sister of the emperor Valentinian III, was to be betrothed by force to a Roman senator. In 450 she sent her ring to Attila with a plea for help, and he asked for half of the western empire as her dowry. Wikipedia says that in 452 he invaded Italy to renew his claim to her.',
     references: [
       {
         title: 'Justa Grata Honoria',

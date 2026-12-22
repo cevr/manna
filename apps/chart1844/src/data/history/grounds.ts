@@ -1,6 +1,6 @@
 import { Schema } from 'effect';
 
-/** The words of a page that carry a sentence of a context: the address of the reference and a short span of its text, kept as evidence and never shown or printed as ours. */
+/** The words of a page that carry a sentence of a context: the address of the reference, or `KJV` and the chapter where the ground is Scripture, and a short span of its text, kept as evidence and never shown or printed as ours. */
 export const Ground = Schema.Struct({ page: Schema.String, words: Schema.String });
 export type Ground = typeof Ground.Type;
 

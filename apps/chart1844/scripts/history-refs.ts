@@ -18,6 +18,7 @@ import { givesYear, yearsIn } from '../src/data/history/carried.ts';
 import { digestOf, GroundsFile, PagesFile, YearsFile } from '../src/data/history/grounds.ts';
 import { addressOf, ReadPages, type ReadPage } from '../src/data/history/reads.ts';
 import { history } from '../src/data/history/index.ts';
+import { isScripture } from '../src/data/history/witness.ts';
 
 /** Why the pages could not be read. */
 class RefsError extends Data.TaggedError('RefsError')<{ readonly message: string }> {}
@@ -151,7 +152,8 @@ const passages = (directory: string) =>
     const spans = Map.groupBy(
       Object.values(grounds)
         .flat()
-        .flatMap((sentence) => sentence.grounds),
+        .flatMap((sentence) => sentence.grounds)
+        .filter(({ page }) => !isScripture(page)),
       (ground) => ground.page,
     );
     const lost: Array<string> = [];

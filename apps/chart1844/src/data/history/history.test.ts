@@ -32,6 +32,7 @@ import { leftOut } from './leftout.ts';
 import { passages } from './passages.ts';
 import { addressOf, Chapters, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
+import { disputedYears, isScripture, otherEvents, saysWhose, sourceOf } from './witness.ts';
 import { HistoryRecord, Mention, Prophecy } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -553,7 +554,12 @@ describe('the records of history', () => {
 });
 
 const grounded = Object.entries(grounds).flatMap(([id, each]) =>
-  each.map(({ says, grounds: spans }) => ({ id, says, spans: spans.map(({ words }) => words) })),
+  each.map(({ says, grounds: spans }) => ({
+    id,
+    says,
+    spans: spans.map(({ words }) => words),
+    sources: spans.map(({ page }) => sourceOf(page)),
+  })),
 );
 
 const strayFragments = grounded.flatMap(({ id, says, spans }) =>
@@ -562,6 +568,56 @@ const strayFragments = grounded.flatMap(({ id, says, spans }) =>
 const listedFragments = readFragments.flatMap(({ record, clauses }) =>
   clauses.map((clause) => record + ': ' + clause),
 );
+
+const disputes = history.flatMap((record) =>
+  disputedYears(record).map((dispute) => ({ id: record.id, ...dispute })),
+);
+const isOther = (id: string, year: string, against: string) =>
+  otherEvents.some(
+    (other) =>
+      other.record === id && String(other.writer) === against && other.context.includes(year),
+  );
+
+describe('whose year a context gives', () => {
+  test("a year that differs from a writer's says that it is the reference's, or is read as the date of another event", () => {
+    expect(
+      disputes
+        .filter(({ id, year, against }) => !isOther(id, year, against))
+        .flatMap(({ id, year, against }) =>
+          (grounds[id] ?? [])
+            .filter((sentence) => givesYear(sentence.says, year) && !saysWhose(sentence, year))
+            .map(({ says }) => id + ': ' + year + ' against ' + against + ' in: ' + says),
+        ),
+    ).toEqual([]);
+  });
+
+  test('every year read as the date of another event stands beside the year it is read against, once, with its reason', () => {
+    const listed = otherEvents.flatMap(({ record, writer, context }) =>
+      context.map((year) => record + ' ' + writer + ' ' + year),
+    );
+    const found = new Set(disputes.map(({ id, year, against }) => id + ' ' + against + ' ' + year));
+    expect(listed.filter((pair) => !found.has(pair))).toEqual([]);
+    expect(new Set(listed).size).toBe(listed.length);
+    expect(otherEvents.filter(({ why }) => why.trim().length === 0)).toEqual([]);
+  });
+
+  const page = 'https://en.wikipedia.org/wiki/Fall_of_Babylon';
+  const scripture = 'KJV Daniel 5';
+  test.each([
+    ['Cyrus took Babylon in 539 BC', page, false],
+    ['Wikipedia dates the fall of Babylon to 539 BC', page, true],
+    ['Cyrus took Babylon in 539 BC, as Wikipedia has it', page, false],
+    ['Britannica dates the fall of Babylon to 539 BC', page, false],
+    ['Wikipedia dates the fall of Babylon to 539 BC', scripture, false],
+  ])('%j over %s says whose 539 is: %p', (says, page, whose) => {
+    expect(saysWhose({ says, grounds: [{ page, words: '' }] }, '539')).toBe(whose);
+  });
+});
+
+const textsOf = (page: string) => [
+  ...(pages[page] ?? []),
+  ...(kjv[sourceOf(page)] ?? []).filter(() => isScripture(page)),
+];
 
 describe('the grounds of the contexts', () => {
   test('the sentences of a record in grounds.json are its context, whole and in order', () => {
@@ -577,15 +633,15 @@ describe('the grounds of the contexts', () => {
     ).toEqual([]);
   });
 
-  test('every span stands in the text of its page, and the page is a reference of the record', () => {
+  test('every span stands in the text of its page, a reference of the record, or in a verse of its chapter of Scripture', () => {
     expect(
       history.flatMap((record) => {
         const cited = new Set(record.references.map(addressOf));
         return (grounds[record.id] ?? []).flatMap((sentence) =>
           sentence.grounds.flatMap(({ page, words }) => [
-            ...unless(cited.has(page), record.id + ': does not cite ' + page),
+            ...unless(cited.has(page) || isScripture(page), record.id + ': does not cite ' + page),
             ...unless(
-              (pages[page] ?? []).some((passage) => passage.includes(words)),
+              textsOf(page).some((passage) => passage.includes(words)),
               record.id + ': ' + page + ' does not say: ' + words,
             ),
           ]),
@@ -612,8 +668,8 @@ describe('the grounds of the contexts', () => {
 
   test('every year, number and proper name of a context stands in a span of its sentence', () => {
     expect(
-      grounded.flatMap(({ id, says, spans }) => {
-        const missing = uncarried(says, spans);
+      grounded.flatMap(({ id, says, spans, sources }) => {
+        const missing = uncarried(says, [...spans, ...sources]);
         return unless(missing.length === 0, id + ': ' + missing.join(', ') + ' in: ' + says);
       }),
     ).toEqual([]);

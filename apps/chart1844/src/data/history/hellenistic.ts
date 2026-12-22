@@ -653,7 +653,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ptolemy I Soter, son of Lagus and Arsinoe, was a Macedonian general of Alexander the Great and the founder of the Ptolemaic kingdom of Egypt. He was its king from 305 or 304 BC to his death in 282 BC, his line ruled Egypt until 30 BC, and he had the Library and the Lighthouse of Alexandria built. In the wars of the successors he gained a claim to Judea, which the Seleucid king Seleucus I disputed.',
+      "Ptolemy I Soter, son of Lagus and Arsinoe, was a Macedonian general of Alexander the Great and the founder of the Ptolemaic kingdom of Egypt. By Wikipedia's dates he was its king from 305 or 304 BC to his death in 282 BC, his line ruled Egypt until 30 BC, and he had the Library and the Lighthouse of Alexandria built. In the wars of the successors he gained a claim to Judea, which the Seleucid king Seleucus I disputed.",
     references: [
       {
         title: 'Ptolemy I Soter',
@@ -1916,7 +1916,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ptolemy V Epiphanes was still a small boy when he became king of Ptolemaic Egypt in 204 BC. He was five years old when his father and mother died, in July or August of 204 BC. Antiochus III invaded Palestine again in 200 BC and beat the Ptolemaic general Scopas decisively at Panium. In the winter of 194 to 193 BC, at sixteen, he married Cleopatra I, daughter of Antiochus, as part of the peace. The Rosetta Stone goes back to his crowning at Memphis in 196 BC, when he came of age.',
+      "Ptolemy V Epiphanes was still a small boy when he became king of Ptolemaic Egypt, by Wikipedia's dates in 204 BC. Wikipedia has his father and mother die in July or August of 204 BC, when he was five years old. Antiochus III invaded Palestine again in 200 BC and beat the Ptolemaic general Scopas decisively at Panium. In the winter of 194 to 193 BC, at sixteen, he married Cleopatra I, daughter of Antiochus, as part of the peace. The Rosetta Stone goes back to his crowning at Memphis in 196 BC, when he came of age.",
     references: [
       {
         title: 'Ptolemy V Epiphanes',
@@ -2156,7 +2156,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Antiochus IV, called Epiphanes, was the Seleucid king from 175 BC; in 168 BC he attacked Egypt a second time, and a Roman envoy, Popillius Laenas, drew a line round him in the sand, a circle he was not to leave without an answer. He outlawed Jewish rites and turned the temple in Jerusalem to a cult that took in the worship of Zeus, and the Maccabees rebelled. He died in 164 BC. Shortly before his end he is said to have attacked a temple in Persia. Scholars generally take the King of the North in the Book of Daniel to be him.',
+      'Antiochus IV, called Epiphanes, was the Seleucid king from 175 BC; in 168 BC he attacked Egypt a second time, and a Roman envoy, Popillius Laenas, drew a line round him in the sand, a circle he was not to leave without an answer. He outlawed Jewish rites and turned the temple in Jerusalem to a cult that took in the worship of Zeus, and the Maccabees rebelled. He died in 164 BC. Shortly before his end he is said to have attacked a temple in Persia. Wikipedia says that scholars generally take the King of the North in the Book of Daniel to be him.',
     references: [
       {
         title: 'Antiochus IV Epiphanes',
@@ -2578,7 +2578,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Pompey the Great, a Roman general and statesman, defeated the pirates of the Mediterranean in 67 BC, and in 64 BC, in his war with Mithridates, made the cities of Syria a Roman province. In early 63 BC he marched south from Antioch; the followers of Aristobulus would not let the Romans into Jerusalem. After he took Jerusalem he stood in the Holy of Holies, set up Hyrcanus as high priest and client ruler, and took Aristobulus to Rome a captive. In 60 BC he had joined Crassus and Caesar in the alliance called the First Triumvirate. Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.',
+      'Pompey the Great, a Roman general and statesman, defeated the pirates of the Mediterranean in 67 BC, and Wikipedia dates to 64 BC, in his war with Mithridates, his making of the cities of Syria into a Roman province. In early 63 BC he marched south from Antioch; the followers of Aristobulus would not let the Romans into Jerusalem. After he took Jerusalem he stood in the Holy of Holies, set up Hyrcanus as high priest and client ruler, and took Aristobulus to Rome a captive. In 60 BC he had joined Crassus and Caesar in the alliance called the First Triumvirate. Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.',
     references: [
       {
         title: 'Pompey',
@@ -3017,7 +3017,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Syria became a Roman province in 64 BC, when Pompey put to death the Seleucid king Antiochus XIII Asiaticus and deposed his successor. In 63 BC, asked to settle a dispute over the Hasmonean throne, Pompey besieged and took Jerusalem. Under the early empire three legions in Syria guarded the border with Parthia.',
+      'Wikipedia has Syria become a Roman province in 64 BC, when Pompey put to death the Seleucid king Antiochus XIII Asiaticus and deposed his successor. In 63 BC, asked to settle a dispute over the Hasmonean throne, Pompey besieged and took Jerusalem. Under the early empire three legions in Syria guarded the border with Parthia.',
     references: [
       {
         title: 'Roman Syria',

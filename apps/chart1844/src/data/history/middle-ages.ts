@@ -37,7 +37,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Clovis became king of the Salian Franks in 481, and later conquered the Alemanni and the Visigothic lands of Aquitania. In 486 he took the Roman province of Belgica Secunda, and in 496 the lands of the Alemanni. His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century earlier. In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul. He made Paris his capital, united the Franks under his rule, and died on 27 November 511.',
+      'Clovis became king of the Salian Franks in 481, and later conquered the Alemanni and the Visigothic lands of Aquitania. In 486 he took the Roman province of Belgica Secunda, and in 496 the lands of the Alemanni. His baptism as a Catholic is dated by tradition to December 496, but Wikipedia puts it in December 508; the Suevic king Rechiar had taken the Nicene faith half a century earlier. In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul. He made Paris his capital, united the Franks under his rule, and died on 27 November 511.',
     references: [
       {
         title: 'Clovis I',
@@ -632,7 +632,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The baptism of Clovis, king of the Franks, is dated by tradition to December 496, but is now thought to have been in December 508. Clovis took up Catholicism, when most of the Germanic tribes held to Arianism, and many of the Franks followed him. In the spring of 507 he had defeated the Visigoths under Alaric II at Vouillé, near Poitiers, and so won Gallia Aquitania. The Byzantine emperor Anastasius then made him an honorary consul and patrician. His choice of Paris as capital must also have come about 508.',
+      'The baptism of Clovis, king of the Franks, is dated by tradition to December 496, but Wikipedia puts it in December 508. Clovis took up Catholicism, when most of the Germanic tribes held to Arianism, and many of the Franks followed him. In the spring of 507 he had defeated the Visigoths under Alaric II at Vouillé, near Poitiers, and so won Gallia Aquitania. The Byzantine emperor Anastasius then made him an honorary consul and patrician. His choice of Paris as capital must also have come about 508.',
     references: [
       {
         title: 'Battle of Vouillé',
@@ -728,7 +728,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Eastern Roman monk Dionysius Exiguus devised the Anno Domini count in Rome in 525, to number the years in his Easter table. He put his own numbering in place of the years of Diocletian, because he would not keep up the memory of a persecutor of Christians. In his day a year of the Julian calendar was named by the consuls who held office in it. Bede helped to spread the count, though it was not widely used until the ninth century; the Frankish ruler Carloman called the synod known as the Concilium Germanicum in 742 or 743. Josephus puts the death of Herod in 4 or 3 BC, and some hold that Christ was born some years before the year 1.',
+      'Wikipedia has the Eastern Roman monk Dionysius Exiguus devise the Anno Domini count in Rome in 525, to number the years in his Easter table. He put his own numbering in place of the years of Diocletian, because he would not keep up the memory of a persecutor of Christians. In his day a year of the Julian calendar was named by the consuls who held office in it. Bede helped to spread the count, though it was not widely used until the ninth century; the Frankish ruler Carloman called the synod known as the Concilium Germanicum in 742 or 743. Josephus puts the death of Herod in 4 or 3 BC, and some hold that Christ was born some years before the year 1.',
     references: [
       {
         title: 'Anno Domini',
@@ -749,7 +749,12 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of The Christian era (Anno Domini), 525 AD–742 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer: 'Smith dates the framing of the era by Dionysius Exiguus A. D. 532 (DAR 201.2).',
+        reference: 'Wikipedia dates it to 525.',
+      },
+    ],
   },
   {
     id: 'justinian',
@@ -3285,7 +3290,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Phocas led the mutiny of the army in 602 and was Eastern Roman emperor until 610; he had been a centurion under the emperor Maurice. He moved the title of Universal Bishop from Constantinople to Rome, and gave the temple called the Pantheon to Pope Boniface to be made a church, consecrated on 13 May 609. He called the pope the head of all churches, which has weighed in the discussions of papal primacy and supremacy. Heraclius overthrew him. Boniface III, whom his decree so named, became pope in 607.',
+      "Phocas led the mutiny of the army in 602 and by Wikipedia's dates was Eastern Roman emperor until 610; he had been a centurion under the emperor Maurice. He moved the title of Universal Bishop from Constantinople to Rome, and gave the temple called the Pantheon to Pope Boniface to be made a church, consecrated on 13 May 609. He called the pope the head of all churches, which has weighed in the discussions of papal primacy and supremacy. Heraclius overthrew him. Wikipedia dates to 607 the election of Boniface III, whom his decree so named.",
     references: [
       {
         title: 'Phocas',
@@ -4033,7 +4038,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Islam, once called Mohammedanism in English, had its origin in Mecca about 610, when, as Muslims believe, Mohammed received his first revelation, and its scripture is the Koran. In 622 he moved to Medina, where many took up his preaching and a state of believers arose. By his death in 632 he had joined the tribes of Arabia into one religious polity. In the first centuries after him Arab dynasties carried it to North Africa and the Middle East, and later the Turks into Asia Minor and the Balkans.',
+      "Islam, once called Mohammedanism in English, had its origin in Mecca, by Wikipedia's dates about 610, when, as Muslims believe, Mohammed received his first revelation, and its scripture is the Koran. In 622 he moved to Medina, where many took up his preaching and a state of believers arose. By his death in 632 he had joined the tribes of Arabia into one religious polity. In the first centuries after him Arab dynasties carried it to North Africa and the Middle East, and later the Turks into Asia Minor and the Balkans.",
     references: [
       {
         title: 'Islam',
@@ -4237,7 +4242,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Muslims of Medina and the Quraysh of Mecca fought beside Mount Uhud, north of Medina, on 23 March 625. Abu Sufyan ibn Harb had led about 3,000 men toward Medina to avenge the defeat of the year before. The Muslim archers thought the battle won and left their places for the spoils, and the Meccans then overran the Muslim flank and rear.',
+      'Wikipedia dates to 23 March 625 the battle of the Muslims of Medina and the Quraysh of Mecca beside Mount Uhud, north of Medina. Abu Sufyan ibn Harb had led about 3,000 men toward Medina to avenge the defeat of the year before. The Muslim archers thought the battle won and left their places for the spoils, and the Meccans then overran the Muslim flank and rear.',
     references: [
       {
         title: 'Battle of Uhud',
@@ -5382,7 +5387,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'After Mohammed died in 632 the first caliph, Abu Bakr, united Arabia, and the Arab conquests began. The Arabs conquered Mesopotamia and Persia from 633 to 651 and took Syria and Egypt from the Byzantine empire; a large raid to the north ended in defeat by the Franks at Tours in 732. Their attempts on Constantinople failed: one was frustrated by a storm, and its walls withstood the siege or blockade of 670 to 677. The Abbasid caliphs made Baghdad their capital in 762, and in 1258 the Mongols under Hulagu Khan sacked it, which in effect ended their caliphate.',
+      "After Mohammed died in 632 the first caliph, Abu Bakr, united Arabia, and the Arab conquests began. The Arabs conquered Mesopotamia and Persia from 633 to 651 and took Syria and Egypt from the Byzantine empire; a large raid to the north ended in defeat by the Franks at Tours in 732. Their attempts on Constantinople failed: one was frustrated by a storm, and by Wikipedia's dates its walls withstood the siege or blockade of 670 to 677. The Abbasid caliphs made Baghdad their capital in 762, and in 1258 the Mongols under Hulagu Khan sacked it, which in effect ended their caliphate.",
     references: [
       {
         title: 'Early Muslim conquests',
@@ -5449,7 +5454,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In July or August 634, close to Bayt Jibrin, the armies of the Byzantine empire and the Rashidun caliphate fought at Ajnadayn, their first major pitched battle. Khalid ibn al-Walid had been ordered there from his war with the Sassanian empire. The caliphate then conquered most of Palestine. The battle was part of the Muslim conquest of Syria, which the Byzantines had held.',
+      'Wikipedia puts in July or August 634, close to Bayt Jibrin, the fight of the armies of the Byzantine empire and the Rashidun caliphate at Ajnadayn, their first major pitched battle. Khalid ibn al-Walid had been ordered there from his war with the Sassanian empire. The caliphate then conquered most of Palestine. The battle was part of the Muslim conquest of Syria, which the Byzantines had held.',
     references: [
       {
         title: 'Battle of Ajnadayn',
@@ -5602,7 +5607,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The army of Amr ibn al-As conquered Egypt for the Rashidun caliphate between 639 and 642; it reached Heliopolis in July 640, and ended the Roman period in Egypt. Amr set off for Alexandria in February 641. The conquest of Byzantine North Africa began in 647 and ended in 709; Carthage was taken by 698. In 711 Tariq ibn Ziyad crossed the Straits of Gibraltar, which has its name from him, against the Visigothic kingdom. A fleet sent by Constans II under Manuel took Alexandria back, but he was stopped at Nikiou in May 646.',
+      "By Wikipedia's dates the army of Amr ibn al-As conquered Egypt for the Rashidun caliphate between 639 and 642; it reached Heliopolis in July 640, and ended the Roman period in Egypt. Amr set off for Alexandria in February 641. The conquest of Byzantine North Africa began in 647 and ended in 709; Carthage was taken by 698. In 711 Tariq ibn Ziyad crossed the Straits of Gibraltar, which has its name from him, against the Visigothic kingdom. A fleet sent by Constans II under Manuel took Alexandria back, but he was stopped at Nikiou in May 646.",
     references: [
       {
         title: 'Muslim conquest of Egypt',
@@ -6156,7 +6161,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Vicarius Filii Dei, "substitute of the Son of God", is a phrase first used in the forged Donation of Constantine, of Saint Peter. The Donation is now dated to the eighth or the ninth century. In 1602 Andreas Helwig argued that as a title of the pope it adds up to 666 in Roman numerals; some later Protestants claimed that it stood on the papal tiara. Irenaeus had offered several names for the number, among them Lateinos, which he thought very probable.',
+      'Vicarius Filii Dei, "substitute of the Son of God", is a phrase first used in the forged Donation of Constantine, of Saint Peter. Wikipedia dates the Donation to the eighth or the ninth century. In 1602 Andreas Helwig argued that as a title of the pope it adds up to 666 in Roman numerals; some later Protestants claimed that it stood on the papal tiara. Irenaeus had offered several names for the number, among them Lateinos, which he thought very probable.',
     references: [
       {
         title: 'Vicarius Filii Dei',
@@ -8219,7 +8224,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ghaznavid dynasty lost its western lands to the Seljuk empire after the battle of Dandanaqan in 1040. Sultan Tughril made his campaign to Baghdad in 1055. Alp Arslan defeated the Byzantine emperor Romanos IV Diogenes at Manzikert in 1071, and after it his rule reached over much of western Asia; Suleiman-Shah, a Seljuk vassal, became sultan of Rum. Malik-Shah, the son of Alp Arslan, was sultan from 1072 to 1092.',
+      'The Ghaznavid dynasty lost its western lands to the Seljuk empire after the battle of Dandanaqan in 1040. Wikipedia dates the campaign of Sultan Tughril to Baghdad to 1055. Alp Arslan defeated the Byzantine emperor Romanos IV Diogenes at Manzikert in 1071, and after it his rule reached over much of western Asia; Suleiman-Shah, a Seljuk vassal, became sultan of Rum. Malik-Shah, the son of Alp Arslan, was sultan from 1072 to 1092.',
     references: [
       {
         title: 'Alp Arslan',
@@ -8465,7 +8470,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The founding of the Waldenses is ascribed to Peter Waldo, a wealthy merchant who gave away his property about 1173 and preached poverty as the way to perfection. He preached in Lyon from 1170. The archbishop of Lyon condemned him, and Pope Lucius III put the Waldenses under ban in 1184. In 1532 they took up the theology of the Reformation; in 1655 the Duke of Savoy tried to wipe them out in the massacre known as the Piedmont Easter. In 1848 King Charles Albert of Sardinia granted them civil rights.',
+      'Wikipedia ascribes the founding of the Waldenses to Peter Waldo, a wealthy merchant who gave away his property about 1173 and preached poverty as the way to perfection. He preached in Lyon from 1170. The archbishop of Lyon condemned him, and Pope Lucius III put the Waldenses under ban in 1184. In 1532 they took up the theology of the Reformation; in 1655 the Duke of Savoy tried to wipe them out in the massacre known as the Piedmont Easter. In 1848 King Charles Albert of Sardinia granted them civil rights.',
     references: [
       {
         title: 'Waldensians',
@@ -9255,7 +9260,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Osman I, the founder of the Ottoman empire, had a principality in Bithynia, in the north of Asia Minor, well placed to attack the Byzantine empire. Edward Gibbon and other early historians put the battle of Bapheus on 27 July 1299, from the history of George Pachymeres; the armies in fact met there, between Nicomedia and Nicaea, on 27 July 1302. His last campaign was against Bursa, which his son Orhan entered on 6 April 1326; the raids of the Ottomans also threatened Nicomedia with famine. Osman's successor Orhan made Bursa his capital, and in March 1354 the Ottomans took Gallipoli. Nicomedia, the last Byzantine outpost in the region, fell only in 1337.",
+      "Osman I, the founder of the Ottoman empire, had a principality in Bithynia, in the north of Asia Minor, well placed to attack the Byzantine empire. Wikipedia has the armies meet at Bapheus, between Nicomedia and Nicaea, on 27 July 1302; Edward Gibbon and other early historians put the battle on 27 July 1299, from the history of George Pachymeres. His last campaign was against Bursa, which his son Orhan entered on 6 April 1326; the raids of the Ottomans also threatened Nicomedia with famine. Osman's successor Orhan made Bursa his capital, and in March 1354 the Ottomans took Gallipoli. Nicomedia, the last Byzantine outpost in the region, fell only in 1337.",
     references: [
       {
         title: 'Osman I',
@@ -11678,7 +11683,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Murad II was sultan of the Ottoman empire from 1421 to 1444 and again from 1446 to 1451. He besieged Constantinople in 1422, took Thessalonica in 1430, and in 1444 won the battle of Varna against John Hunyadi. On 10 December 1446 he broke the Hexamilion, the wall across the Isthmus of Corinth, and in October 1448 he defeated Hunyadi's crusader army at Kosovo.",
+      "By Wikipedia's dates Murad II was sultan of the Ottoman empire from 1421 to 1444 and again from 1446 to 1451. He besieged Constantinople in 1422, took Thessalonica in 1430, and in 1444 won the battle of Varna against John Hunyadi. Wikipedia says that on 10 December 1446 he broke the Hexamilion, the wall across the Isthmus of Corinth, and in October 1448 he defeated Hunyadi's crusader army at Kosovo.",
     references: [
       {
         title: 'Murad II',

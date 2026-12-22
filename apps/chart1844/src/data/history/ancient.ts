@@ -204,7 +204,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Genesis names Nimrod as a mighty hunter whose kingdom took in Babel, Erech, Accad and Calneh in Shinar. Babylon first appears as a small town on a clay tablet of an Akkadian king who reigned from 2217 to 2193 BC, and Hammurabi, an Amorite, made it a major city in the eighteenth century BC. Later legend identified Nimrod with other figures, Ninus and Amraphel among them.',
+      'Genesis names Nimrod as a mighty hunter whose kingdom took in Babel, Erech, Accad and Calneh in Shinar. Wikipedia says that Babylon first appears as a small town on a clay tablet of an Akkadian king who reigned from 2217 to 2193 BC, and that Hammurabi, an Amorite, made it a major city in the eighteenth century BC. Later legend identified Nimrod with other figures, Ninus and Amraphel among them.',
     references: [
       {
         title: 'Nimrod',
@@ -287,7 +287,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Assyria was the kingdom of Upper Mesopotamia that conquered most of West Asia and by the ninth century BC was the dominant power of the Near East. Shalmaneser V was probably the king who conquered Samaria, carried its people into captivity and ended the kingdom of Israel. It was at its height under Sargon II and his son Sennacherib, who expanded the empire. After the death of Ashurbanipal it soon collapsed: Babylon revolted under Nabopolassar in 626 BC, Nineveh fell in 612 BC, and the last of the Assyrian army was crushed at Carchemish in 605 BC.',
+      "Assyria was the kingdom of Upper Mesopotamia that conquered most of West Asia and by the ninth century BC was the dominant power of the Near East. Shalmaneser V was probably the king who conquered Samaria, carried its people into captivity and ended the kingdom of Israel. It was at its height under Sargon II and his son Sennacherib, who expanded the empire. After the death of Ashurbanipal it soon collapsed: by Wikipedia's dates Babylon revolted under Nabopolassar in 626 BC, Nineveh fell in 612 BC, and the last of the Assyrian army was crushed at Carchemish in 605 BC.",
     references: [
       {
         title: 'Assyria',
@@ -1720,7 +1720,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Babylon was a city on the lower Euphrates in southern Mesopotamia, head of an old empire under Hammurabi and, from 626 to 539 BC, capital of the Neo-Babylonian or Chaldean empire. Under Nabopolassar and his son Nebuchadnezzar it fought Assyria and Assyria's ally Egypt, and Nebuchadnezzar beat Egypt at Carchemish in 605 BC. It had a temple of Marduk with a processional way, and a ziggurat called Etemenanki. Cyrus of Persia took it in 539 BC, Alexander the Great entered it in 331 BC, and Achaemenids, Seleucids, Parthians and Romans ruled it in turn.",
+      "Babylon was a city on the lower Euphrates in southern Mesopotamia, head of an old empire under Hammurabi and, by Wikipedia's dates from 626 to 539 BC, capital of the Neo-Babylonian or Chaldean empire. Under Nabopolassar and his son Nebuchadnezzar it fought Assyria and Assyria's ally Egypt, and Wikipedia dates Nebuchadnezzar's victory over Egypt at Carchemish to 605 BC. It had a temple of Marduk with a processional way, and a ziggurat called Etemenanki. Wikipedia dates its taking by Cyrus of Persia to 539 BC; Alexander the Great entered it in 331 BC, and Achaemenids, Seleucids, Parthians and Romans ruled it in turn.",
     references: [
       {
         title: 'Babylon',
@@ -1997,7 +1997,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Greek legend made Caranus, a descendant of Heracles from Argos, the first king of Macedonia. The tale says he followed goats at an oracle's command, made his capital at Edessa, following their lead, and renamed it Aegae in memory of them. Aegae, at modern Vergina, was the old capital and the burial place of the kings. Alexander the Great was proclaimed king in the palace there in 336 BC. Caranus is a mythical founder: in Herodotus the first king is Perdiccas I.",
+      "Greek legend made Caranus, a descendant of Heracles from Argos, the first king of Macedonia. The tale says he followed goats at an oracle's command, made his capital at Edessa, following their lead, and renamed it Aegae in memory of them. Aegae, at modern Vergina, was the old capital and the burial place of the kings. Alexander the Great was proclaimed king in the palace there in 336 BC. Wikipedia calls Caranus a mythical founder: in Herodotus the first king is Perdiccas I.",
     references: [
       {
         title: 'Caranus of Macedon',
@@ -5025,7 +5025,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Roman myth held that the city was founded by Romulus, a son of the war god Mars, who killed his twin brother Remus. The usual date for the founding, 753 BC, is Varro's reckoning. In fact Rome grew from several hilltop villages, which had joined together by the later eighth century BC.",
+      "Roman myth held that the city was founded by Romulus, a son of the war god Mars, who killed his twin brother Remus. The usual date for the founding, 753 BC, is Varro's reckoning. Wikipedia says that Rome grew from several hilltop villages, which had joined together by the later eighth century BC.",
     references: [
       {
         title: 'Founding of Rome',
@@ -5148,7 +5148,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Marduk-apla-iddina II, the Bible's Merodach-Baladan, was a Chaldean ruler who took Babylon from Assyrian control and reigned there from 722 to 710 BC and again from 703 to 702 BC. He sent Hezekiah a letter on hearing of his illness and recovery, as 2 Kings 20 and Isaiah 39 tell. Sargon drove him from Babylon, Sennacherib defeated him near Kish, and he fled to Elam and died in exile.",
+      "Marduk-apla-iddina II, the Bible's Merodach-Baladan, was a Chaldean ruler who took Babylon from Assyrian control and reigned there, by Wikipedia's dates from 722 to 710 BC and again from 703 to 702 BC. He sent Hezekiah a letter on hearing of his illness and recovery, as 2 Kings 20 and Isaiah 39 tell. Sargon drove him from Babylon, Sennacherib defeated him near Kish, and he fled to Elam and died in exile.",
     references: [
       {
         title: 'Marduk-apla-iddina II',
@@ -5224,7 +5224,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Sennacherib, son of Sargon II, was king of Assyria from about 705 to 681 BC, and made Nineveh his capital, with a new palace and city walls. In 701 BC he campaigned against Judah, and his own account says of Hezekiah that he shut him up in Jerusalem "like a caged bird". Babylon revolted against him in 704 or 703 BC, and in 689 BC he destroyed the city and turned water over it. One or two of his sons assassinated him in 681 BC.',
+      'Sennacherib, son of Sargon II, was king of Assyria from about 705 to 681 BC, and made Nineveh his capital, with a new palace and city walls. In 701 BC he campaigned against Judah, and his own account says of Hezekiah that he shut him up in Jerusalem "like a caged bird". Babylon revolted against him in 704 or 703 BC, and Wikipedia dates to 689 BC his destruction of the city, over which he turned water. Britannica says that one or two of his sons assassinated him in 681 BC.',
     references: [
       {
         title: 'Sennacherib',
@@ -5280,7 +5280,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nabopolassar, a Chaldean leader, was crowned king of Babylon in 626 BC and was the first king of the Neo-Babylonian empire. The Median empire under Cyaxares came into the war on his side. The Medes and Babylonians took Nineveh, the capital of Assyria, in 612 BC, and in 610 BC their joint army marched against Harran. He died in 605 BC, the year of the battle of Carchemish, and his son Nebuchadnezzar II succeeded him.',
+      'Nabopolassar, a Chaldean leader, was crowned king of Babylon in 626 BC and was the first king of the Neo-Babylonian empire. The Median empire under Cyaxares came into the war on his side. Wikipedia has the Medes and Babylonians take Nineveh, the capital of Assyria, in 612 BC, and their joint army march against Harran in 610 BC. He died in 605 BC, the year of the battle of Carchemish, and his son Nebuchadnezzar II succeeded him.',
     references: [
       {
         title: 'Nabopolassar',
@@ -5295,7 +5295,13 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Nabopolassar, 626 BC–605 BC.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Smith dates the conquest of Nineveh by Cyaxeres and Nabopolassar about B. C. 625 (DAR 44.1).',
+        reference: 'Wikipedia dates it to 612 BC.',
+      },
+    ],
   },
   {
     id: 'cyaxares',
@@ -5328,7 +5334,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Cyaxares, king of the Medes, reorganized their army for war with Assyria. In 612 BC the Median and Babylonian armies together took and sacked the Assyrian capital, Nineveh, after a siege of three months. When the land of Assyria was divided, Media took Assyria itself with Harran, and Babylonia the rest. He fought a war of five years with Lydia, in which an eclipse of the sun came during a battle in 585 BC; the two countries then accepted the Halys river as their border. The Greek writer Xenophon also describes a Cyaxares II, son of Astyages, whom some writers have equated with Darius the Mede.',
+      'Cyaxares, king of the Medes, reorganized their army for war with Assyria. Wikipedia dates to 612 BC the siege of three months in which the Median and Babylonian armies together took and sacked the Assyrian capital, Nineveh. When the land of Assyria was divided, Media took Assyria itself with Harran, and Babylonia the rest. He fought a war of five years with Lydia, in which Wikipedia puts an eclipse of the sun during a battle in 585 BC; the two countries then accepted the Halys river as their border. The Greek writer Xenophon also describes a Cyaxares II, son of Astyages, whom some writers have equated with Darius the Mede.',
     references: [
       {
         title: 'Cyaxares',
@@ -5350,6 +5356,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     differs: [
+      {
+        pioneer:
+          'Smith dates the conquest of Nineveh by Cyaxeres and Nabopolassar about B. C. 625 (DAR 44.1).',
+        reference: 'Wikipedia dates it to 612 BC.',
+      },
       {
         pioneer:
           'Smith gives the name Cyaxeres also to the king of the Medes who made war on Babylon with his nephew Cyrus, “who is called ‘Darius’ in Daniel 5:31” (DAR 48.3).',
@@ -5378,7 +5389,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nineveh, on the east bank of the Tigris, was the capital and largest city of the Neo-Assyrian empire. In 612 BC the Babylonians joined the Medes under King Cyaxares, encamped with them against Nineveh and destroyed it. The Assyrian empire came to its end by 605 BC, and the Medes and Babylonians divided its possessions. The prophet Nahum had foretold the ruin of Nineveh.',
+      'Nineveh, on the east bank of the Tigris, was the capital and largest city of the Neo-Assyrian empire. Wikipedia dates the fall to 612 BC, when the Babylonians joined the Medes under King Cyaxares, encamped with them against Nineveh and destroyed it. Wikipedia has the Assyrian empire come to its end by 605 BC, and the Medes and Babylonians divide its possessions. The prophet Nahum had foretold the ruin of Nineveh.',
     references: [
       {
         title: 'Battle of Nineveh (612 BC)',
@@ -5393,7 +5404,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Nineveh falls, 612 BC.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Smith dates the conquest of Nineveh and the end of the Assyrian empire about B. C. 625 (DAR 44.1).',
+        reference:
+          'Wikipedia dates the fall of Nineveh to 612 BC, and the end of the Assyrian empire by 605 BC.',
+      },
+    ],
   },
   {
     id: 'necho',
@@ -6049,7 +6067,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nebuchadnezzar II, son of Nabopolassar, was the second king of the Neo-Babylonian empire, from 605 to 562 BC, and is often reckoned its greatest. In 605 BC he crushed an Egyptian army at Carchemish; he took Jerusalem in 597 and destroyed the kingdom of Judah in 587 BC. He rebuilt and enlarged Babylon, restored the Ishtar Gate, and tells in his building inscriptions of work on many temples. He reigned 43 years, longer than any other king of his dynasty.',
+      "Nebuchadnezzar II, son of Nabopolassar, was the second king of the Neo-Babylonian empire, by Wikipedia's dates from 605 to 562 BC, and is often reckoned its greatest. Wikipedia dates his crushing of an Egyptian army at Carchemish to 605 BC, his taking of Jerusalem to 597 and his destruction of the kingdom of Judah to 587 BC. He rebuilt and enlarged Babylon, restored the Ishtar Gate, and tells in his building inscriptions of work on many temples. He reigned 43 years, longer than any other king of his dynasty.",
     references: [
       {
         title: 'Nebuchadnezzar II',
@@ -6371,7 +6389,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'After Babylon beat Egypt at Carchemish in 605 BC, Nebuchadnezzar II besieged Jerusalem, and Jehoiakim of Judah changed sides and became his vassal for three years. Nebuchadnezzar took vessels from the temple and hostages of the royal family and the nobility, and in the Book of Daniel, Daniel is one of them. Jehoiakim held to Babylon until its invasion of Egypt failed in 601 BC. Jerusalem fell to him again on 16 March 597 BC, in the course of the revolts of Judah against Babylon, which are dated from 601 to 586 BC.',
+      "Daniel 1 has Nebuchadnezzar come against Jerusalem in the third year of Jehoiakim; Wikipedia has him besiege it after Babylon beat Egypt at Carchemish in 605 BC, when Jehoiakim changed sides and became his vassal for three years. Nebuchadnezzar took vessels from the temple and hostages of the royal family and the nobility, and Daniel 1 names Daniel among them. By Wikipedia's account Jehoiakim held to Babylon until its invasion of Egypt failed in 601 BC. Wikipedia dates his next taking of Jerusalem to 16 March 597 BC, in the course of the revolts of Judah against Babylon, which are dated from 601 to 586 BC.",
     references: [
       {
         title: 'Jehoiakim',
@@ -6438,7 +6456,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nebuchadnezzar II besieged Jerusalem in 597 BC, after King Jehoiakim had stopped paying him tribute and leaned to Egypt. Jehoiakim is thought to have died during the siege, and his young son Jeconiah succeeded him. The Nebuchadnezzar Chronicle has the city taken on the second of Adar, 16 March; the king, his court and craftsmen were deported to Babylon, and his uncle Zedekiah was made vassal king of Judah.',
+      'Wikipedia dates to 597 BC the siege of Jerusalem by Nebuchadnezzar II, after King Jehoiakim had stopped paying him tribute and leaned to Egypt. It says that Jehoiakim is thought to have died during the siege, and his young son Jeconiah succeeded him. The Nebuchadnezzar Chronicle has the city taken on the second of Adar, 16 March; the king, his court and craftsmen were deported to Babylon, and his uncle Zedekiah was made vassal king of Judah.',
     references: [
       {
         title: 'Siege of Jerusalem (597 BC)',
@@ -6532,7 +6550,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Zedekiah, encouraged by Egypt, revolted, and Nebuchadnezzar began a siege of Jerusalem in January 589 BC. The city fell in 587 or 586 BC; the Babylonians burned it, pulled down its wall and razed Solomon's Temple. Judah became the province of Yehud, with a Judean, Gedaliah, as its governor.",
+      "Zedekiah, encouraged by Egypt, revolted, and Wikipedia has Nebuchadnezzar begin a siege of Jerusalem in January 589 BC. Wikipedia puts the fall of the city in 587 or 586 BC; the Babylonians burned it, pulled down its wall and razed Solomon's Temple. Judah became the province of Yehud, with a Judean, Gedaliah, as its governor.",
     references: [
       {
         title: 'Siege of Jerusalem (587 BC)',
@@ -7182,7 +7200,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Cyrus II, called the Great, founded the Achaemenid empire, and in 550 BC rose against his Median overlord Astyages. He defeated Croesus of Lydia, by the usual date in 546 BC, and conquered Babylon in 539 BC; his empire was the largest the world had seen. In Ezra 1 he frees the Jewish captives in Babylonia and lets them return to their homeland. He died about December 530 BC, it is said in battle with the Massagetae on an expedition into Central Asia, and his son Cambyses II became king.',
+      'Cyrus II, called the Great, founded the Achaemenid empire, and in 550 BC rose against his Median overlord Astyages. He defeated Croesus of Lydia, by the usual date in 546 BC, and Wikipedia dates his conquest of Babylon to 539 BC; his empire was the largest the world had seen. In Ezra 1 he frees the Jewish captives in Babylonia and lets them return to their homeland. He died about December 530 BC, it is said in battle with the Massagetae on an expedition into Central Asia, and his son Cambyses II became king.',
     references: [
       {
         title: 'Cyrus the Great',
@@ -7256,7 +7274,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nabonidus was the last king of the Neo-Babylonian empire, from 556 BC until Babylon fell to Cyrus the Great. He worked to raise the moon god Sin above Marduk, and lived for years in exile at Tayma in Arabia while his son Belshazzar ruled Babylon as regent. Labynetus, a name in Herodotus, is what ancient Greek sources call him. In 539 BC Cyrus won the battle of Opis and the Persians entered Babylon without a fight; several sources say Nabonidus was captured but spared.',
+      "Nabonidus was the last king of the Neo-Babylonian empire, by Wikipedia's dates from 556 BC until Babylon fell to Cyrus the Great. He worked to raise the moon god Sin above Marduk, and lived for years in exile at Tayma in Arabia while his son Belshazzar ruled Babylon as regent. Labynetus, a name in Herodotus, is what ancient Greek sources call him. Wikipedia says that in 539 BC Cyrus won the battle of Opis and the Persians entered Babylon without a fight; several sources say Nabonidus was captured but spared.",
     references: [
       {
         title: 'Nabonidus',
@@ -7487,7 +7505,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Belshazzar was the son and crown prince of Nabonidus, the last king of the Neo-Babylonian empire. Nabonidus stayed at Tayma for about a decade, and the Verse Account tells that Belshazzar was entrusted with the army at home. The Nabonidus cylinders from Ur, whose reading was announced in 1854, name a son called Belshazzar, whom the Book of Daniel also names. His end is not known, but he is often thought to have been killed when Babylon fell in October 539 BC.',
+      'Belshazzar was the son of Nabonidus, the last king of the Neo-Babylonian empire; Daniel 5 calls him the king of the Chaldeans, and Wikipedia the crown prince. Nabonidus stayed at Tayma for about a decade, and the Verse Account tells that Belshazzar was entrusted with the army at home. The Nabonidus cylinders from Ur, whose reading was announced in 1854, name a son called Belshazzar, whom the Book of Daniel also names. Daniel 5 says that he was slain in the night of his great feast, and that Darius the Median took the kingdom; Wikipedia says that his fate is not known, but that he is often thought to have been killed when Babylon fell in October 539 BC.',
     references: [
       {
         title: 'Belshazzar',
@@ -7502,7 +7520,14 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Belshazzar, c. 553 BC–539 BC.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Daniel 5:30 has Belshazzar slain in the night of the feast, and Smith tells it so.',
+        reference:
+          'Wikipedia says that his fate is not known, though he is often thought to have been killed when Babylon fell.',
+      },
+    ],
   },
   {
     id: 'abradates',
@@ -7532,7 +7557,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In Xenophon's Cyropaedia, Abradates is a king of Susa, whose wife Panthea was taken when Cyrus captured the Assyrian camp. He fell in battle against the army of Croesus during the conquest of Lydia, and Panthea killed herself. He is probably a figure of fiction; the worth of the Cyropaedia as history is debated.",
+      "In Xenophon's Cyropaedia, Abradates is a king of Susa, whose wife Panthea was taken when Cyrus captured the Assyrian camp. He fell in battle against the army of Croesus during the conquest of Lydia, and Panthea killed herself. Wikipedia calls him probably a figure of fiction; the worth of the Cyropaedia as history is debated.",
     references: [
       {
         title: 'Abradatas',
@@ -7825,13 +7850,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 223.2',
         names: 'Persian',
         text: 'fullest extent it was ever possessed by any of the Persian kings.” — Prideaux, Vol. I, p. 378.',
-        dated: {
-          words: '378',
-          year: {
-            year: 378,
-            era: 'BC',
-          },
-        },
         cites: 'Prideaux, Vol. I, p',
       },
       {
@@ -8528,7 +8546,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Late in 539 BC the Persian army under Cyrus won the battle of Opis and entered Babylon. The Persians entered the city on 12 October, and with its fall the Neo-Babylonian empire was conquered. Herodotus tells that the Persians turned the Euphrates aside and came in along the riverbed; he, Xenophon and Daniel 5 all say the city was keeping a festival that night. The Nabonidus Chronicle and the Cyrus Cylinder, which also tell of the city's capture, were written after the Persian victory. Babylon then became a part of the Achaemenid empire.",
+      "Wikipedia puts late in 539 BC the victory of the Persian army under Cyrus at Opis and its entry into Babylon. The Persians entered the city on 12 October, and with its fall the Neo-Babylonian empire was conquered. Herodotus tells that the Persians turned the Euphrates aside and came in along the riverbed; he, Xenophon and Daniel 5 all say the city was keeping a festival that night. The Nabonidus Chronicle and the Cyrus Cylinder, which also tell of the city's capture, were written after the Persian victory. Babylon then became a part of the Achaemenid empire.",
     references: [
       {
         title: 'Fall of Babylon',
@@ -8709,7 +8727,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Daniel names Darius the Mede as the king of Babylon after Belshazzar. History knows no such king: some have thought of Gubaru, the regent Cyrus installed in Babylon, some of Cyrus himself, and some of Cyaxares II, a Median king in Xenophon. Rowley's study of 1935 concluded that he could not be identified with any known king.",
+      "Daniel 5 says that Darius the Mede took the kingdom when Belshazzar was slain, and Daniel 9 that he was made king over the realm of the Chaldeans. Wikipedia says that no such Darius is known to history: some have thought of Gubaru, the regent Cyrus installed in Babylon, some of Cyrus himself, and some of Cyaxares II, a Median king in Xenophon. Rowley's study of 1935 concluded that he could not be identified with any known king.",
     references: [
       {
         title: 'Darius the Mede',
@@ -8946,7 +8964,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Darius I, called the Great, son of Hystaspes, was king of the Achaemenid empire from 522 BC until his death in 486 BC. He tells how he won the throne in his great inscription on the rock at Behistun. The temple at Jerusalem was finished in the month Adar of the sixth year of his reign. He had a canal built that joined the Nile to the Red Sea, and began building works in Susa, Egypt and Persepolis. The Athenians defeated his army at Marathon in 490 BC.',
+      "Darius I, called the Great, son of Hystaspes, was king of the Achaemenid empire, by Wikipedia's dates from 522 BC until his death in 486 BC. He tells how he won the throne in his great inscription on the rock at Behistun. The temple at Jerusalem was finished in the month Adar of the sixth year of his reign. He had a canal built that joined the Nile to the Red Sea, and began building works in Susa, Egypt and Persepolis. The Athenians defeated his army at Marathon in 490 BC.",
     references: [
       {
         title: 'Darius the Great',
@@ -9465,7 +9483,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Artaxerxes I, called Longimanus (long-handed), was a son of Xerxes I, who was murdered in 465 BC, and reigned until 424 BC. He faced a revolt in Egypt led by Inaros II, and later sources tell of a Peace of Callias with Athens in 449 BC, though its existence is disputed. By the common reading he is the king who sent Ezra to Jerusalem in his seventh year, about 457 BC, and Nehemiah in his twentieth, 444 BC, to rebuild its walls. It is still asked whether the mission of Ezra was in 458 or in 397.',
+      'Artaxerxes I, called Longimanus (long-handed), was a son of Xerxes I, who was murdered in 465 BC, and reigned until 424 BC. He faced a revolt in Egypt led by Inaros II, and later sources tell of a Peace of Callias with Athens in 449 BC, though its existence is disputed. By the common reading he is the king who sent Ezra to Jerusalem in his seventh year, about 457 BC, and Nehemiah in his twentieth, 444 BC, to rebuild its walls. Wikipedia says that it is not known whether the mission of Ezra was in 458 or in 397.',
     references: [
       {
         title: 'Artaxerxes I',
@@ -9792,7 +9810,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the seventh year of Artaxerxes I, about 457 BC, the king sent Ezra, a priest and scribe, from Babylon to Jerusalem to teach the laws of God, with a letter of decree, given in Ezra 7, that gave him charge of church and civil matters for the Jews. Some modern scholars leave it open whether that was 458 or 397 BC. The text does not say whether the king is Artaxerxes I or Artaxerxes II; most scholars hold for the first. In his twentieth year, 444 BC, he sent Nehemiah to be governor and to rebuild the walls.',
+      'In the seventh year of Artaxerxes I, about 457 BC, the king sent Ezra, a priest and scribe, from Babylon to Jerusalem to teach the laws of God, with a letter of decree, given in Ezra 7, that gave him charge of church and civil matters for the Jews. Wikipedia leaves it open whether that was 458 or 397 BC. It adds that the text does not say whether the king is Artaxerxes I or Artaxerxes II; most scholars hold for the first. In his twentieth year, 444 BC, he sent Nehemiah to be governor and to rebuild the walls.',
     references: [
       {
         title: 'Ezra',
@@ -10521,7 +10539,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Alexander III of Macedon, called the Great, was king from 336 BC, after his father Philip II. He came to the throne at twenty, when his father was murdered. He beat the Persians at the Granicus in 334 BC, at Issus in 333 and at Gaugamela in 331, and marched as far as the Indus. He captured Babylon and hurried on to Persepolis for its treasury. In Egypt he founded Alexandria, the first of many cities that bore his name. He founded Greek colonies and spread Greek culture through the ancient world as far as India. He died in Babylon in June 323 BC, at the age of 32.',
+      "Alexander III of Macedon, called the Great, was by Wikipedia's dates king from 336 BC, after his father Philip II. He came to the throne at twenty, when his father was murdered. He beat the Persians at the Granicus in 334 BC, at Issus in 333 and at Gaugamela in 331, and marched as far as the Indus. He captured Babylon and hurried on to Persepolis for its treasury. In Egypt he founded Alexandria, the first of many cities that bore his name. He founded Greek colonies and spread Greek culture through the ancient world as far as India. He died in Babylon in June 323 BC, at the age of 32.",
     references: [
       {
         title: 'Alexander the Great',

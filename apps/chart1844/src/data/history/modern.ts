@@ -1936,7 +1936,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The British and Foreign Bible Society goes back to 1804, when a group of Christians sought to supply cheap Bibles in Welsh, and the American Bible Society was founded in 1816. By 1972 the British society had published the Bible, or parts of it, in 1,431 languages. In the First World War it gave out more than nine million copies of Scripture in over 80 languages.',
+      'Wikipedia dates the British and Foreign Bible Society back to 1804, when a group of Christians sought to supply cheap Bibles in Welsh, and the founding of the American Bible Society to 1816. By 1972 the British society had published the Bible, or parts of it, in 1,431 languages. In the First World War it gave out more than nine million copies of Scripture in over 80 languages.',
     references: [
       {
         title: 'British and Foreign Bible Society',
@@ -2967,7 +2967,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Mehemet Ali, an Ottoman viceroy whose power rested on his Albanian troops, was in fact the ruler of Egypt from 1805 to 1848. In October 1831 his army under Ibrahim Pasha invaded Syria. At Konya, on 21 December 1832, Ibrahim beat the Ottoman army under the Grand Vizier. In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib. On 15 July 1840 Britain, with Austria, Prussia and Russia, offered him the hereditary rule of Egypt within the Ottoman empire if he withdrew from Syria. That war is dated from 1839 to 1841.',
+      'Mehemet Ali, an Ottoman viceroy whose power rested on his Albanian troops, was in fact the ruler of Egypt from 1805 to 1848. In October 1831 his army under Ibrahim Pasha invaded Syria. At Konya, on 21 December 1832, Ibrahim beat the Ottoman army under the Grand Vizier. In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib. On 15 July 1840 Britain, with Austria, Prussia and Russia, offered him the hereditary rule of Egypt within the Ottoman empire if he withdrew from Syria. Wikipedia dates that war from 1839 to 1841.',
     references: [
       {
         title: 'Muhammad Ali of Egypt',
@@ -6993,7 +6993,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 1882 Britain invaded Egypt after an army officer, Ahmed Urabi, had mutinied against the khedive Tewfik. The British took full control of the country, and Urabi was tried and sent into exile. In name Egypt remained part of the Ottoman empire.',
+      'Wikipedia dates to 1882 the British invasion of Egypt, after an army officer, Ahmed Urabi, had mutinied against the khedive Tewfik. The British took full control of the country, and Urabi was tried and sent into exile. In name Egypt remained part of the Ottoman empire.',
     references: [
       {
         title: 'Anglo-Egyptian War',

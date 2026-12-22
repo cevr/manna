@@ -2487,7 +2487,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Peter I became tsar of Russia in 1682, at first together with his half-brother Ivan V, who died in 1696, and was the first emperor of Russia from 1721 to his death in 1725. In 1689 he took power from his half-sister Sophia. After his victory over Sweden in the Great Northern War Russia took much of the eastern Baltic coast, and he had the Russian Navy founded. He set out to capture the Ottoman fortress of Azov, and his visits to the West persuaded him that its customs were in several ways better than Russia's. On the Neva he founded Saint Petersburg. The Will of Peter the Great was forged in Paris at Napoleon's command when he invaded Russia in 1812. It claims to hold a plan to subdue Europe. By it Russia was to rule the world through the conquest of Constantinople, Afghanistan and India.",
+      "By Wikipedia's dates Peter I became tsar of Russia in 1682, at first together with his half-brother Ivan V, who died in 1696, and was the first emperor of Russia from 1721 to his death in 1725. Wikipedia has him take power from his half-sister Sophia in 1689. After his victory over Sweden in the Great Northern War Russia took much of the eastern Baltic coast, and he had the Russian Navy founded. He set out to capture the Ottoman fortress of Azov, and his visits to the West persuaded him that its customs were in several ways better than Russia's. On the Neva he founded Saint Petersburg. Wikipedia says that the Will of Peter the Great was forged in Paris at Napoleon's command when he invaded Russia in 1812. The forged will claims to hold a plan to subdue Europe. By it Russia was to rule the world through the conquest of Constantinople, Afghanistan and India.",
     references: [
       {
         title: 'Peter the Great',
@@ -4111,7 +4111,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On 19 May 1780 the daytime sky darkened over New England and parts of eastern Canada, so that candles were needed from noon on; fowls went to their roosts, and at night the moon was seen to be red. In Connecticut Abraham Davenport, a member of the governor's council, stood against adjournment when his colleagues feared that it was the Day of Judgment, and John Greenleaf Whittier later wrote a poem on it. The darkness is now put down to smoke from forest fires, thick fog and cloud, and tree rings show a fire in Ontario in 1780.",
+      "On 19 May 1780 the daytime sky darkened over New England and parts of eastern Canada, so that candles were needed from noon on; fowls went to their roosts, and at night the moon was seen to be red. In Connecticut Abraham Davenport, a member of the governor's council, stood against adjournment when his colleagues feared that it was the Day of Judgment, and John Greenleaf Whittier later wrote a poem on it. Wikipedia says that the darkness is now put down to smoke from forest fires, thick fog and cloud, and that tree rings show a fire in Ontario in 1780.",
     references: [
       {
         title: "New England's Dark Day",
