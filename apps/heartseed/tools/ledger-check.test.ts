@@ -6,7 +6,9 @@
  * adds to the shared one is found with its file and line, a test's rig, a Swift
  * package file and a log line are not, the fixture ledger covers every item,
  * a row taken out names itself and what it covered, a row whose cited line
- * reads otherwise names itself, and a control added to a source names itself.
+ * reads otherwise names itself, a row whose cited line is not there is red and
+ * no stamp takes it, a stamp says what it wrote, and a control added to a
+ * source names itself.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +16,7 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
 
 import { check, extract, sources } from './ledger-check.ts';
-import { stamped } from './held.ts';
+import { stamp, stamped } from './held.ts';
 import { extractAll } from './more.ts';
 
 const root = join(import.meta.dir, 'fixtures', 'ledger-check');
@@ -185,6 +187,54 @@ describe('ledger-check', () => {
   test('a stamp writes the list the ledger holds, and mends a stale one in place', () => {
     expect(stamped(root, ledger)).toBe(ledger);
     expect(stamped(root, ledger.replace(/A4 [0-9a-f]{8}/, 'A4 00000000'))).toBe(ledger);
+  });
+
+  const cited = (from: string, to: string) => {
+    const moved = ledger.replace(from, to);
+    expect(moved).not.toBe(ledger);
+    return moved;
+  };
+  const gone = [
+    [
+      'a file that is not there',
+      cited('`src/word.tsx:11-12`', '`src/gone.tsx:11-12`'),
+      'absent A2 cites src/gone.tsx:11-12, which is not there',
+    ],
+    [
+      'a line past the file’s end',
+      cited('`src/word.tsx:30` ', '`src/word.tsx:36` '),
+      'absent A4 cites src/word.tsx:36, which is not there',
+    ],
+    [
+      'a range that runs past the file’s end',
+      cited('`src/word.tsx:30` ', '`src/word.tsx:30-36` '),
+      'absent A4 cites src/word.tsx:30-36, which is not there',
+    ],
+    ['no line at all', cited('`src/word.tsx:30` ', 'the word        '), 'absent A4 cites no line'],
+  ] as const;
+
+  test.each(gone)('a row that cites %s is red, whatever its digest', (_, moved, line) => {
+    const blank = moved.replace(/A(\d) [0-9a-f]{8}/g, 'A$1 00000000');
+    expect(check(root, moved).lines).toContain(line);
+    expect(check(root, blank).lines).toContain(line);
+  });
+
+  test.each(gone)('a stamp refuses a row that cites %s, and writes nothing', (_, moved, line) => {
+    expect(stamp(root, moved)).toEqual({ ledger: moved, stamped: [], refused: [line] });
+  });
+
+  test('a stamp says each row whose digest it changed, wrote first or dropped', () => {
+    const row = ledger.split('\n').find((line) => line.startsWith('| A4 ')) ?? '';
+    const added = row.replace('A4', 'A5');
+    const digest = /A4 ([0-9a-f]{8})/.exec(ledger)?.[1] ?? '';
+    expect(stamp(root, ledger)).toEqual({ ledger, stamped: [], refused: [] });
+    expect(
+      stamp(root, ledger.replace(row, added).replace(/A2 [0-9a-f]{8}/, 'A2 00000000')).stamped,
+    ).toEqual([
+      expect.stringMatching(/^stamped A2 from 00000000 to [0-9a-f]{8}$/),
+      `stamped A5 to ${digest}`,
+      `stamped A4 off the list, which was ${digest}`,
+    ]);
   });
 
   test('a control added to a source is an item of its own', () => {

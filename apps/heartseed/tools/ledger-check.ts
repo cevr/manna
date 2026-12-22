@@ -15,15 +15,16 @@
  *
  * Beside them, `./held.ts` compares the ledger's own list of its rows with
  * the rows it has and the lines they cite, so a row taken out is named even
- * when other rows cite all it cited, and a cited line that reads otherwise
- * names its row. `leftover` is what the ended move to another framework left:
+ * when other rows cite all it cited, a cited line that reads otherwise names
+ * its row, and a row that cites a line that is not there is red. `leftover` is what the ended move to another framework left:
  * each file under `exact/`, each `scripts/exact-*` file, each line of
  * `package.json` naming `exact/`, and each line of a source or of `vite/**`
  * naming that port.
  *
  * `bun tools/ledger-check.ts [<ledger>] [--stamp]` from `apps/heartseed`; the
  * ledger defaults to `one3-ledger.md`, and `--stamp` writes its `Rows held`
- * anew, then checks. It prints each item no row covers as
+ * anew, prints each row whose digest that changed, then checks; it writes
+ * nothing while a row cites a line that is not there. The check prints each item no row covers as
  * `uncovered <class> <file>:<line> <text>`, and each "Not a behaviour"
  * entry with no reason as `unreasoned <entry>`. A line added above a cited
  * one moves it, so a change to a v2 source moves its citations too.
@@ -34,7 +35,7 @@ import { join } from 'node:path';
 
 import { type Item, type Report, readLedger, report, squeeze, uncovered } from '@manna/sim/ledger';
 
-import { stamped, unheld } from './held.ts';
+import { stamp, unheld } from './held.ts';
 import { extractAll } from './more.ts';
 
 const LEFTOVER = /\bExact\b/;
@@ -108,8 +109,12 @@ if (import.meta.main) {
   const asked = process.argv.slice(2);
   const ledgerPath =
     asked.find((argument) => !argument.startsWith('--')) ?? join(root, 'one3-ledger.md');
-  if (asked.includes('--stamp'))
-    writeFileSync(ledgerPath, stamped(root, readFileSync(ledgerPath, 'utf8')));
+  if (asked.includes('--stamp')) {
+    const made = stamp(root, readFileSync(ledgerPath, 'utf8'));
+    for (const line of made.stamped) console.log(line);
+    if (made.refused.length > 0) console.log('ledger-check: no stamp, the ledger is as it was');
+    else writeFileSync(ledgerPath, made.ledger);
+  }
   const result = check(root, readFileSync(ledgerPath, 'utf8'));
   for (const line of result.lines) console.log(line);
   console.log(

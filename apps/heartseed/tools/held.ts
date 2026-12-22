@@ -9,16 +9,20 @@
  * other than when it was last read is `changed`: a value in a style, a
  * keyframe's number, a word, a flag, anything on those lines. The digest
  * takes each line without its indent, so a line that only moved, cited where
- * it stands now, reads the same.
+ * it stands now, reads the same. A row that cites no line, or a line that is
+ * not there, is `absent`, whatever its digest: with nothing to read, a digest
+ * would hold nothing.
  *
- * `stamped` writes the section anew over the rows as they are; it is for the
- * one who has just read each row `changed` names against its lines.
+ * `stamp` writes the section anew over the rows as they are; it is for the
+ * one who has just read each row `changed` names against its lines. It says
+ * each row whose digest it wrote other than it was, and writes nothing while a
+ * row is `absent`.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { cites } from '@manna/sim/ledger';
+import { type Cite, cites } from '@manna/sim/ledger';
 
 const HEADING = '## Rows held';
 const ROW = /^\| *([A-Z]\d+[a-z]?) *\|/;
@@ -27,6 +31,7 @@ const ENTRY = /\b([A-Z]\d+[a-z]?) ([0-9a-f]{8})\b/g;
 interface Row {
   readonly id: string;
   readonly digest: string;
+  readonly absent: ReadonlyArray<string>;
 }
 
 const linesOf = (root: string) => {
@@ -35,7 +40,8 @@ const linesOf = (root: string) => {
     const known = read.get(file);
     if (known !== undefined) return known;
     const path = join(root, file);
-    const lines = (existsSync(path) && readFileSync(path, 'utf8').split('\n')) || [];
+    const lines =
+      (existsSync(path) && readFileSync(path, 'utf8').replace(/\n$/, '').split('\n')) || [];
     read.set(file, lines);
     return lines;
   };
@@ -49,12 +55,29 @@ const digest = (cell: string, lines: (file: string) => ReadonlyArray<string>): s
   return Bun.hash.crc32(text).toString(16).padStart(8, '0');
 };
 
+const spanOf = (cite: Cite): string => {
+  if (cite.to === cite.from) return `${cite.path}:${cite.from}`;
+  return `${cite.path}:${cite.from}-${cite.to}`;
+};
+
+const absentIn = (
+  cell: string,
+  lines: (file: string) => ReadonlyArray<string>,
+): ReadonlyArray<string> => {
+  const all = cites(cell);
+  if (all.length === 0) return ['cites no line'];
+  return all
+    .filter((cite) => cite.from < 1 || cite.to < cite.from || cite.to > lines(cite.path).length)
+    .map((cite) => `cites ${spanOf(cite)}, which is not there`);
+};
+
 const rowsOf = (root: string, ledger: string): ReadonlyArray<Row> => {
   const lines = linesOf(root);
   return ledger.split('\n').flatMap((line) => {
     const id = ROW.exec(line)?.[1];
     if (id === undefined) return [];
-    return [{ id, digest: digest(line.split('|')[3] ?? '', lines) }];
+    const cell = line.split('|')[3] ?? '';
+    return [{ id, digest: digest(cell, lines), absent: absentIn(cell, lines) }];
   });
 };
 
@@ -65,12 +88,19 @@ const sectionOf = (ledger: string) => {
   return { from, to: (next < 0 && ledger.length) || next + 1 };
 };
 
-/** A line for each row the ledger's own list and its rows disagree on. */
-export const unheld = (root: string, ledger: string): ReadonlyArray<string> => {
+const statedIn = (ledger: string): ReadonlyMap<string, string> => {
   const { from, to } = sectionOf(ledger);
-  const stated = new Map(
+  return new Map(
     Array.from(ledger.slice(from, to).matchAll(ENTRY), (match) => [match[1] ?? '', match[2] ?? '']),
   );
+};
+
+const absentOf = (rows: ReadonlyArray<Row>): ReadonlyArray<string> =>
+  rows.flatMap((row) => row.absent.map((what) => `absent ${row.id} ${what}`));
+
+/** A line for each row the ledger's own list and its rows disagree on. */
+export const unheld = (root: string, ledger: string): ReadonlyArray<string> => {
+  const stated = statedIn(ledger);
   const rows = rowsOf(root, ledger);
   const count = Map.groupBy(rows, (row) => row.id);
   return [
@@ -81,9 +111,10 @@ export const unheld = (root: string, ledger: string): ReadonlyArray<string> => {
     ...rows.flatMap((row) => {
       const was = stated.get(row.id);
       if (was === undefined) return [`unlisted ${row.id} is a row Rows held does not name`];
-      if (was === row.digest) return [];
+      if (was === row.digest || row.absent.length > 0) return [];
       return [`changed ${row.id} cites lines that read other than when it was last read`];
     }),
+    ...absentOf(rows),
   ];
 };
 
@@ -97,4 +128,35 @@ export const stamped = (root: string, ledger: string): string => {
   return (
     ledger.slice(0, from) + [HEADING, '', ...list, ''].join('\n') + ((rest && '\n') || '') + rest
   );
+};
+
+/** What a stamp makes of a ledger: its text after, a line for each row whose digest it wrote, wrote anew or dropped, and a line for each row it refuses to bless. */
+export interface Stamp {
+  readonly ledger: string;
+  readonly stamped: ReadonlyArray<string>;
+  readonly refused: ReadonlyArray<string>;
+}
+
+/** The ledger stamped, and what that changed; the ledger as it was while a row cites no line or one that is not there. */
+export const stamp = (root: string, ledger: string): Stamp => {
+  const refused = absentOf(rowsOf(root, ledger));
+  if (refused.length > 0) return { ledger, stamped: [], refused };
+  const after = stamped(root, ledger);
+  const was = statedIn(ledger);
+  const now = statedIn(after);
+  return {
+    ledger: after,
+    stamped: [
+      ...[...now].flatMap(([id, digest]) => {
+        const before = was.get(id);
+        if (before === undefined) return [`stamped ${id} to ${digest}`];
+        if (before === digest) return [];
+        return [`stamped ${id} from ${before} to ${digest}`];
+      }),
+      ...[...was]
+        .filter(([id]) => !now.has(id))
+        .map(([id, digest]) => `stamped ${id} off the list, which was ${digest}`),
+    ],
+    refused,
+  };
 };
