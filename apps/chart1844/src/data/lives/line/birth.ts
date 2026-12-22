@@ -38,10 +38,17 @@ export const birth: Birth = {
     {
       figure: 'years the birth of Christ stands before the Christian era',
       axis: 0,
-      reads: 4,
+      reads: 3,
       by: SMITH,
-      note: 'Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted.',
-      quotes: [cite('tbi', 'TBI 62.2', SMITH, 'so that the date of his birth stands B.C.4.')],
+      note: 'Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted.',
+      quotes: [
+        cite(
+          'tbi',
+          'TBI 62.2',
+          SMITH,
+          'Six centuries afterward it was discovered that Christ was actually born something over three years before this date, so that the date of his birth stands B.C.4.',
+        ),
+      ],
       scriptures: [],
     },
     {

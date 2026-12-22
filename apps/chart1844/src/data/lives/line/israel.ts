@@ -662,6 +662,12 @@ export const israel: ReadonlyArray<Reign> = [
         reads: 41,
         by: '2 Kings 14:23, read plainly',
         note: 'The forty-one years end in 3364, and Zachariah begins in the thirty-eighth year of Azariah, 3386. The text says nothing of the twenty-two years between; Bliss counts twenty-three without a king.',
+        others: [
+          {
+            words: 'twenty-three without a king',
+            counts: 'the years between the two kings by Bliss',
+          },
+        ],
         quotes: [
           asc(
             'ASC 107.4',
@@ -848,6 +854,12 @@ export const israel: ReadonlyArray<Reign> = [
         reads: 20,
         by: '2 Kings 15:27, read plainly',
         note: "Pekah's twenty years end in 3420, and Hoshea begins in the twelfth year of Ahaz, 3428. Bliss counts nine years without a king.",
+        others: [
+          {
+            words: 'nine years without a king',
+            counts: 'the years between the two kings by Bliss',
+          },
+        ],
         quotes: [
           asc(
             'ASC 111.2',
@@ -892,6 +904,9 @@ export const israel: ReadonlyArray<Reign> = [
         reads: 9,
         by: '2 Kings 18:10, read plainly',
         note: "The verse makes the sixth year of Hezekiah the ninth of Hoshea. On Miller's rows the sixth of Hezekiah is 3438, and Hoshea begun in the twelfth year of Ahaz is then in his eleventh; his own ninth is 3436.",
+        others: [
+          { words: 'the twelfth year of Ahaz', counts: 'the year of Ahaz in which Hoshea begins' },
+        ],
         quotes: [],
         scriptures: [
           kjv(

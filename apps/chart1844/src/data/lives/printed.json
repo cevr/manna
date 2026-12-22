@@ -24,7 +24,7 @@
   },
   "records": {
     "adam life": "b14fe7b1c2547dbb",
-    "seth life": "10d4a3536ff596ab",
+    "seth life": "3ae967f1caf6642f",
     "enos life": "115391e70b9b7460",
     "cainan life": "59769e973154a782",
     "mahalaleel life": "65b48ae561f96110",
@@ -33,7 +33,7 @@
     "methuselah life": "0267417546f656e1",
     "lamech life": "7f71e8639ca8ea71",
     "noah life": "3d262ac29a4dd6db",
-    "shem life": "3c617de8469c0301",
+    "shem life": "c87d49b1dfb8b03a",
     "arphaxad life": "215c128ab762c2a3",
     "salah life": "4e88d901f4303e2d",
     "eber life": "e82e12f25ddedd7c",
@@ -42,7 +42,7 @@
     "serug life": "66f0846a84959b63",
     "nahor life": "ce4aea4d1a2d6116",
     "terah life": "20df263596b1441d",
-    "abraham life": "e60efdec44c5644c",
+    "abraham life": "4ece9e8e35ccab9d",
     "isaac life": "fab1540ce5201465",
     "jacob life": "ce24e16d8e0c123c",
     "joseph life": "c706732e6d2fd1b7",
@@ -97,7 +97,7 @@
     "row-samuel row": "0995a74393ee973b",
     "row-saul row": "fb09f149acbfa3f1",
     "row-david row": "046cffc1f3fafca6",
-    "row-solomon row": "36682d035a77bee1",
+    "row-solomon row": "5f483f25ef5883b5",
     "row-rehoboam row": "55741356928d0a02",
     "row-abijam row": "26323a8153bbf333",
     "row-asa row": "a752991089a797c4",
@@ -112,7 +112,7 @@
     "row-jotham row": "8963a32010c0c4b7",
     "row-ahaz row": "56892af2fee7e590",
     "row-hezekiah row": "c43193598ae672d0",
-    "row-manasseh row": "60003a478f3a5ae8",
+    "row-manasseh row": "99f951594ef803ac",
     "row-amon row": "81ba98174f11c835",
     "row-josiah row": "810256b8ee634817",
     "row-jehoahaz row": "924c68540e17d476",
@@ -221,13 +221,13 @@
     "reign-samuel reign": "575f2a2105edd6d7",
     "reign-saul reign": "4632c6eb9ebaa2e2",
     "reign-david reign": "cae4753165fd792c",
-    "reign-solomon reign": "9895051e1d385e05",
+    "reign-solomon reign": "0d8774fddf589154",
     "reign-rehoboam reign": "abf61e70d8da7919",
     "reign-abijam reign": "2d182e5a94c363d1",
     "reign-asa reign": "c452d86b7e5421ac",
     "reign-jehoshaphat reign": "853d95190d089b23",
     "reign-jehoram reign": "1f6da8f531b3ce94",
-    "reign-ahaziah reign": "6ee7af03f231e3bd",
+    "reign-ahaziah reign": "55af403674489d30",
     "reign-athaliah reign": "04ee9fa09cb26f49",
     "reign-joash reign": "01936e8b41e59cf8",
     "reign-amaziah reign": "fd85802e1c5a59ac",
@@ -235,13 +235,13 @@
     "reign-jotham reign": "d6d8c89b587d44df",
     "reign-ahaz reign": "f0144daa0547175c",
     "reign-hezekiah reign": "82167e73e9954adb",
-    "reign-manasseh reign": "c523ed68617e980b",
+    "reign-manasseh reign": "c72b99ac8f87fdd9",
     "reign-amon reign": "b1fa0d80e23bbb57",
     "reign-josiah reign": "ee75f22f3c4bd42f",
     "reign-jehoahaz reign": "8dd4236a229b5b59",
     "reign-jehoiakim reign": "c41ca2f5cea76474",
     "reign-captivity reign": "6b807ba6eea0826b",
-    "reign-cyrus reign": "3a55425ed3a6a3b6",
+    "reign-cyrus reign": "e01c39feee2012ae",
     "reign-cambyses reign": "02b9384c4e113539",
     "reign-darius reign": "faa9bfb06079ba9a",
     "reign-xerxes reign": "fa0279b1a5960cdd",
@@ -260,19 +260,19 @@
     "reign-jehu-of-israel reign": "e92ebf74d81223ce",
     "reign-jehoahaz-of-israel reign": "7a0941b195f6482f",
     "reign-jehoash-of-israel reign": "b73f4e13aa090b71",
-    "reign-jeroboam-ii-of-israel reign": "81ccaf80f50a6a08",
+    "reign-jeroboam-ii-of-israel reign": "70c6113078d77361",
     "reign-zachariah-of-israel reign": "7f48c4e7cec54fd5",
     "reign-shallum-of-israel reign": "24405be1d7044bff",
     "reign-menahem-of-israel reign": "88dc27198c64290b",
     "reign-pekahiah-of-israel reign": "48e10b644b74c1a7",
-    "reign-pekah-of-israel reign": "e4990bfb338716a8",
-    "reign-hoshea-of-israel reign": "0c372fbe667c863b",
-    "row-elders apart": "7d22a7d00e822b20",
+    "reign-pekah-of-israel reign": "8436bf3df6e93515",
+    "reign-hoshea-of-israel reign": "c8b5fff47fa2258f",
+    "row-elders apart": "0ddaeacf93d31829",
     "row-interregnum apart": "664d1089080ecb90",
     "row-to-christ apart": "8f5eff9a54d51e5e",
     "row-to-1840 apart": "a94004e8a05d647f",
     "row-to-1843 apart": "8e57e6b359d980de",
-    "christ birth": "a9d86998964d1e8c",
+    "christ birth": "e5ce33e40f81a900",
     "matthew genealogy": "3d64bd2e1ea2c37d",
     "luke genealogy": "ca79f21dc2d73a6f",
     "sync-jeroboam-abijam synchronism": "02045686d703c342",
@@ -775,7 +775,7 @@
       "kind": "row reading",
       "of": ["row-manasseh 0"],
       "beside": "the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller",
-      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
+      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
       "parts": [
         {
           "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year",
@@ -785,7 +785,7 @@
           ]
         },
         {
-          "says": "his lecture on the seven times calls 677 the twenty-second year of the reign",
+          "says": "his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign",
           "rests": [
             {
               "on": "quote",
@@ -802,7 +802,7 @@
           ]
         }
       ],
-      "digest": "b8b6664dea8fc708"
+      "digest": "4623b8f5eb158cd5"
     },
     {
       "kind": "row reading",
@@ -3810,7 +3810,7 @@
       "kind": "reign reading",
       "of": ["reign-manasseh 0"],
       "beside": "the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller",
-      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
+      "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
       "parts": [
         {
           "says": "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year",
@@ -3820,7 +3820,7 @@
           ]
         },
         {
-          "says": "his lecture on the seven times calls 677 the twenty-second year of the reign",
+          "says": "his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign",
           "rests": [
             {
               "on": "quote",
@@ -3837,7 +3837,7 @@
           ]
         }
       ],
-      "digest": "da005b951a855417"
+      "digest": "ba666979517bca67"
     },
     {
       "kind": "reign reading",
@@ -6414,16 +6414,21 @@
     {
       "kind": "birth reading",
       "of": ["christ 0"],
-      "beside": "years the birth of Christ stands before the Christian era: 0 on the axis, 4 by Uriah Smith",
-      "says": "Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted.",
+      "beside": "years the birth of Christ stands before the Christian era: 0 on the axis, 3 by Uriah Smith",
+      "says": "Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted.",
       "parts": [
         {
           "says": "Miller sets the birth at 4157 years from creation, where his count of years before Christ ends",
           "rests": [{ "on": "axis", "ref": "christ.at", "words": "4157" }]
         },
         {
-          "says": "Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted",
+          "says": "Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted",
           "rests": [
+            {
+              "on": "quote",
+              "ref": "TBI 62.2",
+              "words": "Six centuries afterward it was discovered that Christ was actually born something over three years before this date"
+            },
             {
               "on": "quote",
               "ref": "TBI 62.2",
@@ -6433,11 +6438,16 @@
               "on": "quote",
               "ref": "TBI 62.2",
               "words": "It was therefore thought best to let it remain"
+            },
+            {
+              "on": "quote",
+              "ref": "TBI 62.2",
+              "words": "as all the years called B.C. are reckoned down to the point which has been adopted as the dividing line between B.C. and A.D"
             }
           ]
         }
       ],
-      "digest": "1ff017b727e18c60"
+      "digest": "3a0ab267847c49d5"
     },
     {
       "kind": "birth reading",

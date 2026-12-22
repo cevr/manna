@@ -485,12 +485,12 @@ e299057e6a7fafed   "Miller's table gives Jehoram five years and cites 2 Kings 8:
 e299057e6a7fafed   "Miller's table gives Jehoram five years and cites 2 Kings 8:17" on MWV1 38 "Jehoram532628952 Kings 8:17"
 e299057e6a7fafed   "which says he reigned eight" on 2 Kings 8:17 "and he reigned eight years in Jerusalem"
 e299057e6a7fafed   "the table gives no reason for the shorter figure" on our own word: Miller's table prints no reason: a silence, which no quotation can show
-b8b6664dea8fc708 row reading, row-manasseh 0: [the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller] Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
-b8b6664dea8fc708   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the axis, row-manasseh.fromBC = 695
-b8b6664dea8fc708   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the rule of counting, row-manasseh in 677 BC = year 19
-b8b6664dea8fc708   "his lecture on the seven times calls 677 the twenty-second year of the reign" on LTSGJ 18.1 "In the twenty-second year of Manasseh’s reign, in the year before Christ 677"
-b8b6664dea8fc708   "Both give the year 677; only the year of the reign differs" on LTSGJ 18.1 "in the year before Christ 677"
-b8b6664dea8fc708   "Both give the year 677; only the year of the reign differs" on our own word: the note's own comparison of the two
+4623b8f5eb158cd5 row reading, row-manasseh 0: [the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller] Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
+4623b8f5eb158cd5   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the axis, row-manasseh.fromBC = 695
+4623b8f5eb158cd5   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the rule of counting, row-manasseh in 677 BC = year 19
+4623b8f5eb158cd5   "his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign" on LTSGJ 18.1 "In the twenty-second year of Manasseh’s reign, in the year before Christ 677"
+4623b8f5eb158cd5   "Both give the year 677; only the year of the reign differs" on LTSGJ 18.1 "in the year before Christ 677"
+4623b8f5eb158cd5   "Both give the year 677; only the year of the reign differs" on our own word: the note's own comparison of the two
 357cf42e84ce4233 row reading, row-captivity 0: [the year B.C. the seventy years of captivity begin: 596 on the axis, 607 by William Miller] The table runs the seventy years from the end of Jehoiakim's eleven years, 596 B.C., to the first year of Cyrus; Miller's reckoning of the jubilees begins the seventy years' captivity in 607 B.C., the first year of Jehoiakim on the same table.
 357cf42e84ce4233   "The table runs the seventy years from the end of Jehoiakim's eleven years, 596 B.C., to the first year of Cyrus" on the axis, row-captivity.fromBC = 596
 357cf42e84ce4233   "The table runs the seventy years from the end of Jehoiakim's eleven years, 596 B.C., to the first year of Cyrus" on the axis, row-jehoiakim.toBC = 596
@@ -885,12 +885,12 @@ b6d76952d46c5902   "Miller's rows place it in 756 B.C" on the axis, reign-jotham
 3b7ad693701b7f0c reign reading, reign-hezekiah 0: [year B.C. the reign begins: 724 on the axis, 725 by Sylvester Bliss] Bliss counts the same reigns by his own table and begins this one in 725 B.C.; Miller's rows place it in 724 B.C.
 3b7ad693701b7f0c   "Bliss counts the same reigns by his own table and begins this one in 725 B.C" on ASC 111.5 "the son of Ahaz, king of Judah, began to reign.” 2 Kings 18:1. B. C. 725."
 3b7ad693701b7f0c   "Miller's rows place it in 724 B.C" on the axis, reign-hezekiah.fromBC = 724
-da005b951a855417 reign reading, reign-manasseh 0: [the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller] Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
-da005b951a855417   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the axis, row-manasseh.fromBC = 695
-da005b951a855417   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the rule of counting, row-manasseh in 677 BC = year 19
-da005b951a855417   "his lecture on the seven times calls 677 the twenty-second year of the reign" on LTSGJ 18.1 "In the twenty-second year of Manasseh’s reign, in the year before Christ 677"
-da005b951a855417   "Both give the year 677; only the year of the reign differs" on LTSGJ 18.1 "in the year before Christ 677"
-da005b951a855417   "Both give the year 677; only the year of the reign differs" on our own word: the note's own comparison of the two
+ba666979517bca67 reign reading, reign-manasseh 0: [the year of Manasseh's reign that 677 B.C. falls in: 19 on the axis, 22 by William Miller] Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
+ba666979517bca67   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the axis, row-manasseh.fromBC = 695
+ba666979517bca67   "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year" on the rule of counting, row-manasseh in 677 BC = year 19
+ba666979517bca67   "his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign" on LTSGJ 18.1 "In the twenty-second year of Manasseh’s reign, in the year before Christ 677"
+ba666979517bca67   "Both give the year 677; only the year of the reign differs" on LTSGJ 18.1 "in the year before Christ 677"
+ba666979517bca67   "Both give the year 677; only the year of the reign differs" on our own word: the note's own comparison of the two
 43e52f365dae8dc4 reign reading, reign-manasseh 1: [year B.C. the reign begins: 695 on the axis, 696 by Sylvester Bliss] Bliss counts the same reigns by his own table and begins this one in 696 B.C.; Miller's rows place it in 695 B.C.
 43e52f365dae8dc4   "Bliss counts the same reigns by his own table and begins this one in 696 B.C" on ASC 115.2 "And Manasseh, his son, reigned in his stead.” 32:33. B. C. 696."
 43e52f365dae8dc4   "Miller's rows place it in 695 B.C" on the axis, reign-manasseh.fromBC = 695
@@ -1278,10 +1278,12 @@ d8f1981d85b88053   "Chronicles names him a son of Pedaiah" on 1 Chronicles 3:19 
 0cb0caa09364f51c   "Genesis has Arphaxad beget Salah" on Genesis 11:12 "And Arphaxad lived five and thirty years, and begat Salah"
 0cb0caa09364f51c   "and the line of lives follows Genesis" on our own word: what the record itself does
 0cb0caa09364f51c   "and the line of lives follows Genesis" on the axis, salah.born - arphaxad.born = 35
-1ff017b727e18c60 birth reading, christ 0: [years the birth of Christ stands before the Christian era: 0 on the axis, 4 by Uriah Smith] Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted.
-1ff017b727e18c60   "Miller sets the birth at 4157 years from creation, where his count of years before Christ ends" on the axis, christ.at = 4157
-1ff017b727e18c60   "Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted" on TBI 62.2 "so that the date of his birth stands B.C.4"
-1ff017b727e18c60   "Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted" on TBI 62.2 "It was therefore thought best to let it remain"
+3a0ab267847c49d5 birth reading, christ 0: [years the birth of Christ stands before the Christian era: 0 on the axis, 3 by Uriah Smith] Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted.
+3a0ab267847c49d5   "Miller sets the birth at 4157 years from creation, where his count of years before Christ ends" on the axis, christ.at = 4157
+3a0ab267847c49d5   "Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted" on TBI 62.2 "Six centuries afterward it was discovered that Christ was actually born something over three years before this date"
+3a0ab267847c49d5   "Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted" on TBI 62.2 "so that the date of his birth stands B.C.4"
+3a0ab267847c49d5   "Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted" on TBI 62.2 "It was therefore thought best to let it remain"
+3a0ab267847c49d5   "Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted" on TBI 62.2 "as all the years called B.C. are reckoned down to the point which has been adopted as the dividing line between B.C. and A.D"
 d549d8474d47392e birth reading, christ 1: [years the birth of Christ stands before the Christian era: 0 on the axis, 4 by Sylvester Bliss] Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
 d549d8474d47392e   "Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C" on ASC 165.3 "according to Eusebius.”-Dr. Hales"
 d549d8474d47392e   "Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C" on ASC 165.3 "Four years before the Vulgar Era, or B. C. 5"
@@ -1303,15 +1305,16 @@ b14fe7b1c2547dbb life.born: am 0 | year 4157 | era BC
 b14fe7b1c2547dbb life.died: am 930 | year 3227 | era BC
 b14fe7b1c2547dbb life.scriptures.0: ref Genesis 5:5 | text And all the days that Adam lived were nine hundred and thirty years: and he died.
 b14fe7b1c2547dbb life.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | text Creation14157Genesis 1, 2.
-10d4a3536ff596ab seth life
-10d4a3536ff596ab life: id seth | name Seth | years 912 | father adam | fatherAge 130 | son enos
-10d4a3536ff596ab life.born: am 130 | year 4027 | era BC
-10d4a3536ff596ab life.died: am 1042 | year 3115 | era BC
-10d4a3536ff596ab life.scriptures.0: ref Genesis 5:3 | text And Adam lived an hundred and thirty years, and begat [a son] in his own likeness
-10d4a3536ff596ab life.scriptures.1: ref Genesis 5:8 | text And all the days of Seth were nine hundred and twelve years: and he died.
-10d4a3536ff596ab life.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | text 1.Adam13o1304027
-10d4a3536ff596ab life.readings.0: figure year from creation of the birth of Seth | axis 130 | reads 131 | by Sylvester Bliss | note Bliss numbers the first year of the world A. M. 1, so before the flood each birth stands a year later in his count than in Miller's table; from Shem's birth on the two agree.
-10d4a3536ff596ab life.readings.0.quotes.0: work asc | ref ASC 42.3 | by Sylvester Bliss | text and called his name Seth.” 5:3. A. M. 131.
+3ae967f1caf6642f seth life
+3ae967f1caf6642f life: id seth | name Seth | years 912 | father adam | fatherAge 130 | son enos
+3ae967f1caf6642f life.born: am 130 | year 4027 | era BC
+3ae967f1caf6642f life.died: am 1042 | year 3115 | era BC
+3ae967f1caf6642f life.scriptures.0: ref Genesis 5:3 | text And Adam lived an hundred and thirty years, and begat [a son] in his own likeness
+3ae967f1caf6642f life.scriptures.1: ref Genesis 5:8 | text And all the days of Seth were nine hundred and twelve years: and he died.
+3ae967f1caf6642f life.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | text 1.Adam13o1304027
+3ae967f1caf6642f life.readings.0: figure year from creation of the birth of Seth | axis 130 | reads 131 | by Sylvester Bliss | note Bliss numbers the first year of the world A. M. 1, so before the flood each birth stands a year later in his count than in Miller's table; from Shem's birth on the two agree.
+3ae967f1caf6642f life.readings.0.others.0: words A. M. 1 | counts the year Bliss gives the creation
+3ae967f1caf6642f life.readings.0.quotes.0: work asc | ref ASC 42.3 | by Sylvester Bliss | text and called his name Seth.” 5:3. A. M. 131.
 115391e70b9b7460 enos life
 115391e70b9b7460 life: id enos | name Enos | years 905 | father seth | fatherAge 105 | son cainan
 115391e70b9b7460 life.born: am 235 | year 3922 | era BC
@@ -1370,17 +1373,19 @@ b14fe7b1c2547dbb life.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | te
 3d262ac29a4dd6db life.scriptures.1: ref Genesis 9:29 | text And all the days of Noah were nine hundred and fifty years: and he died.
 3d262ac29a4dd6db life.scriptures.2: ref Genesis 7:6 | text And Noah [was] six hundred years old when the flood of waters was upon the earth.
 3d262ac29a4dd6db life.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | text 9.Lamech18210563101
-3c617de8469c0301 shem life
-3c617de8469c0301 life: id shem | name Shem | years 600 | father noah | fatherAge 503 | son arphaxad
-3c617de8469c0301 life.born: am 1559 | year 2598 | era BC
-3c617de8469c0301 life.died: am 2159 | year 1998 | era BC
-3c617de8469c0301 life.scriptures.0: ref Genesis 5:32 | text And Noah was five hundred years old: and Noah begat Shem, Ham, and Japheth.
-3c617de8469c0301 life.scriptures.1: ref Genesis 11:11 | text And Shem lived after he begat Arphaxad five hundred years
-3c617de8469c0301 life.quotes.0: work asc | ref ASC 44.4 | by Sylvester Bliss | text Shem was one hundred years old two years after the flood, so that he was born A. M. 1559
-3c617de8469c0301 life.readings.0: figure Noah's age at the birth of Shem | axis 503 | reads 500 | by Genesis 5:32, read plainly | note Genesis 5:32 names Shem with his brothers in Noah's five hundredth year. Miller's table counts the year of the flood and then Shem's two years after it (Genesis 11:10), so Arphaxad is born A. M. 1659 and Shem, a hundred then, in Noah's 503rd year. Bliss reads 5:32 as the birth of Japheth, the eldest, and sets Shem at A. M. 1559 as Miller's table does.
-3c617de8469c0301 life.readings.0.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | text The Flood116572500
-3c617de8469c0301 life.readings.0.quotes.1: work asc | ref ASC 44.4 | by Sylvester Bliss | text This is the date only of the birth of Japheth, Shem being mentioned first
-3c617de8469c0301 life.readings.0.scriptures.0: ref Genesis 5:32 | text And Noah was five hundred years old: and Noah begat Shem, Ham, and Japheth.
+c87d49b1dfb8b03a shem life
+c87d49b1dfb8b03a life: id shem | name Shem | years 600 | father noah | fatherAge 503 | son arphaxad
+c87d49b1dfb8b03a life.born: am 1559 | year 2598 | era BC
+c87d49b1dfb8b03a life.died: am 2159 | year 1998 | era BC
+c87d49b1dfb8b03a life.scriptures.0: ref Genesis 5:32 | text And Noah was five hundred years old: and Noah begat Shem, Ham, and Japheth.
+c87d49b1dfb8b03a life.scriptures.1: ref Genesis 11:11 | text And Shem lived after he begat Arphaxad five hundred years
+c87d49b1dfb8b03a life.quotes.0: work asc | ref ASC 44.4 | by Sylvester Bliss | text Shem was one hundred years old two years after the flood, so that he was born A. M. 1559
+c87d49b1dfb8b03a life.readings.0: figure Noah's age at the birth of Shem | axis 503 | reads 500 | by Genesis 5:32, read plainly | note Genesis 5:32 names Shem with his brothers in Noah's five hundredth year. Miller's table counts the year of the flood and then Shem's two years after it (Genesis 11:10), so Arphaxad is born A. M. 1659 and Shem, a hundred then, in Noah's 503rd year. Bliss reads 5:32 as the birth of Japheth, the eldest, and sets Shem at A. M. 1559 as Miller's table does.
+c87d49b1dfb8b03a life.readings.0.others.0: words Shem's two years after it | counts Shem's years from the flood to the birth of Arphaxad
+c87d49b1dfb8b03a life.readings.0.others.1: words a hundred then | counts Shem's age at the birth of Arphaxad
+c87d49b1dfb8b03a life.readings.0.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | text The Flood116572500
+c87d49b1dfb8b03a life.readings.0.quotes.1: work asc | ref ASC 44.4 | by Sylvester Bliss | text This is the date only of the birth of Japheth, Shem being mentioned first
+c87d49b1dfb8b03a life.readings.0.scriptures.0: ref Genesis 5:32 | text And Noah was five hundred years old: and Noah begat Shem, Ham, and Japheth.
 215c128ab762c2a3 arphaxad life
 215c128ab762c2a3 life: id arphaxad | name Arphaxad | years 438 | father shem | fatherAge 100 | son salah
 215c128ab762c2a3 life.born: am 1659 | year 2498 | era BC
@@ -1440,20 +1445,23 @@ ce4aea4d1a2d6116 life.quotes.0: work mwv1 | ref MWV1 36 | by William Miller | te
 20df263596b1441d life.scriptures.0: ref Genesis 11:24 | text And Nahor lived nine and twenty years, and begat Terah:
 20df263596b1441d life.scriptures.1: ref Genesis 11:32 | text And the days of Terah were two hundred and five years: and Terah died in Haran.
 20df263596b1441d life.quotes.0: work mwv1 | ref MWV1 37 | by William Miller | text 18. Nahor2918792278
-e60efdec44c5644c abraham life
-e60efdec44c5644c life: id abraham | name Abraham | years 175 | father terah | fatherAge 130 | son isaac
-e60efdec44c5644c life.born: am 2009 | year 2148 | era BC
-e60efdec44c5644c life.died: am 2184 | year 1973 | era BC
-e60efdec44c5644c life.scriptures.0: ref Genesis 11:26 | text And Terah lived seventy years, and begat Abram, Nahor, and Haran.
-e60efdec44c5644c life.scriptures.1: ref Genesis 12:4 | text and Abram [was] seventy and five years old when he departed out of Haran.
-e60efdec44c5644c life.scriptures.2: ref Acts 7:4 | text and from thence, when his father was dead, he removed him into this land
-e60efdec44c5644c life.scriptures.3: ref Genesis 25:7 | text And these [are] the days of the years of Abraham's life which he lived, an hundred threescore and fifteen years.
-e60efdec44c5644c life.quotes.0: work mwv1 | ref MWV1 37 | by William Miller | text The Exode did not begin until Terah’s death; then Abram left Haran and the Exode began, as is clearly proved by Acts 7:4.20842073
-e60efdec44c5644c life.quotes.1: work asc | ref ASC 51.1 | by Sylvester Bliss | text he must have been born sixty years subsequent to the birth of Haran. A. M. 2009.
-e60efdec44c5644c life.quotes.2: work asc | ref ASC 56.7 | by Sylvester Bliss | text an old man and full of years.” vs. 7, 8. A. M. 2184.
-e60efdec44c5644c life.readings.0: figure Terah's age at the birth of Abram | axis 130 | reads 70 | by Genesis 11:26, read plainly | note Miller begins the 430 years of the sojourn at Terah's death, when Abram left Haran at seventy-five (Acts 7:4; Genesis 12:4); Terah died at 205, so Abram was born in his 130th year. Genesis 11:26 read alone gives seventy, which would set Abram's birth sixty years earlier. Bliss reads it as Miller does: Abram was born sixty years after Haran.
-e60efdec44c5644c life.readings.0.quotes.0: work asc | ref ASC 51.1 | by Sylvester Bliss | text he must have been born sixty years subsequent to the birth of Haran. A. M. 2009.
-e60efdec44c5644c life.readings.0.scriptures.0: ref Genesis 11:26 | text And Terah lived seventy years, and begat Abram, Nahor, and Haran.
+4ece9e8e35ccab9d abraham life
+4ece9e8e35ccab9d life: id abraham | name Abraham | years 175 | father terah | fatherAge 130 | son isaac
+4ece9e8e35ccab9d life.born: am 2009 | year 2148 | era BC
+4ece9e8e35ccab9d life.died: am 2184 | year 1973 | era BC
+4ece9e8e35ccab9d life.scriptures.0: ref Genesis 11:26 | text And Terah lived seventy years, and begat Abram, Nahor, and Haran.
+4ece9e8e35ccab9d life.scriptures.1: ref Genesis 12:4 | text and Abram [was] seventy and five years old when he departed out of Haran.
+4ece9e8e35ccab9d life.scriptures.2: ref Acts 7:4 | text and from thence, when his father was dead, he removed him into this land
+4ece9e8e35ccab9d life.scriptures.3: ref Genesis 25:7 | text And these [are] the days of the years of Abraham's life which he lived, an hundred threescore and fifteen years.
+4ece9e8e35ccab9d life.quotes.0: work mwv1 | ref MWV1 37 | by William Miller | text The Exode did not begin until Terah’s death; then Abram left Haran and the Exode began, as is clearly proved by Acts 7:4.20842073
+4ece9e8e35ccab9d life.quotes.1: work asc | ref ASC 51.1 | by Sylvester Bliss | text he must have been born sixty years subsequent to the birth of Haran. A. M. 2009.
+4ece9e8e35ccab9d life.quotes.2: work asc | ref ASC 56.7 | by Sylvester Bliss | text an old man and full of years.” vs. 7, 8. A. M. 2184.
+4ece9e8e35ccab9d life.readings.0: figure Terah's age at the birth of Abram | axis 130 | reads 70 | by Genesis 11:26, read plainly | note Miller begins the 430 years of the sojourn at Terah's death, when Abram left Haran at seventy-five (Acts 7:4; Genesis 12:4); Terah died at 205, so Abram was born in his 130th year. Genesis 11:26 read alone gives seventy, which would set Abram's birth sixty years earlier. Bliss reads it as Miller does: Abram was born sixty years after Haran.
+4ece9e8e35ccab9d life.readings.0.others.0: words the 430 years of the sojourn | counts the years of the sojourn
+4ece9e8e35ccab9d life.readings.0.others.1: words at seventy-five | counts Abram's age when he left Haran
+4ece9e8e35ccab9d life.readings.0.others.2: words died at 205 | counts Terah's age at his death
+4ece9e8e35ccab9d life.readings.0.quotes.0: work asc | ref ASC 51.1 | by Sylvester Bliss | text he must have been born sixty years subsequent to the birth of Haran. A. M. 2009.
+4ece9e8e35ccab9d life.readings.0.scriptures.0: ref Genesis 11:26 | text And Terah lived seventy years, and begat Abram, Nahor, and Haran.
 fab1540ce5201465 isaac life
 fab1540ce5201465 life: id isaac | name Isaac | years 180 | father abraham | fatherAge 100 | son jacob
 fab1540ce5201465 life.born: am 2109 | year 2048 | era BC
@@ -1796,15 +1804,16 @@ fb09f149acbfa3f1 row.scriptures.0: ref Acts 13:21 | text Saul the son of Cis, a 
 046cffc1f3fafca6 row.to: am 3131 | year 1026 | era BC
 046cffc1f3fafca6 row.row: work mwv1 | ref MWV1 38 | by William Miller | text 2.David4031311026
 046cffc1f3fafca6 row.scriptures.0: ref 2 Samuel 5:4 | text David [was] thirty years old when he began to reign, [and] he reigned forty years.
-36682d035a77bee1 row-solomon row
-36682d035a77bee1 row: id row-solomon | name Solomon | years 40
-36682d035a77bee1 row.from: am 3131 | year 1026 | era BC
-36682d035a77bee1 row.to: am 3171 | year 986 | era BC
-36682d035a77bee1 row.row: work mwv1 | ref MWV1 38 | by William Miller | text 3.Solomon403171986
-36682d035a77bee1 row.scriptures.0: ref 1 Kings 11:42 | text And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.
-36682d035a77bee1 row.readings.0: figure years from the exodus to the fourth year of Solomon | axis 620 | reads 480 | by 1 Kings 6:1, read plainly | note 1 Kings 6:1 sets the building of the temple in the four hundred and eightieth year after the exodus; Miller's table, which follows the judges and Paul's 450 years, puts Solomon's fourth year 620 years after it, and Miller says the verse cannot be reconciled with them.
-36682d035a77bee1 row.readings.0.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text As it respects the text in 1 Kings 6:1, 1t cannot be reconciled with the history of the Judges and the statement of St. Paul
-36682d035a77bee1 row.readings.0.scriptures.0: ref 1 Kings 6:1 | text in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt
+5f483f25ef5883b5 row-solomon row
+5f483f25ef5883b5 row: id row-solomon | name Solomon | years 40
+5f483f25ef5883b5 row.from: am 3131 | year 1026 | era BC
+5f483f25ef5883b5 row.to: am 3171 | year 986 | era BC
+5f483f25ef5883b5 row.row: work mwv1 | ref MWV1 38 | by William Miller | text 3.Solomon403171986
+5f483f25ef5883b5 row.scriptures.0: ref 1 Kings 11:42 | text And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.
+5f483f25ef5883b5 row.readings.0: figure years from the exodus to the fourth year of Solomon | axis 620 | reads 480 | by 1 Kings 6:1, read plainly | note 1 Kings 6:1 sets the building of the temple in the four hundred and eightieth year after the exodus; Miller's table, which follows the judges and Paul's 450 years, puts Solomon's fourth year 620 years after it, and Miller says the verse cannot be reconciled with them.
+5f483f25ef5883b5 row.readings.0.others.0: words Paul's 450 years | counts the years of the judges by Acts 13:20
+5f483f25ef5883b5 row.readings.0.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text As it respects the text in 1 Kings 6:1, 1t cannot be reconciled with the history of the Judges and the statement of St. Paul
+5f483f25ef5883b5 row.readings.0.scriptures.0: ref 1 Kings 6:1 | text in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt
 55741356928d0a02 row-rehoboam row
 55741356928d0a02 row: id row-rehoboam | name Rehoboam | years 17
 55741356928d0a02 row.from: am 3171 | year 986 | era BC
@@ -1890,14 +1899,14 @@ c43193598ae672d0 row.from: am 3433 | year 724 | era BC
 c43193598ae672d0 row.to: am 3462 | year 695 | era BC
 c43193598ae672d0 row.row: work mwv1 | ref MWV1 38 | by William Miller | text 16.Hezekiah293462695
 c43193598ae672d0 row.scriptures.0: ref 2 Kings 18:2 | text and he reigned twenty and nine years in Jerusalem.
-60003a478f3a5ae8 row-manasseh row
-60003a478f3a5ae8 row: id row-manasseh | name Manasseh | years 55
-60003a478f3a5ae8 row.from: am 3462 | year 695 | era BC
-60003a478f3a5ae8 row.to: am 3517 | year 640 | era BC
-60003a478f3a5ae8 row.row: work mwv1 | ref MWV1 38 | by William Miller | text 17.Manasseh553517640
-60003a478f3a5ae8 row.scriptures.0: ref 2 Kings 21:1 | text and reigned fifty and five years in Jerusalem.
-60003a478f3a5ae8 row.readings.0: figure the year of Manasseh's reign that 677 B.C. falls in | axis 19 | reads 22 | by William Miller | note Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
-60003a478f3a5ae8 row.readings.0.quotes.0: work ltsgj | ref LTSGJ 18.1 | by William Miller | text In the twenty-second year of Manasseh’s reign, in the year before Christ 677, the last of the ten tribes were carried away
+99f951594ef803ac row-manasseh row
+99f951594ef803ac row: id row-manasseh | name Manasseh | years 55
+99f951594ef803ac row.from: am 3462 | year 695 | era BC
+99f951594ef803ac row.to: am 3517 | year 640 | era BC
+99f951594ef803ac row.row: work mwv1 | ref MWV1 38 | by William Miller | text 17.Manasseh553517640
+99f951594ef803ac row.scriptures.0: ref 2 Kings 21:1 | text and reigned fifty and five years in Jerusalem.
+99f951594ef803ac row.readings.0: figure the year of Manasseh's reign that 677 B.C. falls in | axis 19 | reads 22 | by William Miller | note Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
+99f951594ef803ac row.readings.0.quotes.0: work ltsgj | ref LTSGJ 18.1 | by William Miller | text In the twenty-second year of Manasseh’s reign, in the year before Christ 677, the last of the ten tribes were carried away
 81ba98174f11c835 row-amon row
 81ba98174f11c835 row: id row-amon | name Amon | years 2
 81ba98174f11c835 row.from: am 3517 | year 640 | era BC
@@ -2679,20 +2688,21 @@ cae4753165fd792c reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | t
 cae4753165fd792c reign.placed: by row | row row-david
 cae4753165fd792c reign.from: am 3091 | year 1066 | era BC
 cae4753165fd792c reign.to: am 3131 | year 1026 | era BC
-9895051e1d385e05 reign-solomon reign
-9895051e1d385e05 reign: id reign-solomon | name Solomon | printed Solomon | kind king | lengthBy verse | who Solomon, the son of David, reigns in Jerusalem over all Israel and builds the house. | years 40
-9895051e1d385e05 reign.scriptures.0: ref 1 Kings 11:42 | text And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.
-9895051e1d385e05 reign.scriptures.1: ref 1 Kings 2:12 | text Then sat Solomon upon the throne of David his father
-9895051e1d385e05 reign.scriptures.2: ref 1 Kings 6:14 | text So Solomon built the house, and finished it.
-9895051e1d385e05 reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | text 3.Solomon403171986
-9895051e1d385e05 reign.readings.0: figure years from the exodus to the fourth year of Solomon | axis 620 | reads 480 | by 1 Kings 6:1, read plainly | note 1 Kings 6:1 sets the building of the temple in the four hundred and eightieth year after the exodus; Miller's table, which follows the judges and Paul's 450 years, puts Solomon's fourth year 620 years after it, and Miller says the verse cannot be reconciled with them.
-9895051e1d385e05 reign.readings.0.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text As it respects the text in 1 Kings 6:1, 1t cannot be reconciled with the history of the Judges and the statement of St. Paul
-9895051e1d385e05 reign.readings.0.scriptures.0: ref 1 Kings 6:1 | text in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt
-9895051e1d385e05 reign.readings.1: figure year B.C. the reign begins | axis 1026 | reads 1030 | by Sylvester Bliss | note Bliss counts the same reigns by his own table and begins this one in 1030 B.C.; Miller's rows place it in 1026 B.C.
-9895051e1d385e05 reign.readings.1.quotes.0: work asc | ref ASC 83.1 | by Sylvester Bliss | text Then sat Solomon upon the throne of David his father.” 2:10-12. B. C. 1030.
-9895051e1d385e05 reign.placed: by row | row row-solomon
-9895051e1d385e05 reign.from: am 3131 | year 1026 | era BC
-9895051e1d385e05 reign.to: am 3171 | year 986 | era BC
+0d8774fddf589154 reign-solomon reign
+0d8774fddf589154 reign: id reign-solomon | name Solomon | printed Solomon | kind king | lengthBy verse | who Solomon, the son of David, reigns in Jerusalem over all Israel and builds the house. | years 40
+0d8774fddf589154 reign.scriptures.0: ref 1 Kings 11:42 | text And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.
+0d8774fddf589154 reign.scriptures.1: ref 1 Kings 2:12 | text Then sat Solomon upon the throne of David his father
+0d8774fddf589154 reign.scriptures.2: ref 1 Kings 6:14 | text So Solomon built the house, and finished it.
+0d8774fddf589154 reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | text 3.Solomon403171986
+0d8774fddf589154 reign.readings.0: figure years from the exodus to the fourth year of Solomon | axis 620 | reads 480 | by 1 Kings 6:1, read plainly | note 1 Kings 6:1 sets the building of the temple in the four hundred and eightieth year after the exodus; Miller's table, which follows the judges and Paul's 450 years, puts Solomon's fourth year 620 years after it, and Miller says the verse cannot be reconciled with them.
+0d8774fddf589154 reign.readings.0.others.0: words Paul's 450 years | counts the years of the judges by Acts 13:20
+0d8774fddf589154 reign.readings.0.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text As it respects the text in 1 Kings 6:1, 1t cannot be reconciled with the history of the Judges and the statement of St. Paul
+0d8774fddf589154 reign.readings.0.scriptures.0: ref 1 Kings 6:1 | text in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt
+0d8774fddf589154 reign.readings.1: figure year B.C. the reign begins | axis 1026 | reads 1030 | by Sylvester Bliss | note Bliss counts the same reigns by his own table and begins this one in 1030 B.C.; Miller's rows place it in 1026 B.C.
+0d8774fddf589154 reign.readings.1.quotes.0: work asc | ref ASC 83.1 | by Sylvester Bliss | text Then sat Solomon upon the throne of David his father.” 2:10-12. B. C. 1030.
+0d8774fddf589154 reign.placed: by row | row row-solomon
+0d8774fddf589154 reign.from: am 3131 | year 1026 | era BC
+0d8774fddf589154 reign.to: am 3171 | year 986 | era BC
 abf61e70d8da7919 reign-rehoboam reign
 abf61e70d8da7919 reign: id reign-rehoboam | name Rehoboam | printed Rehoboam | kind king-of-judah | lengthBy verse | who Rehoboam the son of Solomon reigns in Judah after Israel rebels against the house of David. | years 17
 abf61e70d8da7919 reign.scriptures.0: ref 2 Chronicles 12:13 | text and he reigned seventeen years in Jerusalem
@@ -2753,21 +2763,22 @@ c452d86b7e5421ac reign.to: am 3232 | year 925 | era BC
 1f6da8f531b3ce94 reign.placed: by row | row row-jehoram
 1f6da8f531b3ce94 reign.from: am 3257 | year 900 | era BC
 1f6da8f531b3ce94 reign.to: am 3262 | year 895 | era BC
-6ee7af03f231e3bd reign-ahaziah reign
-6ee7af03f231e3bd reign: id reign-ahaziah | name Ahaziah | printed Ahaziah | kind king-of-judah | lengthBy verse | who Ahaziah, the son of Jehoram, is smitten at the word of Jehu and dies at Megiddo. | years 1
-6ee7af03f231e3bd reign.scriptures.0: ref 2 Kings 8:26 | text and he reigned one year in Jerusalem.
-6ee7af03f231e3bd reign.scriptures.1: ref 2 Kings 8:25 | text did Ahaziah the son of Jehoram king of Judah begin to reign.
-6ee7af03f231e3bd reign.scriptures.2: ref 2 Kings 9:27 | text But when Ahaziah the king of Judah saw [this], he fled by the way of the garden house. And Jehu followed after him, and said, Smite him also in the chariot. [And they did so] at the going up to Gur, which [is] by Ibleam. And he fled to Megiddo, and died there.
-6ee7af03f231e3bd reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | text 9.Ahaziah13263894
-6ee7af03f231e3bd reign.readings.0: figure age of Ahaziah when he began to reign | axis 22 | reads 42 | by 2 Chronicles 22:2, read plainly | note 2 Kings 8:26 makes Ahaziah twenty-two when he began to reign, 2 Chronicles 22:2 forty-two; his father Jehoram died at forty by 2 Kings 8:17. Bliss takes the text in Chronicles for an error. No year on the axis rests on the age.
-6ee7af03f231e3bd reign.readings.0.quotes.0: work asc | ref ASC 98.1 | by Sylvester Bliss | text it would make Ahaziah two years older than his own father!
-6ee7af03f231e3bd reign.readings.0.scriptures.0: ref 2 Chronicles 22:2 | text Forty and two years old [was] Ahaziah when he began to reign
-6ee7af03f231e3bd reign.readings.0.scriptures.1: ref 2 Kings 8:26 | text Two and twenty years old [was] Ahaziah when he began to reign
-6ee7af03f231e3bd reign.readings.1: figure year B.C. the reign begins | axis 895 | reads 896 | by Sylvester Bliss | note Bliss counts the same reigns by his own table and begins this one in 896 B.C.; Miller's rows place it in 895 B.C.
-6ee7af03f231e3bd reign.readings.1.quotes.0: work asc | ref ASC 97.2 | by Sylvester Bliss | text began to reign; and he reigned one year in Jerusalem.” 2 Chronicles 22:2. B. C. 896.
-6ee7af03f231e3bd reign.placed: by row | row row-ahaziah
-6ee7af03f231e3bd reign.from: am 3262 | year 895 | era BC
-6ee7af03f231e3bd reign.to: am 3263 | year 894 | era BC
+55af403674489d30 reign-ahaziah reign
+55af403674489d30 reign: id reign-ahaziah | name Ahaziah | printed Ahaziah | kind king-of-judah | lengthBy verse | who Ahaziah, the son of Jehoram, is smitten at the word of Jehu and dies at Megiddo. | years 1
+55af403674489d30 reign.scriptures.0: ref 2 Kings 8:26 | text and he reigned one year in Jerusalem.
+55af403674489d30 reign.scriptures.1: ref 2 Kings 8:25 | text did Ahaziah the son of Jehoram king of Judah begin to reign.
+55af403674489d30 reign.scriptures.2: ref 2 Kings 9:27 | text But when Ahaziah the king of Judah saw [this], he fled by the way of the garden house. And Jehu followed after him, and said, Smite him also in the chariot. [And they did so] at the going up to Gur, which [is] by Ibleam. And he fled to Megiddo, and died there.
+55af403674489d30 reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | text 9.Ahaziah13263894
+55af403674489d30 reign.readings.0: figure age of Ahaziah when he began to reign | axis 22 | reads 42 | by 2 Chronicles 22:2, read plainly | note 2 Kings 8:26 makes Ahaziah twenty-two when he began to reign, 2 Chronicles 22:2 forty-two; his father Jehoram died at forty by 2 Kings 8:17. Bliss takes the text in Chronicles for an error. No year on the axis rests on the age.
+55af403674489d30 reign.readings.0.others.0: words his father Jehoram died at forty | counts the age of Jehoram at his death
+55af403674489d30 reign.readings.0.quotes.0: work asc | ref ASC 98.1 | by Sylvester Bliss | text it would make Ahaziah two years older than his own father!
+55af403674489d30 reign.readings.0.scriptures.0: ref 2 Chronicles 22:2 | text Forty and two years old [was] Ahaziah when he began to reign
+55af403674489d30 reign.readings.0.scriptures.1: ref 2 Kings 8:26 | text Two and twenty years old [was] Ahaziah when he began to reign
+55af403674489d30 reign.readings.1: figure year B.C. the reign begins | axis 895 | reads 896 | by Sylvester Bliss | note Bliss counts the same reigns by his own table and begins this one in 896 B.C.; Miller's rows place it in 895 B.C.
+55af403674489d30 reign.readings.1.quotes.0: work asc | ref ASC 97.2 | by Sylvester Bliss | text began to reign; and he reigned one year in Jerusalem.” 2 Chronicles 22:2. B. C. 896.
+55af403674489d30 reign.placed: by row | row row-ahaziah
+55af403674489d30 reign.from: am 3262 | year 895 | era BC
+55af403674489d30 reign.to: am 3263 | year 894 | era BC
 04ee9fa09cb26f49 reign-athaliah reign
 04ee9fa09cb26f49 reign: id reign-athaliah | name Athaliah | printed Athaliah, his mother | kind king-of-judah | lengthBy verse | who Athaliah, the mother of Ahaziah, destroys the seed royal and reigns over the land, while Joash is hid in the house of the LORD. | years 6
 04ee9fa09cb26f49 reign.scriptures.0: ref 2 Kings 11:3 | text And he was with her hid in the house of the LORD six years. And Athaliah did reign over the land.
@@ -2851,20 +2862,20 @@ f0144daa0547175c reign.to: am 3433 | year 724 | era BC
 82167e73e9954adb reign.placed: by row | row row-hezekiah
 82167e73e9954adb reign.from: am 3433 | year 724 | era BC
 82167e73e9954adb reign.to: am 3462 | year 695 | era BC
-c523ed68617e980b reign-manasseh reign
-c523ed68617e980b reign: id reign-manasseh | name Manasseh | printed Manasseh | kind king-of-judah | lengthBy verse | who Manasseh, the son of Hezekiah, does evil, and the king of Assyria carries him bound to Babylon. | years 55
-c523ed68617e980b reign.scriptures.0: ref 2 Kings 21:1 | text and reigned fifty and five years in Jerusalem.
-c523ed68617e980b reign.scriptures.1: ref 2 Kings 20:21 | text And Hezekiah slept with his fathers: and Manasseh his son reigned in his stead.
-c523ed68617e980b reign.scriptures.2: ref 2 Kings 21:2 | text And he did [that which was] evil in the sight of the LORD
-c523ed68617e980b reign.scriptures.3: ref 2 Chronicles 33:11 | text Wherefore the LORD brought upon them the captains of the host of the king of Assyria, which took Manasseh among the thorns, and bound him with fetters, and carried him to Babylon.
-c523ed68617e980b reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | text 17.Manasseh553517640
-c523ed68617e980b reign.readings.0: figure the year of Manasseh's reign that 677 B.C. falls in | axis 19 | reads 22 | by William Miller | note Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
-c523ed68617e980b reign.readings.0.quotes.0: work ltsgj | ref LTSGJ 18.1 | by William Miller | text In the twenty-second year of Manasseh’s reign, in the year before Christ 677, the last of the ten tribes were carried away
-c523ed68617e980b reign.readings.1: figure year B.C. the reign begins | axis 695 | reads 696 | by Sylvester Bliss | note Bliss counts the same reigns by his own table and begins this one in 696 B.C.; Miller's rows place it in 695 B.C.
-c523ed68617e980b reign.readings.1.quotes.0: work asc | ref ASC 115.2 | by Sylvester Bliss | text And Manasseh, his son, reigned in his stead.” 32:33. B. C. 696.
-c523ed68617e980b reign.placed: by row | row row-manasseh
-c523ed68617e980b reign.from: am 3462 | year 695 | era BC
-c523ed68617e980b reign.to: am 3517 | year 640 | era BC
+c72b99ac8f87fdd9 reign-manasseh reign
+c72b99ac8f87fdd9 reign: id reign-manasseh | name Manasseh | printed Manasseh | kind king-of-judah | lengthBy verse | who Manasseh, the son of Hezekiah, does evil, and the king of Assyria carries him bound to Babylon. | years 55
+c72b99ac8f87fdd9 reign.scriptures.0: ref 2 Kings 21:1 | text and reigned fifty and five years in Jerusalem.
+c72b99ac8f87fdd9 reign.scriptures.1: ref 2 Kings 20:21 | text And Hezekiah slept with his fathers: and Manasseh his son reigned in his stead.
+c72b99ac8f87fdd9 reign.scriptures.2: ref 2 Kings 21:2 | text And he did [that which was] evil in the sight of the LORD
+c72b99ac8f87fdd9 reign.scriptures.3: ref 2 Chronicles 33:11 | text Wherefore the LORD brought upon them the captains of the host of the king of Assyria, which took Manasseh among the thorns, and bound him with fetters, and carried him to Babylon.
+c72b99ac8f87fdd9 reign.quotes.0: work mwv1 | ref MWV1 38 | by William Miller | text 17.Manasseh553517640
+c72b99ac8f87fdd9 reign.readings.0: figure the year of Manasseh's reign that 677 B.C. falls in | axis 19 | reads 22 | by William Miller | note Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.
+c72b99ac8f87fdd9 reign.readings.0.quotes.0: work ltsgj | ref LTSGJ 18.1 | by William Miller | text In the twenty-second year of Manasseh’s reign, in the year before Christ 677, the last of the ten tribes were carried away
+c72b99ac8f87fdd9 reign.readings.1: figure year B.C. the reign begins | axis 695 | reads 696 | by Sylvester Bliss | note Bliss counts the same reigns by his own table and begins this one in 696 B.C.; Miller's rows place it in 695 B.C.
+c72b99ac8f87fdd9 reign.readings.1.quotes.0: work asc | ref ASC 115.2 | by Sylvester Bliss | text And Manasseh, his son, reigned in his stead.” 32:33. B. C. 696.
+c72b99ac8f87fdd9 reign.placed: by row | row row-manasseh
+c72b99ac8f87fdd9 reign.from: am 3462 | year 695 | era BC
+c72b99ac8f87fdd9 reign.to: am 3517 | year 640 | era BC
 b1fa0d80e23bbb57 reign-amon reign
 b1fa0d80e23bbb57 reign: id reign-amon | name Amon | printed Amon | kind king-of-judah | lengthBy verse | who Amon, the son of Manasseh, is slain by his servants in his own house. | years 2
 b1fa0d80e23bbb57 reign.scriptures.0: ref 2 Kings 21:19 | text and he reigned two years in Jerusalem.
@@ -2920,22 +2931,24 @@ c41ca2f5cea76474 reign.to: am 3561 | year 596 | era BC
 6b807ba6eea0826b reign.placed: by row | row row-captivity
 6b807ba6eea0826b reign.from: am 3561 | year 596 | era BC
 6b807ba6eea0826b reign.to: am 3631 | year 526 | era BC
-3a55425ed3a6a3b6 reign-cyrus reign
-3a55425ed3a6a3b6 reign: id reign-cyrus | source Rollin's Ancient History, vol. 1, page 354 | name Cyrus | printed Cyrus | kind king-of-persia-by-history | lengthBy history | who In his first year Cyrus king of Persia makes a proclamation, that the word of the LORD by Jeremiah may be accomplished. | years 6
-3a55425ed3a6a3b6 reign.scriptures.0: ref Ezra 1:1 | text Now in the first year of Cyrus king of Persia
-3a55425ed3a6a3b6 reign.scriptures.1: ref 2 Chronicles 36:22 | text Now in the first year of Cyrus king of Persia, that the word of the LORD [spoken] by the mouth of Jeremiah might be accomplished, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and [put it] also in writing, saying,
-3a55425ed3a6a3b6 reign.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text Cyrus63637520
-3a55425ed3a6a3b6 reign.quotes.1: work mwv1 | ref MWV1 39 | by William Miller | text Rol.i.p.354
-3a55425ed3a6a3b6 reign.readings.0: figure year B.C. of the first year of Cyrus | axis 526 | reads 536 | by Sylvester Bliss | note Miller's seventy years end in 526 B.C. by the sum of his rows; Bliss sets the first year of Cyrus by the eclipse of the seventh year of Cambyses.
-3a55425ed3a6a3b6 reign.readings.0.quotes.0: work asc | ref ASC 142.3 | by Sylvester Bliss | text and the first of Cyrus, when terminate seventy years from the fourth of Jehoiakin, B. C. 536.
-3a55425ed3a6a3b6 reign.readings.1: figure years of the reign of Cyrus over Babylon | axis 6 | reads 7 | by Sylvester Bliss | note Bliss gives, from Jarvis, two years beside Darius the Mede and seven after his death; the Canon of Ptolemy counts the nine together.
-3a55425ed3a6a3b6 reign.readings.1.quotes.0: work asc | ref ASC 138.2 | by Sylvester Bliss | text He then became associated with his uncle, for two years, at Babylon, and after his death continued seven years longer.
-3a55425ed3a6a3b6 reign.references.0: title Cyrus the Great | source https://en.wikipedia.org/wiki/Cyrus_the_Great | read 2026-12-21 | note Cyrus took Babylon in 539 BC and reigned until 530 BC, 9 years over it.
-3a55425ed3a6a3b6 reign.byReference.0: figure year B.C. the reign over Babylon begins | axis 526 | reads 539 | reference Cyrus the Great | note Miller's rows, added from creation, begin Cyrus in 526 B.C.; the reference history gives 539 B.C. for Babylon.
-3a55425ed3a6a3b6 reign.byReference.1: figure years of the reign | axis 6 | reads 9 | reference Cyrus the Great | note Miller gives six years from Rollin; the reference history gives nine from the taking of Babylon.
-3a55425ed3a6a3b6 reign.placed: by row | row row-cyrus
-3a55425ed3a6a3b6 reign.from: am 3631 | year 526 | era BC
-3a55425ed3a6a3b6 reign.to: am 3637 | year 520 | era BC
+e01c39feee2012ae reign-cyrus reign
+e01c39feee2012ae reign: id reign-cyrus | source Rollin's Ancient History, vol. 1, page 354 | name Cyrus | printed Cyrus | kind king-of-persia-by-history | lengthBy history | who In his first year Cyrus king of Persia makes a proclamation, that the word of the LORD by Jeremiah may be accomplished. | years 6
+e01c39feee2012ae reign.scriptures.0: ref Ezra 1:1 | text Now in the first year of Cyrus king of Persia
+e01c39feee2012ae reign.scriptures.1: ref 2 Chronicles 36:22 | text Now in the first year of Cyrus king of Persia, that the word of the LORD [spoken] by the mouth of Jeremiah might be accomplished, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and [put it] also in writing, saying,
+e01c39feee2012ae reign.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text Cyrus63637520
+e01c39feee2012ae reign.quotes.1: work mwv1 | ref MWV1 39 | by William Miller | text Rol.i.p.354
+e01c39feee2012ae reign.readings.0: figure year B.C. of the first year of Cyrus | axis 526 | reads 536 | by Sylvester Bliss | note Miller's seventy years end in 526 B.C. by the sum of his rows; Bliss sets the first year of Cyrus by the eclipse of the seventh year of Cambyses.
+e01c39feee2012ae reign.readings.0.quotes.0: work asc | ref ASC 142.3 | by Sylvester Bliss | text and the first of Cyrus, when terminate seventy years from the fourth of Jehoiakin, B. C. 536.
+e01c39feee2012ae reign.readings.1: figure years of the reign of Cyrus over Babylon | axis 6 | reads 7 | by Sylvester Bliss | note Bliss gives, from Jarvis, two years beside Darius the Mede and seven after his death; the Canon of Ptolemy counts the nine together.
+e01c39feee2012ae reign.readings.1.others.0: words two years beside Darius the Mede | counts the years of Cyrus beside Darius, before the seven
+e01c39feee2012ae reign.readings.1.others.1: words the nine together | counts the two years and the seven
+e01c39feee2012ae reign.readings.1.quotes.0: work asc | ref ASC 138.2 | by Sylvester Bliss | text He then became associated with his uncle, for two years, at Babylon, and after his death continued seven years longer.
+e01c39feee2012ae reign.references.0: title Cyrus the Great | source https://en.wikipedia.org/wiki/Cyrus_the_Great | read 2026-12-21 | note Cyrus took Babylon in 539 BC and reigned until 530 BC, 9 years over it.
+e01c39feee2012ae reign.byReference.0: figure year B.C. the reign over Babylon begins | axis 526 | reads 539 | reference Cyrus the Great | note Miller's rows, added from creation, begin Cyrus in 526 B.C.; the reference history gives 539 B.C. for Babylon.
+e01c39feee2012ae reign.byReference.1: figure years of the reign | axis 6 | reads 9 | reference Cyrus the Great | note Miller gives six years from Rollin; the reference history gives nine from the taking of Babylon.
+e01c39feee2012ae reign.placed: by row | row row-cyrus
+e01c39feee2012ae reign.from: am 3631 | year 526 | era BC
+e01c39feee2012ae reign.to: am 3637 | year 520 | era BC
 02b9384c4e113539 reign-cambyses reign
 02b9384c4e113539 reign: id reign-cambyses | source Rollin's Ancient History, vol. 1, page 366 | name Cambyses | printed Cambyses | kind king-of-persia-by-history | lengthBy history | who Cambyses reigns after Cyrus; Scripture does not name him. | years 7
 02b9384c4e113539 reign.quotes.0: work mwv1 | ref MWV1 39 | by William Miller | text Cambyses73644513
@@ -3161,17 +3174,18 @@ b73f4e13aa090b71 reign.readings.1: figure years from the beginning of Jehoash to
 b73f4e13aa090b71 reign.readings.1.scriptures.0: ref 2 Kings 13:10 | text [and reigned] sixteen years.
 b73f4e13aa090b71 reign.readings.2: figure years Amaziah of Judah lived after the death of Jehoash, his sixteen years being full | axis 17 | reads 15 | by 2 Kings 14:17, read plainly | note Sixteen years from 3305 end in 3321, seventeen before the end of Miller's Amaziah; the verse says fifteen, which is the count from the beginning of Jeroboam.
 b73f4e13aa090b71 reign.readings.2.scriptures.0: ref 2 Kings 14:17 | text And Amaziah the son of Joash king of Judah lived after the death of Jehoash son of Jehoahaz king of Israel fifteen years.
-81ccaf80f50a6a08 reign-jeroboam-ii-of-israel reign
-81ccaf80f50a6a08 reign: id reign-jeroboam-ii-of-israel | name Jeroboam the son of Joash | kind king-of-israel | lengthBy verse | who Jeroboam, the son of Joash, restores the coast of Israel, according to the word spoken by Jonah. | years 41
-81ccaf80f50a6a08 reign.placed: by synchronism | synchronism sync-amaziah-jeroboam
-81ccaf80f50a6a08 reign.from: am 3323 | year 834 | era BC
-81ccaf80f50a6a08 reign.to: am 3364 | year 793 | era BC
-81ccaf80f50a6a08 reign.scriptures.0: ref 2 Kings 14:23 | text In the fifteenth year of Amaziah the son of Joash king of Judah Jeroboam the son of Joash king of Israel began to reign in Samaria, [and reigned] forty and one years.
-81ccaf80f50a6a08 reign.scriptures.1: ref 2 Kings 14:25 | text He restored the coast of Israel from the entering of Hamath unto the sea of the plain, according to the word of the LORD God of Israel, which he spake by the hand of his servant Jonah, the son of Amittai, the prophet, which [was] of Gathhepher.
-81ccaf80f50a6a08 reign.quotes.0: work asc | ref ASC 104.1 | by Sylvester Bliss | text of Israel; and Jeroboam, his son, reigned in his stead.” 2 Kings 14:16. B. C. 834.
-81ccaf80f50a6a08 reign.readings.0: figure years from the beginning of Jeroboam to the beginning of the next king of Israel | axis 63 | reads 41 | by 2 Kings 14:23, read plainly | note The forty-one years end in 3364, and Zachariah begins in the thirty-eighth year of Azariah, 3386. The text says nothing of the twenty-two years between; Bliss counts twenty-three without a king.
-81ccaf80f50a6a08 reign.readings.0.quotes.0: work asc | ref ASC 107.4 | by Sylvester Bliss | text it follows that an interregnum of twenty-three years must have intervened, from the death of Jeroboam 2.
-81ccaf80f50a6a08 reign.readings.0.scriptures.0: ref 2 Kings 14:23 | text [and reigned] forty and one years.
+70c6113078d77361 reign-jeroboam-ii-of-israel reign
+70c6113078d77361 reign: id reign-jeroboam-ii-of-israel | name Jeroboam the son of Joash | kind king-of-israel | lengthBy verse | who Jeroboam, the son of Joash, restores the coast of Israel, according to the word spoken by Jonah. | years 41
+70c6113078d77361 reign.placed: by synchronism | synchronism sync-amaziah-jeroboam
+70c6113078d77361 reign.from: am 3323 | year 834 | era BC
+70c6113078d77361 reign.to: am 3364 | year 793 | era BC
+70c6113078d77361 reign.scriptures.0: ref 2 Kings 14:23 | text In the fifteenth year of Amaziah the son of Joash king of Judah Jeroboam the son of Joash king of Israel began to reign in Samaria, [and reigned] forty and one years.
+70c6113078d77361 reign.scriptures.1: ref 2 Kings 14:25 | text He restored the coast of Israel from the entering of Hamath unto the sea of the plain, according to the word of the LORD God of Israel, which he spake by the hand of his servant Jonah, the son of Amittai, the prophet, which [was] of Gathhepher.
+70c6113078d77361 reign.quotes.0: work asc | ref ASC 104.1 | by Sylvester Bliss | text of Israel; and Jeroboam, his son, reigned in his stead.” 2 Kings 14:16. B. C. 834.
+70c6113078d77361 reign.readings.0: figure years from the beginning of Jeroboam to the beginning of the next king of Israel | axis 63 | reads 41 | by 2 Kings 14:23, read plainly | note The forty-one years end in 3364, and Zachariah begins in the thirty-eighth year of Azariah, 3386. The text says nothing of the twenty-two years between; Bliss counts twenty-three without a king.
+70c6113078d77361 reign.readings.0.others.0: words twenty-three without a king | counts the years between the two kings by Bliss
+70c6113078d77361 reign.readings.0.quotes.0: work asc | ref ASC 107.4 | by Sylvester Bliss | text it follows that an interregnum of twenty-three years must have intervened, from the death of Jeroboam 2.
+70c6113078d77361 reign.readings.0.scriptures.0: ref 2 Kings 14:23 | text [and reigned] forty and one years.
 7f48c4e7cec54fd5 reign-zachariah-of-israel reign
 7f48c4e7cec54fd5 reign: id reign-zachariah-of-israel | name Zachariah | kind king-of-israel | lengthBy verse | who Zachariah, the son of Jeroboam, is slain before the people by Shallum. | years 0 | length six months
 7f48c4e7cec54fd5 reign.placed: by synchronism | synchronism sync-azariah-zachariah
@@ -3208,38 +3222,45 @@ b73f4e13aa090b71 reign.readings.2.scriptures.0: ref 2 Kings 14:17 | text And Ama
 48e10b644b74c1a7 reign.scriptures.0: ref 2 Kings 15:23 | text In the fiftieth year of Azariah king of Judah Pekahiah the son of Menahem began to reign over Israel in Samaria, [and reigned] two years.
 48e10b644b74c1a7 reign.scriptures.1: ref 2 Kings 15:25 | text But Pekah the son of Remaliah, a captain of his, conspired against him, and smote him in Samaria, in the palace of the king's house, with Argob and Arieh, and with him fifty men of the Gileadites: and he killed him, and reigned in his room.
 48e10b644b74c1a7 reign.quotes.0: work asc | ref ASC 108.4 | by Sylvester Bliss | text to reign over Israel, in Samaria, and reigned two years.” vs. 22, 23. B. C. 759.
-e4990bfb338716a8 reign-pekah-of-israel reign
-e4990bfb338716a8 reign: id reign-pekah-of-israel | name Pekah | kind king-of-israel | lengthBy verse | who In the days of Pekah the son of Remaliah the king of Assyria carries Galilee and all the land of Naphtali captive. | years 20
-e4990bfb338716a8 reign.placed: by synchronism | synchronism sync-azariah-pekah
-e4990bfb338716a8 reign.from: am 3400 | year 757 | era BC
-e4990bfb338716a8 reign.to: am 3420 | year 737 | era BC
-e4990bfb338716a8 reign.scriptures.0: ref 2 Kings 15:27 | text In the two and fiftieth year of Azariah king of Judah Pekah the son of Remaliah began to reign over Israel in Samaria, [and reigned] twenty years.
-e4990bfb338716a8 reign.scriptures.1: ref 2 Kings 15:29 | text In the days of Pekah king of Israel came Tiglathpileser king of Assyria, and took Ijon, and Abelbethmaachah, and Janoah, and Kedesh, and Hazor, and Gilead, and Galilee, all the land of Naphtali, and carried them captive to Assyria.
-e4990bfb338716a8 reign.quotes.0: work asc | ref ASC 109.1 | by Sylvester Bliss | text began to reign over Israel in Samaria, and reigned twenty years.” vs. 25-27. B. C. 757.
-e4990bfb338716a8 reign.readings.0: figure years from the beginning of Pekah to the beginning of the next king of Israel | axis 28 | reads 20 | by 2 Kings 15:27, read plainly | note Pekah's twenty years end in 3420, and Hoshea begins in the twelfth year of Ahaz, 3428. Bliss counts nine years without a king.
-e4990bfb338716a8 reign.readings.0.quotes.0: work asc | ref ASC 111.2 | by Sylvester Bliss | text from the death of Pekah to the commencement of the reign of Hoshea, was an interregnum of nine years.
-e4990bfb338716a8 reign.readings.0.scriptures.0: ref 2 Kings 15:27 | text [and reigned] twenty years.
-0c372fbe667c863b reign-hoshea-of-israel reign
-0c372fbe667c863b reign: id reign-hoshea-of-israel | name Hoshea | kind king-of-israel | lengthBy verse | who Hoshea the son of Elah is bound in prison by the king of Assyria, who in his ninth year takes Samaria and carries Israel away. | years 9
-0c372fbe667c863b reign.placed: by synchronism | synchronism sync-ahaz-hoshea
-0c372fbe667c863b reign.from: am 3428 | year 729 | era BC
-0c372fbe667c863b reign.to: am 3437 | year 720 | era BC
-0c372fbe667c863b reign.scriptures.0: ref 2 Kings 17:1 | text In the twelfth year of Ahaz king of Judah began Hoshea the son of Elah to reign in Samaria over Israel nine years.
-0c372fbe667c863b reign.scriptures.1: ref 2 Kings 17:4 | text therefore the king of Assyria shut him up, and bound him in prison.
-0c372fbe667c863b reign.scriptures.2: ref 2 Kings 17:6 | text In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria
-0c372fbe667c863b reign.quotes.0: work asc | ref ASC 111.2 | by Sylvester Bliss | text the second interregnum that occurred in the reigns of the kings of Israel. B. C. 729.
-0c372fbe667c863b reign.readings.0: figure year of Hoshea in which the sixth year of Hezekiah falls, when Samaria was taken | axis 11 | reads 9 | by 2 Kings 18:10, read plainly | note The verse makes the sixth year of Hezekiah the ninth of Hoshea. On Miller's rows the sixth of Hezekiah is 3438, and Hoshea begun in the twelfth year of Ahaz is then in his eleventh; his own ninth is 3436.
-0c372fbe667c863b reign.readings.0.scriptures.0: ref 2 Kings 18:10 | text And at the end of three years they took it: [even] in the sixth year of Hezekiah, that [is] the ninth year of Hoshea king of Israel, Samaria was taken.
-0c372fbe667c863b reign.readings.1: figure year of Hoshea in which the fourth year of Hezekiah falls, when the siege began | axis 9 | reads 7 | by 2 Kings 18:9, read plainly | note The same two years: the fourth of Hezekiah is 3436 on Miller's rows, the ninth of Hoshea and not the seventh.
-0c372fbe667c863b reign.readings.1.scriptures.0: ref 2 Kings 18:9 | text And it came to pass in the fourth year of king Hezekiah, which [was] the seventh year of Hoshea son of Elah king of Israel, [that] Shalmaneser king of Assyria came up against Samaria, and besieged it.
-7d22a7d00e822b20 row-elders apart
-7d22a7d00e822b20 apart: row row-elders | printed Elders and Anarchy | reason No verse gives the length of the time of the elders who outlived Joshua, and no one person ruled it; Miller takes eighteen years from Josephus.
-7d22a7d00e822b20 apart.scriptures.0: ref Judges 2:7 | text And the people served the LORD all the days of Joshua, and all the days of the elders that outlived Joshua, who had seen all the great works of the LORD, that he did for Israel.
-7d22a7d00e822b20 apart.quotes.0: work mwv1 | ref MWV1 37 | by William Miller | text 1.Elders and Anarchy1825971560See Josephus
-7d22a7d00e822b20 apart.readings.0: figure years of the elders and the anarchy | axis 18 | reads 11 | by Sylvester Bliss | note Miller follows the eighteen years of Josephus; Bliss makes them eleven, because Josephus leaves out Abdon's eight years and gives Shamgar one. From here to Samuel each year from creation in Bliss stands seven before Miller's.
-7d22a7d00e822b20 apart.readings.0.quotes.0: work asc | ref ASC 66.1 | by Sylvester Bliss | text Rectifying these, eleven years are left for this interregnum
-7d22a7d00e822b20 apart.readings.1: figure years from the death of Moses to the first oppression | axis 43 | reads 30 | by William Miller | note The table gives Joshua twenty-five years and the elders eighteen; in the letter that weighs the 480 years of 1 Kings 6:1 Miller counts thirty for Joshua and the elders together.
-7d22a7d00e822b20 apart.readings.1.quotes.0: work mwv1 | ref MWV1 240.1 | by William Miller | text thirty years for Joshua and Elders before their bondage in Mesopotamia.
+8436bf3df6e93515 reign-pekah-of-israel reign
+8436bf3df6e93515 reign: id reign-pekah-of-israel | name Pekah | kind king-of-israel | lengthBy verse | who In the days of Pekah the son of Remaliah the king of Assyria carries Galilee and all the land of Naphtali captive. | years 20
+8436bf3df6e93515 reign.placed: by synchronism | synchronism sync-azariah-pekah
+8436bf3df6e93515 reign.from: am 3400 | year 757 | era BC
+8436bf3df6e93515 reign.to: am 3420 | year 737 | era BC
+8436bf3df6e93515 reign.scriptures.0: ref 2 Kings 15:27 | text In the two and fiftieth year of Azariah king of Judah Pekah the son of Remaliah began to reign over Israel in Samaria, [and reigned] twenty years.
+8436bf3df6e93515 reign.scriptures.1: ref 2 Kings 15:29 | text In the days of Pekah king of Israel came Tiglathpileser king of Assyria, and took Ijon, and Abelbethmaachah, and Janoah, and Kedesh, and Hazor, and Gilead, and Galilee, all the land of Naphtali, and carried them captive to Assyria.
+8436bf3df6e93515 reign.quotes.0: work asc | ref ASC 109.1 | by Sylvester Bliss | text began to reign over Israel in Samaria, and reigned twenty years.” vs. 25-27. B. C. 757.
+8436bf3df6e93515 reign.readings.0: figure years from the beginning of Pekah to the beginning of the next king of Israel | axis 28 | reads 20 | by 2 Kings 15:27, read plainly | note Pekah's twenty years end in 3420, and Hoshea begins in the twelfth year of Ahaz, 3428. Bliss counts nine years without a king.
+8436bf3df6e93515 reign.readings.0.others.0: words nine years without a king | counts the years between the two kings by Bliss
+8436bf3df6e93515 reign.readings.0.quotes.0: work asc | ref ASC 111.2 | by Sylvester Bliss | text from the death of Pekah to the commencement of the reign of Hoshea, was an interregnum of nine years.
+8436bf3df6e93515 reign.readings.0.scriptures.0: ref 2 Kings 15:27 | text [and reigned] twenty years.
+c8b5fff47fa2258f reign-hoshea-of-israel reign
+c8b5fff47fa2258f reign: id reign-hoshea-of-israel | name Hoshea | kind king-of-israel | lengthBy verse | who Hoshea the son of Elah is bound in prison by the king of Assyria, who in his ninth year takes Samaria and carries Israel away. | years 9
+c8b5fff47fa2258f reign.placed: by synchronism | synchronism sync-ahaz-hoshea
+c8b5fff47fa2258f reign.from: am 3428 | year 729 | era BC
+c8b5fff47fa2258f reign.to: am 3437 | year 720 | era BC
+c8b5fff47fa2258f reign.scriptures.0: ref 2 Kings 17:1 | text In the twelfth year of Ahaz king of Judah began Hoshea the son of Elah to reign in Samaria over Israel nine years.
+c8b5fff47fa2258f reign.scriptures.1: ref 2 Kings 17:4 | text therefore the king of Assyria shut him up, and bound him in prison.
+c8b5fff47fa2258f reign.scriptures.2: ref 2 Kings 17:6 | text In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria
+c8b5fff47fa2258f reign.quotes.0: work asc | ref ASC 111.2 | by Sylvester Bliss | text the second interregnum that occurred in the reigns of the kings of Israel. B. C. 729.
+c8b5fff47fa2258f reign.readings.0: figure year of Hoshea in which the sixth year of Hezekiah falls, when Samaria was taken | axis 11 | reads 9 | by 2 Kings 18:10, read plainly | note The verse makes the sixth year of Hezekiah the ninth of Hoshea. On Miller's rows the sixth of Hezekiah is 3438, and Hoshea begun in the twelfth year of Ahaz is then in his eleventh; his own ninth is 3436.
+c8b5fff47fa2258f reign.readings.0.others.0: words the twelfth year of Ahaz | counts the year of Ahaz in which Hoshea begins
+c8b5fff47fa2258f reign.readings.0.scriptures.0: ref 2 Kings 18:10 | text And at the end of three years they took it: [even] in the sixth year of Hezekiah, that [is] the ninth year of Hoshea king of Israel, Samaria was taken.
+c8b5fff47fa2258f reign.readings.1: figure year of Hoshea in which the fourth year of Hezekiah falls, when the siege began | axis 9 | reads 7 | by 2 Kings 18:9, read plainly | note The same two years: the fourth of Hezekiah is 3436 on Miller's rows, the ninth of Hoshea and not the seventh.
+c8b5fff47fa2258f reign.readings.1.scriptures.0: ref 2 Kings 18:9 | text And it came to pass in the fourth year of king Hezekiah, which [was] the seventh year of Hoshea son of Elah king of Israel, [that] Shalmaneser king of Assyria came up against Samaria, and besieged it.
+0ddaeacf93d31829 row-elders apart
+0ddaeacf93d31829 apart: row row-elders | printed Elders and Anarchy | reason No verse gives the length of the time of the elders who outlived Joshua, and no one person ruled it; Miller takes eighteen years from Josephus.
+0ddaeacf93d31829 apart.scriptures.0: ref Judges 2:7 | text And the people served the LORD all the days of Joshua, and all the days of the elders that outlived Joshua, who had seen all the great works of the LORD, that he did for Israel.
+0ddaeacf93d31829 apart.quotes.0: work mwv1 | ref MWV1 37 | by William Miller | text 1.Elders and Anarchy1825971560See Josephus
+0ddaeacf93d31829 apart.readings.0: figure years of the elders and the anarchy | axis 18 | reads 11 | by Sylvester Bliss | note Miller follows the eighteen years of Josephus; Bliss makes them eleven, because Josephus leaves out Abdon's eight years and gives Shamgar one. From here to Samuel each year from creation in Bliss stands seven before Miller's.
+0ddaeacf93d31829 apart.readings.0.others.0: words Abdon's eight years | counts the years of Abdon, which Josephus leaves out
+0ddaeacf93d31829 apart.readings.0.others.1: words gives Shamgar one | counts the years of Shamgar by Josephus
+0ddaeacf93d31829 apart.readings.0.quotes.0: work asc | ref ASC 66.1 | by Sylvester Bliss | text Rectifying these, eleven years are left for this interregnum
+0ddaeacf93d31829 apart.readings.1: figure years from the death of Moses to the first oppression | axis 43 | reads 30 | by William Miller | note The table gives Joshua twenty-five years and the elders eighteen; in the letter that weighs the 480 years of 1 Kings 6:1 Miller counts thirty for Joshua and the elders together.
+0ddaeacf93d31829 apart.readings.1.others.0: words Joshua twenty-five years | counts the row of Joshua, which with the next makes the 43
+0ddaeacf93d31829 apart.readings.1.others.1: words the elders eighteen | counts the row of the elders, which with the one before makes the 43
+0ddaeacf93d31829 apart.readings.1.others.2: words the 480 years of 1 Kings 6:1 | counts the years from the exodus to the temple by the verse
+0ddaeacf93d31829 apart.readings.1.quotes.0: work mwv1 | ref MWV1 240.1 | by William Miller | text thirty years for Joshua and Elders before their bondage in Mesopotamia.
 664d1089080ecb90 row-interregnum apart
 664d1089080ecb90 apart: row row-interregnum | printed Interregnum | reason No king of Judah reigns: Amaziah ends in the fifteenth year of Jeroboam of Israel, and Azariah begins in Jeroboam's twenty-seventh.
 664d1089080ecb90 apart.scriptures.0: ref 2 Kings 14:17 | text And Amaziah the son of Joash king of Judah lived after the death of Jehoash son of Jehoahaz king of Israel fifteen years.
@@ -3253,20 +3274,20 @@ a94004e8a05d647f row-to-1840 apart
 a94004e8a05d647f apart: row row-to-1840 | printed Add present year, 1840 | reason The years of the Christian era to the year Miller printed the table.
 8e57e6b359d980de row-to-1843 apart
 8e57e6b359d980de apart: row row-to-1843 | printed To 1843 | reason The years from the printing of the table to the end of the 6000.
-a9d86998964d1e8c christ birth
-a9d86998964d1e8c birth: id christ | name Jesus Christ | who Jesus, who is called Christ, is born of Mary in Bethlehem of Judaea in the days of Herod the king. | event birth-of-christ
-a9d86998964d1e8c birth.at: am 4157
-a9d86998964d1e8c birth.scriptures.0: ref Matthew 1:16 | text And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ.
-a9d86998964d1e8c birth.scriptures.1: ref Matthew 2:1 | text Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king
-a9d86998964d1e8c birth.scriptures.2: ref Luke 2:7 | text And she brought forth her firstborn son
-a9d86998964d1e8c birth.quotes.0: work ltsgj | ref LTSGJ 25.1 | by William Miller | text makes the year of Christ's birth, according to our computation, 4157 years after the creation or fall of man
-a9d86998964d1e8c birth.quotes.1: work mwv1 | ref MWV1 39 | by William Miller | text but it may possibly have exceeded 24 years.4574157
-a9d86998964d1e8c birth.readings.0: figure years the birth of Christ stands before the Christian era | axis 0 | reads 4 | by Uriah Smith | note Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith dates it B.C. 4 and says the dates called B.C. are still reckoned from the point the era adopted.
-a9d86998964d1e8c birth.readings.0.quotes.0: work tbi | ref TBI 62.2 | by Uriah Smith | text so that the date of his birth stands B.C.4.
-a9d86998964d1e8c birth.readings.1: figure years the birth of Christ stands before the Christian era | axis 0 | reads 4 | by Sylvester Bliss | note Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
-a9d86998964d1e8c birth.readings.1.quotes.0: work asc | ref ASC 165.3 | by Sylvester Bliss | text Four years before the Vulgar Era, or B. C. 5.
-a9d86998964d1e8c birth.readings.2: figure years the birth of Christ stands before the Christian era | axis 0 | reads 4 | by James Ferguson | note The extract from Ferguson's Astronomy that Miller prints as his Appendix No. I, and names beside this row, says the era was fixed four years too late.
-a9d86998964d1e8c birth.readings.2.quotes.0: work mwv1 | ref MWV1 244.1 | by James Ferguson | text fixed it to the end of the 4713th year of the Julian period, which was four years too late.
+e5ce33e40f81a900 christ birth
+e5ce33e40f81a900 birth: id christ | name Jesus Christ | who Jesus, who is called Christ, is born of Mary in Bethlehem of Judaea in the days of Herod the king. | event birth-of-christ
+e5ce33e40f81a900 birth.at: am 4157
+e5ce33e40f81a900 birth.scriptures.0: ref Matthew 1:16 | text And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ.
+e5ce33e40f81a900 birth.scriptures.1: ref Matthew 2:1 | text Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king
+e5ce33e40f81a900 birth.scriptures.2: ref Luke 2:7 | text And she brought forth her firstborn son
+e5ce33e40f81a900 birth.quotes.0: work ltsgj | ref LTSGJ 25.1 | by William Miller | text makes the year of Christ's birth, according to our computation, 4157 years after the creation or fall of man
+e5ce33e40f81a900 birth.quotes.1: work mwv1 | ref MWV1 39 | by William Miller | text but it may possibly have exceeded 24 years.4574157
+e5ce33e40f81a900 birth.readings.0: figure years the birth of Christ stands before the Christian era | axis 0 | reads 3 | by Uriah Smith | note Miller sets the birth at 4157 years from creation, where his count of years before Christ ends; Smith puts it something over three years before the era, in B.C. 4, and says the dates called B.C. are still reckoned from the point the era adopted.
+e5ce33e40f81a900 birth.readings.0.quotes.0: work tbi | ref TBI 62.2 | by Uriah Smith | text Six centuries afterward it was discovered that Christ was actually born something over three years before this date, so that the date of his birth stands B.C.4.
+e5ce33e40f81a900 birth.readings.1: figure years the birth of Christ stands before the Christian era | axis 0 | reads 4 | by Sylvester Bliss | note Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
+e5ce33e40f81a900 birth.readings.1.quotes.0: work asc | ref ASC 165.3 | by Sylvester Bliss | text Four years before the Vulgar Era, or B. C. 5.
+e5ce33e40f81a900 birth.readings.2: figure years the birth of Christ stands before the Christian era | axis 0 | reads 4 | by James Ferguson | note The extract from Ferguson's Astronomy that Miller prints as his Appendix No. I, and names beside this row, says the era was fixed four years too late.
+e5ce33e40f81a900 birth.readings.2.quotes.0: work mwv1 | ref MWV1 244.1 | by James Ferguson | text fixed it to the end of the 4713th year of the Julian period, which was four years too late.
 3d64bd2e1ea2c37d matthew genealogy
 3d64bd2e1ea2c37d genealogy: id matthew | name The genealogy of Christ by Matthew | by Matthew
 3d64bd2e1ea2c37d genealogy.verses.0.scripture: ref Matthew 1:2 | text Abraham begat Isaac; and Isaac begat Jacob; and Jacob begat Judas and his brethren;

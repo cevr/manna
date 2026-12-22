@@ -718,6 +718,9 @@ export const reigns: ReadonlyArray<Reign> = [
         reads: 42,
         by: '2 Chronicles 22:2, read plainly',
         note: '2 Kings 8:26 makes Ahaziah twenty-two when he began to reign, 2 Chronicles 22:2 forty-two; his father Jehoram died at forty by 2 Kings 8:17. Bliss takes the text in Chronicles for an error. No year on the axis rests on the age.',
+        others: [
+          { words: 'his father Jehoram died at forty', counts: 'the age of Jehoram at his death' },
+        ],
         quotes: [asc('ASC 98.1', 'it would make Ahaziah two years older than his own father!')],
         scriptures: [
           kjv('2 Chronicles 22:2', 'Forty and two years old [was] Ahaziah when he began to reign'),
@@ -1236,6 +1239,13 @@ export const reigns: ReadonlyArray<Reign> = [
         reads: 7,
         by: BLISS,
         note: 'Bliss gives, from Jarvis, two years beside Darius the Mede and seven after his death; the Canon of Ptolemy counts the nine together.',
+        others: [
+          {
+            words: 'two years beside Darius the Mede',
+            counts: 'the years of Cyrus beside Darius, before the seven',
+          },
+          { words: 'the nine together', counts: 'the two years and the seven' },
+        ],
         quotes: [
           asc(
             'ASC 138.2',
@@ -1602,6 +1612,10 @@ export const rowsApart: ReadonlyArray<RowApart> = [
         reads: 11,
         by: BLISS,
         note: "Miller follows the eighteen years of Josephus; Bliss makes them eleven, because Josephus leaves out Abdon's eight years and gives Shamgar one. From here to Samuel each year from creation in Bliss stands seven before Miller's.",
+        others: [
+          { words: "Abdon's eight years", counts: 'the years of Abdon, which Josephus leaves out' },
+          { words: 'gives Shamgar one', counts: 'the years of Shamgar by Josephus' },
+        ],
         quotes: [asc('ASC 66.1', 'Rectifying these, eleven years are left for this interregnum')],
         scriptures: [],
       },
@@ -1611,6 +1625,20 @@ export const rowsApart: ReadonlyArray<RowApart> = [
         reads: 30,
         by: MILLER,
         note: 'The table gives Joshua twenty-five years and the elders eighteen; in the letter that weighs the 480 years of 1 Kings 6:1 Miller counts thirty for Joshua and the elders together.',
+        others: [
+          {
+            words: 'Joshua twenty-five years',
+            counts: 'the row of Joshua, which with the next makes the 43',
+          },
+          {
+            words: 'the elders eighteen',
+            counts: 'the row of the elders, which with the one before makes the 43',
+          },
+          {
+            words: 'the 480 years of 1 Kings 6:1',
+            counts: 'the years from the exodus to the temple by the verse',
+          },
+        ],
         quotes: [
           cite(
             'mwv1',
