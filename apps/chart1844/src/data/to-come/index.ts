@@ -40,12 +40,12 @@ export { toComeWorks } from './works.ts';
 /** The events the pioneers taught were still to come after 1844, in the page's reading order, from the judgment to the earth made new. */
 export const toCome: ReadonlyArray<ToComeEvent> = [
   investigativeJudgment,
-  sealing,
   imageToTheBeast,
   sundayLaw,
+  satanPersonatesChrist,
+  sealing,
   shaking,
   loudCry,
-  satanPersonatesChrist,
   kingOfTheNorth,
   closeOfProbation,
   michaelStandsUp,

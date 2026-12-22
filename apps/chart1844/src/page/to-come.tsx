@@ -3,12 +3,15 @@ import { Option } from 'effect';
 
 import { questions, toCome } from '../data/index.ts';
 import { pastTheRule } from './tour.ts';
-import { procession, questionsAt, type Row } from './procession.ts';
+import { besideName, notesOf, procession, questionsAt, type Row, type Step } from './procession.ts';
 import { shortName } from './records.ts';
 
 const eventOf = (id: string) => Option.fromUndefinedOr(toCome.find((event) => event.id === id));
 const questionOf = (id: string) =>
   Option.fromUndefinedOr(questions.find((question) => question.id === id));
+
+const eventTitle = (id: string) =>
+  Option.match(eventOf(id), { onNone: () => id, onSome: (event) => event.title });
 
 /** Who taught an event, by name, once each: those quoted for it. */
 const taughtBy = (id: string) =>
@@ -22,7 +25,7 @@ const unorderedNote = (row: Row) =>
   Option.fromUndefinedOr(
     toCome
       .filter((event) => row.ids.includes(event.id))
-      .flatMap((event) => event.bearings)
+      .flatMap((event) => event.bearings.map((bearing) => ({ ...bearing, from: event.id })))
       .find(
         (bearing) => bearing.relation === 'order not stated' && row.ids.includes(bearing.event),
       ),
@@ -69,10 +72,39 @@ const StationOf = (props: {
   </Show>
 );
 
+/** A step of a lane: its events one after another, or a marked group whose order no pioneer states or on which they differ. */
+const StepOf = (props: {
+  readonly step: Step;
+  readonly open: string;
+  readonly read: (id: string) => void;
+}) => (
+  <Show
+    when={props.step.length > 1}
+    fallback={
+      <For each={props.step.flat()}>
+        {(id) => <StationOf id={id} open={props.open} read={props.read} />}
+      </For>
+    }
+  >
+    <div class="abreast">
+      <p class="abreast-name">{besideName(props.step)}</p>
+      <For each={props.step}>
+        {(chain) => (
+          <div class="strand">
+            <For each={chain}>
+              {(id) => <StationOf id={id} open={props.open} read={props.read} />}
+            </For>
+          </div>
+        )}
+      </For>
+    </div>
+  </Show>
+);
+
 /**
  * Past the rule, the events the pioneers taught were still to come, as an order and not a
- * timeline: no scale, no years, no lengths; equal steps in five phases, and side by side where
- * the sources state no order.
+ * timeline: no scale, no years, no lengths; equal steps in five phases, side by side or in a
+ * marked group where the sources state no one order.
  */
 export const Procession = (props: {
   readonly open: string;
@@ -93,24 +125,33 @@ export const Procession = (props: {
             <For each={phase.rows}>
               {(row) => (
                 <li class="row" data-unordered={String(row.unordered)}>
-                  <Show when={Option.getOrUndefined(unorderedNote(row))}>
+                  <Show
+                    when={Option.getOrUndefined(unorderedNote(row))}
+                    fallback={
+                      <Show when={row.unordered}>
+                        <p class="unordered">{besideName(row.lanes)}</p>
+                      </Show>
+                    }
+                  >
                     {(bearing) => (
                       <p class="unordered">
+                        {eventTitle(bearing().from)} and {eventTitle(bearing().event)}:{' '}
                         {bearing().relation} · {shortName(bearing().by)}
                       </p>
                     )}
                   </Show>
                   <div class="row-stations">
-                    <For each={row.lanes}>
+                    <For each={row.steps}>
                       {(lane) => (
                         <div class="lane">
                           <For each={lane}>
-                            {(id) => <StationOf id={id} open={props.open} read={props.read} />}
+                            {(step) => <StepOf step={step} open={props.open} read={props.read} />}
                           </For>
                         </div>
                       )}
                     </For>
                   </div>
+                  <For each={notesOf(row)}>{(note) => <p class="open-order">{note}</p>}</For>
                 </li>
               )}
             </For>

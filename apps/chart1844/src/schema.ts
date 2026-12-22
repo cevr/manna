@@ -273,7 +273,13 @@ export const ChartManifest = Schema.fromJsonString(Schema.Array(ChartImage));
  * How a pioneer places one event to come against another: `before` or `after` it, `during`
  * it, or the two told with no order between them (`order not stated`).
  */
-export const Relation = Schema.Literals(['before', 'after', 'during', 'order not stated']);
+export const Relation = Schema.Literals([
+  'before',
+  'after',
+  'during',
+  'at the same time',
+  'order not stated',
+]);
 export type Relation = typeof Relation.Type;
 
 /** What a pioneer says of where an event stands to another, held to the words that say it. */
@@ -287,16 +293,60 @@ export const Bearing = Schema.Struct({
 export type Bearing = typeof Bearing.Type;
 
 /**
+ * Where the pioneers see an event to come happen: `heaven`, in the sanctuary above and before the throne; `church`,
+ * among God's people; `world`, among the nations, their powers and their laws; `satan`, in Satan's own working.
+ */
+export const LineId = Schema.Literals(['heaven', 'church', 'world', 'satan']);
+export type LineId = typeof LineId.Type;
+
+/** A line an event runs on, held to a pioneer's words that place it there. */
+export const EventLine = Schema.Struct({
+  line: LineId,
+  note: Schema.String.check(Schema.isNonEmpty()),
+  quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
+});
+export type EventLine = typeof EventLine.Type;
+
+/** A place on the map: its name, its degrees north and east, and the page of the reference they were taken from. */
+export const MapPoint = Schema.Struct({
+  name: Schema.String,
+  latitude: Schema.Finite,
+  longitude: Schema.Finite,
+  reference: Schema.String,
+});
+export type MapPoint = typeof MapPoint.Type;
+
+/** A place a pioneer names for an event, in his words, with its point where it is one on a map. */
+export const Place = Schema.Struct({
+  note: Schema.String.check(Schema.isNonEmpty()),
+  quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
+  at: Schema.optionalKey(MapPoint),
+});
+export type Place = typeof Place.Type;
+
+/** Another event the pioneers place differently against this one, or one pioneer in two places: both stand as bearings, and the note says what each has. */
+export const Difference = Schema.Struct({
+  event: Schema.String,
+  note: Schema.String.check(Schema.isNonEmpty()),
+});
+export type Difference = typeof Difference.Type;
+
+/**
  * An event the pioneers taught was still to come after 1844. It carries no year, date or
  * span: the page reckons no time after 1844. `order` is its place in the page's reading
- * order; only its bearings say what a pioneer stated of the order. `growsFrom` names the
- * periods, witnesses and chart elements it grows out of.
+ * order; only its bearings say what a pioneer stated of the order, and `differs` names each
+ * event they place differently against it. `lines` are where it happens, and `places` the
+ * places they name for it, if any. `growsFrom` names the periods, witnesses and chart
+ * elements it grows out of.
  */
 export const ToComeEvent = Schema.Struct({
   id: Schema.String,
   title: Schema.String,
   order: Schema.Int.check(Schema.isGreaterThan(0)),
+  lines: Schema.Array(EventLine).check(Schema.isMinLength(1)),
+  places: Schema.optionalKey(Schema.Array(Place).check(Schema.isMinLength(1))),
   bearings: Schema.Array(Bearing),
+  differs: Schema.optionalKey(Schema.Array(Difference).check(Schema.isMinLength(1))),
   scriptures: Schema.Array(Scripture),
   quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
   growsFrom: Schema.Array(Schema.String),

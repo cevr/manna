@@ -6,3 +6,6 @@ export const BOURDEAU = 'D. T. Bourdeau';
 export const ANDREWS = 'J. N. Andrews';
 export const BATES = 'Joseph Bates';
 export const NICHOLS = 'Otis Nichols';
+export const LOUGHBOROUGH = 'J. N. Loughborough';
+export const JONES = 'A. T. Jones';
+export const J_H_WAGGONER = 'J. H. Waggoner';
