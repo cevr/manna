@@ -369,6 +369,18 @@ export const Regnal = Schema.Struct({
 });
 export type Regnal = typeof Regnal.Type;
 
+/** Lines of a book outside the corpus that a reference's note rests on, as the book prints them: whose observation they are, the page, the file they were read from and its hash. */
+export const Listed = Schema.Struct({
+  observation: Schema.String,
+  title: Schema.String,
+  source: Schema.String,
+  sha256: Schema.String.check(Schema.isPattern(/^[0-9a-f]{64}$/)),
+  page: Schema.Int,
+  read: Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/)),
+  lines: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+});
+export type Listed = typeof Listed.Type;
+
 /**
  * Where a claim and the computed tables do not meet, both kept and neither corrected: `of` names each claim's own
  * words (`says`) and which of its questions fails, `computed` what the tables give, and `answers` and `references`

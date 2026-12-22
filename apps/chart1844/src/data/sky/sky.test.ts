@@ -14,11 +14,13 @@ import { calendarOf, civilOf, egyptianDay } from './calendar.ts';
 import {
   citedProblems,
   differenceProblems,
+  listedProblems,
   nightProblems,
   numberOf,
   unsaidProblems,
   yearProblems,
 } from './check.ts';
+import { listed } from './pedersen.ts';
 import { printed } from './print.ts';
 import { readings } from './readings.ts';
 import { replyProblems } from './replies.ts';
@@ -38,6 +40,7 @@ import {
   type Day,
   Difference,
   Eclipse,
+  Listed,
   LoneMoon,
   type Lunation,
   MoonYear,
@@ -88,6 +91,7 @@ describe('the witness of the sky', () => {
       Schema.decodeExit(Schema.Array(Observation), strict)(observations),
       Schema.decodeExit(Schema.Array(Regnal), strict)(regnals),
       Schema.decodeExit(Schema.Array(Difference), strict)(differences),
+      Schema.decodeExit(Schema.Array(Listed), strict)(listed),
       Schema.decodeExit(Schema.Array(Rule), strict)(rules),
       Schema.decodeExit(Schema.Array(Reading), strict)(readings),
       Schema.decodeExit(Schema.Array(Eclipse), strict)(eclipses),
@@ -309,6 +313,15 @@ describe('the witness of the sky', () => {
   test("every eclipse dated by a king's year falls on the night Ptolemy's Egyptian calendar gives", () => {
     expect(observations.flatMap((observation) => nightProblems(observation, eclipses))).toEqual([]);
     expect(observations.filter((observation) => observation.egyptian).length).toBe(11);
+  });
+
+  test('the reference of the eclipse of year 31 of Darius says what the lines of its page print, the year 256 of Nabonassar among them', () => {
+    expect(listed.map((each) => each.observation)).toEqual(
+      observations
+        .filter(({ egyptian }) => 'printed' in (egyptian ?? {}))
+        .map((observation) => observation.id),
+    );
+    expect(listed.flatMap((each) => listedProblems(each, observations))).toEqual([]);
   });
 
   test('the seventh Egyptian year of Artaxerxes and the papyrus of his accession stand where the calendar puts them', () => {

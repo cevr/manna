@@ -6,7 +6,16 @@ import { astronomical } from '../../reckon.ts';
 import type { Quote, Scripture } from '../../schema.ts';
 import { answerOf, jerusalemDay } from './answers.ts';
 import { dayNumber, egyptianDay } from './calendar.ts';
-import type { Claim, Day, Difference, Eclipse, Lunation, MoonYear, Observation } from './schema.ts';
+import type {
+  Claim,
+  Day,
+  Difference,
+  Eclipse,
+  Lunation,
+  MoonYear,
+  Observation,
+  Listed,
+} from './schema.ts';
 
 /** The Julian day number of a day of the page. */
 export const numberOf = (at: Day): number =>
@@ -135,6 +144,47 @@ export const nightProblems = (
       unlike === differs.length > 0,
       `${id}: computed ${covered.toFixed(1)} digits, seen ${eclipse.sight.seen}, said to differ: ${differs}`,
     ),
+  ];
+};
+
+const PRINTED = [
+  /^\d+ +(?<year>\d+) B\.C\. (?<month>[A-Z][a-z]+) (?<day>\d+)/,
+  /^(?<king>[A-Z][a-z]+) (?<regnal>\d+) \(Nabonassar (?<era>\d+)\) (?<egyptian>[A-Z][a-z]+) (?<nights>\d+\/\d+)/,
+  /^(?<place>[A-Z][a-z]+)\?$/,
+  /partial \((?<digits>\d+) digits/,
+];
+
+/** What is wrong between an observation and the lines of the list it rests on: no such observation, a note that does not say what the lines print, or another year of Nabonassar recorded as printed. */
+export const listedProblems = (
+  listed: Listed,
+  observations: ReadonlyArray<Observation>,
+): ReadonlyArray<string> => {
+  const { lines, observation: id, source, title } = listed;
+  const read = new Map(
+    PRINTED.flatMap((pattern) =>
+      lines.flatMap((line) => Object.entries(pattern.exec(line)?.groups ?? {})),
+    ),
+  );
+  const at = (name: string) => read.get(name) ?? '';
+  const note = `Year ${at('regnal')} of ${at('king')}, year ${at('era')} of Nabonassar, ${at('nights')} ${at('egyptian')}, ${at('place')} (the list marks the place with a question): a partial eclipse of the moon of ${at('digits')} digits, ${at('day')} ${at('month')} ${at('year')} BC.`;
+  const own = observations.filter((observation) => observation.id === id);
+  return [
+    ...unless(own.length === 1, `${id}: no observation for the lines of ${title}`),
+    ...own.flatMap(({ egyptian, references }) => [
+      ...unless(
+        references.some(
+          (reference) =>
+            reference.title === title &&
+            reference.source === source &&
+            reference.note.startsWith(note),
+        ),
+        `${id}: its reference does not say what the page prints: ${note}`,
+      ),
+      ...unless(
+        egyptian?.printed === Number(at('era')),
+        `${id}: the page prints year ${at('era')}, recorded as printed: ${egyptian?.printed}`,
+      ),
+    ]),
   ];
 };
 
