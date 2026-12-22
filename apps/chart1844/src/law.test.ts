@@ -17,6 +17,15 @@ import {
   passagesNaming,
   readingProblems,
 } from './data/to-come/reading.ts';
+import corpusForms from './data/to-come/corpus-forms.json' with { type: 'json' };
+import {
+  excludedBy,
+  isSearchedBy,
+  searchPhrases,
+  searchTerms,
+  wordsWith,
+  type SearchTerm,
+} from './data/to-come/search.ts';
 import { footOf, signedPieces, type Signed } from './data/to-come/signed.ts';
 import {
   chartElements,
@@ -1112,6 +1121,63 @@ describe('the events to come after 1844', () => {
         })),
     };
     expect(passagesNaming(only, saying, pair, 'loud-cry')).toEqual(['S144 4.2']);
+  });
+
+  const formsOf = (term: SearchTerm): ReadonlyArray<string> =>
+    Object.keys(new Map(Object.entries(corpusForms)).get(term.stem) ?? {});
+
+  test('every word of the searched works that begins with a stem is searched, or left out by name', () => {
+    expect(searchTerms.map((term) => term.stem).toSorted()).toEqual(
+      Object.keys(corpusForms).toSorted(),
+    );
+    const missed = searchTerms.flatMap((term) =>
+      formsOf(term)
+        .filter((word) => isSearchedBy(term, word) === excludedBy(term).includes(word))
+        .map((word) => `${term.stem}: ${word}`),
+    );
+    expect(missed).toEqual([]);
+  });
+
+  test('a word left out of the search is a word of the works, left out once, with its reason, and is in no paragraph the sealing or the close of probation is drawn from', () => {
+    const drawnFrom = toCome
+      .flatMap((event) => event.bearings.map((bearing) => ({ from: event.id, bearing })))
+      .filter(({ from, bearing }) =>
+        [from, bearing.event].every((id) =>
+          ['sealing', 'close-of-probation', 'michael-stands-up'].includes(id),
+        ),
+      )
+      .flatMap(({ bearing }) => bearing.quotes)
+      .map((quote) =>
+        Option.match(pulled.paragraph(quote.work, quote.ref), {
+          onNone: () => quote.text,
+          onSome: ({ text }) => text,
+        }),
+      );
+    const wrong = searchTerms.flatMap((term) => {
+      const out = excludedBy(term);
+      const used = new Set(drawnFrom.flatMap((text) => wordsWith(term.stem, text)));
+      return [
+        ...out.filter((word) => !formsOf(term).includes(word)),
+        ...out.filter((word, index) => out.indexOf(word) !== index),
+        ...out.filter((word) => used.has(word)),
+        ...term.excluded.filter(({ reason }) => reason.trim().length < 6).map(() => term.stem),
+        ...[...used].filter((word) => !formsOf(term).includes(word)),
+      ].map((word) => `${term.stem}: ${word}`);
+    });
+    expect(wrong).toEqual([]);
+  });
+
+  test('every name the data has for the sealing, the close of probation and the standing up of Michael is one the search finds', () => {
+    const finds = (name: string) =>
+      searchPhrases.some((phrase) => name.toLowerCase().includes(phrase)) ||
+      searchTerms.some((term) =>
+        wordsWith(term.stem, name).some((word) => isSearchedBy(term, word)),
+      );
+    const names = toCome
+      .filter((event) => ['sealing', 'close-of-probation', 'michael-stands-up'].includes(event.id))
+      .flatMap((event) => event.names);
+    expect(names.length).toBeGreaterThan(40);
+    expect(names.filter((name) => !finds(name))).toEqual([]);
   });
 
   const readTwoWays = toCome.flatMap((event) =>

@@ -27,6 +27,7 @@ The facts behind the chart of the 1843 and 1844 reckonings. It covers every prop
 - each Scripture is word for word in the KJV;
 - the work where a period was first printed carries that year;
 - who wrote it and when, where only the live corpus shows it (`src/basis.ts`): the jubilee reckoning of October 2, 1844 is signed "C. S." (HST October 2, 1844, page 69.19), the 2520 years of January 10, 1856 are headed "BY H. EDSON", and Miller's _Evidences from Scripture and History_ was printed in 1833 (MWM 106.2). `scripts/pull.ts` writes each basis paragraph to `sources/` with the rest.
+- the search for the order of the sealing and the close of probation (`src/data/to-come/search.ts`): each word of the searched works that begins with one of its stems, listed in `corpus-forms.json` by `scripts/to-come-forms.ts <copy of egw-paragraphs.db>`, is searched for or left out by name with its reason
 
 The story is held to the same law, and more:
 
