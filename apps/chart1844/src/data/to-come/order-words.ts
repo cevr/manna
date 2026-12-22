@@ -60,6 +60,8 @@ export const orderWords: OrderWords = {
     ['to meet', [{ kind: 'within', prints: ['fws'] }]],
     ['until', [{ kind: 'within', prints: ['swf'] }]],
     ['until the time of', [{ kind: 'sequence', prints: ['fws'] }]],
+    ['when this shall be accomplished', [{ kind: 'sequence', prints: ['fws'] }]],
+    ['will be when', [{ kind: 'together', prints: ['fsw'] }]],
     ['when', [{ kind: 'together', prints: ['fws', 'wfs'] }]],
     ['which caused them to', [{ kind: 'sequence', prints: ['fws'] }]],
     ['while', [{ kind: 'together', prints: ['wfs'] }]],

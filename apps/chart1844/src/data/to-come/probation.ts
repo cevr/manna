@@ -696,6 +696,8 @@ export const imageToTheBeast: ToComeEvent = {
   title: 'The image to the beast',
   order: 2,
   names: [
+    'the formation of an image to the beast',
+    '“image of the beast” is to be formed',
     'the image of the beast',
     'make an image to the Beast',
     'the image of the beast will be formed',
@@ -734,6 +736,57 @@ export const imageToTheBeast: ToComeEvent = {
     },
   ],
   bearings: [
+    {
+      relation: 'after',
+      event: 'loud-cry',
+      by: JAMES_WHITE,
+      note: 'James White, of the call of Revelation 18:4: when the people of God are called out, and have all left the nominal churches, then these are fit for the formation of an image. He does not say “loud cry” here.',
+      quotes: [
+        cite(
+          'lifin',
+          'LIFIN 244.1',
+          JAMES_WHITE,
+          'But many of the people of God are yet to be found in connection with these churches, and are yet to be called out.',
+        ),
+        cite(
+          'lifin',
+          'LIFIN 244.1',
+          JAMES_WHITE,
+          'And when this shall be accomplished, and the good have all left the nominal churches',
+        ),
+        cite(
+          'lifin',
+          'LIFIN 244.1',
+          JAMES_WHITE,
+          'then we shall have most fitting material for the formation of an image to the beast',
+        ),
+      ],
+      reading: {
+        first: 'are yet to be called out',
+        carries: 'when this shall be accomplished',
+        second: 'the formation of an image to the beast',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: SMITH,
+      note: 'Smith: the churches by whom the image is to be formed raise the arm of oppression, and the saints are called out when they begin.',
+      quotes: [
+        cite('dar', 'DAR 673.2', SMITH, 'By these the “image of the beast” is to be formed.'),
+        cite(
+          'dar',
+          'DAR 673.2',
+          SMITH,
+          'the time for this message to be given, and for the saints to be called out, will be when she begins to raise against them the arm of oppression',
+        ),
+      ],
+      reading: {
+        first: '“image of the beast” is to be formed',
+        carries: 'will be when',
+        second: 'for the saints to be called out',
+      },
+    },
     {
       relation: 'before',
       event: 'sunday-law',
@@ -818,6 +871,30 @@ export const imageToTheBeast: ToComeEvent = {
     },
   ],
   differs: [
+    {
+      event: 'loud-cry',
+      note: 'James White has the people of God called out, and then the image formed; Smith has them called out when the churches that form the image begin to oppress.',
+      sides: [
+        {
+          relation: 'after',
+          quote: cite(
+            'lifin',
+            'LIFIN 244.1',
+            JAMES_WHITE,
+            'then we shall have most fitting material for the formation of an image to the beast',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'dar',
+            'DAR 673.2',
+            SMITH,
+            'By these the “image of the beast” is to be formed.',
+          ),
+        },
+      ],
+    },
     {
       event: 'sunday-law',
       note: 'Haskell has the law give life to an image already standing; Ellen White has the churches form the image in the very act of enforcing.',
@@ -1201,6 +1278,8 @@ export const loudCry: ToComeEvent = {
   title: 'The latter rain and the loud cry',
   order: 7,
   names: [
+    'are yet to be called out',
+    'for the saints to be called out',
     'the warning will be given',
     'the outpouring of the Spirit of God',
     'the latter rain',

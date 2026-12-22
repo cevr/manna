@@ -230,8 +230,8 @@
     "title": "Life Incidents",
     "url": "https://egwwritings.org/read?panels=p1462",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
   },
   {
     "file": "corpus/dar.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 49
+    "paragraphs": 50
   },
   {
     "file": "corpus/pff3.txt",
