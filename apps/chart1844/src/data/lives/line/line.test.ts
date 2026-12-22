@@ -23,7 +23,7 @@ import {
 } from '../index.ts';
 import { nthYear, workedOn } from './counting.ts';
 import { callsign } from './laws.ts';
-import { fatherOf, isAnothers, isHisAlone, kingsOf, namesakes, tabled } from './namesakes.ts';
+import { fatherOf, isAnothers, isHisAlone, kingsOf, namesakes, once, tabled } from './namesakes.ts';
 import { statedBy } from './notes.ts';
 import {
   Birth,
@@ -63,12 +63,12 @@ const yearsOf = (names: ReadonlyArray<Named>): ReadonlyArray<number> =>
 const chapterOf = (ref: string) => ref.replace(/:.*$/, '');
 const kinById = new Map(kin.map((person) => [person.id, person]));
 /** Every way the persons called by a name are called, or the name alone where the list of kin has no such person. */
-const calledAs = (name: string): ReadonlyArray<string> => [
+const calledAs = once((name: string): ReadonlyArray<string> => [
   name,
   ...kin.filter((person) => person.called.includes(name)).flatMap((person) => person.called),
-];
+]);
 /** Each father and son of a genealogy as its verses run: from father to son in Matthew, from son to father in Luke. */
-const pairsOf = (genealogy: Genealogy) => {
+const pairsOf = once((genealogy: Genealogy) => {
   const names = namesOf(genealogy);
   return names.slice(1).flatMap((after, index) =>
     names.slice(index, index + 1).map((before) => {
@@ -76,10 +76,10 @@ const pairsOf = (genealogy: Genealogy) => {
       return { father: before, son: after };
     }),
   );
-};
+});
 const who = (each: Named) => each.is ?? each.name;
 /** Each father and son of a genealogy, with the fathers another book gives the son in his place, and the pairs of the other gospel that give the son another father or the father another son. */
-const pairsAgainst = (genealogy: Genealogy) => {
+const pairsAgainst = once((genealogy: Genealogy) => {
   const other = genealogies.filter((each) => each.id !== genealogy.id).flatMap(pairsOf);
   return pairsOf(genealogy).map(({ father, son }) => ({
     father,
@@ -93,7 +93,7 @@ const pairsAgainst = (genealogy: Genealogy) => {
         (father.is && pair.father.is === father.is && who(pair.son) !== who(son)),
     ),
   }));
-};
+});
 type Differ = Genealogy['differs'][number];
 const isPair = (differ: Differ, pair: { readonly father: Named; readonly son: Named }) =>
   pair.father.name === differ.father && pair.son.name === differ.son;
@@ -143,10 +143,10 @@ const bookHas = (differ: Differ, book: string, father: string, son: string) => {
     )
   );
 };
-/** Each father and son a note states: "S the son of F", "S for the son of F", "has F beget S" and "from F by S", "him" being the son of the entry. */
+/** Each father and son a note states: "S the son of F", "S for the son of F", "S is the son of F", "has F beget S" and "from F by S", "him" being the son of the entry. */
 const statedIn = (note: string, son: string) =>
   [
-    /(\p{L}+) (?:for )?(?:the|a) son of (\p{Lu}\p{L}+)/gu,
+    /(\p{L}+) (?:for |is )?(?:the|a) son of (\p{Lu}\p{L}+)/gu,
     /has (?<father>\p{Lu}\p{L}+) beget (?<son>\p{L}+)/gu,
     /from (?<father>\p{Lu}\p{L}+) (?:by|to) (?<son>\p{Lu}\p{L}+)/gu,
   ].flatMap((form) =>

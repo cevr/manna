@@ -1,8 +1,9 @@
 import type { NamesakeVerse, OtherMan } from './schema.ts';
 
 /**
- * Every verse of the KJV that names a king who shares his name with another king of the record, or Azariah and
- * Jehoiachin, who have two names; and every verse a tie to one of them quotes. Set by hand from the narrative. The
+ * Every verse of the KJV that names a king who shares his name with another king of the record, or names Azariah or
+ * Jehoiachin by any name he has in the Old Testament; and every verse a tie to one of them quotes. The
+ * names Matthew has for the kings (Ozias, Jechonias), and the kings with a name of their own, are in `kingVerses`. Set by hand from the narrative. The
  * reading is the table's alone: the laws look a verse up here and never work out from its words whose it is.
  */
 export const namesakeVerses: ReadonlyArray<NamesakeVerse> = [

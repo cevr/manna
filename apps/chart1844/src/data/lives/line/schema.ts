@@ -219,6 +219,16 @@ export const NamesakeVerse = Schema.Struct({
 });
 export type NamesakeVerse = typeof NamesakeVerse.Type;
 
+/** A verse that names a king of the line, the kings it tells of or dates by, and the names it prints that are not theirs. */
+export const KingVerse = Schema.Struct({
+  ref: Schema.String,
+  kings: Schema.Array(
+    Schema.Struct({ reign: Schema.String, named: Schema.String, by: Schema.String }),
+  ),
+  others: Schema.optionalKey(Schema.Array(Schema.String)),
+});
+export type KingVerse = typeof KingVerse.Type;
+
 /** A verse in hand that prints a name two kings share and means neither: the words that say whose name it is. */
 export const OtherMan = Schema.Struct({ ref: Schema.String, named: Schema.String });
 export type OtherMan = typeof OtherMan.Type;

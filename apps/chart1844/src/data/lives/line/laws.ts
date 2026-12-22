@@ -5,17 +5,18 @@ import {
   fatherIs,
   isAnother,
   kindOf,
+  namesOfReign,
   namesakesOf,
   otherKingsIn,
   printsName,
-  rulers,
   saysWho,
   sharedNames,
   unfitted,
 } from './namesakes.ts';
 import { reigns } from './reigns.ts';
 import { israel } from './israel.ts';
-import type { NamesakeVerse, OtherMan, Passage, Reign, Undated } from './schema.ts';
+import { versesOf } from './passages.ts';
+import type { KingVerse, NamesakeVerse, OtherMan, Passage, Reign, Undated } from './schema.ts';
 
 /** The words of each verse in hand by its reference. */
 export type Texts = ReadonlyMap<string, string>;
@@ -161,43 +162,12 @@ const asWord = (name: string): RegExp => {
   return form;
 };
 
-/** The words that say a person and a king meet. */
-const MEETS =
-  '(?:is sent|sends|sent|tells?|told|speaks?|spoke|says|said|asks?|answers?|warns?|rebukes?|counsels?|comes?|came|goes|went|meets?|met|finds?|found|visits?|visited|anoints?|anointed|crowns?|slays?|slew|kills?|seeks to|sought to|communes?|calls?|sees|stands before|messengers?|writing)';
 /** The words of a verse that do what such a sentence says. */
 const DOES =
-  /(?<![A-Za-z])(?:came|come|sent|went|found|anointed|said|[Ss]peak|slew|sought to)(?![A-Za-z])/u;
+  /(?<![A-Za-z])(?:came|come|sent|went|found|anointed|said|[Ss]peak|slew|sought to|prophesied against)(?![A-Za-z])/u;
 /** The words before a name by which a verse only recalls what the man once said, or was told. */
 const RECALLS =
   /(?:(?:spake|spoken|saying|word|written|prophecy|visions|hands?) (?:by|of|to|unto)|by the hand of)(?: his servant)?(?: the prophet)? $/;
-
-const BETWEEN = '(?:(?!years?|days|captivity|acts|by which)[^;.])*?';
-const meetings = new Map<string, ReadonlyArray<RegExp>>();
-/** The forms of a sentence that says a person and one of some kings meet, made once for the kings. */
-const meetingsWith = (king: string): ReadonlyArray<RegExp> => {
-  const forms = meetings.get(king) ?? [
-    new RegExp(`(?<![A-Za-z])${MEETS}(?![A-Za-z])${BETWEEN}${whole(king)}`, 'u'),
-    new RegExp(
-      `${whole(king)}(?:,| the king)?(?: who| and)?(?: [A-Za-z]+ly)? ${MEETS}(?![A-Za-z])`,
-      'u',
-    ),
-  ];
-  meetings.set(king, forms);
-  return forms;
-};
-
-/** The parts of a person's sentence that say he and a king meet, and no passage claims. */
-const unclaimed = (
-  person: Undated,
-  claimed: ReadonlyArray<string>,
-  kings: ReadonlyArray<string>,
-): ReadonlyArray<string> => {
-  const rest = claimed
-    .reduce((text, says) => text.replace(says, ' ; '), person.who)
-    .replace(/[Tt]he word of (?:the LORD|God) comes (?:to|by) /g, ' ');
-  const king = `(?:${kings.filter((name) => name !== callsign(person)).join('|')})`;
-  return meetingsWith(king).flatMap((form) => rest.match(form)?.slice(0, 1) ?? []);
-};
 
 const SON_OF = /(?<![A-Za-z])([A-Za-z]+),? the son of ([A-Z][A-Za-z]+)/gu;
 
@@ -260,8 +230,7 @@ const passageOf = (
       onSome: (says) => [
         ...unless(person.who.includes(says), `${label}: the sentence does not say "${says}"`),
         ...unless(
-          asWord(MEETS).test(says) &&
-            (asWord(tie.as).test(says) || says.endsWith('to the king of Israel')),
+          asWord(tie.as).test(says) || says.endsWith('to the king of Israel'),
           `${label}: "${says}" is no meeting with ${tie.as}`,
         ),
         ...unless(
@@ -276,59 +245,198 @@ const passageOf = (
 
 /**
  * What is wrong with the passages that set the persons with no year beside their kings: a tie to a king who shares his
- * name, or one the sentence says he meets, with no passage; a passage with no tie; a sentence that gives a king another
+ * name with no passage; a passage with no tie; a sentence that gives a king another
  * father than his; and all that `passageOf` finds.
  */
 export const passageProblems = (
   persons: ReadonlyArray<Undated>,
   passages: ReadonlyArray<Passage>,
   table: ReadonlyArray<NamesakeVerse>,
+): ReadonlyArray<string> => [
+  ...passages.flatMap((passage, index) => {
+    const label = `${passage.person} under ${passage.reign}`;
+    const twice = passages.findIndex(
+      (each) => each.person === passage.person && each.reign === passage.reign,
+    );
+    const person = persons.find((each) => each.id === passage.person);
+    const tie = person?.under.find((each) => each.reign === passage.reign);
+    if (!person || !tie) return [`${label}: a passage with no tie`];
+    return [
+      ...unless(twice === index, `${label}: two passages`),
+      ...passageOf(passage, person, tie, table),
+    ];
+  }),
+  ...persons.flatMap((person) => {
+    const his = passages.filter((passage) => passage.person === person.id);
+    return [
+      ...person.under
+        .filter((tie) => !kindOf(tie.reign).startsWith('oppression'))
+        .filter((tie) => namesakesOf(tie.reign).length > 0)
+        .filter((tie) => !his.some((passage) => passage.reign === tie.reign))
+        .map((tie) => `${person.id} under ${tie.reign}: no passage`),
+      ...all
+        .filter((reign) => person.under.some((tie) => tie.reign === reign.id))
+        .flatMap((reign) =>
+          person.under
+            .filter((tie) => tie.reign === reign.id)
+            .flatMap((tie) =>
+              [...person.who.matchAll(SON_OF)]
+                .filter((match) => match[1] === tie.as)
+                .map((match) => match[2] ?? '')
+                .filter((father) => !fatherIs(reign, father))
+                .map((father) => `${person.id}: ${tie.as} of ${reign.id} is no son of ${father}`),
+            ),
+        ),
+    ];
+  }),
+];
+
+const kings: ReadonlyArray<Reign> = all.filter((reign) => reign.kind.startsWith('king'));
+const KING = new RegExp(
+  `(?<![A-Za-z])(?:${[...new Set(kings.flatMap(namesOfReign))].join('|')})(?![A-Za-z])`,
+  'gu',
+);
+const IN_MATTHEW = new Map([
+  ['reign-jehoshaphat', 'Josaphat'],
+  ['reign-azariah', 'Ozias'],
+  ['reign-jotham', 'Joatham'],
+  ['reign-ahaz', 'Achaz'],
+  ['reign-hezekiah', 'Ezekias'],
+  ['reign-josiah', 'Josias'],
+  ['reign-jehoiachin', 'Jechonias'],
+]);
+const namesKing = (id: string, words: string) =>
+  kings
+    .filter((reign) => reign.id === id)
+    .flatMap((reign) => [...namesOfReign(reign), ...(IN_MATTHEW.get(id) ?? '').split(' ')])
+    .some((name) => name !== '' && asWord(name).test(words));
+/** Whether a name stands in a verse only for a father, a house or a city. */
+const ofHis = (before: string) => /(?:son|sons|house|city|daughter) of (?:king )?$/.test(before);
+
+type Told = Pick<KingVerse, 'ref' | 'kings'>;
+/** The kings each verse tells of, by the table of namesakes and that of the other kings together. */
+export const kingsTold = (
+  table: ReadonlyArray<Told>,
+  others: ReadonlyArray<Told>,
+): ReadonlyMap<string, KingVerse['kings']> =>
+  new Map(
+    [...Map.groupBy([...table, ...others], (verse) => verse.ref)].map(([ref, verses]) => [
+      ref,
+      verses.flatMap((verse) => verse.kings),
+    ]),
+  );
+
+/**
+ * What is wrong with the table of the other kings' verses: words that are not in the verse or name no such king, a
+ * pronoun whose king no verse beside it names, and a king's name in a verse a record quotes that the tables give to no one.
+ */
+export const kingVerseProblems = (
+  verses: ReadonlyArray<KingVerse>,
+  told: ReadonlyMap<string, KingVerse['kings']>,
+  otherMen: ReadonlyArray<OtherMan>,
+  quoted: ReadonlyArray<string>,
+  texts: Texts,
 ): ReadonlyArray<string> => {
-  const ties = persons
-    .flatMap((person) => person.under)
-    .filter((tie) => !kindOf(tie.reign).startsWith('oppression'));
-  const kings = [...new Set([...ties.map((tie) => tie.as), ...rulers, 'king'])];
+  const named = new Map([
+    ...otherMen.map((each) => [each.ref, [each.named]] as const),
+    ...verses.map((each) => [each.ref, each.others ?? []] as const),
+  ]);
   return [
-    ...passages.flatMap((passage, index) => {
-      const label = `${passage.person} under ${passage.reign}`;
-      const twice = passages.findIndex(
-        (each) => each.person === passage.person && each.reign === passage.reign,
-      );
-      const person = persons.find((each) => each.id === passage.person);
-      const tie = person?.under.find((each) => each.reign === passage.reign);
-      if (!person || !tie) return [`${label}: a passage with no tie`];
+    ...unless(new Set(verses.map((each) => each.ref)).size === verses.length, 'a verse twice'),
+    ...verses.flatMap(({ ref, kings: his, others = [] }) => {
+      const text = texts.get(ref) ?? '';
       return [
-        ...unless(twice === index, `${label}: two passages`),
-        ...passageOf(passage, person, tie, table),
+        ...others.filter((words) => !text.includes(words)).map((words) => `${ref}: no "${words}"`),
+        ...unless(
+          new Set((told.get(ref) ?? []).map((king) => king.reign)).size ===
+            (told.get(ref) ?? []).length,
+          `${ref}: a king twice`,
+        ),
+        ...his.flatMap(({ reign, named: words, by }) => [
+          ...unless(text.includes(words), `${ref}: no "${words}"`),
+          ...unless(
+            (by === ref && namesKing(reign, words)) ||
+              (by !== ref &&
+                (words.match(KING) ?? []).length === 0 &&
+                (told.get(by) ?? []).some(
+                  (king) => king.reign === reign && namesKing(reign, king.named),
+                )),
+            `${ref}: "${words}" is not ${reign}`,
+          ),
+          ...unless(
+            placeIn(by).book === placeIn(ref).book || /Kings|Chronicles/.test(by),
+            `${ref}: ${by} is not beside it`,
+          ),
+        ]),
       ];
     }),
-    ...persons.flatMap((person) => {
-      const his = passages.filter((passage) => passage.person === person.id);
-      return [
-        ...person.under
-          .filter((tie) => !kindOf(tie.reign).startsWith('oppression'))
-          .filter((tie) => namesakesOf(tie.reign).length > 0)
-          .filter((tie) => !his.some((passage) => passage.reign === tie.reign))
-          .map((tie) => `${person.id} under ${tie.reign}: no passage`),
-        ...unclaimed(
-          person,
-          his.flatMap((passage) => Option.toArray(present(passage.says))),
-          kings,
-        ).map((words) => `${person.id}: "${words}" has no passage`),
-        ...all
-          .filter((reign) => person.under.some((tie) => tie.reign === reign.id))
-          .flatMap((reign) =>
-            person.under
-              .filter((tie) => tie.reign === reign.id)
-              .flatMap((tie) =>
-                [...person.who.matchAll(SON_OF)]
-                  .filter((match) => match[1] === tie.as)
-                  .map((match) => match[2] ?? '')
-                  .filter((father) => !fatherIs(reign, father))
-                  .map((father) => `${person.id}: ${tie.as} of ${reign.id} is no son of ${father}`),
-              ),
-          ),
-      ];
+    ...[...new Set(quoted)].flatMap((ref) => {
+      const text = (named.get(ref) ?? []).reduce(
+        (left, words) => left.replace(words, ' '),
+        texts.get(ref) ?? '',
+      );
+      return [...text.matchAll(KING)]
+        .filter(
+          (match) =>
+            !ofHis(text.slice(0, match.index)) &&
+            !(told.get(ref) ?? []).some((king) => namesKing(king.reign, match[0])),
+        )
+        .map((match) => `${ref}: whose is ${match[0]}?`);
     }),
   ];
 };
+
+/** The one verse a king's record quotes for another king in it: Jehoiachin, whose father's brother Zedekiah is. */
+const FOR_ANOTHER = '2 Kings 24:15 reign-zedekiah';
+/** The verses quoted for one king that the tables give to other kings and not to him. */
+export const misquoted = (
+  persons: ReadonlyArray<Undated>,
+  reigning: ReadonlyArray<Reign>,
+  told: ReadonlyMap<string, KingVerse['kings']>,
+): ReadonlyArray<string> => {
+  const isAnothersVerse = (ref: string, reign: string) => {
+    const his = told.get(ref) ?? [];
+    return his.length > 0 && !his.some((king) => king.reign === reign);
+  };
+  return [
+    ...persons.flatMap((person) =>
+      person.under
+        .filter((tie) => kindOf(tie.reign) !== 'captivity')
+        .flatMap((tie) =>
+          tie.scriptures
+            .filter((each) => isAnothersVerse(each.ref, tie.reign))
+            .map((each) => `${person.id} under ${tie.reign}: ${each.ref} is another king's`),
+        ),
+    ),
+    ...reigning
+      .filter((reign) => reign.kind.startsWith('king'))
+      .flatMap((reign) =>
+        reign.scriptures
+          .filter(
+            (each) =>
+              isAnothersVerse(each.ref, reign.id) && `${each.ref} ${reign.id}` !== FOR_ANOTHER,
+          )
+          .map((each) => `${reign.id}: ${each.ref} is another king's`),
+      ),
+  ];
+};
+
+/** The verses of the passages that are not in hand, name a king no table has, or are another king's alone. */
+export const boundProblems = (
+  passages: ReadonlyArray<Passage>,
+  told: ReadonlyMap<string, KingVerse['kings']>,
+  texts: Texts,
+): ReadonlyArray<string> =>
+  passages.flatMap((passage) =>
+    versesOf(passage).flatMap((ref) => {
+      const his = told.get(ref) ?? [];
+      const label = `${passage.person} under ${passage.reign}: ${ref}, in the passage,`;
+      return [
+        ...unless(texts.has(ref), `${label} is not in hand`),
+        ...unless(
+          his.length === 0 || his.some((king) => king.reign === passage.reign),
+          `${label} is another king's alone`,
+        ),
+      ];
+    }),
+  );

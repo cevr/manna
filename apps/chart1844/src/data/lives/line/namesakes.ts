@@ -24,7 +24,7 @@ const ONCE = new Map<string, ReadonlyArray<string>>([['reign-ahaziah', ['Jehoaha
 const FATHER = new Map([['reign-zedekiah', 'Josiah']]);
 
 /** A reading of a reign, or of a text, made once for each. */
-const once = <K, A>(read: (key: K) => A): ((key: K) => A) => {
+export const once = <K, A>(read: (key: K) => A): ((key: K) => A) => {
   const made = new Map<K, { readonly value: A }>();
   return (key) => {
     const found = made.get(key) ?? { value: read(key) };

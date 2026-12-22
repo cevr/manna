@@ -1,7 +1,9 @@
+import { Option } from 'effect';
+
 import type { Passage } from './schema.ts';
 
 /**
- * Every tie whose sentence says the person and the king meet, and every tie to a king who shares his name: the passage
+ * Every tie whose sentence has the person and the king do something to each other, and every tie to a king who shares his name: the passage
  * that sets the two side by side, by the verses the tie quotes. A tie moved to another king has no passage here, and
  * one written for it must be told in verses the table of namesakes gives that king.
  */
@@ -166,6 +168,16 @@ export const passages: ReadonlyArray<Passage> = [
     says: 'he speaks to king Jehoshaphat',
   },
   {
+    person: 'prophet-eliezer',
+    reign: 'reign-jehoshaphat',
+    from: '2 Chronicles 20:37',
+    to: '2 Chronicles 20:37',
+    king: { ref: '2 Chronicles 20:37', words: 'Jehoshaphat' },
+    named: { ref: '2 Chronicles 20:37', words: 'Eliezer the son of Dodavah' },
+    acts: { ref: '2 Chronicles 20:37', words: 'prophesied against' },
+    says: 'Eliezer the son of Dodavah prophesies against Jehoshaphat',
+  },
+  {
     person: 'prophet-elisha',
     reign: 'reign-jehoram-of-israel',
     from: '2 Kings 3:13',
@@ -261,4 +273,23 @@ export const passages: ReadonlyArray<Passage> = [
     acts: { ref: 'Jeremiah 26:21', words: 'the king sought to put him to death' },
     says: 'Jehoiakim the king seeks to put him to death',
   },
+];
+
+/** Every verse from the first of two to the last. */
+const boundOf = (from: string, to: string): ReadonlyArray<string> => {
+  const [chapter = '', first = '0'] = from.split(/:(?=\d+$)/);
+  const last = Number(/\d+$/.exec(to)?.[0] ?? 0);
+  return Array.from(
+    { length: Math.max(0, last - Number(first) + 1) },
+    (_, at) => `${chapter}:${Number(first) + at}`,
+  );
+};
+
+/** Every verse a passage runs over, its parallel's with them. */
+export const versesOf = ({ from, to, parallel }: Passage): ReadonlyArray<string> => [
+  ...boundOf(from, to),
+  ...Option.match(Option.fromUndefinedOr(parallel), {
+    onNone: () => [],
+    onSome: (told) => boundOf(told.from, told.to),
+  }),
 ];

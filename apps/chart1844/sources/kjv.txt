@@ -66,11 +66,17 @@ Know ye not that we shall judge angels? how much more things that pertain to thi
 @ 1 Kings 11:26 | kjv.11.11.26 | manna:verse
 ¶ And Jeroboam the son of Nebat, an Ephrathite of Zereda, Solomon's servant, whose mother's name [was] Zeruah, a widow woman, even he lifted up [his] hand against the king.
 
+@ 1 Kings 11:27 | kjv.11.11.27 | manna:verse
+And this [was] the cause that he lifted up [his] hand against the king: Solomon built Millo, [and] repaired the breaches of the city of David his father.
+
 @ 1 Kings 11:28 | kjv.11.11.28 | manna:verse
 And the man Jeroboam [was] a mighty man of valour: and Solomon seeing the young man that he was industrious, he made him ruler over all the charge of the house of Joseph.
 
 @ 1 Kings 11:29 | kjv.11.11.29 | manna:verse
 And it came to pass at that time when Jeroboam went out of Jerusalem, that the prophet Ahijah the Shilonite found him in the way; and he had clad himself with a new garment; and they two [were] alone in the field:
+
+@ 1 Kings 11:30 | kjv.11.11.30 | manna:verse
+And Ahijah caught the new garment that [was] on him, and rent it [in] twelve pieces:
 
 @ 1 Kings 11:31 | kjv.11.11.31 | manna:verse
 And he said to Jeroboam, Take thee ten pieces: for thus saith the LORD, the God of Israel, Behold, I will rend the kingdom out of the hand of Solomon, and will give ten tribes to thee:
@@ -279,6 +285,21 @@ And his servant Zimri, captain of half [his] chariots, conspired against him, as
 @ 1 Kings 1:39 | kjv.11.1.39 | manna:verse
 And Zadok the priest took an horn of oil out of the tabernacle, and anointed Solomon. And they blew the trumpet; and all the people said, God save king Solomon.
 
+@ 1 Kings 1:40 | kjv.11.1.40 | manna:verse
+And all the people came up after him, and the people piped with pipes, and rejoiced with great joy, so that the earth rent with the sound of them.
+
+@ 1 Kings 1:41 | kjv.11.1.41 | manna:verse
+¶ And Adonijah and all the guests that [were] with him heard [it] as they had made an end of eating. And when Joab heard the sound of the trumpet, he said, Wherefore [is this] noise of the city being in an uproar?
+
+@ 1 Kings 1:42 | kjv.11.1.42 | manna:verse
+And while he yet spake, behold, Jonathan the son of Abiathar the priest came: and Adonijah said unto him, Come in; for thou [art] a valiant man, and bringest good tidings.
+
+@ 1 Kings 1:43 | kjv.11.1.43 | manna:verse
+And Jonathan answered and said to Adonijah, Verily our lord king David hath made Solomon king.
+
+@ 1 Kings 1:44 | kjv.11.1.44 | manna:verse
+And the king hath sent with him Zadok the priest, and Nathan the prophet, and Benaiah the son of Jehoiada, and the Cherethites, and the Pelethites, and they have caused him to ride upon the king's mule:
+
 @ 1 Kings 1:45 | kjv.11.1.45 | manna:verse
 And Zadok the priest and Nathan the prophet have anointed him king in Gihon: and they are come up from thence rejoicing, so that the city rang again. This [is] the noise that ye have heard.
 
@@ -290,6 +311,9 @@ And will make thine house like the house of Jeroboam the son of Nebat, and like 
 
 @ 1 Kings 22:15 | kjv.11.22.15 | manna:verse
 ¶ So he came to the king. And the king said unto him, Micaiah, shall we go against Ramothgilead to battle, or shall we forbear? And he answered him, Go, and prosper: for the LORD shall deliver [it] into the hand of the king.
+
+@ 1 Kings 22:16 | kjv.11.22.16 | manna:verse
+And the king said unto him, How many times shall I adjure thee that thou tell me nothing but [that which is] true in the name of the LORD?
 
 @ 1 Kings 22:17 | kjv.11.22.17 | manna:verse
 And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd: and the LORD said, These have no master: let them return every man to his house in peace.
@@ -429,6 +453,15 @@ And he went out to meet Asa, and said unto him, Hear ye me, Asa, and all Judah a
 @ 2 Chronicles 18:3 | kjv.14.18.3 | manna:verse
 And Ahab king of Israel said unto Jehoshaphat king of Judah, Wilt thou go with me to Ramothgilead? And he answered him, I [am] as thou [art], and my people as thy people; and [we will be] with thee in the war.
 
+@ 2 Chronicles 18:4 | kjv.14.18.4 | manna:verse
+¶ And Jehoshaphat said unto the king of Israel, Enquire, I pray thee, at the word of the LORD to day.
+
+@ 2 Chronicles 18:5 | kjv.14.18.5 | manna:verse
+Therefore the king of Israel gathered together of prophets four hundred men, and said unto them, Shall we go to Ramothgilead to battle, or shall I forbear? And they said, Go up; for God will deliver [it] into the king's hand.
+
+@ 2 Chronicles 18:6 | kjv.14.18.6 | manna:verse
+But Jehoshaphat said, [Is there] not here a prophet of the LORD besides, that we might enquire of him?
+
 @ 2 Chronicles 18:7 | kjv.14.18.7 | manna:verse
 And the king of Israel said unto Jehoshaphat, [There is] yet one man, by whom we may enquire of the LORD: but I hate him; for he never prophesied good unto me, but always evil: the same [is] Micaiah the son of Imla. And Jehoshaphat said, Let not the king say so.
 
@@ -453,6 +486,12 @@ Then Eliezer the son of Dodavah of Mareshah prophesied against Jehoshaphat, sayi
 @ 2 Chronicles 21:1 | kjv.14.21.1 | manna:verse
 ¶ Now Jehoshaphat slept with his fathers, and was buried with his fathers in the city of David. And Jehoram his son reigned in his stead.
 
+@ 2 Chronicles 21:10 | kjv.14.21.10 | manna:verse
+So the Edomites revolted from under the hand of Judah unto this day. The same time [also] did Libnah revolt from under his hand; because he had forsaken the LORD God of his fathers.
+
+@ 2 Chronicles 21:11 | kjv.14.21.11 | manna:verse
+Moreover he made high places in the mountains of Judah, and caused the inhabitants of Jerusalem to commit fornication, and compelled Judah [thereto].
+
 @ 2 Chronicles 21:12 | kjv.14.21.12 | manna:verse
 ¶ And there came a writing to him from Elijah the prophet, saying, Thus saith the LORD God of David thy father, Because thou hast not walked in the ways of Jehoshaphat thy father, nor in the ways of Asa king of Judah,
 
@@ -470,6 +509,15 @@ Now when Jehoram was risen up to the kingdom of his father, he strengthened hims
 
 @ 2 Chronicles 21:5 | kjv.14.21.5 | manna:verse
 Jehoram [was] thirty and two years old when he began to reign, and he reigned eight years in Jerusalem.
+
+@ 2 Chronicles 21:6 | kjv.14.21.6 | manna:verse
+And he walked in the way of the kings of Israel, like as did the house of Ahab: for he had the daughter of Ahab to wife: and he wrought [that which was] evil in the eyes of the LORD.
+
+@ 2 Chronicles 21:7 | kjv.14.21.7 | manna:verse
+Howbeit the LORD would not destroy the house of David, because of the covenant that he had made with David, and as he promised to give a light to him and to his sons for ever.
+
+@ 2 Chronicles 21:8 | kjv.14.21.8 | manna:verse
+In his days the Edomites revolted from under the dominion of Judah, and made themselves a king.
 
 @ 2 Chronicles 21:9 | kjv.14.21.9 | manna:verse
 Then Jehoram went forth with his princes, and all his chariots with him: and he rose up by night, and smote the Edomites which compassed him in, and the captains of the chariots.
@@ -510,6 +558,9 @@ And Joash did [that which was] right in the sight of the LORD all the days of Je
 @ 2 Chronicles 24:20 | kjv.14.24.20 | manna:verse
 And the Spirit of God came upon Zechariah the son of Jehoiada the priest, which stood above the people, and said unto them, Thus saith God, Why transgress ye the commandments of the LORD, that ye cannot prosper? because ye have forsaken the LORD, he hath also forsaken you.
 
+@ 2 Chronicles 24:21 | kjv.14.24.21 | manna:verse
+And they conspired against him, and stoned him with stones at the commandment of the king in the court of the house of the LORD.
+
 @ 2 Chronicles 24:22 | kjv.14.24.22 | manna:verse
 Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The LORD look upon [it], and require [it].
 
@@ -539,6 +590,9 @@ And Amaziah the son of Joash king of Judah lived after the death of Joash son of
 
 @ 2 Chronicles 25:7 | kjv.14.25.7 | manna:verse
 But there came a man of God to him, saying, O king, let not the army of Israel go with thee; for the LORD [is] not with Israel, [to wit, with] all the children of Ephraim.
+
+@ 2 Chronicles 25:8 | kjv.14.25.8 | manna:verse
+But if thou wilt go, do [it], be strong for the battle: God shall make thee fall before the enemy: for God hath power to help, and to cast down.
 
 @ 2 Chronicles 25:9 | kjv.14.25.9 | manna:verse
 And Amaziah said to the man of God, But what shall we do for the hundred talents which I have given to the army of Israel? And the man of God answered, The LORD is able to give thee much more than this.
@@ -906,8 +960,20 @@ Now the rest of the acts of Ahaziah which he did, [are] they not written in the 
 @ 2 Kings 1:2 | kjv.12.1.2 | manna:verse
 And Ahaziah fell down through a lattice in his upper chamber that [was] in Samaria, and was sick: and he sent messengers, and said unto them, Go, enquire of Baalzebub the god of Ekron whether I shall recover of this disease.
 
+@ 2 Kings 1:3 | kjv.12.1.3 | manna:verse
+But the angel of the LORD said to Elijah the Tishbite, Arise, go up to meet the messengers of the king of Samaria, and say unto them, [Is it] not because [there is] not a God in Israel, [that] ye go to enquire of Baalzebub the god of Ekron?
+
+@ 2 Kings 1:4 | kjv.12.1.4 | manna:verse
+Now therefore thus saith the LORD, Thou shalt not come down from that bed on which thou art gone up, but shalt surely die. And Elijah departed.
+
+@ 2 Kings 1:5 | kjv.12.1.5 | manna:verse
+And when the messengers turned back unto him, he said unto them, Why are ye now turned back?
+
 @ 2 Kings 1:6 | kjv.12.1.6 | manna:verse
 And they said unto him, There came a man up to meet us, and said unto us, Go, turn again unto the king that sent you, and say unto him, Thus saith the LORD, [Is it] not because [there is] not a God in Israel, [that] thou sendest to enquire of Baalzebub the god of Ekron? therefore thou shalt not come down from that bed on which thou art gone up, but shalt surely die.
+
+@ 2 Kings 1:7 | kjv.12.1.7 | manna:verse
+And he said unto them, What manner of man [was he] which came up to meet you, and told you these words?
 
 @ 2 Kings 1:8 | kjv.12.1.8 | manna:verse
 And they answered him, [He was] an hairy man, and girt with a girdle of leather about his loins. And he said, It [is] Elijah the Tishbite.
@@ -939,11 +1005,41 @@ And the people of the land slew all them that had conspired against king Amon; a
 @ 2 Kings 22:1 | kjv.12.22.1 | manna:verse
 ¶ Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem. And his mother's name [was] Jedidah, the daughter of Adaiah of Boscath.
 
+@ 2 Kings 22:10 | kjv.12.22.10 | manna:verse
+And Shaphan the scribe shewed the king, saying, Hilkiah the priest hath delivered me a book. And Shaphan read it before the king.
+
+@ 2 Kings 22:11 | kjv.12.22.11 | manna:verse
+¶ And it came to pass, when the king had heard the words of the book of the law, that he rent his clothes.
+
+@ 2 Kings 22:12 | kjv.12.22.12 | manna:verse
+And the king commanded Hilkiah the priest, and Ahikam the son of Shaphan, and Achbor the son of Michaiah, and Shaphan the scribe, and Asahiah a servant of the king's, saying,
+
+@ 2 Kings 22:13 | kjv.12.22.13 | manna:verse
+Go ye, enquire of the LORD for me, and for the people, and for all Judah, concerning the words of this book that is found: for great [is] the wrath of the LORD that is kindled against us, because our fathers have not hearkened unto the words of this book, to do according unto all that which is written concerning us.
+
 @ 2 Kings 22:14 | kjv.12.22.14 | manna:verse
 So Hilkiah the priest, and Ahikam, and Achbor, and Shaphan, and Asahiah, went unto Huldah the prophetess, the wife of Shallum the son of Tikvah, the son of Harhas, keeper of the wardrobe; (now she dwelt in Jerusalem in the college;) and they communed with her.
 
 @ 2 Kings 22:3 | kjv.12.22.3 | manna:verse
 And it came to pass in the eighteenth year of king Josiah, [that] the king sent Shaphan the son of Azaliah, the son of Meshullam, the scribe, to the house of the LORD, saying,
+
+@ 2 Kings 22:4 | kjv.12.22.4 | manna:verse
+Go up to Hilkiah the high priest, that he may sum the silver which is brought into the house of the LORD, which the keepers of the door have gathered of the people:
+
+@ 2 Kings 22:5 | kjv.12.22.5 | manna:verse
+And let them deliver it into the hand of the doers of the work, that have the oversight of the house of the LORD: and let them give it to the doers of the work which [is] in the house of the LORD, to repair the breaches of the house,
+
+@ 2 Kings 22:6 | kjv.12.22.6 | manna:verse
+Unto carpenters, and builders, and masons, and to buy timber and hewn stone to repair the house.
+
+@ 2 Kings 22:7 | kjv.12.22.7 | manna:verse
+Howbeit there was no reckoning made with them of the money that was delivered into their hand, because they dealt faithfully.
+
+@ 2 Kings 22:8 | kjv.12.22.8 | manna:verse
+And Hilkiah the high priest said unto Shaphan the scribe, I have found the book of the law in the house of the LORD. And Hilkiah gave the book to Shaphan, and he read it.
+
+@ 2 Kings 22:9 | kjv.12.22.9 | manna:verse
+And Shaphan the scribe came to the king, and brought the king word again, and said, Thy servants have gathered the money that was found in the house, and have delivered it into the hand of them that do the work, that have the oversight of the house of the LORD.
 
 @ 2 Kings 23:15 | kjv.12.23.15 | manna:verse
 Moreover the altar that [was] at Bethel, [and] the high place which Jeroboam the son of Nebat, who made Israel to sin, had made, both that altar and the high place he brake down, and burned the high place, [and] stamped [it] small to powder, and burned the grove.
