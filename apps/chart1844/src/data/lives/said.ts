@@ -31,8 +31,26 @@ const ALIASES = new Map([
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const wholeWord = (form: string, flags = '') =>
-  new RegExp(`(^|[^\\p{L}])${escape(form)}(s|['’]s|['’])?(?![\\p{L}])`, `u${flags}`);
+const LETTER = /\p{L}/u;
+const isLetterAt = (text: string, at: number) =>
+  LETTER.test(String.fromCodePoint(text.codePointAt(at) ?? 0));
+/** Where the character before a place begins: one place back, or two where it is a surrogate pair. */
+const before = (text: string, at: number) => {
+  if (at > 1 && (text.codePointAt(at - 2) ?? 0) > 0xffff) return at - 2;
+  return at - 1;
+};
+/** Whether a text has a form as a whole word, with a plural or possessive ending or not, from a place on. */
+export const hasWord = (text: string, form: string, start = 0): boolean => {
+  const at = text.indexOf(form, start);
+  if (at < 0) return false;
+  const end = at + form.length;
+  const isEnded =
+    !isLetterAt(text, end) || (text.charAt(end) === 's' && !isLetterAt(text, end + 1));
+  if (isEnded && (at === 0 || !isLetterAt(text, before(text, at)))) return true;
+  return hasWord(text, form, at + 1);
+};
+const anyCase = (form: string) =>
+  new RegExp(`(^|[^\\p{L}])${escape(form)}(s|['’]s|['’])?(?![\\p{L}])`, 'ui');
 
 /**
  * Whether the heard words carry a name: the name itself, without its plural or possessive ending, or its alias, as
@@ -45,9 +63,9 @@ const saidName = (word: string, heard: string, opens: boolean) => {
     .filter((form) => form.length > 0)
     .some(
       (form) =>
-        wholeWord(form).test(heard) ||
-        wholeWord(form.toUpperCase()).test(heard) ||
-        (opens && wholeWord(form, 'i').test(heard)),
+        hasWord(heard, form) ||
+        hasWord(heard, form.toUpperCase()) ||
+        (opens && anyCase(form).test(heard)),
     );
 };
 
@@ -67,6 +85,14 @@ const namesOf = (text: string): ReadonlyArray<Claim> =>
       .filter(({ word, opens }) => /^\p{Lu}/u.test(word) && !(opens && PLAIN.has(word))),
   );
 
+const heardNumbers = new Map<string, ReturnType<typeof numbersIn>>();
+/** The numbers of the heard words, read once for all the sentences said beside them. */
+const numbersHeard = (heard: string) => {
+  const made = heardNumbers.get(heard) ?? numbersIn(heard);
+  heardNumbers.set(heard, made);
+  return made;
+};
+
 /**
  * The names and numbers of a sentence that the heard words do not carry: each number, whole, unless the heard words
  * print the same value counted the same way (seven and 7, eleventh and 11th); each word "half" unless heard whole;
@@ -74,7 +100,7 @@ const namesOf = (text: string): ReadonlyArray<Claim> =>
  * sentence. A figure in `by` (a periodical's date) carries nothing.
  */
 export const unsaid = (sentence: string, heard: string, by = ''): ReadonlyArray<string> => {
-  const spoken = numbersIn(heard);
+  const spoken = numbersHeard(heard);
   const numbers = numbersIn(sentence);
   const unsaidNumbers = numbers
     .filter(

@@ -16,12 +16,12 @@
  * (`plantList`). On `Added` (or `Held`) home shows (`onAdded`); on `Full`
  * the limit line its planting met shows (the lists' or the single verses'
  * own), and on any other answer the alert says the list was not planted,
- * the same shelf open, so a retry is one tap. The next tap clears the line,
- * the limit line excepted while 3 or more passages and lists are held
- * together. From a tap of `Plant` until its answer, no
- * tap in the sheet changes anything, even two in one turn, each control
- * shows as disabled, and neither Escape nor the swipe down closes it.
- * Nothing is stored but by a landed add.
+ * the same shelf open, so a retry is one tap. The next tap clears the
+ * answer's line. While a limit is reached its line stands in the foot, an
+ * answer's line before it, so no failure goes unsaid. From a tap of
+ * `Plant` until its answer, no tap in the sheet changes anything, even two
+ * in one turn, each control shows as disabled, and neither Escape nor the
+ * swipe down closes it. Nothing is stored but by a landed add.
  */
 
 import { useAtomSet } from '@effect/atom-react';
@@ -88,12 +88,16 @@ const atMost = (passages: PassagesView) =>
 const singlesAtMost = (passages: PassagesView) =>
   passages._tag === 'Read' && passages.singles.length >= MOST_SINGLES;
 
-/** The one line the foot shows: the lists' limit line while the most are held, else the single verses' while they are at theirs, else the line after a plant's answer. */
-const footLine = (passages: PassagesView, line: Option.Option<Line>): Option.Option<Line> => {
+/** The limit that stands, if any: the lists' while the most are held, else the single verses' while they are at theirs. */
+const standing = (passages: PassagesView): Option.Option<Line> => {
   if (atMost(passages)) return Option.some({ _tag: 'Limit' });
   if (singlesAtMost(passages)) return Option.some({ _tag: 'SinglesLimit' });
-  return line;
+  return Option.none();
 };
+
+/** The one line the foot shows: what the reader's last tap was answered, until the next tap clears it, else the limit that stands. */
+const footLine = (passages: PassagesView, line: Option.Option<Line>): Option.Option<Line> =>
+  Option.orElse(line, () => standing(passages));
 
 /** One list of the open shelf: its reference, its count, and `Plant` or `In your field` as `offerStateOf` says. */
 function Offer({

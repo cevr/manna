@@ -774,7 +774,7 @@ export const landmarks: ReadonlyArray<Landmark> = [
       cite(
         'herald-1844-autumn',
         'HST November 27,  1844, page 123.1',
-        MILLER,
+        LITCH,
         'We dated it there by following Gifford’s History of France, where it is stated that Clovis conducted his last war and achieved his last victory in 508.',
       ),
       cite(

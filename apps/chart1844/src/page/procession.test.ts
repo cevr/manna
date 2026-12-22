@@ -1,9 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 
 import { questions, toCome } from '../data/index.ts';
-import { procession, questionsAt } from './procession.ts';
+import { openingOrder } from '../data/to-come/order.ts';
+import { drawnIn, notesOf, procession, questionsAt } from './procession.ts';
 
 const ids = procession.flatMap((phase) => phase.rows.flatMap((row) => row.ids));
+const rows = procession.flatMap((phase) => phase.rows);
+const { differ, opensFirst } = openingOrder(toCome);
+const titleOf = (id: string) => toCome.find((event) => event.id === id)?.title ?? id;
 
 describe('the procession of the events to come', () => {
   test('every event stands once, in five phases, the reading order kept but where no order is stated', () => {
@@ -22,10 +26,11 @@ describe('the procession of the events to come', () => {
     expect(ids).toEqual(byOrder);
     const lanes = procession.flatMap((phase) => phase.rows.flatMap((row) => row.lanes.flat()));
     expect(lanes).toEqual(byOrder);
+    expect(ids.indexOf('sealing')).toBeLessThan(ids.indexOf('satan-personates-christ'));
     expect(ids.indexOf('satan-personates-christ')).toBeLessThan(ids.indexOf('king-of-the-north'));
   });
 
-  test('two events with no order stated between them stand side by side', () => {
+  test('two events with no order stated between them stand side by side, or the row of the upper one says so', () => {
     const unordered = toCome.flatMap((event) =>
       event.bearings
         .filter((bearing) => bearing.relation === 'order not stated')
@@ -35,6 +40,15 @@ describe('the procession of the events to come', () => {
     const rows = procession.flatMap((phase) => phase.rows);
     for (const [a, b] of unordered) {
       const row = rows.find((each) => each.ids.includes(a));
+      if (row && !row.ids.includes(b)) {
+        expect(
+          notesOf(row).filter(
+            (note) =>
+              note.startsWith(`${titleOf(a)}: no order is stated to`) && note.includes(titleOf(b)),
+          ),
+        ).toHaveLength(1);
+        continue;
+      }
       expect(row?.ids).toContain(b);
       expect(row?.unordered).toBe(true);
       const laneOf = (id: string) => row?.lanes.findIndex((lane) => lane.includes(id));
@@ -42,6 +56,54 @@ describe('the procession of the events to come', () => {
     }
     for (const row of rows.filter((each) => each.ids.length === 1))
       expect(row.unordered).toBe(false);
+  });
+
+  test('within a row one event stands above another only where a pioneer states it, or the row says they differ', () => {
+    const problems = rows.flatMap((row) =>
+      drawnIn(row)
+        .filter(([a, b]) => !opensFirst(a, b))
+        .filter(
+          ([a, b]) =>
+            !(
+              differ(a, b) &&
+              notesOf(row).some((note) => note.includes(titleOf(a)) && note.includes(titleOf(b)))
+            ),
+        )
+        .map(([a, b]) => `${a} above ${b}`),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  test('a row stands above another only where a pioneer states it, or for an event whose order the data says is not stated', () => {
+    const notStated = new Set(
+      toCome
+        .filter((event) => event.bearings.some((each) => each.relation === 'order not stated'))
+        .map((event) => event.id),
+    );
+    const problems = rows.flatMap((row, index) =>
+      row.ids.flatMap((a) =>
+        rows
+          .slice(index + 1)
+          .flatMap((below) => below.ids)
+          .filter((b) => !opensFirst(a, b))
+          .filter(
+            (b) => !(notStated.has(a) && notesOf(row).some((note) => note.includes(titleOf(b)))),
+          )
+          .map((b) => `${a} above ${b}`),
+      ),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  test('the sealing stands beside the shaking and the latter rain, whose order to it the pioneers give differently', () => {
+    expect(differ('sealing', 'shaking')).toBe(true);
+    expect(differ('sealing', 'loud-cry')).toBe(true);
+    const drawn = rows.flatMap(drawnIn).map((pair) => pair.join(' '));
+    expect(drawn).toContain('shaking loud-cry');
+    for (const other of ['shaking', 'loud-cry']) {
+      expect(drawn).not.toContain(`sealing ${other}`);
+      expect(drawn).not.toContain(`${other} sealing`);
+    }
   });
 
   test('the questions are asked from the plagues and the advent, and each is asked somewhere', () => {

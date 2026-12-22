@@ -13,7 +13,8 @@ import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Moves } from '../field/moves';
-import { DRAWN, Icon } from '../field/plot';
+import { Icon } from '../field/plot';
+import { DRAWN } from '../home/drawn';
 import type { Grown } from '../home/grown';
 import { endMotionOf, type PlantMotion } from '../home/motion';
 import { themed, useThemed } from '../look';

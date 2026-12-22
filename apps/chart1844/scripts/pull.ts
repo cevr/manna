@@ -20,6 +20,7 @@ import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
 import { historyQuotes } from '../src/data/history/index.ts';
 import type { WebWork, Work } from '../src/schema.ts';
 import { paragraphsOf } from '../src/sources.ts';
+import { skyQuotes, skyScriptures } from '../src/data/sky/cited.ts';
 
 /** Why the sources could not be pulled. */
 class PullError extends Data.TaggedError('PullError')<{ readonly message: string }> {}
@@ -105,6 +106,7 @@ const refsOf = (work: Work) =>
         ...bases,
         ...livesQuotes,
         ...historyQuotes,
+        ...skyQuotes,
       ]
         .filter((cited) => cited.work === work.id)
         .map((cited) => cited.ref),
@@ -233,6 +235,7 @@ const pull = Effect.gen(function* () {
         ...questions.flatMap((question) => question.scriptures),
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.scriptures)),
         ...livesScriptures,
+        ...skyScriptures,
       ].map((scripture) => scripture.ref),
     ),
   ].toSorted();

@@ -488,7 +488,7 @@ export const events: ReadonlyArray<BibleEvent> = [
       {
         figure: 'years the birth of Christ stands before the Christian era',
         axis: 0,
-        reads: 5,
+        reads: 4,
         by: BLISS,
         note: 'Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation; Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.',
         quotes: [cite('asc', 'ASC 165.3', BLISS, 'Four years before the Vulgar Era, or B. C. 5.')],
