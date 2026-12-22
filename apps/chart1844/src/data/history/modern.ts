@@ -2427,7 +2427,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Charles Finney, a lawyer converted in 1821, led great revivals in New York State in the 1820s and 1830s with new methods such as the anxious bench, and later taught and presided at Oberlin College in Ohio, editing the Oberlin Evangelist. The revivals of the Second Great Awakening swelled the churches; by the mid-1840s Finney and other leaders lamented that revival had declined. His Lectures on Revivals of Religion of 1835 taught that revival came by the right use of means.',
+      'Charles Finney, a lawyer converted in 1821, led great revivals in New York State in the 1820s and 1830s with new methods such as the anxious bench, and later taught and presided at Oberlin College in Ohio, editing the Oberlin Evangelist. The revivals of the Second Great Awakening swelled the churches. His Lectures on Revivals of Religion of 1835 taught that revival came by the right use of means.',
     references: [
       {
         title: 'Charles Grandison Finney',
@@ -2527,11 +2527,17 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nicholas I ruled Russia from 1825 to 1855 as an autocrat who put down revolts in Poland and helped Austria crush Hungary. He told the British ambassador in 1853 that Turkey was a sick man near to death and proposed sharing its lands. His pressure on the sultan led to the Crimean War, during which he died in 1855.',
+      'Nicholas I ruled Russia from 1825 to 1855 as an autocrat who put down revolts in Poland and helped Austria crush Hungary. He expected a free hand with Turkey, the so-called sick man of Europe. His pressure on the sultan led to the Crimean War, during which he died in 1855.',
     references: [
       {
         title: 'Nicholas I of Russia',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Nicholas_I_of_Russia',
+        read: '2026-12-21',
+        note: 'Backs the context of Tsar Nicholas I, 1825 AD–1855 AD.',
+      },
+      {
+        title: 'Crimean War',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Crimean_War',
         read: '2026-12-21',
         note: 'Backs the context of Tsar Nicholas I, 1825 AD–1855 AD.',
       },
@@ -3024,7 +3030,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Mehemet Ali, an Albanian officer, made himself master of Egypt in 1805 and modernized its army and economy. In 1831 his son Ibrahim invaded Syria and twice defeated the sultan's armies. In 1838 he told the foreign consuls that he would pay no more tribute and meant to rule as an independent sovereign, and the ambassadors of the powers held the sultan back from war for a year; in 1839 the Ottoman army was destroyed at Nezib and the Ottoman fleet went over to Egypt, and the empire seemed at his mercy. The great powers except France intervened to save the sultan, and in 1841 Mehemet Ali gave up Syria in return for the hereditary rule of Egypt.",
+      "Mehemet Ali, an Albanian officer, made himself master of Egypt in 1805 and modernized its army and economy. In 1831 his son Ibrahim invaded Syria and twice defeated the sultan's armies. In 1839 the Ottoman army was destroyed at Nezib and the Ottoman fleet went over to Egypt, and the empire seemed at his mercy. The great powers except France intervened to save the sultan, and in 1841 Mehemet Ali gave up Syria in return for the hereditary rule of Egypt.",
     references: [
       {
         title: 'Muhammad Ali of Egypt',
@@ -4670,7 +4676,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The first World's Anti-Slavery Convention met in London in June 1840, called by the British and Foreign Anti-Slavery Society after the end of slavery in the British colonies, with delegates from Britain, America and elsewhere. It sent addresses to rulers urging them to end slavery and the slave trade, among them to Mehemet Ali of Egypt. It is also remembered because its refusal to seat women delegates from America led Lucretia Mott and Elizabeth Cady Stanton toward the women's rights movement.",
+      "The first World's Anti-Slavery Convention met in London in June 1840, called by the British and Foreign Anti-Slavery Society after the end of slavery in the British colonies, with delegates from Britain, America and elsewhere. James White's tract tells that its address was presented to Mehemet Ali of Egypt, who said he was willing to act in the matter. It is also remembered because its refusal to seat women delegates from America led Lucretia Mott and Elizabeth Cady Stanton toward the women's rights movement.",
     references: [
       {
         title: 'World Anti-Slavery Convention',
@@ -5016,7 +5022,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On 16 October 1846 at the Massachusetts General Hospital, William Morton showed surgery under ether, and chloroform followed in 1847; pain in surgery was conquered. The same age saw diving suits with air pumped from the surface, balloon ascents since the Montgolfiers of 1783, and power spinning machines that had begun the factory system in the late eighteenth century. Queen Victoria's use of chloroform in childbirth in 1853 helped its acceptance.",
+      "On 16 October 1846 at the Massachusetts General Hospital, William Morton showed surgery under ether, and chloroform followed in 1847; pain in surgery was conquered. Smith names in the same breath the submarine armor of divers and the balloon, in which the Montgolfier brothers first sent men up in 1783. Queen Victoria's use of chloroform in childbirth in 1853 helped its acceptance.",
     references: [
       {
         title: 'History of general anesthesia',
@@ -5160,7 +5166,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 1846 Protestants from Britain, America and Europe formed the Evangelical Alliance in London to show the unity of the churches, and its American branch was organized in 1867. Sabbath societies worked to enforce the Sunday laws of the states against Sunday trade, travel and amusements, by tracts, sermons and lawsuits. The National Reform Association, founded in 1863, sought to write God and Christianity into the Constitution, and the American Sabbath Union of 1888 pressed Congress for a national Sunday law. Adventists read this joint movement of the churches toward the civil power as the forming of the image to the beast of Revelation 13.',
+      'In 1846 Protestants from Britain, America and Europe formed the Evangelical Alliance in London to show the unity of the churches, and its American branch was organized in 1867. The Sunday laws of the states restricted trade, travel and amusements on that day. The National Reform Association, founded in 1863, sought to write God and Christianity into the Constitution, and the American Sabbath Union of 1888 pressed Congress for a national Sunday law. Adventists read this joint movement of the churches toward the civil power as the forming of the image to the beast of Revelation 13.',
     references: [
       {
         title: 'Evangelical Alliance',
@@ -5632,7 +5638,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The first practical steam-powered fire engine in America was built in Cincinnati in 1852, and paid city fire departments using steam pumpers replaced volunteer companies in the following decades. Pumping far more water than hand engines, they greatly reduced the losses from fire in the growing cities. Cities also built waterworks and fire-alarm telegraphs in the same years.',
+      'A steam fire engine that drove itself was built in New York in 1841. Cincinnati founded the first fully paid professional fire department of the United States on 1 April 1853, and Miles Greenwood, who had shared in inventing its steam engine, was its first chief. Many cities then bought steam fire engines, which served well into the twentieth century.',
     references: [
       {
         title: 'Fire engine',
@@ -5726,7 +5732,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In 1853 Russia's claim to protect the Orthodox subjects of the sultan led to war with Turkey; Tsar Nicholas I had called Turkey the sick man of Europe. Britain and France, unwilling to see Russia at Constantinople, joined Turkey in 1854 and, with Sardinia, besieged Sebastopol in the Crimea until it fell in 1855. The Treaty of Paris of 1856 neutralized the Black Sea and placed Turkey under the guarantee of the powers.",
+      "In 1853 Russia's claim to protect the Orthodox subjects of the sultan led to war with Turkey, then spoken of as the sick man of Europe. Britain and France, unwilling to see Russia at Constantinople, joined Turkey in 1854 and, with Sardinia, besieged Sebastopol in the Crimea until it fell in 1855. The Treaty of Paris of 1856 neutralized the Black Sea and placed Turkey under the guarantee of the powers.",
     references: [
       {
         title: 'Crimean War',

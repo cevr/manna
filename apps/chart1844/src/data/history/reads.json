@@ -594,6 +594,15 @@
     "by": "script"
   },
   {
+    "address": "https://en.wikipedia.org/wiki/Attalus_III",
+    "status": 200,
+    "final": "https://en.wikipedia.org/wiki/Attalus_III",
+    "title": "Attalus III - Wikipedia",
+    "disambiguation": false,
+    "read": "2026-12-22",
+    "by": "script"
+  },
+  {
     "address": "https://en.wikipedia.org/wiki/Attila",
     "status": 200,
     "final": "https://en.wikipedia.org/wiki/Attila",

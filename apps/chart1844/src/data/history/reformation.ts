@@ -2150,7 +2150,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Pilgrims were English Separatists who, persecuted at home, fled to Leiden in Holland in 1609 and in 1620 sailed in the Mayflower to found Plymouth Colony in Massachusetts. They governed themselves under the Mayflower Compact. The Puritans who founded Massachusetts Bay from 1630 followed, seeking to build a commonwealth by their own church order, and in time New England became a byword for religious liberty, though its own laws punished dissenters.',
+      'The Pilgrims were English Separatists who, persecuted at home, fled to Leiden in Holland in 1609 and in 1620 sailed in the Mayflower to found Plymouth Colony in Massachusetts. They governed themselves under the Mayflower Compact. The Puritans who founded Massachusetts Bay from 1630 followed, seeking to build a commonwealth by their own church order.',
     references: [
       {
         title: 'Pilgrims (Plymouth Colony)',
@@ -3898,7 +3898,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the last years before the Revolution, Paris society was taken with wonder-workers: Franz Mesmer, who claimed to heal by animal magnetism from 1778, the adventurer Count Cagliostro, who held séances and founded an Egyptian freemasonry, and the legendary Count of Saint Germain. Cagliostro was caught up in the Affair of the Diamond Necklace of 1785, a fraud on Cardinal de Rohan that disgraced the queen; he was later imprisoned by the Roman Inquisition and died in 1795. Their success was taken by later writers as a sign of the credulity of an age that scorned the Bible.',
+      'In the last years before the Revolution, Paris society was taken with wonder-workers: Franz Mesmer, who claimed to heal by animal magnetism from 1778, the adventurer Count Cagliostro, who held séances and founded an Egyptian freemasonry, and the legendary Count of Saint Germain. Cagliostro was caught up in the Affair of the Diamond Necklace of 1785, a fraud on Cardinal de Rohan that disgraced the queen; he was later imprisoned by the Roman Inquisition and died in 1795. Smith quotes the tale that Cagliostro let the cardinal sup with men already dead.',
     references: [
       {
         title: 'Alessandro Cagliostro',

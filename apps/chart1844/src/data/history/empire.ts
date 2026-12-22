@@ -970,7 +970,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Domitian, son of Vespasian and brother of Titus, was Roman emperor from 81 to 96. He governed efficiently but grew suspicious and cruel, demanded to be addressed as lord and god, and in his last years put to death or banished senators and some of his own family, among them Christians or Jewish sympathizers such as Flavius Clemens. Early Christian writers, Irenaeus and Eusebius, place John's exile to Patmos in his reign. He was murdered in 96.",
+      "Domitian, son of Vespasian and brother of Titus, was Roman emperor from 81 to 96. He governed efficiently but grew suspicious and cruel, demanded to be addressed as lord and god, and in his last years put to death or banished senators and some of his own family, among them Christians or Jewish sympathizers such as Flavius Clemens. Many writers place John's exile to Patmos in his reign. He was murdered in 96.",
     references: [
       {
         title: 'Domitian',
@@ -1485,7 +1485,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Late in the second century the churches disagreed over when to keep the yearly feast of Christ's death and resurrection: the churches of Asia Minor kept it on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome and most others kept it on the following Sunday. Pope Victor of Rome, about 190, asked the bishops to meet in councils, and synods in Palestine under Theophilus of Caesarea and Narcissus of Jerusalem, as well as in Rome, Pontus and Gaul, sided with the Sunday practice. The Christian historian Eusebius records these councils in his Church History, book five. Later chronologers quoted the Palestinian council for its view of the date of the crucifixion.",
+      "Late in the second century the churches disagreed over when to keep the yearly feast of Christ's death and resurrection: the churches of Asia Minor kept it on the fourteenth day of the Jewish month Nisan, whatever the day of the week, while Rome and most others kept it on the following Sunday. Pope Victor of Rome, about 190, asked the bishops to meet in councils, and synods in Palestine under Theophilus of Caesarea and Narcissus of Jerusalem, as well as in Rome, Pontus and Gaul, sided with the Sunday practice. The Christian historian Eusebius records these councils in his Church History, book five. Smith quotes Dr. Hales, who cites the council of Caesarea among the witnesses to the date of the crucifixion.",
     references: [
       {
         title: 'Quartodecimanism',

@@ -210,7 +210,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Genesis names Nimrod as a mighty hunter whose kingdom began with Babel, Erech, Accad and Calneh in the land of Shinar. History knows the beginnings of Babylon only as a small town mentioned in the late third millennium BC, which grew into a capital under the Amorite dynasty of Hammurabi in the eighteenth century BC. Nineteenth-century writers often identified Nimrod with Babylonian heroes or kings, an identification no record confirms.',
+      'Genesis names Nimrod as a mighty hunter whose kingdom began with Babel, Erech, Accad and Calneh in the land of Shinar. History knows the beginnings of Babylon only as a small town mentioned in the late third millennium BC, which grew into a capital under the Amorite dynasty of Hammurabi in the eighteenth century BC. Later legend identified Nimrod with other figures, Ninus and Amraphel among them.',
     references: [
       {
         title: 'Nimrod',
@@ -1977,6 +1977,12 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         title: 'Carthage ancient city Tunisia',
         source:
           'Encyclopaedia Britannica, https://www.britannica.com/place/Carthage-ancient-city-Tunisia',
+        read: '2026-12-21',
+        note: 'Backs the context of Carthage, 814 BC–698 AD.',
+      },
+      {
+        title: 'Gaiseric',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Gaiseric',
         read: '2026-12-21',
         note: 'Backs the context of Carthage, 814 BC–698 AD.',
       },

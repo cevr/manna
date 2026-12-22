@@ -65,7 +65,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 327 BC Alexander crossed the Hindu Kush into the Indus valley, and in 326 he defeated King Porus at the Hydaspes river. When he wanted to press on to the Ganges, his exhausted army mutinied at the Hyphasis and he turned back. He sailed down the Indus and led part of the army home through the Gedrosian desert, where many died, reaching Persia in 324 BC.',
+      'In 327 BC Alexander crossed the Hindu Kush into the Indus valley, and in 326 he defeated King Porus at the Hydaspes river. When he wanted to press on to the Ganges, his exhausted army mutinied at the Hyphasis and he turned back. He sailed down the Indus and led part of the army home through the Gedrosian desert, where many died.',
     references: [
       {
         title: 'Indian campaign of Alexander the Great',
@@ -984,7 +984,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Antiochus I, son of Seleucus I, ruled the Seleucid kingdom from his father's murder in 281 BC. He won the name Soter, saviour, by defeating the Gauls, or Galatians, who had invaded Asia Minor, in the so-called Elephant Battle about 275 BC, and fought the First Syrian War against Ptolemy II. He died in 261 BC; later tradition, which some modern writers follow, says he fell in battle with the Gauls.",
+      "Antiochus I, son of Seleucus I, ruled the Seleucid kingdom from his father's murder in 281 BC. He won the name Soter, saviour, by defeating the Gauls, or Galatians, who had invaded Asia Minor, in the so-called Elephant Battle about 275 BC, and fought the First Syrian War against Ptolemy II. He died in 261 BC; Haskell says the Gauls killed him.",
     references: [
       {
         title: 'Antiochus I Soter',
@@ -1508,6 +1508,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         title: 'Attalus I',
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Attalus_I',
         read: '2026-12-21',
+        note: 'Backs the context of Attalus of Pergamum, 241 BC–197 BC.',
+      },
+      {
+        title: 'Attalus III',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Attalus_III',
+        read: '2026-12-22',
         note: 'Backs the context of Attalus of Pergamum, 241 BC–197 BC.',
       },
     ],
