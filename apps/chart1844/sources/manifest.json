@@ -432,6 +432,33 @@
     "paragraphs": 1
   },
   {
+    "file": "corpus/review-1862.txt",
+    "work": "review-1862",
+    "title": "Advent Review, and Sabbath Herald, vol. 20",
+    "url": "https://egwwritings.org/read?panels=p1683",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1865.txt",
+    "work": "review-1865",
+    "title": "Advent Review, and Sabbath Herald, vol. 25",
+    "url": "https://egwwritings.org/read?panels=p1678",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/bible-echo-1898.txt",
+    "work": "bible-echo-1898",
+    "title": "The Bible Echo, vol. 13",
+    "url": "https://egwwritings.org/read?panels=p1092",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
+  },
+  {
     "file": "corpus/aers.txt",
     "work": "aers",
     "title": "The Atonement",

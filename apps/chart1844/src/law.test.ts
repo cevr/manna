@@ -813,6 +813,31 @@ describe('the events to come after 1844', () => {
     );
   });
 
+  test('an order read from words the writer quotes is caught, and one from words beside them is not', () => {
+    const event = toCome.find((each) => each.id === 'michael-stands-up');
+    const index = event?.bearings.findIndex((each) => each.event === 'king-of-the-north') ?? -1;
+    const bearing = event?.bearings[index];
+    const [king, michael] = bearing?.quotes ?? [];
+    expect(king && michael).toBeTruthy();
+    if (!event || !bearing || !king || !michael) return;
+    const problemsWith = (quotes: Bearing['quotes']) =>
+      readingProblems(
+        toCome.map((each) => {
+          if (each !== event) return each;
+          return { ...event, bearings: event.bearings.with(index, { ...bearing, quotes }) };
+        }),
+        orderWords,
+      );
+    const caught = ['“then” stands in words quoted from another'];
+    const said = (text: string) =>
+      problemsWith([king, { ...michael, text }]).map((each) => each.slice(each.indexOf(': ') + 2));
+    expect(said(michael.text)).toEqual([]);
+    expect(said(`“${michael.text}”`)).toEqual(caught);
+    expect(said(`“${michael.text}`)).toEqual(caught);
+    expect(said(`${michael.text}”`)).toEqual(caught);
+    expect(said(`“So it is,” ${michael.text}`)).toEqual([]);
+  });
+
   test('a bearing drawn from two passages, or from two writers, is caught', () => {
     const [quote] = toCome[0]?.quotes ?? [];
     expect(quote).toBeTruthy();
@@ -831,6 +856,20 @@ describe('the events to come after 1844', () => {
 
   test("every name of an event is a pioneer's, in the event's quotations, and names no other", () => {
     expect(nameProblems(toCome)).toEqual([]);
+  });
+
+  test('no order is read through an event the pioneers place differently against the first', () => {
+    const opens = (events: ReadonlyArray<ToComeEvent>) =>
+      openingOrder(events).opensFirst('loud-cry', 'king-of-the-north');
+    const isDisputed = (id: string, other: string) =>
+      [id, other].toSorted().join(' ') === 'loud-cry sealing';
+    const undisputed = toCome.map((event) => ({
+      ...event,
+      bearings: event.bearings.filter((bearing) => !isDisputed(event.id, bearing.event)),
+    }));
+    expect(openingOrder(toCome).differ('loud-cry', 'sealing')).toBe(true);
+    expect(opens(undisputed)).toBe(true);
+    expect(opens(toCome)).toBe(false);
   });
 
   test('a bearing against the order, on no event, or in a cycle is caught', () => {

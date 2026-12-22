@@ -1,6 +1,15 @@
 import type { ToComeEvent } from '../../schema.ts';
-import { cite, EGW } from '../cite.ts';
-import { ANDREWS, HASKELL, JAMES_WHITE, JONES, J_H_WAGGONER, NICOLA, SMITH } from './names.ts';
+import { cite, EGW, review } from '../cite.ts';
+import {
+  ANDREWS,
+  COMMITTEE,
+  HASKELL,
+  JAMES_WHITE,
+  JONES,
+  J_H_WAGGONER,
+  NICOLA,
+  SMITH,
+} from './names.ts';
 import { CONSTANTINOPLE, JERUSALEM, PALESTINE, UNITED_STATES } from './places.ts';
 
 /** The judgment that opened when the 2300 days ended, and runs until probation closes. */
@@ -215,7 +224,10 @@ export const sealing: ToComeEvent = {
     'the seal of the living God',
     'the sealing angel',
     'they are sealed',
-    'the seal of God in the forehead',
+    'The sealing, as described',
+    'the Lord’s own seal',
+    'the sealing work move on in earnest',
+    'follows the sealing work',
     'place the seal of God on the foreheads',
     'the seal of His law',
     'sealed, and he himself in mercy holds the winds',
@@ -307,22 +319,22 @@ export const sealing: ToComeEvent = {
       },
     },
     {
-      relation: 'before',
+      relation: 'at the same time',
       event: 'image-to-the-beast',
       by: HASKELL,
-      note: 'Haskell: the image’s special work of oppression is against those who have received the seal. He speaks of its oppression, not of its forming.',
+      note: 'Haskell: the sealing is going forward while the beast and his image are striving to gain the recognition of all.',
       quotes: [
         cite(
           'ssp',
-          'SSP 247.1',
+          'SSP 246.1',
           HASKELL,
-          'Its special work of oppression is against those who have received the seal of God in the forehead',
+          'The sealing, as described in the seventh chapter of Revelation, is going forward, while the beast and his image, the ruling powers of earth, are striving',
         ),
       ],
       reading: {
-        first: 'the seal of God in the forehead',
-        carries: 'those who have received',
-        second: 'Its special work of oppression',
+        first: 'The sealing, as described',
+        carries: 'while',
+        second: 'the beast and his image',
       },
     },
     {
@@ -542,6 +554,75 @@ export const sealing: ToComeEvent = {
     {
       relation: 'at the same time',
       event: 'loud-cry',
+      by: JAMES_WHITE,
+      note: 'James White, in the Review: when a time of comparative peace comes the sealing work will move on in earnest, and the message will swell into the loud cry. Three paragraphs earlier he gives Revelation 18:1-5 as the figure of the message’s future power.',
+      quotes: [
+        cite(
+          'review-1862',
+          review('September 9,  1862', '116.14'),
+          JAMES_WHITE,
+          'When a time of comparative peace shall come, then will the sealing work move on in earnest.',
+        ),
+        cite(
+          'review-1862',
+          review('September 9,  1862', '116.14'),
+          JAMES_WHITE,
+          'The message will forget its feebleness, and will swell into the loud cry.',
+        ),
+      ],
+      reading: {
+        first: 'the sealing work move on in earnest',
+        carries: 'when a time of comparative peace shall come',
+        second: 'swell into the loud cry',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: COMMITTEE,
+      note: 'The General Conference Committee, in a call to prayer signed “John Byington, James White, for J. N. Loughborough, Geo. W. Amadon”: after an earnest work in the church follows “the sealing work, or the loud cry of the third message”.',
+      quotes: [
+        cite(
+          'review-1865',
+          review('February 21,  1865', '100.26'),
+          COMMITTEE,
+          'then follows the sealing work, or the loud cry of the third message',
+        ),
+      ],
+      reading: {
+        first: 'follows the sealing work',
+        carries: ', or',
+        second: 'the loud cry of the third message',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: JONES,
+      note: 'Jones, on God’s people going up into the mount: their voice is lifted up in the loud cry, and then, too, the Lord’s own seal is affixed upon them.',
+      quotes: [
+        cite(
+          'bible-echo-1898',
+          'BEST March 7,  1898, page 73.7',
+          JONES,
+          'when the voice is lifted up with strength in the loud cry, it may be heard far, far away',
+        ),
+        cite(
+          'bible-echo-1898',
+          'BEST March 7,  1898, page 73.8',
+          JONES,
+          'Then, too, upon us, and because of His own completed work in us, there will be affixed the Lord’s own seal',
+        ),
+      ],
+      reading: {
+        first: 'the Lord’s own seal',
+        carries: 'Then, too',
+        second: 'lifted up with strength in the loud cry',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
       by: J_H_WAGGONER,
       note: 'J. H. Waggoner: the refreshing is given to the saints when they are sealed.',
       quotes: [
@@ -562,7 +643,7 @@ export const sealing: ToComeEvent = {
   differs: [
     {
       event: 'image-to-the-beast',
-      note: 'Ellen White has the test of the image come before they are sealed; Haskell has the image’s work of oppression fall on those who have received the seal.',
+      note: 'Ellen White has the test of the image come before they are sealed; Haskell has the sealing go forward while the beast and his image strive for the recognition of all.',
       sides: [
         {
           relation: 'after',
@@ -574,12 +655,12 @@ export const sealing: ToComeEvent = {
           ),
         },
         {
-          relation: 'before',
+          relation: 'at the same time',
           quote: cite(
             'ssp',
-            'SSP 247.1',
+            'SSP 246.1',
             HASKELL,
-            'Its special work of oppression is against those who have received the seal of God in the forehead',
+            'The sealing, as described in the seventh chapter of Revelation, is going forward, while the beast and his image, the ruling powers of earth, are striving',
           ),
         },
       ],
@@ -610,7 +691,7 @@ export const sealing: ToComeEvent = {
     },
     {
       event: 'loud-cry',
-      note: 'Ellen White has the outpouring of the Spirit come before the sealing is finished; Haskell has the sealing message preached before the loud cry; James White has the loud cry of Revelation 14:14, 15 follow the sealing message immediately; Waggoner has the blessing of the Spirit given when they are sealed.',
+      note: 'Ellen White has the outpouring of the Spirit come before the sealing is finished; Haskell has the sealing message preached before the loud cry; James White has the loud cry of Revelation 14:14, 15 follow the sealing message immediately, and has the sealing work move on in earnest, and the message swell into the loud cry, when comparative peace comes; The General Conference Committee names “the sealing work, or the loud cry” together; Jones has the Lord’s own seal affixed “then, too”, when the voice is lifted up in the loud cry; Waggoner has the blessing of the Spirit given when they are sealed.',
       sides: [
         {
           relation: 'after',
@@ -641,6 +722,33 @@ export const sealing: ToComeEvent = {
             'TTAM 15.1',
             JAMES_WHITE,
             'represented by the loud cry of the fourth angel, [Revelation 14:14, 15,]',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'review-1862',
+            review('September 9,  1862', '116.14'),
+            JAMES_WHITE,
+            'The message will forget its feebleness, and will swell into the loud cry.',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'review-1865',
+            review('February 21,  1865', '100.26'),
+            COMMITTEE,
+            'then follows the sealing work, or the loud cry of the third message',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'bible-echo-1898',
+            'BEST March 7,  1898, page 73.8',
+            JONES,
+            'Then, too, upon us, and because of His own completed work in us, there will be affixed the Lord’s own seal',
           ),
         },
         {
@@ -711,7 +819,9 @@ export const sealing: ToComeEvent = {
       'Ellen White: the loyal have received “the seal of the living God” when the third angel’s message closes (GC88 613.2).',
       'Ellen White: before the sealing is finished we shall have the outpouring of the Spirit of God (22LtMs, Lt 30, par. 7).',
       'James White: the loud cry of Revelation 14:14, 15 follows the sealing message immediately (TTAM 15.1); Haskell has the sealing message preached forty years before the loud cry (SDP 172.2).',
-      'Against the shaking and the latter rain her words, Haskell’s, James White’s and J. H. Waggoner’s do not fall in one order: each stands under its place in the order.',
+      'James White: when comparative peace comes “then will the sealing work move on in earnest”, and the message “will swell into the loud cry” (Review, vol. 20, page 116.14). The General Conference Committee: “then follows the sealing work, or the loud cry of the third message” (Review, vol. 25, page 100.26).',
+      'Jones: the voice is lifted up in the loud cry, and “then, too,” the Lord’s own seal is affixed (Bible Echo, vol. 13, pages 73.7 and 73.8).',
+      'Against the shaking and the latter rain her words, Haskell’s, James White’s, the General Conference Committee’s, Jones’s and J. H. Waggoner’s do not fall in one order: each stands under its place in the order.',
     ],
   },
 };
@@ -722,6 +832,7 @@ export const imageToTheBeast: ToComeEvent = {
   title: 'The image to the beast',
   order: 2,
   names: [
+    'the beast and his image',
     'the formation of an image to the beast',
     '“image of the beast” is to be formed',
     'the image of the beast',
@@ -729,7 +840,7 @@ export const imageToTheBeast: ToComeEvent = {
     'the image of the beast will be formed',
     'worship his image',
     'make an image to the beast',
-    'Its special work of oppression',
+
     'form an image to the beast',
     'formed an image of the Roman hierarchy',
   ],
@@ -853,7 +964,7 @@ export const imageToTheBeast: ToComeEvent = {
       ],
       reading: {
         first: 'the hour of his judgment',
-        carries: 'is come',
+        carries: 'will be called upon to',
         second: 'make an image to the Beast',
       },
     },
@@ -1304,6 +1415,9 @@ export const loudCry: ToComeEvent = {
   title: 'The latter rain and the loud cry',
   order: 7,
   names: [
+    'lifted up with strength in the loud cry',
+    'swell into the loud cry',
+    'the loud cry of the third message',
     'are yet to be called out',
     'for the saints to be called out',
     'the warning will be given',
@@ -2127,7 +2241,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'sealing',
       by: EGW,
-      note: 'Ellen White opens with the standing up of Michael, and tells it as the time when the loyal have received the seal.',
+      note: 'Ellen White opens with the standing up of Michael, and says of that time that the loyal have received the seal.',
       quotes: [
         cite(
           'gc88',
@@ -2144,7 +2258,7 @@ export const michaelStandsUp: ToComeEvent = {
       ],
       reading: {
         first: 'the seal of the living God',
-        carries: 'at that time',
+        carries: 'have received',
         second: 'Michael stand up',
       },
     },
@@ -2152,7 +2266,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'loud-cry',
       by: EGW,
-      note: 'Ellen White opens with the standing up of Michael, and tells it as the time when the latter rain has been received.',
+      note: 'Ellen White opens with the standing up of Michael, and says of that time that God’s people have received the latter rain.',
       quotes: [
         cite(
           'gc88',
@@ -2167,7 +2281,11 @@ export const michaelStandsUp: ToComeEvent = {
           'They have received “the latter rain,” “the refreshing from the presence of the Lord,” and they are prepared for the trying hour before them.',
         ),
       ],
-      reading: { first: 'the latter rain', carries: 'at that time', second: 'Michael stand up' },
+      reading: {
+        first: 'the latter rain',
+        carries: 'they have received',
+        second: 'Michael stand up',
+      },
     },
     {
       relation: 'before',
@@ -2199,7 +2317,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'sunday-law',
       by: EGW,
-      note: 'Ellen White opens with the standing up of Michael, and tells it as the time when the final test has been brought upon the world.',
+      note: 'Ellen White opens with the standing up of Michael, and says of that time that the final test has been brought upon the world.',
       quotes: [
         cite(
           'gc88',
@@ -2209,7 +2327,11 @@ export const michaelStandsUp: ToComeEvent = {
         ),
         cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
       ],
-      reading: { first: 'the final test', carries: 'at that time', second: 'Michael stand up' },
+      reading: {
+        first: 'the final test',
+        carries: 'has been brought upon the world',
+        second: 'Michael stand up',
+      },
     },
   ],
   scriptures: [

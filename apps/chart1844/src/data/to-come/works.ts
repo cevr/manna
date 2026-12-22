@@ -114,6 +114,39 @@ export const toComeWorks: ReadonlyArray<Work> = [
     yearBasis: 'Title page: "1916", "J. N. Loughborough" (1331.7, 1331.8).',
   },
   {
+    id: 'review-1862',
+    code: 'ARSH',
+    bookId: 1683,
+    title: 'Advent Review, and Sabbath Herald, vol. 20',
+    author: 'James White',
+    voice: 'PIONEER',
+    year: 1862,
+    yearBasis:
+      'The issue of September 9, 1862, its editor named James White (1683.4395); the article is "Thoughts on the Revelation". It was printed again in the issue of April 25, 1865, signed "j. w." (1678.6662).',
+  },
+  {
+    id: 'review-1865',
+    code: 'ARSH',
+    bookId: 1678,
+    title: 'Advent Review, and Sabbath Herald, vol. 25',
+    author: 'The General Conference Committee',
+    voice: 'PIONEER',
+    year: 1865,
+    yearBasis:
+      'The issue of February 21, 1865; the call "Humiliation and Prayer" is signed "John Byington, James White, for J. N. Loughborough, Geo. W. Amadon, Gen.Conf. Com." (1678.3942).',
+  },
+  {
+    id: 'bible-echo-1898',
+    code: 'BEST',
+    bookId: 1092,
+    title: 'The Bible Echo, vol. 13',
+    author: 'A. T. Jones',
+    voice: 'PIONEER',
+    year: 1898,
+    yearBasis:
+      'The number of March 7, 1898, in the corpus among the articles of A. T. Jones. The passage was first printed in the Review of October 19, 1897, page 664, where two articles share its paragraph numbers.',
+  },
+  {
     id: 'aers',
     code: 'AERS',
     bookId: 1485,

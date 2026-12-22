@@ -79,6 +79,13 @@ export const isOnePassage = (by: string, quotes: ReadonlyArray<Quote>) => {
   );
 };
 
+/** A quotation's own words: without the words its writer quotes, whose marks it may open or close outside. */
+const withoutQuoted = (text: string) =>
+  text.replace(/^[^“”]*”/, ' ').replaceAll(/“[^”]*(?:”|$)/g, ' ');
+
+const isOwnWords = (quotes: ReadonlyArray<Quote>, words: string) =>
+  quotes.some((quote) => withoutQuoted(quote.text).toLowerCase().includes(words.toLowerCase()));
+
 /** What is wrong with the words a bearing's order is read from, by the uses `order` gives each word of order. */
 const wordsProblems = (
   events: ReadonlyArray<ToComeEvent>,
@@ -120,6 +127,9 @@ const wordsProblems = (
       () => !isNaming,
     ),
     ...['its words do not each stand once in its quotations'].filter(() => Option.isNone(places)),
+    ...[`“${reading.carries}” stands in words quoted from another`].filter(
+      () => Option.isSome(places) && !isOwnWords(bearing.quotes, reading.carries),
+    ),
     ...[`“${reading.carries}” does not say it`].filter(() => Option.isSome(places) && !says),
   ];
 };

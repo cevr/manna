@@ -76,19 +76,22 @@ export const openingOrder = (events: ReadonlyArray<ToComeEvent>) => {
     }
   }
   const reached = new Map<string, ReadonlySet<string>>();
-  const reach = (id: string, seen: Set<string>): ReadonlySet<string> => {
-    for (const then of next.get(id) ?? []) {
-      if (seen.has(then)) continue;
-      seen.add(then);
-      reach(then, seen);
-    }
-    return seen;
-  };
-  for (const event of events) reached.set(event.id, reach(event.id, new Set()));
 
   /** Whether the pioneers place the two differently against each other. */
   const differ = (a: string, b: string) =>
     new Set((sides.get(pairOf(a, b)) ?? []).map(nameOf)).size > 1;
+
+  /** All that opens after `start` by way of `id`, with nothing read through an event the pioneers place differently against `start`. */
+  const reach = (start: string, id: string, seen: Set<string>): ReadonlySet<string> => {
+    for (const then of next.get(id) ?? []) {
+      if (seen.has(then)) continue;
+      if (differ(start, then) && !leads(pairOf(start, then), start)) continue;
+      seen.add(then);
+      reach(start, then, seen);
+    }
+    return seen;
+  };
+  for (const event of events) reached.set(event.id, reach(event.id, event.id, new Set()));
 
   /** Whether the bearings state that `first` opens before `then`. */
   const opensFirst = (first: string, then: string) => {
