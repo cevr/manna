@@ -30,7 +30,7 @@ import Animated, {
 import { STAGES } from '../garden';
 import { ICON_IMAGES } from '../home/icons';
 import { useScheme } from '../look';
-import { DRAWN } from '../field/plot';
+import { DRAWN } from '../home/drawn';
 import { GROWTH, GROWTH_START, GROWTH_STEPS, growthAt } from './growth';
 
 /** One stage's drawing in its own animated wrapper, its opacity the clock's through the plan's points, or `still`'s. */

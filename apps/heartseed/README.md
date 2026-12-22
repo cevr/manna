@@ -272,8 +272,11 @@ and keeps nothing. Say it reads no word aloud.
   reading and kept through every rewrite of the recital, whatever zone the
   device is in by then. A recital that is not kept carries that to its end
   and hands nothing over. `Haptics` is the tick.
-- `src/app.ts` is the app's one runtime: one Dictation over the source
-  this build hears, Say it over it, `liveHaptics` (One's soft impact), the
+- `src/app.ts` is the app's one runtime: it gives the shared half,
+  `src/app/`, its live layers (One, React Native, the Swift packages) and
+  makes its atoms (`appAtoms`). No shared module reaches one of those
+  through its imports (`scripts/split.test.ts`). The runtime holds one
+  Dictation over the source this build hears, Say it over it, `liveHaptics` (One's soft impact), the
   garden (below), which takes Say it's recalls over the app's store and
   sounds the growth chime, and the voice over `voiceSource`, its choice in
   the same store (`appLayer`'s parts: `source`, `haptics`, `store`,
@@ -291,10 +294,11 @@ and keeps nothing. Say it reads no word aloud.
   recites `piece` under `cueIn` of that view for its reference (no cue when
   the garden is unread). `sayAs(how)` recites the passage, as the first
   minute does.
-- The source: `sourceKind({ dev, simulator })` (`src/sayit/source.ts`)
-  answers the module's replay of the probe's plan only when `dev`
-  (`__DEV__`, nothing else) and the simulator (One's device info; a read
-  that fails or takes over 2 s counts as a device) are both true, so a
+- The source (`heardSource`, `src/app/heard.ts`): `sourceKind({ dev,
+  simulator })` (`src/sayit/source.ts`) answers the module's replay of the probe's plan only when `dev`
+  (`__DEV__`, nothing else) and the simulator (One's device info, behind
+  the `Device` service, `src/app/device.ts`; a read that fails or takes over
+  2 s counts as a device) are both true, so a
   release build and a development build on a phone hear the microphone.
 - `src/sayit/screen.ts` reads what Today draws from Say it's view, and
   `wordOf` how each word shows (its ink, whether it is hidden, its name);
@@ -927,7 +931,7 @@ the field's scroll view, at the foot of the lists it changes.
   holds `Remove <its reference>`, which finds its passage by the row's
   range, never by its place; a held list's page holds `Remove <its
   title>`, which finds its list by its id (`removalOf`,
-  `src/field/plot.tsx`, by the row's source). The promise, the taught
+  `src/field/removal.ts`, by the row's source). The promise, the taught
   collections and a loose verse are not the reader's choice and have
   none. The ask, its answer and its alert are the page's (Lists, below):
   `Remove` runs `removePassage` (`uprootPassage`, `src/app.ts`) for a
@@ -2071,7 +2075,8 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   `dark` and light for `light`, none or anything else. The root holds the
   launch's pending frame until the appearance is read as well as the
   garden, then shows it to every screen (`useAppearanceShown`,
-  `src/appearance/shown.ts`) in the commit that first draws it, so no
+  `src/appearance/shown.ts`, over `shownAppearance`,
+  `src/look/scheme.ts`) in the commit that first draws it, so no
   headed frame is drawn under another; until then, and after the root
   leaves, the choice counts as System. One listener to the system's
   appearance, held from the module's load, tells every mounted screen of

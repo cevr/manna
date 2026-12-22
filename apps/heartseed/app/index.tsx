@@ -36,7 +36,8 @@ import {
 import { AboutScreen, LicencesScreen } from '../src/about/screen';
 import { ChooserScreen } from '../src/chooser/screen';
 import { fieldOf, type FieldPassage } from '../src/field';
-import { Control, removalOf } from '../src/field/plot';
+import { Control } from '../src/field/plot';
+import { removalOf } from '../src/field/removal';
 import { FieldScreen } from '../src/field/screen';
 import { listStartOf } from '../src/list';
 import { ListScreen } from '../src/list/screen';

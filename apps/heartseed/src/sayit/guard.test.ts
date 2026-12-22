@@ -4,13 +4,14 @@
  * The rules no unit run can see, read from the app's sources:
  *
  * - A release build never hears a scripted recital. `src/app.ts` reads
- *   `__DEV__` once, in its `dev` line, and nothing from the environment; it
- *   asks `sourceKind({ dev, simulator })` for the kind, and calls
+ *   `__DEV__` once, in its `dev` line, and nothing from the environment, and
+ *   hands it with One's device info to `src/app/heard.ts`, which reads
+ *   neither: it asks `sourceKind({ dev, simulator })` for the kind, and calls
  *   `replaySource` only in the branch where that kind is `'replay'`. The rule
  *   itself (`src/sayit/source.ts`) reads neither `__DEV__` nor the
  *   environment, and the probe's plan reaches no screen but through it.
- * - The app builds one Dictation: only `src/app.ts` (and the development
- *   probe) build the service, and Today reaches it only through
+ * - The app builds one Dictation: only `src/app/services.ts`, which
+ *   `src/app.ts` alone builds, (and the development probe) build the service, and Today reaches it only through
  *   `src/app.ts`.
  * - Say it reads no word aloud: Say it names no voice, and Today and Say it
  *   name no speech synthesis or announcement. Today holds Listen alone
@@ -98,12 +99,16 @@ const importsOf = (path: string) => {
 };
 
 describe('the source a build hears', () => {
-  const path = 'src/app.ts';
+  const live = 'src/app.ts';
+  const path = 'src/app/heard.ts';
   const text = read(path);
   const program = parseSync(path, text, { sourceType: 'module' }).program;
-  const slice = (node: { readonly start: number; readonly end: number }) =>
-    text.slice(node.start, node.end).replace(/\s+/g, ' ');
+  const liveText = read(live);
+  const liveProgram = parseSync(live, liveText, { sourceType: 'module' }).program;
+  const slice = (node: { readonly start: number; readonly end: number }, from = text) =>
+    from.slice(node.start, node.end).replace(/\s+/g, ' ');
   const declared = new Map<string, string>();
+  const liveDeclared = new Map<string, string>();
   const replayBranches: Array<{ readonly start: number; readonly end: number }> = [];
   const replayCalls: number[] = [];
   const devReads: number[] = [];
@@ -119,24 +124,43 @@ describe('the source a build hears', () => {
       if (node.callee.type === 'Identifier' && node.callee.name === 'replaySource')
         replayCalls.push(node.start);
     },
+  }).visit(program);
+  new Visitor({
+    VariableDeclarator: (node) => {
+      if (node.id.type === 'Identifier' && node.init !== null)
+        liveDeclared.set(node.id.name, slice(node.init, liveText));
+    },
     Identifier: (node) => {
       if (node.name === '__DEV__') devReads.push(node.start);
     },
-  }).visit(program);
+  }).visit(liveProgram);
 
   it('takes dev from __DEV__ alone, and the kind from sourceKind over dev and the device info', () => {
-    expect(declared.get('dev')).toBe("typeof __DEV__ !== 'undefined' && __DEV__");
+    expect(liveDeclared.get('dev')).toBe("typeof __DEV__ !== 'undefined' && __DEV__");
     expect(declared.get('kind')).toBe('sourceKind({ dev, simulator })');
     expect(declared.get('simulator')).toBe('yield* onSimulator');
     expect(declared.get('onSimulator')).toMatch(
-      /^Effect\.tryPromise\(\(\) => One\.Device\.getInfo\(\)\)\.pipe\( Effect\.map\(\(info\) => info\.isSimulator\),.* Effect\.orElseSucceed\(\(\) => false\),? \)$/,
+      /^Effect\.flatMap\(Device, \(device\) => device\.simulator\)\.pipe\( Effect\.timeout\(DEVICE_WAIT\), Effect\.orElseSucceed\(\(\) => false\),? \)$/,
     );
-    const dev = text.indexOf('const dev = ');
+    expect(liveDeclared.get('liveDevice')).toMatch(
+      /^Layer\.succeed\( Device, Device\.of\(\{ simulator: Effect\.tryPromise\(\(\) => One\.Device\.getInfo\(\)\)\.pipe\( Effect\.map\(\(info\) => info\.isSimulator\),? \),? \}\),? \)$/,
+    );
+    expect(liveDeclared.get('appSource')).toMatch(
+      /^heardSource\(\{ dev, microphoneSource, replaySource,? \}\)\.pipe\(Layer\.provide\(liveDevice\)\)$/,
+    );
+    const dev = liveText.indexOf('const dev = ');
     expect(devReads.length).toBe(2);
-    expect(devReads.every((at) => at > dev && at < text.indexOf(';', dev))).toBe(true);
-    expect(code(path)).not.toMatch(/process\.env|import\.meta\.env/);
-    expect(code(path).match(/\bdev\s*:[^,\n]*/g)).toEqual(['dev: parts.dev ?? false']);
-    expect(code(path)).toMatch(/natural: naturalModule,\s*dev,/);
+    expect(devReads.every((at) => at > dev && at < liveText.indexOf(';', dev))).toBe(true);
+    const shared = SOURCES.filter((source) => source.startsWith('src/app/'));
+    expect(shared).toContain(path);
+    expect(shared.filter((source) => /__DEV__/.test(code(source)))).toEqual([]);
+    for (const source of [live, ...shared])
+      expect(code(source)).not.toMatch(/process\.env|import\.meta\.env/);
+    expect(code(live).match(/\bdev\s*:[^,\n]*/g)).toBeNull();
+    expect(code('src/app/services.ts').match(/\bdev\s*:[^,\n]*/g)).toEqual([
+      'dev: parts.dev ?? false',
+    ]);
+    expect(code(live)).toMatch(/natural: naturalModule,\s*dev,/);
   });
 
   it('calls replaySource only where the kind is the replay, with the simulator plan', () => {
@@ -154,11 +178,16 @@ describe('the source a build hears', () => {
     const planners = SOURCES.filter((source) =>
       importsOf(source).some(({ names }) => names.includes('SIMULATOR_PLAN')),
     );
-    expect(planners).toEqual(['src/app.ts']);
+    expect(planners).toEqual([path]);
+    const hearers = SOURCES.filter((source) =>
+      importsOf(source).some(({ names }) => names.includes('heardSource')),
+    );
+    expect(hearers).toEqual([live]);
     const replayers = SOURCES.filter((source) => /\breplaySource\b/.test(code(source)));
     expect(replayers).toEqual([
       'app/probe/dictation.tsx',
       'src/app.ts',
+      'src/app/heard.ts',
       'src/dictation/source.ios.ts',
       'src/dictation/source.ts',
     ]);
@@ -174,7 +203,11 @@ describe('the one Dictation', () => {
           ({ from, names }) => /(^|\/)dictation$/.test(from) && names.includes('layer'),
         ),
     );
-    expect(builders).toEqual(['app/probe/dictation.tsx', 'src/app.ts']);
+    expect(builders).toEqual(['app/probe/dictation.tsx', 'src/app/services.ts']);
+    const makers = SOURCES.filter((source) =>
+      importsOf(source).some(({ names }) => names.includes('appServices')),
+    );
+    expect(makers).toEqual(['src/app.ts']);
     const today = importsOf('app/index.tsx').map(({ from }) => from);
     expect(today).toContain('../src/app');
     expect(today.filter((from) => from.includes('dictation'))).toEqual([]);
@@ -244,8 +277,11 @@ describe('Say it aloud', () => {
   });
 
   it('grows Today’s voice atoms by the hold’s seekTo, holdReading and letGo, from src/app.ts alone: only Today, the first minute’s hear phase and the light probe take them (the reading view is handed them), and no other source seeks, pauses or resumes the voice', () => {
-    const app = code('src/app.ts');
-    expect(HOLD.filter((name) => app.includes(`export const ${name} = runtime.fn(`))).toEqual(HOLD);
+    const atoms = code('src/app/atoms.ts');
+    expect(HOLD.filter((name) => atoms.includes(`  ${name}: runtime.fn(`))).toEqual(HOLD);
+    const made =
+      /export const \{([^}]*)\} = appAtoms\(runtime\);/.exec(code('src/app.ts'))?.[1] ?? '';
+    expect(HOLD.filter((name) => made.split(/[\s,]+/).includes(name))).toEqual(HOLD);
     const takers = SOURCES.filter((source) =>
       importsOf(source).some(
         ({ from, names }) => /(^|\/)app$/.test(from) && names.some((name) => HOLD.includes(name)),
@@ -259,7 +295,7 @@ describe('Say it aloud', () => {
       expect(taken.toSorted()).toEqual(HOLD.toSorted());
     }
     const voiceOwners = (source: string) =>
-      source === 'src/app.ts' ||
+      source === 'src/app/atoms.ts' ||
       source === 'src/voice.ts' ||
       source.startsWith('src/voice/') ||
       source.startsWith('src/natural/');
