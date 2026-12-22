@@ -14,24 +14,14 @@
  * every fill a role.
  */
 
-import { Match, Option } from 'effect';
+import { Option } from 'effect';
 import { Fragment, type ReactNode } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { Stage } from '../garden';
 import type { Furrow, FurrowPlant, HomeIcon } from '../home';
 import { ICON_IMAGES } from '../home/icons';
 import { themed, useScheme, useThemed } from '../look';
-import { passageReference, type Range } from '../passages';
 import { useLook } from '../sayit/draw';
-
-/** The icon each stage is drawn with, on a list's page and at the end of a run: full corn as `corn`. */
-export const DRAWN: Readonly<Record<Stage, HomeIcon>> = {
-  seed: 'seed',
-  blade: 'blade',
-  ear: 'ear',
-  'full corn': 'corn',
-};
 
 /** One of the home's icons in the scheme now, `size` points square, hidden from the screen reader; its own source stands in while it loads, so no frame draws it blank. */
 export function Icon({
@@ -130,23 +120,6 @@ function Plot({
     </Pressable>
   );
 }
-
-/** What a list view's `Remove this list` takes away, named as its ask names it: a held passage by its range, or a planted Handbook list by its id. */
-export type Removal =
-  | { readonly _tag: 'Passage'; readonly name: string; readonly range: Range }
-  | { readonly _tag: 'Handbook'; readonly name: string; readonly id: string };
-
-/** The removal a list view's `Remove this list` offers, by its furrow's source: a passage named by its reference, a Handbook list by its title, and none for any other furrow. */
-export const removalOf = (furrow: Furrow): Option.Option<Removal> =>
-  Match.value(furrow.source).pipe(
-    Match.tagsExhaustive({
-      Own: () => Option.none<Removal>(),
-      Passage: ({ range }) =>
-        Option.some<Removal>({ _tag: 'Passage', name: passageReference(range), range }),
-      Collection: () => Option.none<Removal>(),
-      Handbook: ({ id }) => Option.some<Removal>({ _tag: 'Handbook', name: furrow.title, id }),
-    }),
-  );
 
 /** One furrow: its head (its title and caption as one button, `Open <title>`, with a chevron, which opens its list view, filled `hearing` while pressed), its plants, and its soil line; its buttons disabled while `held`. */
 function FurrowRow({

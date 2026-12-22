@@ -3,168 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": {
-    "./matcher": {
-      "types": "./exact/matcher.d.ts",
-      "default": "./src/matcher.ts"
-    },
-    "./garden": {
-      "types": "./exact/garden.d.ts",
-      "default": "./src/garden.ts"
-    },
-    "./garden/names": {
-      "types": "./exact/stage-names.d.ts",
-      "default": "./src/garden/names.ts"
-    },
-    "./garden/bar": {
-      "types": "./exact/garden-bar.d.ts",
-      "default": "./src/garden/bar.ts"
-    },
-    "./about/version": {
-      "types": "./exact/about-version.d.ts",
-      "default": "./src/about/version.ts"
-    },
-    "./first/flow": {
-      "types": "./exact/first-flow.d.ts",
-      "default": "./src/first/flow.ts"
-    },
-    "./first/tour": {
-      "types": "./exact/first-tour.d.ts",
-      "default": "./src/first/tour.ts"
-    },
-    "./first/growth": {
-      "types": "./exact/first-growth.d.ts",
-      "default": "./src/first/growth.ts"
-    },
-    "./first/words": {
-      "types": "./exact/first-words.d.ts",
-      "default": "./src/first/words.ts"
-    },
-    "./first/verse": {
-      "types": "./exact/first-verse.d.ts",
-      "default": "./vite/first-verse.ts"
-    },
-    "./field/tips": {
-      "types": "./exact/tips.d.ts",
-      "default": "./src/field/tip-words.ts"
-    },
-    "./sayit": {
-      "types": "./exact/sayit.d.ts",
-      "default": "./src/sayit.ts"
-    },
-    "./passages": {
-      "types": "./exact/passages.d.ts",
-      "default": "./src/passages.ts"
-    },
-    "./lists": {
-      "types": "./exact/lists.d.ts",
-      "default": "./src/lists.ts"
-    },
-    "./chooser": {
-      "types": "./exact/chooser.d.ts",
-      "default": "./src/chooser.ts"
-    },
-    "./shelves": {
-      "types": "./exact/shelves.d.ts",
-      "default": "./src/shelves.ts"
-    },
-    "./field": {
-      "types": "./exact/field.d.ts",
-      "default": "./src/field.ts"
-    },
-    "./fsrs": {
-      "types": "./exact/fsrs.d.ts",
-      "default": "./src/fsrs.ts"
-    },
-    "./matcher/words": {
-      "types": "./exact/words.d.ts",
-      "default": "./src/matcher/words.ts"
-    },
-    "./day": {
-      "types": "./exact/day.d.ts",
-      "default": "./src/day.ts"
-    },
-    "./theme": {
-      "types": "./exact/theme.d.ts",
-      "default": "./src/theme.ts"
-    },
-    "./appearance": {
-      "types": "./exact/appearance.d.ts",
-      "default": "./src/appearance.ts"
-    },
-    "./session": {
-      "types": "./exact/session.d.ts",
-      "default": "./src/session.ts"
-    },
-    "./voice/reading": {
-      "types": "./exact/reading.d.ts",
-      "default": "./src/voice/reading.ts"
-    },
-    "./reading/hold": {
-      "types": "./exact/reading-hold.d.ts",
-      "default": "./src/reading/hold.ts"
-    },
-    "./reading/words": {
-      "types": "./exact/reading-words.d.ts",
-      "default": "./src/reading/words.ts"
-    },
-    "./voice": {
-      "types": "./exact/voice.d.ts",
-      "default": "./src/voice.ts"
-    },
-    "./session/service": {
-      "types": "./exact/session-service.d.ts",
-      "default": "./src/session/service.ts"
-    },
-    "./session/run": {
-      "types": "./exact/session-run.d.ts",
-      "default": "./src/session/run.ts"
-    },
-    "./home/grown": {
-      "types": "./exact/grown.d.ts",
-      "default": "./src/home/grown.ts"
-    },
-    "./home": {
-      "types": "./exact/home.d.ts",
-      "default": "./src/home.ts"
-    },
-    "./home/today": {
-      "types": "./exact/home-today.d.ts",
-      "default": "./src/home/today.ts"
-    },
-    "./home/start": {
-      "types": "./exact/home-start.d.ts",
-      "default": "./src/home/start.ts"
-    },
-    "./list": {
-      "types": "./exact/list.d.ts",
-      "default": "./src/list.ts"
-    },
-    "./dictation": {
-      "types": "./exact/dictation.d.ts",
-      "default": "./src/dictation.ts"
-    },
-    "./sayit/letters": {
-      "types": "./exact/letters.d.ts",
-      "default": "./src/sayit/letters.ts"
-    },
-    "./sayit/motion": {
-      "types": "./exact/sayit-motion.d.ts",
-      "default": "./src/sayit/motion.ts"
-    },
-    "./home/motion": {
-      "types": "./exact/home-motion.d.ts",
-      "default": "./src/home/motion.ts"
-    },
-    "./kjv": {
-      "types": "./exact/kjv.d.ts",
-      "default": "./src/kjv.ts"
-    },
-    "./passage": "./vite/passage.ts",
-    "./licence": "./vite/licence.ts",
-    "./vite/kjv": "./vite/kjv.ts",
-    "./kjv-hearings.json": "./data/kjv-hearings.json"
-  },
   "scripts": {
     "dev": "one dev",
     "prebuild:native": "one prebuild",
@@ -177,7 +15,7 @@
     "plan": "alchemy plan alchemy.run.ts --stage prod",
     "deploy": "turbo run typecheck test --filter=@manna/heartseed && turbo run test:slow --filter=@manna/heartseed && alchemy deploy alchemy.run.ts --stage prod",
     "models:copy": "bun infra/models/copy.ts",
-    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo",
+    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo && tsc --noEmit -p app-one3/state/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/one3-state.tsbuildinfo",
     "test:matcher": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/matcher.property.test.ts",
     "test:hear": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/matcher",
     "test:voice": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/voice.property.test.ts ./src/voice",
@@ -289,7 +127,7 @@
     "test:wake-end": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/wake/end.test.tsx",
     "test:corpus": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/passages/corpus.test.ts ./src/passages/guard.test.ts",
     "test:passages": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/passages/ranges.property.test.ts ./src/passages/service.test.ts ./src/passages/pieces.property.test.ts",
-    "test:passages-lists": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/passages/lists.test.ts ./src/passages/migrate.test.ts ./src/passages/singles.test.ts",
+    "test:passages-lists": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/passages/lists.test.ts ./src/passages/migrate.test.ts ./src/passages/refusals.test.ts ./src/passages/singles.test.ts",
     "test:passages-session": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/passages/session.test.ts",
     "test:passages-session-lists": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/passages/session-lists.test.ts",
     "test:chooser": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/chooser/range.property.test.ts",
@@ -312,6 +150,7 @@
     "test:home-shelves": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves.property.test.ts",
     "test:shelves": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves/sheet.test.tsx ./src/shelves/rule.test.ts",
     "test:shelves-b": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves/sheet-b.test.tsx",
+    "test:shelves-failed": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves/sheet-failed.test.tsx",
     "test:shelves-lists": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves/sheet-lists.test.tsx",
     "test:shelves-lists-b": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves/sheet-lists-b.test.tsx",
     "test:shelves-walk-a": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/shelves/walk-a.test.tsx",
@@ -376,14 +215,17 @@
     "test:list-walk": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/list/walk-a.test.tsx",
     "test:list-walk-b": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/list/walk-b.test.tsx",
     "test:rest": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/core-import.property.test.ts ./src/core-import.test.ts ./src/display.test.ts ./src/matcher.test.ts ./src/today.test.tsx ./src/yield-points.test.ts ./src/zone.test.ts",
-    "test:infra": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=scripts/icon.test.ts --path-ignore-patterns=scripts/home-icons.test.ts --path-ignore-patterns=scripts/clock-reads.test.ts --path-ignore-patterns=scripts/home-pixels.test.ts --path-ignore-patterns=scripts/handbook/reference.property.test.ts --path-ignore-patterns=scripts/handbook/lists.property.test.ts --path-ignore-patterns=scripts/handbook/output.test.ts --path-ignore-patterns=vite/devbundle.test.ts ./scripts ./vite",
+    "test:infra": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=scripts/icon.test.ts --path-ignore-patterns=scripts/home-icons.test.ts --path-ignore-patterns=scripts/clock-reads.test.ts --path-ignore-patterns=scripts/home-pixels.test.ts --path-ignore-patterns=scripts/split.test.ts --path-ignore-patterns=scripts/handbook/reference.property.test.ts --path-ignore-patterns=scripts/handbook/lists.property.test.ts --path-ignore-patterns=scripts/handbook/output.test.ts --path-ignore-patterns=vite/devbundle.test.ts ./scripts ./vite",
     "test:icon": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/icon.test.ts",
     "test:devbundle": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./vite/devbundle.test.ts",
     "test:home-icons": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/home-icons.test.ts",
     "test:home-pixels": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/home-pixels.test.ts",
+    "test:split": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/split.test.ts",
     "test:clock-reads": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/clock-reads.test.ts",
     "test:handbook-build": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/handbook",
     "test:mirror": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./infra",
+    "test:ledger": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./tools",
+    "test:one3-store": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/state",
     "test:slow": "bun run typecheck && bun test --pass-with-no-tests .slow.test."
   },
   "dependencies": {

@@ -1,0 +1,143 @@
+import type { Sources } from '../../corpus.ts';
+import { plain } from '../../sources.ts';
+import { unless } from '../lives/check.ts';
+import type { Claim, Difference, Figure, Nameless, Neighbour, Unentered } from './schema.ts';
+
+const MONTH =
+  '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\b\\.?';
+const ORDINAL =
+  '(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth|thirteenth|(?:four|fif|six|seven|eigh|nine)teenth|twentieth|twenty-\\w+|thirtieth|thirty-first)';
+const NUMBERED = '\\d{1,2}(?:st|nd|rd|th|d)?';
+
+/** What a figure of each kind looks like in print. A year before Christ is also a bare number of three digits, for that is how a table and a sum give it, and a year of the Julian period. */
+const LOOKS: Readonly<Record<Figure, RegExp>> = {
+  'year B.C.': /\bb\. ?c\.? ?\d+|\b\d+ b\. ?c\b|\b4[2-7]\d\d\b|(?<![\d,.])\b\d{3}\b(?![,.]?\d)/gi,
+  'year A.D.': /\ba\. ?d\. ?\d+/gi,
+  'day of a month': new RegExp(
+    `\\b${MONTH} ?(?:the )?${NUMBERED}\\b|\\b(?:${NUMBERED}|${ORDINAL})(?: day)?(?: of)? ${MONTH}|calends of \\w+|\\b${NUMBERED} (?:of (?:that|our|this)\\b|inst)|\\bthe \\d{1,2}(?:st|nd|rd|th|d)(?=[,;.\\]])`,
+    'gi',
+  ),
+  weekday:
+    /\b(?:sun|mon|tues|wednes|thurs|fri|satur)day\b|\b(?:first|second|third|fourth|fifth|sixth|seventh) day of the week\b/gi,
+};
+
+const folded = (text: string) => plain(text).toLowerCase();
+
+/** The figures of the kinds a difference asks for in a paragraph that names what it asks about, or none where it does not name it. */
+export const figuresIn = (text: string, { about, figures }: Difference): ReadonlyArray<string> => {
+  const read = folded(text);
+  if (!about.some((word) => read.includes(folded(word)))) return [];
+  return [
+    ...new Set(
+      figures.flatMap((kind) =>
+        (read.match(LOOKS[kind]) ?? []).map((figure) => figure.replace(/\.$/, '')),
+      ),
+    ),
+  ];
+};
+
+/** One paragraph raised for a difference: the figures of the kind it holds that the words we quote from it there do not give, and whether we quote any. */
+export type Raised = Neighbour & {
+  readonly to: string;
+  readonly quoted: boolean;
+  readonly left: ReadonlyArray<string>;
+};
+
+/** Every paragraph the sources hold, and those beside a cited one that have no reference and are kept by their id, that could give a further figure for a difference. */
+export const raisedFor = (
+  claims: ReadonlyArray<Claim>,
+  differences: ReadonlyArray<Difference>,
+  sources: Sources,
+  nameless: ReadonlyArray<Nameless>,
+): ReadonlyArray<Raised> => {
+  const paragraphs = [
+    ...[...sources.byWork].flatMap(([work, all]) =>
+      all.map(({ ref, text }) => ({ work, ref, text })),
+    ),
+    ...nameless.map(({ id, text, work }) => ({ work, ref: id, text })),
+  ];
+  return differences.flatMap((difference) => {
+    const quotes = [
+      ...difference.answers,
+      ...claims
+        .filter(({ id }) => difference.of.some(({ claim }) => claim === id))
+        .flatMap((claim) => claim.quotes),
+    ];
+    return paragraphs.flatMap(({ ref, text, work }) => {
+      const said = quotes.filter((quote) => quote.work === work && quote.ref === ref);
+      const words = said.map((quote) => folded(quote.text)).join(' | ');
+      const left = figuresIn(text, difference).filter((figure) => !words.includes(figure));
+      if (left.length === 0) return [];
+      return [{ work, ref, to: difference.id, quoted: said.length > 0, left }];
+    });
+  });
+};
+
+/**
+ * What is wrong with the paragraphs read for further figures: one raised and neither quoted for all its figures nor
+ * listed with why it is not entered; one quoted, whose other figures the list does not name; and an entry nothing raises.
+ */
+export const figureProblems = (
+  raised: ReadonlyArray<Raised>,
+  unentered: ReadonlyArray<Unentered>,
+): ReadonlyArray<string> => {
+  const keyOf = (work: string, ref: string, to: string) => `${to}: ${work} ${ref}`;
+  const listed = Map.groupBy(
+    unentered.flatMap((each) =>
+      each.to.map((to) => ({ ...each, key: keyOf(each.work, each.ref, to) })),
+    ),
+    ({ key }) => key,
+  );
+  const keys = new Set(raised.map(({ ref, to, work }) => keyOf(work, ref, to)));
+  return [
+    ...raised.flatMap(({ left, quoted, ref, to, work }) => {
+      const key = keyOf(work, ref, to);
+      const [entry, ...more] = listed.get(key) ?? [];
+      if (!entry) return [`${key} holds ${left.join(', ')}, neither entered nor set down as read`];
+      const besides = (entry.besides ?? []).join(', ');
+      return [
+        ...unless(more.length === 0, `${key} is listed twice`),
+        ...unless(
+          besides === left.filter(() => quoted).join(', '),
+          `${key}: leaves ${left.join(', ')} beside the words quoted, and the list says "${besides}"`,
+        ),
+      ];
+    }),
+    ...[...listed.keys()]
+      .filter((key) => !keys.has(key))
+      .map((key) => `${key} is listed, and nothing raises it`),
+  ];
+};
+
+/** The ids next to a paragraph's own. The corpus numbers a book's paragraphs in order. */
+export const besideOf = (id: string): ReadonlyArray<string> => {
+  const [book = '', number = '0'] = id.split('.');
+  return [`${book}.${Number(number) - 1}`, `${book}.${Number(number) + 1}`];
+};
+
+/** The paragraphs beside a cited one that are neither held, nor kept as nameless, nor missing from the corpus; and any set down as missing that is held or beside none. */
+export const besideProblems = (
+  cited: ReadonlyArray<Neighbour>,
+  sources: Sources,
+  nameless: ReadonlyArray<Nameless>,
+  missing: ReadonlyArray<string>,
+): ReadonlyArray<string> => {
+  const held = new Set([
+    ...[...sources.byWork.values()].flatMap((all) => all.map(({ id }) => id)),
+    ...nameless.map(({ id }) => id),
+  ]);
+  const names = new Set(cited.map(({ ref, work }) => `${work} ${ref}`));
+  const beside = new Set(
+    [...sources.byWork].flatMap(([work, all]) =>
+      all.filter(({ ref }) => names.has(`${work} ${ref}`)).flatMap(({ id }) => besideOf(id)),
+    ),
+  );
+  return [
+    ...[...beside]
+      .filter((id) => !held.has(id) && !missing.includes(id))
+      .map((id) => `${id} is beside a cited paragraph, and is not held`),
+    ...missing
+      .filter((id) => held.has(id) || !beside.has(id))
+      .map((id) => `${id} is set down as missing, and is held or beside none`),
+  ];
+};

@@ -272,9 +272,12 @@ and keeps nothing. Say it reads no word aloud.
   reading and kept through every rewrite of the recital, whatever zone the
   device is in by then. A recital that is not kept carries that to its end
   and hands nothing over. `Haptics` is the tick.
-- `src/app.ts` is the app's one runtime: one Dictation over the source
-  this build hears, Say it over it, `liveHaptics` (One's soft impact), the
-  garden (below), which takes Say it's recalls over the app's store and
+- `src/app.ts` is the app's one runtime: it gives the shared half,
+  `src/app/`, its live layers (One, React Native, the Swift packages) and
+  makes its atoms (`appAtoms`). No shared module reaches one of those
+  through its imports (`scripts/split.test.ts`). The runtime holds one
+  Dictation over the source this build hears, Say it over it,
+  `liveHaptics` (One's soft impact), the garden (below), which takes Say it's recalls over the app's store and
   sounds the growth chime, and the voice over `voiceSource`, its choice in
   the same store (`appLayer`'s parts: `source`, `haptics`, `store`,
   `chime`, `voice`, and `pieces`, the verses the app holds text for, each
@@ -291,10 +294,11 @@ and keeps nothing. Say it reads no word aloud.
   recites `piece` under `cueIn` of that view for its reference (no cue when
   the garden is unread). `sayAs(how)` recites the passage, as the first
   minute does.
-- The source: `sourceKind({ dev, simulator })` (`src/sayit/source.ts`)
-  answers the module's replay of the probe's plan only when `dev`
-  (`__DEV__`, nothing else) and the simulator (One's device info; a read
-  that fails or takes over 2 s counts as a device) are both true, so a
+- The source (`heardSource`, `src/app/heard.ts`): `sourceKind({ dev,
+  simulator })` (`src/sayit/source.ts`) answers the module's replay of the
+  probe's plan only when `dev` (`__DEV__`, nothing else) and the simulator
+  (One's device info, behind the `Device` service, `src/app/device.ts`; a
+  read that fails or takes over 2 s counts as a device) are both true, so a
   release build and a development build on a phone hear the microphone.
 - `src/sayit/screen.ts` reads what Today draws from Say it's view, and
   `wordOf` how each word shows (its ink, whether it is hidden, its name);
@@ -850,9 +854,16 @@ and removes one.
   upgrade**: at the read, a stored passage of one verse moves into the
   single verses (`migrated`, `src/passages.ts`), the single verses' key
   written first and the passages' second, each move once, its recall and
-  stage untouched, logged as `passages.migrated` with the count; a write
-  that does not land keeps the stored text, and the next launch moves it
-  again. A stored passage of two verses stays a list, as stored.
+  stage untouched, logged as `passages.migrated` with the count. The
+  reader sees such a verse as a single verse at once, whatever the store
+  refuses, and never twice. A write that does not land keeps the stored
+  text, and the next launch tries the move again. Until it lands each save
+  writes its own key alone, a passage's keeping the older verses stored
+  beside it, so it answers `Failed` only when its own write is refused;
+  `part` of a verse the passages' key still holds finishes the move first,
+  and answers `Failed` while that is refused, so a verse removed never
+  returns (`app-one3/state/test/refusals-law.ts`). A stored passage of
+  two verses stays a list, as stored.
 - **The limit is joint** (`heldCount(view)`): passages and lists held count
   together, and an add or a plant needs fewer than 3. The service, the
   sheet's offers and foot, and the field's `Lists` read that one function.
@@ -927,7 +938,7 @@ the field's scroll view, at the foot of the lists it changes.
   holds `Remove <its reference>`, which finds its passage by the row's
   range, never by its place; a held list's page holds `Remove <its
   title>`, which finds its list by its id (`removalOf`,
-  `src/field/plot.tsx`, by the row's source). The promise, the taught
+  `src/field/removal.ts`, by the row's source). The promise, the taught
   collections and a loose verse are not the reader's choice and have
   none. The ask, its answer and its alert are the page's (Lists, below):
   `Remove` runs `removePassage` (`uprootPassage`, `src/app.ts`) for a
@@ -955,7 +966,9 @@ the field's scroll view, at the foot of the lists it changes.
   last among the passages or the lists; on `Full` the foot shows the limit
   line (shown too while 3 or more are held), on any other answer
   "<title> was not planted. Try again." (`role="alert"`), the shelf
-  still open, and the next tap clears it. From a tap of `Plant` until its
+  still open, and the next tap clears it. The foot shows one line: a
+  plant's answer before the line of a limit that stands, which is back at
+  the next tap. From a tap of `Plant` until its
   answer no tap in the sheet, Escape or the swipe-down changes anything.
   `Done`, Escape and the swipe-down close it.
 - **The chooser** (`src/chooser/screen.tsx`) opens at the books, with no
@@ -2071,7 +2084,8 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   `dark` and light for `light`, none or anything else. The root holds the
   launch's pending frame until the appearance is read as well as the
   garden, then shows it to every screen (`useAppearanceShown`,
-  `src/appearance/shown.ts`) in the commit that first draws it, so no
+  `src/appearance/shown.ts`, over `shownAppearance`,
+  `src/look/scheme.ts`) in the commit that first draws it, so no
   headed frame is drawn under another; until then, and after the root
   leaves, the choice counts as System. One listener to the system's
   appearance, held from the module's load, tells every mounted screen of
@@ -2145,7 +2159,7 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
   `virtual:heartseed-licence`, a happy-dom document which prefers reduced motion,
   so the parts read the rest state without paying for animation frames;
   the motion tests turn motion on themselves, `src/test/motion.ts`);
-  `test:infra`, `test:handbook-build`, `test:icon`, `test:home-icons`, `test:home-pixels`, `test:clock-reads` and `test:mirror` run with none.
+  `test:infra`, `test:handbook-build`, `test:icon`, `test:home-icons`, `test:home-pixels`, `test:split`, `test:clock-reads`, `test:mirror` and `test:ledger` run with none.
   No test asks the host what time it is. A test's instant is a `Time`
   (`src/test/clock.ts`), a number the test owns from `START`
   (2026-11-10T15:00Z) and moves only by its own commands; `clockOf(time)`
@@ -3029,6 +3043,10 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     cases over the same rig: `Full` by stale props as the limit line, a
     pending plant blocking every control and the close, and no paid word or
     verse text on any of the first 17 shelves.
+  - `test:shelves-failed`: `src/shelves/sheet-failed.test.tsx`, the plants
+    the device refuses over the same rig: the failure said with no limit
+    reached and at each limit, the limit's line back at the next tap, and a
+    plant that lands though an older verse's move is refused.
   - `test:shelves-lists` and `test:shelves-lists-b`:
     `src/shelves/sheet-lists.test.tsx`, each Handbook offer's state and the
     limit line over generated passages, lists and fields on four Handbook
@@ -3519,6 +3537,7 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     fake runner and the decision of which call to pin). It leaves `scripts/icon.test.ts` to `test:icon`,
     `scripts/home-icons.test.ts` to `test:home-icons`,
     `scripts/home-pixels.test.ts` to `test:home-pixels`,
+    `scripts/split.test.ts` to `test:split`,
     `scripts/clock-reads.test.ts` to `test:clock-reads`,
     `vite/devbundle.test.ts` to `test:devbundle` and `scripts/handbook`
     to `test:handbook-build`.
@@ -3580,6 +3599,10 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     exactly in at least 40 opaque pixels, has at most 12 seen pixels more
     than 3 from every blend of two expected colours, and fails the exact
     floor against the other scheme's colours.
+  - `test:split`: `scripts/split.test.ts`, with no preload: no module both
+    trees import reaches One, a React Native package or a Swift file through
+    its imports, nor does One 3's store. It is walked from the sources, each
+    read once.
   - `test:clock-reads`: `scripts/clock-reads.test.ts`, with no preload,
     the source rule over `scripts/clock-reads.ts`. Every `.ts` and `.tsx`
     file git lists in the package (tracked or untracked, never ignored)
@@ -3606,12 +3629,31 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     the dry run over a fake Hugging Face, a fake bucket and a temp cache)
     and `infra/models/copy.test.ts` (which job and which layers
     `--dry-run` selects, the cache passed through, and the refused flags).
+  - `test:ledger`: `tools`, with no preload: `tools/ledger-check.test.ts`
+    holds the One 3 ledger's completeness check to a small fixture app.
+    `one3-ledger.md` lists every part of this app and the unit that carries
+    it to One 3; `bun tools/ledger-check.ts` reads the sources and names
+    each control, string, state, timing, stored key and native call no row
+    cites by file and line (what it reads is shared with the hymnal's,
+    `@manna/sim/ledger`, and extended in `tools/more.ts`). It also
+    names a row taken out and a row whose cited lines read otherwise than
+    when it was last read (`tools/held.ts`; `--stamp` writes the ledger's
+    list anew once they are read). The converting units run it; it is no
+    part of the gate, since an edit that moves a cited line asks for the row
+    to be cited again.
+  - `test:one3-store`: `app-one3/state`, under the preload, the store One 3
+    opens (`app-one3/state/store.ts`) over a stand-in database: when it
+    opens, reads, writes, refuses and closes (`store.test.ts`), and v2's own
+    services over it unchanged, across launches, refused calls and what an
+    older v2 stored: the plants (`garden.test.ts`), the passages, lists and
+    single verses (`passages.test.ts`), and the choices (`choices.test.ts`).
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/heartseed` at the repository root. A new test file at the
   root of `src` must be named in a part. `scripts/parts.test.ts` holds the
   parts to the files on disk: each unit-test file runs in exactly one part,
-  no part takes a slow file, and `src` runs under the preload. A part's
+  no part takes a slow file, and `src` and `app-one3` run under the
+  preload. A part's
   turbo inputs leave out the other parts' test files, never their sources,
   so an edit of one part's test reruns that part, plus `test:rest` and
   `test:infra`: `test:rest` holds `core-import.test.ts`, which reads every

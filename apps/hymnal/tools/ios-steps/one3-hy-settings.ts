@@ -112,6 +112,17 @@ const kit = (d: IosDrive) => {
     await drive(['scroll', 'down', '--until', `label="${label}"`]);
     await Bun.sleep(600);
   };
+  /** The value the app stored under `key`, read from its key-value store (`none` before the first write). */
+  const stored = async (key: string) => {
+    const data = (await $`xcrun simctl get_app_container ${udid} ${app} data`.quiet()).stdout
+      .toString()
+      .trim();
+    const out =
+      await $`sqlite3 -readonly ${data}/Library/one-kv-hymnal.sqlite ${`SELECT value FROM one_kv WHERE key='${key}';`}`
+        .nothrow()
+        .quiet();
+    return out.stdout.toString().trim() || 'none';
+  };
   /** The pilot installed again, its stored settings and lists gone. */
   const fresh = async () => {
     await drive(['close']);
@@ -152,6 +163,7 @@ const kit = (d: IosDrive) => {
     press,
     link,
     reach,
+    stored,
     fresh,
     relaunch,
     settingsSheet,
@@ -215,11 +227,12 @@ async function gearCheck(k: Kit) {
   );
 }
 
-/** Chords on and off with what it shows; the Chords heading apart; Sounds and haptics turned. */
+/** Chords on and off with what it shows, the switch and the stored setting agreeing after each press; the Chords heading apart; Sounds and haptics turned, stored with it. */
 async function chordsChecks(k: Kit) {
   const { report } = k.d;
   await k.tap(find(await k.all(), 'Chords', 'Switch'));
   const ns = await k.all();
+  const onSeen = `switch ${find(ns, 'Chords', 'Switch')?.value ?? 'none'} stored ${await k.stored('chords')}`;
   const style = radios(ns, ['Simple', 'Advanced']);
   const placement = radios(ns, ['On the beat', 'Simpler', 'As the file plays']);
   const last = find(ns, 'Dark')?.rect;
@@ -227,14 +240,17 @@ async function chordsChecks(k: Kit) {
   const apart = last && head ? head.y - (last.y + last.height) : -1;
   await k.tap(find(ns, 'Chords', 'Switch'));
   const off = await k.all();
+  const offSeen = `switch ${find(off, 'Chords', 'Switch')?.value ?? 'none'} stored ${await k.stored('chords')}`;
   report(
-    'settings: chords on show Chord style and Chord placement, off hides them',
-    style === `Simple:${RADIO} Advanced:${OFF}` &&
+    'settings: chords on show Chord style and Chord placement, off hides them, the switch and the stored setting agreeing after each press',
+    onSeen === 'switch 1 stored true' &&
+      offSeen === 'switch 0 stored false' &&
+      style === `Simple:${RADIO} Advanced:${OFF}` &&
       placement === `On the beat:${RADIO} Simpler:${OFF} As the file plays:${OFF}` &&
       heading(ns, 'Chord placement', '2') &&
       find(off, 'Chord style') === undefined &&
       find(off, 'Simpler') === undefined,
-    `on: ${style} | ${placement} | off: Chord style ${find(off, 'Chord style') ? 'shown' : 'gone'}`,
+    `on (${onSeen}): ${style} | ${placement} | off (${offSeen}): Chord style ${find(off, 'Chord style') ? 'shown' : 'gone'}`,
   );
   report(
     'settings: the Chords heading stands apart from the Appearance group',
@@ -243,12 +259,12 @@ async function chordsChecks(k: Kit) {
   );
   const turn = async () => {
     await k.tap(find(await k.all(), 'Sounds and haptics', 'Switch'));
-    return find(await k.all(), 'Sounds and haptics', 'Switch')?.value ?? 'none';
+    return `${find(await k.all(), 'Sounds and haptics', 'Switch')?.value ?? 'none'}/${await k.stored('feel')}`;
   };
   const seen = [await turn(), await turn()];
   report(
-    'settings: Sounds and haptics turns off and on',
-    seen.join(' ') === '0 1',
+    'settings: Sounds and haptics turns off and on, the switch and the stored setting agreeing after each press',
+    seen.join(' ') === '0/false 1/true',
     `1 -> ${seen.join(' -> ')}`,
   );
 }

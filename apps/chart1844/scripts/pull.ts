@@ -4,7 +4,7 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Console, Data, DateTime, Effect, FileSystem, Path, Schema, Stdio } from 'effect';
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
-import { Manifest, sourcesDir, type ManifestEntry } from '../src/corpus.ts';
+import { Manifest, ManifestEntry, sourcesDir } from '../src/corpus.ts';
 import { bases } from '../src/basis.ts';
 import {
   chartElements,
@@ -15,6 +15,8 @@ import {
   witnesses,
   works,
 } from '../src/data/index.ts';
+import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
+import { skyQuotes, skyScriptures } from '../src/data/sky/cited.ts';
 import type { Work } from '../src/schema.ts';
 
 /** Why the sources could not be pulled. */
@@ -62,6 +64,8 @@ const refsOf = (work: Work) =>
         ),
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.quotes)),
         ...bases,
+        ...livesQuotes,
+        ...skyQuotes,
       ]
         .filter((cited) => cited.work === work.id)
         .map((cited) => cited.ref),
@@ -84,6 +88,20 @@ const pull = Effect.gen(function* () {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const root = sourcesDir(path);
   const retrieved = DateTime.formatIsoDate(yield* DateTime.now);
+  const previous = yield* fs.readFileString(path.join(root, 'manifest.json')).pipe(
+    Effect.flatMap(Schema.decodeEffect(Manifest)),
+    Effect.orElseSucceed((): ReadonlyArray<ManifestEntry> => []),
+  );
+  const takenOn = new Map(previous.map((entry) => [entry.file, entry.retrieved]));
+  /** Writes a source file and gives the day it was taken: the day before, when its text is unchanged. */
+  const writeSource = (file: string, text: string) =>
+    Effect.gen(function* () {
+      const at = path.join(root, file);
+      const before = yield* fs.readFileString(at).pipe(Effect.orElseSucceed(() => ''));
+      if (before === text) return takenOn.get(file) ?? retrieved;
+      yield* fs.writeFileString(at, text);
+      return retrieved;
+    });
 
   const db = yield* Effect.acquireRelease(
     Effect.sync(() => new Database(corpus, { readonly: true })),
@@ -113,8 +131,8 @@ const pull = Effect.gen(function* () {
       );
     }
     const file = `corpus/${work.id}.txt`;
-    yield* fs.writeFileString(
-      path.join(root, file),
+    const taken = yield* writeSource(
+      file,
       `# ${work.title}. ${work.author}. egwwritings.org book ${work.bookId}\n\n${blocks.join('\n')}`,
     );
     entries.push({
@@ -123,7 +141,7 @@ const pull = Effect.gen(function* () {
       title: work.title,
       url: `https://egwwritings.org/read?panels=p${work.bookId}`,
       via: 'the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy',
-      retrieved,
+      retrieved: taken,
       paragraphs: refs.length,
     });
   }
@@ -137,6 +155,8 @@ const pull = Effect.gen(function* () {
         ...toCome.flatMap((event) => event.scriptures),
         ...questions.flatMap((question) => question.scriptures),
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.scriptures)),
+        ...livesScriptures,
+        ...skyScriptures,
       ].map((scripture) => scripture.ref),
     ),
   ].toSorted();
@@ -154,8 +174,8 @@ const pull = Effect.gen(function* () {
       `@ ${ref} | kjv.${verse.book}.${verse.chapter}.${verse.verse} | manna:verse\n${verse.text}\n`,
     );
   }
-  yield* fs.writeFileString(
-    path.join(root, 'kjv.txt'),
+  const versesTaken = yield* writeSource(
+    'kjv.txt',
     `# The King James Version, from manna verse\n\n${verses.join('\n')}`,
   );
   entries.push({
@@ -164,14 +184,14 @@ const pull = Effect.gen(function* () {
     title: 'The Holy Bible, King James Version',
     url: 'manna:verse',
     via: "manna verse --json, the KJV of manna's bible.db",
-    retrieved,
+    retrieved: versesTaken,
     paragraphs: verses.length,
   });
 
-  yield* fs.writeFileString(
-    path.join(root, 'manifest.json'),
-    yield* Schema.encodeEffect(Manifest)(entries),
-  );
+  const manifest = yield* Schema.encodeEffect(
+    Schema.fromJsonString(Schema.Array(ManifestEntry), { space: 2 }),
+  )(entries);
+  yield* writeSource('manifest.json', `${manifest}\n`);
   yield* Console.log(`pulled ${entries.length} files`);
 });
 
