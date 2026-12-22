@@ -1,10 +1,14 @@
 import { Option } from 'effect';
 
+import { present } from '../check.ts';
 import { israel } from './israel.ts';
+import { kin } from './kin.ts';
+import { namesakeVerses } from './namesake-verses.ts';
 import { reigns } from './reigns.ts';
-import type { Reign } from './schema.ts';
+import type { NamesakeVerse, Reign } from './schema.ts';
 
 const all: ReadonlyArray<Reign> = [...reigns, ...israel];
+const reignById = new Map(all.map((reign) => [reign.id, reign]));
 
 /** The names Kings, Chronicles and Jeremiah give a king often, where his record's name does not print them. */
 const ALSO = new Map<string, ReadonlyArray<string>>([
@@ -14,7 +18,7 @@ const ALSO = new Map<string, ReadonlyArray<string>>([
   ['reign-jehoahaz', ['Shallum']],
   ['reign-jehoiachin', ['Jeconiah', 'Coniah']],
 ]);
-/** The names Chronicles gives a king once, and another king always: they are his where the verse gives his father, and may be where it gives nothing. */
+/** The names Chronicles gives a king once, and another king always. */
 const ONCE = new Map<string, ReadonlyArray<string>>([['reign-ahaziah', ['Jehoahaz', 'Azariah']]]);
 /** The father of a king whose record does not name him: Josiah, by 1 Chronicles 3:15. */
 const FATHER = new Map([['reign-zedekiah', 'Josiah']]);
@@ -43,132 +47,209 @@ export const namesakes = (reign: Reign): ReadonlyArray<Reign> =>
       namesOfReign(other).some((name) => namesOfReign(reign).includes(name)),
   );
 
-const RULER = [...new Set(all.flatMap(everyName))]
-  .toSorted((a, b) => b.length - a.length)
-  .join('|');
-const MENTION = new RegExp(`(?<!\\p{L})(${RULER})(?!\\p{L})`, 'gu');
-const EPITHET =
-  /^,?(?: \[(?:was|the)\])? (?:(?:the )?son of (\p{Lu}\p{L}+)|(?:the )?king of (Judah|Israel))/u;
-const LISTED = new RegExp(
-  `^(?:,? (?:\\[?and\\]? )?(?:${RULER}))*,? (?:his fathers, )?kings of (Judah|Israel)`,
-  'u',
+/** The kings the table of verses speaks of, who share a name or have two. */
+export const tabled: ReadonlySet<string> = new Set(
+  namesakeVerses.flatMap((verse) => verse.kings.map((king) => king.reign)),
 );
-const PLACE =
-  /(?:over (?:all )?|(?:reign(?:ed)?(?: he)?|years?|months|buried|[Hh]is upper chamber that \[was\])(?: with his fathers)? in |buried .{0,30}?in )(Judah|Israel|Jerusalem|Samaria)(?!\p{L})/u;
-const KING_OF = /(?<!\p{L})king of (Judah|Israel)/u;
-const KINGDOM = new Map([
-  ['Judah', 'king-of-judah'],
-  ['Jerusalem', 'king-of-judah'],
-  ['Israel', 'king-of-israel'],
-  ['Samaria', 'king-of-israel'],
-]);
+const namesakeIds: ReadonlyMap<string, ReadonlyArray<string>> = new Map(
+  all.map((reign) => [reign.id, namesakes(reign).map((other) => other.id)]),
+);
 
-type Epithets = {
+/** Every name two kings of the record share. */
+export const sharedNames: ReadonlySet<string> = new Set(
+  all
+    .filter((reign) => reign.kind !== 'oppression' && namesakes(reign).length > 0)
+    .flatMap(namesOfReign),
+);
+
+const kingsByRef = new Map(namesakeVerses.map((verse) => [verse.ref, verse.kings]));
+/** The kings a verse speaks of by the table, or none for a verse the table does not have. */
+export const kingsOf = (ref: string): Option.Option<NamesakeVerse['kings']> =>
+  Option.fromUndefinedOr(kingsByRef.get(ref));
+
+const idsOf = (ref: string): ReadonlyArray<string> =>
+  Option.match(kingsOf(ref), {
+    onNone: () => [],
+    onSome: (kings) => kings.map((king) => king.reign),
+  });
+/** Whether the table gives a verse to a namesake of a king and not to him. */
+export const isAnothers = (ref: string, reign: Reign): boolean =>
+  !idsOf(ref).includes(reign.id) && namesakes(reign).some((other) => idsOf(ref).includes(other.id));
+
+/** The names of a king's father: as his record has it, and as the father's own record, read by `called`, and the list of kin call him. */
+const fathersOf = (
+  reign: Reign,
+  called: (father: Reign) => ReadonlyArray<string> = namesOfReign,
+): ReadonlyArray<string> => {
+  const father = Option.getOrElse(fatherOf(reign), () => FATHER.get(reign.id) ?? '');
+  const before = all
+    .filter((other) => other.from.am < reign.from.am && namesOfReign(other).includes(father))
+    .toSorted((a, b) => b.from.am - a.from.am)
+    .slice(0, 1);
+  return [
+    father,
+    ...before.flatMap(called),
+    ...kin.filter((person) => person.called.includes(father)).flatMap((person) => person.called),
+  ].filter((name) => name !== '');
+};
+/** Whether a name is that of a king's father. */
+export const fatherIs = (reign: Reign, father: string): boolean =>
+  fathersOf(reign).includes(father);
+/** The names of the kings who are a king's sons, and no namesake's. */
+const sonsOf = (reign: Reign): ReadonlyArray<string> =>
+  all
+    .filter(
+      (other) =>
+        other.kind === reign.kind &&
+        fathersOf(other).some((name) => everyName(reign).includes(name)),
+    )
+    .filter((son) =>
+      [reign, ...namesakes(reign)]
+        .filter((each) => each.kind === son.kind && each.from.am < son.from.am)
+        .every((each) => each.from.am <= reign.from.am),
+    )
+    .filter((son) => son.from.am > reign.from.am)
+    .flatMap(everyName);
+
+const KINGDOMS = new Map([
+  ['king-of-judah', { of: 'Judah', city: 'Jerusalem' }],
+  ['king-of-israel', { of: 'Israel', city: 'Samaria' }],
+]);
+const oneOf = (names: ReadonlyArray<string>) => `(?:${names.join('|') || '(?!)'})`;
+
+type Known = {
+  readonly names: ReadonlyArray<string>;
   readonly fathers: ReadonlyArray<string>;
   readonly of: string;
-  readonly rest: string;
+  readonly marks: RegExp;
 };
-const epithets = (text: string, fathers: ReadonlyArray<string> = [], of = ''): Epithets => {
-  const next = EPITHET.exec(text);
-  if (!next) return { fathers, of, rest: text };
-  return epithets(
-    text.slice(next[0].length),
-    [...fathers, ...next.slice(1, 2).filter(Boolean)],
-    of || (next[2] ?? ''),
-  );
-};
+/** What a king of the table is known by: his names, his father's, his kingdom, and the words that say one of the last three of him. */
+const known: ReadonlyMap<string, Known> = new Map(
+  all
+    .filter((reign) => tabled.has(reign.id))
+    .map((reign) => {
+      const names = everyName(reign);
+      const fathers = fathersOf(reign);
+      const { of, city } = KINGDOMS.get(reign.kind) ?? { of: '', city: '' };
+      const name = oneOf(names);
+      const father = oneOf(fathers);
+      const apart = namesakes(reign).every((other) => other.kind !== reign.kind);
+      const byFather = [
+        `${name},?(?: the)? son of ${father}`,
+        `${father} (?:his son, |begat |slept with his fathers.*? )${name}`,
+        `sons of ${father}(?!\\p{L})[^.]*?${name}`,
+        `${name} (?:his son, |slept with his fathers.*? )${oneOf(sonsOf(reign))} his son`,
+        `${name} reigned.*? ${oneOf(sonsOf(reign))} his son`,
+        `${oneOf(sonsOf(reign))},?(?: king of ${of},)? the son of ${name}`,
+      ];
+      const byKingdom = [
+        `${name},?(?: (?:the )?son of \\p{Lu}\\p{L}+,?)*,? (?:the )?king of ${of}`,
+        `${name}(?:,| which).*? kings of ${of}`,
+        `${name} to reign over ${of}`,
+        `${name} [^.]*?reigned (?:he |in |\\p{L}+ and \\p{L}+ years |\\p{L}+ years? |\\p{L}+ months |and ten days )*in ${city}`,
+      ];
+      const oppressors = [
+        { form: `${name} forty years`, when: !names.includes('Ammon') },
+        {
+          form: `Philistines.*?${oneOf(names.filter((each) => each !== 'Philistines'))}`,
+          when: names.includes('Ammon'),
+        },
+      ];
+      const oppression = reign.kind === 'oppression';
+      const forms = [
+        ...oppressors.filter(({ when }) => oppression && when).map(({ form }) => form),
+        ...byFather.filter(() => !oppression),
+        ...byKingdom.filter(() => !oppression && apart),
+      ];
+      return [
+        reign.id,
+        {
+          names,
+          fathers: fathersOf(reign, everyName),
+          of,
+          marks: new RegExp(`(?<!\\p{L})(?:${forms.join('|')})(?!\\p{L})`, 'u'),
+        },
+      ] as const;
+    }),
+);
 
-type Names = (reign: Reign) => ReadonlyArray<string>;
-const fits = (names: Names, name: string, father: string, of: string): ReadonlyArray<string> => {
-  const kingdom = KINGDOM.get(of);
-  return all
-    .filter((reign) => {
-      const his = Option.getOrElse(fatherOf(reign), () => FATHER.get(reign.id) ?? '');
-      const sameFather = all
-        .map(names)
-        .some((called) => [father, his].every((one) => called.includes(one)));
-      return (
-        names(reign).includes(name) &&
-        (!father || !his || father === his || sameFather) &&
-        (!kingdom || !reign.kind.startsWith('king-of-') || reign.kind === kingdom)
-      );
-    })
-    .map((reign) => reign.id);
-};
+/** Whether the words by which a verse names a king say who he is: his father, his kingdom, or the son who reigned after him. */
+export const saysWho = (named: string, reign: string): boolean =>
+  known.get(reign)?.marks.test(named) ?? false;
 
-/** A king a verse names: by which name, the reigns it can be, whether it is only as another man's father, and whether it is `bare`, with no father and no kingdom said. */
-export type Mention = {
+/** The kind of a reign by its id. */
+export const kindOf = (id: string): string => reignById.get(id)?.kind ?? 'no such reign';
+
+const RULER = oneOf([
+  ...new Set(
+    [...known].filter(([id]) => kindOf(id) !== 'oppression').flatMap(([, each]) => each.names),
+  ),
+]);
+const MENTION = new RegExp(
+  `(?<!\\p{L})(?=(${RULER})(?!\\p{L})(?:,?(?: the)? son of (\\p{Lu}\\p{L}+)(?:,?(?: the)? son of \\p{Lu}\\p{L}+)*)?(?:,? (?:the )?king of (Judah|Israel))?)`,
+  'gu',
+);
+type Mention = {
+  readonly at: number;
   readonly name: string;
-  readonly reigns: ReadonlyArray<string>;
-  readonly asFather: boolean;
-  readonly bare: boolean;
+  readonly father: string;
+  readonly of: string;
 };
-
-/** Every king a verse names, each by the father and the kingdom his own clause gives him; a bare name after a king so known, who carries it, is that king again. */
-export const mentionsIn = (text: string): ReadonlyArray<Mention> => {
-  const found = [...text.matchAll(MENTION)].filter(
-    (match) => !/son of $/.test(text.slice(0, match.index)),
+const mentionsIn = (text: string): ReadonlyArray<Mention> =>
+  [...text.matchAll(MENTION)].map((match) => ({
+    at: match.index,
+    name: match[1] ?? '',
+    father: match[2] ?? '',
+    of: match[3] ?? '',
+  }));
+const fits = (mention: Mention, id: string) =>
+  Option.exists(
+    present(known.get(id)),
+    (king) =>
+      king.names.includes(mention.name) &&
+      (mention.father === '' || king.fathers.includes(mention.father)) &&
+      (mention.of === '' || king.of === mention.of),
   );
-  const read = found.flatMap((match, index) => {
-    const name = match[0];
-    const start = match.index + name.length;
-    const said = epithets(text.slice(start));
-    const clause = said.rest.split(MENTION)[0] ?? '';
-    const of = said.of || (LISTED.exec(text.slice(start))?.[1] ?? PLACE.exec(clause)?.[1] ?? '');
-    const before =
-      /^(?:And|So|Now) (\p{Lu}\p{L}+) slept/u.exec(text)?.[1] ?? found[index - 1]?.[0] ?? '';
-    const fathers = [
-      ...said.fathers,
-      ...[before].filter(
-        (one) =>
-          one !== '' && said.fathers.length === 0 && /^ his (?:\w+ )?son/.test(text.slice(start)),
-      ),
-    ];
-    return [name, ...said.fathers].map((one, at) => {
-      const father = fathers[at] ?? '';
-      const bare = father === '' && of === '';
-      const often = [fits(namesOfReign, one, father, of)].filter(
-        (ids) => ids.length > 0 && at === 0 && !bare,
-      );
-      return {
-        name: one,
-        reigns: often[0] ?? fits(everyName, one, father, of),
-        asFather: at > 0,
-        bare,
-      };
-    });
-  });
-  return read.map((mention, index) => {
-    const marked = read
-      .slice(0, index)
-      .filter((each) => !each.asFather && each.reigns.some((id) => mention.reigns.includes(id)))
-      .at(-1);
-    if (!mention.bare || !marked || marked.reigns.length > 1) return mention;
-    return { ...mention, reigns: marked.reigns };
-  });
+/** Each name of a king of the table a verse prints, with the father and the kingdom it gives him there, that fits none of some kings. */
+export const unfitted = (text: string, ids: ReadonlyArray<string>): ReadonlyArray<string> =>
+  mentionsIn(text)
+    .filter((mention) => !ids.some((id) => fits(mention, id)))
+    .map(({ name, father, of }) =>
+      [name, father && `the son of ${father}`, of && `king of ${of}`].filter(Boolean).join(' '),
+    );
+/** Whether the words by which a verse names a king give his name another father or kingdom, read on into the verse. */
+export const isAnother = (text: string, named: string, id: string): boolean => {
+  const from = text.indexOf(named);
+  return mentionsIn(text)
+    .filter(
+      ({ at, name }) =>
+        at >= from && at < from + named.length && known.get(id)?.names.includes(name),
+    )
+    .slice(0, 1)
+    .some((mention) => !fits(mention, id));
 };
+/** Whether words print one of a king's names. */
+export const printsName = (words: string, id: string): boolean =>
+  mentionsIn(words).some((mention) => known.get(id)?.names.includes(mention.name));
 
-/**
- * What a verse says of the king of a reign. Each king it names is known by the father and the kingdom his own clause
- * gives him, under any name his record carries, and never by the name alone where another king shares it. `another`:
- * every king of his names in the verse is some other. `decides`: the verse means him, not merely as a father, and
- * no namesake. A verse that names neither, and says only "the king of Judah" or "the king
- * of Israel", means the one of them who reigns there.
- */
-export const readsOf = (text: string, reign: Reign) => {
-  const mentions = mentionsIn(text).filter((mention) => everyName(reign).includes(mention.name));
-  const kingdom = KINGDOM.get(KING_OF.exec(text)?.[1] ?? '');
-  const unnamed = [reign, ...namesakes(reign)]
-    .filter((each) => mentionsIn(text).length === 0 && each.kind === kingdom)
-    .map((each) => each.id);
-  const read = [...mentions, { name: '', reigns: unnamed, asFather: false, bare: false }].filter(
-    (mention) => mention.reigns.length > 0,
+/** The ids of the kings who share a name with a king. */
+export const namesakesOf = (id: string): ReadonlyArray<string> => namesakeIds.get(id) ?? [];
+
+/** Every name of a king of Judah or Israel. */
+export const rulers: ReadonlyArray<string> = [
+  ...new Set(all.filter((reign) => reign.kind.startsWith('king-of-')).flatMap(everyName)),
+];
+const RULERS = new RegExp(`(?<!\\p{L})${oneOf(rulers)}(?!\\p{L})`, 'gu');
+/** Whether the table gives a verse to a king and to no namesake of his, and names him otherwise than as another man's father. */
+export const isHisAlone = (ref: string, reign: Reign): boolean =>
+  idsOf(ref).includes(reign.id) &&
+  !namesakesOf(reign.id).some((other) => idsOf(ref).includes(other)) &&
+  !Option.getOrElse(kingsOf(ref), () => []).some(
+    (king) =>
+      king.reign === reign.id &&
+      new RegExp(`son of ${oneOf(known.get(reign.id)?.names ?? [])}`, 'u').test(king.named),
   );
-  const foreign = read.filter((mention) => !mention.reigns.includes(reign.id));
-  return {
-    another: foreign.length > 0 && foreign.length === read.length,
-    decides:
-      foreign.length === 0 &&
-      read.some((mention) => mention.reigns.join() === reign.id && !mention.asFather),
-  };
-};
+
+/** The names of the kings a text prints, but a king's own. */
+export const otherKingsIn = (text: string, id: string): ReadonlyArray<string> =>
+  (text.match(RULERS) ?? []).filter((name) => !known.get(id)?.names.includes(name));

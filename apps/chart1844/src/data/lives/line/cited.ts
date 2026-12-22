@@ -12,6 +12,7 @@ import {
   synchronisms,
   undated,
 } from './index.ts';
+import { namesakeVerses, otherMen } from './namesake-verses.ts';
 
 /** Every record of the line from Joshua to Christ that cites quotations, verses and readings of its own. */
 const citing: ReadonlyArray<{
@@ -45,4 +46,6 @@ export const lineScriptures: ReadonlyArray<Scripture> = [
     ),
     ...genealogy.differs.flatMap((differ) => differ.scriptures),
   ]),
+  ...namesakeVerses.flatMap(({ ref, kings }) => kings.map((king) => ({ ref, text: king.named }))),
+  ...otherMen.map(({ ref, named }) => ({ ref, text: named })),
 ];

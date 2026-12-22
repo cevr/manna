@@ -204,3 +204,44 @@ export const Counting = Schema.Struct({
   shownOn: Schema.String,
 });
 export type Counting = typeof Counting.Type;
+
+/**
+ * A verse that speaks of a king who shares a name with another king, or who has two names: the `kings` it speaks of,
+ * each by the words of the verse that name him, or that mean him where it says only "he" or "the king". `by` is the
+ * verse whose words of him say which king he is, by his father, his kingdom or the son who reigned after him: the
+ * verse itself, or the one his part of the narrative turns on.
+ */
+export const NamesakeVerse = Schema.Struct({
+  ref: Schema.String,
+  kings: Schema.Array(
+    Schema.Struct({ reign: Schema.String, named: Schema.String, by: Schema.String }),
+  ).check(Schema.isMinLength(1)),
+});
+export type NamesakeVerse = typeof NamesakeVerse.Type;
+
+/** A verse in hand that prints a name two kings share and means neither: the words that say whose name it is. */
+export const OtherMan = Schema.Struct({ ref: Schema.String, named: Schema.String });
+export type OtherMan = typeof OtherMan.Type;
+
+/** Words of a verse a tie quotes. */
+const Words = Schema.Struct({ ref: Schema.String, words: Schema.String });
+
+/**
+ * Where the narrative sets a person beside the king he is tied to. `from` and `to` bound the one passage that tells
+ * it. In it stand the words that mean the `king`, those that name the person (`named`) and those that say what is done
+ * (`acts`). `says` is the part of the person's sentence that claims a meeting: he speaks to the king, is sent or comes
+ * to him, anoints him, or is sought or slain by him. Without it the sentence claims only that he prophesied under him. `parallel` is the same telling in
+ * the other of Kings and Chronicles, where that one names the king.
+ */
+export const Passage = Schema.Struct({
+  person: Schema.String,
+  reign: Schema.String,
+  from: Schema.String,
+  to: Schema.String,
+  parallel: Schema.optionalKey(Schema.Struct({ from: Schema.String, to: Schema.String })),
+  king: Words,
+  named: Words,
+  acts: Words,
+  says: Schema.optionalKey(Schema.String),
+});
+export type Passage = typeof Passage.Type;
