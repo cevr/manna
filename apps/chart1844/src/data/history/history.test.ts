@@ -9,6 +9,7 @@ import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { lineOf, present, unless } from '../lives/check.ts';
 import { reviewedBesides } from './beside.ts';
+import { copied, uncarried } from './carried.ts';
 import { recordsByChapter } from './chapters.ts';
 import {
   besideAt,
@@ -24,6 +25,7 @@ import {
   versesSaid,
   withinThirty,
 } from './check.ts';
+import { GroundsFile, PagesFile } from './grounds.ts';
 import { coverage, history, namedWriters } from './index.ts';
 import { passages } from './passages.ts';
 import { addressOf, Chapters, ReadPages } from './reads.ts';
@@ -31,7 +33,7 @@ import { historyWorks } from './works.ts';
 import { HistoryRecord, Mention, Prophecy } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const { corpus, reads, kjv } = await Effect.runPromise(
+const { corpus, reads, kjv, grounds, pages } = await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -50,7 +52,13 @@ const { corpus, reads, kjv } = await Effect.runPromise(
     const kjv = yield* fs
       .readFileString(path.join(import.meta.dir, 'kjv.json'))
       .pipe(Effect.flatMap(Schema.decodeEffect(Chapters)));
-    return { corpus: new Map(texts), reads, kjv };
+    const grounds = yield* fs
+      .readFileString(path.join(import.meta.dir, 'grounds.json'))
+      .pipe(Effect.flatMap(Schema.decodeEffect(GroundsFile)));
+    const pages = yield* fs
+      .readFileString(path.join(import.meta.dir, 'pages.json'))
+      .pipe(Effect.flatMap(Schema.decodeEffect(PagesFile)));
+    return { corpus: new Map(texts), reads, kjv, grounds, pages };
   }).pipe(Effect.provide(BunServices.layer)),
 );
 
@@ -418,13 +426,27 @@ describe('the records of history', () => {
     ).toEqual([]);
   });
 
-  const expounding = homes.flatMap(({ chapter, mention }) =>
-    Option.toArray(present(mention.prophecy)).map(({ verse }) => ({
-      chapter,
-      verse,
-      at: mention.quote.work + ' ' + mention.quote.ref,
-    })),
+  const versesByRef = new Map(
+    [...Map.groupBy(homes, ({ mention }) => mention.quote.ref)].map(([ref, each]) => [
+      ref,
+      new Set(
+        each
+          .flatMap(({ mention }) => Option.toArray(present(mention.prophecy)))
+          .map(({ verse }) => cited(verse)),
+      ),
+    ]),
   );
+
+  const expounding = [
+    ...new Map(
+      homes.flatMap(({ chapter, mention }) =>
+        Option.toArray(present(mention.prophecy)).map(({ verse }) => {
+          const at = mention.quote.work + ' ' + mention.quote.ref;
+          return [at + ' ' + cited(verse) + ' ' + chapter.title, { chapter, verse, at }] as const;
+        }),
+      ),
+    ).values(),
+  ];
 
   test.each([
     ['the thirty-first verse of the eleventh chapter', [{ verse: 31, chapter: 11 }]],
@@ -483,15 +505,7 @@ describe('the records of history', () => {
     ['DAR 619.1', 'Revelation 14:8'],
     ['DAR 625.2', 'Revelation 14:9-12'],
   ])('%s expounds %s', (ref, verse) => {
-    expect([
-      ...new Set(
-        [...byParagraph.values()]
-          .flat()
-          .filter(({ mention }) => mention.quote.ref === ref)
-          .flatMap(({ mention }) => Option.toArray(present(mention.prophecy)))
-          .map((prophecy) => cited(prophecy.verse)),
-      ),
-    ]).toEqual([verse]);
+    expect([...(versesByRef.get(ref) ?? [])]).toEqual([verse]);
   });
 
   test('every writer James White names says where his work was found or that it is unfound, and what was mined is a work of the data', () => {
@@ -523,5 +537,94 @@ describe('the records of history', () => {
         ),
       ]),
     ).toEqual([]);
+  });
+});
+
+const grounded = Object.entries(grounds).flatMap(([id, each]) =>
+  each.map(({ says, grounds: spans }) => ({ id, says, spans: spans.map(({ words }) => words) })),
+);
+
+describe('the grounds of the contexts', () => {
+  test('the sentences of a record in grounds.json are its context, whole and in order', () => {
+    const ids = new Set(history.map((record) => record.id));
+    expect(Object.keys(grounds).filter((id) => !ids.has(id))).toEqual([]);
+    expect(
+      history
+        .filter(
+          (record) =>
+            (grounds[record.id] ?? []).map(({ says }) => says).join(' ') !== record.context,
+        )
+        .map((record) => record.id),
+    ).toEqual([]);
+  });
+
+  test('every span stands in the text of its page, and the page is a reference of the record', () => {
+    expect(
+      history.flatMap((record) => {
+        const cited = new Set(record.references.map(addressOf));
+        return (grounds[record.id] ?? []).flatMap((sentence) =>
+          sentence.grounds.flatMap(({ page, words }) => [
+            ...unless(cited.has(page), record.id + ': does not cite ' + page),
+            ...unless(
+              (pages[page] ?? []).some((passage) => passage.includes(words)),
+              record.id + ': ' + page + ' does not say: ' + words,
+            ),
+          ]),
+        );
+      }),
+    ).toEqual([]);
+  });
+
+  test('every reference carries a sentence of the context', () => {
+    expect(
+      history.flatMap((record) => {
+        const standing = new Set(
+          (grounds[record.id] ?? []).flatMap((sentence) =>
+            sentence.grounds.map(({ page }) => page),
+          ),
+        );
+        return record.references
+          .map(addressOf)
+          .filter((address) => !standing.has(address))
+          .map((address) => record.id + ': ' + address);
+      }),
+    ).toEqual([]);
+  });
+
+  test('every year, number and proper name of a context stands in a span of its sentence', () => {
+    expect(
+      grounded.flatMap(({ id, says, spans }) => {
+        const missing = uncarried(says, spans);
+        return unless(missing.length === 0, id + ': ' + missing.join(', ') + ' in: ' + says);
+      }),
+    ).toEqual([]);
+  });
+
+  test('no sentence of ours runs twelve words with the page, and no span runs past forty-five', () => {
+    expect(
+      grounded.flatMap(({ id, says, spans }) => [
+        ...copied(says, spans, 12).map((run) => id + ': ' + run),
+        ...spans
+          .filter((words) => words.split(' ').length > 45)
+          .map((words) => id + ': ' + words.slice(0, 60)),
+      ]),
+    ).toEqual([]);
+  });
+
+  test.each([
+    ['Lucius Bassus took Machaerus in 72', ['Bassus besieged Machaerus in 71'], ['Lucius', '72']],
+    ['He reigned for fifteen years', ['his reign of 15 years'], []],
+    ['The Persians under Mohammed', ['the Persian troops of Muhammad'], []],
+    ['Three of the kings fell', ['the kings fell'], ['Three']],
+    ['The first emperor, in 527', ['emperor from 527'], ['first']],
+    ['The first emperor, in 527', ['the founder of the empire, crowned in 527'], []],
+    ['Two brothers ruled in 440', ['Bleda II ruled in 440'], ['Two']],
+  ])('%s, carried by %j, leaves %j', (sentence, spans, missing) => {
+    expect([...uncarried(sentence, spans)]).toEqual(missing);
+  });
+
+  test('a run of words shared with the page is found whatever its case and points', () => {
+    expect(copied('He was King of Persia, then', ['was king of Persia'], 4)).toHaveLength(1);
+    expect(copied('He was King of Persia, then', ['a king of Persia'], 4)).toEqual([]);
   });
 });

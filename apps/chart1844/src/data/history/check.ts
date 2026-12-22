@@ -221,6 +221,17 @@ const runsOf = (text: string, length: number): ReadonlyArray<string> => {
     .map((_, at) => words.slice(at, at + length).join(' '));
 };
 
+const chapterRuns = new WeakMap<ReadonlyArray<string>, ReadonlyArray<ReadonlyArray<string>>>();
+
+/** The runs of seven words of each verse of a chapter, made once for the chapter whoever quotes it. */
+const runsOfVerses = (verses: ReadonlyArray<string>): ReadonlyArray<ReadonlyArray<string>> => {
+  const made = chapterRuns.get(verses);
+  if (made) return made;
+  const runs = verses.map((verse) => runsOf(verse, 7));
+  chapterRuns.set(verses, runs);
+  return runs;
+};
+
 /** The verses of a chapter a text cites by number or quotes seven words running of; a text without any can be put no finer than the chapter. */
 export const versesGiven = (
   passage: Passage,
@@ -232,8 +243,8 @@ export const versesGiven = (
   const held = new Set(runsOf(text, 7));
   return [
     ...[...text.matchAll(citation)].map(([, verse]) => Number(verse)),
-    ...[...verses.entries()]
-      .filter(([, verse]) => runsOf(verse, 7).some((run) => held.has(run)))
+    ...[...runsOfVerses(verses).entries()]
+      .filter(([, runs]) => runs.some((run) => held.has(run)))
       .map(([at]) => at + 1),
   ];
 };
