@@ -676,7 +676,9 @@ export const mountStage = async (
     last = now;
     let moving = false;
     for (const of of ['scroll', 'plumb'] as const) {
-      const next = options.reduced ? targets[of] : approach(frames[of], targets[of], dt);
+      const next = options.reduced
+        ? targets[of]
+        : approach(frames[of], targets[of], dt, Math.max(width, height));
       if (next !== targets[of]) moving = true;
       frames[of] = next;
     }
@@ -691,7 +693,7 @@ export const mountStage = async (
     );
     if (turning === undefined) {
       surface.draw(buffer.data, drawStill(placedBy, camBy, reveal, now), width, height, dpr);
-      return moving || (trace.id !== '' && now - trace.from < 1500);
+      return moving || (!options.reduced && trace.id !== '' && now - trace.from < 1500);
     }
     lastTaken = undefined;
     const progress = options.reduced ? 1 : clamp01((now - turning.started) / 1500);

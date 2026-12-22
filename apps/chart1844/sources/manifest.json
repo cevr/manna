@@ -42,7 +42,7 @@
     "url": "https://egwwritings.org/read?panels=p1653",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 9
+    "paragraphs": 17
   },
   {
     "file": "corpus/esh.txt",
@@ -69,7 +69,7 @@
     "url": "https://egwwritings.org/read?panels=p1321",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 32
+    "paragraphs": 50
   },
   {
     "file": "corpus/ltsgj.txt",
@@ -105,7 +105,7 @@
     "url": "https://egwwritings.org/read?panels=p1194",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 2
+    "paragraphs": 27
   },
   {
     "file": "corpus/apec.txt",
@@ -114,7 +114,7 @@
     "url": "https://egwwritings.org/read?panels=p958",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 4
+    "paragraphs": 42
   },
   {
     "file": "corpus/bp2.txt",
@@ -195,7 +195,7 @@
     "url": "https://egwwritings.org/read?panels=p1680",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 7
   },
   {
     "file": "corpus/review-1866.txt",
@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 61
+    "paragraphs": 1096
   },
   {
     "file": "corpus/pff3.txt",
@@ -330,7 +330,7 @@
     "url": "https://egwwritings.org/read?panels=p1560",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 157
   },
   {
     "file": "corpus/sdp.txt",
@@ -339,7 +339,7 @@
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 12
+    "paragraphs": 413
   },
   {
     "file": "corpus/ssp.txt",
@@ -348,7 +348,7 @@
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 17
+    "paragraphs": 244
   },
   {
     "file": "corpus/cis.txt",
@@ -673,6 +673,33 @@
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
     "paragraphs": 8
+  },
+  {
+    "file": "corpus/prex2.txt",
+    "work": "prex2",
+    "title": "Prophetic Expositions, vol. 2",
+    "url": "https://egwwritings.org/read?panels=p1030",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-21",
+    "paragraphs": 156
+  },
+  {
+    "file": "corpus/review-1860.txt",
+    "work": "review-1860",
+    "title": "Advent Review, and Sabbath Herald, vol. 16",
+    "url": "https://egwwritings.org/read?panels=p1687",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-21",
+    "paragraphs": 4
+  },
+  {
+    "file": "corpus/keith-signs.txt",
+    "work": "keith-signs",
+    "title": "The Signs of the Times, as Denoted by the Fulfilment of Historical Predictions, vol. 1 (second edition)",
+    "url": "https://archive.org/details/b33029453_0001",
+    "via": "archive.org: the OCR text (djvu.xml) of the scan, each quoted paragraph read against its page image and its OCR slips corrected to what the page prints; bun scripts/pull.ts <db> --fetch reads them from the OCR again",
+    "retrieved": "2026-12-21",
+    "paragraphs": 352
   },
   {
     "file": "corpus/signs-1842.txt",

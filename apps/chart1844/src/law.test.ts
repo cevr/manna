@@ -55,6 +55,7 @@ import {
   type Relation,
   type Scripture,
   type StoryLine,
+  type WebWork,
 } from './schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from './sources.ts';
 
@@ -160,6 +161,20 @@ describe('the data', () => {
       [...works.map((work) => `corpus/${work.id}.txt`), 'kjv.txt'].toSorted(),
     );
   });
+
+  law(
+    'a work read from a scan is committed from that scan, its text read against the page images',
+    (_, read) => {
+      const scanned = works.filter((work): work is WebWork => 'archive' in work);
+      const entries = scanned.map((work) => read.manifest.find((entry) => entry.work === work.id));
+      expect(entries.map((entry) => entry?.url)).toEqual(
+        scanned.map((work) => `https://archive.org/details/${work.archive}`),
+      );
+      expect(
+        entries.filter((entry) => !entry?.via.includes('read against its page image')),
+      ).toEqual([]);
+    },
+  );
 });
 
 const periodById = new Map(periods.map((period) => [period.id, period]));

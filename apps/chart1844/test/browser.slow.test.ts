@@ -19,7 +19,7 @@
  */
 
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
-import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { Array as Arr, Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
@@ -35,6 +35,7 @@ import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
 import { paragraphsOf } from '../src/sources.ts';
+import { launch } from './chromium.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
 const VIEWS = ['scroll', 'plumb', 'chart'] as const;
@@ -85,8 +86,8 @@ let server: ReturnType<typeof serveDist>;
 beforeAll(async () => {
   server = serveDist();
   [browser, silent] = await Promise.all([
-    chromium.launch({ args: [...SAFE, '--use-angle=swiftshader', '--enable-features=Vulkan'] }),
-    chromium.launch({ args: [...SAFE] }),
+    launch([...SAFE, '--use-angle=swiftshader', '--enable-features=Vulkan']),
+    launch([...SAFE]),
   ]);
 });
 
@@ -375,6 +376,22 @@ describe.each(thorough)('every record at $width wide, $draw, $view, $scheme', (s
     await nothingPastTheRule(page);
     expect(errors).toEqual([]);
   });
+});
+
+test('a test that runs out of time leaves both browsers to the tests after it', async () => {
+  const children = Bun.spawnSync(['pgrep', '-P', String(process.pid)])
+    .stdout.toString()
+    .split('\n')
+    .filter((pid) => pid !== '')
+    .map(Number);
+  expect(children.length).toBeGreaterThan(0);
+  for (const pid of children) process.kill(pid, 'SIGTERM');
+  for (const each of [browser, silent]) {
+    const page = await each.newPage();
+    await page.goto(`${server.url.href}?view=scroll&draw=2d`);
+    await page.locator('.chart').waitFor({ timeout: 3000 });
+    await page.close();
+  }
 });
 
 describe.each([
@@ -2053,6 +2070,33 @@ describe.each([
     const { placed, clash } = await groundClash(page);
     expect(clash).toEqual([]);
     if (size.width >= 768) expect(placed).toBeGreaterThan(0);
+    await context.close();
+  });
+});
+
+describe.each([
+  { width: 390, height: 844, draw: '2d' },
+  { width: 1440, height: 900, draw: 'webgpu' },
+] as const)('a link to a step at $width wide, $draw', (size) => {
+  test('the tour follows the scroll that stops it on its way', async () => {
+    const context = await browser.newContext({
+      viewport: { width: size.width, height: size.height },
+      reducedMotion: 'no-preference',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?step=8&draw=${size.draw}`);
+    await page.waitForFunction(() => (document.querySelector('.scroller')?.scrollTop ?? 0) > 0);
+    const to = journey.stations[5];
+    expect(to).toBeDefined();
+    await page.evaluate(
+      (at) => {
+        const el = document.querySelector('.scroller');
+        if (el !== null) el.scrollTop = at * el.clientHeight;
+      },
+      (to?.at ?? 0) + 0.001,
+    );
+    await page.locator(`.chart[data-at="${to?.id ?? ''}"]`).waitFor({ timeout: 3000 });
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('step') === '5');
     await context.close();
   });
 });
