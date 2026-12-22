@@ -14,7 +14,8 @@ import {
 } from 'effect';
 import { FetchHttpClient, HttpClient, HttpClientRequest } from 'effect/http';
 
-import { GroundsFile, PagesFile } from '../src/data/history/grounds.ts';
+import { givesYear, yearsIn } from '../src/data/history/carried.ts';
+import { digestOf, GroundsFile, PagesFile, YearsFile } from '../src/data/history/grounds.ts';
 import { addressOf, ReadPages, type ReadPage } from '../src/data/history/reads.ts';
 import { history } from '../src/data/history/index.ts';
 
@@ -158,18 +159,21 @@ const passages = (directory: string) =>
     for (const address of [...spans.keys()].sort()) {
       const kept = keptAs(directory, address);
       const text = yield* fs.readFileString(kept).pipe(Effect.when(fs.exists(kept)));
-      const lines = Option.match(text, {
-        onNone: () => heldBy.get(address) ?? [],
-        onSome: textOf,
-      });
+      const before = heldBy.get(address) ?? [];
       const stood = (spans.get(address) ?? []).flatMap(({ words }) =>
-        Option.match(passageOf(lines, words), {
-          onNone: () => {
-            lost.push(`${address}: ${words}`);
-            return [];
+        Option.match(
+          Option.match(text, {
+            onNone: () => Arr.findFirst(before, (passage) => passage.includes(words)),
+            onSome: (page) => passageOf(textOf(page), words),
+          }),
+          {
+            onNone: () => {
+              lost.push(`${address}: ${words}`);
+              return [];
+            },
+            onSome: (passage) => [passage],
           },
-          onSome: (passage) => [passage],
-        }),
+        ),
       );
       found.push([address, [...new Set(stood)].sort()]);
     }
@@ -184,11 +188,71 @@ const passages = (directory: string) =>
       return yield* new RefsError({ message: `no page holds:\n${lost.join('\n')}` });
   });
 
+/** Adds to years.json the years the contexts give now, and drops a year that stands on no page of its record any more, where every page of the record is kept. */
+const years = (directory: string) =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const file = (yield* Path.Path).join(import.meta.dir, '../src/data/history/years.json');
+    const held = new Map(
+      Object.entries(
+        yield* fs.readFileString(file).pipe(Effect.flatMap(Schema.decodeEffect(YearsFile))),
+      ),
+    );
+    const found: Array<readonly [string, ReadonlyArray<string>]> = [];
+    for (const record of history) {
+      const kept = yield* Effect.forEach(
+        record.references.map((reference) => keptAs(directory, addressOf(reference))),
+        (page) => fs.readFileString(page).pipe(Effect.when(fs.exists(page))),
+      );
+      const all = [...new Set([...(held.get(record.id) ?? []), ...yearsIn(record.context)])];
+      const text = Option.map(Option.all(kept), (pages) => pages.flatMap(textOf).join('\n'));
+      found.push([
+        record.id,
+        all.filter((year) => Option.isNone(text) || givesYear(text.value, year)).sort(),
+      ]);
+    }
+    yield* fs.writeFileString(
+      file,
+      `${yield* Schema.encodeEffect(YearsFile)(Object.fromEntries(found))}\n`,
+    );
+    yield* Console.log(`${found.reduce((sum, [, each]) => sum + each.length, 0)} years`);
+  });
+
+/** Writes anew the digests of the records named, once their sentences have been read again beside their spans. */
+const readAgain = (ids: ReadonlySet<string>) =>
+  Effect.gen(function* () {
+    const fs = yield* FileSystem.FileSystem;
+    const file = (yield* Path.Path).join(import.meta.dir, '../src/data/history/grounds.json');
+    const grounds = yield* fs
+      .readFileString(file)
+      .pipe(Effect.flatMap(Schema.decodeEffect(GroundsFile)));
+    yield* fs.writeFileString(
+      file,
+      `${yield* Schema.encodeEffect(GroundsFile)(
+        Object.fromEntries(
+          Object.entries(grounds).map(([id, sentences]) => [
+            id,
+            sentences.map((sentence) => ({
+              ...sentence,
+              digest: Option.getOrElse(
+                Option.liftPredicate(digestOf(sentence), () => ids.has(id)),
+                () => sentence.digest,
+              ),
+            })),
+          ]),
+        ),
+      )}\n`,
+    );
+    yield* Console.log(`digests of ${[...ids].join(', ')}`);
+  });
+
 /**
  * Asks once for every address the records of history cite that has no good entry yet, with a pause between, and writes
  * what each gave to src/data/history/reads.json. `--all` asks again for every address but those read in the browser; `--keep <dir>` also saves the
  * pages, and writes to src/data/history/pages.json the passage of each kept page that every span of grounds.json
- * stands in; a page not kept there keeps the passages it has. A span its page does not hold is printed and fails the run.
+ * stands in, and to years.json the years of the contexts; an address with no page there yet is asked for, twice where the
+ * first answer refuses, and a page that still refuses is named and keeps the passages it has. A span its page does not
+ * hold is printed and fails the run. `--read <id>,<id>` asks for nothing and writes anew the digests of those records' sentences in grounds.json.
  */
 const refs = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -197,6 +261,8 @@ const refs = Effect.gen(function* () {
   const args = yield* stdio.args;
   const at = args.indexOf('--keep');
   const keep = Arr.get(args, at + 1).pipe(Option.filter(() => at >= 0));
+  const reread = args.indexOf('--read');
+  if (reread >= 0) return yield* readAgain(new Set((args[reread + 1] ?? '').split(',')));
   const file = path.join(import.meta.dir, '../src/data/history/reads.json');
   const held = yield* fs.readFileString(file).pipe(
     Effect.flatMap(Schema.decodeEffect(ReadPages)),
@@ -216,21 +282,34 @@ const refs = Effect.gen(function* () {
   const pages: Array<ReadPage> = [];
   for (const address of cited) {
     const already = good.get(address);
-    if (already) {
+    const here = yield* Option.match(keep, {
+      onNone: () => Effect.succeed(true),
+      onSome: (directory) => fs.exists(keptAs(directory, address)),
+    });
+    if (already && here) {
       pages.push(already);
       continue;
     }
-    const page = yield* readPage(address, keep).pipe(
+    const asked = readPage(address, keep).pipe(
       Effect.mapError((cause) => new RefsError({ message: `${address}: ${String(cause)}` })),
     );
-    pages.push(page);
+    const page = yield* asked.pipe(
+      Effect.filterOrElse(
+        ({ status }) => status === 200,
+        () => Effect.andThen(Effect.sleep('5 seconds'), asked),
+      ),
+    );
+    pages.push(already ?? page);
     if (page.status !== 200 || page.disambiguation)
       yield* Console.log(`${page.status} ${page.title} ${address}`);
     yield* Effect.sleep('700 millis');
   }
   yield* fs.writeFileString(file, `${yield* Schema.encodeEffect(ReadPages)(pages)}\n`);
   yield* Console.log(`${pages.length} addresses`);
-  if (Option.isSome(keep)) yield* passages(keep.value);
+  if (Option.isSome(keep)) {
+    yield* passages(keep.value);
+    yield* years(keep.value);
+  }
 });
 
 refs.pipe(Effect.provide([BunServices.layer, FetchHttpClient.layer]), BunRuntime.runMain);

@@ -9,7 +9,7 @@ import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { lineOf, present, unless } from '../lives/check.ts';
 import { reviewedBesides } from './beside.ts';
-import { copied, uncarried } from './carried.ts';
+import { copied, givesYear, strayClauses, uncarried, yearsIn } from './carried.ts';
 import { recordsByChapter } from './chapters.ts';
 import {
   besideAt,
@@ -25,15 +25,16 @@ import {
   versesSaid,
   withinThirty,
 } from './check.ts';
-import { GroundsFile, PagesFile } from './grounds.ts';
+import { digestOf, GroundsFile, PagesFile, YearsFile } from './grounds.ts';
 import { coverage, history, namedWriters } from './index.ts';
+import { leftOut } from './leftout.ts';
 import { passages } from './passages.ts';
 import { addressOf, Chapters, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
 import { HistoryRecord, Mention, Prophecy } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const { corpus, reads, kjv, grounds, pages } = await Effect.runPromise(
+const { corpus, reads, kjv, grounds, pages, years } = await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -58,7 +59,10 @@ const { corpus, reads, kjv, grounds, pages } = await Effect.runPromise(
     const pages = yield* fs
       .readFileString(path.join(import.meta.dir, 'pages.json'))
       .pipe(Effect.flatMap(Schema.decodeEffect(PagesFile)));
-    return { corpus: new Map(texts), reads, kjv, grounds, pages };
+    const years = yield* fs
+      .readFileString(path.join(import.meta.dir, 'years.json'))
+      .pipe(Effect.flatMap(Schema.decodeEffect(YearsFile)));
+    return { corpus: new Map(texts), reads, kjv, grounds, pages, years };
   }).pipe(Effect.provide(BunServices.layer)),
 );
 
@@ -608,6 +612,62 @@ describe('the grounds of the contexts', () => {
           .filter((words) => words.split(' ').length > 45)
           .map((words) => id + ': ' + words.slice(0, 60)),
       ]),
+    ).toEqual([]);
+  });
+
+  test('every sentence and its spans are as they stood when they were last read together', () => {
+    expect(
+      Object.entries(grounds).flatMap(([id, sentences]) =>
+        sentences
+          .filter((sentence) => digestOf(sentence) !== sentence.digest)
+          .map(({ says }) => id + ' was not read again: ' + says),
+      ),
+    ).toEqual([]);
+  });
+
+  test('every clause of a sentence that holds a verb shares a word of weight with a span', () => {
+    expect(
+      grounded.flatMap(({ id, says, spans }) =>
+        strayClauses(says, spans).map((clause) => id + ': ' + clause),
+      ),
+    ).toEqual([]);
+  });
+
+  test.each([
+    [
+      'He had a long and hopeless war with Sparta, which ruined his treasury',
+      ['He had a long', 'which ruined his treasury'],
+    ],
+    ['He had a war with Sparta, and he soon won it back', ['and he soon won it back']],
+    ['He warred with Sparta, and his attempt to win it back was unsuccessful', []],
+  ])('%s leaves the clauses %j', (sentence, stray) => {
+    expect([
+      ...strayClauses(sentence, [
+        'the war with Sparta, and the unsuccessful attempt to regain control of Egypt',
+      ]),
+    ]).toEqual(stray);
+  });
+
+  test('every year a context of a record ever gave that its pages have is in the context, or left out for a reason', () => {
+    const reasons = new Set(
+      leftOut.flatMap(({ years: each }) => each.map(([id, year]) => id + ': ' + year)),
+    );
+    const lost = history.flatMap((record) =>
+      (years[record.id] ?? [])
+        .filter((year) => !givesYear(record.context, year))
+        .map((year) => record.id + ': ' + year),
+    );
+    expect(lost.filter((year) => !reasons.has(year))).toEqual([]);
+    expect([...reasons].filter((year) => !lost.includes(year))).toEqual([]);
+  });
+
+  test('every year of a context is among the years kept for its record', () => {
+    expect(
+      history.flatMap((record) =>
+        yearsIn(record.context)
+          .filter((year) => !(years[record.id] ?? []).includes(year))
+          .map((year) => record.id + ': ' + year),
+      ),
     ).toEqual([]);
   });
 

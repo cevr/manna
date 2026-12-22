@@ -295,7 +295,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The French Revolution began with the Estates General of 1789, the year in which the Bastille was stormed, on 14 July, and it did away with the privileges of noble birth. The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror. Much power went from the Catholic Church to the state. The coup of 18 Brumaire, on 9 November 1799, ended the Revolution, but the wars it had begun went on until Napoleon's defeat at Waterloo in 1815.",
+      "The French Revolution began with the Estates General of 1789, the year in which the Bastille was stormed, on 14 July, and it did away with the privileges of noble birth. The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror. Much power went from the Catholic Church to the state. The coup of 18 Brumaire, on 9 November 1799, ended the Revolution, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
     references: [
       {
         title: 'French Revolution',
@@ -698,7 +698,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The campaign to dechristianize France, led by radicals such as Jacques Hébert and Pierre-Gaspard Chaumette, closed churches and persecuted priests, and the archbishop of Paris, Gobel, was forced to resign. On 10 November 1793 the Festival of Reason was held in the cathedral of Notre Dame, where an actress played the Goddess of Reason. In 1794 the cult was replaced by the Cult of the Supreme Being, which Robespierre promoted.',
+      'The campaign to dechristianize France, led by radicals such as Jacques Hébert and Pierre-Gaspard Chaumette, closed churches and persecuted priests, and the archbishop of Paris, Gobel, was forced to resign. On 10 November 1793 the Festival of Reason was held in the cathedral of Notre Dame, where an actress played the Goddess of Reason. Many churches were turned into Temples of Reason. In 1794 the cult was replaced by the Cult of the Supreme Being, which Robespierre promoted.',
     references: [
       {
         title: 'Cult of Reason',
@@ -769,7 +769,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Joseph Wolff, an Anglican missionary born at Weilersbach in Germany, went as a missionary to the Jews of Persia and Bokhara, preached in Palestine, and fixed on the year 1847 for the return of Christ. In 1843 he went to Bokhara to seek two British officers, Charles Stoddart and Arthur Conolly, whom its emir had captured. In 1845 he became vicar of Isle Brewers in Somerset.',
+      'Joseph Wolff, an Anglican missionary born at Weilersbach in Germany, went as a missionary to the Jews of Persia and Bokhara, preached in Palestine, and fixed on the year 1847 for the return of Christ. He had become a Roman Catholic near Prague in 1812; at Madras he gave proofs for believing that Christ would come again in 1847. In 1843 he went to Bokhara to seek two British officers, Charles Stoddart and Arthur Conolly, whom its emir had captured. In 1845 he became vicar of Isle Brewers in Somerset.',
     references: [
       {
         title: 'Joseph Wolff',
@@ -813,7 +813,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Directory was the government of France from 26 October 1795 to 9 November 1799, five men chosen by the legislature. It attacked the authority of Pope Pius VI, and in its time Napoleon Bonaparte beat the Austrians in Italy at Arcole in 1796 and Rivoli in 1797, and went to Egypt in May 1798. Bonaparte overthrew it in the coup of 18 Brumaire and put the Consulate in its place.',
+      'The Directory was the government of France from 26 October 1795 to 9 November 1799, five men chosen by the legislature. It attacked the authority of Pope Pius VI, and in its time Napoleon Bonaparte beat the Austrians in Italy at Arcole in 1796 and Rivoli in 1797, and went to Egypt in May 1798. Its troops took Rome on 10 February 1798. Bonaparte overthrew it in the coup of 18 Brumaire and put the Consulate in its place.',
     references: [
       {
         title: 'French Directory',
@@ -847,7 +847,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 1796 and 1797 the young Napoleon Bonaparte led the French to victory over larger Austrian and Sardinian armies in Italy, among them at Arcole and Rivoli. By the Treaty of Tolentino of 19 February 1797 Pope Pius VI had to give up the Romagna. By the Treaty of Campo Formio of 17 October 1797 Austria made peace with France and recognized the Cisalpine and other client republics, and the Republic of Venice was divided between the two.',
+      'In 1796 and 1797 the young Napoleon Bonaparte led the French to victory over larger Austrian and Sardinian armies in Italy, among them at Arcole and Rivoli. On 10 May he beat the Austrians under Beaulieu at Lodi. By the Treaty of Tolentino of 19 February 1797 Pope Pius VI had to give up the Romagna. By the Treaty of Campo Formio of 17 October 1797 Austria made peace with France and recognized the Cisalpine and other client republics, and the Republic of Venice was divided between the two.',
     references: [
       {
         title: 'Italian campaigns of the French Revolutionary Wars',
@@ -1428,7 +1428,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In May 1798 Napoleon Bonaparte left Toulon with a fleet and about 36,000 troops for Egypt, which the Ottomans held, as a first step against British India. He told the people of Egypt that he had come to free them from the Mamluks, and won the battle of the Pyramids on 21 July. At the start of August Horatio Nelson destroyed the French fleet at Aboukir Bay, in the battle of the Nile, which cut off reinforcements and supplies. That battle encouraged the Ottoman empire to go to war with France.',
+      'In May 1798 Napoleon Bonaparte left Toulon with a fleet and about 36,000 troops for Egypt, which the Ottomans held, as a first step against British India. He told the people of Egypt that he had come to free them from the Mamluks, and won the battle of the Pyramids on 21 July. After the battle of the Pyramids his men entered Cairo, which the beys had left. At the start of August Horatio Nelson destroyed the French fleet at Aboukir Bay, in the battle of the Nile, which cut off reinforcements and supplies. That battle encouraged the Ottoman empire to go to war with France.',
     references: [
       {
         title: 'French invasion of Egypt and Syria',
@@ -1599,7 +1599,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Napoleon Bonaparte, who trained in Paris as an artillery officer, had a key part in the French Revolution, was First Consul of France from 1799 and its first emperor from 1804. He defeated Prussia in 1806 and the Russians in 1807, and spread the values of the Revolution to other countries through the Napoleonic Code. In 1812 he invaded Russia; in 1814 the allies exiled him to Elba, and after his defeat at Waterloo in June 1815 he was sent to St. Helena, where he died on 5 May 1821.',
+      'Napoleon Bonaparte, who trained in Paris as an artillery officer, had a key part in the French Revolution, was First Consul of France from 1799 and its first emperor from 1804. In 1798 he led an invasion of Egypt and Syria, which helped him to power. He defeated Prussia in 1806 and the Russians in 1807, and spread the values of the Revolution to other countries through the Napoleonic Code. In 1812 he invaded Russia; in 1814 the allies exiled him to Elba, and after his defeat at Waterloo in June 1815 he was sent to St. Helena, where he died on 5 May 1821. Austria and Prussia joined Russia against him in 1813, and he was beaten at Leipzig.',
     references: [
       {
         title: 'Napoleon',
@@ -1646,7 +1646,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the French expedition to Ottoman-held Egypt and Syria, Napoleon Bonaparte took El Arish in February 1799. He captured Jaffa, where thousands of prisoners of war were killed on the shore by his order, and on 16 April relieved the troops under Kléber at Mount Tabor. The siege of the Ottoman city of Acre failed, and plague in the French camp killed about 2,000 soldiers. He withdrew to Egypt on 21 May and left for France in August 1799.',
+      'In the French expedition to Ottoman-held Egypt and Syria, Napoleon Bonaparte took El Arish in February 1799. He captured Jaffa, where thousands of prisoners of war were killed on the shore by his order, and on 16 April relieved the troops under Kléber at Mount Tabor. The siege of the Ottoman city of Acre failed, and plague in the French camp killed about 2,000 soldiers. Sidney Smith, a commodore of the Royal Navy, had strengthened the Ottoman defences of the city with cannon, sailors and marines. He withdrew to Egypt on 21 May and left for France in August 1799.',
     references: [
       {
         title: 'Siege of Acre (1799)',
@@ -1696,7 +1696,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The French general Jean-Baptiste Kléber defeated an Ottoman army of 60,000 at Heliopolis on 20 March 1800, and was assassinated in Cairo on 14 June. Menou, who had been converted to Islam and called himself Abdallah, succeeded him, and on 21 March 1801 was defeated by a British force that had landed, and withdrew to Alexandria. The French garrison of Cairo surrendered to the British and Ottomans on 27 June 1801, and that of Alexandria on 2 September.',
+      'The French general Jean-Baptiste Kléber defeated an Ottoman army of 60,000 at Heliopolis on 20 March 1800, and was assassinated in Cairo on 14 June. Menou, who had been converted to Islam and called himself Abdallah, took the command after him, and on 21 March 1801 was defeated by a British force that had landed, and withdrew to Alexandria. The French garrison of Cairo surrendered to the British and Ottomans on 27 June 1801, and that of Alexandria on 2 September.',
     references: [
       {
         title: 'Jean-Baptiste Kléber',
@@ -1775,7 +1775,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "After Pius VI died, in effect a prisoner of France, at Valence in 1799, the conclave met at a monastery in Venice, and on 14 March 1800 Pius VII was elected. Hoping for peace he signed the Concordat of 1801 with Napoleon, which recognized Catholicism as the main religion of France, and in 1804 he went to Paris for Napoleon's coronation as emperor. In 1809 Napoleon annexed the Papal States and took him prisoner; after Napoleon's defeat he came back to Rome.",
+      "After Pius VI died, in effect a prisoner of France, at Valence in 1799, the conclave met at a monastery in Venice, and on 14 March 1800 Pius VII was elected. Venice was then under Austrian protection. Hoping for peace he signed the Concordat of 1801 with Napoleon, which recognized Catholicism as the main religion of France, and in 1804 he went to Paris for Napoleon's coronation as emperor. In 1809 Napoleon annexed the Papal States and took him prisoner; after Napoleon's defeat he came back to Rome. He was the ruler of the Papal States again from 1814.",
     references: [
       {
         title: 'Pope Pius VII',
@@ -1815,7 +1815,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Lajos Kossuth led Hungary's struggle for independence from Austria in 1848 and 1849; it won at first, but Austrian and Russian forces crushed it, and he was driven into exile. In 1851 the United States Congress approved his coming there, and early in 1852 he toured the Midwest, the South and New England; he was honored in Great Britain too. He spent his later years in Turin, and died in 1894.",
+      "Lajos Kossuth led Hungary's struggle for independence from Austria in 1848 and 1849; it had successes at first, but Austrian and Russian forces crushed it, and he was driven into exile. In 1851 the United States Congress approved his coming there, and early in 1852 he toured the Midwest, the South and New England; he was honored in Great Britain too. He spent his later years in Turin, and died in 1894.",
     references: [
       {
         title: 'Lajos Kossuth',
@@ -2019,7 +2019,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Alexander I was emperor of Russia from 1801, through the Napoleonic Wars. The Treaty of Bucharest, signed on 28 May 1812 by the Russian commander Mikhail Kutuzov, ended a war of six years between Russia and the Ottoman empire and gave Russia the land between the Prut and the Dniester; Alexander ratified it 13 days before Napoleon invaded. By the Treaty of Paris of 1856 Russia gave up Southern Bessarabia again.',
+      'Alexander I was emperor of Russia from 1801, through the Napoleonic Wars, until his death in 1825. It had been at war with the Turks from 1806. Kutuzov had beaten the Ottoman army on the Danube in the campaign of 1811. The Treaty of Bucharest, signed on 28 May 1812 by the Russian commander Mikhail Kutuzov, ended a war of six years between Russia and the Ottoman empire and gave Russia the land between the Prut and the Dniester; Alexander ratified it 13 days before Napoleon invaded. By that treaty Russia took from Moldavia the land between the Prut and the Dniester. By the Treaty of Paris of 1856 Russia gave up Southern Bessarabia again.',
     references: [
       {
         title: 'Treaty of Bucharest (1812)',
@@ -2070,7 +2070,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Henry Ward Beecher was an American Congregationalist clergyman and speaker, the first pastor of Plymouth Church in Brooklyn, from 1847, known for his support of the abolition of slavery. In 1874 Theodore Tilton, once his friend, sued him on a charge of adultery with his wife; two church tribunals cleared him, and the jury could not agree. He died in his sleep on 8 March 1887.',
+      'Henry Ward Beecher was an American Congregationalist clergyman and speaker, the first pastor of Plymouth Church in Brooklyn, from 1847, known for his support of the abolition of slavery. In 1874 Theodore Tilton, once his friend, sued him on a charge of adultery with his wife; two church tribunals cleared him, and the jury could not agree. The trial was in 1875. He died in his sleep on 8 March 1887.',
     references: [
       {
         title: 'Henry Ward Beecher',
@@ -2107,7 +2107,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 18 June 1815, near the village of Waterloo in Belgium, Napoleon, who had escaped from exile, met the army of the Duke of Wellington. As the Prussians broke through on the French right flank, the allied army repulsed the Imperial Guard, and the French were routed. Four days later Napoleon abdicated for the second and last time, and he was later exiled to St. Helena.',
+      'On 18 June 1815, near the village of Waterloo in Belgium, Napoleon, who had escaped from exile, met the army of the Duke of Wellington. As the Prussians broke through on the French right flank, the allied army repulsed the Imperial Guard, and the French were routed. Four days later Napoleon abdicated for the second and last time, and he was later exiled to St. Helena. The powers at the Congress of Vienna had declared him an outlaw in March.',
     references: [
       {
         title: 'Battle of Waterloo',
@@ -2225,7 +2225,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Most of the Balkan states won their independence from the Ottoman or Habsburg empires in the nineteenth and early twentieth centuries: the powers recognized Greece in 1830, Moldavia and Wallachia united as Romania in 1862, and in 1878 an autonomous Bulgaria was created and Austria-Hungary gained the right to occupy Bosnia. By the treaty of 1774 Russia had claimed to protect the Greek Orthodox in the Ottoman empire. The Austrians in turn feared that the Ottomans might regain control of Bosnia.',
+      'Most of the Balkan states won their independence from the Ottoman or Habsburg empires in the nineteenth and early twentieth centuries: the powers recognized Greece in 1830, Moldavia and Wallachia united as Romania in 1862, and in 1878 an autonomous Bulgaria was created and Austria-Hungary gained the right to occupy Bosnia. Moldavia and Wallachia had been joined under one prince in 1859. By the treaty of 1774 Russia had claimed to protect the Greek Orthodox in the Ottoman empire. The Austrians in turn feared that the Ottomans might regain control of Bosnia.',
     references: [
       {
         title: 'Balkans',
@@ -2442,7 +2442,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Stockton and Darlington in the North East of England became in 1825 the first public steam railway in the world, and in 1830 trains ran between Liverpool and Manchester. The first line across the American continent was finished in 1869, and railroads had a large part in the settlement of the West. They changed British society in many ways.',
+      'The Stockton and Darlington in the North East of England became in 1825 the first public steam railway in the world, and in 1830 trains ran between Liverpool and Manchester. The first line across the American continent was finished in 1869, and railroads had a large part in the settlement of the West. By 1890 the American network was all but complete, with 164,000 miles of line. They changed British society in many ways.',
     references: [
       {
         title: 'History of rail transport',
@@ -2547,7 +2547,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Joseph Smith organized the Mormon church on 6 April 1830 in western New York. Its center moved to Ohio, Missouri and Illinois, and in 1847 Brigham Young led his followers to what became the Utah Territory. Plural marriage was practiced in public from 1852 to 1890; Congress forbade it in the territories in 1862, and in 1890 disincorporated the church and seized most of its assets.',
+      'Joseph Smith organized the Mormon church on 6 April 1830 in western New York. Its center moved to Ohio, Missouri and Illinois, and in 1847 Brigham Young led his followers to what became the Utah Territory. Smith was killed by a mob at Carthage, Illinois, on 27 June 1844. Plural marriage was practiced in public from 1852 to 1890; Congress forbade it in the territories in 1862, and in 1890 disincorporated the church and seized most of its assets.',
     references: [
       {
         title: 'The Church of Jesus Christ of Latter-day Saints',
@@ -2592,7 +2592,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Auguste Comte, a French philosopher who lived from 1798 to 1857, set out the doctrine of positivism in a series of texts published between 1830 and 1842. Spinoza was a leading philosopher of the Dutch Golden Age. The idea of progress stood at the center of Comte's new science, sociology.",
+      "Auguste Comte, a French philosopher who lived from 1798 to 1857, set out the doctrine of positivism in a series of texts published between 1830 and 1842. Spinoza was a leading philosopher of the Dutch Golden Age. He lived from 1632 to 1677. The idea of progress stood at the center of Comte's new science, sociology.",
     references: [
       {
         title: 'Positivism',
@@ -2638,7 +2638,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In July 1830 the Bourbon monarchy of Charles X was overthrown in France, and a distant cousin, Louis Philippe of the House of Orléans, was placed on the throne. A rising in Brussels in August led to the Kingdom of Belgium, disturbances began in Saxony in the autumn, and in the November Uprising the Poles took up arms against the Russian empire. In February 1831 the Polish parliament deposed the Tsar as king of Poland. The German Customs Union, in which Baden and Württemberg joined the Prussian union, dates from 1834.',
+      'In July 1830 the Bourbon monarchy of Charles X was overthrown in France, and a distant cousin, Louis Philippe of the House of Orléans, was placed on the throne. A rising in Brussels in August led to the Kingdom of Belgium, disturbances began in Saxony in the autumn, and in the November Uprising the Poles took up arms against the Russian empire. In February 1831 the Polish parliament deposed the Tsar as king of Poland. The German Customs Union, in which Baden and Württemberg joined the Prussian union, dates from 1834. Bavaria and Württemberg had formed a union of their own in January 1828.',
     references: [
       {
         title: 'July Revolution',
@@ -2690,7 +2690,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "David Porter was an American naval officer and diplomat, sent to the Ottoman empire as chargé d'affaires by President Andrew Jackson in 1831 and made minister resident in 1840. He died at Constantinople on 3 March 1843. He had also published a journal of a cruise to the Pacific Ocean.",
+      "David Porter was an American naval officer and diplomat, sent to the Ottoman empire as chargé d'affaires by President Andrew Jackson in 1831 and made minister resident in 1840. In the War of 1812 he had been captain of the Essex. He died at Constantinople on 3 March 1843. He had also published a journal of a cruise to the Pacific Ocean.",
     references: [
       {
         title: 'David Porter (naval officer)',
@@ -2967,7 +2967,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Mehemet Ali, an Ottoman viceroy whose power rested on his Albanian troops, was in fact the ruler of Egypt from 1805 to 1848. In October 1831 his army under Ibrahim Pasha invaded Syria. In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib. On 15 July 1840 Britain, with Austria, Prussia and Russia, offered him the hereditary rule of Egypt within the Ottoman empire if he withdrew from Syria.',
+      'Mehemet Ali, an Ottoman viceroy whose power rested on his Albanian troops, was in fact the ruler of Egypt from 1805 to 1848. In October 1831 his army under Ibrahim Pasha invaded Syria. In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib. On 15 July 1840 Britain, with Austria, Prussia and Russia, offered him the hereditary rule of Egypt within the Ottoman empire if he withdrew from Syria. That war is dated from 1839 to 1841.',
     references: [
       {
         title: 'Muhammad Ali of Egypt',
@@ -3007,7 +3007,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Patrick Bell invented a reaper in Scotland in 1828, and Cyrus McCormick patented his horse-drawn one in 1834 and with his brother set up a factory in Chicago. Between the 1860s and the 1880s reapers grew into machines that gathered the grain and bound it into sheaves with wire or twine. The reaper greatly changed farming.',
+      'Patrick Bell invented a reaper in Scotland in 1828, and Cyrus McCormick patented his horse-drawn one in 1834 and with his brother set up a factory in Chicago. Between the 1860s and the 1880s reapers grew into machines that gathered the grain and bound it into sheaves with wire or twine. From the 1830s, when they appeared, reapers greatly changed farming.',
     references: [
       {
         title: 'Reaper',
@@ -3794,7 +3794,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Victoria came to the throne of the United Kingdom of Great Britain and Ireland on 20 June 1837 and reigned until her death on 22 January 1901. She reigned for more than 63 years, longer than anyone before her. The years of it are known as the Victorian era.',
+      'Victoria came to the throne of the United Kingdom of Great Britain and Ireland on 20 June 1837 and was queen until her death on 22 January 1901. She reigned for more than 63 years, longer than anyone before her. The years of it are known as the Victorian era.',
     references: [
       {
         title: 'Queen Victoria',
@@ -3828,7 +3828,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The SS Great Western, built by Isambard Kingdom Brunel in 1838, was the first steamship made for regular crossings of the Atlantic, and in 1845 his SS Great Britain became the first iron ship driven by a screw to cross it. The first iron steamship to go to sea was the Aaron Manby, built in 1821, and in 1890 steamers made up 57 percent of the world's tonnage. The first steel steamer for the crossing entered service in 1879.",
+      "The SS Great Western, built by Isambard Kingdom Brunel in 1838, was the first steamship made for regular crossings of the Atlantic, and in 1845 his SS Great Britain became the first iron ship driven by a screw to cross it. The Great Britain, launched in 1843, was by far the largest ship then afloat. The first iron steamship to go to sea was the Aaron Manby, built in 1821, and in 1890 steamers made up 57 percent of the world's tonnage. The first steel steamer for the crossing entered service in 1879.",
     references: [
       {
         title: 'Steamship',
@@ -3863,7 +3863,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Louis Daguerre introduced the daguerreotype in 1839, and William Fox Talbot had made lasting negatives on paper in 1835. From the 1850s glass plates joined the quality of the daguerreotype with prints in any number. The daguerreotype was the first photographic process open to the public, and by 1856 it had been almost wholly replaced by cheaper ones.',
+      'Louis Daguerre introduced the daguerreotype in 1839, and William Fox Talbot had made lasting negatives on paper in 1835. Daguerre announced his process at Paris in January 1839. From the 1850s glass plates joined the quality of the daguerreotype with prints in any number. The daguerreotype was the first photographic process open to the public, and by 1856 it had been almost wholly replaced by cheaper ones.',
     references: [
       {
         title: 'History of photography',
@@ -4601,7 +4601,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The World Anti-Slavery Convention met for the first time in London, from 12 to 23 June 1840; the British and Foreign Anti-Slavery Society, founded in 1839 to work against slavery in all the world, organized it, and over 200 of its delegates were British. Women were not admitted, though Lucretia Mott, Elizabeth Cady Stanton and others came to it. William Garrison and other Americans would not take their seats, and joined the women in the gallery.',
+      'The World Anti-Slavery Convention met for the first time in London, from 12 to 23 June 1840; the British and Foreign Anti-Slavery Society, founded in 1839 to work against slavery in all the world, organized it, and over 200 of its delegates were British. Women were not admitted, though Lucretia Mott, Elizabeth Cady Stanton and others appeared there. William Garrison and other Americans would not take their seats, and joined the women in the gallery.',
     references: [
       {
         title: 'World Anti-Slavery Convention',
@@ -4851,7 +4851,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Seventh-day Adventist Church, which keeps Saturday as the Sabbath, arose from the Millerite movement of the 1840s and was founded on 21 May 1863 in Battle Creek, Michigan. The Review and Herald and the Pacific Press were its publishing houses. In 1874 J. N. Andrews became its first official missionary overseas.',
+      'The Millerites came to look for Jesus to return on 22 October 1844. The Seventh-day Adventist Church, which keeps Saturday as the Sabbath, arose from the Millerite movement of the 1840s and was founded on 21 May 1863 in Battle Creek, Michigan. The Review and Herald and the Pacific Press were its publishing houses. Joseph Bates and James and Ellen White were among its leading figures. In 1874 J. N. Andrews became its first official missionary overseas. In the late 1890s there were union conferences in Australia and Europe.',
     references: [
       {
         title: 'Seventh-day Adventist Church',
@@ -4899,7 +4899,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Samuel Morse patented an electric telegraph in 1837, and on 24 May 1844 sent the message "What hath God wrought" from Washington to Baltimore. Links across the Atlantic between Europe and North America were set up in 1866 and 1870. His telegraph could send thirty characters a minute.',
+      'Samuel Morse patented an electric telegraph in 1837, and on 24 May 1844 sent the message "What hath God wrought" from Washington to Baltimore. Links across the Atlantic between Europe and North America were set up in 1866 and 1870. The Great Eastern finished laying an ocean cable on 18 July 1866. His telegraph could send thirty characters a minute.',
     references: [
       {
         title: 'Electrical telegraph',
@@ -4935,7 +4935,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 16 October 1846 William Morton showed the use of ether in surgery at the Massachusetts General Hospital, and chloroform came into use in 1847. In 1783 Étienne Montgolfier went up from the ground in a balloon. In 1853 John Snow gave Queen Victoria chloroform at the birth of her eighth child.',
+      'On 16 October 1846 William Morton showed the use of ether in surgery at the Massachusetts General Hospital, and chloroform came into use in 1847. In 1783 Étienne Montgolfier went up from the ground in a balloon. It was the first ascent by men that is confirmed. In 1853 John Snow gave Queen Victoria chloroform at the birth of her eighth child.',
     references: [
       {
         title: 'History of general anesthesia',
@@ -5253,7 +5253,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Spiritualists often set the start of their movement on 31 March 1848, when Kate and Margaret Fox reported at Hydesville, New York, that they had made contact with a spirit. Formal sessions, called séances, are led by mediums who claim to have news of the afterlife, and Spiritualist societies were formed in America and Europe. In 1888 Margaret said that the raps had been a hoax and showed how they were made, but she later took this back.',
+      'Spiritualists often set the start of their movement on 31 March 1848, when Kate and Margaret Fox reported at Hydesville, New York, that they had made contact with a spirit. On 14 November 1849 the Fox sisters showed their rapping in a hall at Rochester. Formal sessions, called séances, are led by mediums who claim to have news of the afterlife, and Spiritualist societies were formed in America and Europe. In 1888 Margaret said that the raps had been a hoax and demonstrated how they were made, but she later took this back.',
     references: [
       {
         title: 'Spiritualism (movement)',
@@ -5298,7 +5298,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Napoleon III, a nephew of Napoleon I, was president of the Second Republic of France and emperor from 1852 to 1870. He defeated Russia in the Crimean War with Britain, was with the French at Solferino, which drove the Austrians from Italy, and had 20,000 men in Rome to guard the pope against the Italians. He was made a prisoner of war at Sedan in 1870, and died in England in 1873.',
+      'Napoleon III, a nephew of Napoleon I, was president of the Second Republic of France and emperor from 1852 to 1870. He had become its first president in 1848. He had seized power by force in 1851, because the constitution did not let him be elected again. He defeated Russia in the Crimean War with Britain, was with the French at Solferino, which drove the Austrians from Italy, and had 20,000 men in Rome to guard the pope against the Italians. He was made a prisoner of war at Sedan in 1870, and died in England in 1873.',
     references: [
       {
         title: 'Napoleon III',
@@ -5459,7 +5459,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In February 1848 a revolution in Paris made King Louis Philippe abdicate and flee the country; it established the Second Republic, whose first presidential election was held on 10 December. Within weeks there were risings in Munich, Vienna, Buda and Pest, Venice, Krakow, Milan and Berlin. In Italy the king of Sardinia led a rising against Austria, and in the Papal States a revolt put Pope Pius IX from his temporal power and set up the Roman Republic. Many governments undid part of the reforms, but Prussia and Sardinia kept constitutions, and the rights of the lords were not restored in Austria.',
+      'In February 1848 a revolution in Paris made King Louis Philippe abdicate and flee the country; it established the Second Republic, whose first presidential election was held on 10 December. Within weeks there were risings in Munich, Vienna, Buda and Pest, Venice, Krakow, Milan and Berlin. In Italy the king of Sardinia led a rising against Austria, and in the Papal States a revolt put Pope Pius IX from his temporal power and set up the Roman Republic. The first parliament for the whole of Germany met at Frankfurt. Many governments undid part of the reforms, but Prussia and Sardinia kept constitutions, and the rights of the lords were not restored in Austria. The Austrian army broke up the Reichstag on 7 March 1849.',
     references: [
       {
         title: 'Revolutions of 1848',
@@ -5505,7 +5505,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Washington Monument was built from 1848 to 1854 and from 1877 to 1888; between those years the work stood still for want of funds, through a struggle for control and through the American Civil War. About 555 feet high, it was the tallest structure in the world until the Eiffel Tower was completed in 1889. Its apex is of aluminum, then as rare and valuable as silver.',
+      'The Washington Monument was built from 1848 to 1854 and from 1877 to 1888; between those years the work stood still for want of funds, through a struggle for control and through the American Civil War. About 555 feet high, it was the tallest structure in the world until the Eiffel Tower was completed in 1889. Its apex is of aluminum, then as rare and valuable as silver. It was set in place on 6 December 1884.',
     references: [
       {
         title: 'Washington Monument',
@@ -5666,7 +5666,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 8 December 1854 Pope Pius IX, in Ineffabilis Deus, defined as a dogma that the Virgin Mary was conceived free of original sin. Theologians of the Middle Ages had debated the point, Franciscans for it and Dominicans against. In 1849 Pius had asked the bishops by letter for their views, and ninety percent of those who answered were in favour.',
+      'On 8 December 1854 Pope Pius IX, in Ineffabilis Deus, defined as a dogma that the Virgin Mary was conceived free of original sin. Theologians of the Middle Ages had debated the point, Franciscans for it and Dominicans against. In 1849 Pius had asked the bishops by letter for their views, and ninety percent of those who responded were in favour.',
     references: [
       {
         title: 'Immaculate Conception',
@@ -5706,7 +5706,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Armstrong gun was the first practical rifled gun loaded from the breech. The victory of Prussia over France in 1870 and 1871 showed that such guns of steel were better than brass ones loaded from the muzzle; Krupp was Germany's chief maker of weapons in both world wars. In 1893 the Winchester company began to load cartridges with smokeless powder.",
+      "The Armstrong gun was the first practical rifled gun loaded from the breech. The victory of Prussia over France in 1870 and 1871 showed that such guns of steel were better than brass ones loaded from the muzzle; Krupp was Germany's chief maker of weapons in both world wars. In 1893 the Winchester company began to load cartridges with smokeless powder. Such powder had been introduced in the 1880s.",
     references: [
       {
         title: 'Krupp',
@@ -5812,7 +5812,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'By 1850 or 1851 Fowle drove a rock drill with compressed air, the first true pneumatic one, and in 1867 Nobel sold the rights to make dynamite in America. The Mont Cenis tunnel through the Alps, 8.5 miles long, opened on 17 September 1871, and Sommeiller took his drill on to the Gotthard tunnel. Many inventors made the drill better.',
+      'By 1850 or 1851 Fowle drove a rock drill with compressed air, the first true pneumatic one, and in 1867 Nobel sold the rights to make dynamite in America. The Mont Cenis tunnel through the Alps, 8.5 miles long, opened on 17 September 1871, and Sommeiller took his drill on to the Gotthard tunnel. The building of it had begun in August 1857. It was the longest tunnel until 1882. Many inventors made the drill better.',
     references: [
       {
         title: 'Jackhammer',
@@ -5868,7 +5868,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Charles Darwin's On the Origin of Species, held to be the foundation of evolutionary biology, set out natural selection. Thomas Huxley, an English biologist, met Bishop Samuel Wilberforce in a famous debate on evolution at Oxford in 1860. Many conservative theologians accepted evolution, but Charles Hodge argued in 1874 that Darwinism, taken as the rejection of design, was atheism.",
+      'Charles Darwin\'s On the Origin of Species, held to be the foundation of evolutionary biology, set out natural selection. It was first published on 24 November 1859. Thomas Huxley, an English biologist, met Bishop Samuel Wilberforce in a famous debate on evolution at Oxford in 1860. He coined the word agnosticism in 1869. The words "survival of the fittest" were coined by the philosopher Herbert Spencer. Many conservative theologians accepted evolution, but Charles Hodge argued in 1874 that Darwinism, taken as the rejection of design, was atheism.',
     references: [
       {
         title: 'Thomas Henry Huxley',
@@ -5904,7 +5904,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In August 1859 Edwin Drake drilled an oil well outside Titusville, which set off the Pennsylvania oil boom. When kerosene from the oil was found to serve for light and heat, the demand grew greatly and refineries spread in the area. Benz built his first motor car in 1885 at Mannheim, and Gottlieb Daimler, inventor of a petroleum engine, formed his company in 1890.',
+      'In August 1859 Edwin Drake drilled an oil well outside Titusville, which set off the Pennsylvania oil boom. Whale oil had been used for lighting. When kerosene from the oil was found to serve for light and heat, the demand grew greatly and refineries spread in the area. Benz built his first motor car in 1885 at Mannheim, and Gottlieb Daimler, inventor of a petroleum engine, formed his company in 1890.',
     references: [
       {
         title: 'Petroleum industry',
@@ -6109,7 +6109,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Leonid meteor storms come about once in 33 years with the return of the comet Tempel-Tuttle, whose debris makes them. The storm of November 1833 had made people aware of them, and in 1866 a few thousand an hour were counted in Europe. In 1866 the Italian astronomer Giovanni Schiaparelli showed that the Leonids share the orbit of a comet, and proposed that meteors come from comets.',
+      'The Leonid meteor storms come about once in 33 years with the return of the comet Tempel-Tuttle, whose debris makes them. The storm of November 1833 had made people aware of them, and in 1866 a few thousand an hour were counted in Europe. They were seen again in 1867, though the light of the moon cut the count to 1,000 an hour. In 1866 the Italian astronomer Giovanni Schiaparelli showed that the Leonids share the orbit of a comet, and proposed that meteors come from comets.',
     references: [
       {
         title: 'Leonids',
@@ -6259,7 +6259,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In July 1870 France under Napoleon III declared war on Prussia, which led the North German Confederation. The German victory was quick and surprised many who had looked for a French one; Napoleon III surrendered with his army at Sedan on 2 September, and Paris fell on 28 January 1871 after a siege of more than four months. By the Treaty of Frankfurt Germany gained most of Alsace and parts of Lorraine; meanwhile Italy had taken Rome.',
+      'In July 1870 France under Napoleon III declared war on Prussia, which led the North German Confederation. The German victory was quick and stunned many who had expected a French one; Napoleon III surrendered with his army at Sedan on 2 September, and Paris fell on 28 January 1871 after a siege of more than four months. By the Treaty of Frankfurt Germany gained most of Alsace and parts of Lorraine; meanwhile Italy had taken Rome.',
     references: [
       {
         title: 'Franco-Prussian War',
@@ -6342,7 +6342,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "In July 1870 Napoleon III called back the garrison he kept in Rome, and on 11 September Italian troops under General Raffaele Cadorna entered the Papal States to take the city. They breached its walls at the Porta Pia and took it on 20 September. The Papal States, which went back to 756, came to an end with the pope's temporal power; Pius IX refused the law offered him and called himself a prisoner in the Vatican, and King Victor Emmanuel II set up his capital in Rome in July 1871.",
+      "In July 1870 Napoleon III called back the garrison he kept in Rome, and on 11 September Italian troops under General Raffaele Cadorna entered the Papal States to take the city. The French left because of the war with Prussia. They breached its walls at the Porta Pia and took it on 20 September. The Papal States, which went back to 756, came to an end with the pope's temporal power; Pius IX refused the law offered him and called himself a prisoner in the Vatican, and King Victor Emmanuel II set up his capital in Rome in July 1871.",
     references: [
       {
         title: 'Capture of Rome',
@@ -6595,7 +6595,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'A drought brought on by the strongest El Niño on record caused famine in India under British rule from 1876 to 1878 and in northern China from 1876 to 1879, where between 9.5 and 13 million people died, most of them in Shanxi. The missionary Timothy Richard worked at relief in China. The deaths in India led to the Famine Commission of 1880 and to the Indian Famine Codes.',
+      'A drought brought on by the strongest El Niño on record caused famine in India under British rule from 1876 to 1878 and in northern China from 1876 to 1879, where between 9.5 and 13 million people died, most of them in Shanxi. Diplomats, businessmen and missionaries set up a relief committee for Shandong in March 1877. The missionary Timothy Richard worked at relief in China. The deaths in India led to the Famine Commission of 1880 and to the Indian Famine Codes.',
     references: [
       {
         title: 'Northern Chinese Famine of 1876–1879',
@@ -6699,7 +6699,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'As trade unions and the Knights of Labor fell out in 1886, union leaders called a convention to meet at Columbus, Ohio, on 8 December. The Great Railroad Strike came in 1877, and the Haymarket affair in Chicago began as a strike of the Knights at the McCormick Reaper Factory. In the Pullman Strike of 1894, in a time of deep economic depression, the American Railway Union under Eugene V. Debs refused to run trains with Pullman cars, against the main railroads and the federal government of President Grover Cleveland. The anthracite coal strike followed in 1902.',
+      'As trade unions and the Knights of Labor fell out in 1886, union leaders called a convention to meet at Columbus, Ohio, on 8 December. The Great Railroad Strike came in 1877, and the Haymarket affair in Chicago began as a strike of the Knights at the McCormick Reaper Factory. A depression of trade began in 1893. In the Pullman Strike of 1894, in a time of deep economic depression, the American Railway Union under Eugene V. Debs refused to run trains with Pullman cars, against the main railroads and the federal government of President Grover Cleveland. The anthracite coal strike followed in 1902.',
     references: [
       {
         title: 'Pullman Strike',
@@ -6784,7 +6784,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Russia declared war on the Ottomans on 24 April 1877, and its troops entered Romania. Russian and Romanian forces little by little reduced the Turkish fortresses around Plevna. By the Treaty of San Stefano of 3 March 1878 the Ottoman empire was to recognize Romania, Serbia and Montenegro as independent and Bulgaria as autonomous.',
+      'In the spring of 1876 the Bulgarians had risen, and Turkish troops were sent to fight them. Russia declared war on the Ottomans on 24 April 1877, and its troops entered Romania. Russian and Romanian forces little by little reduced the Turkish fortresses around Plevna. By the Treaty of San Stefano of 3 March 1878 the Ottoman empire was to recognize Romania, Serbia and Montenegro as independent and Bulgaria as autonomous. In the end Russia had Kars and Batum, and Britain Cyprus.',
     references: [
       {
         title: 'Russo-Turkish War (1877–1878)',
@@ -6862,7 +6862,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'At the Congress of Berlin, from 13 June to 13 July 1878, the major powers of Europe revised the terms that Russia had laid on the Ottoman empire in the Treaty of San Stefano. Romania, Serbia and Montenegro were recognized as independent, Bulgaria was made autonomous and divided into three parts, Austria-Hungary occupied Bosnia and Herzegovina, and Britain took Cyprus. The congress is often seen as the height of the contest between Alexander Gorchakov of Russia and Otto von Bismarck of Germany.',
+      'At the Congress of Berlin, from 13 June to 13 July 1878, the major powers of Europe revised the terms that Russia had laid on the Ottoman empire in the Treaty of San Stefano. Romania, Serbia and Montenegro were recognized as independent, Bulgaria was made autonomous and divided into three parts, Austria-Hungary occupied Bosnia and Herzegovina, and Britain took Cyprus. Eastern Rumelia became a province with a government of its own, under a Christian ruler. The congress is often seen as the height of the contest between Alexander Gorchakov of Russia and Otto von Bismarck of Germany.',
     references: [
       {
         title: 'Congress of Berlin',
@@ -6912,7 +6912,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Thomas Edison made an incandescent lamp in 1879, and his Pearl Street Station in New York, the first large central power station in America, began to run in September 1882; in 1888 Frank J. Sprague showed his electric street railway at Richmond. George Westinghouse's company brought in alternating current in 1886, and that was chosen to carry power from Niagara to Buffalo. Sprague's inventions made modern light rail and rapid transit possible.",
+      "Thomas Edison made an incandescent lamp in 1879, and his Pearl Street Station in New York, the first large central power station in America, began to run in September 1882; in 1888 Frank J. Sprague showed his electric street railway at Richmond. George Westinghouse's company brought in alternating current in 1886, and that was chosen to carry power from Niagara to Buffalo. The company also won most of the contract for the power works at Niagara Falls. Sprague's inventions made modern light rail and rapid transit possible.",
     references: [
       {
         title: 'Electrification',
@@ -7070,7 +7070,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Brooklyn Bridge, designed by John A. Roebling to join Manhattan and Brooklyn, was opened on 24 May 1883 as the first fixed crossing of the East River. It was then the longest suspension bridge in the world, with a main span of 1,595.5 feet. The Hudson was bridged from Manhattan to New Jersey in October 1931, with the George Washington Bridge.',
+      "The Brooklyn Bridge, designed by John A. Roebling to join Manhattan and Brooklyn, was opened on 24 May 1883 as the first fixed crossing of the East River. Roebling's son Washington was the chief engineer, helped by his wife Emily. It was then the longest suspension bridge in the world, with a main span of 1,595.5 feet. The Hudson was bridged from Manhattan to New Jersey in October 1931, with the George Washington Bridge.",
     references: [
       {
         title: 'Brooklyn Bridge',
@@ -7177,7 +7177,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The first modern bicycle was driven by a chain to the rear wheel and had two wheels of nearly equal size; Dunlop's pneumatic tire was added in 1888, and a bicycle craze came in the 1890s. The safety bicycle also changed how women moved about and dressed. Bicycles are now the most common vehicle in the world.",
+      "The first modern bicycle was driven by a chain to the rear wheel and had two wheels of nearly equal size; Dunlop's pneumatic tire was added in 1888, and a bicycle craze came in the 1890s. John Kemp Starley made the first successful safety bicycle in 1885. The safety bicycle also changed the clothing of women and their freedom to go about. Bicycles are now the most common vehicle in the world.",
     references: [
       {
         title: 'History of the bicycle',
@@ -7216,7 +7216,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The American Sabbath Union was founded in 1888 by the main Christian denominations to keep the first day of the week. In 1889 A. T. Jones, a Seventh-day Adventist leader, spoke before a committee of Congress on the Breckinridge Bill, which would have compelled the keeping of Sunday in Washington. It is now called the Lord's Day Alliance.",
+      "The American Sabbath Union was founded in 1888 by the main Christian denominations to keep the first day of the week. In 1889 A. T. Jones, a Seventh-day Adventist leader, spoke before a committee of Congress on the Breckinridge Bill, which would have compelled the keeping of Sunday in Washington. Henry William Blair was a senator from New Hampshire. It is now called the Lord's Day Alliance.",
     references: [
       {
         title: "Lord's Day Alliance",

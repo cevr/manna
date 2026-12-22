@@ -25,7 +25,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Bessus was the satrap of Bactria who, with Nabarzanes and other Persian nobles, conspired against Darius III after the defeat at Gaugamela in 331 BC. To win time for their escape they killed the king and left his body by the road. In the autumn of 330 BC Bessus declared himself king as Artaxerxes V; Nabarzanes surrendered to Alexander and was pardoned.',
+      'Bessus was the satrap of Bactria who, with Nabarzanes and other Persian nobles, conspired against Darius III after the defeat at Gaugamela in 331 BC. To win time for their escape they killed the king and left his body by the road. In the autumn of 330 BC Bessus declared himself king as Artaxerxes V; Nabarzanes surrendered to Alexander and was pardoned. He died in the summer of 329 BC.',
     references: [
       {
         title: 'Bessus',
@@ -65,7 +65,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 327 BC Alexander the Great began his campaign in India, and in 326 he defeated Porus in the battle of the Hydaspes. His exhausted and homesick troops mutinied at the Hyphasis river and would not go on. He turned south along the Indus, conquering tribes there, and then west across the Gedrosian desert.',
+      'In 327 BC Alexander the Great began his campaign in India, and in 326 he defeated Porus in the battle of the Hydaspes. His exhausted and homesick troops mutinied at the Hyphasis river and refused to go on. He turned south along the Indus, conquering tribes there, and then west across the Gedrosian desert.',
     references: [
       {
         title: 'Indian campaign of Alexander the Great',
@@ -104,7 +104,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Roxana was a Bactrian or Sogdian princess whom Alexander the Great married in 327 BC. Her son Alexander IV was born in 323 BC, the year his father died. Cassander, who had been made the boy's guardian, had mother and son put to death, by most datings between 311 and 309 BC.",
+      "Roxana was a Bactrian or Sogdian princess whom Alexander the Great married in 327 BC. Her son Alexander IV was born in 323 BC, the year of his father's death. By a compromise Philip Arrhidaeus was made king, and the child, if a son, was to be co-ruler with him. Cassander, who had been made the boy's guardian, ordered mother and son to be killed, by most datings between 311 and 309 BC. One view is that they were killed in the spring of 310 BC, and that this was concealed until the summer.",
     references: [
       {
         title: 'Roxana',
@@ -428,7 +428,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Seleucid empire was founded in 312 BC by the Macedonian general Seleucus I Nicator, and ruled from Seleucia and later Antioch. It fought the Ptolemies in the Syrian Wars for Syria and Palestine. Its decline followed the first defeat by the Romans in 190 BC, and Rome annexed it under Pompey in 63 BC.',
+      'The Seleucid empire was founded in 312 BC by the Macedonian general Seleucus I Nicator, and ruled from Seleucia and later Antioch. Seleucus had beaten Demetrius at Gaza, and with a small force he seized Babylonia. It fought the Ptolemies in the Syrian Wars for Syria and Palestine. Its decline followed the first defeat by the Romans in 190 BC, and Rome annexed it under Pompey in 63 BC. The battle of Panium in 200 BC gave what they had fought for to the Seleucids for good.',
     references: [
       {
         title: 'Seleucid Empire',
@@ -565,7 +565,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ptolemies were a Macedonian Greek dynasty that ruled Egypt from 305 BC, when Ptolemy I Soter founded their kingdom, until the death of Cleopatra VII in 30 BC, with Alexandria and its Library and Museion as their capital. Ptolemies married their own sisters, as one did about 173 BC. They lost lands to the Seleucid empire about 200 BC.',
+      'The Ptolemies were a Macedonian Greek dynasty that ruled Egypt from 305 BC, when Ptolemy I Soter founded their kingdom, until the death of Cleopatra VII in 30 BC, with Alexandria and its Library and Museion as their capital. The dynasty was founded by Ptolemy I Soter, a companion of Alexander, and ruled until the death of Cleopatra VII in 30 BC. Ptolemies married their own sisters, as one did about 173 BC. They lost lands to the Seleucid empire about 200 BC.',
     references: [
       {
         title: 'Ptolemaic Kingdom',
@@ -745,7 +745,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Seleucus, one of the generals of Alexander the Great, was made governor of Babylon in 321 BC and seized it for good in 312 BC, the start of the Seleucid kingdom. He went as far as the Indus, helped to beat Antigonus at Ipsus in 301 BC with his war elephants, and founded Antioch and Seleucia on the Tigris. He was the founder of the Seleucid empire and its dynasty. In 281 BC, on coming to Thrace, he was murdered by Ptolemy Ceraunus.',
+      'Seleucus, one of the generals of Alexander the Great, was made governor of Babylon in 321 BC and seized it for good in 312 BC, the start of the Seleucid kingdom. He carried his kingdom east as far as India, where Chandragupta stopped him. He went as far as the Indus, helped to beat Antigonus at Ipsus in 301 BC with his war elephants, and founded Antioch and Seleucia on the Tigris. He was the founder of the Seleucid empire and its dynasty. In 281 BC, on coming to Thrace, he was murdered by Ptolemy Ceraunus.',
     references: [
       {
         title: 'Seleucus I Nicator',
@@ -938,7 +938,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ptolemy II Philadelphus, son of Ptolemy I, was king of Ptolemaic Egypt from 284 to 246 BC, and in his reign the lighthouse called the Pharos of Alexandria was built. In a Second Syrian War with the Seleucids, from 260 to 253 BC, he lost many of his gains from the first. The peace was sealed in 252 BC by the marriage of his daughter Berenice to Antiochus, with a large dowry. The Letter of Aristeas makes him the driving force behind the Septuagint, the translation of the Hebrew Bible into Greek.',
+      'Ptolemy II Philadelphus, son of Ptolemy I, was king of Ptolemaic Egypt from 284 to 246 BC, and in his reign the lighthouse called the Pharos of Alexandria was built. He furthered the Museum and the Library of Alexandria. In a Second Syrian War with the Seleucids, from 260 to 253 BC, he lost many of his gains from the first. The peace was sealed in 252 BC by the marriage of his daughter Berenice to Antiochus, with a large dowry. The Letter of Aristeas makes him the driving force behind the Septuagint, the translation of the Hebrew Bible into Greek.',
     references: [
       {
         title: 'Ptolemy II Philadelphus',
@@ -1043,7 +1043,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Berenice, called Phernophorus, "dowry bearer", was an Egyptian princess who about 252 BC married the Seleucid king Antiochus II Theos, after the peace that ended the Second Syrian War. Antiochus divorced his wife Laodice I for her; in 246 BC Berenice was murdered. Her brother Ptolemy III invaded the Seleucid empire in the Third Syrian War, from 246 to 241 BC, and nearly won all of it.',
+      'Berenice, called Phernophorus, "dowry bearer", was an Egyptian princess who about 252 BC married the Seleucid king Antiochus II Theos, after the peace that ended the Second Syrian War. Antiochus divorced his wife Laodice I for her; in 246 BC Berenice was murdered. Her brother Ptolemy III invaded the Seleucid empire in the Third Syrian War, from 246 to 241 BC, and nearly won all of it. Early in 245 BC he put a governor over the land beyond the Euphrates.',
     references: [
       {
         title: 'Berenice Phernophorus',
@@ -1647,7 +1647,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Antiochus III, called the Great, was a Seleucid king from 223 to 187 BC who built the empire up again in the East. Ptolemy IV beat him at Raphia in 217 BC, but in 200 he defeated Scopas at Panium, near the sources of the Jordan, and won Palestine. Rome defeated him at Thermopylae in 191 BC and at Magnesia in 190; the Treaty of Apamea took from him the lands beyond the Taurus and laid on him an indemnity of 15,000 talents. He was killed in 187 BC while plundering a temple of Bel in Elymais.',
+      'Antiochus III, called the Great, was a Seleucid king from 223 to 187 BC who built the empire up again in the East. From 212 to 205 BC he marched east, reached India and brought local kings into alliance. Ptolemy IV beat him at Raphia in 217 BC, but in 200 he defeated Scopas at Panium, near the sources of the Jordan, and won Palestine. Rome defeated him at Thermopylae in 191 BC and at Magnesia in 190; the Treaty of Apamea took from him the lands beyond the Taurus and laid on him an indemnity of 15,000 talents. He was killed in 187 BC while plundering a temple of Bel in Elymais.',
     references: [
       {
         title: 'Antiochus III the Great',
@@ -1721,7 +1721,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Philip V, king of Macedon from 221 to 179 BC, made a treaty with Hannibal of Carthage in 215 BC, and later agreed with Antiochus III to seize lands of the boy king Ptolemy V. Rome defeated him in the Second Macedonian War. Perseus, who followed him, lost to Rome at Pydna and ended as a prisoner in Rome.',
+      'Philip V, king of Macedon from 221 to 179 BC, made a treaty with Hannibal of Carthage in 215 BC, and later agreed with Antiochus III to seize lands of the boy king Ptolemy V. Rome defeated him in the Second Macedonian War: in June 197 BC Flamininus marched north, and they met at Cynoscephalae in Thessaly. Perseus, his successor, lost to Rome at Pydna and ended as a prisoner in Rome.',
     references: [
       {
         title: 'Philip V of Macedon',
@@ -1843,7 +1843,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Agathocles was a minister of Ptolemy IV of Egypt, and his sister Agathoclea was the king's favorite mistress. With Sosibios he had Arsinoe III murdered, and he then acted as guardian of the young Ptolemy V. In 203 or 202 BC the people of Alexandria, worn out by his outrages, rose against him.",
+      "Agathocles was a minister of Ptolemy IV of Egypt, and his sister Agathoclea was the king's favorite mistress. On the death of the king in 204 BC he and his allies hid the news, to have time to plunder the treasury. With Sosibios he had Arsinoe III murdered, and he then acted as guardian of the young Ptolemy V. In 203 or 202 BC the people of Alexandria, worn out by his outrages, rose against him.",
     references: [
       {
         title: 'Agathocles of Egypt',
@@ -1916,7 +1916,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ptolemy V Epiphanes was still a small boy when he became king of Ptolemaic Egypt in 204 BC. Antiochus III invaded Palestine again in 200 BC and beat the Ptolemaic general Scopas decisively at Panium. In the winter of 194 to 193 BC, at sixteen, he married Cleopatra I, daughter of Antiochus, as part of the peace. The Rosetta Stone goes back to his crowning at Memphis in 196 BC, when he came of age.',
+      'Ptolemy V Epiphanes was still a small boy when he became king of Ptolemaic Egypt in 204 BC. He was five years old when his father and mother died, in July or August of 204 BC. Antiochus III invaded Palestine again in 200 BC and beat the Ptolemaic general Scopas decisively at Panium. In the winter of 194 to 193 BC, at sixteen, he married Cleopatra I, daughter of Antiochus, as part of the peace. The Rosetta Stone goes back to his crowning at Memphis in 196 BC, when he came of age.',
     references: [
       {
         title: 'Ptolemy V Epiphanes',
@@ -2076,7 +2076,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'At Magnesia, in December 190 or January 189 BC, a Roman army under the consul Lucius Cornelius Scipio, with Eumenes II of Pergamon, fought Antiochus III the Great. By the Treaty of Apamea in 188 BC Antiochus gave twenty hostages, and his lands in Asia Minor west of the Taurus went to Pergamon and Rhodes. Scipio is known as Asiaticus.',
+      'At Magnesia, in December 190 or January 189 BC, a Roman army under the consul Lucius Cornelius Scipio, with Eumenes II of Pergamon, fought Antiochus III the Great. By the Treaty of Apamea in 188 BC Antiochus gave twenty hostages, and his lands in Asia Minor west of the Taurus went to Pergamon and Rhodes. The Seleucids had also to pay 15,000 talents of silver, in part at once and the rest over twelve years. Scipio is known as Asiaticus.',
     references: [
       {
         title: 'Battle of Magnesia',
@@ -2156,7 +2156,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Antiochus IV, called Epiphanes, was the Seleucid king from 175 BC; in 168 BC he attacked Egypt a second time, and a Roman envoy, Popillius Laenas, drew a line round him in the sand and had him answer before he left the circle. He outlawed Jewish rites and turned the temple in Jerusalem to a cult that took in the worship of Zeus, and the Maccabees rebelled. He died in 164 BC.',
+      'Antiochus IV, called Epiphanes, was the Seleucid king from 175 BC; in 168 BC he attacked Egypt a second time, and a Roman envoy, Popillius Laenas, drew a line round him in the sand, a circle he was not to leave without an answer. He outlawed Jewish rites and turned the temple in Jerusalem to a cult that took in the worship of Zeus, and the Maccabees rebelled. He died in 164 BC.',
     references: [
       {
         title: 'Antiochus IV Epiphanes',
@@ -2195,7 +2195,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'When Antiochus IV Epiphanes came to the throne in 175 BC, the high priest Onias had to give way to his brother Jason, a Hellenizer, who was allowed to set up a Greek city and a gymnasium at Jerusalem. Menelaus then outbid Jason, and Antiochus confirmed him as high priest. The attack on Jerusalem that followed, and the decrees against the Jews, led in the end to the Maccabean Revolt.',
+      'When Antiochus IV Epiphanes came to the throne in 175 BC, the high priest Onias had to give way to his brother Jason, a Hellenizer, who was allowed to set up a Greek city and a gymnasium at Jerusalem. Menelaus then outbid Jason, and Antiochus confirmed him as high priest. Onias, who had been high priest, was murdered, and Jews and Greeks alike mourned him. The attack on Jerusalem that followed, and the decrees against the Jews, led in the end to the Maccabean Revolt.',
     references: [
       {
         title: 'Jason (high priest)',
@@ -2297,7 +2297,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Maccabees were a priestly Jewish family who rose in revolt when the Seleucid king Antiochus IV put down Jewish worship and defiled the temple. Under Judas Maccabeus they held off the Seleucid armies and rededicated the temple, in 165 BC by one dating. They then founded the Hasmonean dynasty, which ruled Judea for over a century.',
+      'The Maccabees were a priestly Jewish family who rose in revolt when the Seleucid king Antiochus IV put down Jewish worship and desecrated the temple. In 167 BC the priest Mattathias defied the decree, would not offer the pagan sacrifice, and fled with his sons to the hills to make war from there. Under Judas Maccabeus they held off the Seleucid armies and rededicated the temple, in 165 BC by one dating. They then founded the Hasmonean dynasty, which ruled Judea for over a century. The Roman general Pompey put an end to the independence of their kingdom in 63 BC. The feast of Hanukkah keeps the memory of the rededication, on 25 Kislev, 164 BC by the other dating.',
     references: [
       {
         title: 'Maccabees',
@@ -2452,7 +2452,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Mithridates VI, king of Pontus from 120 to 63 BC, was one of the most determined enemies of the Roman Republic. His son Pharnaces II led a rebellion against him in 63 BC, and Julius Caesar beat Pharnaces at Zela in 47 BC, a victory so swift that he said of it veni, vidi, vici. His push westward into Asia Minor had made war with Rome certain, and Pompey annexed Pontus in 63 BC.',
+      'Mithridates VI, king of Pontus from 120 to 63 BC, was one of the most determined enemies of the Roman Republic. The Romans raised a large army against him after the massacre of 88 BC, and Pompey defeated him in the end; he fled to the lands north of the Black Sea in 66 BC. His son Pharnaces II led a rebellion against him in 63 BC, and Julius Caesar beat Pharnaces at Zela in 47 BC, a victory so swift that he said of it veni, vidi, vici. His push westward into Asia Minor had made war with Rome certain, and Pompey annexed Pontus in 63 BC.',
     references: [
       {
         title: 'Mithridates VI Eupator',
@@ -2578,7 +2578,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Pompey the Great, a Roman general and statesman, defeated the pirates of the Mediterranean in 67 BC, and in 64 BC, in his war with Mithridates, made the cities of Syria a Roman province. After he took Jerusalem he stood in the Holy of Holies, set up Hyrcanus as high priest and client ruler, and took Aristobulus to Rome a captive. Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.',
+      'Pompey the Great, a Roman general and statesman, defeated the pirates of the Mediterranean in 67 BC, and in 64 BC, in his war with Mithridates, made the cities of Syria a Roman province. In early 63 BC he marched south from Antioch; the followers of Aristobulus would not let the Romans into Jerusalem. After he took Jerusalem he stood in the Holy of Holies, set up Hyrcanus as high priest and client ruler, and took Aristobulus to Rome a captive. Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.',
     references: [
       {
         title: 'Pompey',
@@ -2720,7 +2720,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Gaius Julius Caesar fought as governor in Gaul, crossed the Rubicon in January 49 BC and so began a civil war, and beat Pompey at Pharsalus on 9 August 48 BC. He followed Pompey to Egypt, where he judged between Ptolemy XIII and Cleopatra, and then defeated Pharnaces at Zela. He replaced the old calendar with the Julian, and was murdered by Brutus and Cassius on the Ides of March, 15 March 44 BC. His surname became a title of emperors, and Kaiser and Tsar come from it.',
+      'Gaius Julius Caesar fought as governor in Gaul, crossed the Rubicon in January 49 BC and so began a civil war, and beat Pompey at Pharsalus on 9 August 48 BC. Caesar told in his own books of his campaigns in Gaul from 58 to 52 BC, and by conquering it brought much of western Europe into the Roman world. He followed Pompey to Egypt, where he judged between Ptolemy XIII and Cleopatra, and then defeated Pharnaces at Zela. He replaced the old calendar with the Julian, and was murdered by Brutus and Cassius on the Ides of March, 15 March 44 BC. His surname became a title of emperors, and Kaiser and Tsar come from it.',
     references: [
       {
         title: 'Julius Caesar',
@@ -2810,7 +2810,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "After Caesar's murder in 44 BC, Mark Antony joined Lepidus and Octavian in the Second Triumvirate, which beat Caesar's killers at Philippi in 42 BC. In October 40 BC he married Octavia, the sister of Octavian; he later joined himself to Cleopatra. When Octavian invaded Egypt in August of 30 BC, Antony killed himself with his sword.",
+      "After Caesar's murder in 44 BC, Mark Antony joined Lepidus and Octavian in the Second Triumvirate, which beat Caesar's killers at Philippi in 42 BC. They held power as triumvirs from 43 BC. In October 40 BC he married Octavia, the sister of Octavian; he later joined himself to Cleopatra. In 32 BC the senate took his powers from him and declared war on Cleopatra. When Octavian invaded Egypt in August of 30 BC, Antony killed himself with his sword. He had lost the war for the Roman world at Actium, on 2 September 31 BC.",
     references: [
       {
         title: 'Mark Antony',
@@ -2863,7 +2863,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ptolemy XII, king of Egypt until his death in 51 BC, was called Auletes, "the flautist", for his playing at the festivals of Dionysus. He recovered his throne in 55 BC by paying Aulus Gabinius 10,000 talents to invade Egypt. His will gave Egypt to his daughter Cleopatra VII and her brother Ptolemy XIII together.',
+      'Ptolemy XII, king of Egypt until his death in 51 BC, was called Auletes, "the flautist", for his playing at the festivals of Dionysus. He reigned from 80 to 58 BC, and again from 55 BC. He recovered his throne in 55 BC by paying Aulus Gabinius 10,000 talents to invade Egypt. His will gave Egypt to his daughter Cleopatra VII and her brother Ptolemy XIII together. He made the people of Rome the executors of that will.',
     references: [
       {
         title: 'Ptolemy XII Auletes',
@@ -2897,7 +2897,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Arsinoe IV, the youngest daughter of Ptolemy XII, was queen of Ptolemaic Egypt with her brother Ptolemy XIII in 48 and 47 BC, against her sister Cleopatra VII, whom she besieged in Alexandria. Julius Caesar took her prisoner and led her in his triumph at Rome in 46 BC, where the crowd pitied her. In 41 BC Mark Antony had her put to death at Cleopatra's urging.",
+      "Arsinoe IV, the youngest daughter of Ptolemy XII, was queen of Ptolemaic Egypt with her brother Ptolemy XIII in 48 and 47 BC, against her sister Cleopatra VII, whom she besieged in Alexandria. Julius Caesar took her prisoner and led her in his triumph at Rome in 46 BC, where the crowd pitied her. Caesar spared her life and let her live in the sanctuary of Artemis at Ephesus. In 41 BC Mark Antony had her put to death at Cleopatra's urging.",
     references: [
       {
         title: 'Arsinoe IV',
@@ -2946,7 +2946,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'When Queen Salome of the Hasmoneans died in 67 BC, her sons Hyrcanus and Aristobulus II fought over the succession in Judea. Pompey favored Hyrcanus, and Aristobulus was taken to Rome a prisoner while Hyrcanus became high priest again. Antipater, the adviser of Hyrcanus, opened the way for his son Herod the Great to become king of Judea under Rome.',
+      'When Queen Salome of the Hasmoneans died in 67 BC, her sons Hyrcanus and Aristobulus II fought over the succession in Judea. When Pompey reached Syria in 63 BC both brothers sent envoys to him. Pompey favored Hyrcanus, and Aristobulus was taken to Rome a prisoner while Hyrcanus became high priest again. Antipater, the adviser of Hyrcanus, opened the way for his son Herod the Great to become king of Judea under Rome.',
     references: [
       {
         title: 'Hyrcanus II',
@@ -3067,7 +3067,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The First Triumvirate of 60 BC was an informal alliance of Pompey, Crassus and Julius Caesar, whose mediation reconciled the others; Caesar became consul in 59 BC. Pompey wanted land for his veterans. Crassus and much of his army were killed by the Parthians at Carrhae in 53 BC, and in January 49 BC came civil war.',
+      'The First Triumvirate of 60 BC was an informal alliance of Pompey, Crassus and Julius Caesar, whose mediation reconciled the others; Caesar became consul in 59 BC. Caesar had the command in Gaul, which was then renewed for five years more. Pompey wanted land for his veterans. Crassus and much of his army were killed by the Parthians at Carrhae in 53 BC, and in January 49 BC came civil war.',
     references: [
       {
         title: 'First Triumvirate',
@@ -3232,7 +3232,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Cleopatra VII was the queen of Ptolemaic Egypt from 51 to 30 BC, and its last active pharaoh. She had great influence on Roman politics and is known for her ties with Julius Caesar and Mark Antony. Octavian beat her fleet and Antony's at Actium in 31 BC; after her death Egypt became a province of the Roman empire.",
+      "Cleopatra VII was the queen of Ptolemaic Egypt from 51 to 30 BC, and its last active pharaoh. She had great influence on Roman politics and is known for her ties with Julius Caesar and Mark Antony. Octavian beat her fleet and Antony's at Actium in 31 BC; after her death Egypt became a province of the Roman empire. She is said to have killed herself, probably by poison, so as not to be led in his triumph at Rome.",
     references: [
       {
         title: 'Cleopatra',
@@ -3322,7 +3322,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Caesar reached Egypt when King Ptolemy XIII and his sister Queen Cleopatra were at odds; Pothinus, Theodotus and Achillas, the king's advisers, wanted her removed. Caesar took Cleopatra's part and became her lover, and her brother allied himself with her sister Arsinoe against her. Outnumbered by Achillas, Caesar shut himself up in the Royal Quarter; when Roman reinforcements came he won the battle of the Nile in 47 BC, and Ptolemy fled.",
+      "Pompey had fled to Alexandria for help after Caesar defeated him at Pharsalus. Caesar reached Egypt when King Ptolemy XIII and his sister Queen Cleopatra were at odds; Pothinus, Theodotus and Achillas, the king's advisers, wanted her removed. Caesar took Cleopatra's part and became her lover, and her brother allied himself with her sister Arsinoe against her. Outnumbered by Achillas, Caesar shut himself up in the Royal Quarter; when Roman reinforcements came he won the battle of the Nile in 47 BC, and Ptolemy fled.",
     references: [
       {
         title: 'Siege of Alexandria (47 BC)',
@@ -3432,7 +3432,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Octavian, Antony and Lepidus were made triumvirs by law on 27 November 43 BC, for five years. In 42 BC Antony and Octavian fought Brutus and Cassius, the leaders of Julius Caesar's assassins, at Philippi in Macedonia, the last battle of that war. After it Antony took the east and Octavian the west; Lepidus was confined to Africa, and forced out in 36 BC.",
+      "Octavian, Antony and Lepidus were made triumvirs by law on 27 November 43 BC, for five years. Cicero, for his activism against Antony, was among those they proscribed. In 42 BC Antony and Octavian fought Brutus and Cassius, the leaders of Julius Caesar's assassins, at Philippi in Macedonia, the last battle of that war. After it Antony took the east and Octavian the west; Lepidus was confined to Africa, and forced out in 36 BC.",
     references: [
       {
         title: 'Second Triumvirate',
@@ -3509,7 +3509,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Herod was made king of Judea by the Roman senate, in 40 BC by Josephus, and went back to win the kingdom from Antigonus. He rebuilt the temple on a grander scale from about 20 BC, and built the fortresses of Masada and Herodium and the city of Caesarea. He put to death several of his own family, his wife Mariamne among them. He died in 4 BC; the Gospel of Matthew puts the birth of Jesus near the end of his life.',
+      'Herod was made king of Judea by the Roman senate, in 40 BC by Josephus, and went back to win the kingdom from Antigonus. The Senate gave him an army against a Parthian invasion. His siege of Jerusalem is dated to the summer of 37 BC. He rebuilt the temple on a grander scale from about 20 BC, and built the fortresses of Masada and Herodium and the city of Caesarea. He put to death several of his own family, his wife Mariamne among them. He died in 4 BC; the Gospel of Matthew puts the birth of Jesus near the end of his life.',
     references: [
       {
         title: 'Herod the Great',

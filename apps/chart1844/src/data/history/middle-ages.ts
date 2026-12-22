@@ -37,7 +37,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Clovis became king of the Salian Franks in 481, and later conquered the Alemanni and the Visigothic lands of Aquitania. His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century before him. In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul. He made Paris his capital, united the Franks under his rule, and died on 27 November 511.',
+      'Clovis became king of the Salian Franks in 481, and later conquered the Alemanni and the Visigothic lands of Aquitania. In 486 he took the Roman province of Belgica Secunda, and in 496 the lands of the Alemanni. His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century before him. In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul. He made Paris his capital, united the Franks under his rule, and died on 27 November 511.',
     references: [
       {
         title: 'Clovis I',
@@ -436,7 +436,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Belisarius was a Byzantine general in the reign of the emperor Justinian I. In 533 he was sent against the Vandals in North Africa and destroyed their kingdom; from 535 he won Italy back from the Ostrogoths, taking Sicily, Naples and Rome, and held Rome from March 537 to March 538 against the larger army of Vitiges. In 559 he was called back to defend Constantinople against an army of Kutrigurs that had crossed the Danube, and drove it away. Later art shows him as a blind beggar.',
+      'Belisarius was a Byzantine general in the reign of the emperor Justinian I. In 533 he was sent against the Vandals in North Africa and destroyed their kingdom; from 535 he won Italy back from the Ostrogoths, taking Sicily, Naples and Rome, and held Rome from March 537 to March 538 against the larger army of Vitiges. The war with the Vandals was over before the end of 534. He had entered Rome in 536, and besieged Ravenna in 539 and 540. In 559 he was called back to defend Constantinople against an army of Kutrigurs that had crossed the Danube, and drove it away. Later art shows him as a blind beggar.',
     references: [
       {
         title: 'Belisarius',
@@ -632,7 +632,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The baptism of Clovis, king of the Franks, is dated by tradition to December 496, but is now thought to have been in December 508. In the spring of 507 he had defeated the Visigoths under Alaric II at Vouillé, near Poitiers, and so won Gallia Aquitania. The Byzantine emperor Anastasius then made him an honorary consul and patrician. His choice of Paris as capital must also have come about 508.',
+      'The baptism of Clovis, king of the Franks, is dated by tradition to December 496, but is now thought to have been in December 508. Clovis took up Catholicism, when most of the Germanic tribes held to Arianism, and many of the Franks followed him. In the spring of 507 he had defeated the Visigoths under Alaric II at Vouillé, near Poitiers, and so won Gallia Aquitania. The Byzantine emperor Anastasius then made him an honorary consul and patrician. His choice of Paris as capital must also have come about 508.',
     references: [
       {
         title: 'Battle of Vouillé',
@@ -728,7 +728,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Eastern Roman monk Dionysius Exiguus devised the Anno Domini count in Rome in 525, to number the years in his Easter table. In his day a year of the Julian calendar was named by the consuls who held office in it. Bede helped to spread the count, though it was not widely used until the ninth century; the Frankish ruler Carloman called the synod known as the Concilium Germanicum in 742 or 743. Josephus puts the death of Herod in 4 or 3 BC, and some hold that Christ was born some years before the year 1.',
+      'The Eastern Roman monk Dionysius Exiguus devised the Anno Domini count in Rome in 525, to number the years in his Easter table. He put his own numbering in place of the years of Diocletian, because he would not keep up the memory of a persecutor of Christians. In his day a year of the Julian calendar was named by the consuls who held office in it. Bede helped to spread the count, though it was not widely used until the ninth century; the Frankish ruler Carloman called the synod known as the Concilium Germanicum in 742 or 743. Josephus puts the death of Herod in 4 or 3 BC, and some hold that Christ was born some years before the year 1.',
     references: [
       {
         title: 'Anno Domini',
@@ -1230,7 +1230,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Hilderic was the last king but one of the Vandals and Alans in North Africa, from 523 to 530; he stopped the persecutions and sought good relations with Justinian I. Gelimer, a great-grandson of Genseric, deposed him and seized the throne. In 533 Belisarius invaded and defeated Gelimer at Ad Decimum and Tricamarum; Gelimer surrendered in March 534, which ended the Vandal kingdom, and appeared in the triumph at Constantinople.',
+      'Hilderic was the last king but one of the Vandals and Alans in North Africa, from 523 to 530; he stopped the persecutions and sought good relations with Justinian I. Gelimer, a great-grandson of Genseric, deposed him and seized the throne. In 533 Belisarius invaded and defeated Gelimer at Ad Decimum and Tricamarum; Gelimer surrendered in March 534, which ended the Vandal kingdom, and appeared in the triumph at Constantinople. After Ad Decimum Carthage lay open to him.',
     references: [
       {
         title: 'Vandalic War',
@@ -1862,7 +1862,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ostrogoths under their king Vitiges besieged the general Belisarius in Rome from 2 March 537 to 12 March 538, the first siege of the city in the Gothic War. Belisarius had about 5,000 troops, set artillery on the walls and called on the citizens to help in the defense, and the first attempt of the Goths to storm the city failed. Vitiges ruled the Ostrogoths until 540.',
+      'The Ostrogoths under their king Vitiges besieged the general Belisarius in Rome from 2 March 537 to 12 March 538, the first siege of the city in the Gothic War. He had entered Rome on 9 December 536. Belisarius had about 5,000 troops, set artillery on the walls and called on the citizens to help in the defense, and the first attempt of the Goths to storm the city failed. After the siege of Rome he fell back to defend the north of Italy and his capital, Ravenna. Vitiges ruled the Ostrogoths until 540.',
     references: [
       {
         title: 'Siege of Rome (537–538)',
@@ -2043,7 +2043,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Narses, with Belisarius, was a chief instrument in the reconquest of Italy in the Gothic War of 535 to 554. The consulship lapsed under Justinian I, in the West in 534 and in the East in 541, when Basilius held it; the Western Senate disappeared after 603, the date of its last recorded public act. The senate had been the highest assembly of ancient Rome.',
+      'Narses, with Belisarius, was a chief instrument in the reconquest of Italy in the Gothic War of 535 to 554. In 552 he beat the Ostrogothic king Totila at Taginae, and in 553 his victory at Mons Lactarius ended the Ostrogothic kingdom. The consulship lapsed under Justinian I, in the West in 534 and in the East in 541, when Basilius held it; the Western Senate disappeared after 603, the date of its last recorded public act. The senate had been the highest assembly of ancient Rome.',
     references: [
       {
         title: 'Roman Senate',
@@ -2132,7 +2132,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Totila was chosen king by the Ostrogothic nobles in the autumn of 541; he took Rome from Belisarius in 546, almost empty after a year of siege, and the city fell to him again in January 550. Narses defeated him at Taginae in the Apennines, where he was mortally wounded, in 552, and his successor Teia died at Mons Lactarius. The Gothic War exhausted the reserves of the Byzantine empire, and the Lombards invaded Italy in 568.',
+      'Totila was chosen king by the Ostrogothic nobles in the autumn of 541; he took Rome from Belisarius in 546, almost empty after a year of siege, and the city fell to him again in January 550. By the end of 550 he had won back nearly everything but Ravenna and four towns on the coast. Narses defeated him at Taginae in the Apennines, where he was mortally wounded, in 552, and his successor Teia died at Mons Lactarius. The Gothic War exhausted the reserves of the Byzantine empire, and the Lombards invaded Italy in 568.',
     references: [
       {
         title: 'Totila',
@@ -2798,7 +2798,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Mohammed, the founder of Islam, was born about 570 in Mecca, by the traditional account to a clan of the Quraysh. About 610, when he was 40, he reported that the angel Gabriel had visited him in a cave with a first revelation from God. In 622 he and his followers went from Mecca to Yathrib, now Medina, and in 630 he marched on Mecca with 10,000 converts. He died on 8 June 632.',
+      'Mohammed, the founder of Islam, was born about 570 in Mecca, by the traditional account to a clan of the Quraysh. About 610, when he was 40, he reported that the angel Gabriel had visited him in a cave with a first revelation from God. In 622 he and his followers went from Mecca to Yathrib, now Medina, and in 630 he marched on Mecca with 10,000 converts. They had fought at Badr, and he had taken Khaybar, an oasis north of Medina. He died on 8 June 632.',
     references: [
       {
         title: 'Muhammad',
@@ -2843,7 +2843,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Exarchate of Ravenna was the Byzantine government of Italy, set up about 584 because of the constant war with the Lombards; the exarch was a military governor with full powers, chosen by the emperor. It was made up of duchies, among them Rome, Venetia, Calabria and Naples, mostly along the coast. In 751 the Lombard king Aistulf took Ravenna; Pepin the Short, king of the Franks, then gave the conquered lands to the papacy, which was the beginning of the Papal States.',
+      'The Exarchate of Ravenna was the Byzantine government of Italy, set up about 584 because of the constant war with the Lombards; the exarch was a military governor with full powers, chosen by the emperor. It was made up of duchies, among them Rome, Venetia, Calabria and Naples, mostly along the coast. In 751 the Lombard king Aistulf took Ravenna; Pepin the Short, king of the Franks, then gave the conquered lands to the papacy, which was the beginning of the Papal States. The Papal States became separate in 756.',
     references: [
       {
         title: 'Exarchate of Ravenna',
@@ -2889,7 +2889,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Khalid ibn al-Walid was converted to Islam in 627 or 629, and Mohammed made him a commander and gave him the title Sword of God. The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, most of which the Muslims under him conquered after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636. The caliph Umar took the high command from him, and he died in Medina or Homs about 642.',
+      'Khalid ibn al-Walid was converted to Islam in 627 or 629, and Mohammed made him a commander and gave him the title Sword of God. He fought the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634. The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, most of which the Muslims under him conquered after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636. The caliph Umar took the high command from him, and he died in Medina or Homs about 642.',
     references: [
       {
         title: 'Khalid ibn al-Walid',
@@ -2931,7 +2931,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Gregory I, called the Great, was bishop of Rome from 590 until 604. He won back papal authority in Spain and France, and sent missionaries to England, among them Augustine of Canterbury and Paulinus of York. John IV, patriarch of Constantinople from 582 to 595, was the first to take the title Ecumenical Patriarch.',
+      'Gregory I, called the Great, was bishop of Rome from 590 until 604. He won back papal authority in Spain and France, and sent missionaries to England, Augustine of Canterbury among them. John IV, patriarch of Constantinople from 582 to 595, was the first to take the title Ecumenical Patriarch.',
     references: [
       {
         title: 'Pope Gregory I',
@@ -3214,7 +3214,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Chosroes or Khosrow II, king of Sasanian Iran, began a war against the Eastern Roman empire in 602, as he said to avenge the murder of Maurice; Jerusalem lost the True Cross in 614, and in 626 Avars, Slavs and Persians besieged Constantinople in vain. Heraclius had revolted against Phocas in 610 and killed him; he beat the Sasanians at Nineveh in 627 and won back the lost lands with the True Cross. The exhausted Byzantine empire then lost Syria, Armenia, Egypt and North Africa to the Arabs.',
+      'Chosroes or Khosrow II, king of Sasanian Iran, began a war against the Eastern Roman empire in 602, as he said to avenge the murder of Maurice; Jerusalem lost the True Cross in 614, and in 626 Avars, Slavs and Persians besieged Constantinople in vain. Heraclius had revolted against Phocas in 610 and killed him; he beat the Sasanians at Nineveh in 627 and won back the lost lands with the True Cross. Chosroes died in 628. The exhausted Byzantine empire then lost Syria, Armenia, Egypt and North Africa to the Arabs.',
     references: [
       {
         title: 'Byzantine–Sasanian War of 602–628',
@@ -3285,7 +3285,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Phocas led the mutiny of the army in 602 and was Eastern Roman emperor until 610; he had been a centurion under the emperor Maurice. He moved the title of Universal Bishop from Constantinople to Rome, and gave the temple called the Pantheon to Pope Boniface to be made a church, consecrated on 13 May 609. He called the pope the head of all churches, which has weighed in the discussions of papal primacy and supremacy.',
+      'Phocas led the mutiny of the army in 602 and was Eastern Roman emperor until 610; he had been a centurion under the emperor Maurice. He moved the title of Universal Bishop from Constantinople to Rome, and gave the temple called the Pantheon to Pope Boniface to be made a church, consecrated on 13 May 609. He called the pope the head of all churches, which has weighed in the discussions of papal primacy and supremacy. Heraclius overthrew him. Boniface III, whom his decree so named, became pope in 607.',
     references: [
       {
         title: 'Phocas',
@@ -4033,7 +4033,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Islam, once called Mohammedanism in English, had its origin in Mecca about 610, when, as Muslims believe, Mohammed received his first revelation, and its scripture is the Koran. By his death in 632 he had joined the tribes of Arabia into one religious polity. In the first centuries after him Arab dynasties carried it to North Africa and the Middle East, and later the Turks into Asia Minor and the Balkans.',
+      'Islam, once called Mohammedanism in English, had its origin in Mecca about 610, when, as Muslims believe, Mohammed received his first revelation, and its scripture is the Koran. In 622 he moved to Medina, where many took up his preaching and a state of believers arose. By his death in 632 he had joined the tribes of Arabia into one religious polity. In the first centuries after him Arab dynasties carried it to North Africa and the Middle East, and later the Turks into Asia Minor and the Balkans.',
     references: [
       {
         title: 'Islam',
@@ -4184,7 +4184,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 622 Mohammed and his followers went from Mecca to Yathrib, now Medina, to escape persecution, and he looked on it as an expulsion by the Quraysh. In 638 the caliph Umar made the year of the Hegira the first of the Islamic calendar. In 630 Mohammed marched on Mecca, the city of the Kaaba, with 10,000 converts.',
+      'In 622 Mohammed and his followers went from Mecca to Yathrib, now Medina, to escape persecution, and he looked on it as an expulsion by the Quraysh. In 638 the caliph Umar made the year of the Hegira the first of the Islamic calendar. In 625 the Quraysh, tired of the attacks on their caravans, took decisive action against him. In 630 Mohammed marched on Mecca, the city of the Kaaba, with 10,000 converts.',
     references: [
       {
         title: 'Hijrah',
@@ -4415,7 +4415,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Abu Bakr, the father-in-law and closest friend of Mohammed, was the first caliph, from 632. Several Arab tribes rose in revolt soon after he took office, a threat to the unity of the new state. He ruled until he died on 23 August 634.',
+      'Abu Bakr, the father-in-law and closest friend of Mohammed, was the first caliph, from 632. Several Arab tribes rose in revolt soon after his succession, a threat to the unity of the new state. He ruled until he died on 23 August 634.',
     references: [
       {
         title: 'Abu Bakr',
@@ -5449,7 +5449,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In July or August 634, close to Bayt Jibrin, the armies of the Byzantine empire and the Rashidun caliphate fought at Ajnadayn, their first major pitched battle. The caliphate then conquered most of Palestine. The battle was part of the Muslim conquest of Syria, which the Byzantines had held.',
+      'In July or August 634, close to Bayt Jibrin, the armies of the Byzantine empire and the Rashidun caliphate fought at Ajnadayn, their first major pitched battle. Khalid ibn al-Walid had been ordered there from his war with the Sassanian empire. The caliphate then conquered most of Palestine. The battle was part of the Muslim conquest of Syria, which the Byzantines had held.',
     references: [
       {
         title: 'Battle of Ajnadayn',
@@ -5495,7 +5495,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The armies of the Rashidun caliphate and the Sasanian empire fought at al-Qadisiyyah in November 636. After heavy losses on both sides the Arabs defeated the Persians, and then seized Ctesiphon, the Persian capital. In 642 they fought the Sasanian army of King Yazdegerd III again at Nahavand.',
+      'The armies of the Rashidun caliphate and the Sasanian empire fought at al-Qadisiyyah in November 636. After heavy losses on both sides the Arabs defeated the Persians, and then seized Ctesiphon, the Persian capital. Ctesiphon was taken in March 637, after two months of siege. In 642 they fought the Sasanian army of King Yazdegerd III again at Nahavand.',
     references: [
       {
         title: 'Battle of al-Qadisiyyah',
@@ -5539,7 +5539,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In August 636 the armies of the Byzantine empire and the Rashidun caliphate fought for six days near the Yarmuk, along what are now the borders of Syria with Jordan and Israel. It was a decisive Arab victory, which in effect ended Byzantine rule in Syria; the emperor is said to have bidden Syria a last farewell. In 637 or 638 Jerusalem was surrendered to the caliph.',
+      'In August 636 the armies of the Byzantine empire and the Rashidun caliphate fought for six days near the Yarmuk, along what are now the borders of Syria with Jordan and Israel. Abu Ubayda and Khalid ibn al-Walid then led their men to Jerusalem. It was a decisive Arab victory, which in effect ended Byzantine rule in Syria; the emperor is said to have bidden Syria a last farewell. Heraclius gave up Syria and had the relic of the True Cross brought away from Jerusalem by ship. In 637 or 638 Jerusalem was surrendered to the caliph.',
     references: [
       {
         title: 'Battle of the Yarmuk',
@@ -5602,7 +5602,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The army of Amr ibn al-As conquered Egypt for the Rashidun caliphate between 639 and 642; it reached Heliopolis in July 640, and ended the Roman period in Egypt. The conquest of Byzantine North Africa began in 647 and ended in 709; Carthage was taken by 698. In 711 Tariq ibn Ziyad crossed the Straits of Gibraltar, which has its name from him, against the Visigothic kingdom.',
+      'The army of Amr ibn al-As conquered Egypt for the Rashidun caliphate between 639 and 642; it reached Heliopolis in July 640, and ended the Roman period in Egypt. Amr set off for Alexandria in February 641. The conquest of Byzantine North Africa began in 647 and ended in 709; Carthage was taken by 698. In 711 Tariq ibn Ziyad crossed the Straits of Gibraltar, which has its name from him, against the Visigothic kingdom. A fleet sent by Constans II under Manuel took Alexandria back, but he was stopped at Nikiou in May 646.',
     references: [
       {
         title: 'Muslim conquest of Egypt',
@@ -5795,7 +5795,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Greek fire was an incendiary weapon that Byzantine sailors threw in grenades or sprayed from tubes at enemy ships, and it burned on water. The chronicler Theophanes credits it to Kallinikos, an architect from Heliopolis in Syria, about 672; the recipe was a closely guarded state secret and is lost. It was used to great effect in both Arab sieges of Constantinople, and in that of 717 to 718 it helped the navy to beat the Arab fleet that was to close the city off by sea. The Saracens are recorded as using a fire of that name against the Crusaders in the thirteenth century.',
+      'Greek fire was an incendiary weapon that Byzantine sailors threw in grenades or sprayed from tubes at enemy ships, and it burned on water. The chronicler Theophanes credits it to Kallinikos, an architect from Heliopolis in Syria, about 672; the recipe was a closely guarded state secret and is lost. It was used to great effect in both Arab sieges of Constantinople, and in that of 717 to 718 it helped the navy to beat the Arab fleet that was to close the city off by sea. The earlier of those sieges was in the 670s. The Saracens are recorded as using a fire of that name against the Crusaders in the thirteenth century.',
     references: [
       {
         title: 'Greek fire',
@@ -5944,7 +5944,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 726 the Byzantine emperor Leo III spoke out in public against the worship of icons, and in 730 their use was forbidden; his son Constantine V held the same view. Pope Gregory III condemned Leo in two synods at Rome, and Leo answered by confiscating papal estates in Calabria and Sicily. The council of Nicaea in 787, called by the empress Irene, restored the use of images; Leo V banned them again in 815, and in 843 the empress Theodora brought them back for good, which the Eastern Orthodox Church still keeps as a feast.',
+      'In 726 the Byzantine emperor Leo III spoke out in public against the worship of icons, and in 730 their use was forbidden; his son Constantine V held the same view. Pope Gregory III condemned Leo in two synods at Rome, and Leo answered by confiscating papal estates in Calabria and Sicily. The council of Nicaea in 787, called by the empress Irene, restored the use of images; Leo V banned them again in 815, and in 843 the empress Theodora brought them back for good, which the Eastern Orthodox Church still keeps as a feast. The empress Theodora brought the images back in 843, a day kept as the Triumph of Orthodoxy.',
     references: [
       {
         title: 'Byzantine Iconoclasm',
@@ -6091,7 +6091,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Abbasids, who descended from Abbas, an uncle of Mohammed, overthrew the Umayyads in 750, and in 762 the caliph al-Mansur founded Baghdad and made it the capital. In the tenth century the caliphs became mere figureheads, and real power lay with the Buyids, who took Baghdad in 945, and then with the Seljuk Turks, who took it in 1055. The Fatimids conquered Egypt in 969 and moved their own caliphate to Cairo. In 1258 the Mongols under Hulagu Khan sacked Baghdad and put the caliph to death.',
+      'The Abbasids, who descended from Abbas, an uncle of Mohammed, overthrew the Umayyads in 750, and in 762 the caliph al-Mansur founded Baghdad and made it the capital. In the tenth century the caliphs became mere figureheads, and real power lay with the Buyids, who took Baghdad in 945, and then with the Seljuk Turks, who took it in 1055. The Fatimids conquered Egypt in 969 and moved their own caliphate to Cairo. They ruled there from 969 to 1171. In 1258 the Mongols under Hulagu Khan sacked Baghdad and put the caliph to death.',
     references: [
       {
         title: 'Abbasid Caliphate',
@@ -6156,7 +6156,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Vicarius Filii Dei, "substitute of the Son of God", is a phrase first used in the forged Donation of Constantine, of Saint Peter. In 1602 Andreas Helwig argued that as a title of the pope it adds up to 666 in Roman numerals; some later Protestants claimed that it stood on the papal tiara. Irenaeus had offered several names for the number, among them Lateinos, which he thought very probable.',
+      'Vicarius Filii Dei, "substitute of the Son of God", is a phrase first used in the forged Donation of Constantine, of Saint Peter. The Donation is now dated to the eighth or the ninth century. In 1602 Andreas Helwig argued that as a title of the pope it adds up to 666 in Roman numerals; some later Protestants claimed that it stood on the papal tiara. Irenaeus had offered several names for the number, among them Lateinos, which he thought very probable.',
     references: [
       {
         title: 'Vicarius Filii Dei',
@@ -6865,7 +6865,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "France grew from the western part of Charlemagne's empire and rose under the House of Capet, founded in 987; the papacy called it the eldest daughter of the church, because Clovis had become a Catholic. The Revolution of 1789 overthrew the old order, and early in the nineteenth century, under Napoleon Bonaparte, France subdued much of continental Europe. After his defeat it was a monarchy, a Second Republic and the Second Empire of Napoleon III, until the Third Republic was set up in 1870.",
+      "France grew from the western part of Charlemagne's empire and rose under the House of Capet, founded in 987; the papacy called it the eldest daughter of the church, because Clovis had become a Catholic. The Treaty of Verdun had parted the empire in 843. The Revolution of 1789 overthrew the old order, and early in the nineteenth century, under Napoleon Bonaparte, France subdued much of continental Europe. After his defeat it was a monarchy, a Second Republic and the Second Empire of Napoleon III, until the Third Republic was set up in 1870.",
     references: [
       {
         title: 'France',
@@ -7091,7 +7091,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nicholas I, bishop of Rome from 858 to 867, held that the pope should have authority over all Christians, even royalty, in matters of faith and morals. He was at odds with Constantinople, where the emperor Michael III had made Photius patriarch in 858 in the place of Ignatius. The East saw him as reaching for a rulership over the church where it allowed the pope only the highest honor among equals.',
+      'Nicholas I, bishop of Rome from 858 to 867, held that the pope should have authority over all Christians, even royalty, in matters of faith and morals. Lothair II had put away his wife Teutberga, who had no child, to marry his mistress. He was at odds with Constantinople, where the emperor Michael III had made Photius patriarch in 858 in the place of Ignatius. The East saw him as reaching for a rulership over the church where it allowed the pope only the highest honor among equals.',
     references: [
       {
         title: 'Pope Nicholas I',
@@ -7145,7 +7145,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Fatimid caliphate was a Shia power that arose in North Africa; it conquered Egypt in 969, and in 973 its center was moved to Cairo. Its dynasty claimed descent from Fatima, the daughter of Mohammed. The Seljuk Turks pressed into Syria in the 1070s and the Crusaders came in 1097, and in 1171 Saladin put an end to its rule and brought Egypt back, in name, under the Abbasid caliphate.',
+      'The Fatimid caliphate was a Shia power that arose in North Africa; it conquered Egypt in 969, and in 973 its center was moved to Cairo. It was founded between 902 and 909. Its dynasty claimed descent from Fatima, the daughter of Mohammed. The Seljuk Turks pressed into Syria in the 1070s and the Crusaders came in 1097, and in 1171 Saladin put an end to its rule and brought Egypt back, in name, under the Abbasid caliphate.',
     references: [
       {
         title: 'Fatimid Caliphate',
@@ -7578,7 +7578,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Canute, called the Great, was a Danish king of England from 1016 to 1035, and also king of Denmark from 1019 and of Norway from 1028. In 1017 he married Emma, the mother of King Aethelred's sons, so that her brother should not take up their cause. He died on 12 November 1035.",
+      "Canute, called the Great, was a Danish king of England from 1016 to 1035, and also king of Denmark from 1019 and of Norway from 1028. His rule joined England and Scandinavia in a North Sea empire. In 1017 he married Emma, the mother of King Aethelred's sons, so that her brother should not take up their cause. He died on 12 November 1035.",
     references: [
       {
         title: 'Cnut',
@@ -7917,7 +7917,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Tughril Beg, the first Seljuk ruler to style himself sultan, entered Baghdad in 1055 as protector of the Abbasid caliphate, and in 1071 the battle of Manzikert turned the war with the Byzantine empire in the favor of the Seljuks. By about 1300 the Sultanate of Rum was a declining vassal of the Mongols, and small principalities were rising, of which one, the Ottomans, in time conquered the rest. The Seljuks easily defeated the People's Crusade in 1096, but could not stop the First Crusade, which took Nicaea and Iconium.",
+      "Tughril Beg, the first Seljuk ruler to style himself sultan, entered Baghdad in 1055 as protector of the Abbasid caliphate, and in 1071 the battle of Manzikert turned the war with the Byzantine empire in the favor of the Seljuks. The Seljuk Turks set up their state in Rum, or Anatolia, after the battle of Manzikert in 1071. By about 1300 the Sultanate of Rum was a declining vassal of the Mongols, and small principalities were emerging, of which one, the Ottomans, in time conquered the rest. The Seljuks easily defeated the People's Crusade in 1096, but could not stop the First Crusade, which took Nicaea and Iconium.",
     references: [
       {
         title: 'Seljuk Empire',
@@ -8229,7 +8229,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ghaznavid dynasty lost its western lands to the Seljuk empire after the battle of Dandanaqan in 1040. Alp Arslan defeated the Byzantine emperor Romanos IV Diogenes at Manzikert in 1071, and after it his rule reached over much of western Asia; Suleiman-Shah, a Seljuk vassal, became sultan of Rum. Malik-Shah, the son of Alp Arslan, was sultan from 1072 to 1092.',
+      'The Ghaznavid dynasty lost its western lands to the Seljuk empire after the battle of Dandanaqan in 1040. Sultan Tughril made his campaign to Baghdad in 1055. Alp Arslan defeated the Byzantine emperor Romanos IV Diogenes at Manzikert in 1071, and after it his rule reached over much of western Asia; Suleiman-Shah, a Seljuk vassal, became sultan of Rum. Malik-Shah, the son of Alp Arslan, was sultan from 1072 to 1092.',
     references: [
       {
         title: 'Alp Arslan',
@@ -8363,7 +8363,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 1095 the Byzantine emperor Alexios I Komnenos asked for help against the Seljuk Turks, and Pope Urban II roused Western Europe to go to the Holy Land at the council of Clermont. The crusaders took Antioch on 3 June 1098 after a siege begun in October 1097, and were then besieged there themselves by Kerbogha, atabeg of Mosul, until 28 June. On 15 July 1099 they stormed Jerusalem and massacred a large part of its people; the Crusader states lost their last base of power with Acre in 1291.',
+      'In 1095 the Byzantine emperor Alexios I Komnenos asked for help against the Seljuk Turks, and Pope Urban II roused Western Europe to go to the Holy Land at the council of Clermont. Nicaea fell to them in June 1097, and in July they beat the Turks at Dorylaeum. The crusaders took Antioch on 3 June 1098 after a siege begun in October 1097, and were then besieged there themselves by Kerbogha, atabeg of Mosul, until 28 June. On 15 July 1099 they stormed Jerusalem and massacred a large part of its people; the Crusader states lost their last base of power with Acre in 1291.',
     references: [
       {
         title: 'First Crusade',
@@ -8475,7 +8475,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The founding of the Waldenses is ascribed to Peter Waldo, a wealthy merchant who gave away his property about 1173 and preached poverty as the way to perfection. The archbishop of Lyon condemned him, and Pope Lucius III put the Waldenses under ban in 1184. In 1532 they took up the theology of the Reformation; in 1655 the Duke of Savoy tried to wipe them out in the massacre known as the Piedmont Easter. In 1848 King Charles Albert of Sardinia granted them civil rights.',
+      'The founding of the Waldenses is ascribed to Peter Waldo, a wealthy merchant who gave away his property about 1173 and preached poverty as the way to perfection. He preached in Lyon from 1170. The archbishop of Lyon condemned him, and Pope Lucius III put the Waldenses under ban in 1184. In 1532 they took up the theology of the Reformation; in 1655 the Duke of Savoy tried to wipe them out in the massacre known as the Piedmont Easter. In 1848 King Charles Albert of Sardinia granted them civil rights.',
     references: [
       {
         title: 'Waldensians',
@@ -8595,7 +8595,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Temujin united the Mongol tribes and was proclaimed ruler of all Mongols in 1206, with the title Genghis Khan. He conquered large parts of China and Central Asia, and in 1241 the Mongol armies advanced on Poland and Hungary. In 1258 they took Baghdad and sacked it without mercy; in 1260 the Mamluks of Egypt met the forces of Kitbuqa at Ain Jalut. When Hulagu marched west, the Seljuks of Rum submitted to him.',
+      'Temujin united the Mongol tribes and was proclaimed ruler of all Mongols in 1206, with the title Genghis Khan. The Mongols laid waste China, Central Asia and Persia, and had an army in Russia. He conquered large parts of China and Central Asia, and in 1241 the Mongol armies advanced on Poland and Hungary. In 1258 they took Baghdad and put it to a merciless sack; in 1260 the Mamluks of Egypt met the forces of Kitbuqa at Ain Jalut. When Hulagu marched west, the Seljuks of Rum submitted to him.',
     references: [
       {
         title: 'Mongol Empire',
@@ -8645,7 +8645,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Cathars were a dualist Christian movement of southern Europe, strong in Albi and Toulouse, whom the Catholic Church denounced as heretics. Pope Innocent III began the Albigensian Crusade against them in Languedoc, which lasted from 1209 to 1229, with a massacre at Béziers in its first year. The crusade had a part in the making of the Dominican Order and of the medieval Inquisition, which claimed to have rooted them out by 1350.',
+      'The Cathars were a dualist Christian movement of southern Europe, strong in Albi and Toulouse, whom the Catholic Church denounced as heretics. They were called Albigenses because many of them came from the city of Albi and the country round it. Pope Innocent III began the Albigensian Crusade against them in Languedoc, which lasted from 1209 to 1229, with a massacre at Béziers in its first year. The crusade had a part in the making of the Dominican Order and of the medieval Inquisition, which claimed to have rooted them out by 1350.',
     references: [
       {
         title: 'Albigensian Crusade',
@@ -8818,7 +8818,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the thirteenth century Pope Gregory IX gave the duty of carrying out inquisitions to the Dominican and Franciscan orders. Ferdinand II of Aragon and Isabella I of Castile set up the Spanish Inquisition in 1478, and the Roman Inquisition was created in 1542. It used torture, as all European trials did, civil and religious. The Spanish Inquisition was ended by proclamation on 15 July 1834.',
+      'In the thirteenth century Pope Gregory IX gave the duty of carrying out inquisitions to the Dominican and Franciscan orders. In 1231 he extended it to Aragon. Ferdinand II of Aragon and Isabella I of Castile set up the Spanish Inquisition in 1478, and the Roman Inquisition was created in 1542. It used torture, as all European trials did, civil and religious. The Spanish Inquisition was ended by proclamation on 15 July 1834.',
     references: [
       {
         title: 'Inquisition',
@@ -8930,7 +8930,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The House of Habsburg reigned almost without a break as Holy Roman Emperors from 1438 to 1806. The Habsburg realms were unified as the Austrian Empire in 1804. In 1867 they were split in two as Austria-Hungary, an empire of many nations in Central Europe, which lasted until 1918.',
+      'The House of Habsburg reigned almost without a break as Holy Roman Emperors from 1438 to 1806. When the Ottomans had beaten Hungary at Mohács in 1526 the Habsburgs took the Hungarian throne, but held only a small part of that land. Vienna was besieged in 1529. The Habsburg realms were unified as the Austrian Empire in 1804. In 1867 they were split in two as Austria-Hungary, an empire of many nations in Central Europe, that existed until 1918.',
     references: [
       {
         title: 'Habsburg monarchy',
@@ -9265,7 +9265,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Osman I, the founder of the Ottoman empire, had a principality in Bithynia, in the north of Asia Minor, well placed to attack the Byzantine empire. Edward Gibbon and other early historians put the battle of Bapheus on 27 July 1299, from the history of George Pachymeres; the armies in fact met there, between Nicomedia and Nicaea, on 27 July 1302. Osman's successor Orhan made Bursa his capital, and in March 1354 the Ottomans took Gallipoli.",
+      "Osman I, the founder of the Ottoman empire, had a principality in Bithynia, in the north of Asia Minor, well placed to attack the Byzantine empire. Edward Gibbon and other early historians put the battle of Bapheus on 27 July 1299, from the history of George Pachymeres; the armies in fact met there, between Nicomedia and Nicaea, on 27 July 1302. His last campaign was against Bursa, which his son Orhan entered on 6 April 1326; the raids of the Ottomans also threatened Nicomedia with famine. Osman's successor Orhan made Bursa his capital, and in March 1354 the Ottomans took Gallipoli. Nicomedia, the last Byzantine outpost in the region, fell only in 1337.",
     references: [
       {
         title: 'Osman I',
@@ -10956,7 +10956,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ottoman empire grew from a principality in northwestern Anatolia founded about 1299 by Osman I, and by the middle of the fourteenth century it had spread into the Balkans. In 1453 Mehmed II conquered Constantinople; the sultans from Selim I on claimed to be caliphs, and under Suleiman the Magnificent the empire became a power of the first rank. By the middle of the nineteenth century it was called the sick man of Europe. It was defeated in the First World War, and the sultanate ended in 1922.',
+      'The Ottoman empire grew from a principality in northwestern Anatolia founded about 1299 by Osman I, and by the middle of the fourteenth century it had spread into the Balkans. In 1453 Mehmed II conquered Constantinople; the sultans from Selim I on claimed to be caliphs, and under Suleiman the Magnificent the empire became a power of the first rank. Suleiman took Belgrade in 1521, won the battle of Mohács in 1526 and conquered the south and middle of Hungary. By the late eighteenth century it had lost several wars with Russia. By the middle of the nineteenth century it was called the sick man of Europe. It was defeated in the First World War, and the sultanate ended in 1922.',
     references: [
       {
         title: 'Ottoman Empire',
@@ -11058,7 +11058,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Orhan succeeded Osman in 1323 or 1324; John VI Cantacuzene, who married his daughter Theodora to him and used Ottoman warriors in the Byzantine civil war, recognized him in 1346 as the most powerful sovereign of the Turks. Bayezid I, called the Thunderbolt, was sultan from 1389 to 1402, conquered Bulgaria by 1395 and laid siege to Constantinople in 1394. Timur defeated and captured him at Ankara in 1402.',
+      'Orhan succeeded Osman in 1323 or 1324; John VI Cantacuzene, who married his daughter Theodora to him and used Ottoman warriors in the Byzantine civil war, recognized him in 1346 as the most powerful sovereign of the Turks. Bursa, Nicomedia and Nicaea became the strongholds of his power. Bayezid I, called the Thunderbolt, was sultan from 1389 to 1402, conquered Bulgaria by 1395 and laid siege to Constantinople in 1394. He beat the crusaders at Nicopolis in 1396. Timur defeated and captured him at Ankara in 1402.',
     references: [
       {
         title: 'Orhan',
@@ -11319,7 +11319,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'John Wycliffe, a professor of theology at Oxford, attacked the abuses and wealth of the church and then the doctrine of transubstantiation. The Bible in English that bears his name seems to have been finished before 1384, with later versions by his assistant John Purvey. He died on 31 December 1384; the Council of Constance declared him a heretic in 1415, and his body was dug up and burned and the ashes thrown into the river Swift.',
+      'John Wycliffe, a professor of theology at Oxford, attacked the abuses and wealth of the church and then the doctrine of transubstantiation. The Bible in English that bears his name seems to have been finished before 1384, with later versions by his assistant John Purvey. He died on 31 December 1384; the Council of Constance declared him a heretic in 1415, and his body was exhumed and burned and the ashes thrown into the river Swift. The order for this was carried out in 1428.',
     references: [
       {
         title: 'John Wycliffe',
@@ -11363,7 +11363,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Murad I was sultan of the Ottoman empire from 1362 to 1389. He conquered Adrianople in the 1360s and made it the capital, brought the greater part of the Balkans under his rule, and made the Serbian princes, the emperor of Bulgaria and the Byzantine emperor pay him tribute. Janissaries held the center of his army. In the battle of Kosovo, on 15 June 1389, he fought the Serbian prince Lazar; he died that day, and his son Bayezid was with him in command.',
+      'Murad I was sultan of the Ottoman empire from 1362 to 1389. He conquered Adrianople in the 1360s and made it the capital, brought the greater part of the Balkans under his rule, and made the Serbian princes, the emperor of Bulgaria and the Byzantine emperor pay him tribute. Janissaries held the center of his army. At Kosovo on 15 June 1389, the day of his death, he fought the Serbian prince Lazar, and his son Bayezid was with him in command.',
     references: [
       {
         title: 'Murad I',
@@ -11446,7 +11446,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ottomans took Adrianople in the reign of Murad I, and it was the seat of their power until 1453, when Mehmed II moved the capital to Constantinople. In 378 the Goths had dealt Rome a crushing defeat there and killed the emperor Valens. Russian troops held it for a short time in 1829 and again in 1878.',
+      'The Ottomans took Adrianople in the reign of Murad I, and it was the seat of their power until 1453, when Mehmed II moved the capital to Constantinople. In 378 the Goths had dealt Rome a crushing defeat there and killed the emperor Valens. Russian troops held it for a short time in 1829 and again in 1878. It was the second capital city of the Ottomans from the 1360s to 1453.',
     references: [
       {
         title: 'Edirne',
@@ -11510,7 +11510,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'John Huss, rector of the university of Prague, defended propositions of Wycliffe and disputed in public against the sale of indulgences. The Council of Constance convicted him of heresy, and he was burned at the stake on 6 July 1415; his friend Jerome of Prague was burned there on 30 May 1416. The Hussite community came to include most of the Czech people of Bohemia.',
+      "John Huss, rector of the university of Prague, defended propositions of Wycliffe and disputed in public against the sale of indulgences. He had gone to Constance on Sigismund's promise of safe conduct. The Council of Constance convicted him of heresy, and he was burned at the stake on 6 July 1415; his friend Jerome of Prague was burned there on 30 May 1416. The Hussite community came to include most of the Czech people of Bohemia.",
     references: [
       {
         title: 'Jan Hus',
@@ -11552,7 +11552,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 1395 King Sigismund of Hungary was told that a request to the king of France for a crusade would be accepted. On 25 September 1396 an Ottoman force routed the crusaders at Nicopolis on the Danube and broke their siege of the fortress; Sigismund had proposed that the French lead the attack and the Hungarians follow in support. It was one of the last great crusades of the Middle Ages, and the Turkish victory discouraged new European coalitions.',
+      'In 1395 King Sigismund of Hungary was told that a request to the king of France for a crusade would be accepted. Burgundians under John the Fearless, Frenchmen under Boucicault and Hungarians under Sigismund himself made up the crusade. On 25 September 1396 an Ottoman force routed the crusaders at Nicopolis on the Danube and broke their siege of the fortress; Sigismund had proposed that the French lead the attack and the Hungarians follow in support. It was one of the last great crusades of the Middle Ages, and the Turkish victory discouraged new European coalitions.',
     references: [
       {
         title: 'Battle of Nicopolis',
@@ -11591,7 +11591,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Council of Constance sat from 1414 to 1418, when the church had three popes instead of one. It ended the schism by deposing the claimants or taking their resignations and by electing Martin V in November 1417. It condemned John Wycliffe, and John Huss and Jerome of Prague were found guilty of heresy and handed to the secular court.',
+      'The Council of Constance sat from 1414 to 1418, when the church had three popes instead of one. Since 1378 there had been rival popes, one at Rome and one at Avignon. It ended the schism by deposing the claimants or taking their resignations and by electing Martin V in November 1417. It condemned John Wycliffe, and John Huss and Jerome of Prague were found guilty of heresy and handed to the secular court.',
     references: [
       {
         title: 'Council of Constance',
@@ -11688,7 +11688,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Murad II was sultan of the Ottoman empire from 1421 to 1444 and again from 1446 to 1451. He besieged Constantinople in 1422, took Thessalonica, and in 1444 won the battle of Varna against John Hunyadi. On 10 December 1446 he broke the Hexamilion, the wall across the Isthmus of Corinth, and in October 1448 he defeated Hunyadi's crusader army at Kosovo.",
+      "Murad II was sultan of the Ottoman empire from 1421 to 1444 and again from 1446 to 1451. He besieged Constantinople in 1422, took Thessalonica in 1430, and in 1444 won the battle of Varna against John Hunyadi. On 10 December 1446 he broke the Hexamilion, the wall across the Isthmus of Corinth, and in October 1448 he defeated Hunyadi's crusader army at Kosovo.",
     references: [
       {
         title: 'Murad II',
@@ -12060,7 +12060,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Christopher Columbus, an explorer from the Republic of Genoa born in 1451, made four voyages across the Atlantic in the name of the Catholic Monarchs of Spain. He came upon land in October 1492, and in three further voyages reached the Lesser Antilles in 1493, Trinidad and South America in 1498 and Central America in 1502. He died at Valladolid on 20 May 1506.',
+      'Christopher Columbus, an explorer from the Republic of Genoa born in 1451, made four voyages across the Atlantic in the name of the Catholic Monarchs of Spain. King Ferdinand and Queen Isabella of Spain backed his voyage; he hoped to find a western way to the East Indies. He came upon land in October 1492, and in three further voyages reached the Lesser Antilles in 1493, Trinidad and South America in 1498 and Central America in 1502. He died at Valladolid on 20 May 1506.',
     references: [
       {
         title: 'Christopher Columbus',
@@ -12124,7 +12124,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'An indulgence is, in the teaching of the Catholic Church, a way to lessen the punishment for sins that have been forgiven. The earliest record of a full one is that of Pope Urban II in 1095, for crusaders who had confessed their sins. Professional pardoners, sent to collect alms, sold them without restraint. In 1567 Pope Pius V forbade tying them to any payment, even to the giving of alms.',
+      'An indulgence is, in the teaching of the Catholic Church, a way to lessen the punishment for sins that have been forgiven. The earliest record of a full one is that of Pope Urban II in 1095, for crusaders who had confessed their sins. Professional pardoners, sent to collect alms, practised their sale without restraint. In 1567 Pope Pius V forbade tying them to any payment, even to the giving of alms.',
     references: [
       {
         title: 'Indulgence',
@@ -12158,7 +12158,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Girolamo Savonarola was a Dominican friar who preached in Florence, and after the Medici were overthrown in 1494 he became the leader of the city and set up a democratic republic. Pope Alexander VI excommunicated him in June 1497, and on 23 May 1498 he was hanged and burned after torture, on a charge of heresy. Martin Luther and other early Protestants saw in him a forerunner of the Reformation.',
+      'Girolamo Savonarola was a Dominican friar who preached in Florence, and after the Medici were overthrown in 1494 he became the leader of the city and set up a democratic republic. From 1490 he preached there against the abuses of the government. Pope Alexander VI excommunicated him in June 1497, and on 23 May 1498 he was hanged and burned after torture, on a charge of heresy. Martin Luther and other early Protestants saw in him a forerunner of the Reformation.',
     references: [
       {
         title: 'Girolamo Savonarola',
@@ -12567,7 +12567,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "By early 1452 Sultan Mehmed II had work begun on a fortress several miles north of Constantinople, on the European shore of the Bosphorus. He began the siege of the city on 6 April 1453; its defenders, the Genoese captain Giovanni Giustiniani Longo among them, came to something under 8,000 men for twelve miles of wall. The Turks took their fleet overland into the Golden Horn, and on 29 May the city fell and the emperor Constantine XI died. Mehmed's vizier Halil Pasha had built a large tower of the new fortress. When the sultan entered the city he rode to the Hagia Sophia and ordered it protected; the fall in effect ended the Roman empire, which had lasted nearly 1,500 years.",
+      "By early 1452 Sultan Mehmed II had work begun on a fortress several miles north of Constantinople, on the European shore of the Bosphorus. He began the siege of the city on 6 April 1453; its defenders, the Genoese captain Giovanni Giustiniani Longo among them, came to something under 8,000 men for twelve miles of wall. Galata, across the Golden Horn, was a colony of the Genoese. The Turks took their fleet overland into the Golden Horn, and on 29 May the city fell and the emperor Constantine XI died. Mehmed's vizier Halil Pasha had built a large tower of the new fortress. When the sultan entered the city he rode to the Hagia Sophia and ordered it protected; the fall in effect ended the Roman empire, which had lasted nearly 1,500 years.",
     references: [
       {
         title: 'Fall of Constantinople',
@@ -12819,7 +12819,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Huldrych Zwingli became people's priest of the Grossmünster in Zurich in 1519, preached reform of the church there and led the Reformation in Switzerland. He and Luther famously disagreed over the Lord's Supper. He died in 1531 in battle at Kappel, in the war between the reforming and the Catholic cantons.",
+      "Huldrych Zwingli became people's priest of the Grossmünster in Zurich in 1519, preached reform of the church there and led the Reformation in Switzerland. In 1525 he put a new communion service in place of the Mass. He and Luther famously disagreed over the Lord's Supper. He came to the talks with Luther on 28 September 1529. He died in 1531 in battle at Kappel, in the war between the reforming and the Catholic cantons.",
     references: [
       {
         title: 'Huldrych Zwingli',
@@ -12864,7 +12864,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Rodrigo Borgia was elected Pope Alexander VI in 1492; an uncle, Pope Calixtus III, had made him a cardinal. He had four children by Vannozza dei Cattenei, among them Cesare and Lucrezia, amassed enormous wealth and lived as a Renaissance prince. The friar Savonarola condemned the evils of the papal court and called for him to be deposed, until his own downfall in 1498. He and Cesare fell ill with fever in August 1503, a few days after they had dined with a cardinal, and he died on 18 August; his death has been put down to malaria. He has been called corrupt, worldly and ambitious, and his neglect of the church is held to have helped the Reformation to grow.',
+      'Rodrigo Borgia was elected Pope Alexander VI in 1492; an uncle, Pope Calixtus III, had made him a cardinal. He had four children by Vannozza dei Cattenei, among them Cesare and Lucrezia, amassed enormous wealth and lived as a Renaissance prince. Cesare brought the north of Italy under his hand by siege and murder, and conquered the duchies of Romagna, Umbria and Emilia. The friar Savonarola, who held power in Florence from 1494, condemned the evils of the papal court and called for him to be deposed, until his own downfall in 1498. He and Cesare fell ill with fever in August 1503, a few days after they had dined with a cardinal, and he died on 18 August; his death has been put down to malaria. He has been called corrupt, worldly and ambitious, and his neglect of the church is held to have helped the Reformation to grow.',
     references: [
       {
         title: 'Pope Alexander VI',
@@ -12914,7 +12914,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Christopher Columbus, sailing from Spain, made landfall in the Western Hemisphere on 12 October 1492. Hernán Cortés led the conquest of the Aztec empire and Francisco Pizarro that of the Inca in Peru, and Hernando de Soto explored the southeast of North America from 1539 to 1542. Disease and overwork soon decimated the native peoples.',
+      'Christopher Columbus, sailing from Spain, made landfall in the Western Hemisphere on 12 October 1492. Hernán Cortés led the conquest of the Aztec empire and Francisco Pizarro that of the Inca in Peru, and Hernando de Soto explored the southeast of North America from 1539 to 1542. The conquest of the Aztec empire under Cortés took from 1519 to 1521. Disease and overwork soon decimated the native peoples. The conquest of the Inca empire began in 1532.',
     references: [
       {
         title: 'Christopher Columbus',
@@ -13020,7 +13020,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Philipp Melanchthon, a professor at Wittenberg, was a close colleague and friend of Martin Luther and the first systematic theologian of the Reformation. The Augsburg Confession, written for the diet that Charles V had called in 1530, was mainly his work. Its irenic tone did not fully please Luther; later he drew up a fuller confession on the points in dispute with Rome.',
+      'Philipp Melanchthon, a professor at Wittenberg, was a close colleague and friend of Martin Luther and the first systematic theologian of the Reformation. He came there in 1518 as professor of Greek, at 21, when Luther asked for him. The Augsburg Confession, written for the diet that Charles V had called in 1530, was mainly his work. The confession was handed to the emperor on 25 June 1530. Its irenic tone did not fully please Luther; later he drew up a fuller confession on the points in dispute with Rome.',
     references: [
       {
         title: 'Philip Melanchthon',
@@ -13070,7 +13070,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Henry VIII, king of England from 1509 to 1547, asked in 1527 for an annulment of his marriage to Catherine of Aragon, which Pope Clement VII refused, and broke with Rome. In 1534 Parliament recognized him as head of the church in England, and he dissolved the monasteries and seized their wealth. In his own mind he remained a traditional Catholic, though his chief supporters in the break with Rome were Protestants.',
+      'Henry VIII, king of England from 1509 to 1547, asked in 1527 for an annulment of his marriage to Catherine of Aragon, which Pope Clement VII refused, and broke with Rome. In 1534 Parliament recognized the king as head of the church in England. In his own mind he remained a traditional Catholic, though his chief supporters in the break with Rome were Protestants. In 1538 his minister Thomas Cromwell made war on what the government called the idolatry of the old religion.',
     references: [
       {
         title: 'Henry VIII',
@@ -13142,7 +13142,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'John Calvin was a French lawyer and theologian, trained as a humanist. When Protestants met with violence in France he fled to Basel, where he published the first edition of his Institutes of the Christian Religion in 1536. He was a minister in Strasbourg from 1538 to 1541, and pastor and reformer in Geneva until his death on 27 May 1564. He set up an academy there to train students for the ministry, and many Reformed churches look to him as the chief teacher of what they believe.',
+      'John Calvin was a French lawyer and theologian, trained as a humanist. When Protestants met with violence in France he fled to Basel, where he published the first edition of his Institutes of the Christian Religion in 1536. The church he served at Strasbourg was one of French refugees; he had been driven out of Geneva. He was a minister in Strasbourg from 1538 to 1541, and pastor and reformer in Geneva until his death on 27 May 1564. He set up an academy there to train students for the ministry, and many Reformed churches look to him as the chief teacher of what they believe.',
     references: [
       {
         title: 'John Calvin',
@@ -13286,7 +13286,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'John Knox was a Scottish minister and theologian who spent time in exile, when he served Edward VI of England as a royal chaplain. He came back to Scotland in 1559 and was a leader of its Reformation; he preached at St Giles against what the queen, Mary, did, and she summoned him. He was minister of the High Kirk of Edinburgh from 1560 to 1572, and died on 24 November 1572.',
+      'John Knox was a Scottish minister and theologian who spent time in exile, when he served Edward VI of England as a royal chaplain. He had been taken prisoner with the Protestant nobles and made to row in the French galleys, and had been a minister at Geneva. He came back to Scotland in 1559 and was a leader of its Reformation; he preached at St Giles against what the queen, Mary, did, and she summoned him. He was minister of the High Kirk of Edinburgh from 1560 to 1572, and died on 24 November 1572.',
     references: [
       {
         title: 'John Knox',

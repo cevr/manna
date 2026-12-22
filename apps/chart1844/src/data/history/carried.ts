@@ -129,3 +129,52 @@ export const copied = (
     .filter((run) => heard.some((span) => span.includes(' ' + run + ' ')))
     .slice(0, 1);
 };
+
+const LIGHT = new Set(
+  'the a an and or but nor of in on at by from to for with under after before since during between through within without upon when while where as if that this these those it he they we his her its their our who which whom whose what how is are was were be been being did does do had has have having then there here so though not no never again until till also all other more most only against about over into out up down off back soon later than them him himself itself themselves one two both each any some many much very still even made make making said say called call became become came come went go took take gave give put set held hold left kept keep got get let first'.split(
+    ' ',
+  ),
+);
+
+const DOING =
+  /\b(?:was|were|is|are|had|has|have|did|made|came|went|took|gave|put|set|held|left|kept|won|lost|fell|began|led|fought|beat|broke|sent|brought|built|wrote|told|ran|became|drove|died|rose|grew|laid|bore|bought|sold|met|stood|found|thought|threw|fled|spread|could|would|\p{L}+ed)\b/u;
+
+const CLAUSES =
+  /[;:]|,(?!\d{3})| (?=(?:and|but|which|who|when|where|while|because|until|after|before|though) )/;
+
+const weighty = (text: string) =>
+  [...folded(text).matchAll(/\p{L}{3,}|\d+/gu)]
+    .map(([word]) => word.toLowerCase())
+    .filter((word) => !LIGHT.has(word))
+    .map((word) => word.replace(/(?<=\p{L}{3})(?:ings?|ed|ions?|es|e|s|y|ies)$/u, '').slice(0, 5));
+
+/**
+ * The clauses of a sentence that hold a verb and share no word of weight with any span: a sentence reworded or
+ * lengthened in common words has one, though every name and year in it still stands. Words are matched by their first
+ * letters without their endings, so ruled and ruling are one.
+ */
+export const strayClauses = (
+  sentence: string,
+  spans: ReadonlyArray<string>,
+): ReadonlyArray<string> => {
+  const heard = new Set(spans.flatMap(weighty));
+  return sentence
+    .split(CLAUSES)
+    .map((clause) => clause.trim())
+    .filter((clause) => {
+      const words = weighty(clause);
+      return DOING.test(clause) && words.length > 0 && !words.some((word) => heard.has(word));
+    });
+};
+
+const YEAR =
+  /(?<![\d,.])(\d{3,4})(?=s?(?![\p{L}\d]|,\d{3}))|(?<![\d,.])(\d{1,2})(?=s? BC)|(?<=\bAD |\b[Ii]n |\b[Uu]ntil |\b[Ss]ince )(\d{2})(?!\d|,\d| \p{L})/gu;
+
+/** The years a context gives, a decade by its first year: a figure of three or four digits, or a shorter one the text marks as a year. */
+export const yearsIn = (text: string): ReadonlyArray<string> => [
+  ...new Set([...text.matchAll(YEAR)].map(([year]) => year)),
+];
+
+/** Whether a year stands in a text, as itself or as the decade it opens. */
+export const givesYear = (text: string, year: string): boolean =>
+  stands(text, year) || stands(text, year + 's');
