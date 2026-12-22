@@ -5006,6 +5006,11 @@
         "!{scripts,vite}/**/*.test.*"
       ]
     },
+    "test:ledger": {
+      "dependsOn": ["^transit"],
+      "outputs": [],
+      "inputs": ["$TURBO_ROOT$/tsconfig.json", "package.json", "tools/**"]
+    },
     "test:clock": {
       "dependsOn": ["^transit"],
       "outputs": [],
@@ -5259,7 +5264,8 @@
         "test:home-pixels",
         "test:clock-reads",
         "test:handbook-build",
-        "test:mirror"
+        "test:mirror",
+        "test:ledger"
       ]
     }
   }

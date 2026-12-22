@@ -342,6 +342,7 @@
       "dependencies": {
         "@effect/platform-bun": "catalog:",
         "effect": "catalog:",
+        "oxc-parser": "0.159.0",
       },
       "devDependencies": {
         "effect-bun-test": "catalog:",

@@ -13,7 +13,8 @@
     "./result": "./src/result.ts",
     "./screen": "./src/screen.ts",
     "./tools": "./src/tools.ts",
-    "./journey": "./src/journey.ts"
+    "./journey": "./src/journey.ts",
+    "./ledger": "./src/ledger.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
@@ -24,7 +25,8 @@
   },
   "dependencies": {
     "@effect/platform-bun": "catalog:",
-    "effect": "catalog:"
+    "effect": "catalog:",
+    "oxc-parser": "0.159.0"
   },
   "devDependencies": {
     "effect-bun-test": "catalog:"
