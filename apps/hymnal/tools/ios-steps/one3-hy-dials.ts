@@ -532,6 +532,27 @@ const withoutCapsule = (
   };
 };
 
+/** How far a channel sum must differ from the shut frame to be a change, as `film.ts` counts one. */
+const CHANGED = 30;
+
+/** A frame whose changes from the shut one narrower than a point read as the shut frame: the recorder draws single pixels otherwise than in its first frame, before any panel, and one of them beyond a springing panel's edge reads as a panel that wide. The panel draws nothing narrower than a point. */
+const withoutSpecks = (frame: Bitmap, shut: Bitmap, scale: number): Bitmap => {
+  const changed = (x: number, y: number) =>
+    x >= 0 &&
+    x < frame.width &&
+    frame.at(x, y).reduce((far, v, i) => far + Math.abs(v - (shut.at(x, y)[i] ?? 0)), 0) > CHANGED;
+  const wide = (x: number, y: number) => {
+    let run = 1;
+    for (let left = x - 1; run < scale && changed(left, y); left--) run++;
+    for (let right = x + 1; run < scale && changed(right, y); right++) run++;
+    return run >= scale;
+  };
+  return {
+    ...frame,
+    at: (x, y) => (changed(x, y) && !wide(x, y) ? shut : frame).at(x, y),
+  };
+};
+
 /** The panel's open and close, filmed with Reduce Motion as it stands, read by `app-one3/dials/film.ts`: its width on the frames it is seen in (half solid where drawn), its fade (the frames between 5 and 95 % solid), its rows' stagger (the frames between each row's name a quarter seen). */
 async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
   const ns = await r.all();
@@ -551,7 +572,8 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
   const shown = openFrames.at(-1) ?? closeFrames[0];
   const read = (frames: Bitmap[]) => {
     if (!shut || !shown) return [];
-    const clear = (f: Bitmap) => withoutCapsule(f, shut, capsule, top, scale);
+    const clear = (f: Bitmap) =>
+      withoutSpecks(withoutCapsule(f, shut, capsule, top, scale), shut, scale);
     return readFilm(frames.map(clear), shut, clear(shown), line * scale);
   };
   const opening = read(openFrames);

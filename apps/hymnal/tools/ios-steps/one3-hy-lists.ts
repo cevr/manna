@@ -716,13 +716,28 @@ async function deepList(kit: Kit) {
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
   await pan(200, 700, -500, 250);
-  await Bun.sleep(1200);
   /** The row at the list's very top running on under the middle of the pinned topic's band, if a row, not a heading, is there: its topic is the one pinned. */
   const beneath = (nodes: Array<Node>) =>
     rows(nodes).find(
       (n) => (n.rect?.y ?? 0) <= start + 1 && (n.rect?.y ?? 0) + (n.rect?.height ?? 0) > start + 18,
     );
-  all = await raw();
+  /** The tree once the list has coasted to rest, its hymns where they stood in the tree before: a tree read while it coasts is of another place than the picture after it. Empty when it never rests in 10 s, which fails the check. */
+  const atRest = async () => {
+    const places = (nodes: Array<Node>) =>
+      rows(nodes)
+        .map((n) => `${n.label}@${n.rect?.y}`)
+        .join();
+    const until = Date.now() + 10_000;
+    let before = await raw();
+    while (Date.now() < until) {
+      await Bun.sleep(300);
+      const now = await raw();
+      if (places(now) === places(before)) return now;
+      before = now;
+    }
+    return [];
+  };
+  all = await atRest();
   const topics = new Set(sections.map((h) => h.topic));
   /** A band mid-push (the next topic's heading taking the pinned one's place) reads no whole topic: the list moves on a little. */
   const settled = async () => {
@@ -740,8 +755,7 @@ async function deepList(kit: Kit) {
   };
   for (let tries = 0; tries < 3 && !(await settled()); tries++) {
     await pan(200, 700, -150, 250);
-    await Bun.sleep(900);
-    all = await raw();
+    all = await atRest();
   }
   const deep = await shot('deep');
   const under = beneath(all);
