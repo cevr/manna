@@ -135,7 +135,7 @@ type Known = {
   readonly names: ReadonlyArray<string>;
   readonly fathers: ReadonlyArray<string>;
   readonly of: string;
-  readonly marks: RegExp;
+  readonly marks: string;
 };
 /** What a king of the table is known by: his names, his father's, his kingdom, and the words that say one of the last three of him. */
 const known: ReadonlyMap<string, Known> = new Map(
@@ -181,7 +181,7 @@ const known: ReadonlyMap<string, Known> = new Map(
           names,
           fathers: fathersOf(reign, everyName),
           of,
-          marks: new RegExp(`(?<![A-Za-z])(?:${forms.join('|')})(?![A-Za-z])`, 'u'),
+          marks: `(?<![A-Za-z])(?:${forms.join('|')})(?![A-Za-z])`,
         },
       ] as const;
     }),
@@ -189,9 +189,11 @@ const known: ReadonlyMap<string, Known> = new Map(
 
 /** Whether the words by which a verse names a king say who he is: his father, his kingdom, or the son who reigned after him. */
 export const saysWho = (named: string, reign: string): boolean => saying(reign)(named);
-const saying = once((reign: string) =>
-  once((named: string) => known.get(reign)?.marks.test(named) ?? false),
-);
+/** The words that say who a king is, as an expression made for the kings that are asked after. */
+const saying = once((reign: string) => {
+  const marks = new RegExp(known.get(reign)?.marks ?? '(?!)', 'u');
+  return once((named: string) => marks.test(named));
+});
 
 /** The kind of a reign by its id. */
 export const kindOf = (id: string): string => reignById.get(id)?.kind ?? 'no such reign';

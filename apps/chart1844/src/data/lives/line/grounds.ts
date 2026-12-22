@@ -155,8 +155,9 @@ const RULERS: ReadonlySet<string> = new Set(
 const GOVERNED =
   /(?<![A-Za-z])(?:[Uu]nto|[Tt]o|against|with|[Ff]rom|of|[Ii]n|[Bb]y|[Aa]t|over|upon|before|[Aa]fter) (?:the |all |king |land of |house of |children of |city of |son of )*[A-Z][A-Za-z]+/g;
 const NAME = /[A-Z][A-Za-z]+/g;
-const rulersIn = (words: string) =>
-  [...words.matchAll(NAME)].filter((match) => RULERS.has(match[0]));
+const rulersIn = once((words: string) =>
+  [...words.matchAll(NAME)].filter((match) => RULERS.has(match[0])),
+);
 const PEOPLES = /^(?:Philistines|Ammon|Midian|Moab)$/;
 const SON = /,? (?:the )?(?:son|sons) of [A-Z][A-Za-z]+| [A-Z][A-Za-z]+'s son/g;
 /** The words that join a clause to the one before it, where it is told of another subject. */
@@ -224,12 +225,11 @@ export const alikeOf = (ours: string, theirs: string) => `${ours} = ${theirs}`;
 /** The words of the verse that a row the clause names puts for ours. */
 const heldFor = (word: string, held: Held) =>
   (wordsFor.get(word) ?? []).filter((theirs) => held.has(alikeOf(word, theirs)));
-const phrasesHeld = new Map<string, typeof phrases>();
+const phrasesStanding = once((ours: string) => phrases.filter((each) => has(ours, each.ours)));
 /** The phrases the clause names that stand in our words, each with the words of the verse it was read for. */
 const phrasesIn = (ours: string, held: Held) => {
-  const made = phrasesHeld.get(ours) ?? phrases.filter((each) => has(ours, each.ours));
-  phrasesHeld.set(ours, made);
-  return made
+  if (held.size === 0) return [];
+  return phrasesStanding(ours)
     .map((each) => ({
       ours: each.ours,
       theirs: each.theirs.filter((theirs) => held.has(alikeOf(each.ours, theirs))),
