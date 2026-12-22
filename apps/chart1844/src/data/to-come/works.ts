@@ -270,6 +270,15 @@ export const toComeWorks: ReadonlyArray<Work> = [
       'Title page: "BY ELD. J. H. WAGGONER", second edition, Battle Creek, 1872 (1476.4 to 1476.7).',
   },
   {
+    id: 'vegw',
+    code: 'VEGW',
+    bookId: 1420,
+    title: 'The Visions of Mrs. E. G. White',
+    author: 'Uriah Smith',
+    voice: 'PIONEER',
+    yearBasis: 'No imprint in the corpus copy; its title page reads "By U. SMITH" (1420.5).',
+  },
+  {
     id: 'sm-1',
     code: '1SM',
     bookId: 98,

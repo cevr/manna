@@ -18,6 +18,7 @@ export const investigativeJudgment: ToComeEvent = {
   title: 'The investigative judgment in the most holy place',
   order: 1,
   names: [
+    'Christ ministers in the most holy place',
     'the decision of the investigative judgment',
     'the investigative judgment began',
     'the only cases considered',
@@ -220,6 +221,7 @@ export const sealing: ToComeEvent = {
   title: 'The sealing of the servants of God',
   order: 4,
   names: [
+    'the sealing time',
     'the living righteous will receive the seal of God',
     'the servants of God are sealed',
     'sealed must now stand wholly by faith',
@@ -479,6 +481,25 @@ export const sealing: ToComeEvent = {
         first: 'he leaves that station',
         carries: 'when',
         second: 'the saints will be sealed',
+      },
+    },
+    {
+      relation: 'during',
+      event: 'investigative-judgment',
+      by: SMITH,
+      note: 'Smith, on Ellen White’s words that the sealing time is very short: it synchronizes exactly with the period during which Christ ministers in the most holy place.',
+      quotes: [
+        cite(
+          'vegw',
+          'VEGW 40.1',
+          SMITH,
+          'When is the sealing time? It synchronizes exactly with the period during which Christ ministers in the most holy place.',
+        ),
+      ],
+      reading: {
+        first: 'the sealing time',
+        carries: 'synchronizes exactly with the period during which',
+        second: 'Christ ministers in the most holy place',
       },
     },
     {

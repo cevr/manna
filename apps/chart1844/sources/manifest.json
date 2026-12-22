@@ -576,6 +576,15 @@
     "paragraphs": 2
   },
   {
+    "file": "corpus/vegw.txt",
+    "work": "vegw",
+    "title": "The Visions of Mrs. E. G. White",
+    "url": "https://egwwritings.org/read?panels=p1420",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
     "file": "corpus/sm-1.txt",
     "work": "sm-1",
     "title": "Selected Messages, Book 1",
