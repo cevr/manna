@@ -27,9 +27,11 @@ const FATHER = new Map([['reign-zedekiah', 'Josiah']]);
 export const once = <K, A>(read: (key: K) => A): ((key: K) => A) => {
   const made = new Map<K, { readonly value: A }>();
   return (key) => {
-    const found = made.get(key) ?? { value: read(key) };
-    made.set(key, found);
-    return found.value;
+    const found = made.get(key);
+    if (found) return found.value;
+    const value = read(key);
+    made.set(key, { value });
+    return value;
   };
 };
 
@@ -50,13 +52,12 @@ const everyName = once((reign: Reign): ReadonlyArray<string> => [
 ]);
 
 /** The other reigns whose king shares one of a king's names. */
-export const namesakes = once((reign: Reign): ReadonlyArray<Reign> =>
-  all.filter(
-    (other) =>
-      other.id !== reign.id &&
-      namesOfReign(other).some((name) => namesOfReign(reign).includes(name)),
-  ),
-);
+export const namesakes = once((reign: Reign): ReadonlyArray<Reign> => {
+  const names = namesOfReign(reign);
+  return all.filter(
+    (other) => other.id !== reign.id && namesOfReign(other).some((name) => names.includes(name)),
+  );
+});
 
 /** The kings the table of verses speaks of, who share a name or have two. */
 export const tabled: ReadonlySet<string> = new Set(
@@ -187,8 +188,10 @@ const known: ReadonlyMap<string, Known> = new Map(
 );
 
 /** Whether the words by which a verse names a king say who he is: his father, his kingdom, or the son who reigned after him. */
-export const saysWho = (named: string, reign: string): boolean =>
-  known.get(reign)?.marks.test(named) ?? false;
+export const saysWho = (named: string, reign: string): boolean => saying(reign)(named);
+const saying = once((reign: string) =>
+  once((named: string) => known.get(reign)?.marks.test(named) ?? false),
+);
 
 /** The kind of a reign by its id. */
 export const kindOf = (id: string): string => reignById.get(id)?.kind ?? 'no such reign';

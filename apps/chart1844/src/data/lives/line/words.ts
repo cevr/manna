@@ -1,4 +1,7 @@
-/** Each way a sentence of ours may put a word of the King James text: the forms of one word, or a plain word for it. A word in no row stands only for itself. */
+/**
+ * Each way a sentence of ours may put a word of the King James text: the forms of one word, or a plain word for it. A row
+ * holds only in the clauses of grounds.json that name it (`alike`); a word in no row stands only for itself.
+ */
 const alike: ReadonlyArray<ReadonlyArray<string>> = [
   ['slays', 'slew'],
   ['slain', 'slew'],
@@ -16,14 +19,14 @@ const alike: ReadonlyArray<ReadonlyArray<string>> = [
   ['anoints', 'anointed'],
   ['prophesies', 'prophesied'],
   ['tells', 'told', 'said'],
-  ['speaks', 'speak', 'said', 'spake'],
+  ['speaks', 'said', 'spake'],
   ['says', 'said', 'saying'],
   ['spoken', 'spake'],
   ['comes', 'came', 'The burden of the word of the LORD to'],
   ['goes', 'went'],
   ['writes', 'written', 'book'],
   ['stands', 'stood'],
-  ['has', 'had', 'hast', 'hath'],
+  ['has', 'had', 'hast'],
   ['having', 'had'],
   ['sees', 'saw', 'see', 'vision'],
   ['restores', 'restored'],
@@ -37,7 +40,6 @@ const alike: ReadonlyArray<ReadonlyArray<string>> = [
   ['oppress', 'oppressed'],
   ['calls', 'called'],
   ['takes', 'took'],
-  ['take', 'took'],
   ['pass', 'passed'],
   ['arises', 'arose'],
   ['dies', 'died'],
@@ -51,26 +53,20 @@ const alike: ReadonlyArray<ReadonlyArray<string>> = [
   ['removes', 'removed'],
   ['trusts', 'trusted'],
   ['carries', 'carried'],
-  ['escape', 'escaped'],
   ['prevails', 'prevailed'],
   ['falls', 'fell'],
   ['burns', 'burnt'],
   ['gives', 'gave'],
   ['named', 'name'],
   ['may', 'might'],
-  ['to', 'unto', 'to'],
-  ['upon', 'upon', 'on'],
-  ['into', 'into', 'unto'],
-  ['with', 'with', 'and'],
-  ['who', 'who', 'which', 'thou', 'he', 'that'],
-  ['his', 'his', 'him', 'he', 'thine'],
-  ['himself', 'thyself'],
+  ['to', 'unto'],
+  ['with', 'and'],
 ];
 export const wordsFor: ReadonlyMap<string, ReadonlyArray<string>> = new Map(
   alike.map(([ours = '', ...theirs]) => [ours, theirs]),
 );
 
-/** Each phrase of ours that a phrase of the text carries, though not word by word. */
+/** Each phrase of ours that a phrase of the text carries, though not word by word. It holds, as a word's row does, only in the clauses that name it. */
 export const phrases: ReadonlyArray<{
   readonly ours: string;
   readonly theirs: ReadonlyArray<string>;
@@ -78,19 +74,17 @@ export const phrases: ReadonlyArray<{
   { ours: 'under the Philistines', theirs: ['into the hand of the Philistines'] },
   {
     ours: 'in the days of',
-    theirs: ['separated to the service', 'in the days of', 'as long as he sought'],
+    theirs: ['separated to the service'],
   },
   { ours: 'in Israel from the days of', theirs: ['began to reign over Israel'] },
   { ours: 'to those of', theirs: ['whereof he died'] },
   { ours: 'in his sickness', theirs: ['of his sickness'] },
-  { ours: 'by which', theirs: ['according to the word'] },
   { ours: 'from the war with Judah', theirs: ['slew in Judah'] },
   { ours: 'from the thirteenth year', theirs: ['in the thirteenth year'] },
   { ours: 'among those chosen', theirs: ['among these were'] },
   { ours: 'from Chushanrishathaim', theirs: ['prevailed against Chushanrishathaim'] },
   { ours: 'from Moab', theirs: ['Moab was subdued'] },
   { ours: 'against Sisera', theirs: ['deliver him into thine hand'] },
-  { ours: 'the son of David', theirs: ['David his father'] },
   { ours: 'after him', theirs: ['in his stead'] },
   { ours: 'at the word', theirs: ['said'] },
   { ours: 'at Megiddo', theirs: ['to Megiddo, and died there'] },
@@ -103,11 +97,9 @@ export const phrases: ReadonlyArray<{
     ours: 'there shall not be dew nor rain',
     theirs: ['there shall not be dew nor rain'],
   },
-  { ours: 'is not with Israel', theirs: ['is not with Israel'] },
   { ours: 'the carrying away of', theirs: ['the carrying away of'] },
   { ours: 'established to be', theirs: ['established to be'] },
   { ours: 'to defend Israel', theirs: ['to defend Israel'] },
-  { ours: 'carries him bound', theirs: ['bound him with fetters, and carried him'] },
   { ours: 'has visions against', theirs: ['the visions of Iddo the seer against'] },
   { ours: 'days', theirs: ['in the sixth year'] },
   { ours: 'is taken up', theirs: ['did work in the house'] },
@@ -174,6 +166,7 @@ export const bare: ReadonlySet<string> = new Set([
   'country',
   'daughter',
   'day',
+  'days',
   'death',
   'dew',
   'earthquake',
@@ -220,12 +213,14 @@ export const bare: ReadonlySet<string> = new Set([
   'named',
   'ninth',
   'nor',
+  'not',
   'old',
   'on',
   'or',
   'order',
   'other',
   'out',
+  'over',
   'own',
   'ox',
   'people',

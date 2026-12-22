@@ -12,14 +12,9 @@
           "words": "Shamgar the son of Anath",
           "who": "judge-shamgar"
         },
-        "does": {
-          "says": "slays",
-          "words": "slew"
-        },
-        "to": {
-          "says": "six hundred Philistines",
-          "words": "the Philistines six hundred men"
-        }
+        "does": { "says": "slays", "words": "slew" },
+        "to": { "says": "six hundred Philistines", "words": "the Philistines six hundred men" },
+        "alike": ["slays = slew"]
       },
       {
         "says": "delivers Israel",
@@ -29,22 +24,14 @@
           "says": "",
           "words": "he",
           "who": "judge-shamgar",
-          "known": {
-            "ref": "Judges 3:31",
-            "words": "Shamgar"
-          }
+          "known": { "ref": "Judges 3:31", "words": "Shamgar" }
         },
-        "does": {
-          "says": "delivers",
-          "words": "delivered"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "does": { "says": "delivers", "words": "delivered" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["delivers = delivered"]
       }
     ],
-    "digest": "4f041f6d44d624a8"
+    "digest": "e34dd7709de85848"
   },
   {
     "of": "judge-shamgar note",
@@ -54,20 +41,13 @@
         "says": "him after Ehud",
         "ref": "Judges 3:31",
         "words": "And after him was Shamgar the son of Anath, which slew of the Philistines six hundred men with an ox goad: and he also delivered Israel.",
-        "by": {
-          "says": "him",
-          "words": "Shamgar",
-          "who": "judge-shamgar"
-        },
+        "by": { "says": "him", "words": "Shamgar", "who": "judge-shamgar" },
         "beside": [
           {
             "says": "after Ehud",
             "words": "after him",
             "who": "reign-ehud",
-            "known": {
-              "ref": "Judges 3:15",
-              "words": "Ehud the son of Gera"
-            }
+            "known": { "ref": "Judges 3:15", "words": "Ehud the son of Gera" }
           }
         ]
       }
@@ -86,29 +66,17 @@
           "says": "Samson",
           "words": "he",
           "who": "judge-samson",
-          "known": {
-            "ref": "Judges 13:24",
-            "words": "Samson"
-          }
+          "known": { "ref": "Judges 13:24", "words": "Samson" }
         },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        },
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
         "beside": [
-          {
-            "says": "the Philistines",
-            "words": "the Philistines",
-            "who": "reign-philistines"
-          }
-        ]
+          { "says": "the Philistines", "words": "the Philistines", "who": "reign-philistines" }
+        ],
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "eba4c3093d155b3f"
+    "digest": "06934449adb6704a"
   },
   {
     "of": "judge-samson note",
@@ -122,10 +90,7 @@
           "says": "His",
           "words": "he",
           "who": "judge-samson",
-          "known": {
-            "ref": "Judges 13:24",
-            "words": "Samson"
-          }
+          "known": { "ref": "Judges 13:24", "words": "Samson" }
         }
       },
       {
@@ -138,10 +103,11 @@
             "words": "into the hand of the Philistines",
             "who": "reign-philistines"
           }
-        ]
+        ],
+        "alike": ["under the Philistines = into the hand of the Philistines"]
       }
     ],
-    "digest": "cf3a9f6cf221687e"
+    "digest": "223b8109ac4afa02"
   },
   {
     "of": "rival-ish-bosheth who",
@@ -156,31 +122,20 @@
           "words": "Ishbosheth Saul's son",
           "who": "rival-ish-bosheth"
         },
-        "does": {
-          "says": "reigns",
-          "words": "began to reign"
-        }
+        "does": { "says": "reigns", "words": "began to reign" },
+        "alike": ["reigns = reign"]
       },
       {
         "says": "while the house of Judah follows David",
         "ref": "2 Samuel 2:10",
         "words": "Ishbosheth Saul's son [was] forty years old when he began to reign over Israel, and reigned two years. But the house of Judah followed David.",
-        "by": {
-          "says": "the house of Judah",
-          "words": "the house of Judah"
-        },
-        "does": {
-          "says": "follows",
-          "words": "followed"
-        },
-        "to": {
-          "says": "David",
-          "words": "David",
-          "who": "reign-david"
-        }
+        "by": { "says": "the house of Judah", "words": "the house of Judah" },
+        "does": { "says": "follows", "words": "followed" },
+        "to": { "says": "David", "words": "David", "who": "reign-david" },
+        "alike": ["follows = followed"]
       }
     ],
-    "digest": "978cf5256dfe2509"
+    "digest": "26a4461cc5b8a853"
   },
   {
     "of": "rival-ish-bosheth note",
@@ -190,11 +145,7 @@
         "says": "His two years",
         "ref": "2 Samuel 2:10",
         "words": "Ishbosheth Saul's son [was] forty years old when he began to reign over Israel, and reigned two years. But the house of Judah followed David.",
-        "by": {
-          "says": "His",
-          "words": "Ishbosheth",
-          "who": "rival-ish-bosheth"
-        }
+        "by": { "says": "His", "words": "Ishbosheth", "who": "rival-ish-bosheth" }
       },
       {
         "says": "the seven years and six months of David in Hebron",
@@ -205,10 +156,7 @@
             "says": "of David",
             "words": "he",
             "who": "reign-david",
-            "known": {
-              "ref": "2 Samuel 5:4",
-              "words": "David"
-            }
+            "known": { "ref": "2 Samuel 5:4", "words": "David" }
           }
         ]
       }
@@ -223,40 +171,26 @@
         "says": "Half of the people follow Tibni the son of Ginath, to make him king",
         "ref": "1 Kings 16:21",
         "words": "Then were the people of Israel divided into two parts: half of the people followed Tibni the son of Ginath, to make him king; and half followed Omri.",
-        "by": {
-          "says": "Half of the people",
-          "words": "half of the people"
-        },
-        "does": {
-          "says": "follow",
-          "words": "followed"
-        },
+        "by": { "says": "Half of the people", "words": "half of the people" },
+        "does": { "says": "follow", "words": "followed" },
         "to": {
           "says": "Tibni the son of Ginath",
           "words": "Tibni the son of Ginath",
           "who": "rival-tibni"
-        }
+        },
+        "alike": ["follow = followed", "to make him king = to make him king"]
       },
       {
         "says": "half follow Omri",
         "ref": "1 Kings 16:21",
-        "words": "half followed Omri",
-        "by": {
-          "says": "half",
-          "words": "half"
-        },
-        "does": {
-          "says": "follow",
-          "words": "followed"
-        },
-        "to": {
-          "says": "Omri",
-          "words": "Omri",
-          "who": "reign-omri-of-israel"
-        }
+        "words": "and half followed Omri.",
+        "by": { "says": "half", "words": "half" },
+        "does": { "says": "follow", "words": "followed" },
+        "to": { "says": "Omri", "words": "Omri", "who": "reign-omri-of-israel" },
+        "alike": ["follow = followed"]
       }
     ],
-    "digest": "cd377742eb8326e4"
+    "digest": "bf00bede57d16372"
   },
   {
     "of": "prophet-nathan who",
@@ -265,53 +199,33 @@
       {
         "says": "Nathan the prophet is sent to David",
         "ref": "2 Samuel 12:1",
-        "words": "And the LORD sent Nathan unto David.",
-        "does": {
-          "says": "is sent",
-          "words": "sent"
-        },
+        "words": "And the LORD sent Nathan unto David",
+        "does": { "says": "is sent", "words": "sent" },
         "to": {
           "says": "Nathan the prophet",
           "words": "Nathan",
           "who": "prophet-nathan",
-          "known": {
-            "ref": "1 Kings 1:45",
-            "words": "Nathan the prophet"
-          }
+          "known": { "ref": "1 Kings 1:45", "words": "Nathan the prophet" }
         },
-        "beside": [
-          {
-            "says": "David",
-            "words": "David",
-            "who": "reign-david"
-          }
-        ]
+        "beside": [{ "says": "David", "words": "David", "who": "reign-david" }],
+        "alike": ["to = unto"]
       },
       {
         "says": "with Zadok the priest anoints Solomon",
         "ref": "1 Kings 1:45",
         "words": "And Zadok the priest and Nathan the prophet have anointed him king in Gihon",
-        "by": {
-          "says": "",
-          "words": "Nathan the prophet",
-          "who": "prophet-nathan"
-        },
-        "does": {
-          "says": "anoints",
-          "words": "have anointed"
-        },
+        "by": { "says": "", "words": "Nathan the prophet", "who": "prophet-nathan" },
+        "does": { "says": "anoints", "words": "have anointed" },
         "to": {
           "says": "Solomon",
           "words": "him",
           "who": "reign-solomon",
-          "known": {
-            "ref": "1 Kings 1:39",
-            "words": "Solomon"
-          }
-        }
+          "known": { "ref": "1 Kings 1:39", "words": "Solomon" }
+        },
+        "alike": ["anoints = anointed", "with = and"]
       }
     ],
-    "digest": "94e2e9c5b7ae30d7"
+    "digest": "1dbbbeadadd8432c"
   },
   {
     "of": "prophet-gad who",
@@ -321,18 +235,8 @@
         "says": "The prophet Gad is the seer of David",
         "ref": "2 Samuel 24:11",
         "words": "For when David was up in the morning, the word of the LORD came unto the prophet Gad, David's seer, saying,",
-        "by": {
-          "says": "The prophet Gad",
-          "words": "the prophet Gad",
-          "who": "prophet-gad"
-        },
-        "beside": [
-          {
-            "says": "of David",
-            "words": "David's",
-            "who": "reign-david"
-          }
-        ]
+        "by": { "says": "The prophet Gad", "words": "the prophet Gad", "who": "prophet-gad" },
+        "beside": [{ "says": "of David", "words": "David's", "who": "reign-david" }]
       }
     ],
     "digest": "512fac1aee4f63dd"
@@ -344,52 +248,34 @@
       {
         "says": "Asaph the seer",
         "ref": "2 Chronicles 29:30",
-        "words": "with the words of David, and of Asaph the seer.",
-        "by": {
-          "says": "Asaph the seer",
-          "words": "Asaph the seer",
-          "who": "prophet-asaph"
-        }
+        "words": "Moreover Hezekiah the king and the princes commanded the Levites to sing praise unto the LORD with the words of David, and of Asaph the seer",
+        "by": { "says": "Asaph the seer", "words": "Asaph the seer", "who": "prophet-asaph" }
       },
       {
         "says": "prophesies according to the order of the king",
         "ref": "1 Chronicles 25:2",
-        "words": "Asaph, which prophesied according to the order of the king",
-        "by": {
-          "says": "",
-          "words": "Asaph",
-          "who": "prophet-asaph"
-        },
-        "does": {
-          "says": "prophesies",
-          "words": "prophesied"
-        },
+        "words": "the sons of Asaph under the hands of Asaph, which prophesied according to the order of the king.",
+        "by": { "says": "", "words": "Asaph", "who": "prophet-asaph" },
+        "does": { "says": "prophesies", "words": "prophesied" },
         "beside": [
           {
             "says": "of the king",
             "words": "of the king",
             "who": "reign-david",
-            "known": {
-              "ref": "1 Chronicles 25:1",
-              "words": "David"
-            }
+            "known": { "ref": "1 Chronicles 25:1", "words": "David" }
           }
-        ]
+        ],
+        "alike": ["prophesies = prophesied"]
       },
       {
         "says": "in the days of David",
         "ref": "1 Chronicles 25:1",
-        "words": "David and the captains of the host separated to the service",
-        "beside": [
-          {
-            "says": "David",
-            "words": "David",
-            "who": "reign-david"
-          }
-        ]
+        "words": "Moreover David and the captains of the host separated to the service of the sons of Asaph",
+        "beside": [{ "says": "David", "words": "David", "who": "reign-david" }],
+        "alike": ["in the days of = separated to the service"]
       }
     ],
-    "digest": "764cf770a5a06627"
+    "digest": "ce0d20fb198e9944"
   },
   {
     "of": "prophet-heman who",
@@ -399,37 +285,25 @@
         "says": "Heman is the king's seer in the words of God",
         "ref": "1 Chronicles 25:5",
         "words": "All these [were] the sons of Heman the king's seer in the words of God, to lift up the horn. And God gave to Heman fourteen sons and three daughters.",
-        "by": {
-          "says": "Heman",
-          "words": "Heman",
-          "who": "prophet-heman"
-        },
+        "by": { "says": "Heman", "words": "Heman", "who": "prophet-heman" },
         "beside": [
           {
             "says": "the king's",
             "words": "the king's",
             "who": "reign-david",
-            "known": {
-              "ref": "1 Chronicles 25:1",
-              "words": "David"
-            }
+            "known": { "ref": "1 Chronicles 25:1", "words": "David" }
           }
         ]
       },
       {
         "says": "in the days of David",
         "ref": "1 Chronicles 25:1",
-        "words": "David and the captains of the host separated to the service",
-        "beside": [
-          {
-            "says": "David",
-            "words": "David",
-            "who": "reign-david"
-          }
-        ]
+        "words": "Moreover David and the captains of the host separated to the service of the sons of Asaph",
+        "beside": [{ "says": "David", "words": "David", "who": "reign-david" }],
+        "alike": ["in the days of = separated to the service"]
       }
     ],
-    "digest": "966ef022850b3029"
+    "digest": "599e38ebea030939"
   },
   {
     "of": "prophet-jeduthun who",
@@ -438,21 +312,14 @@
       {
         "says": "Jeduthun, the king's seer",
         "ref": "2 Chronicles 35:15",
-        "words": "according to the commandment of David, and Asaph, and Heman, and Jeduthun the king's seer;",
-        "by": {
-          "says": "Jeduthun",
-          "words": "Jeduthun",
-          "who": "prophet-jeduthun"
-        },
+        "words": "according to the commandment of David, and Asaph, and Heman, and Jeduthun the king's seer",
+        "by": { "says": "Jeduthun", "words": "Jeduthun", "who": "prophet-jeduthun" },
         "beside": [
           {
             "says": "the king's",
             "words": "the king's",
             "who": "reign-david",
-            "known": {
-              "ref": "2 Chronicles 35:15",
-              "words": "David"
-            }
+            "known": { "ref": "2 Chronicles 35:15", "words": "David" }
           }
         ]
       },
@@ -464,30 +331,20 @@
           "says": "",
           "words": "who",
           "who": "prophet-jeduthun",
-          "known": {
-            "ref": "1 Chronicles 25:3",
-            "words": "Jeduthun"
-          }
+          "known": { "ref": "1 Chronicles 25:3", "words": "Jeduthun" }
         },
-        "does": {
-          "says": "prophesies",
-          "words": "prophesied"
-        }
+        "does": { "says": "prophesies", "words": "prophesied" },
+        "alike": ["prophesies = prophesied"]
       },
       {
         "says": "in the days of David",
         "ref": "1 Chronicles 25:1",
-        "words": "David and the captains of the host separated to the service",
-        "beside": [
-          {
-            "says": "David",
-            "words": "David",
-            "who": "reign-david"
-          }
-        ]
+        "words": "Moreover David and the captains of the host separated to the service of the sons of Asaph",
+        "beside": [{ "says": "David", "words": "David", "who": "reign-david" }],
+        "alike": ["in the days of = separated to the service"]
       }
     ],
-    "digest": "36705b4a9c00a1d7"
+    "digest": "dfc95ddfec4a33c4"
   },
   {
     "of": "prophet-ahijah who",
@@ -496,7 +353,7 @@
       {
         "says": "Ahijah the Shilonite, the prophet",
         "ref": "1 Kings 11:29",
-        "words": "the prophet Ahijah the Shilonite found him in the way",
+        "words": "that the prophet Ahijah the Shilonite found him in the way",
         "by": {
           "says": "Ahijah the Shilonite, the prophet",
           "words": "the prophet Ahijah the Shilonite",
@@ -506,28 +363,19 @@
       {
         "says": "tells Jeroboam that he should be king",
         "ref": "1 Kings 14:2",
-        "words": "And Jeroboam said to his wife, Arise, I pray thee, and disguise thyself, that thou be not known to be the wife of Jeroboam; and get thee to Shiloh: behold, there [is] Ahijah the prophet, which told me that [I should be] king over this people.",
-        "by": {
-          "says": "",
-          "words": "Ahijah the prophet",
-          "who": "prophet-ahijah"
-        },
-        "does": {
-          "says": "tells",
-          "words": "told"
-        },
+        "words": "there [is] Ahijah the prophet, which told me that [I should be] king over this people.",
+        "by": { "says": "", "words": "Ahijah the prophet", "who": "prophet-ahijah" },
+        "does": { "says": "tells", "words": "told" },
         "to": {
           "says": "Jeroboam",
           "words": "me",
           "who": "reign-jeroboam-of-israel",
-          "known": {
-            "ref": "1 Kings 14:2",
-            "words": "Jeroboam said to his wife"
-          }
-        }
+          "known": { "ref": "1 Kings 14:2", "words": "Jeroboam said to his wife" }
+        },
+        "alike": ["tells = told", "that he should be king = I should be king"]
       }
     ],
-    "digest": "68b8371da8da7de6"
+    "digest": "d98f59a363b777ec"
   },
   {
     "of": "prophet-shemaiah who",
@@ -537,36 +385,25 @@
         "says": "The word of God comes to Shemaiah the man of God",
         "ref": "1 Kings 12:22",
         "words": "But the word of God came unto Shemaiah the man of God, saying,",
-        "by": {
-          "says": "The word of God",
-          "words": "the word of God"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of God", "words": "the word of God" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Shemaiah the man of God",
           "words": "Shemaiah the man of God",
           "who": "prophet-shemaiah"
-        }
+        },
+        "alike": ["comes = came", "to = unto"]
       },
       {
         "says": "to speak to Rehoboam",
         "ref": "1 Kings 12:23",
         "words": "Speak unto Rehoboam, the son of Solomon, king of Judah, and unto all the house of Judah and Benjamin, and to the remnant of the people, saying,",
-        "does": {
-          "says": "to speak",
-          "words": "Speak"
-        },
-        "to": {
-          "says": "Rehoboam",
-          "words": "Rehoboam",
-          "who": "reign-rehoboam"
-        }
+        "does": { "says": "to speak", "words": "Speak" },
+        "to": { "says": "Rehoboam", "words": "Rehoboam", "who": "reign-rehoboam" },
+        "alike": ["to = unto"]
       }
     ],
-    "digest": "356fb1c79625f0f8"
+    "digest": "fee0d056f2708056"
   },
   {
     "of": "prophet-iddo who",
@@ -576,54 +413,27 @@
         "says": "Iddo the seer has visions against Jeroboam",
         "ref": "2 Chronicles 9:29",
         "words": "Now the rest of the acts of Solomon, first and last, [are] they not written in the book of Nathan the prophet, and in the prophecy of Ahijah the Shilonite, and in the visions of Iddo the seer against Jeroboam the son of Nebat?",
-        "by": {
-          "says": "Iddo the seer",
-          "words": "Iddo the seer",
-          "who": "prophet-iddo"
-        },
-        "beside": [
-          {
-            "says": "Jeroboam",
-            "words": "Jeroboam",
-            "who": "reign-jeroboam-of-israel"
-          }
-        ]
+        "by": { "says": "Iddo the seer", "words": "Iddo the seer", "who": "prophet-iddo" },
+        "beside": [{ "says": "Jeroboam", "words": "Jeroboam", "who": "reign-jeroboam-of-israel" }],
+        "alike": ["has visions against = the visions of Iddo the seer against"]
       },
       {
         "says": "writes of the acts of Rehoboam",
         "ref": "2 Chronicles 12:15",
-        "words": "Now the acts of Rehoboam, first and last, [are] they not written in the book of Shemaiah the prophet, and of Iddo the seer concerning genealogies?",
-        "by": {
-          "says": "",
-          "words": "Iddo the seer",
-          "who": "prophet-iddo"
-        },
-        "does": {
-          "says": "writes",
-          "words": "written"
-        },
-        "beside": [
-          {
-            "says": "of Rehoboam",
-            "words": "of Rehoboam",
-            "who": "reign-rehoboam"
-          }
-        ]
+        "words": "Now the acts of Rehoboam, first and last, [are] they not written in the book of Shemaiah the prophet, and of Iddo the seer concerning genealogies",
+        "by": { "says": "", "words": "Iddo the seer", "who": "prophet-iddo" },
+        "does": { "says": "writes", "words": "written" },
+        "beside": [{ "says": "of Rehoboam", "words": "of Rehoboam", "who": "reign-rehoboam" }],
+        "alike": ["writes = written"]
       },
       {
         "says": "Abijah",
         "ref": "2 Chronicles 13:22",
         "words": "And the rest of the acts of Abijah, and his ways, and his sayings, [are] written in the story of the prophet Iddo.",
-        "beside": [
-          {
-            "says": "Abijah",
-            "words": "Abijah",
-            "who": "reign-abijam"
-          }
-        ]
+        "beside": [{ "says": "Abijah", "words": "Abijah", "who": "reign-abijam" }]
       }
     ],
-    "digest": "3a3fc971e172469f"
+    "digest": "eadecceccd83b72a"
   },
   {
     "of": "prophet-out-of-judah who",
@@ -633,32 +443,20 @@
         "says": "A man of God comes out of Judah to Bethel",
         "ref": "1 Kings 13:1",
         "words": "And, behold, there came a man of God out of Judah by the word of the LORD unto Bethel: and Jeroboam stood by the altar to burn incense.",
-        "by": {
-          "says": "A man of God",
-          "words": "a man of God",
-          "who": "prophet-out-of-judah"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        }
+        "by": { "says": "A man of God", "words": "a man of God", "who": "prophet-out-of-judah" },
+        "does": { "says": "comes", "words": "came" },
+        "alike": ["comes = came"]
       },
       {
         "says": "where Jeroboam stands by the altar",
         "ref": "1 Kings 13:1",
         "words": "And, behold, there came a man of God out of Judah by the word of the LORD unto Bethel: and Jeroboam stood by the altar to burn incense.",
-        "by": {
-          "says": "Jeroboam",
-          "words": "Jeroboam",
-          "who": "reign-jeroboam-of-israel"
-        },
-        "does": {
-          "says": "stands",
-          "words": "stood"
-        }
+        "by": { "says": "Jeroboam", "words": "Jeroboam", "who": "reign-jeroboam-of-israel" },
+        "does": { "says": "stands", "words": "stood" },
+        "alike": ["stands = stood"]
       }
     ],
-    "digest": "271bd9facaa7c219"
+    "digest": "c199a5c5cc319d79"
   },
   {
     "of": "prophet-out-of-judah name",
@@ -668,11 +466,7 @@
         "says": "The man of God out of Judah",
         "ref": "1 Kings 13:1",
         "words": "And, behold, there came a man of God out of Judah by the word of the LORD unto Bethel: and Jeroboam stood by the altar to burn incense.",
-        "by": {
-          "says": "The man of God",
-          "words": "a man of God",
-          "who": "prophet-out-of-judah"
-        }
+        "by": { "says": "The man of God", "words": "a man of God", "who": "prophet-out-of-judah" }
       }
     ],
     "digest": "55eb385605fe16a3"
@@ -685,19 +479,14 @@
         "says": "The Spirit of God comes upon Azariah the son of Oded",
         "ref": "2 Chronicles 15:1",
         "words": "And the Spirit of God came upon Azariah the son of Oded:",
-        "by": {
-          "says": "The Spirit of God",
-          "words": "the Spirit of God"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The Spirit of God", "words": "the Spirit of God" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Azariah the son of Oded",
           "words": "Azariah the son of Oded",
           "who": "prophet-azariah"
-        }
+        },
+        "alike": ["comes = came"]
       },
       {
         "says": "he goes out to meet Asa",
@@ -707,23 +496,14 @@
           "says": "he",
           "words": "he",
           "who": "prophet-azariah",
-          "known": {
-            "ref": "2 Chronicles 15:1",
-            "words": "Azariah the son of Oded"
-          }
+          "known": { "ref": "2 Chronicles 15:1", "words": "Azariah the son of Oded" }
         },
-        "does": {
-          "says": "goes out to meet",
-          "words": "went out to meet"
-        },
-        "to": {
-          "says": "Asa",
-          "words": "Asa",
-          "who": "reign-asa"
-        }
+        "does": { "says": "goes out to meet", "words": "went out to meet" },
+        "to": { "says": "Asa", "words": "Asa", "who": "reign-asa" },
+        "alike": ["goes = went"]
       }
     ],
-    "digest": "7d97045c6fb60756"
+    "digest": "55b1d89129688c0c"
   },
   {
     "of": "prophet-hanani who",
@@ -732,46 +512,28 @@
       {
         "says": "Hanani the seer comes to Asa king of Judah",
         "ref": "2 Chronicles 16:7",
-        "words": "And at that time Hanani the seer came to Asa king of Judah, and said unto him, Because thou hast relied on the king of Syria, and not relied on the LORD thy God, therefore is the host of the king of Syria escaped out of thine hand.",
-        "by": {
-          "says": "Hanani the seer",
-          "words": "Hanani the seer",
-          "who": "prophet-hanani"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
-        "to": {
-          "says": "Asa king of Judah",
-          "words": "Asa king of Judah",
-          "who": "reign-asa"
-        }
+        "words": "And at that time Hanani the seer came to Asa king of Judah",
+        "by": { "says": "Hanani the seer", "words": "Hanani the seer", "who": "prophet-hanani" },
+        "does": { "says": "comes", "words": "came" },
+        "to": { "says": "Asa king of Judah", "words": "Asa king of Judah", "who": "reign-asa" },
+        "alike": ["comes = came"]
       },
       {
         "says": "who has relied on the king of Syria",
         "ref": "2 Chronicles 16:7",
-        "words": "And at that time Hanani the seer came to Asa king of Judah, and said unto him, Because thou hast relied on the king of Syria, and not relied on the LORD thy God, therefore is the host of the king of Syria escaped out of thine hand.",
+        "words": "Because thou hast relied on the king of Syria",
         "by": {
           "says": "who",
           "words": "thou",
           "who": "reign-asa",
-          "known": {
-            "ref": "2 Chronicles 16:7",
-            "words": "Asa king of Judah"
-          }
+          "known": { "ref": "2 Chronicles 16:7", "words": "Asa king of Judah" }
         },
-        "does": {
-          "says": "has relied",
-          "words": "hast relied"
-        },
-        "to": {
-          "says": "the king of Syria",
-          "words": "the king of Syria"
-        }
+        "does": { "says": "has relied", "words": "hast relied" },
+        "to": { "says": "the king of Syria", "words": "the king of Syria" },
+        "alike": ["has = hast"]
       }
     ],
-    "digest": "241ba1d48f9f7ebc"
+    "digest": "949c60b16c492c53"
   },
   {
     "of": "prophet-jehu who",
@@ -781,52 +543,34 @@
         "says": "The word of the LORD comes by the prophet Jehu the son of Hanani against Baasha",
         "ref": "1 Kings 16:7",
         "words": "And also by the hand of the prophet Jehu the son of Hanani came the word of the LORD against Baasha",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "the word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
-        "to": {
-          "says": "Baasha",
-          "words": "Baasha",
-          "who": "reign-baasha-of-israel"
-        },
+        "by": { "says": "The word of the LORD", "words": "the word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
+        "to": { "says": "Baasha", "words": "Baasha", "who": "reign-baasha-of-israel" },
         "beside": [
           {
             "says": "the prophet Jehu the son of Hanani",
             "words": "the prophet Jehu the son of Hanani",
             "who": "prophet-jehu"
           }
-        ]
+        ],
+        "alike": ["comes = came"]
       },
       {
         "says": "he goes out to meet king Jehoshaphat",
         "ref": "2 Chronicles 19:2",
         "words": "And Jehu the son of Hanani the seer went out to meet him, and said to king Jehoshaphat, Shouldest thou help the ungodly, and love them that hate the LORD? therefore [is] wrath upon thee from before the LORD.",
-        "by": {
-          "says": "he",
-          "words": "Jehu the son of Hanani the seer",
-          "who": "prophet-jehu"
-        },
-        "does": {
-          "says": "goes out to meet",
-          "words": "went out to meet"
-        },
+        "by": { "says": "he", "words": "Jehu the son of Hanani the seer", "who": "prophet-jehu" },
+        "does": { "says": "goes out to meet", "words": "went out to meet" },
         "to": {
           "says": "king Jehoshaphat",
           "words": "him",
           "who": "reign-jehoshaphat",
-          "known": {
-            "ref": "2 Chronicles 19:2",
-            "words": "king Jehoshaphat"
-          }
-        }
+          "known": { "ref": "2 Chronicles 19:2", "words": "king Jehoshaphat" }
+        },
+        "alike": ["goes = went"]
       }
     ],
-    "digest": "488435748a53416f"
+    "digest": "9d61e29c522ce296"
   },
   {
     "of": "prophet-elijah who",
@@ -841,15 +585,12 @@
           "words": "Elijah the Tishbite",
           "who": "prophet-elijah"
         },
-        "does": {
-          "says": "tells",
-          "words": "said"
-        },
-        "to": {
-          "says": "Ahab",
-          "words": "Ahab",
-          "who": "reign-ahab-of-israel"
-        }
+        "does": { "says": "tells", "words": "said" },
+        "to": { "says": "Ahab", "words": "Ahab", "who": "reign-ahab-of-israel" },
+        "alike": [
+          "tells = said",
+          "there shall not be dew nor rain = there shall not be dew nor rain"
+        ]
       },
       {
         "says": "he speaks to the messengers of Ahaziah",
@@ -859,15 +600,9 @@
           "says": "he",
           "words": "a man",
           "who": "prophet-elijah",
-          "known": {
-            "ref": "2 Kings 1:8",
-            "words": "Elijah the Tishbite"
-          }
+          "known": { "ref": "2 Kings 1:8", "words": "Elijah the Tishbite" }
         },
-        "does": {
-          "says": "speaks",
-          "words": "said"
-        },
+        "does": { "says": "speaks", "words": "said" },
         "to": {
           "says": "the messengers of Ahaziah",
           "words": "us",
@@ -876,39 +611,26 @@
             "ref": "2 Kings 1:2",
             "words": "Ahaziah fell down through a lattice in his upper chamber that [was] in Samaria, and was sick: and he sent messengers"
           }
-        }
+        },
+        "alike": ["speaks = said", "to = unto"]
       },
       {
         "says": "a writing from him comes to Jehoram",
         "ref": "2 Chronicles 21:12",
         "words": "And there came a writing to him from Elijah the prophet",
-        "by": {
-          "says": "a writing",
-          "words": "a writing"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "a writing", "words": "a writing" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Jehoram",
           "words": "him",
           "who": "reign-jehoram",
-          "known": {
-            "ref": "2 Chronicles 21:5",
-            "words": "Jehoram"
-          }
+          "known": { "ref": "2 Chronicles 21:5", "words": "Jehoram" }
         },
-        "beside": [
-          {
-            "says": "him",
-            "words": "Elijah the prophet",
-            "who": "prophet-elijah"
-          }
-        ]
+        "beside": [{ "says": "him", "words": "Elijah the prophet", "who": "prophet-elijah" }],
+        "alike": ["comes = came"]
       }
     ],
-    "digest": "017f3cc215671a2f"
+    "digest": "ffaf1f71bd4d0259"
   },
   {
     "of": "prophet-sent-to-ahab who",
@@ -918,34 +640,22 @@
         "says": "A prophet comes to Ahab king of Israel",
         "ref": "1 Kings 20:13",
         "words": "And, behold, there came a prophet unto Ahab king of Israel, saying, Thus saith the LORD, Hast thou seen all this great multitude? behold, I will deliver it into thine hand this day; and thou shalt know that I [am] the LORD.",
-        "by": {
-          "says": "A prophet",
-          "words": "a prophet",
-          "who": "prophet-sent-to-ahab"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "A prophet", "words": "a prophet", "who": "prophet-sent-to-ahab" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Ahab king of Israel",
           "words": "Ahab king of Israel",
           "who": "reign-ahab-of-israel"
-        }
+        },
+        "alike": ["comes = came", "to = unto"]
       },
       {
         "says": "says",
         "ref": "1 Kings 20:13",
         "words": "And, behold, there came a prophet unto Ahab king of Israel, saying, Thus saith the LORD, Hast thou seen all this great multitude? behold, I will deliver it into thine hand this day; and thou shalt know that I [am] the LORD.",
-        "by": {
-          "says": "",
-          "words": "a prophet",
-          "who": "prophet-sent-to-ahab"
-        },
-        "does": {
-          "says": "says",
-          "words": "saying"
-        }
+        "by": { "says": "", "words": "a prophet", "who": "prophet-sent-to-ahab" },
+        "does": { "says": "says", "words": "saying" },
+        "alike": ["says = saying"]
       },
       {
         "says": "that the LORD will deliver a great multitude into his hand",
@@ -954,37 +664,25 @@
         "by": {
           "says": "the LORD",
           "words": "I",
-          "known": {
-            "ref": "1 Kings 20:13",
-            "words": "the LORD"
-          }
+          "known": { "ref": "1 Kings 20:13", "words": "the LORD" }
         },
-        "does": {
-          "says": "will deliver",
-          "words": "will deliver"
-        },
+        "does": { "says": "will deliver", "words": "will deliver" },
         "to": {
           "says": "a great multitude",
           "words": "it",
-          "known": {
-            "ref": "1 Kings 20:13",
-            "words": "this great multitude"
-          }
+          "known": { "ref": "1 Kings 20:13", "words": "this great multitude" }
         },
         "beside": [
           {
             "says": "his",
             "words": "thine",
             "who": "reign-ahab-of-israel",
-            "known": {
-              "ref": "1 Kings 20:13",
-              "words": "Ahab king of Israel"
-            }
+            "known": { "ref": "1 Kings 20:13", "words": "Ahab king of Israel" }
           }
         ]
       }
     ],
-    "digest": "bf6d97571f64d093"
+    "digest": "d87ddfb2c183a31e"
   },
   {
     "of": "prophet-sent-to-ahab name",
@@ -994,23 +692,16 @@
         "says": "The prophet sent to Ahab",
         "ref": "1 Kings 20:13",
         "words": "And, behold, there came a prophet unto Ahab king of Israel, saying, Thus saith the LORD, Hast thou seen all this great multitude? behold, I will deliver it into thine hand this day; and thou shalt know that I [am] the LORD.",
-        "by": {
-          "says": "The prophet",
-          "words": "a prophet",
-          "who": "prophet-sent-to-ahab"
-        },
+        "by": { "says": "The prophet", "words": "a prophet", "who": "prophet-sent-to-ahab" },
         "does": {
           "says": "sent",
           "words": "came a prophet unto Ahab king of Israel, saying, Thus saith the LORD"
         },
-        "to": {
-          "says": "Ahab",
-          "words": "Ahab king of Israel",
-          "who": "reign-ahab-of-israel"
-        }
+        "to": { "says": "Ahab", "words": "Ahab king of Israel", "who": "reign-ahab-of-israel" },
+        "alike": ["sent = Thus saith the LORD", "to = unto"]
       }
     ],
-    "digest": "28a02461638e80a0"
+    "digest": "642d08172fef37da"
   },
   {
     "of": "prophet-micaiah who",
@@ -1019,7 +710,7 @@
       {
         "says": "Micaiah the son of Imlah",
         "ref": "1 Kings 22:8",
-        "words": "And the king of Israel said unto Jehoshaphat, [There is] yet one man, Micaiah the son of Imlah, by whom we may enquire of the LORD: but I hate him; for he doth not prophesy good concerning me, but evil. And Jehoshaphat said, Let not the king say so.",
+        "words": "Micaiah the son of Imlah",
         "by": {
           "says": "Micaiah the son of Imlah",
           "words": "Micaiah the son of Imlah",
@@ -1029,68 +720,49 @@
       {
         "says": "comes to the king of Israel",
         "ref": "1 Kings 22:15",
-        "words": "So he came to the king. And the king said unto him, Micaiah,",
+        "words": "So he came to the king. And the king said unto him, Micaiah",
         "by": {
           "says": "",
           "words": "he",
           "who": "prophet-micaiah",
-          "known": {
-            "ref": "1 Kings 22:8",
-            "words": "Micaiah the son of Imlah"
-          }
+          "known": { "ref": "1 Kings 22:8", "words": "Micaiah the son of Imlah" }
         },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "the king of Israel",
           "words": "the king",
           "who": "reign-ahab-of-israel",
-          "known": {
-            "ref": "2 Chronicles 18:3",
-            "words": "Ahab king of Israel"
-          }
-        }
+          "known": { "ref": "2 Chronicles 18:3", "words": "Ahab king of Israel" }
+        },
+        "alike": ["comes = came"]
       },
       {
         "says": "says",
         "ref": "1 Kings 22:17",
-        "words": "And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd:",
+        "words": "And he said",
         "by": {
           "says": "",
           "words": "he",
           "who": "prophet-micaiah",
-          "known": {
-            "ref": "1 Kings 22:15",
-            "words": "Micaiah"
-          }
+          "known": { "ref": "1 Kings 22:15", "words": "Micaiah" }
         },
-        "does": {
-          "says": "says",
-          "words": "said"
-        }
+        "does": { "says": "says", "words": "said" },
+        "alike": ["says = said"]
       },
       {
         "says": "that he saw all Israel scattered upon the hills",
         "ref": "1 Kings 22:17",
-        "words": "And he said, I saw all Israel scattered upon the hills, as sheep that have not a shepherd:",
+        "words": "I saw all Israel scattered upon the hills",
         "by": {
           "says": "he",
           "words": "I",
           "who": "prophet-micaiah",
-          "known": {
-            "ref": "1 Kings 22:15",
-            "words": "Micaiah"
-          }
+          "known": { "ref": "1 Kings 22:15", "words": "Micaiah" }
         },
-        "does": {
-          "says": "saw",
-          "words": "saw"
-        }
+        "does": { "says": "saw", "words": "saw" }
       }
     ],
-    "digest": "37b418ae67b6161d"
+    "digest": "4a7c8a20752b2c32"
   },
   {
     "of": "prophet-jahaziel who",
@@ -1100,45 +772,31 @@
         "says": "The Spirit of the LORD comes upon Jahaziel, a Levite",
         "ref": "2 Chronicles 20:14",
         "words": "Then upon Jahaziel the son of Zechariah, the son of Benaiah, the son of Jeiel, the son of Mattaniah, a Levite of the sons of Asaph, came the Spirit of the LORD in the midst of the congregation;",
-        "by": {
-          "says": "The Spirit of the LORD",
-          "words": "the Spirit of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
-        "to": {
-          "says": "Jahaziel",
-          "words": "Jahaziel",
-          "who": "prophet-jahaziel"
-        }
+        "by": { "says": "The Spirit of the LORD", "words": "the Spirit of the LORD" },
+        "does": { "says": "comes", "words": "came" },
+        "to": { "says": "Jahaziel", "words": "Jahaziel", "who": "prophet-jahaziel" },
+        "alike": ["comes = came"]
       },
       {
         "says": "he speaks to king Jehoshaphat",
         "ref": "2 Chronicles 20:15",
-        "words": "And he said, Hearken ye, all Judah, and ye inhabitants of Jerusalem, and thou king Jehoshaphat, Thus saith the LORD unto you, Be not afraid nor dismayed by reason of this great multitude; for the battle [is] not yours, but God's.",
+        "words": "And he said, Hearken ye, all Judah, and ye inhabitants of Jerusalem, and thou king Jehoshaphat, Thus saith the LORD unto you",
         "by": {
           "says": "he",
           "words": "he",
           "who": "prophet-jahaziel",
-          "known": {
-            "ref": "2 Chronicles 20:14",
-            "words": "Jahaziel"
-          }
+          "known": { "ref": "2 Chronicles 20:14", "words": "Jahaziel" }
         },
-        "does": {
-          "says": "speaks",
-          "words": "said"
-        },
+        "does": { "says": "speaks", "words": "said" },
         "to": {
           "says": "king Jehoshaphat",
           "words": "thou king Jehoshaphat",
           "who": "reign-jehoshaphat"
-        }
+        },
+        "alike": ["speaks = said", "to = unto"]
       }
     ],
-    "digest": "13fc6e2d1be335ab"
+    "digest": "09e606881b2d003a"
   },
   {
     "of": "prophet-eliezer who",
@@ -1147,49 +805,32 @@
       {
         "says": "Eliezer the son of Dodavah prophesies against Jehoshaphat",
         "ref": "2 Chronicles 20:37",
-        "words": "Then Eliezer the son of Dodavah of Mareshah prophesied against Jehoshaphat, saying, Because thou hast joined thyself with Ahaziah, the LORD hath broken thy works. And the ships were broken, that they were not able to go to Tarshish.",
+        "words": "Then Eliezer the son of Dodavah of Mareshah prophesied against Jehoshaphat",
         "by": {
           "says": "Eliezer the son of Dodavah",
           "words": "Eliezer the son of Dodavah",
           "who": "prophet-eliezer"
         },
-        "does": {
-          "says": "prophesies",
-          "words": "prophesied"
-        },
-        "to": {
-          "says": "Jehoshaphat",
-          "words": "Jehoshaphat",
-          "who": "reign-jehoshaphat"
-        }
+        "does": { "says": "prophesies", "words": "prophesied" },
+        "to": { "says": "Jehoshaphat", "words": "Jehoshaphat", "who": "reign-jehoshaphat" },
+        "alike": ["prophesies = prophesied"]
       },
       {
         "says": "because he has joined himself with Ahaziah",
         "ref": "2 Chronicles 20:37",
-        "words": "Then Eliezer the son of Dodavah of Mareshah prophesied against Jehoshaphat, saying, Because thou hast joined thyself with Ahaziah, the LORD hath broken thy works. And the ships were broken, that they were not able to go to Tarshish.",
+        "words": "Because thou hast joined thyself with Ahaziah",
         "by": {
           "says": "he",
           "words": "thou",
           "who": "reign-jehoshaphat",
-          "known": {
-            "ref": "2 Chronicles 20:37",
-            "words": "Jehoshaphat"
-          }
+          "known": { "ref": "2 Chronicles 20:37", "words": "Jehoshaphat" }
         },
-        "does": {
-          "says": "has joined",
-          "words": "hast joined"
-        },
-        "beside": [
-          {
-            "says": "Ahaziah",
-            "words": "Ahaziah",
-            "who": "reign-ahaziah-of-israel"
-          }
-        ]
+        "does": { "says": "has joined", "words": "hast joined" },
+        "beside": [{ "says": "Ahaziah", "words": "Ahaziah", "who": "reign-ahaziah-of-israel" }],
+        "alike": ["has = hast"]
       }
     ],
-    "digest": "10076b97849b070b"
+    "digest": "7d8624b0bb8510e1"
   },
   {
     "of": "prophet-elisha who",
@@ -1199,61 +840,50 @@
         "says": "Elisha is a prophet",
         "ref": "2 Kings 9:1",
         "words": "And Elisha the prophet called one of the children of the prophets, and said unto him, Gird up thy loins, and take this box of oil in thine hand, and go to Ramothgilead:",
-        "by": {
-          "says": "Elisha",
-          "words": "Elisha",
-          "who": "prophet-elisha"
-        }
+        "by": { "says": "Elisha", "words": "Elisha", "who": "prophet-elisha" }
       },
       {
         "says": "in Israel from the days of Jehoram, the son of Ahab",
         "ref": "2 Kings 3:1",
-        "words": "Jehoram the son of Ahab began to reign over Israel",
+        "words": "Now Jehoram the son of Ahab began to reign over Israel in Samaria the eighteenth year of Jehoshaphat king of Judah",
         "beside": [
           {
             "says": "Jehoram, the son of Ahab",
             "words": "Jehoram the son of Ahab",
             "who": "reign-jehoram-of-israel"
           }
-        ]
+        ],
+        "alike": ["in Israel from the days of = began to reign over Israel"]
       },
       {
         "says": "to those of Joash",
         "ref": "2 Kings 13:14",
-        "words": "Elisha was fallen sick of his sickness whereof he died. And Joash the king of Israel",
+        "words": "Now Elisha was fallen sick of his sickness whereof he died. And Joash the king of Israel came down unto him",
         "beside": [
-          {
-            "says": "Joash",
-            "words": "Joash the king of Israel",
-            "who": "reign-jehoash-of-israel"
-          }
-        ]
+          { "says": "Joash", "words": "Joash the king of Israel", "who": "reign-jehoash-of-israel" }
+        ],
+        "alike": ["to those of = whereof he died"]
       },
       {
         "says": "who comes down to him in his sickness",
         "ref": "2 Kings 13:14",
-        "words": "Elisha was fallen sick of his sickness whereof he died. And Joash the king of Israel came down unto him",
+        "words": "Now Elisha was fallen sick of his sickness whereof he died. And Joash the king of Israel came down unto him",
         "by": {
           "says": "who",
           "words": "Joash the king of Israel",
           "who": "reign-jehoash-of-israel"
         },
-        "does": {
-          "says": "comes down",
-          "words": "came down"
-        },
+        "does": { "says": "comes down", "words": "came down" },
         "to": {
           "says": "him",
           "words": "him",
           "who": "prophet-elisha",
-          "known": {
-            "ref": "2 Kings 13:14",
-            "words": "Elisha"
-          }
-        }
+          "known": { "ref": "2 Kings 13:14", "words": "Elisha" }
+        },
+        "alike": ["comes = came", "to = unto", "in his sickness = of his sickness"]
       }
     ],
-    "digest": "745cceb0e437e540"
+    "digest": "50a9adfce92f28e2"
   },
   {
     "of": "prophet-zechariah-son-of-jehoiada who",
@@ -1263,45 +893,31 @@
         "says": "The Spirit of God comes upon Zechariah the son of Jehoiada the priest",
         "ref": "2 Chronicles 24:20",
         "words": "And the Spirit of God came upon Zechariah the son of Jehoiada the priest",
-        "by": {
-          "says": "The Spirit of God",
-          "words": "the Spirit of God"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The Spirit of God", "words": "the Spirit of God" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Zechariah the son of Jehoiada the priest",
           "words": "Zechariah the son of Jehoiada the priest",
           "who": "prophet-zechariah-son-of-jehoiada"
-        }
+        },
+        "alike": ["comes = came"]
       },
       {
         "says": "Joash the king slays him",
         "ref": "2 Chronicles 24:22",
         "words": "Thus Joash the king remembered not the kindness which Jehoiada his father had done to him, but slew his son. And when he died, he said, The LORD look upon [it], and require [it].",
-        "by": {
-          "says": "Joash the king",
-          "words": "Joash the king",
-          "who": "reign-joash"
-        },
-        "does": {
-          "says": "slays",
-          "words": "slew"
-        },
+        "by": { "says": "Joash the king", "words": "Joash the king", "who": "reign-joash" },
+        "does": { "says": "slays", "words": "slew" },
         "to": {
           "says": "him",
           "words": "his son",
           "who": "prophet-zechariah-son-of-jehoiada",
-          "known": {
-            "ref": "2 Chronicles 24:20",
-            "words": "Zechariah the son of Jehoiada"
-          }
-        }
+          "known": { "ref": "2 Chronicles 24:20", "words": "Zechariah the son of Jehoiada" }
+        },
+        "alike": ["slays = slew"]
       }
     ],
-    "digest": "17d7a7df963889f5"
+    "digest": "ca1ac4966d7a38d2"
   },
   {
     "of": "prophet-man-of-god-to-amaziah who",
@@ -1310,42 +926,38 @@
       {
         "says": "A man of God comes to Amaziah",
         "ref": "2 Chronicles 25:7",
-        "words": "But there came a man of God to him, saying, O king, let not the army of Israel go with thee; for the LORD [is] not with Israel, [to wit, with] all the children of Ephraim.",
+        "words": "But there came a man of God to him",
         "by": {
           "says": "A man of God",
           "words": "a man of God",
           "who": "prophet-man-of-god-to-amaziah"
         },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Amaziah",
           "words": "him",
           "who": "reign-amaziah",
-          "known": {
-            "ref": "2 Chronicles 25:9",
-            "words": "Amaziah"
-          }
-        }
+          "known": { "ref": "2 Chronicles 25:9", "words": "Amaziah" }
+        },
+        "alike": ["comes = came"]
       },
       {
-        "says": "says that the LORD is not with Israel",
+        "says": "says",
         "ref": "2 Chronicles 25:7",
-        "words": "But there came a man of God to him, saying, O king, let not the army of Israel go with thee; for the LORD [is] not with Israel, [to wit, with] all the children of Ephraim.",
-        "by": {
-          "says": "",
-          "words": "a man of God",
-          "who": "prophet-man-of-god-to-amaziah"
-        },
-        "does": {
-          "says": "says",
-          "words": "saying"
-        }
+        "words": "But there came a man of God to him, saying",
+        "by": { "says": "", "words": "a man of God", "who": "prophet-man-of-god-to-amaziah" },
+        "does": { "says": "says", "words": "saying" },
+        "alike": ["says = saying"]
+      },
+      {
+        "says": "that the LORD is not with Israel",
+        "ref": "2 Chronicles 25:7",
+        "words": "for the LORD [is] not with Israel",
+        "by": { "says": "the LORD", "words": "the LORD" },
+        "does": { "says": "is", "words": "is" }
       }
     ],
-    "digest": "8b47a7a5d7e928a7"
+    "digest": "a5ed182ccc8cc221"
   },
   {
     "of": "prophet-man-of-god-to-amaziah name",
@@ -1354,28 +966,22 @@
       {
         "says": "The man of God who came to Amaziah",
         "ref": "2 Chronicles 25:7",
-        "words": "But there came a man of God to him, saying, O king, let not the army of Israel go with thee; for the LORD [is] not with Israel, [to wit, with] all the children of Ephraim.",
+        "words": "But there came a man of God to him",
         "by": {
           "says": "The man of God",
           "words": "a man of God",
           "who": "prophet-man-of-god-to-amaziah"
         },
-        "does": {
-          "says": "came",
-          "words": "came"
-        },
+        "does": { "says": "came", "words": "came" },
         "to": {
           "says": "Amaziah",
           "words": "him",
           "who": "reign-amaziah",
-          "known": {
-            "ref": "2 Chronicles 25:9",
-            "words": "Amaziah"
-          }
+          "known": { "ref": "2 Chronicles 25:9", "words": "Amaziah" }
         }
       }
     ],
-    "digest": "94be823469bd252e"
+    "digest": "17f51dcf3efb9530"
   },
   {
     "of": "prophet-sent-to-amaziah who",
@@ -1384,56 +990,39 @@
       {
         "says": "The LORD sends a prophet to Amaziah",
         "ref": "2 Chronicles 25:15",
-        "words": "Wherefore the anger of the LORD was kindled against Amaziah, and he sent unto him a prophet, which said unto him, Why hast thou sought after the gods of the people, which could not deliver their own people out of thine hand?",
+        "words": "and he sent unto him a prophet",
         "by": {
           "says": "The LORD",
           "words": "he",
-          "known": {
-            "ref": "2 Chronicles 25:15",
-            "words": "the LORD"
-          }
+          "known": { "ref": "2 Chronicles 25:15", "words": "the LORD" }
         },
-        "does": {
-          "says": "sends",
-          "words": "sent"
-        },
-        "to": {
-          "says": "a prophet",
-          "words": "a prophet",
-          "who": "prophet-sent-to-amaziah"
-        },
+        "does": { "says": "sends", "words": "sent" },
+        "to": { "says": "a prophet", "words": "a prophet", "who": "prophet-sent-to-amaziah" },
         "beside": [
           {
             "says": "Amaziah",
             "words": "him",
             "who": "reign-amaziah",
-            "known": {
-              "ref": "2 Chronicles 25:15",
-              "words": "Amaziah"
-            }
+            "known": { "ref": "2 Chronicles 25:15", "words": "Amaziah" }
           }
-        ]
+        ],
+        "alike": ["sends = sent", "to = unto"]
       },
       {
         "says": "who has sought after the gods of the people",
         "ref": "2 Chronicles 25:15",
-        "words": "Wherefore the anger of the LORD was kindled against Amaziah, and he sent unto him a prophet, which said unto him, Why hast thou sought after the gods of the people, which could not deliver their own people out of thine hand?",
+        "words": "Why hast thou sought after the gods of the people",
         "by": {
           "says": "who",
           "words": "thou",
           "who": "reign-amaziah",
-          "known": {
-            "ref": "2 Chronicles 25:15",
-            "words": "Amaziah"
-          }
+          "known": { "ref": "2 Chronicles 25:15", "words": "Amaziah" }
         },
-        "does": {
-          "says": "has sought",
-          "words": "hast thou sought"
-        }
+        "does": { "says": "has sought", "words": "hast thou sought" },
+        "alike": ["has = hast"]
       }
     ],
-    "digest": "521d8fc7e02901f2"
+    "digest": "6f87cf70c34927af"
   },
   {
     "of": "prophet-sent-to-amaziah name",
@@ -1442,28 +1031,19 @@
       {
         "says": "The prophet sent to Amaziah",
         "ref": "2 Chronicles 25:15",
-        "words": "Wherefore the anger of the LORD was kindled against Amaziah, and he sent unto him a prophet, which said unto him, Why hast thou sought after the gods of the people, which could not deliver their own people out of thine hand?",
-        "by": {
-          "says": "The prophet",
-          "words": "a prophet",
-          "who": "prophet-sent-to-amaziah"
-        },
-        "does": {
-          "says": "sent",
-          "words": "sent unto him a prophet"
-        },
+        "words": "and he sent unto him a prophet",
+        "by": { "says": "The prophet", "words": "a prophet", "who": "prophet-sent-to-amaziah" },
+        "does": { "says": "sent", "words": "sent unto him a prophet" },
         "to": {
           "says": "Amaziah",
           "words": "him",
           "who": "reign-amaziah",
-          "known": {
-            "ref": "2 Chronicles 25:15",
-            "words": "Amaziah"
-          }
-        }
+          "known": { "ref": "2 Chronicles 25:15", "words": "Amaziah" }
+        },
+        "alike": ["to = unto"]
       }
     ],
-    "digest": "7d5619e751728c1a"
+    "digest": "0c6fbb5a79493f9c"
   },
   {
     "of": "prophet-jonah who",
@@ -1478,10 +1058,8 @@
           "words": "Jonah, the son of Amittai",
           "who": "prophet-jonah"
         },
-        "does": {
-          "says": "speaks",
-          "words": "spake"
-        }
+        "does": { "says": "speaks", "words": "spake" },
+        "alike": ["speaks = spake"]
       },
       {
         "says": "by which Jeroboam restores the coast of Israel",
@@ -1491,22 +1069,14 @@
           "says": "Jeroboam",
           "words": "He",
           "who": "reign-jeroboam-ii-of-israel",
-          "known": {
-            "ref": "2 Kings 14:23",
-            "words": "Jeroboam the son of Joash"
-          }
+          "known": { "ref": "2 Kings 14:23", "words": "Jeroboam the son of Joash" }
         },
-        "does": {
-          "says": "restores",
-          "words": "restored"
-        },
-        "to": {
-          "says": "the coast of Israel",
-          "words": "the coast of Israel"
-        }
+        "does": { "says": "restores", "words": "restored" },
+        "to": { "says": "the coast of Israel", "words": "the coast of Israel" },
+        "alike": ["restores = restored"]
       }
     ],
-    "digest": "1957247aa48d0c17"
+    "digest": "4be8b0931e6fa0a2"
   },
   {
     "of": "prophet-amos who",
@@ -1516,18 +1086,12 @@
         "says": "Amos, among the herdmen of Tekoa, sees concerning Israel two years before the earthquake",
         "ref": "Amos 1:1",
         "words": "The words of Amos, who was among the herdmen of Tekoa, which he saw concerning Israel in the days of Uzziah king of Judah, and in the days of Jeroboam the son of Joash king of Israel, two years before the earthquake.",
-        "by": {
-          "says": "Amos",
-          "words": "Amos",
-          "who": "prophet-amos"
-        },
-        "does": {
-          "says": "sees",
-          "words": "saw"
-        }
+        "by": { "says": "Amos", "words": "Amos", "who": "prophet-amos" },
+        "does": { "says": "sees", "words": "saw" },
+        "alike": ["sees = saw"]
       }
     ],
-    "digest": "5f781485e08007b2"
+    "digest": "58d057184b9d1a6b"
   },
   {
     "of": "prophet-hosea who",
@@ -1537,22 +1101,17 @@
         "says": "The word of the LORD comes to Hosea, the son of Beeri",
         "ref": "Hosea 1:1",
         "words": "The word of the LORD that came unto Hosea, the son of Beeri, in the days of Uzziah, Jotham, Ahaz, [and] Hezekiah, kings of Judah, and in the days of Jeroboam the son of Joash, king of Israel.",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "The word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of the LORD", "words": "The word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Hosea, the son of Beeri",
           "words": "Hosea, the son of Beeri",
           "who": "prophet-hosea"
-        }
+        },
+        "alike": ["comes = came", "to = unto"]
       }
     ],
-    "digest": "b0994fdb37aad211"
+    "digest": "51ba826668ff4695"
   },
   {
     "of": "prophet-zechariah-under-uzziah who",
@@ -1566,26 +1125,14 @@
           "says": "Uzziah",
           "words": "he",
           "who": "reign-azariah",
-          "known": {
-            "ref": "2 Chronicles 26:3",
-            "words": "Uzziah"
-          }
+          "known": { "ref": "2 Chronicles 26:3", "words": "Uzziah" }
         },
-        "does": {
-          "says": "seeks",
-          "words": "sought"
-        },
-        "to": {
-          "says": "God",
-          "words": "God"
-        },
+        "does": { "says": "seeks", "words": "sought" },
+        "to": { "says": "God", "words": "God" },
         "beside": [
-          {
-            "says": "Zechariah",
-            "words": "Zechariah",
-            "who": "prophet-zechariah-under-uzziah"
-          }
-        ]
+          { "says": "Zechariah", "words": "Zechariah", "who": "prophet-zechariah-under-uzziah" }
+        ],
+        "alike": ["seeks = sought"]
       },
       {
         "says": "who has understanding in the visions of God",
@@ -1595,18 +1142,13 @@
           "says": "who",
           "words": "who",
           "who": "prophet-zechariah-under-uzziah",
-          "known": {
-            "ref": "2 Chronicles 26:5",
-            "words": "Zechariah"
-          }
+          "known": { "ref": "2 Chronicles 26:5", "words": "Zechariah" }
         },
-        "does": {
-          "says": "has",
-          "words": "had"
-        }
+        "does": { "says": "has", "words": "had" },
+        "alike": ["has = had"]
       }
     ],
-    "digest": "19e263bb9f0a0669"
+    "digest": "9459e4244a10d6a0"
   },
   {
     "of": "prophet-zechariah-under-uzziah name",
@@ -1626,10 +1168,7 @@
             "says": "of Uzziah",
             "words": "he",
             "who": "reign-azariah",
-            "known": {
-              "ref": "2 Chronicles 26:3",
-              "words": "Uzziah"
-            }
+            "known": { "ref": "2 Chronicles 26:3", "words": "Uzziah" }
           }
         ]
       }
@@ -1649,13 +1188,11 @@
           "words": "Isaiah the son of Amoz",
           "who": "prophet-isaiah"
         },
-        "does": {
-          "says": "sees",
-          "words": "saw"
-        }
+        "does": { "says": "sees", "words": "saw" },
+        "alike": ["sees = saw"]
       }
     ],
-    "digest": "2634feb51b3ec8ff"
+    "digest": "3f2aff645fd793d5"
   },
   {
     "of": "prophet-micah who",
@@ -1665,22 +1202,17 @@
         "says": "The word of the LORD comes to Micah the Morasthite, concerning Samaria and Jerusalem",
         "ref": "Micah 1:1",
         "words": "The word of the LORD that came to Micah the Morasthite in the days of Jotham, Ahaz, [and] Hezekiah, kings of Judah, which he saw concerning Samaria and Jerusalem.",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "The word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of the LORD", "words": "The word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Micah the Morasthite",
           "words": "Micah the Morasthite",
           "who": "prophet-micah"
-        }
+        },
+        "alike": ["comes = came"]
       }
     ],
-    "digest": "feddb9e4fec84a88"
+    "digest": "6cdf689cf3e52ba3"
   },
   {
     "of": "prophet-oded who",
@@ -1694,36 +1226,27 @@
           "says": "Oded",
           "words": "he",
           "who": "prophet-oded",
-          "known": {
-            "ref": "2 Chronicles 28:9",
-            "words": "Oded"
-          }
+          "known": { "ref": "2 Chronicles 28:9", "words": "Oded" }
         },
-        "does": {
-          "says": "goes out",
-          "words": "went out"
-        }
+        "does": { "says": "goes out", "words": "went out" },
+        "alike": ["goes = went"]
       },
       {
         "says": "that comes to Samaria",
         "ref": "2 Chronicles 28:9",
-        "words": "the host that came to Samaria",
-        "by": {
-          "says": "that",
-          "words": "that"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        }
+        "words": "and he went out before the host that came to Samaria",
+        "by": { "says": "that", "words": "that" },
+        "does": { "says": "comes", "words": "came" },
+        "alike": ["comes = came"]
       },
       {
         "says": "from the war with Judah",
         "ref": "2 Chronicles 28:6",
-        "words": "slew in Judah"
+        "words": "For Pekah the son of Remaliah slew in Judah an hundred and twenty thousand in one day",
+        "alike": ["from the war with Judah = slew in Judah"]
       }
     ],
-    "digest": "96e02d1abed7b4a4"
+    "digest": "c96d91157c10129f"
   },
   {
     "of": "prophet-huldah who",
@@ -1737,15 +1260,10 @@
           "says": "Huldah the prophetess",
           "words": "she",
           "who": "prophet-huldah",
-          "known": {
-            "ref": "2 Kings 22:14",
-            "words": "Huldah the prophetess"
-          }
+          "known": { "ref": "2 Kings 22:14", "words": "Huldah the prophetess" }
         },
-        "does": {
-          "says": "dwells",
-          "words": "dwelt"
-        }
+        "does": { "says": "dwells", "words": "dwelt" },
+        "alike": ["dwells = dwelt"]
       },
       {
         "says": "the messengers of king Josiah commune with her",
@@ -1755,27 +1273,19 @@
           "says": "the messengers of king Josiah",
           "words": "they",
           "who": "reign-josiah",
-          "known": {
-            "ref": "2 Kings 22:3",
-            "words": "king Josiah, [that] the king sent"
-          }
+          "known": { "ref": "2 Kings 22:3", "words": "king Josiah, [that] the king sent" }
         },
-        "does": {
-          "says": "commune",
-          "words": "communed"
-        },
+        "does": { "says": "commune", "words": "communed" },
         "to": {
           "says": "her",
           "words": "her",
           "who": "prophet-huldah",
-          "known": {
-            "ref": "2 Kings 22:14",
-            "words": "Huldah the prophetess"
-          }
-        }
+          "known": { "ref": "2 Kings 22:14", "words": "Huldah the prophetess" }
+        },
+        "alike": ["messengers = sent", "commune = communed"]
       }
     ],
-    "digest": "6a5872ef193ee0d9"
+    "digest": "e83eadbc7e4d4d5b"
   },
   {
     "of": "prophet-zephaniah who",
@@ -1785,22 +1295,17 @@
         "says": "The word of the LORD comes to Zephaniah the son of Cushi",
         "ref": "Zephaniah 1:1",
         "words": "The word of the LORD which came unto Zephaniah the son of Cushi, the son of Gedaliah, the son of Amariah, the son of Hizkiah, in the days of Josiah the son of Amon, king of Judah.",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "The word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of the LORD", "words": "The word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Zephaniah the son of Cushi",
           "words": "Zephaniah the son of Cushi",
           "who": "prophet-zephaniah"
-        }
+        },
+        "alike": ["comes = came", "to = unto"]
       }
     ],
-    "digest": "8a57fa8f8371c284"
+    "digest": "2675a16d1f29c41c"
   },
   {
     "of": "prophet-jeremiah who",
@@ -1810,22 +1315,13 @@
         "says": "The word of the LORD comes to Jeremiah from the thirteenth year of Josiah",
         "ref": "Jeremiah 1:2",
         "words": "To whom the word of the LORD came in the days of Josiah the son of Amon king of Judah, in the thirteenth year of his reign.",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "the word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of the LORD", "words": "the word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Jeremiah",
           "words": "whom",
           "who": "prophet-jeremiah",
-          "known": {
-            "ref": "Jeremiah 1:1",
-            "words": "Jeremiah"
-          }
+          "known": { "ref": "Jeremiah 1:1", "words": "Jeremiah" }
         },
         "beside": [
           {
@@ -1833,22 +1329,18 @@
             "words": "Josiah the son of Amon king of Judah",
             "who": "reign-josiah"
           }
-        ]
+        ],
+        "alike": ["comes = came", "from the thirteenth year = in the thirteenth year"]
       },
       {
         "says": "to the carrying away of Jerusalem in the eleventh year of Zedekiah",
         "ref": "Jeremiah 1:3",
         "words": "It came also in the days of Jehoiakim the son of Josiah king of Judah, unto the end of the eleventh year of Zedekiah the son of Josiah king of Judah, unto the carrying away of Jerusalem captive in the fifth month.",
-        "beside": [
-          {
-            "says": "of Zedekiah",
-            "words": "of Zedekiah",
-            "who": "reign-zedekiah"
-          }
-        ]
+        "beside": [{ "says": "of Zedekiah", "words": "of Zedekiah", "who": "reign-zedekiah" }],
+        "alike": ["to = unto", "the carrying away of = the carrying away of"]
       }
     ],
-    "digest": "ec2d9e6c948e8618"
+    "digest": "52c4ef452ef83aa4"
   },
   {
     "of": "prophet-urijah who",
@@ -1857,16 +1349,14 @@
       {
         "says": "Urijah the son of Shemaiah prophesies against the city and the land",
         "ref": "Jeremiah 26:20",
-        "words": "Urijah the son of Shemaiah of Kirjathjearim, who prophesied against this city and against this land",
+        "words": "Urijah the son of Shemaiah of Kirjathjearim, who prophesied against this city and against this land according to all the words of Jeremiah:",
         "by": {
           "says": "Urijah the son of Shemaiah",
           "words": "Urijah the son of Shemaiah",
           "who": "prophet-urijah"
         },
-        "does": {
-          "says": "prophesies",
-          "words": "prophesied"
-        }
+        "does": { "says": "prophesies", "words": "prophesied" },
+        "alike": ["prophesies = prophesied"]
       },
       {
         "says": "Jehoiakim the king seeks to put him to death",
@@ -1876,27 +1366,19 @@
           "says": "Jehoiakim the king",
           "words": "the king",
           "who": "reign-jehoiakim",
-          "known": {
-            "ref": "Jeremiah 26:21",
-            "words": "Jehoiakim the king"
-          }
+          "known": { "ref": "Jeremiah 26:21", "words": "Jehoiakim the king" }
         },
-        "does": {
-          "says": "seeks to put",
-          "words": "sought to put"
-        },
+        "does": { "says": "seeks to put", "words": "sought to put" },
         "to": {
           "says": "him",
           "words": "him",
           "who": "prophet-urijah",
-          "known": {
-            "ref": "Jeremiah 26:20",
-            "words": "Urijah the son of Shemaiah"
-          }
-        }
+          "known": { "ref": "Jeremiah 26:20", "words": "Urijah the son of Shemaiah" }
+        },
+        "alike": ["seeks = sought"]
       }
     ],
-    "digest": "f875d9e085336bbd"
+    "digest": "51653502d66f3770"
   },
   {
     "of": "prophet-daniel who",
@@ -1906,55 +1388,29 @@
         "says": "Daniel, of the children of Judah, is among those chosen",
         "ref": "Daniel 1:6",
         "words": "Now among these were of the children of Judah, Daniel, Hananiah, Mishael, and Azariah:",
-        "by": {
-          "says": "Daniel",
-          "words": "Daniel",
-          "who": "prophet-daniel"
-        }
+        "by": { "says": "Daniel", "words": "Daniel", "who": "prophet-daniel" },
+        "alike": ["among those chosen = among these were"]
       },
       {
         "says": "after Nebuchadnezzar comes to Jerusalem in the third year of Jehoiakim",
         "ref": "Daniel 1:1",
         "words": "In the third year of the reign of Jehoiakim king of Judah came Nebuchadnezzar king of Babylon unto Jerusalem, and besieged it.",
-        "by": {
-          "says": "Nebuchadnezzar",
-          "words": "Nebuchadnezzar"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
-        "beside": [
-          {
-            "says": "of Jehoiakim",
-            "words": "of Jehoiakim",
-            "who": "reign-jehoiakim"
-          }
-        ]
+        "by": { "says": "Nebuchadnezzar", "words": "Nebuchadnezzar" },
+        "does": { "says": "comes", "words": "came" },
+        "beside": [{ "says": "of Jehoiakim", "words": "of Jehoiakim", "who": "reign-jehoiakim" }],
+        "alike": ["comes = came", "to = unto"]
       },
       {
         "says": "continues to the first year of king Cyrus",
         "ref": "Daniel 1:21",
         "words": "And Daniel continued [even] unto the first year of king Cyrus.",
-        "by": {
-          "says": "",
-          "words": "Daniel",
-          "who": "prophet-daniel"
-        },
-        "does": {
-          "says": "continues",
-          "words": "continued"
-        },
-        "beside": [
-          {
-            "says": "of king Cyrus",
-            "words": "of king Cyrus",
-            "who": "reign-cyrus"
-          }
-        ]
+        "by": { "says": "", "words": "Daniel", "who": "prophet-daniel" },
+        "does": { "says": "continues", "words": "continued" },
+        "beside": [{ "says": "of king Cyrus", "words": "of king Cyrus", "who": "reign-cyrus" }],
+        "alike": ["continues = continued", "to = unto"]
       }
     ],
-    "digest": "eb4d3a099c54a88b"
+    "digest": "18cda65a69f13139"
   },
   {
     "of": "prophet-ezekiel who",
@@ -1964,34 +1420,25 @@
         "says": "The word of the LORD comes to Ezekiel the priest, the son of Buzi, by the river Chebar in the land of the Chaldeans",
         "ref": "Ezekiel 1:3",
         "words": "The word of the LORD came expressly unto Ezekiel the priest, the son of Buzi, in the land of the Chaldeans by the river Chebar; and the hand of the LORD was there upon him.",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "The word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of the LORD", "words": "The word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Ezekiel the priest, the son of Buzi",
           "words": "Ezekiel the priest, the son of Buzi",
           "who": "prophet-ezekiel"
-        }
+        },
+        "alike": ["comes = came", "to = unto"]
       },
       {
         "says": "in the fifth year of the captivity of king Jehoiachin",
         "ref": "Ezekiel 1:2",
         "words": "In the fifth [day] of the month, which [was] the fifth year of king Jehoiachin's captivity,",
         "beside": [
-          {
-            "says": "of king Jehoiachin",
-            "words": "king Jehoiachin's",
-            "who": "reign-jehoiachin"
-          }
+          { "says": "of king Jehoiachin", "words": "king Jehoiachin's", "who": "reign-jehoiachin" }
         ]
       }
     ],
-    "digest": "60294e9b26b1729e"
+    "digest": "72344efe78b29230"
   },
   {
     "of": "prophet-haggai who",
@@ -2001,33 +1448,17 @@
         "says": "In the second year of Darius the word of the LORD comes by Haggai the prophet to Zerubbabel, governor of Judah",
         "ref": "Haggai 1:1",
         "words": "In the second year of Darius the king, in the sixth month, in the first day of the month, came the word of the LORD by Haggai the prophet unto Zerubbabel the son of Shealtiel, governor of Judah, and to Joshua the son of Josedech, the high priest, saying,",
-        "by": {
-          "says": "the word of the LORD",
-          "words": "the word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
-        "to": {
-          "says": "Zerubbabel",
-          "words": "Zerubbabel"
-        },
+        "by": { "says": "the word of the LORD", "words": "the word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
+        "to": { "says": "Zerubbabel", "words": "Zerubbabel" },
         "beside": [
-          {
-            "says": "Haggai the prophet",
-            "words": "Haggai the prophet",
-            "who": "prophet-haggai"
-          },
-          {
-            "says": "of Darius",
-            "words": "of Darius",
-            "who": "reign-darius"
-          }
-        ]
+          { "says": "Haggai the prophet", "words": "Haggai the prophet", "who": "prophet-haggai" },
+          { "says": "of Darius", "words": "of Darius", "who": "reign-darius" }
+        ],
+        "alike": ["comes = came", "to = unto"]
       }
     ],
-    "digest": "88da99105d05f735"
+    "digest": "995776c16965ab0d"
   },
   {
     "of": "prophet-zechariah who",
@@ -2037,29 +1468,18 @@
         "says": "In the second year of Darius the word of the LORD comes to Zechariah, the son of Berechiah, the son of Iddo",
         "ref": "Zechariah 1:1",
         "words": "In the eighth month, in the second year of Darius, came the word of the LORD unto Zechariah, the son of Berechiah, the son of Iddo the prophet, saying,",
-        "by": {
-          "says": "the word of the LORD",
-          "words": "the word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "the word of the LORD", "words": "the word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Zechariah, the son of Berechiah, the son of Iddo",
           "words": "Zechariah, the son of Berechiah, the son of Iddo",
           "who": "prophet-zechariah"
         },
-        "beside": [
-          {
-            "says": "of Darius",
-            "words": "of Darius",
-            "who": "reign-darius"
-          }
-        ]
+        "beside": [{ "says": "of Darius", "words": "of Darius", "who": "reign-darius" }],
+        "alike": ["comes = came", "to = unto"]
       }
     ],
-    "digest": "d5ed9596af2300e7"
+    "digest": "ab8150ad337aad11"
   },
   {
     "of": "prophet-joel who",
@@ -2069,22 +1489,17 @@
         "says": "The word of the LORD comes to Joel the son of Pethuel",
         "ref": "Joel 1:1",
         "words": "The word of the LORD that came to Joel the son of Pethuel.",
-        "by": {
-          "says": "The word of the LORD",
-          "words": "The word of the LORD"
-        },
-        "does": {
-          "says": "comes",
-          "words": "came"
-        },
+        "by": { "says": "The word of the LORD", "words": "The word of the LORD" },
+        "does": { "says": "comes", "words": "came" },
         "to": {
           "says": "Joel the son of Pethuel",
           "words": "Joel the son of Pethuel",
           "who": "prophet-joel"
-        }
+        },
+        "alike": ["comes = came"]
       }
     ],
-    "digest": "61af1326d55eb423"
+    "digest": "b7b409bef1102eb8"
   },
   {
     "of": "prophet-obadiah who",
@@ -2094,18 +1509,12 @@
         "says": "Obadiah sees his vision concerning Edom",
         "ref": "Obadiah 1:1",
         "words": "The vision of Obadiah. Thus saith the Lord GOD concerning Edom",
-        "by": {
-          "says": "Obadiah",
-          "words": "Obadiah",
-          "who": "prophet-obadiah"
-        },
-        "does": {
-          "says": "sees",
-          "words": "The vision of Obadiah"
-        }
+        "by": { "says": "Obadiah", "words": "Obadiah", "who": "prophet-obadiah" },
+        "does": { "says": "sees", "words": "The vision of Obadiah" },
+        "alike": ["sees = vision"]
       }
     ],
-    "digest": "6563f8564363ed50"
+    "digest": "c75c21d461fa6665"
   },
   {
     "of": "prophet-nahum who",
@@ -2120,13 +1529,11 @@
           "words": "Nahum the Elkoshite",
           "who": "prophet-nahum"
         },
-        "does": {
-          "says": "writes",
-          "words": "The book of the vision of Nahum"
-        }
+        "does": { "says": "writes", "words": "The book of the vision of Nahum" },
+        "alike": ["writes = book"]
       }
     ],
-    "digest": "0c88bd1ce252a276"
+    "digest": "2151b71a3ac72cee"
   },
   {
     "of": "prophet-habakkuk who",
@@ -2141,13 +1548,11 @@
           "words": "Habakkuk the prophet",
           "who": "prophet-habakkuk"
         },
-        "does": {
-          "says": "sees",
-          "words": "did see"
-        }
+        "does": { "says": "sees", "words": "did see" },
+        "alike": ["sees = see"]
       }
     ],
-    "digest": "3bc5ae501ff109d7"
+    "digest": "6d369ea8ea2d39f4"
   },
   {
     "of": "prophet-malachi who",
@@ -2157,28 +1562,14 @@
         "says": "The burden of the word of the LORD comes to Israel by Malachi",
         "ref": "Malachi 1:1",
         "words": "The burden of the word of the LORD to Israel by Malachi.",
-        "by": {
-          "says": "The burden",
-          "words": "The burden"
-        },
-        "does": {
-          "says": "comes",
-          "words": "The burden of the word of the LORD to Israel"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        },
-        "beside": [
-          {
-            "says": "Malachi",
-            "words": "Malachi",
-            "who": "prophet-malachi"
-          }
-        ]
+        "by": { "says": "The burden", "words": "The burden" },
+        "does": { "says": "comes", "words": "The burden of the word of the LORD to Israel" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "beside": [{ "says": "Malachi", "words": "Malachi", "who": "prophet-malachi" }],
+        "alike": ["comes = The burden of the word of the LORD to"]
       }
     ],
-    "digest": "8b78afc9dec2306b"
+    "digest": "0297ad9801f6134b"
   },
   {
     "of": "rival-tibni note",
@@ -2247,19 +1638,14 @@
         "says": "all the people pass over Jordan",
         "ref": "Joshua 3:17",
         "words": "and all the Israelites passed over on dry ground, until all the people were passed clean over Jordan.",
-        "by": {
-          "says": "all the people",
-          "words": "all the people"
-        },
-        "does": {
-          "says": "pass over",
-          "words": "passed clean over"
-        }
+        "by": { "says": "all the people", "words": "all the people" },
+        "does": { "says": "pass over", "words": "passed clean over" },
+        "alike": ["pass = passed"]
       },
       {
         "says": "Joshua the son of Nun",
         "ref": "Joshua 24:29",
-        "words": "Joshua the son of Nun, the servant of the LORD, died, [being] an hundred and ten years old.",
+        "words": "that Joshua the son of Nun, the servant of the LORD, died, [being] an hundred and ten years old.",
         "by": {
           "says": "Joshua the son of Nun",
           "words": "Joshua the son of Nun",
@@ -2269,23 +1655,14 @@
       {
         "says": "takes the whole land",
         "ref": "Joshua 11:23",
-        "words": "So Joshua took the whole land, according to all that the LORD said unto Moses;",
-        "by": {
-          "says": "",
-          "words": "Joshua",
-          "who": "reign-joshua"
-        },
-        "does": {
-          "says": "takes",
-          "words": "took"
-        },
-        "to": {
-          "says": "the whole land",
-          "words": "the whole land"
-        }
+        "words": "So Joshua took the whole land, according to all that the LORD said unto Moses",
+        "by": { "says": "", "words": "Joshua", "who": "reign-joshua" },
+        "does": { "says": "takes", "words": "took" },
+        "to": { "says": "the whole land", "words": "the whole land" },
+        "alike": ["takes = took"]
       }
     ],
-    "digest": "e6a4537aa20fb59e"
+    "digest": "70aa0189b472ca07"
   },
   {
     "of": "reign-cushan who",
@@ -2294,27 +1671,19 @@
       {
         "says": "The children of Israel serve Chushanrishathaim, king of Mesopotamia",
         "ref": "Judges 3:8",
-        "words": "the children of Israel served Chushanrishathaim",
-        "by": {
-          "says": "The children of Israel",
-          "words": "the children of Israel"
-        },
-        "does": {
-          "says": "serve",
-          "words": "served"
-        },
+        "words": "and the children of Israel served Chushanrishathaim eight years.",
+        "by": { "says": "The children of Israel", "words": "the children of Israel" },
+        "does": { "says": "serve", "words": "served" },
         "to": {
           "says": "Chushanrishathaim, king of Mesopotamia",
           "words": "Chushanrishathaim",
           "who": "reign-cushan",
-          "known": {
-            "ref": "Judges 3:8",
-            "words": "Chushanrishathaim king of Mesopotamia"
-          }
-        }
+          "known": { "ref": "Judges 3:8", "words": "Chushanrishathaim king of Mesopotamia" }
+        },
+        "alike": ["serve = served"]
       }
     ],
-    "digest": "1b578a12570486ae"
+    "digest": "aa257246f9d5bc9e"
   },
   {
     "of": "reign-othniel who",
@@ -2333,56 +1702,44 @@
       {
         "says": "delivers Israel",
         "ref": "Judges 3:9",
-        "words": "who delivered them, [even] Othniel",
+        "words": "who delivered them, [even] Othniel the son of Kenaz",
         "by": {
           "says": "",
           "words": "who",
           "who": "reign-othniel",
-          "known": {
-            "ref": "Judges 3:9",
-            "words": "Othniel"
-          }
+          "known": { "ref": "Judges 3:9", "words": "Othniel" }
         },
-        "does": {
-          "says": "delivers",
-          "words": "delivered"
-        },
+        "does": { "says": "delivers", "words": "delivered" },
         "to": {
           "says": "Israel",
           "words": "them",
-          "known": {
-            "ref": "Judges 3:9",
-            "words": "the children of Israel"
-          }
-        }
+          "known": { "ref": "Judges 3:9", "words": "the children of Israel" }
+        },
+        "alike": ["delivers = delivered"]
       },
       {
         "says": "from Chushanrishathaim",
         "ref": "Judges 3:10",
-        "words": "his hand prevailed against Chushanrishathaim",
+        "words": "and his hand prevailed against Chushanrishathaim.",
         "beside": [
           {
             "says": "from Chushanrishathaim",
             "words": "against Chushanrishathaim",
             "who": "reign-cushan"
           }
-        ]
+        ],
+        "alike": ["from Chushanrishathaim = prevailed against Chushanrishathaim"]
       },
       {
         "says": "the land has rest",
         "ref": "Judges 3:11",
         "words": "And the land had rest forty years. And Othniel the son of Kenaz died.",
-        "by": {
-          "says": "the land",
-          "words": "the land"
-        },
-        "does": {
-          "says": "has",
-          "words": "had"
-        }
+        "by": { "says": "the land", "words": "the land" },
+        "does": { "says": "has", "words": "had" },
+        "alike": ["has = had"]
       }
     ],
-    "digest": "3e27fe14501358b2"
+    "digest": "c55128041e6562a9"
   },
   {
     "of": "reign-eglon who",
@@ -2392,22 +1749,17 @@
         "says": "The children of Israel serve Eglon the king of Moab",
         "ref": "Judges 3:14",
         "words": "So the children of Israel served Eglon the king of Moab eighteen years.",
-        "by": {
-          "says": "The children of Israel",
-          "words": "the children of Israel"
-        },
-        "does": {
-          "says": "serve",
-          "words": "served"
-        },
+        "by": { "says": "The children of Israel", "words": "the children of Israel" },
+        "does": { "says": "serve", "words": "served" },
         "to": {
           "says": "Eglon the king of Moab",
           "words": "Eglon the king of Moab",
           "who": "reign-eglon"
-        }
+        },
+        "alike": ["serve = served"]
       }
     ],
-    "digest": "5df73b1e8ff2e7b0"
+    "digest": "197b7bac73c1f596"
   },
   {
     "of": "reign-ehud who",
@@ -2426,16 +1778,9 @@
       {
         "says": "delivers Israel from Moab",
         "ref": "Judges 3:15",
-        "words": "raised them up a deliverer, Ehud",
-        "by": {
-          "says": "",
-          "words": "Ehud",
-          "who": "reign-ehud"
-        },
-        "does": {
-          "says": "delivers",
-          "words": "deliverer"
-        },
+        "words": "the LORD raised them up a deliverer, Ehud the son of Gera",
+        "by": { "says": "", "words": "Ehud", "who": "reign-ehud" },
+        "does": { "says": "delivers", "words": "deliverer" },
         "to": {
           "says": "Israel",
           "words": "them",
@@ -2443,23 +1788,19 @@
             "ref": "Judges 3:30",
             "words": "Moab was subdued that day under the hand of Israel"
           }
-        }
+        },
+        "alike": ["delivers = deliverer", "from Moab = Moab was subdued"]
       },
       {
         "says": "the land has rest",
         "ref": "Judges 3:30",
         "words": "So Moab was subdued that day under the hand of Israel. And the land had rest fourscore years.",
-        "by": {
-          "says": "the land",
-          "words": "the land"
-        },
-        "does": {
-          "says": "has",
-          "words": "had"
-        }
+        "by": { "says": "the land", "words": "the land" },
+        "does": { "says": "has", "words": "had" },
+        "alike": ["has = had"]
       }
     ],
-    "digest": "c5dd7a74597c431d"
+    "digest": "7fdcb9226548acc0"
   },
   {
     "of": "reign-jabin who",
@@ -2479,10 +1820,7 @@
         "says": "whose captain is Sisera",
         "ref": "Judges 4:2",
         "words": "And the LORD sold them into the hand of Jabin king of Canaan, that reigned in Hazor; the captain of whose host [was] Sisera, which dwelt in Harosheth of the Gentiles.",
-        "by": {
-          "says": "Sisera",
-          "words": "Sisera"
-        }
+        "by": { "says": "Sisera", "words": "Sisera" }
       },
       {
         "says": "oppresses the children of Israel",
@@ -2492,22 +1830,14 @@
           "says": "",
           "words": "he",
           "who": "reign-jabin",
-          "known": {
-            "ref": "Judges 4:2",
-            "words": "Jabin king of Canaan"
-          }
+          "known": { "ref": "Judges 4:2", "words": "Jabin king of Canaan" }
         },
-        "does": {
-          "says": "oppresses",
-          "words": "oppressed"
-        },
-        "to": {
-          "says": "the children of Israel",
-          "words": "the children of Israel"
-        }
+        "does": { "says": "oppresses", "words": "oppressed" },
+        "to": { "says": "the children of Israel", "words": "the children of Israel" },
+        "alike": ["oppresses = oppressed"]
       }
     ],
-    "digest": "d0cc1747abb7a627"
+    "digest": "0c4cc725aca9eaff"
   },
   {
     "of": "reign-barak who",
@@ -2521,19 +1851,11 @@
           "says": "Deborah, a prophetess",
           "words": "she",
           "who": "reign-barak",
-          "known": {
-            "ref": "Judges 4:4",
-            "words": "Deborah, a prophetess"
-          }
+          "known": { "ref": "Judges 4:4", "words": "Deborah, a prophetess" }
         },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       },
       {
         "says": "calls Barak the son of Abinoam",
@@ -2543,47 +1865,33 @@
           "says": "",
           "words": "she",
           "who": "reign-barak",
-          "known": {
-            "ref": "Judges 4:4",
-            "words": "Deborah"
-          }
+          "known": { "ref": "Judges 4:4", "words": "Deborah" }
         },
-        "does": {
-          "says": "calls",
-          "words": "called"
-        },
+        "does": { "says": "calls", "words": "called" },
         "to": {
           "says": "Barak the son of Abinoam",
           "words": "Barak the son of Abinoam",
           "who": "reign-barak"
-        }
+        },
+        "alike": ["calls = called"]
       },
       {
         "says": "against Sisera",
         "ref": "Judges 4:7",
-        "words": "Sisera, the captain of Jabin's army, with his chariots and his multitude; and I will deliver him into thine hand",
-        "beside": [
-          {
-            "says": "against Sisera",
-            "words": "Sisera"
-          }
-        ]
+        "words": "And I will draw unto thee to the river Kishon Sisera, the captain of Jabin's army, with his chariots and his multitude; and I will deliver him into thine hand.",
+        "beside": [{ "says": "against Sisera", "words": "Sisera" }],
+        "alike": ["against Sisera = deliver him into thine hand"]
       },
       {
         "says": "the land has rest",
         "ref": "Judges 5:31",
         "words": "And the land had rest forty years.",
-        "by": {
-          "says": "the land",
-          "words": "the land"
-        },
-        "does": {
-          "says": "has",
-          "words": "had"
-        }
+        "by": { "says": "the land", "words": "the land" },
+        "does": { "says": "has", "words": "had" },
+        "alike": ["has = had"]
       }
     ],
-    "digest": "8a11aee96bf50df2"
+    "digest": "8b057584a16b326e"
   },
   {
     "of": "reign-midian who",
@@ -2592,33 +1900,19 @@
       {
         "says": "The LORD delivers the children of Israel into the hand of Midian",
         "ref": "Judges 6:1",
-        "words": "the LORD delivered them into the hand of Midian",
-        "by": {
-          "says": "The LORD",
-          "words": "the LORD"
-        },
-        "does": {
-          "says": "delivers",
-          "words": "delivered"
-        },
+        "words": "and the LORD delivered them into the hand of Midian seven years.",
+        "by": { "says": "The LORD", "words": "the LORD" },
+        "does": { "says": "delivers", "words": "delivered" },
         "to": {
           "says": "the children of Israel",
           "words": "them",
-          "known": {
-            "ref": "Judges 6:1",
-            "words": "the children of Israel"
-          }
+          "known": { "ref": "Judges 6:1", "words": "the children of Israel" }
         },
-        "beside": [
-          {
-            "says": "of Midian",
-            "words": "of Midian",
-            "who": "reign-midian"
-          }
-        ]
+        "beside": [{ "says": "of Midian", "words": "of Midian", "who": "reign-midian" }],
+        "alike": ["delivers = delivered"]
       }
     ],
-    "digest": "58f43f721d3d871c"
+    "digest": "2c3c84217a1b975d"
   },
   {
     "of": "reign-gideon who",
@@ -2628,23 +1922,14 @@
         "says": "Gideon smites the host of Midian",
         "ref": "Judges 8:11",
         "words": "And Gideon went up by the way of them that dwelt in tents on the east of Nobah and Jogbehah, and smote the host: for the host was secure.",
-        "by": {
-          "says": "Gideon",
-          "words": "Gideon",
-          "who": "reign-gideon"
-        },
-        "does": {
-          "says": "smites",
-          "words": "smote"
-        },
+        "by": { "says": "Gideon", "words": "Gideon", "who": "reign-gideon" },
+        "does": { "says": "smites", "words": "smote" },
         "to": {
           "says": "the host of Midian",
           "words": "the host",
-          "known": {
-            "ref": "Judges 8:12",
-            "words": "kings of Midian"
-          }
-        }
+          "known": { "ref": "Judges 8:12", "words": "kings of Midian" }
+        },
+        "alike": ["smites = smote"]
       },
       {
         "says": "takes its two kings",
@@ -2654,56 +1939,29 @@
           "says": "",
           "words": "he",
           "who": "reign-gideon",
-          "known": {
-            "ref": "Judges 8:11",
-            "words": "Gideon"
-          }
+          "known": { "ref": "Judges 8:11", "words": "Gideon" }
         },
-        "does": {
-          "says": "takes",
-          "words": "took"
-        },
-        "to": {
-          "says": "its two kings",
-          "words": "the two kings of Midian"
-        }
+        "does": { "says": "takes", "words": "took" },
+        "to": { "says": "its two kings", "words": "the two kings of Midian" },
+        "alike": ["takes = took"]
       },
       {
         "says": "Midian is subdued",
         "ref": "Judges 8:28",
-        "words": "Thus was Midian subdued before the children of Israel, so that they lifted up their heads no more. And the country was in quietness forty years in the days of Gideon.",
-        "does": {
-          "says": "is subdued",
-          "words": "was Midian subdued"
-        },
-        "to": {
-          "says": "Midian",
-          "words": "Midian",
-          "who": "reign-midian"
-        }
+        "words": "Thus was Midian subdued before the children of Israel",
+        "does": { "says": "is subdued", "words": "was Midian subdued" },
+        "to": { "says": "Midian", "words": "Midian", "who": "reign-midian" }
       },
       {
         "says": "the country is in quietness in his days",
         "ref": "Judges 8:28",
-        "words": "Thus was Midian subdued before the children of Israel, so that they lifted up their heads no more. And the country was in quietness forty years in the days of Gideon.",
-        "by": {
-          "says": "the country",
-          "words": "the country"
-        },
-        "does": {
-          "says": "is in quietness",
-          "words": "was in quietness"
-        },
-        "beside": [
-          {
-            "says": "his",
-            "words": "of Gideon",
-            "who": "reign-gideon"
-          }
-        ]
+        "words": "And the country was in quietness forty years in the days of Gideon.",
+        "by": { "says": "the country", "words": "the country" },
+        "does": { "says": "is in quietness", "words": "was in quietness" },
+        "beside": [{ "says": "his", "words": "of Gideon", "who": "reign-gideon" }]
       }
     ],
-    "digest": "256e096d9ec04e7e"
+    "digest": "c8d84bceb3f0913f"
   },
   {
     "of": "reign-abimelech who",
@@ -2712,7 +1970,7 @@
       {
         "says": "Abimelech, the son of Jerubbaal",
         "ref": "Judges 9:1",
-        "words": "And Abimelech the son of Jerubbaal went to Shechem",
+        "words": "And Abimelech the son of Jerubbaal went to Shechem unto his mother's brethren",
         "by": {
           "says": "Abimelech, the son of Jerubbaal",
           "words": "Abimelech the son of Jerubbaal",
@@ -2723,36 +1981,20 @@
         "says": "is made king by the men of Shechem",
         "ref": "Judges 9:6",
         "words": "And all the men of Shechem gathered together, and all the house of Millo, and went, and made Abimelech king, by the plain of the pillar that [was] in Shechem.",
-        "by": {
-          "says": "the men of Shechem",
-          "words": "all the men of Shechem"
-        },
-        "does": {
-          "says": "is made king",
-          "words": "made Abimelech king"
-        },
-        "to": {
-          "says": "",
-          "words": "Abimelech",
-          "who": "reign-abimelech"
-        }
+        "by": { "says": "the men of Shechem", "words": "all the men of Shechem" },
+        "does": { "says": "is made king", "words": "made Abimelech king" },
+        "to": { "says": "", "words": "Abimelech", "who": "reign-abimelech" }
       },
       {
         "says": "reigns over Israel",
         "ref": "Judges 9:22",
         "words": "When Abimelech had reigned three years over Israel,",
-        "by": {
-          "says": "",
-          "words": "Abimelech",
-          "who": "reign-abimelech"
-        },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        }
+        "by": { "says": "", "words": "Abimelech", "who": "reign-abimelech" },
+        "does": { "says": "reigns", "words": "reigned" },
+        "alike": ["reigns = reigned"]
       }
     ],
-    "digest": "e189950bc791aae3"
+    "digest": "e7d6b1f2a0c4a5c0"
   },
   {
     "of": "reign-tola who",
@@ -2767,20 +2009,12 @@
           "words": "Tola the son of Puah",
           "who": "reign-tola"
         },
-        "does": {
-          "says": "arises",
-          "words": "arose"
-        },
-        "beside": [
-          {
-            "says": "Abimelech",
-            "words": "Abimelech",
-            "who": "reign-abimelech"
-          }
-        ]
+        "does": { "says": "arises", "words": "arose" },
+        "beside": [{ "says": "Abimelech", "words": "Abimelech", "who": "reign-abimelech" }],
+        "alike": ["arises = arose", "to defend Israel = to defend Israel"]
       }
     ],
-    "digest": "23b033b45811ce13"
+    "digest": "a2af6497b9b6b957"
   },
   {
     "of": "reign-jair who",
@@ -2790,33 +2024,21 @@
         "says": "Jair, a Gileadite, judges Israel after Tola",
         "ref": "Judges 10:3",
         "words": "And after him arose Jair, a Gileadite, and judged Israel twenty and two years.",
-        "by": {
-          "says": "Jair, a Gileadite",
-          "words": "Jair, a Gileadite",
-          "who": "reign-jair"
-        },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        },
+        "by": { "says": "Jair, a Gileadite", "words": "Jair, a Gileadite", "who": "reign-jair" },
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
         "beside": [
           {
             "says": "Tola",
             "words": "him",
             "who": "reign-tola",
-            "known": {
-              "ref": "Judges 10:1",
-              "words": "Tola"
-            }
+            "known": { "ref": "Judges 10:1", "words": "Tola" }
           }
-        ]
+        ],
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "03648d7e99fd2493"
+    "digest": "d5296f38cce7aa57"
   },
   {
     "of": "reign-philistines-ammon who",
@@ -2825,7 +2047,7 @@
       {
         "says": "The Philistines and the children of Ammon oppress all the children of Israel on the other side of Jordan",
         "ref": "Judges 10:8",
-        "words": "And that year they vexed and oppressed the children of Israel: eighteen years, all the children of Israel that [were] on the other side Jordan",
+        "words": "And that year they vexed and oppressed the children of Israel: eighteen years, all the children of Israel that [were] on the other side Jordan in the land of the Amorites",
         "by": {
           "says": "The Philistines and the children of Ammon",
           "words": "they",
@@ -2835,17 +2057,12 @@
             "words": "the Philistines, and into the hands of the children of Ammon"
           }
         },
-        "does": {
-          "says": "oppress",
-          "words": "oppressed"
-        },
-        "to": {
-          "says": "the children of Israel",
-          "words": "the children of Israel"
-        }
+        "does": { "says": "oppress", "words": "oppressed" },
+        "to": { "says": "the children of Israel", "words": "the children of Israel" },
+        "alike": ["oppress = oppressed"]
       }
     ],
-    "digest": "7a7eb9e6c098a590"
+    "digest": "8c1030b0a3a4f622"
   },
   {
     "of": "reign-jephthah who",
@@ -2869,57 +2086,34 @@
           "says": "",
           "words": "he",
           "who": "reign-jephthah",
-          "known": {
-            "ref": "Judges 11:32",
-            "words": "Jephthah"
-          }
+          "known": { "ref": "Judges 11:32", "words": "Jephthah" }
         },
-        "does": {
-          "says": "smites",
-          "words": "smote"
-        },
+        "does": { "says": "smites", "words": "smote" },
         "to": {
           "says": "the children of Ammon",
           "words": "them",
-          "known": {
-            "ref": "Judges 11:32",
-            "words": "the children of Ammon"
-          }
-        }
+          "known": { "ref": "Judges 11:32", "words": "the children of Ammon" }
+        },
+        "alike": ["smites = smote"]
       },
       {
         "says": "so that they are subdued",
         "ref": "Judges 11:33",
         "words": "And he smote them from Aroer, even till thou come to Minnith, [even] twenty cities, and unto the plain of the vineyards, with a very great slaughter. Thus the children of Ammon were subdued before the children of Israel.",
-        "does": {
-          "says": "are subdued",
-          "words": "were subdued"
-        },
-        "to": {
-          "says": "they",
-          "words": "the children of Ammon"
-        }
+        "does": { "says": "are subdued", "words": "were subdued" },
+        "to": { "says": "they", "words": "the children of Ammon" }
       },
       {
         "says": "judges Israel",
         "ref": "Judges 12:7",
         "words": "And Jephthah judged Israel six years. Then died Jephthah the Gileadite, and was buried in [one of] the cities of Gilead.",
-        "by": {
-          "says": "",
-          "words": "Jephthah",
-          "who": "reign-jephthah"
-        },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "by": { "says": "", "words": "Jephthah", "who": "reign-jephthah" },
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "366912260047f780"
+    "digest": "a28261d5b3925e13"
   },
   {
     "of": "reign-ibzan who",
@@ -2929,22 +2123,13 @@
         "says": "Ibzan of Bethlehem judges Israel",
         "ref": "Judges 12:8",
         "words": "And after him Ibzan of Bethlehem judged Israel.",
-        "by": {
-          "says": "Ibzan of Bethlehem",
-          "words": "Ibzan of Bethlehem",
-          "who": "reign-ibzan"
-        },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "by": { "says": "Ibzan of Bethlehem", "words": "Ibzan of Bethlehem", "who": "reign-ibzan" },
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "4284f54043fdeb8b"
+    "digest": "27e6c08574614360"
   },
   {
     "of": "reign-elon who",
@@ -2954,22 +2139,13 @@
         "says": "Elon, a Zebulonite, judges Israel",
         "ref": "Judges 12:11",
         "words": "And after him Elon, a Zebulonite, judged Israel; and he judged Israel ten years.",
-        "by": {
-          "says": "Elon, a Zebulonite",
-          "words": "Elon, a Zebulonite",
-          "who": "reign-elon"
-        },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "by": { "says": "Elon, a Zebulonite", "words": "Elon, a Zebulonite", "who": "reign-elon" },
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "92cce16e4dc8f040"
+    "digest": "2377b386ec876709"
   },
   {
     "of": "reign-abdon who",
@@ -2984,17 +2160,12 @@
           "words": "Abdon the son of Hillel, a Pirathonite",
           "who": "reign-abdon"
         },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "68e01ba6c711d117"
+    "digest": "ce112e555eb7f133"
   },
   {
     "of": "reign-philistines who",
@@ -3004,21 +2175,12 @@
         "says": "The LORD delivers Israel into the hand of the Philistines",
         "ref": "Judges 13:1",
         "words": "and the LORD delivered them into the hand of the Philistines forty years.",
-        "by": {
-          "says": "The LORD",
-          "words": "the LORD"
-        },
-        "does": {
-          "says": "delivers",
-          "words": "delivered"
-        },
+        "by": { "says": "The LORD", "words": "the LORD" },
+        "does": { "says": "delivers", "words": "delivered" },
         "to": {
           "says": "Israel",
           "words": "them",
-          "known": {
-            "ref": "Judges 15:20",
-            "words": "Israel"
-          }
+          "known": { "ref": "Judges 15:20", "words": "Israel" }
         },
         "beside": [
           {
@@ -3026,7 +2188,8 @@
             "words": "of the Philistines",
             "who": "reign-philistines"
           }
-        ]
+        ],
+        "alike": ["delivers = delivered"]
       },
       {
         "says": "Samson judges Israel in their days",
@@ -3035,29 +2198,15 @@
         "by": {
           "says": "Samson",
           "words": "he",
-          "known": {
-            "ref": "Judges 15:16",
-            "words": "Samson"
-          }
+          "known": { "ref": "Judges 15:16", "words": "Samson" }
         },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        },
-        "beside": [
-          {
-            "says": "their",
-            "words": "of the Philistines",
-            "who": "reign-philistines"
-          }
-        ]
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "beside": [{ "says": "their", "words": "of the Philistines", "who": "reign-philistines" }],
+        "alike": ["judges = judged"]
       }
     ],
-    "digest": "23ec54102345d18c"
+    "digest": "c92804c5eedb48f3"
   },
   {
     "of": "reign-eli who",
@@ -3067,67 +2216,44 @@
         "says": "Eli the priest",
         "ref": "1 Samuel 1:9",
         "words": "Now Eli the priest sat upon a seat by a post of the temple of the LORD.",
-        "by": {
-          "says": "Eli the priest",
-          "words": "Eli the priest",
-          "who": "reign-eli"
-        }
+        "by": { "says": "Eli the priest", "words": "Eli the priest", "who": "reign-eli" }
       },
       {
         "says": "judges Israel",
         "ref": "1 Samuel 4:18",
-        "words": "he had judged Israel",
+        "words": "And he had judged Israel forty years.",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-eli",
-          "known": {
-            "ref": "1 Samuel 1:9",
-            "words": "Eli the priest"
-          }
+          "known": { "ref": "1 Samuel 1:9", "words": "Eli the priest" }
         },
-        "does": {
-          "says": "judges",
-          "words": "had judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "does": { "says": "judges", "words": "had judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       },
       {
         "says": "dies",
         "ref": "1 Samuel 4:18",
-        "words": "he died",
+        "words": "and he died",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-eli",
-          "known": {
-            "ref": "1 Samuel 1:9",
-            "words": "Eli the priest"
-          }
+          "known": { "ref": "1 Samuel 1:9", "words": "Eli the priest" }
         },
-        "does": {
-          "says": "dies",
-          "words": "died"
-        }
+        "does": { "says": "dies", "words": "died" },
+        "alike": ["dies = died"]
       },
       {
         "says": "when the ark of God is taken",
         "ref": "1 Samuel 4:17",
         "words": "And the messenger answered and said, Israel is fled before the Philistines, and there hath been also a great slaughter among the people, and thy two sons also, Hophni and Phinehas, are dead, and the ark of God is taken.",
-        "does": {
-          "says": "is taken",
-          "words": "is taken"
-        },
-        "to": {
-          "says": "the ark of God",
-          "words": "the ark of God"
-        }
+        "does": { "says": "is taken", "words": "is taken" },
+        "to": { "says": "the ark of God", "words": "the ark of God" }
       }
     ],
-    "digest": "190d81f9124fb98d"
+    "digest": "cd202a3272924af6"
   },
   {
     "of": "reign-samuel who",
@@ -3137,50 +2263,29 @@
         "says": "Samuel, established to be a prophet of the LORD",
         "ref": "1 Samuel 3:20",
         "words": "And all Israel from Dan even to Beersheba knew that Samuel [was] established [to be] a prophet of the LORD.",
-        "by": {
-          "says": "Samuel",
-          "words": "Samuel",
-          "who": "reign-samuel"
-        }
+        "by": { "says": "Samuel", "words": "Samuel", "who": "reign-samuel" },
+        "alike": ["established to be = established to be"]
       },
       {
         "says": "judges Israel all the days of his life",
         "ref": "1 Samuel 7:15",
         "words": "And Samuel judged Israel all the days of his life.",
-        "by": {
-          "says": "",
-          "words": "Samuel",
-          "who": "reign-samuel"
-        },
-        "does": {
-          "says": "judges",
-          "words": "judged"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "by": { "says": "", "words": "Samuel", "who": "reign-samuel" },
+        "does": { "says": "judges", "words": "judged" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["judges = judged"]
       },
       {
         "says": "the people make Saul king before the LORD in Gilgal",
         "ref": "1 Samuel 11:15",
         "words": "And all the people went to Gilgal; and there they made Saul king before the LORD in Gilgal",
-        "by": {
-          "says": "the people",
-          "words": "all the people"
-        },
-        "does": {
-          "says": "make",
-          "words": "made"
-        },
-        "to": {
-          "says": "Saul",
-          "words": "Saul",
-          "who": "reign-saul"
-        }
+        "by": { "says": "the people", "words": "all the people" },
+        "does": { "says": "make", "words": "made" },
+        "to": { "says": "Saul", "words": "Saul", "who": "reign-saul" },
+        "alike": ["make = made"]
       }
     ],
-    "digest": "013a87cec495d7a9"
+    "digest": "2935a01b4f136369"
   },
   {
     "of": "reign-saul who",
@@ -3189,7 +2294,7 @@
       {
         "says": "Saul the son of Kish",
         "ref": "1 Samuel 10:21",
-        "words": "Saul the son of Kish was taken",
+        "words": "and Saul the son of Kish was taken",
         "by": {
           "says": "Saul the son of Kish",
           "words": "Saul the son of Kish",
@@ -3199,24 +2304,17 @@
       {
         "says": "of the tribe of Benjamin",
         "ref": "Acts 13:21",
-        "words": "of the tribe of Benjamin"
+        "words": "a man of the tribe of Benjamin"
       },
       {
         "says": "is made king in Gilgal",
         "ref": "1 Samuel 11:15",
         "words": "And all the people went to Gilgal; and there they made Saul king before the LORD in Gilgal",
-        "does": {
-          "says": "is made king",
-          "words": "made Saul king"
-        },
-        "to": {
-          "says": "",
-          "words": "Saul",
-          "who": "reign-saul"
-        }
+        "does": { "says": "is made king", "words": "made Saul king" },
+        "to": { "says": "", "words": "Saul", "who": "reign-saul" }
       }
     ],
-    "digest": "4228c208e283a907"
+    "digest": "b0c6199bea142590"
   },
   {
     "of": "reign-david who",
@@ -3240,23 +2338,18 @@
           "says": "",
           "words": "he",
           "who": "reign-david",
-          "known": {
-            "ref": "2 Samuel 5:4",
-            "words": "David"
-          }
+          "known": { "ref": "2 Samuel 5:4", "words": "David" }
         },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        }
+        "does": { "says": "reigns", "words": "reigned" },
+        "alike": ["reigns = reigned"]
       },
       {
         "says": "then over all Israel and Judah in Jerusalem",
         "ref": "2 Samuel 5:5",
-        "words": "in Jerusalem he reigned thirty and three years over all Israel and Judah"
+        "words": "and in Jerusalem he reigned thirty and three years over all Israel and Judah."
       }
     ],
-    "digest": "7d905dceaf843172"
+    "digest": "2b0b91fb29380cbb"
   },
   {
     "of": "reign-solomon who",
@@ -3266,46 +2359,27 @@
         "says": "Solomon, the son of David",
         "ref": "1 Kings 2:12",
         "words": "Then sat Solomon upon the throne of David his father",
-        "by": {
-          "says": "Solomon, the son of David",
-          "words": "Solomon",
-          "who": "reign-solomon"
-        }
+        "by": { "says": "Solomon, the son of David", "words": "Solomon", "who": "reign-solomon" }
       },
       {
         "says": "reigns in Jerusalem over all Israel",
         "ref": "1 Kings 11:42",
         "words": "And the time that Solomon reigned in Jerusalem over all Israel [was] forty years.",
-        "by": {
-          "says": "",
-          "words": "Solomon",
-          "who": "reign-solomon"
-        },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        }
+        "by": { "says": "", "words": "Solomon", "who": "reign-solomon" },
+        "does": { "says": "reigns", "words": "reigned" },
+        "alike": ["reigns = reigned"]
       },
       {
         "says": "builds the house",
         "ref": "1 Kings 6:14",
         "words": "So Solomon built the house, and finished it.",
-        "by": {
-          "says": "",
-          "words": "Solomon",
-          "who": "reign-solomon"
-        },
-        "does": {
-          "says": "builds",
-          "words": "built"
-        },
-        "to": {
-          "says": "the house",
-          "words": "the house"
-        }
+        "by": { "says": "", "words": "Solomon", "who": "reign-solomon" },
+        "does": { "says": "builds", "words": "built" },
+        "to": { "says": "the house", "words": "the house" },
+        "alike": ["builds = built"]
       }
     ],
-    "digest": "d3727ecdadce93c7"
+    "digest": "9171094ec280c922"
   },
   {
     "of": "reign-rehoboam who",
@@ -3314,37 +2388,26 @@
       {
         "says": "Rehoboam the son of Solomon reigns in Judah",
         "ref": "1 Kings 14:21",
-        "words": "And Rehoboam the son of Solomon reigned in Judah.",
+        "words": "And Rehoboam the son of Solomon reigned in Judah",
         "by": {
           "says": "Rehoboam the son of Solomon",
           "words": "Rehoboam the son of Solomon",
           "who": "reign-rehoboam"
         },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        }
+        "does": { "says": "reigns", "words": "reigned" },
+        "alike": ["reigns = reigned"]
       },
       {
         "says": "after Israel rebels against the house of David",
         "ref": "1 Kings 12:19",
         "words": "So Israel rebelled against the house of David unto this day.",
-        "by": {
-          "says": "Israel",
-          "words": "Israel"
-        },
-        "does": {
-          "says": "rebels",
-          "words": "rebelled"
-        },
-        "to": {
-          "says": "the house of David",
-          "words": "the house of David",
-          "who": "reign-david"
-        }
+        "by": { "says": "Israel", "words": "Israel" },
+        "does": { "says": "rebels", "words": "rebelled" },
+        "to": { "says": "the house of David", "words": "the house of David", "who": "reign-david" },
+        "alike": ["rebels = rebelled"]
       }
     ],
-    "digest": "dbf495c44d0b809e"
+    "digest": "96582fd2cf4a7c9c"
   },
   {
     "of": "reign-abijam who",
@@ -3354,49 +2417,32 @@
         "says": "Abijam",
         "ref": "1 Kings 14:31",
         "words": "And Abijam his son reigned in his stead.",
-        "by": {
-          "says": "Abijam",
-          "words": "Abijam",
-          "who": "reign-abijam"
-        }
+        "by": { "says": "Abijam", "words": "Abijam", "who": "reign-abijam" }
       },
       {
         "says": "also called Abijah, the son of Rehoboam",
         "ref": "2 Chronicles 13:1",
         "words": "Now in the eighteenth year of king Jeroboam began Abijah to reign over Judah.",
-        "by": {
-          "says": "Abijah, the son of Rehoboam",
-          "words": "Abijah",
-          "who": "reign-abijam"
-        }
+        "by": { "says": "Abijah, the son of Rehoboam", "words": "Abijah", "who": "reign-abijam" }
       },
       {
         "says": "reigns after him",
         "ref": "1 Kings 14:31",
         "words": "And Abijam his son reigned in his stead.",
-        "by": {
-          "says": "",
-          "words": "Abijam his son",
-          "who": "reign-abijam"
-        },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        },
+        "by": { "says": "", "words": "Abijam his son", "who": "reign-abijam" },
+        "does": { "says": "reigns", "words": "reigned" },
         "beside": [
           {
             "says": "after him",
             "words": "in his stead",
             "who": "reign-rehoboam",
-            "known": {
-              "ref": "1 Kings 14:31",
-              "words": "Rehoboam slept"
-            }
+            "known": { "ref": "1 Kings 14:31", "words": "Rehoboam slept" }
           }
-        ]
+        ],
+        "alike": ["reigns = reigned", "after him = in his stead"]
       }
     ],
-    "digest": "6eb5ce620f16b613"
+    "digest": "eb6f4cb9f8333d21"
   },
   {
     "of": "reign-asa who",
@@ -3406,28 +2452,18 @@
         "says": "Asa, the son of Abijam",
         "ref": "1 Kings 15:8",
         "words": "And Abijam slept with his fathers; and they buried him in the city of David: and Asa his son reigned in his stead.",
-        "by": {
-          "says": "Asa, the son of Abijam",
-          "words": "Asa his son",
-          "who": "reign-asa"
-        }
+        "by": { "says": "Asa, the son of Abijam", "words": "Asa his son", "who": "reign-asa" }
       },
       {
         "says": "does right in the eyes of the LORD",
         "ref": "1 Kings 15:11",
         "words": "And Asa did [that which was] right in the eyes of the LORD, as [did] David his father.",
-        "by": {
-          "says": "",
-          "words": "Asa",
-          "who": "reign-asa"
-        },
-        "does": {
-          "says": "does",
-          "words": "did"
-        }
+        "by": { "says": "", "words": "Asa", "who": "reign-asa" },
+        "does": { "says": "does", "words": "did" },
+        "alike": ["does = did"]
       }
     ],
-    "digest": "7005ce3fc0e6760b"
+    "digest": "b1778eee002b1af9"
   },
   {
     "of": "reign-jehoshaphat who",
@@ -3442,13 +2478,11 @@
           "words": "Jehoshaphat the son of Asa",
           "who": "reign-jehoshaphat"
         },
-        "does": {
-          "says": "reigns",
-          "words": "began to reign"
-        }
+        "does": { "says": "reigns", "words": "began to reign" },
+        "alike": ["reigns = reign"]
       }
     ],
-    "digest": "1b4a3fc0aac01513"
+    "digest": "6faadded187e18dd"
   },
   {
     "of": "reign-jehoram who",
@@ -3472,15 +2506,10 @@
           "says": "",
           "words": "he",
           "who": "reign-jehoram",
-          "known": {
-            "ref": "2 Kings 8:16",
-            "words": "Jehoram the son of Jehoshaphat"
-          }
+          "known": { "ref": "2 Kings 8:16", "words": "Jehoram the son of Jehoshaphat" }
         },
-        "does": {
-          "says": "walks",
-          "words": "walked"
-        }
+        "does": { "says": "walks", "words": "walked" },
+        "alike": ["walks = walked"]
       },
       {
         "says": "for the daughter of Ahab is his wife",
@@ -3493,7 +2522,7 @@
         }
       }
     ],
-    "digest": "270c28c4e2e4411d"
+    "digest": "dfc89cbaa76afec0"
   },
   {
     "of": "reign-ahaziah who",
@@ -3502,7 +2531,7 @@
       {
         "says": "Ahaziah, the son of Jehoram",
         "ref": "2 Kings 8:25",
-        "words": "did Ahaziah the son of Jehoram king of Judah begin to reign.",
+        "words": "In the twelfth year of Joram the son of Ahab king of Israel did Ahaziah the son of Jehoram king of Judah begin to reign.",
         "by": {
           "says": "Ahaziah, the son of Jehoram",
           "words": "Ahaziah the son of Jehoram",
@@ -3512,48 +2541,32 @@
       {
         "says": "is smitten at the word of Jehu",
         "ref": "2 Kings 9:27",
-        "words": "Jehu followed after him, and said, Smite him also",
-        "does": {
-          "says": "is smitten",
-          "words": "Smite"
-        },
+        "words": "And Jehu followed after him, and said, Smite him also in the chariot",
+        "does": { "says": "is smitten", "words": "Smite" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-ahaziah",
-          "known": {
-            "ref": "2 Kings 9:27",
-            "words": "Ahaziah the king of Judah"
-          }
+          "known": { "ref": "2 Kings 9:27", "words": "Ahaziah the king of Judah" }
         },
-        "beside": [
-          {
-            "says": "of Jehu",
-            "words": "Jehu",
-            "who": "reign-jehu-of-israel"
-          }
-        ]
+        "beside": [{ "says": "of Jehu", "words": "Jehu", "who": "reign-jehu-of-israel" }],
+        "alike": ["smitten = smite", "at the word = said"]
       },
       {
         "says": "dies at Megiddo",
         "ref": "2 Kings 9:27",
-        "words": "he fled to Megiddo, and died there",
+        "words": "And he fled to Megiddo, and died there.",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-ahaziah",
-          "known": {
-            "ref": "2 Kings 9:27",
-            "words": "Ahaziah the king of Judah"
-          }
+          "known": { "ref": "2 Kings 9:27", "words": "Ahaziah the king of Judah" }
         },
-        "does": {
-          "says": "dies",
-          "words": "died"
-        }
+        "does": { "says": "dies", "words": "died" },
+        "alike": ["dies = died", "at Megiddo = to Megiddo, and died there"]
       }
     ],
-    "digest": "3ce142c00bbc9e12"
+    "digest": "e9e2974ebbb343ee"
   },
   {
     "of": "reign-athaliah who",
@@ -3563,18 +2576,8 @@
         "says": "Athaliah, the mother of Ahaziah",
         "ref": "2 Kings 11:1",
         "words": "And when Athaliah the mother of Ahaziah saw that her son was dead, she arose and destroyed all the seed royal.",
-        "by": {
-          "says": "Athaliah",
-          "words": "Athaliah",
-          "who": "reign-athaliah"
-        },
-        "beside": [
-          {
-            "says": "of Ahaziah",
-            "words": "of Ahaziah",
-            "who": "reign-ahaziah"
-          }
-        ]
+        "by": { "says": "Athaliah", "words": "Athaliah", "who": "reign-athaliah" },
+        "beside": [{ "says": "of Ahaziah", "words": "of Ahaziah", "who": "reign-ahaziah" }]
       },
       {
         "says": "destroys the seed royal",
@@ -3584,54 +2587,34 @@
           "says": "",
           "words": "she",
           "who": "reign-athaliah",
-          "known": {
-            "ref": "2 Kings 11:1",
-            "words": "Athaliah the mother of Ahaziah"
-          }
+          "known": { "ref": "2 Kings 11:1", "words": "Athaliah the mother of Ahaziah" }
         },
-        "does": {
-          "says": "destroys",
-          "words": "destroyed"
-        },
-        "to": {
-          "says": "the seed royal",
-          "words": "the seed royal"
-        }
+        "does": { "says": "destroys", "words": "destroyed" },
+        "to": { "says": "the seed royal", "words": "the seed royal" },
+        "alike": ["destroys = destroyed"]
       },
       {
         "says": "reigns over the land",
         "ref": "2 Kings 11:3",
         "words": "And he was with her hid in the house of the LORD six years. And Athaliah did reign over the land.",
-        "by": {
-          "says": "",
-          "words": "Athaliah",
-          "who": "reign-athaliah"
-        },
-        "does": {
-          "says": "reigns",
-          "words": "did reign"
-        }
+        "by": { "says": "", "words": "Athaliah", "who": "reign-athaliah" },
+        "does": { "says": "reigns", "words": "did reign" },
+        "alike": ["reigns = reign"]
       },
       {
         "says": "while Joash is hid in the house of the LORD",
         "ref": "2 Kings 11:3",
         "words": "And he was with her hid in the house of the LORD six years. And Athaliah did reign over the land.",
-        "does": {
-          "says": "is hid",
-          "words": "was with her hid"
-        },
+        "does": { "says": "is hid", "words": "was with her hid" },
         "to": {
           "says": "Joash",
           "words": "he",
           "who": "reign-joash",
-          "known": {
-            "ref": "2 Kings 11:2",
-            "words": "Joash the son of Ahaziah"
-          }
+          "known": { "ref": "2 Kings 11:2", "words": "Joash the son of Ahaziah" }
         }
       }
     ],
-    "digest": "0e78056e010ce14a"
+    "digest": "bed3ddedc5f5b82d"
   },
   {
     "of": "reign-joash who",
@@ -3641,31 +2624,19 @@
         "says": "Joash",
         "ref": "2 Kings 11:2",
         "words": "took Joash the son of Ahaziah",
-        "by": {
-          "says": "Joash",
-          "words": "Joash",
-          "who": "reign-joash"
-        }
+        "by": { "says": "Joash", "words": "Joash", "who": "reign-joash" }
       },
       {
         "says": "or Jehoash, the son of Ahaziah",
         "ref": "2 Kings 11:21",
         "words": "Seven years old [was] Jehoash when he began to reign.",
-        "by": {
-          "says": "Jehoash, the son of Ahaziah",
-          "words": "Jehoash",
-          "who": "reign-joash"
-        }
+        "by": { "says": "Jehoash, the son of Ahaziah", "words": "Jehoash", "who": "reign-joash" }
       },
       {
         "says": "is seven years old",
         "ref": "2 Chronicles 24:1",
         "words": "Joash [was] seven years old when he began to reign, and he reigned forty years in Jerusalem. His mother's name also [was] Zibiah of Beersheba.",
-        "by": {
-          "says": "",
-          "words": "Joash",
-          "who": "reign-joash"
-        }
+        "by": { "says": "", "words": "Joash", "who": "reign-joash" }
       },
       {
         "says": "when he begins to reign",
@@ -3675,18 +2646,13 @@
           "says": "he",
           "words": "he",
           "who": "reign-joash",
-          "known": {
-            "ref": "2 Chronicles 24:1",
-            "words": "Joash"
-          }
+          "known": { "ref": "2 Chronicles 24:1", "words": "Joash" }
         },
-        "does": {
-          "says": "begins to reign",
-          "words": "began to reign"
-        }
+        "does": { "says": "begins to reign", "words": "began to reign" },
+        "alike": ["begins = began"]
       }
     ],
-    "digest": "8336a7360338a514"
+    "digest": "09185a4048b0cad4"
   },
   {
     "of": "reign-amaziah who",
@@ -3701,36 +2667,30 @@
           "words": "Amaziah the son of Joash",
           "who": "reign-amaziah"
         },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        }
+        "does": { "says": "reigns", "words": "reigned" },
+        "alike": ["reigns = reigned"]
       },
       {
         "says": "until a conspiracy in Jerusalem",
         "ref": "2 Kings 14:19",
-        "words": "Now they made a conspiracy against him in Jerusalem: and he fled to Lachish; but they sent after him to Lachish, and slew him there."
+        "words": "Now they made a conspiracy against him in Jerusalem: and he fled to Lachish; but they sent after him to Lachish, and slew him there.",
+        "alike": ["until a conspiracy = made a conspiracy"]
       },
       {
         "says": "is slain at Lachish",
         "ref": "2 Kings 14:19",
-        "words": "sent after him to Lachish, and slew him there",
-        "does": {
-          "says": "is slain",
-          "words": "slew"
-        },
+        "words": "but they sent after him to Lachish, and slew him there.",
+        "does": { "says": "is slain", "words": "slew" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-amaziah",
-          "known": {
-            "ref": "2 Kings 14:1",
-            "words": "Amaziah the son of Joash"
-          }
-        }
+          "known": { "ref": "2 Kings 14:1", "words": "Amaziah the son of Joash" }
+        },
+        "alike": ["slain = slew", "at Lachish = to Lachish, and slew him there"]
       }
     ],
-    "digest": "963630647d2c28b0"
+    "digest": "5adaacad14f05ad1"
   },
   {
     "of": "reign-azariah who",
@@ -3740,39 +2700,26 @@
         "says": "Azariah",
         "ref": "2 Kings 14:21",
         "words": "And all the people of Judah took Azariah, which [was] sixteen years old, and made him king instead of his father Amaziah.",
-        "by": {
-          "says": "Azariah",
-          "words": "Azariah",
-          "who": "reign-azariah"
-        }
+        "by": { "says": "Azariah", "words": "Azariah", "who": "reign-azariah" }
       },
       {
         "says": "also called Uzziah, the son of Amaziah",
         "ref": "2 Chronicles 26:1",
         "words": "Then all the people of Judah took Uzziah, who [was] sixteen years old, and made him king in the room of his father Amaziah.",
-        "by": {
-          "says": "Uzziah, the son of Amaziah",
-          "words": "Uzziah",
-          "who": "reign-azariah"
-        }
+        "by": { "says": "Uzziah, the son of Amaziah", "words": "Uzziah", "who": "reign-azariah" }
       },
       {
         "says": "is made king at sixteen",
         "ref": "2 Kings 14:21",
         "words": "And all the people of Judah took Azariah, which [was] sixteen years old, and made him king instead of his father Amaziah.",
-        "does": {
-          "says": "is made king",
-          "words": "made him king"
-        },
+        "does": { "says": "is made king", "words": "made him king" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-azariah",
-          "known": {
-            "ref": "2 Kings 14:21",
-            "words": "Azariah"
-          }
-        }
+          "known": { "ref": "2 Kings 14:21", "words": "Azariah" }
+        },
+        "alike": ["at sixteen = sixteen years old"]
       },
       {
         "says": "is a leper unto the day of his death",
@@ -3782,14 +2729,11 @@
           "says": "",
           "words": "he",
           "who": "reign-azariah",
-          "known": {
-            "ref": "2 Kings 14:21",
-            "words": "Azariah"
-          }
+          "known": { "ref": "2 Kings 14:21", "words": "Azariah" }
         }
       }
     ],
-    "digest": "b579b2dcf46b277e"
+    "digest": "29cbcce680af24a9"
   },
   {
     "of": "reign-jotham who",
@@ -3798,19 +2742,17 @@
       {
         "says": "Jotham, the son of Uzziah, reigns over Judah",
         "ref": "2 Kings 15:32",
-        "words": "Jotham the son of Uzziah king of Judah to reign",
+        "words": "In the second year of Pekah the son of Remaliah king of Israel began Jotham the son of Uzziah king of Judah to reign.",
         "by": {
           "says": "Jotham, the son of Uzziah",
           "words": "Jotham the son of Uzziah",
           "who": "reign-jotham"
         },
-        "does": {
-          "says": "reigns",
-          "words": "to reign"
-        }
+        "does": { "says": "reigns", "words": "to reign" },
+        "alike": ["reigns = reign", "over = king of Judah to reign"]
       }
     ],
-    "digest": "1b8e299a14c8f841"
+    "digest": "c87a892f5d078e13"
   },
   {
     "of": "reign-ahaz who",
@@ -3830,54 +2772,36 @@
         "says": "does not that which is right",
         "ref": "2 Kings 16:2",
         "words": "Twenty years old [was] Ahaz when he began to reign, and reigned sixteen years in Jerusalem, and did not [that which was] right in the sight of the LORD his God, like David his father.",
-        "by": {
-          "says": "",
-          "words": "Ahaz",
-          "who": "reign-ahaz"
-        },
-        "does": {
-          "says": "does not",
-          "words": "did not"
-        }
+        "by": { "says": "", "words": "Ahaz", "who": "reign-ahaz" },
+        "does": { "says": "does not", "words": "did not" },
+        "alike": ["does = did"]
       },
       {
         "says": "sends to Tiglathpileser king of Assyria",
         "ref": "2 Kings 16:7",
         "words": "So Ahaz sent messengers to Tiglathpileser king of Assyria, saying, I [am] thy servant and thy son: come up, and save me out of the hand of the king of Syria, and out of the hand of the king of Israel, which rise up against me.",
-        "by": {
-          "says": "",
-          "words": "Ahaz",
-          "who": "reign-ahaz"
-        },
-        "does": {
-          "says": "sends",
-          "words": "sent"
-        },
+        "by": { "says": "", "words": "Ahaz", "who": "reign-ahaz" },
+        "does": { "says": "sends", "words": "sent" },
         "to": {
           "says": "Tiglathpileser king of Assyria",
           "words": "Tiglathpileser king of Assyria"
-        }
+        },
+        "alike": ["sends = sent"]
       },
       {
         "says": "to save him",
         "ref": "2 Kings 16:7",
         "words": "So Ahaz sent messengers to Tiglathpileser king of Assyria, saying, I [am] thy servant and thy son: come up, and save me out of the hand of the king of Syria, and out of the hand of the king of Israel, which rise up against me.",
-        "does": {
-          "says": "to save",
-          "words": "save"
-        },
+        "does": { "says": "to save", "words": "save" },
         "to": {
           "says": "him",
           "words": "me",
           "who": "reign-ahaz",
-          "known": {
-            "ref": "2 Kings 16:7",
-            "words": "Ahaz"
-          }
+          "known": { "ref": "2 Kings 16:7", "words": "Ahaz" }
         }
       }
     ],
-    "digest": "d9a201967842a5fa"
+    "digest": "3147a4473624e314"
   },
   {
     "of": "reign-hezekiah who",
@@ -3901,60 +2825,36 @@
           "says": "",
           "words": "He",
           "who": "reign-hezekiah",
-          "known": {
-            "ref": "2 Kings 18:1",
-            "words": "Hezekiah the son of Ahaz"
-          }
+          "known": { "ref": "2 Kings 18:1", "words": "Hezekiah the son of Ahaz" }
         },
-        "does": {
-          "says": "removes",
-          "words": "removed"
-        },
-        "to": {
-          "says": "the high places",
-          "words": "the high places"
-        }
+        "does": { "says": "removes", "words": "removed" },
+        "to": { "says": "the high places", "words": "the high places" },
+        "alike": ["removes = removed"]
       },
       {
         "says": "trusts in the LORD God of Israel",
         "ref": "2 Kings 18:5",
-        "words": "He trusted in the LORD God of Israel; so that after him was none like him among all the kings of Judah, nor [any] that were before him.",
+        "words": "He trusted in the LORD God of Israel",
         "by": {
           "says": "",
           "words": "He",
           "who": "reign-hezekiah",
-          "known": {
-            "ref": "2 Kings 18:1",
-            "words": "Hezekiah the son of Ahaz"
-          }
+          "known": { "ref": "2 Kings 18:1", "words": "Hezekiah the son of Ahaz" }
         },
-        "does": {
-          "says": "trusts",
-          "words": "trusted"
-        }
+        "does": { "says": "trusts", "words": "trusted" },
+        "alike": ["trusts = trusted"]
       },
       {
         "says": "Samaria is taken in his days",
         "ref": "2 Kings 18:10",
         "words": "And at the end of three years they took it: [even] in the sixth year of Hezekiah, that [is] the ninth year of Hoshea king of Israel, Samaria was taken.",
-        "does": {
-          "says": "is taken",
-          "words": "was taken"
-        },
-        "to": {
-          "says": "Samaria",
-          "words": "Samaria"
-        },
-        "beside": [
-          {
-            "says": "his",
-            "words": "of Hezekiah",
-            "who": "reign-hezekiah"
-          }
-        ]
+        "does": { "says": "is taken", "words": "was taken" },
+        "to": { "says": "Samaria", "words": "Samaria" },
+        "beside": [{ "says": "his", "words": "of Hezekiah", "who": "reign-hezekiah" }],
+        "alike": ["days = in the sixth year"]
       }
     ],
-    "digest": "38724ad72147a65f"
+    "digest": "816f29b79c0764f3"
   },
   {
     "of": "reign-manasseh who",
@@ -3978,15 +2878,10 @@
           "says": "",
           "words": "he",
           "who": "reign-manasseh",
-          "known": {
-            "ref": "2 Kings 20:21",
-            "words": "Manasseh his son"
-          }
+          "known": { "ref": "2 Kings 20:21", "words": "Manasseh his son" }
         },
-        "does": {
-          "says": "does",
-          "words": "did"
-        }
+        "does": { "says": "does", "words": "did" },
+        "alike": ["does = did"]
       },
       {
         "says": "the king of Assyria carries him bound to Babylon",
@@ -3996,22 +2891,17 @@
           "says": "the king of Assyria",
           "words": "the captains of the host of the king of Assyria"
         },
-        "does": {
-          "says": "carries him bound",
-          "words": "bound him with fetters, and carried him"
-        },
+        "does": { "says": "carries him bound", "words": "bound him with fetters, and carried him" },
         "to": {
           "says": "him",
           "words": "him",
           "who": "reign-manasseh",
-          "known": {
-            "ref": "2 Chronicles 33:11",
-            "words": "Manasseh"
-          }
-        }
+          "known": { "ref": "2 Chronicles 33:11", "words": "Manasseh" }
+        },
+        "alike": ["carries = carried"]
       }
     ],
-    "digest": "4efcda4e1523e1bb"
+    "digest": "9f079ccbdc18fd74"
   },
   {
     "of": "reign-amon who",
@@ -4021,37 +2911,24 @@
         "says": "Amon, the son of Manasseh",
         "ref": "2 Kings 21:18",
         "words": "And Manasseh slept with his fathers, and was buried in the garden of his own house, in the garden of Uzza: and Amon his son reigned in his stead.",
-        "by": {
-          "says": "Amon, the son of Manasseh",
-          "words": "Amon his son",
-          "who": "reign-amon"
-        }
+        "by": { "says": "Amon, the son of Manasseh", "words": "Amon his son", "who": "reign-amon" }
       },
       {
         "says": "is slain by his servants in his own house",
         "ref": "2 Kings 21:23",
         "words": "And the servants of Amon conspired against him, and slew the king in his own house.",
-        "by": {
-          "says": "his servants",
-          "words": "the servants of Amon",
-          "who": "reign-amon"
-        },
-        "does": {
-          "says": "is slain",
-          "words": "slew"
-        },
+        "by": { "says": "his servants", "words": "the servants of Amon", "who": "reign-amon" },
+        "does": { "says": "is slain", "words": "slew" },
         "to": {
           "says": "",
           "words": "the king",
           "who": "reign-amon",
-          "known": {
-            "ref": "2 Kings 21:23",
-            "words": "Amon"
-          }
-        }
+          "known": { "ref": "2 Kings 21:23", "words": "Amon" }
+        },
+        "alike": ["slain = slew"]
       }
     ],
-    "digest": "9a98f2bc140dde6b"
+    "digest": "c21a4bcd76567d6c"
   },
   {
     "of": "reign-josiah who",
@@ -4070,59 +2947,42 @@
       {
         "says": "is eight years old",
         "ref": "2 Kings 22:1",
-        "words": "Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem.",
-        "by": {
-          "says": "",
-          "words": "Josiah",
-          "who": "reign-josiah"
-        }
+        "words": "Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem",
+        "by": { "says": "", "words": "Josiah", "who": "reign-josiah" }
       },
       {
         "says": "when he begins to reign",
         "ref": "2 Kings 22:1",
-        "words": "Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem.",
+        "words": "Josiah [was] eight years old when he began to reign, and he reigned thirty and one years in Jerusalem",
         "by": {
           "says": "he",
           "words": "he",
           "who": "reign-josiah",
-          "known": {
-            "ref": "2 Kings 22:1",
-            "words": "Josiah"
-          }
+          "known": { "ref": "2 Kings 22:1", "words": "Josiah" }
         },
-        "does": {
-          "says": "begins to reign",
-          "words": "began to reign"
-        }
+        "does": { "says": "begins to reign", "words": "began to reign" },
+        "alike": ["begins = began"]
       },
       {
         "says": "is slain at Megiddo by the king of Egypt",
         "ref": "2 Kings 23:29",
-        "words": "he slew him at Megiddo",
+        "words": "and he slew him at Megiddo",
         "by": {
           "says": "the king of Egypt",
           "words": "he",
-          "known": {
-            "ref": "2 Kings 23:29",
-            "words": "Pharaohnechoh king of Egypt"
-          }
+          "known": { "ref": "2 Kings 23:29", "words": "Pharaohnechoh king of Egypt" }
         },
-        "does": {
-          "says": "is slain",
-          "words": "slew"
-        },
+        "does": { "says": "is slain", "words": "slew" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-josiah",
-          "known": {
-            "ref": "2 Kings 23:29",
-            "words": "king Josiah"
-          }
-        }
+          "known": { "ref": "2 Kings 23:29", "words": "king Josiah" }
+        },
+        "alike": ["slain = slew"]
       }
     ],
-    "digest": "63914f01013404b8"
+    "digest": "8c8940b6887a5610"
   },
   {
     "of": "reign-jehoahaz who",
@@ -4141,45 +3001,31 @@
       {
         "says": "is put in bands by Pharaohnechoh",
         "ref": "2 Kings 23:33",
-        "words": "And Pharaohnechoh put him in bands at Riblah in the land of Hamath, that he might not reign in Jerusalem; and put the land to a tribute of an hundred talents of silver, and a talent of gold.",
-        "by": {
-          "says": "Pharaohnechoh",
-          "words": "Pharaohnechoh"
-        },
-        "does": {
-          "says": "is put in bands",
-          "words": "put him in bands"
-        },
+        "words": "And Pharaohnechoh put him in bands at Riblah in the land of Hamath",
+        "by": { "says": "Pharaohnechoh", "words": "Pharaohnechoh" },
+        "does": { "says": "is put in bands", "words": "put him in bands" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-jehoahaz",
-          "known": {
-            "ref": "2 Kings 23:30",
-            "words": "Jehoahaz the son of Josiah"
-          }
+          "known": { "ref": "2 Kings 23:30", "words": "Jehoahaz the son of Josiah" }
         }
       },
       {
         "says": "dies in Egypt",
         "ref": "2 Kings 23:34",
-        "words": "he came to Egypt, and died there",
+        "words": "and he came to Egypt, and died there.",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-jehoahaz",
-          "known": {
-            "ref": "2 Kings 23:34",
-            "words": "Jehoahaz"
-          }
+          "known": { "ref": "2 Kings 23:34", "words": "Jehoahaz" }
         },
-        "does": {
-          "says": "dies",
-          "words": "died"
-        }
+        "does": { "says": "dies", "words": "died" },
+        "alike": ["dies = died", "in Egypt = to Egypt, and died there"]
       }
     ],
-    "digest": "8c9a9f541eb1d7e3"
+    "digest": "2e8ddb04ba9ac535"
   },
   {
     "of": "reign-jehoiakim who",
@@ -4189,14 +3035,8 @@
         "says": "Eliakim, the son of Josiah, is made king by Pharaohnechoh",
         "ref": "2 Kings 23:34",
         "words": "And Pharaohnechoh made Eliakim the son of Josiah king in the room of Josiah his father, and turned his name to Jehoiakim, and took Jehoahaz away: and he came to Egypt, and died there.",
-        "by": {
-          "says": "Pharaohnechoh",
-          "words": "Pharaohnechoh"
-        },
-        "does": {
-          "says": "is made king",
-          "words": "made Eliakim the son of Josiah king"
-        },
+        "by": { "says": "Pharaohnechoh", "words": "Pharaohnechoh" },
+        "does": { "says": "is made king", "words": "made Eliakim the son of Josiah king" },
         "to": {
           "says": "Eliakim, the son of Josiah",
           "words": "Eliakim the son of Josiah",
@@ -4211,21 +3051,9 @@
         "says": "his name is turned to Jehoiakim",
         "ref": "2 Kings 23:34",
         "words": "And Pharaohnechoh made Eliakim the son of Josiah king in the room of Josiah his father, and turned his name to Jehoiakim, and took Jehoahaz away: and he came to Egypt, and died there.",
-        "does": {
-          "says": "is turned",
-          "words": "turned"
-        },
-        "to": {
-          "says": "his name",
-          "words": "his name"
-        },
-        "beside": [
-          {
-            "says": "Jehoiakim",
-            "words": "Jehoiakim",
-            "who": "reign-jehoiakim"
-          }
-        ]
+        "does": { "says": "is turned", "words": "turned" },
+        "to": { "says": "his name", "words": "his name" },
+        "beside": [{ "says": "Jehoiakim", "words": "Jehoiakim", "who": "reign-jehoiakim" }]
       }
     ],
     "digest": "5fa0285c254353b9"
@@ -4238,35 +3066,25 @@
         "says": "They that escape the sword are carried to Babylon",
         "ref": "2 Chronicles 36:20",
         "words": "And them that had escaped from the sword carried he away to Babylon; where they were servants to him and his sons until the reign of the kingdom of Persia:",
-        "does": {
-          "says": "are carried",
-          "words": "carried"
-        },
+        "does": { "says": "are carried", "words": "carried" },
         "to": {
           "says": "They that escape the sword",
           "words": "them that had escaped from the sword"
-        }
+        },
+        "alike": ["They that escape the sword = them that had escaped from the sword"]
       },
       {
         "says": "serve its kings",
         "ref": "2 Chronicles 36:20",
         "words": "And them that had escaped from the sword carried he away to Babylon; where they were servants to him and his sons until the reign of the kingdom of Persia:",
-        "by": {
-          "says": "",
-          "words": "they"
-        },
-        "does": {
-          "says": "serve",
-          "words": "servants"
-        },
+        "by": { "says": "", "words": "they" },
+        "does": { "says": "serve", "words": "servants" },
         "to": {
           "says": "its kings",
           "words": "him and his sons",
-          "known": {
-            "ref": "Jeremiah 25:11",
-            "words": "the king of Babylon"
-          }
-        }
+          "known": { "ref": "Jeremiah 25:11", "words": "the king of Babylon" }
+        },
+        "alike": ["serve = servants", "its kings = him and his sons"]
       },
       {
         "says": "until the kingdom of Persia",
@@ -4274,7 +3092,7 @@
         "words": "And them that had escaped from the sword carried he away to Babylon; where they were servants to him and his sons until the reign of the kingdom of Persia:"
       }
     ],
-    "digest": "e63e56212d34abe6"
+    "digest": "cf9116a56fbf4a9f"
   },
   {
     "of": "reign-cyrus who",
@@ -4298,35 +3116,22 @@
           "says": "",
           "words": "he",
           "who": "reign-cyrus",
-          "known": {
-            "ref": "2 Chronicles 36:22",
-            "words": "the spirit of Cyrus king of Persia"
-          }
+          "known": { "ref": "2 Chronicles 36:22", "words": "the spirit of Cyrus king of Persia" }
         },
-        "does": {
-          "says": "makes",
-          "words": "made"
-        },
-        "to": {
-          "says": "a proclamation",
-          "words": "a proclamation"
-        }
+        "does": { "says": "makes", "words": "made" },
+        "to": { "says": "a proclamation", "words": "a proclamation" },
+        "alike": ["makes = made"]
       },
       {
         "says": "that the word of the LORD by Jeremiah may be accomplished",
         "ref": "2 Chronicles 36:22",
         "words": "Now in the first year of Cyrus king of Persia, that the word of the LORD [spoken] by the mouth of Jeremiah might be accomplished, the LORD stirred up the spirit of Cyrus king of Persia, that he made a proclamation throughout all his kingdom, and [put it] also in writing, saying,",
-        "by": {
-          "says": "the word of the LORD",
-          "words": "the word of the LORD"
-        },
-        "does": {
-          "says": "may be accomplished",
-          "words": "might be accomplished"
-        }
+        "by": { "says": "the word of the LORD", "words": "the word of the LORD" },
+        "does": { "says": "may be accomplished", "words": "might be accomplished" },
+        "alike": ["may = might"]
       }
     ],
-    "digest": "a706da04e382aab2"
+    "digest": "0b10750d2b0198a7"
   },
   {
     "of": "reign-cambyses who",
@@ -4342,54 +3147,33 @@
         "says": "In the second year of Darius",
         "ref": "Ezra 4:24",
         "words": "Then ceased the work of the house of God which [is] at Jerusalem. So it ceased unto the second year of the reign of Darius king of Persia.",
-        "beside": [
-          {
-            "says": "of Darius",
-            "words": "of Darius",
-            "who": "reign-darius"
-          }
-        ]
+        "beside": [{ "says": "of Darius", "words": "of Darius", "who": "reign-darius" }],
+        "alike": ["In the second year = unto the second year"]
       },
       {
         "says": "the work of the house of God, which had ceased",
         "ref": "Ezra 4:24",
         "words": "Then ceased the work of the house of God which [is] at Jerusalem. So it ceased unto the second year of the reign of Darius king of Persia.",
-        "by": {
-          "says": "the work of the house of God",
-          "words": "the work of the house of God"
-        },
-        "does": {
-          "says": "had ceased",
-          "words": "ceased"
-        }
+        "by": { "says": "the work of the house of God", "words": "the work of the house of God" },
+        "does": { "says": "had ceased", "words": "ceased" },
+        "alike": ["had ceased = ceased"]
       },
       {
         "says": "is taken up",
         "ref": "Haggai 1:14",
-        "words": "and they came and did work in the house of the LORD of hosts, their God,"
+        "words": "and they came and did work in the house of the LORD of hosts, their God,",
+        "alike": ["is taken up = did work in the house"]
       },
       {
         "says": "it is finished in his sixth year",
         "ref": "Ezra 6:15",
         "words": "And this house was finished on the third day of the month Adar, which was in the sixth year of the reign of Darius the king.",
-        "does": {
-          "says": "is finished",
-          "words": "was finished"
-        },
-        "to": {
-          "says": "it",
-          "words": "this house"
-        },
-        "beside": [
-          {
-            "says": "his",
-            "words": "of Darius",
-            "who": "reign-darius"
-          }
-        ]
+        "does": { "says": "is finished", "words": "was finished" },
+        "to": { "says": "it", "words": "this house" },
+        "beside": [{ "says": "his", "words": "of Darius", "who": "reign-darius" }]
       }
     ],
-    "digest": "fb25cd5c6ed7c349"
+    "digest": "0b4ba45ecd42fd6a"
   },
   {
     "of": "reign-xerxes who",
@@ -4405,14 +3189,9 @@
         "says": "Ezra goes up from Babylon",
         "ref": "Ezra 7:6",
         "words": "This Ezra went up from Babylon",
-        "by": {
-          "says": "Ezra",
-          "words": "Ezra"
-        },
-        "does": {
-          "says": "goes up",
-          "words": "went up"
-        }
+        "by": { "says": "Ezra", "words": "Ezra" },
+        "does": { "says": "goes up", "words": "went up" },
+        "alike": ["goes = went"]
       },
       {
         "says": "to Jerusalem in the seventh year of Artaxerxes the king",
@@ -4424,10 +3203,11 @@
             "words": "of Artaxerxes the king",
             "who": "reign-artaxerxes"
           }
-        ]
+        ],
+        "alike": ["to = unto"]
       }
     ],
-    "digest": "cd64f6965fd9fe2e"
+    "digest": "02686a6d6c9ec53a"
   },
   {
     "of": "reign-jehoiachin who",
@@ -4447,36 +3227,20 @@
         "says": "goes out to the king of Babylon",
         "ref": "2 Kings 24:12",
         "words": "And Jehoiachin the king of Judah went out to the king of Babylon, he, and his mother, and his servants, and his princes, and his officers: and the king of Babylon took him in the eighth year of his reign.",
-        "by": {
-          "says": "",
-          "words": "Jehoiachin the king of Judah",
-          "who": "reign-jehoiachin"
-        },
-        "does": {
-          "says": "goes out",
-          "words": "went out"
-        },
-        "to": {
-          "says": "the king of Babylon",
-          "words": "the king of Babylon"
-        }
+        "by": { "says": "", "words": "Jehoiachin the king of Judah", "who": "reign-jehoiachin" },
+        "does": { "says": "goes out", "words": "went out" },
+        "to": { "says": "the king of Babylon", "words": "the king of Babylon" },
+        "alike": ["goes = went"]
       },
       {
         "says": "is carried to Babylon",
         "ref": "2 Kings 24:15",
         "words": "And he carried away Jehoiachin to Babylon",
-        "does": {
-          "says": "is carried",
-          "words": "carried away"
-        },
-        "to": {
-          "says": "",
-          "words": "Jehoiachin",
-          "who": "reign-jehoiachin"
-        }
+        "does": { "says": "is carried", "words": "carried away" },
+        "to": { "says": "", "words": "Jehoiachin", "who": "reign-jehoiachin" }
       }
     ],
-    "digest": "b9ba9398913fb239"
+    "digest": "fc8150a30977ca2c"
   },
   {
     "of": "reign-zedekiah who",
@@ -4499,16 +3263,13 @@
       {
         "says": "brother of the father of Jehoiachin",
         "ref": "2 Kings 24:17",
-        "words": "his father's brother",
+        "words": "And the king of Babylon made Mattaniah his father's brother king in his stead",
         "beside": [
           {
             "says": "of Jehoiachin",
             "words": "his",
             "who": "reign-jehoiachin",
-            "known": {
-              "ref": "2 Kings 24:15",
-              "words": "Jehoiachin"
-            }
+            "known": { "ref": "2 Kings 24:15", "words": "Jehoiachin" }
           }
         ]
       },
@@ -4516,14 +3277,8 @@
         "says": "is made king by the king of Babylon",
         "ref": "2 Kings 24:17",
         "words": "And the king of Babylon made Mattaniah his father's brother king in his stead, and changed his name to Zedekiah.",
-        "by": {
-          "says": "the king of Babylon",
-          "words": "the king of Babylon"
-        },
-        "does": {
-          "says": "is made king",
-          "words": "made Mattaniah his father's brother king"
-        },
+        "by": { "says": "the king of Babylon", "words": "the king of Babylon" },
+        "does": { "says": "is made king", "words": "made Mattaniah his father's brother king" },
         "to": {
           "says": "",
           "words": "Mattaniah",
@@ -4538,39 +3293,28 @@
         "says": "named Zedekiah",
         "ref": "2 Kings 24:17",
         "words": "And the king of Babylon made Mattaniah his father's brother king in his stead, and changed his name to Zedekiah.",
-        "by": {
-          "says": "Zedekiah",
-          "words": "Zedekiah",
-          "who": "reign-zedekiah"
-        }
+        "by": { "says": "Zedekiah", "words": "Zedekiah", "who": "reign-zedekiah" },
+        "alike": ["named = name"]
       },
       {
         "says": "in his eleventh year",
         "ref": "2 Kings 25:2",
         "words": "And the city was besieged unto the eleventh year of king Zedekiah.",
         "beside": [
-          {
-            "says": "in his eleventh year",
-            "words": "of king Zedekiah",
-            "who": "reign-zedekiah"
-          }
-        ]
+          { "says": "in his eleventh year", "words": "of king Zedekiah", "who": "reign-zedekiah" }
+        ],
+        "alike": ["in his eleventh year = unto the eleventh year"]
       },
       {
         "says": "the city falls",
         "ref": "2 Kings 25:4",
-        "words": "And the city was broken up, and all the men of war [fled] by night",
-        "by": {
-          "says": "the city",
-          "words": "the city"
-        },
-        "does": {
-          "says": "falls",
-          "words": "broken up"
-        }
+        "words": "And the city was broken up, and all the men of war [fled] by night by the way of the gate between two walls",
+        "by": { "says": "the city", "words": "the city" },
+        "does": { "says": "falls", "words": "broken up" },
+        "alike": ["falls = broken up"]
       }
     ],
-    "digest": "fd942f9bf9860504"
+    "digest": "6186e18e356e171f"
   },
   {
     "of": "reign-jeroboam-of-israel who",
@@ -4580,40 +3324,25 @@
         "says": "Jeroboam is made king over all Israel",
         "ref": "1 Kings 12:20",
         "words": "and made him king over all Israel",
-        "does": {
-          "says": "is made king",
-          "words": "made him king"
-        },
+        "does": { "says": "is made king", "words": "made him king" },
         "to": {
           "says": "Jeroboam",
           "words": "him",
           "who": "reign-jeroboam-of-israel",
-          "known": {
-            "ref": "1 Kings 15:1",
-            "words": "king Jeroboam the son of Nebat"
-          }
+          "known": { "ref": "1 Kings 15:1", "words": "king Jeroboam the son of Nebat" }
         }
       },
       {
         "says": "when Israel rebels against the house of David",
         "ref": "1 Kings 12:19",
         "words": "So Israel rebelled against the house of David unto this day.",
-        "by": {
-          "says": "Israel",
-          "words": "Israel"
-        },
-        "does": {
-          "says": "rebels",
-          "words": "rebelled"
-        },
-        "to": {
-          "says": "the house of David",
-          "words": "the house of David",
-          "who": "reign-david"
-        }
+        "by": { "says": "Israel", "words": "Israel" },
+        "does": { "says": "rebels", "words": "rebelled" },
+        "to": { "says": "the house of David", "words": "the house of David", "who": "reign-david" },
+        "alike": ["rebels = rebelled"]
       }
     ],
-    "digest": "e936656e68c85e3f"
+    "digest": "a75fc0eb504671e2"
   },
   {
     "of": "reign-nadab-of-israel who",
@@ -4632,28 +3361,19 @@
       {
         "says": "is smitten by Baasha at Gibbethon",
         "ref": "1 Kings 15:27",
-        "words": "Baasha smote him at Gibbethon",
-        "by": {
-          "says": "Baasha",
-          "words": "Baasha",
-          "who": "reign-baasha-of-israel"
-        },
-        "does": {
-          "says": "is smitten",
-          "words": "smote"
-        },
+        "words": "and Baasha smote him at Gibbethon",
+        "by": { "says": "Baasha", "words": "Baasha", "who": "reign-baasha-of-israel" },
+        "does": { "says": "is smitten", "words": "smote" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-nadab-of-israel",
-          "known": {
-            "ref": "1 Kings 15:25",
-            "words": "Nadab the son of Jeroboam"
-          }
-        }
+          "known": { "ref": "1 Kings 15:25", "words": "Nadab the son of Jeroboam" }
+        },
+        "alike": ["smitten = smote"]
       }
     ],
-    "digest": "e7a1fa1782e09f7a"
+    "digest": "8fbf2489e7eb823a"
   },
   {
     "of": "reign-baasha-of-israel who",
@@ -4672,42 +3392,27 @@
       {
         "says": "smites Nadab",
         "ref": "1 Kings 15:27",
-        "words": "Baasha smote him at Gibbethon",
-        "by": {
-          "says": "",
-          "words": "Baasha",
-          "who": "reign-baasha-of-israel"
-        },
-        "does": {
-          "says": "smites",
-          "words": "smote"
-        },
+        "words": "and Baasha smote him at Gibbethon",
+        "by": { "says": "", "words": "Baasha", "who": "reign-baasha-of-israel" },
+        "does": { "says": "smites", "words": "smote" },
         "to": {
           "says": "Nadab",
           "words": "him",
           "who": "reign-nadab-of-israel",
-          "known": {
-            "ref": "1 Kings 15:27",
-            "words": "Nadab and all Israel"
-          }
-        }
+          "known": { "ref": "1 Kings 15:27", "words": "Nadab and all Israel" }
+        },
+        "alike": ["smites = smote"]
       },
       {
         "says": "reigns over Israel in Tirzah",
         "ref": "1 Kings 15:33",
         "words": "In the third year of Asa king of Judah began Baasha the son of Ahijah to reign over all Israel in Tirzah, twenty and four years.",
-        "by": {
-          "says": "",
-          "words": "Baasha the son of Ahijah",
-          "who": "reign-baasha-of-israel"
-        },
-        "does": {
-          "says": "reigns",
-          "words": "to reign"
-        }
+        "by": { "says": "", "words": "Baasha the son of Ahijah", "who": "reign-baasha-of-israel" },
+        "does": { "says": "reigns", "words": "to reign" },
+        "alike": ["reigns = reign"]
       }
     ],
-    "digest": "193a9a56926f4fe3"
+    "digest": "42490d8a60146903"
   },
   {
     "of": "reign-elah-of-israel who",
@@ -4736,18 +3441,12 @@
             "words": "his servant Zimri, captain of half [his] chariots, conspired against him, as he was in Tirzah"
           }
         },
-        "does": {
-          "says": "is killed",
-          "words": "killed"
-        },
+        "does": { "says": "is killed", "words": "killed" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-elah-of-israel",
-          "known": {
-            "ref": "1 Kings 16:8",
-            "words": "Elah the son of Baasha"
-          }
+          "known": { "ref": "1 Kings 16:8", "words": "Elah the son of Baasha" }
         }
       }
     ],
@@ -4760,37 +3459,22 @@
       {
         "says": "Zimri reigns seven days in Tirzah",
         "ref": "1 Kings 16:15",
-        "words": "In the twenty and seventh year of Asa king of Judah did Zimri reign seven days in Tirzah.",
-        "by": {
-          "says": "Zimri",
-          "words": "Zimri",
-          "who": "reign-zimri-of-israel"
-        },
-        "does": {
-          "says": "reigns",
-          "words": "did Zimri reign"
-        }
+        "words": "In the twenty and seventh year of Asa king of Judah did Zimri reign seven days in Tirzah",
+        "by": { "says": "Zimri", "words": "Zimri", "who": "reign-zimri-of-israel" },
+        "does": { "says": "reigns", "words": "did Zimri reign" },
+        "alike": ["reigns = reign"]
       },
       {
         "says": "burns the king's house over him",
         "ref": "1 Kings 16:18",
-        "words": "Zimri saw that the city was taken, that he went into the palace of the king's house, and burnt the king's house over him",
-        "by": {
-          "says": "",
-          "words": "Zimri",
-          "who": "reign-zimri-of-israel"
-        },
-        "does": {
-          "says": "burns",
-          "words": "burnt"
-        },
-        "to": {
-          "says": "the king's house",
-          "words": "the king's house"
-        }
+        "words": "when Zimri saw that the city was taken, that he went into the palace of the king's house, and burnt the king's house over him with fire",
+        "by": { "says": "", "words": "Zimri", "who": "reign-zimri-of-israel" },
+        "does": { "says": "burns", "words": "burnt" },
+        "to": { "says": "the king's house", "words": "the king's house" },
+        "alike": ["burns = burnt"]
       }
     ],
-    "digest": "8117d391f285fe64"
+    "digest": "13a37c54a899b68f"
   },
   {
     "of": "reign-omri-of-israel who",
@@ -4815,57 +3499,39 @@
           "words": "the people that followed Omri",
           "who": "reign-omri-of-israel"
         },
-        "does": {
-          "says": "prevails",
-          "words": "prevailed"
-        },
-        "to": {
-          "says": "Tibni",
-          "words": "the people that followed Tibni"
-        }
+        "does": { "says": "prevails", "words": "prevailed" },
+        "to": { "says": "Tibni", "words": "the people that followed Tibni" },
+        "alike": ["prevails = prevailed", "over = prevailed against"]
       },
       {
         "says": "he reigns in Tirzah",
         "ref": "1 Kings 16:23",
-        "words": "Omri to reign over Israel, twelve years: six years reigned he in Tirzah",
+        "words": "In the thirty and first year of Asa king of Judah began Omri to reign over Israel, twelve years: six years reigned he in Tirzah.",
         "by": {
           "says": "he",
           "words": "he",
           "who": "reign-omri-of-israel",
-          "known": {
-            "ref": "1 Kings 16:23",
-            "words": "Omri"
-          }
+          "known": { "ref": "1 Kings 16:23", "words": "Omri" }
         },
-        "does": {
-          "says": "reigns",
-          "words": "reigned"
-        }
+        "does": { "says": "reigns", "words": "reigned" },
+        "alike": ["reigns = reigned"]
       },
       {
         "says": "builds Samaria",
         "ref": "1 Kings 16:24",
-        "words": "the city which he built, after the name of Shemer, owner of the hill, Samaria",
+        "words": "and called the name of the city which he built, after the name of Shemer, owner of the hill, Samaria.",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-omri-of-israel",
-          "known": {
-            "ref": "1 Kings 16:23",
-            "words": "Omri"
-          }
+          "known": { "ref": "1 Kings 16:23", "words": "Omri" }
         },
-        "does": {
-          "says": "builds",
-          "words": "built"
-        },
-        "to": {
-          "says": "Samaria",
-          "words": "Samaria"
-        }
+        "does": { "says": "builds", "words": "built" },
+        "to": { "says": "Samaria", "words": "Samaria" },
+        "alike": ["builds = built"]
       }
     ],
-    "digest": "337420eb0cb9da92"
+    "digest": "15fe169014ff620f"
   },
   {
     "of": "reign-ahab-of-israel who",
@@ -4884,49 +3550,33 @@
       {
         "says": "takes to wife Jezebel",
         "ref": "1 Kings 16:31",
-        "words": "he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, and went and served Baal",
+        "words": "that he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, and went and served Baal",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-ahab-of-israel",
-          "known": {
-            "ref": "1 Kings 16:29",
-            "words": "Ahab the son of Omri"
-          }
+          "known": { "ref": "1 Kings 16:29", "words": "Ahab the son of Omri" }
         },
-        "does": {
-          "says": "takes to wife",
-          "words": "took to wife"
-        },
-        "to": {
-          "says": "Jezebel",
-          "words": "Jezebel"
-        }
+        "does": { "says": "takes to wife", "words": "took to wife" },
+        "to": { "says": "Jezebel", "words": "Jezebel" },
+        "alike": ["takes = took"]
       },
       {
         "says": "serves Baal",
         "ref": "1 Kings 16:31",
-        "words": "he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, and went and served Baal",
+        "words": "that he took to wife Jezebel the daughter of Ethbaal king of the Zidonians, and went and served Baal",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-ahab-of-israel",
-          "known": {
-            "ref": "1 Kings 16:29",
-            "words": "Ahab the son of Omri"
-          }
+          "known": { "ref": "1 Kings 16:29", "words": "Ahab the son of Omri" }
         },
-        "does": {
-          "says": "serves",
-          "words": "served"
-        },
-        "to": {
-          "says": "Baal",
-          "words": "Baal"
-        }
+        "does": { "says": "serves", "words": "served" },
+        "to": { "says": "Baal", "words": "Baal" },
+        "alike": ["serves = served"]
       }
     ],
-    "digest": "cb8415897bbbdb3a"
+    "digest": "e0a644cf74d7e553"
   },
   {
     "of": "reign-ahaziah-of-israel who",
@@ -4946,33 +3596,22 @@
         "says": "falls through a lattice in Samaria",
         "ref": "2 Kings 1:2",
         "words": "And Ahaziah fell down through a lattice in his upper chamber that [was] in Samaria, and was sick",
-        "by": {
-          "says": "",
-          "words": "Ahaziah",
-          "who": "reign-ahaziah-of-israel"
-        },
-        "does": {
-          "says": "falls",
-          "words": "fell"
-        }
+        "by": { "says": "", "words": "Ahaziah", "who": "reign-ahaziah-of-israel" },
+        "does": { "says": "falls", "words": "fell" },
+        "alike": ["falls = fell"]
       },
       {
         "says": "dies",
         "ref": "2 Kings 1:17",
-        "words": "So he died according to the word of the LORD which Elijah had spoken.",
+        "words": "So he died according to the word of the LORD which Elijah had spoken",
         "by": {
           "says": "",
           "words": "he",
           "who": "reign-ahaziah-of-israel",
-          "known": {
-            "ref": "2 Kings 1:2",
-            "words": "Ahaziah fell"
-          }
+          "known": { "ref": "2 Kings 1:2", "words": "Ahaziah fell" }
         },
-        "does": {
-          "says": "dies",
-          "words": "died"
-        }
+        "does": { "says": "dies", "words": "died" },
+        "alike": ["dies = died"]
       },
       {
         "says": "having no son",
@@ -4982,18 +3621,13 @@
           "says": "",
           "words": "he",
           "who": "reign-ahaziah-of-israel",
-          "known": {
-            "ref": "2 Kings 1:2",
-            "words": "Ahaziah fell"
-          }
+          "known": { "ref": "2 Kings 1:2", "words": "Ahaziah fell" }
         },
-        "does": {
-          "says": "having no son",
-          "words": "had no son"
-        }
+        "does": { "says": "having no son", "words": "had no son" },
+        "alike": ["having = had"]
       }
     ],
-    "digest": "af868d58929cc290"
+    "digest": "72bcd9a270cf3c80"
   },
   {
     "of": "reign-jehoram-of-israel who",
@@ -5003,16 +3637,12 @@
         "says": "Jehoram",
         "ref": "2 Kings 3:1",
         "words": "Now Jehoram the son of Ahab began to reign over Israel in Samaria the eighteenth year of Jehoshaphat king of Judah, and reigned twelve years.",
-        "by": {
-          "says": "Jehoram",
-          "words": "Jehoram",
-          "who": "reign-jehoram-of-israel"
-        }
+        "by": { "says": "Jehoram", "words": "Jehoram", "who": "reign-jehoram-of-israel" }
       },
       {
         "says": "or Joram, the son of Ahab",
         "ref": "2 Kings 9:14",
-        "words": "So Jehu the son of Jehoshaphat the son of Nimshi conspired against Joram.",
+        "words": "So Jehu the son of Jehoshaphat the son of Nimshi conspired against Joram",
         "by": {
           "says": "Joram, the son of Ahab",
           "words": "Joram",
@@ -5032,22 +3662,17 @@
             "words": "Jehu the son of Jehoshaphat the son of Nimshi conspired"
           }
         },
-        "does": {
-          "says": "is slain",
-          "words": "slew"
-        },
+        "does": { "says": "is slain", "words": "slew" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-jehoram-of-israel",
-          "known": {
-            "ref": "2 Kings 9:24",
-            "words": "Jehoram"
-          }
-        }
+          "known": { "ref": "2 Kings 9:24", "words": "Jehoram" }
+        },
+        "alike": ["slain = slew"]
       }
     ],
-    "digest": "267132d56eadf723"
+    "digest": "9bcd4e6ad203fbe3"
   },
   {
     "of": "reign-jehu-of-israel who",
@@ -5056,7 +3681,7 @@
       {
         "says": "Jehu, the son of Jehoshaphat the son of Nimshi",
         "ref": "2 Kings 9:14",
-        "words": "So Jehu the son of Jehoshaphat the son of Nimshi conspired against Joram.",
+        "words": "So Jehu the son of Jehoshaphat the son of Nimshi conspired against Joram",
         "by": {
           "says": "Jehu, the son of Jehoshaphat the son of Nimshi",
           "words": "Jehu the son of Jehoshaphat the son of Nimshi",
@@ -5067,10 +3692,7 @@
         "says": "is anointed over Israel",
         "ref": "2 Kings 9:6",
         "words": "I have anointed thee king over the people of the LORD, [even] over Israel.",
-        "does": {
-          "says": "is anointed",
-          "words": "have anointed"
-        },
+        "does": { "says": "is anointed", "words": "have anointed" },
         "to": {
           "says": "",
           "words": "thee",
@@ -5085,22 +3707,13 @@
         "says": "destroys Baal out of Israel",
         "ref": "2 Kings 10:28",
         "words": "Thus Jehu destroyed Baal out of Israel.",
-        "by": {
-          "says": "",
-          "words": "Jehu",
-          "who": "reign-jehu-of-israel"
-        },
-        "does": {
-          "says": "destroys",
-          "words": "destroyed"
-        },
-        "to": {
-          "says": "Baal",
-          "words": "Baal"
-        }
+        "by": { "says": "", "words": "Jehu", "who": "reign-jehu-of-israel" },
+        "does": { "says": "destroys", "words": "destroyed" },
+        "to": { "says": "Baal", "words": "Baal" },
+        "alike": ["destroys = destroyed"]
       }
     ],
-    "digest": "15164c8a200ae2b5"
+    "digest": "a4b37fda4c76430e"
   },
   {
     "of": "reign-jehoahaz-of-israel who",
@@ -5115,13 +3728,11 @@
           "words": "Jehoahaz the son of Jehu",
           "who": "reign-jehoahaz-of-israel"
         },
-        "does": {
-          "says": "reigns",
-          "words": "began to reign"
-        }
+        "does": { "says": "reigns", "words": "began to reign" },
+        "alike": ["reigns = reign"]
       }
     ],
-    "digest": "dd85a418bc513580"
+    "digest": "2e14a08e8bfdb4d9"
   },
   {
     "of": "reign-jehoash-of-israel who",
@@ -5131,11 +3742,7 @@
         "says": "Jehoash",
         "ref": "2 Kings 13:10",
         "words": "In the thirty and seventh year of Joash king of Judah began Jehoash the son of Jehoahaz to reign over Israel in Samaria, [and reigned] sixteen years.",
-        "by": {
-          "says": "Jehoash",
-          "words": "Jehoash",
-          "who": "reign-jehoash-of-israel"
-        }
+        "by": { "says": "Jehoash", "words": "Jehoash", "who": "reign-jehoash-of-israel" }
       },
       {
         "says": "or Joash, the son of Jehoahaz",
@@ -5156,13 +3763,11 @@
           "words": "Jehoash the son of Jehoahaz",
           "who": "reign-jehoash-of-israel"
         },
-        "does": {
-          "says": "reigns",
-          "words": "to reign"
-        }
+        "does": { "says": "reigns", "words": "to reign" },
+        "alike": ["reigns = reign"]
       }
     ],
-    "digest": "d40d050fc0bdf630"
+    "digest": "fe88a3bd2c8ffad2"
   },
   {
     "of": "reign-jeroboam-ii-of-israel who",
@@ -5186,35 +3791,22 @@
           "says": "",
           "words": "He",
           "who": "reign-jeroboam-ii-of-israel",
-          "known": {
-            "ref": "2 Kings 14:23",
-            "words": "Jeroboam the son of Joash"
-          }
+          "known": { "ref": "2 Kings 14:23", "words": "Jeroboam the son of Joash" }
         },
-        "does": {
-          "says": "restores",
-          "words": "restored"
-        },
-        "to": {
-          "says": "the coast of Israel",
-          "words": "the coast of Israel"
-        }
+        "does": { "says": "restores", "words": "restored" },
+        "to": { "says": "the coast of Israel", "words": "the coast of Israel" },
+        "alike": ["restores = restored"]
       },
       {
         "says": "according to the word spoken by Jonah",
         "ref": "2 Kings 14:25",
         "words": "He restored the coast of Israel from the entering of Hamath unto the sea of the plain, according to the word of the LORD God of Israel, which he spake by the hand of his servant Jonah, the son of Amittai, the prophet, which [was] of Gathhepher.",
-        "by": {
-          "says": "Jonah",
-          "words": "his servant Jonah"
-        },
-        "does": {
-          "says": "spoken",
-          "words": "spake"
-        }
+        "by": { "says": "Jonah", "words": "his servant Jonah" },
+        "does": { "says": "spoken", "words": "spake" },
+        "alike": ["spoken = spake"]
       }
     ],
-    "digest": "bb4dc940b4bf3517"
+    "digest": "ca7bb362d0e2a1c2"
   },
   {
     "of": "reign-zachariah-of-israel who",
@@ -5234,27 +3826,18 @@
         "says": "is slain before the people by Shallum",
         "ref": "2 Kings 15:10",
         "words": "And Shallum the son of Jabesh conspired against him, and smote him before the people, and slew him, and reigned in his stead.",
-        "by": {
-          "says": "Shallum",
-          "words": "Shallum",
-          "who": "reign-shallum-of-israel"
-        },
-        "does": {
-          "says": "is slain",
-          "words": "slew"
-        },
+        "by": { "says": "Shallum", "words": "Shallum", "who": "reign-shallum-of-israel" },
+        "does": { "says": "is slain", "words": "slew" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-zachariah-of-israel",
-          "known": {
-            "ref": "2 Kings 15:8",
-            "words": "Zachariah the son of Jeroboam"
-          }
-        }
+          "known": { "ref": "2 Kings 15:8", "words": "Zachariah the son of Jeroboam" }
+        },
+        "alike": ["slain = slew"]
       }
     ],
-    "digest": "d1fc668cdfc61f5e"
+    "digest": "0df58534bc97ce4a"
   },
   {
     "of": "reign-shallum-of-israel who",
@@ -5264,27 +3847,18 @@
         "says": "Shallum the son of Jabesh is slain in Samaria by Menahem",
         "ref": "2 Kings 15:14",
         "words": "For Menahem the son of Gadi went up from Tirzah, and came to Samaria, and smote Shallum the son of Jabesh in Samaria, and slew him, and reigned in his stead.",
-        "by": {
-          "says": "Menahem",
-          "words": "Menahem",
-          "who": "reign-menahem-of-israel"
-        },
-        "does": {
-          "says": "is slain",
-          "words": "slew"
-        },
+        "by": { "says": "Menahem", "words": "Menahem", "who": "reign-menahem-of-israel" },
+        "does": { "says": "is slain", "words": "slew" },
         "to": {
           "says": "Shallum the son of Jabesh",
           "words": "him",
           "who": "reign-shallum-of-israel",
-          "known": {
-            "ref": "2 Kings 15:14",
-            "words": "Shallum the son of Jabesh"
-          }
-        }
+          "known": { "ref": "2 Kings 15:14", "words": "Shallum the son of Jabesh" }
+        },
+        "alike": ["slain = slew"]
       }
     ],
-    "digest": "b1b69a93f4fad93f"
+    "digest": "142bda33c3265019"
   },
   {
     "of": "reign-menahem-of-israel who",
@@ -5303,27 +3877,18 @@
       {
         "says": "gives Pul the king of Assyria a thousand talents of silver",
         "ref": "2 Kings 15:19",
-        "words": "Menahem gave Pul a thousand talents of silver",
-        "by": {
-          "says": "",
-          "words": "Menahem",
-          "who": "reign-menahem-of-israel"
-        },
-        "does": {
-          "says": "gives",
-          "words": "gave"
-        },
+        "words": "and Menahem gave Pul a thousand talents of silver",
+        "by": { "says": "", "words": "Menahem", "who": "reign-menahem-of-israel" },
+        "does": { "says": "gives", "words": "gave" },
         "to": {
           "says": "Pul the king of Assyria",
           "words": "Pul",
-          "known": {
-            "ref": "2 Kings 15:19",
-            "words": "Pul the king of Assyria"
-          }
-        }
+          "known": { "ref": "2 Kings 15:19", "words": "Pul the king of Assyria" }
+        },
+        "alike": ["gives = gave"]
       }
     ],
-    "digest": "6198decfcb06c8c0"
+    "digest": "cea6a1c1ef4899b2"
   },
   {
     "of": "reign-pekahiah-of-israel who",
@@ -5343,23 +3908,13 @@
         "says": "is killed in Samaria by Pekah, a captain of his",
         "ref": "2 Kings 15:25",
         "words": "But Pekah the son of Remaliah, a captain of his, conspired against him, and smote him in Samaria, in the palace of the king's house, with Argob and Arieh, and with him fifty men of the Gileadites: and he killed him, and reigned in his room.",
-        "by": {
-          "says": "Pekah",
-          "words": "Pekah",
-          "who": "reign-pekah-of-israel"
-        },
-        "does": {
-          "says": "is killed",
-          "words": "killed"
-        },
+        "by": { "says": "Pekah", "words": "Pekah", "who": "reign-pekah-of-israel" },
+        "does": { "says": "is killed", "words": "killed" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-pekahiah-of-israel",
-          "known": {
-            "ref": "2 Kings 15:23",
-            "words": "Pekahiah the son of Menahem"
-          }
+          "known": { "ref": "2 Kings 15:23", "words": "Pekahiah the son of Menahem" }
         }
       }
     ],
@@ -5373,21 +3928,12 @@
         "says": "In the days of Pekah the son of Remaliah the king of Assyria carries Galilee and all the land of Naphtali captive",
         "ref": "2 Kings 15:29",
         "words": "In the days of Pekah king of Israel came Tiglathpileser king of Assyria, and took Ijon, and Abelbethmaachah, and Janoah, and Kedesh, and Hazor, and Gilead, and Galilee, all the land of Naphtali, and carried them captive to Assyria.",
-        "by": {
-          "says": "the king of Assyria",
-          "words": "Tiglathpileser king of Assyria"
-        },
-        "does": {
-          "says": "carries",
-          "words": "carried"
-        },
+        "by": { "says": "the king of Assyria", "words": "Tiglathpileser king of Assyria" },
+        "does": { "says": "carries", "words": "carried" },
         "to": {
           "says": "Galilee and all the land of Naphtali",
           "words": "them",
-          "known": {
-            "ref": "2 Kings 15:29",
-            "words": "Galilee, all the land of Naphtali"
-          }
+          "known": { "ref": "2 Kings 15:29", "words": "Galilee, all the land of Naphtali" }
         },
         "beside": [
           {
@@ -5395,10 +3941,11 @@
             "words": "of Pekah",
             "who": "reign-pekah-of-israel"
           }
-        ]
+        ],
+        "alike": ["carries = carried"]
       }
     ],
-    "digest": "ecb55bbc38d24e19"
+    "digest": "6b9db0e440e36e55"
   },
   {
     "of": "reign-hoshea-of-israel who",
@@ -5418,67 +3965,36 @@
         "says": "is bound in prison by the king of Assyria",
         "ref": "2 Kings 17:4",
         "words": "therefore the king of Assyria shut him up, and bound him in prison.",
-        "by": {
-          "says": "the king of Assyria",
-          "words": "the king of Assyria"
-        },
-        "does": {
-          "says": "is bound",
-          "words": "bound"
-        },
+        "by": { "says": "the king of Assyria", "words": "the king of Assyria" },
+        "does": { "says": "is bound", "words": "bound" },
         "to": {
           "says": "",
           "words": "him",
           "who": "reign-hoshea-of-israel",
-          "known": {
-            "ref": "2 Kings 17:1",
-            "words": "Hoshea the son of Elah"
-          }
+          "known": { "ref": "2 Kings 17:1", "words": "Hoshea the son of Elah" }
         }
       },
       {
         "says": "who in his ninth year takes Samaria",
         "ref": "2 Kings 17:6",
         "words": "In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria",
-        "by": {
-          "says": "who",
-          "words": "the king of Assyria"
-        },
-        "does": {
-          "says": "takes",
-          "words": "took"
-        },
-        "to": {
-          "says": "Samaria",
-          "words": "Samaria"
-        },
-        "beside": [
-          {
-            "says": "his",
-            "words": "of Hoshea",
-            "who": "reign-hoshea-of-israel"
-          }
-        ]
+        "by": { "says": "who", "words": "the king of Assyria" },
+        "does": { "says": "takes", "words": "took" },
+        "to": { "says": "Samaria", "words": "Samaria" },
+        "beside": [{ "says": "his", "words": "of Hoshea", "who": "reign-hoshea-of-israel" }],
+        "alike": ["takes = took"]
       },
       {
         "says": "carries Israel away",
         "ref": "2 Kings 17:6",
         "words": "In the ninth year of Hoshea the king of Assyria took Samaria, and carried Israel away into Assyria",
-        "by": {
-          "says": "",
-          "words": "the king of Assyria"
-        },
-        "does": {
-          "says": "carries",
-          "words": "carried"
-        },
-        "to": {
-          "says": "Israel",
-          "words": "Israel"
-        }
+        "by": { "says": "", "words": "the king of Assyria" },
+        "does": { "says": "carries", "words": "carried" },
+        "to": { "says": "Israel", "words": "Israel" },
+        "alike": ["carries = carried"]
       }
     ],
-    "digest": "0adee23f49d23578"
+    "digest": "d102916280146215"
   },
   {
     "of": "christ who",
@@ -5492,34 +4008,23 @@
           "says": "Jesus, who is called Christ",
           "words": "Jesus, who is called Christ",
           "who": "christ"
-        }
+        },
+        "alike": ["who is called Christ = who is called Christ"]
       },
       {
         "says": "is born of Mary",
         "ref": "Matthew 1:16",
         "words": "And Jacob begat Joseph the husband of Mary, of whom was born Jesus, who is called Christ.",
-        "by": {
-          "says": "",
-          "words": "Jesus",
-          "who": "christ"
-        },
-        "does": {
-          "says": "is born",
-          "words": "was born"
-        }
+        "by": { "says": "", "words": "Jesus", "who": "christ" },
+        "does": { "says": "is born", "words": "was born" }
       },
       {
         "says": "in Bethlehem of Judaea in the days of Herod the king",
         "ref": "Matthew 2:1",
         "words": "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king",
-        "beside": [
-          {
-            "says": "of Herod the king",
-            "words": "of Herod the king"
-          }
-        ]
+        "beside": [{ "says": "of Herod the king", "words": "of Herod the king" }]
       }
     ],
-    "digest": "e9ed100d8582f96f"
+    "digest": "11ba1ed22697402f"
   }
 ]

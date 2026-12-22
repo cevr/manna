@@ -661,6 +661,17 @@ describe('the genealogies of Christ', () => {
     );
   });
 
+  test('a note may open with its book, by a capital "In" as by a small one', () => {
+    const entry = { father: 'Heli', son: 'Joseph' };
+    const read = (note: string) => statedBy(note, 'Luke', entry);
+    expect(read('In Luke Joseph is the son of Heli.')).toEqual([
+      { as: 'pair', book: 'Luke', father: 'Heli', son: 'Joseph' },
+    ]);
+    expect(read('In Luke Joseph is the son of Heli.')).toEqual(
+      read('in Luke Joseph is the son of Heli.'),
+    );
+  });
+
   test('a linked name is a record with a year, and the years run down in Matthew and back in Luke', () => {
     const [down = [], back = []] = genealogies.map((genealogy) => yearsOf(namesOf(genealogy)));
     expect([...down, ...back].filter((am) => am < 0)).toEqual([]);

@@ -7,6 +7,7 @@ import {
   kindOf,
   namesOfReign,
   namesakesOf,
+  once,
   otherKingsIn,
   printsName,
   saysWho,
@@ -21,17 +22,11 @@ import type { KingVerse, NamesakeVerse, OtherMan, Passage, Reign, Undated } from
 /** The words of each verse in hand by its reference. */
 export type Texts = ReadonlyMap<string, string>;
 
-const readPlace = (ref: string) => {
+/** Where a verse stands: its book, and its chapter and verse as one number. */
+export const placeIn = once((ref: string) => {
   const [, book = '', chapter = '', verse = ''] = /^(.*) (\d+):(\d+)$/.exec(ref) ?? [];
   return { book, at: Number(chapter) * 1000 + Number(verse) };
-};
-const places = new Map<string, ReturnType<typeof readPlace>>();
-/** Where a verse stands, read once. */
-const placeIn = (ref: string) => {
-  const place = places.get(ref) ?? readPlace(ref);
-  places.set(ref, place);
-  return place;
-};
+});
 /** Whether a verse stands in the stretch from one verse to another of one book, both ends in it. */
 export const isWithin = (ref: string, from: string, to: string): boolean => {
   const one = placeIn(ref);

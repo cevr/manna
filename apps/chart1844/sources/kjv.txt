@@ -1938,6 +1938,12 @@ And all the men of Shechem gathered together, and all the house of Millo, and we
 @ Leviticus 16:30 | kjv.3.16.30 | manna:verse
 For on that day shall [the priest] make an atonement for you, to cleanse you, [that] ye may be clean from all your sins before the LORD.
 
+@ Leviticus 23:15 | kjv.3.23.15 | manna:verse
+¶ And ye shall count unto you from the morrow after the sabbath, from the day that ye brought the sheaf of the wave offering; seven sabbaths shall be complete:
+
+@ Leviticus 23:16 | kjv.3.23.16 | manna:verse
+Even unto the morrow after the seventh sabbath shall ye number fifty days; and ye shall offer a new meat offering unto the LORD.
+
 @ Leviticus 23:27 | kjv.3.23.27 | manna:verse
 Also on the tenth [day] of this seventh month [there shall be] a day of atonement: it shall be an holy convocation unto you; and ye shall afflict your souls, and offer an offering made by fire unto the LORD.
 
@@ -2096,6 +2102,9 @@ And Jesus, when he was baptized, went up straightway out of the water: and, lo, 
 
 @ Nahum 1:1 | kjv.34.1.1 | manna:verse
 ¶ The burden of Nineveh. The book of the vision of Nahum the Elkoshite.
+
+@ Numbers 33:38 | kjv.4.33.38 | manna:verse
+And Aaron the priest went up into mount Hor at the commandment of the LORD, and died there, in the fortieth year after the children of Israel were come out of the land of Egypt, in the first [day] of the fifth month.
 
 @ Numbers 33:39 | kjv.4.33.39 | manna:verse
 And Aaron [was] an hundred and twenty and three years old when he died in mount Hor.

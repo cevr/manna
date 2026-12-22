@@ -5,7 +5,15 @@ import { describe, expect, test } from 'bun:test';
 import { sourcesDir } from '../../../corpus.ts';
 import { paragraphsOf } from '../../../sources.ts';
 import { birth } from './birth.ts';
-import { digestOf, GroundsFile, groundProblems, sentencesOf, unpassed } from './grounds.ts';
+import {
+  digestOf,
+  GroundsFile,
+  groundProblems,
+  isWholeClause,
+  listProblems,
+  sentencesOf,
+  unpassed,
+} from './grounds.ts';
 import { israel } from './israel.ts';
 import { kingVerses } from './king-verses.ts';
 import {
@@ -24,6 +32,8 @@ import { reigns } from './reigns.ts';
 import { KingVerse, NamesakeVerse, OtherMan, Passage } from './schema.ts';
 import { undated } from './undated.ts';
 
+const decoded = Schema.decodeSync(GroundsFile);
+const encoded = Schema.encodeSync(GroundsFile);
 const strict = { onExcessProperty: 'error' } as const;
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
 const [kjv, grounds] = await Effect.runPromise(
@@ -118,8 +128,29 @@ describe('the kings who share a name', () => {
 });
 
 describe('the grounds of the printed sentences', () => {
+  test('words are whole clauses from a mark of the verse to a mark or its end', () => {
+    const verse = '¶ He spake, and [they] heard; but Asa went (in haste) home.';
+    expect(
+      [
+        'He spake',
+        'and [they] heard',
+        'He spake, and [they] heard',
+        'but Asa went (in haste) home.',
+      ].filter((words) => !isWholeClause(verse, words)),
+    ).toEqual([]);
+    expect(
+      ['spake', '[they] heard', 'He spake,', 'Asa went (in haste) home.', 'in haste'].filter(
+        (words) => isWholeClause(verse, words),
+      ),
+    ).toEqual([]);
+  });
+
   test('every sentence of a person, a reign and the birth stands clause by clause on words of a verse its record quotes, with the act, the doer and the one it is done to the same', () => {
-    expect(groundProblems(grounds, sentences, told, undated)).toEqual([]);
+    expect(groundProblems(grounds, sentences, told, undated, texts)).toEqual([]);
+  });
+
+  test('every row of the word lists is named by a clause it was read for, and each clause names only rows that stand in it', () => {
+    expect(listProblems(grounds)).toEqual([]);
   });
 
   test('a clause in which a person and a king he is tied to do something to each other has its passage', () => {
@@ -133,7 +164,7 @@ describe('the grounds of the printed sentences', () => {
       read = true,
     ): ReadonlyArray<string> => {
       const ours = grounds.filter((each) => each.of === of);
-      const edited = Schema.decodeSync(GroundsFile)(edit(Schema.encodeSync(GroundsFile)(ours)));
+      const edited = decoded(edit(encoded(ours)));
       const changed = edited.map((each) => ({
         ...each,
         digest: Option.getOrElse(
@@ -148,6 +179,7 @@ describe('the grounds of the printed sentences', () => {
           .map((each) => ({ ...each, says: edit(each.says) })),
         told,
         undated,
+        texts,
       );
     };
     const swap = (from: string, to: string) => (words: string) => words.replaceAll(from, to);
@@ -164,7 +196,17 @@ describe('the grounds of the printed sentences', () => {
       [],
     );
     expect(problemsOf(jonah, swap('reign-jeroboam-ii', 'reign-jeroboam'))).not.toEqual([]);
-    expect(groundProblems([], sentences.slice(0, 1), told, undated)).toEqual([
+    const amaziah = 'prophet-man-of-god-to-amaziah who';
+    expect(problemsOf(amaziah, swap('the LORD is not with', 'the LORD is with'))).toContainEqual(
+      expect.stringContaining('leaves out a "not"'),
+    );
+    expect(problemsOf(jonah, swap('He restored the coast', 'restored the coast'))).toContainEqual(
+      expect.stringContaining('is not whole clauses of the verse'),
+    );
+    expect(problemsOf(jonah, swap('speaks = spake', 'speaks = said'))).toContainEqual(
+      expect.stringContaining('"speaks" is not what "spake" says'),
+    );
+    expect(groundProblems([], sentences.slice(0, 1), told, undated, texts)).toEqual([
       expect.stringContaining('has no grounds'),
     ]);
   });

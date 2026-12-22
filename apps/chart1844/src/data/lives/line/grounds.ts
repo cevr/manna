@@ -1,10 +1,22 @@
+/**
+ * The grounds of the printed sentences: each clause beside the words of the verse it was read against.
+ *
+ * Whether a sentence is true to its verse is a reading, and no law here decides it. The laws give three things. Nothing a
+ * reader is shown changes without a committed reading of it: `digestOf` holds each sentence to its clauses, and
+ * `../printed.ts` holds the notes, the labels and the word lists. The words a reading rests on are whole clauses, so none is
+ * cut out of its sense. The cheap checks catch a wrong verb, turned roles, a namesake, a nearer doer and a dropped "not".
+ *
+ * A reading that is itself false, as a wrong doer written into grounds.json and its digest renewed, can pass them all. The
+ * review of the reading is for that: `../readings.md` prints each sentence beside its words.
+ */
 import { Boolean, Option, Schema } from 'effect';
 
 import { present, unless } from '../check.ts';
 import { israel } from './israel.ts';
-import { callsign } from './laws.ts';
-import { fatherIs, namesOfReign } from './namesakes.ts';
+import { callsign, placeIn } from './laws.ts';
+import { fatherIs, namesOfReign, once } from './namesakes.ts';
 import { reigns } from './reigns.ts';
+import type { Texts } from './laws.ts';
 import type { Birth, NamesakeVerse, Passage, Reign, Undated } from './schema.ts';
 import { bare, namedAfter, phrases, silent, told, wordsFor } from './words.ts';
 
@@ -25,7 +37,9 @@ type Slot = typeof Slot.Type;
 
 /**
  * One clause of a sentence and the words of a verse that carry it: who does it (`by`), the verb (`does`), whom it is done to
- * or who it comes to (`to`), and whoever else it names beside them, as a king whose days it is told in.
+ * or who it comes to (`to`), and whoever else it names beside them, as a king whose days it is told in. `words` run from
+ * clause to clause of the verse. `alike` names each row of words.ts the clause was read with, as "slays = slew"; no other
+ * row holds in it.
  */
 export const Claim = Schema.Struct({
   says: Schema.String,
@@ -35,6 +49,7 @@ export const Claim = Schema.Struct({
   does: Schema.optionalKey(Schema.Struct({ says: Schema.String, words: Schema.String })),
   to: Schema.optionalKey(Slot),
   beside: Schema.optionalKey(Schema.Array(Slot)),
+  alike: Schema.optionalKey(Schema.Array(Schema.String)),
 });
 export type Claim = typeof Claim.Type;
 
@@ -78,6 +93,7 @@ export const digestOf = ({ of, says, claims }: Omit<Grounded, 'digest'>): string
         ...slotParts(present(claim.to)),
         `${claim.beside?.length ?? 0}`,
         ...(claim.beside ?? []).flatMap((slot) => slotParts(Option.some(slot))),
+        ...(claim.alike ?? []),
       ]),
     ].join('\n'),
     'hex',
@@ -93,12 +109,7 @@ type Sentence = {
 };
 
 const all: ReadonlyArray<Reign> = [...reigns, ...israel];
-const unbracketed = new Map<string, string>();
-const plain = (text: string) => {
-  const made = unbracketed.get(text) ?? text.replace(/[[\]]/g, '');
-  unbracketed.set(text, made);
-  return made;
-};
+const plain = once((text: string) => text.replace(/[[\]]/g, ''));
 const LETTER = /[A-Za-z]/;
 const isWhole = (text: string, at: number, end: number) =>
   !LETTER.test(text.charAt(at - 1)) && !LETTER.test(text.charAt(end));
@@ -132,15 +143,17 @@ const namesByReign = new Map(
     ),
   ]),
 );
+const byId = new Map(all.map((reign) => [reign.id, reign]));
 const kings = all.filter((reign) => reign.kind.startsWith('king'));
 const isKing = new Set(kings.map((reign) => reign.id));
-const isReign = new Set(all.map((reign) => reign.id));
 /** The names of every ruler of the record. */
 const RULERS: ReadonlySet<string> = new Set(
   all
     .filter((reign) => reign.kind !== 'captivity')
     .flatMap((reign) => namesByReign.get(reign.id) ?? []),
 );
+const GOVERNED =
+  /(?<![A-Za-z])(?:[Uu]nto|[Tt]o|against|with|[Ff]rom|of|[Ii]n|[Bb]y|[Aa]t|over|upon|before|[Aa]fter) (?:the |all |king |land of |house of |children of |city of |son of )*[A-Z][A-Za-z]+/g;
 const NAME = /[A-Z][A-Za-z]+/g;
 const rulersIn = (words: string) =>
   [...words.matchAll(NAME)].filter((match) => RULERS.has(match[0]));
@@ -204,42 +217,54 @@ const tokens = (text: string) =>
 const FREE = /^(?:the|a|an|of|and|is|are|that|The|A)$/;
 const PRONOUN =
   /^(?:he|He|him|his|His|she|her|they|their|them|it|its|who|whose|himself|thou|thee|thine|me|my|I|us|whom)$/;
-const heldPhrases = new Map<string, typeof phrases>();
-/** The phrases of the list that stand in our words. */
-const phrasesIn = (ours: string) => {
-  const made = heldPhrases.get(ours) ?? phrases.filter((each) => has(ours, each.ours));
-  heldPhrases.set(ours, made);
-  return made;
+/** The rows of words.ts a clause names. */
+type Held = ReadonlySet<string>;
+/** A row of words.ts as a clause names it. */
+export const alikeOf = (ours: string, theirs: string) => `${ours} = ${theirs}`;
+/** The words of the verse that a row the clause names puts for ours. */
+const heldFor = (word: string, held: Held) =>
+  (wordsFor.get(word) ?? []).filter((theirs) => held.has(alikeOf(word, theirs)));
+const phrasesHeld = new Map<string, typeof phrases>();
+/** The phrases the clause names that stand in our words, each with the words of the verse it was read for. */
+const phrasesIn = (ours: string, held: Held) => {
+  const made = phrasesHeld.get(ours) ?? phrases.filter((each) => has(ours, each.ours));
+  phrasesHeld.set(ours, made);
+  return made
+    .map((each) => ({
+      ours: each.ours,
+      theirs: each.theirs.filter((theirs) => held.has(alikeOf(each.ours, theirs))),
+    }))
+    .filter((each) => each.theirs.length > 0);
 };
 /** Our words less each phrase that a phrase of the verse carries. */
-const rephrased = (ours: string, span: string) =>
-  phrasesIn(ours)
+const rephrased = (ours: string, span: string, held: Held) =>
+  phrasesIn(ours, held)
     .filter((each) => each.theirs.some((words) => span.includes(words)))
     .reduce((text, each) => put(text, each.ours, ' '), ours);
 const capital = (word: string) => `${word.slice(0, 1).toUpperCase()}${word.slice(1)}`;
 /** The words of ours that a verse's words do not carry, each phrase of ours taken first. */
-const uncarried = (ours: string, theirs: string, span = theirs): ReadonlyArray<string> => {
+const uncarried = (
+  ours: string,
+  theirs: string,
+  held: Held,
+  span = theirs,
+): ReadonlyArray<string> => {
   const near = (word: string) =>
     has(theirs, word) || has(theirs, word.toLowerCase()) || has(theirs, capital(word));
-  return tokens(rephrased(ours, span)).filter(
-    (word) => !FREE.test(word) && !near(word) && !(wordsFor.get(word) ?? []).some(near),
+  return tokens(rephrased(ours, span, held)).filter(
+    (word) => !FREE.test(word) && !near(word) && !heldFor(word, held).some(near),
   );
 };
 /** The words of ours, not its verb, that the list of plain words lacks: an act may hide in one. */
-const wild = (ours: string): ReadonlyArray<string> =>
+const wild = (ours: string, held: Held): ReadonlyArray<string> =>
   (
-    phrasesIn(ours)
+    phrasesIn(ours, held)
       .reduce((text, each) => put(text, each.ours, ' '), ours)
       .match(/(?<![A-Za-z'])[a-z]+/g) ?? []
   ).filter((word) => !FREE.test(word) && !PRONOUN.test(word) && !bare.has(word));
 
-const heads = new Map<string, string>();
 /** The words less the father they give a man. */
-const head = (words: string) => {
-  const made = heads.get(words) ?? words.replace(SON, '');
-  heads.set(words, made);
-  return made;
-};
+const head = once((words: string) => words.replace(SON, ''));
 /** Whether the words are of something of his ("the days of David", "David's seer") and not of the man himself. */
 const genitive = (words: string, names: ReadonlyArray<string>) => {
   const text = head(words);
@@ -292,6 +317,7 @@ const readClaim = (claim: Claim) => {
     ref: claim.ref,
     words: claim.words,
     text: plain(claim.words),
+    held: new Set(claim.alike ?? []),
     by,
     to,
     beside,
@@ -364,6 +390,7 @@ type About = {
   readonly before: string;
   readonly last: string;
   readonly kingsIn: Told;
+  readonly texts: Texts;
   readonly namesOf: (who: string) => ReadonlyArray<string>;
 };
 const quotes = (sentence: Sentence, ref: string, words: string) =>
@@ -380,23 +407,43 @@ const othersIn = (words: string, names: ReadonlyArray<string>): ReadonlyArray<st
     )
     .map((match) => match[0]);
 };
+/** The words the record quotes after those that name a man, up to a later verse of the book. */
+const since = (known: typeof Words.Type, ref: string, about: About) => {
+  const from = placeIn(known.ref);
+  const to = placeIn(ref);
+  if (from.book !== to.book || from.at > to.at) return '';
+  const after =
+    plain(quotes(about.sentence, known.ref, known.words)[0]?.text ?? '').split(known.words)[1] ??
+    '';
+  return [
+    after,
+    ...about.sentence.quoted
+      .filter((each) => each.ref.startsWith(from.book))
+      .filter((each) => placeIn(each.ref).at > from.at && placeIn(each.ref).at < to.at)
+      .map((each) => plain(each.text)),
+    '',
+  ]
+    .join(' ')
+    .replace(GOVERNED, '');
+};
 /** The words of the verse between the one that names a man and the one that means him here. */
-const between = (part: Part, read: Read, sentence: Sentence) => {
+const between = (part: Part, read: Read, about: About) => {
   const { known } = part;
   const upTo = read.text.slice(0, find(read.text, part.words));
   if (known.ref === '') return '';
-  if (known.ref !== read.ref) return upTo;
+  if (known.ref !== read.ref && about.namesOf(part.who).some((name) => has(read.text, name)))
+    return upTo;
+  if (known.ref !== read.ref) return `${since(known, read.ref, about)}${upTo}`;
   if (read.text.includes(known.words)) return upTo.split(known.words)[1] ?? '';
-  const whole = plain(quotes(sentence, read.ref, read.text)[0]?.text ?? '');
+  const whole = plain(about.texts.get(read.ref) ?? '');
   return `${whole.split(known.words)[1]?.split(read.text)[0] ?? ''}${upTo}`;
 };
 /** Our words for a man less the father they give him, where the record's own father is that man. */
 const lessFather = (part: Part) => {
-  const father = SON_OF.exec(part.says)?.[1] ?? '';
-  return Boolean.match(
-    all.some((reign) => reign.id === part.who && father !== '' && fatherIs(reign, father)),
-    { onTrue: () => head(part.says), onFalse: () => part.says },
-  );
+  const father = SON_OF.exec(part.says)?.[1];
+  const reign = byId.get(part.who);
+  if (father && reign && fatherIs(reign, father)) return head(part.says);
+  return part.says;
 };
 const SON_OF = /,? the son of ([A-Z][A-Za-z]+)$/;
 
@@ -409,7 +456,7 @@ const partProblems = (part: Part, read: Read, about: About): ReadonlyArray<strin
     .filter((name) => !PEOPLES.test(name))
     .reduce(
       (left, name) => put(left, name, ' '),
-      rephrased(lessFather(part), `${read.text} … ${words}`),
+      rephrased(lessFather(part), `${read.text} … ${words}`, read.held),
     );
   const spoken = `${words} … ${known.words}`;
   return [
@@ -419,7 +466,7 @@ const partProblems = (part: Part, read: Read, about: About): ReadonlyArray<strin
       known.ref === '' || quotes(about.sentence, known.ref, known.words).length > 0,
       `${known.ref} is not quoted with "${known.words}"`,
     ),
-    ...uncarried(ours, spoken, `${read.text} … ${spoken}`)
+    ...uncarried(ours, spoken, read.held, `${read.text} … ${spoken}`)
       .filter(
         (word) =>
           !PRONOUN.test(word) || (who === '' && !/^(?:its|it|his|her|they|who)$/.test(word)),
@@ -454,17 +501,13 @@ const saidProblems = ({ says, who }: Part, read: Read, about: About): ReadonlyAr
     ...unless(says !== 'who' || who === about.last, `"who" is not ${who}`),
   ];
 };
-const placeOf = (ref: string) => {
-  const [, book = '', chapter = '', verse = ''] = /^(.*) (\d+):(\d+)$/.exec(ref) ?? [];
-  return { book, at: Number(chapter) * 1000 + Number(verse) };
-};
 /** Whether the words that name a man stand before the word that means him: in an earlier verse of the book, or earlier in the same verse. */
-const isNamedBefore = (part: Part, read: Read, sentence: Sentence) => {
+const isNamedBefore = (part: Part, read: Read, texts: Texts) => {
   const { known } = part;
-  const one = placeOf(known.ref);
-  const here = placeOf(read.ref);
+  const one = placeIn(known.ref);
+  const here = placeIn(read.ref);
   if (known.ref !== read.ref) return one.book === here.book && one.at < here.at;
-  const whole = plain(quotes(sentence, read.ref, read.text)[0]?.text ?? '');
+  const whole = plain(texts.get(read.ref) ?? '');
   const at = whole.indexOf(read.text) + find(read.text, part.words);
   return find(whole, known.words) <= at;
 };
@@ -479,25 +522,30 @@ const meantProblems = (part: Part, read: Read, about: About): ReadonlyArray<stri
   const byTable = entries.some((king) => plain(king.named).includes(words));
   const told = [who, ...read.parts.map((each) => each.who)].flatMap(about.namesOf);
   const others = [...othersIn(part.says, told), ...othersIn(words, told)];
-  const nearer = othersIn(between(part, read, about.sentence), told);
+  const nearer = Boolean.match(named(words) || byTable, {
+    onTrue: () => [],
+    onFalse: () => othersIn(between(part, read, about), told),
+  });
   const isOfHis = genitive(part.says, names);
   return [
     ...unless(names.length > 0, `${who}: no such record`),
     ...unless(others.length === 0, `${label}: ${others.join(', ')} is another`),
     ...unless(named(words) || named(known.words) || byTable, `${label}: no verse names "${words}"`),
     ...unless(
+      isPair(who) ||
+        !Boolean.match(WOMEN.test(who), { onTrue: () => MAN, onFalse: () => WOMAN }).test(words),
+      `${label}: "${words}" is not ${who}`,
+    ),
+    ...unless(
       known.ref === '' ||
         named(words) ||
-        isNamedBefore(part, read, about.sentence) ||
+        isNamedBefore(part, read, about.texts) ||
         namedAfter.some(
           (each) => each.ref === read.ref && each.words === words && each.known === known.words,
         ),
       `${label}: "${words}" stands before "${known.words}"`,
     ),
-    ...unless(
-      named(words) || byTable || nearer.length === 0,
-      `${label}: "${words}" follows ${nearer.join(', ')}`,
-    ),
+    ...unless(nearer.length === 0, `${label}: "${words}" follows ${nearer.join(', ')}`),
     ...unless(
       !named(words) ||
         isOfHis ||
@@ -517,7 +565,7 @@ const meantProblems = (part: Part, read: Read, about: About): ReadonlyArray<stri
     ...unless(
       Option.match(about.sentence.under, {
         onNone: () => true,
-        onSome: (under) => !isReign.has(who) || under.includes(who) || named(words),
+        onSome: (under) => !byId.has(who) || under.includes(who) || named(words),
       }),
       `${label}: he is under no ${who}`,
     ),
@@ -526,7 +574,7 @@ const meantProblems = (part: Part, read: Read, about: About): ReadonlyArray<stri
 /** One the clause gives no record: no ruler, and by the verse no ruler named nearer than he. */
 const strangerProblems = (part: Part, read: Read, about: About): ReadonlyArray<string> => {
   const told = read.parts.flatMap((each) => about.namesOf(each.who));
-  const nearer = othersIn(between(part, read, about.sentence), told);
+  const nearer = othersIn(between(part, read, about), told);
   return [
     ...unless(
       rulersIn(head(part.says)).every((match) => PEOPLES.test(match[0])),
@@ -542,7 +590,7 @@ const strangerProblems = (part: Part, read: Read, about: About): ReadonlyArray<s
 /** What is wrong with the preposition before one a clause speaks of: not the verse's, nor a plain word for it. */
 const prepProblems = (part: Part, read: Read, tells: boolean): ReadonlyArray<string> => {
   const { says, words } = part;
-  const rephrases = phrasesIn(read.says).some(
+  const rephrases = phrasesIn(read.says, read.held).some(
     (each) =>
       (each.ours.includes(says) ||
         says.startsWith(each.ours) ||
@@ -566,7 +614,7 @@ const prepProblems = (part: Part, read: Read, tells: boolean): ReadonlyArray<str
       plainly ||
       inOneWord ||
       (ours === 'by' && theirs.startsWith('by ')) ||
-      (wordsFor.get(ours) ?? []).includes(theirs),
+      heldFor(ours, read.held).includes(theirs),
     `"${ours} ${says}" is "${theirs} ${words}" in the verse`,
   );
 };
@@ -594,14 +642,15 @@ const moodProblems = ({ says, text, does, by }: Read): ReadonlyArray<string> => 
     ...unless(!NOT.test(`${gap}${next}`) || NOT.test(says), `"${text}" says it is not so`),
   ];
 };
+/** Whether a record is of two people, as Deborah and Barak. */
+const isPair = (who: string) => byId.get(who)?.name.includes(' and ') ?? false;
 /** Whether one man does it to himself, where a record is not of two people. */
 const selfProblems = ({ says, by, to }: Read, about: About): ReadonlyArray<string> => {
   const names = about.namesOf(by.who);
-  const isTwo = all.some((reign) => reign.id === by.who && reign.name.includes(' and '));
   return unless(
     by.who === '' ||
       by.who !== to.who ||
-      isTwo ||
+      isPair(by.who) ||
       genitive(by.words, names) ||
       genitive(to.words, names),
     `"${says}": ${by.who} does it to himself`,
@@ -621,8 +670,24 @@ const pairProblems = ({ ref, text, by, to }: Read): ReadonlyArray<string> =>
       ),
     `${ref}: "${by.words}" and "${to.words}" are not set apart in words.ts`,
   );
+
+const AGENT = /(?<![A-Za-z])(?:[A-Z][A-Za-z]+|children|people|men|princes|servants)(?![A-Za-z])/g;
+const NO_AGENT =
+  /^(?:And|But|So|Then|Now|For|In|When|Thus|Because|Therefore|He|I|Why|The|To|This|Moreover|Howbeit|Also|Yet)$/;
+const MAN = /^(?:he|him|his)$/iu;
+const WOMAN = /^(?:she|her)$/iu;
+/** The women of the record. */
+const WOMEN = /^(?:reign-athaliah|prophet-huldah|prophet-noadiah)$/;
+/** Everything before the clause a verb stands in: up to the last mark, "and" or "but". */
+const BEFORE_CLAUSE = /^.*(?:[,;:.?]| and | but )(?= )?/;
+/** The names and peoples that stand as a doer in the words: none under a preposition, and none of those the clause tells of. */
+const agentsIn = (words: string, told: ReadonlyArray<string>): ReadonlyArray<string> =>
+  (words.replace(GOVERNED, '').match(AGENT) ?? []).filter(
+    (name) => !NO_AGENT.test(name) && !told.includes(name),
+  );
 /** Whether another stands between the doer and the verse's verb, or a new clause between the verb and the one it is done to. */
-const reachProblems = ({ text, does, by, to, beside, parts }: Read, about: About) => {
+const reachProblems = (read: Read, about: About) => {
+  const { text, does, by, to, beside, parts } = read;
   const told = parts.flatMap((part) => about.namesOf(part.who));
   const verbAt = find(text, does.words);
   const verbEnd = verbAt + does.words.length;
@@ -633,10 +698,20 @@ const reachProblems = ({ text, does, by, to, beside, parts }: Read, about: About
   const agents = [...(lead.match(/LORD|God/g) ?? []), ...othersIn(lead, told)].filter(
     () => doer >= 0,
   );
+  const nearest = agentsIn(
+    put(text.slice(0, Math.max(verbAt, 0)).replace(BEFORE_CLAUSE, ''), by.words, ''),
+    told,
+  ).filter(
+    () => by.words !== '' && !read.theirPassive && !/^(?:deliverer|written)$/.test(does.words),
+  );
   return [
     ...unless(
       agents.length === 0,
       `${agents.join(', ')} stands between "${by.words}" and "${does.words}"`,
+    ),
+    ...unless(
+      nearest.length === 0,
+      `${nearest.join(', ')} is nearer to "${does.words}" than "${by.words}"`,
     ),
     ...[to, ...beside].flatMap((part) => {
       const next = find(text.slice(verbEnd), part.words);
@@ -654,7 +729,7 @@ const actProblems = (read: Read, about: About): ReadonlyArray<string> => {
   const { says, text, does, by, to } = read;
   if (does.words === '') return unless(to.words === '', `"${says}" is done to one, by no verb`);
   return [
-    ...uncarried(does.says.replace(/^to /, ''), does.words).map(
+    ...uncarried(does.says.replace(/^to /, ''), does.words, read.held).map(
       (word) => `"${word}" is not what "${does.words}" says`,
     ),
     ...unless(
@@ -686,12 +761,7 @@ const claimProblems = (claim: Claim, about: About): ReadonlyArray<string> => {
     (part) => part.words !== '' && !(read.passive && part === read.to),
   );
   return [
-    ...unless(
-      about.sentence.quoted.some(
-        (each) => each.ref === claim.ref && each.text.includes(claim.words),
-      ),
-      `${claim.ref} is not quoted with "${claim.words}"`,
-    ),
+    ...spanProblems(claim, read, about),
     ...parts.flatMap((part) => partProblems(part, read, about)),
     ...parts
       .filter((part) => part.who === '')
@@ -700,15 +770,71 @@ const claimProblems = (claim: Claim, about: About): ReadonlyArray<string> => {
       .filter((part) => part.who !== '')
       .flatMap((part) => [...saidProblems(part, read, about), ...meantProblems(part, read, about)]),
     ...governed.flatMap((part) => prepProblems(part, read, !read.passive)),
-    ...uncarried(rest, `${text} … ${parts.map((part) => part.known.words).join(' … ')}`)
+    ...uncarried(rest, `${text} … ${parts.map((part) => part.known.words).join(' … ')}`, read.held)
       .filter((word) => !PRONOUN.test(word))
       .filter((word) => word !== 'by' || !read.passive || read.by.words === '')
       .map((word) => `"${word}" is not in "${text}"`),
     ...[rest, ...parts.map((part) => part.says)]
-      .flatMap(wild)
+      .flatMap((ours) => wild(ours, read.held))
       .map((word) => `"${word}" is no plain word: if it is an act, it is the clause's verb`),
     ...unless(rulersIn(rest).length === 0, `"${rest}": a ruler with no words of his own`),
     ...actProblems(read, about),
+  ];
+};
+
+/** The marks a clause of a verse ends at: a comma, a semicolon, a colon, a period and a question mark. */
+const MARK = /[,;:.?]/;
+/** Whether words of a verse run from clause to clause: from its start or after a mark, up to a mark or to its end. A bracket is no mark. */
+export const isWholeClause = (verse: string, words: string): boolean => {
+  const at = verse.indexOf(words);
+  if (at < 0) return false;
+  const lead = verse.slice(0, at).replace(/[\s¶]+$/, '');
+  const rest = verse.slice(at + words.length);
+  return (
+    (lead === '' || MARK.test(lead.slice(-1))) &&
+    (rest === '' || MARK.test(rest.slice(0, 1))) &&
+    (rest === '' || !MARK.test(words.slice(-1)))
+  );
+};
+/** Whether words hold a "not" that ours do not. */
+export const leavesOut = (theirs: string, ours: string): boolean =>
+  (theirs.replace(UNDENYING, '').match(NEGATIONS) ?? []).length >
+  (ours.match(NEGATIONS) ?? []).length;
+const NEGATIONS = /(?<![A-Za-z])(?:not|neither|nor|no|none|never)(?![A-Za-z])/g;
+/**
+ * A "not" that leaves the act standing: one that asks ("are they not written in the book?"); one that says who alone
+ * ("there was none that followed David, but Judah only"), when ("not until his death") or how ("not without his consent");
+ * and two that undo each other ("not one stone which should not be thrown down").
+ */
+const UNDENYING =
+  /are they not|there was none (?=[^;:.]*, but the )|not (?=(?:[^,;:.]* )?until )|not (?=[^;:.]* without )|not [^;:.]* (?:that|which) (?:shall|should) not /g;
+/** The words less an act they deny to tell the one after its "but": "remembered not the kindness, but slew his son". */
+const lessDenied = ({ text, does }: Read) => {
+  const at = Math.max(find(text, does.words), 0);
+  return `${text.slice(0, at).replace(/^.* but /, '')}${text.slice(at)}`.replace(UNDENYING, '');
+};
+/**
+ * What is wrong with the words a clause rests on: a verse the record does not quote, or an act the quotation does not reach;
+ * words cut out of a clause; or a "not" of theirs that ours do not say.
+ */
+const spanProblems = (claim: Claim, read: Read, about: About): ReadonlyArray<string> => {
+  const quoted = about.sentence.quoted.filter((each) => each.ref === claim.ref);
+  const told = [read.does.words, ...read.parts.map((part) => part.words)];
+  const theirs = lessDenied(read).match(NEGATIONS) ?? [];
+  const ours = claim.says.match(NEGATIONS) ?? [];
+  return [
+    ...unless(
+      quoted.some((each) => told.every((words) => plain(each.text).includes(words))),
+      `${claim.ref} is not quoted with "${told.join('", "')}"`,
+    ),
+    ...unless(
+      isWholeClause(about.texts.get(claim.ref) ?? '', claim.words),
+      `${claim.ref}: "${claim.words}" is not whole clauses of the verse`,
+    ),
+    ...unless(
+      theirs.length <= ours.length,
+      `"${claim.says}" leaves out a "${theirs.join('", "')}" of "${claim.words}"`,
+    ),
   ];
 };
 
@@ -802,6 +928,7 @@ export const groundProblems = (
   sentences: ReadonlyArray<Sentence>,
   kingsIn: Told,
   persons: ReadonlyArray<Undated>,
+  texts: Texts,
 ): ReadonlyArray<string> => {
   const held = new Map(grounds.map((each) => [each.of, each]));
   const known = new Set(sentences.map((sentence) => sentence.of));
@@ -820,9 +947,70 @@ export const groundProblems = (
     ...sentences.flatMap((sentence) =>
       Option.match(present(held.get(sentence.of)), {
         onNone: () => [`"${sentence.says}" has no grounds`],
-        onSome: (each) => sentenceProblems(each, { sentence, kingsIn, namesOf }),
+        onSome: (each) => sentenceProblems(each, { sentence, kingsIn, texts, namesOf }),
       }).map((problem) => `${sentence.of}: ${problem}`),
     ),
+  ];
+};
+
+/**
+ * What is wrong with the lists of words.ts beside the clauses read with them: a row a clause names that no list has or that
+ * does not stand in the clause, a row no clause names, and a reading of a pronoun no clause was read with.
+ */
+export const listProblems = (grounds: ReadonlyArray<Grounded>): ReadonlyArray<string> => {
+  const rows = new Map(
+    [...wordsFor]
+      .map(([ours, theirs]) => ({ ours, theirs }))
+      .concat(phrases)
+      .flatMap(({ ours, theirs }) =>
+        theirs.map((each) => [alikeOf(ours, each), { ours, theirs: each }] as const),
+      ),
+  );
+  const claims = grounds.flatMap((each) => each.claims.map((claim) => ({ of: each.of, claim })));
+  const named = new Set(claims.flatMap(({ claim }) => claim.alike ?? []));
+  const reads = claims.map(({ claim }) => readClaim(claim));
+  return [
+    ...claims.flatMap(({ of, claim }) =>
+      (claim.alike ?? []).flatMap((row) => {
+        const { ours = '', theirs = '' } = rows.get(row) ?? {};
+        const parts = [claim.by, claim.to, ...(claim.beside ?? [])];
+        const spoken = plain(
+          [claim.words, ...parts.map((part) => part?.known?.words ?? '')].join(' … '),
+        );
+        return unless(
+          has(claim.says, ours) &&
+            spoken.toLowerCase().includes(theirs.toLowerCase()) &&
+            ours !== '',
+          `${of}: "${row}" is no row of words.ts read in "${claim.says}"`,
+        );
+      }),
+    ),
+    ...[...rows.keys()]
+      .filter((row) => !named.has(row))
+      .map((row) => `"${row}": no clause was read with it`),
+    ...told
+      .filter(
+        (each) =>
+          !reads.some(
+            ({ ref, text, by, to }) =>
+              ref === each.ref &&
+              has(text, each.words) &&
+              has(by.known.words, each.by) &&
+              has(to.known.words, each.to),
+          ),
+      )
+      .map((each) => `${each.ref} "${each.words}": no clause was read with it`),
+    ...namedAfter
+      .filter(
+        (each) =>
+          !reads.some(({ ref, parts }) =>
+            parts.some(
+              (part) =>
+                ref === each.ref && part.words === each.words && part.known.words === each.known,
+            ),
+          ),
+      )
+      .map((each) => `${each.ref} "${each.words}": no clause was read with it`),
   ];
 };
 

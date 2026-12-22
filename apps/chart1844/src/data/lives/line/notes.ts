@@ -48,10 +48,10 @@ const FORMS: ReadonlyArray<Form> = [
   [`${BOOK} (?:comes down|goes on|passes) from ${F} (?:by|to) ${S}`, pair],
   [`${BOOK} (?:makes|has|names|calls) ${S} (?:for )?(?:the|a) son of ${F}${AS}`, pair],
   [`${BOOK} (?:makes|has|names|calls) ${F} (?:for )?the father of ${S}${AS}`, pair],
-  [`(?:in )?${BOOK},? ${F} (?:begat|begets) ${S}${AS}`, pair],
+  [`(?:[Ii]n )?${BOOK},? ${F} (?:begat|begets) ${S}${AS}`, pair],
   [`${BOOK} has ${F} beget ${S}${AS}`, pair],
-  [`(?:in ${BOOK} )?${S} (?:is|was) (?:the|a) son of ${F}`, pair],
-  [`(?:in ${BOOK} )?${F} (?:is|was) the father of ${S}`, pair],
+  [`(?:[Ii]n ${BOOK} )?${S} (?:is|was) (?:the|a) son of ${F}`, pair],
+  [`(?:[Ii]n ${BOOK} )?${F} (?:is|was) the father of ${S}`, pair],
   [`${F} (?:begat|begets) ${S}`, pair],
   [
     `${BOOK} sets ${S} among the sons of ${F}, after (?<first>${NAME})`,
