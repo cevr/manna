@@ -167,7 +167,7 @@ const meets = (box: Box, [ax, ay]: Point, [bx, by]: Point) => {
 export const clearOf = (
   args: ReadonlyArray<string>,
   target: Box | undefined,
-  links: ReadonlyArray<Box>,
+  links: ReadonlyArray<Box & { readonly name?: string }>,
   leaves = false,
 ) => {
   const points = touchPoints(args);
@@ -180,6 +180,6 @@ export const clearOf = (
   const link = links.find((box) => meets(box, from, to));
   if (link !== undefined)
     throw new Error(
-      `touch on a link's frame at ${link.x},${link.y} ${link.width}x${link.height}: ${args.join(' ')}`,
+      `touch on the frame of the link ${link.name ?? 'with no name'} at ${link.x},${link.y} ${link.width}x${link.height}: ${args.join(' ')}`,
     );
 };

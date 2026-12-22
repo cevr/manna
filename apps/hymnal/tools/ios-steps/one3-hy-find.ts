@@ -182,7 +182,7 @@ async function foldedGlass(d: IosDrive, k: Kit) {
     report(
       `find: the folded capsule is the glass over the page, ${scheme}`,
       capsule.width === 2 * HASH && seen.every((c) => near(c, glassOver(scheme))),
-      `capsule ${Math.round(capsule.x)},${Math.round(capsule.y)} ${capsule.width}x${capsule.height} pixels ${seen.map((c) => c.join(',')).join(' ')} glass ${glassOver(scheme).join(',')}`,
+      `capsule ${Math.round(capsule.x)},${Math.round(capsule.y)} ${capsule.width}x${capsule.height} pixels ${seen.map((c) => c.join(',')).join(' ')} glass ${glassOver(scheme).join(',')}, the page's ground beside it ${shot.at(394 * shot.scale, 700 * shot.scale).join(',')}`,
     );
   }
   await appearance(udid, 'light');

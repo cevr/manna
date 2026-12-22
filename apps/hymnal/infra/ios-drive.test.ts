@@ -269,16 +269,16 @@ describe('a press beside a link out of the app', () => {
       expect(() => clearOf(['press', 'label="Gemma Terms of Use"'], button, [link])).toThrow(
         /no frame/,
       );
-      expect(() => clearOf(['press', '56', '838'], button, [{ ...link, y: 825 }])).toThrow(
-        /on a link's frame/,
-      );
+      expect(() =>
+        clearOf(['press', '56', '838'], button, [{ ...link, y: 825, name: 'Policy' }]),
+      ).toThrow(/on the frame of the link Policy/);
     }),
   );
   it.effect('may end off its button when it is a drag, though never across a link', () =>
     Effect.sync(() => {
       const up = ['gesture', 'pan', '56', '838', '0', '-80', '250'];
       const down = ['gesture', 'pan', '56', '838', '0', '30', '250'];
-      expect(() => clearOf(up, button, [link], true)).toThrow(/on a link's frame/);
+      expect(() => clearOf(up, button, [link], true)).toThrow(/on the frame of the link/);
       expect(() => clearOf(down, button, [link], true)).not.toThrow();
       expect(() =>
         clearOf(['gesture', 'pan', '300', '838', '0', '-80', '250'], button, [link], true),
@@ -317,6 +317,36 @@ describe('a press beside a link out of the app', () => {
         const away = sent(button.y, () => Promise.reject(new Error('Safari is in front')));
         await expect(away.press()).rejects.toThrow(/Safari/);
       }),
+  );
+
+  it.effect("minds its own sheet's links, not the rows of the page the sheet covers", () =>
+    Effect.promise(async () => {
+      const row = { x: 0, y: 811, width: 358, height: 44 };
+      const sheet = (policy: number) => [
+        { index: 0, type: 'Application' },
+        { index: 1, parentIndex: 0, type: 'Other' },
+        { index: 2, parentIndex: 1, type: 'Link', label: '15, My Maker and My King', rect: row },
+        { index: 3, parentIndex: 0, type: 'Other' },
+        { index: 4, parentIndex: 3, type: 'Button', label: 'Sheet Grabber' },
+        { index: 5, parentIndex: 3, type: 'Other' },
+        { index: 6, parentIndex: 5, type: 'Link', label: 'Policy', rect: { ...link, y: policy } },
+        { index: 7, parentIndex: 5, type: 'Button', label: 'Terms', rect: button },
+      ];
+      const press = (ns: ReturnType<typeof sheet>) =>
+        pressBeside(
+          { all: async () => ns, drive: async () => 'Tapped', inHymnal: async () => {} },
+          'Terms',
+          ['press', '56', '838'],
+        );
+      await press(sheet(link.y));
+      await expect(press(sheet(825))).rejects.toThrow(/link Policy/);
+      await expect(press(sheet(link.y).filter((n) => n.label !== 'Sheet Grabber'))).rejects.toThrow(
+        /My Maker/,
+      );
+      await expect(press(sheet(link.y).filter((n) => n.type !== 'Link'))).rejects.toThrow(
+        /no link read/,
+      );
+    }),
   );
 
   it.effect('names a browser in front and the page it shows', () =>
