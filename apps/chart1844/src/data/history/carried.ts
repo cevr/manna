@@ -136,9 +136,6 @@ const LIGHT = new Set(
   ),
 );
 
-const DOING =
-  /\b(?:was|were|is|are|had|has|have|did|made|came|went|took|gave|put|set|held|left|kept|won|lost|fell|began|led|fought|beat|broke|sent|brought|built|wrote|told|ran|became|drove|died|rose|grew|laid|bore|bought|sold|met|stood|found|thought|threw|fled|spread|could|would|\p{L}+ed)\b/u;
-
 const CLAUSES =
   /[;:]|,(?!\d{3})| (?=(?:and|but|which|who|when|where|while|because|until|after|before|though) )/;
 
@@ -148,23 +145,33 @@ const weighty = (text: string) =>
     .filter((word) => !LIGHT.has(word))
     .map((word) => word.replace(/(?<=\p{L}{3})(?:ings?|ed|ions?|es|e|s|y|ies)$/u, '').slice(0, 5));
 
+/** The clauses of a sentence; a joining word that stands alone between two marks opens the clause after it ("in which", ", and when"). */
+const clausesOf = (sentence: string): ReadonlyArray<string> => {
+  const parts = sentence
+    .split(CLAUSES)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+  const joins = (part: string, at: number) =>
+    at < parts.length - 1 && LIGHT.has(part.toLowerCase());
+  return parts.flatMap((part, at) => {
+    if (joins(part, at)) return [];
+    const opens = parts.slice(0, at).findLastIndex((before, place) => !joins(before, place)) + 1;
+    return [parts.slice(opens, at + 1).join(' ')];
+  });
+};
+
 /**
- * The clauses of a sentence that hold a verb and share no word of weight with any span: a sentence reworded or
- * lengthened in common words has one, though every name and year in it still stands. Words are matched by their first
- * letters without their endings, so ruled and ruling are one.
+ * The clauses of a sentence that share no word of weight with any span, whether or not they hold a verb: a sentence
+ * reworded or lengthened out of our own heads has one, though every name and year in it still stands. A clause of
+ * light words alone is one too. Words are matched by their first letters without their endings, so ruled and ruling
+ * are one.
  */
 export const strayClauses = (
   sentence: string,
   spans: ReadonlyArray<string>,
 ): ReadonlyArray<string> => {
   const heard = new Set(spans.flatMap(weighty));
-  return sentence
-    .split(CLAUSES)
-    .map((clause) => clause.trim())
-    .filter((clause) => {
-      const words = weighty(clause);
-      return DOING.test(clause) && words.length > 0 && !words.some((word) => heard.has(word));
-    });
+  return clausesOf(sentence).filter((clause) => !weighty(clause).some((word) => heard.has(word)));
 };
 
 const YEAR =

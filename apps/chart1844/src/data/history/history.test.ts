@@ -25,6 +25,7 @@ import {
   versesSaid,
   withinThirty,
 } from './check.ts';
+import { readFragments } from './fragments.ts';
 import { digestOf, GroundsFile, PagesFile, YearsFile } from './grounds.ts';
 import { coverage, history, namedWriters } from './index.ts';
 import { leftOut } from './leftout.ts';
@@ -555,6 +556,13 @@ const grounded = Object.entries(grounds).flatMap(([id, each]) =>
   each.map(({ says, grounds: spans }) => ({ id, says, spans: spans.map(({ words }) => words) })),
 );
 
+const strayFragments = grounded.flatMap(({ id, says, spans }) =>
+  strayClauses(says, spans).map((clause) => id + ': ' + clause),
+);
+const listedFragments = readFragments.flatMap(({ record, clauses }) =>
+  clauses.map((clause) => record + ': ' + clause),
+);
+
 describe('the grounds of the contexts', () => {
   test('the sentences of a record in grounds.json are its context, whole and in order', () => {
     const ids = new Set(history.map((record) => record.id));
@@ -632,12 +640,14 @@ describe('the grounds of the contexts', () => {
     ).toEqual([]);
   });
 
-  test('every clause of a sentence that holds a verb shares a word of weight with a span', () => {
-    expect(
-      grounded.flatMap(({ id, says, spans }) =>
-        strayClauses(says, spans).map((clause) => id + ': ' + clause),
-      ),
-    ).toEqual([]);
+  test('every clause of a sentence shares a word of weight with a span, or is a fragment read and listed with why', () => {
+    expect(strayFragments.filter((fragment) => !listedFragments.includes(fragment))).toEqual([]);
+  });
+
+  test('every fragment listed stands in its record, rests on no span, is listed once, and has its reason', () => {
+    expect(listedFragments.filter((fragment) => !strayFragments.includes(fragment))).toEqual([]);
+    expect(new Set(listedFragments).size).toBe(listedFragments.length);
+    expect(readFragments.filter(({ why }) => why.trim().length === 0)).toEqual([]);
   });
 
   test.each([
@@ -647,6 +657,11 @@ describe('the grounds of the contexts', () => {
     ],
     ['He had a war with Sparta, and he soon won it back', ['and he soon won it back']],
     ['He warred with Sparta, and his attempt to win it back was unsuccessful', []],
+    ['He warred with Sparta and swore vengeance on it', ['and swore vengeance on it']],
+    ['He warred with Sparta, the bishops weeping', ['the bishops weeping']],
+    ['He warred with Sparta, and then they came to him', ['and then they came to him']],
+    ['Of the war with Sparta, in which Egypt was lost', []],
+    ['He was at war with Sparta, and, when it ended, dead', ['and when it ended', 'dead']],
   ])('%s leaves the clauses %j', (sentence, stray) => {
     expect([
       ...strayClauses(sentence, [

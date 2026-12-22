@@ -98,7 +98,8 @@ const headOf = (before: string): string => {
 /**
  * A phrase with the capitalised word that stands directly before it and the one directly after it, parted from it by
  * a space, a hyphen or a possessive alone ("New England", "Tennessee Baptist", "Beecher’s Life"), or with what
- * it hangs on; nothing where it stands free.
+ * it hangs on; nothing where it stands free. A title or a ship's name that is the bare name ("the steamer Egypt") stands
+ * free too, so this law cannot see it, and only a reader of the paragraph can.
  */
 export const besideAt = (text: string, { from, to }: Stretch): string => {
   const before = nameWord(/(?<!\p{L})(\p{Lu}[\p{L}’'.]*)[ -]$/u.exec(text.slice(0, from))?.[1]);
