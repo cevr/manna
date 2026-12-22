@@ -7,14 +7,14 @@ import { paragraphNamed, quotedIn, wordCount } from '../../sources.ts';
 import { works } from '../index.ts';
 import { eraOf } from './axis.ts';
 import { numbersIn } from './figures.ts';
+import { present } from './present.ts';
 import type { AxisYear, Reading, Reference } from './schema.ts';
+
+export { present } from './present.ts';
 
 /** No problem when the check holds, else the one problem named. */
 export const unless = (holds: boolean, problem: string): ReadonlyArray<string> =>
   [problem].filter(() => !holds);
-
-/** A field that may be absent, as an Option. */
-export const present = Option.fromUndefinedOr;
 
 /** What is wrong with a year on the axis: its year of the era not the one its year from creation gives. */
 export const axisProblems = (label: string, at: AxisYear): ReadonlyArray<string> => {

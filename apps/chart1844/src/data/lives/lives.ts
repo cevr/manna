@@ -55,6 +55,7 @@ export const lives: ReadonlyArray<Life> = [
         reads: 131,
         by: BLISS,
         note: "Bliss numbers the first year of the world A. M. 1, so before the flood each birth stands a year later in his count than in Miller's table; from Shem's birth on the two agree.",
+        others: [{ words: 'A. M. 1', counts: 'the year Bliss gives the creation' }],
         quotes: [asc('ASC 42.3', 'and called his name Seth.” 5:3. A. M. 131.')],
         scriptures: [],
       },
@@ -246,6 +247,13 @@ export const lives: ReadonlyArray<Life> = [
         reads: 500,
         by: 'Genesis 5:32, read plainly',
         note: "Genesis 5:32 names Shem with his brothers in Noah's five hundredth year. Miller's table counts the year of the flood and then Shem's two years after it (Genesis 11:10), so Arphaxad is born A. M. 1659 and Shem, a hundred then, in Noah's 503rd year. Bliss reads 5:32 as the birth of Japheth, the eldest, and sets Shem at A. M. 1559 as Miller's table does.",
+        others: [
+          {
+            words: "Shem's two years after it",
+            counts: "Shem's years from the flood to the birth of Arphaxad",
+          },
+          { words: 'a hundred then', counts: "Shem's age at the birth of Arphaxad" },
+        ],
         quotes: [
           mwv1('MWV1 36', 'The Flood116572500'),
           asc(
@@ -452,6 +460,11 @@ export const lives: ReadonlyArray<Life> = [
         reads: 70,
         by: 'Genesis 11:26, read plainly',
         note: "Miller begins the 430 years of the sojourn at Terah's death, when Abram left Haran at seventy-five (Acts 7:4; Genesis 12:4); Terah died at 205, so Abram was born in his 130th year. Genesis 11:26 read alone gives seventy, which would set Abram's birth sixty years earlier. Bliss reads it as Miller does: Abram was born sixty years after Haran.",
+        others: [
+          { words: 'the 430 years of the sojourn', counts: 'the years of the sojourn' },
+          { words: 'at seventy-five', counts: "Abram's age when he left Haran" },
+          { words: 'died at 205', counts: "Terah's age at his death" },
+        ],
         quotes: [
           asc(
             'ASC 51.1',

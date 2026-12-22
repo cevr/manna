@@ -622,6 +622,7 @@ export const steps: ReadonlyArray<Step> = [
         reads: 480,
         by: '1 Kings 6:1, read plainly',
         note: "1 Kings 6:1 sets the building of the temple in the four hundred and eightieth year after the exodus; Miller's table, which follows the judges and Paul's 450 years, puts Solomon's fourth year 620 years after it, and Miller says the verse cannot be reconciled with them.",
+        others: [{ words: "Paul's 450 years", counts: 'the years of the judges by Acts 13:20' }],
         quotes: [
           mwv1(
             'MWV1 39',
@@ -803,10 +804,10 @@ export const steps: ReadonlyArray<Step> = [
     readings: [
       {
         figure: "the year of Manasseh's reign that 677 B.C. falls in",
-        axis: 18,
+        axis: 19,
         reads: 22,
         by: MILLER,
-        note: "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its eighteenth year; his lecture on the seven times calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
+        note: "Miller's table begins Manasseh's reign in 695 B.C., so 677 B.C. falls in its nineteenth year; his Lecture on the Typical Sabbaths and Great Jubilee calls 677 the twenty-second year of the reign. Both give the year 677; only the year of the reign differs.",
         quotes: [
           cite(
             'ltsgj',
