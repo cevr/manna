@@ -7,6 +7,20 @@ import type { Quote, Reprint, Voice } from './schema.ts';
 export const SMITH = 'Uriah Smith';
 export const ANDREWS = 'John N. Andrews';
 export const LOUGHBOROUGH = 'John N. Loughborough';
+/** The brother whose letter on the seventy weeks the Review prints a part of and answers. */
+export const CLARK: Voice = {
+  by: 'The brother the Review answers, B. Clark',
+  original: 'His letter, by the heading of the Review, “The seventy weeks, letter to B. Clark”',
+  quotedIn: [
+    {
+      by: 'U. S., in the Review and Herald, April 25, 1854',
+      work: 'review-1854-spring',
+      ref: 'ARSH April 25,  1854, page 108.2',
+      how: 'DEAR BROTHER:- In presenting your objections to dating the seventy weeks of Daniel 9, from the 7th of Artaxerxes, B. C. 457, you say:',
+    },
+  ],
+};
+
 export const HASKELL = 'Stephen N. Haskell';
 /** A writer the Jubilee Standard names only by a letter; its articles on prophetic chronology carry it. */
 export const S = 'S., a writer of the Jubilee Standard';
@@ -60,6 +74,13 @@ export const HALES = {
     quotedBy(SMITH, 'luj')('LUJ 193.1', 'Dr. Hales claims as proof that that was not the year;'),
   ),
   signsOnBacon: hales(inSigns('HST December 5,  1843, page 136.1', 'Again Dr. Hales says,')),
+  smithOnAugustus: hales({
+    ...quotedBy(SMITH, 'stthd')(
+      'STTHD 84.3',
+      'as recorded by Tacitus, Anal.1:28, and Dio.lib.57, p.604.',
+    ),
+    names: { ref: 'STTHD 84.3', text: 'Dr. Hales' },
+  }),
   smithOnPassion: hales(
     quotedBy(SMITH, 'dar')('DAR 204.1', 'Hales, Vol. I, pp. 69, 70, thus speaks:'),
   ),
@@ -174,6 +195,11 @@ export const CASSIODORUS: Voice = {
   ],
 };
 
+const HERALD_IN_REVIEW = quotedBy('The Review and Herald, October 10, 1854', 'review-1854')(
+  'ARSH October 10,  1854, page 67.33',
+  '- Ad. Herald.',
+);
+
 /** The Advent Herald's articles on the canon and the weeks, as four later writers reprint them. */
 export const HERALD_1850 = {
   andrews: {
@@ -218,21 +244,48 @@ export const HERALD_1850 = {
   },
   review: {
     by: HERALD,
-    quotedIn: [
-      quotedBy('The Review and Herald, October 10, 1854', 'review-1854')(
-        'ARSH October 10,  1854, page 67.33',
-        '- Ad. Herald.',
-      ),
-    ],
+    quotedIn: [HERALD_IN_REVIEW],
   },
 } satisfies Record<string, Voice>;
 
-/** The Advent Shield's history of the seventh-month movement, which the Review prints again in four numbers of 1857. */
+/** The man the Herald talks with on the seventy weeks, called He in its report and never named. */
+export const PREACHER: Voice = {
+  by: 'A preacher the Herald does not name',
+  quotedIn: [
+    {
+      by: HERALD,
+      work: 'review-1854',
+      ref: 'ARSH October 10,  1854, page 67.2',
+      how: 'one of, if not their most intelligent and respectable preacher,',
+    },
+    HERALD_IN_REVIEW,
+  ],
+};
+
+/** Silas Hawley's articles on the seventy weeks, which the Signs prints with notes of its own against them. */
+export const HAWLEY: Voice = {
+  by: 'Silas Hawley Jr.',
+  quotedIn: [inSigns('1654.3778', 'By Silas Hawley Jr.')],
+};
+
+/** The tract on the signs in the heavens that the Review prints in October of 1852. */
+export const JONES: Voice = {
+  by: 'Henry Jones',
+  original: 'Modern Phenomena of the Heavens, 1843',
+  quotedIn: [
+    quotedBy('The Review and Herald, October 28, 1852', 'review-1852')(
+      'ARSH October 28,  1852, page 100.2',
+      'WHAT we have published on this subject is from a tract of 48 pages by Henry Jones, published in 1843.',
+    ),
+  ],
+};
+
+/** The Advent Shield's history of the seventh-month movement, which the Review prints again in its numbers of August and September 1857. */
 export const SHIELD: Voice = {
   by: 'The Advent Shield',
   original: 'January, 1845',
   quotedIn: [
-    quotedBy('The Review and Herald, August 27 and September 3, 1857', 'review-1857-smith')(
+    quotedBy('The Review and Herald, August 27 to September 10, 1857', 'review-1857-smith')(
       'ARSH August 27,  1857, page 129.7',
       'The following article on the movement which took place in regard to the seventh month, Jewish time, in 1844, we take from the Advent Shield, published in January, 1845.',
     ),

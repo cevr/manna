@@ -4,7 +4,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { loadSources } from '../../corpus.ts';
 import { events } from '../events/index.ts';
-import { periods } from '../index.ts';
+import { periods, works } from '../index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { printsYear, referenceProblems, unless } from '../lives/check.ts';
 import { astronomical } from '../../reckon.ts';
@@ -25,6 +25,7 @@ import { printed } from './print.ts';
 import { readings } from './readings.ts';
 import { replyProblems, unreadProblems } from './replies.ts';
 import { rules } from './rules.ts';
+import { runProblems } from './runs.ts';
 import { statedProblems } from './stated.ts';
 import { spoken } from './cited.ts';
 import {
@@ -144,6 +145,10 @@ describe('the witness of the sky', () => {
 
   test('where the source marks no quotation, the speaker is the one read there, by words of the source that name him', () => {
     expect(readingProblems(sources, spoken, readings)).toEqual([]);
+  });
+
+  test('twelve words in a row that two quotations or an earlier work share are one speaker’s, or a reading names where they are the same', () => {
+    expect(runProblems(spoken, readings, sources, works)).toEqual([]);
   });
 
   test('a text a paper printed once and three writers reprint is one witness with three reprints', () => {
@@ -350,10 +355,10 @@ describe('the witness of the sky', () => {
   });
 
   test('every answer is one claim’s committed reply, by words of its quotation that name what is asked and give the side it is said to give', () => {
-    expect(replyProblems(claims, differences)).toEqual([]);
+    expect(replyProblems(claims, differences, unanswering)).toEqual([]);
   });
 
-  test('every claim that asks the tables what a difference asks replies to it, or is set aside with what its words lack', () => {
+  test('every claim that asks the tables what a difference asks, or names it with a figure, replies to it or is set aside with what its words lack, and no other is set aside', () => {
     expect(unreadProblems(claims, differences, unanswering)).toEqual([]);
   });
 

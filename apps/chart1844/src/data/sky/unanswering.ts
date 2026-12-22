@@ -3,19 +3,9 @@ import type { Unanswering } from './schema.ts';
 /** The claims read beside a difference's question and set aside, each with what its words lack. */
 export const unanswering: ReadonlyArray<Unanswering> = [
   {
-    claim: 'andrews-seventy-weeks',
-    to: 'journey-of-ezra-456-or-457',
-    why: 'It dates the decree in B.C. 457 and names no journey.',
-  },
-  {
     claim: 'signs-ezra-spring-457',
     to: 'seventh-year-autumn-457-or-458',
     why: 'It dates the journey of Ezra, and does not say when the king’s seventh year began.',
-  },
-  {
-    claim: 'herald-reign-464-3',
-    to: 'canon-year-seven-and-457',
-    why: 'It counts the seventh year from the reign’s beginning, and names neither the canon nor whose year it counts by.',
   },
   {
     claim: 'signs-ferguson-april-3',
@@ -33,23 +23,108 @@ export const unanswering: ReadonlyArray<Unanswering> = [
     why: 'It gives the year of the last passover, and no day of March.',
   },
   {
-    claim: 'herald-seventh-month-moon',
-    to: 'seventh-month-of-1844-on-12-october',
-    why: 'It names the month in one sentence and Sunday the 13th in another, and no words of it within a quotation’s length say that the month began that day.',
+    claim: 'hales-full-moon-31',
+    to: 'weekdays-of-april-and-may-31',
+    why: '“Their computations” are those of Newton, Ferguson, Lamy and Bacon of the paschal full moon, and its words say nothing of the three days asked about.',
   },
   {
-    claim: 'signs-day-at-sundown',
-    to: 'only-friday-by-the-full-moon',
-    why: 'It says at what hour the day of the full moon begins, and names neither a year nor a Friday.',
+    claim: 'herald-seventh-of-the-canon',
+    to: 'canon-year-seven-and-457',
+    why: 'It is one of the prints of the day the canon’s year begins, and its 457 is the claim’s own year.',
   },
   {
-    claim: 'signs-day-at-sundown',
+    claim: 'snow-autumn-457',
+    to: 'canon-year-seven-and-457',
+    why: 'It dates the seventh year by the Jewish year, and names no canon.',
+  },
+  {
+    claim: 'smith-journey-457',
+    to: 'canon-year-seven-and-457',
+    why: 'It dates the journey of Ezra, and names no canon.',
+  },
+  {
+    claim: 'herald-hales-458',
+    to: 'canon-year-seven-and-457',
+    why: 'It tells where Hales begins the seventh year, and names no canon.',
+  },
+  {
+    claim: 'herald-hales-458',
+    to: 'canon-year-seven-on-december-16',
+    why: 'It tells where Hales begins the seventh year, and names neither the canon nor a day.',
+  },
+  {
+    claim: 'herald-hales-458',
+    to: 'canon-year-seven-on-december-16-of-458',
+    why: 'It tells where Hales begins the seventh year, and names neither the canon nor a day.',
+  },
+  {
+    claim: 'hales-dodwell-and-ferguson-33',
+    to: 'friday-passover-of-31',
+    why: 'It gives the days two writers reckon for A. D. 33, and says nothing of A. D. 31.',
+  },
+  {
+    claim: 'bacon-friday-33',
+    to: 'full-moon-of-31-tuesday-or-thursday',
+    why: 'It gives the full moon of A. D. 33, and says nothing of A. D. 31.',
+  },
+  {
+    claim: 'hales-dodwell-and-ferguson-33',
+    to: 'full-moon-of-31-tuesday-or-thursday',
+    why: 'It gives the days two writers reckon for A. D. 33, and says nothing of A. D. 31.',
+  },
+  {
+    claim: 'hales-full-moon-31',
+    to: 'full-moon-of-33-friday-or-thursday',
+    why: 'It gives the full moon of A. D. 31, and says nothing of A. D. 33.',
+  },
+  {
+    claim: 'review-no-friday-37',
+    to: 'full-moon-of-33-friday-or-thursday',
+    why: 'It denies a Friday to the full moon of A. D. 37, and says nothing of A. D. 33.',
+  },
+  {
+    claim: 'jubilee-rabbinical-33',
+    to: 'only-friday-by-the-crescent',
+    why: 'It counts the passover by the full moon, and not from the crescent.',
+  },
+  {
+    claim: 'bacon-friday-33',
+    to: 'full-moon-of-the-dark-day',
+    why: 'It gives a full moon of A. D. 33, and not that of 1780.',
+  },
+  {
+    claim: 'smith-paschal-moon-thursday',
+    to: 'full-moon-of-the-dark-day',
+    why: 'It gives a full moon of A. D. 33, and not that of 1780.',
+  },
+  {
+    claim: 'hales-full-moon-31',
     to: 'full-moon-of-30-thursday-or-friday',
-    why: 'It says at what hour the day of the full moon begins, and says nothing of the moon of A. D. 30.',
+    why: 'It gives the full moon of A. D. 31, and says nothing of A. D. 30.',
   },
   {
-    claim: 'smith-old-and-new-style',
+    claim: 'bacon-friday-33',
+    to: 'full-moon-of-30-thursday-or-friday',
+    why: 'It gives the full moon of A. D. 33, and says nothing of A. D. 30.',
+  },
+  {
+    claim: 'institute-canon-457',
+    to: 'journey-of-ezra-456-or-457',
+    why: 'It dates the commission Ezra received, and names no journey.',
+  },
+  {
+    claim: 'herald-hales-458',
+    to: 'journey-of-ezra-456-or-457',
+    why: 'It tells where Hales begins the king’s seventh year, and dates no journey.',
+  },
+  {
+    claim: 'herald-year-ends-1844',
     to: 'equinox-of-457',
-    why: 'It tells how the two calendars differ, and gives no day for the equinox of 457 B.C.',
+    why: 'It names the equinox of 1844 without its day, and says nothing of 457 B.C.',
+  },
+  {
+    claim: 'snow-autumn-457',
+    to: 'journey-of-ezra-456-or-457',
+    why: 'It is one of the claims the difference tells of: its 457 is the year the king’s seventh began, and it dates the journey in 456.',
   },
 ];

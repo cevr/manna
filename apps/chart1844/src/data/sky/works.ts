@@ -35,6 +35,27 @@ export const skyWorks: ReadonlyArray<Work> = [
     yearBasis: 'The issues quoted are dated May and July 1845.',
   },
   {
+    id: 'review-1852',
+    code: 'ARSH',
+    bookId: 1645,
+    title: 'The Advent Review, and Sabbath Herald, vol. 3',
+    author: 'The Review and Herald, James White, editor',
+    voice: 'PIONEER',
+    year: 1852,
+    yearBasis: 'The issue quoted is dated October 28, 1852.',
+  },
+  {
+    id: 'tthds',
+    code: 'TTHDS',
+    bookId: 1343,
+    title: 'The 2300 Days and the Sanctuary',
+    author: 'Uriah Smith',
+    voice: 'PIONEER',
+    year: 1854,
+    yearBasis:
+      'The Review printed the same article from March 21, 1854; the tract is signed “U.S.” and has no imprint year in the corpus copy.',
+  },
+  {
     id: 'review-1854',
     code: 'ARSH',
     bookId: 1642,

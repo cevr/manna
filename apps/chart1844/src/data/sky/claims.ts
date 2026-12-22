@@ -4,6 +4,7 @@ import type { Bearing, Claim, Question, Voice } from './schema.ts';
 import {
   CAMBELL,
   CASSIODORUS,
+  CLARK,
   cite,
   CROSS_AND_JOURNAL,
   DOWLING,
@@ -14,12 +15,15 @@ import {
   FITCH,
   HALES,
   HASKELL,
+  HAWLEY,
   HERALD_1850,
   JARVIS,
+  JONES,
   KENT,
   LITCH_ON_DOWLING,
   LOUGHBOROUGH,
   PLAYFAIR,
+  PREACHER,
   PRIDEAUX,
   S,
   SHIELD,
@@ -1006,6 +1010,340 @@ export const claims: ReadonlyArray<Claim> = [
     ],
   },
   {
+    id: 'signs-usher-454',
+    by: 'Signs of the Times, January 10, 1844',
+    topic: 'reign',
+    what: 'Usher places the twentieth year of the king in B. C. 454, and begins the seventy weeks there.',
+    fixes: 'B. C. 454, by Usher',
+    at: { year: 454, era: 'BC' },
+    bears: SEVENTH,
+    authorities: ['Usher'],
+    quotes: [
+      cite(
+        'signs-1843-winter',
+        'HST January 10,  1844, page 174.4',
+        'Signs of the Times, January 10, 1844',
+        'Usher places the 20th of Atraxerxes B. C. 454, and says, “from this commence the 70 weeks,”',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It reports the year other chronologers set, and tells of no table they take it from.',
+    asides: [{ says: 'B. C. 454', why: 'The year is Usher’s.' }],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        reports: ['Usher'],
+        says: 'Usher places the 20th of Atraxerxes B. C. 454,',
+      },
+    ],
+  },
+  {
+    id: 'herald-twentieth-454',
+    by: 'The Advent Herald, January 1, 1845',
+    topic: 'reign',
+    what: 'Other chronologers reckon the seventy weeks from the twentieth year of Artaxerxes: Usher and Petavius put it at B. C. 454 and Hengstenberg at B. C. 455.',
+    fixes: 'B. C. 454 or 455, by those who reckon from the twentieth year',
+    at: { year: 454, era: 'BC' },
+    bears: SEVENTH,
+    authorities: ['Usher', 'Petavius', 'Hengstenberg'],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 165.2',
+        'The Advent Herald, January 1, 1845',
+        'Other chronologers reckon the 70 weeks from the twentieth year of Artaxerxes. Usher, Petavius, and others thus reckon,',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 165.2',
+        'The Advent Herald, January 1, 1845',
+        'Usher, Petavius, and others thus reckon, and date from the year 4260 of the Julian Period, or B. C. 454.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 165.2',
+        'The Advent Herald, January 1, 1845',
+        'Hengstenberg dates it and reckons from B. C. 455.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It reports the year other chronologers set, and tells of no table they take it from.',
+    asides: [
+      {
+        says: 'the year 4260 of the Julian Period, or B. C. 454.',
+        why: 'The year is that of Usher and Petavius.',
+      },
+      { says: 'B. C. 455.', why: 'The year is Hengstenberg’s.' },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        after: {
+          ref: 'HST January 1,  1845, page 165.2',
+          text: 'the twentieth year of Artaxerxes.',
+        },
+        reports: ['Usher', 'Petavius'],
+        says: 'Usher, Petavius, and others thus reckon, and date from the year 4260 of the Julian Period, or B. C. 454.',
+      },
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        after: {
+          ref: 'HST January 1,  1845, page 165.2',
+          text: 'the twentieth year of Artaxerxes.',
+        },
+        reports: ['Hengstenberg'],
+        says: 'Hengstenberg dates it and reckons from B. C. 455.',
+      },
+    ],
+  },
+  {
+    id: 'shield-twentieth-454',
+    ...SHIELD,
+    topic: 'reign',
+    what: 'From the twentieth year of Artaxerxes others date B. C. 454, and Hengstenberg B. C. 455.',
+    fixes: 'B. C. 454 or 455, by those who reckon from the twentieth year',
+    at: { year: 454, era: 'BC' },
+    bears: SEVENTH,
+    authorities: ['Usher', 'Petavius', 'Hengstenberg'],
+    quotes: [
+      cite(
+        'review-1857-smith',
+        'ARSH September 10,  1857, page 146.10',
+        SHIELD,
+        'Other chronologers reckon the 70 weeks from the twentieth year of Artaxerxes. Usher, Petavius and others',
+      ),
+      cite(
+        'review-1857-smith',
+        'ARSH September 10,  1857, page 146.10',
+        SHIELD,
+        'date from the year 4260 of the Julian Period, or B. C. 454. Hengstenberg dates it and reckons from B. C. 455.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It reports the year other chronologers set, and tells of no table they take it from.',
+    asides: [
+      {
+        says: 'the year 4260 of the Julian Period, or B. C. 454.',
+        why: 'The year is that of Usher and Petavius.',
+      },
+      { says: 'B. C. 455.', why: 'The year is Hengstenberg’s.' },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        after: {
+          ref: 'ARSH September 10,  1857, page 146.10',
+          text: 'the twentieth year of Artaxerxes. Usher, Petavius and others',
+        },
+        reports: ['Usher', 'Petavius', 'Hengstenberg'],
+        says: 'date from the year 4260 of the Julian Period, or B. C. 454. Hengstenberg dates it and reckons from B. C. 455.',
+      },
+    ],
+  },
+  {
+    id: 'herald-no-chronologer-446',
+    ...HERALD_1850.review,
+    topic: 'reign',
+    what: 'No chronologer who reckons the weeks from the twentieth year of Artaxerxes puts that year in B. C. 446, or later than B. C. 454.',
+    fixes: 'B. C. 454, by those who reckon from the twentieth year',
+    at: { year: 454, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.33',
+        HERALD_1850.review,
+        'no chronologer who reckons them from the 20th of Artaxerxes, places that year in B. C. 446, or later than',
+      ),
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.33',
+        HERALD_1850.review,
+        'the year 4260 of the Julian Period, which corresponds with our B. C. 454.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It reports the year other chronologers set, and tells of no table they take it from.',
+    asides: [
+      {
+        says: 'B. C. 446',
+        why: 'The year its opponent gives, which it denies that any chronologer gives.',
+      },
+      {
+        says: 'the year 4260 of the Julian Period, which corresponds with our B. C. 454.',
+        why: 'The year of the chronologers it speaks for.',
+      },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        after: {
+          ref: 'ARSH October 10,  1854, page 67.33',
+          text: 'no chronologer who reckons them from the 20th of Artaxerxes, places that year in B. C. 446, or later than',
+        },
+        says: 'the year 4260 of the Julian Period, which corresponds with our B. C. 454.',
+      },
+    ],
+  },
+  {
+    id: 'preacher-twentieth-446',
+    ...PREACHER,
+    topic: 'reign',
+    what: 'A preacher begins the seventy weeks with the twentieth year of Artaxerxes, and is satisfied that it was B. C. 446. The Herald prints his words to answer them.',
+    fixes: 'B. C. 446, the twentieth year',
+    at: { year: 446, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.32',
+        PREACHER,
+        'I rest more on the 20th of Artaxerxes for the commencement of the 70 weeks, and that I am satisfied was in B. C. 446.',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 446, nth: 20 },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'computed',
+        says: 'I rest more on the 20th of Artaxerxes for the commencement of the 70 weeks, and that I am satisfied was in B. C. 446.',
+      },
+    ],
+  },
+  {
+    id: 'clark-twentieth-446',
+    ...CLARK,
+    topic: 'reign',
+    what: 'The margin of his Bible begins the weeks with the twentieth year of Artaxerxes, 446 years before Christ, and he does not see why that date is not correct.',
+    fixes: '446 years before Christ, the twentieth year',
+    at: { year: 446, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1854-spring',
+        'ARSH April 25,  1854, page 108.3',
+        CLARK,
+        'begin from the 20th of Artaxerxes, [Daniel 9:24; Nehemiah 2:1,] 446 years before Christ,',
+      ),
+      cite(
+        'review-1854-spring',
+        'ARSH April 25,  1854, page 108.3',
+        CLARK,
+        'As the margin of my polyglot Bible says (by what authority I know not)',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 446, nth: 20 },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'computed',
+        says: 'begin from the 20th of Artaxerxes, [Daniel 9:24; Nehemiah 2:1,] 446 years before Christ,',
+      },
+    ],
+  },
+  {
+    id: 'smith-twentieth-445-4',
+    by: SMITH,
+    topic: 'reign',
+    what: 'From the commission of Nehemiah in the twentieth year of Artaxerxes, B. C. 445-4, the 483 years would end in A. D. 39-40.',
+    fixes: 'B. C. 445-4, the twentieth year',
+    at: { year: 445, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'tthds',
+        'TTHDS 7.2',
+        SMITH,
+        'reckoning from Nehemiah’s commission, in the 20th of Artaxerxes, B. C. 445-4, and 483 years would expire, A. D. 39-40.',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 445, nth: 20 },
+    ],
+    asides: [{ says: 'A. D. 39-40', why: 'The years the 483 would end in, if they began there.' }],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'computed',
+        says: 'reckoning from Nehemiah’s commission, in the 20th of Artaxerxes, B. C. 445-4,',
+      },
+    ],
+  },
+  {
+    id: 'hawley-rollin-454',
+    ...HAWLEY,
+    topic: 'reign',
+    what: 'Rollin puts the twentieth year of Artaxerxes at 454 before Christ. Hawley begins the seventy weeks there, and his own count puts their beginning at 453.',
+    fixes: '454 before Christ by Rollin, and 453 by his own count',
+    at: { year: 454, era: 'BC' },
+    bears: SEVENTH,
+    authorities: ['Rollin'],
+    quotes: [
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 147.9',
+        HAWLEY,
+        'Rollin fixes the twentieth year of the reign of that king, in A. M. 3550, and 454 before Christ.',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 147.9',
+        HAWLEY,
+        'dates the 70 weeks at the commission given to Nehemiah by Artaxerxes, in the twentieth year of his reign.',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 148.2',
+        HAWLEY,
+        'find the commencement of the seventy weeks. And this we shall find to have been before Christ 453.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It takes the year from Rollin and from a count of its own, and tells of no table.',
+    asides: [
+      { says: '454 before Christ', why: 'The year is Rollin’s.' },
+      { says: 'before Christ 453', why: 'The year Hawley’s own count comes to.' },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        reports: ['Rollin'],
+        says: 'Rollin fixes the twentieth year of the reign of that king, in A. M. 3550, and 454 before Christ.',
+      },
+      {
+        to: 'twentieth-year-in-444',
+        side: 'neither',
+        after: {
+          ref: 'HST December 20,  1843, page 147.9',
+          text: 'dates the 70 weeks at the commission given to Nehemiah by Artaxerxes, in the twentieth year of his reign.',
+        },
+        says: 'find the commencement of the seventy weeks. And this we shall find to have been before Christ 453.',
+      },
+    ],
+  },
+  {
     id: 'snow-journey-457',
     by: SNOW,
     topic: 'reign',
@@ -1820,9 +2158,9 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'smith-augustus',
-    by: SMITH,
+    ...HALES.smithOnAugustus,
     topic: 'baptism',
-    what: 'The great eclipse of the moon of Sept.27 fixes the death of Augustus beyond dispute, and through it the reign of Tiberius.',
+    what: 'The great eclipse of the moon of Sept.27 fixes the death of Augustus beyond dispute, and through it the reign of Tiberius. Smith says it in the words of Hales, and does not say that they are his.',
     fixes: 'The death of Augustus, in the year of the eclipse of Sept.27',
     at: { year: 14, era: 'AD' },
     bears: [event('baptism'), landmark('baptism-27')],
@@ -1831,15 +2169,16 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'stthd',
         'STTHD 84.3',
-        SMITH,
-        'The date of Augustus’ death is indisputably fixed by means of the great lunar eclipse soon after, Sept.27, which served to quell the mutiny of the Pannonian legions',
+        HALES.smithOnAugustus,
+        'is indisputably fixed by means of the great lunar eclipse soon after, Sept.27,',
       ),
       cite(
         'stthd',
         'STTHD 84.3',
-        SMITH,
+        HALES.smithOnAugustus,
         'to induce them to swear fidelity to Tiberius, as recorded by Tacitus',
       ),
+      cite('stthd', 'STTHD 84.3', SMITH, 'The date of Augustus’ death'),
     ],
     observations: ['pannonia-moon'],
     asks: [eclipseOn('lunar-14ad-09-27', 14, 'AD', 9, 27)],
@@ -1974,12 +2313,18 @@ export const claims: ReadonlyArray<Claim> = [
     id: 'ferguson-passover-33',
     ...FERGUSON,
     topic: 'passover',
-    what: 'He was crucified at a paschal full moon on a Friday, and the year in which there was such a full moon is the year of his death, the 4746th of the Julian period.',
+    what: 'He was crucified at a paschal full moon on a Friday. By calculation the only passover full moon on a Friday for several years before or after was on the 3rd day of April, in the 4746th year of the Julian period, and that is the year of his death.',
     fixes: 'The 4746th year of the Julian period',
     at: { year: 33, era: 'AD' },
     bears: CROSS_33,
     authorities: ['Josephus'],
     quotes: [
+      cite(
+        'mwv1',
+        'MWV1 247.2',
+        FERGUSON,
+        'the only passover full moon that fell on a Friday, for several years before or after the disputed year of the crucifixion, was on the 3rd day of April,',
+      ),
       cite(
         'mwv1',
         'MWV1 247.2',
@@ -2007,14 +2352,21 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: [],
     asks: [
-      { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
+      {
+        _tag: 'FullMoonOn',
+        year: 33,
+        month: 'equinox',
+        weekday: 'Friday',
+        date: { month: 4, day: 3 },
+      },
+      { _tag: 'OnlyFriday', year: 33, of: 'full moon' },
       { _tag: 'EquinoxOn', year: 33, era: 'AD', date: { month: 3, day: 22 } },
     ],
     replies: [
       {
         to: 'full-moon-of-33-friday-or-thursday',
         side: 'computed',
-        says: 'as we have shown that he was crucified on the day of a paschal full moon, and on a Friday',
+        says: 'the only passover full moon that fell on a Friday, for several years before or after the disputed year of the crucifixion, was on the 3rd day of April',
       },
     ],
   },
@@ -2298,7 +2650,7 @@ export const claims: ReadonlyArray<Claim> = [
     id: 'signs-caraite-30',
     by: 'Signs of the Times, July 12, 1843',
     topic: 'passover',
-    what: 'By the Cariate reckoning, a moon later, the passover of A. D. 33 falls on Saturday, and that of A. D. 30 on Friday.',
+    what: 'Ferguson’s table has the Rabinical passover of A. D. 30, which he sets on the day of the full moon and not by the crescent, on Thursday. By the Cariate reckoning, a moon later, the passover of A. D. 33 falls on Saturday, and that of A. D. 30 on Friday.',
     fixes: 'A. D. 30, if the Cariate Jews are right',
     at: { year: 30, era: 'AD' },
     bears: [event('cross'), landmark('cross-31')],
@@ -2328,6 +2680,7 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'only-friday-by-the-crescent',
         side: 'claimed',
+        reports: ['Ferguson'],
         says: 'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
       },
       {
@@ -2449,11 +2802,11 @@ export const claims: ReadonlyArray<Claim> = [
     id: 'hales-full-moon-31',
     ...HALES.signs,
     topic: 'passover',
-    what: 'From an eclipse of the moon on April 25th the paschal full moon of A. D. 31 fell on the 27th of March, reckoned on Tuesday; it might have fallen on Thursday.',
+    what: 'From an eclipse of the moon on April 25th the paschal full moon of A. D. 31 fell on the 27th of March, reckoned on Tuesday; it might have fallen on Thursday. Scaliger, Dodwell and Mann reckon that full moon on the 26th of March, and Petavius on the 23rd.',
     fixes: 'The 27th of March, A. D. 31',
     at: { year: 31, era: 'AD' },
     bears: CROSS_31,
-    authorities: ['Pingre', 'Newton', 'Ferguson'],
+    authorities: ['Pingre', 'Newton', 'Ferguson', 'Scaliger', 'Dodwell', 'Mann', 'Petavius'],
     quotes: [
       december5(
         '136.8',
@@ -2480,8 +2833,19 @@ export const claims: ReadonlyArray<Claim> = [
         HALES.signs,
         'This shows the uncertainty of the precise day of full moon.',
       ),
+      december5(
+        '136.8',
+        HALES.signs,
+        'Scaliger, Dodwell, and Mann, reckon that Pascal full moon a day earlier, 26th March, and Petavius 23rd of March',
+      ),
     ],
     observations: ['moon-of-april-31'],
+    asides: [
+      {
+        says: 'a day earlier, 26th March, and Petavius 23rd of March',
+        why: 'The days are those of four other writers, given to show that they differ.',
+      },
+    ],
     asks: [
       eclipseOn('lunar-31ad-04-25', 31, 'AD', 4, 25),
       {
@@ -2502,6 +2866,7 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'friday-passover-of-31',
         side: 'computed',
+        reports: ['Newton', 'Ferguson', 'Lamy', 'Bacon'],
         says: 'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
       },
       {
@@ -2512,17 +2877,20 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'full-moon-of-31-tuesday-or-thursday',
         side: 'computed',
+        reports: ['Newton', 'Ferguson', 'Lamy', 'Bacon'],
         says: 'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
       },
       {
         to: 'passion-on-25-march',
         side: 'computed',
+        reports: ['Newton', 'Ferguson', 'Lamy', 'Bacon'],
         says: 'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
       },
       {
-        to: 'weekdays-of-april-and-may-31',
+        to: 'passion-on-25-march',
         side: 'neither',
-        says: 'there is sometimes a variation of a day or two in their computations of the days of the week',
+        reports: ['Scaliger', 'Dodwell', 'Mann', 'Petavius'],
+        says: 'Scaliger, Dodwell, and Mann, reckon that Pascal full moon a day earlier, 26th March, and Petavius 23rd of March',
       },
     ],
   },
@@ -2589,9 +2957,9 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bacon-friday-33',
-    by: BLISS,
+    ...HALES.thursday,
     topic: 'passover',
-    what: 'Roger Bacon found by computation that the Paschal full moon of A. D. 33 fell on Friday, and others after him took it for the year of the crucifixion. Hales puts the true Paschal moon on the day before, Thursday.',
+    what: 'Hales reports that Roger Bacon found the Paschal full moon of A. D. 33 on Friday, and that he and others concluded from it that this was the year of the crucifixion. Hales grants the computation and denies the year, for he puts the true Paschal moon on the day before, Thursday.',
     fixes: 'A. D. 33, which Hales denies',
     at: { year: 33, era: 'AD' },
     bears: [event('cross'), landmark('cross-33'), landmark('cross-31')],
@@ -2600,7 +2968,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 177.3',
-        BLISS,
+        HALES.thursday,
         'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday;',
       ),
       cite(
@@ -2609,7 +2977,12 @@ export const claims: ReadonlyArray<Claim> = [
         HALES.thursday,
         'for the true Paschal moon was the day before, Thursday, when Christ celebrated the Passover with his disciples.',
       ),
-      cite('asc', 'ASC 177.3', BLISS, 'to conclude that this was the year of the crucifixion.'),
+      cite(
+        'asc',
+        'ASC 177.3',
+        HALES.thursday,
+        'to conclude that this was the year of the crucifixion.',
+      ),
     ],
     observations: [],
     asks: [
@@ -2620,6 +2993,7 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'full-moon-of-33-friday-or-thursday',
         side: 'computed',
+        reports: ['Roger Bacon'],
         says: 'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday;',
       },
     ],
@@ -2697,6 +3071,7 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'full-moon-of-33-friday-or-thursday',
         side: 'neither',
+        reports: ['Dodwell', 'Ferguson'],
         says: 'Dodwell and Ferguson give different results in their calculations, the former reckoning Saturday, the latter Tuesday, to be the day of the Paschal full moon, A. D. 33.',
       },
     ],
@@ -2734,6 +3109,7 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'full-moon-of-33-friday-or-thursday',
         side: 'computed',
+        reports: ['Roger Bacon'],
         says: 'Roger Bacon, in the thirteenth century, who, finding by computation that the paschal full moon fell on Friday in the year 33, was led by that circumstance to suppose',
       },
     ],
@@ -3068,6 +3444,87 @@ export const claims: ReadonlyArray<Claim> = [
     ],
   },
   {
+    id: 'loughborough-year-1843',
+    by: LOUGHBOROUGH,
+    topic: 'calendar',
+    what: 'They first set the end of the world in the Jewish year 1843, and took that year to run from March 21, 1843 to March 21, 1844.',
+    fixes: 'March 21, 1844, the end of the Jewish year 1843',
+    at: { year: 1844, era: 'AD' },
+    bears: OCTOBER,
+    authorities: [],
+    quotes: [
+      cite(
+        'gsam',
+        'GSAM 109.1',
+        LOUGHBOROUGH,
+        'First they claimed that the end of the world would come some time during the “Jewish year” 1843,',
+      ),
+      cite(
+        'gsam',
+        'GSAM 109.1',
+        LOUGHBOROUGH,
+        'this was embraced in the time between March 21, 1843, and March 21, 1844.',
+      ),
+    ],
+    observations: [],
+    asks: [
+      {
+        _tag: 'MonthOf1844',
+        season: 'spring',
+        month: 'equinox',
+        at: 'first',
+        date: { month: 3, day: 21 },
+      },
+    ],
+    asides: [
+      { says: '“Jewish year” 1843', why: 'The year whose end he tells.' },
+      { says: 'March 21, 1843', why: 'The day that year began.' },
+    ],
+    replies: [
+      {
+        to: 'new-year-of-1844',
+        side: 'computed',
+        after: { ref: 'GSAM 109.1', text: 'during the “Jewish year” 1843,' },
+        says: 'this was embraced in the time between March 21, 1843, and March 21, 1844.',
+      },
+    ],
+  },
+  {
+    id: 'herald-not-21-march',
+    by: 'The Advent Herald, January 1, 1845',
+    topic: 'calendar',
+    what: 'The Jewish year did not end on the 21st of March, as many had thought.',
+    fixes: 'The end of the Jewish year, later than the 21st of March',
+    bears: OCTOBER,
+    authorities: [],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 164.19',
+        'The Advent Herald, January 1, 1845',
+        'it was the Jewish year, and not the Gregorian year in which Adventists expected their King.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 164.19',
+        'The Advent Herald, January 1, 1845',
+        'its termination was not the 21st of March, as many thought,',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It denies a day and gives no other.',
+    asides: [{ says: 'the 21st of March', why: 'The day it denies.' }],
+    replies: [
+      {
+        to: 'new-year-of-1844',
+        side: 'neither',
+        after: { ref: 'HST January 1,  1845, page 164.19', text: 'it was the Jewish year,' },
+        says: 'its termination was not the 21st of March, as many thought,',
+      },
+    ],
+  },
+  {
     id: 'herald-april-moon-passed',
     by: 'The Advent Herald, May 1, 1844',
     topic: 'seventh-month',
@@ -3297,7 +3754,8 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'passover-of-1844-on-1-may',
         side: 'computed',
-        says: 'May 2, Feast of unleavened bread, the week after.',
+        after: { ref: 'HST September 25,  1844, page 60.4', text: 'The Passover April 3,' },
+        says: 'May 2,',
       },
     ],
   },
@@ -3782,6 +4240,12 @@ export const claims: ReadonlyArray<Claim> = [
         LITCH,
         'At the time of the dark day, May 19, 1780, there was a full moon, or nearly so',
       ),
+      cite(
+        'prex1',
+        'PREX1 151.3',
+        LITCH,
+        'It was not an eclipse of the sun, for the moon was nearly at the full.',
+      ),
     ],
     scriptures: [
       { ref: 'Joel 2:31', text: 'The sun shall be turned into darkness, and the moon into blood,' },
@@ -3794,6 +4258,11 @@ export const claims: ReadonlyArray<Claim> = [
         to: 'full-moon-of-the-dark-day',
         side: 'computed',
         says: 'the moon, although it fulled the 18th, the day before the dark day',
+      },
+      {
+        to: 'full-moon-of-the-dark-day',
+        side: 'neither',
+        says: 'the moon was nearly at the full.',
       },
     ],
   },
@@ -3860,6 +4329,33 @@ export const claims: ReadonlyArray<Claim> = [
         to: 'full-moon-of-the-dark-day',
         side: 'computed',
         says: 'It was no eclipse, as the moon had fulled the day before.',
+      },
+    ],
+  },
+  {
+    id: 'jones-dark-day',
+    ...JONES,
+    topic: 'sign',
+    what: 'By general testimony and the almanac for 1780 the moon was but one day past the full, and there was no eclipse of the sun or the moon.',
+    fixes: 'The dark day, and the night after it',
+    at: { year: 1780, era: 'AD' },
+    bears: DARK_DAY,
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1852',
+        'ARSH October 28,  1852, page 97.27',
+        JONES,
+        'according to general testimony, and the almanac for 1780, the moon was but one day past the full, and there was no eclipse of the sun or moon',
+      ),
+    ],
+    observations: ['dark-day-moon'],
+    asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
+    replies: [
+      {
+        to: 'full-moon-of-the-dark-day',
+        side: 'computed',
+        says: 'according to general testimony, and the almanac for 1780, the moon was but one day past the full,',
       },
     ],
   },
@@ -4059,6 +4555,7 @@ export const claims: ReadonlyArray<Claim> = [
       {
         to: 'seventh-year-autumn-457-or-458',
         side: 'computed',
+        reports: ['Hales'],
         says: 'Dr.Hales begins this year B.C.458.',
       },
     ],

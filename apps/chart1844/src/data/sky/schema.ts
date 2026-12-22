@@ -52,7 +52,7 @@ export type Rule = typeof Rule.Type;
 /**
  * Who speaks in paragraphs that carry no mark of quotation, as we read their work: the paragraphs (`refs`), the writer,
  * and the paragraph and words that name him. `says` holds the words that are his where the paragraph is not his alone;
- * without it every word of the paragraphs is his.
+ * without it every word of the paragraphs is his. `same` is the paragraph of another work that prints the same words.
  */
 export const Reading = Schema.Struct({
   work: Schema.String,
@@ -60,6 +60,7 @@ export const Reading = Schema.Struct({
   by: Schema.String,
   says: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
   names: Schema.Struct({ ref: Schema.String, text: Schema.String }),
+  same: Schema.optionalKey(Schema.Struct({ work: Schema.String, ref: Schema.String })),
 });
 export type Reading = typeof Reading.Type;
 
@@ -282,11 +283,17 @@ export const Aside = Schema.Struct({ says: Schema.String, why: Schema.String });
 export const Side = Schema.Literals(['claimed', 'computed', 'neither']);
 export type Side = typeof Side.Type;
 
-/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). */
-export const Reply = Schema.Struct({ to: Schema.String, side: Side, says: Schema.String });
+/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). `after` is the line before them that they are read on from, and `reports` names those whose figure the speaker hands on. */
+export const Reply = Schema.Struct({
+  to: Schema.String,
+  side: Side,
+  says: Schema.String,
+  after: Schema.optionalKey(Schema.Struct({ ref: Schema.String, text: Schema.String })),
+  reports: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+});
 export type Reply = typeof Reply.Type;
 
-/** A claim read beside a difference's question and set aside: it names the same thing, or nearly, and `why` tells what its words lack. */
+/** A claim read beside a difference's question and set aside: it asks the tables the same, or names the thing with a figure, and `why` tells what its words lack. */
 export const Unanswering = Schema.Struct({
   claim: Schema.String,
   to: Schema.String,

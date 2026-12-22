@@ -4,15 +4,19 @@ import { almagest, ezraSeven, lunarCanon, phaseTable, solarCanon } from './refer
 import type { Difference, Voice } from './schema.ts';
 import {
   CAMBELL,
+  CLARK,
   cite,
   CROSS_AND_JOURNAL,
   FERGUSON,
   FERGUSON_IN_LITCH,
   FITCH,
   HALES,
+  HAWLEY,
   HERALD_1850,
+  JONES,
   LITCH_ON_DOWLING,
   LOUGHBOROUGH,
+  PREACHER,
   PRIDEAUX,
   S,
   SHIELD,
@@ -304,7 +308,12 @@ export const differences: ReadonlyArray<Difference> = [
     sides: {
       claimed: ['twenty-fifth March'],
       computed: ['27 March', '27th of March'],
-      neither: ['the 10th of the calends of April, others the 13th', 'we cannot'],
+      neither: [
+        '26th March',
+        '23rd of March',
+        'the 10th of the calends of April, others the 13th',
+        'we cannot',
+      ],
     },
     of: [
       {
@@ -322,6 +331,11 @@ export const differences: ReadonlyArray<Difference> = [
         'some reckoning it the 10th of the calends of April, others the 13th.',
       ),
       ON_THE_27TH,
+      december5(
+        '136.8',
+        HALES.signs,
+        'Scaliger, Dodwell, and Mann, reckon that Pascal full moon a day earlier, 26th March, and Petavius 23rd of March',
+      ),
       NOT_EXACTLY,
     ],
     references: [],
@@ -353,14 +367,14 @@ export const differences: ReadonlyArray<Difference> = [
       cite(
         'asc',
         'ASC 177.3',
-        BLISS,
+        HALES.thursday,
         'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday;',
       ),
       cite(
         'mwv1',
         'MWV1 247.2',
         FERGUSON,
-        'as we have shown that he was crucified on the day of a paschal full moon, and on a Friday',
+        'the only passover full moon that fell on a Friday, for several years before or after the disputed year of the crucifixion, was on the 3rd day of April',
       ),
       cite(
         'prex1',
@@ -418,7 +432,7 @@ export const differences: ReadonlyArray<Difference> = [
       { claim: 'snow-rabbinical-33', ask: 1, says: 'and not for several years before and after.' },
     ],
     computed:
-      'Of the years 26 to 36 the fourteenth after the equinox falls on Friday in these: 30, 33. In 30 the full moon came after sunset on Thursday 6 April, and by the day counted from sunset that is Friday.',
+      'Of the years 26 to 36 the fourteenth after the equinox falls on Friday in these: 30, 33. In 30 the full moon came after sunset on Thursday 6 April, and by the day counted from sunset that is Friday. Ferguson’s Rabbinical passover is the day of the full moon itself, by his table, and no crescent is counted from in it.',
     answers: [
       signs1843(
         '149.5',
@@ -453,6 +467,11 @@ export const differences: ReadonlyArray<Difference> = [
       },
       {
         claim: 'litch-passover-rule',
+        ask: 1,
+        says: 'the only passover full moon that fell on a Friday, for several years before or after',
+      },
+      {
+        claim: 'ferguson-passover-33',
         ask: 1,
         says: 'the only passover full moon that fell on a Friday, for several years before or after',
       },
@@ -545,7 +564,7 @@ export const differences: ReadonlyArray<Difference> = [
     ],
     computed:
       'In A. D. 31 the days are Wednesday 25 April, Friday 25 May and Saturday 26 May. The fourteenth of that moon is Friday 25 May.',
-    answers: [A_DAY_OR_TWO],
+    answers: [],
     references: [phaseTable('0001')('Full moons of A. D. 31: 27 March, 25 April and 25 May.')],
   },
   {
@@ -593,7 +612,7 @@ export const differences: ReadonlyArray<Difference> = [
         'herald-1844-autumn',
         'HST September 25,  1844, page 60.5',
         'The Advent Herald, September 25, 1844',
-        'May 2, Feast of unleavened bread, the week after.',
+        'May 2,',
       ),
     ],
     references: [],
@@ -696,8 +715,8 @@ export const differences: ReadonlyArray<Difference> = [
     about: ['moon'],
     sides: {
       claimed: ['this is the day of the full moon', 'May 19, 1780, at a full moon'],
-      computed: ['the day before'],
-      neither: ['nearly full', 'just fulled'],
+      computed: ['the day before', 'one day past the full'],
+      neither: ['nearly full', 'nearly at the full', 'just fulled'],
     },
     of: [
       { claim: 'bliss-dark-day', ask: 0, says: 'As this is the day of the full moon' },
@@ -709,6 +728,13 @@ export const differences: ReadonlyArray<Difference> = [
     ],
     computed: 'The moon was full on Thursday 18 May, the day before the dark day.',
     answers: [
+      cite(
+        'review-1852',
+        'ARSH October 28,  1852, page 97.27',
+        JONES,
+        'according to general testimony, and the almanac for 1780, the moon was but one day past the full,',
+      ),
+      cite('prex1', 'PREX1 151.3', LITCH, 'the moon was nearly at the full.'),
       cite(
         'gsam',
         'GSAM 94.3',
@@ -861,8 +887,8 @@ export const differences: ReadonlyArray<Difference> = [
     about: ['Jewish year', 'close of the year'],
     sides: {
       claimed: ['March 19', 'April 18', '18th of April', '17th day of April'],
-      computed: ['21 March', 'March 21st'],
-      neither: [],
+      computed: ['21 March', 'March 21st', 'March 21, 1844'],
+      neither: ['not the 21st of March'],
     },
     of: [
       { claim: 'herald-table-of-feasts', ask: 0, says: 'New Year’s day March 19,' },
@@ -871,6 +897,18 @@ export const differences: ReadonlyArray<Difference> = [
     computed:
       'Counted from the crescent the first day is Thursday 21 March, or a moon later Friday 19 April. The moon itself was new on 19 March, and the crescent of April was first to be seen on the evening of April 18, so the table takes the new moon in March and the crescent in April.',
     answers: [
+      cite(
+        'gsam',
+        'GSAM 109.1',
+        LOUGHBOROUGH,
+        'this was embraced in the time between March 21, 1843, and March 21, 1844.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 164.19',
+        'The Advent Herald, January 1, 1845',
+        'its termination was not the 21st of March, as many thought,',
+      ),
       march20(
         '52.17',
         'the Jewish year ends with the first new moon after the vernal equinox, which this year is March 21st.',
@@ -988,8 +1026,8 @@ export const differences: ReadonlyArray<Difference> = [
   {
     id: 'twentieth-year-in-444',
     question: 'In which year B.C. was the twentieth year of Artaxerxes?',
-    about: ['twentieth', 'Nehemiah 1:1'],
-    sides: { claimed: ['444'], computed: ['445'], neither: [] },
+    about: ['twentieth', '20th', 'Nehemiah 1:1'],
+    sides: { claimed: ['444'], computed: ['445', '446'], neither: ['454', '455', '453'] },
     of: [{ claim: 'smith-twentieth-year', ask: 0, says: 'was B. C. 444.' }],
     computed:
       "By the canon's own Egyptian year the twentieth year of Artaxerxes runs from December to December, 446 to 445 B.C. By the Jewish year it runs from the autumn of 445 to the autumn of 444 B.C.",
@@ -1001,6 +1039,66 @@ export const differences: ReadonlyArray<Difference> = [
         'HST June 15,  1840, page 42.7',
         CAMBELL,
         'in the twentieth year of Artaxerxes, (Nehemiah 2.) when the last party of the captives returned with Nehemiah, 445,',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST January 10,  1844, page 174.4',
+        'Signs of the Times, January 10, 1844',
+        'Usher places the 20th of Atraxerxes B. C. 454,',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 165.2',
+        'The Advent Herald, January 1, 1845',
+        'Usher, Petavius, and others thus reckon, and date from the year 4260 of the Julian Period, or B. C. 454.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 1,  1845, page 165.2',
+        'The Advent Herald, January 1, 1845',
+        'Hengstenberg dates it and reckons from B. C. 455.',
+      ),
+      cite(
+        'review-1857-smith',
+        'ARSH September 10,  1857, page 146.10',
+        SHIELD,
+        'date from the year 4260 of the Julian Period, or B. C. 454. Hengstenberg dates it and reckons from B. C. 455.',
+      ),
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.33',
+        HERALD_1850.review,
+        'the year 4260 of the Julian Period, which corresponds with our B. C. 454.',
+      ),
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.32',
+        PREACHER,
+        'I rest more on the 20th of Artaxerxes for the commencement of the 70 weeks, and that I am satisfied was in B. C. 446.',
+      ),
+      cite(
+        'review-1854-spring',
+        'ARSH April 25,  1854, page 108.3',
+        CLARK,
+        'begin from the 20th of Artaxerxes, [Daniel 9:24; Nehemiah 2:1,] 446 years before Christ,',
+      ),
+      cite(
+        'tthds',
+        'TTHDS 7.2',
+        SMITH,
+        'reckoning from Nehemiah’s commission, in the 20th of Artaxerxes, B. C. 445-4,',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 147.9',
+        HAWLEY,
+        'Rollin fixes the twentieth year of the reign of that king, in A. M. 3550, and 454 before Christ.',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 148.2',
+        HAWLEY,
+        'find the commencement of the seventy weeks. And this we shall find to have been before Christ 453.',
       ),
     ],
     references: [

@@ -25,6 +25,7 @@ import { readings } from '../src/data/sky/readings.ts';
 import { rules } from '../src/data/sky/rules.ts';
 import type {
   Claim,
+  Difference,
   Instant,
   Lunation,
   MoonYear,
@@ -158,15 +159,24 @@ const SIDE_WORDS = {
   neither: ', with neither',
 };
 
-const sideOf = (difference: string, says: string): string =>
-  having(
-    Option.fromUndefinedOr(
-      claims
-        .flatMap((claim) => claim.replies ?? [])
-        .find((reply) => reply.to === difference && reply.says === says),
-    ),
-    (reply) => SIDE_WORDS[reply.side],
-  );
+/** How an answer stands: its side, whether it is from the one who makes the claim, whose figure it hands on, and the words it is read on from. */
+const sideOf = (difference: Difference, says: string): string =>
+  claims
+    .flatMap((claim) => (claim.replies ?? []).map((reply) => ({ claim: claim.id, reply })))
+    .filter(({ reply }) => reply.to === difference.id && reply.says === says)
+    .slice(0, 1)
+    .map(({ claim, reply }) =>
+      [
+        SIDE_WORDS[reply.side],
+        ...difference.of
+          .filter((each) => each.claim === claim)
+          .slice(0, 1)
+          .map(() => ', by the one whose claim it is'),
+        listed(', telling the figure of ', reply.reports ?? [], ', ', ' and not his own'),
+        having(Option.fromUndefinedOr(reply.after), ({ text }) => `, read on from “${text}”`),
+      ].join(''),
+    )
+    .join('');
 
 const page = [
   '# The witness of the sky',
@@ -310,7 +320,7 @@ const page = [
     ),
     `- ${witnessed(differenceWitnesses(each, claims))}.`,
     `- Computed: ${each.computed}`,
-    ...each.answers.map((quote) => `- Answered${sideOf(each.id, quote.text)}: ${quoted(quote)}`),
+    ...each.answers.map((quote) => `- Answered${sideOf(each, quote.text)}: ${quoted(quote)}`),
     ...each.references.map((reference) => `- ${reference.title}: ${reference.note}`),
     ...unanswering
       .filter(({ to }) => to === each.id)

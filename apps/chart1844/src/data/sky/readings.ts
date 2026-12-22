@@ -73,8 +73,64 @@ export const readings: ReadonlyArray<Reading> = [
     names: { ref: herald('November 27,  1844', '124.1'), text: '—Cross and Journal.' },
   },
   {
+    work: 'asc',
+    refs: ['ASC 177.3'],
+    by: 'William Hales',
+    says: [
+      'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday; and this circumstance led him, and several others, Scaliger, Usher, Pearson, etc., to conclude that this was the year of the crucifixion.',
+    ],
+    names: { ref: 'ASC 177.3', text: 'says Dr. Hales,' },
+    same: { work: 'signs-1843-winter', ref: herald('December 5,  1843', '136.1') },
+  },
+  {
+    work: 'stthd',
+    refs: ['STTHD 84.3'],
+    by: 'William Hales',
+    says: [
+      'is indisputably fixed by means of the great lunar eclipse soon after, Sept.27,',
+      'to induce them to swear fidelity to Tiberius, as recorded by Tacitus',
+    ],
+    names: { ref: 'STTHD 84.3', text: 'Dr. Hales' },
+    same: { work: 'asc', ref: 'ASC 31.1' },
+  },
+  {
+    work: 'signs-1843-winter',
+    refs: [herald('December 20,  1843', '147.9'), herald('December 20,  1843', '148.2')],
+    by: 'Silas Hawley Jr.',
+    names: { ref: '1654.3778', text: 'By Silas Hawley Jr.' },
+  },
+  {
+    work: 'review-1852',
+    refs: [review('October 28,  1852', '97.27')],
+    by: 'Henry Jones',
+    names: {
+      ref: review('October 28,  1852', '100.2'),
+      text: 'a tract of 48 pages by Henry Jones',
+    },
+  },
+  {
     work: 'review-1854',
-    refs: [review('October 10,  1854', '67.29'), review('October 10,  1854', '67.31')],
+    refs: [review('October 10,  1854', '67.32')],
+    by: 'A preacher the Herald does not name',
+    names: { ref: review('October 10,  1854', '67.2'), text: 'respectable preacher' },
+  },
+  {
+    work: 'review-1857-smith',
+    refs: [review('September 10,  1857', '146.10')],
+    by: 'The Advent Shield',
+    names: {
+      ref: review('August 27,  1857', '129.7'),
+      text: 'we take from the Advent Shield, published in January, 1845.',
+    },
+    same: { work: 'herald-1844-autumn', ref: herald('January 1,  1845', '165.2') },
+  },
+  {
+    work: 'review-1854',
+    refs: [
+      review('October 10,  1854', '67.29'),
+      review('October 10,  1854', '67.31'),
+      review('October 10,  1854', '67.33'),
+    ],
     by: 'The Advent Herald',
     names: { ref: review('October 10,  1854', '67.33'), text: '- Ad. Herald.' },
   },

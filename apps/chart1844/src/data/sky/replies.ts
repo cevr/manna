@@ -1,6 +1,8 @@
 import { unless } from '../lives/check.ts';
 import type { Claim, Difference, Question, Quote, Reply, Side, Unanswering } from './schema.ts';
 
+const SIDES: ReadonlyArray<Side> = ['claimed', 'computed', 'neither'];
+
 /** What of each question a claim and a difference may give otherwise; the rest is what is asked about. */
 const GIVEN = {
   EclipseOn: ['year', 'era', 'date'],
@@ -45,6 +47,22 @@ const asksTheSame = (
   return claim.asks.some((asked) => subjects.has(subjectOf(asked)));
 };
 
+/** Whether the words a claim quotes from one paragraph name what a difference asks and give a figure of one of these sides. */
+const figures = (claim: Claim, { about, sides }: Difference, of: ReadonlyArray<Side>): boolean =>
+  [...new Set(claim.quotes.map(({ ref }) => ref))].some((ref) => {
+    const said = claim.quotes
+      .filter((quote) => quote.ref === ref)
+      .map(({ text }) => text)
+      .join(' \n ');
+    return (
+      holds(said, about) &&
+      holds(
+        said,
+        of.flatMap((side) => sides[side]),
+      )
+    );
+  });
+
 const gives = (claim: Claim, answer: Quote): boolean =>
   claim.quotes.some(
     (quote) =>
@@ -60,15 +78,17 @@ const holds = (text: string, words: ReadonlyArray<string>): boolean =>
 const without = (text: string, words: ReadonlyArray<string>): string =>
   words.reduce((left, word) => left.toLowerCase().replaceAll(word.toLowerCase(), ' '), text);
 
-const SIDES: ReadonlyArray<Side> = ['claimed', 'computed', 'neither'];
-
 /** What is wrong with a reply's words: they do not name what the difference asks, or do not give the figure of the side they are said to give, or give another's too. */
 const wordProblems = (label: string, reply: Reply, difference: Difference) => {
   const { about, sides } = difference;
+  const read = `${reply.after?.text ?? ''} ${reply.says}`;
   const rest = without(reply.says, sides[reply.side]);
   return [
+    ...(reply.reports ?? [])
+      .filter((name) => !read.includes(name))
+      .map((name) => `${label}: "${reply.says}" does not name ${name}, whom it is said to report`),
     ...unless(
-      holds(reply.says, about),
+      holds(read, about),
       `${label}: "${reply.says}" does not name what is asked (${about.join(', ')})`,
     ),
     ...unless(
@@ -82,15 +102,15 @@ const wordProblems = (label: string, reply: Reply, difference: Difference) => {
 };
 
 /** What is wrong with a difference's own words: a question, a claim or a computed figure its `about` and `sides` do not read, or a word of theirs that nothing holds. */
-const termProblems = (difference: Difference, replies: ReadonlyArray<Reply>) => {
+const termProblems = (difference: Difference, replies: ReadonlyArray<Reply>, aside: string) => {
   const { about, computed, id, of, question, sides } = difference;
   const said = of.map((each) => each.says).join(' \n ');
-  const answered = replies.map((reply) => reply.says).join(' \n ');
+  const answered = replies.map((reply) => `${reply.after?.text ?? ''} ${reply.says}`).join(' \n ');
   const idle = [
     ...about.filter((word) => !holds(`${question} \n ${answered}`, [word])),
     ...sides.claimed.filter((word) => !holds(`${said} \n ${answered}`, [word])),
     ...sides.computed.filter((word) => !holds(`${computed} \n ${answered}`, [word])),
-    ...sides.neither.filter((word) => !holds(answered, [word])),
+    ...sides.neither.filter((word) => !holds(`${answered} \n ${aside}`, [word])),
   ];
   return [
     ...unless(holds(question, about), `${id}: its question names nothing it is about`),
@@ -109,6 +129,7 @@ const termProblems = (difference: Difference, replies: ReadonlyArray<Reply>) => 
 export const replyProblems = (
   claims: ReadonlyArray<Claim>,
   differences: ReadonlyArray<Difference>,
+  unanswering: ReadonlyArray<Unanswering>,
 ): ReadonlyArray<string> => {
   const replies = claims.flatMap((claim) =>
     (claim.replies ?? []).map((reply) => ({ ...reply, claim })),
@@ -122,6 +143,20 @@ export const replyProblems = (
       .map(
         ({ claim, says, to }) => `${to}: ${claim.id} replies "${says}", which it does not quote`,
       ),
+    ...replies
+      .filter(({ after, claim, says }) => {
+        const said = claim.quotes.filter(({ text }) => text.includes(says));
+        return (
+          after &&
+          !claim.quotes.some(
+            ({ ref, text, work }) =>
+              ref === after.ref &&
+              text.includes(after.text) &&
+              said.some((quote) => quote.work === work),
+          )
+        );
+      })
+      .map(({ claim, to }) => `${to}: ${claim.id} reads on from words it does not quote`),
     ...differences.flatMap((difference) => {
       const own = replies.filter(({ to }) => to === difference.id);
       const answersOf = (reply: (typeof own)[number]) =>
@@ -129,7 +164,15 @@ export const replyProblems = (
           (answer) => answer.text === reply.says && gives(reply.claim, answer),
         );
       return [
-        ...termProblems(difference, own),
+        ...termProblems(
+          difference,
+          own,
+          unanswering
+            .filter(({ to }) => to === difference.id)
+            .flatMap(({ claim }) => claims.filter(({ id }) => id === claim))
+            .flatMap(({ quotes }) => quotes.map(({ text }) => text))
+            .join(' \n '),
+        ),
         ...own.flatMap((reply) =>
           wordProblems(`${difference.id}: ${reply.claim.id}`, reply, difference),
         ),
@@ -148,9 +191,10 @@ export const replyProblems = (
 };
 
 /**
- * The claims to read again: those that ask the tables what a difference asks and neither reply to it nor are listed
- * as set aside, each a search aid and never an answer; and what is wrong with that list: a claim or difference that is
- * not there, one listed twice, or one that replies all the same.
+ * The claims to read again, each a search aid and never an answer: those that ask the tables what a difference asks, or
+ * name it with a figure of any side, and one of its own claims that gives another side's figure. Each replies or is
+ * listed as set aside. And what is wrong with that list: a claim or difference that is not there, one listed twice, one
+ * that replies all the same, or one the aid would not raise, which could leave unseen.
  */
 export const unreadProblems = (
   claims: ReadonlyArray<Claim>,
@@ -172,14 +216,22 @@ export const unreadProblems = (
       claims.flatMap((claim) => {
         const label = `${difference.id}: ${claim.id}`;
         const own = difference.of.some((each) => each.claim === claim.id);
+        const raised =
+          (!own && asksTheSame(claim, difference, claims)) ||
+          figures(
+            claim,
+            difference,
+            SIDES.filter((side) => !own || side !== 'claimed'),
+          );
         const aside = listed(claim, difference.id).length;
         const answers = replies(claim, difference.id);
         return [
           ...unless(
-            own || answers || aside > 0 || !asksTheSame(claim, difference, claims),
-            `${label} asks the same, and neither replies nor is set aside`,
+            answers || aside > 0 || !raised,
+            `${label} asks the same or gives a figure, and neither replies nor is set aside`,
           ),
           ...unless(aside === 0 || !answers, `${label} replies, and is set aside`),
+          ...unless(aside === 0 || raised, `${label} is set aside, and nothing raises it`),
           ...unless(aside <= 1, `${label} is set aside twice`),
         ];
       }),

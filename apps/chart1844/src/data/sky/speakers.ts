@@ -165,7 +165,7 @@ type Said = Voice & { readonly claim: string };
 const DATED = /, [A-Z][a-z]+ \d.*$/;
 
 /** The writer or paper behind a name: a paper is one witness in all its issues. */
-const witnessName = (by: string): string => by.replace(DATED, '');
+export const witnessName = (by: string): string => by.replace(DATED, '');
 
 /** The witnesses behind some words, each original once however many later writers print it again. */
 const witnessesOf = (said: ReadonlyArray<Said>): ReadonlyArray<Witness> => {
