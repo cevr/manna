@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction -- the steps' pictures, a host boundary: it takes screenshots and converts them and films with sips and ffmpeg. */
+/* oxlint-disable effect/noAsyncFunction -- the steps' pictures, a host boundary: it takes screenshots and converts them and films with sips and ffmpeg. */
 
 import { $ } from 'bun';
 

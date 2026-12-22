@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noNullish -- the simulator's screen filmed, a host boundary: it runs simctl's recorder. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction -- the simulator's screen filmed, a host boundary: it runs simctl's recorder. */
 
 import { folder, namesIn, removed } from './ios-files';
 import { framesOf } from './ios-pictures';

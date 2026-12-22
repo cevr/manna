@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noNullish, effect/noTernary -- the steps' pixels, a host boundary: it reads a picture's file. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noTernary -- the steps' pixels, a host boundary: it reads a picture's file. */
 
 type Rgb = readonly [number, number, number];
 

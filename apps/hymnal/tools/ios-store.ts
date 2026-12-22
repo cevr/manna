@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, effect/noNullish, effect/noTernary -- the app's key-value store as the steps set and read it, a host boundary: it runs sqlite3. */
+/* oxlint-disable effect/noAsyncFunction, effect/noTernary -- the app's key-value store as the steps set and read it, a host boundary: it runs sqlite3. */
 
 import { $ } from 'bun';
 

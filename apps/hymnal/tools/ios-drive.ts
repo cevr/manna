@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noNewPromise -- the simulator drive, a host boundary: it runs agent-device on the pilot's simulator. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noNewPromise -- the simulator drive, a host boundary: it runs agent-device on the pilot's simulator. */
 
 import { $ } from 'bun';
 

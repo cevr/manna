@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary, effect/noTryCatch, effect/noThrowStatement, effect/noNewError -- the simulator's accessibility reader, a host boundary: it runs idb's two describe commands. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary, effect/noThrowStatement, effect/noNewError -- the simulator's accessibility reader, a host boundary: it runs idb's two describe commands. */
 
 import { $ } from 'bun';
 

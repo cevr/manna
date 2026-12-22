@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- the simulator's screen at rest, a host boundary: it compares the pilot's screenshots. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish -- the simulator's screen at rest, a host boundary: it compares the pilot's screenshots. */
 
 /** The pilot's screenshots, each pixel read by its place. */
 interface Eyes {

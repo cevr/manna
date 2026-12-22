@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch, effect/noNewPromise -- a simulator drive, a host boundary: it builds the pilot, drives its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/web-parity.ts drives the web. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noTernary, effect/noTryCatch -- a simulator drive, a host boundary: it builds the pilot, drives its simulator through simctl and agent-device one step after another and reads its screenshots, as tools/web-parity.ts drives the web. */
 
 /**
  * The One 3 pilot's iOS checks, the parts of v2 a web drive cannot see: the

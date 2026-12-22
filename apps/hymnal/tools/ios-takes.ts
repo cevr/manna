@@ -1,4 +1,4 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- the simulator's films judged, a host boundary: each film is a take of the screen. */
+/* oxlint-disable effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary -- the simulator's films judged, a host boundary: each film is a take of the screen. */
 
 /** One film's judgement: what it showed, whether that is right, and, when the recorder left it unreadable, the sign of it. */
 export interface Take {
