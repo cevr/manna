@@ -790,9 +790,13 @@
         {
           "page": "https://en.wikipedia.org/wiki/Albigensian_Crusade",
           "words": "By 1350, all known remnants of the movement had been extinguished."
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Catharism",
+          "words": "attacked first by the Albigensian Crusade and later by the Medieval Inquisition, which claimed to have eradicated them by 1350"
         }
       ],
-      "digest": "92b62616613a8bea"
+      "digest": "bf1221a2edc2624c"
     }
   ],
   "alemanni": [
