@@ -23,7 +23,7 @@ import {
 import { listed } from './pedersen.ts';
 import { printed } from './print.ts';
 import { readings } from './readings.ts';
-import { replyProblems } from './replies.ts';
+import { replyProblems, unreadProblems } from './replies.ts';
 import { rules } from './rules.ts';
 import { statedProblems } from './stated.ts';
 import { spoken } from './cited.ts';
@@ -34,7 +34,16 @@ import {
   speakerProblems,
   twoMouths,
 } from './speakers.ts';
-import { claims, differences, eclipses, moons, observations, regnals, years } from './index.ts';
+import {
+  claims,
+  differences,
+  eclipses,
+  moons,
+  observations,
+  regnals,
+  unanswering,
+  years,
+} from './index.ts';
 import {
   Claim,
   type Day,
@@ -48,6 +57,7 @@ import {
   Reading,
   Regnal,
   Rule,
+  Unanswering,
 } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -91,6 +101,7 @@ describe('the witness of the sky', () => {
       Schema.decodeExit(Schema.Array(Observation), strict)(observations),
       Schema.decodeExit(Schema.Array(Regnal), strict)(regnals),
       Schema.decodeExit(Schema.Array(Difference), strict)(differences),
+      Schema.decodeExit(Schema.Array(Unanswering), strict)(unanswering),
       Schema.decodeExit(Schema.Array(Listed), strict)(listed),
       Schema.decodeExit(Schema.Array(Rule), strict)(rules),
       Schema.decodeExit(Schema.Array(Reading), strict)(readings),
@@ -338,8 +349,12 @@ describe('the witness of the sky', () => {
     expect(differenceProblems(claims, differences)).toEqual([]);
   });
 
-  test('every claim that answers a difference is among its answers, and every answer is the words of such a claim', () => {
+  test('every answer is one claim’s committed reply, by words of its quotation that name what is asked and give the side it is said to give', () => {
     expect(replyProblems(claims, differences)).toEqual([]);
+  });
+
+  test('every claim that asks the tables what a difference asks replies to it, or is set aside with what its words lack', () => {
+    expect(unreadProblems(claims, differences, unanswering)).toEqual([]);
   });
 
   test('every name and number our sentences give is in the words, verses, references or computed figures of the record', () => {
@@ -367,7 +382,7 @@ describe('the witness of the sky', () => {
       ),
       ...differences.flatMap((difference) => {
         const own = claims.filter((claim) => difference.of.some((each) => each.claim === claim.id));
-        return unsaidProblems(difference.id, [difference.computed], {
+        return unsaidProblems(difference.id, [difference.question, difference.computed], {
           quotes: [...difference.answers, ...own.flatMap((claim) => claim.quotes)],
           references: difference.references,
           found: own.flatMap((claim) =>

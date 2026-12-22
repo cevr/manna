@@ -1,13 +1,17 @@
-import { EGW, herald, LITCH, review, SNOW } from '../cite.ts';
+import { EGW, herald, LITCH, MILLER, review, SNOW } from '../cite.ts';
 import { BLISS } from '../lives/works.ts';
 import type { Bearing, Claim, Question, Voice } from './schema.ts';
 import {
+  CAMBELL,
   CASSIODORUS,
   cite,
+  CROSS_AND_JOURNAL,
   DOWLING,
   EDINBURGH,
   FERGUSON,
+  FERGUSON_IN_LITCH,
   FIRST_CENTURY,
+  FITCH,
   HALES,
   HASKELL,
   HERALD_1850,
@@ -21,6 +25,7 @@ import {
   SHIELD,
   SMITH,
   SNOW_IN_HERALD,
+  STORRS,
   WHISTON,
   WHITING,
   ANDREWS,
@@ -341,6 +346,13 @@ export const claims: ReadonlyArray<Claim> = [
     asides: [
       { says: 'January 1st, 4714', why: 'The first day of our era, from which he turns the year.' },
     ],
+    replies: [
+      {
+        to: 'cambyses-on-17-july',
+        side: 'computed',
+        says: 'Ptolemy mentions an eclipse of the moon, in the seventh year of Cambyses, which, according to modern astronomical calculation, took place in the night following the 16th of July',
+      },
+    ],
   },
   {
     id: 'bliss-darius',
@@ -600,6 +612,13 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: [],
     asks: [{ _tag: 'ThothOn', nabonassar: 290, year: 457, date: { month: 12, day: 16 } }],
+    replies: [
+      {
+        to: 'canon-year-seven-on-december-16-of-458',
+        side: 'neither',
+        says: 'the 7th of Artaxerxes, began “Dec. 16,” of the Julian year, 457 B. C.',
+      },
+    ],
   },
   {
     id: 'herald-canon-corrected',
@@ -647,6 +666,23 @@ export const claims: ReadonlyArray<Claim> = [
         why: 'The Herald takes this year back.',
       },
     ],
+    replies: [
+      {
+        to: 'canon-year-seven-and-457',
+        side: 'neither',
+        says: 'The 7th of Artaxerxes should begin Dec. 16th, B.C. 458',
+      },
+      {
+        to: 'canon-year-seven-on-december-16',
+        side: 'neither',
+        says: 'The 7th of Artaxerxes should begin Dec. 16th, B.C. 458',
+      },
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'and the departure from Babylon, March or April, B. C. 457.',
+      },
+    ],
   },
   {
     id: 'signs-ezra-spring-457',
@@ -667,6 +703,13 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [
       { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'takes in', year: 457 },
       { _tag: 'JourneyIn', year: 457 },
+    ],
+    replies: [
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'Ezra began to go up from Babylon on the first day of the first month, which would be in the Jewish year, B. C. 457.',
+      },
     ],
   },
   {
@@ -714,7 +757,7 @@ export const claims: ReadonlyArray<Claim> = [
     id: 'jubilee-eclipse-of-xerxes',
     ...EDINBURGH,
     topic: 'reign',
-    what: 'An eclipse of the sun on April 30, B. C. 464, came before Xerxes was killed, and so fixes the seventh year of the next king, which begins in B. C. 458 and ends in B. C. 457.',
+    what: 'An eclipse of the sun on April 30, B. C. 464, came before Xerxes was killed, and so fixes the seventh year of the next king, which begins in B. C. 458 and ends in B. C. 457. Ezra left Babylon in the first month of B. C. 457.',
     fixes: 'B. C. 464',
     at: { year: 464, era: 'BC' },
     bears: SEVENTH,
@@ -732,14 +775,33 @@ export const claims: ReadonlyArray<Claim> = [
         WHITING,
         'His seventh year would commence in B. C. 458, (not earlier than Ab, the fifth month,) and end B. C. 457.',
       ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.2',
+        WHITING,
+        'the first day of the first month, (Nisan) when Ezra left Babylon, was in the same year, B. C. 457.',
+      ),
     ],
     observations: ['xerxes-sun'],
     asks: [
       eclipseOn('solar-463bc-04-30', 464, 'BC', 4, 30),
       { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 },
+      { _tag: 'JourneyIn', year: 457 },
     ],
     asides: [
       { says: 'end B. C. 457', why: 'The end of the year whose beginning the question asks.' },
+    ],
+    replies: [
+      {
+        to: 'seventh-year-autumn-457-or-458',
+        side: 'computed',
+        says: 'His seventh year would commence in B. C. 458, (not earlier than Ab, the fifth month,) and end B. C. 457.',
+      },
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'the first day of the first month, (Nisan) when Ezra left Babylon, was in the same year, B. C. 457.',
+      },
     ],
   },
   {
@@ -832,6 +894,257 @@ export const claims: ReadonlyArray<Claim> = [
         why: 'The reckonings begin his first year in December 465, the spring of 464 and the autumn of 464.',
       },
     ],
+    replies: [
+      {
+        to: 'seventh-year-autumn-457-or-458',
+        side: 'computed',
+        says: 'that his seventh year commenced in the year B. C. 458, and embraced a part of the following year.',
+      },
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'It follows, therefore, that Ezra left Babylon in the first month of B. C. 457',
+      },
+    ],
+  },
+  {
+    id: 'herald-reign-464-3',
+    ...HERALD_1850.andrewsOnHerod,
+    topic: 'reign',
+    what: 'The king’s reign began B.C. 464-3, so his seventh year was B.C. 458-7 and his twentieth B.C. 445-4.',
+    fixes: 'B.C. 458-7 and B.C. 445-4',
+    at: { year: 458, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        's23d',
+        'S23D 22.1',
+        HERALD_1850.andrewsOnHerod,
+        'As his reign began B.C. 464-3, his seventh year must have been B.C. 458-7; and his twentieth, B.C. 445-4.',
+      ),
+      cite(
+        's23d',
+        'S23D 21.2',
+        HERALD_1850.andrewsOnHerod,
+        'is demonstrated by the agreement of above twenty eclipses, which have been repeatedly calculated',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 },
+      { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 445, nth: 20 },
+    ],
+    asides: [
+      {
+        says: 'B.C. 464-3',
+        why: 'The two years his first year stands in: the reckonings begin it in December 465, the spring of 464 and the autumn of 464.',
+      },
+    ],
+    replies: [
+      {
+        to: 'seventh-year-autumn-457-or-458',
+        side: 'computed',
+        says: 'his seventh year must have been B.C. 458-7;',
+      },
+      { to: 'twentieth-year-in-444', side: 'computed', says: 'and his twentieth, B.C. 445-4.' },
+    ],
+  },
+  {
+    id: 'bliss-twentieth-445',
+    by: BLISS,
+    topic: 'reign',
+    what: 'Bliss sets the year 445 beside the verses that open the book of Nehemiah in the twentieth year.',
+    fixes: 'B. C. 445, the twentieth year',
+    at: { year: 445, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 151.1',
+        BLISS,
+        '“It came to pass in the month Chisleu, in the twentieth year,” when Nehemiah “was in Shushan, the palace,” that he inquired of his brethren',
+      ),
+      cite('asc', 'ASC 151.1', BLISS, 'Nehemiah 1:1-3. B. C. 445.'),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 445, nth: 20 },
+    ],
+    replies: [
+      { to: 'twentieth-year-in-444', side: 'computed', says: 'Nehemiah 1:1-3. B. C. 445.' },
+    ],
+  },
+  {
+    id: 'cambell-twentieth-445',
+    ...CAMBELL,
+    topic: 'reign',
+    what: 'The last party of the captives returned with Nehemiah in the twentieth year of Artaxerxes, 445.',
+    fixes: '445, the twentieth year',
+    at: { year: 445, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'signs-1840',
+        'HST June 15,  1840, page 42.7',
+        CAMBELL,
+        'in the twentieth year of Artaxerxes, (Nehemiah 2.) when the last party of the captives returned with Nehemiah, 445,',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 445, nth: 20 },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'computed',
+        says: 'in the twentieth year of Artaxerxes, (Nehemiah 2.) when the last party of the captives returned with Nehemiah, 445,',
+      },
+    ],
+  },
+  {
+    id: 'snow-journey-457',
+    by: SNOW,
+    topic: 'reign',
+    what: 'Snow has Ezra set out on the first day of the first month and reach Jerusalem in the seventh year of Artaxerxes, B. C. 457.',
+    fixes: 'B. C. 457, the journey',
+    at: { year: 457, era: 'BC' },
+    bears: [...SEVENTH, period('2300-snow')],
+    authorities: [],
+    quotes: [
+      cite(
+        'trmc',
+        'TRMC August 22,  1844, page 2.2',
+        SNOW,
+        'arrived at Jerusalem on the first day of the fifth month, in the 7th year of Artaxerxes, B. C. 457.',
+      ),
+      cite(
+        'trmc',
+        'TRMC August 22,  1844, page 2.2',
+        SNOW,
+        'Ezra began to go up on the first day of the first month',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'JourneyIn', year: 457 }],
+    replies: [
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'arrived at Jerusalem on the first day of the fifth month, in the 7th year of Artaxerxes, B. C. 457.',
+      },
+    ],
+  },
+  {
+    id: 'miller-journey-457',
+    by: MILLER,
+    topic: 'reign',
+    what: 'By the Bible Chronology Ezra started for Jerusalem on the 12th day of the first month, 457 years before the birth of Christ.',
+    fixes: '457 years before the birth of Christ',
+    at: { year: 457, era: 'BC' },
+    bears: [...SEVENTH, period('70-weeks-miller')],
+    authorities: ['Bible Chronology'],
+    quotes: [
+      cite(
+        'mwv2',
+        'MWV2 53.1',
+        MILLER,
+        'Ezra started to go up to Jerusalem in the 12th day of the first month, (see Ezra 8:31,) 457 years before the birth of Christ;',
+      ),
+      cite('mwv2', 'MWV2 53.1', MILLER, 'The Bible Chronology says that Ezra started'),
+    ],
+    observations: [],
+    asks: [{ _tag: 'JourneyIn', year: 457 }],
+    replies: [
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'Ezra started to go up to Jerusalem in the 12th day of the first month, (see Ezra 8:31,) 457 years before the birth of Christ;',
+      },
+    ],
+  },
+  {
+    id: 'fitch-journey-457',
+    ...FITCH,
+    topic: 'reign',
+    what: 'Ezra and his company left the river Ahava on the twelfth day of the first month, four hundred and fifty-seven years before Christ’s birth.',
+    fixes: '457 years before the birth of Christ',
+    at: { year: 457, era: 'BC' },
+    bears: [...SEVENTH, period('70-weeks-miller')],
+    authorities: [],
+    quotes: [
+      cite(
+        'signs-1842',
+        'HST June 1,  1842, page 67.1',
+        FITCH,
+        'Four hundred and fifty-seven years before Christ’s birth on the twelfth day of the first month, Ezra and his company departed from the river Ahava',
+      ),
+      cite(
+        'signs-1842',
+        'HST June 1,  1842, page 67.1',
+        FITCH,
+        'Christ lived 33 years. 457 and 33 years are 490.',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'JourneyIn', year: 457 }],
+    replies: [
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'Four hundred and fifty-seven years before Christ’s birth on the twelfth day of the first month, Ezra and his company departed from the river Ahava',
+      },
+    ],
+  },
+  {
+    id: 'smith-journey-457',
+    by: SMITH,
+    topic: 'reign',
+    what: 'Ezra reached Jerusalem in the fifth month of the seventh year of Artaxerxes, B.C. 457.',
+    fixes: 'B.C. 457, the arrival',
+    at: { year: 457, era: 'BC' },
+    bears: [...SEVENTH, period('2300-snow')],
+    authorities: [],
+    quotes: [
+      cite(
+        'luj',
+        'LUJ 196.1',
+        SMITH,
+        'Ezra did not arrive at Jerusalem till the fifth month of the seventh year of Artaxerxes (B.C.457).',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'JourneyIn', year: 457 }],
+    replies: [
+      {
+        to: 'journey-of-ezra-456-or-457',
+        side: 'computed',
+        says: 'Ezra did not arrive at Jerusalem till the fifth month of the seventh year of Artaxerxes (B.C.457).',
+      },
+    ],
+  },
+  {
+    id: 'bliss-journey-458',
+    by: BLISS,
+    topic: 'reign',
+    what: 'Bliss sets the year 458 beside the verse of the departure from the river of Ahava.',
+    fixes: 'B. C. 458, the journey',
+    at: { year: 458, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 146.2',
+        BLISS,
+        'He “departed from the river of Ahava, on the twelfth day of the first month, to go unto Jerusalem.” 8:31. B. C. 458.',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'JourneyIn', year: 458 }],
   },
   {
     id: 'herald-coincidences',
@@ -874,6 +1187,13 @@ export const claims: ReadonlyArray<Claim> = [
         why: 'A birth is not computed; the eclipses before the death of Herod are in the observations.',
       },
       { says: 'A.D. 31', why: 'It gives the year of the crucifixion, and here no day.' },
+    ],
+    replies: [
+      {
+        to: 'seventh-year-autumn-457-or-458',
+        side: 'computed',
+        says: 'that the seventh of Artaxerxes was in B.C. 457-8, that the birth of Christ was B.C. 4-5',
+      },
     ],
   },
   {
@@ -918,8 +1238,14 @@ export const claims: ReadonlyArray<Claim> = [
       ),
     ],
     observations: [],
-    asks: [{ _tag: 'JourneyIn', year: 457 }],
+    asks: [],
+    unasked:
+      'It counts the weeks from the decree, and gives neither the king’s seventh year nor the journey.',
     asides: [
+      {
+        says: 'the decree in B.C. 457',
+        why: 'The year of the decree, from which the weeks are counted.',
+      },
       { says: 'A.D. 27', why: 'It is counted by the weeks from 457.' },
       { says: 'A.D. 31', why: 'It is counted by the weeks from 457.' },
       { says: 'A.D. 34', why: 'It is counted by the weeks from 457.' },
@@ -1044,6 +1370,13 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['xerxes-sun'],
     asks: [eclipseOn('solar-463bc-04-30', 463, 'BC', 4, 30)],
+    replies: [
+      {
+        to: 'eclipse-of-xerxes-463-or-464',
+        side: 'computed',
+        says: '463.S.April 30. Aft. 3; dig. 11; Egyptians revolt from the Persians.',
+      },
+    ],
   },
   {
     id: 'bliss-arbela',
@@ -1677,6 +2010,13 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'EquinoxOn', year: 33, era: 'AD', date: { month: 3, day: 22 } },
     ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'as we have shown that he was crucified on the day of a paschal full moon, and on a Friday',
+      },
+    ],
   },
   {
     id: 'ferguson-no-eclipse-33',
@@ -1712,6 +2052,7 @@ export const claims: ReadonlyArray<Claim> = [
     replies: [
       {
         to: 'eclipses-of-33',
+        side: 'neither',
         says: 'there could be no total eclipse of the sun at Jerusalem, in a natural way, in that year.',
       },
     ],
@@ -1746,10 +2087,10 @@ export const claims: ReadonlyArray<Claim> = [
     id: 'litch-passover-rule',
     by: LITCH,
     topic: 'passover',
-    what: 'The passover was always the first full moon after the vernal equinox, and Christ was crucified on that day, a Friday.',
+    what: 'The passover was always the first full moon after the vernal equinox, and Christ was crucified on that day, a Friday. Litch prints the finding of Ferguson, that for several years the only passover full moon on a Friday was that of the 3rd of April.',
     fixes: 'The day of the crucifixion',
     bears: CROSS_33,
-    authorities: [],
+    authorities: ['Ferguson'],
     quotes: [
       cite(
         'prex1',
@@ -1769,6 +2110,14 @@ export const claims: ReadonlyArray<Claim> = [
         LITCH,
         'that 1809 years had elapsed the 3rd of last April since Christ’s death.',
       ),
+      cite(
+        'prex1',
+        'PREX1 139.2',
+        FERGUSON_IN_LITCH,
+        'the only passover full moon that fell on a Friday, for several years before or after the disputed year of the crucifixion, was on the 3rd day of April',
+      ),
+      cite('prex1', 'PREX1 139.2', FERGUSON_IN_LITCH, 'in the 4746th year of the Julian period'),
+      cite('prex1', 'PREX1 138.4', LITCH, 'Ferguson, in his astronomy, remarks:'),
     ],
     observations: [],
     asks: [
@@ -1778,6 +2127,14 @@ export const claims: ReadonlyArray<Claim> = [
         month: 'equinox',
         weekday: 'Friday',
         date: { month: 4, day: 3 },
+      },
+      { _tag: 'OnlyFriday', year: 33, of: 'full moon' },
+    ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'the only passover full moon that fell on a Friday, for several years before or after the disputed year of the crucifixion, was on the 3rd day of April',
       },
     ],
   },
@@ -1821,6 +2178,18 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'NoSolarEclipse', year: 33, total: false },
     ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'There are, however, but three or four years’ dispute about the time of Christ’s death, within which time there was but one paschal full moon on Friday.',
+      },
+      {
+        to: 'only-friday-by-the-full-moon',
+        side: 'claimed',
+        says: 'There are, however, but three or four years’ dispute about the time of Christ’s death, within which time there was but one paschal full moon on Friday.',
+      },
+    ],
   },
   {
     id: 'signs-day-at-sundown',
@@ -1848,10 +2217,6 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [],
     unasked:
       'It gives the rule of the day, by which the tables name a full moon and a fourteenth, and no date.',
-    replies: [
-      { to: 'only-friday-by-the-full-moon', says: 'the Jews began their day at sundown.' },
-      { to: 'full-moon-of-30-thursday-or-friday', says: 'the Jews began their day at sundown.' },
-    ],
   },
   {
     id: 'herald-thursday-to-friday',
@@ -1921,6 +2286,13 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'OnlyFriday', year: 33, of: 'full moon' },
     ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'in A. D. 33, the first full moon after the vernal equinox came on Friday',
+      },
+    ],
   },
   {
     id: 'signs-caraite-30',
@@ -1934,9 +2306,9 @@ export const claims: ReadonlyArray<Claim> = [
     quotes: [
       signs1843(
         '149.5',
-        'If the Cariate Jews are correct, the true passover in A. D. 33, was held one moon, or 29 days later than Ferguson supposed',
+        'the true passover in A. D. 33, was held one moon, or 29 days later than Ferguson supposed, which would bring it that year, on Saturday.',
       ),
-      signs1843('149.5', 'which would bring it that year, on Saturday.'),
+      signs1843('149.5', 'If the Cariate Jews are correct'),
       signs1843(
         '149.5',
         'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
@@ -1955,7 +2327,13 @@ export const claims: ReadonlyArray<Claim> = [
     replies: [
       {
         to: 'only-friday-by-the-crescent',
+        side: 'claimed',
         says: 'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
+      },
+      {
+        to: 'caraite-passover-of-33',
+        side: 'computed',
+        says: 'the true passover in A. D. 33, was held one moon, or 29 days later than Ferguson supposed, which would bring it that year, on Saturday.',
       },
     ],
   },
@@ -1986,18 +2364,22 @@ export const claims: ReadonlyArray<Claim> = [
     replies: [
       {
         to: 'passover-of-herods-death',
+        side: 'neither',
         says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
       },
       {
         to: 'friday-passover-of-31',
+        side: 'neither',
         says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
       },
       {
         to: 'caraite-passover-of-30',
+        side: 'neither',
         says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
       },
       {
         to: 'caraite-passover-of-33',
+        side: 'neither',
         says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
       },
     ],
@@ -2055,6 +2437,13 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 33, month: 'barley', weekday: 'Friday', denied: true },
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
     ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'In that year the first full moon after the vernal equinox fell on Friday on which day of the week our Lord was crucified;',
+      },
+    ],
   },
   {
     id: 'hales-full-moon-31',
@@ -2074,12 +2463,7 @@ export const claims: ReadonlyArray<Claim> = [
       december5(
         '136.8',
         HALES.signs,
-        'that the Paschal full moon, that year fell on the 27th of March',
-      ),
-      december5(
-        '136.8',
-        HALES.signs,
-        'which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+        'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
       ),
       december5(
         '136.8',
@@ -2112,15 +2496,33 @@ export const claims: ReadonlyArray<Claim> = [
     replies: [
       {
         to: 'friday-passover-of-31',
+        side: 'neither',
         says: 'there is sometimes a variation of a day or two in their computations of the days of the week',
       },
       {
+        to: 'friday-passover-of-31',
+        side: 'computed',
+        says: 'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+      },
+      {
         to: 'full-moon-of-31-tuesday-or-thursday',
+        side: 'neither',
         says: 'This shows the uncertainty of the precise day of full moon.',
       },
       {
         to: 'full-moon-of-31-tuesday-or-thursday',
-        says: 'which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+        side: 'computed',
+        says: 'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+      },
+      {
+        to: 'passion-on-25-march',
+        side: 'computed',
+        says: 'the Paschal full moon, that year fell on the 27th of March, which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+      },
+      {
+        to: 'weekdays-of-april-and-may-31',
+        side: 'neither',
+        says: 'there is sometimes a variation of a day or two in their computations of the days of the week',
       },
     ],
   },
@@ -2214,12 +2616,57 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Thursday' },
     ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday;',
+      },
+    ],
+  },
+  {
+    id: 'hales-dodwell-and-ferguson-33',
+    ...HALES.signsOnBacon,
+    topic: 'passover',
+    what: 'Dodwell reckons the paschal full moon of A. D. 33 on Saturday and Ferguson on Tuesday, so little stress is to be laid on such calculations.',
+    fixes: 'The full moon of A. D. 33, with no day settled',
+    at: { year: 33, era: 'AD' },
+    bears: [event('cross'), landmark('cross-33')],
+    authorities: ['Dodwell', 'Ferguson'],
+    quotes: [
+      december5(
+        '136.1',
+        HALES.signsOnBacon,
+        'Dodwell and Ferguson give different results in their calculations, the former reckoning Saturday, the latter Tuesday, to be the day of the Paschal full moon, A. D. 33.',
+      ),
+      december5(
+        '136.1',
+        HALES.signsOnBacon,
+        'Little stress, therefore, is to be laid on such calculations.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It reports the days of two other writers, and holds to neither.',
+    asides: [
+      {
+        says: 'the former reckoning Saturday, the latter Tuesday, to be the day of the Paschal full moon, A. D. 33.',
+        why: 'The days are those of Dodwell and Ferguson, given to show that they differ.',
+      },
+    ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'neither',
+        says: 'Dodwell and Ferguson give different results in their calculations, the former reckoning Saturday, the latter Tuesday, to be the day of the Paschal full moon, A. D. 33.',
+      },
+    ],
   },
   {
     id: 'smith-paschal-moon-thursday',
     ...HALES.smithOnThursday,
     topic: 'passover',
-    what: 'The true paschal full moon should come on the day before the crucifixion, when Christ ate the Passover, so the Friday full moon of the year 33 is against that year.',
+    what: 'The true paschal full moon should come on the day before the crucifixion, when Christ ate the Passover, so the Friday full moon of the year 33 is against that year. Smith tells, by Hales, that Roger Bacon found that Friday.',
     fixes: 'The crucifixion on the day after the paschal full moon',
     at: { year: 33, era: 'AD' },
     bears: [event('cross'), landmark('cross-31'), landmark('cross-33')],
@@ -2234,8 +2681,8 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'luj',
         'LUJ 192.2',
-        HALES.smithOnBacon,
-        'finding by computation that the paschal full moon fell on Friday in the year 33, was led by that circumstance to suppose',
+        SMITH,
+        'Roger Bacon, in the thirteenth century, who, finding by computation that the paschal full moon fell on Friday in the year 33, was led by that circumstance to suppose',
       ),
     ],
     scriptures: PREPARATION,
@@ -2243,6 +2690,13 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'FullMoonOn', year: 31, month: 'equinox', weekday: 'Thursday' },
+    ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'Roger Bacon, in the thirteenth century, who, finding by computation that the paschal full moon fell on Friday in the year 33, was led by that circumstance to suppose',
+      },
     ],
   },
   {
@@ -2438,6 +2892,13 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'OnlyFriday', year: 33, of: 'full moon' },
     ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'the Passover full moon occurred on Friday, in the year 33, and not for several years before or after.',
+      },
+    ],
   },
   {
     id: 'review-no-friday-37',
@@ -2559,6 +3020,13 @@ export const claims: ReadonlyArray<Claim> = [
         date: { month: 3, day: 21 },
       },
     ],
+    replies: [
+      {
+        to: 'new-year-of-1844',
+        side: 'computed',
+        says: 'the Jewish year ends with the first new moon after the vernal equinox, which this year is March 21st.',
+      },
+    ],
   },
   {
     id: 'herald-april-moon-passed',
@@ -2666,6 +3134,13 @@ export const claims: ReadonlyArray<Claim> = [
       },
     ],
     asides: [{ says: 'the year 1843', why: 'The year that ends that day.' }],
+    replies: [
+      {
+        to: 'new-year-of-1844',
+        side: 'claimed',
+        says: 'the 17th day of April, 1844, Roman time, was the close of the year 1843, Bible time.',
+      },
+    ],
   },
   {
     id: 'herald-rabbinical-and-caraite',
@@ -2777,6 +3252,13 @@ export const claims: ReadonlyArray<Claim> = [
         month: 'barley',
         at: 'tenth',
         date: { month: 10, day: 22 },
+      },
+    ],
+    replies: [
+      {
+        to: 'passover-of-1844-on-1-may',
+        side: 'computed',
+        says: 'May 2, Feast of unleavened bread, the week after.',
       },
     ],
   },
@@ -2986,16 +3468,92 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     replies: [
       {
-        to: 'tenth-day-of-1844-on-22-october',
+        to: 'seventh-month-of-1844-on-12-october',
+        side: 'computed',
         says: 'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
+      },
+      {
+        to: 'tenth-day-of-1844-on-22-october',
+        side: 'neither',
+        says: 'According to the Rabbinical reckoning, it fell this year on the 23rd of our September;',
       },
       {
         to: 'first-day-of-the-seventh-month-of-1844',
+        side: 'computed',
         says: 'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
       },
       {
+        to: 'new-year-of-1844',
+        side: 'claimed',
+        says: 'Consequently, this Jewish year began with the appearance of the moon on the 18th of April, bringing the passover on the 1st of May',
+      },
+      {
         to: 'tenth-day-of-1844-on-23-september',
+        side: 'claimed',
         says: 'According to the Rabbinical reckoning, it fell this year on the 23rd of our September;',
+      },
+    ],
+  },
+  {
+    id: 'cross-and-journal-tenth-day-1844',
+    ...CROSS_AND_JOURNAL,
+    topic: 'seventh-month',
+    what: 'The 10th day of the seventh month came on the 23rd of September, and the Jews in all places kept it then.',
+    fixes: 'The 23rd of September',
+    at: { year: 1844, era: 'AD' },
+    bears: OCTOBER,
+    authorities: ['Jews'],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        herald('November 27,  1844', '124.1'),
+        CROSS_AND_JOURNAL,
+        'the 10th day of the seventh month came on the 23rd of September, instead of October, and was observed by the Jews in all places with their customary services.',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'FixedTenthOn', year: 1844, date: { month: 9, day: 23 } }],
+    replies: [
+      {
+        to: 'tenth-day-of-1844-on-22-october',
+        side: 'neither',
+        says: 'the 10th day of the seventh month came on the 23rd of September, instead of October, and was observed by the Jews in all places with their customary services.',
+      },
+      {
+        to: 'tenth-day-of-1844-on-23-september',
+        side: 'claimed',
+        says: 'the 10th day of the seventh month came on the 23rd of September, instead of October, and was observed by the Jews in all places with their customary services.',
+      },
+    ],
+  },
+  {
+    id: 'storrs-tenth-day-1844',
+    ...STORRS,
+    topic: 'seventh-month',
+    what: 'The tenth day of the seventh month is no later than October 22nd or 23rd, and may be sooner.',
+    fixes: 'October 22nd or 23rd, or sooner',
+    at: { year: 1844, era: 'AD' },
+    bears: OCTOBER,
+    authorities: [],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        herald('October 16,  1844', '84.13'),
+        STORRS,
+        'The tenth day of the seventh month cannot I think be farther off than October 22nd or 23rd; it may be sooner.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It leaves the day open between two, or sooner.',
+    asides: [
+      { says: 'October 22nd or 23rd', why: 'The latest day it allows, and not one day it names.' },
+    ],
+    replies: [
+      {
+        to: 'tenth-day-of-1844-on-22-october',
+        side: 'neither',
+        says: 'The tenth day of the seventh month cannot I think be farther off than October 22nd or 23rd; it may be sooner.',
       },
     ],
   },
@@ -3038,6 +3596,13 @@ export const claims: ReadonlyArray<Claim> = [
         month: 'barley',
         at: 'tenth',
         date: { month: 10, day: 22 },
+      },
+    ],
+    replies: [
+      {
+        to: 'first-day-of-the-seventh-month-of-1844',
+        side: 'neither',
+        says: 'the seventh month began on October 12, and the tenth day of that month fell on October 22.',
       },
     ],
   },
@@ -3185,6 +3750,13 @@ export const claims: ReadonlyArray<Claim> = [
     observations: ['dark-day-moon'],
     asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
     asides: [{ says: 'May 19, 1780', why: 'The day of the darkness itself.' }],
+    replies: [
+      {
+        to: 'full-moon-of-the-dark-day',
+        side: 'computed',
+        says: 'the moon, although it fulled the 18th, the day before the dark day',
+      },
+    ],
   },
   {
     id: 'bliss-dark-day',
@@ -3244,6 +3816,13 @@ export const claims: ReadonlyArray<Claim> = [
     observations: ['dark-day-moon'],
     asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
     asides: [{ says: '19th of May, 1780', why: 'The day of the darkness itself.' }],
+    replies: [
+      {
+        to: 'full-moon-of-the-dark-day',
+        side: 'computed',
+        says: 'It was no eclipse, as the moon had fulled the day before.',
+      },
+    ],
   },
   {
     id: 'white-dark-day',
@@ -3266,6 +3845,13 @@ export const claims: ReadonlyArray<Claim> = [
     observations: ['dark-day-moon'],
     asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
     asides: [{ says: '19th of May, 1780', why: 'The day of the darkness itself.' }],
+    replies: [
+      {
+        to: 'full-moon-of-the-dark-day',
+        side: 'neither',
+        says: 'That the darkness was not due to an eclipse is evident from the fact that the moon was then nearly full.',
+      },
+    ],
   },
   {
     id: 'cornell-dark-day',
@@ -3294,6 +3880,13 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [],
     unasked: 'It names no day of the full moon. The tables have it on 18 May, the day before.',
     asides: [{ says: 'May 19, 1780', why: 'The day of the darkness itself.' }],
+    replies: [
+      {
+        to: 'full-moon-of-the-dark-day',
+        side: 'neither',
+        says: 'the moon had just fulled, and that there never can be a total eclipse of the sun at the time of full moon.',
+      },
+    ],
   },
   {
     id: 'flavel-dark-day',
@@ -3423,6 +4016,13 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: [],
     asks: [{ _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 }],
+    replies: [
+      {
+        to: 'seventh-year-autumn-457-or-458',
+        side: 'computed',
+        says: 'Dr.Hales begins this year B.C.458.',
+      },
+    ],
   },
   {
     id: 'prideaux-not-exactly',
@@ -3453,14 +4053,40 @@ export const claims: ReadonlyArray<Claim> = [
         PRIDEAUX.calendar,
         'by the phasis and appearance of the moon, both for the beginning of their months and years',
       ),
+      december5(
+        '135.6',
+        PRIDEAUX.calendar,
+        'we cannot, when we find the day of any Jewish month mentioned either in the Scriptures or in Josephus reduce it exactly to its time in the Julian year',
+      ),
     ],
     observations: [],
     asks: [],
     unasked: 'It is a caution on every date counted from the moon, and gives none.',
     replies: [
       {
+        to: 'passover-of-herods-death',
+        side: 'neither',
+        says: 'we cannot, when we find the day of any Jewish month mentioned either in the Scriptures or in Josephus reduce it exactly to its time in the Julian year',
+      },
+      {
         to: 'friday-passover-of-31',
-        says: 'they did not always do it exactly, but often varied from the astronomical truth therein.',
+        side: 'neither',
+        says: 'we cannot, when we find the day of any Jewish month mentioned either in the Scriptures or in Josephus reduce it exactly to its time in the Julian year',
+      },
+      {
+        to: 'passion-on-25-march',
+        side: 'neither',
+        says: 'we cannot, when we find the day of any Jewish month mentioned either in the Scriptures or in Josephus reduce it exactly to its time in the Julian year',
+      },
+      {
+        to: 'caraite-passover-of-30',
+        side: 'neither',
+        says: 'we cannot, when we find the day of any Jewish month mentioned either in the Scriptures or in Josephus reduce it exactly to its time in the Julian year',
+      },
+      {
+        to: 'caraite-passover-of-33',
+        side: 'neither',
+        says: 'we cannot, when we find the day of any Jewish month mentioned either in the Scriptures or in Josephus reduce it exactly to its time in the Julian year',
       },
     ],
   },
@@ -3492,6 +4118,7 @@ export const claims: ReadonlyArray<Claim> = [
     replies: [
       {
         to: 'passion-on-25-march',
+        side: 'neither',
         says: 'some reckoning it the 10th of the calends of April, others the 13th.',
       },
     ],
@@ -3522,9 +4149,5 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [],
     unasked: 'It gives the two calendars, and no date of the sky.',
-    replies: [
-      { to: 'equinox-of-457', says: 'This is called the Gregorian calendar' },
-      { to: 'equinox-of-457', says: 'Old Style follows the Julian manner of reckoning' },
-    ],
   },
 ];

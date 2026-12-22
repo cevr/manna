@@ -278,8 +278,21 @@ export type Question = typeof Question.Type;
 /** Words of a claim that state a date the tables are not asked for, and why they are not. */
 export const Aside = Schema.Struct({ says: Schema.String, why: Schema.String });
 
-/** A claim's words as the answer to a recorded difference (`to`), for the words no question of the claim puts to the tables. */
-export const Reply = Schema.Struct({ to: Schema.String, says: Schema.String });
+/** Whose figure words give for a difference's question: the claim's, the computed tables', or neither, as a third figure or a caution over both. */
+export const Side = Schema.Literals(['claimed', 'computed', 'neither']);
+export type Side = typeof Side.Type;
+
+/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). */
+export const Reply = Schema.Struct({ to: Schema.String, side: Side, says: Schema.String });
+export type Reply = typeof Reply.Type;
+
+/** A claim read beside a difference's question and set aside: it names the same thing, or nearly, and `why` tells what its words lack. */
+export const Unanswering = Schema.Struct({
+  claim: Schema.String,
+  to: Schema.String,
+  why: Schema.String.check(Schema.isMinLength(20)),
+});
+export type Unanswering = typeof Unanswering.Type;
 
 /**
  * What a pioneer says of the sky as a witness to a date: who says it and who reprints him (`by`, `original` and
@@ -287,7 +300,7 @@ export const Reply = Schema.Struct({ to: Schema.String, says: Schema.String });
  * or year he says it fixes, what of the page it bears on, the authorities he names, and the observations it appeals
  * to. `at` is the year of our era that date falls in, where it has one. `asks` puts it to the computed tables; `unasked` says why a claim gives them nothing to answer.
  * `asides` accounts for each date, weekday and year its quotations state that no question carries, and `replies` names
- * each difference its words answer where no question shows it.
+ * each difference its words answer.
  */
 export const Claim = Schema.Struct({
   id: Schema.String,
@@ -381,13 +394,25 @@ export const Listed = Schema.Struct({
 });
 export type Listed = typeof Listed.Type;
 
+/** The words by which a text gives the figure of each side of a difference. */
+export const Sides = Schema.Struct({
+  claimed: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  computed: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  neither: Schema.Array(Schema.String),
+});
+export type Sides = typeof Sides.Type;
+
 /**
- * Where a claim and the computed tables do not meet, both kept and neither corrected: `of` names each claim's own
- * words (`says`) and which of its questions fails, `computed` what the tables give, and `answers` and `references`
- * a pioneer's or a later history's own reply, where one was found.
+ * Where a claim and the computed tables do not meet, both kept and neither corrected: `question` is what is asked, `about`
+ * the words by which a text names it and `sides` those by which it gives a figure, `of` names each claim's own words
+ * (`says`) and which of its questions fails, `computed` what the tables give, and `answers` and `references` a
+ * pioneer's or a later history's own reply, where one was found. Each answer is a reply of the claim it stands in.
  */
 export const Difference = Schema.Struct({
   id: Schema.String,
+  question: Schema.String,
+  about: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  sides: Sides,
   of: Schema.Array(
     Schema.Struct({ claim: Schema.String, ask: Schema.Int, says: Schema.String }),
   ).check(Schema.isMinLength(1)),

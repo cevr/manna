@@ -59,12 +59,7 @@ export const HALES = {
   smithOnThursday: hales(
     quotedBy(SMITH, 'luj')('LUJ 193.1', 'Dr. Hales claims as proof that that was not the year;'),
   ),
-  smithOnBacon: hales(
-    quotedBy(SMITH, 'luj')(
-      'LUJ 192.2',
-      'The common Bible chronology, placing the crucifixion in A.D.33, was, according to Dr. Hales,',
-    ),
-  ),
+  signsOnBacon: hales(inSigns('HST December 5,  1843, page 136.1', 'Again Dr. Hales says,')),
   smithOnPassion: hales(
     quotedBy(SMITH, 'dar')('DAR 204.1', 'Hales, Vol. I, pp. 69, 70, thus speaks:'),
   ),
@@ -105,6 +100,47 @@ export const WHISTON: Voice = {
       'William Whiston. A. M. Prof. of Mathematics in the university of Cambridge, says,',
     ),
   ],
+};
+
+/** The same extract as Litch prints it in his Prophetic Expositions. */
+export const FERGUSON_IN_LITCH: Voice = {
+  by: 'James Ferguson',
+  quotedIn: [quotedBy(LITCH, 'prex1')('PREX1 138.4', 'Ferguson, in his astronomy, remarks:')],
+};
+
+/** A sermon of Fitch in extracts in the Signs of June 1, 1842. */
+export const FITCH: Voice = {
+  by: 'Charles Fitch',
+  quotedIn: [
+    quotedBy('Signs of the Times', 'signs-1842')(
+      'HST June 1,  1842, page 66',
+      'Extract from Fitch’s Sermons, No. 7',
+    ),
+  ],
+};
+
+/** The writer on the return of the Jews whom the Signs of June 15, 1840 takes from Zion's Watchman. */
+export const CAMBELL: Voice = {
+  by: 'David Cambell, as the Signs prints the name',
+  original: 'Zion’s Watchman',
+  quotedIn: [
+    quotedBy('Signs of the Times', 'signs-1840')(
+      '1653.1222',
+      'DAVID CAMBELL. From Zion’s Watchman.',
+    ),
+  ],
+};
+
+/** The letter on the tenth day of the seventh month that the Herald prints over his name. */
+export const STORRS: Voice = {
+  by: 'George Storrs',
+  quotedIn: [inHerald('HST October 16,  1844, page 84.22', 'Geo. Storrs.')],
+};
+
+/** The paper whose charge of a mistaken month the Herald prints and answers. */
+export const CROSS_AND_JOURNAL: Voice = {
+  by: 'Cross and Journal',
+  quotedIn: [inHerald('HST November 27,  1844, page 124.1', '—Cross and Journal.')],
 };
 
 /** The writer whose argument on the nativity the Signs sets after that of Hales. */

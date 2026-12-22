@@ -49,11 +49,28 @@ export const readings: ReadonlyArray<Reading> = [
     names: { ref: 'LUJ 193.1', text: 'Dr. Hales claims as proof that that was not the year;' },
   },
   {
-    work: 'luj',
-    refs: ['LUJ 192.2'],
-    by: 'William Hales',
-    says: ['finding by computation that the paschal full moon fell on Friday in the year 33,'],
-    names: { ref: 'LUJ 192.2', text: 'was, according to Dr. Hales,' },
+    work: 'signs-1842',
+    refs: [herald('June 1,  1842', '67.1')],
+    by: 'Charles Fitch',
+    names: { ref: herald('June 1,  1842', '66'), text: 'Extract from Fitch’s Sermons, No. 7' },
+  },
+  {
+    work: 'signs-1840',
+    refs: [herald('June 15,  1840', '42.7')],
+    by: 'David Cambell, as the Signs prints the name',
+    names: { ref: '1653.1222', text: 'DAVID CAMBELL.' },
+  },
+  {
+    work: 'herald-1844-autumn',
+    refs: [herald('October 16,  1844', '84.13')],
+    by: 'George Storrs',
+    names: { ref: herald('October 16,  1844', '84.22'), text: 'Geo. Storrs.' },
+  },
+  {
+    work: 'herald-1844-autumn',
+    refs: [herald('November 27,  1844', '124.1')],
+    by: 'Cross and Journal',
+    names: { ref: herald('November 27,  1844', '124.1'), text: '—Cross and Journal.' },
   },
   {
     work: 'review-1854',

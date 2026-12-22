@@ -24,7 +24,7 @@
     "url": "https://egwwritings.org/read?panels=p1648",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 29
+    "paragraphs": 32
   },
   {
     "file": "corpus/signs-1843.txt",
@@ -41,8 +41,8 @@
     "title": "Signs of the Times [Himes], vol. 1",
     "url": "https://egwwritings.org/read?panels=p1653",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 4
+    "retrieved": "2026-12-22",
+    "paragraphs": 6
   },
   {
     "file": "corpus/esh.txt",
@@ -420,7 +420,7 @@
     "url": "https://egwwritings.org/read?panels=p959",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 52
+    "paragraphs": 54
   },
   {
     "file": "corpus/tbi.txt",
@@ -438,7 +438,7 @@
     "url": "https://egwwritings.org/read?panels=p1657",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 3
+    "paragraphs": 5
   },
   {
     "file": "corpus/signs-1843-winter.txt",
@@ -447,7 +447,7 @@
     "url": "https://egwwritings.org/read?panels=p1654",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 13
+    "paragraphs": 14
   },
   {
     "file": "corpus/jubilee-standard.txt",
@@ -510,7 +510,7 @@
     "url": "https://egwwritings.org/read?panels=p1029",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 5
+    "paragraphs": 7
   },
   {
     "file": "corpus/s23d.txt",
@@ -519,7 +519,7 @@
     "url": "https://egwwritings.org/read?panels=p1200",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 7
+    "paragraphs": 9
   },
   {
     "file": "corpus/stthd.txt",
@@ -536,8 +536,8 @@
     "title": "Looking Unto Jesus",
     "url": "https://egwwritings.org/read?panels=p1317",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 3
+    "retrieved": "2026-12-22",
+    "paragraphs": 4
   },
   {
     "file": "corpus/lifsk.txt",

@@ -13,6 +13,7 @@ import {
 import {
   claims,
   differences,
+  unanswering,
   eclipses,
   moons,
   observations,
@@ -151,6 +152,22 @@ const yearLines = (at: MoonYear) => [
   '',
 ];
 
+const SIDE_WORDS = {
+  claimed: ', with the claim',
+  computed: ', with the tables',
+  neither: ', with neither',
+};
+
+const sideOf = (difference: string, says: string): string =>
+  having(
+    Option.fromUndefinedOr(
+      claims
+        .flatMap((claim) => claim.replies ?? [])
+        .find((reply) => reply.to === difference && reply.says === says),
+    ),
+    (reply) => SIDE_WORDS[reply.side],
+  );
+
 const page = [
   '# The witness of the sky',
   '',
@@ -285,14 +302,19 @@ const page = [
   ...differences.flatMap((each) => [
     `### ${each.id}`,
     '',
+    `${each.question}`,
+    '',
     ...each.of.map(
       (of) =>
         `- ${having(quoteOf(of, claims), (quote) => quote.by)} (\`${of.claim}\`): “${of.says}”`,
     ),
     `- ${witnessed(differenceWitnesses(each, claims))}.`,
     `- Computed: ${each.computed}`,
-    ...each.answers.map((quote) => `- Answered: ${quoted(quote)}`),
+    ...each.answers.map((quote) => `- Answered${sideOf(each.id, quote.text)}: ${quoted(quote)}`),
     ...each.references.map((reference) => `- ${reference.title}: ${reference.note}`),
+    ...unanswering
+      .filter(({ to }) => to === each.id)
+      .map(({ claim, why }) => `- Read and set aside, \`${claim}\`: ${why}`),
     '',
   ]),
 ].join('\n');
