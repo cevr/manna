@@ -20,6 +20,7 @@ import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
 import { historyQuotes } from '../src/data/history/index.ts';
 import type { WebWork, Work } from '../src/schema.ts';
 import { paragraphsOf } from '../src/sources.ts';
+import { footOf, signedPieces } from '../src/data/to-come/signed.ts';
 import { skyQuotes, skyScriptures } from '../src/data/sky/cited.ts';
 
 /** Why the sources could not be pulled. */
@@ -106,6 +107,7 @@ const refsOf = (work: Work) =>
         ...bases,
         ...livesQuotes,
         ...historyQuotes,
+        ...signedPieces.flatMap(footOf),
         ...skyQuotes,
       ]
         .filter((cited) => cited.work === work.id)

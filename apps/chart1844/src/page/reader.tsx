@@ -49,7 +49,7 @@ const Bearings = (props: {
         {(bearing) => (
           <li data-relation={bearing.relation}>
             <p>
-              <span class="relation">{bearing.relation}</span>{' '}
+              <span class="relation">{bearing.said}</span>{' '}
               {Option.getOrElse(
                 Option.map(entryById(bearing.event), (entry) => entry.title),
                 () => bearing.event,

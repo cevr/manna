@@ -2390,6 +2390,27 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     await page.close();
   });
 
+  test('a bearing read two ways is shown with both relations', async () => {
+    const twice = Option.getOrThrow(
+      Option.fromUndefinedOr(
+        toCome.find((event) => event.bearings.some((bearing) => bearing.alsoRead)),
+      ),
+    );
+    const { page, sent } = await holding('event');
+    sent.resolve();
+    await page.goto(at(`view=scroll&at=${twice.id}&depth=argument`));
+    const relations = page.locator('.reader .bearings .relation');
+    await relations.first().waitFor();
+    expect(await relations.allTextContents()).toEqual(
+      twice.bearings.map((bearing) =>
+        bearing.alsoRead
+          ? `${bearing.relation}, or ${bearing.alsoRead.relation}`
+          : bearing.relation,
+      ),
+    );
+    await page.close();
+  });
+
   test('one side of a difference names the other, and each is fetched when it is opened, and once', async () => {
     const [one, other] = Option.getOrThrow(
       Option.fromUndefinedOr(

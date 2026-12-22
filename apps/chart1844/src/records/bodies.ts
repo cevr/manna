@@ -14,7 +14,7 @@ import {
   type Said,
 } from './body.ts';
 import { wordsFileOf } from './drawn-types.ts';
-import { differencesOf } from './procession.ts';
+import { differencesOf, relationSaid } from './procession.ts';
 import { answer, epilogue, tour, type Block as TourBlock } from './tour.ts';
 import { elementsOf, entries, reckoningsOf, workOf, type Entry } from './whole.ts';
 
@@ -70,7 +70,11 @@ export const bodyOf = (entry: Entry): Body => ({
     sums: sumsOf(entry),
   })),
   notes: entry.notes,
-  bearings: entry.bearings.map((bearing) => ({ ...bearing, quotes: bearing.quotes.map(saidOf) })),
+  bearings: entry.bearings.map((bearing) => ({
+    ...bearing,
+    said: relationSaid(bearing),
+    quotes: bearing.quotes.map(saidOf),
+  })),
   differences: differencesOf(entry.id),
   findings: entry.findings.map((finding) => ({
     ...finding,

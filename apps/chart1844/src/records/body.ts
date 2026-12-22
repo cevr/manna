@@ -70,7 +70,10 @@ export const Body = Schema.Struct({
     }),
   ),
   notes: Schema.Array(ElementNote),
-  bearings: Schema.Array(Schema.Struct({ ...Bearing.fields, quotes: Schema.Array(Said) })),
+  /** Each with its relation as the reader tells it: both, where its words can be read two ways. */
+  bearings: Schema.Array(
+    Schema.Struct({ ...Bearing.fields, said: Schema.String, quotes: Schema.Array(Said) }),
+  ),
   /** What the pioneers place differently against it, each with the other event's title. */
   differences: Schema.Array(Schema.Struct({ title: Schema.String, note: Schema.String })),
   findings: Schema.Array(

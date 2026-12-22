@@ -67,6 +67,15 @@ describe('the records cut in two', () => {
     }
   });
 
+  test('a bearing read two ways reaches the reader with both relations, and every other with its one', () => {
+    const bearings = [...bodies.values()].flatMap((body) => body.bearings);
+    const twice = bearings.filter((bearing) => bearing.alsoRead);
+    expect(twice.map(({ said }) => said)).toEqual(['at the same time, or before']);
+    expect(
+      bearings.filter((bearing) => !bearing.alsoRead && bearing.said !== bearing.relation),
+    ).toEqual([]);
+  });
+
   test('a body read from its file is the record, no word of it changed', () => {
     for (const entry of entries) {
       const body = bodyFor(entry);
