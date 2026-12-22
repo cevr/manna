@@ -12,8 +12,14 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/typecheck.tsbuildinfo",
-    "test": "bun test --path-ignore-patterns='**/*.slow.test.*' src",
-    "test:slow": "bun run typecheck && bun run test && bun run build && bun test --pass-with-no-tests .slow.test.",
+    "test:law": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/law.test.ts ./src/data/events ./src/data/landmarks ./scripts",
+    "test:sky": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/sky",
+    "test:lives": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/lives.test.ts ./src/data/lives/readings.test.ts ./src/data/lives/said-matcher.test.ts ./src/data/lives/said.test.ts",
+    "test:line": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/data/lives/line",
+    "test:page": "bun test --path-ignore-patterns='**/*.slow.test.*' --path-ignore-patterns=src/page/sheet.test.ts --path-ignore-patterns=src/page/url.test.ts ./src/page",
+    "test:sheet": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/sheet.test.ts",
+    "test:url": "bun test --path-ignore-patterns='**/*.slow.test.*' ./src/page/url.test.ts",
+    "test:slow": "bun run typecheck && bun run test:law && bun run test:sky && bun run test:lives && bun run test:line && bun run test:page && bun run test:sheet && bun run test:url && bun run build && bun test --pass-with-no-tests .slow.test.",
     "pull": "bun scripts/pull.ts"
   },
   "dependencies": {
