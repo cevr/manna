@@ -170,16 +170,12 @@ describe('the older one-verse passages of a v2 store', () => {
       }),
     ));
 
-  it('stay passages for a launch whose write of the single verses is refused, and move at the next', () =>
+  it('show once each, as single verses, in a launch whose write of the single verses is refused, stay stored as they were, and move at the next', () =>
     Effect.runPromise(
       Effect.gen(function* () {
         const phone = phoneWith(OLDER);
         phone.refuse('set', 1);
-        expect(yield* launch(phone, held)).toEqual({
-          ...nothing,
-          passages: [WEPT, VINE, HEART, WEPT],
-          singles: [HEART],
-        });
+        expect(yield* launch(phone, held)).toEqual(moved);
         expect(storedIn(phone)).toEqual(OLDER);
         expect(yield* launch(phone, held)).toEqual(moved);
         expect(storedIn(phone)).toEqual(after);
@@ -195,6 +191,51 @@ describe('the older one-verse passages of a v2 store', () => {
         expect(storedIn(phone)).toEqual({ ...after, [PASSAGES]: OLDER[PASSAGES] });
         expect(yield* launch(phone, held)).toEqual(moved);
         expect(storedIn(phone)).toEqual(after);
+      }),
+    ));
+
+  it('finish their move at a verse’s removal, after a list planted and uprooted since a refused one, and the verse stays gone', () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        for (const key of [SINGLES, PASSAGES]) {
+          const phone = phoneWith(OLDER);
+          phone.refuse('set', 1, key);
+          const singles = [HEART];
+          yield* launch(phone, (live) =>
+            Effect.gen(function* () {
+              expect(yield* live.on(live.passages.plant(KNOWN))).toBe('Added');
+              expect(yield* held(live)).toEqual({ ...moved, lists: [KNOWN] });
+              expect(yield* live.on(live.passages.uproot(KNOWN))).toBe('Removed');
+              expect(phone.disk.get(PASSAGES)).toBe(OLDER[PASSAGES]);
+              expect(yield* live.on(live.passages.part(WEPT))).toBe('Removed');
+              expect(yield* held(live)).toEqual({ ...moved, singles });
+            }),
+          );
+          expect(storedIn(phone)).toEqual({
+            ...after,
+            [LISTS]: '[]',
+            [SINGLES]: `[${HEART_TEXT}]`,
+          });
+          expect(yield* launch(phone, held)).toEqual({ ...moved, singles });
+        }
+      }),
+    ));
+
+  it('are not lost when a passage is removed while their move is unfinished: refused with it, or taken after it', () =>
+    Effect.runPromise(
+      Effect.gen(function* () {
+        const phone = phoneWith(OLDER);
+        phone.refuse('set', 2);
+        yield* launch(phone, (live) =>
+          Effect.gen(function* () {
+            expect(yield* live.on(live.passages.remove(VINE))).toBe('Failed');
+            expect(yield* held(live)).toEqual(moved);
+            expect(storedIn(phone)).toEqual(OLDER);
+            expect(yield* live.on(live.passages.remove(VINE))).toBe('Removed');
+          }),
+        );
+        expect(storedIn(phone)).toEqual({ ...after, [PASSAGES]: '[]' });
+        expect(yield* launch(phone, held)).toEqual({ ...moved, passages: [] });
       }),
     ));
 
