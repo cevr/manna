@@ -18,6 +18,10 @@ export const undated: ReadonlyArray<Undated> = [
         as: 'Ehud',
         scriptures: [
           kjv(
+            'Judges 3:15',
+            'But when the children of Israel cried unto the LORD, the LORD raised them up a deliverer, Ehud the son of Gera, a Benjamite, a man lefthanded',
+          ),
+          kjv(
             'Judges 3:31',
             'And after him was Shamgar the son of Anath, which slew of the Philistines six hundred men with an ox goad: and he also delivered Israel.',
           ),
@@ -338,6 +342,10 @@ export const undated: ReadonlyArray<Undated> = [
           kjv(
             '2 Kings 23:15',
             'the altar that [was] at Bethel, [and] the high place which Jeroboam the son of Nebat, who made Israel to sin, had made,',
+          ),
+          kjv(
+            '2 Kings 23:17',
+            '[It is] the sepulchre of the man of God, which came from Judah, and proclaimed these things that thou hast done against the altar of Bethel.',
           ),
         ],
       },
