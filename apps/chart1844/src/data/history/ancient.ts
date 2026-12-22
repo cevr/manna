@@ -7505,7 +7505,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Belshazzar was the son of Nabonidus, the last king of the Neo-Babylonian empire; Daniel 5 calls him the king of the Chaldeans, and Wikipedia the crown prince. Nabonidus stayed at Tayma for about a decade, and the Verse Account tells that Belshazzar was entrusted with the army at home. The Nabonidus cylinders from Ur, whose reading was announced in 1854, name a son called Belshazzar, whom the Book of Daniel also names. Daniel 5 says that he was slain in the night of his great feast, and that Darius the Median took the kingdom; Wikipedia says that his fate is not known, but that he is often thought to have been killed when Babylon fell in October 539 BC.',
+      'Daniel 5 calls Nebuchadnezzar the father of Belshazzar, and Belshazzar the king of the Chaldeans; Wikipedia calls him the son and crown prince of Nabonidus, the last king of the Neo-Babylonian empire. Nabonidus stayed at Tayma for about a decade, and the Verse Account tells that Belshazzar was entrusted with the army at home. The Nabonidus cylinders from Ur, whose reading was announced in 1854, name a son called Belshazzar, whom the Book of Daniel also names. Daniel 5 says that he was slain in the night of his great feast, and that Darius the Median took the kingdom; Wikipedia says that his fate is not known, but that he is often thought to have been killed when Babylon fell in October 539 BC.',
     references: [
       {
         title: 'Belshazzar',
@@ -7521,6 +7521,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     differs: [
+      {
+        pioneer:
+          'Daniel 5:2 calls Nebuchadnezzar his father. Smith explains it by "the then common custom of calling any paternal ancestor, father" (DAR 96.2), and calls him the son of Nabonadius and "grandson of Nebuchadnezzar" (DAR 48.2).',
+        reference: 'Wikipedia calls him the son of Nabonidus.',
+      },
       {
         pioneer:
           'Daniel 5:30 has Belshazzar slain in the night of the feast, and Smith tells it so.',
@@ -10575,6 +10580,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
     mentions: [
       {
         ref: 'DAR 53.2',
+        dated: { words: '335', year: { year: 335, era: 'BC' } },
         names: 'Darius Codomannus',
         text: 'The year 335 is set down as the first of Darius Codomannus, the last of the line of the old Persian kings.',
       },

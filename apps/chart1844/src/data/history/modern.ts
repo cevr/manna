@@ -295,7 +295,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The French Revolution began with the Estates General of 1789; the Bastille was stormed on 14 July of that year, and the privileges of noble birth were abolished. The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror. Much power went from the Catholic Church to the state. The coup of 18 Brumaire, on 9 November 1799, ended the Revolution, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
+      "The French Revolution began with the Estates General of 1789; the Bastille was stormed on 14 July of that year, and the privileges of noble birth were abolished. The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror. Much power went from the Catholic Church to the state. Wikipedia ends the Revolution with the coup of 18 Brumaire, on 9 November 1799, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
     references: [
       {
         title: 'French Revolution',
@@ -304,7 +304,13 @@ export const modern: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of The French Revolution, 1789 AD–1799 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Smith dates the Revolution 1789-1800 (DAR 732.4), and Haskell names it by 1798 (SSP 203.1).',
+        reference: 'Wikipedia ends it on 9 November 1799.',
+      },
+    ],
     landmark: 'revolution-1793',
   },
   {
@@ -698,7 +704,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The campaign to dechristianize France, led by radicals such as Jacques Hébert and Pierre-Gaspard Chaumette, closed churches and persecuted priests, and the archbishop of Paris, Gobel, was forced to resign. On 10 November 1793 the Festival of Reason was held in the cathedral of Notre Dame, where an actress played the Goddess of Reason. Many churches were turned into Temples of Reason. In 1794 the cult was replaced by the Cult of the Supreme Being, which Robespierre promoted.',
+      'The campaign to dechristianize France, led by radicals such as Jacques Hébert and Pierre-Gaspard Chaumette, closed churches and persecuted priests, and the archbishop of Paris, Gobel, was forced to resign. Wikipedia dates to 10 November 1793 the Festival of Reason in the cathedral of Notre Dame, where an actress played the Goddess of Reason. Many churches were turned into Temples of Reason. In 1794 the cult was replaced by the Cult of the Supreme Being, which Robespierre promoted.',
     references: [
       {
         title: 'Cult of Reason',
@@ -714,7 +720,14 @@ export const modern: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Worship of Reason in Notre Dame, 1793 AD–1794 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Smith has the worship of the Goddess of Reason introduced in 1794 (DAR 268.8, 270.1).',
+        reference:
+          'Wikipedia dates the Festival of Reason to 10 November 1793, and Haskell too gives 1793 (SSP 201.1).',
+      },
+    ],
   },
   {
     id: 'joseph-wolff',
@@ -1428,7 +1441,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In May 1798 Napoleon Bonaparte left Toulon with a fleet and about 36,000 troops for Egypt, which the Ottomans held, as a first step against British India. He told the people of Egypt that he had come to free them from the Mamluks, and won the battle of the Pyramids on 21 July. After the battle of the Pyramids his men entered Cairo, which the beys had left. At the start of August Horatio Nelson destroyed the French fleet at Aboukir Bay, in the battle of the Nile, which cut off reinforcements and supplies. That battle encouraged the Ottoman empire to go to war with France.',
+      'In May 1798 Napoleon Bonaparte left Toulon with a fleet and about 36,000 troops for Egypt, which the Ottomans held, as a first step against British India. He told the people of Egypt that he had come to free them from the Mamluks, who ruled it, and beat them at the battle of the Pyramids on 21 July. After the battle of the Pyramids his men entered Cairo, which the beys had left. At the start of August Horatio Nelson destroyed the French fleet at Aboukir Bay, in the battle of the Nile, which cut off reinforcements and supplies. That battle encouraged the Ottoman empire to go to war with France.',
     references: [
       {
         title: 'French invasion of Egypt and Syria',
@@ -6190,7 +6203,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The First Vatican Council, called by Pius IX, met in St Peter's from December 1869. On 18 July 1870 it defined that the pope, when he speaks ex cathedra, is infallible; the final vote was 533 for and 2 against. Some 60 of its opponents had left Rome beforehand, so as not to be associated with it. France then declared war on Prussia, and the capture of Rome on 20 September in fact ended the council.",
+      "The First Vatican Council, called by Pius IX, met in St Peter's from December 1869. Wikipedia dates to 18 July 1870 the final vote, 533 for and 2 against, which defined that the pope, when he speaks ex cathedra, is infallible. Some 60 of its opponents had left Rome beforehand, so as not to be associated with it. France then declared war on Prussia, and the capture of Rome on 20 September in fact ended the council.",
     references: [
       {
         title: 'First Vatican Council',
@@ -6205,7 +6218,13 @@ export const modern: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of First Vatican Council and papal infallibility, 1869 AD–1870 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Smith dates the decree of infallibility July 21, 1870, "by a vote of 538 against 2" (DAR 144.1).',
+        reference: 'Wikipedia dates the final vote to 18 July 1870, with 533 for and 2 against.',
+      },
+    ],
   },
   {
     id: 'franco-prussian-war',

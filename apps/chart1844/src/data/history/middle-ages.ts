@@ -2894,7 +2894,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Khalid ibn al-Walid was converted to Islam in 627 or 629, and Mohammed made him a commander and gave him the title Sword of God. He fought the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634. The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, and the Muslims under him conquered most of it after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636. The caliph Umar took the high command from him, and he died in Medina or Homs about 642.',
+      'Khalid ibn al-Walid was converted to Islam in 627 or 629, and Mohammed made him a commander and gave him the title Sword of God. Wikipedia has him fight the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634. The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, and the Muslims under him conquered most of it after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636. The caliph Umar took the high command from him, and he died in Medina or Homs about 642.',
     references: [
       {
         title: 'Khalid ibn al-Walid',
@@ -2910,7 +2910,12 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Khalid, the sword of God, c. 585 AD–642 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer: 'Haskell has Caled begin the conquest of Persia in 632 (SSP 165.2).',
+        reference: 'Wikipedia dates the start of his campaigns in Persian Iraq to 633.',
+      },
+    ],
   },
   {
     id: 'gregory-i',
@@ -5780,6 +5785,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 345.4',
+        dated: { words: '688', year: { year: 688, era: 'AD' } },
         names: 'Greek fire',
         text: '“ Constantinople, when besieged by the Saracens in 688 and 718, twice owed its deliverance to the novelty, the terrors, and the real efficacy of the Greek fire.',
       },
@@ -5800,7 +5806,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Greek fire was an incendiary weapon that Byzantine sailors threw in grenades or sprayed from tubes at enemy ships, and it burned on water. The chronicler Theophanes credits it to Kallinikos, an architect from Heliopolis in Syria, about 672; the recipe was a closely guarded state secret and is lost. It was used to great effect in both Arab sieges of Constantinople, and in that of 717 to 718 it helped the navy to beat the Arab fleet that was to close the city off by sea. The earlier of those sieges was in the 670s. The Saracens are recorded as using a fire of that name against the Crusaders in the thirteenth century.',
+      'Greek fire was an incendiary weapon that Byzantine sailors threw in grenades or sprayed from tubes at enemy ships, and it burned on water. The chronicler Theophanes credits it to Kallinikos, an architect from Heliopolis in Syria, about 672; the recipe was a closely guarded state secret and is lost. It was used to great effect in both Arab sieges of Constantinople, and in that of 717 to 718 it helped the navy to beat the Arab fleet that was to close the city off by sea. Wikipedia puts the earlier of those sieges in the 670s. The Saracens are recorded as using a fire of that name against the Crusaders in the thirteenth century.',
     references: [
       {
         title: 'Greek fire',
@@ -5816,7 +5822,12 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Greek fire and the Arab sieges of Constantinople, 674 AD–718 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer: 'Keith has the Saracens besiege Constantinople in 688 and 718 (SOT1 345.4).',
+        reference: 'Wikipedia puts the first Arab siege in the 670s.',
+      },
+    ],
   },
   {
     id: 'moorish-spain',
@@ -11844,6 +11855,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SSTR 50.6',
+        dated: { words: '1449', year: { year: 1449, era: 'AD' } },
         names: '1449',
         text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
       },
@@ -11876,6 +11888,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'PREX2 182.2',
+        dated: { words: '1449', year: { year: 1449, era: 'AD' } },
         names: '1449',
         text: 'In the year 1449, John Paleologus, the Greek emperor, died, but left no children to inherit his throne, and Constantine Deacozes succeeded to it.',
       },
@@ -12003,7 +12016,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantine XI Dragases Palaeologus was proclaimed emperor on 6 January 1449, after John VIII had died without children in October 1448. To secure the Byzantine empire he tried to arrange a truce with Murad II, and sent an ambassador to the sultan. Gibbon, who counted two junior co-emperors, numbered him Constantine XIII. He was the last reigning Byzantine emperor, and died in battle at the fall of Constantinople on 29 May 1453.',
+      'Constantine XI Dragases Palaeologus was proclaimed emperor on 6 January 1449; Wikipedia has John VIII die before that without children, in October 1448. To secure the Byzantine empire he tried to arrange a truce with Murad II, and sent an ambassador to the sultan. Gibbon, who counted two junior co-emperors, numbered him Constantine XIII. He was the last reigning Byzantine emperor, and died in battle at the fall of Constantinople on 29 May 1453.',
     references: [
       {
         title: 'Constantine XI Palaiologos',
@@ -12012,7 +12025,13 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         note: "Backs the context of Constantine XI takes the throne by the sultan's leave, 1449 AD.",
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'James White and Litch have the emperor John die in 1449 (SSTR 50.6, PREX2 182.2). Smith says the same, and that some historians give 1448, "but the best authorities sustain the date here given, 1449" (DAR 480.4).',
+        reference: 'Wikipedia dates his death to October 1448.',
+      },
+    ],
     landmark: 'deacozes-1449',
   },
   {

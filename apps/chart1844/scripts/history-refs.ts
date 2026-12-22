@@ -254,7 +254,7 @@ const readAgain = (ids: ReadonlySet<string>) =>
  * pages, and writes to src/data/history/pages.json the passage of each kept page that every span of grounds.json
  * stands in, and to years.json the years of the contexts; an address with no page there yet is asked for, twice where the
  * first answer refuses, and a page that still refuses is named and keeps the passages it has. A span its page does not
- * hold is printed and fails the run. `--read <id>,<id>` asks for nothing and writes anew the digests of those records' sentences in grounds.json.
+ * hold is printed and fails the run. `--held` asks for nothing and does the same over the passages pages.json already has. `--read <id>,<id>` asks for nothing and writes anew the digests of those records' sentences in grounds.json.
  */
 const refs = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;
@@ -265,6 +265,11 @@ const refs = Effect.gen(function* () {
   const keep = Arr.get(args, at + 1).pipe(Option.filter(() => at >= 0));
   const reread = args.indexOf('--read');
   if (reread >= 0) return yield* readAgain(new Set((args[reread + 1] ?? '').split(',')));
+  if (args.includes('--held')) {
+    const nowhere = path.join(import.meta.dir, 'no-kept-pages');
+    yield* passages(nowhere);
+    return yield* years(nowhere);
+  }
   const file = path.join(import.meta.dir, '../src/data/history/reads.json');
   const held = yield* fs.readFileString(file).pipe(
     Effect.flatMap(Schema.decodeEffect(ReadPages)),

@@ -32,7 +32,17 @@ import { leftOut } from './leftout.ts';
 import { passages } from './passages.ts';
 import { addressOf, Chapters, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
-import { disputedYears, isScripture, otherEvents, saysWhose, sourceOf } from './witness.ts';
+import {
+  datedAt,
+  disputedYears,
+  isScripture,
+  laysFigure,
+  otherEvents,
+  otherFigures,
+  sameEvents,
+  saysWhose,
+  sourceOf,
+} from './witness.ts';
 import { HistoryRecord, Mention, Prophecy } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -599,6 +609,64 @@ describe('whose year a context gives', () => {
     expect(listed.filter((pair) => !found.has(pair))).toEqual([]);
     expect(new Set(listed).size).toBe(listed.length);
     expect(otherEvents.filter(({ why }) => why.trim().length === 0)).toEqual([]);
+  });
+
+  test('every year read as the same event stands in the words named, is the year his paragraph gives, and has another year near it', () => {
+    const problems = sameEvents.flatMap((each) => {
+      const record = history.find(({ id }) => id === each.record);
+      if (!record) return [each.record + ': no such record'];
+      const at = each.record + ' ' + each.ref;
+      const years = datedAt(record, each.ref).map(String);
+      const alone = new Set(disputedYears(record, []).map(({ against }) => against));
+      return [
+        ...unless(
+          record.context.includes(each.words),
+          at + ': the context does not say ' + each.words,
+        ),
+        ...unless(
+          years.some((year) => givesYear(each.words, year)),
+          at + ': not his year in ' + each.words,
+        ),
+        ...unless(
+          years.some((year) => alone.has(year)),
+          at + ': no other year near it',
+        ),
+      ];
+    });
+    expect(problems).toEqual([]);
+    const keys = sameEvents.flatMap(({ record, ref }) =>
+      history
+        .filter(({ id }) => id === record)
+        .flatMap((each) => [...new Set(datedAt(each, ref))].map((year) => record + ' ' + year)),
+    );
+    expect(keys.filter((key, at) => keys.indexOf(key) !== at)).toEqual([]);
+  });
+
+  test('a day, a season or a count a reference gives otherwise is laid to it, and stated as a difference', () => {
+    expect(
+      otherFigures.flatMap(({ record: id, ref, writer, reference }) => {
+        const record = history.find((each) => each.id === id);
+        const at = id + ' ' + ref + ': ';
+        return [
+          ...unless(
+            (record?.mentions ?? []).some(
+              ({ quote }) => quote.ref === ref && quote.text.includes(writer),
+            ),
+            at + 'does not say ' + writer,
+          ),
+          ...unless(
+            (grounds[id] ?? []).some((sentence) => laysFigure(sentence, reference)),
+            at + 'no sentence lays ' + reference + ' to a reference',
+          ),
+          ...unless(
+            (record?.differs ?? []).some(
+              (each) => each.pioneer.includes(writer) && each.reference.includes(reference),
+            ),
+            at + 'no difference states ' + writer + ' beside ' + reference,
+          ),
+        ];
+      }),
+    ).toEqual([]);
   });
 
   const page = 'https://en.wikipedia.org/wiki/Fall_of_Babylon';

@@ -428,7 +428,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Seleucid empire was founded in 312 BC by the Macedonian general Seleucus I Nicator, and ruled from Seleucia and later Antioch. Seleucus had beaten Demetrius at Gaza, and with a small force he seized Babylonia. It fought the Ptolemies in the Syrian Wars for Syria and Palestine. Its decline followed the first defeat by the Romans in 190 BC, and Rome annexed it under Pompey in 63 BC. Rebels in its eastern areas undermined it, and the Parthians took over the old Persian lands. The battle of Panium in 200 BC gave what they had fought for to the Seleucids for good.',
+      'The Seleucid empire was founded in 312 BC by the Macedonian general Seleucus I Nicator, and ruled from Seleucia and later Antioch. Seleucus had beaten Demetrius at Gaza, and with a small force he seized Babylonia. It fought the Ptolemies in the Syrian Wars for Syria and Palestine. Its decline followed the first defeat by the Romans in 190 BC, and Wikipedia dates to 63 BC its annexation by Rome under Pompey. Rebels in its eastern areas undermined it, and the Parthians took over the old Persian lands. The battle of Panium in 200 BC gave what they had fought for to the Seleucids for good.',
     references: [
       {
         title: 'Seleucid Empire',
@@ -3035,7 +3035,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
     differs: [
       {
         pioneer: "Smith dates Pompey's conquest of Syria B. C. 65.",
-        reference: "Historians date Pompey's annexation of Syria to 64 BC.",
+        reference: "Wikipedia dates Pompey's annexation of Syria to 64 BC.",
       },
     ],
   },
@@ -3509,7 +3509,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Herod was made king of Judea by the Roman senate, in 40 BC by Josephus, and went back to win the kingdom from Antigonus. The Senate gave him an army against a Parthian invasion. His siege of Jerusalem is dated to the summer of 37 BC. He rebuilt the temple on a grander scale from about 20 BC, and built the fortresses of Masada and Herodium and the city of Caesarea. He put to death several of his own family, his wife Mariamne among them. He died in 4 BC; the Gospel of Matthew puts the birth of Jesus near the end of his life.',
+      "Herod was made king of Judea by the Roman senate, in 40 BC by Josephus, and went back to win the kingdom from Antigonus. The Senate gave him an army against a Parthian invasion. Wikipedia gives Schürer's date for his siege of Jerusalem, the summer of 37 BC. He rebuilt the temple on a grander scale from about 20 BC, and built the fortresses of Masada and Herodium and the city of Caesarea. He put to death several of his own family, his wife Mariamne among them. He died in 4 BC; the Gospel of Matthew puts the birth of Jesus near the end of his life.",
     references: [
       {
         title: 'Herod the Great',
@@ -3525,7 +3525,12 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Herod the Great, 37 BC–4 BC.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer: 'Smith has Jerusalem yield to Herod in the spring of B. C. 37 (DAR 510.4).',
+        reference: 'Wikipedia gives a chronology that dates the siege to the summer of 37 BC.',
+      },
+    ],
   },
   {
     id: 'actium-31',

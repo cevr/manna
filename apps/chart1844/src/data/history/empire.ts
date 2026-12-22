@@ -1217,7 +1217,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Patmos is a Greek island in the Aegean Sea, one of the northernmost of the Dodecanese, off the west coast of Turkey. Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the empire. The Monastery of Saint John the Theologian stands on the island, and visitors are shown a cave where he is said to have received his Revelation.',
+      'Patmos is a Greek island in the Aegean Sea, one of the northernmost of the Dodecanese, off the west coast of Turkey. Revelation 1 says that John was there "for the word of God" and "the testimony of Jesus Christ"; Wikipedia gives as early tradition that the Roman authorities banished him, and says that banishment was a common punishment under the empire. The Monastery of Saint John the Theologian stands on the island, and visitors are shown a cave where he is said to have received his Revelation.',
     references: [
       {
         title: 'Patmos',
@@ -1232,7 +1232,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Patmos, c. 95 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'Revelation 1:9 says that John was in Patmos "for the word of God". Smith says that he was exiled there (DAR 337.1), and Haskell that he was banished there (SSP 22.1).',
+        reference: 'Wikipedia gives the banishment by the Roman authorities as early tradition.',
+      },
+    ],
     landmark: 'patmos',
   },
   {
@@ -6143,7 +6149,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Alaric was chief of the Visigoths from 395, or their king, as modern writers have it. He had commanded Gothic troops in the Roman army, but left it shortly after the emperor Theodosius I died in 395. In 396 he marched through Thermopylae and sacked Athens. His first invasion of Italy is dated from about 401 to 403. In 401 he invaded Italy, but the Roman general Flavius Stilicho defeated him at Pollentia in April 402 and forced him to leave the peninsula. In September 408 he had put the city under a strict blockade. On 24 August 410 his forces began a sack of Rome that lasted three days, while the emperor Honorius was safe in Ravenna. He soon took ill and died at Consentia in Bruttium; legend says he was buried under the bed of the river Busento.',
+      'Alaric was chief of the Visigoths from 395, or their king, as modern writers have it. He had commanded Gothic troops in the Roman army, but left it shortly after the emperor Theodosius I died in 395. In 396 he marched through Thermopylae and sacked Athens. Wikipedia dates his first invasion of Italy from about 401 to 403. Britannica says that he invaded Italy in 401, but that the Roman general Flavius Stilicho defeated him at Pollentia in April 402 and forced him to leave the peninsula. In September 408 he had put the city under a strict blockade. On 24 August 410 his forces began a sack of Rome that lasted three days, while the emperor Honorius was safe in Ravenna. He soon took ill and died at Consentia in Bruttium; legend says he was buried under the bed of the river Busento.',
     references: [
       {
         title: 'Alaric I',
@@ -6158,7 +6164,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Alaric, c. 370 AD–410 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer:
+          'James White, Litch and Keith have Alaric first conquered in 403 (SSTR 6.2, PREX2 138.1, SOT1 230.4).',
+        reference: 'Britannica dates his defeat at Pollentia to April 402.',
+      },
+    ],
   },
   {
     id: 'huns',
@@ -8952,7 +8964,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Radagaisus was a Gothic king who led an invasion of Italy late in 405, and his forces attacked Florence. Stilicho overcame him at Faesulae in August 406 and he was executed; so many of his followers were sold as slaves that the market broke down for a time. The Vandals, Alans and Suevi were in Gaul between their crossing of the Rhine and their invasion of Spain in 409.',
+      'Wikipedia has the Gothic king Radagaisus lead an invasion of Italy late in 405, and his forces attack Florence. Stilicho overcame him at Faesulae in August 406 and he was executed; so many of his followers were sold as slaves that the market broke down for a time. The Vandals, Alans and Suevi were in Gaul between their crossing of the Rhine and their invasion of Spain in 409.',
     references: [
       {
         title: 'Radagaisus',
@@ -8973,7 +8985,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of Radagaisus, 405 AD–406 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer: 'Keith has Radagaisus invade Italy in 406 (SOT1 231.2).',
+        reference: 'Wikipedia dates the invasion from late 405.',
+      },
+    ],
   },
   {
     id: 'burgundians',

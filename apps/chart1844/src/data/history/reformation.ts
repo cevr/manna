@@ -4253,7 +4253,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Constitution of the United States was drawn up at a convention in Philadelphia in 1787; nine states had ratified it by June 1788, and the new government was to begin on 4 March 1789. It forbids any religious test for office, and the First Amendment keeps Congress from making laws respecting an establishment of religion or prohibiting its free exercise. The Bill of Rights, its first ten amendments, was ratified in 1791.',
+      'The Constitution of the United States was drawn up at a convention in Philadelphia in 1787; Britannica says that nine states had ratified it by June 1788, and that the new government was to begin on 4 March 1789. It forbids any religious test for office, and the First Amendment keeps Congress from making laws respecting an establishment of religion or prohibiting its free exercise. The Bill of Rights, its first ten amendments, was ratified in 1791.',
     references: [
       {
         title: 'United States Constitution',
@@ -4276,6 +4276,11 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         note: 'Backs the context of The Constitution and the Bill of Rights, 1787 AD–1791 AD.',
       },
     ],
-    differs: [],
+    differs: [
+      {
+        pioneer: 'Smith has the Constitution go into effect on the 1st of March, 1789 (DAR 537.1).',
+        reference: 'Britannica has the new government set to begin on 4 March 1789.',
+      },
+    ],
   },
 ];

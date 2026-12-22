@@ -681,24 +681,24 @@
       "digest": "31b2ca0c64bec291"
     },
     {
-      "says": "His first invasion of Italy is dated from about 401 to 403.",
+      "says": "Wikipedia dates his first invasion of Italy from about 401 to 403.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Alaric_I",
           "words": "First invasion of Italy (c. 401–403)"
         }
       ],
-      "digest": "87d4f9eeb68c933f"
+      "digest": "7a7b652c6152e445"
     },
     {
-      "says": "In 401 he invaded Italy, but the Roman general Flavius Stilicho defeated him at Pollentia in April 402 and forced him to leave the peninsula.",
+      "says": "Britannica says that he invaded Italy in 401, but that the Roman general Flavius Stilicho defeated him at Pollentia in April 402 and forced him to leave the peninsula.",
       "grounds": [
         {
           "page": "https://www.britannica.com/biography/Alaric",
           "words": "In 401 Alaric invaded Italy, but he was defeated by the Roman general Flavius Stilicho at Pollentia (modern Pollenza) on April 6, 402, and forced to withdraw from the peninsula."
         }
       ],
-      "digest": "062770d4f7e4e45e"
+      "digest": "7f5f0231f7d13ce7"
     },
     {
       "says": "In September 408 he had put the city under a strict blockade.",
@@ -3587,8 +3587,12 @@
   ],
   "belshazzar": [
     {
-      "says": "Belshazzar was the son of Nabonidus, the last king of the Neo-Babylonian empire; Daniel 5 calls him the king of the Chaldeans, and Wikipedia the crown prince.",
+      "says": "Daniel 5 calls Nebuchadnezzar the father of Belshazzar, and Belshazzar the king of the Chaldeans; Wikipedia calls him the son and crown prince of Nabonidus, the last king of the Neo-Babylonian empire.",
       "grounds": [
+        {
+          "page": "KJV Daniel 5",
+          "words": "which his father Nebuchadnezzar had taken out of the temple"
+        },
         {
           "page": "KJV Daniel 5",
           "words": "In that night was Belshazzar the king of the Chaldeans slain."
@@ -3598,7 +3602,7 @@
           "words": "Belshazzar (Babylonian cuneiform: Bēl-šar-uṣur, meaning \"Bel, protect the king\"; Hebrew: בֵּלְשַׁאצַּר Bēlšaʾṣṣar) was the son and crown prince of Nabonidus (r. 556 – 539 BC), the last king of the Neo-Babylonian Empire."
         }
       ],
-      "digest": "a9656ef93b6927f0"
+      "digest": "6c488c8c6918d590"
     },
     {
       "says": "Nabonidus stayed at Tayma for about a decade, and the Verse Account tells that Belshazzar was entrusted with the army at home.",
@@ -7068,7 +7072,7 @@
   ],
   "deacozes-1449": [
     {
-      "says": "Constantine XI Dragases Palaeologus was proclaimed emperor on 6 January 1449, after John VIII had died without children in October 1448.",
+      "says": "Constantine XI Dragases Palaeologus was proclaimed emperor on 6 January 1449; Wikipedia has John VIII die before that without children, in October 1448.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos",
@@ -7079,7 +7083,7 @@
           "words": "In October 1448, John VIII died without children, and as his favored successor, Constantine was proclaimed emperor on 6 January 1449."
         }
       ],
-      "digest": "997c34772c7556d7"
+      "digest": "094091864301a6ac"
     },
     {
       "says": "To secure the Byzantine empire he tried to arrange a truce with Murad II, and sent an ambassador to the sultan.",
@@ -7726,8 +7730,12 @@
       "digest": "df25dd5d4fb770e4"
     },
     {
-      "says": "He told the people of Egypt that he had come to free them from the Mamluks, and won the battle of the Pyramids on 21 July.",
+      "says": "He told the people of Egypt that he had come to free them from the Mamluks, who ruled it, and beat them at the battle of the Pyramids on 21 July.",
       "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/French_invasion_of_Egypt_and_Syria",
+          "words": "he defeated the ruling Mamluks at the Battle of the Pyramids"
+        },
         {
           "page": "https://en.wikipedia.org/wiki/French_invasion_of_Egypt_and_Syria",
           "words": "proclamations to the Egyptians and the inhabitants of Cairo, Napoleon declared that the aim of the French invasion was to liberate the country from the slavery and exploitation of the Mamluk 'clan' (race) and"
@@ -7737,7 +7745,7 @@
           "words": "21 July (3 Thermidor year VI) – Battle of the Pyramids, French land victory"
         }
       ],
-      "digest": "b8d03d0a18653788"
+      "digest": "98bd023e92d08c3e"
     },
     {
       "says": "After the battle of the Pyramids his men entered Cairo, which the beys had left.",
@@ -9016,7 +9024,7 @@
       "digest": "7cdb4bfba047ed55"
     },
     {
-      "says": "The coup of 18 Brumaire, on 9 November 1799, ended the Revolution, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
+      "says": "Wikipedia ends the Revolution with the coup of 18 Brumaire, on 9 November 1799, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/French_Revolution",
@@ -9027,7 +9035,7 @@
           "words": "The Revolution initiated a series of conflicts that began in 1792 and ended with Napoleon's defeat at Waterloo in 1815."
         }
       ],
-      "digest": "1c551af6b82db669"
+      "digest": "61e24f9dbc628c55"
     }
   ],
   "galileo": [
@@ -9341,7 +9349,7 @@
       "digest": "357fc12aa5045e45"
     },
     {
-      "says": "On 10 November 1793 the Festival of Reason was held in the cathedral of Notre Dame, where an actress played the Goddess of Reason.",
+      "says": "Wikipedia dates to 10 November 1793 the Festival of Reason in the cathedral of Notre Dame, where an actress played the Goddess of Reason.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Dechristianization_of_France_during_the_French_Revolution",
@@ -9352,7 +9360,7 @@
           "words": "Churches were converted into \"Temples of Reason\", and its most famous ceremony was the Festival of Reason at Notre-Dame de Paris in November 1793, where an actress personified the Goddess of Reason."
         }
       ],
-      "digest": "ccdae1d159ce5d80"
+      "digest": "5a49efa11600d496"
     },
     {
       "says": "Many churches were turned into Temples of Reason.",
@@ -9625,14 +9633,14 @@
       "digest": "61ed11c3b440890d"
     },
     {
-      "says": "The earlier of those sieges was in the 670s.",
+      "says": "Wikipedia puts the earlier of those sieges in the 670s.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Siege_of_Constantinople_(717%E2%80%93718)",
           "words": "the first Arab siege in the 670s"
         }
       ],
-      "digest": "d9dfe72e5e52c247"
+      "digest": "392dbd23f96b9822"
     },
     {
       "says": "The Saracens are recorded as using a fire of that name against the Crusaders in the thirteenth century.",
@@ -9987,14 +9995,14 @@
       "digest": "f111ccec351de6d3"
     },
     {
-      "says": "His siege of Jerusalem is dated to the summer of 37 BC.",
+      "says": "Wikipedia gives Schürer's date for his siege of Jerusalem, the summer of 37 BC.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Herod_the_Great",
           "words": "Schürer's chronology dates Herod's siege of Jerusalem to the summer of 37 BCE."
         }
       ],
-      "digest": "a224d67dc0280510"
+      "digest": "9e13a0664b8f656d"
     },
     {
       "says": "He rebuilt the temple on a grander scale from about 20 BC, and built the fortresses of Masada and Herodium and the city of Caesarea.",
@@ -11609,7 +11617,7 @@
       "digest": "cc1d0cedfa7afc0d"
     },
     {
-      "says": "He fought the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634.",
+      "says": "Wikipedia has him fight the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid",
@@ -11620,7 +11628,7 @@
           "words": "Khalid subsequently moved against the largely Christian Arab tribes and the Sasanian Persian garrisons"
         }
       ],
-      "digest": "426325e0259522a4"
+      "digest": "0920a5a708dc79ae"
     },
     {
       "says": "The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, and the Muslims under him conquered most of it after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636.",
@@ -15595,8 +15603,12 @@
       "digest": "1cfe3b6bb2ffb668"
     },
     {
-      "says": "Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the empire.",
+      "says": "Revelation 1 says that John was there \"for the word of God\" and \"the testimony of Jesus Christ\"; Wikipedia gives as early tradition that the Roman authorities banished him, and says that banishment was a common punishment under the empire.",
       "grounds": [
+        {
+          "page": "KJV Revelation 1",
+          "words": "was in the isle that is called Patmos, for the word of God, and for the testimony of Jesus Christ."
+        },
         {
           "page": "https://en.wikipedia.org/wiki/John_of_Patmos",
           "words": "Early tradition says that John was banished to Patmos by the Roman authorities."
@@ -15606,7 +15618,7 @@
           "words": "This tradition is credible because banishment was a common punishment used during the Imperial period for a number of offenses."
         }
       ],
-      "digest": "f5358d3789e3231c"
+      "digest": "950106d1ef55e548"
     },
     {
       "says": "The Monastery of Saint John the Theologian stands on the island, and visitors are shown a cave where he is said to have received his Revelation.",
@@ -17566,7 +17578,7 @@
   ],
   "radagaisus": [
     {
-      "says": "Radagaisus was a Gothic king who led an invasion of Italy late in 405, and his forces attacked Florence.",
+      "says": "Wikipedia has the Gothic king Radagaisus lead an invasion of Italy late in 405, and his forces attack Florence.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Radagaisus",
@@ -17577,7 +17589,7 @@
           "words": "After General Flavius Stilicho repelled the Visigoths at Pollentia and Verona, he encountered a new incursion of Vandals and Goths led by Radagaisus whose forces attacked Florence."
         }
       ],
-      "digest": "871567f127c23288"
+      "digest": "3b3c479688ba9f13"
     },
     {
       "says": "Stilicho overcame him at Faesulae in August 406 and he was executed; so many of his followers were sold as slaves that the market broke down for a time.",
@@ -19339,7 +19351,7 @@
       "digest": "8a6b613319af61b5"
     },
     {
-      "says": "Its decline followed the first defeat by the Romans in 190 BC, and Rome annexed it under Pompey in 63 BC.",
+      "says": "Its decline followed the first defeat by the Romans in 190 BC, and Wikipedia dates to 63 BC its annexation by Rome under Pompey.",
       "grounds": [
         {
           "page": "https://www.britannica.com/place/Seleucid-Empire",
@@ -19350,7 +19362,7 @@
           "words": "Nicator in 312 BC, following the division of Alexander the Great's empire, and was ruled by the Seleucid dynasty from Seleucia and later Antioch until its annexation by the Roman Republic under Pompey in 63 BC."
         }
       ],
-      "digest": "e38990ea19c48c10"
+      "digest": "731973f8ad6716ea"
     },
     {
       "says": "Rebels in its eastern areas undermined it, and the Parthians took over the old Persian lands.",
@@ -22243,7 +22255,7 @@
   ],
   "us-constitution": [
     {
-      "says": "The Constitution of the United States was drawn up at a convention in Philadelphia in 1787; nine states had ratified it by June 1788, and the new government was to begin on 4 March 1789.",
+      "says": "The Constitution of the United States was drawn up at a convention in Philadelphia in 1787; Britannica says that nine states had ratified it by June 1788, and that the new government was to begin on 4 March 1789.",
       "grounds": [
         {
           "page": "https://www.britannica.com/topic/Constitution-of-the-United-States-of-America",
@@ -22258,7 +22270,7 @@
           "words": "crafted during the Philadelphia Constitutional Convention was, according to Federalist No. 43, designed to establish a balance between pliancy and rigidity.[better source needed ] Article Five ends by shielding certain clauses in the Constitution from being amended."
         }
       ],
-      "digest": "7abb3336355fa6b5"
+      "digest": "27d0a4b47e8860e7"
     },
     {
       "says": "It forbids any religious test for office, and the First Amendment keeps Congress from making laws respecting an establishment of religion or prohibiting its free exercise.",
@@ -22593,7 +22605,7 @@
       "digest": "ccd4d9c9c4542619"
     },
     {
-      "says": "On 18 July 1870 it defined that the pope, when he speaks ex cathedra, is infallible; the final vote was 533 for and 2 against.",
+      "says": "Wikipedia dates to 18 July 1870 the final vote, 533 for and 2 against, which defined that the pope, when he speaks ex cathedra, is infallible.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Papal_infallibility",
@@ -22604,7 +22616,7 @@
           "words": "The final vote, with a choice only between placet and non placet, was taken on 18 July 1870, with 533 votes in favour and only 2 against defining as a dogma the infallibility of the pope when speaking ex cathedra."
         }
       ],
-      "digest": "34fc7084bcfbe7d2"
+      "digest": "3758b8baa99a9181"
     },
     {
       "says": "Some 60 of its opponents had left Rome beforehand, so as not to be associated with it.",
