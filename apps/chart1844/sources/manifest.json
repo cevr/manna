@@ -348,7 +348,7 @@
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 16
+    "paragraphs": 17
   },
   {
     "file": "corpus/cis.txt",
@@ -621,6 +621,15 @@
     "paragraphs": 1
   },
   {
+    "file": "corpus/slg.txt",
+    "work": "slg",
+    "title": "A Seal of the Living God",
+    "url": "https://egwwritings.org/read?panels=p957",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
     "file": "corpus/s144.txt",
     "work": "s144",
     "title": "A Study of the 144,000",
@@ -636,7 +645,7 @@
     "url": "https://egwwritings.org/read?panels=p1675",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 3
   },
   {
     "file": "corpus/asc.txt",

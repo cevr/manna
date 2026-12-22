@@ -16,7 +16,7 @@ import {
   works,
 } from '../src/data/index.ts';
 import { livesQuotes, livesScriptures } from '../src/data/lives/cited.ts';
-import { signedPieces } from '../src/data/to-come/signed.ts';
+import { footOf, signedPieces } from '../src/data/to-come/signed.ts';
 import { skyQuotes, skyScriptures } from '../src/data/sky/cited.ts';
 import type { Work } from '../src/schema.ts';
 
@@ -66,7 +66,7 @@ const refsOf = (work: Work) =>
         ...story.flatMap((chapter) => chapter.lines.flatMap((line) => line.quotes)),
         ...bases,
         ...livesQuotes,
-        ...signedPieces.map((piece) => piece.signature),
+        ...signedPieces.flatMap(footOf),
         ...skyQuotes,
       ]
         .filter((cited) => cited.work === work.id)

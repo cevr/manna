@@ -321,6 +321,17 @@ export const toComeWorks: ReadonlyArray<Work> = [
       'No imprint in the corpus copy; the corpus names James White as its author, and its text no other.',
   },
   {
+    id: 'slg',
+    code: 'SLG',
+    bookId: 957,
+    title: 'A Seal of the Living God',
+    author: 'Joseph Bates',
+    voice: 'PIONEER',
+    year: 1849,
+    yearBasis:
+      'Title page: "By Joseph Bates/et al", New Bedford, 1849 (957.4, 957.5); its preface is signed "J. Bates." (SLG 1.3).',
+  },
+  {
     id: 's144',
     code: 'S144',
     bookId: 1282,

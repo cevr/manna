@@ -291,9 +291,14 @@ const Words = Schema.String.check(Schema.isNonEmpty());
 export const Reading = Schema.Struct({ first: Words, carries: Words, second: Words });
 export type Reading = typeof Reading.Type;
 
+/** The other way a bearing's own words can be read: the relation they give then, and the words of its quotations that bear it. */
+export const OtherReading = Schema.Struct({ relation: Relation, words: Words });
+export type OtherReading = typeof OtherReading.Type;
+
 /**
  * What a pioneer says of where an event stands to another, in one passage: its quotations are of one paragraph, or of
  * paragraphs that adjoin. `reading` names the words in them that give the order, and only `order not stated` has none.
+ * `alsoRead` is given where the words can be read two ways: the bearing then stands on both sides, and neither is preferred.
  */
 export const Bearing = Schema.Struct({
   relation: Relation,
@@ -302,6 +307,7 @@ export const Bearing = Schema.Struct({
   note: Schema.String,
   quotes: Schema.Array(Quote),
   reading: Schema.optionalKey(Reading),
+  alsoRead: Schema.optionalKey(OtherReading),
 });
 export type Bearing = typeof Bearing.Type;
 

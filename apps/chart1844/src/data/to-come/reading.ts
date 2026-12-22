@@ -156,6 +156,36 @@ export const readingProblems = (
     ),
   );
 
+/** What is wrong with the other way a bearing's words are read: the same relation again, or words that are not its writer's in its quotations or hold no word of that order. */
+export const otherReadingProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  order: OrderWords,
+): ReadonlyArray<string> =>
+  events.flatMap((event) =>
+    event.bearings.flatMap((bearing) =>
+      Option.match(Option.fromUndefinedOr(bearing.alsoRead), {
+        onNone: () => [],
+        onSome: ({ relation, words }) => {
+          const said = ` ${wordsIn(words).join(' ')} `;
+          const kind = kindOf(relation);
+          const isOrdered = [...order.uses].some(
+            ([each, uses]) =>
+              said.includes(` ${wordsIn(each).join(' ')} `) &&
+              uses.some((use) => Option.contains(kind, use.kind)),
+          );
+          return [
+            ...['it is read the same way twice'].filter(() => relation === bearing.relation),
+            ...[`“${words}” does not stand once in its quotations, in its writer's words`].filter(
+              () =>
+                Option.isNone(placeOf(bearing.quotes, words)) || !isOwnWords(bearing.quotes, words),
+            ),
+            ...[`“${words}” holds no word of ${relation}`].filter(() => !isOrdered),
+          ].map((problem) => `${event.id}, ${bearing.event}, ${bearing.by}: ${problem}`);
+        },
+      }),
+    ),
+  );
+
 /** The pulled sources a bearing's words are read back in: the paragraph a refcode names, and the verses of the King James Version. */
 export interface PulledSources {
   readonly paragraph: (work: string, ref: string) => Option.Option<Paragraph>;
@@ -249,3 +279,90 @@ export const borrowedProblems = (
       );
     }),
   );
+
+/** Whether what a text prints before a place ends a sentence or a clause: a mark of punctuation, or “that”. */
+const isClauseStart = (before: string) => /(?:^|[.,;:!?—][”"’')\]]*\s*|\bthat\s+)$/i.test(before);
+
+/**
+ * The bearings read from a relative clause whose quotations are cut inside what the clause hangs on. Back from “which”,
+ * they must join without a gap, a page number aside, to the start of a clause, so that no cut gives “which” another thing to speak of.
+ */
+export const cutProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  sources: PulledSources,
+): ReadonlyArray<string> =>
+  events.flatMap((event) =>
+    event.bearings
+      .filter((bearing) => /^which\b/i.test(bearing.reading?.carries ?? ''))
+      .flatMap((bearing) => {
+        const carries = plain(bearing.reading?.carries ?? '').toLowerCase();
+        return bearing.quotes
+          .filter((quote) => plain(quote.text).toLowerCase().includes(carries))
+          .flatMap((quote) =>
+            Option.match(sources.paragraph(quote.work, quote.ref), {
+              onNone: () => [],
+              onSome: (paragraph) => {
+                const printed = plain(paragraph.text);
+                const starts = bearing.quotes
+                  .filter((each) => each.work === quote.work && each.ref === quote.ref)
+                  .flatMap((each) => {
+                    const text = plain(each.text);
+                    const at = printed.indexOf(text);
+                    return [{ at, end: at + text.length }];
+                  });
+                const clause = printed.toLowerCase().indexOf(carries);
+                const from = starts
+                  .toSorted((a, b) => b.at - a.at)
+                  .reduce((at, each) => {
+                    if (each.at < at && /^\s*\d*\s*$/.test(printed.slice(each.end, at)))
+                      return each.at;
+                    if (each.at < at && each.end > at) return each.at;
+                    return at;
+                  }, clause);
+                if (from < clause && isClauseStart(printed.slice(0, from))) return [];
+                return [
+                  `${event.id}, ${bearing.event}, ${quote.ref}: cut inside what “${carries}” hangs on`,
+                ];
+              },
+            }),
+          );
+      }),
+  );
+
+/**
+ * The passages the bearings between two events are drawn from that name a third event in their paragraph, by any name the
+ * data has for it. That a pair's texts do not name an event may be said only where this is empty.
+ */
+export const passagesNaming = (
+  events: ReadonlyArray<ToComeEvent>,
+  sources: PulledSources,
+  [first, second]: readonly [string, string],
+  third: string,
+): ReadonlyArray<string> => {
+  const names = events
+    .filter((event) => event.id === third)
+    .flatMap((event) => event.names)
+    .map((name) => ` ${wordsIn(name).join(' ')} `);
+  const quotes = events
+    .flatMap((event) => event.bearings.map((bearing) => ({ ...bearing, from: event.id })))
+    .filter(
+      (bearing) =>
+        (bearing.from === first && bearing.event === second) ||
+        (bearing.from === second && bearing.event === first),
+    )
+    .flatMap((bearing) => bearing.quotes);
+  return [
+    ...new Set(
+      quotes
+        .filter((quote) => {
+          const paragraph = Option.match(sources.paragraph(quote.work, quote.ref), {
+            onNone: () => '',
+            onSome: (found) => found.text,
+          });
+          const said = ` ${wordsIn(`${quote.text} ${paragraph}`).join(' ')} `;
+          return names.some((name) => said.includes(name));
+        })
+        .map((quote) => quote.ref),
+    ),
+  ];
+};

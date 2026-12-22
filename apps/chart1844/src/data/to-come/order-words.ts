@@ -22,6 +22,11 @@ export const orderWords: OrderWords = {
     ['as christ', [{ kind: 'together', prints: ['wfs'] }]],
     ['hence, with', [{ kind: 'together', prints: ['wfs'] }]],
     ['when that work is done', [{ kind: 'sequence', prints: ['fws'] }]],
+    [
+      'when the angel returns to heaven with the message that',
+      [{ kind: 'sequence', prints: ['wfs'] }],
+    ],
+    ['now', [{ kind: 'sequence', prints: ['fws'] }]],
     ['before', [{ kind: 'sequence', prints: ['fws', 'wsf'] }]],
     ['but as', [{ kind: 'sequence', prints: ['fws'] }]],
     ['continues until', [{ kind: 'sequence', prints: ['fws'] }]],

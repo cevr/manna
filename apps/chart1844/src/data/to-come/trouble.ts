@@ -434,7 +434,12 @@ export const jacobsTrouble: ToComeEvent = {
       note: 'Ellen White: the decree went forth to slay the saints, which caused them to cry for deliverance; this was the time of Jacob’s trouble.',
       quotes: [
         cite('ew', 'EW 36.2', EGW, 'A decree went forth to slay'),
-        cite('ew', 'EW 36.2', EGW, 'which caused them to cry day and night for deliverance.'),
+        cite(
+          'ew',
+          'EW 36.2',
+          EGW,
+          'the saints, which caused them to cry day and night for deliverance.',
+        ),
         cite('ew', 'EW 36.2', EGW, 'This was the time of Jacob’s trouble.'),
       ],
       reading: {
