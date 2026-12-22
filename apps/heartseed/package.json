@@ -15,7 +15,7 @@
     "plan": "alchemy plan alchemy.run.ts --stage prod",
     "deploy": "turbo run typecheck test --filter=@manna/heartseed && turbo run test:slow --filter=@manna/heartseed && alchemy deploy alchemy.run.ts --stage prod",
     "models:copy": "bun infra/models/copy.ts",
-    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo",
+    "typecheck": "tsc --noEmit --incremental --tsBuildInfoFile node_modules/.cache/tsc/app.tsbuildinfo && tsc --noEmit -p tsconfig.test.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/test.tsbuildinfo && tsc --noEmit -p tsconfig.infra.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/infra.tsbuildinfo && tsc --noEmit -p app-one3/state/tsconfig.json --incremental --tsBuildInfoFile node_modules/.cache/tsc/one3-state.tsbuildinfo",
     "test:matcher": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/matcher.property.test.ts",
     "test:hear": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/matcher",
     "test:voice": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./src/voice.property.test.ts ./src/voice",
@@ -223,6 +223,7 @@
     "test:handbook-build": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./scripts/handbook",
     "test:mirror": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./infra",
     "test:ledger": "bun test --no-isolate --parallel=3 --path-ignore-patterns='**/*.slow.test.*' ./tools",
+    "test:one3-store": "bun test --no-isolate --parallel=3 --preload ./src/test/setup.ts --path-ignore-patterns='**/*.slow.test.*' ./app-one3/state",
     "test:slow": "bun run typecheck && bun test --pass-with-no-tests .slow.test."
   },
   "dependencies": {
