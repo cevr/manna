@@ -297,6 +297,7 @@ export const told: ReadonlyArray<{
   { ref: 'Judges 3:9', words: 'who delivered them', by: 'Othniel', to: 'Israel' },
   { ref: 'Judges 11:33', words: 'he smote them', by: 'Jephthah', to: 'Ammon' },
   { ref: '2 Kings 23:29', words: 'he slew him', by: 'Pharaohnechoh', to: 'Josiah' },
+  { ref: '2 Kings 15:25', words: 'he killed him', by: 'Pekah', to: 'Pekahiah' },
   {
     ref: '2 Kings 10:9',
     words: 'I conspired against my master, and slew him',

@@ -399,9 +399,9 @@ ca7bb362d0e2a1c2   "according to the word spoken by Jonah" on 2 Kings 14:25 "He 
 cea6a1c1ef4899b2 reign-menahem-of-israel who: Menahem the son of Gadi gives Pul the king of Assyria a thousand talents of silver.
 cea6a1c1ef4899b2   "Menahem the son of Gadi" on 2 Kings 15:17 "In the nine and thirtieth year of Azariah king of Judah began Menahem the son of Gadi to reign over Israel, [and reigned] ten years in Samaria."; by "Menahem the son of Gadi", reign-menahem-of-israel
 cea6a1c1ef4899b2   "gives Pul the king of Assyria a thousand talents of silver" on 2 Kings 15:19 "and Menahem gave Pul a thousand talents of silver"; by "Menahem", reign-menahem-of-israel; does "gave"; to "Pul", named "Pul the king of Assyria" in 2 Kings 15:19; alike gives = gave
-88d1ba183e046255 reign-pekahiah-of-israel who: Pekahiah, the son of Menahem, is killed in Samaria by Pekah, a captain of his.
-88d1ba183e046255   "Pekahiah, the son of Menahem" on 2 Kings 15:23 "In the fiftieth year of Azariah king of Judah Pekahiah the son of Menahem began to reign over Israel in Samaria, [and reigned] two years."; by "Pekahiah the son of Menahem", reign-pekahiah-of-israel
-88d1ba183e046255   "is killed in Samaria by Pekah, a captain of his" on 2 Kings 15:25 "But Pekah the son of Remaliah, a captain of his, conspired against him, and smote him in Samaria, in the palace of the king's house, with Argob and Arieh, and with him fifty men of the Gileadites: and he killed him, and reigned in his room."; by "Pekah", reign-pekah-of-israel; does "killed"; to "him", reign-pekahiah-of-israel, named "Pekahiah the son of Menahem" in 2 Kings 15:23
+cfbe6408eff25add reign-pekahiah-of-israel who: Pekahiah, the son of Menahem, is killed in Samaria by Pekah, a captain of his.
+cfbe6408eff25add   "Pekahiah, the son of Menahem" on 2 Kings 15:23 "In the fiftieth year of Azariah king of Judah Pekahiah the son of Menahem began to reign over Israel in Samaria, [and reigned] two years."; by "Pekahiah the son of Menahem", reign-pekahiah-of-israel
+cfbe6408eff25add   "is killed in Samaria by Pekah, a captain of his" on 2 Kings 15:25 "But Pekah the son of Remaliah, a captain of his, conspired against him, and smote him in Samaria, in the palace of the king's house, with Argob and Arieh, and with him fifty men of the Gileadites: and he killed him, and reigned in his room."; by "he", reign-pekah-of-israel, named "Pekah the son of Remaliah" in 2 Kings 15:25; does "killed"; to "him", reign-pekahiah-of-israel, named "Pekahiah the son of Menahem" in 2 Kings 15:23
 6b9db0e440e36e55 reign-pekah-of-israel who: In the days of Pekah the son of Remaliah the king of Assyria carries Galilee and all the land of Naphtali captive.
 6b9db0e440e36e55   "In the days of Pekah the son of Remaliah the king of Assyria carries Galilee and all the land of Naphtali captive" on 2 Kings 15:29 "In the days of Pekah king of Israel came Tiglathpileser king of Assyria, and took Ijon, and Abelbethmaachah, and Janoah, and Kedesh, and Hazor, and Gilead, and Galilee, all the land of Naphtali, and carried them captive to Assyria."; by "Tiglathpileser king of Assyria"; does "carried"; to "them", named "Galilee, all the land of Naphtali" in 2 Kings 15:29; beside "of Pekah", reign-pekah-of-israel; alike carries = carried
 d102916280146215 reign-hoshea-of-israel who: Hoshea the son of Elah is bound in prison by the king of Assyria, who in his ninth year takes Samaria and carries Israel away.
@@ -1633,12 +1633,13 @@ who is called Christ | who is called Christ
 ### one "he" to another
 
 ```text
-12c89b3559bb6088
+eb92d8394162ff2d
 1 Kings 20:13 | I will deliver it | by the LORD | to multitude
 2 Kings 22:14 | they communed with her | by the king sent | to Huldah
 Judges 3:9 | who delivered them | by Othniel | to Israel
 Judges 11:33 | he smote them | by Jephthah | to Ammon
 2 Kings 23:29 | he slew him | by Pharaohnechoh | to Josiah
+2 Kings 15:25 | he killed him | by Pekah | to Pekahiah
 2 Kings 10:9 | I conspired against my master, and slew him | by Jehu | to Jehoram
 ```
 

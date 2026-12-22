@@ -200,6 +200,9 @@ describe('the grounds of the printed sentences', () => {
     expect(problemsOf(amaziah, swap('the LORD is not with', 'the LORD is with'))).toContainEqual(
       expect.stringContaining('leaves out a "not"'),
     );
+    expect(
+      problemsOf('reign-pekahiah-of-israel who', swap('"words":"he"', '"words":"Pekah"')),
+    ).toContainEqual(expect.stringContaining('"he" is nearer to "killed" than "Pekah"'));
     expect(problemsOf(jonah, swap('He restored the coast', 'restored the coast'))).toContainEqual(
       expect.stringContaining('is not whole clauses of the verse'),
     );

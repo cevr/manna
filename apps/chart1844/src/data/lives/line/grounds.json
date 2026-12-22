@@ -3908,7 +3908,12 @@
         "says": "is killed in Samaria by Pekah, a captain of his",
         "ref": "2 Kings 15:25",
         "words": "But Pekah the son of Remaliah, a captain of his, conspired against him, and smote him in Samaria, in the palace of the king's house, with Argob and Arieh, and with him fifty men of the Gileadites: and he killed him, and reigned in his room.",
-        "by": { "says": "Pekah", "words": "Pekah", "who": "reign-pekah-of-israel" },
+        "by": {
+          "says": "Pekah",
+          "words": "he",
+          "who": "reign-pekah-of-israel",
+          "known": { "ref": "2 Kings 15:25", "words": "Pekah the son of Remaliah" }
+        },
         "does": { "says": "is killed", "words": "killed" },
         "to": {
           "says": "",
@@ -3918,7 +3923,7 @@
         }
       }
     ],
-    "digest": "88d1ba183e046255"
+    "digest": "cfbe6408eff25add"
   },
   {
     "of": "reign-pekah-of-israel who",

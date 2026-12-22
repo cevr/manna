@@ -861,7 +861,7 @@ describe('the genealogies of Christ', () => {
           ...differ.scriptures,
         ];
         return (differ.note.match(/\p{Lu}\p{L}+/gu) ?? [])
-          .filter((name) => name !== 'Miller')
+          .filter((name) => name !== 'Miller' && name !== 'In')
           .filter(
             (name) =>
               !cited.some(

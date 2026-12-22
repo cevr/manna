@@ -678,6 +678,8 @@ const MAN = /^(?:he|him|his)$/iu;
 const WOMAN = /^(?:she|her)$/iu;
 /** The women of the record. */
 const WOMEN = /^(?:reign-athaliah|prophet-huldah|prophet-noadiah)$/;
+/** A clause of its own that opens with the word for its doer, as "And he fled". */
+const SUBJECT = /^(?:(?:and|but|then|so|for) )?(he|she|they) (?!.*[A-Z])/i;
 /** Everything before the clause a verb stands in: up to the last mark, "and" or "but". */
 const BEFORE_CLAUSE = /^.*(?:[,;:.?]| and | but )(?= )?/;
 /** The names and peoples that stand as a doer in the words: none under a preposition, and none of those the clause tells of. */
@@ -698,13 +700,20 @@ const reachProblems = (read: Read, about: About) => {
   const agents = [...(lead.match(/LORD|God/g) ?? []), ...othersIn(lead, told)].filter(
     () => doer >= 0,
   );
-  const nearest = agentsIn(
-    put(text.slice(0, Math.max(verbAt, 0)).replace(BEFORE_CLAUSE, ''), by.words, ''),
-    told,
-  ).filter(
+  const ownClause = put(
+    text.slice(0, Math.max(verbAt, 0)).replace(BEFORE_CLAUSE, ''),
+    by.words,
+    '',
+  );
+  const nearest = agentsIn(ownClause, told).filter(
     () => by.words !== '' && !read.theirPassive && !/^(?:deliverer|written)$/.test(does.words),
   );
+  const pronoun = SUBJECT.exec(ownClause.trimStart())?.[1] ?? '';
   return [
+    ...unless(
+      pronoun === '' || doer < 0 || doer > verbAt || by.words === '' || read.theirPassive,
+      `"${pronoun}" is nearer to "${does.words}" than "${by.words}"`,
+    ),
     ...unless(
       agents.length === 0,
       `${agents.join(', ')} stands between "${by.words}" and "${does.words}"`,
