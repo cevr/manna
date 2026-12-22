@@ -21,6 +21,7 @@ import { leavesOut, isWholeClause, type Grounded } from './line/grounds.ts';
 import { undated } from './line/undated.ts';
 import * as lists from './line/words.ts';
 import { numbersIn } from './figures.ts';
+import { once } from './line/namesakes.ts';
 import { lives } from './lives.ts';
 import { cuts, speakers } from './quoted.ts';
 import type { PrintedRecord } from './records.ts';
@@ -370,8 +371,9 @@ const isAge = (named: string, age: number): boolean => {
   const [life = '', year = ''] = named.split(' in ');
   return axisOf(`${life}.born + ${age}`) === yearNamed(year);
 };
+const numbersOf = once(numbersIn);
 const prints = (text: string, value: number, ordinal: boolean): boolean =>
-  numbersIn(text).some((figure) => figure.value === value && figure.ordinal === ordinal);
+  numbersOf(text).some((figure) => figure.value === value && figure.ordinal === ordinal);
 
 /** Miller's table is figures in rows, with no clauses to keep whole. */
 const IN_ROWS = /^(?:MWV1 3[6-9]|1850 c50-[\w-]+)$/;
@@ -452,10 +454,10 @@ const unnumbered = ({ says, rests }: ReadNote['parts'][number]): ReadonlyArray<s
     if (on === 'nth' || on === 'age') return Number(words) === value;
     if (on === 'own') return isOrder || rests.every((each) => each.on === on);
     if (on === 'verse' || on === 'quote')
-      return numbersIn(words).some((each) => each.value === value);
+      return numbersOf(words).some((each) => each.value === value);
     return on === 'outside';
   };
-  return numbersIn(says)
+  return numbersOf(says)
     .filter(({ ordinal, value }) => ordinal && !rests.some((rest) => numbers(rest, value)))
     .map(({ text }) => `"${says}": "${text}" is numbered by nothing it rests on`);
 };
@@ -463,9 +465,9 @@ const REFERENCES = /(?:\d )?[A-Z][a-z]+ \d+:\d+(?:[-, ]+(?:and )?\d+)*/g;
 /** A number a part prints on our own word, or as so many more or fewer, that no figure, verse, quotation or `count` it rests on has. */
 const uncounted = ({ says, rests }: ReadNote['parts'][number]): ReadonlyArray<string> => {
   const has = (value: number, among: ReadonlyArray<Rest>) =>
-    among.some(({ words }) => numbersIn(words).some((each) => each.value === value));
+    among.some(({ words }) => numbersOf(words).some((each) => each.value === value));
   const ours = rests.some(({ on }) => on === 'own');
-  const counted = numbersIn(says.replace(REFERENCES, ''))
+  const counted = numbersOf(says.replace(REFERENCES, ''))
     .filter(({ value, ordinal }) => ours && !ordinal && value > 1)
     .filter(
       ({ value }) =>
@@ -474,7 +476,7 @@ const uncounted = ({ says, rests }: ReadNote['parts'][number]): ReadonlyArray<st
           rests.filter(({ on }) => on !== 'own'),
         ),
     );
-  const differing = numbersIn(/[\w-]+(?= (?:more|fewer) than)/.exec(says)?.[0] ?? '').filter(
+  const differing = numbersOf(/[\w-]+(?= (?:more|fewer) than)/.exec(says)?.[0] ?? '').filter(
     ({ value }) =>
       !has(
         value,
@@ -487,7 +489,7 @@ const uncounted = ({ says, rests }: ReadNote['parts'][number]): ReadonlyArray<st
 };
 /** The length of a person's rule that a verse it rests on does not print. */
 const unlike = (kind: string, { says, rests }: ReadNote['parts'][number]): ReadonlyArray<string> =>
-  numbersIn(says)
+  numbersOf(says)
     .filter(() => kind === 'person length')
     .flatMap(({ value, text }) =>
       rests

@@ -53,7 +53,7 @@ const table = (head: ReadonlyArray<string>, rows: ReadonlyArray<ReadonlyArray<st
 /**
  * The six tables as they are printed, by the name of the file each is written to: every life, row, event, landmark, reign and
  * name with its year where it has one, its verse and its source. It prints the records it is handed and its own fixed words,
- * and reads nothing else, so `pages.test.ts` can trace each printed string to its field.
+ * and reads nothing else, so `lives.test.ts` can trace each printed string to its field.
  */
 export const pagesOf = ({
   lives,
