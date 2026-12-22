@@ -63,6 +63,15 @@ the simulator drive writes (`tools/ios-steps/one3-hy-offline.ts`,
 serves the recordings from the Mac and stops the server to take the
 network away.
 
+The simulator drive is `tools/ios-pilot.ts` with its steps in
+`tools/ios-steps`. A step touches the simulator only through the pilot's
+`drive`, or `driveWhile` to read the screen while a finger holds: both
+wait out a busy runner, and throw on a touch the driver refuses or one off
+the screen (`tools/ios-touch.ts`), which the driver answers `Tapped`.
+`infra/ios-drive.test.ts` (test:infra) fails when a step spawns the driver
+itself. The pilot installs the app afresh and resets the display settings
+before each step, so a step runs alone or after any other.
+
 ## The reader
 
 One screen and a stack: the home screen lists all 695 hymns, number and
