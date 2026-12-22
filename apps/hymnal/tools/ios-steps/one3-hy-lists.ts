@@ -8,7 +8,7 @@
  * Recent shelf and the Recent screen with their stack titles and back
  * labels, Recent written as a hymn opens, a favourite's star, the pinned
  * topic and the pinned tab row read from the screen (Vision's text
- * recognition, `ocr.swift` below), a group's heading, the pinch and
+ * recognition, `tools/ios-words.ts`), a group's heading, the pinch and
  * `Done` in and out of `All at once` and a tile's pick, the number rail's
  * drag and bubble, the list's place kept across a push and a search, the
  * hymn's title in the header as the push starts, and the list's end clear
@@ -20,6 +20,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../../src/theme';
+import { wordReader } from '../ios-words';
 import { drifted, onTitle } from './press';
 
 type Node = {
@@ -43,25 +44,6 @@ export interface ListsSim {
 const app = 'im.cvr.hymnal.one3';
 const hymnal = new URL('../..', import.meta.url).pathname;
 
-/** Vision's text recognition over a screenshot: each line found, its box in the image's pixels; on the CPU, since the Neural Engine's model fails to load under load (e5rt). */
-const ocrSource = `import Foundation
-import Vision
-import AppKit
-let url = URL(fileURLWithPath: CommandLine.arguments[1])
-guard let image = NSImage(contentsOf: url), let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else { exit(2) }
-let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-request.usesLanguageCorrection = false
-request.usesCPUOnly = true
-try VNImageRequestHandler(cgImage: cg).perform([request])
-let h = Double(cg.height), w = Double(cg.width)
-for o in request.results ?? [] {
-  guard let t = o.topCandidates(1).first else { continue }
-  let b = o.boundingBox
-  print("\\(Int(b.minX * w)) \\(Int((1 - b.maxY) * h)) \\(Int(b.width * w)) \\(Int(b.height * h))\\t\\(t.string)")
-}
-`;
-
 type Line = { x: number; y: number; w: number; h: number; text: string };
 
 /** The generated hymnal's hymns, each with its number, title and topic. */
@@ -73,8 +55,7 @@ const loadHymnal = (): Promise<{
 async function kitOf({ udid, drive, report, shots }: ListsSim) {
   const sections = (await loadHymnal()).default;
   const topicOf = (n: number) => sections.find((h) => h.number === n)?.topic ?? '';
-  await Bun.write(`${shots}/ocr.swift`, ocrSource);
-  await $`xcrun swiftc -O ${shots}/ocr.swift -o ${shots}/ocr`.quiet();
+  const words = await wordReader(shots);
 
   const raw = async (): Promise<Array<Node>> =>
     (await drive(['snapshot', '--raw']))
@@ -86,17 +67,9 @@ async function kitOf({ udid, drive, report, shots }: ListsSim) {
     await $`xcrun simctl io ${udid} screenshot ${png}`.quiet();
     return png;
   };
-  /** Vision's lines for `png`; Vision's model now and then fails to load, so a failed read is tried again, three times at most. */
-  const ocr = async (png: string) => {
-    for (let tries = 1; ; tries++) {
-      const run = await $`${shots}/ocr ${png}`.nothrow().quiet();
-      if (run.exitCode === 0 || tries === 3) return run.stdout;
-      await Bun.sleep(1000);
-    }
-  };
   /** The lines Vision reads between `top` and `bottom` points down the screen (3 pixels a point). */
   const read = async (png: string, top: number, bottom: number): Promise<Array<Line>> =>
-    (await ocr(png))
+    (await words(png))
       .toString()
       .trim()
       .split('\n')
@@ -1028,7 +1001,6 @@ async function lateTopic(kit: Kit) {
   await kit.tap('Done');
   await Bun.sleep(900);
   await store({ 'lists.favourites': '[]', 'lists.recent': '[]', 'home.tab': '"Sections"' });
-  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
 }
 
 async function zoom(kit: Kit) {
@@ -1230,7 +1202,7 @@ async function reducedMotion(kit: Kit) {
   const rest = all.find((n) => n.label === 'Sections' && n.type === 'Button')?.rect;
   const seen: Array<Line | undefined> = [];
   for (const f of rowFrames)
-    seen.push((await read(f, 100, 240)).find((l) => l.text.startsWith('Sections')));
+    seen.push((await read(f, 60, 240)).find((l) => l.text.startsWith('Sections')));
   const at = seen.filter((l) => l !== undefined).map((l) => Math.round(l.y));
   report(
     'lists: with Reduce Motion the pinned tab row fades in where it rests, never sliding',
@@ -1243,34 +1215,33 @@ async function reducedMotion(kit: Kit) {
   }
   all = await raw();
   const list = all.find((n) => n.type === 'ScrollView' && (n.rect?.height ?? 0) > 400)?.rect;
+  /** All at once opened, rested, and closed by `Done` in one film: the recorder writes a frame only as the screen changes, so a film that ended with the open would hold no frame at rest. */
   const tileFrames = await recorded('reduced-tiles', async () => {
     await drive(['gesture', 'pinch', '0.5', '200', String(Math.round((list?.y ?? 300) + 300))]);
     await Bun.sleep(1200);
+    await kit.tap('Done');
+    await Bun.sleep(900);
   });
-  /** The heading in each frame: a zoom moves its start and grows it, a fade does neither (a faint frame may read it shorter). */
-  const heading: Array<Line | undefined> = [];
+  /** A tile's name in each frame, read where the home list under it is bare, so no word behind it joins it as it fades: a zoom moves its start and grows it, a fade does neither. */
+  const tile: Array<Line> = [];
   for (const f of tileFrames)
-    heading.push((await read(f, 40, 200)).find((l) => l.text.startsWith('Sections,')));
-  const headingLines = heading.filter((l) => l !== undefined);
+    tile.push(...(await read(f, 100, 300)).filter((l) => l.text === 'Morning Worship'));
   const spread = (v: Array<number>) => Math.max(...v) - Math.min(...v);
-  const sizes = heading
-    .filter((l) => l !== undefined)
-    .map((l) => `${Math.round(l.x)}:${Math.round(l.h)}`);
   report(
     'lists: with Reduce Motion All at once fades in at its size, never zooming',
-    sizes.length > 0 &&
-      spread(headingLines.map((l) => l.x)) <= 2 &&
-      Math.max(...headingLines.map((l) => l.h)) - (headingLines.at(-1)?.h ?? 0) <= 3,
-    `${tileFrames.length} frames, heading x:height across them=${[...new Set(sizes)].join(',')}`,
+    tile.length > 0 &&
+      spread(tile.map((l) => l.x)) <= 2 &&
+      spread(tile.map((l) => l.y)) <= 2 &&
+      spread(tile.map((l) => l.h)) <= 3,
+    `${tileFrames.length} frames, Morning Worship in ${tile.length}, x:y:height across them=${[...new Set(tile.map((l) => [l.x, l.y, l.h].map(Math.round).join(':')))].join(',')}`,
   );
-  await kit.tap('Done');
-  await Bun.sleep(900);
   await motion(false);
 }
 
 async function textSize(kit: Kit) {
   const { udid, report, raw, find, store, open } = kit;
   let all: Array<Node> = [];
+  await $`xcrun simctl ui ${udid} content_size accessibility-extra-extra-extra-large`.quiet();
   await open();
   all = await raw();
   const bigRow = find(all, '1, Praise to the Lord')?.rect;

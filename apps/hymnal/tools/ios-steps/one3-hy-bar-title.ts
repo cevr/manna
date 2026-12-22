@@ -19,6 +19,7 @@
 import { $ } from 'bun';
 
 import { theme } from '../../src/theme';
+import { wordReader } from '../ios-words';
 import type { IosDrive } from './one3-hy-player';
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -27,25 +28,6 @@ type Rgb = readonly [number, number, number];
 type Line = { x: number; y: number; w: number; h: number; text: string };
 
 const shots = Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`;
-
-/** Vision's text recognition over a screenshot: each line found, its box in the image's pixels; on the CPU, as `one3-hy-lists.ts` reads it. */
-const ocrSource = `import Foundation
-import Vision
-import AppKit
-let url = URL(fileURLWithPath: CommandLine.arguments[1])
-guard let image = NSImage(contentsOf: url), let cg = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else { exit(2) }
-let request = VNRecognizeTextRequest()
-request.recognitionLevel = .accurate
-request.usesLanguageCorrection = false
-request.usesCPUOnly = true
-try VNImageRequestHandler(cgImage: cg).perform([request])
-let h = Double(cg.height), w = Double(cg.width)
-for o in request.results ?? [] {
-  guard let t = o.topCandidates(1).first else { continue }
-  let b = o.boundingBox
-  print("\\(Int(b.minX * w)) \\(Int((1 - b.maxY) * h)) \\(Int(b.width * w)) \\(Int(b.height * h))\\t\\(t.string)")
-}
-`;
 
 /** The playing hymns, each with its title, and the page a swipe left turns to. */
 const PLAYING = [
@@ -100,8 +82,7 @@ const endsCut = (lines: Line[], title: string) =>
 export async function barTitleChecks(d: IosDrive) {
   const { udid, drive, report, open } = d;
   await $`mkdir -p ${shots}`.quiet();
-  await Bun.write(`${shots}/bar-ocr.swift`, ocrSource);
-  await $`xcrun swiftc -O ${shots}/bar-ocr.swift -o ${shots}/bar-ocr`.quiet();
+  const words = await wordReader(shots);
   const all = async (): Promise<Node[]> =>
     (await drive(['snapshot', '--raw']))
       .split('\n')
@@ -117,16 +98,10 @@ export async function barTitleChecks(d: IosDrive) {
     }
     return all();
   };
-  /** Vision's lines over `png` inside `band` (points), its pixels `scale` a point; a failed read is tried again, three times at most. */
-  const read = async (png: string, band: Rect, scale: number): Promise<Line[]> => {
-    let out = '';
-    for (let tries = 1; tries <= 3; tries++) {
-      const run = await $`${shots}/bar-ocr ${png}`.nothrow().quiet();
-      out = run.stdout.toString();
-      if (run.exitCode === 0) break;
-      await Bun.sleep(1000);
-    }
-    return out
+  /** Vision's lines over `png` inside `band` (points), its pixels `scale` a point. */
+  const read = async (png: string, band: Rect, scale: number): Promise<Line[]> =>
+    (await words(png))
+      .toString()
       .trim()
       .split('\n')
       .filter(Boolean)
@@ -136,7 +111,6 @@ export async function barTitleChecks(d: IosDrive) {
         return { x: x / scale, y: y / scale, w: w / scale, h: h / scale, text };
       })
       .filter((l) => l.y + l.h / 2 >= band.y && l.y + l.h / 2 <= band.y + band.height);
-  };
   let silenced = false;
   /** Hymn `n` opened by its link from a fresh home. */
   const page = async (n: number) => {
