@@ -15,7 +15,7 @@ import {
   type Entry,
   type Reckoning,
 } from './records.ts';
-import { paragraphUrl, sourceParagraph } from './sources-browser.ts';
+import { Source } from './source.tsx';
 import { DEPTHS } from './url.ts';
 
 const DEPTH_NAME: Record<Depth, string> = {
@@ -387,30 +387,7 @@ export const Reader = (props: {
         </Show>
         <Show when={reaches(props.depth(), 'source')}>
           <section class="sources" aria-label="The source paragraphs">
-            <For each={entry().cited}>
-              {(cited) => (
-                <Show when={Option.getOrUndefined(sourceParagraph(cited.work, cited.ref))}>
-                  {(paragraph) => (
-                    <article class="source">
-                      <header>
-                        <span class="ref">{cited.ref}</span>
-                        <span class="work">
-                          {Option.match(workOf(cited.work), {
-                            onNone: () => cited.work,
-                            onSome: (work) =>
-                              `${work.title}, ${work.author}${Option.match(Option.fromUndefinedOr(work.year), { onNone: () => '', onSome: (year) => `, ${String(year)}` })}`,
-                          })}
-                        </span>
-                      </header>
-                      <p>{paragraph().text}</p>
-                      <a href={paragraphUrl(paragraph())} target="_blank" rel="noreferrer">
-                        Read it on egwwritings.org
-                      </a>
-                    </article>
-                  )}
-                </Show>
-              )}
-            </For>
+            <For each={entry().cited}>{(cited) => <Source entry={entry()} cited={cited} />}</For>
           </section>
         </Show>
       </div>

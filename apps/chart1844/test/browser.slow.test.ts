@@ -12,7 +12,9 @@
  * on the story, scrolled chapter by chapter to the events to come, each chapter its own link, its
  * words never on the chart's names, its proofs a tap away, to the chart and back to the same
  * chapter; a link to a view opens the whole span with every line a target; the wheel and the keys travel time forward and back;
- * past the rule the events to come stand as an order with no years. It needs `bun run build` first, and
+ * past the rule the events to come stand as an order with no years. A source's paragraph is fetched
+ * with its work when first shown and once only; its quotation stands meanwhile, and one that does
+ * not arrive says so and comes on another try. It needs `bun run build` first, and
  * Playwright's Chromium.
  */
 
@@ -22,12 +24,13 @@ import { Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
-import { entries } from '../src/page/records.ts';
+import { entries, entryById, quotesFrom } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
 import { story, toCome, works } from '../src/data/index.ts';
 import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
+import { paragraphNamed, paragraphsOf } from '../src/sources.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
 const VIEWS = ['scroll', 'plumb', 'chart'] as const;
@@ -1994,4 +1997,116 @@ describe.each([
       await context.close();
     },
   );
+});
+
+/** A work two records cite, each with a paragraph of its own, and what the page should show of the first. */
+const SHARED = { work: 'trmc', first: '2300-snow', second: '6000-snow' } as const;
+const first = Option.getOrThrow(entryById(SHARED.first));
+const cited = Option.getOrThrow(
+  Option.fromUndefinedOr(
+    first.cited.find((each) => each.work === SHARED.work && quotesFrom(first, each).length > 0),
+  ),
+);
+const quoted = quotesFrom(first, cited).map((quote) => quote.text);
+
+/** The paragraph a refcode names in the committed source file. */
+const committed = async (ref: string) =>
+  Option.getOrThrow(
+    paragraphNamed(
+      paragraphsOf(
+        await Bun.file(`${import.meta.dir}/../sources/corpus/${SHARED.work}.txt`).text(),
+      ),
+      ref,
+    ),
+  ).text.replace(/\s+/g, ' ');
+
+/** A record's source paragraph on the page, by its refcode. */
+const sourceOn = (page: Page, ref: string) =>
+  page.locator('.reader .source').filter({ has: page.locator(`.ref:text-is("${ref}")`) });
+
+describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
+  const arrive = async () => {
+    const context = await browser.newContext({
+      viewport: size,
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const name = new URL(request.url()).pathname.split('/').at(-1) ?? '';
+      if (name.endsWith('.txt')) asked.push(name);
+    });
+    return {
+      context,
+      page,
+      asked,
+      ofWork: () => asked.filter((n) => n.startsWith(`${SHARED.work}-`)),
+    };
+  };
+  const address = (depth: string) =>
+    `${server.url.href}?view=scroll&draw=2d&at=${SHARED.first}&depth=${depth}`;
+
+  test('is fetched when first shown, its quotation standing meanwhile, and its work only once', async () => {
+    const { context, page, asked, ofWork } = await arrive();
+    const gate = Promise.withResolvers<void>();
+    await page.route(`**/${SHARED.work}-*.txt`, async (route) => {
+      await gate.promise;
+      await route.continue();
+    });
+    await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    expect(asked).toEqual([]);
+
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    const source = sourceOn(page, cited.ref);
+    await source.and(page.locator('[data-state=loading]')).waitFor();
+    expect(await source.locator('blockquote').allTextContents()).toEqual(quoted);
+    expect(await source.locator('.source-note').textContent()).toContain('Fetching');
+
+    gate.resolve();
+    await source.and(page.locator('[data-state=loaded]')).waitFor();
+    expect((await source.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(
+      await committed(cited.ref),
+    );
+    expect(ofWork().length).toBe(1);
+
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, SHARED.second, 'tap');
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    const others = Option.getOrThrow(entryById(SHARED.second)).cited.filter(
+      (each) => each.work === SHARED.work && !first.cited.some((own) => own.ref === each.ref),
+    );
+    expect(others.length).toBeGreaterThan(0);
+    for (const other of others) {
+      const next = sourceOn(page, other.ref);
+      await next.and(page.locator('[data-state=loaded]')).waitFor();
+      expect((await next.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(
+        await committed(other.ref),
+      );
+    }
+    expect(ofWork().length).toBe(1);
+    await context.close();
+  });
+
+  test('that does not arrive says so beside its quotation, and comes on another try', async () => {
+    const { context, page, ofWork } = await arrive();
+    await page.route(`**/${SHARED.work}-*.txt`, (route) => route.abort());
+    await page.goto(address('source'));
+    const source = sourceOn(page, cited.ref);
+    await source.and(page.locator('[data-state=failed]')).waitFor();
+    expect(await source.locator('blockquote').allTextContents()).toEqual(quoted);
+    expect(await source.getByRole('status').textContent()).toContain('did not load');
+    expect(ofWork().length).toBe(1);
+
+    await page.unroute(`**/${SHARED.work}-*.txt`);
+    await source.getByRole('button', { name: 'Try again' }).tap();
+    await source.and(page.locator('[data-state=loaded]')).waitFor();
+    expect((await source.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(
+      await committed(cited.ref),
+    );
+    expect(await source.evaluate((node) => document.activeElement === node)).toBe(true);
+    expect(ofWork().length).toBe(2);
+    await context.close();
+  });
 });

@@ -44,6 +44,8 @@ The story is held to the same law, and more:
 
 Corpus texts keep their OCR errors (Miller's "take 457 form 2300" is in the source). Only clean clauses are quoted.
 
+The page carries no source text. The build writes each `sources/corpus/<work>.txt` as a file of its own, and the page fetches a work's file when one of its paragraphs is first shown, then keeps it (`src/page/sources-browser.ts`). Until it arrives the record's own quotation stands in the paragraph's place, and one that does not arrive says so and offers another try (`src/page/source.tsx`). `test/built.slow.test.ts` holds the entry script under 245,000 bytes gzipped and free of any source text: it weighed 232,425 with the sources out on 21 December 2026 (`Bun.gzipSync`, level 6, of the built script), and the limit is that plus 5%. A record set that would pass it is loaded on demand, as the sources are.
+
 `sources/UNFOUND.md` lists what was looked for and not found. Nothing in it is stated as fact in the data.
 
 ## The page

@@ -129,6 +129,18 @@ const citedOf = (
   );
 };
 
+/** The quotations a record makes from one source paragraph, once each, in the order the record gives them. */
+export const quotesFrom = (entry: Entry, cited: Cited): ReadonlyArray<Quote> => {
+  const all = [
+    ...entry.quotes,
+    ...entry.bearings.flatMap((bearing) => bearing.quotes),
+    ...entry.findings.flatMap((finding) => [...finding.for, ...finding.against, ...finding.beside]),
+  ].filter((quote) => quote.work === cited.work && quote.ref === cited.ref);
+  return all.filter(
+    (quote, index) => all.findIndex((other) => other.text === quote.text) === index,
+  );
+};
+
 const fromPeriod = (period: Period): Entry => {
   const printed: Printed = {
     by: period.firstPrinted.by,
