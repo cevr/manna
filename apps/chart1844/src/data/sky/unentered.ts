@@ -219,19 +219,19 @@ export const unentered: ReadonlyArray<Unentered> = [
     why: 'The 490 is the length of the seventy weeks, and it gives neither the seventh nor the twentieth of Artaxerxes a year.',
   },
   {
-    work: 'review-1865',
+    work: 'review-1865-spring',
     ref: 'ARSH May 2,  1865, page 170.30',
     to: ['canon-year-seven-and-457'],
     why: 'It prints the Herald’s words on the canon and 457 again, already held as the claim from an earlier print.',
   },
   {
-    work: 'review-1865',
+    work: 'review-1865-spring',
     ref: 'ARSH May 2,  1865, page 170.30',
     to: ['canon-year-seven-on-december-16', 'canon-year-seven-on-december-16-of-458'],
     why: 'It repeats the claim’s own year for the seventh of Artaxerxes, B. C. 457, and names no day and no other year.',
   },
   {
-    work: 'review-1865',
+    work: 'review-1865-spring',
     ref: 'ARSH May 2,  1865, page 170.30',
     to: ['seventh-year-autumn-457-or-458'],
     why: 'Its 457 is the year of the seventh by the canon; it says nothing of the Jewish year.',
@@ -2248,7 +2248,7 @@ export const unentered: ReadonlyArray<Unentered> = [
     why: 'It is Hales’s list of eclipses, and dates no year of Artaxerxes.',
   },
   {
-    work: 'review-1865',
+    work: 'review-1865-spring',
     ref: 'ARSH May 2,  1865, page 170.31',
     to: ['nabopolassar-on-21-april', 'cambyses-on-17-july'],
     why: 'Its eclipse is the eclipse of the sun when Cyrus took Larissa, and not the one asked about.',

@@ -1879,19 +1879,19 @@ export const claims: ReadonlyArray<Claim> = [
     authorities: ['Ptolemy'],
     quotes: [
       cite(
-        'review-1865',
+        'review-1865-spring',
         'ARSH May 2,  1865, page 170.31',
         'William C. Gage',
         'the canon is not absolutely dependent on every one of these eclipses for its accuracy, but their concurrent agreement is considered as powerful evidence in its favor',
       ),
       cite(
-        'review-1865',
+        'review-1865-spring',
         'ARSH May 2,  1865, page 170.31',
         'William C. Gage',
         'if one or two of these eclipses be considered doubtful, or not clearly established, it would not necessarily follow that the canon is destroyed.',
       ),
       cite(
-        'review-1865',
+        'review-1865-spring',
         'ARSH May 2,  1865, page 170.31',
         'William C. Gage',
         'he would frankly acknowledge that Ptolemy’s canon was correct.',

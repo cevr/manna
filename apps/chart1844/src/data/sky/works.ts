@@ -96,7 +96,7 @@ export const skyWorks: ReadonlyArray<Work> = [
     yearBasis: 'The issue quoted is dated May 5, 1863.',
   },
   {
-    id: 'review-1865',
+    id: 'review-1865-spring',
     code: 'ARSH',
     bookId: 1678,
     title: 'The Advent Review, and Sabbath Herald, vol. 25',

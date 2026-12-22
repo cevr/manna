@@ -1,18 +1,23 @@
 import type { ToComeEvent } from '../../schema.ts';
 import { cite, EGW } from '../cite.ts';
 import { ANDREWS, SMITH } from './names.ts';
+import { MOUNT_OF_OLIVES } from './places.ts';
 
 /** Satan confined to the desolate earth with no one to deceive. */
 export const satanBound: ToComeEvent = {
   id: 'satan-bound',
   title: 'Satan bound a thousand years',
   order: 21,
-  bearings: [
+  names: [
+    'the home of Satan with his evil angels',
+    'he is bound',
+    'deprived of his power',
+    'Satan is passing his thousand years',
+  ],
+  lines: [
     {
-      relation: 'after',
-      event: 'earth-desolate',
-      by: EGW,
-      note: 'Ellen White: the earth, emptied, is Satan’s home for the thousand years; that is how he is bound.',
+      line: 'satan',
+      note: 'Ellen White: the empty earth is the home of Satan with his evil angels.',
       quotes: [
         cite(
           'gc88',
@@ -21,6 +26,27 @@ export const satanBound: ToComeEvent = {
           'Here is to be the home of Satan with his evil angels for a thousand years.',
         ),
       ],
+    },
+  ],
+  bearings: [
+    {
+      relation: 'after',
+      event: 'earth-desolate',
+      by: EGW,
+      note: 'Ellen White: he is bound in this sense, that none remain on whom he can exercise his power.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 659.1',
+          EGW,
+          'It is in this sense that he is bound; there are none remaining, upon whom he can exercise his power.',
+        ),
+      ],
+      reading: {
+        first: 'there are none remaining',
+        carries: 'in this sense',
+        second: 'he is bound',
+      },
     },
   ],
   scriptures: [{ ref: 'Revelation 20:2', text: 'and bound him a thousand years' }],
@@ -48,6 +74,41 @@ export const millennialJudgment: ToComeEvent = {
   id: 'millennial-judgment',
   title: 'The saints judge the wicked during the thousand years',
   order: 22,
+  names: [
+    'evil angels are judged',
+    'sit in judgment upon the wicked',
+    'the examination of the cases of all wicked men',
+    'the saints are with Christ in heaven',
+    'the judgment written',
+    'This work being accomplished',
+    'that work of judgment',
+  ],
+  lines: [
+    {
+      line: 'heaven',
+      note: 'Smith: the saints are with Christ in heaven during the thousand years.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'the saints are with Christ in heaven during the thousand years while the earth lies desolate',
+        ),
+      ],
+    },
+    {
+      line: 'church',
+      note: 'Ellen White: Satan and evil angels are judged by Christ and his people.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 661.1',
+          EGW,
+          'Satan also and evil angels are judged by Christ and his people.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -59,9 +120,20 @@ export const millennialJudgment: ToComeEvent = {
           'jeo',
           'JEO 7.1',
           ANDREWS,
+          'They are to take part in the examination of the cases of all wicked men and fallen angels.',
+        ),
+        cite(
+          'jeo',
+          'JEO 7.1',
+          ANDREWS,
           'But this is not to be till they have been changed to immortality, and exalted to thrones of glory.',
         ),
       ],
+      reading: {
+        first: 'they have been changed to immortality',
+        carries: 'not to be till',
+        second: 'the examination of the cases of all wicked men',
+      },
     },
     {
       relation: 'after',
@@ -76,6 +148,55 @@ export const millennialJudgment: ToComeEvent = {
           'the judgment must pass upon the righteous before they can sit in judgment upon the wicked.',
         ),
       ],
+      reading: {
+        first: 'the judgment must pass upon the righteous',
+        carries: 'before',
+        second: 'sit in judgment upon the wicked',
+      },
+    },
+    {
+      relation: 'during',
+      event: 'earth-desolate',
+      by: SMITH,
+      note: 'Smith: the saints are with Christ in heaven during the thousand years while the earth lies desolate.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'the saints are with Christ in heaven during the thousand years while the earth lies desolate',
+        ),
+      ],
+      reading: {
+        first: 'the saints are with Christ in heaven',
+        carries: 'during the thousand years while',
+        second: 'the earth lies desolate',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'satan-bound',
+      by: SMITH,
+      note: 'Smith: while Satan passes his thousand years bound upon the desolate earth, the saints accomplish that work of judgment.',
+      quotes: [
+        cite(
+          'sttd',
+          'STTHD 320.2',
+          SMITH,
+          'While Satan is passing his thousand years upon this desolate earth, bound',
+        ),
+        cite(
+          'sttd',
+          'STTHD 320.2',
+          SMITH,
+          'the saints are accomplishing that work of judgment which they perform in connection with Christ in Heaven',
+        ),
+      ],
+      reading: {
+        first: 'Satan is passing his thousand years',
+        carries: 'while',
+        second: 'that work of judgment',
+      },
     },
   ],
   scriptures: [
@@ -119,12 +240,31 @@ export const secondResurrection: ToComeEvent = {
   id: 'second-resurrection',
   title: 'The second resurrection',
   order: 23,
+  names: [
+    'the wicked will be raised from the dead',
+    'he bids the wicked dead arise',
+    'the wicked dead are raised',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Ellen White: the wicked dead arise to receive their doom.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 662.1',
+          EGW,
+          'As he descends in terrific majesty, he bids the wicked dead arise to receive their doom.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
       event: 'millennial-judgment',
       by: EGW,
-      note: 'Ellen White: at the close of the thousand years the second resurrection takes place.',
+      note: 'Ellen White: at the close of the thousand years the wicked are raised for the execution of “the judgment written.”',
       quotes: [
         cite(
           'gc88',
@@ -132,10 +272,21 @@ export const secondResurrection: ToComeEvent = {
           EGW,
           'At the close of the thousand years the second resurrection will take place.',
         ),
+        cite(
+          'gc88',
+          'GC88 661.2',
+          EGW,
+          'Then the wicked will be raised from the dead, and appear before God for the execution of “the judgment written.”',
+        ),
       ],
+      reading: {
+        first: 'the judgment written',
+        carries: 'for the execution of',
+        second: 'the wicked will be raised from the dead',
+      },
     },
     {
-      relation: 'during',
+      relation: 'at the same time',
       event: 'holy-city-descends',
       by: EGW,
       note: 'Ellen White: as he descends, he bids the wicked dead arise.',
@@ -147,6 +298,36 @@ export const secondResurrection: ToComeEvent = {
           'As he descends in terrific majesty, he bids the wicked dead arise to receive their doom.',
         ),
       ],
+      reading: {
+        first: 'he bids the wicked dead arise',
+        carries: 'as',
+        second: 'he descends in terrific majesty',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'satan-bound',
+      by: EGW,
+      note: 'Ellen White: Satan was deprived of his power; but as the wicked dead are raised his hopes revive.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 663.1',
+          EGW,
+          'While deprived of his power, and cut off from his work of deception, the prince of evil was miserable and dejected',
+        ),
+        cite(
+          'gc88',
+          'GC88 663.1',
+          EGW,
+          'but as the wicked dead are raised, and he sees the vast multitudes upon his side, his hopes revive',
+        ),
+      ],
+      reading: {
+        first: 'deprived of his power',
+        carries: 'but as',
+        second: 'the wicked dead are raised',
+      },
     },
   ],
   scriptures: [
@@ -192,20 +373,73 @@ export const holyCityDescends: ToComeEvent = {
   id: 'holy-city-descends',
   title: 'The holy city comes down',
   order: 24,
+  names: [
+    'the New Jerusalem, in its dazzling splendor',
+    'he descends in terrific majesty',
+    'come down out of Heaven',
+    'the city come down',
+  ],
+  lines: [
+    {
+      line: 'heaven',
+      note: 'Ellen White: the New Jerusalem comes down out of Heaven.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 662.3',
+          EGW,
+          'As the New Jerusalem, in its dazzling splendor, comes down out of Heaven, it rests upon the place purified and made ready to receive it',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Ellen White: Christ descends upon the Mount of Olives.',
+      quotes: [cite('gc88', 'GC88 662.3', EGW, 'Christ descends upon the Mount of Olives')],
+      at: MOUNT_OF_OLIVES,
+    },
+  ],
   bearings: [
     {
       relation: 'after',
       event: 'millennial-judgment',
-      by: EGW,
-      note: 'Ellen White: at the close of the thousand years, Christ again returns to the earth.',
+      by: SMITH,
+      note: 'Smith: the work of judgment accomplished, the thousand years expire; the holy city has then come down out of Heaven.',
       quotes: [
         cite(
-          'gc88',
-          'GC88 662.1',
-          EGW,
-          'At the close of the thousand years, Christ again returns to the earth.',
+          'sttd',
+          'STTHD 320.3',
+          SMITH,
+          'This work being accomplished, the thousand years expire',
         ),
+        cite('sttd', 'STTHD 320.3', SMITH, 'the holy city, which has then come down out of Heaven'),
       ],
+      reading: {
+        first: 'This work being accomplished',
+        carries: 'then',
+        second: 'come down out of Heaven',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'satan-bound',
+      by: SMITH,
+      note: 'Smith: Satan passes his thousand years bound; the holy city has come down when they expire.',
+      quotes: [
+        cite(
+          'sttd',
+          'STTHD 320.2',
+          SMITH,
+          'While Satan is passing his thousand years upon this desolate earth, bound',
+        ),
+        cite('sttd', 'STTHD 320.3', SMITH, 'the holy city, which has then come down out of Heaven'),
+      ],
+      reading: {
+        first: 'Satan is passing his thousand years',
+        carries: 'then',
+        second: 'come down out of Heaven',
+      },
     },
   ],
   scriptures: [
@@ -252,6 +486,37 @@ export const lastAssault: ToComeEvent = {
   id: 'last-assault',
   title: 'Satan’s last assault on the city',
   order: 25,
+  names: [
+    'a last mighty struggle',
+    'he determines not to yield the great controversy',
+    'come up against it',
+  ],
+  lines: [
+    {
+      line: 'satan',
+      note: 'Ellen White: Satan prepares for a last mighty struggle for the supremacy.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 663.1',
+          EGW,
+          'Now Satan prepares for a last mighty struggle for the supremacy.',
+        ),
+      ],
+    },
+    {
+      line: 'world',
+      note: 'Smith: the wicked dead come up against the city.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'the saints and the city come down, and the wicked dead are raised and come up against it',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -263,9 +528,33 @@ export const lastAssault: ToComeEvent = {
           'gc88',
           'GC88 663.1',
           EGW,
-          'Now Satan prepares for a last mighty struggle for the supremacy.',
+          'but as the wicked dead are raised, and he sees the vast multitudes upon his side, his hopes revive, and he determines not to yield the great controversy.',
         ),
       ],
+      reading: {
+        first: 'the wicked dead are raised',
+        carries: 'his hopes revive',
+        second: 'he determines not to yield the great controversy',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'holy-city-descends',
+      by: SMITH,
+      note: 'Smith: the city comes down, and the wicked dead come up against it.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'the saints and the city come down, and the wicked dead are raised and come up against it',
+        ),
+      ],
+      reading: {
+        first: 'the city come down',
+        carries: 'are raised and',
+        second: 'come up against it',
+      },
     },
   ],
   scriptures: [
@@ -306,12 +595,11 @@ export const greatWhiteThrone: ToComeEvent = {
   id: 'great-white-throne',
   title: 'The great white throne',
   order: 26,
-  bearings: [
+  names: ['the books of record are opened', 'receive their judgment'],
+  lines: [
     {
-      relation: 'after',
-      event: 'last-assault',
-      by: EGW,
-      note: 'Ellen White tells the throne and the opened books after the wicked are marshalled against the city.',
+      line: 'world',
+      note: 'Ellen White: the wicked are conscious of every sin which they have ever committed.',
       quotes: [
         cite(
           'gc88',
@@ -320,6 +608,27 @@ export const greatWhiteThrone: ToComeEvent = {
           'As soon as the books of record are opened, and the eye of Jesus looks upon the wicked, they are conscious of every sin which they have ever committed.',
         ),
       ],
+    },
+  ],
+  bearings: [
+    {
+      relation: 'after',
+      event: 'last-assault',
+      by: SMITH,
+      note: 'Smith: the wicked dead come up against the city, and there receive their judgment.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'the wicked dead are raised and come up against it; that the latter there receive their judgment',
+        ),
+      ],
+      reading: {
+        first: 'come up against it',
+        carries: 'the latter there',
+        second: 'receive their judgment',
+      },
     },
   ],
   scriptures: [
@@ -352,13 +661,45 @@ export const fireDestroysWicked: ToComeEvent = {
   id: 'fire-destroys-wicked',
   title: 'Fire from God destroys the wicked',
   order: 27,
+  names: [
+    'The wicked receive their recompense',
+    'Satan’s work of ruin is forever ended',
+    'the purifying fires',
+    'The fire that consumes the wicked',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Ellen White: the wicked receive their recompense in the earth.',
+      quotes: [
+        cite('gc88', 'GC88 673.1', EGW, 'The wicked receive their recompense in the earth.'),
+      ],
+    },
+    {
+      line: 'satan',
+      note: 'Ellen White: Satan’s work of ruin is forever ended.',
+      quotes: [cite('gc88', 'GC88 673.2', EGW, 'Satan’s work of ruin is forever ended.')],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
       event: 'great-white-throne',
-      by: EGW,
-      note: 'Ellen White: after the judgment, fire comes down from God out of Heaven.',
-      quotes: [cite('gc88', 'GC88 672.2', EGW, 'Fire comes down from God out of Heaven.')],
+      by: SMITH,
+      note: 'Smith: they receive their judgment, and purifying fires destroy them.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'that the latter there receive their judgment; and that from the purifying fires which destroy them',
+        ),
+      ],
+      reading: {
+        first: 'receive their judgment',
+        carries: 'and that from',
+        second: 'the purifying fires',
+      },
     },
   ],
   scriptures: [
@@ -398,6 +739,24 @@ export const earthMadeNew: ToComeEvent = {
   id: 'earth-made-new',
   title: 'The earth made new',
   order: 28,
+  names: [
+    'the abode of the righteous throughout endless ages',
+    'Every trace of the curse is swept away',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Smith: it is the abode of the righteous throughout endless ages.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 696.2',
+          SMITH,
+          'to be the abode of the righteous throughout endless ages.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -406,7 +765,13 @@ export const earthMadeNew: ToComeEvent = {
       note: 'Ellen White: the fire that consumes the wicked purifies the earth.',
       quotes: [
         cite('gc88', 'GC88 673.4', EGW, 'The fire that consumes the wicked purifies the earth.'),
+        cite('gc88', 'GC88 673.4', EGW, 'Every trace of the curse is swept away.'),
       ],
+      reading: {
+        first: 'The fire that consumes the wicked',
+        carries: 'purifies the earth',
+        second: 'Every trace of the curse is swept away',
+      },
     },
   ],
   scriptures: [
@@ -428,6 +793,7 @@ export const earthMadeNew: ToComeEvent = {
       SMITH,
       'from the purifying fires which destroy them come forth the new heavens and the new earth',
     ),
+    cite('dar', 'DAR 696.2', SMITH, 'to be the abode of the righteous throughout endless ages.'),
   ],
   growsFrom: ['stone-kingdom'],
   depth: {

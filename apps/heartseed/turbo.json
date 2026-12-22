@@ -4961,6 +4961,17 @@
         "!infra/**/*.test.*"
       ]
     },
+    "test:split": {
+      "dependsOn": ["^transit"],
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.json",
+        "!src/**/*.test.*",
+        "!app-one3/**/*.test.*",
+        "!{tools,vite,infra}/**/*.test.*"
+      ]
+    },
     "test:clock-reads": {
       "dependsOn": ["^transit"],
       "outputs": [],
@@ -5010,6 +5021,17 @@
       "dependsOn": ["^transit"],
       "outputs": [],
       "inputs": ["$TURBO_ROOT$/tsconfig.json", "package.json", "tools/**"]
+    },
+    "test:one3-store": {
+      "dependsOn": ["^transit"],
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.json",
+        "$TURBO_ROOT$/packages/core/assets/kjv.json",
+        "!src/**/*.test.*",
+        "!{scripts,tools,vite,infra}/**/*.test.*"
+      ]
     },
     "test:clock": {
       "dependsOn": ["^transit"],
@@ -5262,10 +5284,12 @@
         "test:devbundle",
         "test:home-icons",
         "test:home-pixels",
+        "test:split",
         "test:clock-reads",
         "test:handbook-build",
         "test:mirror",
-        "test:ledger"
+        "test:ledger",
+        "test:one3-store"
       ]
     }
   }
