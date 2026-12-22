@@ -345,6 +345,12 @@ export const differences: ReadonlyArray<Difference> = [
     computed: 'The full moon of A. D. 33 fell on Friday 3 April.',
     answers: [
       cite(
+        'signs-1843-winter',
+        herald('December 5,  1843', '133.19'),
+        'Signs of the Times, December 5, 1843',
+        'the first full moon after the vernal equinox, came on Friday in A. D. 33, and did not thus fall for about 20 years before, or after.',
+      ),
+      cite(
         'asc',
         'ASC 177.3',
         BLISS,
@@ -430,6 +436,7 @@ export const differences: ReadonlyArray<Difference> = [
     about: ['full moon'],
     sides: {
       claimed: [
+        'for about 20 years before',
         'nearly twenty years before and after',
         'not for several years before or after',
         'for several years before or after',
@@ -439,6 +446,11 @@ export const differences: ReadonlyArray<Difference> = [
       neither: [],
     },
     of: [
+      {
+        claim: 'signs-ferguson-twenty-years',
+        ask: 1,
+        says: 'did not thus fall for about 20 years before, or after.',
+      },
       {
         claim: 'litch-passover-rule',
         ask: 1,

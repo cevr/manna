@@ -2625,6 +2625,45 @@ export const claims: ReadonlyArray<Claim> = [
     ],
   },
   {
+    id: 'signs-ferguson-twenty-years',
+    by: DECEMBER_5,
+    topic: 'passover',
+    what: 'The calculation of Ferguson is correct, that the first full moon after the vernal equinox came on Friday in A. D. 33, and not for about 20 years before or after; it does not prove the crucifixion in that year.',
+    fixes: 'The full moon of A. D. 33, and not the crucifixion',
+    at: { year: 33, era: 'AD' },
+    bears: [event('cross'), landmark('cross-33')],
+    authorities: ['Ferguson'],
+    quotes: [
+      december5(
+        '133.19',
+        DECEMBER_5,
+        'the first full moon after the vernal equinox, came on Friday in A. D. 33, and did not thus fall for about 20 years before, or after.',
+      ),
+      december5(
+        '133.19',
+        DECEMBER_5,
+        'while we find his calculation is correct, it cannot affect the date of the crucifixion.',
+      ),
+      december5(
+        '133.19',
+        DECEMBER_5,
+        'that Ferguson settled the date of the crucifixion in A. D. 33, by an astronomical calculation, and have so expressed it;',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
+      { _tag: 'OnlyFriday', year: 33, of: 'full moon' },
+    ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'the first full moon after the vernal equinox, came on Friday in A. D. 33, and did not thus fall for about 20 years before, or after.',
+      },
+    ],
+  },
+  {
     id: 'hales-dodwell-and-ferguson-33',
     ...HALES.signsOnBacon,
     topic: 'passover',
