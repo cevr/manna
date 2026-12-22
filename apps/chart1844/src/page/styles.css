@@ -2049,7 +2049,12 @@ button {
 }
 
 .reader-map {
+  display: none;
   margin: 14px 0;
+}
+
+.chart:has(.procession) .reader-map {
+  display: block;
 }
 
 .braid {
