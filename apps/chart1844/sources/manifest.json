@@ -284,8 +284,8 @@
     "title": "Letters and Manuscripts — Volume 1 (1844 - 1868)",
     "url": "https://egwwritings.org/read?panels=p13961",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 3
+    "retrieved": "2026-12-22",
+    "paragraphs": 4
   },
   {
     "file": "corpus/ltms-15.txt",
@@ -303,7 +303,7 @@
     "url": "https://egwwritings.org/read?panels=p28",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 12
+    "paragraphs": 13
   },
   {
     "file": "corpus/review-1850.txt",
@@ -447,7 +447,7 @@
     "url": "https://egwwritings.org/read?panels=p1678",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "corpus/bible-echo-1898.txt",
@@ -571,6 +571,42 @@
     "work": "rdac",
     "title": "Refutation of the Doctrine Called The Age to Come",
     "url": "https://egwwritings.org/read?panels=p1476",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/sm-1.txt",
+    "work": "sm-1",
+    "title": "Selected Messages, Book 1",
+    "url": "https://egwwritings.org/read?panels=p98",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/bearf.txt",
+    "work": "bearf",
+    "title": "A Brief Exposition of the Angels of Revelation 14",
+    "url": "https://egwwritings.org/read?panels=p1437",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/s144.txt",
+    "work": "s144",
+    "title": "A Study of the 144,000",
+    "url": "https://egwwritings.org/read?panels=p1282",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1856-autumn.txt",
+    "work": "review-1856-autumn",
+    "title": "Advent Review, and Sabbath Herald, vol. 8",
+    "url": "https://egwwritings.org/read?panels=p1675",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
     "paragraphs": 1

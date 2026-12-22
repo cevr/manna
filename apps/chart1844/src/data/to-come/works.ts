@@ -269,4 +269,46 @@ export const toComeWorks: ReadonlyArray<Work> = [
     yearBasis:
       'Title page: "BY ELD. J. H. WAGGONER", second edition, Battle Creek, 1872 (1476.4 to 1476.7).',
   },
+  {
+    id: 'sm-1',
+    code: '1SM',
+    bookId: 98,
+    title: 'Selected Messages, Book 1',
+    author: 'Ellen G. White',
+    voice: 'SOP',
+    yearBasis:
+      'A compilation published after her death from her manuscripts and articles; the corpus copy gives each piece its own source.',
+  },
+  {
+    id: 'bearf',
+    code: 'BEARF',
+    bookId: 1437,
+    title: 'A Brief Exposition of the Angels of Revelation 14',
+    author: 'James White',
+    voice: 'PIONEER',
+    yearBasis:
+      'No imprint in the corpus copy; the corpus names James White as its author, and its text no other.',
+  },
+  {
+    id: 's144',
+    code: 'S144',
+    bookId: 1282,
+    title: 'A Study of the 144,000',
+    author: 'Uriah Smith',
+    voice: 'PIONEER',
+    year: 1897,
+    yearBasis:
+      'Headed "By Uriah Smith" (1282.3); the edition’s note has it from the Review and Herald of August 10, 1897 (1282.4).',
+  },
+  {
+    id: 'review-1856-autumn',
+    code: 'ARSH',
+    bookId: 1675,
+    title: 'Advent Review, and Sabbath Herald, vol. 8',
+    author: 'James White',
+    voice: 'PIONEER',
+    year: 1856,
+    yearBasis:
+      'The issue of October 30, 1856; the article "The Philadelphia Church" is signed "J. W." at its foot (1675.8008).',
+  },
 ];

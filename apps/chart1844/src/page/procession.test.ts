@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { questions, toCome } from '../data/index.ts';
 import { openingOrder } from '../data/to-come/order.ts';
-import { drawnIn, notesOf, procession, questionsAt } from './procession.ts';
+import { differencesOf, drawnIn, notesOf, procession, questionsAt } from './procession.ts';
 
 const ids = procession.flatMap((phase) => phase.rows.flatMap((row) => row.ids));
 const rows = procession.flatMap((phase) => phase.rows);
@@ -93,6 +93,21 @@ describe('the procession of the events to come', () => {
       ),
     );
     expect(problems).toEqual([]);
+  });
+
+  test('the sealing and the close of probation, which one writer gives two ways, are not drawn one above the other, and each opens on the difference', () => {
+    expect(differ('sealing', 'close-of-probation')).toBe(true);
+    const drawn = rows.flatMap((row) => drawnIn(row).map((pair) => pair.join(' ')));
+    expect(drawn).not.toContain('sealing close-of-probation');
+    expect(drawn).not.toContain('close-of-probation sealing');
+    for (const [id, other] of [
+      ['sealing', 'close-of-probation'],
+      ['close-of-probation', 'sealing'],
+    ] as const) {
+      const shown = differencesOf(id).filter((each) => each.title === titleOf(other));
+      expect(shown).toHaveLength(1);
+      expect(shown[0]?.note).toContain('Ellen White has it both ways');
+    }
   });
 
   test('the sealing stands beside the shaking and the latter rain, whose order to it the pioneers give differently', () => {

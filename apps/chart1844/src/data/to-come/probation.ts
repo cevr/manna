@@ -220,6 +220,13 @@ export const sealing: ToComeEvent = {
   title: 'The sealing of the servants of God',
   order: 4,
   names: [
+    'the living righteous will receive the seal of God',
+    'the servants of God are sealed',
+    'sealed must now stand wholly by faith',
+    'they will be sealed with the seal',
+    'The sealing',
+    'the saints will be sealed',
+    'the sealing of the 144,000',
     'The sealing angel goes through Jerusalem',
     'the seal of the living God',
     'the sealing angel',
@@ -276,6 +283,202 @@ export const sealing: ToComeEvent = {
         first: 'the seal of the living God',
         carries: 'then',
         second: 'Jesus ceases his intercession',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: EGW,
+      note: 'Ellen White: the living righteous will receive the seal of God prior to the close of probation.',
+      quotes: [
+        cite(
+          'sm-1',
+          '1SM 66.2',
+          EGW,
+          'the living righteous will receive the seal of God prior to the close of probation',
+        ),
+      ],
+      reading: {
+        first: 'the living righteous will receive the seal of God',
+        carries: 'prior to',
+        second: 'the close of probation',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: EGW,
+      note: 'Ellen White: the saints were numbered and sealed; then she saw Jesus throw down the censer.',
+      quotes: [
+        cite(
+          'ew',
+          'EW 279.2',
+          EGW,
+          'the saints were numbered and sealed. Then I saw Jesus, who had been ministering before the ark containing the ten commandments, throw down the censer.',
+        ),
+      ],
+      reading: {
+        first: 'the saints were numbered and sealed',
+        carries: 'then',
+        second: 'throw down the censer',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: HASKELL,
+      note: 'Haskell: his mediatorial work is over, and those who have been sealed must now stand wholly by faith.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 253.1',
+          HASKELL,
+          'His mediatorial work is over; the door from whence has streamed those rays of light and mercy is closed forever.',
+        ),
+        cite(
+          'sdp',
+          'SDP 253.1',
+          HASKELL,
+          'Those who have been sealed must now stand wholly by faith',
+        ),
+      ],
+      reading: {
+        first: 'sealed must now stand wholly by faith',
+        carries: 'those who have been',
+        second: 'His mediatorial work is over',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: HASKELL,
+      note: 'Haskell: the sealing angel returns with the words that his work has been accomplished; then Christ rises from the judgment throne, and probation is closed.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 267.1',
+          HASKELL,
+          'The judgment work continues until the sealing angel returns from the earth with the words that his work has been accomplished.',
+        ),
+        cite('ssp', 'SSP 267.1', HASKELL, 'Then Christ rises from the judgment throne'),
+        cite('ssp', 'SSP 267.2', HASKELL, 'Probation is closed.'),
+      ],
+      reading: { first: 'the sealing angel', carries: 'then', second: 'Probation is closed' },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: J_H_WAGGONER,
+      note: 'J. H. Waggoner, in The Atonement: the blessing given to the saints when they are sealed will enable them to stand when Jesus ceases his priestly work.',
+      quotes: [
+        cite(
+          'aers',
+          'AERS 226.1',
+          J_H_WAGGONER,
+          'when they are sealed with the seal of the living God (Revelation 7), which will enable them to stand when Jesus ceases his priestly work',
+        ),
+      ],
+      reading: {
+        first: 'they are sealed with the seal',
+        carries: 'which will enable them to stand when',
+        second: 'Jesus ceases his priestly work',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'close-of-probation',
+      by: EGW,
+      note: 'Ellen White, in Early Writings: when Jesus leaves the sanctuary, they who are holy will be sealed with the seal of the living God.',
+      quotes: [
+        cite(
+          'ew',
+          'EW 48.1',
+          EGW,
+          'When Jesus leaves the sanctuary, then they who are holy and righteous will be holy and righteous still; for all their sins will then be blotted out,',
+        ),
+        cite('ew', 'EW 48.1', EGW, 'and they will be sealed with the seal of the living God.'),
+      ],
+      reading: {
+        first: 'Jesus leaves the sanctuary',
+        carries: 'when',
+        second: 'they will be sealed with the seal',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'close-of-probation',
+      by: EGW,
+      note: 'Ellen White, in a letter: Jesus is soon to step out from between God and man, and the sealing will then be accomplished.',
+      quotes: [
+        cite(
+          'ltms-1',
+          '1LtMs, Lt 5, 1849, par. 16',
+          EGW,
+          'Jesus is soon to step out from between God and man.',
+        ),
+        cite(
+          'ltms-1',
+          '1LtMs, Lt 5, 1849, par. 16',
+          EGW,
+          'The sealing will then be accomplished—finished up.',
+        ),
+      ],
+      reading: {
+        first: 'Jesus is soon to step out from between God and man',
+        carries: 'will then be accomplished',
+        second: 'The sealing',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'close-of-probation',
+      by: JAMES_WHITE,
+      note: 'James White, in the Review: as Christ ceases to offer his blood for sinners, the saints will be sealed.',
+      quotes: [
+        cite(
+          'review-1856-autumn',
+          'ARSH October 30,  1856, page 205.9',
+          JAMES_WHITE,
+          'As Christ ceases to offer his blood for sinners, the saints will be sealed',
+        ),
+      ],
+      reading: {
+        first: 'ceases to offer his blood for sinners',
+        carries: 'As Christ',
+        second: 'the saints will be sealed',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'close-of-probation',
+      by: SMITH,
+      note: 'Smith: with the sealing of the 144,000, probation ends.',
+      quotes: [
+        cite('s144', 'S144 4.2', SMITH, 'hence, with the sealing of the 144,000, probation ends'),
+      ],
+      reading: {
+        first: 'the sealing of the 144,000',
+        carries: 'hence, with',
+        second: 'probation ends',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'close-of-probation',
+      by: J_H_WAGGONER,
+      note: 'J. H. Waggoner, on the age to come: when he leaves that station, as priest, the saints will be sealed.',
+      quotes: [
+        cite(
+          'rdac',
+          'RDAC 157.1',
+          J_H_WAGGONER,
+          'when he leaves that station the saints will be sealed with the seal of the living God',
+        ),
+      ],
+      reading: {
+        first: 'he leaves that station',
+        carries: 'when',
+        second: 'the saints will be sealed',
       },
     },
     {
@@ -641,6 +844,111 @@ export const sealing: ToComeEvent = {
     },
   ],
   differs: [
+    {
+      event: 'close-of-probation',
+      note: 'Ellen White has it both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, when Jesus leaves the sanctuary, they who are holy “will be sealed with the seal of the living God”. Waggoner has it both ways too: the saints sealed, and so enabled to stand when Jesus ceases his priestly work; and sealed when he leaves that station. Haskell has the sealing done before probation is closed. James White has the saints sealed as Christ ceases to offer his blood for sinners, and Smith has probation end with the sealing of the 144,000.',
+      sides: [
+        {
+          relation: 'before',
+          quote: cite(
+            'gc88',
+            'GC88 613.2',
+            EGW,
+            'all who have proved themselves loyal to the divine precepts have received “the seal of the living God.”',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'sm-1',
+            '1SM 66.2',
+            EGW,
+            'the living righteous will receive the seal of God prior to the close of probation',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'ew',
+            'EW 279.2',
+            EGW,
+            'the saints were numbered and sealed. Then I saw Jesus, who had been ministering before the ark containing the ten commandments, throw down the censer.',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'sdp',
+            'SDP 253.1',
+            HASKELL,
+            'Those who have been sealed must now stand wholly by faith',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'ssp',
+            'SSP 267.1',
+            HASKELL,
+            'The judgment work continues until the sealing angel returns from the earth with the words that his work has been accomplished.',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'aers',
+            'AERS 226.1',
+            J_H_WAGGONER,
+            'when they are sealed with the seal of the living God (Revelation 7), which will enable them to stand when Jesus ceases his priestly work',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'ew',
+            'EW 48.1',
+            EGW,
+            'and they will be sealed with the seal of the living God.',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'ltms-1',
+            '1LtMs, Lt 5, 1849, par. 16',
+            EGW,
+            'The sealing will then be accomplished—finished up.',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'review-1856-autumn',
+            'ARSH October 30,  1856, page 205.9',
+            JAMES_WHITE,
+            'As Christ ceases to offer his blood for sinners, the saints will be sealed',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            's144',
+            'S144 4.2',
+            SMITH,
+            'hence, with the sealing of the 144,000, probation ends',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'rdac',
+            'RDAC 157.1',
+            J_H_WAGGONER,
+            'when he leaves that station the saints will be sealed with the seal of the living God',
+          ),
+        },
+      ],
+    },
     {
       event: 'image-to-the-beast',
       note: 'Ellen White has the test of the image come before they are sealed; Haskell has the sealing go forward while the beast and his image strive for the recognition of all.',
@@ -2056,6 +2364,14 @@ export const closeOfProbation: ToComeEvent = {
     'Jesus’ work was done in the sanctuary',
     'he leaves the sanctuary',
     'the probation of the world is finished',
+    'throw down the censer',
+    'His mediatorial work is over',
+    'Jesus ceases his priestly work',
+    'Jesus leaves the sanctuary',
+    'Jesus is soon to step out from between God and man',
+    'ceases to offer his blood for sinners',
+    'he leaves that station',
+    'probation ends',
   ],
   lines: [
     {
@@ -2177,6 +2493,7 @@ export const michaelStandsUp: ToComeEvent = {
     'he thus stands up',
     'Michael stand up',
     'His priestly robes are laid aside',
+    'Christ will lay aside his priestly attire',
   ],
   lines: [
     {
@@ -2260,6 +2577,25 @@ export const michaelStandsUp: ToComeEvent = {
         first: 'the seal of the living God',
         carries: 'have received',
         second: 'Michael stand up',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'sealing',
+      by: JAMES_WHITE,
+      note: 'James White: when the work of sealing is done, Christ will lay aside his priestly attire.',
+      quotes: [
+        cite(
+          'bearf',
+          'BEARF 22.2',
+          JAMES_WHITE,
+          'until the servants of God are sealed by the last warning message. When that work is done, Christ will lay aside his priestly attire',
+        ),
+      ],
+      reading: {
+        first: 'the servants of God are sealed',
+        carries: 'when that work is done',
+        second: 'Christ will lay aside his priestly attire',
       },
     },
     {

@@ -8,7 +8,8 @@ import { EDSON } from './data/cite.ts';
 import { unsaid } from './data/lives/said.ts';
 import { openingOrder } from './data/to-come/order.ts';
 import { orderWords } from './data/to-come/order-words.ts';
-import { isOnePassage, readingProblems } from './data/to-come/reading.ts';
+import { borrowedProblems, isOnePassage, readingProblems } from './data/to-come/reading.ts';
+import { signedPieces, type Signed } from './data/to-come/signed.ts';
 import {
   chartElements,
   periods,
@@ -722,6 +723,44 @@ const differenceProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<s
   ]);
 };
 
+const SIGNED = /\bsigned “([^”]*)”/;
+
+/**
+ * What is wrong with who signed what the events quote: a signature that is not the paragraph after the piece, or a
+ * bearing on a signed piece whose note does not give its signature whole, or gives one no record holds.
+ */
+const signatureProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  pieces: ReadonlyArray<Signed>,
+): ReadonlyArray<string> => {
+  const numberOf = (work: string, ref: string) =>
+    Option.match(over.paragraph(work, ref), {
+      onNone: () => Number.NaN,
+      onSome: (paragraph) => Number(paragraph.id.split('.').at(-1)),
+    });
+  return [
+    ...pieces.flatMap((piece) => over.quoteProblems(piece.signature)),
+    ...pieces
+      .filter(
+        ({ work, ref, signature }) =>
+          numberOf(signature.work, signature.ref) !== numberOf(work, ref) + 1,
+      )
+      .map((piece) => `${piece.signature.ref} does not follow ${piece.ref}`),
+    ...events.flatMap((event) =>
+      event.bearings.flatMap((bearing) => {
+        const piece = pieces.find(
+          (each) =>
+            each.by === bearing.by ||
+            bearing.quotes.some((quote) => quote.work === each.work && quote.ref === each.ref),
+        );
+        const given = SIGNED.exec(bearing.note)?.[1];
+        if (given === piece?.signature.text && (!piece || piece.by === bearing.by)) return [];
+        return [`${event.id} ${bearing.relation} ${bearing.event}: signed “${given ?? ''}”`];
+      }),
+    ),
+  ];
+};
+
 const linkable = new Set([...periods, ...witnesses, ...chartElements].map((record) => record.id));
 
 describe('the events to come after 1844', () => {
@@ -836,6 +875,81 @@ describe('the events to come after 1844', () => {
     expect(said(`“${michael.text}`)).toEqual(caught);
     expect(said(`${michael.text}”`)).toEqual(caught);
     expect(said(`“So it is,” ${michael.text}`)).toEqual([]);
+  });
+
+  const pulled = {
+    paragraph: (work: string, ref: string) => paragraphNamed(sources.byWork.get(work) ?? [], ref),
+    verses: sources.verses,
+  };
+
+  test("the words every order is read from are their writer's own in the paragraph they are quoted from", () => {
+    expect(borrowedProblems(toCome, pulled)).toEqual([]);
+  });
+
+  test.each([
+    ['gc88', 'GC88 613.1', 'At that time shall Michael stand up', 'At that time', 2],
+    [
+      'review-1900',
+      'ARSH October 9,  1900, page 649.5',
+      'the hour of his judgment is come',
+      'is come',
+      1,
+    ],
+    ['gc88', 'GC88 661.2', 'lived not again until the thousand years were finished', 'until', 2],
+    ['ssp', 'SSP 246.1', 'all the world wondered after the beast', 'after', 1],
+    ['rdac', 'RDAC 31.1', 'then shall appear the sign of the Son of man in heaven', 'then', 1],
+    ['gc88', 'GC88 613.2', 'Then Jesus ceases his intercession', 'Then', 0],
+    ['ssp', 'SSP 267.1', 'The judgment work continues until the sealing angel returns', 'until', 0],
+  ] as const)(
+    'a quotation cut from %s, %s, “%s”, is judged by where “%s” stands there',
+    (work, ref, text, carries, count) => {
+      const [event] = toCome;
+      expect(event).toBeTruthy();
+      if (!event) return;
+      const by = 'probe';
+      const quotes = [{ work, ref, by, text }];
+      expect(quotes.flatMap(over.quoteProblems)).toEqual([]);
+      const reading = { first: text, carries, second: text };
+      const relation = 'before' as const;
+      const bearing = { relation, event: event.id, by, note: by, quotes, reading };
+      expect(borrowedProblems([{ ...event, bearings: [bearing] }], pulled)).toHaveLength(count);
+    },
+  );
+
+  test('a piece known by its signature is given with every name signed under it, as its next paragraph prints them', () => {
+    expect(signedPieces.map((piece) => piece.by)).toContain('The General Conference Committee');
+    expect(signatureProblems(toCome, signedPieces)).toEqual([]);
+  });
+
+  test('a signature short of a name, of another paragraph, or on no record is caught', () => {
+    const [piece] = signedPieces;
+    expect(piece).toBeTruthy();
+    if (!piece) return;
+    const withNote = (note: (was: string) => string) =>
+      toCome.map((event) => ({
+        ...event,
+        bearings: event.bearings.map((bearing) => {
+          if (bearing.by !== piece.by) return bearing;
+          return { ...bearing, note: note(bearing.note) };
+        }),
+      }));
+    const elsewhere = { ...piece, ref: piece.signature.ref };
+    expect(
+      signatureProblems(
+        withNote((was) => was.replace('James White, for ', '')),
+        signedPieces,
+      ),
+    ).toHaveLength(1);
+    expect(
+      signatureProblems(
+        withNote((was) => was.replace(SIGNED, 'unsigned')),
+        signedPieces,
+      ),
+    ).toHaveLength(1);
+    expect(signatureProblems(toCome, [])).toHaveLength(1);
+    expect(signatureProblems(toCome, [elsewhere])).toContain(
+      `${piece.signature.ref} does not follow ${piece.signature.ref}`,
+    );
   });
 
   test('a bearing drawn from two passages, or from two writers, is caught', () => {

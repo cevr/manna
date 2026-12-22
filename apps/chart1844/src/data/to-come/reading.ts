@@ -1,6 +1,7 @@
 import { Option } from 'effect';
 
 import type { Bearing, Quote, Relation, ToComeEvent } from '../../schema.ts';
+import { plain, type Paragraph } from '../../sources.ts';
 
 /** What the words of order say of two events: that one comes before the other, lies within it, or goes together with it. */
 type Kind = 'sequence' | 'within' | 'together';
@@ -153,4 +154,98 @@ export const readingProblems = (
         (problem) => `${event.id} ${bearing.relation} ${bearing.event}, ${bearing.by}: ${problem}`,
       ),
     ),
+  );
+
+/** The pulled sources a bearing's words are read back in: the paragraph a refcode names, and the verses of the King James Version. */
+export interface PulledSources {
+  readonly paragraph: (work: string, ref: string) => Option.Option<Paragraph>;
+  readonly verses: ReadonlyArray<Paragraph>;
+}
+
+/** The fewest words in a row, the same as a verse, that are taken as the verse's. */
+const VERSE_RUN = 8;
+
+/** Whether the place `at` of a text lies in words it quotes: after a mark that opens and before the one that closes it, either of which may stand outside the text. */
+const isQuotedAt = (text: string, at: number) => {
+  let depth = 0;
+  for (const mark of text.slice(0, at).matchAll(/["“”]/g)) {
+    if (mark[0] === '“' || (mark[0] === '"' && depth === 0)) depth += 1;
+    else depth = Math.max(0, depth - 1);
+  }
+  return depth > 0 || /^[^“”]*”/.test(text.slice(at));
+};
+
+const placesIn = (text: string, words: string, from = 0): ReadonlyArray<number> => {
+  const at = text.indexOf(words, from);
+  if (at < 0 || words.length === 0) return [];
+  return [at, ...placesIn(text, words, at + 1)];
+};
+
+const wordsIn = (text: string): ReadonlyArray<string> =>
+  plain(text)
+    .toLowerCase()
+    .replaceAll(/[[\]]/g, '')
+    .match(/[\p{L}\p{N}]+(?:'\p{L}+)*/gu) ?? [];
+
+/** The verse that has the words at the place `at` of a text in a run of eight words or more the same as the text's. */
+const verseAt = (
+  verses: ReadonlyArray<Paragraph>,
+  text: string,
+  at: number,
+  words: string,
+): Option.Option<Paragraph> => {
+  const all = wordsIn(text);
+  const first = wordsIn(text.slice(0, at)).length;
+  const count = wordsIn(words).length;
+  const size = Math.max(VERSE_RUN, count);
+  const runs = all.flatMap((_, start) => {
+    if (start > first || start + size < first + count || start + size > all.length) return [];
+    return [` ${all.slice(start, start + size).join(' ')} `];
+  });
+  return Option.fromUndefinedOr(
+    verses.find((verse) => {
+      const said = ` ${wordsIn(verse.text).join(' ')} `;
+      return runs.some((run) => said.includes(run));
+    }),
+  );
+};
+
+/**
+ * The bearings whose words of order are not their writer's own where he wrote them: each quotation is found again in
+ * its pulled paragraph, and its words of order may lie neither in what the paragraph quotes nor in a run of a verse.
+ */
+export const borrowedProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  sources: PulledSources,
+): ReadonlyArray<string> =>
+  events.flatMap((event) =>
+    event.bearings.flatMap((bearing) => {
+      const carries = plain(bearing.reading?.carries ?? '').toLowerCase();
+      const problems = bearing.quotes.flatMap((quote) =>
+        Option.match(sources.paragraph(quote.work, quote.ref), {
+          onNone: () => [],
+          onSome: (paragraph) => {
+            const printed = paragraph.text.replaceAll(/\s+/g, ' ').trim();
+            const said = plain(quote.text);
+            const within = placesIn(said.toLowerCase(), carries);
+            return placesIn(plain(printed), said).flatMap((start) =>
+              within.flatMap((offset) => [
+                ...[`“${carries}” stands in words ${quote.ref} quotes`].filter(() =>
+                  isQuotedAt(printed, start + offset),
+                ),
+                ...Option.match(verseAt(sources.verses, printed, start + offset, carries), {
+                  onNone: () => [],
+                  onSome: (verse) => [
+                    `“${carries}” stands in ${verse.ref}, which ${quote.ref} gives`,
+                  ],
+                }),
+              ]),
+            );
+          },
+        }),
+      );
+      return problems.map(
+        (problem) => `${event.id} ${bearing.relation} ${bearing.event}, ${bearing.by}: ${problem}`,
+      );
+    }),
   );
