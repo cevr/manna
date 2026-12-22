@@ -1,16 +1,17 @@
-import printed from '../../sources/charts/1850.transcription.md?items';
-import { For } from '@solidjs/web';
+import { useAtomValue, useRegistry } from '@manna/atom-solid';
+import { For, Show } from '@solidjs/web';
+import { Option } from 'effect';
+import { createMemo } from 'solid-js';
 
-import { chartElements } from '../data/charts/index.ts';
+import { busyOf, Waiting } from './arriving.tsx';
+import { printed1850, printedAnnouncement } from './bodies-browser.ts';
+import { arrivalOf, arrived } from './loader.ts';
+import { entries } from './records.ts';
 import type { Rect } from './sheet.ts';
 
-/** Each printed item of the 1850 chart by its id, its words as the transcription gives them. */
-const items: ReadonlyMap<string, string> = new Map(
-  printed.map(
-    ([id, words]) =>
-      [id, words.replaceAll(' (reprint, in part)', '').replaceAll(' (reprint)', '')] as const,
-  ),
-);
+/** The words of an item as the redrawing sets them, without the transcription's marks of a reprint. */
+const setOf = (words: string) =>
+  words.replaceAll(' (reprint, in part)', '').replaceAll(' (reprint)', '');
 
 /** The words of a printed item, its drawings in square brackets set apart. */
 const Words = (props: { readonly text: string }) => (
@@ -22,18 +23,19 @@ const Words = (props: { readonly text: string }) => (
   </For>
 );
 
-const placed = chartElements.flatMap((element) =>
-  element.placements
+const placed = entries.flatMap((entry) =>
+  Option.toArray(entry.element)
+    .flatMap(({ group, placements }) => placements.map((each) => ({ ...each, group })))
     .filter((placement) => placement.chart === '1850')
-    .map((placement) => ({ group: element.group, box: placement.box, ids: placement.items })),
+    .map((placement) => ({ group: placement.group, box: placement.box, ids: placement.items })),
 );
 
 /** Each placement of the 1850 chart with the items no placement before it has set: every item is set once. */
-const boxes = placed.flatMap((each, index) => {
+const fresh1850 = placed.flatMap((each, index) => {
   const before = new Set(placed.slice(0, index).flatMap((earlier) => earlier.ids));
   const fresh = each.ids.filter((id) => !before.has(id));
   if (fresh.length === 0) return [];
-  return [{ ...each, text: fresh.map((id) => items.get(id) ?? '').join(' ') }];
+  return [{ ...each, ids: fresh }];
 });
 
 /** How large a box's words are set, in sheet thousandths, so they fill it without running out. */
@@ -46,6 +48,19 @@ const sizeOf = (w: number, h: number, chars: number) =>
  */
 export const Redrawn1850 = (props: { readonly sheet: Rect }) => {
   const w = () => props.sheet.w * 1000;
+  const file = useAtomValue(() => printed1850);
+  const boxes = createMemo(() =>
+    Option.match(arrived(arrivalOf(file(), Option.some)), {
+      onNone: () => [],
+      onSome: (printed) => {
+        const items = new Map(printed);
+        return fresh1850.map((each) => ({
+          ...each,
+          text: each.ids.map((id) => setOf(items.get(id) ?? '')).join(' '),
+        }));
+      },
+    }),
+  );
   return (
     <div
       class="r50"
@@ -58,7 +73,7 @@ export const Redrawn1850 = (props: { readonly sheet: Rect }) => {
       }}
     >
       <p class="r50-note">The 1850 chart, redrawn from its transcription: not the scan</p>
-      <For each={boxes}>
+      <For each={boxes()}>
         {(each) => {
           const bw = each.box.w * w();
           const bh = each.box.h * 1000;
@@ -79,6 +94,28 @@ export const Redrawn1850 = (props: { readonly sheet: Rect }) => {
           );
         }}
       </For>
+    </div>
+  );
+};
+
+/** What the chart view's tools say while the 1850 sheet's words are on their way, or when they did not come. */
+export const Awaiting1850 = () => {
+  const registry = useRegistry();
+  const file = useAtomValue(() => printed1850);
+  const said = useAtomValue(() => printedAnnouncement);
+  const arrival = () => arrivalOf(file(), Option.some);
+  return (
+    <div class="awaiting-1850" data-awaits aria-busy={busyOf(arrival())}>
+      <p class="sources-status" role="status">
+        {said()}
+      </p>
+      <Show when={arrival()._tag !== 'loaded'}>
+        <Waiting
+          what="the 1850 chart"
+          arrival={arrival()}
+          again={() => registry.refresh(printed1850)}
+        />
+      </Show>
     </div>
   );
 };

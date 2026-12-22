@@ -4,7 +4,7 @@ import { Array as Arr, Option } from 'effect';
 import { periods } from '../data/index.ts';
 import { journey, frameAt, nowAt, eraAt, stationAt, readout, TO_COME } from './journey.ts';
 import { entries } from './records.ts';
-import { tour } from './tour.ts';
+import { tour } from '../records/tour.ts';
 import { CREATION, END, instant, scale } from './time.ts';
 
 const axis = scale();

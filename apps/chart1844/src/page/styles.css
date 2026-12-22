@@ -855,6 +855,20 @@ button {
   color: var(--ink-rule);
 }
 
+.sources {
+  overflow-anchor: none;
+}
+
+.sources-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .source {
   margin: 12px 0;
   padding: 10px 12px;
@@ -876,6 +890,44 @@ button {
 .source a {
   color: var(--ink-snow);
   font-size: 14px;
+}
+
+.source blockquote {
+  margin: 10px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+  font-size: 15px;
+  font-style: italic;
+}
+
+.source blockquote::before {
+  content: '\201C';
+}
+
+.source blockquote::after {
+  content: '\201D';
+}
+
+.source-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.source-note[data-coming] {
+  animation: ink-in 0.3s var(--ease) 0.3s both;
+}
+
+.source-again {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 16px;
+  border: 1px solid var(--ink-ink);
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-ink);
+  cursor: pointer;
 }
 
 .index {
@@ -1211,6 +1263,10 @@ button {
   padding: 8px;
   background: color-mix(in srgb, var(--paper-2) 92%, transparent);
   border: 1px solid var(--ink-ink);
+}
+
+.awaiting-1850:not(:has(.source-note)) {
+  position: absolute;
 }
 
 .sheets {

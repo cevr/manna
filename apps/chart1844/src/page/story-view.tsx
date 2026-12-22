@@ -1,3 +1,4 @@
+import { useAtomValue, useRegistry } from '@manna/atom-solid';
 import { For, Show } from '@solidjs/web';
 import { Array as Arr, Option } from 'effect';
 import { constVoid } from 'effect/Function';
@@ -10,8 +11,11 @@ import {
   type Accessor,
 } from 'solid-js';
 
+import { Awaited, busyOf } from './arriving.tsx';
+import { proofsAnnouncement, storyProofs, type Proof } from './bodies-browser.ts';
 import { journey } from './journey.ts';
-import { entryById } from './records.ts';
+import { arrivalOf } from './loader.ts';
+import { entryById, pastTheRule } from './records.ts';
 import { mountStage, type Stage } from './stage.ts';
 import {
   BAND,
@@ -31,11 +35,9 @@ import {
   storyLayout,
   storyMotion,
   type ChapterModel,
-  type Proof,
   type StoryRect,
 } from './story.ts';
 import { yearLabel } from './time.ts';
-import { pastTheRule } from './tour.ts';
 import { Procession } from './to-come.tsx';
 import type { ChartState } from './url.ts';
 
@@ -77,19 +79,19 @@ const ProofView = (props: { readonly proof: Proof }) => {
   if (proof.kind === 'scripture')
     return (
       <figure class="verse proof-scripture">
-        <blockquote>{proof.text}</blockquote>
+        <blockquote>{proof.scripture.text}</blockquote>
         <figcaption>
-          <span class="ref">{proof.ref}</span>
+          <span class="ref">{proof.scripture.ref}</span>
         </figcaption>
       </figure>
     );
   return (
     <figure class="cite proof-quote">
-      <blockquote>{proof.text}</blockquote>
+      <blockquote>{proof.quote.text}</blockquote>
       <figcaption>
-        <span class="proof-by">{proof.by}</span>
-        <span class="ref">{proof.ref}</span>
-        <Show when={Option.getOrUndefined(proof.year)}>
+        <span class="proof-by">{proof.quote.by}</span>
+        <span class="ref">{proof.quote.ref}</span>
+        <Show when={proof.quote.year}>
           {(year) => <span class="proof-year">{String(year())}</span>}
         </Show>
       </figcaption>
@@ -97,9 +99,54 @@ const ProofView = (props: { readonly proof: Proof }) => {
   );
 };
 
+/** The proofs of one sentence, fetched with the rest of the story's when the first is opened. */
+const Proofs = (props: { readonly chapter: string; readonly line: number }) => {
+  const registry = useRegistry();
+  const file = useAtomValue(() => storyProofs);
+  const arrival = () =>
+    arrivalOf(file(), (proofs) => Option.fromUndefinedOr(proofs[props.chapter]?.[props.line]));
+  return (
+    <div class="proofs" data-awaits aria-busy={busyOf(arrival())}>
+      <Awaited what="the proof" arrival={arrival()} again={() => registry.refresh(storyProofs)}>
+        {(proofs) => <For each={proofs()}>{(proof) => <ProofView proof={proof} />}</For>}
+      </Awaited>
+    </div>
+  );
+};
+
+/** The mark a sentence's proofs open under. */
+const ProofTap = (props: {
+  readonly chapter: string;
+  readonly line: number;
+  readonly asked: () => void;
+}) => {
+  const [opened, setOpened] = createSignal(false);
+  return (
+    <details
+      class="proof"
+      onToggle={(event) => {
+        if (!event.currentTarget.open) return;
+        setOpened(true);
+        props.asked();
+      }}
+    >
+      <summary class="proof-tap">{NAV.proof}</summary>
+      <Show when={opened()}>
+        <Proofs chapter={props.chapter} line={props.line} />
+      </Show>
+    </details>
+  );
+};
+
+const ProofsSaid = () => {
+  const words = useAtomValue(() => proofsAnnouncement);
+  return <>{words()}</>;
+};
+
 /** A chapter of the story: its years (or before the earth), its title, and each sentence with its proof a tap away. */
 const ChapterView = (props: {
   readonly model: ChapterModel;
+  readonly asked: () => void;
   readonly ref: (el: HTMLElement) => void;
 }) => (
   <section
@@ -116,17 +163,14 @@ const ChapterView = (props: {
       </h2>
       <ol class="said">
         <For each={props.model.said}>
-          {(said) => (
+          {(said, line) => (
             <li class="said-line" data-why={yesNo(said.why)}>
               <Show when={said.why}>
                 <span class="why-mark">{NAV.why}</span>
               </Show>
               <p class="said-text">{said.text}</p>
-              <Show when={said.proofs.length > 0}>
-                <details class="proof">
-                  <summary class="proof-tap">{NAV.proof}</summary>
-                  <For each={said.proofs}>{(proof) => <ProofView proof={proof} />}</For>
-                </details>
+              <Show when={said.proved}>
+                <ProofTap chapter={props.model.id} line={line()} asked={props.asked} />
               </Show>
             </li>
           )}
@@ -151,6 +195,7 @@ export const Story = (props: {
   const laid = createMemo(() => storyLayout(size().w, size().h, open()));
   const [current, setCurrent] = createSignal(stationIndex(untrack(props.query).chapter));
   const [contentsOpen, setContentsOpen] = createSignal(false);
+  const [asked, setAsked] = createSignal(false);
   const [stage, setStage] = createSignal<Option.Option<Stage>>(Option.none());
   const station = createMemo(() => stationOf(current()));
   const [shift, setShift] = createSignal(Option.none<number>());
@@ -552,6 +597,7 @@ export const Story = (props: {
                 {(chapter) => (
                   <ChapterView
                     model={chapterModel(chapter())}
+                    asked={() => setAsked(true)}
                     ref={(el) => (sections[index() + 1] = el)}
                   />
                 )}
@@ -577,6 +623,12 @@ export const Story = (props: {
           </section>
         </div>
       </div>
+
+      <p class="sources-status" role="status">
+        <Show when={asked()}>
+          <ProofsSaid />
+        </Show>
+      </p>
 
       <Show when={contentsOpen()}>
         <aside class="index contents" aria-label={NAV.contents}>

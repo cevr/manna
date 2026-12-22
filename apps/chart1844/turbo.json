@@ -11,6 +11,7 @@
         "test:history",
         "test:line",
         "test:page",
+        "test:records",
         "test:sheet",
         "test:url"
       ]
@@ -41,6 +42,11 @@
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]
     },
     "test:page": {
+      "dependsOn": ["^transit"],
+      "outputs": [],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]
+    },
+    "test:records": {
       "dependsOn": ["^transit"],
       "outputs": [],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]

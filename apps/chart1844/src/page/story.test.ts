@@ -3,6 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import { Array as Arr, Effect, FileSystem, Option } from 'effect';
 
 import { story } from '../data/index.ts';
+import { proofs as proofsOf } from '../records/bodies.ts';
+import type { Proof } from '../records/body.ts';
+import { drawn } from '../records/drawn.ts';
 import type { StoryChapter } from '../schema.ts';
 import { instant } from './time.ts';
 import {
@@ -47,6 +50,16 @@ const dated = chapters.filter((station) => !offAxis(station));
 
 const overlaps = (a: StoryRect, b: StoryRect) =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** A chapter as the page opens on it. */
+const drawnOf = (id: string) =>
+  Option.getOrThrow(Arr.findFirst(drawn.story, (chapter) => chapter.id === id));
+
+/** The words and reference of a proof. */
+const wordsOf = (proof: Proof) => {
+  if (proof.kind === 'quote') return [proof.quote.text, proof.quote.ref];
+  return [proof.scripture.text, proof.scripture.ref];
+};
 
 describe('the story', () => {
   test('one station a chapter, in the data order, after the title', () => {
@@ -95,18 +108,19 @@ describe('the story', () => {
 
   test('every line, quotation and Scripture of every chapter is in the chapter shown', () => {
     for (const chapter of story) {
-      const shown = chapterModel(chapter);
+      const shown = chapterModel(drawnOf(chapter.id));
       expect(shown.title).toBe(chapter.title);
       expect(shown.said.map((said) => said.text)).toEqual(chapter.lines.map((line) => line.text));
       chapter.lines.forEach((line, at) => {
-        const proofs = shown.said[at]?.proofs ?? [];
+        const proofs = proofsOf[chapter.id]?.[at] ?? [];
+        expect(shown.said[at]?.proved).toBe(proofs.length > 0);
         expect(shown.said[at]?.why).toBe(line.kind === 'why');
-        expect(
-          proofs.filter((proof) => proof.kind === 'quote').map((p) => [p.text, p.ref]),
-        ).toEqual(line.quotes.map((quote) => [quote.text, quote.ref]));
-        expect(
-          proofs.filter((proof) => proof.kind === 'scripture').map((p) => [p.text, p.ref]),
-        ).toEqual(line.scriptures.map((scripture) => [scripture.text, scripture.ref]));
+        expect(proofs.filter((proof) => proof.kind === 'quote').map(wordsOf)).toEqual(
+          line.quotes.map((quote) => [quote.text, quote.ref]),
+        );
+        expect(proofs.filter((proof) => proof.kind === 'scripture').map(wordsOf)).toEqual(
+          line.scriptures.map((scripture) => [scripture.text, scripture.ref]),
+        );
       });
     }
   });
@@ -114,7 +128,7 @@ describe('the story', () => {
   test('a chapter shown holds no sentence the data lacks, but the words of the page', () => {
     const navWords: ReadonlyArray<string> = Object.values(NAV);
     for (const chapter of story) {
-      const shown = chapterModel(chapter);
+      const shown = chapterModel(drawnOf(chapter.id));
       const held = new Set([
         chapter.title,
         ...chapter.lines.flatMap((line) => [
@@ -125,13 +139,11 @@ describe('the story', () => {
       ]);
       const words = [
         shown.title,
-        ...shown.said.flatMap((said) => [
-          said.text,
-          ...said.proofs.flatMap((proof) => {
-            if (proof.kind === 'quote') return [proof.text, proof.ref, proof.by];
-            return [proof.text, proof.ref];
-          }),
-        ]),
+        ...shown.said.map((said) => said.text),
+        ...(proofsOf[chapter.id] ?? []).flat().flatMap((proof) => {
+          if (proof.kind === 'quote') return [...wordsOf(proof), proof.quote.by];
+          return wordsOf(proof);
+        }),
       ];
       expect(words.filter((word) => !held.has(word))).toEqual([]);
       expect(shown.before).toBe(undated(chapter));
