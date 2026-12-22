@@ -8,8 +8,11 @@ import { chartElements, periods, works } from '../index.ts';
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { lineOf, present, unless } from '../lives/check.ts';
+import { reviewedBesides } from './beside.ts';
 import { recordsByChapter } from './chapters.ts';
 import {
+  besideAt,
+  besides,
   cited,
   expoundedIn,
   meetings,
@@ -163,6 +166,56 @@ describe('the records of history', () => {
     ).toEqual([]);
   });
 
+  const besidePairs = history.flatMap((record) =>
+    record.mentions.flatMap(({ quote, names }) =>
+      besides(quote.text, names).map((words) => ({
+        pair: record.id + ': ' + words,
+        ref: quote.ref,
+      })),
+    ),
+  );
+  const reviewedPairs = new Set(
+    reviewedBesides.flatMap(({ record, words }) => words.map((each) => record + ': ' + each)),
+  );
+
+  test('a name directly beside another capitalised word names its record only where that pair was read', () => {
+    expect(
+      besidePairs
+        .filter(({ pair }) => !reviewedPairs.has(pair))
+        .map(({ pair, ref }) => ref + ' ' + pair),
+    ).toEqual([]);
+  });
+
+  test('every pair read stands in the data, once, with its reason', () => {
+    const standing = new Set(besidePairs.map(({ pair }) => pair));
+    expect([...reviewedPairs].filter((pair) => !standing.has(pair))).toEqual([]);
+    expect(reviewedBesides.flatMap(({ words }) => words)).toHaveLength(reviewedPairs.size);
+    expect(reviewedBesides.filter(({ why }) => why.trim().length === 0)).toEqual([]);
+  });
+
+  test.each([
+    ['the bleak New England shores', 'England', 'New England'],
+    ['The Tennessee Baptist says', 'Baptist', 'Tennessee Baptist'],
+    ['Charles Beecher’s celebrated sermon', 'Beecher', 'Charles Beecher'],
+    ['the Franco-Prussian war', 'Prussian', 'Franco-Prussian'],
+    ['at the Turk’s Islands', 'Turk', 'Turk’s Islands'],
+    ['the Wesleyan Methodist body', 'Wesleyan', 'Wesleyan Methodist'],
+    ['In England, Wales was quiet', 'England', ''],
+    ['The Turks took it. Rome fell', 'Turks', ''],
+  ])('in "%s" what stands beside %s is "%s"', (text, phrase, beside) => {
+    expect(
+      namedAt(text, phrase)
+        .concat(placesOf(text, phrase))
+        .map((at) => besideAt(text, at))
+        .at(-1),
+    ).toBe(beside);
+  });
+
+  test('one clear place of a name is enough', () => {
+    expect(besides('New England is not England', 'England')).toEqual([]);
+    expect(besides('New York and the York Herald', 'York')).toEqual(['New York', 'York Herald']);
+  });
+
   test('a citation or a title names no one, a name in the prose does', () => {
     expect(namedAt('as Paul says in Romans 8:29, and to Titus 2:13', 'Roman')).toEqual([]);
     expect(namedAt('as Paul says in Romans 8:29, and to Titus 2:13', 'Titus')).toEqual([]);
@@ -182,6 +235,20 @@ describe('the records of history', () => {
     ['translated the Bible into the English language', 'English'],
     ['the English word myriad may be said to be adopted', 'English'],
     ['the Barb, the Spanish and the English breed', 'English'],
+    ['On the bleak New England shores', 'England'],
+    ['The growth of English America may be likened', 'English'],
+    ['published in the True Wesleyan of Nov. 15, 1851', 'Wesleyan'],
+    ['The Tennessee Baptist says', 'Baptist'],
+    ['the National Baptist of Sept. 6, 1883', 'Baptist'],
+    ['The Congregationalist, November, 1858, said', 'Congregationalist'],
+    ['Madden’s Travels in Egypt, Nubia, Turkey, and Palestine', 'Turkey'],
+    ['The “Story of the Seer of Patmos” is a treatise', 'Patmos'],
+    ['both Hilary of Poitiers and Martin of Tours', 'Poitiers'],
+    ['an International Sabbath [Sunday] Association', 'International'],
+    ['Charles Beecher’s celebrated sermon on creeds', 'Beecher'],
+    ['by Rev. George Croly, of England, published in 1827', 'England'],
+    ['of Berwick, England, draws the following picture', 'England'],
+    ['published in London, England, and the Bible Echo', 'England'],
   ])('a book, a manuscript, an epistle or a tongue names no power: %s', (text, phrase) => {
     expect(namedAt(text, phrase)).toEqual([]);
   });
@@ -191,6 +258,10 @@ describe('the records of history', () => {
     ['the life of the Roman people depended on the winds', 'Roman'],
     ['the Vatican Council made the dogma', 'Vatican'],
     ['the king turned into the English camp', 'English'],
+    ['in the life of Alexander the empire rose', 'Alexander'],
+    ['the see was translated from Rome into the French territory', 'French'],
+    ['from Rome into the French territory', 'French'],
+    ['found in Switzerland, Germany, Holland, England', 'Germany'],
   ])('the power itself is named still: %s', (text, phrase) => {
     expect(namedAt(text, phrase)).toHaveLength(1);
   });

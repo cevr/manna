@@ -1,9 +1,10 @@
 import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
-import { Console, Data, Effect, FileSystem, Option, Path, Schema, Stdio } from 'effect';
+import { Console, Data, Effect, FileSystem, Match, Option, Path, Schema, Stdio } from 'effect';
 
 import { recordsByChapter } from '../src/data/history/chapters.ts';
-import { cited } from '../src/data/history/check.ts';
+import { reviewedBesides } from '../src/data/history/beside.ts';
+import { besides, cited } from '../src/data/history/check.ts';
 import { coverage, history, namedWriters, trumpetWritings } from '../src/data/history/index.ts';
 import type { HistoryRecord, Span } from '../src/data/history/schema.ts';
 import { lineOf, present } from '../src/data/lives/check.ts';
@@ -262,7 +263,90 @@ const auditPage = (audit: Audit) => {
   ].join('\n');
 };
 
-/** Writes history.md, coverage.md, differences.md and audit.md to a folder, the audit read from its audit.json. Run: \`bun scripts/history-print.ts <folder>\`. */
+/** Every verse a writer expounds, in order, with the records his paragraphs on it name. */
+const versesPage = () => {
+  const expounded = history.flatMap((record) =>
+    record.mentions.flatMap(({ quote, prophecy }) =>
+      Option.toArray(present(prophecy)).map(({ verse }) => ({
+        name: record.name,
+        ref: quote.ref,
+        page: `${quote.by}, ${quote.work}: ${verse.book} ${verse.chapter}`,
+        verse,
+        first: Match.value(verse).pipe(
+          Match.discriminatorsExhaustive('precision')({
+            verse: (at) => at.verse,
+            range: (at) => at.from,
+            chapter: () => 0,
+          }),
+        ),
+      })),
+    ),
+  );
+  const pages = Map.groupBy(expounded, ({ page }) => page);
+  return [
+    "# The records of each verse, by the pioneer's own exposition",
+    '',
+    'For each writer, work and chapter: the verses as his paragraphs take them, and the records those paragraphs name, with the paragraphs. A range stands where he expounds the verses together; a chapter alone where neither his heading nor his paragraph gives a verse.',
+    '',
+    ...[...pages]
+      .sort(([left], [right]) => left.localeCompare(right, 'en', { numeric: true }))
+      .flatMap(([page, each]) => [
+        `## ${page}`,
+        '',
+        table(
+          ['Verse', 'Records'],
+          [...Map.groupBy(each, ({ verse }) => cited(verse))]
+            .sort(([, left], [, right]) => (left[0]?.first ?? 0) - (right[0]?.first ?? 0))
+            .map(([verse, named]) => [
+              verse,
+              [...Map.groupBy(named, ({ name }) => name)]
+                .map(([name, at]) => `${name} (${at.map(({ ref }) => ref).join(', ')})`)
+                .join('; '),
+            ]),
+        ),
+        '',
+      ]),
+  ].join('\n');
+};
+
+/** Every name that stands beside another capitalised word, with its paragraphs and why it names its record. */
+const adjacentPage = () => {
+  const pairs = Map.groupBy(
+    history.flatMap((record) =>
+      record.mentions.flatMap(({ quote, names }) =>
+        [...new Set(besides(quote.text, names))].map((words) => ({
+          id: record.id,
+          words,
+          ref: quote.ref,
+        })),
+      ),
+    ),
+    ({ id, words }) => `${id}: ${words}`,
+  );
+  const why = new Map<string, string>(
+    reviewedBesides.flatMap(({ record, words, why: reason }) =>
+      words.map((each) => [`${record}: ${each}`, reason] as const),
+    ),
+  );
+  return [
+    '# Names beside other capitalised words',
+    '',
+    `${pairs.size} forms. A name is listed when no place of it in the quotation stands clear of another capitalised word; articles, prepositions, conjunctions, pronouns and auxiliaries that only open a sentence do not count.`,
+    '',
+    table(
+      ['Record', 'The words', 'Paragraphs', 'Why it names the record'],
+      [...pairs].map(([pair, each]) => [
+        each[0]?.id ?? '',
+        each[0]?.words ?? '',
+        each.map(({ ref }) => ref).join(', '),
+        why.get(pair) ?? 'NOT READ',
+      ]),
+    ),
+    '',
+  ].join('\n');
+};
+
+/** Writes history.md, coverage.md, differences.md, verses.md, adjacent.md and audit.md to a folder, the audit read from its audit.json. Run: \`bun scripts/history-print.ts <folder>\`. */
 const write = Effect.gen(function* () {
   const [folder] = yield* (yield* Stdio.Stdio).args;
   if (!folder)
@@ -275,6 +359,8 @@ const write = Effect.gen(function* () {
   yield* fs.writeFileString(path.join(folder, 'history.md'), historyPage());
   yield* fs.writeFileString(path.join(folder, 'coverage.md'), coveragePage());
   yield* fs.writeFileString(path.join(folder, 'differences.md'), differencesPage());
+  yield* fs.writeFileString(path.join(folder, 'verses.md'), versesPage());
+  yield* fs.writeFileString(path.join(folder, 'adjacent.md'), adjacentPage());
   yield* fs.writeFileString(path.join(folder, 'audit.md'), auditPage(audit));
   yield* Console.log(
     `wrote ${history.length} records, ${coverage.length} chapters and the audit of seed ${audit.seed} to ${folder}`,

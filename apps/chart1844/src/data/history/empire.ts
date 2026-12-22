@@ -1105,34 +1105,9 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'to him, together with the Revelation given to John on Patmos, and the warnings sent of God through the spirit of prophecy in the',
       },
       {
-        ref: 'SSP 3.4',
-        names: 'Patmos',
-        text: 'The “Story of the Seer of Patmos” is a treatise on the book of Revelation, given in a narrative style, interesting alike to old and young.',
-      },
-      {
-        ref: 'SSP 4.1',
-        names: 'Patmos',
-        text: 'The “Story of the Seer of Patmos” is sent forth on its mission of love with earnest prayer to God that it may point',
-      },
-      {
-        ref: 'SSP 8.2',
-        names: 'Patmos',
-        text: 'This volume, “The Story of the Seer of Patmos,” is a companion volume to “The Story of Daniel the Prophet,” by the same author.',
-      },
-      {
-        ref: 'SSP 9.2',
-        names: 'Patmos',
-        text: '“The Story of the Seer of Patmos” will enlighten all who will read and study it.',
-      },
-      {
         ref: 'SSP 9.5',
         names: 'Patmos',
         text: 'Through John on the Isle of Patmos, the Lord lifts the veil, and lets us see the history of the church in its relation to the world.',
-      },
-      {
-        ref: 'SSP 9.6',
-        names: 'Patmos',
-        text: 'of the writer of the “Story of the Seer of Patmos” to arouse discussion and awaken controversy upon theoretical points, but to tell the',
       },
       {
         ref: 'SSP 12.2',
@@ -2011,6 +1986,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.3',
         names: 'Goths',
         text: 'when the Vandals were driven out of Africa, and the Goths out of Italy, by the arms of Justinian.” — Mosheim’s Church History, cent.',
+        cites: 'Mosheim',
       },
       {
         ref: 'DAR 254.2',
@@ -2106,6 +2082,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'DAR 483.2',
@@ -2238,6 +2215,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 28.2',
@@ -2353,6 +2331,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 160.1',
@@ -2695,6 +2674,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 94.2',
         names: 'Heruli',
         text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 230.1',
@@ -3368,6 +3348,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 94.2',
         names: 'three divisions',
         text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
+        cites: 'Gibbon',
       },
       {
         ref: 'SSP 149.1',
@@ -4175,6 +4156,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 94.2',
         names: 'Constantinople',
         text: '538 A. D. Justinian, the emperor, whose seat was at Constantinople, working through the general Belisarius, was the power which overthrew the three kingdoms',
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 95.3',
@@ -6569,6 +6551,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 230.1',
@@ -7096,6 +7079,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'emperor of the East',
         text: 'The next revolution in Italy was in subjection to Belisarius, the general of Justinian, emperor of the East.',
+        cites: 'Gibbon',
       },
       {
         ref: 'DAR 465.3',
@@ -7387,6 +7371,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'emperor of the east',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the east.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 29.1',
@@ -7580,6 +7565,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 159.1',
         names: 'emperor of the East',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 160.2',
@@ -8031,6 +8017,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 265.4',
         names: 'emperor of the East',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 268.4',
@@ -8240,6 +8227,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         names: 'Greek kingdom',
         text: 'The remaining fragments of the Greek kingdom in Europe and Asia I shall abandon to the Turkish arms; but the final extinction of the',
       },
+      {
+        ref: 'SOT1 254.4',
+        names: 'a Greek',
+        text: 'numerous reinforcement of Burgundians and oriental Suevi; he disclaimed all allegiance to a Greek',
+      },
     ],
     context:
       'After the death of Theodosius I in 395 the Roman empire was divided, and its eastern part, centered on Constantinople, went on as the Byzantine empire. Its people regarded themselves as Romans; early modern scholars gave it many names, among them the Eastern Empire, the Low Empire and the Empire of the Greeks. Justinian I briefly won back much of Italy and the western coast of the Mediterranean, but Syria and Egypt were lost to the Arabs in the 630s and 640s, and the Seljuks won the battle of Manzikert in 1071. The Fourth Crusade sacked Constantinople in 1204 and broke the empire into Greek and Latin states; later the Ottomans subdued Anatolia and, from 1354, spread into Europe. On 29 May 1453 Mehmed II captured the city, and the last emperor, Constantine XI, died in the fighting.',
@@ -8380,11 +8372,13 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'Vandals',
         text: '“But, in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 94.2',
         names: 'Vandals',
         text: 'which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian, the emperor, whose',
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 230.1',
@@ -8494,6 +8488,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'Vandals',
         text: '“But in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 28.2',
@@ -8545,6 +8540,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 159.1',
         names: 'Vandals',
         text: '“But, in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 160.1',
@@ -10802,6 +10798,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.2',
         names: 'Catholics',
         text: 'was undertaken by Justinian for the relief of the Christians (Catholics) in that quarter; and that when he expressed his intention in this respect',
+        cites: 'Procopius',
       },
       {
         ref: 'DAR 135.3',
@@ -11595,11 +11592,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 547.4',
         names: 'Rome',
         text: 'Was not this the way things went with Rome?',
-      },
-      {
-        ref: 'DAR 547.7',
-        names: 'Catholic',
-        text: 'The Church Advocate, in March, 1870, speaking of the formation of an “Independent American Catholic Church,” a movement now agitated in this country, said: —',
       },
       {
         ref: 'DAR 548.3',
@@ -12886,6 +12878,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 273.2',
         names: 'pope',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 291.3',
@@ -14446,6 +14439,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 273.2',
         names: 'fall of Rome',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 274.3',

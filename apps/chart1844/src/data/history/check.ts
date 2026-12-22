@@ -20,11 +20,25 @@ const TITLE = new RegExp(
     'London (?:Times|Quarterly|Magazine)',
     'United States Magazine',
     'Moniteur Ottoman',
-    '\\bin (?:the|his) [Ll]ife of [A-Z]\\w+',
+    'Story of the Seer of Patmos',
+    'True Wesleyan',
+    '(?:Tennessee|National) Baptist',
+    'The Congregationalist, (?:January|February|March|April|May|June|July|August|September|October|November|December)',
+    'Travels in (?:[A-Z][a-z]+, )*(?:and )?[A-Z][a-z]+',
+    'New England',
+    'English America',
+    'International Sabbath',
+    'Charles Beecher',
+    "Turk[\u2019']s Islands",
+    '(?:Hilary|Martin) of [A-Z][a-z]+',
+    'Independent American Catholic Church',
+    '(?:London|Berwick|Vienna|Hamburg|Basel|Christiania), (?:England|Austria|Germany|Switzerland|Norway)',
+    '[A-Z][a-z]+, of (?:England|Germany|France|Scotland|Ireland),',
+    '[A-Z]\\w+, in (?:the|his) [Ll]ife of [A-Z]\\w+',
     'Vatican (?:copy|manuscript|codex)',
     'To the [A-Z]\\w+ he wrote',
     '[Ee]pistle to the [A-Z]\\w+',
-    '\\btranslated [^.]{0,40}into (?:the )?(?:English|German|French|Greek|Latin)',
+    '\\btranslated [^.]{0,40}into (?:the )?(?:English|German|French|Greek|Latin)(?! [a-z]*(?:territor|camp|land|kingdom|empire|provinc|countr|line|throne))',
     '(?:English|German|French|Greek|Latin) (?:word|language|tongue|breed)',
   ].join('|'),
   'g',
@@ -58,6 +72,39 @@ export const namedAt = (text: string, phrase: string): ReadonlyArray<Stretch> =>
   if (places.length === 0) return places;
   const quoted = [...stretchesOf(text, CITATION), ...stretchesOf(text, TITLE)];
   return places.filter((place) => !quoted.some((other) => meet(place, other)));
+};
+
+/** Capitalised words that name nothing beside a name: articles, prepositions, conjunctions, pronouns, auxiliaries and the marks of an era. */
+const FUNCTION_WORDS = new Set(
+  'The A An And But Or Nor In On At By From To For Of With Under After Before Since During Between Through Following Within Without Upon When While Where Wherever As If That This These Those It He They We His Her Its Their Our My Your All What Who Which Why How Is Are Was Were Did Does Do Had Has Have Let Now Then There Here Thus So Though Although Yet Not No Again Meanwhile Finally Hereafter Likewise Whether Because Until Till Said O BC AD B C D I'.split(
+    ' ',
+  ),
+);
+const nameWord = (word = '') => {
+  if (FUNCTION_WORDS.has(word.replace(/[’'.]+$/, ''))) return '';
+  return word;
+};
+
+/**
+ * A phrase with the capitalised word that stands directly before it and the one directly after it, parted from it by
+ * a space, a hyphen or a possessive alone ("New England", "Tennessee Baptist", "Beecher’s Life"); nothing where
+ * neither side has one.
+ */
+export const besideAt = (text: string, { from, to }: Stretch): string => {
+  const before = nameWord(/(?<!\p{L})(\p{Lu}[\p{L}’'.]*)[ -]$/u.exec(text.slice(0, from))?.[1]);
+  const after = /^((?:[’']s?)?[ -])(\p{Lu}[\p{L}’']*)/u.exec(text.slice(to));
+  const next = nameWord(after?.[2]);
+  if (before === '' && next === '') return '';
+  const start = from - Number(before !== '') * (before.length + 1);
+  const end = to + Number(next !== '') * (after?.[0].length ?? 0);
+  return text.slice(start, end);
+};
+
+/** What stands beside a phrase wherever it stands as a name in a text; nothing where one place at least is clear. */
+export const besides = (text: string, phrase: string): ReadonlyArray<string> => {
+  const pairs = namedAt(text, phrase).map((place) => besideAt(text, place));
+  if (pairs.includes('')) return [];
+  return pairs;
 };
 
 /** The pairs of claims on one text of which the phrase of one runs into the phrase of the other somewhere in it. */

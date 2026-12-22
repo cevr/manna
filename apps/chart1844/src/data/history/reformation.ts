@@ -2693,11 +2693,6 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         text: 'had the mark of the beast; then Luther, Whitefield, the Wesleys, and all who have done a good and noble work of reformation, had',
       },
       {
-        ref: 'DAR 615.3',
-        names: 'Methodist',
-        text: 'When the “Centenary Methodist Episcopal Church” was erected in Chicago, the Tribune, of that city, in its description of the building, made particular mention of the following features: —',
-      },
-      {
         ref: 'DAR 617.7',
         names: 'Methodist',
         text: 'The leading Methodist paper, the Christian Advocate, of Aug.',
@@ -2712,11 +2707,6 @@ export const reformation: ReadonlyArray<NamedRecord> = [
         names: 'Wesleyan',
         text: 'Mr. O. Scott (Wesleyan Methodist) says: “The church is as deeply infected with a desire for worldly gain as the world.',
         cites: 'Scott',
-      },
-      {
-        ref: 'DAR 665.8',
-        names: 'Wesleyan',
-        text: 'The report of the Michigan Yearly Conference, published in the True Wesleyan of Nov.',
       },
       {
         ref: 'DAR 743.1',

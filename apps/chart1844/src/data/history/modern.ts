@@ -350,7 +350,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'DAR 614.2',
-        names: 'Congregationalist',
+        names: 'our churches',
         text: 'The Congregationalist, November, 1858, said: “The revival piety of our churches is not such that one can confidently infer, from its mere existence, its legitimate, practical fruits.',
       },
       {
@@ -366,11 +366,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         },
       },
       {
-        ref: 'DAR 615.1',
-        names: 'Presbyterian',
-        text: 'During the time of the great Irish revival of 1859, the General Assembly of the Presbyterian Church of Ireland held its session in Belfast.',
-      },
-      {
         ref: 'DAR 615.3',
         names: 'Episcopal',
         text: 'When the “Centenary Methodist Episcopal Church” was erected in Chicago, the Tribune, of that city, in its description of the building, made particular mention of the following features: —',
@@ -382,13 +377,13 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'DAR 664.2',
-        names: 'Baptist',
-        text: 'The Tennessee Baptist says: “This woman [popery] is called the mother of harlots and abominations.',
+        names: 'Presbyterians and Episcopalians',
+        text: 'Presbyterians and Episcopalians compose a part of Babylon. They hold the distinctive principles of papacy in common with papists.',
       },
       {
         ref: 'DAR 668.1',
-        names: 'Baptist',
-        text: 'As an illustration, we quote the following from the National Baptist of Sept.',
+        names: 'denominations',
+        text: 'And while Spiritualism is thus working, startling changes are manifesting themselves in high places in some of the denominations.',
       },
     ],
     context:
@@ -2064,11 +2059,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
-        ref: 'DAR 541.3',
-        names: 'Beecher',
-        text: 'Charles Beecher’s celebrated sermon on creeds arraigns the whole church polity of Protestantism as ruinous in this respect to religious liberty.',
-      },
-      {
         ref: 'DAR 668.1',
         names: 'Henry Ward Beecher',
         text: 'As typical cases, we may mention such men as the late Henry Ward Beecher, and such papers as The Outlook, formerly the Christian Union.',
@@ -2390,11 +2380,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 614.4',
         names: 'revivals',
         text: 'Ireland (1858), used the following language respecting the then recent revivals in this country, according to the New York Independent of December, 1859: 615',
-      },
-      {
-        ref: 'DAR 615.1',
-        names: 'revival',
-        text: 'During the time of the great Irish revival of 1859, the General Assembly of the Presbyterian Church of Ireland held its session in Belfast.',
       },
       {
         ref: 'SSP 254.1',
@@ -5353,11 +5338,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'In addition to this, we have Spiritualism, infidelity, socialism, free love, and trades unions, or labor against capital, and communism, — all assiduously spreading their principles among the masses.',
       },
       {
-        ref: 'DAR 571.3',
-        names: 'International',
-        text: 'There is a local Sabbath [Sunday] Committee in many of the great cities, and an International Sabbath [Sunday] Association to secure the co-operation of other nations.',
-      },
-      {
         ref: 'DAR 732.3',
         names: 'socialism',
         text: 'in Christian lands are turning away from it, and embracing socialism, infidelity, and atheism; and among these we find the educated, the scientific, and',
@@ -5782,7 +5762,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'DAR 571.2',
-        names: 'telegram from Vienna',
+        names: 'meeting of 3000 workmen',
         text: '“A telegram from Vienna, Austria, says: ‘A meeting of 3000 workmen was held to-day, at which a resolution was passed protesting against Sunday work.',
       },
       {

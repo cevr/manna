@@ -2940,11 +2940,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         text: 'Antipater the Idumean joined him, with 3000 Jews.',
       },
       {
-        ref: 'DAR 510.4',
-        names: 'Aristobulus',
-        text: 'the seventieth year from the assumption of the diadem by Aristobulus I.”',
-      },
-      {
         ref: 'SDP 210.2',
         names: 'rulers of the Jews',
         text: 'Pompey, called upon to decide between rulers of the Jews, entered Jerusalem, and, as in times past, the knowledge of the God of Israel was made known to',

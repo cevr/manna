@@ -1619,11 +1619,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'Babylon, the universal kingdom which offered the worship of idols for the worship of Jehovah, is used by the Spirit to symbolize the churches',
       },
       {
-        ref: 'SSP 288.3',
-        names: 'Babylon',
-        text: 'Babylon, the nation of the earth which has long made nations drunk with the wine of her fornication, comes in remembrance before God in',
-      },
-      {
         ref: 'SSP 291.1',
         names: 'Babylon',
         text: 'The picture is that of the orgies of ancient Babylon or the mysteries of Greece.',
@@ -2944,6 +2939,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'Roman',
         text: '‘The Roman Consulship Extinguished by Justinian, A. D. 541,’ is the title of the last paragraph of the fortieth chapter of Gibbon’s History of',
+        cites: 'Gibbon',
       },
       {
         ref: 'DAR 465.3',
@@ -4102,6 +4098,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'Roman',
         text: '‘The Roman consulship extinguished by Justinian, A. D. 541,’ is the title of the last paragraph of the fortieth chapter of Gibbon’s History of',
+        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 28.2',
@@ -4336,6 +4333,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 159.1',
         names: 'Roman',
         text: '‘The Roman consulship extinguished by Justinian, A. D. 541,’ is the title of the last paragraph of the fortieth chapter of Gibbon’s History of',
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 160.1',
@@ -4853,6 +4851,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 265.4',
         names: 'Roman',
         text: 'He did not spare what barbarians had hallowed. “ The Roman consulship EXTINGUISHED by Justinian A. D. 541,” is the title of the last',
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 266.2',
@@ -11346,6 +11345,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 295.1',
         names: 'Greece',
         text: 'This was true in all the heathen kingdoms, Babylon, Persia, Greece, and Rome, until after the birth of Christ.',
+      },
+      {
+        ref: 'PREX2 177.2',
+        names: 'Greeks',
+        text: '“The charge of the Arabs was not like that if the Greeks and Romans, the efforts of a irm and compact infantry',
       },
     ],
     context:

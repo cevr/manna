@@ -364,6 +364,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'Belisarius',
         text: 'The next revolution in Italy was in subjection to Belisarius, the general of Justinian, emperor of the East.',
+        cites: 'Gibbon',
       },
       {
         ref: 'DAR 466.1',
@@ -408,16 +409,19 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'Belisarius',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the east.',
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 159.1',
         names: 'Belisarius',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 265.4',
         names: 'Belisarius',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 266.2',
@@ -666,6 +670,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 132.2',
         names: 'Pope John',
         text: 'commenced a persecution against the Arians in 523, Theodoric summoned Pope John into his presence, and thus addressed him: “If the emperor [Justin, the',
+        cites: 'Bower',
       },
       {
         ref: 'DAR 257.1',
@@ -714,6 +719,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Hales',
       },
       {
         ref: 'DAR 205.2',
@@ -765,6 +771,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 132.2',
         names: 'Justinian',
         text: 'thus addressed him: “If the emperor [Justin, the predecessor of Justinian] does not think fit to revoke the edict which he has lately issued',
+        cites: 'Bower',
       },
       {
         ref: 'DAR 134.2',
@@ -775,6 +782,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 134.3',
         names: 'Justinian',
         text: 'Justinian published a similar decree.”',
+        cites: 'D’Aubigné',
       },
       {
         ref: 'DAR 135.2',
@@ -786,6 +794,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.3',
         names: 'Justinian',
         text: 'and the Goths out of Italy, by the arms of Justinian.” — Mosheim’s Church History, cent.',
+        cites: 'Mosheim',
       },
       {
         ref: 'DAR 141.1',
@@ -803,6 +812,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 201.2',
         names: 'Justinian',
         text: 'and a Roman abbot, who flourished in the reign of Justinian, invented the Christian era.',
+        cites: 'Hales',
       },
       {
         ref: 'DAR 254.2',
@@ -827,6 +837,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Croly',
       },
       {
         ref: 'DAR 260.1',
@@ -847,6 +858,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 261.1',
         names: 'Justinian',
         text: 'the founder of the supremacy of Rome; they ascend to Justinian as the only legitimate source, and rightly date the title from the memorable',
+        cites: 'Croly',
       },
       {
         ref: 'DAR 261.2',
@@ -874,6 +886,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'DAR 546.3',
@@ -892,12 +905,14 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 95.3',
         names: 'Justinian',
         text: 'This was A. D. 538, when the last of the three horns was plucked up and the decree Justinian made in 533 went into effect.',
         shares: ['justinian-decree-533'],
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 230.1',
@@ -937,6 +952,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 232.2',
@@ -996,6 +1012,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 29.1',
@@ -1018,6 +1035,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 160.2',
@@ -1045,6 +1063,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 266.3',
@@ -1061,6 +1080,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 273.2',
         names: 'Justinian',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
+        cites: 'Gibbon',
       },
     ],
     context:
@@ -1178,6 +1198,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Croly',
       },
       {
         ref: 'SDP 231.1',
@@ -1200,6 +1221,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 232.2',
@@ -1276,11 +1298,13 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Croly',
       },
       {
         ref: 'DAR 260.3',
         names: 'HEAD OF ALL THE',
         text: 'moved without the knowledge of your holiness, who is THE HEAD OF ALL THE HOLT CHURCHES; for in all things, as we have already',
+        cites: 'Croly',
       },
       {
         ref: 'DAR 260.4',
@@ -1311,6 +1335,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'the decree Justinian made in 533',
         text: 'This was A. D. 538, when the last of the three horns was plucked up and the decree Justinian made in 533 went into effect.',
         shares: ['justinian'],
+        cites: 'Gibbon',
       },
       {
         ref: 'SSP 229.1',
@@ -1615,6 +1640,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 95.3',
@@ -1627,6 +1653,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SDP 97.1',
@@ -1810,11 +1837,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'This trumpet sounded about 538, when the bishop of Rome obtained the supremacy in the church, and began to prohibit the laity from reading',
       },
       {
-        ref: 'PSC 154.1',
-        names: 'raised the siege',
-        text: 'the fall coming on and rains setting in, the Turks raised the siege and retired.',
-      },
-      {
         ref: 'PSC 161.1',
         names: '538',
         text: 'This took place A. D. 538.',
@@ -1901,6 +1923,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'DAR 465.3',
@@ -1940,6 +1963,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SSTR 28.2',
@@ -1967,6 +1991,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'PREX2 160.1',
@@ -1999,6 +2024,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        cites: 'Gibbon',
       },
       {
         ref: 'SOT1 266.2',
@@ -4772,11 +4798,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality',
       },
       {
-        ref: 'SSTR 48.1',
-        names: 'Caliph',
-        text: '“The Sultan, or Grand Signior, as he is indifferently called, is also Supreme Caliph, or high priest, uniting in his person the highest spiritual dignity with the supreme secular authority.”',
-      },
-      {
         ref: 'SSTR 52.3',
         names: 'Arabian',
         text: 'blood of 130,000 Christians was a grateful sacrifice to the Arabian prophet.”',
@@ -4918,11 +4939,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 178.2',
         names: 'emirs',
         text: 'of Mahomet expired with their lives: and the chiefs or emirs of the Arabian tribes left behind in the desert the spirit of equality',
-      },
-      {
-        ref: 'PREX2 179.3',
-        names: 'Caliph',
-        text: '“The Sultan, or Grand Signior, as he is indifferently called, is also Supreme Caliph, or high priest, uniting in his person the highest spiritual dignity with the supreme secular authority.”',
       },
       {
         ref: 'PREX2 183.5',
@@ -5256,11 +5272,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'The two armies expected the signal, when the Caliph, forgetful of the majesty which secluded him from vulgar eyes, interposed his venerable mediation. ‘',
       },
       {
-        ref: 'SOT1 312.5',
-        names: 'emirs',
-        text: 'The victors themselves were speedily encompassed and besieged by the innumerable forces of Kerboga, prince of Mosul, who, with twenty-eight Turkish emirs, advanced to the deliverance of Antioch.',
-      },
-      {
         ref: 'SOT1 313.2',
         names: 'Caliph',
         text: 'tians spent on the verge of destruction; and the proud lieutenant of the Caliph and the Sultan left them only the choice of servitude or death.',
@@ -5341,18 +5352,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 341.5',
         names: 'Arabian',
         text: 'and thirty thousand Christians was a grateful sacrifice to the Arabian prophet.',
-      },
-      {
-        ref: 'SOT1 342.2',
-        names: 'emirs',
-        text: 'of Nice to the crusaders, (A. D. 1097) the Turkish emirs obeyed the call of loyalty and of religion; the Turkmen hordes encamped round',
-        dated: {
-          words: 'A. D. 1097',
-          year: {
-            year: 1097,
-            era: 'AD',
-          },
-        },
       },
       {
         ref: 'SOT1 345.4',
@@ -6012,8 +6011,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 287.3',
-        names: 'Poitiers',
-        text: 'to the flames: and the tutelary saints, both Hilary of Poitiers and Martin of Tours, forgot their miraculous powers in the defence of their',
+        names: 'the banks of the Loire',
+        text: 'A victorious line of march had been prolonged above a thousand miles, from the rock of Gibraltar to the banks of the Loire,',
       },
       {
         ref: 'SOT1 291.2',
@@ -6941,11 +6940,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'Prussia, Holland, Sweden, Norway, and a part of the smaller German states; England has Episcopacy for her state religion; and other countries have their',
       },
       {
-        ref: 'DAR 625.2',
-        names: 'Germany',
-        text: 'England; Christiania, Norway; Melbourne, Australia; Cape Town, South Africa; Hamburg, Germany; Basel, Switzerland; Toronto, Canada; and Chicago, Ill.',
-      },
-      {
         ref: 'DAR 731.1',
         names: 'Germany',
         text: 'Pastors belonging to Protestant churches in France, Switzerland, Germany, and other continental countries, not only reject the fundamental doctrines of the faith, but also',
@@ -7189,12 +7183,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'The connection between these and some of the modern nations of Europe, is still traceable in the names, as England, Burgundy, Lombardy, France, etc.',
       },
       {
-        ref: 'DAR 259.3',
-        names: 'England',
-        text: 'A work on the Apocalypse, by Rev. George Croly, of England, published in 1827, presents a detailed account of the events by which the',
-        cites: 'Croly',
-      },
-      {
         ref: 'DAR 264.2',
         names: 'England',
         text: 'Especially was this the case in England.',
@@ -7282,18 +7270,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'In this posture affairs stood, when, in 1840, England, Russia, Austria, and Prussia interposed, and determined on a settlement of the difficulty; for it',
       },
       {
-        ref: 'DAR 503.2',
-        names: 'British',
-        text: 'Shortly after, the British Bible Society was organized (1804); then followed the American Bible Society (1817); and these, with their almost innumerable auxiliaries, are scattering the Bible everywhere.',
-        dated: {
-          words: '1804',
-          year: {
-            year: 1804,
-            era: 'AD',
-          },
-        },
-      },
-      {
         ref: 'DAR 503.3',
         names: 'England',
         text: 'One vessel carried out from England fifty-nine tons of Bibles for the emancipated slaves in the West Indies.',
@@ -7317,11 +7293,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 531.4',
         names: 'England',
         text: 'England was not, nor was France, nor Russia, nor any European power.',
-      },
-      {
-        ref: 'DAR 535.2',
-        names: 'English',
-        text: 'The growth of English America may be likened to a series of lyrics sung by separate singers, which, coalescing, at last make a vigorous',
       },
       {
         ref: 'DAR 536.4',
@@ -7372,16 +7343,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 606.1',
         names: 'England',
         text: 'A custom common in the Church of England would seem to come under this head.',
-      },
-      {
-        ref: 'DAR 625.2',
-        names: 'England',
-        text: 'The Present Truth, published in London, England, and the Bible Echo, and the Southern Sentinel, in Melbourne, Australia, are devoted to the advocacy of the same views.',
-      },
-      {
-        ref: 'DAR 732.1',
-        names: 'England',
-        text: 'Professor J. Cairus, D. D., of Berwick, England, draws the following picture of the present generation: “The advance, so rapid and wonderful, of science',
       },
       {
         ref: 'DAR 738.4',
@@ -7524,11 +7485,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSP 235.1',
         names: 'England',
         text: 'When Germany refused full liberty, and clung to some forms of papal tyranny, Protestantism passed on to England.',
-      },
-      {
-        ref: 'SSP 236.1',
-        names: 'England',
-        text: 'On the bleak New England shores, principles of Protestantism and republicanism struggled for existence.',
       },
       {
         ref: 'SSP 254.1',
@@ -8943,11 +8899,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'Austria also shares in the general movement.',
       },
       {
-        ref: 'DAR 571.2',
-        names: 'Austria',
-        text: '“A telegram from Vienna, Austria, says: ‘A meeting of 3000 workmen was held to-day, at which a resolution was passed protesting against Sunday work.',
-      },
-      {
         ref: 'SDP 244.1',
         names: 'Austrians',
         text: 'He defeated the Austrians and captured Milan; he forced the pope, and various cities of Italy, to purchase peace by giving up their art collections.',
@@ -9433,8 +9384,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'DAR 279.4',
-        names: 'Turkey',
-        text: 'In R. R. Madden’s Travels in Egypt, Nubia, Turkey, and Palestine in the years 1824-1827, published in London in 1829, it is stated that',
+        names: 'Turks',
+        text: 'They did desire to escape from the hands of the Turks, but could not.',
         dated: {
           words: '1824',
           year: {
@@ -9747,11 +9698,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 533.1',
         names: 'Turks',
         text: 'The symbols brought to view in Revelation 9, all are agreed in applying to the Saracens and Turks.',
-      },
-      {
-        ref: 'DAR 595.2',
-        names: 'Turk',
-        text: 'At the Turk’s Islands, it has been received to some extent among the Wesleyans.',
       },
       {
         ref: 'DAR 595.3',
@@ -12761,16 +12707,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 589.1',
         names: 'Luther',
         text: 'seem disposed to make quite a determined stand, claiming that Luther and his colaborers gave the first message, and that the two following messages',
-      },
-      {
-        ref: 'DAR 603.4',
-        names: 'Lutheran',
-        text: 'Church is the established church of Russia and Greece; the Lutheran Church is the established church of Prussia, Holland, Sweden, Norway, and a part',
-      },
-      {
-        ref: 'DAR 664.2',
-        names: 'Lutheran',
-        text: 'The Lutheran, the Presbyterian, and the Episcopalian churches are all branches of the [Roman] Catholic.',
       },
       {
         ref: 'DAR 741.3',
