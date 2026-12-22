@@ -854,9 +854,14 @@ and removes one.
   upgrade**: at the read, a stored passage of one verse moves into the
   single verses (`migrated`, `src/passages.ts`), the single verses' key
   written first and the passages' second, each move once, its recall and
-  stage untouched, logged as `passages.migrated` with the count; a write
-  that does not land keeps the stored text, and the next launch moves it
-  again. A stored passage of two verses stays a list, as stored.
+  stage untouched, logged as `passages.migrated` with the count. The
+  reader sees such a verse as a single verse at once, whatever the store
+  refuses, and never twice. A write that does not land keeps the stored
+  text; the next launch and the next save of a passage or a single verse
+  each finish the move first, and a save whose move is still refused
+  answers `Failed` with nothing changed, so a verse removed never
+  returns (`app-one3/state/test/refusals-law.ts`). A stored passage of
+  two verses stays a list, as stored.
 - **The limit is joint** (`heldCount(view)`): passages and lists held count
   together, and an add or a plant needs fewer than 3. The service, the
   sheet's offers and foot, and the field's `Lists` read that one function.
