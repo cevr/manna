@@ -5,7 +5,14 @@ import { expect, test } from 'bun:test';
 import { works } from '../works.ts';
 import { pagesOf } from './pages.ts';
 import { PRINTERS } from './printed.ts';
-import { isFields, printedFrom, recordsOf, type Field, type PrintedFrom } from './records.ts';
+import {
+  isFields,
+  printedFrom,
+  recordsOf,
+  type Field,
+  type PrintedFrom,
+  type PrintedRecord,
+} from './records.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
 const printer = await Effect.runPromise(
@@ -50,39 +57,36 @@ const traced = <A extends object>(data: A) => {
 const tagsIn = (text: string) => [...text.matchAll(TAG)].map(([, path = '']) => path);
 const wordsIn = (text: string): ReadonlyArray<string> => text.match(/[A-Za-z]+/g) ?? [];
 
+const print = (from: PrintedFrom) => Object.values(pagesOf(from)).join('\n');
+const page = traced(printedFrom);
+const digest = traced(printedFrom);
+const [text, records] = [print(page.from), recordsOf(digest.from)];
+const own = new Set([...wordsIn(printer), ...[...page.read.values()].flatMap(wordsIn)]);
+
 /**
  * What a table prints that no digest holds: a field that is in no record's lines, and a word that is in no field and not
  * among the printer's own, as one from data the printer was not handed.
  */
-const unheld = (
-  print: (from: PrintedFrom) => string,
-  records: typeof recordsOf = recordsOf,
-): ReadonlyArray<string> => {
-  const page = traced(printedFrom);
-  const text = print(page.from);
-  const digest = traced(printedFrom);
+const unheld = (printed: string, digested: ReadonlyArray<PrintedRecord>): ReadonlyArray<string> => {
   const held = new Set([
-    ...records(digest.from).flatMap(({ key, fields }) => tagsIn([key, ...fields].join('\n'))),
+    ...digested.flatMap(({ key, fields }) => tagsIn([key, ...fields].join('\n'))),
     ...digest.read.keys(),
   ]);
-  const known = new Set([...wordsIn(printer), ...[...page.read.values()].flatMap(wordsIn)]);
   return [
-    ...[...new Set([...tagsIn(text), ...page.read.keys()])]
+    ...[...new Set([...tagsIn(printed), ...page.read.keys()])]
       .filter((path) => !held.has(path))
       .map((path) => `${path} is printed and under no digest`),
-    ...[...new Set(wordsIn(text.replace(TAG, ' ')))]
-      .filter((word) => !known.has(word))
+    ...[...new Set(wordsIn(printed.replace(TAG, ' ')))]
+      .filter((word) => !own.has(word))
       .map((word) => `"${word}" is printed from no field of a record`),
   ];
 };
-const print = (from: PrintedFrom) => Object.values(pagesOf(from)).join('\n');
 
 test('every field the six tables print is under the digest of its record, and every other word is the printer own', () => {
-  expect(unheld(print)).toEqual([]);
+  expect(unheld(text, records)).toEqual([]);
 });
 
-test('a page of tags prints the same fields as the page itself', () => {
-  const { from } = traced(printedFrom);
+test('the page of tags is the printed page, each tag being the text of its field', () => {
   const told = (path: string): string =>
     String(
       path
@@ -90,20 +94,18 @@ test('a page of tags prints the same fields as the page itself', () => {
         .filter((name) => name !== '')
         .reduce<unknown>((value, name) => Reflect.get(Object(value), name), printedFrom),
     );
-  const filled = print(from).replace(TAG, (_, path: string) => told(path).replaceAll('|', '\\|'));
-  expect(filled.length).toBeGreaterThan(100_000);
-  expect(
-    print(printedFrom)
-      .split('\n')
-      .filter((line) => !filled.includes(line)).length,
-  ).toBeLessThan(10);
+  const parts = (printed: string) => printed.split(/\n|; | \| /);
+  const filled = new Set(
+    parts(text.replace(TAG, (_, path: string) => told(path).replaceAll('|', '\\|'))),
+  );
+  expect(parts(print(printedFrom)).filter((part) => !filled.has(part))).toEqual([]);
 });
 
 test('a newly printed field is found when no digest holds it, and a word from other data when no record has it', () => {
   const title = works.find((work) => work.id === 'mwv1')?.title ?? '';
-  expect(unheld((from) => `${print(from)} ${title}`)).toContainEqual(
+  expect(unheld(`${text} ${title}`, records)).toContainEqual(
     expect.stringContaining('is printed from no field of a record'),
   );
-  const withoutPeople: typeof recordsOf = (from) => recordsOf({ ...from, undated: [] });
-  expect(unheld(print, withoutPeople)).toContain('undated.0.name. is printed and under no digest');
+  const withoutPeople = records.filter(({ key }) => !key.endsWith(' person'));
+  expect(unheld(text, withoutPeople)).toContain('undated.0.name. is printed and under no digest');
 });

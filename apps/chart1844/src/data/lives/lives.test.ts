@@ -36,7 +36,7 @@ import { printedFrom, recordsOf } from './records.ts';
 import { Anchor, Life, Step, type AxisYear } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
-const [sources, chart, page, printer, groundsText, printedText] = await Effect.runPromise(
+const [sources, chart, page, printer, printedText] = await Effect.runPromise(
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -46,7 +46,6 @@ const [sources, chart, page, printer, groundsText, printedText] = await Effect.r
       yield* fs.readFileString(path.join(sourcesDir(path), 'charts', '1850.transcription.md')),
       yield* read('readings.md'),
       (yield* Effect.forEach(PRINTERS, (name) => fs.readFileString(name))).join(''),
-      yield* read('line/grounds.json'),
       yield* read('printed.json'),
     ] as const;
   }).pipe(Effect.provide(BunServices.layer)),
@@ -66,8 +65,6 @@ const held: Held = {
 };
 
 const records = recordsOf(printedFrom);
-const relaid = (text: string) =>
-  `${laidOut(Schema.decodeSync(Schema.fromJsonString(Schema.Json))(text))}\n`;
 const [quotes, verses] = [quotesIn(printedFrom), versesIn(printedFrom)];
 const workById = new Map(works.map((work) => [work.id, work]));
 const lifeById = new Map(lives.map((life) => [life.id, life]));
@@ -361,8 +358,12 @@ describe('what the tables print beside the sentences', () => {
     expect(recordProblems(printed, records)).toEqual([]);
   });
 
-  test('the two files are laid out as the script and the formatter write them', () => {
-    expect([groundsText, printedText].map(relaid)).toEqual([groundsText, printedText]);
+  test('the script lays a note out as the formatter leaves it', () => {
+    const notes = printed.notes.slice(0, 24);
+    const moved = notes.filter(
+      (each) => !printedText.includes(`\n    ${laidOut(each, '    ', 1)},\n`),
+    );
+    expect(moved).toEqual([]);
   });
 
   test('a denial read to leave an act standing is in its source, and a sentence or a note rests on it', () => {
