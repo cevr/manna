@@ -4,13 +4,13 @@ import * as AsyncResult from 'effect/reactivity/AsyncResult';
 import * as Atom from 'effect/reactivity/Atom';
 import * as AtomRegistry from 'effect/reactivity/AtomRegistry';
 import * as TestClock from 'effect/testing/TestClock';
-import { describe, expect, it, test } from 'effect-bun-test';
+import { describe, expect, it, test, yieldFibers } from 'effect-bun-test';
 
 import { paragraphsOf } from '../sources.ts';
 import { bodyOf } from '../records/bodies.ts';
 import { Bodies } from '../records/body.ts';
 import { entries } from '../records/whole.ts';
-import { announced, arrivalOf, fetchFile, sentenceOf, type Arrival } from './loader.ts';
+import { announced, arrivalOf, fetchFile, onDemand, sentenceOf, type Arrival } from './loader.ts';
 
 const FILE = '# A work\n\n@ AW 1.1 | 7.1 | https://egwwritings.org\nThe years are counted.\n';
 const bytes = new TextEncoder().encode(FILE);
@@ -166,4 +166,27 @@ describe('how far a thing has come', () => {
     expect(registry.get(announced(Atom.make('Fetching the record.')))).toBe('');
     registry.dispose();
   });
+});
+
+describe('a file of the page', () => {
+  it.live('is fetched when first read and kept once nothing shows it', () =>
+    Effect.gen(function* () {
+      Object.assign(globalThis, { document: { baseURI: 'https://chart.test/' } });
+      const reads: string[] = [];
+      const fileOf = onDemand('record', new Map([['a', 'data:text/plain,words']]), (text) => {
+        reads.push(text);
+        return Option.some(text);
+      });
+      const registry = AtomRegistry.make();
+      const shown = Effect.scoped(
+        AtomRegistry.toStreamResult(registry, fileOf('a')).pipe(Stream.runHead),
+      );
+      expect(reads).toEqual([]);
+      expect(yield* shown).toEqual(Option.some('words'));
+      yield* yieldFibers;
+      expect(yield* shown).toEqual(Option.some('words'));
+      expect(reads).toEqual(['words']);
+      registry.dispose();
+    }),
+  );
 });

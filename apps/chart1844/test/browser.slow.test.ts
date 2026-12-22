@@ -2166,6 +2166,10 @@ describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
     let gate = Promise.withResolvers<'continue' | 'abort'>();
     await page.route('**/*.txt', async (route) => route[await gate.promise]());
     await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    await page.locator('.reader .close').tap();
+    await page.locator('.reader').waitFor({ state: 'hidden' });
+    await fromIndex(page, SHARED.first, 'tap');
     const region = page.locator('.reader [role=status]');
     await region.waitFor({ state: 'attached', timeout: 2000 });
     expect(await region.textContent()).toBe('');
@@ -2251,6 +2255,11 @@ describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
         panel.scrollTop +=
           node.getBoundingClientRect().top - panel.getBoundingClientRect().top - 60;
       });
+      await source.evaluate((node) =>
+        Promise.all(
+          (node.closest('.sources')?.getAnimations() ?? []).map((entrance) => entrance.finished),
+        ),
+      );
       const before = await top();
       const drift: number[] = [];
       const above = new Set(first.cited.slice(0, place).map((each) => each.work));

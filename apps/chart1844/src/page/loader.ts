@@ -86,14 +86,17 @@ export const arrived = <A>(arrival: Arrival<A>): Option.Option<A> => {
 /** How long a live region stands empty, so that its first words are a change and are read out. */
 const REGION_SETTLES = '150 millis';
 
-/** The words of a live region that says `sentence`: none until the region has stood long enough to be heard. */
+/**
+ * The words of a live region that says `sentence`: none until the region has stood long enough to be
+ * heard. They end with the region, so one opened again does not begin with the last one's words.
+ */
 export const announced = (sentence: Atom.Atom<string>): Atom.Atom<string> => {
-  const settled = Atom.make(Effect.sleep(REGION_SETTLES));
+  const settled = Atom.make(Effect.sleep(REGION_SETTLES)).pipe(Atom.setIdleTTL(0));
   return Atom.make((get): string => {
     const words = get(sentence);
     if (!AsyncResult.isSuccess(get(settled))) return '';
     return words;
-  });
+  }).pipe(Atom.setIdleTTL(0));
 };
 
 /** What a screen reader is told of one thing on its way: nothing of a thing that was here already. */
@@ -111,5 +114,5 @@ export const sentenceOf = <A>(what: string, arrival: Atom.Atom<Arrival<A>>): Ato
         return `${named} loaded.`;
       },
     });
-  });
+  }).pipe(Atom.setIdleTTL(0));
 };
