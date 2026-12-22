@@ -16,9 +16,10 @@ type Stated = {
 };
 
 const REFERENCE =
-  /(?:\d )?[A-Z][a-z]+ \d+:\d+(?:[-, ;:]+(?:and )?\d+)*|\b[A-Z][A-Z0-9]+ [\d.]+\b|\bvs?\. ?\d+(?:, \d+)*|\b\d+:\d+(?:[-, ;:]+\d+)*/g;
-const ERA_BEFORE = /(?:B\.\s?C\.|A\.\s?[DM]\.|before Christ)\s*$/;
-const ERA_AFTER = /^\s*(?:B\.\s?C\.|years (?:before (?:the birth of )?Christ|from creation))/;
+  /(?:\d )?[A-Z][a-z]+ \d+:\d+(?:[-, ;:]+(?:and )?\d+)*|\b(?!(?:BC|AD|AM)\b)[A-Z][A-Z0-9]+ [\d.]+\b|\bvs?\. ?\d+(?:, \d+)*|\b\d+:\d+(?:[-, ;:]+\d+)*/g;
+const ERA_BEFORE = /(?:\bB\.?\s?C\.?|\bA\.?\s?[DM]\.?|before Christ)\s*$/;
+const ERA_AFTER =
+  /^\s*(?:B\.?\s?C\b|A\.?\s?D\b|years (?:before (?:the birth of )?Christ|from creation))/;
 const FIRST_LONG_YEAR = 1000;
 
 const kindOf = (value: number, ordinal: boolean, before: string, after: string): Kind => {

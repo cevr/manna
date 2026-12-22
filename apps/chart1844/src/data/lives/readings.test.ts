@@ -5,7 +5,7 @@ import { landmarks } from '../landmarks/index.ts';
 import { readingProblems } from './check.ts';
 import { birth, israel, lives, reigns, rowsApart, steps } from './index.ts';
 import type { Reading } from './schema.ts';
-import { statedProblems } from './stated.ts';
+import { statedIn, statedProblems } from './stated.ts';
 
 const reading = (overrides: Partial<Reading>): Reading => ({
   figure: 'the year B.C. of the league',
@@ -181,6 +181,17 @@ describe('a printed figure is the one its own sentence and its reader state', ()
     expect(problemsOf('christ', 0, { reads: 4 })).toEqual([
       found('4 by Uriah Smith, whose own words do not give it as that'),
       found('"three" beside 0 on the axis and 4'),
+    ]);
+  });
+
+  test('a year of an era is no count, however its letters are pointed', () => {
+    expect(statedIn('B. C. 5, 5 B.C., A.D. 31, BC 5, 27 AD').map(({ kind }) => kind)).toEqual(
+      Array.from({ length: 5 }, () => 'year'),
+    );
+    expect(statedIn('four years, the 1850 chart, ten days (ASC 87.1)')).toMatchObject([
+      { value: 4, kind: 'count' },
+      { value: 1850, kind: 'date' },
+      { value: 10, kind: 'date' },
     ]);
   });
 
