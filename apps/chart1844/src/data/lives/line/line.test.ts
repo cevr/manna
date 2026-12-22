@@ -21,6 +21,7 @@ import {
   undated,
   undatedRuns,
 } from '../index.ts';
+import { nthYear, workedOn } from './counting.ts';
 import {
   Birth,
   Counting,
@@ -66,6 +67,20 @@ const marksOf = (reign: Reign): ReadonlyArray<string> => [
   ...Option.toArray(Option.map(sonOf(reign), (father) => `son of ${father}`)),
   ...(KINGDOM.get(reign.kind) ?? []),
 ];
+/** Every king and people a reign is named for, longest first. */
+const RULERS = [...new Set(all.flatMap((reign) => ownName(reign).match(/\p{Lu}\p{L}+/gu) ?? []))]
+  .filter((name) => name !== 'The')
+  .toSorted((a, b) => b.length - a.length);
+const RULER = new RegExp(`(?<!son of )(?<!\\p{L})(?=(?:${RULERS.join('|')})(?!\\p{L}))`, 'u');
+/** The clauses of a verse that speak of the king it calls by a name: each from his name to the next king's, and the words before any king is named. A name after "son of" is a father, and begins no clause. */
+const clausesOf = (text: string, name: string): ReadonlyArray<string> =>
+  text
+    .split(RULER)
+    .filter(
+      (clause, index) =>
+        new RegExp(`^${name}(?!\\p{L})`, 'u').test(clause) ||
+        (index === 0 && !RULERS.some((ruler) => clause.startsWith(ruler))),
+    );
 const kinById = new Map(kin.map((person) => [person.id, person]));
 /** Every way the persons called by a name are called, or the name alone where the list of kin has no such person. */
 const calledAs = (name: string): ReadonlyArray<string> => [
@@ -82,6 +97,40 @@ const pairsOf = (genealogy: Genealogy) => {
     }),
   );
 };
+const who = (each: Named) => each.is ?? each.name;
+/** Each father and son of a genealogy, with the fathers another book gives the son in his place, and the pairs of the other gospel that give the son another father or the father another son. */
+const pairsAgainst = (genealogy: Genealogy) => {
+  const other = genealogies.filter((each) => each.id !== genealogy.id).flatMap(pairsOf);
+  return pairsOf(genealogy).map(({ father, son }) => ({
+    father,
+    son,
+    fathers: (kinById.get(son.is ?? '')?.fathers ?? []).filter(
+      (each) => !calledAs(each).includes(father.name),
+    ),
+    pairs: other.filter(
+      (pair) =>
+        (son.is && pair.son.is === son.is && who(pair.father) !== who(father)) ||
+        (father.is && pair.father.is === father.is && who(pair.son) !== who(son)),
+    ),
+  }));
+};
+type Differ = Genealogy['differs'][number];
+const isPair = (differ: Differ, pair: { readonly father: Named; readonly son: Named }) =>
+  pair.father.name === differ.father && pair.son.name === differ.son;
+/** The book a verse is in, without the number before it. */
+const bookOf = (ref: string) => ref.replace(/^\d /, '').replace(/ \d.*$/, '');
+const GOSPELS = genealogies.map((genealogy) => genealogy.by);
+/** The verses of an entry from any book but the two gospels. */
+const otherBooks = (differ: Differ) =>
+  differ.scriptures.filter((each) => !GOSPELS.includes(bookOf(each.ref)));
+/** Every father a verse can be read as giving a person: "Y, X his son", "the sons of Y; X", "Y begat X" and "X the son of Y". */
+const fathersIn = (text: string, name: string): ReadonlyArray<string> =>
+  [
+    `(\\p{Lu}\\p{L}+)(?: his son)?, ${name} his son`,
+    `sons of (\\p{Lu}\\p{L}+)[^.]*?(?<!\\p{L})${name}(?!\\p{L})`,
+    `(\\p{Lu}\\p{L}+) begat ${name}(?!\\p{L})`,
+    `(?<!\\p{L})${name}(?: \\[was\\])? the son of (\\p{Lu}\\p{L}+)`,
+  ].flatMap((form) => [...text.matchAll(new RegExp(form, 'gu'))].map((match) => match[1] ?? ''));
 const printsNumber = (texts: ReadonlyArray<{ readonly text: string }>, value: number) =>
   texts.some((each) => numbersIn(each.text).some((figure) => figure.value === value));
 
@@ -230,8 +279,8 @@ describe('the line from Joshua to Christ', () => {
       if (!of || !begins) return [`${each.id}: no reign ${each.of} or ${each.begins}`];
       return [
         ...unless(
-          of.from.am + each.nth - 1 === each.gives.am,
-          `${each.id}: ${of.from.am} + ${each.nth} - 1 != ${each.gives.am}`,
+          nthYear(of.from.am, each.nth) === each.gives.am,
+          `${each.id}: year ${each.nth} from ${of.from.am} != ${each.gives.am}`,
         ),
         ...unless(
           printsNumber([each.scripture], each.nth),
@@ -253,6 +302,47 @@ describe('the line from Joshua to Christ', () => {
   test('the counting rule is shown on a synchronism the record follows', () => {
     const shown = synchronisms.filter((each) => each.id === counting.shownOn && !each.differs);
     expect(shown).toHaveLength(1);
+  });
+
+  test('the counting sentence, worked by its own words, gives the year of every synchronism', () => {
+    const said =
+      /^The first year of a reign is the year it begins, so the Nth year is the year it begins((?: [+-] (?:N|\d+))+)\. /.exec(
+        counting.rule,
+      );
+    const terms = (said?.[1] ?? '').match(/[+-] \w+/g) ?? [];
+    expect(terms.filter((term) => term.endsWith('N'))).toEqual(['+ N']);
+    const worked = (begins: number, nth: number) =>
+      terms.reduce(
+        (sum, term) => sum + Number(term.replace('N', String(nth)).replace(' ', '')),
+        begins,
+      );
+    const problems = synchronisms.flatMap((each) => {
+      const begins = reignById.get(each.of)?.from.am ?? Number.NaN;
+      return unless(
+        worked(begins, each.nth) === each.gives.am,
+        `${each.id}: the sentence gives ${worked(begins, each.nth)}, the record ${each.gives.am}`,
+      );
+    });
+    expect(problems).toEqual([]);
+    expect([worked(3171, 1), worked(3171, 18)]).toEqual([3171, 3188]);
+  });
+
+  test('the counting sentence gives the years between Amaziah and Azariah that its two verses and the table give', () => {
+    const [, proof = ''] = counting.rule.split('. Counted so, ');
+    expect(proof).toStartWith('2 Kings 14:23 and 15:1 give the same ');
+    const second = synchronisms.find((each) => each.scripture.ref === '2 Kings 15:1');
+    const between = (second?.gives.am ?? Number.NaN) - (reignById.get('reign-amaziah')?.to.am ?? 0);
+    expect(numbersIn(proof.replace(/\d+:\d+|2 Kings/g, '')).map((each) => each.value)).toEqual([
+      between,
+    ]);
+    expect(stepById.get('row-interregnum')?.years).toBe(between);
+  });
+
+  test('the worked example prints the sum the sentence states, and the year its synchronism gives', () => {
+    const shown = synchronisms.filter((each) => each.id === counting.shownOn);
+    expect(shown.map((each) => workedOn(each, reignById.get(each.of)?.from.am ?? 0))).toEqual([
+      'begins in A.M. 3171, and year 18 of his reign is 3171 + 18 - 1 = A.M. 3188',
+    ]);
   });
 
   test('every king of Israel begins in the year of the synchronism that places him, and quotes its verse', () => {
@@ -406,7 +496,7 @@ describe('the persons with no year', () => {
         const others = all.filter((each) => each.id !== tie.reign && named(ownName(each), tie.as));
         const theirs = others.flatMap(marksOf);
         const his = reign.flatMap(marksOf);
-        const text = tie.scriptures.map((each) => each.text).join(' ');
+        const text = tie.scriptures.flatMap((each) => clausesOf(each.text, tie.as)).join(' ');
         const byLength = reign.some(
           (each) =>
             each.kind === 'oppression' &&
@@ -567,21 +657,10 @@ describe('the genealogies of Christ', () => {
   });
 
   test('every father and son another verse does not have as father and son is recorded, and no other', () => {
-    const who = (each: Named) => each.is ?? each.name;
-    const pairs = genealogies.map(pairsOf);
-    const problems = genealogies.map((genealogy, at) => {
-      const own = pairs[at] ?? [];
-      const other = pairs[1 - at] ?? [];
-      const due = own.filter(({ father, son }) => {
-        const fathers = kinById.get(son.is ?? '')?.fathers ?? [];
-        const agreed = fathers.every((each) => calledAs(each).includes(father.name));
-        const elsewhere = other.filter(
-          (pair) =>
-            (son.is && pair.son.is === son.is && who(pair.father) !== who(father)) ||
-            (father.is && pair.father.is === father.is && who(pair.son) !== who(son)),
-        );
-        return !agreed || elsewhere.length > 0;
-      });
+    const problems = genealogies.map((genealogy) => {
+      const due = pairsAgainst(genealogy).filter(
+        ({ fathers, pairs }) => fathers.length > 0 || pairs.length > 0,
+      );
       const recorded = genealogy.differs.map((differ) => `${differ.father} > ${differ.son}`);
       return {
         unrecorded: due
@@ -606,6 +685,124 @@ describe('the genealogies of Christ', () => {
       { unrecorded: [], unfounded: [] },
       { unrecorded: [], unfounded: [] },
     ]);
+  });
+
+  test('a difference gives the other side by its verse: each father another book has, the other gospel its own pair, and each reign left out', () => {
+    const problems = genealogies.flatMap((genealogy) =>
+      genealogy.differs.flatMap((differ) => {
+        const label = `${genealogy.id} ${differ.father} > ${differ.son}`;
+        const texts = otherBooks(differ).map((each) => each.text);
+        return [
+          ...pairsAgainst(genealogy)
+            .filter((pair) => isPair(differ, pair))
+            .flatMap(({ son, fathers, pairs }) => [
+              ...fathers
+                .filter(
+                  (father) =>
+                    !texts.some(
+                      (text) =>
+                        named(text, father) && calledAs(son.name).some((name) => named(text, name)),
+                    ),
+                )
+                .map((father) => `${label}: no verse gives ${father}`),
+              ...pairs.flatMap((pair) => {
+                const text = differ.scriptures
+                  .filter((each) => [pair.father.ref, pair.son.ref].includes(each.ref))
+                  .map((each) => each.text)
+                  .join(' ');
+                return unless(
+                  named(text, pair.father.name) && named(text, pair.son.name),
+                  `${label}: ${pair.son.ref} does not give ${pair.father.name} > ${pair.son.name}`,
+                );
+              }),
+            ]),
+          ...differ.omits
+            .map((id) => reignById.get(id)?.name ?? id)
+            .filter((name) => !texts.some((text) => named(text, name)))
+            .map((name) => `${label}: ${name} is left out by no verse`),
+        ];
+      }),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  test('a difference both gospels stand in rests on the same verses of the other books in both', () => {
+    const problems = genealogies.flatMap((genealogy) => {
+      const facing = genealogies.filter((each) => each.id !== genealogy.id);
+      return genealogy.differs.flatMap((differ) => {
+        const mine = pairsAgainst(genealogy).filter((pair) => isPair(differ, pair));
+        const theirs = facing.flatMap((other) =>
+          other.differs.filter((each) =>
+            pairsOf(other).some(
+              (pair) =>
+                isPair(each, pair) &&
+                mine.some(
+                  ({ father, son, pairs }) =>
+                    (who(pair.father) === who(father) && who(pair.son) === who(son)) ||
+                    pairs.some(
+                      (one) =>
+                        one.father.name === pair.father.name && one.son.name === pair.son.name,
+                    ),
+                ),
+            ),
+          ),
+        );
+        return theirs.flatMap((other) =>
+          otherBooks(other)
+            .filter((verse) => !otherBooks(differ).some((each) => each.ref === verse.ref))
+            .map((verse) => `${genealogy.id} ${differ.father} > ${differ.son}: ${verse.ref}`),
+        );
+      });
+    });
+    expect(problems).toEqual([]);
+  });
+
+  test("every book a difference's note speaks for is cited, and every person it names stands in the verses", () => {
+    const books = new Set(
+      genealogies.flatMap((genealogy) =>
+        [
+          ...genealogy.verses.map((verse) => verse.scripture),
+          ...genealogy.differs.flatMap((differ) => differ.scriptures),
+        ].map((each) => bookOf(each.ref)),
+      ),
+    );
+    const problems = genealogies.flatMap((genealogy) =>
+      genealogy.differs.flatMap((differ) => {
+        const cited = [
+          ...genealogy.verses
+            .map((verse) => verse.scripture)
+            .filter((each) => named(each.text, differ.son) || named(each.text, differ.father)),
+          ...differ.scriptures,
+        ];
+        return (differ.note.match(/\p{Lu}\p{L}+/gu) ?? [])
+          .filter((name) => name !== 'Miller')
+          .filter(
+            (name) =>
+              !cited.some(
+                (each) =>
+                  (books.has(name) && bookOf(each.ref) === name) ||
+                  (!books.has(name) && named(each.text, name)),
+              ),
+          )
+          .map((name) => `${genealogy.id} ${differ.father} > ${differ.son}: ${name}`);
+      }),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  test('the kin keep every father their verses, or the verses of a difference, can be read as giving', () => {
+    const texts = genealogies.flatMap((genealogy) =>
+      genealogy.differs.flatMap((differ) => otherBooks(differ).map((each) => each.text)),
+    );
+    const problems = kin.flatMap((person) =>
+      [person.scriptures.map((each) => each.text).join(' '), ...texts].flatMap((text) =>
+        person.called
+          .flatMap((name) => fathersIn(text, name))
+          .filter((father) => !person.fathers.includes(father))
+          .map((father) => `${person.id}: ${father} is not among his fathers`),
+      ),
+    );
+    expect([...new Set(problems)]).toEqual([]);
   });
 
   test('the names with no year stand in runs, each between two dated persons, and none is left out', () => {

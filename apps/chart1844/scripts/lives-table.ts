@@ -20,6 +20,7 @@ import {
 } from '../src/data/lives/index.ts';
 import { present } from '../src/data/lives/check.ts';
 import type { AxisYear, Life, Reading, Reference } from '../src/data/lives/schema.ts';
+import { workedOn } from '../src/data/lives/line/counting.ts';
 import type {
   Genealogy,
   PersonLink,
@@ -347,7 +348,11 @@ const kingsPage = () =>
     ...synchronisms
       .filter((each) => each.id === counting.shownOn)
       .flatMap((each) => [
-        `So ${each.scripture.ref}: ${called(each.of)} begins in A.M. ${[...reigns, ...israel].find((reign) => reign.id === each.of)?.from.am}, and year ${each.nth} of his reign is A.M. ${each.gives.am}.`,
+        ...[...reigns, ...israel]
+          .filter((reign) => reign.id === each.of)
+          .map(
+            (reign) => `So ${each.scripture.ref}: ${reign.name} ${workedOn(each, reign.from.am)}.`,
+          ),
         '',
       ]),
     table(

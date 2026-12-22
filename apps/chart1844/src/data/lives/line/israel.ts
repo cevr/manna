@@ -1,6 +1,7 @@
 import { axis } from '../axis.ts';
 import { BLISS } from '../works.ts';
 import { cite } from '../../cite.ts';
+import { nthYearSum } from './counting.ts';
 import type { Counting, Reign, Synchronism } from './schema.ts';
 
 const kjv = (ref: string, text: string) => ({ ref, text });
@@ -919,7 +920,7 @@ export const israel: ReadonlyArray<Reign> = [
 
 /** How every verse that numbers the year of a reign is counted on the axis. */
 export const counting: Counting = {
-  rule: 'The first year of a reign is the year it begins, so the Nth year is the year it begins + N - 1. Counted so, 2 Kings 14:23 and 15:1 give the same eleven years between Amaziah and Azariah that Miller sets there.',
+  rule: `The first year of a reign is the year it begins, so the Nth year is ${nthYearSum('the year it begins', 'N')}. Counted so, 2 Kings 14:23 and 15:1 give the same eleven years between Amaziah and Azariah that Miller sets there.`,
   shownOn: 'sync-jeroboam-abijam',
 };
 

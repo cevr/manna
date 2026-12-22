@@ -245,6 +245,10 @@ export const genealogies: ReadonlyArray<Genealogy> = [
         omits: [],
         note: 'Matthew makes Zorobabel the son of Salathiel, as Luke, Ezra and Haggai do; Chronicles names him a son of Pedaiah.',
         scriptures: [
+          kjv(
+            'Luke 3:27',
+            'which was [the son] of Zorobabel, which was [the son] of Salathiel, which was [the son] of Neri,',
+          ),
           kjv('1 Chronicles 3:19', 'And the sons of Pedaiah [were], Zerubbabel, and Shimei'),
           kjv('Ezra 3:2', 'Zerubbabel the son of Shealtiel'),
           kjv('Haggai 1:1', 'Zerubbabel the son of Shealtiel, governor of Judah'),
@@ -522,6 +526,7 @@ export const genealogies: ReadonlyArray<Genealogy> = [
         omits: [],
         note: 'Luke makes Zorobabel the son of Salathiel, as Matthew, Ezra and Haggai do; Chronicles names him a son of Pedaiah.',
         scriptures: [
+          kjv('Matthew 1:12', 'and Salathiel begat Zorobabel;'),
           kjv('1 Chronicles 3:19', 'And the sons of Pedaiah [were], Zerubbabel, and Shimei'),
           kjv('Ezra 3:2', 'Zerubbabel the son of Shealtiel'),
           kjv('Haggai 1:1', 'Zerubbabel the son of Shealtiel, governor of Judah'),

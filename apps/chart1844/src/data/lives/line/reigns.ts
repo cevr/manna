@@ -198,8 +198,16 @@ export const reigns: ReadonlyArray<Reign> = [
     printed: 'Gideon',
     kind: 'judge',
     lengthBy: 'verse',
-    who: 'Gideon subdues Midian, and the country is in quietness in his days.',
+    who: 'Gideon smites the host of Midian and takes its two kings; Midian is subdued, and the country is in quietness in his days.',
     scriptures: [
+      kjv(
+        'Judges 8:11',
+        'And Gideon went up by the way of them that dwelt in tents on the east of Nobah and Jogbehah, and smote the host: for the host was secure.',
+      ),
+      kjv(
+        'Judges 8:12',
+        'And when Zebah and Zalmunna fled, he pursued after them, and took the two kings of Midian, Zebah and Zalmunna, and discomfited all the host.',
+      ),
       kjv(
         'Judges 8:28',
         'Thus was Midian subdued before the children of Israel, so that they lifted up their heads no more. And the country was in quietness forty years in the days of Gideon.',
@@ -284,9 +292,16 @@ export const reigns: ReadonlyArray<Reign> = [
     printed: 'Jephthah',
     kind: 'judge',
     lengthBy: 'verse',
-    who: 'Jephthah the Gileadite subdues the children of Ammon and judges Israel.',
+    who: 'Jephthah the Gileadite smites the children of Ammon with a very great slaughter, so that they are subdued, and judges Israel.',
     scriptures: [
-      kjv('Judges 11:33', 'Thus the children of Ammon were subdued before the children of Israel.'),
+      kjv(
+        'Judges 11:32',
+        'So Jephthah passed over unto the children of Ammon to fight against them; and the LORD delivered them into his hands.',
+      ),
+      kjv(
+        'Judges 11:33',
+        'And he smote them from Aroer, even till thou come to Minnith, [even] twenty cities, and unto the plain of the vineyards, with a very great slaughter. Thus the children of Ammon were subdued before the children of Israel.',
+      ),
       kjv(
         'Judges 12:7',
         'And Jephthah judged Israel six years. Then died Jephthah the Gileadite, and was buried in [one of] the cities of Gilead.',
@@ -410,7 +425,7 @@ export const reigns: ReadonlyArray<Reign> = [
     printed: 'Samuel, prophet',
     kind: 'judge',
     lengthBy: 'table',
-    who: 'Samuel, established to be a prophet of the LORD, judges Israel until the people make Saul king.',
+    who: 'Samuel, established to be a prophet of the LORD, judges Israel all the days of his life; the people make Saul king before the LORD in Gilgal.',
     scriptures: [
       kjv(
         '1 Samuel 3:20',

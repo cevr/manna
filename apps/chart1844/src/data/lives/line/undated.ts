@@ -239,8 +239,8 @@ export const undated: ReadonlyArray<Undated> = [
         as: 'Jeroboam',
         scriptures: [
           kjv(
-            '2 Chronicles 9:29',
-            'and in the prophecy of Ahijah the Shilonite, and in the visions of Iddo the seer against Jeroboam the son of Nebat?',
+            '1 Kings 12:15',
+            'Wherefore the king hearkened not unto the people; for the cause was from the LORD, that he might perform his saying, which the LORD spake by Ahijah the Shilonite unto Jeroboam the son of Nebat.',
           ),
           kjv(
             '1 Kings 14:2',
@@ -565,7 +565,10 @@ export const undated: ReadonlyArray<Undated> = [
         reign: 'reign-jehoram-of-israel',
         as: 'Jehoram',
         scriptures: [
-          kjv('2 Kings 3:1', 'Now Jehoram the son of Ahab began to reign over Israel in Samaria'),
+          kjv(
+            '2 Kings 3:1',
+            'Now Jehoram the son of Ahab began to reign over Israel in Samaria the eighteenth year of Jehoshaphat king of Judah, and reigned twelve years.',
+          ),
           kjv(
             '2 Kings 3:6',
             'And king Jehoram went out of Samaria the same time, and numbered all Israel.',
@@ -686,7 +689,7 @@ export const undated: ReadonlyArray<Undated> = [
         scriptures: [
           kjv(
             '2 Kings 14:23',
-            'Jeroboam the son of Joash king of Israel began to reign in Samaria',
+            'In the fifteenth year of Amaziah the son of Joash king of Judah Jeroboam the son of Joash king of Israel began to reign in Samaria, [and reigned] forty and one years.',
           ),
           kjv(
             '2 Kings 14:25',
