@@ -3520,7 +3520,8 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     ids, nodes or elements or reading them unless it says they are hidden;
     a row reads lines from the words' frames),
     `scripts/split.test.ts` (no module both trees import reaches One, a React
-    Native package or a Swift file through its imports) and
+    Native package or a Swift file through its imports, nor does One 3's
+    store) and
     `scripts/seed-search.test.ts` (the seed search's pure parts: the seed
     parameter found by name, the pin, the part's files, the search over a
     fake runner and the decision of which call to pin). It leaves `scripts/icon.test.ts` to `test:icon`,
@@ -3625,12 +3626,19 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     list anew once they are read). The converting units run it; it is no
     part of the gate, since an edit that moves a cited line asks for the row
     to be cited again.
+  - `test:one3-store`: `app-one3/state`, under the preload, the store One 3
+    opens (`app-one3/state/store.ts`) over a stand-in database: when it
+    opens, reads, writes, refuses and closes (`store.test.ts`), and v2's own
+    services over it unchanged, across launches, refused calls and what an
+    older v2 stored: the plants (`garden.test.ts`), the passages, lists and
+    single verses (`passages.test.ts`), and the choices (`choices.test.ts`).
 
   Run one with `bun run test:<part>` here, or all with `bun run test
   --filter=@manna/heartseed` at the repository root. A new test file at the
   root of `src` must be named in a part. `scripts/parts.test.ts` holds the
   parts to the files on disk: each unit-test file runs in exactly one part,
-  no part takes a slow file, and `src` runs under the preload. A part's
+  no part takes a slow file, and `src` and `app-one3` run under the
+  preload. A part's
   turbo inputs leave out the other parts' test files, never their sources,
   so an edit of one part's test reruns that part, plus `test:rest` and
   `test:infra`: `test:rest` holds `core-import.test.ts`, which reads every

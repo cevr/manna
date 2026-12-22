@@ -167,6 +167,13 @@ describe('what both trees import', () => {
   });
 });
 
+describe('the One 3 store', () => {
+  it('is handed what opens it: it reaches no `one`, `react-native` or `.swift` import, nor any module off the list', () => {
+    const { host, other } = reachOf(['app-one3/state/store.ts']);
+    expect({ host, other }).toEqual({ host: [], other: [] });
+  });
+});
+
 describe('what v2 keeps', () => {
   it('src/app.ts gives the live layers: the walk finds One, React Native and the four Swift packages under it', () => {
     expect(reachOf(['src/app.ts']).host).toEqual([
