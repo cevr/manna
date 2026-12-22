@@ -127,4 +127,14 @@ export const unanswering: ReadonlyArray<Unanswering> = [
     to: 'journey-of-ezra-456-or-457',
     why: 'It is one of the claims the difference tells of: its 457 is the year the king’s seventh began, and it dates the journey in 456.',
   },
+  {
+    claim: 'hales-passion-26-or-27',
+    to: 'friday-passover-of-31',
+    why: 'It gives two days of March for the passion, and no day of the week.',
+  },
+  {
+    claim: 'signs-decree-prideaux-458',
+    to: 'journey-of-ezra-456-or-457',
+    why: 'It dates the decree Ezra carried, and not his going up.',
+  },
 ];

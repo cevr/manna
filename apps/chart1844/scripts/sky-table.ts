@@ -39,6 +39,7 @@ import {
   quoteOf,
   type Witness,
 } from '../src/data/sky/speakers.ts';
+import { works } from '../src/data/index.ts';
 import type { Scripture } from '../src/schema.ts';
 import { astronomical } from '../src/reckon.ts';
 
@@ -79,6 +80,18 @@ const quoted = (quote: Quote) => {
   const last = (quote.quotedIn ?? []).slice(-1).map((step) => step.by);
   return `“${printed(quote)}” (${quote.by}${listed(', in ', last, '', '')}, ${place(quote.ref)})`;
 };
+/** Another printing of a reading's words, by its work, its year where that is known, and its place. */
+const printedIn = ({ ref, work }: { readonly ref: string; readonly work: string }) =>
+  works
+    .filter(({ id }) => id === work)
+    .map((each) =>
+      [
+        each.title,
+        ...Option.toArray(Option.fromUndefinedOr(each.year)).map(String),
+        place(ref),
+      ].join(', '),
+    )
+    .join('');
 const plural = (count: number, one: string, many: string) =>
   `${count} ${new Map([[1, one]]).get(count) ?? many}`;
 const witnessed = (witnesses: ReadonlyArray<Witness>) => {
@@ -167,12 +180,21 @@ const sideOf = (difference: Difference, says: string): string =>
     .slice(0, 1)
     .map(({ claim, reply }) =>
       [
+        Option.match(Option.fromUndefinedOr(reply.reports), {
+          onNone: () => 'Answered',
+          onSome: () => 'Handed on',
+        }),
         SIDE_WORDS[reply.side],
         ...difference.of
           .filter((each) => each.claim === claim)
           .slice(0, 1)
           .map(() => ', by the one whose claim it is'),
-        listed(', telling the figure of ', reply.reports ?? [], ', ', ' and not his own'),
+        listed(
+          ', the figure not the writer’s own but as he has it from “',
+          reply.reports ?? [],
+          '”, “',
+          '”',
+        ),
         having(Option.fromUndefinedOr(reply.after), ({ text }) => `, read on from “${text}”`),
       ].join(''),
     )
@@ -210,15 +232,16 @@ const page = [
   '',
   '## The speakers read, where the source has no mark of quotation',
   '',
-  'A quotation another writer prints is known by the marks of quotation in the source. These paragraphs keep none: who speaks in them is read from the words given here.',
+  'A quotation another writer prints is known by the marks of quotation in the source. These paragraphs keep none: who speaks in them is read from the words given here. The last column gives another printing of the same words, not known to be later than this one.',
   '',
   table(
-    ['Paragraphs', 'Said by', 'Named in', 'By the words'],
+    ['Paragraphs', 'Said by', 'Named in', 'By the words', 'The same words also printed in'],
     readings.map((each) => [
       `${each.refs.join('; ')}${having(Option.fromUndefinedOr(each.says), () => ' (in part)')}`,
       each.by,
       each.names.ref,
       `“${each.names.text}”`,
+      having(Option.fromUndefinedOr(each.same), printedIn),
     ]),
   ),
   '',
@@ -320,7 +343,7 @@ const page = [
     ),
     `- ${witnessed(differenceWitnesses(each, claims))}.`,
     `- Computed: ${each.computed}`,
-    ...each.answers.map((quote) => `- Answered${sideOf(each, quote.text)}: ${quoted(quote)}`),
+    ...each.answers.map((quote) => `- ${sideOf(each, quote.text)}: ${quoted(quote)}`),
     ...each.references.map((reference) => `- ${reference.title}: ${reference.note}`),
     ...unanswering
       .filter(({ to }) => to === each.id)

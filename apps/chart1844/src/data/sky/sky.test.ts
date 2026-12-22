@@ -20,6 +20,9 @@ import {
   unsaidProblems,
   yearProblems,
 } from './check.ts';
+import { besideProblems, figureProblems, raisedFor } from './figures.ts';
+import { holderProblems } from './holders.ts';
+import { missing, nameless } from './neighbours.ts';
 import { listed } from './pedersen.ts';
 import { printed } from './print.ts';
 import { readings } from './readings.ts';
@@ -27,7 +30,9 @@ import { replyProblems, unreadProblems } from './replies.ts';
 import { rules } from './rules.ts';
 import { runProblems } from './runs.ts';
 import { statedProblems } from './stated.ts';
-import { spoken } from './cited.ts';
+import { cited, spoken } from './cited.ts';
+import { himself } from './speaking.ts';
+import { unentered } from './unentered.ts';
 import {
   claimVoiceProblems,
   differenceWitnesses,
@@ -50,15 +55,18 @@ import {
   type Day,
   Difference,
   Eclipse,
+  Himself,
   Listed,
   LoneMoon,
   type Lunation,
   MoonYear,
+  Nameless,
   Observation,
   Reading,
   Regnal,
   Rule,
   Unanswering,
+  Unentered,
 } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -103,6 +111,9 @@ describe('the witness of the sky', () => {
       Schema.decodeExit(Schema.Array(Regnal), strict)(regnals),
       Schema.decodeExit(Schema.Array(Difference), strict)(differences),
       Schema.decodeExit(Schema.Array(Unanswering), strict)(unanswering),
+      Schema.decodeExit(Schema.Array(Himself), strict)(himself),
+      Schema.decodeExit(Schema.Array(Unentered), strict)(unentered),
+      Schema.decodeExit(Schema.Array(Nameless), strict)(nameless),
       Schema.decodeExit(Schema.Array(Listed), strict)(listed),
       Schema.decodeExit(Schema.Array(Rule), strict)(rules),
       Schema.decodeExit(Schema.Array(Reading), strict)(readings),
@@ -360,6 +371,20 @@ describe('the witness of the sky', () => {
 
   test('every claim that asks the tables what a difference asks, or names it with a figure, replies to it or is set aside with what its words lack, and no other is set aside', () => {
     expect(unreadProblems(claims, differences, unanswering)).toEqual([]);
+  });
+
+  test('every answer whose sentence shows another holder of its figure reports him, or is set down as the speaker’s own with why', () => {
+    expect(holderProblems(claims, differences, sources, himself)).toEqual([]);
+  });
+
+  test('every paragraph held that names what a difference asks and gives a figure of its kind is quoted for it, or set down as read with why it is not entered', () => {
+    expect(figureProblems(raisedFor(claims, differences, sources, nameless), unentered)).toEqual(
+      [],
+    );
+  });
+
+  test('the paragraph before and the one after each paragraph cited are held, or kept by their id where they have no reference', () => {
+    expect(besideProblems(cited, sources, nameless, missing)).toEqual([]);
   });
 
   test('every name and number our sentences give is in the words, verses, references or computed figures of the record', () => {

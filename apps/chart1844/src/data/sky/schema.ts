@@ -283,6 +283,10 @@ export const Aside = Schema.Struct({ says: Schema.String, why: Schema.String });
 export const Side = Schema.Literals(['claimed', 'computed', 'neither']);
 export type Side = typeof Side.Type;
 
+/** The kind of figure a difference asks for, by which the sources are searched for more of them. */
+export const Figure = Schema.Literals(['year B.C.', 'year A.D.', 'day of a month', 'weekday']);
+export type Figure = typeof Figure.Type;
+
 /** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). `after` is the line before them that they are read on from, and `reports` names those whose figure the speaker hands on. */
 export const Reply = Schema.Struct({
   to: Schema.String,
@@ -410,8 +414,8 @@ export const Sides = Schema.Struct({
 export type Sides = typeof Sides.Type;
 
 /**
- * Where a claim and the computed tables do not meet, both kept and neither corrected: `question` is what is asked, `about`
- * the words by which a text names it and `sides` those by which it gives a figure, `of` names each claim's own words
+ * Where a claim and the computed tables do not meet, both kept and neither corrected: `question` is what is asked, `figures` the
+ * kind of figure that answers it, `about` the words by which a text names it and `sides` those by which it gives a figure, `of` names each claim's own words
  * (`says`) and which of its questions fails, `computed` what the tables give, and `answers` and `references` a
  * pioneer's or a later history's own reply, where one was found. Each answer is a reply of the claim it stands in.
  */
@@ -419,6 +423,7 @@ export const Difference = Schema.Struct({
   id: Schema.String,
   question: Schema.String,
   about: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  figures: Schema.Array(Figure).check(Schema.isMinLength(1)),
   sides: Sides,
   of: Schema.Array(
     Schema.Struct({ claim: Schema.String, ask: Schema.Int, says: Schema.String }),
@@ -428,3 +433,38 @@ export const Difference = Schema.Struct({
   references: Schema.Array(Reference),
 });
 export type Difference = typeof Difference.Type;
+
+/** A paragraph beside one the sky cites: read with it, and quoted nowhere for that. */
+export const Neighbour = Schema.Struct({ work: Schema.String, ref: Schema.String });
+export type Neighbour = typeof Neighbour.Type;
+
+/** A paragraph beside one the sky cites that shares its reference with another or has none: its id in the corpus, and its words. */
+export const Nameless = Schema.Struct({
+  work: Schema.String,
+  id: Schema.String,
+  text: Schema.String,
+});
+export type Nameless = typeof Nameless.Type;
+
+/** An answer whose sentence shows a sign of another holder of its figure, read and found to be the speaker's own: the claim, the difference it answers, and why. */
+export const Himself = Schema.Struct({
+  claim: Schema.String,
+  to: Schema.String,
+  says: Schema.String,
+  why: Schema.String.check(Schema.isMinLength(20)),
+});
+export type Himself = typeof Himself.Type;
+
+/**
+ * A paragraph of the sources that names what a difference asks and holds a figure of its kind, read and not entered
+ * there: the differences it was read for (`to`) and why. `besides` names the figures left in a paragraph whose other
+ * words we do quote.
+ */
+export const Unentered = Schema.Struct({
+  work: Schema.String,
+  ref: Schema.String,
+  to: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  besides: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+  why: Schema.String.check(Schema.isMinLength(20)),
+});
+export type Unentered = typeof Unentered.Type;

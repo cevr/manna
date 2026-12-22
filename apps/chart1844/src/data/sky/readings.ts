@@ -8,6 +8,7 @@ export const readings: ReadonlyArray<Reading> = [
     refs: ['MWV1 244.1', 'MWV1 246.5', 'MWV1 247.1', 'MWV1 247.2', 'MWV1 248.2'],
     by: 'James Ferguson',
     names: { ref: 'MWV1 244', text: 'EXTRACT FROM FERGUSON’S ASTRONOMY' },
+    same: { work: 'prex1', ref: 'PREX1 139.2' },
   },
   {
     work: 'asc',
@@ -95,7 +96,12 @@ export const readings: ReadonlyArray<Reading> = [
   },
   {
     work: 'signs-1843-winter',
-    refs: [herald('December 20,  1843', '147.9'), herald('December 20,  1843', '148.2')],
+    refs: [
+      herald('December 20,  1843', '147.3'),
+      herald('December 20,  1843', '147.8'),
+      herald('December 20,  1843', '147.9'),
+      herald('December 20,  1843', '148.2'),
+    ],
     by: 'Silas Hawley Jr.',
     names: { ref: '1654.3778', text: 'By Silas Hawley Jr.' },
   },

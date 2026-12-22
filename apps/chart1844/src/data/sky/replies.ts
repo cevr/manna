@@ -63,7 +63,8 @@ const figures = (claim: Claim, { about, sides }: Difference, of: ReadonlyArray<S
     );
   });
 
-const gives = (claim: Claim, answer: Quote): boolean =>
+/** Whether an answer stands, by its paragraph, its speaker and its words, among a claim's quotations. */
+export const gives = (claim: Claim, answer: Quote): boolean =>
   claim.quotes.some(
     (quote) =>
       quote.work === answer.work &&

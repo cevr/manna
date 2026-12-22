@@ -3,6 +3,7 @@ import { Option } from 'effect';
 import type { Quote as Cited, Scripture } from '../../schema.ts';
 import { claims } from './claims.ts';
 import { differences } from './differences.ts';
+import { neighbours } from './neighbours.ts';
 import { observations } from './observations.ts';
 import { regnals } from './regnals.ts';
 import { rules } from './rules.ts';
@@ -27,11 +28,14 @@ export const spoken: ReadonlyArray<readonly [id: string, quote: Quote]> = [
   ...differences.flatMap((record) => record.answers.map((quote) => [record.id, quote] as const)),
 ];
 
-/** Every paragraph the sky's records cite: their quotations, and the words that introduce each writer another reprints. */
-export const skyQuotes: ReadonlyArray<Cited> = spoken.flatMap(([, quote]) => [
+/** Every quotation of the sky's records, and the words that introduce each writer another reprints. */
+export const cited: ReadonlyArray<Cited> = spoken.flatMap(([, quote]) => [
   { work: quote.work, ref: quote.ref, by: quote.by, text: quote.text },
   ...(quote.quotedIn ?? []).flatMap(introductions),
 ]);
+
+/** Every paragraph the sky's sources hold: those its records cite, and the ones beside them. */
+export const skyQuotes: ReadonlyArray<Pick<Cited, 'work' | 'ref'>> = [...cited, ...neighbours];
 
 /** Every verse they cite. */
 export const skyScriptures: ReadonlyArray<Scripture> = [

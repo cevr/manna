@@ -7,6 +7,7 @@ import {
   CLARK,
   cite,
   CROSS_AND_JOURNAL,
+  DOWLING,
   FERGUSON,
   FERGUSON_IN_LITCH,
   FITCH,
@@ -71,6 +72,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'canon-year-seven-and-457',
     question: 'In which year B.C. does the canon of Ptolemy put the seventh year of Artaxerxes?',
     about: ['seventh year of Artaxerxes', '7th of Artaxerxes'],
+    figures: ['year B.C.'],
     sides: { claimed: ['457'], computed: ['459'], neither: ['458'] },
     of: [
       {
@@ -116,6 +118,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'canon-year-seven-on-december-16',
     question: 'On what day does the seventh year of Artaxerxes begin by the canon?',
     about: ['seventh year of Artaxerxes', '7th of Artaxerxes'],
+    figures: ['year B.C.', 'day of a month'],
     sides: { claimed: ['457 B. C.'], computed: ['459'], neither: ['458'] },
     of: [
       {
@@ -143,8 +146,9 @@ export const differences: ReadonlyArray<Difference> = [
   {
     id: 'seventh-year-autumn-457-or-458',
     question: 'In which year B.C. did the seventh year of Artaxerxes begin, by the Jewish year?',
-    about: ['seventh year', 'begins this year', 'seventh of Artaxerxes'],
-    sides: { claimed: ['autumn of B. C. 457'], computed: ['458', '457-8'], neither: [] },
+    about: ['seventh year', '7th year of Artaxerxes', 'begins this year', 'seventh of Artaxerxes'],
+    figures: ['year B.C.'],
+    sides: { claimed: ['autumn of B. C. 457'], computed: ['458', '457-8'], neither: ['453'] },
     of: [
       {
         claim: 'snow-autumn-457',
@@ -185,6 +189,24 @@ export const differences: ReadonlyArray<Difference> = [
         HERALD_1850.andrewsOnHerod,
         'his seventh year must have been B.C. 458-7;',
       ),
+      cite(
+        'signs-1843',
+        'HST July 12,  1843, page 148.14',
+        'Signs of the Times, July 12, 1843',
+        'the date of the decree to the 7th month of the Jewish year, B. C. 458, in which year Prideaux gives it;',
+      ),
+      cite(
+        'gsam',
+        'GSAM 502.2',
+        LOUGHBOROUGH,
+        'He placed the decree of Artaxerxes in B.C. 453, as the seventh year of Artaxerxes Longimanus.',
+      ),
+      cite(
+        'herald-1844-spring',
+        'HST April 3,  1844, page 68.24',
+        'The Advent Herald, April 3, 1844',
+        'The 7th year of Artaxerxes from which we date the 2300 days, began, according to Dr. Hales, B. C. 458, and ended B. C 457,',
+      ),
     ],
     references: [
       ezraSeven(
@@ -197,6 +219,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'In which year B.C. was the eclipse of the sun of April 30, set at the death of Xerxes?',
     about: ['April 30'],
+    figures: ['year B.C.'],
     sides: { claimed: ['464'], computed: ['463'], neither: [] },
     of: [
       {
@@ -233,6 +256,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'passover-of-herods-death',
     question: 'On what day of April did the fourteenth of the passover month fall in 4 B.C.?',
     about: ['fourteenth', '14th', 'day of any Jewish month'],
+    figures: ['day of a month'],
     sides: {
       claimed: ['12th of April'],
       computed: ['11 April'],
@@ -256,6 +280,7 @@ export const differences: ReadonlyArray<Difference> = [
       'days of the week',
       'day of any Jewish month',
     ],
+    figures: ['weekday'],
     sides: {
       claimed: ['the Passover occurred on that day in A. D. 31'],
       computed: ['Tuesday'],
@@ -279,6 +304,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'full-moon-of-31-tuesday-or-thursday',
     question: 'On what day of the week was the paschal full moon of A. D. 31?',
     about: ['full moon'],
+    figures: ['weekday'],
     sides: { claimed: ['Thursday'], computed: ['Tuesday'], neither: ['uncertainty'] },
     of: [
       { claim: 'hales-full-moon-31', ask: 2, says: 'so that it might have happened on Thursday.' },
@@ -304,12 +330,20 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'passion-on-25-march',
     question:
       'On what day of March was the fourteenth, or the full moon, of the passion in A. D. 31?',
-    about: ['fourteenth', 'full moon', 'calends of April', 'day of any Jewish month'],
+    about: [
+      'fourteenth',
+      'full moon',
+      'calends of April',
+      'variety of days',
+      'day of any Jewish month',
+    ],
+    figures: ['day of a month'],
     sides: {
       claimed: ['twenty-fifth March'],
       computed: ['27 March', '27th of March'],
       neither: [
         '26th March',
+        'twenty-sixth or twenty-seventh of March',
         '23rd of March',
         'the 10th of the calends of April, others the 13th',
         'we cannot',
@@ -337,6 +371,12 @@ export const differences: ReadonlyArray<Difference> = [
         'Scaliger, Dodwell, and Mann, reckon that Pascal full moon a day earlier, 26th March, and Petavius 23rd of March',
       ),
       NOT_EXACTLY,
+      cite(
+        'asc',
+        'ASC 173.2',
+        HALES.passion,
+        'Amidst this variety of days, we may look on the twenty-sixth or twenty-seventh of March as the most probable.',
+      ),
     ],
     references: [],
   },
@@ -344,6 +384,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'full-moon-of-33-friday-or-thursday',
     question: 'On what day of the week was the paschal full moon of A. D. 33?',
     about: ['full moon'],
+    figures: ['weekday'],
     sides: {
       claimed: ['Thursday'],
       computed: ['Friday'],
@@ -429,6 +470,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'In which of the years about A. D. 33 did the passover, counted from the crescent, come on Friday?',
     about: ['passover'],
+    figures: ['weekday'],
     sides: {
       claimed: ['not for several years before', 'on Thursday'],
       computed: ['30, 33'],
@@ -453,6 +495,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'full-moon-of-37-on-friday',
     question: 'Was the paschal full moon of A. D. 37 on Friday?',
     about: ['full moon'],
+    figures: ['weekday'],
     sides: {
       claimed: ['on Friday in that year, the same'],
       computed: ['Thursday 18 April', 'no Paschal full moon occurred on Friday'],
@@ -481,6 +524,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'In which of the years about A. D. 33 did the full moon of the passover come on Friday?',
     about: ['full moon'],
+    figures: ['weekday'],
     sides: {
       claimed: [
         'for about 20 years before',
@@ -490,7 +534,7 @@ export const differences: ReadonlyArray<Difference> = [
         'but one paschal full moon on Friday',
       ],
       computed: ['counted from sunset'],
-      neither: [],
+      neither: ['in many other years'],
     },
     of: [
       {
@@ -524,6 +568,12 @@ export const differences: ReadonlyArray<Difference> = [
         LITCH_ON_DOWLING,
         'There are, however, but three or four years’ dispute about the time of Christ’s death, within which time there was but one paschal full moon on Friday.',
       ),
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.29',
+        HERALD_1850.review,
+        'So has there been a Paschal full moon on Friday in many other years, without affording any evidence that the crucifixion was in either of those years.',
+      ),
     ],
     references: [
       phaseTable('0001')('Full moon on 6 April A. D. 30, a Thursday, at 19:42 Universal Time.'),
@@ -534,8 +584,9 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'eclipses-of-33',
     question: 'Was the sun eclipsed in A. D. 33?',
     about: ['eclipse'],
+    figures: ['year A.D.'],
     sides: {
-      claimed: ['could not have been an eclipse'],
+      claimed: ['could not have been an eclipse', 'there was no eclipse, in a natural way'],
       computed: ['two eclipses'],
       neither: ['no total eclipse of the sun at Jerusalem'],
     },
@@ -555,6 +606,12 @@ export const differences: ReadonlyArray<Difference> = [
         FERGUSON,
         'there could be no total eclipse of the sun at Jerusalem, in a natural way, in that year.',
       ),
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 147.8',
+        HAWLEY,
+        'as there was no eclipse, in a natural way, that year.',
+      ),
     ],
     references: [
       solarCanon('0001-0100')(
@@ -567,6 +624,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'On what day of the week was the fourteenth of the Caraite month, the passover, in A. D. 30?',
     about: ['fourteenth', '14th', 'day of any Jewish month'],
+    figures: ['weekday'],
     sides: {
       claimed: ['Friday of the next moon'],
       computed: ['Saturday'],
@@ -584,6 +642,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'weekdays-of-april-and-may-31',
     question: 'On what days of the week were 25 April, 25 May and 26 May of A. D. 31?',
     about: ['days of the week'],
+    figures: ['weekday'],
     sides: {
       claimed: ['Tuesday, April 25th'],
       computed: ['Wednesday 25 April'],
@@ -605,6 +664,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'On what day was the fourteenth of the Caraite month, the true passover, in A. D. 33?',
     about: ['fourteenth', '14th', 'true passover', 'day of any Jewish month'],
+    figures: ['day of a month', 'weekday'],
     sides: {
       claimed: ['3rd day of May'],
       computed: ['Saturday'],
@@ -634,6 +694,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'On what day was the passover, with the feast of unleavened bread after it, by the later moon of 1844?',
     about: ['passover', 'Feast of unleavened bread'],
+    figures: ['day of a month'],
     sides: { claimed: ['1st of May'], computed: ['2 May', 'May 2'], neither: [] },
     of: [
       { claim: 'review-tenth-day-1844', ask: 1, says: 'bringing the passover on the 1st of May' },
@@ -655,7 +716,12 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'On what day did the seventh month, by the later moon of 1844, begin with its crescent?',
     about: ['seventh month', 'seventh Jewish month'],
-    sides: { claimed: ['October 12'], computed: ['13 October', '13th of October'], neither: [] },
+    figures: ['day of a month', 'weekday'],
+    sides: {
+      claimed: ['October 12'],
+      computed: ['13 October', 'Sunday the 13th', '13th of October'],
+      neither: [],
+    },
     of: [
       {
         claim: 'smith-seventh-month-1844',
@@ -670,6 +736,12 @@ export const differences: ReadonlyArray<Difference> = [
         '138.18',
         'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
       ),
+      cite(
+        'herald-1844-autumn',
+        'HST October 30,  1844, page 93.8',
+        'The Advent Herald, October 30, 1844',
+        'and on Sunday the 13th inst, the Advent meetings in many places were broken up by them.',
+      ),
     ],
     references: [
       phaseTable('1801')(
@@ -680,7 +752,13 @@ export const differences: ReadonlyArray<Difference> = [
   {
     id: 'tenth-day-of-1844-on-22-october',
     question: 'On what day was the tenth day of the seventh month in 1844?',
-    about: ['tenth day of the seventh month', '10th day of the seventh month', 'it fell this year'],
+    about: [
+      'tenth day of the seventh month',
+      '10th day of the seventh month',
+      '10th day corresponded',
+      'it fell this year',
+    ],
+    figures: ['day of a month'],
     sides: {
       claimed: ['22nd of that month', 'October 22', '22nd of Oct', '22d of October', 'Oct. 22'],
       computed: ['23 October'],
@@ -728,6 +806,12 @@ export const differences: ReadonlyArray<Difference> = [
         STORRS,
         'The tenth day of the seventh month cannot I think be farther off than October 22nd or 23rd; it may be sooner.',
       ),
+      cite(
+        'herald-1844-autumn',
+        'HST November 6,  1844, page 99.9',
+        DOWLING,
+        'the 10th day corresponded with the 23rd of September last—and we are now, therefore, in the eighth Jewish month.',
+      ),
     ],
     references: [],
   },
@@ -735,6 +819,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'tenth-day-of-1886',
     question: 'On what day was the tenth day of the seventh month in 1886?',
     about: ['tenth day of the seventh month'],
+    figures: ['day of a month'],
     sides: { claimed: ['October 10'], computed: ['9 October'], neither: [] },
     of: [{ claim: 'waggoner-tenth-day-1886', ask: 0, says: 'came on October 10;' }],
     computed:
@@ -746,6 +831,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'full-moon-of-the-dark-day',
     question: 'On what day was the moon full at the dark day of May 19, 1780?',
     about: ['moon'],
+    figures: ['day of a month'],
     sides: {
       claimed: ['this is the day of the full moon', 'May 19, 1780, at a full moon'],
       computed: ['the day before', 'one day past the full'],
@@ -799,6 +885,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'full-moon-of-30-thursday-or-friday',
     question: 'On what day of the week was the paschal full moon of A. D. 30?',
     about: ['full moon'],
+    figures: ['weekday'],
     sides: {
       claimed: ['Thursday'],
       computed: ['begins at sundown'],
@@ -822,6 +909,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'journey-of-ezra-456-or-457',
     question: 'In which year B.C. did Ezra go up from Babylon to Jerusalem?',
     about: ['Ezra', 'departure from Babylon', 'arrived at Jerusalem'],
+    figures: ['year B.C.'],
     sides: {
       claimed: ['456', 'B. C. 458'],
       computed: ['457', 'Four hundred and fifty-seven'],
@@ -880,6 +968,12 @@ export const differences: ReadonlyArray<Difference> = [
         SMITH,
         'Ezra did not arrive at Jerusalem till the fifth month of the seventh year of Artaxerxes (B.C.457).',
       ),
+      cite(
+        'jubilee-standard',
+        'JUBST July 10,  1845, page 142.2',
+        'H. H. Gross',
+        'Ezra left Babylon the next month after the decree was made, and arrived at Jerusalem in the fifth month, or about August, B. C. 457;',
+      ),
     ],
     references: [
       ezraSeven(
@@ -892,6 +986,7 @@ export const differences: ReadonlyArray<Difference> = [
     question:
       'On what day was the first day of the seventh month whose tenth day was looked for in October?',
     about: ['seventh month', 'seventh Jewish month'],
+    figures: ['day of a month', 'weekday'],
     sides: {
       claimed: ['Sunday the 13th'],
       computed: ['Monday 14 October', 'with the appearance of the moon on the 13th'],
@@ -918,9 +1013,10 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'new-year-of-1844',
     question: 'On what day did the Jewish year 1844 begin?',
     about: ['Jewish year', 'close of the year'],
+    figures: ['day of a month'],
     sides: {
       claimed: ['March 19', 'April 18', '18th of April', '17th day of April'],
-      computed: ['21 March', 'March 21st', 'March 21, 1844'],
+      computed: ['21 March', 'extends to the 21st of March', 'March 21st', 'March 21, 1844'],
       neither: ['not the 21st of March'],
     },
     of: [
@@ -956,6 +1052,12 @@ export const differences: ReadonlyArray<Difference> = [
         'Joseph Bates',
         'the 17th day of April, 1844, Roman time, was the close of the year 1843, Bible time.',
       ),
+      cite(
+        'herald-1844-spring',
+        'HST March 20,  1844, page 52.16',
+        'The Advent Herald, March 20, 1844',
+        'The general impression has been, that it only extends to the 21st of March.',
+      ),
     ],
     references: [
       phaseTable('1801')(
@@ -966,7 +1068,13 @@ export const differences: ReadonlyArray<Difference> = [
   {
     id: 'tenth-day-of-1844-on-23-september',
     question: 'On what day was the tenth day of the seventh month of 1844, by the earlier moon?',
-    about: ['tenth day of the seventh month', '10th day of the seventh month', 'it fell this year'],
+    about: [
+      'tenth day of the seventh month',
+      '10th day of the seventh month',
+      '10th day corresponded',
+      'it fell this year',
+    ],
+    figures: ['day of a month'],
     sides: {
       claimed: ['Sept 23', '23rd of our September', '23rd of September'],
       computed: ['24 September'],
@@ -988,6 +1096,12 @@ export const differences: ReadonlyArray<Difference> = [
         CROSS_AND_JOURNAL,
         'the 10th day of the seventh month came on the 23rd of September, instead of October, and was observed by the Jews in all places with their customary services.',
       ),
+      cite(
+        'herald-1844-autumn',
+        'HST November 6,  1844, page 99.9',
+        DOWLING,
+        'the 10th day corresponded with the 23rd of September last—and we are now, therefore, in the eighth Jewish month.',
+      ),
     ],
     references: [],
   },
@@ -995,6 +1109,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'nabopolassar-on-21-april',
     question: 'On what day was the eclipse of the moon in the fifth year of Nabopolassar?',
     about: ['eclipse'],
+    figures: ['day of a month'],
     sides: { claimed: ['April 21'], computed: ['22 April'], neither: [] },
     of: [{ claim: 'hales-nabopolassar', ask: 0, says: '621.M.April 21. Morn. 6, 22;' }],
     computed:
@@ -1010,6 +1125,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'cambyses-on-17-july',
     question: 'On what day was the eclipse of the moon in the seventh year of Cambyses?',
     about: ['eclipse'],
+    figures: ['day of a month'],
     sides: { claimed: ['July 17'], computed: ['16 July', '16th of July'], neither: [] },
     of: [{ claim: 'hales-persian-eclipses', ask: 0, says: '523.M.July 17. Morn. 0, 12;' }],
     computed:
@@ -1032,6 +1148,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'canon-year-seven-on-december-16-of-458',
     question: 'On what day does the seventh year of Artaxerxes begin by the canon?',
     about: ['seventh year of Artaxerxes', '7th of Artaxerxes'],
+    figures: ['year B.C.', 'day of a month'],
     sides: { claimed: ['458'], computed: ['459'], neither: ['457 B. C.'] },
     of: [
       {
@@ -1060,7 +1177,8 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'twentieth-year-in-444',
     question: 'In which year B.C. was the twentieth year of Artaxerxes?',
     about: ['twentieth', '20th', 'Nehemiah 1:1'],
-    sides: { claimed: ['444'], computed: ['445', '446'], neither: ['454', '455', '453'] },
+    figures: ['year B.C.'],
+    sides: { claimed: ['444'], computed: ['445', '446'], neither: ['457', '454', '455', '453'] },
     of: [{ claim: 'smith-twentieth-year', ask: 0, says: 'was B. C. 444.' }],
     computed:
       "By the canon's own Egyptian year the twentieth year of Artaxerxes runs from December to December, 446 to 445 B.C. By the Jewish year it runs from the autumn of 445 to the autumn of 444 B.C.",
@@ -1139,6 +1257,12 @@ export const differences: ReadonlyArray<Difference> = [
         HAWLEY,
         'find the commencement of the seventy weeks. And this we shall find to have been before Christ 453.',
       ),
+      cite(
+        'prex1',
+        'PREX1 134.6',
+        LITCH,
+        'he has given us 457 years from the twentieth year of Artaxerxes, to A. D. 1.',
+      ),
     ],
     references: [
       ezraSeven(
@@ -1150,6 +1274,7 @@ export const differences: ReadonlyArray<Difference> = [
     id: 'equinox-of-457',
     question: 'On what day did the vernal equinox of 457 B.C. fall?',
     about: ['vernal equinox'],
+    figures: ['day of a month'],
     sides: {
       claimed: ['March 21'],
       computed: ['26 March'],

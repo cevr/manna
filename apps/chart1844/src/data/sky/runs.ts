@@ -26,7 +26,8 @@ const sharedRun = (left: ReadonlySet<string>, right: ReadonlyArray<string>) =>
 /**
  * What is wrong between quotations that say the same twelve words in a row: two speakers of them, where no reading
  * names the other's paragraph as the `same` words; and an author said to speak for himself in words another pulled work,
- * not known to be later, already has. A reading's `same` paragraph is held to have such a run too.
+ * not known to be later, already has. A reading whose words an earlier work has names one
+ * paragraph there as the `same`, and that paragraph is held to have such a run too.
  */
 export const runProblems = (
   spoken: ReadonlyArray<readonly [string, Quote]>,
@@ -80,6 +81,26 @@ export const runProblems = (
             ),
           ),
       ),
+    ...readings.flatMap((reading) => {
+      const { refs, same, work } = reading;
+      const read = quotes.filter(
+        ({ quote }) =>
+          quote.work === work &&
+          refs.includes(quote.ref) &&
+          (!reading.says || reading.says.includes(quote.text)),
+      );
+      const printed = paragraphs.filter(
+        (each) =>
+          each.work !== work &&
+          !later(each.work, work) &&
+          read.some(({ runs }) => sharedRun(each.runs, runs).length > 0),
+      );
+      const named = printed.some((each) => each.work === same?.work && each.ref === same.ref);
+      return unless(
+        named || printed.length === 0,
+        `${refs.join(', ')} read as ${reading.by}: the same words stand in ${printed.map(({ ref }) => ref).join(', ')}, and the reading names none of them`,
+      );
+    }),
     ...readings.flatMap(({ refs, same, work }) => {
       if (!same) return [];
       const found = paragraphs
