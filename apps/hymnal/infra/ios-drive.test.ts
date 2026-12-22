@@ -6,6 +6,7 @@ import { describe, expect, it } from 'effect-bun-test';
 import { Effect } from 'effect';
 
 import { pressBeside } from '../tools/ios-beside.ts';
+import { frontOf } from '../tools/ios-describe.ts';
 import { clearOf, onScreen, screen, touchPoints } from '../tools/ios-touch.ts';
 import { type Starter, processFindings } from './ios-guard.ts';
 
@@ -316,5 +317,17 @@ describe('a press beside a link out of the app', () => {
         const away = sent(button.y, () => Promise.reject(new Error('Safari is in front')));
         await expect(away.press()).rejects.toThrow(/Safari/);
       }),
+  );
+
+  it.effect('names a browser in front and the page it shows', () =>
+    Effect.sync(() => {
+      expect(
+        frontOf([
+          { type: 'Application', AXLabel: 'Safari' },
+          { type: 'TextField', AXLabel: 'Address', AXValue: 'ai.google.dev/gemma' },
+        ]),
+      ).toEqual({ name: 'Safari', url: 'ai.google.dev/gemma' });
+      expect(frontOf([{ type: 'Application', AXLabel: 'Hymnal' }]).url).toBe('none read');
+    }),
   );
 });

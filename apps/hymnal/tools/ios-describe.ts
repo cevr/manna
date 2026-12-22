@@ -17,18 +17,20 @@ type Element = {
   readonly AXValue?: string | null;
 };
 
-/** The app in front: its name, and the first web address any of its elements holds. */
+/** The app a describe names in front, and the first web address any of its elements holds. */
+export const frontOf = (all: ReadonlyArray<Element>) => ({
+  name: all.find((e) => e.type === 'Application')?.AXLabel ?? 'unnamed',
+  url:
+    all
+      .flatMap((e) => [e.AXValue ?? '', e.AXLabel ?? ''])
+      .find((v) => /\b[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(v)) ?? 'none read',
+});
+
+/** The app in front, read until idb answers. */
 export const inFront = async (udid: string) => {
   for (let tries = 0; ; tries++) {
     const out = await describeAll(udid);
-    if (out.exitCode === 0) {
-      const all: Array<Element> = JSON.parse(out.stdout.toString());
-      const name = all.find((e) => e.type === 'Application')?.AXLabel ?? 'unnamed';
-      const url = all
-        .flatMap((e) => [e.AXValue ?? '', e.AXLabel ?? ''])
-        .find((v) => /\b[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(v));
-      return { name, url: url ?? 'none read' };
-    }
+    if (out.exitCode === 0) return frontOf(JSON.parse(out.stdout.toString()));
     if (tries === 4) throw new Error(`idb read no screen: ${out.stderr.toString().slice(0, 200)}`);
     await Bun.sleep(1000);
   }
