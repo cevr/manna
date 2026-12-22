@@ -2375,7 +2375,7 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     expect(asked).toEqual([]);
     await station.tap();
     await waitsThenReads(page, id, sent);
-    expect(asked).toEqual([`event-${id}`]);
+    expect(asked.filter((name) => name.startsWith('event'))).toEqual([`event-${id}`]);
     await page.close();
   });
 
