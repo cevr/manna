@@ -15,7 +15,7 @@ import {
   type Entry,
   type Reckoning,
 } from './records.ts';
-import { differencesOf } from './procession.ts';
+import { differencesOf, relationSaid } from './procession.ts';
 import { paragraphUrl, sourceParagraph } from './sources-browser.ts';
 import { DEPTHS } from './url.ts';
 
@@ -43,7 +43,7 @@ const Bearings = (props: { readonly id: string; readonly bearings: ReadonlyArray
         {(bearing) => (
           <li data-relation={bearing.relation}>
             <p>
-              <span class="relation">{bearing.relation}</span>{' '}
+              <span class="relation">{relationSaid(bearing)}</span>{' '}
               {Option.getOrElse(
                 Option.map(entryById(bearing.event), (entry) => entry.title),
                 () => bearing.event,

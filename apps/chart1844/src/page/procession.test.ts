@@ -2,7 +2,14 @@ import { describe, expect, test } from 'bun:test';
 
 import { questions, toCome } from '../data/index.ts';
 import { openingOrder } from '../data/to-come/order.ts';
-import { differencesOf, drawnIn, notesOf, procession, questionsAt } from './procession.ts';
+import {
+  differencesOf,
+  drawnIn,
+  notesOf,
+  procession,
+  questionsAt,
+  relationSaid,
+} from './procession.ts';
 
 const ids = procession.flatMap((phase) => phase.rows.flatMap((row) => row.ids));
 const rows = procession.flatMap((phase) => phase.rows);
@@ -93,6 +100,15 @@ describe('the procession of the events to come', () => {
       ),
     );
     expect(problems).toEqual([]);
+  });
+
+  test('a bearing whose words can be read two ways is shown with both relations, and every other with its one', () => {
+    const bearings = toCome.flatMap((event) => event.bearings);
+    const twice = bearings.filter((bearing) => bearing.alsoRead);
+    expect(twice.map(relationSaid)).toEqual(['at the same time, or before']);
+    expect(
+      bearings.filter((bearing) => !bearing.alsoRead && relationSaid(bearing) !== bearing.relation),
+    ).toEqual([]);
   });
 
   test('the sealing and the close of probation, which one writer gives two ways, are not drawn one above the other, and each opens on the difference', () => {
