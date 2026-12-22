@@ -2007,6 +2007,45 @@ button {
   flex: none;
 }
 
+.abreast {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px dashed color-mix(in srgb, var(--paper) 55%, transparent);
+  background: var(--ink-ink);
+}
+
+.strand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.open-order {
+  margin: 8px 0 0;
+}
+
+.abreast-name {
+  margin: 0;
+}
+
+.strand .station + .station::before {
+  content: 'then';
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+.abreast-name,
+.open-order {
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.75;
+}
+
 .unordered {
   margin: 0 0 6px;
   text-align: center;
@@ -2118,18 +2157,9 @@ button {
   margin: 0 0 14px;
 }
 
-.relation,
-.findings .verdict {
+.relation {
   font-family: var(--caps);
   letter-spacing: 0.04em;
-}
-
-.findings li[data-verdict='supported'] .verdict {
-  color: var(--ink-snow);
-}
-
-.findings li[data-verdict='contradicted'] .verdict {
-  color: var(--ink-rule);
 }
 
 .bearings .note,

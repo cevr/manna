@@ -15,6 +15,7 @@ import {
   type Entry,
   type Reckoning,
 } from './records.ts';
+import { differencesOf } from './procession.ts';
 import { Sources, SourcesStatus } from './source.tsx';
 import { DEPTHS } from './url.ts';
 
@@ -33,14 +34,8 @@ const VERDICT = {
   unrevisited: 'Not taken up again',
 } as const satisfies Record<string, string>;
 
-const FINDING = {
-  supported: 'Supported',
-  contradicted: 'Contradicted',
-  'not found': 'Not found',
-} as const satisfies Record<Finding['verdict'], string>;
-
-/** What a pioneer says of where an event stands to another: before, after, during, or no order stated. */
-const Bearings = (props: { readonly bearings: ReadonlyArray<Bearing> }) => (
+/** What a pioneer says of where an event stands to another: before, after, during, at the same time, or no order stated; and where the pioneers differ on it. */
+const Bearings = (props: { readonly id: string; readonly bearings: ReadonlyArray<Bearing> }) => (
   <section class="bearings" aria-label="Its place in the order">
     <h3>Its place in the order</h3>
     <ul>
@@ -61,10 +56,23 @@ const Bearings = (props: { readonly bearings: ReadonlyArray<Bearing> }) => (
         )}
       </For>
     </ul>
+    <Show when={differencesOf(props.id).length > 0}>
+      <h3>Where they differ</h3>
+      <ul>
+        <For each={differencesOf(props.id)}>
+          {(difference) => (
+            <li>
+              <p>{difference.title}</p>
+              <p class="note">{difference.note}</p>
+            </li>
+          )}
+        </For>
+      </ul>
+    </Show>
   </section>
 );
 
-/** Each source's answer to a question: its verdict as the data states it, and at the argument depth its own words. */
+/** Each source's answer to a question, in the data's order: what it says, and at the argument depth its own words. */
 const Findings = (props: {
   readonly findings: ReadonlyArray<Finding>;
   readonly words: boolean;
@@ -76,8 +84,7 @@ const Findings = (props: {
         {(finding) => (
           <li data-verdict={finding.verdict}>
             <p>
-              <span class="verdict">{FINDING[finding.verdict]}</span>
-              <span class="by"> {finding.by}</span>
+              <span class="by">{finding.by}</span>
             </p>
             <p class="note">{finding.summary}</p>
             <Show when={props.words}>
@@ -352,7 +359,7 @@ export const Reader = (props: {
               {(element) => <OnTheCharts element={element()} />}
             </Show>
             <Show when={entry().bearings.length > 0}>
-              <Bearings bearings={entry().bearings} />
+              <Bearings id={entry().id} bearings={entry().bearings} />
             </Show>
             <Show when={entry().notes.length > 0}>
               <section class="notes" aria-label="Where the charts and the sources differ">

@@ -3,8 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { readingProblems } from './check.ts';
-import { lives, steps } from './index.ts';
+import { birth, israel, lives, reigns, rowsApart, steps } from './index.ts';
 import type { Reading } from './schema.ts';
+import { statedIn, statedProblems } from './stated.ts';
 
 const reading = (overrides: Partial<Reading>): Reading => ({
   figure: 'the year B.C. of the league',
@@ -121,6 +122,18 @@ describe('a reading gives a figure its own quotes or verses print, by a reader w
     ).toEqual(["eber: Eber's years after the birth of Peleg reads 430, the axis's own figure"]);
   });
 
+  test('every reading of the line from Joshua to Christ', () => {
+    const problems = [
+      ...[...reigns, ...israel, birth].flatMap((record) =>
+        record.readings.flatMap((each) => readingProblems(record.id, each)),
+      ),
+      ...rowsApart.flatMap((apart) =>
+        apart.readings.flatMap((each) => readingProblems(apart.row, each)),
+      ),
+    ];
+    expect(problems).toEqual([]);
+  });
+
   test('every reading of the lives, the rows of the table, the events and the landmarks', () => {
     const problems = [
       ...lives.flatMap((life) => life.readings.flatMap((each) => readingProblems(life.id, each))),
@@ -133,5 +146,68 @@ describe('a reading gives a figure its own quotes or verses print, by a reader w
       ),
     ];
     expect(problems).toEqual([]);
+  });
+});
+
+describe('a printed figure is the one its own sentence and its reader state', () => {
+  const problemsOf = (id: string, index: number, overrides: Partial<Reading> = {}) =>
+    [...lives, ...steps, ...events, ...reigns, ...israel, birth]
+      .filter((record) => record.id === id)
+      .flatMap((record) => record.readings.slice(index, index + 1))
+      .flatMap((each) => statedProblems(id, { ...each, ...overrides }));
+  const found = (problem: string) => expect.stringContaining(problem);
+
+  test('every figure of the lives, the rows, the line, the events and the landmarks', () => {
+    const problems = [
+      ...[...lives, ...steps, ...events, ...landmarks, ...reigns, ...israel, birth].flatMap(
+        (record) => (record.readings ?? []).flatMap((each) => statedProblems(record.id, each)),
+      ),
+      ...rowsApart.flatMap((apart) =>
+        apart.readings.flatMap((each) => statedProblems(apart.row, each)),
+      ),
+      ...[...reigns, ...israel].flatMap((reign) =>
+        (reign.byReference ?? []).flatMap((each) => statedProblems(reign.id, each)),
+      ),
+    ];
+    expect(problems).toEqual([]);
+  });
+
+  test("Bliss's four years before the era are not his B. C. 5", () => {
+    expect(problemsOf('birth-of-christ', 0)).toEqual([]);
+    expect(problemsOf('birth-of-christ', 0, { reads: 5 })).toEqual([
+      found('5 by Sylvester Bliss, whose own words do not give it as that'),
+      found('"four" beside 0 on the axis and 5'),
+    ]);
+    expect(problemsOf('christ', 0, { reads: 4 })).toEqual([
+      found('4 by Uriah Smith, whose own words do not give it as that'),
+      found('"three" beside 0 on the axis and 4'),
+    ]);
+  });
+
+  test('a year of an era is no count, however its letters are pointed', () => {
+    expect(statedIn('B. C. 5, 5 B.C., A.D. 31, BC 5, 27 AD').map(({ kind }) => kind)).toEqual(
+      Array.from({ length: 5 }, () => 'year'),
+    );
+    expect(statedIn('four years, the 1850 chart, ten days (ASC 87.1)')).toMatchObject([
+      { value: 4, kind: 'count' },
+      { value: 1850, kind: 'date' },
+      { value: 10, kind: 'date' },
+    ]);
+  });
+
+  test('a figure on the axis is the place or the count its note states', () => {
+    expect(problemsOf('row-manasseh', 0, { axis: 18 })).toEqual([
+      found('"nineteenth" beside 18 on the axis and 22'),
+    ]);
+    expect(problemsOf('row-solomon', 0, { axis: 621 })).toEqual([
+      found('"620" beside 621 on the axis and 480'),
+    ]);
+  });
+
+  test('a number that counts another thing says so, and one nothing needs is found', () => {
+    expect(problemsOf('row-solomon', 0, { others: [] })).toEqual([found('"450" beside 620')]);
+    expect(
+      problemsOf('row-manasseh', 0, { others: [{ words: '677 B.C.', counts: 'a year' }] }),
+    ).toEqual([found('others has "677 B.C.", which nothing needs')]);
   });
 });

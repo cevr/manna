@@ -22,7 +22,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'one';
 import passage from 'virtual:heartseed-passage';
 
-import { Control, DRAWN, Icon } from '../field/plot';
+import { Control, Icon } from '../field/plot';
+import { DRAWN } from '../home/drawn';
 import { STAGES } from '../garden';
 import { themed, useThemed } from '../look';
 import { useLook } from '../sayit/draw';

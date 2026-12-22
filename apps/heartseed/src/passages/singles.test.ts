@@ -63,6 +63,19 @@ describe('the single verses at the service', () => {
     });
   });
 
+  it('parts the single verse asked for alone when it is not the first held, and stores the rest', async () => {
+    const last = { ...PAIR, last: 5 };
+    device.launch([[SINGLES_KEY, JSON.stringify([one(23), one(4), last])]]);
+    await withPassages(async (live) => {
+      expect(await live.run(live.passages.part(one(4)))).toBe('Removed');
+      expect(await live.run(live.passages.view)).toMatchObject({
+        _tag: 'Read',
+        singles: [one(23), last],
+      });
+    });
+    expect(device.disk.get(SINGLES_KEY)).toBe(JSON.stringify([one(23), last]));
+  });
+
   it('answers Full past 20 single verses whatever the lists held, and Failed with the view kept when the write is refused', async () => {
     const twenty = Array.from({ length: 20 }, (_, index) => one(index + 1));
     device.launch([[SINGLES_KEY, JSON.stringify(twenty.slice(0, 19))]]);

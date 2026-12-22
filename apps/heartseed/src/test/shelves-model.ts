@@ -199,14 +199,14 @@ const offersOf = (model: SheetModel, rows: readonly (readonly string[])[]) => {
   });
 };
 
-/** The line the foot shows: the limit while 3 or more are held, else the single verses' while 20 are held, else the line after the last answer. */
+/** The line the foot shows: the line after the last answer until the next tap, else the limit while 3 or more are held, else the single verses' while 20 are held. */
 const lineOf = (model: SheetModel) => {
-  if (full(model.held)) return LIMIT_WORDS;
-  if (model.held.tag === 'Read' && (model.held.singles ?? []).length >= 20)
-    return SINGLES_LIMIT_WORDS;
   if (model.line.tag === 'Limit') return LIMIT_WORDS;
   if (model.line.tag === 'SinglesLimit') return SINGLES_LIMIT_WORDS;
   if (model.line.tag === 'Alert') return `${model.line.title} was not planted. Try again.`;
+  if (full(model.held)) return LIMIT_WORDS;
+  if (model.held.tag === 'Read' && (model.held.singles ?? []).length >= 20)
+    return SINGLES_LIMIT_WORDS;
   return '';
 };
 

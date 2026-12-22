@@ -4,8 +4,9 @@
  * The app's unit tests run as parts, each a turbo task the gate runs: the
  * `test:<part>` scripts the commandless `test` of `turbo.json` depends on.
  * Together the parts run every unit-test file once: each `*.test.ts(x)`
- * under `src`, `scripts`, `vite` and `infra` that is not a `*.slow.test.*` file,
- * `src` under the test preload and the rest with none. No part takes a file
+ * under `src`, `app-one3`, `scripts`, `vite`, `infra` and `tools` that is not a
+ * `*.slow.test.*` file, `src` and `app-one3` (which runs `src`'s services)
+ * under the test preload and the rest with none. No part takes a file
  * outside that set, and each ignores every slow file and names none.
  *
  * Each part's command is read with a grammar for the forms the parts use
@@ -22,7 +23,7 @@ import { join } from 'node:path';
 const APP = join(import.meta.dir, '..');
 const PRELOAD = './src/test/setup.ts';
 /** The folders that hold unit tests. */
-const ROOTS = ['src', 'scripts', 'vite', 'infra', 'tools'] as const;
+const ROOTS = ['src', 'app-one3', 'scripts', 'vite', 'infra', 'tools'] as const;
 
 /** A name bun's runner takes for a test file. */
 const TEST_NAME = /(?:\.test|_test|\.spec|_spec)\.[cm]?[jt]sx?$/;
@@ -197,9 +198,17 @@ describe('the unit-test parts', () => {
 
   it('run every src file under the test preload, and every scripts and vite file under none', () => {
     const wrong = taken.filter(({ part, file }) => {
+      if (file.startsWith('app-one3/')) return false;
       if (file.startsWith('src/')) return part.preloads.join(' ') !== PRELOAD;
       return part.preloads.length > 0;
     });
+    expect(wrong.map(({ name, file }) => `${name}: ${file}`)).toEqual([]);
+  });
+
+  it('run every app-one3 file under the test preload, as it runs src’s services', () => {
+    const wrong = taken.filter(
+      ({ part, file }) => file.startsWith('app-one3/') && part.preloads.join(' ') !== PRELOAD,
+    );
     expect(wrong.map(({ name, file }) => `${name}: ${file}`)).toEqual([]);
   });
 

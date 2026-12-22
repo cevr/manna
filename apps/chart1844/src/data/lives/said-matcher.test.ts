@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { NUMBER_WORDS, numbersIn } from './figures.ts';
-import { unsaid } from './said.ts';
+import { hasWord, unsaid } from './said.ts';
 
 describe('the matcher of the said guard', () => {
   test('a name opening the sentence is a claim (H1)', () => {
@@ -210,5 +210,42 @@ describe('the matcher of the said guard', () => {
   test('a name is carried by its possessive or -s plural, not by an -es form', () => {
     expect(unsaid('The Greek empire falls.', 'the Greeks fell')).toEqual([]);
     expect(unsaid('The Greek empire falls.', 'the Greekes fell')).toEqual(['Greek']);
+  });
+});
+
+describe('a form found as a whole word, beside the regular expression it stands for', () => {
+  const byExpression = (text: string, form: string) =>
+    new RegExp(`(^|[^\\p{L}])${form}(s|['’]s|['’])?(?![\\p{L}])`, 'u').test(text);
+
+  test.each([
+    ['Joash', 'Joash', true],
+    ['Joash reigned', 'Joash', true],
+    ['the son of Joash', 'Joash', true],
+    ['(Joash), Joash;', 'Joash', true],
+    ["Joash's house", 'Joash', true],
+    ['Joash’s house', 'Joash', true],
+    ['Joash’', 'Joash', true],
+    ['Joash’sun', 'Joash', true],
+    ['the Joashs', 'Joash', true],
+    ['the Joashsa', 'Joash', false],
+    ['Joash-nadab, Beth-Joash', 'Joash', true],
+    ['Joash7 and 7Joash', 'Joash', true],
+    ['Jehoash', 'oash', false],
+    ['Jehoash', 'Jeho', false],
+    ['Rehoboam', 'Jeroboam', false],
+    ['Ahaziah', 'Ahaz', false],
+    ['Jehoahaz', 'ahaz', false],
+    ['Ahaziah, and Ahaz', 'Ahaz', true],
+    ['XAhaz Ahaz', 'Ahaz', true],
+    ['éAhaz', 'Ahaz', false],
+    ['Ahazé', 'Ahaz', false],
+    ['Ahazsé', 'Ahaz', false],
+    ['𐐀Ahaz', 'Ahaz', false],
+    ['Ahaz𐐀', 'Ahaz', false],
+    ['Ahazs𐐀', 'Ahaz', false],
+    ['😀Ahaz😀', 'Ahaz', true],
+    ['', 'Ahaz', false],
+  ] as const)('%s has %s: %s', (text, form, found) => {
+    expect([hasWord(text, form), byExpression(text, form)]).toEqual([found, found]);
   });
 });
