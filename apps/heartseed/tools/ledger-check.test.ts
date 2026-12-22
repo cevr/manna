@@ -7,10 +7,12 @@
  * package file and a log line are not, the fixture ledger covers every item,
  * a row taken out names itself and what it covered, a row whose cited line
  * reads otherwise names itself, a row whose cited line is not there is red and
- * no stamp takes it, a stamp says what it wrote, and a control added to a
- * source names itself.
+ * no stamp takes it, a stamp says what it wrote and takes no row whose lines
+ * read otherwise under the same words, a shift moves each range whose text only
+ * moved and leaves the rest red, and a control added to a source names itself.
  */
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { describe, expect, test } from 'bun:test';
@@ -18,6 +20,7 @@ import { describe, expect, test } from 'bun:test';
 import { check, extract, sources } from './ledger-check.ts';
 import { stamp, stamped } from './held.ts';
 import { extractAll } from './more.ts';
+import { shift } from './shift.ts';
 
 const root = join(import.meta.dir, 'fixtures', 'ledger-check');
 const read = (file: string) => readFileSync(join(root, file), 'utf8');
@@ -229,12 +232,105 @@ describe('ledger-check', () => {
     const digest = /A4 ([0-9a-f]{8})/.exec(ledger)?.[1] ?? '';
     expect(stamp(root, ledger)).toEqual({ ledger, stamped: [], refused: [] });
     expect(
-      stamp(root, ledger.replace(row, added).replace(/A2 [0-9a-f]{8}/, 'A2 00000000')).stamped,
+      stamp(root, ledger.replace(row, added).replace(/A2 [0-9a-f]{8}/, 'A2 00000000'), {
+        was: ledger,
+        read: ['A2'],
+      }).stamped,
     ).toEqual([
       expect.stringMatching(/^stamped A2 from 00000000 to [0-9a-f]{8}$/),
       `stamped A5 to ${digest}`,
       `stamped A4 off the list, which was ${digest}`,
     ]);
+  });
+
+  const unread =
+    'unread A2 cites lines that read other than when it was last read, under the same words: correct the row, or name it once read';
+  const stale = ledger.replace(/A2 [0-9a-f]{8}/, 'A2 00000000');
+
+  test('a stamp refuses a row whose lines read otherwise under the same words', () => {
+    expect(stamp(root, stale, { was: ledger, read: [] })).toEqual({
+      ledger: stale,
+      stamped: [],
+      refused: [unread],
+    });
+    expect(stamp(root, stale)).toEqual({ ledger: stale, stamped: [], refused: [unread] });
+  });
+
+  test('a stamp takes that row once its words changed, or once it is named', () => {
+    const said = stale.replace('What a word says', 'What a word tells');
+    expect(stamp(root, said, { was: ledger, read: [] }).refused).toEqual([]);
+    expect(stamp(root, stale, { was: ledger, read: ['A2'] }).ledger).toBe(ledger);
+    expect(stamp(root, stale, { was: ledger, read: ['A1'] }).refused).toEqual([unread]);
+  });
+
+  const word = read('src/word.tsx').split('\n');
+  const edited = (edit: (lines: readonly string[]) => readonly string[]) => {
+    const app = mkdtempSync(join(tmpdir(), 'ledger-shift-'));
+    cpSync(root, app, { recursive: true });
+    writeFileSync(join(app, 'src/word.tsx'), edit(word).join('\n'));
+    const made = shift(ledger, (file) => read(file).split('\n'), app);
+    const lines = check(app, made.ledger).lines;
+    const bare = check(app, ledger).lines;
+    const again = shift(made.ledger, (file) => read(file).split('\n'), app);
+    rmSync(app, { recursive: true });
+    return { ...made, lines, bare, again };
+  };
+
+  test('a line put above a cited range moves the range, and no row is red', () => {
+    const got = edited((lines) => [
+      ...lines.slice(0, 9),
+      "import { more } from 'more';",
+      ...lines.slice(9),
+    ]);
+    expect(got.bare).toContain('changed A2 cites lines that read other than when it was last read');
+    expect(got.lines).toEqual([]);
+    expect(got.ledger).toContain('- `src/word.tsx:22` the press');
+    expect(got.ledger).toContain('`src/word.tsx:12-13`');
+    expect(got.ledger).toContain('`src/word.tsx:7-8,17,20-21,23-26,31`');
+    expect(got.moved).toEqual([
+      'moved A1 src/word.tsx:16,19-20,22-25,30 to 17,20-21,23-26,31',
+      'moved A2 src/word.tsx:11-12 to 12-13',
+      'moved A4 src/word.tsx:30 to 31',
+    ]);
+    expect(got.left).toEqual([]);
+    expect(got.again).toEqual({ ledger: got.ledger, moved: [], left: [] });
+  });
+
+  test('an edit inside a cited range leaves its row red, cited where the edit stands', () => {
+    const got = edited((lines) => [
+      '',
+      ...lines.slice(0, 10),
+      (lines[10] ?? '').replace('Her', 'Him'),
+      ...lines.slice(11),
+    ]);
+    expect(got.left).toEqual(['left A2 src/word.tsx:11-12 reads otherwise at 12-13']);
+    expect(got.ledger).toContain('`src/word.tsx:12-13`');
+    expect(got.lines).toEqual([
+      'changed A2 cites lines that read other than when it was last read',
+    ]);
+  });
+
+  test('a line put inside a cited range leaves its row red', () => {
+    const got = edited((lines) => [...lines.slice(0, 11), '', ...lines.slice(11)]);
+    expect(got.left).toEqual(['left A2 src/word.tsx:11-12 reads otherwise at 11-13']);
+    expect(got.lines).toEqual([
+      'changed A2 cites lines that read other than when it was last read',
+    ]);
+  });
+
+  test('a cited range taken out leaves its row red, cited as it was', () => {
+    const got = edited((lines) => [...lines.slice(0, 10), ...lines.slice(12)]);
+    expect(got.left).toEqual(['left A2 src/word.tsx:11-12 is gone']);
+    expect(got.ledger).toContain('`src/word.tsx:11-12`');
+    expect(got.lines).toContain(
+      'changed A2 cites lines that read other than when it was last read',
+    );
+  });
+
+  test('a row that was not in step with the commit is left as it stands', () => {
+    const apart = ledger.replace(/A2 [0-9a-f]{8}/, 'A2 00000000');
+    const above = (file: string) => ['', ...read(file).split('\n')];
+    expect(shift(apart, above, root).ledger).toBe(apart);
   });
 
   test('a control added to a source is an item of its own', () => {

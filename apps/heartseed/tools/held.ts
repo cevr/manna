@@ -16,7 +16,9 @@
  * `stamp` writes the section anew over the rows as they are; it is for the
  * one who has just read each row `changed` names against its lines. It says
  * each row whose digest it wrote other than it was, and writes nothing while a
- * row is `absent`.
+ * row is `absent`, or `unread`: its lines read other than when it was last
+ * read, its words are those the ledger held before (`was`), and nobody named it
+ * as `read`. So no stamp blesses a citation that slid onto other lines.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -25,7 +27,8 @@ import { join } from 'node:path';
 import { type Cite, cites } from '@manna/sim/ledger';
 
 const HEADING = '## Rows held';
-const ROW = /^\| *([A-Z]\d+[a-z]?) *\|/;
+/** A row's line, its id first. */
+export const ROW = /^\| *([A-Z]\d+[a-z]?) *\|/;
 const ENTRY = /\b([A-Z]\d+[a-z]?) ([0-9a-f]{8})\b/g;
 
 interface Row {
@@ -47,7 +50,8 @@ const linesOf = (root: string) => {
   };
 };
 
-const digest = (cell: string, lines: (file: string) => ReadonlyArray<string>): string => {
+/** The digest of the lines a cell cites. */
+export const digest = (cell: string, lines: (file: string) => ReadonlyArray<string>): string => {
   const text = cites(cell)
     .flatMap((cite) => lines(cite.path).slice(cite.from - 1, cite.to))
     .map((line) => line.trim())
@@ -88,7 +92,8 @@ const sectionOf = (ledger: string) => {
   return { from, to: (next < 0 && ledger.length) || next + 1 };
 };
 
-const statedIn = (ledger: string): ReadonlyMap<string, string> => {
+/** Each id Rows held names, with the digest it holds. */
+export const statedIn = (ledger: string): ReadonlyMap<string, string> => {
   const { from, to } = sectionOf(ledger);
   return new Map(
     Array.from(ledger.slice(from, to).matchAll(ENTRY), (match) => [match[1] ?? '', match[2] ?? '']),
@@ -137,9 +142,43 @@ export interface Stamp {
   readonly refused: ReadonlyArray<string>;
 }
 
-/** The ledger stamped, and what that changed; the ledger as it was while a row cites no line or one that is not there. */
-export const stamp = (root: string, ledger: string): Stamp => {
-  const refused = absentOf(rowsOf(root, ledger));
+/** What a stamp knows beside the rows: the ledger as it stood before this change, and the ids of rows read against their lines and found right as worded. */
+export interface Known {
+  readonly was: string;
+  readonly read: ReadonlyArray<string>;
+}
+
+const wordsIn = (ledger: string): ReadonlyMap<string, string> =>
+  new Map(
+    ledger.split('\n').flatMap((line) => {
+      const id = ROW.exec(line)?.[1];
+      if (id === undefined) return [];
+      return [[id, (line.split('|')[2] ?? '').trim()]];
+    }),
+  );
+
+const unreadOf = (ledger: string, rows: ReadonlyArray<Row>, known: Known) => {
+  const stated = statedIn(ledger);
+  const words = wordsIn(ledger);
+  const before = wordsIn(known.was);
+  return rows
+    .filter((row) => stated.has(row.id) && stated.get(row.id) !== row.digest)
+    .filter((row) => row.absent.length === 0 && !known.read.includes(row.id))
+    .filter((row) => words.get(row.id) === before.get(row.id))
+    .map(
+      (row) =>
+        `unread ${row.id} cites lines that read other than when it was last read, under the same words: correct the row, or name it once read`,
+    );
+};
+
+/** The ledger stamped, and what that changed; the ledger as it was while a row is `absent` or `unread`. */
+export const stamp = (
+  root: string,
+  ledger: string,
+  known: Known = { was: ledger, read: [] },
+): Stamp => {
+  const rows = rowsOf(root, ledger);
+  const refused = [...absentOf(rows), ...unreadOf(ledger, rows, known)];
   if (refused.length > 0) return { ledger, stamped: [], refused };
   const after = stamped(root, ledger);
   const was = statedIn(ledger);
