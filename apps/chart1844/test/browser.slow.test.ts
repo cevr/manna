@@ -12,7 +12,9 @@
  * on the story, scrolled chapter by chapter to the events to come, each chapter its own link, its
  * words never on the chart's names, its proofs a tap away, to the chart and back to the same
  * chapter; a link to a view opens the whole span with every line a target; the wheel and the keys travel time forward and back;
- * past the rule the events to come stand as an order with no years. It needs `bun run build` first, and
+ * past the rule the events to come stand as an order with no years. A source's paragraph is fetched
+ * with its work when first shown and once only; its quotation stands meanwhile, and one that does
+ * not arrive says so and comes on another try. It needs `bun run build` first, and
  * Playwright's Chromium.
  */
 
@@ -22,12 +24,13 @@ import { Option } from 'effect';
 
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
-import { entries } from '../src/page/records.ts';
+import { entries, entryById, quotesFrom, type Cited } from '../src/page/records.ts';
 import { placesOf, shareOut } from '../src/page/sheet.ts';
 import { story, toCome, works } from '../src/data/index.ts';
 import { GESTURE_REST, NAV, yearsOf } from '../src/page/story.ts';
 import { journey } from '../src/page/journey.ts';
 import { serveDist } from '../scripts/serve.ts';
+import { paragraphsOf } from '../src/sources.ts';
 
 const DRAWS = ['webgpu', 'webgl2', '2d'] as const;
 const VIEWS = ['scroll', 'plumb', 'chart'] as const;
@@ -188,6 +191,48 @@ const opened = async (setting: Setting, from: Browser = browser) => {
   return { context, page, errors };
 };
 
+/** Every committed source paragraph, by its work and refcode, its spacing made one space. */
+const COMMITTED = new Map(
+  (
+    await Promise.all(
+      [...new Set(entries.flatMap((entry) => entry.cited.map((each) => each.work)))].map(
+        async (work) =>
+          paragraphsOf(
+            await Bun.file(`${import.meta.dir}/../sources/corpus/${work}.txt`).text(),
+          ).map(
+            (paragraph) =>
+              [`${work} ${paragraph.ref}`, paragraph.text.replace(/\s+/g, ' ')] as const,
+          ),
+      ),
+    )
+  ).flat(),
+);
+
+/** The paragraph a cited refcode names in the committed source files. */
+const committed = (each: Cited) =>
+  Option.getOrThrow(Option.fromUndefinedOr(COMMITTED.get(`${each.work} ${each.ref}`)));
+
+/** Waits for every source paragraph of the open record and holds each to the committed one, word for word. */
+const readsItsSources = async (page: Page, id: string) => {
+  const wanted = Option.getOrThrow(entryById(id)).cited;
+  await page.waitForFunction(
+    (count) =>
+      document.querySelectorAll('.reader .source[data-state=loaded]').length === count &&
+      document.querySelectorAll('.reader .source').length === count,
+    wanted.length,
+    { timeout: 3000 },
+  );
+  const shown = await page
+    .locator('.reader .source')
+    .evaluateAll((sources) =>
+      sources.map((source) => [
+        source.querySelector('.ref')?.textContent ?? '',
+        (source.querySelector(':scope > p')?.textContent ?? '').replace(/\s+/g, ' '),
+      ]),
+    );
+  expect(shown).toEqual(wanted.map((each) => [each.ref, committed(each)]));
+};
+
 /** Reads the open record through every depth, each chosen by keyboard or by tap, and closes it the same way. */
 const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
   await page.locator('.reader').waitFor({ state: 'attached', timeout: 2000 });
@@ -204,6 +249,7 @@ const readThrough = async (page: Page, id: string, by: 'keyboard' | 'tap') => {
       .locator(`.reading[data-depth=${depth}]`)
       .waitFor({ state: 'attached', timeout: 2000 });
   }
+  await readsItsSources(page, id);
   if (by === 'keyboard') await page.keyboard.press('Escape');
   else await page.locator('.reader .close').tap();
   await page.locator('.reader').waitFor({ state: 'detached', timeout: 2000 });
@@ -1992,6 +2038,229 @@ describe.each([
       expect(shown.some((name) => name.line)).toBe(true);
       expect(astray).toEqual([]);
       await context.close();
+    },
+  );
+});
+
+/** A work two records cite, each with a paragraph of its own, and what the page should show of the first. */
+const SHARED = { work: 'trmc', first: '2300-snow', second: '6000-snow' } as const;
+const first = Option.getOrThrow(entryById(SHARED.first));
+const cited = Option.getOrThrow(
+  Option.fromUndefinedOr(
+    first.cited.find((each) => each.work === SHARED.work && quotesFrom(first, each).length > 0),
+  ),
+);
+const quoted = quotesFrom(first, cited).map((quote) => quote.text);
+
+/** A record's source paragraph on the page, by its refcode. */
+const sourceOn = (page: Page, ref: string) =>
+  page.locator('.reader .source').filter({ has: page.locator(`.ref:text-is("${ref}")`) });
+
+describe.each(WIDTHS)('a source paragraph at $width wide', (size) => {
+  let context: BrowserContext;
+
+  beforeAll(async () => {
+    context = await browser.newContext({
+      viewport: size,
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    await context.route('**/*.jpg', (route) => route.abort());
+    const page = await context.newPage();
+    await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    await page.close();
+  });
+
+  afterAll(async () => {
+    await context.close();
+  });
+
+  const arrive = async () => {
+    const page = await context.newPage();
+    page.setDefaultTimeout(4500);
+    const asked: string[] = [];
+    page.on('request', (request) => {
+      const name = new URL(request.url()).pathname.split('/').at(-1) ?? '';
+      if (name.endsWith('.txt')) asked.push(name);
+    });
+    return { page, asked, ofWork: () => asked.filter((n) => n.startsWith(`${SHARED.work}-`)) };
+  };
+  const address = (depth: string) =>
+    `${server.url.href}?view=scroll&draw=2d&at=${SHARED.first}&depth=${depth}`;
+
+  test('is fetched when first shown, its quotation standing meanwhile, and its work only once', async () => {
+    const { page, asked, ofWork } = await arrive();
+    const gate = Promise.withResolvers<void>();
+    await page.route(`**/${SHARED.work}-*.txt`, async (route) => {
+      await gate.promise;
+      await route.continue();
+    });
+    await page.goto(address('argument'));
+    await page.locator('.reader .argument').waitFor();
+    expect(asked).toEqual([]);
+
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    const source = sourceOn(page, cited.ref);
+    await source.and(page.locator('[data-state=loading]')).waitFor();
+    expect(await source.locator('blockquote').allTextContents()).toEqual(quoted);
+    expect(await source.locator('.source-note').textContent()).toContain('Fetching');
+
+    gate.resolve();
+    await source.and(page.locator('[data-state=loaded]')).waitFor();
+    expect((await source.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(committed(cited));
+    expect(ofWork().length).toBe(1);
+
+    await page.locator('.reader .close').tap();
+    await fromIndex(page, SHARED.second, 'tap');
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    const others = Option.getOrThrow(entryById(SHARED.second)).cited.filter(
+      (each) => each.work === SHARED.work && !first.cited.some((own) => own.ref === each.ref),
+    );
+    expect(others.length).toBeGreaterThan(0);
+    for (const other of others) {
+      const next = sourceOn(page, other.ref);
+      await next.and(page.locator('[data-state=loaded]')).waitFor();
+      expect((await next.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(committed(other));
+    }
+    expect(ofWork().length).toBe(1);
+    await page.close();
+  });
+
+  test('that does not arrive says so beside its quotation, and comes on another try', async () => {
+    const { page, ofWork } = await arrive();
+    await page.route(`**/${SHARED.work}-*.txt`, (route) => route.abort());
+    await page.goto(address('source'));
+    const source = sourceOn(page, cited.ref);
+    await source.and(page.locator('[data-state=failed]')).waitFor();
+    expect(await source.locator('blockquote').allTextContents()).toEqual(quoted);
+    expect(await source.locator('.source-note').textContent()).toContain('did not load');
+    expect(ofWork().length).toBe(1);
+
+    await page.unroute(`**/${SHARED.work}-*.txt`);
+    await source.getByRole('button', { name: 'Try again' }).tap();
+    await source.and(page.locator('[data-state=loaded]')).waitFor();
+    expect((await source.locator('p').innerText()).replace(/\s+/g, ' ')).toBe(committed(cited));
+    expect(await source.evaluate((node) => document.activeElement === node)).toBe(true);
+    expect(ofWork().length).toBe(2);
+    await page.close();
+  });
+
+  test('is announced from one region that stands before the fetch: coming, arrived, not arrived', async () => {
+    const { page } = await arrive();
+    let gate = Promise.withResolvers<'continue' | 'abort'>();
+    await page.route('**/*.txt', async (route) => route[await gate.promise]());
+    await page.goto(address('argument'));
+    const region = page.locator('.reader [role=status]');
+    await region.waitFor({ state: 'attached', timeout: 2000 });
+    expect(await region.textContent()).toBe('');
+    await region.evaluate((node) => {
+      const said: string[] = [];
+      Object.assign(window, { said, region: node });
+      new MutationObserver(() => said.push(node.textContent ?? '')).observe(node, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+    });
+    const said = () => page.evaluate(() => (window as unknown as { said: string[] }).said);
+    const says = (words: string) =>
+      page.waitForFunction(
+        (wanted) => document.querySelector('.reader [role=status]')?.textContent?.includes(wanted),
+        words,
+      );
+
+    await page.locator('.reader .depth[data-depth=source]').tap();
+    await says('Fetching');
+    gate.resolve('abort');
+    await says('did not load');
+    expect(await said()).toEqual([
+      'Fetching the source paragraphs.',
+      `${String(first.cited.length)} of ${String(first.cited.length)} source paragraphs did not load.`,
+    ]);
+
+    gate = Promise.withResolvers();
+    await page.locator('.reader .source-again').first().tap();
+    await says('Fetching');
+    gate.resolve('continue');
+    await says('have loaded');
+    expect((await said()).slice(2)).toEqual([
+      'Fetching the source paragraphs.',
+      'The source paragraphs have loaded.',
+    ]);
+    expect(await region.count()).toBe(1);
+    expect(
+      await region.evaluate((node) => (window as unknown as { region: Element }).region === node),
+    ).toBe(true);
+    await page.close();
+  });
+
+  test('blocked with every other, comes with them all on one press of Try again', async () => {
+    const { page } = await arrive();
+    await page.route('**/*.txt', (route) => route.abort());
+    await page.goto(address('source'));
+    const failed = page.locator('.reader .source[data-state=failed]');
+    await failed.nth(first.cited.length - 1).waitFor();
+    await page.unroute('**/*.txt');
+    await failed.nth(2).getByRole('button', { name: 'Try again' }).tap();
+    await readsItsSources(page, SHARED.first);
+    await page.close();
+  });
+
+  test.each(
+    [3, first.cited.length - 1].flatMap((place) => [
+      { place, forced: 'none', anchoring: "with the browser's own scroll anchoring off" },
+      { place, forced: 'auto', anchoring: "with the browser's own scroll anchoring" },
+    ]),
+  )(
+    'arriving above source $place moves nothing being read, $anchoring',
+    async ({ place, forced }) => {
+      const { page } = await arrive();
+      const reading = Option.getOrThrow(Option.fromUndefinedOr(first.cited[place]));
+      const gates = new Map(first.cited.map((each) => [each.work, Promise.withResolvers<void>()]));
+      await page.route('**/*.txt', async (route) => {
+        const name = new URL(route.request().url()).pathname.split('/').at(-1) ?? '';
+        const work = [...gates.keys()].find((each) => name.startsWith(`${each}-`)) ?? '';
+        await gates.get(work)?.promise;
+        await route.continue();
+      });
+      await page.goto(address('source'));
+      if (forced === 'none')
+        await page.addStyleTag({ content: '* { overflow-anchor: none !important; }' });
+      const source = sourceOn(page, reading.ref);
+      await source.and(page.locator('[data-state=loading]')).waitFor();
+      const top = () => source.evaluate((node) => node.getBoundingClientRect().top);
+      await source.evaluate((node) => {
+        const panel = node.closest('.reader-panel');
+        if (panel === null) return;
+        panel.scrollTop +=
+          node.getBoundingClientRect().top - panel.getBoundingClientRect().top - 60;
+      });
+      const before = await top();
+      const drift: number[] = [];
+      const above = new Set(first.cited.slice(0, place).map((each) => each.work));
+      for (const [work, gate] of gates) {
+        if (work === reading.work || !above.has(work)) continue;
+        gate.resolve();
+        const count = first.cited.filter((each) => each.work === work).length;
+        await page.waitForFunction(
+          ([refs, wanted]) =>
+            [...document.querySelectorAll('.reader .source[data-state=loaded] .ref')].filter(
+              (ref) => refs.includes(ref.textContent ?? ''),
+            ).length === wanted,
+          [
+            first.cited.filter((each) => each.work === work).map((each) => each.ref),
+            count,
+          ] as const,
+        );
+        await page.evaluate(
+          () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        );
+        drift.push(Math.abs((await top()) - before));
+      }
+      expect(drift.length).toBeGreaterThan(1);
+      expect(drift.filter((moved) => moved > 2)).toEqual([]);
+      await page.close();
     },
   );
 });

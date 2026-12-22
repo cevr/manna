@@ -16,7 +16,7 @@ import {
   type Reckoning,
 } from './records.ts';
 import { differencesOf } from './procession.ts';
-import { paragraphUrl, sourceParagraph } from './sources-browser.ts';
+import { Sources, SourcesStatus } from './source.tsx';
 import { DEPTHS } from './url.ts';
 
 const DEPTH_NAME: Record<Depth, string> = {
@@ -252,6 +252,10 @@ export const Reader = (props: {
   readonly close: () => void;
 }) => {
   const entry = props.entry;
+  const shownSources = () => {
+    if (reaches(props.depth(), 'source')) return entry().id;
+    return '';
+  };
   return (
     <section class="reader" aria-labelledby="reader-title" data-hand={entry().hand}>
       <header class="reader-head">
@@ -393,34 +397,10 @@ export const Reader = (props: {
           </section>
         </Show>
         <Show when={reaches(props.depth(), 'source')}>
-          <section class="sources" aria-label="The source paragraphs">
-            <For each={entry().cited}>
-              {(cited) => (
-                <Show when={Option.getOrUndefined(sourceParagraph(cited.work, cited.ref))}>
-                  {(paragraph) => (
-                    <article class="source">
-                      <header>
-                        <span class="ref">{cited.ref}</span>
-                        <span class="work">
-                          {Option.match(workOf(cited.work), {
-                            onNone: () => cited.work,
-                            onSome: (work) =>
-                              `${work.title}, ${work.author}${Option.match(Option.fromUndefinedOr(work.year), { onNone: () => '', onSome: (year) => `, ${String(year)}` })}`,
-                          })}
-                        </span>
-                      </header>
-                      <p>{paragraph().text}</p>
-                      <a href={paragraphUrl(paragraph())} target="_blank" rel="noreferrer">
-                        Read it on egwwritings.org
-                      </a>
-                    </article>
-                  )}
-                </Show>
-              )}
-            </For>
-          </section>
+          <Sources entry={entry()} />
         </Show>
       </div>
+      <SourcesStatus id={shownSources()} />
     </section>
   );
 };

@@ -3,7 +3,7 @@ import { Option } from 'effect';
 
 import { chartElements } from '../data/charts/index.ts';
 import { periods, questions, toCome } from '../data/index.ts';
-import { entries, entryById } from './records.ts';
+import { entries, entryById, quotesFrom } from './records.ts';
 
 describe('the records', () => {
   test('every element of the charts is a record, with its notes', () => {
@@ -43,6 +43,16 @@ describe('the records', () => {
       expect(entry.bearings).toEqual(event.bearings);
       for (const quote of event.quotes) expect(entry.who).toContain(quote.by);
     }
+  });
+
+  test('every paragraph a record cites has the words quoted from it, but one cited for its printing alone', () => {
+    const wordless = entries.flatMap((entry) =>
+      entry.cited
+        .filter((cited) => quotesFrom(entry, cited).length === 0)
+        .filter((cited) => !Option.exists(entry.printed, (printed) => printed.ref === cited.ref))
+        .map((cited) => `${entry.id}: ${cited.ref}`),
+    );
+    expect(wordless).toEqual([]);
   });
 
   test('every question is a record carrying its findings as the data states them', () => {
