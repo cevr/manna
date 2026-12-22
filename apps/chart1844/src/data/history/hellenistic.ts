@@ -1266,6 +1266,26 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         text: 'in the last; the tree of life in the “paradise” (Septuagint) in Eden at the beginning, and the tree of life in the paradise',
       },
       {
+        ref: 'DAR 551.1',
+        names: 'Septuagint',
+        text: 'the Septuagint reads, νόμος (nomos) in the singular,',
+      },
+      {
+        ref: 'DAR 688.2',
+        names: 'Septuagint',
+        text: 'The Septuagint, or oldest Greek version, renders it by ἀποπομπαῖος',
+      },
+      {
+        ref: 'DAR 688.4',
+        names: 'Septuagint',
+        text: 'He who is called in the Septuagint',
+      },
+      {
+        ref: 'DAR 718.1',
+        names: 'Septuagint',
+        text: 'The Septuagint has μῆνα ἐκ μηνὸς (mēna ek mēnos), “from month to month.” The re',
+      },
+      {
         ref: 'DAR 737.1',
         names: 'Septuagint',
         text: 'The Septuagint makes the same distinction, using in Daniel 4:16, etc., ἕπτὰ καίροι but in Leviticus simply the adverb, ἑπτάκις.',
@@ -2592,7 +2612,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 211.2',
         names: 'Pompey',
         text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
-        cites: 'Dion',
       },
     ],
     context:
@@ -2725,7 +2744,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 235.2',
         names: 'Cæsar',
         text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
-        cites: 'Justin',
       },
       {
         ref: 'SSP 228.1',
@@ -3256,7 +3274,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 211.2',
         names: 'Cleopatra',
         text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
-        cites: 'Dion',
       },
       {
         ref: 'SDP 212.1',
@@ -3357,7 +3374,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 211.2',
         names: 'Ptolemy Dionysius',
         text: 'The Roman senate in whose charge Cleopatra and her brother, Ptolemy Dionysius, had been placed by their father, had requested Pompey to visit Egypt to settle difficulties.',
-        cites: 'Dion',
       },
     ],
     context:
@@ -3399,6 +3415,11 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
         names: 'Cato and Scipio',
         text: 'After this conquest, Caesar defeated the last remaining fragments of Pompey’s party, Cato and Scipio in Africa, and Labienus and Varus in Spain.',
       },
+      {
+        ref: 'SDP 212.2',
+        names: 'brought western Africa',
+        text: 'strengthened the senate, settled disturbances in the army, and later brought western Africa, which had revolted, into submission.',
+      },
     ],
     context:
       "After Pharsalus the followers of Pompey regrouped in Africa under Metellus Scipio and Cato with King Juba. Caesar beat them at Thapsus in 46 BC, and Cato killed himself at Utica. Pompey's sons and Labienus raised Spain, and at Munda in 45 BC Caesar won his last and hardest battle, ending the civil war.",
@@ -3434,11 +3455,6 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       circa: false,
     },
     mentions: [
-      {
-        ref: 'DAR 239.2',
-        names: 'Cassius',
-        text: 'Cassius, Brutus, and other conspirators rushed upon him, and he fell, pierced with twenty-three wounds.',
-      },
       {
         ref: 'DAR 239.4',
         names: 'triumvirate',

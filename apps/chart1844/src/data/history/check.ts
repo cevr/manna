@@ -19,6 +19,13 @@ const TITLE = new RegExp(
     'New York (?:Tribune|Independent|Times|Herald|Observer|Sun|World|Evangelist)',
     'London (?:Times|Quarterly|Magazine)',
     'United States Magazine',
+    'Moniteur Ottoman',
+    '\\bin (?:the|his) [Ll]ife of [A-Z]\\w+',
+    'Vatican (?:copy|manuscript|codex)',
+    'To the [A-Z]\\w+ he wrote',
+    '[Ee]pistle to the [A-Z]\\w+',
+    '\\btranslated [^.]{0,40}into (?:the )?(?:English|German|French|Greek|Latin)',
+    '(?:English|German|French|Greek|Latin) (?:word|language|tongue|breed)',
   ].join('|'),
   'g',
 );
@@ -45,7 +52,7 @@ export const placesOf = (text: string, phrase: string): ReadonlyArray<Stretch> =
   return places;
 };
 
-/** Every place a phrase stands as a name: not in a Scripture citation, nor in the title of a book or newspaper. */
+/** Every place a phrase stands as a name: not in a Scripture citation, nor in the title of a book, newspaper or epistle, nor as a manuscript or a tongue. */
 export const namedAt = (text: string, phrase: string): ReadonlyArray<Stretch> => {
   const places = placesOf(text, phrase);
   if (places.length === 0) return places;

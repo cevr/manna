@@ -293,12 +293,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
-        ref: 'DAR 207.2',
-        names: 'Symmachus',
-        text: 'Vatican copy of the Septuagint, which reads 2400, followed by Symmachus; and some copies noticed by Jerome, 2200, both evidently literal errors in excess',
-        cites: 'Hales',
-      },
-      {
         ref: 'DAR 256.3',
         names: 'Symmachus',
         text: 'In 498, Symmachus ascended the pontifical throne as a recent convert from paganism.',
@@ -342,7 +336,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 134.2',
         names: 'Belisarius',
         text: 'that the Catholics everywhere hailed as deliverers the army of Belisarius, the general of Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 135.1',
@@ -371,7 +364,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'Belisarius',
         text: 'The next revolution in Italy was in subjection to Belisarius, the general of Justinian, emperor of the East.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 466.1',
@@ -388,7 +380,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 230.2',
         names: 'Belisarius',
         text: 'The success of Justinian was due to the services, throughout the greater part of his reign, of the celebrated general Belisarius.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 231.2',
@@ -412,25 +403,21 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 28.1',
         names: 'Belisarius',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the east.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 159.1',
         names: 'Belisarius',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 265.4',
         names: 'Belisarius',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 266.2',
@@ -691,7 +678,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 132.2',
         names: 'Pope John',
         text: 'commenced a persecution against the Arians in 523, Theodoric summoned Pope John into his presence, and thus addressed him: “If the emperor [Justin, the',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 257.1',
@@ -740,7 +726,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Dion',
       },
       {
         ref: 'DAR 205.2',
@@ -792,19 +777,16 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 132.2',
         names: 'Justinian',
         text: 'thus addressed him: “If the emperor [Justin, the predecessor of Justinian] does not think fit to revoke the edict which he has lately issued',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 134.2',
         names: 'Justinian',
         text: 'Such was the position of affairs, when, in 533, Justinian entered upon his Vandal and Gothic wars.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 134.3',
         names: 'Justinian',
         text: 'Justinian published a similar decree.”',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 135.2',
@@ -816,7 +798,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.3',
         names: 'Justinian',
         text: 'and the Goths out of Italy, by the arms of Justinian.” — Mosheim’s Church History, cent.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 141.1',
@@ -829,13 +810,16 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 201.2',
         names: 'Justinian',
         text: 'and a Roman abbot, who flourished in the reign of Justinian, invented the Christian era.',
-        cites: 'Justin',
+      },
+      {
+        ref: 'DAR 254.2',
+        names: 'Justinian',
+        text: 'It was especially for the purpose of exterminating this heresy that Justinian decreed the pope to be the head of the church and the corrector of heretics.',
       },
       {
         ref: 'DAR 257.1',
@@ -855,49 +839,41 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.1',
         names: 'Justinian',
         text: '“Justinian, pious, fortunate, renowned, triumphant, emperor, consul, etc., to John, the most holy archbishop of our city of Rome, and patriarch.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.5',
         names: 'Justinian',
         text: 'the following year, 534, observes that among the virtues of Justinian, “one shines as a star, — his reverence for the apostolic chair, to',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.6',
         names: 'Justinian',
         text: 'The “Novellae” of the Justinian code give unanswerable proof of the authenticity of the title.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 261.1',
         names: 'Justinian',
         text: 'the founder of the supremacy of Rome; they ascend to Justinian as the only legitimate source, and rightly date the title from the memorable',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 261.2',
         names: 'Justinian',
         text: 'Arians in faith, and strongly opposed to the religion of Justinian and the pope.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 262.3',
         names: 'Justinian',
         text: 'Nothing now stood in the way of the pope to prevent his exercising the power conferred upon him by Justinian five years before.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 407.3',
         names: 'Justinian',
         text: 'emperors from the days of Constantine until the reign of Justinian, when he gave the same judicial power to the bishop of Rome.” —',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 465.1',
@@ -910,7 +886,12 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
+      },
+      {
+        ref: 'DAR 546.3',
+        names: 'Justinian',
+        text: 'the establishment of papal supremacy, dates from the famous letter of Justinian, which was made effective in A. D. 538, constituting the pope the head of the church',
+        shares: ['justinian-decree-533'],
       },
       {
         ref: 'SDP 94.2',
@@ -923,14 +904,12 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 95.3',
         names: 'Justinian',
         text: 'This was A. D. 538, when the last of the three horns was plucked up and the decree Justinian made in 533 went into effect.',
         shares: ['justinian-decree-533'],
-        cites: 'Justin',
       },
       {
         ref: 'SDP 230.1',
@@ -943,25 +922,21 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 230.2',
         names: 'Justinian',
         text: '231 Justinian’s reign was the most brilliant period of Byzantine history after the death of Constantine, and historians agree that among his greatest military',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 231.1',
         names: 'Justinian',
         text: 'Under pretense of protecting the dethroned Hilderis, the emperor Justinian prepared for a war in Africa.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 231.2',
         names: 'Justinian',
         text: 'holy rites, and loudly proclaimed the creed of Athanasius and Justinian.”',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 232.1',
@@ -974,43 +949,36 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 232.2',
         names: 'Justinian',
         text: '233 who remained plotted against the government and the general who represented Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 233.1',
         names: 'Justinian',
         text: 'Justinian was the reigning emperor, and most of the work was done by Belisarius, this same general, between the years 533 and 538.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 233.2',
         names: 'Justinian',
         text: 'The harvest of the seed sown in the days of Constantine was reaped in the reign of Justinian, whose military and civil power supported “the abomination that maketh desolate.”',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 233.3',
         names: 'Justinian',
         text: 'legacy to later times, is the work of this same Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 234.1',
         names: 'Justinian',
         text: 'Constantine and Justinian were the two men instrumental above all others in forming the papacy, and giving it civil power.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 235.2',
         names: 'Justinian',
         text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
-        cites: 'Justin',
       },
       {
         ref: 'SSP 229.1',
@@ -1023,13 +991,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSP 296.2',
         names: 'Justinian',
         text: '533, when Justinian published his decree, recognizing the head of the Roman diocese as head of the government of Rome, and a. d.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 28.1',
@@ -1042,19 +1008,16 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 29.1',
         names: 'Justinian',
         text: 'by conferring on the pope all authority over the churches, Justinian laid his helping hand to the promotion of the papal supremacy, which afterwards',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.1',
         names: 'Justinian',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 159.1',
@@ -1067,25 +1030,21 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'Justinian',
         text: 'by conferring on the pope all authority over the churches, Justinian laid his helping hand to the promotion of the papal supremacy, 161 which',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 162.1',
         names: 'Justinian',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'PSC 161.1',
         names: 'Justinian',
         text: 'At the time when Justinian, emperor of Constantinople, decreed the bishop of Rome head of all bishops and churches, and by his arms reduced',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 265.4',
@@ -1098,7 +1057,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 266.3',
@@ -1110,13 +1068,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 268.4',
         names: 'Justinian',
         text: 'by conferring on the pope all authority over the churches, Justinian laid his helping hand to the promotion of the papal suprem-',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 273.2',
         names: 'Justinian',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
-        cites: 'Justin',
       },
     ],
     context:
@@ -1234,7 +1190,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 231.1',
@@ -1257,7 +1212,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 232.2',
@@ -1317,7 +1271,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
+      },
+      {
+        ref: 'DAR 254.2',
+        names: 'decreed the pope to be the head',
+        text: 'It was especially for the purpose of exterminating this heresy that Justinian decreed the pope to be the head of the church and the corrector of heretics.',
       },
       {
         ref: 'DAR 259.3',
@@ -1330,13 +1288,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.3',
         names: 'HEAD OF ALL THE',
         text: 'moved without the knowledge of your holiness, who is THE HEAD OF ALL THE HOLT CHURCHES; for in all things, as we have already',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.4',
@@ -1355,20 +1311,18 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 261.2',
         names: 'decree of Justinian',
         text: 'Such were the circumstances attending the decree of Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 546.3',
         names: 'letter of Justinian',
         text: 'or the establishment of papal supremacy, dates from the famous letter of Justinian, which was made effective in A. D. 538, constituting the pope',
-        cites: 'Justin',
+        shares: ['justinian'],
       },
       {
         ref: 'SDP 95.3',
         names: 'the decree Justinian made in 533',
         text: 'This was A. D. 538, when the last of the three horns was plucked up and the decree Justinian made in 533 went into effect.',
         shares: ['justinian'],
-        cites: 'Justin',
       },
       {
         ref: 'SSP 229.1',
@@ -1381,7 +1335,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSP 296.2',
@@ -1394,7 +1347,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
     ],
     context:
@@ -1537,7 +1489,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 261.2',
@@ -1664,7 +1615,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 94.2',
@@ -1677,7 +1627,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 95.3',
@@ -1690,7 +1639,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 97.1',
@@ -1708,7 +1656,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 233.2',
@@ -1966,7 +1913,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 465.3',
@@ -2006,13 +1952,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 28.2',
         names: 'consul',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome 29 was without an emperor, a consul, or a senate.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 156.2',
@@ -2035,13 +1979,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.1',
         names: 'consul',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome was without an emperor, a consul, or a senate.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 262.3',
@@ -2069,7 +2011,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 266.2',
@@ -2133,10 +2074,47 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'He defeated the Goths (A.',
       },
       {
+        ref: 'SOT1 266.2',
+        names: 'He defeated the Goths',
+        text: 'He defeated the Goths, (A. D. 552) achieved the conquest of Rome',
+        dated: {
+          words: 'A. D. 552',
+          year: {
+            year: 552,
+            era: 'AD',
+          },
+        },
+        shares: ['goths'],
+      },
+      {
         ref: 'SOT1 266.3',
         names: 'Totila',
         text: 'beyond the Po, were inhumanly slain by the successor of Totila (king of the Goths.)',
         cites: 'Gibbon’s',
+      },
+      {
+        ref: 'SSTR 28.1',
+        names: 'He defeated the Goths',
+        text: 'He defeated the Goths; (A. D. 552) achieved ‘the conquest of Rome',
+        dated: {
+          words: 'A. D. 552',
+          year: {
+            year: 552,
+            era: 'AD',
+          },
+        },
+      },
+      {
+        ref: 'PREX2 159.1',
+        names: 'He defeated the Goths',
+        text: 'He defeated the Goths, (A. D. 552,) achieved ‘the conquest of Rome',
+        dated: {
+          words: 'A. D. 552',
+          year: {
+            year: 552,
+            era: 'AD',
+          },
+        },
       },
     ],
     context:
@@ -3046,7 +3024,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 31.3',
         names: 'Chosroes',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.5',
@@ -3097,7 +3074,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 162.3',
         names: 'Chosroes',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 163.2',
@@ -3454,7 +3430,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 595.3',
         names: 'Mohammedans',
         text: 'He declares he has preached among Jews, Turks, Mohammedans, Parsees, Hindoos, Chaldeans, Yeseedes, Syrians, Sabeans, to pashas, sheiks, shahs, the kings of Organtsh and',
-        cites: 'Scott',
       },
       {
         ref: 'DAR 648.6',
@@ -4776,6 +4751,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         cites: 'Gibbon',
       },
       {
+        ref: 'SSTR 42.3',
+        names: 'constant incursions',
+        text: 'Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire',
+      },
+      {
         ref: 'SSTR 43.2',
         names: 'Saracens',
         text: 'that they held dear constantly endangered; and when the savage Saracens domineered over them, or left them only to a momentary repose, ever liable',
@@ -4917,6 +4897,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'Saracen',
         text: 'And the preceding are the only instructions recorded by Gibbon, as given by Abubeker to the chiefs whose duty it was to issue the commands to all the Saracen hosts.',
         cites: 'Gibbon',
+      },
+      {
+        ref: 'PREX2 173.3',
+        names: 'constant incursions',
+        text: 'Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire',
       },
       {
         ref: 'PREX2 174.2',
@@ -5128,6 +5113,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 291.2',
         names: 'Arabs',
         text: 'check, in western Europe, was given to the hordes of Arabs, and, after a desultory combat of six days they were defeated by Charles',
+      },
+      {
+        ref: 'SOT1 291.3',
+        names: 'constant incursions',
+        text: 'Their constant incursions into the Roman territory, and frequent assaults on Constantinople itself, were an unceasing torment throughout the empire',
       },
       {
         ref: 'SOT1 292.2',
@@ -5635,6 +5625,12 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'Greeks of Egypt',
         text: 'The Greeks of Egypt, whose numbers could scarcely equal a tenth of the nation, were overwhelmed by the universal defection.',
       },
+      {
+        ref: 'SOT1 283.5',
+        names: 'Greeks of Egypt',
+        text: 'The Greeks of Egypt, whose numbers could scarcely equal a tenth of the nation, were overwhelmed by the universal defection.',
+        shares: ['byzantine-empire'],
+      },
     ],
     context:
       'In 639 the Arab general Amr ibn al-As invaded Egypt with a small army; he defeated the eastern Roman forces at Heliopolis in 640 and took Alexandria by treaty in 641 and again in 646, after a Roman fleet had briefly recovered it. Under the caliph Othman the Arabs pushed west along the African coast from 647, and after long fighting with the Romans and the Berber peoples, whom older writers called Moors, they took Carthage in 698 and reached the Atlantic. In 711 an army of Berbers under Tariq crossed the strait that bears his name, Gibraltar, and overthrew the Visigothic kingdom of Spain.',
@@ -5973,13 +5969,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 29.1',
         names: 'worship of images',
         text: 'more appropriately pertaining to other prophecies, the defence of the worship of images first brought the spiritual and temporal powers of the pope and',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'worship of images',
         text: 'more appropriately pertaining to other prophecies, the defence of the worship of images first brought the spiritual and temporal powers of the pope and',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 268.4',
@@ -6253,13 +6247,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 29.1',
         names: 'Charlemagne',
         text: 'In the year of our Lord 800, the pope conferred on Charlemagne the title of emperor of the Romans.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'Charlemagne',
         text: 'In the year of our Lord 800, the pope conferred on Charlemagne the title of emperor of the Romans.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 269.2',
@@ -6864,7 +6856,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 29.1',
         names: 'France',
         text: 'That title was again transferred from the king of France to the 30 emperor of Germany.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 64.4',
@@ -6875,7 +6866,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.2',
         names: 'France',
         text: 'That title was again transferred from the king of France to the emperor of Germany.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 196.2',
@@ -7019,11 +7009,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'and escaped to Ireland, thence to France, and finally to Germany, where he remained some years.',
       },
       {
-        ref: 'DAR 741.3',
-        names: 'German',
-        text: 'He also translated the Bible into German.',
-      },
-      {
         ref: 'SDP 172.2',
         names: 'Germany',
         text: 'Jerusalem; forty years sealed the fate of the Reformation in Germany; and it was forty years from the preaching of the sealing message until',
@@ -7093,13 +7078,11 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 29.1',
         names: 'Germany',
         text: 'That title was again transferred from the king of France to the 30 emperor of Germany.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'Germany',
         text: 'That title was again transferred from the king of France to the emperor of Germany.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 269.2',
@@ -7429,7 +7412,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 595.3',
         names: 'Great Britain',
         text: 'a large proportion of the missionaries who have gone from Great Britain to make known the gospel to the heathen, and who are now',
-        cites: 'Scott',
       },
       {
         ref: 'DAR 603.4',
@@ -7525,8 +7507,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SDP 239.1',
-        names: 'English',
-        text: 'Wycliffe, called “the Morning Star of the Reformation,” in the fourteenth century, translated the Bible into English.',
+        names: 'England',
+        text: 'He, in England, like Daniel of old, was in close touch with the king, and the light of the gospel was having its effect.',
       },
       {
         ref: 'SDP 244.1',
@@ -7550,8 +7532,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SSP 70.1',
-        names: 'English',
-        text: 'The darkness was first broken when Wycliffe, “the morning star of the Reformation,” translated the Bible into the English language.',
+        names: 'England',
+        text: 'Germany might have nourished it; England had an opportunity to cherish it; but it was in America that the new church found congenial environments',
       },
       {
         ref: 'SSP 72.1',
@@ -7652,16 +7634,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'APEC 121.3',
         names: 'England',
         text: 'The conference was composed of England, Russia, Austria, and Prussia, together with the Sultan’s ambassador.',
-      },
-      {
-        ref: 'SOT1 294.4',
-        names: 'English',
-        text: 'The merit of the Barb, the Spanish and the English breed, is derived from a mixture of the Arabian blood; the Bedouins preserve with',
-      },
-      {
-        ref: 'SOT1 341.5',
-        names: 'English',
-        text: 'The English word myriad may be said to be adopted, rather than derived from the Greek.',
       },
     ],
     context:
@@ -8286,6 +8258,18 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'Seljuk',
         text: 'his empire ; and whether he was a descendant of Seljuk or of Othman, he never lost sight of the great aim of his',
         shares: ['euphrates-sultanies'],
+      },
+      {
+        ref: 'SOT1 330.5',
+        names: 'Togrul',
+        text: 'without the specification of any more precise date till the death of Togrul in 1063.',
+        dated: {
+          words: '1063',
+          year: {
+            year: 1063,
+            era: 'AD',
+          },
+        },
       },
       {
         ref: 'SOT1 331.4',
@@ -9846,7 +9830,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 595.3',
         names: 'Ottoman',
         text: 'the Red Sea, Mesopotamia, the Crimea, Persia, Georgia, throughout the Ottoman empire, in Greece, Arabia, Toorkistan, Bokhara, 596 Afghanistan, Cashmere, Hindostan, Thibet, Holland, Scotland',
-        cites: 'Scott',
       },
       {
         ref: 'DAR 647.1',
@@ -10189,11 +10172,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'if let alone, Mehemet would soon become master of the Sultan’s throne.',
       },
       {
-        ref: 'SSTR 61.3',
-        names: 'Ottoman',
-        text: 'The following extract from an official document, which appeared in the Moniteur Ottoman, Aug.',
-      },
-      {
         ref: 'SSTR 62.1',
         names: 'Sublime Porte',
         text: 'The Sublime Porte, with a view of putting a stop to the effusion of Mussulman blood, and to the various evils which would arise',
@@ -10424,11 +10402,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 193.2',
         names: 'Sultan',
         text: 'if let alone, Mehemet would soon become master of the Sultan’s throne.',
-      },
-      {
-        ref: 'PREX2 193.3',
-        names: 'Ottoman',
-        text: 'The following extract from an official document, which appeared in the Moniteur Ottoman, Aug.',
       },
       {
         ref: 'PREX2 193.4',
@@ -10709,11 +10682,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         ref: 'APEC 120.7',
         names: 'Turkish',
         text: 'For some years Mehemet Ali, Pacha of Egypt, 121 had manifested a disposition to throw off the Turkish yoke and maintain an independent government.',
-      },
-      {
-        ref: 'APEC 121.1',
-        names: 'Ottoman',
-        text: 'The following extracts from the translation of an official document which appeared in the “Moniteur Ottoman,” of Aug.',
       },
       {
         ref: 'APEC 121.2',
@@ -12049,8 +12017,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SSTR 51.1',
-        names: 'Paleologus',
-        text: 'Ducas, the historian, counts John Paleologus for the last Greek emperor, without doubt, because he did not consider as such a prince who had',
+        names: 'prince who had not dared to reign',
+        text: 'he did not consider as such a prince who had not dared to reign without the permission of his enemy.',
       },
       {
         ref: 'SSTR 51.4',
@@ -12081,8 +12049,8 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'PREX2 182.3',
-        names: 'Paleologus',
-        text: 'Ducas, the historian, counts John Paleologus for the last Greek emperor, without doubt, because, he did not consider as such a prince who had',
+        names: 'prince who had not dared to reign',
+        text: 'he did not consider as such a prince who had not dared to reign without the permission of his enemy.',
       },
       {
         ref: 'PREX2 183.2',
@@ -12445,7 +12413,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'subversion of the eastern',
         text: 'that fell on apostate Christendom, and finally led to the subversion of the eastern empire.”',
         shares: ['byzantine-empire'],
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 37.3',
@@ -12490,7 +12457,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         names: 'subversion of the eastern',
         text: 'that fell on apostate Christendom, and finally led to the subversion of the eastern empire.”',
         shares: ['byzantine-empire'],
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 168.4',

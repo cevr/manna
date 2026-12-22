@@ -1248,7 +1248,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Patmos is a small, rocky island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor. Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the emperors. A monastery of St John was founded there in 1088 over the cave where tradition says John received the Revelation, and travellers in the nineteenth century describe its single town on the heights above the harbor.',
+      'Patmos is a small Greek island of the Dodecanese in the Aegean Sea, off the coast of Asia Minor. Early tradition says that the Roman authorities banished John there, and banishment was a common punishment under the emperors. A monastery of St John stands on the island, and visitors are shown a cave where he is said to have received the Revelation.',
     references: [
       {
         title: 'Patmos',
@@ -1419,6 +1419,16 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 4.2',
         names: 'Origen',
         text: 'By the mystical method of Origen, it is vain to hope for any uniform understanding of either Daniel or the Revelation, or of any',
+      },
+      {
+        ref: 'DAR 388.5',
+        names: 'Origen',
+        text: 'Bulkeley adduces several examples of to denote, not only creature, but even a human being, especially one from Origen, who uses it of our Lord Jesus.”',
+      },
+      {
+        ref: 'DAR 688.4',
+        names: 'Origen',
+        text: 'Origen was the most learned of the Fathers, and on such a point as this, the meaning of a Hebrew word, his testimony is',
       },
       {
         ref: 'SDP 229.2',
@@ -1683,7 +1693,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 31.3',
         names: 'Persia',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.5',
@@ -1739,7 +1748,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 162.3',
         names: 'Persia',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 163.2',
@@ -1998,7 +2006,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 134.2',
         names: 'Gothic war',
         text: 'Such was the position of affairs, when, in 533, Justinian entered upon his Vandal and Gothic wars.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 135.1',
@@ -2016,7 +2023,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.3',
         names: 'Goths',
         text: 'when the Vandals were driven out of Africa, and the Goths out of Italy, by the arms of Justinian.” — Mosheim’s Church History, cent.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 254.2',
@@ -2029,7 +2035,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 254.4',
@@ -2113,7 +2118,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 483.2',
@@ -2246,13 +2250,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 28.2',
         names: 'Goths',
         text: 'And neither Goths nor Vandals lorded over that still imperial city, the emperor of which, after the first transference of the seat of empire',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 134.2',
@@ -2363,13 +2365,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.1',
         names: 'Goths',
         text: 'And neither Goths nor Vandals lorded over that still imperial city, the emperor of which, after the first transference of the seat of empire',
-        cites: 'Justin',
       },
       {
         ref: 'ARSH February 9,  1864, page 83.15',
@@ -2566,6 +2566,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+        shares: ['totila'],
       },
       {
         ref: 'SOT1 266.3',
@@ -2689,7 +2690,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 254.2',
         names: 'Heruli',
         text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 465.3',
@@ -2707,7 +2707,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 94.2',
         names: 'Heruli',
         text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 230.1',
@@ -3129,7 +3128,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 407.3',
         names: 'Constantine',
         text: 'was true among the Roman emperors from the days of Constantine until the reign of Justinian, when he gave the same judicial power to',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 457.5',
@@ -3219,13 +3217,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 234.1',
         names: 'Constantine',
         text: 'Constantine and Justinian were the two men instrumental above all others in forming the papacy, and giving it civil power.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 235.2',
         names: 'Constantine',
         text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 245.3',
@@ -3287,7 +3283,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.2',
         names: 'Constantine',
         text: 'after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee and vicegerent.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 133.1',
@@ -3303,7 +3298,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.1',
         names: 'Constantine',
         text: 'after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee and vicegerent.',
-        cites: 'Justin',
       },
       {
         ref: 'MWV2 121.2',
@@ -3392,7 +3386,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 94.2',
         names: 'three divisions',
         text: '95 three divisions which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian',
-        cites: 'Justin',
       },
       {
         ref: 'SSP 149.1',
@@ -3727,7 +3720,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 254.2',
         names: 'Arian',
         text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 258.4',
@@ -3739,7 +3731,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 261.2',
         names: 'Arians',
         text: 'Rome and Italy were held by the Ostrogoths, who were Arians in faith, and strongly opposed to the religion of Justinian and the pope.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 94.2',
@@ -3775,7 +3766,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 232.2',
         names: 'Arians',
         text: '“The Arians deplored the ruin of their church triumphant above a century in Africa; and they were justly provoked by the laws of the',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 234.1',
@@ -3801,7 +3791,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PSC 161.1',
         names: 'Arian',
         text: 'The great object of Justinian, in clothing the bishop of Rome with supreme authority in the church, was, if possible, to put an end to the Arian heresy.',
-        cites: 'Justin',
       },
     ],
     context:
@@ -4229,13 +4218,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 595.3',
         names: 'Constantinople',
         text: '596 Afghanistan, Cashmere, Hindostan, Thibet, Holland, Scotland, and Ireland, at Constantinople, Jerusalem, St. Helena, also on shipboard in the Mediterranean, and at New York',
-        cites: 'Scott',
       },
       {
         ref: 'SDP 94.2',
         names: 'Constantinople',
         text: '538 A. D. Justinian, the emperor, whose seat was at Constantinople, working through the general Belisarius, was the power which overthrew the three kingdoms',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 95.3',
@@ -4415,13 +4402,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.2',
         names: 'Constantinople',
         text: 'Constantinople divided with it the empire of the world.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.3',
         names: 'Constantinople',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 32.2',
@@ -4581,13 +4566,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.1',
         names: 'Constantinople',
         text: 'Constantinople divided with it the empire of the world.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 162.3',
         names: 'Constantinople',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 163.4',
@@ -4742,7 +4725,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PSC 161.1',
         names: 'Constantinople',
         text: 'At the time when Justinian, emperor of Constantinople, decreed the bishop of Rome head of all bishops and churches, and by his arms reduced',
-        cites: 'Justin',
       },
       {
         ref: 'APEC 116.4',
@@ -5315,7 +5297,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.2',
         names: 'seat of empire',
         text: 'the emperor of which, after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 51.4',
@@ -5337,7 +5318,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.1',
         names: 'seat of empire',
         text: 'the emperor of which, after the first transference of the seat of empire by Constantine, often held the emperor of Rome as his nominee',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 183.2',
@@ -5457,6 +5437,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 252.4',
         names: 'Constantius',
         text: 'On the death of Constantine, the Roman empire was divided into three parts, between his three sons, Constantius, Constantine II, and Constans.',
+      },
+      {
+        ref: 'DAR 457.5',
+        names: 'Constantius',
+        text: 'Constantius possessed the East, and fixed his residence at Constantinople, the metropolis of the empire.',
       },
     ],
     context:
@@ -6604,7 +6589,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 261.2',
         names: 'Ostrogoths',
         text: 'into effect; for Rome and Italy were held by the Ostrogoths, who were Arians in faith, and strongly opposed to the religion of Justinian',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 262.2',
@@ -6633,7 +6617,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SDP 230.1',
@@ -7167,7 +7150,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'emperor of the East',
         text: 'The next revolution in Italy was in subjection to Belisarius, the general of Justinian, emperor of the East.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 465.3',
@@ -7306,7 +7288,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 230.2',
         names: 'Byzantine',
         text: '231 Justinian’s reign was the most brilliant period of Byzantine history after the death of Constantine, and historians agree that among his greatest military',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 231.1',
@@ -7460,20 +7441,17 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'emperor of the east',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the east.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 29.1',
         names: 'eastern empire',
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the eastern empire.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.1',
         names: 'eastern empire',
         text: 'apostate Christendom, and finally led to the subversion of the eastern empire.”',
         shares: ['mehmed-ii'],
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.5',
@@ -7656,20 +7634,17 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 159.1',
         names: 'emperor of the East',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'Eastern empire',
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the Eastern empire.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 162.1',
         names: 'eastern empire',
         text: 'apostate Christendom, and finally led to the subversion of the eastern empire.”',
         shares: ['mehmed-ii'],
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 163.2',
@@ -8110,7 +8085,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 265.4',
         names: 'emperor of the East',
         text: 'The next revolution in Italy was its subjection to Belisarius, the general of Justinian, emperor of the East.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 268.4',
@@ -8143,6 +8117,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 283.5',
         names: 'Greeks',
         text: 'The Greeks of Egypt, whose numbers could scarcely equal a tenth of the nation, were overwhelmed by the universal defection.',
+        shares: ['arab-egypt-africa'],
       },
       {
         ref: 'SOT1 287.11',
@@ -8389,7 +8364,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 134.2',
         names: 'Vandal',
         text: 'Such was the position of affairs, when, in 533, Justinian entered upon his Vandal and Gothic wars.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 135.1',
@@ -8435,7 +8409,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 254.2',
         names: 'Vandals',
         text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 254.4',
@@ -8468,13 +8441,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'Vandals',
         text: '“But, in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 94.2',
         names: 'Vandals',
         text: 'which were plucked up were the Heruli in 493, the Vandals in 534, and the Ostrogoths in 538 A. D. Justinian, the emperor, whose',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 230.1',
@@ -8584,13 +8555,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'Vandals',
         text: '“But in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 28.2',
         names: 'Vandals',
         text: 'And neither Goths nor Vandals lorded over that still imperial city, the emperor of which, after the first transference of the seat of empire',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 138.2',
@@ -8637,13 +8606,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 159.1',
         names: 'Vandals',
         text: '“But, in their prophetic order, the consulship and the senate of Rome met their fate, though they fell not by the hands of Vandals or of Goths.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.1',
         names: 'Vandals',
         text: 'And neither Goths nor Vandals lorded over that still imperial city, the emperor of which, after the first transference of the seat of empire',
-        cites: 'Justin',
       },
       {
         ref: 'ARSH February 9,  1864, page 83.17',
@@ -8721,6 +8688,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 242.5',
         names: 'Vandal',
         text: 'Italy continued to be long inflicted by the incessant depredations of the Vandal pirates.',
+      },
+      {
+        ref: 'SOT1 243.2',
+        names: 'Vandals',
+        text: 'The Vandals repeatedly visited the coasts of Spain, Liguria, Tuscany, Campania, Leucania, Brutium, Apulia, Calabria, Venetia, Dalmatia, Epirus, Greece, and Sicily',
       },
       {
         ref: 'SOT1 243.5',
@@ -8867,13 +8839,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.2',
         names: 'Ravenna',
         text: '‘Under the exarchs of Ravenna, Rome was degraded to the second rank.’',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 29.1',
         names: 'Ravenna',
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the eastern empire.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 138.3',
@@ -8901,13 +8871,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.1',
         names: 'Ravenna',
         text: '‘Under the exarchs of Ravenna, Rome was degraded to the second rank.’',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'Ravenna',
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the Eastern empire.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 229.5',
@@ -9246,6 +9214,12 @@ export const empire: ReadonlyArray<NamedRecord> = [
         text: 'of those regions, which the ancients have assigned to the Suevi, the Vandals, and the Burgundians, might embrace the resolution of abandoning, to the',
       },
       {
+        ref: 'SOT1 231.7',
+        names: 'Suevi',
+        text: 'This memorable passage of the Suevi, the Vandals, the Alani, and the Burgundians, who never afterwards retreated, may be considered as the fall of the Roman empire',
+        shares: ['rhine-crossing-406'],
+      },
+      {
         ref: 'SOT1 238.6',
         names: 'Suevi',
         text: 'to desert their station; to invite the arms of the Suevi, the Vandals, and the Alarici; and to swell the torrent which was poured',
@@ -9324,11 +9298,17 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 231.7',
         names: 'passage of the Suevi',
         text: 'This memorable passage of the Suevi, the Vandals, the Alani, and the Burgundians, who never afterwards retreated, may be considered as the fall of',
+        shares: ['suevi'],
       },
       {
         ref: 'SOT1 232.2',
         names: 'Mentz',
         text: 'The flourishing city of Mentz was surprised and destroyed ; and many thousand Christians were inhumanly massacred in the church.',
+      },
+      {
+        ref: 'SOT1 235.3',
+        names: 'seventeen provinces of Gaul',
+        text: 'The CONSUMING FLAMES OF WAR spread over the greatest part of the seventeen provinces of Gaul.',
       },
       {
         ref: 'SOT1 288.3',
@@ -10886,7 +10866,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 134.3',
@@ -10897,7 +10876,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 135.2',
         names: 'Catholics',
         text: 'was undertaken by Justinian for the relief of the Christians (Catholics) in that quarter; and that when he expressed his intention in this respect',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 135.3',
@@ -10970,7 +10948,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'DAR 142.1',
@@ -11042,16 +11019,9 @@ export const empire: ReadonlyArray<NamedRecord> = [
         },
       },
       {
-        ref: 'DAR 207.2',
-        names: 'Vatican',
-        text: 'Rossi’s collations, and in all the ancient versions, except the Vatican copy of the Septuagint, which reads 2400, followed by Symmachus; and some copies',
-        cites: 'Hales',
-      },
-      {
         ref: 'DAR 254.2',
         names: 'Catholic',
         text: 'The Heruli, Goths, and Vandals, who conquered Rome, embraced the Arian faith, and became enemies of the Catholic Church.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 254.4',
@@ -11124,7 +11094,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         names: 'archbishop of our city of Rome',
         text: '“Justinian, pious, fortunate, renowned, triumphant, emperor, consul, etc., to John, the most holy archbishop of our city of Rome, and patriarch.',
         shares: ['rome'],
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.4',
@@ -11136,7 +11105,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 260.5',
         names: 'pope',
         text: 'The pope, in his answer, returned the same month of the following year, 534, observes that among the virtues of Justinian, “one shines as',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.6',
@@ -11152,7 +11120,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 261.2',
         names: 'pope',
         text: 'and strongly opposed to the religion of Justinian and the pope.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 262.1',
@@ -11163,7 +11130,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 262.3',
         names: 'pope',
         text: 'Nothing now stood in the way of the pope to prevent his exercising the power conferred upon him by Justinian five years before.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 262.5',
@@ -11314,7 +11280,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 407.3',
         names: 'bishop of Rome',
         text: 'Justinian, when he gave the same judicial power to the bishop of Rome.” — Miller’s Lectures, p. 181.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 407.5',
@@ -12228,7 +12193,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 230.1',
         names: 'Catholic',
         text: 'As Constantinople was the representative of this northern division in his day, so later, between 527 and 565, Justinian became champion of the Catholic cause.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 231.1',
@@ -12244,7 +12208,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 232.2',
         names: 'papal',
         text: 'The loss of life was terrible in those wars for the supremacy of one creed above another, and the path to the papal crown was bloodstained.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 233.1',
@@ -12265,7 +12228,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 234.1',
         names: 'papacy',
         text: 'Constantine and Justinian were the two men instrumental above all others in forming the papacy, and giving it civil power.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 235.1',
@@ -12810,13 +12772,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 29.1',
         names: 'pope',
         text: 'images first brought the spiritual and temporal powers of the pope and of the emperor into violent collision; and, by conferring on the pope',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.1',
         names: 'papacy',
         text: '“We have passed the period, in the political history of the world, when the western empire was extinguished; and the way was thereby opened for the exaltation of the papacy.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 42.3',
@@ -12839,13 +12799,11 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.2',
         names: 'pope',
         text: 'images first brought the spiritual and temporal powers of the pope and of the emperor into violent collision; and, by conferring on the pope',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 162.1',
         names: 'papacy',
         text: '“We have passed the period, in the political history of the world, when the western empire was extinguished; and the way was thereby opened for the exaltation of the papacy.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 173.3',
@@ -13002,7 +12960,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 273.2',
         names: 'pope',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 291.3',
@@ -13041,7 +12998,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
       {
         ref: 'SOT1 357.4',
-        names: 'Catholic',
+        names: 'Romish church',
         text: 'Catholic writer, as if he had been watching so as to note the continued corruption of the Romish church from that very time, that',
       },
       {
@@ -14260,7 +14217,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 1.2',
@@ -14331,25 +14287,21 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.2',
         names: 'without an emperor',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome 29 was without an emperor, a consul, or a senate.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 29.1',
         names: 'restoration of the western empire',
         text: '“The concluding words of the fourth trumpet imply the future restoration of the western empire.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.1',
         names: 'western empire was extinguished',
         text: '“We have passed the period, in the political history of the world, when the western empire was extinguished; and the way was thereby opened for the exaltation of the papacy.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 31.3',
         names: 'extinction of the western empire',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 132.2',
@@ -14420,25 +14372,21 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 160.1',
         names: 'without an emperor',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome was without an emperor, a consul, or a senate.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'restoration of the Western empire',
         text: '“The concluding words of the fourth trumpet imply the future restoration of the Western empire.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 162.1',
         names: 'western empire was extinguished',
         text: '“We have passed the period, in the political history of the world, when the western empire was extinguished; and the way was thereby opened for the exaltation of the papacy.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 162.3',
         names: 'extinction of the western empire',
         text: '“Constantinople was besieged for the first time after the extinction of the western empire, by Chosroes, the king of Persia.”',
-        cites: 'Justin',
       },
       {
         ref: 'ARSH February 9,  1864, page 83.18',
@@ -14590,7 +14538,6 @@ export const empire: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 273.2',
         names: 'fall of Rome',
         text: 'The spiritual supremacy of the pope, it may be remembered, was acknowledged and maintained, after the fall of Rome, by the emperor Justinian.',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 274.3',

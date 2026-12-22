@@ -448,7 +448,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 267.1',
         names: 'Sophie Arnoult',
         text: 'Sophie Arnoult, an actress famous for the witty things she said, described the republican marriage as the sacrament of adultery.',
-        cites: 'Newton',
+        cites: 'Scott’s',
       },
       {
         ref: 'DAR 268.4',
@@ -479,6 +479,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'PSC 164.1',
         names: 'eternal sleep',
         text: 'in the public burying grounds, that death is only an eternal sleep.',
+      },
+      {
+        ref: 'SDP 242.2',
+        names: 'one day in ten',
+        text: 'for a brief space France rested one day in ten instead of observing the weekly Sabbath.',
       },
     ],
     context:
@@ -758,7 +763,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 595.3',
         names: 'Joseph Wolff',
         text: 'are now laboring in Asia and Africa, are millenarians; and Joseph Wolff, D. D., according to his journals, between the years 1821 and 1845',
-        cites: 'Scott',
       },
       {
         ref: 'DAR 648.6',
@@ -1282,6 +1286,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         },
       },
       {
+        ref: 'SSP 203.1',
+        names: 'deadly wound',
+        text: 'The “beast” received its deadly wound.',
+      },
+      {
         ref: 'SSP 65.1',
         names: '1798',
         text: 'The civil power of the papacy was broken in 1798, when Pope Pius VI. was taken prisoner by the French; but the influence continues.',
@@ -1567,12 +1576,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'The words of Bonaparte, quoted above, in reference to the destruction of “the equilibrium of Europe,” reveal the motive which has induced the great',
       },
       {
-        ref: 'SDP 241.1',
-        names: 'Napoleon',
-        text: 'Scott, in the life of Napoleon, speaking of France in the year 1793, just a few years before the expiration of the allotted time',
-        cites: 'Scott',
-      },
-      {
         ref: 'SDP 243.1',
         names: 'Napoleon',
         text: 'Complete overthrow stared France in the face until the control of affairs was assumed by the young military officer, Napoleon Bonaparte.',
@@ -1606,13 +1609,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 29.1',
         names: 'Iron crown of Italy',
         text: 'In our own days the Iron crown of Italy was on the head of another ‘emperor.’',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'iron crown of Italy',
         text: 'In our own days the iron crown of Italy was on the head of another ‘emperor.’',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 269.2',
@@ -1950,6 +1951,18 @@ export const modern: ReadonlyArray<NamedRecord> = [
         names: 'Bible Society',
         text: 'what is still more remarkable, in the same year the Bible Society was formed in England, which has been instrumental, with the co-operation of',
       },
+      {
+        ref: 'SSP 201.2',
+        names: 'British Bible Society',
+        text: 'in 1804 the British Bible Society was organized. Thirteen years later, the American Bible Society came into existence, and millions of copies of the Word have been printed.',
+        dated: {
+          words: '1804',
+          year: {
+            year: 1804,
+            era: 'AD',
+          },
+        },
+      },
     ],
     context:
       'The British and Foreign Bible Society was founded in London in 1804 to print and spread the Bible without note or comment in every language, and the American Bible Society followed in New York in 1816, with many national societies besides. Through the nineteenth century they printed and distributed hundreds of millions of copies of the Scriptures in hundreds of languages, often by colporteurs. By the end of the century the Bible, or parts of it, had been printed in some four hundred languages.',
@@ -2032,11 +2045,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 285.5',
         names: 'peace of Bucharest',
         text: 'In 1812, by the peace of Bucharest, Alexander I 286 obtained Moldavia, and the prettily-named province of Bessarabia, with its apples, peaches, and cherries.',
-      },
-      {
-        ref: 'DAR 286.2',
-        names: 'Alexander',
-        text: 'All the cajolery and flattery that Alexander practiced upon me was to gain my consent to effect that object.',
       },
     ],
     context:
@@ -2291,9 +2299,20 @@ export const modern: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
+        ref: 'DAR 490.1',
+        names: 'missionary station',
+        text: 'the Advent proclamation, above referred to, did go to every missionary station in the world.',
+      },
+      {
         ref: 'DAR 594.1',
         names: 'Mourant Brock',
         text: 'In Advent Tracts, Vol. II, p. 135, Mourant Brock, an English writer, is quoted as saying: —',
+      },
+      {
+        ref: 'DAR 594.2',
+        names: 'expectation of the near return',
+        text: '“It is not merely in Great Britain that the expectation of the near return of the Redeemer is entertained, and the voice of warning raised, but also in America',
+        cites: 'Brock',
       },
       {
         ref: 'DAR 595.2',
@@ -2304,7 +2323,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 595.3',
         names: 'Teloogoo',
         text: '“Mr. Fox, a Scottish missionary to the Teloogoo people, was a believer in Christ’s soon coming.',
-        cites: 'Scott',
       },
       {
         ref: 'SSP 78.1',
@@ -3166,6 +3184,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'The first point of expectation, the close of the year 1843, which according to Jewish reckoning ended in the spring of 1844, passed by, and the Lord did not come.',
       },
       {
+        ref: 'DAR 594.1',
+        names: 'general movement respecting the second advent',
+        text: 'But the general movement respecting the second advent of Christ, and the proclamation that “the hour of his Judgment is come,” was not confined to this hemisphere.',
+      },
+      {
         ref: 'DAR 597.2',
         names: '1843 and 1844',
         text: '“But those were disappointed who expected the Lord in 1843 and 1844.',
@@ -3200,6 +3223,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'DAR 611.2',
+        names: 'approximate second advent',
+        text: 'The hour of God’s Judgment come, and the approximate second advent of Christ, was the doctrine preached.',
       },
       {
         ref: 'DAR 619.1',
@@ -3281,6 +3309,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
             era: 'AD',
           },
         },
+      },
+      {
+        ref: 'SSP 187.1',
+        names: 'between 1840 and 1844',
+        text: 'The close of the prophetic period was 1844, so that the “quickly” would be the time between 1840 and 1844',
       },
       {
         ref: 'SSP 74.1',
@@ -4726,6 +4759,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'The third angel’s message is going forth; the angel ascending from the east is on his mission; the reform on the Sabbath question has',
       },
       {
+        ref: 'DAR 455.2',
+        names: 'Review and Herald',
+        text: 'published at the Review and Herald Office, Battle Creek, Mich., to which the reader is referred for a more extended examination of the subject.',
+      },
+      {
         ref: 'DAR 496.2',
         names: 'third angel’s message',
         text: 'In other words, we have here a prophecy of the third angel’s message, now, as we believe, in process of fulfilment.',
@@ -4741,6 +4779,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'This points to a Sabbath reform to be accomplished in the last days; for on the Sabbath alone, as pertaining to the commandments, is',
       },
       {
+        ref: 'DAR 544.3',
+        names: 'Review and Herald',
+        text: '(Review and Herald Publishing House, Battle Creek, Mich.)',
+      },
+      {
         ref: 'DAR 549.3',
         names: 'third angel’s message',
         text: 'and his image, and the reception of his mark, the third angel’s message of Revelation 14:9-12 is a most solemn and thrilling warning.',
@@ -4754,6 +4797,11 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 577.1',
         names: 'Seventh-day Adventists',
         text: 'the authorities have closed the large printing establishment of the Seventh-day Adventists, although state troops drill, and target practice is performed, on Sunday, with',
+      },
+      {
+        ref: 'DAR 579.3',
+        names: 'Review and Herald',
+        text: 'see works entitled, The United States in the Light of Prophecy, and The Coming Conflict, published at the Review and Herald Office, Battle Creek, Mich.',
       },
       {
         ref: 'DAR 590.2',
@@ -4794,6 +4842,16 @@ export const modern: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 628.2',
         names: 'third angel’s message',
         text: 'In reference to this issue, the third angel’s message both enlightens and warns us.',
+      },
+      {
+        ref: 'DAR 629.1',
+        names: 'Review and Herald',
+        text: 'by Elder J. N. Andrews, published at the Review and Herald Office, Battle Creek, Mich., in which the question as related to the two days is thoroughly discussed',
+      },
+      {
+        ref: 'DAR 632.1',
+        names: 'Review and Herald',
+        text: 'see the work entitled, Here and Hereafter. Review and Herald Office, Battle Creek, Mich.)',
       },
       {
         ref: 'DAR 633.3',
@@ -5643,6 +5701,18 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'the Danube, but whose inordinate greed led him into the Crimean war, by which he lost Moldavia, and the right of navigating the Danube',
       },
       {
+        ref: 'DAR 287.2',
+        names: 'treaty of 1856',
+        text: 'When Russia, in 1870, announced her intention to disregard the treaty of 1856, the other powers, though incapable of doing anything',
+        dated: {
+          words: '1856',
+          year: {
+            year: 1856,
+            era: 'AD',
+          },
+        },
+      },
+      {
         ref: 'SDP 247.3',
         names: 'Crimean war',
         text: 'In the Crimean war of 1853-1856, the world trembled for Turkey, and, lest the crisis should be precipitated, England and France came to the',
@@ -5789,9 +5859,19 @@ export const modern: ReadonlyArray<NamedRecord> = [
         text: 'proposed changes in the Sunday laws, an eminent senator, M. Barthélemy Saint Hilaire, according to the French journal, Le Christianisme au 19e Siècle, of',
       },
       {
+        ref: 'DAR 570.4',
+        names: 'more strict observance of Sunday',
+        text: 'a meeting was held a few years ago, numbering some five thousand persons, to encourage a more strict observance of Sunday.',
+      },
+      {
         ref: 'DAR 571.2',
         names: 'telegram from Vienna',
         text: '“A telegram from Vienna, Austria, says: ‘A meeting of 3000 workmen was held to-day, at which a resolution was passed protesting against Sunday work.',
+      },
+      {
+        ref: 'DAR 577.1',
+        names: 'Factory Law',
+        text: 'In Switzerland, by an iniquitous application of a so-called “Factory Law,” in behalf of Sunday, the authorities have closed the large printing establishment of the Seventh-day Adventists',
       },
     ],
     context:
@@ -6231,11 +6311,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
         },
       },
       {
-        ref: 'SDP 227.1',
-        names: 'ecumenical council',
-        text: 'was published; in 325 was convened at Nice the first ecumenical council which formulated a creed for the world.',
-      },
-      {
         ref: 'SDP 236.2',
         names: 'infallible',
         text: 'By decree of a general council the head of the church was declared infallible.',
@@ -6407,6 +6482,42 @@ export const modern: ReadonlyArray<NamedRecord> = [
         source: 'Wikipedia, https://en.wikipedia.org/wiki/Victor_Emmanuel_II_of_Italy',
         read: '2026-12-21',
         note: 'Backs the context of Italian troops take Rome, 1870 AD.',
+      },
+    ],
+    differs: [],
+  },
+  {
+    id: 'london-1871',
+    name: 'London Conference on the Black Sea, 1871',
+    kind: 'council',
+    when: {
+      from: {
+        year: 1871,
+        era: 'AD',
+        date: '03-13',
+      },
+      circa: false,
+    },
+    mentions: [
+      {
+        ref: 'DAR 287.2',
+        names: 'Eastern-Question Congress',
+        text: 'The San Francisco Chronicle of March, 1871, had this paragraph touching “The Eastern-Question Congress:” —',
+      },
+      {
+        ref: 'DAR 287.3',
+        names: 'the congress is little better than a farce',
+        text: 'as far as directing or controlling the action of the Muscovite government is concerned, the congress is little better than a farce.',
+      },
+    ],
+    context:
+      'In October 1870, while France was losing the Franco-Prussian war, the Russian foreign minister Gorchakov declared the Black Sea clauses of the 1856 Treaty of Paris at an end. Bismarck proposed a conference to settle the quarrel. At London on 13 March 1871 the powers, Turkey and Britain among them, signed a treaty that dropped the clauses and gave Russia back most of its freedom to keep warships and arsenals there.',
+    references: [
+      {
+        title: 'Treaty of London (1871)',
+        source: 'Wikipedia, https://en.wikipedia.org/wiki/Treaty_of_London_(1871)',
+        read: '2026-12-22',
+        note: 'Backs the context of the London Conference on the Black Sea, 1871 AD.',
       },
     ],
     differs: [],
@@ -6872,11 +6983,6 @@ export const modern: ReadonlyArray<NamedRecord> = [
       circa: false,
     },
     mentions: [
-      {
-        ref: 'DAR 287.2',
-        names: 'Eastern-Question Congress',
-        text: 'The San Francisco Chronicle of March, 1871, had this paragraph touching “The Eastern-Question Congress:” —',
-      },
       {
         ref: 'DAR 288.1',
         names: 'Berlin Congress',

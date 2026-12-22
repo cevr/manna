@@ -32,7 +32,6 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     symbol: "Daniel's captivity in Babylon",
     links: [],
     refs: [
-      'SDP 13.2',
       'SDP 15.1',
       'SDP 15.2',
       'SDP 16.2',
@@ -168,7 +167,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The great image',
     links: [],
-    refs: ['SDP 29.1', 'SDP 29.2', 'SDP 32.1', 'SDP 38.1'],
+    refs: ['SDP 29.1', 'SDP 29.2', 'SDP 32.1'],
   },
   {
     verse: {
@@ -2246,7 +2245,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The seventy weeks',
     links: ['seventy-weeks', '70-weeks-miller', '70-weeks-snow'],
-    refs: ['DAR 191.2', 'DAR 192.2', 'DAR 192.3', 'DAR 194.3'],
+    refs: ['DAR 191.2', 'DAR 192.2', 'DAR 192.3'],
   },
   {
     verse: {
@@ -3171,7 +3170,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The kings of the north and south',
     links: [],
-    refs: ['SDP 236.1', 'SDP 236.2', 'SDP 237.1', 'SDP 248.1'],
+    refs: ['SDP 236.1', 'SDP 236.2', 'SDP 237.1'],
   },
   {
     verse: {
@@ -3466,6 +3465,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 291.4',
       'DAR 292.1',
       'DAR 292.3',
+      'SDP 248.1',
       'SDP 248.2',
     ],
   },
@@ -3535,6 +3535,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 308.6',
       'DAR 308.8',
       'DAR 309.2',
+      'SDP 13.2',
       'SDP 260.1',
       'SDP 260.2',
       'SDP 260.3',
@@ -4113,6 +4114,18 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     verse: {
       precision: 'range',
       book: 'Revelation',
+      chapter: 4,
+      from: 6,
+      to: 8,
+    },
+    symbol: 'The four living creatures before the throne',
+    links: [],
+    refs: ['DAR 388.5'],
+  },
+  {
+    verse: {
+      precision: 'range',
+      book: 'Revelation',
       chapter: 3,
       from: 15,
       to: 18,
@@ -4292,7 +4305,6 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 426.7',
       'DAR 427.1',
       'DAR 427.2',
-      'SSP 120.1',
       'SSP 123.1',
       'SSP 123.2',
     ],
@@ -4319,6 +4331,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 431.1',
       'DAR 431.2',
       'DAR 432.1',
+      'SSP 120.1',
     ],
   },
   {
@@ -4465,7 +4478,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'The seven trumpets',
     links: [],
-    refs: ['DAR 454.3', 'SSP 148.3'],
+    refs: ['DAR 454.3', 'DAR 455.2', 'SSP 148.3'],
   },
   {
     verse: {
@@ -5799,7 +5812,6 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'SOT1 355.2',
       'SOT1 356.2',
       'SOT1 356.3',
-      'SOT1 357.3',
       'SOT1 357.4',
       'SOT1 357.5',
       'SOT1 357.6',
@@ -6808,7 +6820,6 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     refs: [
       'DAR 586.1',
       'DAR 588.1',
-      'DAR 588.2',
       'DAR 589.1',
       'DAR 590.2',
       'DAR 591.1',
@@ -6937,6 +6948,8 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
       'DAR 627.1',
       'DAR 627.2',
       'DAR 628.2',
+      'DAR 629.1',
+      'DAR 632.1',
       'SSP 259.1',
     ],
   },
@@ -7327,15 +7340,7 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     },
     symbol: 'Babylon fallen',
     links: [],
-    refs: [
-      'SSP 300.2',
-      'SSP 301.1',
-      'SSP 304.1',
-      'SSP 304.3',
-      'SSP 308.1',
-      'SSP 308.2',
-      'SSP 313.2',
-    ],
+    refs: ['SSP 301.1', 'SSP 304.1', 'SSP 304.3', 'SSP 308.1', 'SSP 308.2', 'SSP 313.2'],
   },
   {
     verse: {
@@ -7503,6 +7508,18 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
   },
   {
     verse: {
+      precision: 'range',
+      book: 'Revelation',
+      chapter: 20,
+      from: 1,
+      to: 3,
+    },
+    symbol: 'The thousand years',
+    links: [],
+    refs: ['DAR 688.2', 'DAR 688.4'],
+  },
+  {
+    verse: {
       precision: 'verse',
       book: 'Revelation',
       chapter: 19,
@@ -7523,6 +7540,17 @@ export const passages: ReadonlyArray<ExpoundedPassage> = [
     symbol: 'The thousand years',
     links: [],
     refs: ['DAR 697.1'],
+  },
+  {
+    verse: {
+      precision: 'verse',
+      book: 'Revelation',
+      chapter: 22,
+      verse: 2,
+    },
+    symbol: 'The river and tree of life',
+    links: [],
+    refs: ['DAR 718.1'],
   },
   {
     verse: {

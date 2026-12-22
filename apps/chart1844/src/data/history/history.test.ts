@@ -22,6 +22,7 @@ import {
   withinThirty,
 } from './check.ts';
 import { coverage, history, namedWriters } from './index.ts';
+import { passages } from './passages.ts';
 import { addressOf, Chapters, ReadPages } from './reads.ts';
 import { historyWorks } from './works.ts';
 import { HistoryRecord, Mention, Prophecy } from './schema.ts';
@@ -169,6 +170,53 @@ describe('the records of history', () => {
     expect(namedAt('Titus, the Roman general; see Titus 2:13', 'Titus')).toEqual([
       { from: 0, to: 5 },
     ]);
+  });
+
+  test.each([
+    ['Scott, in the life of Napoleon, speaking of France', 'Napoleon'],
+    ['except the Vatican copy of the Septuagint', 'Vatican'],
+    ['To the Romans he wrote, directing their minds forward', 'Romans'],
+    ['in the epistle to the Romans we read', 'Romans'],
+    ['which appeared in the “Moniteur Ottoman,” of August', 'Ottoman'],
+    ['translated the Bible into English.', 'English'],
+    ['translated the Bible into the English language', 'English'],
+    ['the English word myriad may be said to be adopted', 'English'],
+    ['the Barb, the Spanish and the English breed', 'English'],
+  ])('a book, a manuscript, an epistle or a tongue names no power: %s', (text, phrase) => {
+    expect(namedAt(text, phrase)).toEqual([]);
+  });
+
+  test.each([
+    ['Pompey was sent to the Romans by the senate', 'Romans'],
+    ['the life of the Roman people depended on the winds', 'Roman'],
+    ['the Vatican Council made the dogma', 'Vatican'],
+    ['the king turned into the English camp', 'English'],
+  ])('the power itself is named still: %s', (text, phrase) => {
+    expect(namedAt(text, phrase)).toHaveLength(1);
+  });
+
+  test('a passage names no paragraph that no mention quotes', () => {
+    const quoted = new Set(
+      history.flatMap((record) => record.mentions.map(({ quote }) => quote.ref)),
+    );
+    expect(passages.flatMap(({ refs }) => refs.filter((ref) => !quoted.has(ref)))).toEqual([]);
+  });
+
+  test('a writer cited is a word of its own, not the start of another name', () => {
+    const within = (text: string, writer: string) =>
+      text.includes(writer) &&
+      !placesOf(text, writer).some(
+        ({ from, to }) => !/[A-Za-z]$/.test(text.slice(0, from)) && !/^[a-z]/.test(text.slice(to)),
+      );
+    expect(
+      [...byParagraph].flatMap(([at, claims]) =>
+        claims.flatMap(({ id, mention }) =>
+          Option.toArray(present(mention.cites))
+            .filter((writer) => within(textAt(at), writer))
+            .map((writer) => at + ': ' + id + ' cites ' + writer),
+        ),
+      ),
+    ).toEqual([]);
   });
 
   test('the same words of a paragraph name two records only where both mentions say so', () => {

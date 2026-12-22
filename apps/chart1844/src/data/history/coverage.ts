@@ -153,7 +153,6 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'DAR 384.1',
     to: 'DAR 390.4',
     paragraphs: 23,
-    none: 'The throne in heaven, the twenty-four elders and the four living creatures; the only names outside the Bible are those of commentators.',
     expounds: [{ precision: 'chapter', book: 'Revelation', chapter: 4 }],
   },
   {
@@ -352,7 +351,10 @@ export const coverage: ReadonlyArray<CoverageChapter> = [
     from: 'SDP 13.1',
     to: 'SDP 27.1',
     paragraphs: 37,
-    expounds: [{ precision: 'chapter', book: 'Daniel', chapter: 1 }],
+    expounds: [
+      { precision: 'chapter', book: 'Daniel', chapter: 1 },
+      { precision: 'verse', book: 'Daniel', chapter: 12, verse: 4 },
+    ],
   },
   {
     work: 'sdp',

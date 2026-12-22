@@ -3308,12 +3308,6 @@ export const reformation: ReadonlyArray<NamedRecord> = [
     },
     mentions: [
       {
-        ref: 'DAR 194.3',
-        names: 'United States',
-        text: 'was designed to show the relation of Massachusetts to the United States, referred to nothing but Massachusetts.',
-        cites: 'Josephus',
-      },
-      {
         ref: 'DAR 308.2',
         names: 'United States',
         text: 'The manufacturers’ estimate for the output in 1896, in the United States alone, is three quarters of a million machines.',

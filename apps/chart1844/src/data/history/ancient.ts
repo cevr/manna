@@ -2496,12 +2496,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'The symbols of the ram, the he-goat, and the little horn were explained.',
       },
       {
-        ref: 'DAR 194.3',
-        names: 'Romans',
-        text: 'to suppose that Josephus was so much afraid of the Romans that he refrained 195 from telling the world that he thought the fourth',
-        cites: 'Josephus',
-      },
-      {
         ref: 'DAR 201.2',
         names: 'Rome',
         text: 'eras was reckoned from the building of the city of Rome — ab urbe condita, expressed by the abbreviation A. U. C., or more',
@@ -2776,7 +2770,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 254.2',
         names: 'Rome',
         text: 'The man of sin was raised to his presumptuous throne by the defeat of the Arian Goths, who then held possession of Rome, in A. D. 538.',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 254.4',
@@ -2798,7 +2791,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Rome',
         text: '“Justinian, pious, fortunate, renowned, triumphant, emperor, consul, etc., to John, the most holy archbishop of our city of Rome, and patriarch.',
         shares: ['papacy'],
-        cites: 'Justin',
       },
       {
         ref: 'DAR 260.6',
@@ -2834,7 +2826,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 407.3',
         names: 'Roman',
         text: 'This was true among the Roman emperors from the days of Constantine until the reign of Justinian, when he gave the same judicial power',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 454.3',
@@ -2953,7 +2944,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 465.1',
         names: 'Roman',
         text: '‘The Roman Consulship Extinguished by Justinian, A. D. 541,’ is the title of the last paragraph of the fortieth chapter of Gibbon’s History of',
-        cites: 'Justin',
       },
       {
         ref: 'DAR 465.3',
@@ -3112,11 +3102,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 540.11',
         names: 'the first link in this chain',
         text: 'The dragon, the first link in this chain of prophecy, was a relentless persecutor of the church of God.',
-      },
-      {
-        ref: 'DAR 588.2',
-        names: 'Romans',
-        text: 'To the Romans he wrote, directing their minds forward to a day when God should judge the secrets of men by Jesus Christ.',
       },
       {
         ref: 'DAR 602.1',
@@ -4117,19 +4102,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 28.1',
         names: 'Roman',
         text: '‘The Roman consulship extinguished by Justinian, A. D. 541,’ is the title of the last paragraph of the fortieth chapter of Gibbon’s History of',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 28.2',
         names: 'Rome',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome 29 was without an emperor, a consul, or a senate.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 29.1',
         names: 'Rome',
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the eastern empire.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 30.4',
@@ -4140,7 +4122,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SSTR 31.1',
         names: 'Rome',
         text: 'The imperial power of the city of Rome was annihilated, and the office and the name of the emperor of the west was abolished for a season.',
-        cites: 'Justin',
       },
       {
         ref: 'SSTR 37.3',
@@ -4355,19 +4336,16 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 159.1',
         names: 'Roman',
         text: '‘The Roman consulship extinguished by Justinian, A. D. 541,’ is the title of the last paragraph of the fortieth chapter of Gibbon’s History of',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.1',
         names: 'Rome',
         text: '“The calamities of imperial Rome, in its downfall, were told to the very last of them, till Rome was without an emperor, a consul, or a senate.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 160.2',
         names: 'Rome',
         text: 'In respect to civil authority, Rome became subject to Ravenna, and Italy was a conquered province of the Eastern empire.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 161.4',
@@ -4378,7 +4356,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'PREX2 162.1',
         names: 'Rome',
         text: 'The imperial power of the city of Rome was annihilated, and the office and the name of emperor of the west was abolished for a season.',
-        cites: 'Justin',
       },
       {
         ref: 'PREX2 168.4',
@@ -4876,7 +4853,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SOT1 265.4',
         names: 'Roman',
         text: 'He did not spare what barbarians had hallowed. “ The Roman consulship EXTINGUISHED by Justinian A. D. 541,” is the title of the last',
-        cites: 'Justin',
       },
       {
         ref: 'SOT1 266.2',
@@ -7197,7 +7173,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 235.2',
         names: 'Cyrus',
         text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 250.2',
@@ -8989,6 +8964,11 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         names: 'Darius',
         text: 'The three kings who followed Cyrus were Cambyses, Pseudo-Smerdis, and Darius.',
       },
+      {
+        ref: 'SDP 176.3',
+        names: 'Darius',
+        text: 'The decree of Artaxerxes included all that was contained in the decrees of Cyrus and Darius, and gave further commandment to build the wall and establish a government.',
+      },
     ],
     context:
       "Darius I, son of Hystaspes, seized the Persian throne in 522 BC and spent his first years putting down revolts across the empire, Babylon's among them, as his Behistun inscription records. He organized the empire into satrapies, built Persepolis and a canal from the Nile to the Red Sea, and allowed the rebuilding of the Jerusalem temple, finished in his sixth year. His army was beaten by the Athenians at Marathon in 490 BC, and he died preparing a new invasion of Greece.",
@@ -9488,9 +9468,31 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         text: 'had been commenced by Ezra in the seventh year of Artaxerxes Longimanus.”',
       },
       {
+        ref: 'SDP 126.1',
+        names: 'reign of Artaxerxes',
+        text: 'Jerusalem was subject to the Persian government until the days of Ezra in the reign of Artaxerxes.',
+      },
+      {
+        ref: 'SDP 170.3',
+        names: 'Artaxerxes Longimanus',
+        text: 'the king who is called Ahasuerus in the book of Esther was Artaxerxes Longimanus, whose seventh year was 457 B. C.',
+        dated: {
+          words: '457 B. C.',
+          year: {
+            year: 457,
+            era: 'BC',
+          },
+        },
+      },
+      {
         ref: 'SDP 176.2',
         names: 'Artaxerxes Longimanus',
         text: 'to the Israelites; and it was during the reign of Artaxerxes Longimanus, the successor of Xerxes that the final decree for the return of',
+      },
+      {
+        ref: 'SDP 176.3',
+        names: 'reign of Artaxerxes',
+        text: 'In the seventh year of the reign of Artaxerxes, the heart of Ezra was stirred by the Spirit of God, and he appealed to the king for assistance.',
       },
     ],
     context:
@@ -10537,7 +10539,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'SDP 235.2',
         names: 'Alexander',
         text: 'The work of Constantine and Justinian in gaining power for this new organization was parallel to the conquests of Cyrus, Alexander, and Cæsar in their conquests for their respective nations.',
-        cites: 'Justin',
       },
       {
         ref: 'SDP 250.2',
@@ -10860,12 +10861,6 @@ export const ancient: ReadonlyArray<NamedRecord> = [
         ref: 'DAR 189.1',
         names: 'Greece',
         text: 'But Daniel had no difficulty in understanding what the angel told him about the ram, he-goat, and little horn, the kingdoms of Medo-Persia, Greece, and Rome.',
-      },
-      {
-        ref: 'DAR 194.3',
-        names: 'Greeks',
-        text: 'the fourth kingdom of Daniel was ‘the kingdom of the Greeks.’',
-        cites: 'Josephus',
       },
       {
         ref: 'DAR 220.4',
