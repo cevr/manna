@@ -8,7 +8,9 @@
  * - a citation names every verse its printed text names, read with its
  *   `title` as context: "John 1:1-3, 14" titled "John 1:1" names verses 1, 2,
  *   3 and 14; "14" titled "John 1:14" names John 1:14; "2:9" moves to chapter
- *   2 of the title's book. The title alone names only the first verse;
+ *   2 of the title's book, "36 and 37" is a list as "36, 37" is, and "Jude
+ *   11-13" is verses of its one chapter. The title alone names only the
+ *   first verse;
  * - the Bible Commentary volumes are laid out as verse headings, a paragraph
  *   that opens with a bold citation ("1-3", "14"), and the paragraphs under a
  *   heading, up to the next heading or section title, comment on the verses
@@ -203,7 +205,45 @@ const segmentAt = (ends: ChapterEnds, place: Place, segment: string): Option.Opt
       return { place: moved, verses: [wholeChapter(moved)] };
     }),
     named(ends, parseBibleQuery(segment)),
+    oneChapterVerses(ends, Option.none(), segment, false),
   ]);
+
+/** A number or range after a book's name ("Jude 11-13", "III John 5"); a verse's or a
+ *  chapter's own word before it is no name. */
+const NAMED_NUMBERS =
+  /^(?!v|ch)((?:[1-3]\s*|I{1,3}\.?\s+)?[a-z][a-z .]*?)\s*(\d+)(?:\s*[-–]\s*(\d+))?$/i;
+
+/** The verses `segment` names after a book of one chapter: the book it prints, else
+ *  `titled`, its title's, when its name is an old form ("2 Jno. 9-11"). A lone "Jude 1" is the
+ *  chapter, unless a verse is `listed` after it ("Jude 1, 2"). */
+const oneChapterVerses = (
+  ends: ChapterEnds,
+  titled: Option.Option<number>,
+  segment: string,
+  listed: boolean,
+): Option.Option<Read> =>
+  Option.flatMap(Option.fromNullishOr(NAMED_NUMBERS.exec(segment)), (found) => {
+    const from = Number(found[2]);
+    const to = Option.map(Option.fromUndefinedOr(found[3]), Number);
+    if (from === 1 && Option.isNone(to) && !listed) return Option.none();
+    const printed = Option.map(
+      named(ends, parseBibleQuery(`${found[1] ?? ''} 1:1`)),
+      (read) => read.place.book,
+    );
+    return Option.map(
+      Option.filter(
+        Option.orElse(printed, () => titled),
+        (book) => Option.isNone(ends(book, 2)),
+      ),
+      (book) =>
+        range(
+          ends,
+          { book, chapter: 1, chapters: false },
+          from,
+          Option.getOrElse(to, () => from),
+        ),
+    );
+  });
 
 /** The chapters `segment` names when it is the first of a citation whose
  *  title is `head` and prints that title's chapter bare: the library links
@@ -234,6 +274,27 @@ const within =
       }),
     );
 
+/** An "and" before a number, which joins a verse to those before it ("36 and 37"). */
+const AND_NUMBER = /\s+and\s+(?=\d)/i;
+
+/** Whether "and" numbers after `first` are verses: it reads as verses, or it is the opening
+ *  segment in words the reading cannot place ("vv. 3") and its number is the title's verse.
+ *  Chapters so joined ("Daniel 2 and 7") are not read as a list. */
+const joinsVerses = (
+  read: Option.Option<Read>,
+  head: Read,
+  first: string,
+  opening: boolean,
+): boolean =>
+  Option.match(read, {
+    onNone: () =>
+      opening &&
+      head.verses.some((cited) =>
+        Option.contains(cited.bibleVerse, Number(/\d+/.exec(first)?.[0])),
+      ),
+    onSome: (found) => !found.place.chapters,
+  });
+
 /** The verses one citation names: its printed `text` read in the context of
  *  its `title`. A first segment the reading cannot place, or places in
  *  another book than the title's (an abbreviation such as "Ez" read as the
@@ -246,20 +307,45 @@ const citedVerses = (ends: ChapterEnds, title: string, text: string): readonly C
     onSome: (head) => {
       let place = head.place;
       const out: CitedVerse[] = [];
-      text.split(/[;,]/).forEach((raw, index) => {
-        const segment = raw
+      const segments = text.split(/[;,]/).map((raw) =>
+        raw
           .trim()
           .replace(/^and\s+/i, '')
-          .replace(/[.:]$/, '');
-        let read = segmentAt(ends, place, segment);
-        if (index === 0)
-          read = Option.orElse(bareChapters(head, segment), () =>
-            Option.filter(read, (first) => first.place.book === head.place.book),
-          );
+          .replace(/[.:]$/, ''),
+      );
+      const numbers = segments.flatMap((segment) => segment.split(AND_NUMBER));
+      const listed = VERSES.test(numbers[1] ?? '');
+      const readAt = (segment: string, opening: boolean): Option.Option<Read> => {
+        const read = segmentAt(ends, place, segment);
+        if (!opening) return read;
+        return Option.orElse(bareChapters(head, segment), () =>
+          Option.filter(
+            Option.orElse(
+              oneChapterVerses(ends, Option.some(head.place.book), segment, listed),
+              () => read,
+            ),
+            (first) => first.place.book === head.place.book,
+          ),
+        );
+      };
+      const take = (read: Option.Option<Read>, opening: boolean) => {
         if (Option.isSome(read)) {
           place = read.value.place;
           out.push(...read.value.verses);
-        } else if (index === 0) out.push(...head.verses);
+        } else if (opening) out.push(...head.verses);
+      };
+      segments.forEach((segment, index) => {
+        const opening = index === 0;
+        const [first = '', ...joined] = segment.split(AND_NUMBER);
+        const read = readAt(first, opening);
+        if (joined.length === 0 || !joinsVerses(read, head, first, opening)) {
+          take(readAt(segment, opening), opening);
+          place = Option.match(read, { onNone: () => place, onSome: (found) => found.place });
+          return;
+        }
+        take(read, opening);
+        for (const next of joined)
+          take(segmentAt(ends, place, next.replace(/\s+of\s.*$/i, '')), false);
       });
       return out.filter(within(ends));
     },

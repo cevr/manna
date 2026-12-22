@@ -68,6 +68,17 @@ number after a book's name that a unit or count word follows ("John 7 years",
 pages of other works: neither linked nor reported. A range into another chapter
 ("Dan. 11:40-12:3") links its first verse alone, as relink writes it.
 
+An "and" joins a verse to the list before it, after a book or a chapter and in a
+relative citation alike: "Dan. 11:36 and 37", "Rom. 5:3, 4, and 7", "Jude 14 and
+15" and "verses 36 and 37" are each one link that names every verse. It joins
+nothing when the number starts another citation ("and 2 Peter 1:4", "and
+7:27"), is no verse of the chapter ("Jude 14 and 40"), counts something ("and
+20 years", "and 16 other passages", "and 17 of them") or is a page ("and 20
+pp."); nor, except after "verses", when it is no later than the verse before it
+("Numbers 5:31 and 6", more often a chapter). "Verses 3 and 4 of chapter 5" is
+of somewhere else, and stays unlinked. A range or list after a one-chapter book
+names its verses: "Jude 11-13", "Obadiah 3, 4".
+
 A chapter in Roman numerals after a book's name ("Dan. viii. 14", "Rev. xiv.
 6-12", "Dan. viii. 13, 14; ix. 24") is read, and its link is written in Arabic
 with the book's full name, as the platform prints the same citations in the

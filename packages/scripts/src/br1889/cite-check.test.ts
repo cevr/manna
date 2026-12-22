@@ -449,7 +449,7 @@ describe('the fix tables', () => {
       'structure keys': [9, '7e7440369326956b'],
       'indent keys': [5, '155084649d7ef116'],
       explained: [25, '31aee0070f740e3c'],
-      narrowed: [3, 'aeee2206653e693a'],
+      narrowed: [0, 'f79406e351348da1'],
       misprints: [1, 'ff734dc034d61694'],
     });
   });

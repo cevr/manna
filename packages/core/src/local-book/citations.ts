@@ -9,7 +9,8 @@
  * - an explicit citation, which prints its book: "Heb. 11:26", "1 Cor. 10:2-4",
  *   "I Peter 1:9, 10", "Rom. 6:23; 5:12" (a later chapter of the same book),
  *   "Dan. viii. 14" (a Roman chapter, linked as "Daniel 8:14"), "Ps. 23" and
- *   "Daniel 2, 7 and 8" (chapters whole); always linked;
+ *   "Daniel 2, 7 and 8" (chapters whole); always linked. A list or a range joined by "and" is one citation ("Dan.
+ *   11:36 and 37", "Jude 14 and 15"), up to a number that is no verse there;
  * - a relative citation, which prints none: a verse ("Verse 31", "ver. 9",
  *   "v.9"), a chapter ("chap. 5:3", "chapter 7") or a bare chapter and verse
  *   ("25:34, 35"); linked only when its paragraph anchors it (`anchorOf`),
@@ -127,9 +128,15 @@ const NUMBER = String.raw`\d{1,3}`;
 const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?![\d:]|\s*\.\s*[A-Z][a-z]*\.?\s+\d)|${NUMBER}(?![\d:]|\s+[A-Z][a-z]|\s*\.\s*[A-Z][a-z]*\.?\s+\d))`;
 /** A chapter in lower-case Roman numerals and its full stop ("viii. "), as older books print it. */
 const ROMAN = String.raw`[ivxlc]+\.\s*`;
-const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*|${ROMAN})?${LAST})*`;
 /** Words that, after a book's name and a number, make it a count ("John 7 years"), not a chapter. */
 const COUNT_WORDS = String.raw`(?!\s+(?:years?|months?|weeks?|days?|hours?|minutes?|nights?|times|men|women|persons?|people|children|sons|daughters|brethren|miles?|feet|cubits?|talents?|shekels?|pounds?|dollars?|cents?|generations?|o'clock)\b)`;
+/** A verse an "and" joins to the verses before it (" and 37", ", and 7"): never the ordinal of
+ *  the next book ("and 2 Peter"), an ordinal ("and 8th"), a larger number's start ("and
+ *  12,000"), a count ("and 20 years", "and 16 other passages") or a page ("and 20 pp."). */
+const AND_VERSE = String.raw`\s*,?\s*\band\s+${LAST}(?![A-Za-z]|,\d{3}|\.\d|/|-[A-Za-z])${COUNT_WORDS}(?!\s+(?:others?|more|pages?|pp?|per)\b)`;
+/** An "and" verse after a book or a chapter: a number of some thing ("and 17 of them") is none. */
+const AND_VERSE_THERE = String.raw`${AND_VERSE}(?!\s+of\b)`;
+const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*|${ROMAN})?${LAST}|${AND_VERSE_THERE})*`;
 
 const ABSOLUTE = new RegExp(
   String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?:(?<chapter>${NUMBER})\s*:\s*|(?<roman>[ivxlc]+)\.\s*)(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>${REST})`,
@@ -138,7 +145,7 @@ const ABSOLUTE = new RegExp(
 /** A verse of a book of one chapter, printed with no chapter ("Jude 14",
  *  "2 John 7"): read as chapter 1, as the platform titles it ("Jude 1:14"). */
 const ONE_CHAPTER = new RegExp(
-  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${AND_VERSE_THERE})*)`,
   'g',
 );
 /** A chapter cited whole ("Ps. 23", "Numbers 6"): titled with its first
@@ -204,7 +211,7 @@ const NOT_BIBLE: ReadonlySet<string> = new Set([
 const WORD_BEFORE =
   /(?:\b(?!(?:Do|Cf|See|Comp|Compare|Also)\b)[A-Z][A-Za-z]*|\b[Pp]p?|\b[Pp]age|\b[Vv]ols?)\.?\s*$/;
 const RELATIVE_VERSE = new RegExp(
-  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z]))*)`,
+  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${AND_VERSE})*)`,
   'g',
 );
 const RELATIVE_CHAPTER = new RegExp(
@@ -266,7 +273,7 @@ const inChapter = (book: number, chapter: number, verse: number): boolean =>
   Option.exists(kjvChapterEnds(book, chapter), (last) => verse >= 1 && verse <= last);
 
 /** The verses a printed list names from its first chapter and verse on: a
- *  number after "-" ends a range, after "," or ";" is the next verse, and
+ *  number after "-" ends a range, after ",", ";" or "and" is the next verse, and
  *  "c:v" moves to chapter c. A range into another chapter ("11:40-12:3")
  *  names its first verse alone and stays in that chapter, as relink reads
  *  it. */
@@ -278,7 +285,7 @@ const versesOf = (
   const out = [{ chapter, verse }];
   let at = chapter;
   let last = verse;
-  for (const part of rest.matchAll(/([-–]|,|;)\s*(?:(\d+)\s*:\s*)?(\d+)/g)) {
+  for (const part of rest.matchAll(/([-–]|,|;|\band\b)\s*(?:(\d+)\s*:\s*)?(\d+)/g)) {
     const separator = part[1] ?? ',';
     const number = Number(part[3]);
     const range = separator === '-' || separator === '–';
@@ -296,6 +303,34 @@ const versesOf = (
     }
   }
   return out;
+};
+
+/** `rest` with its Roman chapters in Arabic ("; ix. 24" as "; 9:24"). */
+const arabic = (rest: string): string =>
+  rest.replace(/([ivxlc]+)\.\s*(?=\d)/g, (_, roman: string) => `${String(romanValue(roman))}:`);
+
+/** `rest` up to the first number an "and" joins that is no verse there: one the chapter lacks
+ *  ("Jude 14 and 40"), or, unless `anyOrder` (after "verses"), one no later than the verse
+ *  before it, which is more often a chapter ("Numbers 5:31 and 6"). With no `book` known yet
+ *  only the order is judged. */
+const joinedRest = (
+  book: Option.Option<number>,
+  chapter: number,
+  verse: number,
+  rest: string,
+  anyOrder: boolean,
+): string => {
+  for (const join of rest.matchAll(/\s*,?\s*\band\s+(\d+)/g)) {
+    const before = rest.slice(0, join.index);
+    const last = versesOf(chapter, verse, arabic(before)).at(-1) ?? { chapter, verse };
+    const number = Number(join[1]);
+    const fits = Option.match(book, {
+      onNone: () => true,
+      onSome: (at) => inChapter(at, last.chapter, number),
+    });
+    if (!fits || (!anyOrder && number <= last.verse)) return before;
+  }
+  return rest;
 };
 
 interface Match {
@@ -322,6 +357,35 @@ const relativeKind = (kind: Match['kind'], groups: ReadonlyMap<string, string>):
   kind === 'bare' ||
   (kind === 'chapter' && !groups.has('name'));
 
+/** The chapter a match prints, in Arabic or Roman; 1 when it prints none. */
+const chapterOf = (groups: RegExpMatchArray['groups']): number =>
+  Option.match(Option.fromUndefinedOr(groups?.['roman']), {
+    onNone: () => Number(groups?.['chapter'] ?? '1'),
+    onSome: romanValue,
+  });
+
+/** A match's named groups that took part, its `rest` cut to the numbers that are verses there
+ *  (`joinedRest`). */
+const groupsOf = (match: RegExpMatchArray, kind: Match['kind']): ReadonlyMap<string, string> => {
+  const printed = match.groups ?? {};
+  const book = Option.filter(
+    bookOf(Option.fromUndefinedOr(printed['ordinal']), printed['name'] ?? ''),
+    () => kind === 'absolute',
+  );
+  const rest = joinedRest(
+    book,
+    chapterOf(printed),
+    Number(printed['verse']),
+    printed['rest'] ?? '',
+    kind === 'verse',
+  );
+  return new Map(
+    Object.entries({ ...printed, rest }).flatMap(([key, value]) =>
+      Option.toArray(Option.map(Option.fromUndefinedOr(value), (found) => [key, found] as const)),
+    ),
+  );
+};
+
 const matchesIn = (text: string): readonly Match[] => {
   const found: Match[] = [];
   const add = (pattern: RegExp, kind: Match['kind'], keep = (_: RegExpMatchArray) => true) => {
@@ -343,14 +407,10 @@ const matchesIn = (text: string): readonly Match[] => {
       if (!keep(match)) continue;
       const start = match.index;
       const more = match.groups?.['more'] ?? '';
-      const printed = match[0].slice(0, match[0].length - more.length);
-      const groups = new Map(
-        Object.entries(match.groups ?? {}).flatMap(([key, value]) =>
-          Option.toArray(
-            Option.map(Option.fromUndefinedOr(value), (found) => [key, found] as const),
-          ),
-        ),
-      );
+      const groups = groupsOf(match, kind);
+      const cut = (match.groups?.['rest'] ?? '').length - (groups.get('rest') ?? '').length;
+      const printed = match[0].slice(0, match[0].length - more.length - cut);
+      pattern.lastIndex = start + match[0].length - cut;
       const relative = relativeKind(kind, groups);
       for (const listed of more.matchAll(/([ivxlc]+)\.?/g)) {
         const at = start + printed.length + listed.index;
@@ -427,10 +487,7 @@ const titleOf = (book: number, chapter: number, verse: number): string =>
 const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Option<Citation> => {
   const groups = match.groups;
   const firstVerse = Number(groups.get('verse'));
-  const rest = (groups.get('rest') ?? '').replace(
-    /([ivxlc]+)\.\s*(?=\d)/g,
-    (_, roman: string) => `${String(romanValue(roman))}:`,
-  );
+  const listed = groups.get('rest') ?? '';
   let book: Option.Option<number> = Option.none();
   let chapter = 0;
   if (match.kind === 'whole' || match.kind === 'chapterWhole' || match.kind === 'listChapter') {
@@ -495,19 +552,24 @@ const readMatch = (match: Match, place: Option.Option<CitationPlace>): Option.Op
     if (!inChapter(number, chapter, firstVerse)) return Option.none();
     const word = groups.get('word') ?? '';
     const converted = groups.has('roman');
-    let linked = match.printed;
+    const kept = joinedRest(book, chapter, firstVerse, listed, match.kind === 'verse');
+    const cut = listed.length - kept.length;
+    const rest = arabic(kept);
+    const printed = match.printed.slice(0, match.printed.length - cut);
+    const end = match.end - cut;
+    let linked = printed;
     let start = match.start;
     if (converted)
       linked = `${printedName(number)} ${String(chapter)}:${String(firstVerse)}${rest}`;
     else if (match.kind !== 'absolute') {
-      linked = match.printed.slice(match.printed.indexOf(word) + word.length).trimStart();
-      start = match.end - linked.length;
+      linked = printed.slice(printed.indexOf(word) + word.length).trimStart();
+      start = end - linked.length;
     }
     return Option.some({
       converted,
       start,
-      end: match.end,
-      printed: match.printed,
+      end,
+      printed,
       linked,
       title: titleOf(number, chapter, firstVerse),
       book: number,

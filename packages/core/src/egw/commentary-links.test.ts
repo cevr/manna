@@ -67,6 +67,47 @@ describe('a citation', () => {
     expect(labels(citedVerses('Genesis 39:9', 'ch. 39:9'))).toEqual(['1.39:9']);
   });
 
+  test.each([
+    ['Daniel 11:36', '36 and 37', ['27.11:36', '27.11:37']],
+    ['Daniel 11:36', 'verses 36 and 37', ['27.11:36', '27.11:37']],
+    ['Daniel 11:3', 'verses 3, 4 and 7', ['27.11:3', '27.11:4', '27.11:7']],
+    [
+      '2 Corinthians 3:13',
+      'verses 13, 14, and 15 and 16',
+      ['47.3:13', '47.3:14', '47.3:15', '47.3:16'],
+    ],
+    ['Daniel 8:13', 'Daniel 8:13 and 14', ['27.8:13', '27.8:14']],
+    ['Daniel 8:3', 'Dan. 8:3-5 and 9, 10', ['27.8:3', '27.8:4', '27.8:5', '27.8:9', '27.8:10']],
+    ['Jude 1:11', 'Jude 11-13', ['65.1:11', '65.1:12', '65.1:13']],
+    ['Jude 1:1', 'Jude 1-3', ['65.1:1', '65.1:2', '65.1:3']],
+    ['Jude 1:14', 'Jude 14 and 15', ['65.1:14', '65.1:15']],
+    ['Jude 1:1', 'Jude 1, 2', ['65.1:1', '65.1:2']],
+    ['Obadiah 1:3', 'Obad. 3-5', ['31.1:3', '31.1:4', '31.1:5']],
+    ['Philemon 1:10', 'Philem. 10–12', ['57.1:10', '57.1:11', '57.1:12']],
+    ['2 John 1:9', '2 Jno. 9-11', ['63.1:9', '63.1:10', '63.1:11']],
+    ['3 John 1:5', 'III John 5-7', ['64.1:5', '64.1:6', '64.1:7']],
+    ['Obadiah 1:3', 'Obadiah 3; Jude 6-8', ['31.1:3', '65.1:6', '65.1:7', '65.1:8']],
+    ['Jude 1:11', 'Jude 1:11-13', ['65.1:11', '65.1:12', '65.1:13']],
+  ])('titled %p, printed %p, names every verse', (title, printed, named) => {
+    expect(labels(citedVerses(title, printed))).toEqual(named);
+  });
+
+  test.each([
+    ['Daniel 11:36', 'Daniel 11:36 and 2 Peter 1:4', ['27.11:36', '61.1:4']],
+    ['Jude 1:14', 'Jude 14 and 40', ['65.1:14']],
+    ['Jude 1:20', 'Jude 20-40', ['65.1:20', '65.1:21', '65.1:22', '65.1:23', '65.1:24', '65.1:25']],
+    ['Daniel 8:13', 'Daniel 8:13 and 200', ['27.8:13']],
+    ['Daniel 8:13', 'Daniel 8:13 and page 14', ['27.8:13']],
+    ['Jude 1:1', 'Jude 1', ['65.1:*']],
+    ['John 3:1', 'John 3', ['43.3:*']],
+    ['Daniel 2:1', 'Daniel 2 and 7', ['27.2:1']],
+    ['Isaiah 9:1', 'versus 1 and 2 of chapter 9', ['23.9:1', '23.9:2']],
+    ['Daniel 2:1', 'Daniel 2 and 7, and 8 and 11', ['27.2:1']],
+    ['Daniel 5:1', "chap's 5 and 8", ['27.5:1']],
+  ])('titled %p, printed %p, names no verse more', (title, printed, named) => {
+    expect(labels(citedVerses(title, printed))).toEqual(named);
+  });
+
   test('a chapter heading names the whole chapter', () => {
     expect(labels(citedVerses('Genesis 2:1', 'Chapter 2'))).toEqual(['1.2:*']);
   });
