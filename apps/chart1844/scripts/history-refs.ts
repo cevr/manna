@@ -159,22 +159,22 @@ const passages = (directory: string) =>
     for (const address of [...spans.keys()].sort()) {
       const kept = keptAs(directory, address);
       const text = yield* fs.readFileString(kept).pipe(Effect.when(fs.exists(kept)));
-      const before = heldBy.get(address) ?? [];
-      const stood = (spans.get(address) ?? []).flatMap(({ words }) =>
-        Option.match(
-          Option.match(text, {
-            onNone: () => Arr.findFirst(before, (passage) => passage.includes(words)),
-            onSome: (page) => passageOf(textOf(page), words),
-          }),
-          {
-            onNone: () => {
-              lost.push(`${address}: ${words}`);
-              return [];
-            },
-            onSome: (passage) => [passage],
-          },
-        ),
-      );
+      const wanted = (spans.get(address) ?? []).map(({ words }) => words);
+      const passagesIn = Option.match(text, {
+        onNone: () => {
+          const before = heldBy.get(address) ?? [];
+          return (words: string) => before.filter((passage) => passage.includes(words));
+        },
+        onSome: (page) => {
+          const lines = textOf(page);
+          return (words: string) => Option.toArray(passageOf(lines, words));
+        },
+      });
+      const stood = wanted.flatMap((words) => {
+        const each = passagesIn(words);
+        if (each.length === 0) lost.push(`${address}: ${words}`);
+        return each;
+      });
       found.push([address, [...new Set(stood)].sort()]);
     }
     yield* fs.writeFileString(
