@@ -276,8 +276,8 @@ and keeps nothing. Say it reads no word aloud.
   `src/app/`, its live layers (One, React Native, the Swift packages) and
   makes its atoms (`appAtoms`). No shared module reaches one of those
   through its imports (`scripts/split.test.ts`). The runtime holds one
-  Dictation over the source this build hears, Say it over it, `liveHaptics` (One's soft impact), the
-  garden (below), which takes Say it's recalls over the app's store and
+  Dictation over the source this build hears, Say it over it,
+  `liveHaptics` (One's soft impact), the garden (below), which takes Say it's recalls over the app's store and
   sounds the growth chime, and the voice over `voiceSource`, its choice in
   the same store (`appLayer`'s parts: `source`, `haptics`, `store`,
   `chime`, `voice`, and `pieces`, the verses the app holds text for, each
@@ -295,10 +295,10 @@ and keeps nothing. Say it reads no word aloud.
   the garden is unread). `sayAs(how)` recites the passage, as the first
   minute does.
 - The source (`heardSource`, `src/app/heard.ts`): `sourceKind({ dev,
-  simulator })` (`src/sayit/source.ts`) answers the module's replay of the probe's plan only when `dev`
-  (`__DEV__`, nothing else) and the simulator (One's device info, behind
-  the `Device` service, `src/app/device.ts`; a read that fails or takes over
-  2 s counts as a device) are both true, so a
+  simulator })` (`src/sayit/source.ts`) answers the module's replay of the
+  probe's plan only when `dev` (`__DEV__`, nothing else) and the simulator
+  (One's device info, behind the `Device` service, `src/app/device.ts`; a
+  read that fails or takes over 2 s counts as a device) are both true, so a
   release build and a development build on a phone hear the microphone.
 - `src/sayit/screen.ts` reads what Today draws from Say it's view, and
   `wordOf` how each word shows (its ink, whether it is hidden, its name);
@@ -3518,7 +3518,9 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     one to find in the tree: neither `id=<id>` nor a numbered one of a
     family such as `break-8`, nor a clause asking for a hidden family's
     ids, nodes or elements or reading them unless it says they are hidden;
-    a row reads lines from the words' frames) and
+    a row reads lines from the words' frames),
+    `scripts/split.test.ts` (no module both trees import reaches One, a React
+    Native package or a Swift file through its imports) and
     `scripts/seed-search.test.ts` (the seed search's pure parts: the seed
     parameter found by name, the pin, the part's files, the search over a
     fake runner and the decision of which call to pin). It leaves `scripts/icon.test.ts` to `test:icon`,

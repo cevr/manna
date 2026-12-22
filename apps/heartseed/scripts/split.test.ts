@@ -20,13 +20,39 @@ import { parseSync, Visitor } from 'oxc-parser';
 
 const APP = join(import.meta.dir, '..');
 
-/** The modules both trees import: all of `src/app/`, and the look's pure parts. */
+/** The modules both trees import: all of `src/app/`, the look's pure parts, and each module the One 3 ledger's rows call shared logic (O1 to O7, O9). */
 const SHARED: ReadonlyArray<string> = [
   ...readdirSync(join(APP, 'src/app')).map((name) => `src/app/${name}`),
+  'src/dictation/attempt.ts',
+  'src/display.ts',
   'src/field/removal.ts',
+  'src/first/verse.ts',
+  'src/fsrs.ts',
+  'src/garden.ts',
+  'src/handbook.ts',
   'src/home.ts',
   'src/home/drawn.ts',
+  'src/home/start.ts',
+  'src/lists.ts',
   'src/look/scheme.ts',
+  'src/matcher.ts',
+  'src/matcher/align.ts',
+  'src/matcher/hearings.ts',
+  'src/matcher/numbers.ts',
+  'src/matcher/words.ts',
+  'src/natural/fall.ts',
+  'src/natural/lexicon.ts',
+  'src/natural/module.ts',
+  'src/natural/plan.ts',
+  'src/natural/state.ts',
+  'src/passage.ts',
+  'src/phrase.ts',
+  'src/promises.ts',
+  'src/promises/taught.ts',
+  'src/sayit.ts',
+  'src/session.ts',
+  'src/session/run.ts',
+  'src/voice/reading.ts',
 ];
 
 const PLATFORMS = ['', '.ios', '.native', '.android', '.web'];
