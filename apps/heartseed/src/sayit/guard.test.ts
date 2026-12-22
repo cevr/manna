@@ -11,8 +11,8 @@
  *   itself (`src/sayit/source.ts`) reads neither `__DEV__` nor the
  *   environment, and the probe's plan reaches no screen but through it.
  * - The app builds one Dictation: only `src/app/services.ts`, which
- *   `src/app.ts` alone builds, (and the development probe) build the service, and Today reaches it only through
- *   `src/app.ts`.
+ *   `src/app.ts` alone calls, and the development probe build the service,
+ *   and Today reaches it only through `src/app.ts`.
  * - Say it reads no word aloud: Say it names no voice, and Today and Say it
  *   name no speech synthesis or announcement. Today holds Listen alone
  *   (`voiceView`, `listenTo` and `readingAloud` from `src/app.ts`) and
