@@ -20,10 +20,18 @@ import {
   yearProblems,
 } from './check.ts';
 import { printed } from './print.ts';
+import { readings } from './readings.ts';
+import { replyProblems } from './replies.ts';
 import { rules } from './rules.ts';
 import { statedProblems } from './stated.ts';
 import { spoken } from './cited.ts';
-import { claimVoiceProblems, differenceWitnesses, speakerProblems, twoMouths } from './speakers.ts';
+import {
+  claimVoiceProblems,
+  differenceWitnesses,
+  readingProblems,
+  speakerProblems,
+  twoMouths,
+} from './speakers.ts';
 import { claims, differences, eclipses, moons, observations, regnals, years } from './index.ts';
 import {
   Claim,
@@ -34,6 +42,7 @@ import {
   type Lunation,
   MoonYear,
   Observation,
+  Reading,
   Regnal,
   Rule,
 } from './schema.ts';
@@ -80,6 +89,7 @@ describe('the witness of the sky', () => {
       Schema.decodeExit(Schema.Array(Regnal), strict)(regnals),
       Schema.decodeExit(Schema.Array(Difference), strict)(differences),
       Schema.decodeExit(Schema.Array(Rule), strict)(rules),
+      Schema.decodeExit(Schema.Array(Reading), strict)(readings),
       Schema.decodeExit(Schema.Array(Eclipse), strict)(eclipses),
       Schema.decodeExit(Schema.Array(MoonYear), strict)(years),
       Schema.decodeExit(Schema.Array(LoneMoon), strict)(moons),
@@ -92,7 +102,7 @@ describe('the witness of the sky', () => {
   });
 
   test('every quotation and verse is word for word in its source, and every authority a claim names is in a paragraph it quotes', () => {
-    const problems = [...claims, ...observations, ...regnals].flatMap((record) =>
+    const problems = [...claims, ...observations, ...regnals, ...rules].flatMap((record) =>
       citedProblems(sources, { scriptures: [], ...record }),
     );
     const answers = differences.flatMap((difference) =>
@@ -115,6 +125,10 @@ describe('the witness of the sky', () => {
       ...claims.flatMap(claimVoiceProblems),
       ...twoMouths(spoken.map(([, quote]) => quote)),
     ]).toEqual([]);
+  });
+
+  test('where the source marks no quotation, the speaker is the one read there, by words of the source that name him', () => {
+    expect(readingProblems(sources, spoken, readings)).toEqual([]);
   });
 
   test('a text a paper printed once and three writers reprint is one witness with three reprints', () => {
@@ -309,6 +323,10 @@ describe('the witness of the sky', () => {
 
   test('a difference is recorded wherever a claim and the computed tables disagree, and nowhere else', () => {
     expect(differenceProblems(claims, differences)).toEqual([]);
+  });
+
+  test('every claim that answers a difference is among its answers, and every answer is the words of such a claim', () => {
+    expect(replyProblems(claims, differences)).toEqual([]);
   });
 
   test('every name and number our sentences give is in the words, verses, references or computed figures of the record', () => {

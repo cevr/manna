@@ -20,6 +20,7 @@ import {
   years,
 } from '../src/data/sky/index.ts';
 import { printed } from '../src/data/sky/print.ts';
+import { readings } from '../src/data/sky/readings.ts';
 import { rules } from '../src/data/sky/rules.ts';
 import type {
   Claim,
@@ -178,6 +179,20 @@ const page = [
     claimWitnesses(claims)
       .toSorted((a, b) => b.claims.length - a.claims.length)
       .map((each) => [each.by, String(each.claims.length), each.reprinters.join('; ')]),
+  ),
+  '',
+  '## The speakers read, where the source has no mark of quotation',
+  '',
+  'A quotation another writer prints is known by the marks of quotation in the source. These paragraphs keep none: who speaks in them is read from the words given here.',
+  '',
+  table(
+    ['Paragraphs', 'Said by', 'Named in', 'By the words'],
+    readings.map((each) => [
+      `${each.refs.join('; ')}${having(Option.fromUndefinedOr(each.says), () => ' (in part)')}`,
+      each.by,
+      each.names.ref,
+      `“${each.names.text}”`,
+    ]),
   ),
   '',
   '## The claims, by the date they bear on',

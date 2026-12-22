@@ -664,7 +664,10 @@ export const claims: ReadonlyArray<Claim> = [
       ),
     ],
     observations: [],
-    asks: [{ _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'takes in', year: 457 }],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'takes in', year: 457 },
+      { _tag: 'JourneyIn', year: 457 },
+    ],
   },
   {
     id: 'snow-autumn-457',
@@ -1706,6 +1709,12 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['phlegon-sun', 'darkness-at-the-cross'],
     asks: [{ _tag: 'NoSolarEclipse', year: 33, total: true }],
+    replies: [
+      {
+        to: 'eclipses-of-33',
+        says: 'there could be no total eclipse of the sun at Jerusalem, in a natural way, in that year.',
+      },
+    ],
   },
   {
     id: 'signs-ferguson-april-3',
@@ -1754,9 +1763,23 @@ export const claims: ReadonlyArray<Claim> = [
         LITCH,
         'Christ was crucified the day before the Jewish Sabbath, (Mark 15:42,) that is, our Friday.',
       ),
+      cite(
+        'prex1',
+        'PREX1 140.1',
+        LITCH,
+        'that 1809 years had elapsed the 3rd of last April since Christ’s death.',
+      ),
     ],
     observations: [],
-    asks: [{ _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' }],
+    asks: [
+      {
+        _tag: 'FullMoonOn',
+        year: 33,
+        month: 'equinox',
+        weekday: 'Friday',
+        date: { month: 4, day: 3 },
+      },
+    ],
   },
   {
     id: 'signs-only-friday-1842',
@@ -1825,6 +1848,10 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [],
     unasked:
       'It gives the rule of the day, by which the tables name a full moon and a fourteenth, and no date.',
+    replies: [
+      { to: 'only-friday-by-the-full-moon', says: 'the Jews began their day at sundown.' },
+      { to: 'full-moon-of-30-thursday-or-friday', says: 'the Jews began their day at sundown.' },
+    ],
   },
   {
     id: 'herald-thursday-to-friday',
@@ -1925,6 +1952,12 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'FullMoonOn', year: 30, month: 'equinox', weekday: 'Thursday' },
       { _tag: 'FourteenthOn', year: 30, era: 'AD', month: 'barley', weekday: 'Friday' },
     ],
+    replies: [
+      {
+        to: 'only-friday-by-the-crescent',
+        says: 'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
+      },
+    ],
   },
   {
     id: 'signs-moon-within-a-day',
@@ -1950,6 +1983,24 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [],
     unasked:
       'It is a caution, and gives no date. The tables carry it as the doubt of each crescent.',
+    replies: [
+      {
+        to: 'passover-of-herods-death',
+        says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
+      },
+      {
+        to: 'friday-passover-of-31',
+        says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
+      },
+      {
+        to: 'caraite-passover-of-30',
+        says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
+      },
+      {
+        to: 'caraite-passover-of-33',
+        says: 'yet that might be one day earlier or one day later than the 14th from the day of its appearance.',
+      },
+    ],
   },
   {
     id: 'signs-barley-not-equinox',
@@ -2040,6 +2091,11 @@ export const claims: ReadonlyArray<Claim> = [
         HALES.signs,
         'If the year of the crucifixion was A. D. 31, as is most likely',
       ),
+      december5(
+        '136.8',
+        HALES.signs,
+        'This shows the uncertainty of the precise day of full moon.',
+      ),
     ],
     observations: ['moon-of-april-31'],
     asks: [
@@ -2052,6 +2108,20 @@ export const claims: ReadonlyArray<Claim> = [
         date: { month: 3, day: 27 },
       },
       { _tag: 'FullMoonOn', year: 31, month: 'equinox', weekday: 'Thursday' },
+    ],
+    replies: [
+      {
+        to: 'friday-passover-of-31',
+        says: 'there is sometimes a variation of a day or two in their computations of the days of the week',
+      },
+      {
+        to: 'full-moon-of-31-tuesday-or-thursday',
+        says: 'This shows the uncertainty of the precise day of full moon.',
+      },
+      {
+        to: 'full-moon-of-31-tuesday-or-thursday',
+        says: 'which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
+      },
     ],
   },
   {
@@ -2914,6 +2984,20 @@ export const claims: ReadonlyArray<Claim> = [
       },
       { _tag: 'FixedTenthOn', year: 1844, date: { month: 9, day: 23 } },
     ],
+    replies: [
+      {
+        to: 'tenth-day-of-1844-on-22-october',
+        says: 'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
+      },
+      {
+        to: 'first-day-of-the-seventh-month-of-1844',
+        says: 'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
+      },
+      {
+        to: 'tenth-day-of-1844-on-23-september',
+        says: 'According to the Rabbinical reckoning, it fell this year on the 23rd of our September;',
+      },
+    ],
   },
   {
     id: 'smith-seventh-month-1844',
@@ -3312,6 +3396,135 @@ export const claims: ReadonlyArray<Claim> = [
         says: 'November 13, 1833',
         why: 'A shower of meteors, which no table of the sun and the moon gives.',
       },
+    ],
+  },
+  {
+    id: 'herald-hales-458',
+    by: 'The Advent Herald, April 3, 1844',
+    topic: 'reign',
+    what: 'Hales begins the seventh year of Artaxerxes in B. C. 458, and not where Snow has it from him.',
+    fixes: 'B. C. 458, the beginning of the seventh year',
+    at: { year: 458, era: 'BC' },
+    bears: SEVENTH,
+    authorities: ['Hales'],
+    quotes: [
+      cite(
+        'herald-1844-spring',
+        herald('April 3,  1844', '69.3'),
+        'The Advent Herald, April 3, 1844',
+        'Dr.Hales begins this year B.C.458.',
+      ),
+      cite(
+        'herald-1844-spring',
+        herald('April 3,  1844', '69.3'),
+        SNOW_IN_HERALD,
+        'The seventh year of Artaxerxes, in which Ezra went up, began, according to Dr. Hales analysis of chronology, in 457, and ended 456.',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 }],
+  },
+  {
+    id: 'prideaux-not-exactly',
+    ...PRIDEAUX.calendar,
+    topic: 'calendar',
+    what: 'They took their months and years from the sight of the moon, and often varied from the astronomical truth.',
+    fixes: 'The day of a Jewish month within some days, and not exactly, in the Julian year',
+    bears: CROSS_31,
+    authorities: [],
+    quotes: [
+      december5(
+        '135.6',
+        PRIDEAUX.calendar,
+        'Since the Jewish calendar hath been fixed by Rabbi Hilled upon the certain foundations of astronomy, tables may indeed be made',
+      ),
+      december5(
+        '135.6',
+        PRIDEAUX.calendar,
+        'to what day in that calendar every day in the Julian year shall answer; but this cannot be done for the time before;',
+      ),
+      december5(
+        '135.6',
+        PRIDEAUX.calendar,
+        'they did not always do it exactly, but often varied from the astronomical truth therein.',
+      ),
+      december5(
+        '135.6',
+        PRIDEAUX.calendar,
+        'by the phasis and appearance of the moon, both for the beginning of their months and years',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It is a caution on every date counted from the moon, and gives none.',
+    replies: [
+      {
+        to: 'friday-passover-of-31',
+        says: 'they did not always do it exactly, but often varied from the astronomical truth therein.',
+      },
+    ],
+  },
+  {
+    id: 'hales-other-days',
+    ...HALES.smithOnPassion,
+    topic: 'passover',
+    what: 'Other writers have the same year for the passion, and other days: some the 10th of the calends of April, others the 13th.',
+    fixes: 'The 10th or the 13th of the calends of April',
+    bears: CROSS_31,
+    authorities: ['Eusebius', 'Epiphanius', 'Kepler', 'Bucher', 'Patinus', 'Petavius'],
+    quotes: [
+      cite(
+        'dar',
+        'DAR 204.2',
+        HALES.smithOnPassion,
+        'some reckoning it the 10th of the calends of April, others the 13th.',
+      ),
+      cite(
+        'dar',
+        'DAR 204.2',
+        HALES.smithOnPassion,
+        'and in this year, but on different days, concur Eusebius and Epiphanius, followed by Kepler, Bucher, Patinus, and Petavius',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It reports the days other writers give, and holds to none of them.',
+    replies: [
+      {
+        to: 'passion-on-25-march',
+        says: 'some reckoning it the 10th of the calends of April, others the 13th.',
+      },
+    ],
+  },
+  {
+    id: 'smith-old-and-new-style',
+    by: SMITH,
+    topic: 'calendar',
+    what: 'Old Style reckons by the Julian calendar and New Style by the Gregorian; the change dropped days of the month, and no day of the week.',
+    fixes: 'The week unbroken through the change of calendar',
+    bears: [landmark('decree-457')],
+    authorities: [],
+    quotes: [
+      cite('tbi', 'TBI 121.1', SMITH, 'Old Style follows the Julian manner of reckoning'),
+      cite(
+        'tbi',
+        'TBI 121.1',
+        SMITH,
+        'This is called the Gregorian calendar, and reckoning time by it is called New Style.',
+      ),
+      cite(
+        'tbi',
+        'TBI 121.1',
+        SMITH,
+        'this simply changed the day of the month but not the day of the week.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It gives the two calendars, and no date of the sky.',
+    replies: [
+      { to: 'equinox-of-457', says: 'This is called the Gregorian calendar' },
+      { to: 'equinox-of-457', says: 'Old Style follows the Julian manner of reckoning' },
     ],
   },
 ];

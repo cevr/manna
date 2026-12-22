@@ -49,6 +49,20 @@ export const Rule = Schema.Struct({
 });
 export type Rule = typeof Rule.Type;
 
+/**
+ * Who speaks in paragraphs that carry no mark of quotation, as we read their work: the paragraphs (`refs`), the writer,
+ * and the paragraph and words that name him. `says` holds the words that are his where the paragraph is not his alone;
+ * without it every word of the paragraphs is his.
+ */
+export const Reading = Schema.Struct({
+  work: Schema.String,
+  refs: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  by: Schema.String,
+  says: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+  names: Schema.Struct({ ref: Schema.String, text: Schema.String }),
+});
+export type Reading = typeof Reading.Type;
+
 /** A day by the page's calendar (Julian to 1582, Gregorian after), counted from midnight, with its day of the week. */
 export const Day = Schema.Struct({
   year: Schema.Int.check(Schema.isGreaterThan(0)),
@@ -264,12 +278,16 @@ export type Question = typeof Question.Type;
 /** Words of a claim that state a date the tables are not asked for, and why they are not. */
 export const Aside = Schema.Struct({ says: Schema.String, why: Schema.String });
 
+/** A claim's words as the answer to a recorded difference (`to`), for the words no question of the claim puts to the tables. */
+export const Reply = Schema.Struct({ to: Schema.String, says: Schema.String });
+
 /**
  * What a pioneer says of the sky as a witness to a date: who says it and who reprints him (`by`, `original` and
  * `quotedIn`, as its first quotation has them), one plain sentence of ours, his words, the date
  * or year he says it fixes, what of the page it bears on, the authorities he names, and the observations it appeals
  * to. `at` is the year of our era that date falls in, where it has one. `asks` puts it to the computed tables; `unasked` says why a claim gives them nothing to answer.
- * `asides` accounts for each date, weekday and year its quotations state that no question carries.
+ * `asides` accounts for each date, weekday and year its quotations state that no question carries, and `replies` names
+ * each difference its words answer where no question shows it.
  */
 export const Claim = Schema.Struct({
   id: Schema.String,
@@ -295,6 +313,7 @@ export const Claim = Schema.Struct({
   asks: Schema.Array(Question),
   unasked: Schema.optionalKey(Schema.String),
   asides: Schema.optionalKey(Schema.Array(Aside)),
+  replies: Schema.optionalKey(Schema.Array(Reply)),
 });
 export type Claim = typeof Claim.Type;
 

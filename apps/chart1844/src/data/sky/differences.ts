@@ -1,8 +1,21 @@
-import { herald, LITCH } from '../cite.ts';
+import { EGW, herald, LITCH } from '../cite.ts';
 import { BLISS } from '../lives/works.ts';
 import { almagest, ezraSeven, lunarCanon, phaseTable, solarCanon } from './references.ts';
 import type { Difference, Voice } from './schema.ts';
-import { cite, FERGUSON, HALES, LOUGHBOROUGH, PRIDEAUX, SHIELD, SMITH, WHITING } from './voices.ts';
+import {
+  ANDREWS,
+  cite,
+  FERGUSON,
+  HALES,
+  HERALD_1850,
+  LITCH_ON_DOWLING,
+  LOUGHBOROUGH,
+  PRIDEAUX,
+  S,
+  SHIELD,
+  SMITH,
+  WHITING,
+} from './voices.ts';
 
 const DECEMBER_5 = 'Signs of the Times, December 5, 1843';
 const december5 = (page: string, by: string | Voice, text: string) =>
@@ -102,6 +115,24 @@ export const differences: ReadonlyArray<Difference> = [
         'JUBST May 29,  1845, page 92.2',
         WHITING,
         'His seventh year would commence in B. C. 458, (not earlier than Ab, the fifth month,) and end B. C. 457.',
+      ),
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '148.14'),
+        'Signs of the Times, July 12, 1843',
+        'Ezra began to go up from Babylon on the first day of the first month, which would be in the Jewish year, B. C. 457.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.5',
+        S,
+        'that his seventh year commenced in the year B. C. 458, and embraced a part of the following year.',
+      ),
+      cite(
+        's23d',
+        'S23D 30.5',
+        HERALD_1850.andrewsOnObjector,
+        'that the seventh of Artaxerxes was in B.C. 457-8, that the birth of Christ was B.C. 4-5',
       ),
     ],
     references: [
@@ -232,6 +263,54 @@ export const differences: ReadonlyArray<Difference> = [
         BLISS,
         'Roger Bacon found, 178 by computation, that the Paschal full moon, A. D. 33, fell on Friday;',
       ),
+      cite(
+        'mwv1',
+        'MWV1 247.2',
+        FERGUSON,
+        'as we have shown that he was crucified on the day of a paschal full moon, and on a Friday',
+      ),
+      cite(
+        'signs-1843',
+        'HST April 5,  1843, page 34.1',
+        'Signs of the Times, April 5, 1843',
+        'According to Ferguson, by astronomical calculations, our Savior was crucified A. D. 33, which is 1810 years to April 3rd, 1843.',
+      ),
+      cite(
+        'prex1',
+        'PREX1 140.1',
+        LITCH,
+        'that 1809 years had elapsed the 3rd of last April since Christ’s death.',
+      ),
+      cite(
+        'signs-1842',
+        herald('August 17,  1842', '154.10'),
+        LITCH_ON_DOWLING,
+        'There are, however, but three or four years’ dispute about the time of Christ’s death, within which time there was but one paschal full moon on Friday.',
+      ),
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '149.1'),
+        'Signs of the Times, July 12, 1843',
+        'in A. D. 33, the first full moon after the vernal equinox came on Friday',
+      ),
+      cite(
+        'herald-1844-spring',
+        herald('March 20,  1844', '53.1'),
+        'The Advent Herald, March 20, 1844',
+        'In that year the first full moon after the vernal equinox fell on Friday on which day of the week our Lord was crucified;',
+      ),
+      cite(
+        'luj',
+        'LUJ 192.2',
+        HALES.smithOnBacon,
+        'finding by computation that the paschal full moon fell on Friday in the year 33, was led by that circumstance to suppose',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 93.3',
+        S,
+        'the Passover full moon occurred on Friday, in the year 33, and not for several years before or after.',
+      ),
     ],
     references: [
       lunarCanon('0001-0100')(
@@ -342,7 +421,15 @@ export const differences: ReadonlyArray<Difference> = [
     ],
     computed:
       'The fourteenth counted from the crescent is Saturday 2 May; the full moon fell on the 3rd.',
-    answers: [WITHIN_A_DAY],
+    answers: [
+      WITHIN_A_DAY,
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '149.5'),
+        'Signs of the Times, July 12, 1843',
+        'which would bring it that year, on Saturday.',
+      ),
+    ],
     references: [],
   },
   {
@@ -352,7 +439,14 @@ export const differences: ReadonlyArray<Difference> = [
     ],
     computed:
       'Counted from the crescent of the 18th of April the fourteenth begins at sunset on the 1st of May, and its daylight is Thursday 2 May.',
-    answers: [],
+    answers: [
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.5',
+        'The Advent Herald, September 25, 1844',
+        'May 2, Feast of unleavened bread, the week after.',
+      ),
+    ],
     references: [],
   },
   {
@@ -449,6 +543,12 @@ export const differences: ReadonlyArray<Difference> = [
         LITCH,
         'the moon, although it fulled the 18th, the day before the dark day',
       ),
+      cite(
+        'gc88',
+        'GC88 306.1',
+        EGW,
+        'That the darkness was not due to an eclipse is evident from the fact that the moon was then nearly full.',
+      ),
     ],
     references: [phaseTable('1701')('Full moon on 18 May 1780 at 11:03 Universal Time.')],
   },
@@ -493,6 +593,18 @@ export const differences: ReadonlyArray<Difference> = [
         'Signs of the Times, July 12, 1843',
         'Ezra began to go up from Babylon on the first day of the first month, which would be in the Jewish year, B. C. 457.',
       ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.5',
+        S,
+        'It follows, therefore, that Ezra left Babylon in the first month of B. C. 457',
+      ),
+      cite(
+        's23d',
+        'S23D 27.1',
+        ANDREWS,
+        'Sixty-nine of the 70 weeks from the decree in B.C. 457 ended in A.D. 27, when our Lord was baptized',
+      ),
     ],
     references: [
       ezraSeven(
@@ -523,7 +635,14 @@ export const differences: ReadonlyArray<Difference> = [
     ],
     computed:
       'Counted from the crescent the first day is Thursday 21 March, or a moon later Friday 19 April. The moon itself was new on 19 March, and the crescent of April was first to be seen on the evening of April 18, so the table takes the new moon in March and the crescent in April.',
-    answers: [],
+    answers: [
+      cite(
+        'herald-1844-spring',
+        herald('March 20,  1844', '52.17'),
+        'The Advent Herald, March 20, 1844',
+        'the Jewish year ends with the first new moon after the vernal equinox, which this year is March 21st.',
+      ),
+    ],
     references: [
       phaseTable('1801')(
         'New moons of 1844: 19 March at 00:17 and 17 April at 16:32 Universal Time.',

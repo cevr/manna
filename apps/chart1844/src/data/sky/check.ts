@@ -96,7 +96,13 @@ export const differenceProblems = (
 
 const DIGITS = 12;
 
-/** What is wrong with a dated observation: its Egyptian night not the night of its eclipse, or its digits or its sight unlike the computed and not said so. */
+/** The year of Nabonassar a reference prints, and the one a sentence of ours says the list prints. */
+const LISTED = /\byear (\d+) of Nabonassar\b/;
+const SAID = /\blist prints (\d+)\b/;
+const yearIn = (pattern: RegExp, texts: ReadonlyArray<string>) =>
+  texts.flatMap((text) => (pattern.exec(text) ?? []).slice(1).map(Number));
+
+/** What is wrong with a dated observation: its Egyptian night not the night of its eclipse, a year of Nabonassar its reference prints otherwise and it does not record as printed (or records and the reference or its own sentence does not give), or its digits or its sight unlike the computed and not said so. */
 export const nightProblems = (
   observation: Observation,
   eclipses: ReadonlyArray<Eclipse>,
@@ -110,8 +116,20 @@ export const nightProblems = (
   const evening = numberOf(at) - Number(at.time < '12:00');
   const covered = (eclipse.covered * DIGITS) / 100;
   const unlike = eclipse.sight.seen === 'none' || Math.abs(covered - (digits ?? covered)) >= 1;
+  const otherwise = yearIn(
+    LISTED,
+    observation.references.map((reference) => reference.note),
+  ).filter((year) => year !== egyptian.year);
+  const recorded = [egyptian.printed ?? []].flat();
   return [
-    ...unless(egyptian.printed !== egyptian.year, `${id}: its printed year is the computed one`),
+    ...unless(
+      otherwise.join() === recorded.join(),
+      `${id}: its reference prints year ${otherwise.join() || egyptian.year} of Nabonassar, recorded as printed: ${recorded.join() || 'none'}`,
+    ),
+    ...unless(
+      yearIn(SAID, [observation.dated]).join() === recorded.join(),
+      `${id}: its date says the list prints ${yearIn(SAID, [observation.dated]).join() || 'no other year'}, recorded as printed: ${recorded.join() || 'none'}`,
+    ),
     ...unless(night === evening, `${id}: its Egyptian night is not that of ${eclipse.id}`),
     ...unless(
       unlike === differs.length > 0,

@@ -3,7 +3,7 @@ import { Option, Schema } from 'effect';
 import type { Sources } from '../../corpus.ts';
 import { paragraphNamed, plain, quotedIn as printedIn, type Paragraph } from '../../sources.ts';
 import { unless } from '../lives/check.ts';
-import { type Claim, type Difference, type Quote, Voice } from './schema.ts';
+import { type Claim, type Difference, type Quote, type Reading, Voice } from './schema.ts';
 
 const paragraphOf = (sources: Sources, work: string, ref: string): Option.Option<Paragraph> =>
   paragraphNamed(sources.byWork.get(work) ?? [], ref);
@@ -24,7 +24,7 @@ const INTRODUCES = /:\s*[-—–]*$/;
 /**
  * Whether the source itself marks a quotation as another writer's: its words stand inside open quotation marks, or
  * the paragraph before it, where the sources hold it, ends by introducing it. The marks are the corpus' own; a
- * borrowing it does not mark is held by reading only.
+ * borrowing it does not mark is held by `readings.ts`.
  */
 export const markedAsQuoted = (sources: Sources, quote: Quote): boolean =>
   Option.exists(paragraphOf(sources, quote.work, quote.ref), (paragraph) => {
@@ -41,6 +41,8 @@ export const markedAsQuoted = (sources: Sources, quote: Quote): boolean =>
 const SMALL = new Set(['the', 'as', 'a', 'of', 'prints', 'name', 'signs']);
 const namesIn = (by: string) =>
   by.split(/[^\p{L}]+/u).filter((word) => word.length > 2 && !SMALL.has(word.toLowerCase()));
+const namedIn = (by: string, words: string) =>
+  namesIn(by).some((name) => words.toLowerCase().includes(name.toLowerCase()));
 
 /** What is wrong with a quotation's speaker: a mark of quotation in the source with no writer named behind it, or a reprint whose introduction is not in its paragraph or names someone else. */
 export const speakerProblems = (
@@ -58,8 +60,7 @@ export const speakerProblems = (
       `${label}: the source marks these words as quoted, and ${quote.by} is given as their speaker`,
     ),
     ...unless(
-      steps.length === 0 ||
-        namesIn(quote.by).some((name) => introduced.toLowerCase().includes(name.toLowerCase())),
+      steps.length === 0 || namedIn(quote.by, introduced),
       `${label}: "${nearest?.how}" does not name ${quote.by}`,
     ),
     ...steps.flatMap((step) =>
@@ -78,6 +79,53 @@ export const speakerProblems = (
     ),
   ];
 };
+
+const covers = (reading: Reading, quote: Quote): boolean =>
+  reading.work === quote.work &&
+  reading.refs.includes(quote.ref) &&
+  (reading.says ?? [quote.text]).some(
+    (says) => plain(quote.text).includes(plain(says)) || plain(says).includes(plain(quote.text)),
+  );
+
+/** What is wrong between the quotations and the readings of who speaks where the source has no mark: a reprinted quotation neither marked nor read, a quotation given to another than the writer read there or to him with no reprinter, or a reading of no quotation or whose words do not stand in their paragraph and name him. */
+export const readingProblems = (
+  sources: Sources,
+  said: ReadonlyArray<readonly [id: string, quote: Quote]>,
+  readings: ReadonlyArray<Reading>,
+): ReadonlyArray<string> => [
+  ...said
+    .filter(([, quote]) => quote.quotedIn && !markedAsQuoted(sources, quote))
+    .filter(([, quote]) => !readings.some((reading) => covers(reading, quote)))
+    .map(([id, quote]) => `${id} ${quote.ref}: neither marked as quoted nor read: ${quote.text}`),
+  ...readings.flatMap((reading) => {
+    const { by, names, refs, work } = reading;
+    const label = `${refs.join(', ')}, read as ${by}`;
+    const his = said.filter(([, quote]) => covers(reading, quote));
+    return [
+      ...his
+        .filter(([, quote]) => quote.by !== by)
+        .map(([id, quote]) => `${id} ${quote.ref}: said by ${quote.by}, and read as ${by}`),
+      ...his
+        .filter(([, quote]) => !quote.quotedIn)
+        .map(
+          ([id, quote]) => `${id} ${quote.ref}: ${by} speaks, and no one is named who prints him`,
+        ),
+      ...refs
+        .filter((ref) => !his.some(([, quote]) => quote.ref === ref))
+        .map((ref) => `${label}: no quotation of ${ref}`),
+      ...(reading.says ?? [])
+        .filter((says) => !said.some(([, quote]) => covers({ ...reading, says: [says] }, quote)))
+        .map((says) => `${label}: no quotation holds "${says}"`),
+      ...unless(
+        Option.exists(paragraphOf(sources, work, names.ref), (paragraph) =>
+          printedIn(paragraph.text, names.text),
+        ),
+        `${label}: "${names.text}" is not in ${names.ref}`,
+      ),
+      ...unless(namedIn(by, names.text), `${label}: "${names.text}" does not name him`),
+    ];
+  }),
+];
 
 const sameVoice = Schema.toEquivalence(Voice);
 
