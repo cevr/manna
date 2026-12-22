@@ -221,8 +221,8 @@
     "title": "The Judgment. Its Events and Their Order",
     "url": "https://egwwritings.org/read?panels=p1149",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 3
+    "retrieved": "2026-12-22",
+    "paragraphs": 4
   },
   {
     "file": "corpus/lifin.txt",
@@ -230,8 +230,8 @@
     "title": "Life Incidents",
     "url": "https://egwwritings.org/read?panels=p1462",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
   },
   {
     "file": "corpus/dar.txt",
@@ -239,8 +239,8 @@
     "title": "Daniel and The Revelation",
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 46
+    "retrieved": "2026-12-22",
+    "paragraphs": 50
   },
   {
     "file": "corpus/pff3.txt",
@@ -257,8 +257,8 @@
     "title": "The Great Controversy (1888 ed.)",
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 66
+    "retrieved": "2026-12-22",
+    "paragraphs": 69
   },
   {
     "file": "corpus/present-truth.txt",
@@ -266,8 +266,8 @@
     "title": "The Present Truth",
     "url": "https://egwwritings.org/read?panels=p517",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 2
+    "retrieved": "2026-12-22",
+    "paragraphs": 4
   },
   {
     "file": "corpus/review-egw.txt",
@@ -275,8 +275,8 @@
     "title": "The Review and Herald",
     "url": "https://egwwritings.org/read?panels=p821",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 1
+    "retrieved": "2026-12-22",
+    "paragraphs": 3
   },
   {
     "file": "corpus/ltms-1.txt",
@@ -302,8 +302,8 @@
     "title": "Early Writings",
     "url": "https://egwwritings.org/read?panels=p28",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-18",
-    "paragraphs": 8
+    "retrieved": "2026-12-22",
+    "paragraphs": 12
   },
   {
     "file": "corpus/review-1850.txt",
@@ -338,8 +338,8 @@
     "title": "The Story of Daniel the Prophet",
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 8
+    "retrieved": "2026-12-22",
+    "paragraphs": 9
   },
   {
     "file": "corpus/ssp.txt",
@@ -347,8 +347,8 @@
     "title": "The Story of the Seer of Patmos",
     "url": "https://egwwritings.org/read?panels=p1237",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 9
+    "retrieved": "2026-12-22",
+    "paragraphs": 16
   },
   {
     "file": "corpus/cis.txt",
@@ -411,6 +411,168 @@
     "url": "https://egwwritings.org/read?panels=p1691",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-18",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ptv.txt",
+    "work": "ptv",
+    "title": "The Parable of the Ten Virgins",
+    "url": "https://egwwritings.org/read?panels=p1325",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/qsm.txt",
+    "work": "qsm",
+    "title": "Questions on the Sealing Message",
+    "url": "https://egwwritings.org/read?panels=p1331",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1862.txt",
+    "work": "review-1862",
+    "title": "Advent Review, and Sabbath Herald, vol. 20",
+    "url": "https://egwwritings.org/read?panels=p1683",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1865.txt",
+    "work": "review-1865",
+    "title": "Advent Review, and Sabbath Herald, vol. 25",
+    "url": "https://egwwritings.org/read?panels=p1678",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/bible-echo-1898.txt",
+    "work": "bible-echo-1898",
+    "title": "The Bible Echo, vol. 13",
+    "url": "https://egwwritings.org/read?panels=p1092",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/aers.txt",
+    "work": "aers",
+    "title": "The Atonement",
+    "url": "https://egwwritings.org/read?panels=p1485",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/gcdb-1893.txt",
+    "work": "gcdb-1893",
+    "title": "General Conference Daily Bulletin, vol. 5 (1893)",
+    "url": "https://egwwritings.org/read?panels=p1002",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/testimonies-5.txt",
+    "work": "testimonies-5",
+    "title": "Testimonies for the Church, vol. 5",
+    "url": "https://egwwritings.org/read?panels=p113",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/testimonies-6.txt",
+    "work": "testimonies-6",
+    "title": "Testimonies for the Church, vol. 6",
+    "url": "https://egwwritings.org/read?panels=p118",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/signs-egw.txt",
+    "work": "signs-egw",
+    "title": "The Signs of the Times, articles by Ellen G. White",
+    "url": "https://egwwritings.org/read?panels=p820",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ltms-6.txt",
+    "work": "ltms-6",
+    "title": "Letters and Manuscripts — Volume 6 (1889-1890)",
+    "url": "https://egwwritings.org/read?panels=p14056",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 4
+  },
+  {
+    "file": "corpus/ltms-17.txt",
+    "work": "ltms-17",
+    "title": "Letters and Manuscripts — Volume 17 (1902)",
+    "url": "https://egwwritings.org/read?panels=p14067",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ltms-22.txt",
+    "work": "ltms-22",
+    "title": "Letters and Manuscripts — Volume 22 (1907)",
+    "url": "https://egwwritings.org/read?panels=p14072",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ttam.txt",
+    "work": "ttam",
+    "title": "The Third Angel's Message",
+    "url": "https://egwwritings.org/read?panels=p1564",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/gcb-1896.txt",
+    "work": "gcb-1896",
+    "title": "General Conference Bulletin, vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1673",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1900.txt",
+    "work": "review-1900",
+    "title": "The Advent Review and Sabbath Herald, vol. 77",
+    "url": "https://egwwritings.org/read?panels=p1065",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/sttd.txt",
+    "work": "sttd",
+    "title": "The Sanctuary and the Twenty-three Hundred Days of Daniel 8:14",
+    "url": "https://egwwritings.org/read?panels=p1408",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/rdac.txt",
+    "work": "rdac",
+    "title": "Refutation of the Doctrine Called The Age to Come",
+    "url": "https://egwwritings.org/read?panels=p1476",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
     "paragraphs": 1
   },
   {
