@@ -583,11 +583,11 @@ ce67c00f7374af85   "Malachi, the last prophet of the Old Testament, gives his me
 ce67c00f7374af85   "Malachi, the last prophet of the Old Testament, gives his message" on DAR 21.2 "the last of the Old-Testament prophets"
 6da04954eb21d523 event what, birth-of-christ: [The birth of Christ, A.M. 4157, by William Miller] Jesus is born at Bethlehem of Judaea.
 6da04954eb21d523   "Jesus is born at Bethlehem of Judaea" on Matthew 2:1 "Now when Jesus was born in Bethlehem of Judaea in the days of Herod the king"
-d0f879b324db6449 event reading, birth-of-christ 0: [years the birth of Christ stands before the Christian era: 0 on the axis, 5 by Sylvester Bliss] Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation; Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
-d0f879b324db6449   "Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation" on the axis, christ.at = 4157
-d0f879b324db6449   "Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation" on LTSGJ 25.1 "4157 years after the creation or fall of man"
-d0f879b324db6449   "Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C" on ASC 165.3 "according to Eusebius.”-Dr. Hales"
-d0f879b324db6449   "Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C" on ASC 165.3 "Four years before the Vulgar Era, or B. C. 5"
+2b0be1b69c89bbe2 event reading, birth-of-christ 0: [years the birth of Christ stands before the Christian era: 0 on the axis, 4 by Sylvester Bliss] Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation; Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
+2b0be1b69c89bbe2   "Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation" on the axis, christ.at = 4157
+2b0be1b69c89bbe2   "Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation" on LTSGJ 25.1 "4157 years after the creation or fall of man"
+2b0be1b69c89bbe2   "Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C" on ASC 165.3 "according to Eusebius.”-Dr. Hales"
+2b0be1b69c89bbe2   "Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C" on ASC 165.3 "Four years before the Vulgar Era, or B. C. 5"
 03aa52007863d944 event what, baptism: [The baptism of Jesus, A.M. 4184 27 AD, by Ellen G. White] Jesus comes from Galilee to John at the Jordan, is baptized and anointed by the Holy Spirit.
 03aa52007863d944   "Jesus comes from Galilee to John at the Jordan" on Matthew 3:13 "Then cometh Jesus from Galilee to Jordan unto John"
 03aa52007863d944   "is baptized and anointed by the Holy Spirit" on Matthew 3:16 "when he was baptized"
@@ -2094,14 +2094,14 @@ f60b5a0f00eb5204 event: id malachi | name Malachi | what Malachi, the last proph
 f60b5a0f00eb5204 event.at: am 3760 | year 397 | era BC
 f60b5a0f00eb5204 event.scriptures.0: ref Malachi 1:1 | text The burden of the word of the LORD to Israel by Malachi.
 f60b5a0f00eb5204 event.quotes.0: work dar | ref DAR 21.2 | by Uriah Smith | text and Malachi, the last of the Old-Testament prophets, who flourished a little season about B. C. 397.
-38a9e08546fc15ea birth-of-christ event
-38a9e08546fc15ea event: id birth-of-christ | name The birth of Christ | what Jesus is born at Bethlehem of Judaea. | by William Miller
-38a9e08546fc15ea event.at: am 4157
-38a9e08546fc15ea event.scriptures.0: ref Luke 2:7 | text And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger
-38a9e08546fc15ea event.scriptures.1: ref Matthew 2:1 | text Now when Jesus was born in Bethlehem of Judaea
-38a9e08546fc15ea event.quotes.0: work ltsgj | ref LTSGJ 25.1 | by William Miller | text makes the year of Christ's birth, according to our computation, 4157 years after the creation or fall of man
-38a9e08546fc15ea event.readings.0: figure years the birth of Christ stands before the Christian era | axis 0 | reads 5 | by Sylvester Bliss | note Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation; Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
-38a9e08546fc15ea event.readings.0.quotes.0: work asc | ref ASC 165.3 | by Sylvester Bliss | text Four years before the Vulgar Era, or B. C. 5.
+7211a5eed4259dad birth-of-christ event
+7211a5eed4259dad event: id birth-of-christ | name The birth of Christ | what Jesus is born at Bethlehem of Judaea. | by William Miller
+7211a5eed4259dad event.at: am 4157
+7211a5eed4259dad event.scriptures.0: ref Luke 2:7 | text And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger
+7211a5eed4259dad event.scriptures.1: ref Matthew 2:1 | text Now when Jesus was born in Bethlehem of Judaea
+7211a5eed4259dad event.quotes.0: work ltsgj | ref LTSGJ 25.1 | by William Miller | text makes the year of Christ's birth, according to our computation, 4157 years after the creation or fall of man
+7211a5eed4259dad event.readings.0: figure years the birth of Christ stands before the Christian era | axis 0 | reads 4 | by Sylvester Bliss | note Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation; Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.
+7211a5eed4259dad event.readings.0.quotes.0: work asc | ref ASC 165.3 | by Sylvester Bliss | text Four years before the Vulgar Era, or B. C. 5.
 f7c6175cdbcc2b8b baptism event
 f7c6175cdbcc2b8b event: id baptism | name The baptism of Jesus | what Jesus comes from Galilee to John at the Jordan, is baptized and anointed by the Holy Spirit. | by Ellen G. White
 f7c6175cdbcc2b8b event.at: am 4184 | year 27 | era AD

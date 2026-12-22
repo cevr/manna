@@ -140,7 +140,7 @@
     "temple-rebuilt event": "37fe572676e1b322",
     "decree-of-artaxerxes event": "f58e81e1ee7205a6",
     "malachi event": "f60b5a0f00eb5204",
-    "birth-of-christ event": "38a9e08546fc15ea",
+    "birth-of-christ event": "7211a5eed4259dad",
     "baptism event": "f7c6175cdbcc2b8b",
     "cross event": "f3c7d5e9314ae246",
     "pentecost event": "c0997e79f91ab0dc",
@@ -1491,7 +1491,7 @@
     {
       "kind": "event reading",
       "of": ["birth-of-christ 0"],
-      "beside": "years the birth of Christ stands before the Christian era: 0 on the axis, 5 by Sylvester Bliss",
+      "beside": "years the birth of Christ stands before the Christian era: 0 on the axis, 4 by Sylvester Bliss",
       "says": "Miller sets the birth of Christ at the start of the Christian era, 4157 years from creation; Bliss, following Eusebius and Hales, puts it four years before the common era, in 5 B.C.",
       "parts": [
         {
@@ -1517,7 +1517,7 @@
           ]
         }
       ],
-      "digest": "d0f879b324db6449"
+      "digest": "2b0be1b69c89bbe2"
     },
     {
       "kind": "event what",
