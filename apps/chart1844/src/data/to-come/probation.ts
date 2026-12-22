@@ -1,13 +1,85 @@
 import type { ToComeEvent } from '../../schema.ts';
-import { cite, EGW } from '../cite.ts';
-import { ANDREWS, HASKELL, SMITH } from './names.ts';
+import { cite, EGW, review } from '../cite.ts';
+import {
+  ANDREWS,
+  COMMITTEE,
+  HASKELL,
+  JAMES_WHITE,
+  JONES,
+  J_H_WAGGONER,
+  NICOLA,
+  SMITH,
+} from './names.ts';
+import { CONSTANTINOPLE, JERUSALEM, PALESTINE, UNITED_STATES } from './places.ts';
 
 /** The judgment that opened when the 2300 days ended, and runs until probation closes. */
 export const investigativeJudgment: ToComeEvent = {
   id: 'investigative-judgment',
   title: 'The investigative judgment in the most holy place',
   order: 1,
+  names: [
+    'the decision of the investigative judgment',
+    'the investigative judgment began',
+    'the only cases considered',
+    'The work of the investigative Judgment',
+    'the judgment must pass upon the righteous',
+    'The judgment work',
+    'the hour of his judgment',
+    'his intercession in the sanctuary above',
+    'His work in the sanctuary',
+  ],
+  lines: [
+    {
+      line: 'heaven',
+      note: 'Haskell: it began before the throne of God, in the most holy apartment.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 267.1',
+          HASKELL,
+          'At that time, Christ entered into the most holy apartment, where the investigative judgment began before the throne of God.',
+        ),
+      ],
+    },
+    {
+      line: 'church',
+      note: 'Ellen White: only the professed people of God are considered.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 480.1',
+          EGW,
+          'the only cases considered are those of the professed people of God.',
+        ),
+      ],
+    },
+  ],
   bearings: [
+    {
+      relation: 'before',
+      event: 'michael-stands-up',
+      by: ANDREWS,
+      note: 'Andrews: when the people of God have passed the investigative judgment, they are prepared for the standing up of Michael.',
+      quotes: [
+        cite(
+          'jeo',
+          'JEO 35.1',
+          ANDREWS,
+          'the people of God have thus passed the decision of the investigative judgment',
+        ),
+        cite(
+          'jeo',
+          'JEO 35.1',
+          ANDREWS,
+          'they are prepared for the standing up of Michael to deliver his people',
+        ),
+      ],
+      reading: {
+        first: 'the decision of the investigative judgment',
+        carries: 'they are prepared for',
+        second: 'the standing up of Michael',
+      },
+    },
     {
       relation: 'before',
       event: 'second-advent',
@@ -21,6 +93,11 @@ export const investigativeJudgment: ToComeEvent = {
           'The work of the investigative Judgment and the blotting out of sins is to be accomplished before the second advent of the Lord.',
         ),
       ],
+      reading: {
+        first: 'The work of the investigative Judgment',
+        carries: 'before',
+        second: 'the second advent of the Lord',
+      },
     },
     {
       relation: 'before',
@@ -35,6 +112,38 @@ export const investigativeJudgment: ToComeEvent = {
           'the judgment must pass upon the righteous before they can sit in judgment upon the wicked.',
         ),
       ],
+      reading: {
+        first: 'the judgment must pass upon the righteous',
+        carries: 'before',
+        second: 'sit in judgment upon the wicked',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: HASKELL,
+      note: 'Haskell: the judgment continues until the sealing angel reports his work accomplished; then probation is closed.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 267.1',
+          HASKELL,
+          'The judgment work continues until the sealing angel returns from the earth with the words that his work has been accomplished.',
+        ),
+        cite('ssp', 'SSP 267.2', HASKELL, 'Probation is closed.'),
+      ],
+      reading: {
+        first: 'The judgment work',
+        carries: 'continues until',
+        second: 'Probation is closed',
+      },
+    },
+    {
+      relation: 'order not stated',
+      event: 'shaking',
+      by: EGW,
+      note: 'Ellen White: we are now living in the great day of atonement. She does not name the shaking here, and no one passage was found that sets the two in order.',
+      quotes: [cite('gc88', 'GC88 490.1', EGW, 'We are now living in the great day of atonement.')],
     },
   ],
   scriptures: [
@@ -77,10 +186,22 @@ export const investigativeJudgment: ToComeEvent = {
       SMITH,
       'but no prophetic period should extend beyond this message; those that reach to the latest point would all close there.',
     ),
+    cite(
+      'ssp',
+      'SSP 267.1',
+      HASKELL,
+      'At that time, Christ entered into the most holy apartment, where the investigative judgment began before the throne of God.',
+    ),
+    cite(
+      'gc88',
+      'GC88 480.1',
+      EGW,
+      'the only cases considered are those of the professed people of God.',
+    ),
   ],
   growsFrom: ['twenty-three-hundred', '2300-snow', 'most-holy', 'first-angel', 'trumpet-7'],
   depth: {
-    line: 'At the end of the 2300 days Christ entered the most holy place, and the judgment of his people began; it is the one event to come already running.',
+    line: 'At the end of the 2300 days Christ entered the most holy place, and the judgment of his people began; it is running still.',
     paragraph:
       'The pioneers did not set a new date after 1844. They read the 2300 days as ending in the opening of a judgment in heaven: the books opened (Daniel 7:10), the sanctuary cleansed (Daniel 8:14), the hour of his judgment come (Revelation 14:7). Every other event in this order waits on its close.',
     argument: [
@@ -97,7 +218,40 @@ export const investigativeJudgment: ToComeEvent = {
 export const sealing: ToComeEvent = {
   id: 'sealing',
   title: 'The sealing of the servants of God',
-  order: 2,
+  order: 4,
+  names: [
+    'The sealing angel goes through Jerusalem',
+    'the seal of the living God',
+    'the sealing angel',
+    'they are sealed',
+    'The sealing, as described',
+    'the Lord’s own seal',
+    'the sealing work move on in earnest',
+    'follows the sealing work',
+    'place the seal of God on the foreheads',
+    'the seal of His law',
+    'sealed, and he himself in mercy holds the winds',
+    'God’s people are sealed',
+    'the sealing of God’s people is finished',
+    'the saints were numbered and sealed',
+    'the preaching of the sealing message',
+    'it is the sealing message',
+    'they are sealed with the seal',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Haskell: the sealing angel goes through the church.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 248.1',
+          HASKELL,
+          'The sealing angel goes through Jerusalem (the church) to place the seal of the living God on the foreheads of the faithful',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'before',
@@ -111,20 +265,501 @@ export const sealing: ToComeEvent = {
           EGW,
           'all who have proved themselves loyal to the divine precepts have received “the seal of the living God.”',
         ),
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'Then Jesus ceases his intercession in the sanctuary above.',
+        ),
       ],
+      reading: {
+        first: 'the seal of the living God',
+        carries: 'then',
+        second: 'Jesus ceases his intercession',
+      },
     },
     {
       relation: 'during',
       event: 'investigative-judgment',
       by: HASKELL,
-      note: 'Haskell: the sealing began soon after the first angel’s message and goes on while Christ ministers.',
+      note: 'Haskell: the judgment work continues until the sealing angel reports his work accomplished.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 267.1',
+          HASKELL,
+          'The judgment work continues until the sealing angel returns from the earth with the words that his work has been accomplished.',
+        ),
+      ],
+      reading: { first: 'the sealing angel', carries: 'until', second: 'The judgment work' },
+    },
+    {
+      relation: 'after',
+      event: 'image-to-the-beast',
+      by: EGW,
+      note: 'Ellen White, of the image to the beast she has just quoted from the prophecy: this is the test the people of God must have before they are sealed.',
+      quotes: [
+        cite(
+          'ltms-6',
+          '6LtMs, Lt 11, 1890, par. 11',
+          EGW,
+          'that they should make an image to the beast',
+        ),
+        cite(
+          'ltms-6',
+          '6LtMs, Lt 11, 1890, par. 12',
+          EGW,
+          'This is the test that the people of God must have before they are sealed.',
+        ),
+      ],
+      reading: {
+        first: 'make an image to the beast',
+        carries: 'before',
+        second: 'they are sealed',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'image-to-the-beast',
+      by: HASKELL,
+      note: 'Haskell: the sealing is going forward while the beast and his image are striving to gain the recognition of all.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 246.1',
+          HASKELL,
+          'The sealing, as described in the seventh chapter of Revelation, is going forward, while the beast and his image, the ruling powers of earth, are striving',
+        ),
+      ],
+      reading: {
+        first: 'The sealing, as described',
+        carries: 'while',
+        second: 'the beast and his image',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'sunday-law',
+      by: HASKELL,
+      note: 'Haskell: a counter sealing, the mark, goes on at the same time.',
       quotes: [
         cite(
           'ssp',
           'SSP 259.1',
           HASKELL,
-          'Shortly after the giving of the first angel’s message, the sealing work brought to view in chapter seven was begun.',
+          'enables angels to place the seal of God on the foreheads of those who obey the everlasting Gospel.',
         ),
+        cite('ssp', 'SSP 259.1', HASKELL, 'But a counter sealing goes on at the same time.'),
+      ],
+      reading: {
+        first: 'place the seal of God on the foreheads',
+        carries: 'at the same time',
+        second: 'a counter sealing',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'satan-personates-christ',
+      by: HASKELL,
+      note: 'Haskell: when Satan thus appears, the lives of those who have received the seal of his law will be demanded.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 242.1',
+          HASKELL,
+          'When Satan thus appears, he demands the life of all who have not the mark of the beast, and who refuse to worship his image.',
+        ),
+        cite(
+          'ssp',
+          'SSP 242.1',
+          HASKELL,
+          'those who have received His mark,-the seal of His law,-will be demanded.',
+        ),
+      ],
+      reading: {
+        first: 'the seal of His law',
+        carries: 'those who have received',
+        second: 'Satan thus appears',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'king-of-the-north',
+      by: HASKELL,
+      note: 'Haskell: while the sealing goes forward Turkey stands as a guidepost; when it leaves Europe, earth’s history will be short.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 248.1',
+          HASKELL,
+          'The sealing angel goes through Jerusalem (the church) to place the seal of the living God on the foreheads of the faithful',
+        ),
+        cite(
+          'sdp',
+          'SDP 248.1',
+          HASKELL,
+          'while this work goes forward, Turkey stands as a national guidepost to the world',
+        ),
+        cite('sdp', 'SDP 248.2', HASKELL, 'when that move is made, earth’s history will be short.'),
+      ],
+      reading: {
+        first: 'The sealing angel goes through Jerusalem',
+        carries: 'while this work goes forward',
+        second: 'that move is made',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'king-of-the-north',
+      by: NICOLA,
+      note: 'Nicola: only one thing prevents the Turk’s removal; God’s people are not yet sealed.',
+      quotes: [
+        cite(
+          'gcb-1896',
+          'GCB October 1,  1896, page 760.5',
+          NICOLA,
+          'he may “plant the tabernacles of his palace between the seas,”',
+        ),
+        cite(
+          'gcb-1896',
+          'GCB October 1,  1896, page 760.5',
+          NICOLA,
+          'Only one thing prevents it. God’s people are not yet',
+        ),
+        cite(
+          'gcb-1896',
+          'GCB October 1,  1896, page 760.5',
+          NICOLA,
+          'sealed, and he himself in mercy holds the winds of strife',
+        ),
+      ],
+      reading: {
+        first: 'sealed, and he himself in mercy holds the winds',
+        carries: 'Only one thing prevents it',
+        second: 'plant the tabernacles of his palace',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'shaking',
+      by: EGW,
+      note: 'Ellen White: as soon as God’s people are sealed and prepared for the shaking, it will come.',
+      quotes: [
+        cite(
+          'ltms-17',
+          '17LtMs, Ms 173, 1902, par. 25',
+          EGW,
+          'just as soon as God’s people are sealed and prepared for the shaking, it will come.',
+        ),
+      ],
+      reading: {
+        first: 'God’s people are sealed',
+        carries: 'just as soon as',
+        second: 'the shaking',
+      },
+    },
+    {
+      relation: 'order not stated',
+      event: 'shaking',
+      by: EGW,
+      note: 'Ellen White, in the next sentence, of the shaking: “Indeed, it has begun already”.',
+      quotes: [
+        cite('ltms-17', '17LtMs, Ms 173, 1902, par. 25', EGW, 'Indeed, it has begun already'),
+      ],
+    },
+    {
+      relation: 'after',
+      event: 'loud-cry',
+      by: EGW,
+      note: 'Ellen White: before the sealing of God’s people is finished, we shall have the outpouring of the Spirit of God.',
+      quotes: [
+        cite(
+          'ltms-22',
+          '22LtMs, Lt 30, 1907, par. 7',
+          EGW,
+          'Before the work is closed up and the sealing of God’s people is finished, we shall have the outpouring of the Spirit of God.',
+        ),
+      ],
+      reading: {
+        first: 'the outpouring of the Spirit of God',
+        carries: 'before',
+        second: 'the sealing of God’s people is finished',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'loud-cry',
+      by: EGW,
+      note: 'Ellen White, in the order of her narrative and with no word of order between the two: they had received the latter rain; then the angel reported that the saints were numbered and sealed.',
+      quotes: [
+        cite(
+          'ew',
+          'EW 279.1',
+          EGW,
+          'They had received the latter rain, or refreshing from the presence of the Lord, and the living testimony had been revived.',
+        ),
+        cite('ew', 'EW 279.2', EGW, 'the saints were numbered and sealed.'),
+      ],
+      reading: {
+        first: 'the latter rain',
+        carries: 'they had received',
+        second: 'the saints were numbered and sealed',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'loud-cry',
+      by: HASKELL,
+      note: 'Haskell: forty years from the preaching of the sealing message until the time of the loud cry.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 172.2',
+          HASKELL,
+          'it was forty years from the preaching of the sealing message until the time of the loud cry.',
+        ),
+      ],
+      reading: {
+        first: 'the preaching of the sealing message',
+        carries: 'until the time of',
+        second: 'the loud cry',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'loud-cry',
+      by: JAMES_WHITE,
+      note: 'James White: after the sealing message the next event, which immediately follows, is the day and night cry of the sealed ones. The loud cry he names is that of Revelation 14:14, 15.',
+      quotes: [
+        cite('ttam', 'TTAM 15.1', JAMES_WHITE, 'therefore, it is the sealing message.'),
+        cite(
+          'ttam',
+          'TTAM 15.1',
+          JAMES_WHITE,
+          'The next event in their history, which immediately follows, is the day and night cry of God’s elect or sealed ones',
+        ),
+        cite(
+          'ttam',
+          'TTAM 15.1',
+          JAMES_WHITE,
+          'represented by the loud cry of the fourth angel, [Revelation 14:14, 15,]',
+        ),
+      ],
+      reading: {
+        first: 'it is the sealing message',
+        carries: 'The next event in their history, which immediately follows',
+        second: 'the loud cry of the fourth angel',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: JAMES_WHITE,
+      note: 'James White, in the Review: when a time of comparative peace comes the sealing work will move on in earnest, and the message will swell into the loud cry. Three paragraphs earlier he gives Revelation 18:1-5 as the figure of the message’s future power.',
+      quotes: [
+        cite(
+          'review-1862',
+          review('September 9,  1862', '116.14'),
+          JAMES_WHITE,
+          'When a time of comparative peace shall come, then will the sealing work move on in earnest.',
+        ),
+        cite(
+          'review-1862',
+          review('September 9,  1862', '116.14'),
+          JAMES_WHITE,
+          'The message will forget its feebleness, and will swell into the loud cry.',
+        ),
+      ],
+      reading: {
+        first: 'the sealing work move on in earnest',
+        carries: 'when a time of comparative peace shall come',
+        second: 'swell into the loud cry',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: COMMITTEE,
+      note: 'The General Conference Committee, in a call to prayer signed “John Byington, James White, for J. N. Loughborough, Geo. W. Amadon”: after an earnest work in the church follows “the sealing work, or the loud cry of the third message”.',
+      quotes: [
+        cite(
+          'review-1865',
+          review('February 21,  1865', '100.26'),
+          COMMITTEE,
+          'then follows the sealing work, or the loud cry of the third message',
+        ),
+      ],
+      reading: {
+        first: 'follows the sealing work',
+        carries: ', or',
+        second: 'the loud cry of the third message',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: JONES,
+      note: 'Jones, on God’s people going up into the mount: their voice is lifted up in the loud cry, and then, too, the Lord’s own seal is affixed upon them.',
+      quotes: [
+        cite(
+          'bible-echo-1898',
+          'BEST March 7,  1898, page 73.7',
+          JONES,
+          'when the voice is lifted up with strength in the loud cry, it may be heard far, far away',
+        ),
+        cite(
+          'bible-echo-1898',
+          'BEST March 7,  1898, page 73.8',
+          JONES,
+          'Then, too, upon us, and because of His own completed work in us, there will be affixed the Lord’s own seal',
+        ),
+      ],
+      reading: {
+        first: 'the Lord’s own seal',
+        carries: 'Then, too',
+        second: 'lifted up with strength in the loud cry',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: J_H_WAGGONER,
+      note: 'J. H. Waggoner: the refreshing is given to the saints when they are sealed.',
+      quotes: [
+        cite(
+          'aers',
+          'AERS 226.1',
+          J_H_WAGGONER,
+          'refers specially to the blessing of the Spirit which will be given to the saints when they are sealed with the seal of the living God',
+        ),
+      ],
+      reading: {
+        first: 'the blessing of the Spirit',
+        carries: 'when',
+        second: 'they are sealed with the seal',
+      },
+    },
+  ],
+  differs: [
+    {
+      event: 'image-to-the-beast',
+      note: 'Ellen White has the test of the image come before they are sealed; Haskell has the sealing go forward while the beast and his image strive for the recognition of all.',
+      sides: [
+        {
+          relation: 'after',
+          quote: cite(
+            'ltms-6',
+            '6LtMs, Lt 11, 1890, par. 12',
+            EGW,
+            'This is the test that the people of God must have before they are sealed.',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'ssp',
+            'SSP 246.1',
+            HASKELL,
+            'The sealing, as described in the seventh chapter of Revelation, is going forward, while the beast and his image, the ruling powers of earth, are striving',
+          ),
+        },
+      ],
+    },
+    {
+      event: 'shaking',
+      note: 'Ellen White has God’s people sealed and prepared before the shaking comes, and in the next sentence says “it has begun already”.',
+      sides: [
+        {
+          relation: 'before',
+          quote: cite(
+            'ltms-17',
+            '17LtMs, Ms 173, 1902, par. 25',
+            EGW,
+            'just as soon as God’s people are sealed and prepared for the shaking, it will come.',
+          ),
+        },
+        {
+          relation: 'order not stated',
+          quote: cite(
+            'ltms-17',
+            '17LtMs, Ms 173, 1902, par. 25',
+            EGW,
+            'Indeed, it has begun already',
+          ),
+        },
+      ],
+    },
+    {
+      event: 'loud-cry',
+      note: 'Ellen White has the outpouring of the Spirit come before the sealing is finished; Haskell has the sealing message preached before the loud cry; James White has the loud cry of Revelation 14:14, 15 follow the sealing message immediately, and has the sealing work move on in earnest, and the message swell into the loud cry, when comparative peace comes; The General Conference Committee names “the sealing work, or the loud cry” together; Jones has the Lord’s own seal affixed “then, too”, when the voice is lifted up in the loud cry; Waggoner has the blessing of the Spirit given when they are sealed.',
+      sides: [
+        {
+          relation: 'after',
+          quote: cite(
+            'ltms-22',
+            '22LtMs, Lt 30, 1907, par. 7',
+            EGW,
+            'Before the work is closed up and the sealing of God’s people is finished, we shall have the outpouring of the Spirit of God.',
+          ),
+        },
+        {
+          relation: 'after',
+          quote: cite('ew', 'EW 279.2', EGW, 'the saints were numbered and sealed.'),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'sdp',
+            'SDP 172.2',
+            HASKELL,
+            'it was forty years from the preaching of the sealing message until the time of the loud cry.',
+          ),
+        },
+        {
+          relation: 'before',
+          quote: cite(
+            'ttam',
+            'TTAM 15.1',
+            JAMES_WHITE,
+            'represented by the loud cry of the fourth angel, [Revelation 14:14, 15,]',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'review-1862',
+            review('September 9,  1862', '116.14'),
+            JAMES_WHITE,
+            'The message will forget its feebleness, and will swell into the loud cry.',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'review-1865',
+            review('February 21,  1865', '100.26'),
+            COMMITTEE,
+            'then follows the sealing work, or the loud cry of the third message',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'bible-echo-1898',
+            'BEST March 7,  1898, page 73.8',
+            JONES,
+            'Then, too, upon us, and because of His own completed work in us, there will be affixed the Lord’s own seal',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'aers',
+            'AERS 226.1',
+            J_H_WAGGONER,
+            'refers specially to the blessing of the Spirit which will be given to the saints when they are sealed with the seal of the living God',
+          ),
+        },
       ],
     },
   ],
@@ -160,6 +795,18 @@ export const sealing: ToComeEvent = {
       HASKELL,
       'Turkey stands as a national guidepost to the world, that men may know what is going on in the sanctuary above.',
     ),
+    cite(
+      'present-truth',
+      'PT August 1,  1849, par. 6',
+      EGW,
+      'Satan is now using every device in this sealing time, to keep the minds of God’s people from the present, sealing truth',
+    ),
+    cite(
+      'ew',
+      'EW 67.1',
+      EGW,
+      'that they may be purified and fitted through suffering to receive the seal of the living God',
+    ),
   ],
   growsFrom: ['third-angel'],
   depth: {
@@ -170,6 +817,11 @@ export const sealing: ToComeEvent = {
       'Uriah Smith: the sealing angel leads a reform on the Sabbath of the fourth commandment (DAR 443.1).',
       'Haskell: the sealing of chapter seven began shortly after the first angel’s message (SSP 259.1), and Turkey stands as a guidepost to what goes on in the sanctuary meanwhile (SDP 248.1).',
       'Ellen White: the loyal have received “the seal of the living God” when the third angel’s message closes (GC88 613.2).',
+      'Ellen White: before the sealing is finished we shall have the outpouring of the Spirit of God (22LtMs, Lt 30, par. 7).',
+      'James White: the loud cry of Revelation 14:14, 15 follows the sealing message immediately (TTAM 15.1); Haskell has the sealing message preached forty years before the loud cry (SDP 172.2).',
+      'James White: when comparative peace comes “then will the sealing work move on in earnest”, and the message “will swell into the loud cry” (Review, vol. 20, page 116.14). The General Conference Committee: “then follows the sealing work, or the loud cry of the third message” (Review, vol. 25, page 100.26).',
+      'Jones: the voice is lifted up in the loud cry, and “then, too,” the Lord’s own seal is affixed (Bible Echo, vol. 13, pages 73.7 and 73.8).',
+      'Against the shaking and the latter rain her words, Haskell’s, James White’s, the General Conference Committee’s, Jones’s and J. H. Waggoner’s do not fall in one order: each stands under its place in the order.',
     ],
   },
 };
@@ -178,8 +830,100 @@ export const sealing: ToComeEvent = {
 export const imageToTheBeast: ToComeEvent = {
   id: 'image-to-the-beast',
   title: 'The image to the beast',
-  order: 3,
+  order: 2,
+  names: [
+    'the beast and his image',
+    'the formation of an image to the beast',
+    '“image of the beast” is to be formed',
+    'the image of the beast',
+    'make an image to the Beast',
+    'the image of the beast will be formed',
+    'worship his image',
+    'make an image to the beast',
+
+    'form an image to the beast',
+    'formed an image of the Roman hierarchy',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Ellen White: Protestant America will have formed an image of the Roman hierarchy.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 445.1',
+          EGW,
+          'then Protestant America will have formed an image of the Roman hierarchy',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Ellen White: the leading churches of the United States.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 445.1',
+          EGW,
+          'When the leading churches of the United States, uniting upon such points of doctrine as are held by them in common, shall influence the State to enforce their decrees',
+        ),
+      ],
+      at: UNITED_STATES,
+    },
+  ],
   bearings: [
+    {
+      relation: 'after',
+      event: 'loud-cry',
+      by: JAMES_WHITE,
+      note: 'James White, of the call of Revelation 18:4: when the people of God are called out, and have all left the nominal churches, then these are fit for the formation of an image. He does not say “loud cry” here.',
+      quotes: [
+        cite(
+          'lifin',
+          'LIFIN 244.1',
+          JAMES_WHITE,
+          'But many of the people of God are yet to be found in connection with these churches, and are yet to be called out.',
+        ),
+        cite(
+          'lifin',
+          'LIFIN 244.1',
+          JAMES_WHITE,
+          'And when this shall be accomplished, and the good have all left the nominal churches',
+        ),
+        cite(
+          'lifin',
+          'LIFIN 244.1',
+          JAMES_WHITE,
+          'then we shall have most fitting material for the formation of an image to the beast',
+        ),
+      ],
+      reading: {
+        first: 'are yet to be called out',
+        carries: 'when this shall be accomplished',
+        second: 'the formation of an image to the beast',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'loud-cry',
+      by: SMITH,
+      note: 'Smith: the churches by whom the image is to be formed raise the arm of oppression, and the saints are called out when they begin.',
+      quotes: [
+        cite('dar', 'DAR 673.2', SMITH, 'By these the “image of the beast” is to be formed.'),
+        cite(
+          'dar',
+          'DAR 673.2',
+          SMITH,
+          'the time for this message to be given, and for the saints to be called out, will be when she begins to raise against them the arm of oppression',
+        ),
+      ],
+      reading: {
+        first: '“image of the beast” is to be formed',
+        carries: 'will be when',
+        second: 'for the saints to be called out',
+      },
+    },
     {
       relation: 'before',
       event: 'sunday-law',
@@ -192,6 +936,124 @@ export const imageToTheBeast: ToComeEvent = {
           HASKELL,
           'The law which is passed compelling men to receive the mark of the beast, will give life to the image of the beast',
         ),
+      ],
+      reading: {
+        first: 'the image of the beast',
+        carries: 'will give life to',
+        second: 'The law which is passed',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'investigative-judgment',
+      by: JONES,
+      note: 'Jones: the people now living, called because the hour of his judgment is come, are they who will be called upon to make the image.',
+      quotes: [
+        cite(
+          'review-1900',
+          'ARSH October 9,  1900, page 649.5',
+          JONES,
+          'The people now living are they who will be called upon to make an image to the Beast',
+        ),
+        cite(
+          'review-1900',
+          'ARSH October 9,  1900, page 649.5',
+          JONES,
+          'because “the hour of his judgment is come.”',
+        ),
+      ],
+      reading: {
+        first: 'the hour of his judgment',
+        carries: 'will be called upon to',
+        second: 'make an image to the Beast',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'sunday-law',
+      by: EGW,
+      note: 'Ellen White: in the very act of enforcing a religious duty the churches would form the image.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 448.4',
+          EGW,
+          'But in the very act of enforcing a religious duty by secular power, the churches would themselves form an image to the beast',
+        ),
+      ],
+      reading: {
+        first: 'enforcing a religious duty by secular power',
+        carries: 'in the very act of',
+        second: 'form an image to the beast',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'close-of-probation',
+      by: EGW,
+      note: 'Ellen White: the image is formed before probation closes, the great test for the people of God.',
+      quotes: [
+        cite(
+          'ltms-6',
+          '6LtMs, Lt 11, 1890, par. 10',
+          EGW,
+          'the image of the beast will be formed before probation closes; for it is to be the great test for the people of God',
+        ),
+      ],
+      reading: {
+        first: 'the image of the beast will be formed',
+        carries: 'before',
+        second: 'probation closes',
+      },
+    },
+  ],
+  differs: [
+    {
+      event: 'loud-cry',
+      note: 'James White has the people of God called out, and then the image formed; Smith has them called out when the churches that form the image begin to oppress.',
+      sides: [
+        {
+          relation: 'after',
+          quote: cite(
+            'lifin',
+            'LIFIN 244.1',
+            JAMES_WHITE,
+            'then we shall have most fitting material for the formation of an image to the beast',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'dar',
+            'DAR 673.2',
+            SMITH,
+            'By these the “image of the beast” is to be formed.',
+          ),
+        },
+      ],
+    },
+    {
+      event: 'sunday-law',
+      note: 'Haskell has the law give life to an image already standing; Ellen White has the churches form the image in the very act of enforcing.',
+      sides: [
+        {
+          relation: 'before',
+          quote: cite(
+            'ssp',
+            'SSP 259.1',
+            HASKELL,
+            'The law which is passed compelling men to receive the mark of the beast, will give life to the image of the beast',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'gc88',
+            'GC88 448.4',
+            EGW,
+            'But in the very act of enforcing a religious duty by secular power, the churches would themselves form an image to the beast',
+          ),
+        },
       ],
     },
   ],
@@ -215,6 +1077,18 @@ export const imageToTheBeast: ToComeEvent = {
       HASKELL,
       'The church which does this, realizes its inability to reach the souls of men, and unites with the state and attempts to compel the conscience.',
     ),
+    cite(
+      'dar',
+      'DAR 641.3',
+      SMITH,
+      'the formation of the image and the enforcement of the worship are just in the future.',
+    ),
+    cite(
+      'gcdb-1893',
+      'GCB/GCDB 1893, page 87.5',
+      JONES,
+      'We have come to the image of the beast; that part is reached; that prophecy is fulfilled.',
+    ),
   ],
   growsFrom: ['two-horned-beast', 'image-of-papacy'],
   depth: {
@@ -233,7 +1107,57 @@ export const imageToTheBeast: ToComeEvent = {
 export const sundayLaw: ToComeEvent = {
   id: 'sunday-law',
   title: 'The Sunday law and the mark of the beast',
-  order: 4,
+  order: 3,
+  names: [
+    'enforce the Sunday law',
+    'The law which is passed',
+    'the final test',
+    'the mark of the beast',
+    'a counter sealing',
+    'enforce the observance of the Sunday',
+    'enforcing a religious duty by secular power',
+    'The mark of the beast',
+    'the decree shall go forth enforcing the counterfeit sabbath',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Ellen White: the rulers of our nation will enforce it by legislative enactments.',
+      quotes: [
+        cite(
+          'review-egw',
+          'RH December 18,  1888, Art. A, par. 6',
+          EGW,
+          'The rulers of our nation will, by legislative enactments, enforce the Sunday law, and thus God’s people be brought into great peril.',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Ellen White: the enforcement of Sunday-keeping in the United States.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 448.4',
+          EGW,
+          'the enforcement of Sunday-keeping in the United States would be an enforcement of the worship of the beast',
+        ),
+      ],
+      at: UNITED_STATES,
+    },
+    {
+      note: 'Ellen White: foreign nations will follow the United States.',
+      quotes: [
+        cite(
+          'testimonies-6',
+          '6T 395.1',
+          EGW,
+          'Foreign nations will follow the example of the United States.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -248,21 +1172,51 @@ export const sundayLaw: ToComeEvent = {
           'The law which is passed compelling men to receive the mark of the beast, will give life to the image of the beast',
         ),
       ],
+      reading: {
+        first: 'the image of the beast',
+        carries: 'will give life to',
+        second: 'The law which is passed',
+      },
     },
     {
       relation: 'before',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: enforced Sunday is the test of the mark; probation closes when “the final test has been brought upon the world.”',
+      note: 'Ellen White: the final test has been brought upon the world; then Jesus ceases his intercession.',
       quotes: [
+        cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
         cite(
           'gc88',
-          'GC88 449.1',
+          'GC88 613.2',
           EGW,
-          'But when Sunday observance shall be enforced by law, and the world shall be enlightened concerning the obligation of the true Sabbath',
+          'Then Jesus ceases his intercession in the sanctuary above.',
         ),
-        cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
       ],
+      reading: {
+        first: 'the final test',
+        carries: 'then',
+        second: 'Jesus ceases his intercession',
+      },
+    },
+    {
+      relation: 'during',
+      event: 'investigative-judgment',
+      by: EGW,
+      note: 'Ellen White: the final test is brought upon the world while his intercession in the sanctuary still goes on; then he ceases it.',
+      quotes: [
+        cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'Then Jesus ceases his intercession in the sanctuary above.',
+        ),
+      ],
+      reading: {
+        first: 'the final test',
+        carries: 'then Jesus ceases',
+        second: 'his intercession in the sanctuary above',
+      },
     },
   ],
   scriptures: [
@@ -301,6 +1255,24 @@ export const sundayLaw: ToComeEvent = {
       HASKELL,
       'The law which is passed compelling men to receive the mark of the beast, will give life to the image of the beast',
     ),
+    cite(
+      'review-egw',
+      'RH December 18,  1888, Art. A, par. 6',
+      EGW,
+      'The rulers of our nation will, by legislative enactments, enforce the Sunday law, and thus God’s people be brought into great peril.',
+    ),
+    cite(
+      'gc88',
+      'GC88 448.4',
+      EGW,
+      'the enforcement of Sunday-keeping in the United States would be an enforcement of the worship of the beast',
+    ),
+    cite(
+      'testimonies-6',
+      '6T 395.1',
+      EGW,
+      'Foreign nations will follow the example of the United States.',
+    ),
   ],
   growsFrom: ['two-horned-beast', 'image-of-papacy', 'third-angel'],
   depth: {
@@ -319,13 +1291,34 @@ export const sundayLaw: ToComeEvent = {
 export const shaking: ToComeEvent = {
   id: 'shaking',
   title: 'The shaking among God’s people',
-  order: 5,
+  order: 6,
+  names: [
+    'a shaking among God’s people',
+    'the shaking',
+    'shaken out and left by the way',
+    'and the shaking',
+    'the gold will be separated from the dross',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Ellen White: a shaking among God’s people.',
+      quotes: [
+        cite(
+          'ltms-6',
+          '6LtMs, Lt 15a, 1890, par. 17',
+          EGW,
+          'There is to be a shaking among God’s people',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'before',
       event: 'loud-cry',
       by: EGW,
-      note: 'Early Writings tells the shaking first, then the company, its numbers lessened, speaking with the power the angel names the loud cry.',
+      note: 'Ellen White, in the order of her narrative: some had been shaken out; then what made the great change was the latter rain, the loud cry.',
       quotes: [
         cite('ew', 'EW 271.1', EGW, 'Some had been shaken out and left by the way.'),
         cite(
@@ -335,6 +1328,46 @@ export const shaking: ToComeEvent = {
           '“It is the latter rain, the refreshing from the presence of the Lord, the loud cry of the third angel.”',
         ),
       ],
+      reading: {
+        first: 'shaken out and left by the way',
+        carries: 'some had been',
+        second: 'the latter rain',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'loud-cry',
+      by: JONES,
+      note: 'Jones, of the chapter in the Testimonies: the shaking prepares for the loud cry.',
+      quotes: [
+        cite(
+          'gcdb-1893',
+          'GCB/GCDB 1893, page 150.6',
+          JONES,
+          'It applies to the time of the shaking, and the shaking prepares for the loud cry.',
+        ),
+      ],
+      reading: { first: 'and the shaking', carries: 'prepares for', second: 'the loud cry' },
+    },
+    {
+      relation: 'at the same time',
+      event: 'sunday-law',
+      by: EGW,
+      note: 'Ellen White: when the mark of the beast is urged upon us, in this time the gold is separated from the dross in the church.',
+      quotes: [
+        cite('testimonies-5', '5T 81.1', EGW, 'The mark of the beast will be urged upon us.'),
+        cite(
+          'testimonies-5',
+          '5T 81.1',
+          EGW,
+          'In this time the gold will be separated from the dross in the church.',
+        ),
+      ],
+      reading: {
+        first: 'The mark of the beast',
+        carries: 'in this time',
+        second: 'the gold will be separated from the dross',
+      },
     },
   ],
   scriptures: [
@@ -348,16 +1381,30 @@ export const shaking: ToComeEvent = {
       'I asked the meaning of the shaking I had seen and was shown that it would be caused by the straight testimony',
     ),
     cite('ew', 'EW 271.1', EGW, 'Some had been shaken out and left by the way.'),
+    cite(
+      'ltms-6',
+      '6LtMs, Lt 15a, 1890, par. 17',
+      EGW,
+      'There is to be a shaking among God’s people',
+    ),
+    cite(
+      'present-truth',
+      'PT April 1,  1850, par. 9',
+      EGW,
+      'The mighty shaking has commenced, and will go on',
+    ),
+    cite('review-egw', 'RH June 18,  1901, par. 1', EGW, 'We are in the shaking time.'),
   ],
   growsFrom: ['third-angel'],
   depth: {
     line: 'The counsel of the True Witness to Laodicea shakes out those who will not bear it.',
     paragraph:
-      'Ellen White alone, of the sources here, describes it: a shaking caused by the straight testimony called forth by the counsel to the Laodiceans; some are shaken out and their places filled, and then comes the latter rain and the loud cry.',
+      'Of the sources here Ellen White describes it: a shaking caused by the straight testimony called forth by the counsel to the Laodiceans; some are shaken out and their places filled, and then comes the latter rain and the loud cry.',
     argument: [
       'Ellen White: the shaking would be caused by the straight testimony of the True Witness to the Laodiceans (EW 270.2).',
       'Some had been shaken out and left by the way (EW 271.1); then the loud cry of the third angel (EW 271.2).',
-      'Smith, Haskell and the others quoted here were not searched out on the shaking; the order rests on Early Writings.',
+      'In a manuscript she has God’s people sealed and prepared for the shaking before it comes, and says it has begun already (17LtMs, Ms 173).',
+      'Smith and Haskell were searched on the shaking and nothing was found; its place rests on Ellen White, and on A. T. Jones, who has it prepare for the loud cry (page 150.6).',
     ],
   },
 };
@@ -366,7 +1413,62 @@ export const shaking: ToComeEvent = {
 export const loudCry: ToComeEvent = {
   id: 'loud-cry',
   title: 'The latter rain and the loud cry',
-  order: 6,
+  order: 7,
+  names: [
+    'lifted up with strength in the loud cry',
+    'swell into the loud cry',
+    'the loud cry of the third message',
+    'are yet to be called out',
+    'for the saints to be called out',
+    'the warning will be given',
+    'the outpouring of the Spirit of God',
+    'the latter rain',
+    'the loud cry',
+    'the loud cry of the fourth angel',
+    'join the third angel',
+    'The Lord then comes particularly near to his people',
+    'the loud cry of “the third angel”',
+    'the blessing of the Spirit',
+  ],
+  lines: [
+    {
+      line: 'church',
+      note: 'Ellen White: they had received the latter rain.',
+      quotes: [
+        cite(
+          'ew',
+          'EW 279.1',
+          EGW,
+          'They had received the latter rain, or refreshing from the presence of the Lord, and the living testimony had been revived.',
+        ),
+      ],
+    },
+    {
+      line: 'world',
+      note: 'Ellen White: the warning is given all over the earth.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 612.1',
+          EGW,
+          'By thousands of voices, all over the earth, the warning will be given.',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Ellen White: all over the earth.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 612.1',
+          EGW,
+          'By thousands of voices, all over the earth, the warning will be given.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'before',
@@ -381,19 +1483,119 @@ export const loudCry: ToComeEvent = {
           'Before the close of probation, an angel is seen to come down from heaven, and join the third angel.',
         ),
       ],
+      reading: {
+        first: 'join the third angel',
+        carries: 'before',
+        second: 'the close of probation',
+      },
     },
     {
       relation: 'after',
       event: 'shaking',
       by: EGW,
-      note: 'Early Writings: after the shaking, the loud cry of the third angel.',
+      note: 'Ellen White, in the order of her narrative: some had been shaken out; then what made the great change was the latter rain, the loud cry.',
       quotes: [
+        cite('ew', 'EW 271.1', EGW, 'Some had been shaken out and left by the way.'),
         cite(
           'ew',
           'EW 271.2',
           EGW,
           '“It is the latter rain, the refreshing from the presence of the Lord, the loud cry of the third angel.”',
         ),
+      ],
+      reading: {
+        first: 'shaken out and left by the way',
+        carries: 'some had been',
+        second: 'the latter rain',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'sunday-law',
+      by: EGW,
+      note: 'Ellen White joins the decree for the counterfeit sabbath and the loud cry in one “when”.',
+      quotes: [
+        cite(
+          'signs-egw',
+          'ST November 8,  1899, par. 2',
+          EGW,
+          'when the decree shall go forth enforcing the counterfeit sabbath, and the loud cry of “the third angel” shall warn men against the worship of the beast and his image',
+        ),
+      ],
+      reading: {
+        first: 'the decree shall go forth enforcing the counterfeit sabbath',
+        carries: 'when',
+        second: 'the loud cry of “the third angel”',
+      },
+    },
+    {
+      relation: 'during',
+      event: 'investigative-judgment',
+      by: EGW,
+      note: 'Ellen White: the latter rain has been received and the third angel’s message is given while Jesus still intercedes; then he ceases.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'They have received “the latter rain,” “the refreshing from the presence of the Lord,” and they are prepared for the trying hour before them.',
+        ),
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'Then Jesus ceases his intercession in the sanctuary above.',
+        ),
+      ],
+      reading: {
+        first: 'the latter rain',
+        carries: 'then Jesus ceases',
+        second: 'his intercession in the sanctuary above',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'close-of-probation',
+      by: SMITH,
+      note: 'Smith: the Lord comes near with the refreshing just as his people pass the line of their probation.',
+      quotes: [
+        cite(
+          'ptv',
+          'PTV 18.4',
+          SMITH,
+          'The Lord then comes particularly near to his people, just as their sins are blotted out, and they pass the line of their probation.',
+        ),
+      ],
+      reading: {
+        first: 'The Lord then comes particularly near to his people',
+        carries: 'just as',
+        second: 'pass the line of their probation',
+      },
+    },
+  ],
+  differs: [
+    {
+      event: 'close-of-probation',
+      note: 'Haskell has the angel join the third angel before the close of probation; Smith has the refreshing come just as his people pass the line of their probation.',
+      sides: [
+        {
+          relation: 'before',
+          quote: cite(
+            'ssp',
+            'SSP 309.3',
+            HASKELL,
+            'Before the close of probation, an angel is seen to come down from heaven, and join the third angel.',
+          ),
+        },
+        {
+          relation: 'at the same time',
+          quote: cite(
+            'ptv',
+            'PTV 18.4',
+            SMITH,
+            'The Lord then comes particularly near to his people, just as their sins are blotted out, and they pass the line of their probation.',
+          ),
+        },
       ],
     },
   ],
@@ -433,6 +1635,24 @@ export const loudCry: ToComeEvent = {
       HASKELL,
       'Before the close of probation, an angel is seen to come down from heaven, and join the third angel.',
     ),
+    cite(
+      'ew',
+      'EW 279.1',
+      EGW,
+      'The power of God had rested upon His people; they had accomplished their work and were prepared for the trying hour before them.',
+    ),
+    cite(
+      'gcdb-1893',
+      'GCB/GCDB 1893, page 87.5',
+      JONES,
+      'Now we have come to the loud cry, haven’t we?',
+    ),
+    cite(
+      'ew',
+      'EW 279.1',
+      EGW,
+      'They had received the latter rain, or refreshing from the presence of the Lord, and the living testimony had been revived.',
+    ),
   ],
   growsFrom: ['second-angel', 'third-angel'],
   depth: {
@@ -451,7 +1671,52 @@ export const loudCry: ToComeEvent = {
 export const satanPersonatesChrist: ToComeEvent = {
   id: 'satan-personates-christ',
   title: 'Satan personates Christ',
-  order: 7,
+  order: 5,
+  names: [
+    'Satan himself will personate Christ',
+    'Satan will manifest himself among men',
+    'the great deceiver will make it appear that Christ has come',
+    'Satan thus appears',
+  ],
+  lines: [
+    {
+      line: 'satan',
+      note: 'Ellen White: the crowning act in the drama of deception is his own.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 624.1',
+          EGW,
+          'As the crowning act in the great drama of deception, Satan himself will personate Christ.',
+        ),
+      ],
+    },
+    {
+      line: 'world',
+      note: 'Ellen White: he manifests himself among men in different parts of the earth.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 624.1',
+          EGW,
+          'In different parts of the earth, Satan will manifest himself among men as a majestic being of dazzling brightness',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Ellen White: in different parts of the earth.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 624.1',
+          EGW,
+          'In different parts of the earth, Satan will manifest himself among men as a majestic being of dazzling brightness',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'order not stated',
@@ -471,15 +1736,79 @@ export const satanPersonatesChrist: ToComeEvent = {
       relation: 'before',
       event: 'second-advent',
       by: EGW,
-      note: 'He makes it appear that Christ has come, before Christ comes.',
+      note: 'Ellen White: while the church still looks to the Saviour’s advent, the great deceiver makes it appear that Christ has come.',
       quotes: [
         cite(
           'gc88',
           'GC88 624.1',
           EGW,
-          'As the crowning act in the great drama of deception, Satan himself will personate Christ.',
+          'The church has long professed to look to the Saviour’s advent as the consummation of her hopes.',
+        ),
+        cite(
+          'gc88',
+          'GC88 624.1',
+          EGW,
+          'Now the great deceiver will make it appear that Christ has come.',
         ),
       ],
+      reading: {
+        first: 'the great deceiver will make it appear that Christ has come',
+        carries: 'professed to look to',
+        second: 'the Saviour’s advent',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'sunday-law',
+      by: HASKELL,
+      note: 'Haskell: when he appears, the mark of the beast is already on men, and he demands the life of all who have it not.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 242.1',
+          HASKELL,
+          'When Satan thus appears, he demands the life of all who have not the mark of the beast, and who refuse to worship his image.',
+        ),
+      ],
+      reading: {
+        first: 'the mark of the beast',
+        carries: 'who have not',
+        second: 'Satan thus appears',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'image-to-the-beast',
+      by: HASKELL,
+      note: 'Haskell: when he appears, there are those who refuse to worship the image.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 242.1',
+          HASKELL,
+          'When Satan thus appears, he demands the life of all who have not the mark of the beast, and who refuse to worship his image.',
+        ),
+      ],
+      reading: {
+        first: 'worship his image',
+        carries: 'who refuse to',
+        second: 'Satan thus appears',
+      },
+    },
+    {
+      relation: 'at the same time',
+      event: 'death-decree',
+      by: HASKELL,
+      note: 'Haskell: when Satan thus appears, he demands the life of all who have not the mark.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 242.1',
+          HASKELL,
+          'When Satan thus appears, he demands the life of all who have not the mark of the beast, and who refuse to worship his image.',
+        ),
+      ],
+      reading: { first: 'Satan thus appears', carries: 'when', second: 'demands the life' },
     },
   ],
   scriptures: [
@@ -493,6 +1822,18 @@ export const satanPersonatesChrist: ToComeEvent = {
       EGW,
       'As the crowning act in the great drama of deception, Satan himself will personate Christ.',
     ),
+    cite(
+      'ssp',
+      'SSP 241.4',
+      HASKELL,
+      'and finally, at the very end of time, he appears in person claiming to be the Christ.',
+    ),
+    cite(
+      'gc88',
+      'GC88 624.1',
+      EGW,
+      'In different parts of the earth, Satan will manifest himself among men as a majestic being of dazzling brightness',
+    ),
   ],
   growsFrom: ['two-horned-beast'],
   depth: {
@@ -502,7 +1843,8 @@ export const satanPersonatesChrist: ToComeEvent = {
     argument: [
       'Ellen White: as the crowning act in the great drama of deception, Satan himself will personate Christ (GC88 624.1).',
       'Paul: his coming is “with all power and signs and lying wonders” (2 Thessalonians 2:9).',
-      'Smith and Haskell were not found on this event in the passages searched.',
+      'Haskell: at the very end of time he appears in person claiming to be the Christ (SSP 241.4), and demands the life of all who have not the mark of the beast (SSP 242.1).',
+      'Smith was not found on this event in the passages searched.',
     ],
   },
 };
@@ -512,6 +1854,71 @@ export const kingOfTheNorth: ToComeEvent = {
   id: 'king-of-the-north',
   title: 'The king of the north plants his palace in the glorious holy mountain',
   order: 8,
+  names: [
+    'the Turk, driven from Europe',
+    'that move is made',
+    'plant the tabernacles of his palace',
+    'the king of the north plants the tabernacles of his palace',
+    'the capital of Turkey is removed to Palestine',
+  ],
+  lines: [
+    {
+      line: 'world',
+      note: 'Smith: the Turk, driven from Europe, moves his seat of government.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 293.2',
+          SMITH,
+          'when the Turk, driven from Europe, shall hastily make Jerusalem his temporary seat of government.',
+        ),
+      ],
+    },
+  ],
+  places: [
+    {
+      note: 'Smith: the Turk makes Jerusalem his temporary seat of government.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 293.2',
+          SMITH,
+          'when the Turk, driven from Europe, shall hastily make Jerusalem his temporary seat of government.',
+        ),
+      ],
+      at: JERUSALEM,
+    },
+    {
+      note: 'Haskell: he will remove from Constantinople.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 247.3',
+          HASKELL,
+          'The time will come when he will remove from Constantinople, and take up his abode in Palestine',
+        ),
+      ],
+      at: CONSTANTINOPLE,
+    },
+    {
+      note: 'Haskell: in Palestine, between the Mediterranean and Red Seas.',
+      quotes: [
+        cite(
+          'sdp',
+          'SDP 247.3',
+          HASKELL,
+          'The time will come when he will remove from Constantinople, and take up his abode in Palestine',
+        ),
+        cite(
+          'sdp',
+          'SDP 247.3',
+          HASKELL,
+          'plant his tabernacle between the Mediterranean and Red Seas.',
+        ),
+      ],
+      at: PALESTINE,
+    },
+  ],
   bearings: [
     {
       relation: 'before',
@@ -525,7 +1932,18 @@ export const kingOfTheNorth: ToComeEvent = {
           SMITH,
           'When the king of the north plants the tabernacles of his palace between the seas in the glorious holy mountain',
         ),
+        cite(
+          'dar',
+          'DAR 296.2',
+          SMITH,
+          'then Michael, our Lord, stands up, or receives from his Father the kingdom, preparatory to his return to this earth.',
+        ),
       ],
+      reading: {
+        first: 'the king of the north plants the tabernacles of his palace',
+        carries: 'then',
+        second: 'Michael, our Lord, stands up',
+      },
     },
     {
       relation: 'before',
@@ -539,7 +1957,37 @@ export const kingOfTheNorth: ToComeEvent = {
           HASKELL,
           'No man knows when Turkey will take its departure from Europe, but when that move is made, earth’s history will be short.',
         ),
+        cite(
+          'sdp',
+          'SDP 248.2',
+          HASKELL,
+          'Then it will be said, “He that is unjust let him be unjust still',
+        ),
       ],
+      reading: {
+        first: 'that move is made',
+        carries: 'then',
+        second: 'He that is unjust let him be unjust still',
+      },
+    },
+    {
+      relation: 'during',
+      event: 'investigative-judgment',
+      by: HASKELL,
+      note: 'Haskell: when the capital is removed to Palestine, Christ is finishing his work in the sanctuary.',
+      quotes: [
+        cite(
+          'ssp',
+          'SSP 179.1',
+          HASKELL,
+          'when the capital of Turkey is removed to Palestine, then Christ, finishing His work in the sanctuary, throws His censer on the earth',
+        ),
+      ],
+      reading: {
+        first: 'the capital of Turkey is removed to Palestine',
+        carries: 'then Christ, finishing',
+        second: 'His work in the sanctuary',
+      },
     },
   ],
   scriptures: [
@@ -597,9 +2045,47 @@ export const closeOfProbation: ToComeEvent = {
   id: 'close-of-probation',
   title: 'The close of probation',
   order: 9,
+  names: [
+    'mercy no longer pleads',
+    'Probation is closed',
+    'probation closes',
+    'Jesus ceases his intercession',
+    'the close of probation',
+    'pass the line of their probation',
+    'He that is unjust let him be unjust still',
+    'Jesus’ work was done in the sanctuary',
+    'he leaves the sanctuary',
+    'the probation of the world is finished',
+  ],
+  lines: [
+    {
+      line: 'heaven',
+      note: 'Ellen White: Jesus ceases his intercession in the sanctuary above.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'Then Jesus ceases his intercession in the sanctuary above.',
+        ),
+      ],
+    },
+    {
+      line: 'world',
+      note: 'Ellen White: mercy no longer pleads for the guilty inhabitants of the earth.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'When the third angel’s message closes, mercy no longer pleads for the guilty inhabitants of the earth.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
-      relation: 'during',
+      relation: 'at the same time',
       event: 'michael-stands-up',
       by: SMITH,
       note: 'Smith: when Michael stands up, our Lord ceases his work as High Priest and the probation of the world is finished.',
@@ -608,23 +2094,40 @@ export const closeOfProbation: ToComeEvent = {
           'dar',
           'DAR 296.2',
           SMITH,
+          'then Michael, our Lord, stands up, or receives from his Father the kingdom, preparatory to his return to this earth.',
+        ),
+        cite('dar', 'DAR 296.2', SMITH, 'Or it might have been expressed in words like these'),
+        cite(
+          'dar',
+          'DAR 296.2',
+          SMITH,
           'Then our Lord ceases his work as our great High Priest, and the probation of the world is finished.',
         ),
       ],
+      reading: {
+        first: 'Michael, our Lord, stands up',
+        carries: 'Or it might have been expressed in words like these',
+        second: 'the probation of the world is finished',
+      },
     },
     {
       relation: 'before',
       event: 'seven-last-plagues',
       by: EGW,
-      note: 'Ellen White: when Christ ceases his intercession, the unmingled wrath is poured out.',
+      note: 'Ellen White: Jesus’ work is done in the sanctuary, and then come the plagues.',
       quotes: [
         cite(
-          'gc88',
-          'GC88 627.2',
+          'ew',
+          'EW 36.2',
           EGW,
-          'The plagues upon Egypt when God was about to deliver Israel, were similar in character to those more terrible and extensive judgments',
+          'the four angels would hold the four winds until Jesus’ work was done in the sanctuary, and then will come the seven last plagues.',
         ),
       ],
+      reading: {
+        first: 'Jesus’ work was done in the sanctuary',
+        carries: 'then',
+        second: 'the seven last plagues',
+      },
     },
   ],
   scriptures: [{ ref: 'Revelation 22:11', text: 'He that is unjust, let him be unjust still' }],
@@ -668,6 +2171,27 @@ export const michaelStandsUp: ToComeEvent = {
   id: 'michael-stands-up',
   title: 'Michael stands up',
   order: 10,
+  names: [
+    'the standing up of Michael',
+    'Michael, our Lord, stands up',
+    'he thus stands up',
+    'Michael stand up',
+    'His priestly robes are laid aside',
+  ],
+  lines: [
+    {
+      line: 'heaven',
+      note: 'Smith: Michael receives the kingdom from his Father.',
+      quotes: [
+        cite(
+          'dar',
+          'DAR 296.2',
+          SMITH,
+          'then Michael, our Lord, stands up, or receives from his Father the kingdom, preparatory to his return to this earth.',
+        ),
+      ],
+    },
+  ],
   bearings: [
     {
       relation: 'after',
@@ -681,7 +2205,18 @@ export const michaelStandsUp: ToComeEvent = {
           SMITH,
           'When the king of the north plants the tabernacles of his palace between the seas in the glorious holy mountain',
         ),
+        cite(
+          'dar',
+          'DAR 296.2',
+          SMITH,
+          'then Michael, our Lord, stands up, or receives from his Father the kingdom, preparatory to his return to this earth.',
+        ),
       ],
+      reading: {
+        first: 'the king of the north plants the tabernacles of his palace',
+        carries: 'then',
+        second: 'Michael, our Lord, stands up',
+      },
     },
     {
       relation: 'before',
@@ -693,9 +2228,110 @@ export const michaelStandsUp: ToComeEvent = {
           'dar',
           'DAR 296.1',
           SMITH,
-          'marking the introduction of this decisive period in human history, for some length of time before he returns personally to this earth.',
+          'he thus stands up, or takes the kingdom, marking the introduction of this decisive period in human history, for some length of time before he returns personally to this earth.',
         ),
       ],
+      reading: {
+        first: 'he thus stands up',
+        carries: 'before',
+        second: 'he returns personally to this earth',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'sealing',
+      by: EGW,
+      note: 'Ellen White opens with the standing up of Michael, and says of that time that the loyal have received the seal.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.1',
+          EGW,
+          '“At that time shall Michael stand up, the great prince which standeth for the children of thy people;',
+        ),
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'all who have proved themselves loyal to the divine precepts have received “the seal of the living God.”',
+        ),
+      ],
+      reading: {
+        first: 'the seal of the living God',
+        carries: 'have received',
+        second: 'Michael stand up',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'loud-cry',
+      by: EGW,
+      note: 'Ellen White opens with the standing up of Michael, and says of that time that God’s people have received the latter rain.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.1',
+          EGW,
+          '“At that time shall Michael stand up, the great prince which standeth for the children of thy people;',
+        ),
+        cite(
+          'gc88',
+          'GC88 613.2',
+          EGW,
+          'They have received “the latter rain,” “the refreshing from the presence of the Lord,” and they are prepared for the trying hour before them.',
+        ),
+      ],
+      reading: {
+        first: 'the latter rain',
+        carries: 'they have received',
+        second: 'Michael stand up',
+      },
+    },
+    {
+      relation: 'before',
+      event: 'time-of-trouble',
+      by: SMITH,
+      note: 'Smith: the priestly robes are laid aside, and the time of trouble follows.',
+      quotes: [
+        cite('dar', 'DAR 295.3', SMITH, 'His priestly robes are laid aside for royal vesture.'),
+        cite(
+          'dar',
+          'DAR 295.3',
+          SMITH,
+          'And from that time on, till the terrified nations behold the majestic form of their insulted King',
+        ),
+        cite(
+          'dar',
+          'DAR 295.3',
+          SMITH,
+          'by a time of trouble such as never was, a series of judgments unparalleled in the world’s history, culminating in the revelation of the Lord Jesus Christ from heaven',
+        ),
+      ],
+      reading: {
+        first: 'His priestly robes are laid aside',
+        carries: 'from that time on',
+        second: 'a time of trouble such as never was',
+      },
+    },
+    {
+      relation: 'after',
+      event: 'sunday-law',
+      by: EGW,
+      note: 'Ellen White opens with the standing up of Michael, and says of that time that the final test has been brought upon the world.',
+      quotes: [
+        cite(
+          'gc88',
+          'GC88 613.1',
+          EGW,
+          '“At that time shall Michael stand up, the great prince which standeth for the children of thy people;',
+        ),
+        cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
+      ],
+      reading: {
+        first: 'the final test',
+        carries: 'has been brought upon the world',
+        second: 'Michael stand up',
+      },
     },
   ],
   scriptures: [
