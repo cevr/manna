@@ -441,7 +441,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Charles V was Holy Roman emperor from 1519 to 1556 and inherited lands from Spain, the Netherlands and Austria to Naples and Spanish America. In 1521 he called Martin Luther to the Diet of Worms, and much of his reign went to wars with France. He conceded the Peace of Augsburg, which his brother Ferdinand signed for him in 1555, and by his abdications in 1556 divided his lands between the Spanish and Austrian Habsburgs.',
+      'Charles V was Holy Roman emperor from 1519 to 1556 and inherited lands from Spain, the Netherlands and Austria to Naples and Spanish America. In 1521 he called Martin Luther to the Diet of Worms, and much of his reign went to wars with France. He defended Vienna from the Turks, whose advance was halted there in 1529. He conceded the Peace of Augsburg, which his brother Ferdinand signed for him in 1555, and by his abdications in 1556 divided his lands between the Spanish and Austrian Habsburgs.',
     references: [
       {
         title: 'Charles V, Holy Roman Emperor',
@@ -517,7 +517,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Suleiman I, known as the Magnificent in the West and as the Lawgiver to his own subjects, was Ottoman sultan from 1520 to 1566. He took Belgrade in 1521 and Rhodes in 1522, broke the strength of Hungary at Mohács in 1526 and laid siege to Vienna in 1529, and made Barbarossa commander of his navy. The Ottomans also won most of Iraq from the Persians, with Baghdad. The time after his death is held by most scholars to have been one of crisis and adaptation rather than simple decline.',
+      'Suleiman I, known as the Magnificent in the West and as the Lawgiver to his own subjects, was Ottoman sultan from 1520 to 1566. He took Belgrade in 1521 and Rhodes in 1522, broke the strength of Hungary at Mohács in 1526 and laid siege to Vienna in 1529, and made Barbarossa commander of his navy. The Ottomans also won most of Iraq from the Persians, with Baghdad. The period after his death is held by most scholars to have been one of crisis and adaptation rather than simple decline.',
     references: [
       {
         title: 'Suleiman the Magnificent',
@@ -1448,7 +1448,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Edward VI succeeded his father Henry VIII on the throne of England on 28 January 1547, at the age of nine. The Book of Common Prayer came in 1549, and those who held to the old liturgy attacked it. Archbishop Thomas Cranmer had a strong influence on his Protestantism, and the Book of Common Prayer of 1552 was a decisive move toward Protestant uniformity. He died on 6 July 1553, aged 15, and had passed over his sisters in favor of Lady Jane Grey.',
+      'Edward VI succeeded his father Henry VIII on the throne of England on 28 January 1547, at the age of nine. The Book of Common Prayer came in 1549, and was attacked by those who held to the old liturgy. Archbishop Thomas Cranmer had a strong influence on his Protestantism, and the Book of Common Prayer of 1552 was a decisive move toward Protestant uniformity. He died on 6 July 1553, aged 15, and had passed over his sisters in favor of Lady Jane Grey.',
     references: [
       {
         title: 'Edward VI of England',
@@ -1704,7 +1704,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Moscow became the leading Russian principality in the fifteenth century under Ivan III; the tsardom lasted from 1547 to 1721, and in the seventeenth century it took Siberia and reached the Pacific. Peter the Great made it an empire and a great power in Europe, and Catherine waged war on the Ottoman empire for land near the Black Sea. In the war of 1828 to 1829 it posed as protector of the Greek Orthodox, and in the late 1870s it fought the Ottomans again in the Balkans. Many Russians wished to free the Christians of the Balkans from Ottoman rule.',
+      'Moscow became the leading Russian principality in the fifteenth century under Ivan III; the tsardom lasted from 1547 to 1721, and in the seventeenth century it took Siberia and reached the Pacific. Peter the Great made it an empire and a great power in Europe, and Catherine waged war on the Ottoman empire for land near the Black Sea. In the war of 1828 to 1829 it posed as protector of the Greek Orthodox, and in the late 1870s it fought the Ottomans again in the Balkans. In that last war its troops came near Constantinople within a year, and the Ottomans surrendered. Many Russians wished to free the Christians of the Balkans from Ottoman rule.',
     references: [
       {
         title: 'Russian Empire',
@@ -1763,7 +1763,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Marian martyrs, some fifty Protestants and religious reformers, were executed at Smithfield in the reign of Mary I, from 1553 to 1558. From 20 January 1555 the law of England let those found guilty of heresy against the Roman Catholic faith be punished. In the five years of her reign at least 280 people were burned. Protestants were also put to death in England under Henry VIII, and in smaller numbers under Edward VI, Elizabeth I and James I. The list of those who suffered is drawn from Foxe's Book of Martyrs. It was first published in 1563.",
+      "The Marian martyrs, some fifty Protestants and religious reformers, were executed at Smithfield in the reign of Mary I, from 1553 to 1558. From 20 January 1555 the law of England let those found guilty of heresy against the Roman Catholic faith be punished. In the five years of her reign at least 280 people were burned. Protestants were also put to death in England under Henry VIII, and in smaller numbers under Edward VI, Elizabeth I and James I. The list of martyrs is drawn from Foxe's Book of Martyrs. It was first published in 1563.",
     references: [
       {
         title: 'Marian persecutions',
@@ -1840,7 +1840,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Inquisition of Goa, a branch of the Portuguese Inquisition, was set up in India in 1560; it was aimed first at Jews who had been made Christians by force, and later mostly at Hindus. In 1599 the Synod of Diamper brought the Syrian Christians of Kerala into the Catholic Church by force. The French physician Charles Dellon was arrested and tortured by it, and published a book on what he had gone through in 1687. It stopped from 1774 to 1778, was set up again, and was finally abolished in 1812.',
+      'The Inquisition of Goa, a branch of the Portuguese Inquisition, was set up in India in 1560; it was aimed first at Jews who had been made Christians by force, and later mostly at Hindus. In 1599 the Synod of Diamper brought the Syrian Christians of Kerala into the Catholic Church by force. The French physician Charles Dellon was arrested and tortured by it, and published a book on what he had gone through in 1687. It stopped from 1774 to 1778, was reconvened, and was finally abolished in 1812.',
     references: [
       {
         title: 'Goa Inquisition',
@@ -2030,7 +2030,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The massacre of the Huguenots began in Paris in the night of 23 to 24 August 1572, two days after an attempt on the life of their leader, Admiral Gaspard de Coligny, and a few days after the Protestant Henry of Navarre had married the king's sister; it is traditionally laid to Queen Catherine de' Medici. She was the mother of King Charles IX. It was a wave of Catholic mob violence against the French Calvinists in the Wars of Religion. Pope Gregory XIII ordered a Te Deum sung in thanksgiving and had a medal struck.",
+      "The massacre of the Huguenots began in Paris in the night of 23 to 24 August 1572, two days after an attempt on the life of their leader, Admiral Gaspard de Coligny, and a few days after the Protestant Henry of Navarre had married the king's sister; it is traditionally laid to Queen Catherine de' Medici. She was the mother of King Charles IX. It was a wave of Catholic mob violence against the French Calvinists in the Wars of Religion. Modern estimates of the dead in all France run from 5,000 to 30,000. Pope Gregory XIII ordered a Te Deum sung in thanksgiving and had a medal struck.",
     references: [
       {
         title: "St. Bartholomew's Day massacre",
@@ -2487,7 +2487,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Peter I became tsar of Russia in 1682, at first together with his half-brother Ivan V, who died in 1696, and was the first emperor of Russia from 1721 to his death in 1725. In 1689 he took power from his half-sister Sophia. After his victory over Sweden in the Great Northern War Russia took much of the eastern Baltic coast, and he had the Russian Navy founded. He set out to capture the Ottoman fortress of Azov, and his visits to the West persuaded him that its customs were in several ways better than Russia's. The Will of Peter the Great was forged in Paris at Napoleon's command when he invaded Russia in 1812. It claims to hold a plan to subdue Europe.",
+      "Peter I became tsar of Russia in 1682, at first together with his half-brother Ivan V, who died in 1696, and was the first emperor of Russia from 1721 to his death in 1725. In 1689 he took power from his half-sister Sophia. After his victory over Sweden in the Great Northern War Russia took much of the eastern Baltic coast, and he had the Russian Navy founded. He set out to capture the Ottoman fortress of Azov, and his visits to the West persuaded him that its customs were in several ways better than Russia's. On the Neva he founded Saint Petersburg. The Will of Peter the Great was forged in Paris at Napoleon's command when he invaded Russia in 1812. It claims to hold a plan to subdue Europe. By it Russia was to rule the world through the conquest of Constantinople, Afghanistan and India.",
     references: [
       {
         title: 'Peter the Great',
@@ -2788,7 +2788,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'George Whitefield was an Anglican priest and itinerant preacher, one of the founders of Methodism, who came to North America in 1738 and preached the revivals that became part of the Great Awakening; he died at Newburyport, Massachusetts, on 30 September 1770. He visited America seven times. John Fletcher, the Swiss-born vicar of Madeley in Shropshire, was the man John Wesley had chosen to lead the Methodists after him, but he died first, in 1785. Whitefield held the doctrine of predestination and disagreed over it with the Wesley brothers.',
+      'George Whitefield was an Anglican priest and itinerant preacher, one of the founders of Methodism, who came to North America in 1738 and preached the revivals that became part of the Great Awakening; he died at Newburyport, Massachusetts, on 30 September 1770. He visited America seven times. John Fletcher, the Swiss-born vicar of Madeley in Shropshire, was the man John Wesley had chosen to lead the Methodists after his own passing, but he died first, in 1785. Whitefield held the doctrine of predestination and disagreed over it with the Wesley brothers.',
     references: [
       {
         title: 'George Whitefield',
@@ -2862,7 +2862,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Thomas Paine, whose pamphlets, above all Common Sense, had stirred the American call for independence, wrote the first part of The Age of Reason, a deist work, in 1793 and 1794. The work is dated 1794, 1795 and 1807. Robert Ingersoll, an American lawyer and orator who lived from 1833 to 1899, was nicknamed the Great Agnostic, and used Paine's work in his lectures. He was called the most noted of American infidels, though he had been brought up in a devout Christian home.",
+      "Thomas Paine, whose pamphlets, above all Common Sense, had stirred the American call for independence, wrote the first part of The Age of Reason, a work of deism, in 1793 and 1794. The work is dated 1794, 1795 and 1807. Robert Ingersoll, an American lawyer and orator who lived from 1833 to 1899, was nicknamed the Great Agnostic, and used Paine's work in his lectures. He was called the most noted of American infidels, though he had been brought up in a devout Christian home.",
     references: [
       {
         title: 'Thomas Paine',
@@ -3849,7 +3849,7 @@ export const reformation: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Count Alessandro di Cagliostro was the alias of Giuseppe Balsamo, an Italian occultist, self-styled magician and trickster, who lived from 1743 to 1795. By 1785 he was in Paris, where he became embroiled in the Affair of the Diamond Necklace, in which Cardinal de Rohan was told that Queen Marie Antoinette secretly wanted a costly necklace. He had to do with an Egyptian freemasonry, and the Roman Inquisition looked into his life. The German physician Franz Mesmer, another figure of those years, lived from 1734 to 1815. He moved to Paris in February 1778.',
+      'Count Alessandro di Cagliostro was the alias of Giuseppe Balsamo, an Italian occultist, self-styled magician and trickster, who lived from 1743 to 1795. By 1785 he was in Paris, where he became embroiled in the Affair of the Diamond Necklace, in which Cardinal de Rohan was told that Queen Marie Antoinette secretly wanted a costly necklace. He had to do with an Egyptian freemasonry, and the Roman Inquisition looked into his life. The German physician Franz Mesmer lived from 1734 to 1815. He moved to Paris in February 1778.',
     references: [
       {
         title: 'Alessandro Cagliostro',

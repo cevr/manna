@@ -37,7 +37,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Clovis became king of the Salian Franks in 481, and later conquered the Alemanni and the Visigothic lands of Aquitania. In 486 he took the Roman province of Belgica Secunda, and in 496 the lands of the Alemanni. His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century before him. In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul. He made Paris his capital, united the Franks under his rule, and died on 27 November 511.',
+      'Clovis became king of the Salian Franks in 481, and later conquered the Alemanni and the Visigothic lands of Aquitania. In 486 he took the Roman province of Belgica Secunda, and in 496 the lands of the Alemanni. His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century earlier. In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul. He made Paris his capital, united the Franks under his rule, and died on 27 November 511.',
     references: [
       {
         title: 'Clovis I',
@@ -681,7 +681,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'John I was bishop of Rome from 523 to 526, while the Arian king Theodoric ruled the Ostrogoths in Italy. Theodoric sent him, against his protests, to Constantinople to have the emperor Justin I moderate a decree of 523 against the Arians, and threatened reprisals in the West if he failed. He had some success, but on his return Theodoric imprisoned him, and he died of neglect and ill-treatment.',
+      'John I was bishop of Rome from 523 to 526, while the Arian king Theodoric ruled the Ostrogoths in Italy. Theodoric sent him, despite his protests, to Constantinople to have the emperor Justin I moderate a decree of 523 against the Arians, and threatened reprisals in the West if he failed. He had some success, but on his return Theodoric imprisoned him, and he died of neglect and ill-treatment.',
     references: [
       {
         title: 'Pope John I',
@@ -2889,7 +2889,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Khalid ibn al-Walid was converted to Islam in 627 or 629, and Mohammed made him a commander and gave him the title Sword of God. He fought the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634. The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, most of which the Muslims under him conquered after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636. The caliph Umar took the high command from him, and he died in Medina or Homs about 642.',
+      'Khalid ibn al-Walid was converted to Islam in 627 or 629, and Mohammed made him a commander and gave him the title Sword of God. He fought the rebel tribes of Arabia in 632 and 633, and then the Persians in Iraq in 633 and 634. The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, and the Muslims under him conquered most of it after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636. The caliph Umar took the high command from him, and he died in Medina or Homs about 642.',
     references: [
       {
         title: 'Khalid ibn al-Walid',
@@ -4415,7 +4415,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Abu Bakr, the father-in-law and closest friend of Mohammed, was the first caliph, from 632. Several Arab tribes rose in revolt soon after his succession, a threat to the unity of the new state. He ruled until he died on 23 August 634.',
+      'Abu Bakr, the father-in-law and closest friend of Mohammed, was the first caliph, from 632. Several Arab tribes rose in revolt soon after his succession, a threat to the unity of the new state. In 633 he sent small forces into Iraq and Palestine, and he sent Khalid ibn al-Walid to conquer in Mesopotamia and Syria. He ruled until he died on 23 August 634.',
     references: [
       {
         title: 'Abu Bakr',
@@ -5382,7 +5382,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'After Mohammed died in 632 the first caliph, Abu Bakr, united Arabia, and the Arab conquests began. The Arabs conquered Mesopotamia and Persia from 633 to 651 and took Syria and Egypt from the Byzantine empire; a large raid to the north ended in defeat by the Franks at Tours in 732. The Abbasid caliphs made Baghdad their capital in 762, and in 1258 the Mongols under Hulagu Khan sacked it, which in effect ended their caliphate.',
+      'After Mohammed died in 632 the first caliph, Abu Bakr, united Arabia, and the Arab conquests began. The Arabs conquered Mesopotamia and Persia from 633 to 651 and took Syria and Egypt from the Byzantine empire; a large raid to the north ended in defeat by the Franks at Tours in 732. Their attempts on Constantinople failed: one was frustrated by a storm, and its walls withstood the siege or blockade of 670 to 677. The Abbasid caliphs made Baghdad their capital in 762, and in 1258 the Mongols under Hulagu Khan sacked it, which in effect ended their caliphate.',
     references: [
       {
         title: 'Early Muslim conquests',
@@ -5712,7 +5712,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Umayyads were the first Muslim dynasty, set up in 661 in Damascus. They pushed the Muslim conquests on into the Maghreb, the Iberian Peninsula, Central Asia and Sindh. In 750 the Abbasids overthrew the caliph Marwan II and killed most of the family, but one who escaped founded a dynasty at Cordoba in Spain in 756.',
+      'The Umayyads were the first Muslim dynasty, set up in 661 in Damascus. They pushed the Muslim conquests on into the Maghreb, the Iberian Peninsula, Central Asia and Sindh. In 750 the Abbasids overthrew the caliph Marwan II and killed most of the family, but one of the survivors escaped and founded a dynasty at Cordoba in Spain in 756.',
     references: [
       {
         title: 'Umayyad Caliphate',
@@ -7145,7 +7145,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Fatimid caliphate was a Shia power that arose in North Africa; it conquered Egypt in 969, and in 973 its center was moved to Cairo. It was founded between 902 and 909. Its dynasty claimed descent from Fatima, the daughter of Mohammed. The Seljuk Turks pressed into Syria in the 1070s and the Crusaders came in 1097, and in 1171 Saladin put an end to its rule and brought Egypt back, in name, under the Abbasid caliphate.',
+      'The Fatimid caliphate was a Shia power that arose in North Africa; it conquered Egypt in 969, and in 973 its center was moved to Cairo. It was founded between 902 and 909. Its dynasty claimed descent from Fatima, the daughter of Mohammed. The Seljuk Turks pressed into Syria in the 1070s and the Crusaders came in 1097, and in 1171 Saladin put an end to its rule and brought Egypt back under the nominal authority of the Abbasid caliphate.',
     references: [
       {
         title: 'Fatimid Caliphate',
@@ -7907,7 +7907,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Tughril Beg, the first Seljuk ruler to style himself sultan, entered Baghdad in 1055 as protector of the Abbasid caliphate, and in 1071 the battle of Manzikert turned the war with the Byzantine empire in the favor of the Seljuks. The Seljuk Turks set up their state in Rum, or Anatolia, after the battle of Manzikert in 1071. By about 1300 the Sultanate of Rum was a declining vassal of the Mongols, and small principalities were emerging, of which one, the Ottomans, in time conquered the rest. The Seljuks easily defeated the People's Crusade in 1096, but could not stop the First Crusade, which took Nicaea and Iconium.",
+      "Tughril Beg, the first Seljuk ruler to style himself sultan, entered Baghdad in 1055 as protector of the Abbasid caliphate, and in 1071 the battle of Manzikert turned the war with the Byzantine empire in the favor of the Seljuks. The Seljuk Turks set up their state in Rum, or Anatolia, after the battle of Manzikert in 1071. In Syria Radwan, heir to Aleppo, and Duqaq, heir to Damascus, contested with each other. By about 1300 the Sultanate of Rum was a declining vassal of the Mongols, and the Ottomans, one of the small principalities then emerging, in time conquered the rest. The Seljuks easily defeated the People's Crusade in 1096, but could not stop the First Crusade, which took Nicaea and Iconium.",
     references: [
       {
         title: 'Seljuk Empire',
@@ -8635,7 +8635,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Cathars were a dualist Christian movement of southern Europe, strong in Albi and Toulouse, whom the Catholic Church denounced as heretics. They were called Albigenses because many of them came from the city of Albi and the country round it. Pope Innocent III began the Albigensian Crusade against them in Languedoc, which lasted from 1209 to 1229, with a massacre at Béziers in its first year. The crusade had a part in the making of the Dominican Order and of the medieval Inquisition, which claimed to have rooted them out by 1350.',
+      'The Cathars were a dualist Christian movement of southern Europe, strong in Albi and Toulouse, whom the Catholic Church denounced as heretics. They were called Albigenses because many of them came from the city of Albi and the area round it. Pope Innocent III began the Albigensian Crusade against them in Languedoc, which lasted from 1209 to 1229, with a massacre at Béziers in its first year. The crusade had a part in the making of the Dominican Order and of the medieval Inquisition, which claimed to have rooted them out by 1350.',
     references: [
       {
         title: 'Albigensian Crusade',
@@ -8732,7 +8732,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'King John of England had quarrelled with Pope Innocent III over the election of the archbishop of Canterbury, and accepted the papal terms in May 1213. He offered to surrender the kingdom to the papacy for a feudal service of 1,000 marks a year. Of this, 700 marks were for England and 300 for Ireland. The church was also to have compensation for the revenue it had lost.',
+      "King John of England had quarrelled with Pope Innocent III over the election of the archbishop of Canterbury, and accepted the papal terms in May 1213. He offered to surrender the kingdom to the papacy for a feudal service of 1,000 marks a year. England's share was 700 marks and Ireland's 300. The church was also to have compensation for the revenue it had lost.",
     references: [
       {
         title: 'John, King of England',
@@ -12809,7 +12809,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Huldrych Zwingli became people's priest of the Grossmünster in Zurich in 1519, preached reform of the church there and led the Reformation in Switzerland. In 1525 he put a new communion service in place of the Mass. He and Luther famously disagreed over the Lord's Supper. He came to the talks with Luther on 28 September 1529. He died in 1531 in battle at Kappel, in the war between the reforming and the Catholic cantons.",
+      "Huldrych Zwingli became people's priest of the Grossmünster in Zurich in 1519, preached reform of the church there and led the Reformation in Switzerland. In 1525 he put a new communion service in place of the Mass. He and Luther famously disagreed over the Lord's Supper. He came to the talks with Luther on 28 September 1529. Those talks were the Marburg Colloquy, where they agreed on many other points of doctrine. He died in 1531 in battle at Kappel, in the war between the reforming and the Catholic cantons.",
     references: [
       {
         title: 'Huldrych Zwingli',
@@ -12854,7 +12854,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Rodrigo Borgia was elected Pope Alexander VI in 1492; an uncle, Pope Calixtus III, had made him a cardinal. He had four children by Vannozza dei Cattenei, among them Cesare and Lucrezia, amassed enormous wealth and lived as a Renaissance prince. Cesare brought the north of Italy under his hand by siege and murder, and conquered the duchies of Romagna, Umbria and Emilia. The friar Savonarola, who held power in Florence from 1494, condemned the evils of the papal court and called for him to be deposed, until his own downfall in 1498. He and Cesare fell ill with fever in August 1503, a few days after they had dined with a cardinal, and he died on 18 August; his death has been put down to malaria. He has been called corrupt, worldly and ambitious, and his neglect of the church is held to have helped the Reformation to grow.',
+      'Rodrigo Borgia was elected Pope Alexander VI in 1492; an uncle, Pope Calixtus III, had made him a cardinal. He had four children by Vannozza dei Cattenei, among them Cesare and Lucrezia, amassed enormous wealth and lived as a Renaissance prince. Cesare brought the north of Italy under his hand by siege and assassination, and conquered the duchies of Romagna, Umbria and Emilia. The friar Savonarola, who held power in Florence from 1494, condemned the evils of the papal court and called for him to be deposed, until his own downfall in 1498. He and Cesare fell ill with fever in August 1503, a few days after they had dined with a cardinal, and he died on 18 August; his death has been put down to malaria. He has been called corrupt, worldly and ambitious, and his neglect of the church is held to have helped the Reformation to grow.',
     references: [
       {
         title: 'Pope Alexander VI',
@@ -12954,7 +12954,7 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'William Tyndale was an English scholar who began in 1523 to translate the New Testament from the Greek; it was smuggled into England, and in October 1526 Bishop Tunstall condemned it and had copies burned in public. His whole New Testament was printed at Worms in 1526. He went on to the Old Testament, and his translations were the first in English made directly from Hebrew and Greek. On 6 October 1536, at Vilvoorde, he was strangled at the stake and his body burned; much of the wording of the King James Version is his.',
+      'William Tyndale was an English scholar who began in 1523 to translate the New Testament from the Greek; it was smuggled into England, and in October 1526 Bishop Tunstall condemned it and had copies burned in public. His whole New Testament was printed at Worms in 1526. He went on to the Old Testament, and his translations were the first in English made directly from Hebrew and Greek. In 1535 he was seized in Antwerp and held in the castle of Vilvoorde. On 6 October 1536, at Vilvoorde, he was strangled at the stake and his body burned; much of the wording of the King James Version is his.',
     references: [
       {
         title: 'William Tyndale',

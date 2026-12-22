@@ -295,7 +295,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The French Revolution began with the Estates General of 1789, the year in which the Bastille was stormed, on 14 July, and it did away with the privileges of noble birth. The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror. Much power went from the Catholic Church to the state. The coup of 18 Brumaire, on 9 November 1799, ended the Revolution, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
+      "The French Revolution began with the Estates General of 1789; the Bastille was stormed on 14 July of that year, and the privileges of noble birth were abolished. The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror. Much power went from the Catholic Church to the state. The coup of 18 Brumaire, on 9 November 1799, ended the Revolution, but the conflicts it had begun went on until Napoleon's defeat at Waterloo in 1815.",
     references: [
       {
         title: 'French Revolution',
@@ -769,7 +769,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Joseph Wolff, an Anglican missionary born at Weilersbach in Germany, went as a missionary to the Jews of Persia and Bokhara, preached in Palestine, and fixed on the year 1847 for the return of Christ. He had become a Roman Catholic near Prague in 1812; at Madras he gave proofs for believing that Christ would come again in 1847. In 1843 he went to Bokhara to seek two British officers, Charles Stoddart and Arthur Conolly, whom its emir had captured. In 1845 he became vicar of Isle Brewers in Somerset.',
+      'Joseph Wolff, an Anglican missionary born at Weilersbach in Germany, went as a missionary to the Jews of Persia and Bokhara, preached in Palestine, and fixed on the year 1847 for the return of Christ. He had become a Roman Catholic near Prague in 1812; at Madras he gave proofs for believing that Christ would come again in 1847. In 1843 he went to Bokhara to seek two British officers, Charles Stoddart and Arthur Conolly, whom its emir had captured. In 1836 he had visited Yemen, where he says he spent six days with the Rechabites. In 1845 he became vicar of Isle Brewers in Somerset.',
     references: [
       {
         title: 'Joseph Wolff',
@@ -2967,7 +2967,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Mehemet Ali, an Ottoman viceroy whose power rested on his Albanian troops, was in fact the ruler of Egypt from 1805 to 1848. In October 1831 his army under Ibrahim Pasha invaded Syria. In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib. On 15 July 1840 Britain, with Austria, Prussia and Russia, offered him the hereditary rule of Egypt within the Ottoman empire if he withdrew from Syria. That war is dated from 1839 to 1841.',
+      'Mehemet Ali, an Ottoman viceroy whose power rested on his Albanian troops, was in fact the ruler of Egypt from 1805 to 1848. In October 1831 his army under Ibrahim Pasha invaded Syria. At Konya, on 21 December 1832, Ibrahim beat the Ottoman army under the Grand Vizier. In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib. On 15 July 1840 Britain, with Austria, Prussia and Russia, offered him the hereditary rule of Egypt within the Ottoman empire if he withdrew from Syria. That war is dated from 1839 to 1841.',
     references: [
       {
         title: 'Muhammad Ali of Egypt',
@@ -3530,7 +3530,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'William Miller, a farmer and Baptist lay preacher of Low Hampton, New York, first made public in 1831 his belief that Christ would come about 1843 or 1844. Joshua Himes edited papers for the movement, and people who had heard the message in the United States took it home with them to preach. In August 1844 Samuel Snow brought the seventh-month message to a camp meeting at Exeter, New Hampshire; the Great Disappointment came on 22 October 1844, and out of one group of the Millerites the Seventh-day Adventist Church arose.',
+      'William Miller, a farmer and Baptist lay preacher of Low Hampton, New York, first made public in 1831 his belief that Christ would come about 1843 or 1844. Joshua Himes edited papers for the movement, and travelers who had heard the message in the United States took it home with them to preach. In August 1844 Samuel Snow brought the seventh-month message to a camp meeting at Exeter, New Hampshire; the Great Disappointment came on 22 October 1844, and out of one group of the Millerites the Seventh-day Adventist Church arose.',
     references: [
       {
         title: 'William Miller (preacher)',
@@ -3794,7 +3794,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Victoria came to the throne of the United Kingdom of Great Britain and Ireland on 20 June 1837 and was queen until her death on 22 January 1901. She reigned for more than 63 years, longer than anyone before her. The years of it are known as the Victorian era.',
+      'Victoria came to the throne of the United Kingdom of Great Britain and Ireland on 20 June 1837 and was queen until her death on 22 January 1901. She reigned for more than 63 years, longer than any of her predecessors. The years of it are known as the Victorian era.',
     references: [
       {
         title: 'Queen Victoria',
@@ -5629,7 +5629,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The Crimean War, from October 1853 to February 1856, came of Russia's demand to protect the Orthodox subjects of the Ottoman sultan. Britain and France had both declared war by 28 March 1854, and Sardinia sent an army to help them from January 1855; the fighting was mainly on the Crimean Peninsula. The Treaty of Paris of 30 March 1856 guaranteed Turkey's lands and made Russia give up southern Bessarabia.",
+      "The Crimean War, from October 1853 to February 1856, came of Russia's demand to protect the Orthodox subjects of the Ottoman sultan. Britain and France had both declared war by 28 March 1854, and Sardinia sent an army to help them from January 1855; the fighting was mainly on the Crimean Peninsula. The naval base of Sevastopol, besieged for 11 months, fell in September 1855. The Treaty of Paris of 30 March 1856 guaranteed Turkey's lands and made Russia give up southern Bessarabia.",
     references: [
       {
         title: 'Crimean War',
@@ -6190,7 +6190,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The First Vatican Council, called by Pius IX, met in St Peter's from December 1869. On 18 July 1870 it defined that the pope, when he speaks ex cathedra, is infallible; the final vote was 533 for and 2 against. France then declared war on Prussia, and the capture of Rome on 20 September in fact ended the council.",
+      "The First Vatican Council, called by Pius IX, met in St Peter's from December 1869. On 18 July 1870 it defined that the pope, when he speaks ex cathedra, is infallible; the final vote was 533 for and 2 against. Some 60 of its opponents had left Rome beforehand, so as not to be associated with it. France then declared war on Prussia, and the capture of Rome on 20 September in fact ended the council.",
     references: [
       {
         title: 'First Vatican Council',
@@ -6259,7 +6259,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In July 1870 France under Napoleon III declared war on Prussia, which led the North German Confederation. The German victory was quick and stunned many who had expected a French one; Napoleon III surrendered with his army at Sedan on 2 September, and Paris fell on 28 January 1871 after a siege of more than four months. By the Treaty of Frankfurt Germany gained most of Alsace and parts of Lorraine; meanwhile Italy had taken Rome.',
+      'In July 1870 France under Napoleon III declared war on Prussia, which led the North German Confederation. The German victory was quick and stunned many who had expected a French one; Napoleon III surrendered with his army at Sedan on 2 September, and Paris fell on 28 January 1871 after a siege of more than four months. In the last days of the war the German Empire was proclaimed, with Wilhelm I of Prussia over it. By the Treaty of Frankfurt Germany gained most of Alsace and parts of Lorraine; meanwhile Italy had taken Rome.',
     references: [
       {
         title: 'Franco-Prussian War',
@@ -6515,7 +6515,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Frances Willard was elected secretary of the Woman's Christian Temperance Union in 1874 and became its president in 1879, and a world union was founded in 1883. Francis Edward Clark founded the Young People's Society of Christian Endeavor in Portland, Maine, in 1881 for the youth of all churches. The union, which grew out of the movement for Prohibition among American women, had influence on social reform.",
+      "Frances Willard was elected secretary of the Woman's Christian Temperance Union in 1874 and became its president in 1879, and a world union was founded in 1883. Francis Edward Clark founded the Young People's Society of Christian Endeavor in Portland, Maine, in 1881 for the youth of all churches. The women's union, which grew out of the movement for Prohibition among American women, had influence on social reform.",
     references: [
       {
         title: 'Christian Endeavor International',
@@ -6784,7 +6784,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In the spring of 1876 the Bulgarians had risen, and Turkish troops were sent to fight them. Russia declared war on the Ottomans on 24 April 1877, and its troops entered Romania. Russian and Romanian forces little by little reduced the Turkish fortresses around Plevna. By the Treaty of San Stefano of 3 March 1878 the Ottoman empire was to recognize Romania, Serbia and Montenegro as independent and Bulgaria as autonomous. In the end Russia had Kars and Batum, and Britain Cyprus.',
+      'In the spring of 1876 the Bulgarians had risen, and Turkish troops were sent to fight them. Russia declared war on the Ottomans on 24 April 1877, and its troops entered Romania. Russian and Romanian forces little by little reduced the Turkish fortresses around Plevna. The Ottomans were pushed back to the gates of Constantinople, and the Western powers stepped in. By the Treaty of San Stefano of 3 March 1878 the Ottoman empire was to recognize Romania, Serbia and Montenegro as independent and Bulgaria as autonomous. In the end Russia had Kars and Batum, and Britain Cyprus.',
     references: [
       {
         title: 'Russo-Turkish War (1877–1878)',
@@ -6862,7 +6862,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'At the Congress of Berlin, from 13 June to 13 July 1878, the major powers of Europe revised the terms that Russia had laid on the Ottoman empire in the Treaty of San Stefano. Romania, Serbia and Montenegro were recognized as independent, Bulgaria was made autonomous and divided into three parts, Austria-Hungary occupied Bosnia and Herzegovina, and Britain took Cyprus. Eastern Rumelia became a province with a government of its own, under a Christian ruler. The congress is often seen as the height of the contest between Alexander Gorchakov of Russia and Otto von Bismarck of Germany.',
+      'At the Congress of Berlin, from 13 June to 13 July 1878, the major powers of Europe revised the terms that Russia had laid on the Ottoman empire in the Treaty of San Stefano. Romania, Serbia and Montenegro were recognized as independent, Bulgaria was made autonomous and divided into three parts, Austria-Hungary occupied Bosnia and Herzegovina, and Britain took Cyprus. Russia kept most of its gains, Kars and Batumi among them, and recovered Southern Bessarabia. Eastern Rumelia became a province with a government of its own, under a Christian ruler. The congress is often seen as the height of the contest between Alexander Gorchakov of Russia and Otto von Bismarck of Germany.',
     references: [
       {
         title: 'Congress of Berlin',
@@ -7177,7 +7177,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The first modern bicycle was driven by a chain to the rear wheel and had two wheels of nearly equal size; Dunlop's pneumatic tire was added in 1888, and a bicycle craze came in the 1890s. John Kemp Starley made the first successful safety bicycle in 1885. The safety bicycle also changed the clothing of women and their freedom to go about. Bicycles are now the most common vehicle in the world.",
+      "The first modern bicycle was driven by a chain to the rear wheel and had two wheels of nearly equal size; Dunlop's pneumatic tire was added in 1888, and a bicycle craze came in the 1890s. John Kemp Starley made the first successful safety bicycle in 1885. The safety bicycle also changed the clothing of women and gave them more mobility. Bicycles are now the most common vehicle in the world.",
     references: [
       {
         title: 'History of the bicycle',
@@ -7307,7 +7307,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Between 1894 and 1896 Ottoman forces and Kurdish irregulars killed Armenians in the massacres named after Sultan Abdul Hamid II. The reforms promised to the Armenian provinces at Berlin in 1878 had not been carried out, and when two thousand Armenians met in Constantinople on 1 October 1895 to ask for them the police broke up the rally by force. The news was widely reported in Europe and the United States and drew strong answers from governments, relief societies and the press.',
+      'Between 1894 and 1896 Ottoman forces and Kurdish irregulars killed Armenians in the massacres named after Sultan Abdul Hamid II. Historians put the number killed at anything from 80,000 to 300,000. The reforms promised to the Armenian provinces at Berlin in 1878 had not been carried out, and when two thousand Armenians met in Constantinople on 1 October 1895 to ask for them the police broke up the rally by force. The news was widely reported in Europe and the United States and drew strong answers from governments, humanitarian bodies and the press.',
     references: [
       {
         title: 'Hamidian massacres',
@@ -7384,7 +7384,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On the evening of 15 June 1896 a great earthquake struck the Sanriku coast of Honshu in Japan and sent waves as high as 125 feet ashore. The shock was weak, and there was little concern, because many small tremors had been felt in the months before. John Milne and other British scientists had begun to study earthquakes in Japan in 1880.',
+      'On the evening of 15 June 1896 a great earthquake struck the Sanriku coast of Honshu in Japan and sent waves as high as 125 feet ashore. At least 22,000 people died. The shock was weak, and there was little concern, because many small tremors had been felt in the months before. John Milne and other British scientists had begun to study earthquakes in Japan in 1880.',
     references: [
       {
         title: '1896 Sanriku earthquake',
@@ -7421,7 +7421,7 @@ export const modern: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'On 30 May 1896, in the festivities after the coronation of Tsar Nicholas II, a crowd was crushed on Khodynka Field in Moscow. People had begun to gather the evening before on rumours of coronation gifts, and 1,282 bodies were taken from the field. Nicholas was warned not to go to the French ball, but went.',
+      'On 30 May 1896, in the festivities after the coronation of Tsar Nicholas II, a crowd was crushed on Khodynka Field in Moscow. People had begun to gather the evening before on rumours of coronation gifts, and 1,282 bodies were taken from the field. Nicholas was warned not to go to the French ball, but attended it.',
     references: [
       {
         title: 'Khodynka Tragedy',

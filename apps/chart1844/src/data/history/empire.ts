@@ -1258,7 +1258,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The emperors from 96 to 180, Nerva, Trajan, Hadrian, Antoninus Pius and Marcus Aurelius, are known as the "Five Good Emperors", a name that goes back to Machiavelli. Trajan ruled from 98 to 117, Hadrian to 138, and Antoninus Pius to 161. Marcus Aurelius was a Stoic philosopher; in those centuries the persecution of Christians was mostly the work of local officials. The dynasty ended when Commodus was murdered in 192.',
+      'The emperors from 96 to 180, Nerva, Trajan, Hadrian, Antoninus Pius and Marcus Aurelius, are known as the "Five Good Emperors", a name that goes back to Machiavelli. Gibbon praised their rule as absolute power guided by wisdom and virtue. Trajan ruled from 98 to 117, Hadrian to 138, and Antoninus Pius to 161. Marcus Aurelius was a Stoic philosopher; in those centuries the persecution of Christians was mostly the work of local officials. The dynasty ended when Commodus was murdered in 192.',
     references: [
       {
         title: 'Nerva–Antonine dynasty',
@@ -1553,7 +1553,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Alemanni were a confederation of Germanic peoples east of the upper Rhine, met with in the wars of the emperor Caracalla in 213, who by about 260 had taken over a large stretch of land. They settled roughly where Alemannic German is still spoken, in Alsace, Switzerland and southwestern Germany. Clovis, king of the Franks, conquered them in 496, and the French name for Germany, Allemagne, comes from theirs.',
+      'The Alemanni were a confederation of Germanic peoples east of the upper Rhine, met with in the wars of the emperor Caracalla in 213, who by about 260 had taken over a large stretch of land. They settled roughly where Alemannic German is still spoken, in Alsace, Switzerland and southwestern Germany. Clovis, king of the Franks, conquered them in 496, and the French name for Germany, Allemagne, comes from their name.',
     references: [
       {
         title: 'Alemanni',
@@ -1862,7 +1862,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Sasanian empire of Iran was founded by Ardashir I, who overthrew the last Parthian king, and lasted from 224 to 651. Its capital was Ctesiphon, and like the Parthians it was in constant war with Rome. It was at its height under Khosrow II, but the Byzantine emperor Heraclius invaded its lands in 627, and in 636 the Muslims beat its army at al-Qadisiyyah. At that height, under Khosrow II, Persia had occupied Mesopotamia, Anatolia, Syria, Palestine and Egypt. Its last king, Yazdegerd III, fled eastward from place to place until he was killed in 651.',
+      'The Sasanian empire of Iran was founded by Ardashir I, who overthrew the last Parthian king, and lasted from 224 to 651. Its capital was Ctesiphon, and like the Parthians it was in constant war with Rome. Zoroastrianism was established as its state religion. It was at its height under Khosrow II, but the Byzantine emperor Heraclius invaded its lands in 627, and in 636 the Muslims beat its army at al-Qadisiyyah. At this apex, under Khosrow II, Persia had occupied Mesopotamia, Anatolia, Syria, Palestine and Egypt. Jerusalem had fallen to it in 614. Its last king, Yazdegerd III, fled eastward from place to place until he was killed in 651.',
     references: [
       {
         title: 'Sasanian Empire',
@@ -2568,7 +2568,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'They first came into the Roman empire in 238, when they sacked Histria near the mouth of the Danube. The Goths were a Germanic people who played a great part in the fall of the Western Roman empire; by about 300 they were spread near the Black Sea. The names Visigoths and Ostrogoths have been read as Goths of the west and of the east. In 376 Fritigern asked to settle his people south of the Danube, in 378 the Goths beat and killed the emperor Valens at Adrianople, and in 410 Alaric sacked Rome; later the Ostrogoths under Theodoric had a kingdom in Italy. The bishop Ulfilas converted them little by little in the fourth century.',
+      'They first came into the Roman empire in 238, when they sacked Histria near the mouth of the Danube. The Goths were a Germanic people who played a great part in the fall of the Western Roman empire; by about 300 they were spread near the Black Sea. The names Visigoths and Ostrogoths have been read as Goths of the west and of the east. In 376 Fritigern asked to settle his people south of the Danube, in 378 the Goths beat and killed the emperor Valens at Adrianople, and in 410 Alaric sacked Rome; later the Ostrogoths under Theodoric had a kingdom in Italy. The bishop Ulfilas converted them little by little in the fourth century. The faith they were converted to was Arianism.',
     references: [
       {
         title: 'Goths',
@@ -3295,7 +3295,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Constantine was proclaimed emperor by his army at York in 306, invaded Italy in 312 and defeated Maxentius at the Milvian Bridge; Eusebius tells that he had seen a cross of light in the heavens, above the sun. In 313 the Edict of Milan, in whose proclamation he played a large part, made Christianity lawful and ended the persecution of Christians. In 324 he defeated Licinius and became sole emperor, and wrote letters urging his subjects to become Christians. In 321 he made Sunday, by law, a day of rest for all citizens. He called the Council of Nicaea in 325, which gave the Nicene Creed, and in 330 dedicated Constantinople, the old city of Byzantium, as his new capital. He was baptized just before his death in 337.',
+      'Constantine was proclaimed emperor by his army at York in 306, invaded Italy in 312 and defeated Maxentius at the Milvian Bridge; Eusebius tells that he had seen a cross of light in the heavens, above the sun. In 313 the Edict of Milan, in whose proclamation he played a large part, made Christianity lawful and ended the persecution of Christians. In 324 he defeated Licinius and became sole emperor, and wrote letters urging his subjects to become Christians. In 321 he legislated for Sunday as a day of rest for all citizens. He called the Council of Nicaea in 325, which gave the Nicene Creed, and in 330 dedicated Constantinople, the old city of Byzantium, as his new capital. He was baptized just before his death in 337.',
     references: [
       {
         title: 'Constantine the Great',
@@ -3547,7 +3547,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 313 Constantine and Licinius issued the Edict of Milan, which recognized and tolerated Christianity; the earlier edict of Galerius had not given Christians back their confiscated property. It allowed religious freedom more broadly within the empire. On 28 October 312, the year before, Constantine had defeated Maxentius at the Milvian Bridge.',
+      'In 313 Constantine and Licinius issued the Edict of Milan, which recognized and tolerated Christianity; the earlier edict of Galerius had not given Christians back their confiscated property. It allowed religious freedom more broadly within the empire. On 28 October 312 Constantine had defeated Maxentius at the Milvian Bridge.',
     references: [
       {
         title: 'Edict of Milan',
@@ -3879,7 +3879,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The emperor Constantine called the bishops of the church to a council at Nicaea, which sat from May to the end of July 325. At least 200 bishops came, almost all from the eastern half of the empire. It judged the teaching of Arius a heresy and wrote a creed in which the Son is of one substance with the Father. Arius, Theonas and Secundus would not sign it, and were excommunicated and exiled to Illyria.',
+      'The emperor Constantine called the bishops of the church to a council at Nicaea, which sat from May to the end of July 325. At least 200 bishops came, almost all from the eastern half of the empire. It judged the teaching of Arius a heresy and wrote a creed in which the Son is of one substance with the Father. It also took up the reckoning of Easter, and settled on the method of Rome and Alexandria. Arius, Theonas and Secundus would not sign it, and were excommunicated and exiled to Illyria.',
     references: [
       {
         title: 'First Council of Nicaea',
@@ -5379,7 +5379,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "On 9 September 337, after Constantine's death, his sons Constantine II, Constantius II and Constans were proclaimed augusti and shared out the empire. Constantine II was killed in battle by the forces of Constans in 340, the usurper Magnentius overthrew Constans in 350, and Constantius beat Magnentius for good in 353. Constantius was at odds with Constans, who stood by the Nicene faith and Athanasius; he himself came to prefer a creed between the Nicene one and Arianism. He died on 3 November 361.",
+      "On 9 September 337, after Constantine's death, his sons Constantine II, Constantius II and Constans were proclaimed augusti and shared out the empire. Constantine II was killed in battle by the forces of Constans in 340, the usurper Magnentius overthrew Constans in 350, and Constantius beat Magnentius for good in 353. Constantius was at odds with Constans, who stood by the Nicene faith and Athanasius; he himself came to prefer a creed between the Nicene one and Arianism. He died on 3 November 361, and is said to have named Julian his rightful successor.",
     references: [
       {
         title: 'Constantius II',
@@ -6434,7 +6434,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Huns were a nomadic people from beyond the Volga who came into southeastern Europe about 370, and beat first the Alans, then most of the eastern and western Goths, many of whom fled into the Roman empire. When the Romans broke a treaty in 440, Attila and Bleda fell on their fortress by the Danube. Attila widened their empire with invasions of the southern Balkans, Greece, Gaul and Italy. After he died in 453 the Hunnic empire faced a struggle for power with its Germanic vassals.',
+      'The Huns were a nomadic people from beyond the Volga who came into southeastern Europe about 370, and beat first the Alans, then most of the eastern and western Goths, many of whom fled into the Roman empire. When the Romans broke a treaty in 440, Attila and Bleda fell on their fortress by the Danube. Attila widened their empire with invasions of the southern Balkans, Greece, Gaul and Italy. It is thought to have reached as far west as the Rhine. After he died in 453 the Hunnic empire faced a struggle for power with its Germanic vassals.',
     references: [
       {
         title: 'Huns',
@@ -9989,7 +9989,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Genseric was king of the Vandals and Alans from 428 to 477; in May 429 he crossed the Straits of Gibraltar with his whole people, and in October 439 he took Carthage. He had led the Vandals over the sea, and his people, who held to Arianism, persecuted those of the Nicene faith. In 455 he sacked Rome and seized the Balearic Islands, Sardinia, Corsica and Malta, and his fleet came to control much of the western Mediterranean. He beat back the great attempts to recover North Africa made by Majorian in 460 and Basiliscus in 468.',
+      'Genseric was king of the Vandals and Alans from 428 to 477; in May 429 he crossed the Straits of Gibraltar with his whole people, and in October 439 he took Carthage. He had led the Vandals over the sea, and those Vandals, who held to Arianism, persecuted those of the Nicene faith. In 455 he sacked Rome and seized the Balearic Islands, Sardinia, Corsica and Malta, and his fleet came to control much of the western Mediterranean. He beat back the great attempts to recover North Africa made by Majorian in 460 and Basiliscus in 468.',
     references: [
       {
         title: 'Gaiseric',
@@ -10581,7 +10581,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Attila ruled the Huns from 434 or 435, together with his brother Bleda until Bleda died in 445. In 450 he announced that he would attack the Visigoths of Toulouse; he fought at the Catalaunian Plains, and in 452 he invaded and ravaged Italy, besieged Aquileia, and met Pope Leo I, a meeting told of in legend. In 451 he crossed the Rhine and marched into Roman Gaul as far as Orléans. He died early in 453, and after a revolt led by his adviser Ardaric the Hunnic empire quickly collapsed.',
+      'Attila ruled the Huns from 434 or 435, together with his brother Bleda until Bleda died in 445. Twice he crossed the Danube and plundered the Balkans, though the double walls of Constantinople stopped him. In 450 he announced that he would attack the Visigoths of Toulouse; he fought at the Catalaunian Plains, and in 452 he invaded and ravaged Italy, besieged Aquileia, and met Pope Leo I, a meeting told of in legend. In 451 he crossed the Rhine and marched into Roman Gaul as far as Orléans. He died early in 453, and after a revolt led by his adviser Ardaric the Hunnic empire quickly collapsed.',
     references: [
       {
         title: 'Attila',
@@ -13243,7 +13243,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Council of Chalcedon met in 451 under the emperor Marcian; the Tome of Pope Leo I had set out that there are two distinct natures in Christ, against the doctrine that he had only one. In a canon whose validity is disputed it also raised the see of Constantinople to the second place after the bishop of Rome. The churches of Alexandria and Antioch were split over it, and the divisions weakened the eastern provinces before the Sasanian and Arab invasions.',
+      'The Council of Chalcedon met in 451 under the emperor Marcian; the Tome of Pope Leo I had set out that there are two distinct natures in Christ, against the doctrine that he had only one. In a canon whose validity is disputed it also raised the see of Constantinople to the second place after the bishop of Rome. The churches of Alexandria and Antioch were split over it, and the divisions weakened the eastern provinces and eased the later Sasanian and Arab invasions.',
     references: [
       {
         title: 'Council of Chalcedon',
@@ -13349,7 +13349,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In 452 Attila came back to claim Honoria as his bride and ravaged Italy, and people who fled his attacks to islands in the lagoon began what would become Venice. He halted at the River Po, where disease and starvation may have taken hold in his camp; Pope Leo I met him at the Mincio, near Mantua, and obtained his promise to withdraw. The meeting of Leo and Attila passed into legend.',
+      'In 452 Attila came back to claim Honoria as his bride and ravaged Italy, and residents who fled his attacks to islands in the lagoon began what would become Venice. His army sacked many cities and razed Aquileia so thoroughly that its site was hard to recognize. He halted at the River Po, where disease and starvation may have taken hold in his camp; Pope Leo I met him at the Mincio, near Mantua, and obtained his promise to withdraw. The meeting of Leo and Attila passed into legend.',
     references: [
       {
         title: 'Attila',
@@ -13617,7 +13617,7 @@ export const empire: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Vandals under Genseric had set up their kingdom in Africa by 435. They bribed traitors and destroyed the fleet that the western emperor Majorian had gathered in 460 against them, in the battle of Cartagena, and he went back to Italy. In 468 Basiliscus led a joint expedition of the western and eastern empires against Carthage; near Cape Bon, with the wind in their favor, the Vandals threw his fleet into disorder with fireships.',
+      'The Vandals under Genseric had set up their kingdom in Africa by 435. They bribed traitors and destroyed the fleet that the western emperor Majorian had gathered in 460 against them, in the battle of Cartagena, and he went back to Italy. In 468 Basiliscus led a joint expedition of the western and eastern empires against Carthage; near Cape Bon, with favourable wind, the Vandals threw his fleet into disorder with fireships.',
     references: [
       {
         title: 'Majorian',

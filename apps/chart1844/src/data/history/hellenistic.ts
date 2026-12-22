@@ -428,7 +428,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Seleucid empire was founded in 312 BC by the Macedonian general Seleucus I Nicator, and ruled from Seleucia and later Antioch. Seleucus had beaten Demetrius at Gaza, and with a small force he seized Babylonia. It fought the Ptolemies in the Syrian Wars for Syria and Palestine. Its decline followed the first defeat by the Romans in 190 BC, and Rome annexed it under Pompey in 63 BC. The battle of Panium in 200 BC gave what they had fought for to the Seleucids for good.',
+      'The Seleucid empire was founded in 312 BC by the Macedonian general Seleucus I Nicator, and ruled from Seleucia and later Antioch. Seleucus had beaten Demetrius at Gaza, and with a small force he seized Babylonia. It fought the Ptolemies in the Syrian Wars for Syria and Palestine. Its decline followed the first defeat by the Romans in 190 BC, and Rome annexed it under Pompey in 63 BC. Rebels in its eastern areas undermined it, and the Parthians took over the old Persian lands. The battle of Panium in 200 BC gave what they had fought for to the Seleucids for good.',
     references: [
       {
         title: 'Seleucid Empire',
@@ -565,7 +565,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'The Ptolemies were a Macedonian Greek dynasty that ruled Egypt from 305 BC, when Ptolemy I Soter founded their kingdom, until the death of Cleopatra VII in 30 BC, with Alexandria and its Library and Museion as their capital. The dynasty was founded by Ptolemy I Soter, a companion of Alexander, and ruled until the death of Cleopatra VII in 30 BC. Ptolemies married their own sisters, as one did about 173 BC. They lost lands to the Seleucid empire about 200 BC.',
+      'The Ptolemies were a Macedonian Greek dynasty that ruled Egypt from 305 BC, when Ptolemy I Soter founded their kingdom, until the death of Cleopatra VII in 30 BC, with Alexandria and its Library and Museion as their capital. The dynasty was founded by Ptolemy I Soter, a companion of Alexander, and ruled until the death of Cleopatra VII in 30 BC. Ptolemy I had taken Coele-Syria and Palestine, which set the scene for the Syrian Wars. Ptolemies married their own sisters, as one did about 173 BC. They lost lands to the Seleucid empire about 200 BC.',
     references: [
       {
         title: 'Ptolemaic Kingdom',
@@ -1386,7 +1386,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Ptolemy III, called Euergetes (benefactor), became king of Ptolemaic Egypt in 246 BC and invaded the Seleucid empire in the Third Syrian War, from 246 to 241 BC. He pushed through Syria into Mesopotamia and took Babylon about the turn of the year. A revolt in Egypt called him home, and in 241 BC he made peace and kept what he had won in Asia Minor and northern Syria.',
+      'Ptolemy III, called Euergetes (benefactor), became king of Ptolemaic Egypt in 246 BC and invaded the Seleucid empire in the Third Syrian War, from 246 to 241 BC. He pushed through Syria into Mesopotamia and took Babylon about the turn of the year. He was honored for bringing back to Egypt statues that the Persians had seized. A revolt in Egypt called him home, and in 241 BC he made peace and kept what he had won in Asia Minor and northern Syria.',
     references: [
       {
         title: 'Ptolemy III Euergetes',
@@ -1950,7 +1950,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Aristomenes of Alyzeia, an Acarnanian, was regent and chief minister of Egypt while Ptolemy V was a boy. In 192 BC the young king, in a moment of anger, ordered him to drink poison. He had been a friend and flatterer of Agathocles.',
+      'Aristomenes of Alyzeia, an Acarnanian, was regent and chief minister of Egypt while Ptolemy V was a boy. Under him Scopas and Dicaearchus claimed the throne, stirred up a revolution and were executed. In 192 BC the young king, in a moment of anger, ordered him to drink poison. He had been a friend and flatterer of Agathocles.',
     references: [
       {
         title: 'Aristomenes of Alyzeia',
@@ -2076,7 +2076,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'At Magnesia, in December 190 or January 189 BC, a Roman army under the consul Lucius Cornelius Scipio, with Eumenes II of Pergamon, fought Antiochus III the Great. By the Treaty of Apamea in 188 BC Antiochus gave twenty hostages, and his lands in Asia Minor west of the Taurus went to Pergamon and Rhodes. The Seleucids had also to pay 15,000 talents of silver, in part at once and the rest over twelve years. Scipio is known as Asiaticus.',
+      'At Magnesia, in December 190 or January 189 BC, a Roman army under the consul Lucius Cornelius Scipio, with Eumenes II of Pergamon, fought Antiochus III the Great. By the Treaty of Apamea in 188 BC Antiochus gave twenty hostages, and his lands in Asia Minor west of the Taurus went to Pergamon and Rhodes. The Seleucids had also to pay 15,000 talents of silver, beginning immediately and ending with yearly instalments over twelve years. Scipio is known as Asiaticus.',
     references: [
       {
         title: 'Battle of Magnesia',
@@ -2156,7 +2156,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Antiochus IV, called Epiphanes, was the Seleucid king from 175 BC; in 168 BC he attacked Egypt a second time, and a Roman envoy, Popillius Laenas, drew a line round him in the sand, a circle he was not to leave without an answer. He outlawed Jewish rites and turned the temple in Jerusalem to a cult that took in the worship of Zeus, and the Maccabees rebelled. He died in 164 BC.',
+      'Antiochus IV, called Epiphanes, was the Seleucid king from 175 BC; in 168 BC he attacked Egypt a second time, and a Roman envoy, Popillius Laenas, drew a line round him in the sand, a circle he was not to leave without an answer. He outlawed Jewish rites and turned the temple in Jerusalem to a cult that took in the worship of Zeus, and the Maccabees rebelled. He died in 164 BC. Shortly before his end he is said to have attacked a temple in Persia. Scholars generally take the King of the North in the Book of Daniel to be him.',
     references: [
       {
         title: 'Antiochus IV Epiphanes',
@@ -2578,7 +2578,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Pompey the Great, a Roman general and statesman, defeated the pirates of the Mediterranean in 67 BC, and in 64 BC, in his war with Mithridates, made the cities of Syria a Roman province. In early 63 BC he marched south from Antioch; the followers of Aristobulus would not let the Romans into Jerusalem. After he took Jerusalem he stood in the Holy of Holies, set up Hyrcanus as high priest and client ruler, and took Aristobulus to Rome a captive. Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.',
+      'Pompey the Great, a Roman general and statesman, defeated the pirates of the Mediterranean in 67 BC, and in 64 BC, in his war with Mithridates, made the cities of Syria a Roman province. In early 63 BC he marched south from Antioch; the followers of Aristobulus would not let the Romans into Jerusalem. After he took Jerusalem he stood in the Holy of Holies, set up Hyrcanus as high priest and client ruler, and took Aristobulus to Rome a captive. In 60 BC he had joined Crassus and Caesar in the alliance called the First Triumvirate. Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.',
     references: [
       {
         title: 'Pompey',
@@ -2810,7 +2810,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "After Caesar's murder in 44 BC, Mark Antony joined Lepidus and Octavian in the Second Triumvirate, which beat Caesar's killers at Philippi in 42 BC. They held power as triumvirs from 43 BC. In October 40 BC he married Octavia, the sister of Octavian; he later joined himself to Cleopatra. In 32 BC the senate took his powers from him and declared war on Cleopatra. When Octavian invaded Egypt in August of 30 BC, Antony killed himself with his sword. He had lost the war for the Roman world at Actium, on 2 September 31 BC.",
+      "After Caesar's murder in 44 BC, Mark Antony joined Lepidus and Octavian in the Second Triumvirate, which beat Caesar's killers at Philippi in 42 BC. They held power as triumvirs from 43 BC. From Ephesus he ruled Rome's East and dealt with its client kingdoms. In October 40 BC he married Octavia, the sister of Octavian; he later joined himself to Cleopatra. In 32 BC the senate took his powers from him and declared war on Cleopatra. When Octavian invaded Egypt in August of 30 BC, Antony killed himself with his sword. He had lost the war for the Roman world at Actium, on 2 September 31 BC.",
     references: [
       {
         title: 'Mark Antony',
@@ -3367,7 +3367,7 @@ export const hellenistic: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "The leaders of the Pompeian party in Africa were Metellus Scipio and Marcus Cato, with the Numidian king Juba. Caesar destroyed their army at Thapsus in April 46 BC, and Scipio, Cato and Juba killed themselves soon after. Pompey's sons Gnaeus and Sextus and Titus Labienus led the last forces, and Munda in southern Spain, on 17 March 45 BC, was the final battle of the war.",
+      "The leaders of the Pompeian party in Africa were Metellus Scipio and Marcus Cato, with the Numidian king Juba. Pompey himself had led the republicans until the battle of Pharsalus in 48 BC, and his death followed soon afterwards. Caesar destroyed their army at Thapsus in April 46 BC, and Scipio, Cato and Juba killed themselves soon after. Pompey's sons Gnaeus and Sextus and Titus Labienus led the last forces, and Munda in southern Spain, on 17 March 45 BC, was the final battle of the war.",
     references: [
       {
         title: 'Battle of Thapsus',

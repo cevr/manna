@@ -133,6 +133,20 @@
       "digest": "c806e6d6ae5d781c"
     },
     {
+      "says": "In 633 he sent small forces into Iraq and Palestine, and he sent Khalid ibn al-Walid to conquer in Mesopotamia and Syria.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Abu_Bakr",
+          "words": "in 633, small forces were dispatched into Iraq and Palestine, capturing several towns"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Abu_Bakr",
+          "words": "he sent Khalid ibn al-Walid on conquests against the Sassanid Empire in Mesopotamia and against the Byzantine Empire in Syria"
+        }
+      ],
+      "digest": "f2a9c4932bbedd8d"
+    },
+    {
       "says": "He ruled until he died on 23 August 634.",
       "grounds": [
         {
@@ -753,14 +767,14 @@
       "digest": "31fa96c242d1f022"
     },
     {
-      "says": "They were called Albigenses because many of them came from the city of Albi and the country round it.",
+      "says": "They were called Albigenses because many of them came from the city of Albi and the area round it.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Albigensian_Crusade",
           "words": "They became known as the Albigensians because many adherents were from the city of Albi and the surrounding area in the 12th and 13th centuries."
         }
       ],
-      "digest": "3d0391c7f6923368"
+      "digest": "e97f0eba1867bae7"
     },
     {
       "says": "Pope Innocent III began the Albigensian Crusade against them in Languedoc, which lasted from 1209 to 1229, with a massacre at Béziers in its first year.",
@@ -829,7 +843,7 @@
       "digest": "610f690f5dc8583a"
     },
     {
-      "says": "Clovis, king of the Franks, conquered them in 496, and the French name for Germany, Allemagne, comes from theirs.",
+      "says": "Clovis, king of the Franks, conquered them in 496, and the French name for Germany, Allemagne, comes from their name.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Alemanni",
@@ -840,7 +854,7 @@
           "words": "The French-language name of Germany, Allemagne, is derived from the name of the Alemanni, from Old French aleman(t), and from French was loaned into"
         }
       ],
-      "digest": "6332ba828e3950f8"
+      "digest": "851330873677947f"
     }
   ],
   "alexander-death": [
@@ -971,6 +985,20 @@
       "digest": "4f27a31bab3e0ac2"
     },
     {
+      "says": "He captured Babylon and hurried on to Persepolis for its treasury.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+          "words": "Darius fled to Ecbatana (modern Hamadan) while Alexander captured Babylon."
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+          "words": "then hurried to Persepolis before its garrison could loot the treasury"
+        }
+      ],
+      "digest": "7fb30ddd62ca15c4"
+    },
+    {
       "says": "In Egypt he founded Alexandria, the first of many cities that bore his name.",
       "grounds": [
         {
@@ -1043,14 +1071,14 @@
       "digest": "af9a98559b1c990a"
     },
     {
-      "says": "Cesare brought the north of Italy under his hand by siege and murder, and conquered the duchies of Romagna, Umbria and Emilia.",
+      "says": "Cesare brought the north of Italy under his hand by siege and assassination, and conquered the duchies of Romagna, Umbria and Emilia.",
       "grounds": [
         {
           "page": "https://www.britannica.com/biography/Alexander-VI",
           "words": "By a ruthless policy of siege and assassination, Cesare brought the north of Italy under his control; he conquered the duchies of Romagna, Umbria, and Emilia"
         }
       ],
-      "digest": "7b792f88408bce0e"
+      "digest": "4b42491798be2f3d"
     },
     {
       "says": "The friar Savonarola, who held power in Florence from 1494, condemned the evils of the papal court and called for him to be deposed, until his own downfall in 1498.",
@@ -1746,6 +1774,26 @@
         }
       ],
       "digest": "df514a8b17837eb2"
+    },
+    {
+      "says": "Shortly before his end he is said to have attacked a temple in Persia.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes",
+          "words": "Apparently, he attacked a temple of the Mesopotamian deity Nanaya in Persia shortly before his demise"
+        }
+      ],
+      "digest": "c54d94b1e8cc399e"
+    },
+    {
+      "says": "Scholars generally take the King of the North in the Book of Daniel to be him.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Antiochus_IV_Epiphanes",
+          "words": "Scholars think the revolt also led to the writing of the Book of Daniel, where a villain called the \"King of the North\" is generally considered to be a reference to Antiochus IV."
+        }
+      ],
+      "digest": "3e850b33118e9ec9"
     }
   ],
   "antonines": [
@@ -1758,6 +1806,16 @@
         }
       ],
       "digest": "758ce999a80af0d4"
+    },
+    {
+      "says": "Gibbon praised their rule as absolute power guided by wisdom and virtue.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty",
+          "words": "Edward Gibbon wrote in The History of the Decline and Fall of the Roman Empire that their rule was a time when \"the Roman Empire was governed by absolute power, under the guidance of wisdom and virtue\""
+        }
+      ],
+      "digest": "b7e435b9f3680da5"
     },
     {
       "says": "Trajan ruled from 98 to 117, Hadrian to 138, and Antoninus Pius to 161.",
@@ -1976,6 +2034,16 @@
       "digest": "38c0346f94d037be"
     },
     {
+      "says": "Under him Scopas and Dicaearchus claimed the throne, stirred up a revolution and were executed.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Aristomenes_of_Alyzeia",
+          "words": "two powerful military figures, Scopas and Dicaearchus, who claimed the throne, sparked a revolutionary movement, resulting in their execution"
+        }
+      ],
+      "digest": "9b9e4b3e8d9c041d"
+    },
+    {
       "says": "In 192 BC the young king, in a moment of anger, ordered him to drink poison.",
       "grounds": [
         {
@@ -2020,6 +2088,16 @@
       "digest": "37d14b5fa8f86b23"
     },
     {
+      "says": "Historians put the number killed at anything from 80,000 to 300,000.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Hamidian_massacres",
+          "words": "the figures cited by historians have ranged from 80,000 to 300,000"
+        }
+      ],
+      "digest": "8d5eb117d0d222b0"
+    },
+    {
       "says": "The reforms promised to the Armenian provinces at Berlin in 1878 had not been carried out, and when two thousand Armenians met in Constantinople on 1 October 1895 to ask for them the police broke up the rally by force.",
       "grounds": [
         {
@@ -2038,14 +2116,14 @@
       "digest": "4ef7cff23642af8f"
     },
     {
-      "says": "The news was widely reported in Europe and the United States and drew strong answers from governments, relief societies and the press.",
+      "says": "The news was widely reported in Europe and the United States and drew strong answers from governments, humanitarian bodies and the press.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Hamidian_massacres",
           "words": "News of the Armenian massacres in the empire were widely reported in Europe and the United States and drew strong responses from foreign governments, humanitarian organizations, and the press alike."
         }
       ],
-      "digest": "3cf7e866c964f83d"
+      "digest": "f6ed0bc0ba7ac9fc"
     }
   ],
   "arses": [
@@ -2390,6 +2468,24 @@
       "digest": "43267f3cc03520be"
     },
     {
+      "says": "Shalmaneser V was probably the king who conquered Samaria, carried its people into captivity and ended the kingdom of Israel.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire",
+          "words": "he was probably the Assyrian king responsible for the conquest of Samaria and the resulting Assyrian captivity, and thus bringing an end to the ancient Kingdom of Yisrael-Samaria"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire",
+          "words": "Tiglath-Pileser was succeeded by his son Shalmaneser V"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Neo-Assyrian_Empire",
+          "words": "Kingdom of Israel (Samaria)"
+        }
+      ],
+      "digest": "f4bf0574df013667"
+    },
+    {
       "says": "It was at its height under Sargon II and his son Sennacherib, who expanded the empire.",
       "grounds": [
         {
@@ -2540,6 +2636,16 @@
         }
       ],
       "digest": "076302ee3cfdced7"
+    },
+    {
+      "says": "Twice he crossed the Danube and plundered the Balkans, though the double walls of Constantinople stopped him.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Attila",
+          "words": "He crossed the Danube twice and plundered the Balkans but was unable to take Constantinople, stopped by the double walls of the Eastern capital."
+        }
+      ],
+      "digest": "71b0350ac92232d2"
     },
     {
       "says": "In 450 he announced that he would attack the Visigoths of Toulouse; he fought at the Catalaunian Plains, and in 452 he invaded and ravaged Italy, besieged Aquileia, and met Pope Leo I, a meeting told of in legend.",
@@ -2860,7 +2966,7 @@
       "digest": "9443b44394aeac46"
     },
     {
-      "says": "Cyrus of Persia took it in 539 BC, and Achaemenids, Seleucids, Parthians and Romans ruled it in turn.",
+      "says": "Cyrus of Persia took it in 539 BC, Alexander the Great entered it in 331 BC, and Achaemenids, Seleucids, Parthians and Romans ruled it in turn.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Babylon",
@@ -2870,9 +2976,13 @@
           "page": "https://en.wikipedia.org/wiki/Neo-Babylonian_Empire",
           "words": "casus belli for Persian king Cyrus the Great, who invaded Babylonia in 539 BC by portraying himself"
         },
-        { "page": "https://en.wikipedia.org/wiki/Babylon", "words": "Abandoned c. 1000 AD" }
+        { "page": "https://en.wikipedia.org/wiki/Babylon", "words": "Abandoned c. 1000 AD" },
+        {
+          "page": "https://en.wikipedia.org/wiki/Babylon",
+          "words": "Babylon remained under Persian rule for two centuries, until Alexander the Great's entry in 331 BC"
+        }
       ],
-      "digest": "4e1226d96fc4ad8c"
+      "digest": "44edf7d3ac940069"
     }
   ],
   "babylon-falls-539": [
@@ -2923,7 +3033,7 @@
       "digest": "13392dfa9571fe8f"
     },
     {
-      "says": "The Nabonidus Chronicle and the Cyrus Cylinder, which also tell of it, were written after the Persian victory.",
+      "says": "The Nabonidus Chronicle and the Cyrus Cylinder, which also tell of the city's capture, were written after the Persian victory.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Fall_of_Babylon",
@@ -2934,7 +3044,7 @@
           "words": "The cuneiform texts – the Nabonidus Chronicle, the Cyrus Cylinder and the so-called Verse Account of Nabonidus – were written after the Persian victory."
         }
       ],
-      "digest": "f7f6ef6e23efb8ee"
+      "digest": "08e416c5947f51a6"
     },
     {
       "says": "Babylon then became a part of the Achaemenid empire.",
@@ -3744,14 +3854,14 @@
       "digest": "c6188765741ef83d"
     },
     {
-      "says": "The safety bicycle also changed the clothing of women and their freedom to go about.",
+      "says": "The safety bicycle also changed the clothing of women and gave them more mobility.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/History_of_the_bicycle",
           "words": "The spread of the safety bicycle in the late 19th century also affected women's social mobility and clothing."
         }
       ],
-      "digest": "7c4ac8b503d3b985"
+      "digest": "4ffc27073dcb81a7"
     },
     {
       "says": "Bicycles are now the most common vehicle in the world.",
@@ -4171,6 +4281,16 @@
       "digest": "835e8bda10e7b402"
     },
     {
+      "says": "Pompey himself had led the republicans until the battle of Pharsalus in 48 BC, and his death followed soon afterwards.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Battle_of_Munda",
+          "words": "The republicans had initially been led by Pompey, until the Battle of Pharsalus in 48 BC and Pompey's death soon afterwards."
+        }
+      ],
+      "digest": "8b696c52f990752a"
+    },
+    {
       "says": "Caesar destroyed their army at Thapsus in April 46 BC, and Scipio, Cato and Juba killed themselves soon after.",
       "grounds": [
         {
@@ -4251,7 +4371,7 @@
       "digest": "ab297a165e1d9597"
     },
     {
-      "says": "The German physician Franz Mesmer, another figure of those years, lived from 1734 to 1815.",
+      "says": "The German physician Franz Mesmer lived from 1734 to 1815.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Franz_Mesmer",
@@ -4262,7 +4382,7 @@
           "words": "Franz Anton Mesmer (/ˈmɛzmər/ MEZ-mər; German: [ˈmɛsmɐ]; 23 May 1734 – 5 March 1815) was a German physician with an interest in astronomy."
         }
       ],
-      "digest": "9e716ccf5948c5aa"
+      "digest": "6a2b0e3a5344f4ff"
     },
     {
       "says": "He moved to Paris in February 1778.",
@@ -4563,14 +4683,14 @@
       "digest": "bb474b5bfa610c14"
     },
     {
-      "says": "Alexander the Great was proclaimed king there, in the palace, in 336 BC.",
+      "says": "Alexander the Great was proclaimed king in the palace there in 336 BC.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Aigai",
-          "words": "is the location where Alexander the Great was proclaimed king in 336 BC"
+          "words": "The Palace of Aigai is the largest building of classical Greece and is the location where Alexander the Great was proclaimed king in 336 BC"
         }
       ],
-      "digest": "a2637e81c56a20be"
+      "digest": "4633107e9f1489d2"
     },
     {
       "says": "Caranus is a mythical founder: in Herodotus the first king is Perdiccas I.",
@@ -4767,7 +4887,7 @@
       "digest": "722b73eec88f21e2"
     },
     {
-      "says": "The churches of Alexandria and Antioch were split over it, and the divisions weakened the eastern provinces before the Sasanian and Arab invasions.",
+      "says": "The churches of Alexandria and Antioch were split over it, and the divisions weakened the eastern provinces and eased the later Sasanian and Arab invasions.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Council_of_Chalcedon",
@@ -4778,7 +4898,7 @@
           "words": "The divisions in the Church weakened the Byzantine Empire's eastern provinces and helped ease the subsequent Sassanian and Arab invasions."
         }
       ],
-      "digest": "5f6bab2ab1a53028"
+      "digest": "fe5151f5f627257c"
     }
   ],
   "chalons-451": [
@@ -4909,6 +5029,20 @@
         }
       ],
       "digest": "ffa14602bdcfba16"
+    },
+    {
+      "says": "He defended Vienna from the Turks, whose advance was halted there in 1529.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor",
+          "words": "Charles then defended Vienna from the Ottoman Turks"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor",
+          "words": "The Muslim advance in Central Europe was halted at the Siege of Vienna (1529)"
+        }
+      ],
+      "digest": "1e1186bc39f4a599"
     },
     {
       "says": "He conceded the Peace of Augsburg, which his brother Ferdinand signed for him in 1555, and by his abdications in 1556 divided his lands between the Spanish and Austrian Habsburgs.",
@@ -5110,7 +5244,7 @@
       "digest": "553a4295e946f9f3"
     },
     {
-      "says": "The union, which grew out of the movement for Prohibition among American women, had influence on social reform.",
+      "says": "The women's union, which grew out of the movement for Prohibition among American women, had influence on social reform.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Woman's_Christian_Temperance_Union",
@@ -5121,7 +5255,7 @@
           "words": "They approached the Prohibition movement as a fight for renewed morality among Americans, arguing that by granting women the right to"
         }
       ],
-      "digest": "1eaa333dc872d5b7"
+      "digest": "ac06f5b853bfbb7a"
     }
   ],
   "christian-era": [
@@ -5370,7 +5504,7 @@
       "digest": "101892738ccfcebc"
     },
     {
-      "says": "His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century before him.",
+      "says": "His baptism as a Catholic is dated by tradition to December 496, but is now thought to have been in December 508; the Suevic king Rechiar had taken the Nicene faith half a century earlier.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Clovis_I",
@@ -5385,7 +5519,7 @@
           "words": "advisers, and, even before his conversion to Catholic Christianity and his baptism at Reims (now in France) by"
         }
       ],
-      "digest": "7a59a0e350eb6292"
+      "digest": "32ba7e8a9caf0905"
     },
     {
       "says": "In 507 he defeated the Visigoths at Vouillé, where their king Alaric II died, which ended their power in Gaul.",
@@ -5564,6 +5698,24 @@
       "digest": "666f517cc58022c8"
     },
     {
+      "says": "Russia kept most of its gains, Kars and Batumi among them, and recovered Southern Bessarabia.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Treaty_of_Berlin_(1878)",
+          "words": "The regions of Ardahan and Kars were also ceded to Russia."
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Treaty_of_Berlin_(1878)",
+          "words": "The Treaty of Berlin confirmed most of the Russian gains from the Ottoman Empire specified in the Treaty of San Stefano, such as Batumi and Adjara"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Congress_of_Berlin",
+          "words": "Russia recovered Southern Bessarabia"
+        }
+      ],
+      "digest": "859a49cd93e4fdec"
+    },
+    {
       "says": "Eastern Rumelia became a province with a government of its own, under a Christian ruler.",
       "grounds": [
         {
@@ -5690,14 +5842,14 @@
       "digest": "132d1d7222634126"
     },
     {
-      "says": "In 321 he made Sunday, by law, a day of rest for all citizens.",
+      "says": "In 321 he legislated for Sunday as a day of rest for all citizens.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Constantine_the_Great",
           "words": "In 321, he legislated that the venerable Sunday should be a day of rest for all citizens."
         }
       ],
-      "digest": "d44ee3f8d369071b"
+      "digest": "774dcc7a31c1d67d"
     },
     {
       "says": "He called the Council of Nicaea in 325, which gave the Nicene Creed, and in 330 dedicated Constantinople, the old city of Byzantium, as his new capital.",
@@ -5932,14 +6084,18 @@
       "digest": "7f4a4d6d43065ee9"
     },
     {
-      "says": "He died on 3 November 361.",
+      "says": "He died on 3 November 361, and is said to have named Julian his rightful successor.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Constantius_II",
           "words": "Augustus 9 September 337 – 3 November 361"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Constantius_II",
+          "words": "allegedly naming Julian as his rightful successor before his death"
         }
       ],
-      "digest": "b22baa8f7e2f1867"
+      "digest": "ba68ba58884507a1"
     }
   ],
   "corn-laws-1846": [
@@ -6096,6 +6252,16 @@
         }
       ],
       "digest": "b392d5d2f45852d9"
+    },
+    {
+      "says": "It also took up the reckoning of Easter, and settled on the method of Rome and Alexandria.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea",
+          "words": "the council also considered the calculation of Easter, and adopted the Roman and Alexandrian method over the objection of several eastern bishops"
+        }
+      ],
+      "digest": "b1769d4bf6f3c3f5"
     },
     {
       "says": "Arius, Theonas and Secundus would not sign it, and were excommunicated and exiled to Illyria.",
@@ -6294,6 +6460,24 @@
         }
       ],
       "digest": "17b79f98f0d93503"
+    },
+    {
+      "says": "The naval base of Sevastopol, besieged for 11 months, fell in September 1855.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Crimean_War",
+          "words": "an attempt to capture Russia's main naval base in the Black Sea, Sevastopol"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Crimean_War",
+          "words": "The front settled into the 11-month Siege of Sevastopol"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Crimean_War",
+          "words": "Sevastopol ultimately fell after a renewed French assault on the Malakoff redoubt in September 1855."
+        }
+      ],
+      "digest": "f7241031b272af66"
     },
     {
       "says": "The Treaty of Paris of 30 March 1856 guaranteed Turkey's lands and made Russia give up southern Bessarabia.",
@@ -6668,14 +6852,14 @@
       "digest": "bb61cbca17b81436"
     },
     {
-      "says": "Bagoas, who had poisoned the king before him, put him on the throne.",
+      "says": "Bagoas, who had poisoned the previous king, put him on the throne.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Darius_III",
           "words": "have the latter poisoned, only to be poisoned himself along with the rest of his family by Bagoas, who put Darius on the throne in 336 BC."
         }
       ],
-      "digest": "37be5913d9705762"
+      "digest": "a6300ae81cc9f33d"
     },
     {
       "says": "Alexander the Great defeated his army at the Granicus, himself at Issus in 333 BC, and again at Gaugamela in 331 BC.",
@@ -6694,6 +6878,16 @@
         }
       ],
       "digest": "b6fd9c93707f3266"
+    },
+    {
+      "says": "That last battle is sometimes called the Battle of Arbela.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Darius_III",
+          "words": "the confrontation is sometimes known as the \"Battle of Arbela.\""
+        }
+      ],
+      "digest": "329e746cfb36734f"
     },
     {
       "says": "In 330 BC, before Alexander could reach him, he was killed by his kinsman Bessus, the satrap of Bactria.",
@@ -7378,7 +7572,7 @@
       "digest": "72c148459f09724d"
     },
     {
-      "says": "On 28 October 312, the year before, Constantine had defeated Maxentius at the Milvian Bridge.",
+      "says": "On 28 October 312 Constantine had defeated Maxentius at the Milvian Bridge.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Battle_of_the_Milvian_Bridge",
@@ -7389,7 +7583,7 @@
           "words": "The Battle of the Milvian Bridge took place between the Roman Emperors Constantine I and Maxentius on 28 October AD 312."
         }
       ],
-      "digest": "0c45f60d96f30c7b"
+      "digest": "026e3e045b90c97b"
     }
   ],
   "edward-vi": [
@@ -7412,14 +7606,14 @@
       "digest": "66270d61debca963"
     },
     {
-      "says": "The Book of Common Prayer came in 1549, and those who held to the old liturgy attacked it.",
+      "says": "The Book of Common Prayer came in 1549, and was attacked by those who held to the old liturgy.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Edward_VI_of_England",
           "words": "The Book of Common Prayer of 1549, intended as a compromise, was attacked by traditionalists for dispensing with many cherished rituals of the liturgy"
         }
       ],
-      "digest": "fb7e6cfcdde37876"
+      "digest": "a49ac7f5c256b320"
     },
     {
       "says": "Archbishop Thomas Cranmer had a strong influence on his Protestantism, and the Book of Common Prayer of 1552 was a decisive move toward Protestant uniformity.",
@@ -7838,7 +8032,17 @@
       "digest": "3ba2af9ad900fa4c"
     },
     {
-      "says": "By about 1300 the Sultanate of Rum was a declining vassal of the Mongols, and small principalities were emerging, of which one, the Ottomans, in time conquered the rest.",
+      "says": "In Syria Radwan, heir to Aleppo, and Duqaq, heir to Damascus, contested with each other.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Seljuk_Empire",
+          "words": "his sons Radwan and Duqaq inherited Aleppo and Damascus respectively and contested with each other as well, further dividing Syria"
+        }
+      ],
+      "digest": "b3850cf9db641a7e"
+    },
+    {
+      "says": "By about 1300 the Sultanate of Rum was a declining vassal of the Mongols, and the Ottomans, one of the small principalities then emerging, in time conquered the rest.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Sultanate_of_Rum",
@@ -7849,7 +8053,7 @@
           "words": "One of these, the Ottomans, eventually rose to power and conquered the rest."
         }
       ],
-      "digest": "0624591d45523cb7"
+      "digest": "e3c87f740a5ffa59"
     },
     {
       "says": "The Seljuks easily defeated the People's Crusade in 1096, but could not stop the First Crusade, which took Nicaea and Iconium.",
@@ -8198,7 +8402,7 @@
       "digest": "7d00188fdecb93a6"
     },
     {
-      "says": "The Seljuk Turks pressed into Syria in the 1070s and the Crusaders came in 1097, and in 1171 Saladin put an end to its rule and brought Egypt back, in name, under the Abbasid caliphate.",
+      "says": "The Seljuk Turks pressed into Syria in the 1070s and the Crusaders came in 1097, and in 1171 Saladin put an end to its rule and brought Egypt back under the nominal authority of the Abbasid caliphate.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Fatimid_Caliphate",
@@ -8209,7 +8413,7 @@
           "words": "In 1171, Saladin abolished the dynasty's rule and founded the Ayyubid dynasty, which incorporated the Levant and Egypt back into the nominal sphere of authority of the Abbasid Caliphate."
         }
       ],
-      "digest": "788abbba36c344b2"
+      "digest": "0e84509dc2dd5cae"
     }
   ],
   "festival-customs": [
@@ -8594,6 +8798,16 @@
       "digest": "950ccb668df90331"
     },
     {
+      "says": "In the last days of the war the German Empire was proclaimed, with Wilhelm I of Prussia over it.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Franco-Prussian_War",
+          "words": "In the final days of the war, with German victory all but assured, the German states proclaimed their union as the German Empire under the Prussian king Wilhelm I."
+        }
+      ],
+      "digest": "c3d8e2b9df2cfc09"
+    },
+    {
       "says": "By the Treaty of Frankfurt Germany gained most of Alsace and parts of Lorraine; meanwhile Italy had taken Rome.",
       "grounds": [
         {
@@ -8730,7 +8944,7 @@
   ],
   "french-revolution": [
     {
-      "says": "The French Revolution began with the Estates General of 1789, the year in which the Bastille was stormed, on 14 July, and it did away with the privileges of noble birth.",
+      "says": "The French Revolution began with the Estates General of 1789; the Bastille was stormed on 14 July of that year, and the privileges of noble birth were abolished.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/French_Revolution",
@@ -8745,7 +8959,7 @@
           "words": "The Storming of the Bastille, 14 July 1789"
         }
       ],
-      "digest": "527e2710774b506e"
+      "digest": "2dedd4819fd58d51"
     },
     {
       "says": "The First Republic was proclaimed in September 1792, and Louis XVI was executed in January 1793; from that year power passed to radical Jacobins under Maximilien Robespierre, whose execution on 28 July 1794 ended the Reign of Terror.",
@@ -8890,14 +9104,14 @@
       "digest": "91871473bee978b0"
     },
     {
-      "says": "He had led the Vandals over the sea, and his people, who held to Arianism, persecuted those of the Nicene faith.",
+      "says": "He had led the Vandals over the sea, and those Vandals, who held to Arianism, persecuted those of the Nicene faith.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Vandalic_War",
           "words": "due to the Vandals' adherence to Arianism and their persecution of the Nicene native population"
         }
       ],
-      "digest": "10d29056c688f1c8"
+      "digest": "54b69f546a9c059a"
     },
     {
       "says": "In 455 he sacked Rome and seized the Balearic Islands, Sardinia, Corsica and Malta, and his fleet came to control much of the western Mediterranean.",
@@ -9071,14 +9285,14 @@
       "digest": "3d14279b99da20c9"
     },
     {
-      "says": "It stopped from 1774 to 1778, was set up again, and was finally abolished in 1812.",
+      "says": "It stopped from 1774 to 1778, was reconvened, and was finally abolished in 1812.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Goa_Inquisition",
           "words": "The inquisition was established in 1560, briefly stopped from 1774 to 1778, and was reconvened and continued until it was finally abolished in 1812."
         }
       ],
-      "digest": "f448f5d373f10c1c"
+      "digest": "e5a6ccccb40a6460"
     }
   ],
   "goddess-of-reason": [
@@ -9213,6 +9427,16 @@
         }
       ],
       "digest": "6b79ddac05e4569f"
+    },
+    {
+      "says": "The faith they were converted to was Arianism.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Goths",
+          "words": "the Goths were gradually converted to Arianism in the course of the 4th century"
+        }
+      ],
+      "digest": "0ab69bb67a0afd68"
     }
   ],
   "granicus": [
@@ -9235,14 +9459,14 @@
       "digest": "a6ae0c1ac861ae0f"
     },
     {
-      "says": "Memnon of Rhodes, a Greek mercenary, had advised the Persians to fall back and starve Alexander out, but they chose to fight.",
+      "says": "Memnon of Rhodes, a Greek mercenary, had advised the Persians to fall back and starve Alexander out, but their commander Arsames decided to confront him at the river.",
       "grounds": [
         {
           "page": "https://www.britannica.com/event/Battle-of-the-Granicus-334",
-          "words": "Although advised by Greek mercenary Memnon of Rhodes to fall back and starve Alexander into retreat, the Persian commander Arsames decided"
+          "words": "Although advised by Greek mercenary Memnon of Rhodes to fall back and starve Alexander into retreat, the Persian commander Arsames decided to confront the invaders on the Granicus River"
         }
       ],
-      "digest": "a507a29a63eea50c"
+      "digest": "c985680ca55dfd39"
     },
     {
       "says": "It was the first of his three major battles with the Persians, and it opened Asia Minor to him.",
@@ -9989,6 +10213,16 @@
       "digest": "e163c49bff5a1f3f"
     },
     {
+      "says": "It is thought to have reached as far west as the Rhine.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Huns",
+          "words": "It is generally assumed that they established an empire that stretched as far West as the Rhine"
+        }
+      ],
+      "digest": "f4a127b9b63e20a5"
+    },
+    {
       "says": "After he died in 453 the Hunnic empire faced a struggle for power with its Germanic vassals.",
       "grounds": [
         {
@@ -10551,7 +10785,7 @@
   ],
   "italy-452": [
     {
-      "says": "In 452 Attila came back to claim Honoria as his bride and ravaged Italy, and people who fled his attacks to islands in the lagoon began what would become Venice.",
+      "says": "In 452 Attila came back to claim Honoria as his bride and ravaged Italy, and residents who fled his attacks to islands in the lagoon began what would become Venice.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Attila",
@@ -10562,7 +10796,17 @@
           "words": "Communities became established in what would later become Venice as a result of these attacks when the residents fled to small islands in the Venetian Lagoon."
         }
       ],
-      "digest": "57fdd68a344a41bc"
+      "digest": "f48ac388d611a147"
+    },
+    {
+      "says": "His army sacked many cities and razed Aquileia so thoroughly that its site was hard to recognize.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Attila",
+          "words": "His army sacked numerous cities and razed Aquileia so completely that it was afterwards hard to recognize its original site."
+        }
+      ],
+      "digest": "526b9e78187cc06e"
     },
     {
       "says": "He halted at the River Po, where disease and starvation may have taken hold in his camp; Pope Leo I met him at the Mincio, near Mantua, and obtained his promise to withdraw.",
@@ -10643,6 +10887,16 @@
         }
       ],
       "digest": "16840038f6b7959a"
+    },
+    {
+      "says": "At least 22,000 people died.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/1896_Sanriku_earthquake",
+          "words": "caused at least 22,000 deaths"
+        }
+      ],
+      "digest": "ac7236cc12a148ec"
     },
     {
       "says": "The shock was weak, and there was little concern, because many small tremors had been felt in the months before.",
@@ -10941,18 +11195,18 @@
       "digest": "9be9f63e9d5a3966"
     },
     {
-      "says": "Theodoric sent him, against his protests, to Constantinople to have the emperor Justin I moderate a decree of 523 against the Arians, and threatened reprisals in the West if he failed.",
+      "says": "Theodoric sent him, despite his protests, to Constantinople to have the emperor Justin I moderate a decree of 523 against the Arians, and threatened reprisals in the West if he failed.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Pope_John_I",
-          "words": "Pope John was sent by Theodoric the Great, the Arian king of the Ostrogoths in Italy, to Constantinople to secure the moderation of a decree, issued in 523, of Justin I, emperor of the Eastern Roman Empire, against the Arians."
+          "words": "Despite his protests, Pope John was sent by Theodoric the Great, the Arian king of the Ostrogoths in Italy, to Constantinople to secure the moderation of a decree, issued in 523, of Justin I, emperor of the Eastern Roman Empire, against the Arians."
         },
         {
           "page": "https://en.wikipedia.org/wiki/Pope_John_I",
           "words": "King Theoderic threatened that if John should fail in his mission, there would be reprisals against the non-Arian Christians in the West."
         }
       ],
-      "digest": "9a10f74390175e26"
+      "digest": "377a45b8e4fb0d74"
     },
     {
       "says": "He had some success, but on his return Theodoric imprisoned him, and he died of neglect and ill-treatment.",
@@ -11023,6 +11277,20 @@
         }
       ],
       "digest": "7f83132c9c9d65c8"
+    },
+    {
+      "says": "In 1836 he had visited Yemen, where he says he spent six days with the Rechabites.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Joseph_Wolff",
+          "words": "In 1836, he found Samuel Gobat in Ethiopia, who took him to Jeddah, and visited Yemen and Bombay."
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Joseph_Wolff",
+          "words": "In Yemen I spent six days with the Rechabites."
+        }
+      ],
+      "digest": "6446e5c6154b6e47"
     },
     {
       "says": "In 1845 he became vicar of Isle Brewers in Somerset.",
@@ -11325,7 +11593,7 @@
       "digest": "426325e0259522a4"
     },
     {
-      "says": "The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, most of which the Muslims under him conquered after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636.",
+      "says": "The caliph Abu Bakr sent him into Iraq; he then crossed the desert to Syria, and the Muslims under him conquered most of it after victories over the Byzantines at Ajnadayn in 634 and at the Yarmuk in 636.",
       "grounds": [
         {
           "page": "https://www.britannica.com/biography/Khalid-ibn-al-Walid",
@@ -11344,7 +11612,7 @@
           "words": "Battle of Yarmuk (636)"
         }
       ],
-      "digest": "172aa3b22f76b8a0"
+      "digest": "8cfedfb9a952edcf"
     },
     {
       "says": "The caliph Umar took the high command from him, and he died in Medina or Homs about 642.",
@@ -11395,14 +11663,14 @@
       "digest": "b4f14e9e999f6c93"
     },
     {
-      "says": "Nicholas was warned not to go to the French ball, but went.",
+      "says": "Nicholas was warned not to go to the French ball, but attended it.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Khodynka_Tragedy",
           "words": "Grand Duke Alexander Mikhailovich warned the tsar not to go to the French ball, but Nicholas II attended nonetheless."
         }
       ],
-      "digest": "8030778a7bb08a92"
+      "digest": "e2d47a495222a0fb"
     }
   ],
   "khosrow-i": [
@@ -12435,18 +12703,18 @@
       "digest": "83a75a87a85f58a6"
     },
     {
-      "says": "The Seleucids had also to pay 15,000 talents of silver, in part at once and the rest over twelve years.",
+      "says": "The Seleucids had also to pay 15,000 talents of silver, beginning immediately and ending with yearly instalments over twelve years.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Treaty_of_Apamea",
-          "words": "The Seleucids were forced to pay an indemnity of 15,000 talents of silver of debt"
+          "words": "The Seleucids were forced to pay an indemnity of 15,000 talents of silver of debt: 500 Euboic talents immediately, 2,500 more when the Roman Senate ratified the treaty"
         },
         {
           "page": "https://en.wikipedia.org/wiki/Treaty_of_Apamea",
           "words": "installments of 1,000 talents each to be delivered to Rome annually for the next twelve years"
         }
       ],
-      "digest": "1852033e52786de9"
+      "digest": "e7cb75c8f8126202"
     },
     {
       "says": "Scipio is known as Asiaticus.",
@@ -12485,7 +12753,7 @@
       "digest": "bda048dfcc387d32"
     },
     {
-      "says": "In 468 Basiliscus led a joint expedition of the western and eastern empires against Carthage; near Cape Bon, with the wind in their favor, the Vandals threw his fleet into disorder with fireships.",
+      "says": "In 468 Basiliscus led a joint expedition of the western and eastern empires against Carthage; near Cape Bon, with favourable wind, the Vandals threw his fleet into disorder with fireships.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Battle_of_Cape_Bon_(468)",
@@ -12493,11 +12761,15 @@
         },
         {
           "page": "https://en.wikipedia.org/wiki/Battle_of_Cape_Bon_(468)",
-          "words": "attempting to land near Carthage at the Cape of Mercury (Latin: Promontorium Mercurii; Greek: Ἑρμαία Ἄκρα; now Cape Bon or, in French, Cap Bon), the Roman fleet was thrown into disorder by a Vandal fireship attack that took"
+          "words": "the Roman fleet was thrown into disorder by a Vandal fireship attack that took advantage of favourable wind conditions"
         },
-        { "page": "https://en.wikipedia.org/wiki/Majorian", "words": "Eastern emperor Leo I" }
+        { "page": "https://en.wikipedia.org/wiki/Majorian", "words": "Eastern emperor Leo I" },
+        {
+          "page": "https://en.wikipedia.org/wiki/Battle_of_Cape_Bon_(468)",
+          "words": "Cap Bon), the Roman fleet"
+        }
       ],
-      "digest": "f50f74400ba8f87b"
+      "digest": "b58d36c484b7ec37"
     }
   ],
   "mark-antony": [
@@ -12525,6 +12797,16 @@
         { "page": "https://en.wikipedia.org/wiki/Mark_Antony", "words": "Triumvir 43–33 BC" }
       ],
       "digest": "a83dc75816c89dab"
+    },
+    {
+      "says": "From Ephesus he ruled Rome's East and dealt with its client kingdoms.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Mark_Antony",
+          "words": "Ruling from Ephesus, Antony consolidated Rome's hegemony in the East, receiving envoys from Rome's client kingdoms"
+        }
+      ],
+      "digest": "f088d0912089041b"
     },
     {
       "says": "In October 40 BC he married Octavia, the sister of Octavian; he later joined himself to Cleopatra.",
@@ -12595,6 +12877,16 @@
         }
       ],
       "digest": "d3d216da1346a754"
+    },
+    {
+      "says": "At Konya, on 21 December 1832, Ibrahim beat the Ottoman army under the Grand Vizier.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Muhammad_Ali_of_Egypt",
+          "words": "At the Battle of Konya (21 December 1832), Ibrahim Pasha soundly defeated the Ottoman army led by the sadr azam Grand Vizier Reshid Pasha."
+        }
+      ],
+      "digest": "daaded62dff90f38"
     },
     {
       "says": "In 1839 the Ottomans tried to take it back, but Ibrahim defeated them at Nezib.",
@@ -12897,7 +13189,7 @@
       "digest": "7f5fe39eccd446cc"
     },
     {
-      "says": "Joshua Himes edited papers for the movement, and people who had heard the message in the United States took it home with them to preach.",
+      "says": "Joshua Himes edited papers for the movement, and travelers who had heard the message in the United States took it home with them to preach.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Millerism",
@@ -12908,7 +13200,7 @@
           "words": "The Advent Shield was a more academically orientated paper published in Boston and edited by Joshua Vaughan Himes, Sylvester Bliss, and Apollos Hale."
         }
       ],
-      "digest": "fc3f4631af56a687"
+      "digest": "5686d96b9d210b89"
     },
     {
       "says": "In August 1844 Samuel Snow brought the seventh-month message to a camp meeting at Exeter, New Hampshire; the Great Disappointment came on 22 October 1844, and out of one group of the Millerites the Seventh-day Adventist Church arose.",
@@ -13477,7 +13769,7 @@
   ],
   "nabonassar": [
     {
-      "says": "Nabonassar was king of Babylon from 747 to 734 BC, in the days when Tiglath-Pileser III came to power in Assyria.",
+      "says": "Nabonassar was king of Babylon from 747 to 734 BC, and in his third year Tiglath-Pileser III came to power in Assyria.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Nabonassar",
@@ -13488,7 +13780,7 @@
           "words": "third year, the Assyrian general Tukultī-apil-Ešarra, better known under the Hebraic rendition \"Tiglath-Pileser III\", came to power in the Neo-Assyrian Empire, overthrowing the existing regime, and in the first of two campaigns to secure his southern and eastern frontiers invaded Babylonia."
         }
       ],
-      "digest": "de8577614c5d0c9e"
+      "digest": "d8fb25e12f3a84bb"
     },
     {
       "says": "The astronomer Ptolemy counts an era from him, beginning at noon on 26 February 747 BC, and the Ptolemaic Canon and the Babylonian Chronicle both begin with his accession.",
@@ -13593,14 +13885,14 @@
       "digest": "8e2c5185607dcec3"
     },
     {
-      "says": "Cyaxares, king of the Medes, came into the war on his side.",
+      "says": "The Median empire under Cyaxares came into the war on his side.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Nabopolassar",
           "words": "the intervention of the eastern Median Empire under Cyaxares in Nabopolassar's favor shifted the goals and the possibilities of the war"
         }
       ],
-      "digest": "3997e2abc7f1fcf6"
+      "digest": "79d273b062274341"
     },
     {
       "says": "The Medes and Babylonians took Nineveh, the capital of Assyria, in 612 BC, and in 610 BC their joint army marched against Harran.",
@@ -14274,7 +14566,7 @@
       "digest": "34243a785e1131b4"
     },
     {
-      "says": "In 612 BC the Babylonians joined the Medes under King Cyaxares, encamped with them against Nineveh and took it.",
+      "says": "In 612 BC the Babylonians joined the Medes under King Cyaxares, encamped with them against Nineveh and destroyed it.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)",
@@ -14283,9 +14575,13 @@
         {
           "page": "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)",
           "words": "The Medes were ruled by King Cyaxares."
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Battle_of_Nineveh_(612_BC)",
+          "words": "during the destruction of Nineveh by the Medes and Babylonians in 612 BC"
         }
       ],
-      "digest": "2478e124c1399afe"
+      "digest": "37d07daacfd90db5"
     },
     {
       "says": "The Assyrian empire came to its end by 605 BC, and the Medes and Babylonians divided its possessions.",
@@ -14919,7 +15215,7 @@
   ],
   "paine-ingersoll": [
     {
-      "says": "Thomas Paine, whose pamphlets, above all Common Sense, had stirred the American call for independence, wrote the first part of The Age of Reason, a deist work, in 1793 and 1794.",
+      "says": "Thomas Paine, whose pamphlets, above all Common Sense, had stirred the American call for independence, wrote the first part of The Age of Reason, a work of deism, in 1793 and 1794.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Thomas_Paine",
@@ -14934,7 +15230,7 @@
           "words": "Susan Jacoby credits Ingersoll for the revival of Thomas Paine's reputation in American intellectual history, which had decreased after the publication of The Age of Reason published during 1794–95."
         }
       ],
-      "digest": "8e43fd3790d0545d"
+      "digest": "680234d6bf2dae92"
     },
     {
       "says": "The work is dated 1794, 1795 and 1807.",
@@ -15145,14 +15441,14 @@
       "digest": "a0c1733d2288809e"
     },
     {
-      "says": "Of this, 700 marks were for England and 300 for Ireland.",
+      "says": "England's share was 700 marks and Ireland's 300.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/John,_King_of_England",
           "words": "England to the papacy for a feudal service of 1,000 marks (equivalent to ~£700 at the time) annually; 700 marks (~£500) for England and 300 marks (~£200) for Ireland, as well as"
         }
       ],
-      "digest": "b6096b44e445f687"
+      "digest": "e2f74e1c325c4ca5"
     },
     {
       "says": "The church was also to have compensation for the revenue it had lost.",
@@ -15463,6 +15759,16 @@
       "digest": "e0c0d662845314d8"
     },
     {
+      "says": "On the Neva he founded Saint Petersburg.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Peter_the_Great",
+          "words": "On the shores of the Neva River, he founded Saint Petersburg"
+        }
+      ],
+      "digest": "fe5c6740ca8690c9"
+    },
+    {
       "says": "The Will of Peter the Great was forged in Paris at Napoleon's command when he invaded Russia in 1812.",
       "grounds": [
         {
@@ -15485,6 +15791,16 @@
         }
       ],
       "digest": "888ed05f24de7c89"
+    },
+    {
+      "says": "By it Russia was to rule the world through the conquest of Constantinople, Afghanistan and India.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Peter_the_Great",
+          "words": "It supposedly revealed his grand evil plot for Russia to control the world via conquest of Constantinople, Afghanistan and India."
+        }
+      ],
+      "digest": "12d644050da3d7b9"
     }
   ],
   "petroleum": [
@@ -15611,14 +15927,18 @@
       "digest": "aac9a2a89720d11a"
     },
     {
-      "says": "After he defeated Athens and Thebes at Chaeronea in 338 BC he led in founding the Hellenic League of Greek states, with himself as its chosen head.",
+      "says": "After he defeated Athens and Thebes at Chaeronea in 338 BC he led in founding the Hellenic League of Greek states, with himself as its elected leader.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Philip_II_of_Macedon",
-          "words": "After defeating the Greek city-states of Athens and Thebes at the Battle of Chaeronea in 338 BC, Philip II led the effort to establish a federation of Greek states known as the Hellenic League, with him as"
+          "words": "Philip II led the effort to establish a federation of Greek states known as the Hellenic League, with him as the elected hegemon and commander-in-chief of Greece"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Philip_II_of_Macedon",
+          "words": "After defeating the Greek city-states of Athens and Thebes at the Battle of Chaeronea in 338 BC"
         }
       ],
-      "digest": "d3454d4fa956d602"
+      "digest": "815eff29c40c28db"
     },
     {
       "says": "He was to lead the war against Persia, which his son carried on.",
@@ -16120,6 +16440,16 @@
         }
       ],
       "digest": "f93b46ec7033c263"
+    },
+    {
+      "says": "In 60 BC he had joined Crassus and Caesar in the alliance called the First Triumvirate.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Pompey",
+          "words": "In 60 BC, Pompey joined Crassus and Caesar in the informal political alliance known as the First Triumvirate"
+        }
+      ],
+      "digest": "61de71fbc1543800"
     },
     {
       "says": "Caesar defeated him near Pharsalus in 48 BC, and he fled to Egypt and was murdered.",
@@ -16638,6 +16968,20 @@
       "digest": "c264b7ce8ee52deb"
     },
     {
+      "says": "Ptolemy I had taken Coele-Syria and Palestine, which set the scene for the Syrian Wars.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom",
+          "words": "He had instead taken the opportunity to secure Coele-Syria and Palestine as well as parts of Anatolia, in breach of the agreement assigning it to Seleucus, thereby setting the scene for the future Syrian Wars."
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom",
+          "words": "Rulers such as Ptolemy I Soter"
+        }
+      ],
+      "digest": "077757e689103b77"
+    },
+    {
       "says": "Ptolemies married their own sisters, as one did about 173 BC.",
       "grounds": [
         {
@@ -16862,6 +17206,16 @@
         }
       ],
       "digest": "69eb28d015704079"
+    },
+    {
+      "says": "He was honored for bringing back to Egypt statues that the Persians had seized.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Ptolemy_III_Euergetes",
+          "words": "in honour of his restoration to Egypt of statues found in the Seleucid territories, which had been seized by the Persians"
+        }
+      ],
+      "digest": "a9fafa1290758085"
     },
     {
       "says": "A revolt in Egypt called him home, and in 241 BC he made peace and kept what he had won in Asia Minor and northern Syria.",
@@ -18284,6 +18638,16 @@
       "digest": "4e0d48bbfec0a054"
     },
     {
+      "says": "In that last war its troops came near Constantinople within a year, and the Ottomans surrendered.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Russian_Empire",
+          "words": "Within one year, Russian troops were nearing Constantinople and the Ottomans surrendered."
+        }
+      ],
+      "digest": "de9052dcf6c2fc12"
+    },
+    {
       "says": "Many Russians wished to free the Christians of the Balkans from Ottoman rule.",
       "grounds": [
         {
@@ -18332,6 +18696,16 @@
         }
       ],
       "digest": "1e31fed74ed6949a"
+    },
+    {
+      "says": "The Ottomans were pushed back to the gates of Constantinople, and the Western powers stepped in.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Russo-Turkish_War_(1877%E2%80%931878)",
+          "words": "pushing the Ottomans back all the way to the gates of Constantinople, leading to the intervention of the Western European great powers"
+        }
+      ],
+      "digest": "7be65965d58c87ec"
     },
     {
       "says": "By the Treaty of San Stefano of 3 March 1878 the Ottoman empire was to recognize Romania, Serbia and Montenegro as independent and Bulgaria as autonomous.",
@@ -18543,6 +18917,20 @@
       "digest": "1a17c38c3886d5ad"
     },
     {
+      "says": "Their attempts on Constantinople failed: one was frustrated by a storm, and its walls withstood the siege or blockade of 670 to 677.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Early_Muslim_conquests",
+          "words": "the subsequent attempt to besiege Constantinople was frustrated by a storm which damaged the Arab fleet"
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Early_Muslim_conquests",
+          "words": "the siege of Constantinople from 670 to 677 was \"more accurately\" a blockade rather than a siege proper, which ended in failure as the \"mighty\" walls"
+        }
+      ],
+      "digest": "c79605a81ce9dce7"
+    },
+    {
       "says": "The Abbasid caliphs made Baghdad their capital in 762, and in 1258 the Mongols under Hulagu Khan sacked it, which in effect ended their caliphate.",
       "grounds": [
         {
@@ -18585,6 +18973,20 @@
         }
       ],
       "digest": "52685e5111eb2a5e"
+    },
+    {
+      "says": "His struggle with that Chaldean, whose name is also written Merodach-Baladan, is dated from 710 to 707.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Sargon_II",
+          "words": "\"The struggle of king Sargon II of Assyria against the Chaldaean Merodach-Baladan (710-707 B.C.)\""
+        },
+        {
+          "page": "https://en.wikipedia.org/wiki/Sargon_II",
+          "words": "Marduk-apla-iddina II, a Chaldean warlord of the Bit-Yakin tribe"
+        }
+      ],
+      "digest": "73d7b01519cf1e10"
     },
     {
       "says": "The Bible names him once, in Isaiah 20, and the first excavations of his city came in the 1840s and 1850s.",
@@ -18635,6 +19037,16 @@
       "digest": "e74ea7582b56afd9"
     },
     {
+      "says": "Zoroastrianism was established as its state religion.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+          "words": "This system was supported by Zoroastrianism, which was established as the state religion."
+        }
+      ],
+      "digest": "06577d6379b25bfd"
+    },
+    {
       "says": "It was at its height under Khosrow II, but the Byzantine emperor Heraclius invaded its lands in 627, and in 636 the Muslims beat its army at al-Qadisiyyah.",
       "grounds": [
         {
@@ -18653,7 +19065,7 @@
       "digest": "8c4ae4ba437870cb"
     },
     {
-      "says": "At that height, under Khosrow II, Persia had occupied Mesopotamia, Anatolia, Syria, Palestine and Egypt.",
+      "says": "At this apex, under Khosrow II, Persia had occupied Mesopotamia, Anatolia, Syria, Palestine and Egypt.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Sasanian_Empire",
@@ -18664,7 +19076,17 @@
           "words": "Persia occupies Byzantine Mesopotamia, Anatolia, Syria, Palestine, Egypt and the Transcaucasus"
         }
       ],
-      "digest": "2b205ee646168e3b"
+      "digest": "fb8c7d857e38da6b"
+    },
+    {
+      "says": "Jerusalem had fallen to it in 614.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Sasanian_Empire",
+          "words": "Jerusalem fell in 614, Alexandria in 619, and the rest of Egypt by 621."
+        }
+      ],
+      "digest": "b8e640bb60b2ef5b"
     },
     {
       "says": "Its last king, Yazdegerd III, fled eastward from place to place until he was killed in 651.",
@@ -18899,6 +19321,16 @@
         }
       ],
       "digest": "e38990ea19c48c10"
+    },
+    {
+      "says": "Rebels in its eastern areas undermined it, and the Parthians took over the old Persian lands.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Seleucid_Empire",
+          "words": "the Empire became vulnerable to rebels in the eastern areas of the empire, who began to further undermine the empire while the Parthians moved into the power vacuum to take over the old Persian lands."
+        }
+      ],
+      "digest": "b22c32700b912921"
     },
     {
       "says": "The battle of Panium in 200 BC gave what they had fought for to the Seleucids for good.",
@@ -19589,7 +20021,7 @@
       "digest": "a02bc21dd7a1b7ab"
     },
     {
-      "says": "The list of those who suffered is drawn from Foxe's Book of Martyrs.",
+      "says": "The list of martyrs is drawn from Foxe's Book of Martyrs.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Marian_persecutions",
@@ -19600,7 +20032,7 @@
           "words": "Protestant theologian and activist John Foxe described \"the great persecutions & horrible troubles, the suffering of martyrs, and other such things\" in his contemporaneously-published Book of Martyrs."
         }
       ],
-      "digest": "53769ddb0c80f825"
+      "digest": "449fb230e42000c0"
     },
     {
       "says": "It was first published in 1563.",
@@ -19763,6 +20195,16 @@
         }
       ],
       "digest": "da5b3e4cc98645d8"
+    },
+    {
+      "says": "Modern estimates of the dead in all France run from 5,000 to 30,000.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/St._Bartholomew's_Day_massacre",
+          "words": "Modern estimates for the number of dead across France vary widely, from 5,000 to 30,000."
+        }
+      ],
+      "digest": "d53d4ad95199c6ef"
     },
     {
       "says": "Pope Gregory XIII ordered a Te Deum sung in thanksgiving and had a medal struck.",
@@ -20051,14 +20493,14 @@
       "digest": "0a5c001e65b88387"
     },
     {
-      "says": "The time after his death is held by most scholars to have been one of crisis and adaptation rather than simple decline.",
+      "says": "The period after his death is held by most scholars to have been one of crisis and adaptation rather than simple decline.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Suleiman_the_Magnificent",
           "words": "Selim II. The death of Suleiman marks a watershed moment in Ottoman history, although scholars typically regard the period after his death to be one of crisis and adaptation rather than of simple decline."
         }
       ],
-      "digest": "7945d9708c3b9fff"
+      "digest": "ff4a07c2f540e31f"
     }
   ],
   "sunday-europe": [
@@ -21437,6 +21879,16 @@
       "digest": "24791f0cb13c196b"
     },
     {
+      "says": "In 1535 he was seized in Antwerp and held in the castle of Vilvoorde.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/William_Tyndale",
+          "words": "He was seized at the English House in Antwerp in 1535, situated in the same block of houses as the world's first stock exchange and held in the castle of Vilvoorde"
+        }
+      ],
+      "digest": "88ae7f82a1c45202"
+    },
+    {
       "says": "On 6 October 1536, at Vilvoorde, he was strangled at the stake and his body burned; much of the wording of the King James Version is his.",
       "grounds": [
         {
@@ -21481,14 +21933,14 @@
       "digest": "5f47422d66956c1a"
     },
     {
-      "says": "After his victory at Issus the fleets of the other Phoenician cities, Byblos, Arwad and Sidon, came over to him.",
+      "says": "After his victory at Issus the fleets of the other Phoenician cities, Byblos, Arwad and Sidon, came under his banner.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Siege_of_Tyre_(332_BC)",
-          "words": "his previous victory at Issus and subsequent conquests of the Phoenician city states of Byblos, Arwad and Sidon had meant that the fleets of these cities"
+          "words": "his previous victory at Issus and subsequent conquests of the Phoenician city states of Byblos, Arwad and Sidon had meant that the fleets of these cities, which had composed most of the Persian navy, came under his banner"
         }
       ],
-      "digest": "60f13976c0e7481c"
+      "digest": "f62142588f7d4f75"
     },
     {
       "says": "He besieged it for seven months in 332 BC and built a causeway to it.",
@@ -21519,14 +21971,14 @@
       "digest": "978bd6ed03cf491c"
     },
     {
-      "says": "With Gaza taken after it, he marched into Egypt.",
+      "says": "When Gaza too had fallen he marched into Egypt.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Wars_of_Alexander_the_Great",
           "words": "With Gaza taken, Alexander marched into Egypt."
         }
       ],
-      "digest": "bb1584401ac52106"
+      "digest": "7292aa7f36e373bf"
     }
   ],
   "tyre-nebuchadnezzar": [
@@ -21697,7 +22149,7 @@
       "digest": "4f51e11b5e708a35"
     },
     {
-      "says": "In 750 the Abbasids overthrew the caliph Marwan II and killed most of the family, but one who escaped founded a dynasty at Cordoba in Spain in 756.",
+      "says": "In 750 the Abbasids overthrew the caliph Marwan II and killed most of the family, but one of the survivors escaped and founded a dynasty at Cordoba in Spain in 756.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Umayyad_Caliphate",
@@ -21708,7 +22160,7 @@
           "words": "hunted down and killed, but one of the survivors, ʿAbd al-Raḥmān, escaped and established himself as a Muslim ruler in Spain (756), founding the dynasty of the Umayyads in Córdoba."
         }
       ],
-      "digest": "a7fb7f2bc07bbc33"
+      "digest": "a35eb821d9eeb492"
     }
   ],
   "united-states": [
@@ -22125,6 +22577,16 @@
       "digest": "34fc7084bcfbe7d2"
     },
     {
+      "says": "Some 60 of its opponents had left Rome beforehand, so as not to be associated with it.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/First_Vatican_Council",
+          "words": "some 60 members of the opposition left Rome so as not to be associated with approval of the document"
+        }
+      ],
+      "digest": "4cd5a271a55dab20"
+    },
+    {
       "says": "France then declared war on Prussia, and the capture of Rome on 20 September in fact ended the council.",
       "grounds": [
         {
@@ -22277,14 +22739,14 @@
       "digest": "8d60d834980aba17"
     },
     {
-      "says": "She reigned for more than 63 years, longer than anyone before her.",
+      "says": "She reigned for more than 63 years, longer than any of her predecessors.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Queen_Victoria",
-          "words": "Her reign of 63 years and 216 days, which was longer than those of any"
+          "words": "Her reign of 63 years and 216 days, which was longer than those of any of her predecessors"
         }
       ],
-      "digest": "0126ff3defbac745"
+      "digest": "148b08c2452a6939"
     },
     {
       "says": "The years of it are known as the Victorian era.",
@@ -22757,7 +23219,7 @@
       "digest": "9206bbc56ae6c3cd"
     },
     {
-      "says": "John Fletcher, the Swiss-born vicar of Madeley in Shropshire, was the man John Wesley had chosen to lead the Methodists after him, but he died first, in 1785.",
+      "says": "John Fletcher, the Swiss-born vicar of Madeley in Shropshire, was the man John Wesley had chosen to lead the Methodists after his own passing, but he died first, in 1785.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/John_William_Fletcher",
@@ -22776,7 +23238,7 @@
           "words": "On one of the family's stays in London, Fletcher first heard of the Methodists and became personally acquainted with John and Charles Wesley, as well as his future wife, Mary Bosanquet."
         }
       ],
-      "digest": "6b8e2e84aa511a94"
+      "digest": "62007b528d684b49"
     },
     {
       "says": "Whitefield held the doctrine of predestination and disagreed over it with the Wesley brothers.",
@@ -23336,7 +23798,7 @@
       "digest": "d11b6cda49f16b36"
     },
     {
-      "says": "He was to go before the Babylonians as an exile and deserter whom Darius had punished.",
+      "says": "His plan was to go before the Babylonians as an exile and deserter whom Darius had punished.",
       "grounds": [
         {
           "page": "https://en.wikipedia.org/wiki/Zopyrus",
@@ -23347,7 +23809,7 @@
           "words": "The Babylonians deriding Darius, before Zopyrus devised his stratagem"
         }
       ],
-      "digest": "b586d4e5e30d0f6f"
+      "digest": "505d36914575a07b"
     },
     {
       "says": "In the story he won their trust, was given the command of their army, and weakened the defences.",
@@ -23430,6 +23892,16 @@
         }
       ],
       "digest": "7c9003e3a5625927"
+    },
+    {
+      "says": "Those talks were the Marburg Colloquy, where they agreed on many other points of doctrine.",
+      "grounds": [
+        {
+          "page": "https://en.wikipedia.org/wiki/Huldrych_Zwingli",
+          "words": "They met at the Marburg Colloquy and agreed on many points of doctrine"
+        }
+      ],
+      "digest": "17f8f444309df993"
     },
     {
       "says": "He died in 1531 in battle at Kappel, in the war between the reforming and the Catholic cantons.",

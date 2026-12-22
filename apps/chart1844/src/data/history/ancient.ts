@@ -287,7 +287,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Assyria was the kingdom of Upper Mesopotamia that conquered most of West Asia and by the ninth century BC was the dominant power of the Near East. It was at its height under Sargon II and his son Sennacherib, who expanded the empire. After the death of Ashurbanipal it soon collapsed: Babylon revolted under Nabopolassar in 626 BC, Nineveh fell in 612 BC, and the last of the Assyrian army was crushed at Carchemish in 605 BC.',
+      'Assyria was the kingdom of Upper Mesopotamia that conquered most of West Asia and by the ninth century BC was the dominant power of the Near East. Shalmaneser V was probably the king who conquered Samaria, carried its people into captivity and ended the kingdom of Israel. It was at its height under Sargon II and his son Sennacherib, who expanded the empire. After the death of Ashurbanipal it soon collapsed: Babylon revolted under Nabopolassar in 626 BC, Nineveh fell in 612 BC, and the last of the Assyrian army was crushed at Carchemish in 605 BC.',
     references: [
       {
         title: 'Assyria',
@@ -1720,7 +1720,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Babylon was a city on the lower Euphrates in southern Mesopotamia, head of an old empire under Hammurabi and, from 626 to 539 BC, capital of the Neo-Babylonian or Chaldean empire. Under Nabopolassar and his son Nebuchadnezzar it fought Assyria and Assyria's ally Egypt, and Nebuchadnezzar beat Egypt at Carchemish in 605 BC. It had a temple of Marduk with a processional way, and a ziggurat called Etemenanki. Cyrus of Persia took it in 539 BC, and Achaemenids, Seleucids, Parthians and Romans ruled it in turn.",
+      "Babylon was a city on the lower Euphrates in southern Mesopotamia, head of an old empire under Hammurabi and, from 626 to 539 BC, capital of the Neo-Babylonian or Chaldean empire. Under Nabopolassar and his son Nebuchadnezzar it fought Assyria and Assyria's ally Egypt, and Nebuchadnezzar beat Egypt at Carchemish in 605 BC. It had a temple of Marduk with a processional way, and a ziggurat called Etemenanki. Cyrus of Persia took it in 539 BC, Alexander the Great entered it in 331 BC, and Achaemenids, Seleucids, Parthians and Romans ruled it in turn.",
     references: [
       {
         title: 'Babylon',
@@ -1997,7 +1997,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      "Greek legend made Caranus, a descendant of Heracles from Argos, the first king of Macedonia. The tale says he followed goats at an oracle's command, made his capital at Edessa, following their lead, and renamed it Aegae in memory of them. Aegae, at modern Vergina, was the old capital and the burial place of the kings. Alexander the Great was proclaimed king there, in the palace, in 336 BC. Caranus is a mythical founder: in Herodotus the first king is Perdiccas I.",
+      "Greek legend made Caranus, a descendant of Heracles from Argos, the first king of Macedonia. The tale says he followed goats at an oracle's command, made his capital at Edessa, following their lead, and renamed it Aegae in memory of them. Aegae, at modern Vergina, was the old capital and the burial place of the kings. Alexander the Great was proclaimed king in the palace there in 336 BC. Caranus is a mythical founder: in Herodotus the first king is Perdiccas I.",
     references: [
       {
         title: 'Caranus of Macedon',
@@ -5072,7 +5072,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nabonassar was king of Babylon from 747 to 734 BC, in the days when Tiglath-Pileser III came to power in Assyria. The astronomer Ptolemy counts an era from him, beginning at noon on 26 February 747 BC, and the Ptolemaic Canon and the Babylonian Chronicle both begin with his accession. From his reign on exact historical records were kept, and Berossus says the movements of the stars were recorded from it.',
+      'Nabonassar was king of Babylon from 747 to 734 BC, and in his third year Tiglath-Pileser III came to power in Assyria. The astronomer Ptolemy counts an era from him, beginning at noon on 26 February 747 BC, and the Ptolemaic Canon and the Babylonian Chronicle both begin with his accession. From his reign on exact historical records were kept, and Berossus says the movements of the stars were recorded from it.',
     references: [
       {
         title: 'Nabonassar',
@@ -5183,7 +5183,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Sargon II was king of Assyria from 722 to 705 BC; in the 720s the Assyrians took Samaria and ended the kingdom of Israel, whose land became an Assyrian province. He failed to win Babylonia back from Marduk-apla-iddina in 720, and his capital was Dur-Sharrukin, the present Khorsabad. The Bible names him once, in Isaiah 20, and the first excavations of his city came in the 1840s and 1850s.',
+      'Sargon II was king of Assyria from 722 to 705 BC; in the 720s the Assyrians took Samaria and ended the kingdom of Israel, whose land became an Assyrian province. He failed to win Babylonia back from Marduk-apla-iddina in 720, and his capital was Dur-Sharrukin, the present Khorsabad. His struggle with that Chaldean, whose name is also written Merodach-Baladan, is dated from 710 to 707. The Bible names him once, in Isaiah 20, and the first excavations of his city came in the 1840s and 1850s.',
     references: [
       {
         title: 'Sargon II',
@@ -5280,7 +5280,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nabopolassar, a Chaldean leader, was crowned king of Babylon in 626 BC and was the first king of the Neo-Babylonian empire. Cyaxares, king of the Medes, came into the war on his side. The Medes and Babylonians took Nineveh, the capital of Assyria, in 612 BC, and in 610 BC their joint army marched against Harran. He died in 605 BC, the year of the battle of Carchemish, and his son Nebuchadnezzar II succeeded him.',
+      'Nabopolassar, a Chaldean leader, was crowned king of Babylon in 626 BC and was the first king of the Neo-Babylonian empire. The Median empire under Cyaxares came into the war on his side. The Medes and Babylonians took Nineveh, the capital of Assyria, in 612 BC, and in 610 BC their joint army marched against Harran. He died in 605 BC, the year of the battle of Carchemish, and his son Nebuchadnezzar II succeeded him.',
     references: [
       {
         title: 'Nabopolassar',
@@ -5378,7 +5378,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Nineveh, on the east bank of the Tigris, was the capital and largest city of the Neo-Assyrian empire. In 612 BC the Babylonians joined the Medes under King Cyaxares, encamped with them against Nineveh and took it. The Assyrian empire came to its end by 605 BC, and the Medes and Babylonians divided its possessions. The prophet Nahum had foretold the ruin of Nineveh.',
+      'Nineveh, on the east bank of the Tigris, was the capital and largest city of the Neo-Assyrian empire. In 612 BC the Babylonians joined the Medes under King Cyaxares, encamped with them against Nineveh and destroyed it. The Assyrian empire came to its end by 605 BC, and the Medes and Babylonians divided its possessions. The prophet Nahum had foretold the ruin of Nineveh.',
     references: [
       {
         title: 'Battle of Nineveh (612 BC)',
@@ -8528,7 +8528,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Late in 539 BC the Persian army under Cyrus won the battle of Opis and entered Babylon. The Persians entered the city on 12 October, and with its fall the Neo-Babylonian empire was conquered. Herodotus tells that the Persians turned the Euphrates aside and came in along the riverbed; he, Xenophon and Daniel 5 all say the city was keeping a festival that night. The Nabonidus Chronicle and the Cyrus Cylinder, which also tell of it, were written after the Persian victory. Babylon then became a part of the Achaemenid empire.',
+      "Late in 539 BC the Persian army under Cyrus won the battle of Opis and entered Babylon. The Persians entered the city on 12 October, and with its fall the Neo-Babylonian empire was conquered. Herodotus tells that the Persians turned the Euphrates aside and came in along the riverbed; he, Xenophon and Daniel 5 all say the city was keeping a festival that night. The Nabonidus Chronicle and the Cyrus Cylinder, which also tell of the city's capture, were written after the Persian victory. Babylon then became a part of the Achaemenid empire.",
     references: [
       {
         title: 'Fall of Babylon',
@@ -9054,7 +9054,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Herodotus tells that when Babylon revolted against Darius I, a Persian nobleman named Zopyrus cut off his own nose and ears as part of a plan to win the city back. He was to go before the Babylonians as an exile and deserter whom Darius had punished. In the story he won their trust, was given the command of their army, and weakened the defences. Darius himself, who became king in the summer of 522 BC, records nineteen battles by which he put down the rebellions, the last of them by December 521 BC.',
+      'Herodotus tells that when Babylon revolted against Darius I, a Persian nobleman named Zopyrus cut off his own nose and ears as part of a plan to win the city back. His plan was to go before the Babylonians as an exile and deserter whom Darius had punished. In the story he won their trust, was given the command of their army, and weakened the defences. Darius himself, who became king in the summer of 522 BC, records nineteen battles by which he put down the rebellions, the last of them by December 521 BC.',
     references: [
       {
         title: 'Zopyrus',
@@ -10098,7 +10098,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Philip II was king of Macedon from 359 BC until his death in 336 BC, and the father of Alexander the Great. He reformed the Macedonian army with the phalanx and siege engines, and raised a kingdom on the edge of Greek affairs to rule ancient Greece in less than 25 years. After he defeated Athens and Thebes at Chaeronea in 338 BC he led in founding the Hellenic League of Greek states, with himself as its chosen head. He was to lead the war against Persia, which his son carried on.',
+      'Philip II was king of Macedon from 359 BC until his death in 336 BC, and the father of Alexander the Great. He reformed the Macedonian army with the phalanx and siege engines, and raised a kingdom on the edge of Greek affairs to rule ancient Greece in less than 25 years. After he defeated Athens and Thebes at Chaeronea in 338 BC he led in founding the Hellenic League of Greek states, with himself as its elected leader. He was to lead the war against Persia, which his son carried on.',
     references: [
       {
         title: 'Philip II of Macedon',
@@ -10521,7 +10521,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Alexander III of Macedon, called the Great, was king from 336 BC, after his father Philip II. He came to the throne at twenty, when his father was murdered. He beat the Persians at the Granicus in 334 BC, at Issus in 333 and at Gaugamela in 331, and marched as far as the Indus. In Egypt he founded Alexandria, the first of many cities that bore his name. He founded Greek colonies and spread Greek culture through the ancient world as far as India. He died in Babylon in June 323 BC, at the age of 32.',
+      'Alexander III of Macedon, called the Great, was king from 336 BC, after his father Philip II. He came to the throne at twenty, when his father was murdered. He beat the Persians at the Granicus in 334 BC, at Issus in 333 and at Gaugamela in 331, and marched as far as the Indus. He captured Babylon and hurried on to Persepolis for its treasury. In Egypt he founded Alexandria, the first of many cities that bore his name. He founded Greek colonies and spread Greek culture through the ancient world as far as India. He died in Babylon in June 323 BC, at the age of 32.',
     references: [
       {
         title: 'Alexander the Great',
@@ -10582,7 +10582,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Darius III was the last Achaemenid king of Persia, from 336 to 330 BC; only the historian Justin calls him Codomannus. Bagoas, who had poisoned the king before him, put him on the throne. Alexander the Great defeated his army at the Granicus, himself at Issus in 333 BC, and again at Gaugamela in 331 BC. In 330 BC, before Alexander could reach him, he was killed by his kinsman Bessus, the satrap of Bactria.',
+      'Darius III was the last Achaemenid king of Persia, from 336 to 330 BC; only the historian Justin calls him Codomannus. Bagoas, who had poisoned the previous king, put him on the throne. Alexander the Great defeated his army at the Granicus, himself at Issus in 333 BC, and again at Gaugamela in 331 BC. That last battle is sometimes called the Battle of Arbela. In 330 BC, before Alexander could reach him, he was killed by his kinsman Bessus, the satrap of Bactria.',
     references: [
       {
         title: 'Darius III',
@@ -11404,7 +11404,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'In May 334 BC, after he had marched his army to the Hellespont, Alexander the Great defeated the army of the Persian satraps of Asia Minor at the crossing of the river Granicus. Memnon of Rhodes, a Greek mercenary, had advised the Persians to fall back and starve Alexander out, but they chose to fight. It was the first of his three major battles with the Persians, and it opened Asia Minor to him.',
+      'In May 334 BC, after he had marched his army to the Hellespont, Alexander the Great defeated the army of the Persian satraps of Asia Minor at the crossing of the river Granicus. Memnon of Rhodes, a Greek mercenary, had advised the Persians to fall back and starve Alexander out, but their commander Arsames decided to confront him at the river. It was the first of his three major battles with the Persians, and it opened Asia Minor to him.',
     references: [
       {
         title: 'Battle of the Granicus',
@@ -11499,7 +11499,7 @@ export const ancient: ReadonlyArray<NamedRecord> = [
       },
     ],
     context:
-      'Tyre, the largest city-state of Phoenicia, lay partly on a nearby island, and when Alexander asked for its surrender the defenders told him he would need "men with wings" to capture it. The battle of Issus had been in November 333 BC. After his victory at Issus the fleets of the other Phoenician cities, Byblos, Arwad and Sidon, came over to him. He besieged it for seven months in 332 BC and built a causeway to it. When it fell, many of its people were killed and some 30,000 sold into slavery. With Gaza taken after it, he marched into Egypt.',
+      'Tyre, the largest city-state of Phoenicia, lay partly on a nearby island, and when Alexander asked for its surrender the defenders told him he would need "men with wings" to capture it. The battle of Issus had been in November 333 BC. After his victory at Issus the fleets of the other Phoenician cities, Byblos, Arwad and Sidon, came under his banner. He besieged it for seven months in 332 BC and built a causeway to it. When it fell, many of its people were killed and some 30,000 sold into slavery. When Gaza too had fallen he marched into Egypt.',
     references: [
       {
         title: 'Siege of Tyre (332 BC)',
