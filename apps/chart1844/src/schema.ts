@@ -282,13 +282,26 @@ export const Relation = Schema.Literals([
 ]);
 export type Relation = typeof Relation.Type;
 
-/** What a pioneer says of where an event stands to another, held to the words that say it. */
+const Words = Schema.String.check(Schema.isNonEmpty());
+
+/**
+ * How a bearing's quotations say its order, in their own words: `first` names the event that comes first, or that lies
+ * within the other; `second` names the other; and `carries` are the words between them that carry the order.
+ */
+export const Reading = Schema.Struct({ first: Words, carries: Words, second: Words });
+export type Reading = typeof Reading.Type;
+
+/**
+ * What a pioneer says of where an event stands to another, in one passage: its quotations are of one paragraph, or of
+ * paragraphs that adjoin. `reading` names the words in them that give the order, and only `order not stated` has none.
+ */
 export const Bearing = Schema.Struct({
   relation: Relation,
   event: Schema.String,
   by: Schema.String,
   note: Schema.String,
   quotes: Schema.Array(Quote),
+  reading: Schema.optionalKey(Reading),
 });
 export type Bearing = typeof Bearing.Type;
 
@@ -324,10 +337,18 @@ export const Place = Schema.Struct({
 });
 export type Place = typeof Place.Type;
 
-/** Another event the pioneers place differently against this one, or one pioneer in two places: both stand as bearings, and the note says what each has. */
+/** One side of a difference: how the event stands to the other in one pioneer's words. */
+export const DifferenceSide = Schema.Struct({ relation: Relation, quote: Quote });
+export type DifferenceSide = typeof DifferenceSide.Type;
+
+/**
+ * Another event the pioneers place differently against this one, or one pioneer in two places. Each side names its
+ * relation and its quotation, and stands as a bearing of one of the two events; the note says what each has.
+ */
 export const Difference = Schema.Struct({
   event: Schema.String,
   note: Schema.String.check(Schema.isNonEmpty()),
+  sides: Schema.Array(DifferenceSide).check(Schema.isMinLength(2)),
 });
 export type Difference = typeof Difference.Type;
 
@@ -335,7 +356,8 @@ export type Difference = typeof Difference.Type;
  * An event the pioneers taught was still to come after 1844. It carries no year, date or
  * span: the page reckons no time after 1844. `order` is its place in the page's reading
  * order; only its bearings say what a pioneer stated of the order, and `differs` names each
- * event they place differently against it. `lines` are where it happens, and `places` the
+ * event they place differently against it. `names` are the pioneers' own words that name the
+ * event, each in one of its quotations and none another event's. `lines` are where it happens, and `places` the
  * places they name for it, if any. `growsFrom` names the periods, witnesses and chart
  * elements it grows out of.
  */
@@ -343,6 +365,7 @@ export const ToComeEvent = Schema.Struct({
   id: Schema.String,
   title: Schema.String,
   order: Schema.Int.check(Schema.isGreaterThan(0)),
+  names: Schema.Array(Words).check(Schema.isMinLength(1)),
   lines: Schema.Array(EventLine).check(Schema.isMinLength(1)),
   places: Schema.optionalKey(Schema.Array(Place).check(Schema.isMinLength(1))),
   bearings: Schema.Array(Bearing),

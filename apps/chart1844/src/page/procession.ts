@@ -44,9 +44,9 @@ export const procession: ReadonlyArray<Phase> = [
     rows: [
       alone('investigative-judgment'),
       rowOf(
-        [[['image-to-the-beast'], ['sunday-law']], [['satan-personates-christ']]],
+        [[['image-to-the-beast'], ['sunday-law'], ['sealing']], [['satan-personates-christ']]],
         [
-          [['sealing'], ['shaking', 'loud-cry'], ['king-of-the-north']],
+          [['shaking', 'loud-cry'], ['king-of-the-north']],
           [['close-of-probation'], ['michael-stands-up']],
         ],
       ),
@@ -82,6 +82,9 @@ export const procession: ReadonlyArray<Phase> = [
 ];
 
 const order = openingOrder(toCome);
+
+/** Whether the pioneers place two events differently against each other. */
+export const isDiffering = (a: string, b: string): boolean => order.differ(a, b);
 
 const pairsAcross = (groups: ReadonlyArray<ReadonlyArray<string>>): ReadonlyArray<Pair> =>
   groups.flatMap((above, index) =>

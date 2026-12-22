@@ -26,10 +26,11 @@ describe('the procession of the events to come', () => {
     expect(ids).toEqual(byOrder);
     const lanes = procession.flatMap((phase) => phase.rows.flatMap((row) => row.lanes.flat()));
     expect(lanes).toEqual(byOrder);
+    expect(ids.indexOf('sealing')).toBeLessThan(ids.indexOf('satan-personates-christ'));
     expect(ids.indexOf('satan-personates-christ')).toBeLessThan(ids.indexOf('king-of-the-north'));
   });
 
-  test('two events with no order stated between them stand side by side', () => {
+  test('two events with no order stated between them stand side by side, or the row of the upper one says so', () => {
     const unordered = toCome.flatMap((event) =>
       event.bearings
         .filter((bearing) => bearing.relation === 'order not stated')
@@ -39,6 +40,15 @@ describe('the procession of the events to come', () => {
     const rows = procession.flatMap((phase) => phase.rows);
     for (const [a, b] of unordered) {
       const row = rows.find((each) => each.ids.includes(a));
+      if (row && !row.ids.includes(b)) {
+        expect(
+          notesOf(row).filter(
+            (note) =>
+              note.startsWith(`${titleOf(a)}: no order is stated to`) && note.includes(titleOf(b)),
+          ),
+        ).toHaveLength(1);
+        continue;
+      }
       expect(row?.ids).toContain(b);
       expect(row?.unordered).toBe(true);
       const laneOf = (id: string) => row?.lanes.findIndex((lane) => lane.includes(id));

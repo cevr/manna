@@ -240,7 +240,7 @@
     "url": "https://egwwritings.org/read?panels=p12861",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 52
+    "paragraphs": 49
   },
   {
     "file": "corpus/pff3.txt",
@@ -258,7 +258,7 @@
     "url": "https://egwwritings.org/read?panels=p133",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 70
+    "paragraphs": 69
   },
   {
     "file": "corpus/present-truth.txt",
@@ -303,7 +303,7 @@
     "url": "https://egwwritings.org/read?panels=p28",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 11
+    "paragraphs": 12
   },
   {
     "file": "corpus/review-1850.txt",
@@ -338,8 +338,8 @@
     "title": "The Story of Daniel the Prophet",
     "url": "https://egwwritings.org/read?panels=p1236",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
-    "retrieved": "2026-12-21",
-    "paragraphs": 8
+    "retrieved": "2026-12-22",
+    "paragraphs": 9
   },
   {
     "file": "corpus/ssp.txt",
@@ -447,7 +447,7 @@
     "url": "https://egwwritings.org/read?panels=p1002",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 1
+    "paragraphs": 2
   },
   {
     "file": "corpus/testimonies-5.txt",
@@ -483,13 +483,67 @@
     "url": "https://egwwritings.org/read?panels=p14056",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
-    "paragraphs": 3
+    "paragraphs": 4
   },
   {
     "file": "corpus/ltms-17.txt",
     "work": "ltms-17",
     "title": "Letters and Manuscripts — Volume 17 (1902)",
     "url": "https://egwwritings.org/read?panels=p14067",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ltms-22.txt",
+    "work": "ltms-22",
+    "title": "Letters and Manuscripts — Volume 22 (1907)",
+    "url": "https://egwwritings.org/read?panels=p14072",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/ttam.txt",
+    "work": "ttam",
+    "title": "The Third Angel's Message",
+    "url": "https://egwwritings.org/read?panels=p1564",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/gcb-1896.txt",
+    "work": "gcb-1896",
+    "title": "General Conference Bulletin, vol. 1",
+    "url": "https://egwwritings.org/read?panels=p1673",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/review-1900.txt",
+    "work": "review-1900",
+    "title": "The Advent Review and Sabbath Herald, vol. 77",
+    "url": "https://egwwritings.org/read?panels=p1065",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 1
+  },
+  {
+    "file": "corpus/sttd.txt",
+    "work": "sttd",
+    "title": "The Sanctuary and the Twenty-three Hundred Days of Daniel 8:14",
+    "url": "https://egwwritings.org/read?panels=p1408",
+    "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
+    "retrieved": "2026-12-22",
+    "paragraphs": 2
+  },
+  {
+    "file": "corpus/rdac.txt",
+    "work": "rdac",
+    "title": "Refutation of the Doctrine Called The Age to Come",
+    "url": "https://egwwritings.org/read?panels=p1476",
     "via": "the manna EGW corpus (egw-paragraphs.db, synced from egwwritings.org), read from a copy",
     "retrieved": "2026-12-22",
     "paragraphs": 1

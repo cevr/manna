@@ -1,9 +1,9 @@
 import type { ToComeEvent } from '../../schema.ts';
 
-/** How one bearing sets a pair of events: which of the two it has open first, that both go together, or that one lies within the other. */
+/** How one bearing sets a pair of events: which of the two it has open first, that both go together, that one lies within the other, or that no order is stated. */
 type Side =
   | { readonly kind: 'before' | 'within'; readonly first: string }
-  | { readonly kind: 'together' };
+  | { readonly kind: 'together' | 'unstated' };
 
 /** A bearing on a pair, named the same from either event. */
 interface Stated {
@@ -31,15 +31,19 @@ const statedIn = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<Stated> =>
         case 'at the same time':
           return of({ kind: 'together' });
         case 'order not stated':
-          return [];
+          return of({ kind: 'unstated' });
       }
     }),
   );
 
 const nameOf = (side: Side) => {
-  if (side.kind === 'together') return side.kind;
-  return `${side.kind} ${side.first}`;
+  if (side.kind === 'before' || side.kind === 'within') return `${side.kind} ${side.first}`;
+  return side.kind;
 };
+
+/** Whether a side has `first` open before the other, or hold it. */
+const opens = (side: Side, first: string) =>
+  (side.kind === 'before' || side.kind === 'within') && side.first === first;
 
 /**
  * What the bearings state of the order the events open in. An event before another, or that holds another within it,
@@ -54,8 +58,8 @@ export const openingOrder = (events: ReadonlyArray<ToComeEvent>) => {
   const leads = (pair: string, first: string) => {
     const own = sides.get(pair) ?? [];
     return (
-      own.some((side) => side.kind !== 'together' && side.first === first) &&
-      own.every((side) => side.kind === 'together' || side.first === first)
+      own.some((side) => opens(side, first)) &&
+      own.every((side) => side.kind === 'together' || opens(side, first))
     );
   };
 
@@ -89,7 +93,7 @@ export const openingOrder = (events: ReadonlyArray<ToComeEvent>) => {
   /** Whether the bearings state that `first` opens before `then`. */
   const opensFirst = (first: string, then: string) => {
     const own = sides.get(pairOf(first, then));
-    if (own) return own.every((side) => side.kind !== 'together' && side.first === first);
+    if (own) return own.every((side) => opens(side, first));
     return Boolean(reached.get(first)?.has(then)) && !reached.get(then)?.has(first);
   };
 

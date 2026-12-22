@@ -3,7 +3,15 @@ import { Option } from 'effect';
 
 import { questions, toCome } from '../data/index.ts';
 import { pastTheRule } from './tour.ts';
-import { besideName, notesOf, procession, questionsAt, type Row, type Step } from './procession.ts';
+import {
+  besideName,
+  isDiffering,
+  notesOf,
+  procession,
+  questionsAt,
+  type Row,
+  type Step,
+} from './procession.ts';
 import { shortName } from './records.ts';
 
 const eventOf = (id: string) => Option.fromUndefinedOr(toCome.find((event) => event.id === id));
@@ -20,14 +28,17 @@ const taughtBy = (id: string) =>
     onSome: (event) => [...new Set(event.quotes.map((quote) => shortName(quote.by)))].join(', '),
   });
 
-/** The bearing that says two events in a row have no order between them. */
+/** The bearing that says two events in a row have no order between them, where no other bearing gives them one. */
 const unorderedNote = (row: Row) =>
   Option.fromUndefinedOr(
     toCome
       .filter((event) => row.ids.includes(event.id))
       .flatMap((event) => event.bearings.map((bearing) => ({ ...bearing, from: event.id })))
       .find(
-        (bearing) => bearing.relation === 'order not stated' && row.ids.includes(bearing.event),
+        (bearing) =>
+          bearing.relation === 'order not stated' &&
+          row.ids.includes(bearing.event) &&
+          !isDiffering(bearing.from, bearing.event),
       ),
   );
 

@@ -7,6 +7,8 @@ import { loadCharts, loadSources, type ChartSource, type Sources } from './corpu
 import { EDSON } from './data/cite.ts';
 import { unsaid } from './data/lives/said.ts';
 import { openingOrder } from './data/to-come/order.ts';
+import { orderWords } from './data/to-come/order-words.ts';
+import { isOnePassage, readingProblems } from './data/to-come/reading.ts';
 import {
   chartElements,
   periods,
@@ -26,9 +28,13 @@ import {
   Witness,
   Work,
   type Box,
+  type Bearing,
   type ChartImage,
   type ChartSum,
+  type Difference,
+  type DifferenceSide,
   type Quote,
+  type Relation,
   type Scripture,
   type StoryLine,
 } from './schema.ts';
@@ -596,27 +602,108 @@ const notedProblems = (
   return [...unsaidNote(event, noted.note, noted.quotes), ...uncited];
 };
 
-/** What is wrong with the lines an event runs on: none, one twice, or one no pioneer's words place it on. */
+/** Every quotation of the event itself and of its bearings. */
+const ownQuotes = (event: ToComeEvent): ReadonlyArray<Quote> => [
+  ...event.quotes,
+  ...event.bearings.flatMap((bearing) => bearing.quotes),
+];
+
+const isSameQuote = (a: Quote, b: Quote) =>
+  a.work === b.work && a.ref === b.ref && a.by === b.by && a.text === b.text;
+
+const saysAny = (quote: Quote, names: ReadonlyArray<string>) =>
+  names.some((name) => quote.text.toLowerCase().includes(name.toLowerCase()));
+
+/** A name of an event in none of its own quotations or of the bearings on it, or that names another event too. */
+const nameProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> =>
+  events.flatMap((event) => [
+    ...event.names
+      .filter(
+        (name) =>
+          ![
+            ...eventQuotes(event),
+            ...events.flatMap((other) =>
+              other.bearings
+                .filter((bearing) => bearing.event === event.id)
+                .flatMap((bearing) => bearing.quotes),
+            ),
+          ].some((quote) => saysAny(quote, [name])),
+      )
+      .map((name) => `${event.id}: no quotation names it “${name}”`),
+    ...events
+      .filter((other) => other.id !== event.id)
+      .flatMap((other) =>
+        event.names
+          .filter((name) =>
+            other.names.some((its) => its.toLowerCase().includes(name.toLowerCase())),
+          )
+          .map((name) => `${event.id}: “${name}” names ${other.id} too`),
+      ),
+  ]);
+
+/** What is wrong with the lines an event runs on: none, one twice, or one placed by words that are not the event's own or do not name it. */
 const lineProblems = (event: ToComeEvent): ReadonlyArray<string> => {
   const names = event.lines.map((line) => line.line);
   if (names.length === 0) return [`${event.id}: on no line`];
   if (new Set(names).size !== names.length) return [`${event.id}: on one line twice`];
-  return event.lines.flatMap((line) => notedProblems(event, line));
+  return event.lines.flatMap((line) => [
+    ...notedProblems(event, line),
+    ...line.quotes
+      .filter(
+        (quote) =>
+          !ownQuotes(event).some((own) => isSameQuote(own, quote)) || !saysAny(quote, event.names),
+      )
+      .map((quote) => `${event.id}: its ${line.line} line has other words: ${quote.text}`),
+  ]);
+};
+
+const opposite = (relation: Relation): Relation => {
+  if (relation === 'before') return 'after';
+  if (relation === 'after') return 'before';
+  return relation;
+};
+
+/** The bearings between two events, each with its relation as the first of them has it. */
+const bearingsBetween = (events: ReadonlyArray<ToComeEvent>, a: string, b: string) =>
+  events.flatMap((event) =>
+    event.bearings.flatMap((bearing) => {
+      if (event.id === a && bearing.event === b) return [bearing];
+      if (event.id === b && bearing.event === a)
+        return [{ ...bearing, relation: opposite(bearing.relation) }];
+      return [];
+    }),
+  );
+
+/** A side of a difference no bearing gives, and a bearing of the pair no side names. */
+const sideProblems = (
+  events: ReadonlyArray<ToComeEvent>,
+  event: string,
+  difference: Difference,
+): ReadonlyArray<string> => {
+  const between = bearingsBetween(events, event, difference.event);
+  const gives = (bearing: Bearing, side: DifferenceSide) =>
+    bearing.relation === side.relation &&
+    bearing.quotes.some((quote) => isSameQuote(quote, side.quote));
+  return [
+    ...difference.sides
+      .filter((side) => !between.some((bearing) => gives(bearing, side)))
+      .map(
+        (side) =>
+          `${event}, ${difference.event}: no bearing has it ${side.relation}: ${side.quote.text}`,
+      ),
+    ...between
+      .filter((bearing) => !difference.sides.some((side) => gives(bearing, side)))
+      .map(
+        (bearing) =>
+          `${event}, ${difference.event}: no side is ${bearing.by}'s ${bearing.relation}`,
+      ),
+  ];
 };
 
 /** What is wrong with the differences the events record, and with the bearings that differ unrecorded. */
 const differenceProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> => {
   const { differ } = openingOrder(events);
   const recorded = differing(events);
-  const between = (a: string, b: string) =>
-    events.flatMap((event) =>
-      event.bearings
-        .filter(
-          (bearing) =>
-            (event.id === a && bearing.event === b) || (event.id === b && bearing.event === a),
-        )
-        .flatMap((bearing) => bearing.quotes),
-    );
   return events.flatMap((event) => [
     ...event.bearings
       .filter((bearing) => differ(event.id, bearing.event) && !recorded(event.id, bearing.event))
@@ -624,7 +711,13 @@ const differenceProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<s
     ...(event.differs ?? []).flatMap((difference) => {
       if (!differ(event.id, difference.event))
         return [`${event.id}, ${difference.event}: the bearings do not differ`];
-      return unsaidNote(event, difference.note, between(event.id, difference.event));
+      const quotes = bearingsBetween(events, event.id, difference.event).flatMap(
+        (bearing) => bearing.quotes,
+      );
+      return [
+        ...unsaidNote(event, difference.note, quotes),
+        ...sideProblems(events, event.id, difference),
+      ];
     }),
   ]);
 };
@@ -668,6 +761,76 @@ describe('the events to come after 1844', () => {
 
   test('every bearing names an event, agrees with the order, and no before and after runs in a cycle', () => {
     expect(orderProblems(toCome)).toEqual([]);
+  });
+
+  test("every bearing is one pioneer's, in one passage, and words named in it say its order", () => {
+    expect(readingProblems(toCome, orderWords)).toEqual([]);
+  });
+
+  test('a bearing turned to any other relation, alone or with its words turned too, is caught', () => {
+    const relations = [
+      'before',
+      'after',
+      'during',
+      'at the same time',
+      'order not stated',
+    ] as const;
+    const turned = toCome.flatMap((event) =>
+      event.bearings.flatMap((bearing, index) => {
+        const withBearing = (now: Bearing) =>
+          readingProblems(
+            toCome.map((each) => {
+              if (each !== event) return each;
+              return { ...event, bearings: event.bearings.with(index, now) };
+            }),
+            orderWords,
+          );
+        const alone = relations
+          .filter((relation) => relation !== bearing.relation)
+          .map((relation) => ({
+            name: `${event.id} ${bearing.relation} ${bearing.event} as ${relation}`,
+            problems: withBearing({ ...bearing, relation }),
+          }));
+        const { reading } = bearing;
+        if (!reading || opposite(bearing.relation) === bearing.relation) return alone;
+        const words = { first: reading.second, carries: reading.carries, second: reading.first };
+        return [
+          ...alone,
+          {
+            name: `${event.id} ${bearing.relation} ${bearing.event} turned with its words`,
+            problems: withBearing({
+              ...bearing,
+              relation: opposite(bearing.relation),
+              reading: words,
+            }),
+          },
+        ];
+      }),
+    );
+    expect(turned.length).toBeGreaterThan(toCome.length);
+    expect(turned.filter((each) => each.problems.length === 0).map((each) => each.name)).toEqual(
+      [],
+    );
+  });
+
+  test('a bearing drawn from two passages, or from two writers, is caught', () => {
+    const [quote] = toCome[0]?.quotes ?? [];
+    expect(quote).toBeTruthy();
+    if (!quote) return;
+    const at = (ref: string, by = quote.by) => ({ ...quote, ref, by });
+    expect(isOnePassage(quote.by, [at('GC88 613.1'), at('GC88 613.2')])).toBe(true);
+    expect(isOnePassage(quote.by, [at('GC88 613.2'), at('GC88 613.2')])).toBe(true);
+    expect(isOnePassage(quote.by, [at('GC88 613.1'), at('GC88 613.3')])).toBe(false);
+    expect(isOnePassage(quote.by, [at('GC88 613.1'), at('GC88 614.1')])).toBe(false);
+    expect(isOnePassage(quote.by, [at('GC88 613.1'), { ...at('GC88 613.2'), work: 'ew' }])).toBe(
+      false,
+    );
+    expect(isOnePassage(quote.by, [at('GC88 613.1'), at('GC88 613.2', 'probe')])).toBe(false);
+    expect(isOnePassage(quote.by, [])).toBe(false);
+  });
+
+  test("every name of an event is a pioneer's, in the event's quotations, and names no other", () => {
+    expect(nameProblems(toCome)).toEqual([]);
   });
 
   test('a bearing against the order, on no event, or in a cycle is caught', () => {
@@ -758,7 +921,7 @@ describe('the events to come after 1844', () => {
     expect(differenceProblems([{ ...one, bearings: [before, together] }, second])).toContain(
       `${one.id}, ${two.id}: the bearings differ and no event says so`,
     );
-    const differs = [{ event: two.id, note: 'probe' }];
+    const differs = [{ event: two.id, note: 'probe', sides: [] }];
     expect(differenceProblems([{ ...one, bearings: [before], differs }, second])).toEqual([
       `${one.id}, ${two.id}: the bearings do not differ`,
     ]);
@@ -766,6 +929,28 @@ describe('the events to come after 1844', () => {
     expect(orderProblems([{ ...one, bearings: [against, together] }, second])).toEqual([
       `${one.id} after ${two.id}: the order has it before`,
     ]);
+  });
+
+  test("a side of a difference no bearing gives, and a line with another event's words, are caught", () => {
+    const event = toCome.find((each) => each.id === 'sealing');
+    const [difference, ...rest] = event?.differs ?? [];
+    const [side, ...others] = difference?.sides ?? [];
+    const [line] = event?.lines ?? [];
+    const rain = toCome.find((each) => each.id === 'loud-cry')?.lines[0]?.quotes ?? [];
+    expect(event && difference && side && line && rain.length > 0).toBeTruthy();
+    if (!event || !difference || !side || !line) return;
+    const withSides = (sides: Difference['sides']) =>
+      differenceProblems(
+        toCome.map((each) => {
+          if (each !== event) return each;
+          return { ...event, differs: [{ ...difference, sides }, ...rest] };
+        }),
+      );
+    expect(withSides(others)).toHaveLength(1);
+    expect(withSides([{ ...side, relation: opposite(side.relation) }, ...others])).toHaveLength(2);
+    expect(lineProblems({ ...event, lines: [{ ...line, quotes: rain }] })).toContain(
+      `sealing: its church line has other words: ${rain[0]?.text}`,
+    );
   });
 
   test('every event grows out of periods, witnesses or chart elements that exist', () => {

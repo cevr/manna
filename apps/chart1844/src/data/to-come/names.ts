@@ -9,3 +9,4 @@ export const NICHOLS = 'Otis Nichols';
 export const LOUGHBOROUGH = 'J. N. Loughborough';
 export const JONES = 'A. T. Jones';
 export const J_H_WAGGONER = 'J. H. Waggoner';
+export const NICOLA = 'L. T. Nicola';
