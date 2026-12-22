@@ -29,6 +29,7 @@
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@webgpu/types": "0.1.74",
+    "astronomia": "4.3.1",
     "effect-bun-test": "catalog:",
     "vite": "^8.3.8",
     "vite-plugin-solid": "catalog:"
