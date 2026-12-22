@@ -2,7 +2,7 @@ import type { Quote, Scripture } from '../../schema.ts';
 import { events } from '../events/index.ts';
 import { landmarks } from '../landmarks/index.ts';
 import { anchors } from './anchors.ts';
-import { lineQuotes, lineScriptures } from './line/cited.ts';
+import { lineQuotes, lineScriptures, namesakeScriptures } from './line/cited.ts';
 import { lives } from './lives.ts';
 import type { Reading } from './schema.ts';
 import { steps } from './table.ts';
@@ -25,7 +25,7 @@ export const livesQuotes: ReadonlyArray<Quote> = [
   ...lineQuotes,
 ];
 
-/** Every verse the lives, Miller's table, the events, the landmarks and the line from Joshua to Christ cite. */
+/** Every verse the lives, Miller's table, the events, the landmarks, the line from Joshua to Christ and its table of same-named kings cite. */
 export const livesScriptures: ReadonlyArray<Scripture> = [
   ...lives.flatMap((life) => [...life.scriptures, ...readingVerses(life.readings)]),
   ...steps.flatMap((step) => [...step.scriptures, ...readingVerses(step.readings)]),
@@ -35,4 +35,5 @@ export const livesScriptures: ReadonlyArray<Scripture> = [
     ...readingVerses(landmark.readings ?? []),
   ]),
   ...lineScriptures,
+  ...namesakeScriptures,
 ];

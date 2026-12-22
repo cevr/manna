@@ -13,7 +13,7 @@ export type Stated =
   | { readonly as: 'lives'; readonly book: string }
   | { readonly as: 'unread'; readonly text: string };
 
-const NAME = '\\p{Lu}\\p{L}+';
+const NAME = '[A-Z][A-Za-z]+';
 const BOOK = '(?<book>Matthew|Luke|Genesis|Chronicles|Ezra|Haggai)';
 const S = `(?<son>${NAME}|him)`;
 const F = `(?<father>${NAME})`;
@@ -113,13 +113,10 @@ const readOn = (reading: Reading, entry: Told): ReadonlyArray<Stated> => {
   const rest = reading.rest.replace(/^(?:[;,.] ?)?(?:and |but )?/, '');
   if (rest === '') return reading.stated;
   const told = reading.stated.filter((each) => each.as === 'pair');
-  const found = readers.flatMap(({ form, state }) => {
-    const match = form.exec(rest);
-    if (!match) return [];
-    return [{ match, state }];
-  })[0];
-  if (!found) return [...reading.stated, { as: 'unread', text: rest }];
-  const groups = found.match.groups ?? {};
+  const found = readers.find(({ form }) => form.test(rest));
+  const match = found?.form.exec(rest);
+  if (!found || !match) return [...reading.stated, { as: 'unread', text: rest }];
+  const groups = match.groups ?? {};
   const book = groups['book'] ?? reading.book;
   const son = (groups['son'] ?? '').replace(/^him$/, entry.son);
   const stated = found.state({
@@ -130,7 +127,7 @@ const readOn = (reading: Reading, entry: Told): ReadonlyArray<Stated> => {
     told,
   });
   return readOn(
-    { rest: rest.slice(found.match[0].length), stated: [...reading.stated, ...stated], book },
+    { rest: rest.slice(match[0].length), stated: [...reading.stated, ...stated], book },
     entry,
   );
 };

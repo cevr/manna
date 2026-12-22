@@ -25,9 +25,9 @@ describe('the kings who share a name', () => {
   test('every record is what its schema says, with no key it does not declare', () => {
     expect(
       [
-        ...namesakeVerses.map((each) => Schema.decodeExit(NamesakeVerse, strict)(each)),
-        ...otherMen.map((each) => Schema.decodeExit(OtherMan, strict)(each)),
-        ...passages.map((each) => Schema.decodeExit(Passage, strict)(each)),
+        Schema.decodeExit(Schema.Array(NamesakeVerse), strict)(namesakeVerses),
+        Schema.decodeExit(Schema.Array(OtherMan), strict)(otherMen),
+        Schema.decodeExit(Schema.Array(Passage), strict)(passages),
       ].filter((exit) => exit._tag === 'Failure'),
     ).toEqual([]);
   });

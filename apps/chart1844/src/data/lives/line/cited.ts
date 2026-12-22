@@ -46,6 +46,10 @@ export const lineScriptures: ReadonlyArray<Scripture> = [
     ),
     ...genealogy.differs.flatMap((differ) => differ.scriptures),
   ]),
+];
+
+/** The verses of the table of kings who share a name, pulled with the rest; the table's own law holds its words to them. */
+export const namesakeScriptures: ReadonlyArray<Scripture> = [
   ...namesakeVerses.flatMap(({ ref, kings }) => kings.map((king) => ({ ref, text: king.named }))),
   ...otherMen.map(({ ref, named }) => ({ ref, text: named })),
 ];

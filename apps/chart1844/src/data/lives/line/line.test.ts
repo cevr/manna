@@ -43,8 +43,12 @@ const stepById = new Map(steps.map((step) => [step.id, step]));
 const all = [...reigns, ...israel];
 const reignById = new Map(all.map((reign) => [reign.id, reign]));
 const eventById = new Map(events.map((event) => [event.id, event]));
-const named = (text: string, name: string) =>
-  new RegExp(`(^|[^\\p{L}])${name}(?!\\p{L})`, 'u').test(text);
+const nameForms = new Map<string, RegExp>();
+const named = (text: string, name: string) => {
+  const form = nameForms.get(name) ?? new RegExp(`(^|[^A-Za-z])${name}(?![A-Za-z])`, 'u');
+  nameForms.set(name, form);
+  return form.test(text);
+};
 /** The row of Miller's table a record is placed by, or none. */
 const rowOf = (reign: Reign): ReadonlyArray<string> => {
   if (reign.placed.by !== 'row') return [];
@@ -99,14 +103,21 @@ const GOSPELS = genealogies.map((genealogy) => genealogy.by);
 /** The verses of an entry from any book but the two gospels. */
 const otherBooks = (differ: Differ) =>
   differ.scriptures.filter((each) => !GOSPELS.includes(bookOf(each.ref)));
+const fatherForms = new Map<string, ReadonlyArray<RegExp>>();
 /** Every father a verse can be read as giving a person: "Y, X his son", "the sons of Y; X", "Y begat X" and "X the son of Y". */
-const fathersIn = (text: string, name: string): ReadonlyArray<string> =>
-  [
-    `(\\p{Lu}\\p{L}+)(?: his son)?, ${name} his son`,
-    `sons of (\\p{Lu}\\p{L}+)[^.]*?(?<!\\p{L})${name}(?!\\p{L})`,
-    `(\\p{Lu}\\p{L}+) (?:lived [^.:;]*? )?begat ${name}(?!\\p{L})`,
-    `(?<!\\p{L})${name}(?: \\[was\\])? the son of (\\p{Lu}\\p{L}+)`,
-  ].flatMap((form) => [...text.matchAll(new RegExp(form, 'gu'))].map((match) => match[1] ?? ''));
+const fathersIn = (text: string, name: string): ReadonlyArray<string> => {
+  if (!text.includes(name)) return [];
+  const forms =
+    fatherForms.get(name) ??
+    [
+      `([A-Z][A-Za-z]+)(?: his son)?, ${name} his son`,
+      `sons of ([A-Z][A-Za-z]+)[^.]*?(?<![A-Za-z])${name}(?![A-Za-z])`,
+      `([A-Z][A-Za-z]+) (?:lived [^.:;]*? )?begat ${name}(?![A-Za-z])`,
+      `(?<![A-Za-z])${name}(?: \\[was\\])? the son of ([A-Z][A-Za-z]+)`,
+    ].map((form) => new RegExp(form, 'gu'));
+  fatherForms.set(name, forms);
+  return forms.flatMap((form) => [...text.matchAll(form)].map((match) => match[1] ?? ''));
+};
 /** Whether a book has a man as the father of another: a gospel by its own list, any other by the verses the entry quotes from it. */
 const bookHas = (differ: Differ, book: string, father: string, son: string) => {
   const fathers = calledAs(father);
@@ -1056,8 +1067,10 @@ describe('the genealogies of Christ', () => {
   });
 
   test('the kin keep every father their verses, or the verses of a difference, can be read as giving', () => {
-    const texts = genealogies.flatMap((genealogy) =>
-      genealogy.differs.flatMap((differ) => otherBooks(differ).map((each) => each.text)),
+    const texts = new Set(
+      genealogies.flatMap((genealogy) =>
+        genealogy.differs.flatMap((differ) => otherBooks(differ).map((each) => each.text)),
+      ),
     );
     const problems = kin.flatMap((person) =>
       [person.scriptures.map((each) => each.text).join(' '), ...texts].flatMap((text) =>
