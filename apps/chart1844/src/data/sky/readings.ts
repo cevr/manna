@@ -110,7 +110,11 @@ export const readings: ReadonlyArray<Reading> = [
   },
   {
     work: 'review-1854',
-    refs: [review('October 10,  1854', '67.32')],
+    refs: [
+      review('October 10,  1854', '67.4'),
+      review('October 10,  1854', '67.28'),
+      review('October 10,  1854', '67.32'),
+    ],
     by: 'A preacher the Herald does not name',
     names: { ref: review('October 10,  1854', '67.2'), text: 'respectable preacher' },
   },

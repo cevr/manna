@@ -359,6 +359,12 @@ export const differences: ReadonlyArray<Difference> = [
     computed: 'The full moon of A. D. 33 fell on Friday 3 April.',
     answers: [
       cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.28',
+        PREACHER,
+        'Yes, there was a passover full moon on Friday in that year, the same as in A. D. 33.',
+      ),
+      cite(
         'signs-1843-winter',
         herald('December 5,  1843', '133.19'),
         'Signs of the Times, December 5, 1843',
@@ -442,6 +448,33 @@ export const differences: ReadonlyArray<Difference> = [
     references: [
       phaseTable('0001')('Full moon on 6 April A. D. 30, a Thursday, at 19:42 Universal Time.'),
     ],
+  },
+  {
+    id: 'full-moon-of-37-on-friday',
+    question: 'Was the paschal full moon of A. D. 37 on Friday?',
+    about: ['full moon'],
+    sides: {
+      claimed: ['on Friday in that year, the same'],
+      computed: ['Thursday 18 April', 'no Paschal full moon occurred on Friday'],
+      neither: [],
+    },
+    of: [
+      {
+        claim: 'preacher-friday-37',
+        ask: 0,
+        says: 'Yes, there was a passover full moon on Friday in that year, the same as in A. D. 33.',
+      },
+    ],
+    computed: 'The full moon of A. D. 37 fell on Thursday 18 April.',
+    answers: [
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.31',
+        HERALD_1850.review,
+        'for no Paschal full moon occurred on Friday in that year, as any one can see who is able to calculate the time of its full.',
+      ),
+    ],
+    references: [],
   },
   {
     id: 'only-friday-by-the-full-moon',
@@ -1081,6 +1114,12 @@ export const differences: ReadonlyArray<Difference> = [
         'ARSH April 25,  1854, page 108.3',
         CLARK,
         'begin from the 20th of Artaxerxes, [Daniel 9:24; Nehemiah 2:1,] 446 years before Christ,',
+      ),
+      cite(
+        'review-1854-winter',
+        'ARSH January 10,  1854, page 201.14',
+        'E. Everts',
+        'this he found by taking the decree of Nehemiah, to be the twentieth year of Artaxerxes’ reign B. C. 445.',
       ),
       cite(
         'tthds',

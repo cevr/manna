@@ -66,6 +66,16 @@ export const skyWorks: ReadonlyArray<Work> = [
     yearBasis: 'The issue quoted is dated October 10, 1854.',
   },
   {
+    id: 'review-1854-winter',
+    code: 'ARSH',
+    bookId: 1644,
+    title: 'The Advent Review, and Sabbath Herald, vol. 4',
+    author: 'The Review and Herald, James White, editor',
+    voice: 'PIONEER',
+    year: 1854,
+    yearBasis: 'The issue quoted is dated January 10, 1854.',
+  },
+  {
     id: 'review-1854-spring',
     code: 'ARSH',
     bookId: 1643,

@@ -1260,6 +1260,41 @@ export const claims: ReadonlyArray<Claim> = [
     ],
   },
   {
+    id: 'everts-preacher-445',
+    by: 'E. Everts',
+    topic: 'reign',
+    what: 'A preacher of the new doctrine, as Everts learned from him, takes the decree of Nehemiah in the twentieth year of Artaxerxes, B. C. 445.',
+    fixes: 'B. C. 445, the twentieth year',
+    at: { year: 445, era: 'BC' },
+    bears: SEVENTH,
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1854-winter',
+        'ARSH January 10,  1854, page 201.14',
+        'E. Everts',
+        'this he found by taking the decree of Nehemiah, to be the twentieth year of Artaxerxes’ reign B. C. 445.',
+      ),
+      cite(
+        'review-1854-winter',
+        'ARSH January 10,  1854, page 201.14',
+        'E. Everts',
+        'Let us examine this new doctrine in part, as far as I learned from a preacher of it.',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 445, nth: 20 },
+    ],
+    replies: [
+      {
+        to: 'twentieth-year-in-444',
+        side: 'computed',
+        says: 'this he found by taking the decree of Nehemiah, to be the twentieth year of Artaxerxes’ reign B. C. 445.',
+      },
+    ],
+  },
+  {
     id: 'smith-twentieth-445-4',
     by: SMITH,
     topic: 'reign',
@@ -3341,6 +3376,44 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [{ _tag: 'FullMoonOn', year: 37, month: 'equinox', weekday: 'Friday', denied: true }],
     asides: [{ says: 'A. D. 28 to A. D. 34', why: 'The bounds of a dispute, and no date.' }],
+    replies: [
+      {
+        to: 'full-moon-of-37-on-friday',
+        side: 'computed',
+        says: 'for no Paschal full moon occurred on Friday in that year, as any one can see who is able to calculate the time of its full.',
+      },
+    ],
+  },
+  {
+    id: 'preacher-friday-37',
+    ...PREACHER,
+    topic: 'passover',
+    what: 'A preacher puts the crucifixion in A. D. 37, for there was a passover full moon on Friday in that year, as in A. D. 33.',
+    fixes: 'The crucifixion in A. D. 37',
+    at: { year: 37, era: 'AD' },
+    bears: [event('cross'), landmark('cross-33')],
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1854',
+        'ARSH October 10,  1854, page 67.28',
+        PREACHER,
+        'Yes, there was a passover full moon on Friday in that year, the same as in A. D. 33.',
+      ),
+      cite('review-1854', 'ARSH October 10,  1854, page 67.4', PREACHER, 'In A. D. 37.'),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'FullMoonOn', year: 37, month: 'equinox', weekday: 'Friday' },
+      { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
+    ],
+    replies: [
+      {
+        to: 'full-moon-of-33-friday-or-thursday',
+        side: 'computed',
+        says: 'Yes, there was a passover full moon on Friday in that year, the same as in A. D. 33.',
+      },
+    ],
   },
   {
     id: 'bliss-jerusalem-70',
