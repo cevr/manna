@@ -1,12 +1,53 @@
 import { Schema } from 'effect';
 
-import { Era, Quote, Scripture } from '../../schema.ts';
+import { Era, Quote as Cited, Scripture } from '../../schema.ts';
 import { Reference } from '../lives/schema.ts';
 import { WEEKDAYS } from './calendar.ts';
 
 export const WeekdayName = Schema.Literals(WEEKDAYS);
 
 const Clock = Schema.String.check(Schema.isPattern(/^\d{2}:\d{2}$/));
+
+/**
+ * One step by which a writer's words came down to the paragraph we quote: who prints them (`by`), and the words that
+ * introduce or credit the writer (`how`), with the paragraph of the works they stand in. `names` is a paragraph of the
+ * same work that names the writer where those words do not.
+ */
+export const Reprint = Schema.Struct({
+  by: Schema.String,
+  work: Schema.String,
+  ref: Schema.String,
+  how: Schema.String,
+  names: Schema.optionalKey(Schema.Struct({ ref: Schema.String, text: Schema.String })),
+});
+export type Reprint = typeof Reprint.Type;
+
+const voice = {
+  by: Schema.String,
+  original: Schema.optionalKey(Schema.String),
+  quotedIn: Schema.optionalKey(Schema.Array(Reprint).check(Schema.isMinLength(1))),
+};
+
+/**
+ * Who speaks in a quotation and who hands his words on: `by` is the writer whose words they are, `original` where or
+ * when he first printed them as the reprint gives it, and `quotedIn` each writer who quotes him, the nearest first and
+ * last the author of the paragraph. No `quotedIn` means the author of the paragraph speaks for himself.
+ */
+export const Voice = Schema.Struct(voice);
+export type Voice = typeof Voice.Type;
+
+/** A quotation with its speaker and his reprinters apart. */
+export const Quote = Schema.Struct({ ...Cited.fields, ...voice });
+export type Quote = typeof Quote.Type;
+
+/** A rule every date of the sky is told by: one name, what it says, and the pioneer words that state it, where one was found. */
+export const Rule = Schema.Struct({
+  id: Schema.String,
+  name: Schema.String,
+  says: Schema.String,
+  quotes: Schema.Array(Quote),
+});
+export type Rule = typeof Rule.Type;
 
 /** A day by the page's calendar (Julian to 1582, Gregorian after), counted from midnight, with its day of the week. */
 export const Day = Schema.Struct({
@@ -108,13 +149,15 @@ export type MonthDay = typeof MonthDay.Type;
  * A moon of a year's spring, or the seventh moon counted from it. `month` says which reckoning takes it for the first
  * month: `equinox` is the first whose fourteenth day is on or after the March equinox (the rule of the Rabbinical
  * Jews as Ferguson and the Signs of the Times state it), `barley` the moon after it (the Karaite reckoning Snow
- * used), `before` and `after` the moons on either side.
+ * used), `before` and `after` the moons on either side. `fullDay` is the day the full moon falls on as the Jews count
+ * days, from sunset to sunset, named by its daylight.
  */
 export const Lunation = Schema.Struct({
   month: Schema.Literals(['before', 'equinox', 'barley', 'after']),
   newMoon: Phase,
   crescent: Crescent,
   fullMoon: Phase,
+  fullDay: Day,
   days: Schema.Array(MonthDay).check(Schema.isMinLength(1)),
 });
 export type Lunation = typeof Lunation.Type;
@@ -168,7 +211,7 @@ export const Question = Schema.Union([
     weekday: Schema.optionalKey(WeekdayName),
     date: Schema.optionalKey(Monthday),
   }),
-  /** The full moon falls, by Jerusalem's time, on the weekday and date; `denied` where the claim says it does not. */
+  /** The full moon falls at Jerusalem on the weekday, its day counted from sunset, and on the date of the almanac; `denied` where the claim says it does not. */
   Schema.TaggedStruct('FullMoonOn', {
     year: Schema.Int,
     month: MonthName,
@@ -189,13 +232,14 @@ export const Question = Schema.Union([
     weekday: WeekdayName,
   }),
   /** The March equinox falls on the date by Jerusalem's time. */
-  Schema.TaggedStruct('EquinoxOn', { year: Schema.Int, date: Monthday }),
+  Schema.TaggedStruct('EquinoxOn', { year: Schema.Int, era: Era, date: Monthday }),
   /** In 1844 a month's new moon, the evening of its crescent, or the daylight of its first or tenth day falls on the date. */
   Schema.TaggedStruct('MonthOf1844', {
     season: Schema.Literals(['spring', 'autumn']),
     month: MonthName,
     at: Schema.Literals(['new moon', 'crescent', 'first', 'tenth']),
     date: Monthday,
+    weekday: Schema.optionalKey(WeekdayName),
   }),
   /** The crescent of the seventh month of 1844 is seen at the age given, within two hours. */
   Schema.TaggedStruct('CrescentAge', { hours: Schema.Int }),
@@ -203,25 +247,33 @@ export const Question = Schema.Union([
   Schema.TaggedStruct('FixedTenthOn', { year: Schema.Int, date: Monthday }),
   /** A single moon of the table falls on the date, by Universal Time. */
   Schema.TaggedStruct('MoonOn', { moon: Schema.String, date: Monthday }),
-  /** The seventh year of Artaxerxes, by a reckoning of the regnal records, begins in or takes in the year B.C. */
+  /** The seventh year of Artaxerxes, or the `nth`, by a reckoning of the regnal records, begins in or takes in the year B.C. */
   Schema.TaggedStruct('SeventhYear', {
     reckoning: Schema.String,
     role: Schema.Literals(['begins', 'takes in']),
     year: Schema.Int,
+    nth: Schema.optionalKey(Schema.Int),
   }),
+  /** The spring in which Ezra leaves Babylon, in the seventh year by the Jewish reckoning, is that of the year B.C. */
+  Schema.TaggedStruct('JourneyIn', { year: Schema.Int }),
   /** The first of Thoth of a year of Nabonassar falls on the date B.C. */
   Schema.TaggedStruct('ThothOn', { nabonassar: Schema.Int, year: Schema.Int, date: Monthday }),
 ]);
 export type Question = typeof Question.Type;
 
+/** Words of a claim that state a date the tables are not asked for, and why they are not. */
+export const Aside = Schema.Struct({ says: Schema.String, why: Schema.String });
+
 /**
- * What a pioneer says of the sky as a witness to a date: who says it, one plain sentence of ours, his words, the date
+ * What a pioneer says of the sky as a witness to a date: who says it and who reprints him (`by`, `original` and
+ * `quotedIn`, as its first quotation has them), one plain sentence of ours, his words, the date
  * or year he says it fixes, what of the page it bears on, the authorities he names, and the observations it appeals
  * to. `at` is the year of our era that date falls in, where it has one. `asks` puts it to the computed tables; `unasked` says why a claim gives them nothing to answer.
+ * `asides` accounts for each date, weekday and year its quotations state that no question carries.
  */
 export const Claim = Schema.Struct({
   id: Schema.String,
-  by: Schema.String,
+  ...voice,
   topic: Schema.Literals([
     'canon',
     'reign',
@@ -242,14 +294,17 @@ export const Claim = Schema.Struct({
   observations: Schema.Array(Schema.String),
   asks: Schema.Array(Question),
   unasked: Schema.optionalKey(Schema.String),
+  asides: Schema.optionalKey(Schema.Array(Aside)),
 });
 export type Claim = typeof Claim.Type;
 
 /**
  * What an ancient or an eye witness recorded of the sky: the source and its place, the regnal year or date it gives,
- * that date in Ptolemy's Egyptian year counted from Nabonassar, the eclipse or moon of the computed tables it is matched to, what it bears on, the verses and pioneer words that tell
- * it, and the references read for it. `digits` is how many twelfths of the moon's breadth
- * the source says were covered, and `differs` says where the computed eclipse gives it otherwise. `eclipses` is empty where no eclipse is claimed.
+ * that date in Ptolemy's Egyptian year counted from Nabonassar (`printed` is the year the modern list prints where it is
+ * another), the eclipse or moon of the computed tables it is matched to, what it bears on, the verses and pioneer words
+ * that tell it, and the references read for it. `digits` is how many twelfths of the moon's breadth the source says were
+ * covered, and `differs` says where the computed eclipse gives it otherwise. `eclipses` is empty where no eclipse is
+ * claimed.
  */
 export const Observation = Schema.Struct({
   id: Schema.String,
@@ -258,7 +313,12 @@ export const Observation = Schema.Struct({
   source: Schema.Struct({ work: Schema.String, place: Schema.String }),
   dated: Schema.String,
   egyptian: Schema.optionalKey(
-    Schema.Struct({ year: Schema.Int, month: Schema.Int, day: Schema.Int }),
+    Schema.Struct({
+      year: Schema.Int,
+      month: Schema.Int,
+      day: Schema.Int,
+      printed: Schema.optionalKey(Schema.Int),
+    }),
   ),
   digits: Schema.optionalKey(Schema.Int),
   differs: Schema.optionalKey(Schema.String),

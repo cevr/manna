@@ -1,6 +1,7 @@
-import { cite, herald, SNOW } from '../cite.ts';
+import { herald } from '../cite.ts';
 import { ezraSeven } from './references.ts';
 import type { Bearing, Regnal } from './schema.ts';
+import { cite, HALES, PRIDEAUX, SNOW_IN_HERALD } from './voices.ts';
 
 const SEVENTH: ReadonlyArray<Bearing> = [
   { kind: 'event', id: 'decree-of-artaxerxes' },
@@ -25,13 +26,13 @@ export const regnals: ReadonlyArray<Regnal> = [
       cite(
         'herald-1844-spring',
         herald('February 21,  1844', '23.49'),
-        'The Advent Herald, February 21, 1844',
+        HALES.herald,
         'It began with the reign of Nabonassar, Feb. 26, B. C., 747.',
       ),
       cite(
         'signs-1843-winter',
         herald('December 5,  1843', '135.10'),
-        'Signs of the Times, December 5, 1843',
+        PRIDEAUX.canon,
         'Being fixed by the eclipses, the truth of it may at any time be demonstrated by astronomical calculations',
       ),
     ],
@@ -159,19 +160,19 @@ export const regnals: ReadonlyArray<Regnal> = [
       cite(
         'herald-1844-spring',
         herald('April 3,  1844', '69.3'),
-        SNOW,
+        SNOW_IN_HERALD,
         'Now it appears, from the best light we can obtain in this point, that he began his reign in autumn.',
       ),
       cite(
         'herald-1844-spring',
         herald('April 3,  1844', '69.3'),
-        SNOW,
+        SNOW_IN_HERALD,
         'This seventh year, then, must have commenced in the autumn of B. C. 457.',
       ),
       cite(
         'herald-1844-spring',
         herald('April 3,  1844', '69.3'),
-        SNOW,
+        SNOW_IN_HERALD,
         'The 2300 days of Daniel 8., began with the 70 weeks B. C. 457.',
       ),
     ],
@@ -180,7 +181,7 @@ export const regnals: ReadonlyArray<Regnal> = [
   {
     id: 'ur-tablet',
     name: 'A tablet of Ur names Xerxes in his last month',
-    what: 'A clay tablet from Ur is dated in the month Kislimu of the twenty-first year of Xerxes, so he was thought alive there in December 465 BC.',
+    what: 'A clay tablet from Ur, dated in the thirteenth year of Artaxerxes, tells of an agreement signed in the month Kislimu of the twenty-first year of Xerxes, so he was still named as king there in December 465 BC.',
     fixes: 'Artaxerxes came to the throne no earlier than December 465 BC.',
     known: 'post-pioneer',
     bears: SEVENTH,
@@ -188,14 +189,14 @@ export const regnals: ReadonlyArray<Regnal> = [
     quotes: [],
     references: [
       ezraSeven(
-        'A tablet excavated at Ur in 1930-31 records an agreement signed in the month Kislimu of the twenty-first year of Xerxes. That month began on 17 December 465 BC, so Xerxes was still held to be alive there, and Artaxerxes had not yet been named.',
+        'A tablet excavated at Ur is dated in the thirteenth year of Artaxerxes and says that the first agreement was signed in the month Kislimu of the twenty-first year of Xerxes. Kislimu began on 17 December 465 BC, so documents were still dated by Xerxes at Ur then, and his death cannot have been much earlier.',
       ),
     ],
   },
   {
     id: 'elephantine-ap6',
     name: 'The Elephantine papyrus of the accession of Artaxerxes',
-    what: 'A papyrus of the Jews of Elephantine bears a date in two calendars, 18 Kislev and 17 Thoth, in the year 21 and the accession of Artaxerxes. The computed moon puts 18 Kislev on that day of Thoth.',
+    what: 'A papyrus of the Jews of Elephantine bears a date in two calendars, 18 Kislev and a day of Thoth, in the year 21 and the accession of Artaxerxes. The number of the day of Thoth is broken: 7, 14 or 17 fit the strokes, and 17 is restored because it alone agrees with 18 Kislev. The computed moon puts 18 Kislev on that day, but the restoration rests on such a reckoning, so it is no independent proof.',
     fixes: 'The accession of Artaxerxes was known in Egypt by 2 January 464 BC.',
     known: 'post-pioneer',
     bears: SEVENTH,
@@ -203,7 +204,7 @@ export const regnals: ReadonlyArray<Regnal> = [
     quotes: [],
     references: [
       ezraSeven(
-        'The papyrus AP 6 of the Jews of Elephantine is dated 18 Kislev, which is 17 Thoth, in the year 21, the beginning of the reign of Artaxerxes: 2/3 January 464 BC. News of his accession had reached Egypt by then.',
+        'The papyrus AP 6 of the Jews of Elephantine is dated 18 Kislev, which is a day of Thoth, in the year 21, the beginning of the reign of Artaxerxes. The number of the day is broken and could be restored to 7, 14 or 17. Only 17 Thoth, 2/3 January 464 BC, agrees with 18 Kislev in that year, so 17 is restored. News of his accession had reached Egypt by then.',
       ),
     ],
   },

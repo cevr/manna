@@ -9,7 +9,7 @@ import { landmarks } from '../landmarks/index.ts';
 import { printsYear, referenceProblems, unless } from '../lives/check.ts';
 import { astronomical } from '../../reckon.ts';
 import { paragraphNamed } from '../../sources.ts';
-import { answerOf, howOf } from './answers.ts';
+import { answerOf, firstMonthInDoubt, hows } from './answers.ts';
 import { calendarOf, civilOf, egyptianDay } from './calendar.ts';
 import {
   citedProblems,
@@ -19,6 +19,11 @@ import {
   unsaidProblems,
   yearProblems,
 } from './check.ts';
+import { printed } from './print.ts';
+import { rules } from './rules.ts';
+import { statedProblems } from './stated.ts';
+import { spoken } from './cited.ts';
+import { claimVoiceProblems, differenceWitnesses, speakerProblems, twoMouths } from './speakers.ts';
 import { claims, differences, eclipses, moons, observations, regnals, years } from './index.ts';
 import {
   Claim,
@@ -30,6 +35,7 @@ import {
   MoonYear,
   Observation,
   Regnal,
+  Rule,
 } from './schema.ts';
 
 // oxlint-disable-next-line effect/noAsyncFunction -- read once at module evaluation, so no case pays the read inside its time limit (film/no-lazy-test-fixture)
@@ -73,6 +79,7 @@ describe('the witness of the sky', () => {
       Schema.decodeExit(Schema.Array(Observation), strict)(observations),
       Schema.decodeExit(Schema.Array(Regnal), strict)(regnals),
       Schema.decodeExit(Schema.Array(Difference), strict)(differences),
+      Schema.decodeExit(Schema.Array(Rule), strict)(rules),
       Schema.decodeExit(Schema.Array(Eclipse), strict)(eclipses),
       Schema.decodeExit(Schema.Array(MoonYear), strict)(years),
       Schema.decodeExit(Schema.Array(LoneMoon), strict)(moons),
@@ -100,6 +107,48 @@ describe('the witness of the sky', () => {
         .map((name) => `${claim.id}: ${name} is in none of its paragraphs`);
     });
     expect([...problems, ...answers, ...authorities]).toEqual([]);
+  });
+
+  test('every quotation is said by the writer whose words they are, with each who reprints him and the words that introduce him', () => {
+    expect([
+      ...spoken.flatMap(([id, quote]) => speakerProblems(sources, id, quote)),
+      ...claims.flatMap(claimVoiceProblems),
+      ...twoMouths(spoken.map(([, quote]) => quote)),
+    ]).toEqual([]);
+  });
+
+  test('a text a paper printed once and three writers reprint is one witness with three reprints', () => {
+    const canon = differences.filter((difference) => difference.id === 'canon-year-seven-and-457');
+    const herald = canon
+      .flatMap((difference) => differenceWitnesses(difference, claims))
+      .filter((witness) => witness.by === 'The Advent Herald');
+    expect(herald).toEqual([
+      {
+        by: 'The Advent Herald',
+        claims: ['andrews-canon-457', 'smith-canon-457', 'loughborough-canon-457'],
+        reprinters: ['John N. Andrews', 'Uriah Smith', 'John N. Loughborough'],
+      },
+    ]);
+  });
+
+  test('a page number the corpus leaves inside a sentence is printed as a page, and a number of the writer is left alone', () => {
+    const told = spoken
+      .map(([, quote]) => printed(quote))
+      .flatMap((text) => text.match(/\S+ \[page \d+\] \S+/g) ?? []);
+    expect([...new Set(told)].toSorted()).toEqual([
+      'Longimanus [page 80] was',
+      'computations [page 27] of',
+      'contradiction [page 31] of',
+      'found, [page 178] by',
+      'his [page 62] commission',
+    ]);
+    expect(printed({ ref: 'HST April 3,  1844, page 69.3', text: 'with the 70 weeks' })).toBe(
+      'with the 70 weeks',
+    );
+  });
+
+  test('every date, weekday and year a claim states is asked of the tables, or the claim says why it is not', () => {
+    expect(claims.flatMap(statedProblems)).toEqual([]);
   });
 
   test('every claim, observation and regnal record bears on a period, landmark or event of the page, and a claim appeals to observations that exist', () => {
@@ -235,6 +284,7 @@ describe('the witness of the sky', () => {
       wanted.filter((year) => !years.some((row) => row.year === year && row.era === 'AD')),
     ).toEqual([]);
     expect(years.flatMap(yearProblems)).toEqual([]);
+    expect(years.filter(firstMonthInDoubt).map((row) => row.year)).toEqual([26]);
     expect(
       years
         .filter((row) => row.year === 1844)
@@ -273,7 +323,12 @@ describe('the witness of the sky', () => {
         unsaidProblems(
           observation.id,
           [observation.name, observation.what, observation.dated, observation.differs ?? ''],
-          observation,
+          {
+            ...observation,
+            found: Option.toArray(
+              Option.map(Option.fromUndefinedOr(observation.egyptian), (at) => `year ${at.year}`),
+            ),
+          },
         ),
       ),
       ...regnals.flatMap((record) =>
@@ -285,7 +340,7 @@ describe('the witness of the sky', () => {
           quotes: [...difference.answers, ...own.flatMap((claim) => claim.quotes)],
           references: difference.references,
           found: own.flatMap((claim) =>
-            claim.asks.flatMap((asked) => [answerOf(asked).found, howOf(asked)]),
+            claim.asks.flatMap((asked) => [answerOf(asked).found, hows[asked._tag]]),
           ),
         });
       }),

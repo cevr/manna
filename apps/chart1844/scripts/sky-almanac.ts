@@ -130,6 +130,16 @@ const setting = (from: number, below: (moment: number) => boolean) => {
   return [narrow(step - 10 * MINUTE, step, 12)];
 };
 
+/** The Julian day number of the day an instant falls on at a place as the Jews count days: from sunset it is the next day's. */
+export const eveningDay = (moment: number, place: Place): number => {
+  const day = Math.floor(moment + 0.5 + place.longitude / 360);
+  const noon = day - place.longitude / 360;
+  const after = setting(noon, (at) => heights(at, place).sun < HORIZON).some(
+    (sunset) => moment >= sunset,
+  );
+  return day + Number(after);
+};
+
 /**
  * Yallop's q of the moon at the best time of an evening (NAO Technical Note 69: sunset and four ninths of the moon's
  * lag): the crescent is seen by the bare eye above -0.014. None when the moon sets before the sun.

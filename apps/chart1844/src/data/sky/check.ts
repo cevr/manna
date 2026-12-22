@@ -111,6 +111,7 @@ export const nightProblems = (
   const covered = (eclipse.covered * DIGITS) / 100;
   const unlike = eclipse.sight.seen === 'none' || Math.abs(covered - (digits ?? covered)) >= 1;
   return [
+    ...unless(egyptian.printed !== egyptian.year, `${id}: its printed year is the computed one`),
     ...unless(night === evening, `${id}: its Egyptian night is not that of ${eclipse.id}`),
     ...unless(
       unlike === differs.length > 0,
@@ -122,7 +123,12 @@ export const nightProblems = (
 const moonProblems = (label: string, moon: Lunation, numbers: ReadonlyArray<number>) => {
   const evening = numberOf(moon.crescent.evening);
   const change = numberOf(moon.newMoon.computed);
+  const full = jerusalemDay(moon.fullMoon.computed);
   return [
+    ...unless(
+      [0, 1].includes(numberOf(moon.fullDay) - numberOf(full)),
+      `${label}: its full moon is counted to a day that is not its own or the next`,
+    ),
     ...unless(
       evening >= change && evening - change <= 3,
       `${label}: its crescent is ${evening - change} days from its new moon`,

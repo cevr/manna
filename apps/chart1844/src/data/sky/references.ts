@@ -17,6 +17,12 @@ export const almagest = from(
   'Olaf Pedersen, https://ia802806.us.archive.org/25/items/ilmetauqeet_gmail_667/667.pdf',
 );
 
+/** The page of the same book that tells the eclipses of the fifth of Nabopolassar and the seventh of Cambyses. */
+export const almagestText = from(
+  'A Survey of the Almagest, page 208',
+  'Olaf Pedersen, https://ia802806.us.archive.org/25/items/ilmetauqeet_gmail_667/667.pdf',
+);
+
 /** Horn and Wood's study of the seventh year of Artaxerxes. */
 export const ezraSeven = from(
   'The Chronology of Ezra 7',
@@ -52,6 +58,11 @@ export const plutarch = from(
   'Life of Alexander 31',
   'Plutarch, https://lexundria.com/plut_alex/31/prr',
 );
+export const arrian = (chapter: 'VII' | 'XV') =>
+  from(
+    `The Anabasis of Alexander, Book III, Chapter ${chapter}`,
+    `Arrian, https://en.wikisource.org/wiki/The_Anabasis_of_Alexander/Book_III/Chapter_${chapter}`,
+  );
 export const livy = from(
   'The History of Rome 44.37',
   'Livy, https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0149%3Abook%3D44%3Achapter%3D37',

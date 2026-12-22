@@ -5,7 +5,7 @@ import type { Era } from '../../schema.ts';
 import { civilOf, dayNumber, egyptianDay, eraYear, tishri, weekdayOf } from './calendar.ts';
 import { eclipses, moons, years } from './computed.ts';
 import { regnals } from './regnals.ts';
-import type { Day, Instant, Lunation, Question } from './schema.ts';
+import type { Day, Instant, Lunation, MoonYear, Question } from './schema.ts';
 
 /** What the tables answer: whether the claim holds, and what they give, in plain words. */
 export type Answer = { readonly holds: boolean; readonly found: string };
@@ -75,6 +75,21 @@ export const numbered = (moon: Lunation, number: number): Option.Option<Day> =>
     (each) => each.day,
   );
 
+/** Whether a doubt of the crescent could move a year's first month: the moon before has its fourteenth the day before the equinox, and its crescent may have been seen a day later. */
+export const firstMonthInDoubt = (at: MoonYear): boolean => {
+  const equinox = jerusalemDay(at.equinox);
+  return at.spring
+    .filter((moon) => moon.month === 'before' && moon.crescent.doubt.includes('later'))
+    .some((moon) =>
+      Option.exists(
+        numbered(moon, 14),
+        (day) =>
+          dayNumber({ ...day, year: astronomical(day.year, day.era) }) + 1 >=
+          dayNumber({ ...equinox, year: astronomical(equinox.year, equinox.era) }),
+      ),
+    );
+};
+
 type Wanted = { readonly weekday?: string; readonly date?: Monthday };
 
 const matches = (at: Day, { weekday = at.weekday, date = at }: Wanted) =>
@@ -122,7 +137,7 @@ const ofSun = (asked: Asked<'NoSolarEclipse'>): Answer => {
 };
 
 const FRIDAY_OF = {
-  'full moon': (moon: Lunation) => Option.some(jerusalemDay(moon.fullMoon.computed)),
+  'full moon': (moon: Lunation) => Option.some(moon.fullDay),
   fourteenth: (moon: Lunation) => numbered(moon, 14),
 };
 
@@ -143,23 +158,45 @@ const DAY_OF_MONTH = {
   tenth: (moon: Lunation) => numbered(moon, 10),
 };
 
+/** The day of a full moon in words: the day the Jews count it to, and the evening it began on where the moon was full after sunset. */
+export const fullMoonText = (moon: Lunation): string => {
+  const civil = dayText(jerusalemDay(moon.fullMoon.computed));
+  const counted = dayText(moon.fullDay);
+  if (civil === counted) return counted;
+  return `${counted}, which began on the evening of ${civil}`;
+};
+
 const ofFullMoon = (asked: Asked<'FullMoonOn'>) =>
-  Option.map(moonOf(asked.year, 'AD', asked.month), (moon) => {
-    const given = answer(jerusalemDay(moon.fullMoon.computed), asked);
-    return { ...given, holds: given.holds !== (asked.denied ?? false) };
+  Option.map(moonOf(asked.year, 'AD', asked.month), (moon): Answer => {
+    const { weekday = moon.fullDay.weekday, date } = asked;
+    const met =
+      weekday === moon.fullDay.weekday &&
+      matches(jerusalemDay(moon.fullMoon.computed), { ...(date && { date }) });
+    return { holds: met !== (asked.denied ?? false), found: fullMoonText(moon) };
   });
 
+const seventhOf = (reckoning: string) =>
+  Option.fromUndefinedOr(regnals.find((each) => each.id === reckoning)?.seventh);
+
 const ofSeventh = (asked: Asked<'SeventhYear'>) =>
-  Option.map(
-    Option.fromUndefinedOr(regnals.find((each) => each.id === asked.reckoning)?.seventh),
-    ({ from, to }): Answer => ({
+  Option.map(seventhOf(asked.reckoning), (seventh): Answer => {
+    const later = (asked.nth ?? 7) - 7;
+    const from = seventh.from - later;
+    const to = seventh.to - later;
+    return {
       holds: {
         begins: from === asked.year,
         'takes in': from >= asked.year && to <= asked.year,
       }[asked.role],
       found: `${from} to ${to} B.C.`,
-    }),
-  );
+    };
+  });
+
+const ofJourney = (asked: Asked<'JourneyIn'>) =>
+  Option.map(seventhOf('jewish-year'), ({ to }): Answer => ({
+    holds: to === asked.year,
+    found: `the spring of ${to} B.C.`,
+  }));
 
 const given = (asked: Question): Option.Option<Answer> =>
   Match.valueTags(asked, {
@@ -181,12 +218,12 @@ const given = (asked: Question): Option.Option<Answer> =>
       };
       return Option.some(answer(at, { weekday }));
     },
-    EquinoxOn: ({ year, date }) =>
-      Option.map(yearOf(year, 'AD'), (row) => answer(jerusalemDay(row.equinox), { date })),
-    MonthOf1844: ({ month, season, at, date }) =>
+    EquinoxOn: ({ year, era, date }) =>
+      Option.map(yearOf(year, era), (row) => answer(jerusalemDay(row.equinox), { date })),
+    MonthOf1844: ({ month, season, at, date, weekday }) =>
       moonOf(1844, 'AD', month, season).pipe(
         Option.flatMap(DAY_OF_MONTH[at]),
-        Option.map((day) => answer(day, { date })),
+        Option.map((day) => answer(day, { date, ...(weekday && { weekday }) })),
       ),
     CrescentAge: ({ hours }) =>
       Option.map(moonOf(1844, 'AD', 'barley', 'autumn'), ({ crescent }) => ({
@@ -199,6 +236,7 @@ const given = (asked: Question): Option.Option<Answer> =>
         answer(found.moon.computed, { date }),
       ),
     SeventhYear: ofSeventh,
+    JourneyIn: ofJourney,
     ThothOn: ({ nabonassar, year, date }) =>
       Option.some(civilAnswer(egyptianDay(nabonassar, 1, 1), 1 - year, date)),
   });
@@ -208,23 +246,26 @@ export const answerOf = (asked: Question): Answer =>
   Option.getOrElse(given(asked), () => ({ holds: false, found: 'nothing the tables hold' }));
 
 const HOW = {
-  EclipseOn: 'By the time of the place that saw it.',
-  NoSolarEclipse:
-    'The two eclipses of the sun in that year, the first and the second, as Jerusalem saw them.',
-  FourteenthOn: 'The fourteenth counted from the crescent; the fifteenth begins that evening.',
-  FullMoonOn: 'By the time of Jerusalem.',
+  EclipseOn:
+    'The date of the greatest eclipse by the clock of the place that saw it, its day counted from midnight.',
+  NoSolarEclipse: 'Every eclipse of the sun in the year, seen at Jerusalem or not.',
+  FourteenthOn:
+    'The daylight of the fourteenth, counted from the evening of the crescent; the fifteenth begins that evening.',
+  FullMoonOn:
+    'The weekday is that of the day counted from sunset at Jerusalem; the date is that of the almanac, counted from midnight at Jerusalem.',
   OnlyFriday:
-    'Two of the years 26 to 36, by the time of Jerusalem, the fourteenth counted from the crescent.',
-  DateOn: 'By the Julian calendar.',
-  EquinoxOn: 'By the time of Jerusalem.',
+    'The years 26 to 36: the fourteenth by its daylight, the full moon by the day counted from sunset at Jerusalem.',
+  DateOn: 'The weekday of the date by the calendar of the page.',
+  EquinoxOn: 'The date at Jerusalem, counted from midnight.',
   MonthOf1844:
-    'At Jerusalem, counted from the crescent, first to be seen 40 hours after the new moon of the night of October 11 to 12.',
-  CrescentAge: 'At Jerusalem.',
-  FixedTenthOn: 'By the fixed calendar of the Rabbinical Jews.',
-  MoonOn: 'By Universal Time.',
-  SeventhYear: 'By the regnal records.',
-  ThothOn: 'By the Egyptian year of 365 days.',
+    'At Jerusalem: the new moon by the almanac, the crescent by its evening, the first and the tenth by their daylight.',
+  CrescentAge: 'The hours from the new moon to the best moment of the first evening, within two.',
+  FixedTenthOn: 'The daylight of the tenth of Tishri by the fixed calendar of the Rabbinical Jews.',
+  MoonOn: 'The date by Universal Time.',
+  SeventhYear: 'By the reckoning of the regnal record named.',
+  JourneyIn: 'The first month of the seventh year by the Jewish year from autumn to autumn.',
+  ThothOn: 'By the Egyptian year of 365 days, counted from 26 February 747 B.C.',
 } satisfies Record<Question['_tag'], string>;
 
-/** How the tables came to an answer, in plain words. */
-export const howOf = (asked: Question): string => HOW[asked._tag];
+/** How the tables answer each kind of question, in plain words. */
+export const hows = HOW;

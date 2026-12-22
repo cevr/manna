@@ -2,7 +2,14 @@ import * as BunRuntime from '@effect/platform-bun/BunRuntime';
 import * as BunServices from '@effect/platform-bun/BunServices';
 import { Console, Data, Effect, FileSystem, Option, Stdio } from 'effect';
 
-import { answerOf, dayText, numbered } from '../src/data/sky/answers.ts';
+import {
+  answerOf,
+  dayText,
+  firstMonthInDoubt,
+  fullMoonText,
+  hows,
+  numbered,
+} from '../src/data/sky/answers.ts';
 import {
   claims,
   differences,
@@ -12,8 +19,24 @@ import {
   regnals,
   years,
 } from '../src/data/sky/index.ts';
-import type { Claim, Instant, Lunation, MoonYear, Phase } from '../src/data/sky/schema.ts';
-import type { Quote, Scripture } from '../src/schema.ts';
+import { printed } from '../src/data/sky/print.ts';
+import { rules } from '../src/data/sky/rules.ts';
+import type {
+  Claim,
+  Instant,
+  Lunation,
+  MoonYear,
+  Phase,
+  Quote,
+  Voice,
+} from '../src/data/sky/schema.ts';
+import {
+  claimWitnesses,
+  differenceWitnesses,
+  quoteOf,
+  type Witness,
+} from '../src/data/sky/speakers.ts';
+import type { Scripture } from '../src/schema.ts';
 import { astronomical } from '../src/reckon.ts';
 
 /** Why the page could not be written. */
@@ -33,13 +56,35 @@ const listed = (before: string, words: ReadonlyArray<string>, between: string, a
   return `${before}${words.join(between)}${after}`;
 };
 const verdict = (holds: boolean) => {
-  if (holds) return 'as he says';
-  return '**not as he says**';
+  if (holds) return 'as said';
+  return '**not as said**';
 };
 const instant = (at: Instant) => `${dayText(at)} ${at.time}`;
 const phase = (at: Phase) => `${instant(at.computed)} (NASA ${at.catalogue.time}, ${at.apart} min)`;
-const quoted = (quote: Quote) =>
-  `“${quote.text}” (${quote.by}, ${quote.ref.replaceAll('  ', ' ')})`;
+const place = (ref: string) => ref.replaceAll('  ', ' ');
+const spokenBy = ({ by, original, quotedIn = [] }: Voice) => {
+  const chain = quotedIn.map((step) => {
+    const names = having(
+      Option.fromUndefinedOr(step.names),
+      (each) => `, named by “${each.text}”, ${place(each.ref)}`,
+    );
+    return `, quoted by ${step.by} (“${step.how}”, ${place(step.ref)}${names})`;
+  });
+  return `${by}${having(Option.fromUndefinedOr(original), (first) => `, ${first}`)}${chain.join('')}`;
+};
+const quoted = (quote: Quote) => {
+  const last = (quote.quotedIn ?? []).slice(-1).map((step) => step.by);
+  return `“${printed(quote)}” (${quote.by}${listed(', in ', last, '', '')}, ${place(quote.ref)})`;
+};
+const plural = (count: number, one: string, many: string) =>
+  `${count} ${new Map([[1, one]]).get(count) ?? many}`;
+const witnessed = (witnesses: ReadonlyArray<Witness>) => {
+  const each = witnesses.map(
+    ({ by, reprinters }) =>
+      `${by}${listed(`, ${plural(reprinters.length, 'reprint', 'reprints')} (`, reprinters, '; ', ')')}`,
+  );
+  return `${plural(witnesses.length, 'witness', 'witnesses')}: ${each.join('; ')}`;
+};
 const verse = (scripture: Scripture) => `“${scripture.text}” (${scripture.ref})`;
 const orderOf = (claim: Claim) =>
   Option.match(Option.fromUndefinedOr(claim.at), {
@@ -50,7 +95,7 @@ const orderOf = (claim: Claim) =>
 const claimLines = (claim: Claim) => [
   `### ${having(Option.fromUndefinedOr(claim.at), (at) => `${era(at)}: `)}${claim.what}`,
   '',
-  `- Said by ${claim.by}. Fixes: ${claim.fixes.replace(/\.$/, '')}. Bears on: ${claim.bears.map((each) => `${each.kind} \`${each.id}\``).join(', ')}.${listed(' Names: ', claim.authorities, ', ', '.')}`,
+  `- Said by ${spokenBy(claim)}. Fixes: ${claim.fixes.replace(/\.$/, '')}. Bears on: ${claim.bears.map((each) => `${each.kind} \`${each.id}\``).join(', ')}.${listed(' Names: ', claim.authorities, ', ', '.')}`,
   ...claim.quotes.map((quote) => `- ${quoted(quote)}`),
   ...(claim.scriptures ?? []).map((each) => `- ${verse(each)}`),
   ...claim.asks.map((asked) => {
@@ -58,6 +103,7 @@ const claimLines = (claim: Claim) => [
     return `- Computed (${asked._tag}): ${found || 'none'}, ${verdict(holds)}.`;
   }),
   having(Option.fromUndefinedOr(claim.unasked), (why) => `- Not computed: ${why}`),
+  ...(claim.asides ?? []).map(({ says, why }) => `- Not asked: “${says}”. ${why}`),
   '',
 ];
 
@@ -69,6 +115,7 @@ const moonRow = (numbers: ReadonlyArray<number>) => (moon: Lunation) => [
     Option.match(numbered(moon, number), { onNone: () => '', onSome: dayText }),
   ),
   phase(moon.fullMoon),
+  fullMoonText(moon),
 ];
 
 const PHASES = ['New moon, UT', 'Crescent evening', '1st'];
@@ -76,15 +123,28 @@ const PHASES = ['New moon, UT', 'Crescent evening', '1st'];
 const autumnTable = (autumn: ReadonlyArray<Lunation>) => {
   if (autumn.length === 0) return '';
   return table(
-    ['Seventh month from', ...PHASES, '10th', 'Full moon, UT'],
+    ['Seventh month from', ...PHASES, '10th', 'Full moon, UT', 'Full moon, by the day from sunset'],
     autumn.map(moonRow([1, 10])),
   );
 };
 
+/** The line of a year whose first month a doubt of the crescent could move: its moon before has its fourteenth the day before the equinox, and its crescent may have been seen a day later. */
+const firstMonthDoubt = (at: MoonYear): ReadonlyArray<string> =>
+  [at]
+    .filter(firstMonthInDoubt)
+    .flatMap(() => [
+      '',
+      'The first month of this year is in doubt. Had the crescent of the moon called before been seen a day later, its fourteenth would fall on the equinox, that moon would be the first month, and every date here would be a moon earlier.',
+    ]);
+
 const yearLines = (at: MoonYear) => [
   `### ${era(at)}, equinox ${instant(at.equinox)} UT`,
+  ...firstMonthDoubt(at),
   '',
-  table(['Moon', ...PHASES, '14th', 'Full moon, UT'], at.spring.map(moonRow([1, 14]))),
+  table(
+    ['Moon', ...PHASES, '14th', 'Full moon, UT', 'Full moon, by the day from sunset'],
+    at.spring.map(moonRow([1, 14])),
+  ),
   '',
   autumnTable(at.autumn),
   '',
@@ -94,6 +154,31 @@ const page = [
   '# The witness of the sky',
   '',
   `${claims.length} claims, ${observations.length} observations, ${regnals.length} regnal records, ${eclipses.length} eclipses, ${years.length} years of moons, ${moons.length} single moons, ${differences.length} differences. Written by \`scripts/sky-table.ts\` from \`src/data/sky\`.`,
+  '',
+  '## The rules every date is told by',
+  '',
+  ...rules.flatMap((each) => [
+    `- **${each.name}.** ${each.says}`,
+    ...each.quotes.map((quote) => `  - ${quoted(quote)}`),
+  ]),
+  '',
+  'How the tables answer each kind of question a claim puts to them:',
+  '',
+  table(
+    ['Question', 'Answered by'],
+    Object.entries(hows).map(([tag, how]) => [tag, how]),
+  ),
+  '',
+  '## The witnesses',
+  '',
+  'Each original once, however many later writers print him again. A paper is one witness in all its issues.',
+  '',
+  table(
+    ['Said by', 'Claims', 'Reprinted by'],
+    claimWitnesses(claims)
+      .toSorted((a, b) => b.claims.length - a.claims.length)
+      .map((each) => [each.by, String(each.claims.length), each.reprinters.join('; ')]),
+  ),
   '',
   '## The claims, by the date they bear on',
   '',
@@ -149,7 +234,7 @@ const page = [
   '',
   '## The moons of each year at Jerusalem',
   '',
-  "The first of a month is the daylight after the evening the crescent could first be seen by the bare eye (Yallop's q above -0.014 at the best time of the evening, NAO Technical Note 69). *Equinox* is the first moon whose 14th is on or after the equinox (the Rabbinical rule as the pioneers state it), *barley* the moon after it (the Karaite reckoning they used). A doubt beside a crescent moves every day of that row by one.",
+  'By the rules above. *Equinox* is the first month by the Rabbinical rule, *barley* by the Caraite. A doubt beside a crescent moves every day of that row by one. A doubt that would move the moon called *before* a day later, where its fourteenth is the day before the equinox, would make that moon the first month.',
   '',
   ...years.flatMap(yearLines),
   '## The single moons',
@@ -187,8 +272,9 @@ const page = [
     '',
     ...each.of.map(
       (of) =>
-        `- ${claims.find((claim) => claim.id === of.claim)?.by} (\`${of.claim}\`): “${of.says}”`,
+        `- ${having(quoteOf(of, claims), (quote) => quote.by)} (\`${of.claim}\`): “${of.says}”`,
     ),
+    `- ${witnessed(differenceWitnesses(each, claims))}.`,
     `- Computed: ${each.computed}`,
     ...each.answers.map((quote) => `- Answered: ${quoted(quote)}`),
     ...each.references.map((reference) => `- ${reference.title}: ${reference.note}`),

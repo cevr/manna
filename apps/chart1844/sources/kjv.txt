@@ -717,6 +717,9 @@ And Jesus said unto them, ‹See ye not all these things? verily I say unto you,
 @ Matthew 24:24 | kjv.40.24.24 | manna:verse
 ‹For there shall arise false Christs, and false prophets, and shall shew great signs and wonders; insomuch that, if [it were] possible, they shall deceive the very elect.›
 
+@ Matthew 24:29 | kjv.40.24.29 | manna:verse
+‹Immediately after the tribulation of those days shall the sun be darkened, and the moon shall not give her light, and the stars shall fall from heaven, and the powers of the heavens shall be shaken:›
+
 @ Matthew 24:36 | kjv.40.24.36 | manna:verse
 ‹But of that day and hour knoweth no [man], no, not the angels of heaven, but my Father only.›
 

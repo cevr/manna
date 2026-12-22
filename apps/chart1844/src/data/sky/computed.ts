@@ -819,6 +819,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 457, era: 'BC', month: 3, day: 11, weekday: 'Monday', time: '04:13' },
           apart: 6,
         },
+        fullDay: { year: 457, era: 'BC', month: 3, day: 11, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -850,6 +851,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 457, era: 'BC', month: 4, day: 9, weekday: 'Tuesday', time: '13:07' },
           apart: 6,
         },
+        fullDay: { year: 457, era: 'BC', month: 4, day: 9, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -888,6 +890,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 6,
         },
+        fullDay: { year: 457, era: 'BC', month: 5, day: 9, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -926,6 +929,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 457, era: 'BC', month: 6, day: 7, weekday: 'Friday', time: '03:00' },
           apart: 7,
         },
+        fullDay: { year: 457, era: 'BC', month: 6, day: 7, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -987,6 +991,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 7,
         },
+        fullDay: { year: 457, era: 'BC', month: 10, day: 3, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -1018,6 +1023,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 457, era: 'BC', month: 11, day: 1, weekday: 'Friday', time: '11:47' },
           apart: 7,
         },
+        fullDay: { year: 457, era: 'BC', month: 11, day: 1, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -1056,6 +1062,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 4, era: 'BC', month: 3, day: 13, weekday: 'Tuesday', time: '00:45' },
           apart: 3,
         },
+        fullDay: { year: 4, era: 'BC', month: 3, day: 13, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -1087,6 +1094,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 4, era: 'BC', month: 4, day: 11, weekday: 'Wednesday', time: '15:00' },
           apart: 3,
         },
+        fullDay: { year: 4, era: 'BC', month: 4, day: 11, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -1118,6 +1126,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 4, era: 'BC', month: 5, day: 11, weekday: 'Friday', time: '02:15' },
           apart: 3,
         },
+        fullDay: { year: 4, era: 'BC', month: 5, day: 11, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -1149,6 +1158,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 4, era: 'BC', month: 6, day: 9, weekday: 'Saturday', time: '11:11' },
           apart: 3,
         },
+        fullDay: { year: 4, era: 'BC', month: 6, day: 9, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -1188,6 +1198,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 26, era: 'AD', month: 3, day: 21, weekday: 'Thursday', time: '21:30' },
           apart: 3,
         },
+        fullDay: { year: 26, era: 'AD', month: 3, day: 22, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -1219,6 +1230,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 26, era: 'AD', month: 4, day: 20, weekday: 'Saturday', time: '12:32' },
           apart: 3,
         },
+        fullDay: { year: 26, era: 'AD', month: 4, day: 20, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -1250,6 +1262,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 26, era: 'AD', month: 5, day: 20, weekday: 'Monday', time: '03:37' },
           apart: 3,
         },
+        fullDay: { year: 26, era: 'AD', month: 5, day: 20, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -1281,6 +1294,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 26, era: 'AD', month: 6, day: 18, weekday: 'Tuesday', time: '18:26' },
           apart: 3,
         },
+        fullDay: { year: 26, era: 'AD', month: 6, day: 19, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -1320,6 +1334,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 27, era: 'AD', month: 3, day: 11, weekday: 'Tuesday', time: '04:44' },
           apart: 3,
         },
+        fullDay: { year: 27, era: 'AD', month: 3, day: 11, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -1358,6 +1373,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 27, era: 'AD', month: 4, day: 9, weekday: 'Wednesday', time: '16:27' },
           apart: 4,
         },
+        fullDay: { year: 27, era: 'AD', month: 4, day: 10, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -1389,6 +1405,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 27, era: 'AD', month: 5, day: 9, weekday: 'Friday', time: '05:08' },
           apart: 4,
         },
+        fullDay: { year: 27, era: 'AD', month: 5, day: 9, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -1420,6 +1437,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 27, era: 'AD', month: 6, day: 7, weekday: 'Saturday', time: '19:10' },
           apart: 4,
         },
+        fullDay: { year: 27, era: 'AD', month: 6, day: 8, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -1459,6 +1477,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 28, era: 'AD', month: 2, day: 28, weekday: 'Saturday', time: '18:24' },
           apart: 3,
         },
+        fullDay: { year: 28, era: 'AD', month: 2, day: 29, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -1490,6 +1509,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 28, era: 'AD', month: 3, day: 29, weekday: 'Monday', time: '03:22' },
           apart: 3,
         },
+        fullDay: { year: 28, era: 'AD', month: 3, day: 29, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -1521,6 +1541,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 28, era: 'AD', month: 4, day: 27, weekday: 'Tuesday', time: '12:41' },
           apart: 3,
         },
+        fullDay: { year: 28, era: 'AD', month: 4, day: 27, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -1559,6 +1580,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 3,
         },
+        fullDay: { year: 28, era: 'AD', month: 5, day: 27, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -1598,6 +1620,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 29, era: 'AD', month: 3, day: 18, weekday: 'Friday', time: '19:08' },
           apart: 3,
         },
+        fullDay: { year: 29, era: 'AD', month: 3, day: 19, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -1629,6 +1652,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 29, era: 'AD', month: 4, day: 17, weekday: 'Sunday', time: '02:45' },
           apart: 4,
         },
+        fullDay: { year: 29, era: 'AD', month: 4, day: 17, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -1660,6 +1684,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 29, era: 'AD', month: 5, day: 16, weekday: 'Monday', time: '10:38' },
           apart: 3,
         },
+        fullDay: { year: 29, era: 'AD', month: 5, day: 16, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -1691,6 +1716,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 29, era: 'AD', month: 6, day: 14, weekday: 'Tuesday', time: '19:44' },
           apart: 3,
         },
+        fullDay: { year: 29, era: 'AD', month: 6, day: 15, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -1730,6 +1756,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 30, era: 'AD', month: 3, day: 8, weekday: 'Wednesday', time: '11:23' },
           apart: 3,
         },
+        fullDay: { year: 30, era: 'AD', month: 3, day: 8, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -1768,6 +1795,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 30, era: 'AD', month: 4, day: 6, weekday: 'Thursday', time: '19:42' },
           apart: 3,
         },
+        fullDay: { year: 30, era: 'AD', month: 4, day: 7, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -1799,6 +1827,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 30, era: 'AD', month: 5, day: 6, weekday: 'Saturday', time: '03:00' },
           apart: 3,
         },
+        fullDay: { year: 30, era: 'AD', month: 5, day: 6, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -1830,6 +1859,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 30, era: 'AD', month: 6, day: 4, weekday: 'Sunday', time: '10:09' },
           apart: 3,
         },
+        fullDay: { year: 30, era: 'AD', month: 6, day: 4, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -1869,6 +1899,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 31, era: 'AD', month: 2, day: 25, weekday: 'Sunday', time: '23:34' },
           apart: 3,
         },
+        fullDay: { year: 31, era: 'AD', month: 2, day: 26, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -1900,6 +1931,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 31, era: 'AD', month: 3, day: 27, weekday: 'Tuesday', time: '10:55' },
           apart: 3,
         },
+        fullDay: { year: 31, era: 'AD', month: 3, day: 27, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -1938,6 +1970,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 3,
         },
+        fullDay: { year: 31, era: 'AD', month: 4, day: 26, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -1969,6 +2002,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 31, era: 'AD', month: 5, day: 25, weekday: 'Friday', time: '03:30' },
           apart: 3,
         },
+        fullDay: { year: 31, era: 'AD', month: 5, day: 25, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -2008,6 +2042,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 32, era: 'AD', month: 3, day: 15, weekday: 'Saturday', time: '20:11' },
           apart: 3,
         },
+        fullDay: { year: 32, era: 'AD', month: 3, day: 16, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -2039,6 +2074,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 32, era: 'AD', month: 4, day: 14, weekday: 'Monday', time: '09:00' },
           apart: 4,
         },
+        fullDay: { year: 32, era: 'AD', month: 4, day: 14, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -2070,6 +2106,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 32, era: 'AD', month: 5, day: 13, weekday: 'Tuesday', time: '19:09' },
           apart: 4,
         },
+        fullDay: { year: 32, era: 'AD', month: 5, day: 14, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -2101,6 +2138,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 32, era: 'AD', month: 6, day: 12, weekday: 'Thursday', time: '03:14' },
           apart: 4,
         },
+        fullDay: { year: 32, era: 'AD', month: 6, day: 12, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2147,6 +2185,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 33, era: 'AD', month: 3, day: 4, weekday: 'Wednesday', time: '22:20' },
           apart: 4,
         },
+        fullDay: { year: 33, era: 'AD', month: 3, day: 5, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2178,6 +2217,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 33, era: 'AD', month: 4, day: 3, weekday: 'Friday', time: '14:51' },
           apart: 3,
         },
+        fullDay: { year: 33, era: 'AD', month: 4, day: 3, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -2209,6 +2249,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 33, era: 'AD', month: 5, day: 3, weekday: 'Sunday', time: '04:54' },
           apart: 4,
         },
+        fullDay: { year: 33, era: 'AD', month: 5, day: 3, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -2240,6 +2281,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 33, era: 'AD', month: 6, day: 1, weekday: 'Monday', time: '16:19' },
           apart: 3,
         },
+        fullDay: { year: 33, era: 'AD', month: 6, day: 1, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -2279,6 +2321,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 34, era: 'AD', month: 2, day: 21, weekday: 'Sunday', time: '22:32' },
           apart: 4,
         },
+        fullDay: { year: 34, era: 'AD', month: 2, day: 22, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -2310,6 +2353,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 34, era: 'AD', month: 3, day: 23, weekday: 'Tuesday', time: '15:25' },
           apart: 3,
         },
+        fullDay: { year: 34, era: 'AD', month: 3, day: 23, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -2341,6 +2385,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 34, era: 'AD', month: 4, day: 22, weekday: 'Thursday', time: '07:39' },
           apart: 4,
         },
+        fullDay: { year: 34, era: 'AD', month: 4, day: 22, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2372,6 +2417,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 34, era: 'AD', month: 5, day: 21, weekday: 'Friday', time: '22:23' },
           apart: 4,
         },
+        fullDay: { year: 34, era: 'AD', month: 5, day: 22, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -2411,6 +2457,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 35, era: 'AD', month: 3, day: 12, weekday: 'Saturday', time: '17:49' },
           apart: 4,
         },
+        fullDay: { year: 35, era: 'AD', month: 3, day: 13, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -2442,6 +2489,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 35, era: 'AD', month: 4, day: 11, weekday: 'Monday', time: '08:25' },
           apart: 3,
         },
+        fullDay: { year: 35, era: 'AD', month: 4, day: 11, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -2473,6 +2521,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 35, era: 'AD', month: 5, day: 10, weekday: 'Tuesday', time: '23:20' },
           apart: 3,
         },
+        fullDay: { year: 35, era: 'AD', month: 5, day: 11, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -2511,6 +2560,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 35, era: 'AD', month: 6, day: 9, weekday: 'Thursday', time: '14:17' },
           apart: 3,
         },
+        fullDay: { year: 35, era: 'AD', month: 6, day: 9, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2550,6 +2600,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 36, era: 'AD', month: 3, day: 1, weekday: 'Thursday', time: '03:04' },
           apart: 3,
         },
+        fullDay: { year: 36, era: 'AD', month: 3, day: 1, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2581,6 +2632,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 36, era: 'AD', month: 3, day: 30, weekday: 'Friday', time: '14:12' },
           apart: 3,
         },
+        fullDay: { year: 36, era: 'AD', month: 3, day: 30, weekday: 'Friday' },
         days: [
           {
             number: 1,
@@ -2612,6 +2664,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 36, era: 'AD', month: 4, day: 29, weekday: 'Sunday', time: '02:05' },
           apart: 3,
         },
+        fullDay: { year: 36, era: 'AD', month: 4, day: 29, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -2643,6 +2696,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 36, era: 'AD', month: 5, day: 28, weekday: 'Monday', time: '15:14' },
           apart: 4,
         },
+        fullDay: { year: 36, era: 'AD', month: 5, day: 28, weekday: 'Monday' },
         days: [
           {
             number: 1,
@@ -2689,6 +2743,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 4,
         },
+        fullDay: { year: 37, era: 'AD', month: 3, day: 20, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -2720,6 +2775,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 37, era: 'AD', month: 4, day: 18, weekday: 'Thursday', time: '11:37' },
           apart: 3,
         },
+        fullDay: { year: 37, era: 'AD', month: 4, day: 18, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2751,6 +2807,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 37, era: 'AD', month: 5, day: 17, weekday: 'Friday', time: '21:16' },
           apart: 4,
         },
+        fullDay: { year: 37, era: 'AD', month: 5, day: 18, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -2782,6 +2839,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 37, era: 'AD', month: 6, day: 16, weekday: 'Sunday', time: '08:45' },
           apart: 4,
         },
+        fullDay: { year: 37, era: 'AD', month: 6, day: 16, weekday: 'Sunday' },
         days: [
           {
             number: 1,
@@ -2821,6 +2879,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 1844, era: 'AD', month: 3, day: 4, weekday: 'Monday', time: '21:02' },
           apart: 0,
         },
+        fullDay: { year: 1844, era: 'AD', month: 3, day: 5, weekday: 'Tuesday' },
         days: [
           {
             number: 1,
@@ -2873,6 +2932,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 0,
         },
+        fullDay: { year: 1844, era: 'AD', month: 4, day: 3, weekday: 'Wednesday' },
         days: [
           {
             number: 1,
@@ -2925,6 +2985,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 0,
         },
+        fullDay: { year: 1844, era: 'AD', month: 5, day: 2, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -2956,6 +3017,7 @@ export const years: ReadonlyArray<MoonYear> = [
           catalogue: { year: 1844, era: 'AD', month: 5, day: 31, weekday: 'Friday', time: '22:48' },
           apart: 0,
         },
+        fullDay: { year: 1844, era: 'AD', month: 6, day: 1, weekday: 'Saturday' },
         days: [
           {
             number: 1,
@@ -3017,6 +3079,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 0,
         },
+        fullDay: { year: 1844, era: 'AD', month: 9, day: 26, weekday: 'Thursday' },
         days: [
           {
             number: 1,
@@ -3069,6 +3132,7 @@ export const years: ReadonlyArray<MoonYear> = [
           },
           apart: 0,
         },
+        fullDay: { year: 1844, era: 'AD', month: 10, day: 26, weekday: 'Saturday' },
         days: [
           {
             number: 1,

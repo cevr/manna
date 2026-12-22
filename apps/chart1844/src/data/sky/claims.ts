@@ -1,6 +1,30 @@
-import { cite, EGW, herald, LITCH, review, SNOW } from '../cite.ts';
+import { EGW, herald, LITCH, review, SNOW } from '../cite.ts';
 import { BLISS } from '../lives/works.ts';
-import type { Bearing, Claim, Question } from './schema.ts';
+import type { Bearing, Claim, Question, Voice } from './schema.ts';
+import {
+  CASSIODORUS,
+  cite,
+  DOWLING,
+  EDINBURGH,
+  FERGUSON,
+  FIRST_CENTURY,
+  HALES,
+  HASKELL,
+  HERALD_1850,
+  JARVIS,
+  KENT,
+  LITCH_ON_DOWLING,
+  LOUGHBOROUGH,
+  PLAYFAIR,
+  PRIDEAUX,
+  S,
+  SHIELD,
+  SMITH,
+  SNOW_IN_HERALD,
+  WHISTON,
+  WHITING,
+  ANDREWS,
+} from './voices.ts';
 
 const event = (id: string): Bearing => ({ kind: 'event', id });
 const landmark = (id: string): Bearing => ({ kind: 'landmark', id });
@@ -20,16 +44,9 @@ const CROSS_33: ReadonlyArray<Bearing> = [
 const OCTOBER: ReadonlyArray<Bearing> = [landmark('october-22-1844'), period('2300-snow')];
 const DARK_DAY: ReadonlyArray<Bearing> = [landmark('dark-day-1780')];
 
-const HALES = 'William Hales, in Bliss';
-const FERGUSON = 'James Ferguson, in Miller';
-const SMITH = 'Uriah Smith';
-const HASKELL = 'Stephen N. Haskell';
-const ANDREWS = 'John N. Andrews';
-const LOUGHBOROUGH = 'John N. Loughborough';
-
 const signs1843 = (page: string, text: string) =>
   cite('signs-1843', herald('July 12,  1843', page), 'Signs of the Times, July 12, 1843', text);
-const december5 = (page: string, by: string, text: string) =>
+const december5 = (page: string, by: string | Voice, text: string) =>
   cite('signs-1843-winter', herald('December 5,  1843', page), by, text);
 const DECEMBER_5 = 'Signs of the Times, December 5, 1843';
 const march20 = (page: string, text: string) =>
@@ -40,26 +57,11 @@ const march20 = (page: string, text: string) =>
     text,
   );
 const jubilee = (page: string, text: string) =>
-  cite(
-    'jubilee-standard',
-    `JUBST May 29,  1845, page ${page}`,
-    'S., in the Jubilee Standard',
-    text,
-  );
+  cite('jubilee-standard', `JUBST May 29,  1845, page ${page}`, S, text);
 const review1857 = (page: string, text: string) =>
-  cite(
-    'review-1857-smith',
-    review('September 3,  1857', page),
-    'The Review and Herald, September 3, 1857',
-    text,
-  );
+  cite('review-1857-smith', review('September 3,  1857', page), SHIELD, text);
 const review1854 = (page: string, text: string) =>
-  cite(
-    'review-1854',
-    review('October 10,  1854', page),
-    'The Review and Herald, October 10, 1854',
-    text,
-  );
+  cite('review-1854', review('October 10,  1854', page), HERALD_1850.review, text);
 
 const eclipseIn = (eclipse: string, year: number, era: 'BC' | 'AD') =>
   ({ _tag: 'EclipseOn', eclipse, year, era }) satisfies Question;
@@ -91,7 +93,7 @@ const PREPARATION = [
 export const claims: ReadonlyArray<Claim> = [
   {
     id: 'bliss-eclipses-of-the-canon',
-    by: HALES,
+    ...HALES.canon,
     topic: 'canon',
     what: "Above twenty of Ptolemy's dates and computations of eclipses agree with his canon of the kings.",
     fixes: 'The reigns of the canon',
@@ -101,7 +103,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 26.3',
-        HALES,
+        HALES.canon,
         'the strongest testimony is given by their exact agreement throughout with above twenty dates and computations 27 of eclipses in Ptolemy’s Almagest',
       ),
     ],
@@ -111,7 +113,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bliss-eclipses-as-dates',
-    by: HALES,
+    ...HALES.eclipses,
     topic: 'canon',
     what: 'Eclipses are among the surest marks of a date, for they can be calculated backwards as well as forwards.',
     fixes: 'The time of an event told with an eclipse',
@@ -121,7 +123,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 38.2',
-        HALES,
+        HALES.eclipses,
         'Eclipses are justly reckoned among the surest and most unerring characters of Chronology; for they can be calculated with great exactness, backwards as well as forwards',
       ),
     ],
@@ -169,7 +171,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'signs-canon-by-eclipses',
-    by: 'Humphrey Prideaux, in the Signs of the Times',
+    ...PRIDEAUX.canon,
     topic: 'canon',
     what: "No one has calculated the eclipses of Ptolemy's canon but has found them fall where he placed them.",
     fixes: 'The reigns of the canon',
@@ -178,7 +180,7 @@ export const claims: ReadonlyArray<Claim> = [
     quotes: [
       december5(
         '135.10',
-        'Humphrey Prideaux, in the Signs of the Times',
+        PRIDEAUX.canon,
         'no one hath ever calculated those eclipses but hath found them fall right in the times where placed',
       ),
       december5(
@@ -193,7 +195,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bliss-philometor',
-    by: HALES,
+    ...HALES.philometor,
     topic: 'canon',
     what: 'An eclipse of the moon on May 1, b. c. 174, in the 574th year of Nabonassar, puts the beginning of his era at b. c. 747.',
     fixes: 'The beginning of the era of Nabonassar, b. c. 747',
@@ -204,19 +206,19 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 26.1',
-        HALES,
+        HALES.philometor,
         'by astronomical calculation, there was a lunar eclipse of the 7 dig. 26 min., on May 1, b. c. 174, which lasted two hours fifty minutes',
       ),
       cite(
         'asc',
         'ASC 26.1',
-        HALES,
+        HALES.philometor,
         'this year, b. c. 174, added to 573 years complete, gives b. c. 747, for the commencement of the Era.',
       ),
       cite(
         'asc',
         'ASC 26.1',
-        HALES,
+        HALES.philometor,
         'in the 7th year of Ptolemy Philometor, and 574th year from Nabonassar',
       ),
     ],
@@ -224,6 +226,91 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [
       eclipseOn('lunar-174bc-05-01', 174, 'BC', 5, 1),
       { _tag: 'ThothOn', nabonassar: 1, year: 747, date: { month: 2, day: 26 } },
+    ],
+  },
+  {
+    id: 'hales-first-eclipses',
+    ...HALES.list,
+    topic: 'canon',
+    what: "Ptolemy's eclipses of the moon fell on March 19, 721, and March 8, 720, in the first and second years of Mardok Empad.",
+    fixes: 'b. c. 721 and 720',
+    at: { year: 721, era: 'BC' },
+    bears: [landmark('hoshea-bound'), ...SEVENTH],
+    authorities: ['Ptolemy'],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 39',
+        HALES.list,
+        '721.M.March 19. Aft. 10, 34; total; first year of Mardok Empad, king of Babylon.-Ptolemy.',
+      ),
+      cite(
+        'asc',
+        'ASC 39',
+        HALES.list,
+        '720.M.March 8. Aft. 11, 56; dig. 3[Original illegible]; second of Mardok Empad.-Ptolemy.',
+      ),
+    ],
+    observations: ['mardokempad-1', 'mardokempad-2-thoth'],
+    asks: [
+      eclipseOn('lunar-721bc-03-19', 721, 'BC', 3, 19),
+      eclipseOn('lunar-720bc-03-08', 720, 'BC', 3, 8),
+    ],
+  },
+  {
+    id: 'hales-nabopolassar',
+    ...HALES.list,
+    topic: 'canon',
+    what: "Ptolemy's eclipse of the fifth year of Nabopolassar fell on April 21, 621, in the morning.",
+    fixes: 'April 21, 621',
+    at: { year: 621, era: 'BC' },
+    bears: [landmark('nebuchadnezzar'), landmark('captivity-607')],
+    authorities: ['Ptolemy'],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 39',
+        HALES.list,
+        '621.M.April 21. Morn. 6, 22; dig. 2.5; fifth of Nabopolassar.-Ptolemy.',
+      ),
+    ],
+    observations: ['nabopolassar-5'],
+    asks: [eclipseOn('lunar-621bc-04-22', 621, 'BC', 4, 21)],
+  },
+  {
+    id: 'hales-persian-eclipses',
+    ...HALES.list,
+    topic: 'canon',
+    what: 'The moon was eclipsed on July 17, 523, in the seventh year of Cambyses, on Nov. 19, 502, in the twentieth of Darius Hystaspes, and on April 25, 491, in his thirty-first.',
+    fixes: 'b. c. 523, 502 and 491',
+    at: { year: 491, era: 'BC' },
+    bears: [event('decree-of-cyrus'), event('decree-of-darius'), ...SEVENTH],
+    authorities: ['Ptolemy'],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 39',
+        HALES.list,
+        '523.M.July 17. Morn. 0, 12; dig. 7.5; seventh of Cambyses.-Ptolemy.',
+      ),
+      cite(
+        'asc',
+        'ASC 39',
+        HALES.list,
+        '502.M.Nov. 19. Morn. 8, 21; dig. 2; twentieth of Darius Hystaspes.',
+      ),
+      cite(
+        'asc',
+        'ASC 39',
+        HALES.list,
+        '491.M.April 25. Morn. 0, 12; dig. 1; thirty-first of Darius Hystaspes.',
+      ),
+    ],
+    observations: ['cambyses-7', 'darius-20', 'darius-31'],
+    asks: [
+      eclipseOn('lunar-523bc-07-16', 523, 'BC', 7, 17),
+      eclipseOn('lunar-502bc-11-19', 502, 'BC', 11, 19),
+      eclipseOn('lunar-491bc-04-25', 491, 'BC', 4, 25),
     ],
   },
   {
@@ -251,6 +338,9 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['cambyses-7'],
     asks: [eclipseOn('lunar-523bc-07-16', 523, 'BC', 7, 16)],
+    asides: [
+      { says: 'January 1st, 4714', why: 'The first day of our era, from which he turns the year.' },
+    ],
   },
   {
     id: 'bliss-darius',
@@ -273,8 +363,28 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [eclipseIn('lunar-502bc-11-19', 502, 'BC')],
   },
   {
+    id: 'bliss-darius-31',
+    by: BLISS,
+    topic: 'canon',
+    what: 'Another eclipse of the moon, seen in the thirty-first year of the same king, fell in B. C. 491.',
+    fixes: 'B. C. 491',
+    at: { year: 491, era: 'BC' },
+    bears: [event('temple-rebuilt'), ...SEVENTH],
+    authorities: [],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 145.3',
+        BLISS,
+        'Another of the moon, observed in his thirty-first year, is found to have been B. C. 491.',
+      ),
+    ],
+    observations: ['darius-31'],
+    asks: [eclipseIn('lunar-491bc-04-25', 491, 'BC')],
+  },
+  {
     id: 'andrews-canon-457',
-    by: ANDREWS,
+    ...HERALD_1850.andrews,
     topic: 'reign',
     what: 'The canon puts the seventh year of Artaxerxes in B.C. 457, and more than twenty eclipses show the canon true.',
     fixes: 'B.C. 457',
@@ -285,13 +395,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         's23d',
         'S23D 20.1',
-        ANDREWS,
+        HERALD_1850.andrews,
         'This Canon places the seventh year of Artaxerxes in the year B.C. 457;',
       ),
       cite(
         's23d',
         'S23D 20.1',
-        ANDREWS,
+        HERALD_1850.andrews,
         'the accuracy of the Canon is demonstrated by the concurrent agreement of more than twenty eclipses.',
       ),
     ],
@@ -300,7 +410,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'smith-canon-457',
-    by: SMITH,
+    ...HERALD_1850.smith,
     topic: 'reign',
     what: "Ptolemy's canon puts the seventh year of Artaxerxes in B. C. 457, and that date cannot be changed without showing the canon wrong.",
     fixes: 'B. C. 457',
@@ -311,13 +421,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'dar',
         'DAR 205.2',
-        SMITH,
+        HERALD_1850.smith,
         'This canon places the seventh year of Artaxerxes in the year B. C. 457;',
       ),
       cite(
         'dar',
         'DAR 205.2',
-        SMITH,
+        HERALD_1850.smith,
         'This date we cannot change from B. C. 457, without first demonstrating the inaccuracy of Ptolemy’s canon.',
       ),
     ],
@@ -352,7 +462,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'loughborough-canon-457',
-    by: LOUGHBOROUGH,
+    ...HERALD_1850.loughborough,
     topic: 'reign',
     what: 'The date 457 stands unless the eclipses that show the canon true are proved wrongly computed.',
     fixes: '457',
@@ -363,13 +473,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'gsam',
         'GSAM 502.4',
-        LOUGHBOROUGH,
+        HERALD_1850.loughborough,
         '457 without first demonstrating the inaccuracy of Ptolemy’s Canon.',
       ),
       cite(
         'gsam',
         'GSAM 502.4',
-        LOUGHBOROUGH,
+        HERALD_1850.loughborough,
         'To do this it would be necessary to show that the large number of eclipses by which its accuracy has been repeatedly demonstrated, have not been correctly computed;',
       ),
     ],
@@ -398,7 +508,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'smith-reign-464',
-    by: SMITH,
+    ...HERALD_1850.smithOnReign,
     topic: 'reign',
     what: 'Above twenty eclipses show that Artaxerxes began to reign in B.C. 464-3.',
     fixes: 'B.C. 464-3',
@@ -409,7 +519,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'stthd',
         'STTHD 79.2',
-        SMITH,
+        HERALD_1850.smithOnReign,
         'the commencement of the reign of Artaxerxes Longimanus 80 was B.C. 464-3, is demonstrated by the agreement of above twenty eclipses',
       ),
     ],
@@ -417,10 +527,16 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [],
     unasked:
       'The reckonings begin his first year in December 465, the spring of 464 and the autumn of 464; 464-3 is the last two.',
+    asides: [
+      {
+        says: 'B.C. 464-3',
+        why: 'The first year of the reign: the reckonings begin it in December 465, the spring of 464 and the autumn of 464.',
+      },
+    ],
   },
   {
     id: 'ferguson-seventh-year',
-    by: FERGUSON,
+    ...FERGUSON,
     topic: 'reign',
     what: 'Ptolemy’s canon and the era of Nabonassar put the beginning of the seventh year of Artaxerxes in the 4256th year of the Julian period, and the death of Christ 490 years after.',
     fixes: 'The 4256th year of the Julian period',
@@ -452,6 +568,12 @@ export const claims: ReadonlyArray<Claim> = [
       { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'begins', year: 458 },
       { _tag: 'SeventhYear', reckoning: 'persian-year', role: 'begins', year: 458 },
     ],
+    asides: [
+      {
+        says: 'the 4746th year',
+        why: 'The end of the 490 years, counted and not seen in the sky.',
+      },
+    ],
   },
   {
     id: 'herald-seventh-of-the-canon',
@@ -480,6 +602,53 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [{ _tag: 'ThothOn', nabonassar: 290, year: 457, date: { month: 12, day: 16 } }],
   },
   {
+    id: 'herald-canon-corrected',
+    by: 'The Advent Herald, April 10, 1844',
+    topic: 'reign',
+    what: 'The Herald corrects its own table by a year: the seventh year of Artaxerxes, the 290th of the Nabonassarean era, should begin on Dec. 16th, 458, and Ezra leave Babylon in the spring of 457.',
+    fixes: 'Dec. 16th, B.C. 458, and the spring of 457',
+    at: { year: 458, era: 'BC' },
+    bears: [...SEVENTH, period('2300-miller')],
+    authorities: ['Hales'],
+    quotes: [
+      cite(
+        'herald-1844-spring',
+        'HST April 10,  1844, page 77.17',
+        'The Advent Herald, April 10, 1844',
+        'The 7th of Artaxerxes should begin Dec. 16th, B.C. 458, and the departure from Babylon, March or April, B. C. 457.',
+      ),
+      cite(
+        'herald-1844-spring',
+        'HST April 10,  1844, page 77.17',
+        'The Advent Herald, April 10, 1844',
+        'The 7th of Artaxerxes was the 290th of the Nabonassarean era',
+      ),
+      cite(
+        'herald-1844-spring',
+        'HST April 10,  1844, page 77.17',
+        'The Advent Herald, April 10, 1844',
+        'and the time of Ezra’s leaving Babylon to be March or April B. C. 456, which is a mistake.',
+      ),
+      cite(
+        'herald-1844-spring',
+        'HST April 10,  1844, page 77.16',
+        'The Advent Herald, April 10, 1844',
+        'a mistake of one year occurred in fixing the date of the 7th of Artaxerxes, according to the era and canon.',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'ThothOn', nabonassar: 290, year: 458, date: { month: 12, day: 16 } },
+      { _tag: 'JourneyIn', year: 457 },
+    ],
+    asides: [
+      {
+        says: 'March or April B. C. 456, which is a mistake.',
+        why: 'The Herald takes this year back.',
+      },
+    ],
+  },
+  {
     id: 'signs-ezra-spring-457',
     by: 'Signs of the Times, July 12, 1843',
     topic: 'reign',
@@ -499,9 +668,9 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'snow-autumn-457',
-    by: SNOW,
+    ...SNOW_IN_HERALD,
     topic: 'reign',
-    what: 'The seventh year of Artaxerxes began in the autumn of B. C. 457.',
+    what: 'The seventh year of Artaxerxes began in the autumn of B. C. 457, and Ezra went up in the spring of B. C. 456.',
     fixes: 'The autumn of B. C. 457',
     at: { year: 457, era: 'BC' },
     bears: [...SEVENTH, period('70-weeks-snow'), period('2300-snow')],
@@ -510,22 +679,37 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'herald-1844-spring',
         herald('April 3,  1844', '69.3'),
-        SNOW,
+        SNOW_IN_HERALD,
         'This seventh year, then, must have commenced in the autumn of B. C. 457.',
       ),
       cite(
         'herald-1844-spring',
         herald('April 3,  1844', '69.3'),
-        SNOW,
+        SNOW_IN_HERALD,
         'The seventh year of Artaxerxes, in which Ezra went up, began, according to Dr. Hales analysis of chronology, in 457, and ended 456.',
+      ),
+      cite(
+        'herald-1844-spring',
+        herald('April 3,  1844', '69.3'),
+        SNOW_IN_HERALD,
+        'But this was not in the year B. C. 457, but in the year B. C. 456.',
+      ),
+      cite(
+        'herald-1844-spring',
+        herald('April 3,  1844', '69.3'),
+        SNOW_IN_HERALD,
+        'it must have been the spring of B. C. 456',
       ),
     ],
     observations: [],
-    asks: [{ _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 457 }],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 457 },
+      { _tag: 'JourneyIn', year: 456 },
+    ],
   },
   {
     id: 'jubilee-eclipse-of-xerxes',
-    by: 'The Jubilee Standard, May 29, 1845',
+    ...EDINBURGH,
     topic: 'reign',
     what: 'An eclipse of the sun on April 30, B. C. 464, came before Xerxes was killed, and so fixes the seventh year of the next king, which begins in B. C. 458 and ends in B. C. 457.',
     fixes: 'B. C. 464',
@@ -536,13 +720,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'jubilee-standard',
         'JUBST May 29,  1845, page 92.2',
-        'The Jubilee Standard, May 29, 1845',
+        EDINBURGH,
         '‘Eclipse of the sun, April 30, B. C. 464, which was followed by the assassination of Xerxes by Artabanus.’',
       ),
       cite(
         'jubilee-standard',
         'JUBST May 29,  1845, page 92.2',
-        'The Jubilee Standard, May 29, 1845',
+        WHITING,
         'His seventh year would commence in B. C. 458, (not earlier than Ab, the fifth month,) and end B. C. 457.',
       ),
     ],
@@ -550,6 +734,272 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [
       eclipseOn('solar-463bc-04-30', 464, 'BC', 4, 30),
       { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 },
+    ],
+    asides: [
+      { says: 'end B. C. 457', why: 'The end of the year whose beginning the question asks.' },
+    ],
+  },
+  {
+    id: 'whiting-arbela',
+    ...WHITING,
+    topic: 'reign',
+    what: "The moon was eclipsed on September 20th, 331, eleven days before the battle of Arbela. From that date the years of the kings in Ptolemy's canon are counted back to Artaxerxes.",
+    fixes: 'September 20th, B. C. 331, and from it the reign of Artaxerxes',
+    at: { year: 331, era: 'BC' },
+    bears: [landmark('arbela'), ...SEVENTH, period('2300-snow')],
+    authorities: ['Arrian', 'Curtius', 'Plutarch', 'Ptolemy'],
+    quotes: [
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.4',
+        WHITING,
+        'This battle was preceded by an eclipse of the moon, which occurred September 20th, B. C. 331, eleven days previous to the battle.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.4',
+        WHITING,
+        'Availing ourselves of the date of the battle of Arbela, which has been noticed, we can employ the Canon',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.4',
+        WHITING,
+        'and ascertain the era when Artaxerxes took the crown, by reckoning backward.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.4',
+        WHITING,
+        'The Canon of Ptolemy furnishes a history of the kings of Persia, with the period of each reign.',
+      ),
+    ],
+    observations: ['arbela-moon'],
+    asks: [eclipseOn('lunar-331bc-09-20', 331, 'BC', 9, 20)],
+  },
+  {
+    id: 'jubilee-two-methods',
+    by: S,
+    topic: 'reign',
+    what: 'By the eclipse of Xerxes and by the canon the result is the same: Artaxerxes began to reign in 464, his seventh year began in 458, and Ezra left Babylon in the first month of 457.',
+    fixes: 'The first month of B. C. 457',
+    at: { year: 457, era: 'BC' },
+    bears: [...SEVENTH, period('70-weeks-snow'), period('2300-snow')],
+    authorities: [],
+    quotes: [
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.5',
+        S,
+        'we arrive at the same result, viz., that Artexerxes began his reign in the year B. C. 464',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.5',
+        S,
+        'that his seventh year commenced in the year B. C. 458, and embraced a part of the following year.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.5',
+        S,
+        'It follows, therefore, that Ezra left Babylon in the first month of B. C. 457',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.5',
+        S,
+        'Thus we see that by two different methods, including both Astronomical and Historical proof',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 92.2',
+        WHITING,
+        'Artaxerxes succeeded Xerxes.',
+      ),
+    ],
+    observations: ['xerxes-sun', 'arbela-moon'],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 },
+      { _tag: 'JourneyIn', year: 457 },
+    ],
+    asides: [
+      {
+        says: 'began his reign in the year B. C. 464',
+        why: 'The reckonings begin his first year in December 465, the spring of 464 and the autumn of 464.',
+      },
+    ],
+  },
+  {
+    id: 'herald-coincidences',
+    ...HERALD_1850.andrewsOnObjector,
+    topic: 'reign',
+    what: 'Astronomical, chronological and historical coincidences show the seventh year of Artaxerxes to be B.C. 457-8, the birth of Christ B.C. 4-5 and the crucifixion A.D. 31.',
+    fixes: 'B.C. 457-8, B.C. 4-5 and A.D. 31',
+    at: { year: 458, era: 'BC' },
+    bears: [...SEVENTH, event('birth-of-christ'), ...CROSS_31],
+    authorities: [],
+    quotes: [
+      cite(
+        's23d',
+        'S23D 30.5',
+        HERALD_1850.andrewsOnObjector,
+        'The contradiction 31 of the wonderful astronomical, chronological, and historical coincidences',
+      ),
+      cite(
+        's23d',
+        'S23D 30.5',
+        HERALD_1850.andrewsOnObjector,
+        'that the seventh of Artaxerxes was in B.C. 457-8, that the birth of Christ was B.C. 4-5',
+      ),
+      cite(
+        's23d',
+        'S23D 30.5',
+        HERALD_1850.andrewsOnObjector,
+        'that the crucifixion was in A.D. 31',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'SeventhYear', reckoning: 'jewish-year', role: 'begins', year: 458 }],
+    asides: [
+      {
+        says: 'B.C. 457-8',
+        why: 'The two years the Jewish seventh year stands in: the question takes the first.',
+      },
+      {
+        says: 'B.C. 4-5',
+        why: 'A birth is not computed; the eclipses before the death of Herod are in the observations.',
+      },
+      { says: 'A.D. 31', why: 'It gives the year of the crucifixion, and here no day.' },
+    ],
+  },
+  {
+    id: 'andrews-seventy-weeks',
+    by: ANDREWS,
+    topic: 'reign',
+    what: 'The decree of B.C. 457 and the years 27, 31 and 34 that follow from it are established by historical, chronological and astronomical testimony.',
+    fixes: 'B.C. 457, A.D. 27, A.D. 31 and A.D. 34',
+    at: { year: 457, era: 'BC' },
+    bears: [
+      ...SEVENTH,
+      event('baptism'),
+      landmark('baptism-27'),
+      ...CROSS_31,
+      landmark('stephen-34'),
+    ],
+    authorities: [],
+    quotes: [
+      cite(
+        's23d',
+        'S23D 27.1',
+        ANDREWS,
+        'These important dates are clearly and unequivocally established by historical, chronological, and astronomical testimony.',
+      ),
+      cite(
+        's23d',
+        'S23D 27.1',
+        ANDREWS,
+        'Sixty-nine of the 70 weeks from the decree in B.C. 457 ended in A.D. 27, when our Lord was baptized',
+      ),
+      cite(
+        's23d',
+        'S23D 27.1',
+        ANDREWS,
+        'Three and a half years from this brings us to the midst of the week in A.D. 31',
+      ),
+      cite(
+        's23d',
+        'S23D 27.1',
+        ANDREWS,
+        'the period of 70 weeks terminates in the autumn of A.D. 34.',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'JourneyIn', year: 457 }],
+    asides: [
+      { says: 'A.D. 27', why: 'It is counted by the weeks from 457.' },
+      { says: 'A.D. 31', why: 'It is counted by the weeks from 457.' },
+      { says: 'A.D. 34', why: 'It is counted by the weeks from 457.' },
+    ],
+  },
+  {
+    id: 'smith-twentieth-year',
+    by: 'U. S., in the Review and Herald, April 25, 1854',
+    topic: 'reign',
+    what: 'By the canon, shown true by more than twenty eclipses, the twentieth year of Artaxerxes was B. C. 444.',
+    fixes: 'B. C. 444',
+    at: { year: 444, era: 'BC' },
+    bears: SEVENTH,
+    authorities: ['Ptolemy'],
+    quotes: [
+      cite(
+        'review-1854-spring',
+        'ARSH April 25,  1854, page 109.4',
+        'U. S., in the Review and Herald, April 25, 1854',
+        'The 20th of Artaxerxes according to the canon of Ptolemy, the accuracy of which is demonstrated by the concurrent agreement of more than twenty eclipses, was B. C. 444.',
+      ),
+    ],
+    observations: [],
+    asks: [
+      { _tag: 'SeventhYear', reckoning: 'egyptian-year', role: 'takes in', year: 444, nth: 20 },
+    ],
+  },
+  {
+    id: 'gage-canon-and-eclipses',
+    by: 'William C. Gage',
+    topic: 'canon',
+    what: "Ptolemy's canon does not depend on every one of the eclipses, but their agreement is powerful evidence for it. If one or two were doubtful it would still stand.",
+    fixes: 'The reigns of the canon',
+    bears: SEVENTH,
+    authorities: ['Ptolemy'],
+    quotes: [
+      cite(
+        'review-1865',
+        'ARSH May 2,  1865, page 170.31',
+        'William C. Gage',
+        'the canon is not absolutely dependent on every one of these eclipses for its accuracy, but their concurrent agreement is considered as powerful evidence in its favor',
+      ),
+      cite(
+        'review-1865',
+        'ARSH May 2,  1865, page 170.31',
+        'William C. Gage',
+        'if one or two of these eclipses be considered doubtful, or not clearly established, it would not necessarily follow that the canon is destroyed.',
+      ),
+      cite(
+        'review-1865',
+        'ARSH May 2,  1865, page 170.31',
+        'William C. Gage',
+        'he would frankly acknowledge that Ptolemy’s canon was correct.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It weighs the eclipses together, and gives no date.',
+  },
+  {
+    id: 'hale-equinox-457',
+    by: 'Apollos Hale',
+    topic: 'calendar',
+    what: 'If the years of the long period began at the vernal equinox of 457 B. C., about March 21, they are complete at the same point of 1844.',
+    fixes: 'The vernal equinox, about March 21, 457 B. C.',
+    at: { year: 457, era: 'BC' },
+    bears: [landmark('decree-457'), period('2300-miller')],
+    authorities: [],
+    quotes: [
+      cite(
+        'tsam',
+        'TSAM 102.1',
+        'Apollos Hale',
+        'if the years of the long period began at the vernal equinox, about March 21, 457 B. C., 2300 complete years will not have passed till the same point 1844.',
+      ),
+    ],
+    observations: [],
+    asks: [{ _tag: 'EquinoxOn', year: 457, era: 'BC', date: { month: 3, day: 21 } }],
+    asides: [
+      {
+        says: 'the same point 1844',
+        why: 'The equinox of 1844 is in the tables; he gives no date for it.',
+      },
     ],
   },
   {
@@ -574,7 +1024,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bliss-eclipse-463',
-    by: HALES,
+    ...HALES.list,
     topic: 'eclipse',
     what: 'The sun was eclipsed on April 30, 463, when the Egyptians revolted from the Persians.',
     fixes: 'April 30, 463',
@@ -585,7 +1035,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 40',
-        HALES,
+        HALES.list,
         '463.S.April 30. Aft. 3; dig. 11; Egyptians revolt from the Persians.',
       ),
     ],
@@ -620,7 +1070,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bliss-pydna',
-    by: 'Samuel Farmar Jarvis, in Bliss',
+    ...JARVIS,
     topic: 'eclipse',
     what: 'The whole moon was eclipsed the evening before the battle of Pydna, Tuesday, June 21st.',
     fixes: 'June 21st, 168',
@@ -631,13 +1081,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 157.2',
-        'Samuel Farmar Jarvis, in Bliss',
+        JARVIS,
         'of which we are able to fix its date with precision, by the total eclipse of the moon, which took place the evening before the battle, Tuesday, June 21st',
       ),
       cite(
         'asc',
         'ASC 40',
-        HALES,
+        HALES.list,
         '168.M.June 21. Aft. 8, 2; total; night before the battle of Pydna',
       ),
       cite('asc', 'ASC 157.2', BLISS, 'by the battle of Pydna'),
@@ -647,6 +1097,39 @@ export const claims: ReadonlyArray<Claim> = [
       eclipseOn('lunar-168bc-06-21', 168, 'BC', 6, 21),
       { _tag: 'DateOn', year: -167, month: 6, day: 21, weekday: 'Tuesday' },
     ],
+  },
+  {
+    id: 'hales-pydna',
+    ...HALES.pydna,
+    topic: 'canon',
+    what: 'The eclipse Gallus foretold, the night before the battle of Pydna, was that of June 21, b. c. 168. It also corrects a year in Livy.',
+    fixes: 'The night before the battle of Pydna, June 21, b. c. 168',
+    at: { year: 168, era: 'BC' },
+    bears: [landmark('pydna'), period('rome-666')],
+    authorities: ['Livy'],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 22.6',
+        HALES.pydna,
+        'And, by astronomical calculation, there was an eclipse of the moon, b. c. 168, June 21, which began, aft. 6h. 14m., and lasted four hours; 15 dig.',
+      ),
+      cite(
+        'asc',
+        'ASC 22.6',
+        HALES.pydna,
+        'exactly agreeing with the prediction of Gallus, which identifies the eclipses',
+      ),
+      cite('asc', 'ASC 22.6', HALES.pydna, 'It also proves that Livy was incorrect'),
+      cite(
+        'asc',
+        'ASC 22.6',
+        HALES.pydna,
+        'the night before the famous battle of Pydna, in which Perseus, king of Macedon, was defeated;',
+      ),
+    ],
+    observations: ['pydna-moon'],
+    asks: [eclipseOn('lunar-168bc-06-21', 168, 'BC', 6, 21)],
   },
   {
     id: 'bliss-actium',
@@ -672,7 +1155,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'ferguson-herod',
-    by: FERGUSON,
+    ...FERGUSON,
     topic: 'baptism',
     what: 'The moon was eclipsed on March 13th, 4710 of the Julian period, in the last illness of Herod, so our Savior was born before then.',
     fixes: 'The year 4710 of the Julian period',
@@ -744,10 +1227,11 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['herod-moon'],
     asks: [eclipseOn('lunar-4bc-03-13', 4, 'BC', 3, 13)],
+    asides: [{ says: 'in the spring of A. D. 27', why: 'Counted from the baptism of John.' }],
   },
   {
     id: 'whiston-herod',
-    by: 'William Whiston, in the Signs of the Times',
+    ...WHISTON,
     topic: 'baptism',
     what: 'The eclipse before the death of Herod fell on March 13th in the fourth year before the Christian era, and the whole chronology of Jesus Christ leans on it.',
     fixes: 'The fourth year before the Christian era',
@@ -758,13 +1242,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'signs-1843-winter',
         herald('December 20,  1843', '150.31'),
-        'William Whiston, in the Signs of the Times',
+        WHISTON,
         'It happened March 13th, in the year of the Julian period, 4710, and the fourth year before the Christian era.',
       ),
       cite(
         'signs-1843-winter',
         herald('December 20,  1843', '150.31'),
-        'William Whiston, in the Signs of the Times',
+        WHISTON,
         'is of the greatest consequence for the death of Herod and Antipater, and the birth and entire chronology of Jesus Christ.',
       ),
     ],
@@ -772,8 +1256,128 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [eclipseOn('lunar-4bc-03-13', 4, 'BC', 3, 13)],
   },
   {
+    id: 'signs-herod-4710',
+    by: DECEMBER_5,
+    topic: 'baptism',
+    what: 'The death of Herod is fixed by an eclipse a few nights before it, in 4710 of the Julian period, so our Savior was about thirty in A. D. 26 to 7.',
+    fixes: '4710 of the Julian period, and A. D. 26 to 7',
+    at: { year: 4, era: 'BC' },
+    bears: [event('birth-of-christ'), event('baptism'), landmark('baptism-27')],
+    authorities: [],
+    quotes: [
+      cite(
+        'signs-1843-winter',
+        'HST December 5,  1843, page 133.15',
+        DECEMBER_5,
+        'This is fixed by an eclipse a few nights before Herod’s death which is demonstrated to be in the A. J. P. (Aera of the Julian Period) 4710.',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 5,  1843, page 133.15',
+        DECEMBER_5,
+        'The death of Herod, before which time our Savior had been born, is one of the great landmarks in chronology',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 5,  1843, page 133.15',
+        DECEMBER_5,
+        'He must, therefore, have been about thirty years of age in A. J. P. 4740, which is our A. D. 26—7.',
+      ),
+    ],
+    observations: ['herod-moon'],
+    asks: [eclipseIn('lunar-4bc-03-13', 4, 'BC')],
+    asides: [
+      { says: 'which is our A. D. 26—7.', why: 'It is counted from the birth of Christ.' },
+      { says: 'A. J. P. 4740', why: 'It is counted from the birth of Christ.' },
+    ],
+  },
+  {
+    id: 'playfair-herod',
+    ...PLAYFAIR,
+    topic: 'baptism',
+    what: 'The eclipse just before the death of Herod fell early in the morning of March 13th, in the 42nd Julian year.',
+    fixes: 'March 13th, 42nd Julian year',
+    at: { year: 4, era: 'BC' },
+    bears: [event('birth-of-christ'), landmark('baptism-27')],
+    authorities: ['Josephus'],
+    quotes: [
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 151.7',
+        PLAYFAIR,
+        'which, by calculation, is found to have happened early in the morning of March 13th, 42nd Julian year.',
+      ),
+      cite(
+        'signs-1843-winter',
+        'HST December 20,  1843, page 151.7',
+        PLAYFAIR,
+        'This date is confirmed by the history of Herod’s successors.',
+      ),
+    ],
+    observations: ['herod-moon'],
+    asks: [eclipseOn('lunar-4bc-03-13', 4, 'BC', 3, 13)],
+  },
+  {
+    id: 'bliss-herod',
+    by: BLISS,
+    topic: 'baptism',
+    what: 'The death of the king who slew the children is dated by an eclipse of the moon a few days before it, March 13th, B. C. 4.',
+    fixes: 'March 13th, B. C. 4',
+    at: { year: 4, era: 'BC' },
+    bears: [event('birth-of-christ'), landmark('baptism-27')],
+    authorities: [],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 166.1',
+        BLISS,
+        'the time of which is determined by a lunar eclipse, a few days previous.',
+      ),
+      cite('asc', 'ASC 166.1', BLISS, 'March 13th. B. C. 4.'),
+    ],
+    observations: ['herod-moon'],
+    asks: [eclipseOn('lunar-4bc-03-13', 4, 'BC', 3, 13)],
+  },
+  {
+    id: 'litch-herod-26',
+    by: LITCH,
+    topic: 'baptism',
+    what: 'The eclipse before the death of Herod was 1847 full years before the 13th of March, 1844, so the 69 weeks end in A. D. 26 and the 70 in A. D. 33.',
+    fixes: 'A. D. 26 and A. D. 33',
+    at: { year: 4, era: 'BC' },
+    bears: [event('birth-of-christ'), event('baptism'), landmark('baptism-27'), ...CROSS_33],
+    authorities: ['Ferguson'],
+    quotes: [
+      cite(
+        'herald-1844-spring',
+        'HST April 17,  1844, page 87.16',
+        LITCH,
+        'the eclipse of the moon which immediately preceded the death of Herod the king, which was 1847 full years preceding the 13th of the present month',
+      ),
+      cite(
+        'herald-1844-spring',
+        'HST April 17,  1844, page 87.16',
+        LITCH,
+        'Then add the one week to A. D. 26, where the 69 ended, and we have A. D. 33, for the end of the 70 weeks of 490 years',
+      ),
+      cite('herald-1844-spring', 'HST April 17,  1844, page 87.7', LITCH, 'March 28, 1844.'),
+    ],
+    observations: ['herod-moon'],
+    asks: [eclipseOn('lunar-4bc-03-13', 4, 'BC', 3, 13)],
+    asides: [
+      {
+        says: 'March 28, 1844.',
+        why: 'The day he wrote the letter, whose month the 13th belongs to.',
+      },
+      {
+        says: 'Then add the one week to A. D. 26, where the 69 ended, and we have A. D. 33',
+        why: 'Both years are counted from the eclipse by the weeks.',
+      },
+    ],
+  },
+  {
     id: 'hales-herod-passover',
-    by: HALES,
+    ...HALES.nativity,
     topic: 'baptism',
     what: 'Herod died between the eclipse of March 13 and the passover, which that year fell on the 12th of April.',
     fixes: 'March 13 to the 12th of April, u. c. 750',
@@ -784,7 +1388,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 29.2',
-        HALES,
+        HALES.nativity,
         'And Herod’s death was also shortly after the lunar eclipse of March 13, u. c. 750, between that and the passover, which fell that year on the 12th of April;',
       ),
     ],
@@ -796,7 +1400,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'andrews-herod-baptism',
-    by: ANDREWS,
+    ...HERALD_1850.andrewsOnHerod,
     topic: 'baptism',
     what: 'The eclipse at the death of Herod puts his birth no later than B.C. 4, and so makes him about thirty at the baptism of John.',
     fixes: 'B.C. 4, and the baptism about thirty years after',
@@ -807,10 +1411,15 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         's23d',
         'S23D 22.2',
-        ANDREWS,
+        HERALD_1850.andrewsOnHerod,
         'his birth could not have been later than B.C. 4, which would make him about thirty at the very time of his baptism of John.',
       ),
-      cite('s23d', 'S23D 22.2', ANDREWS, 'From the eclipse which marked the death of Herod'),
+      cite(
+        's23d',
+        'S23D 22.2',
+        HERALD_1850.andrewsOnHerod,
+        'From the eclipse which marked the death of Herod',
+      ),
     ],
     observations: ['herod-moon'],
     asks: [eclipseIn('lunar-4bc-03-13', 4, 'BC')],
@@ -840,6 +1449,38 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['pannonia-moon'],
     asks: [eclipseOn('lunar-14ad-09-27', 14, 'AD', 9, 27)],
+  },
+  {
+    id: 'hales-augustus',
+    ...HALES.nativity,
+    topic: 'baptism',
+    what: 'The great eclipse of the moon of Sept. 27, u. c. 767, fixes the death of Augustus, and from it the 15th year of Tiberius.',
+    fixes: 'Aug. 19, u. c. 767, and the 15th year of Tiberius',
+    at: { year: 14, era: 'AD' },
+    bears: [event('baptism'), landmark('baptism-27')],
+    authorities: ['Tacitus', 'Dio'],
+    quotes: [
+      cite(
+        'asc',
+        'ASC 31.1',
+        HALES.nativity,
+        'is indisputably fixed, by means of the great lunar eclipse, soon after Sept. 27, u. c. 767',
+      ),
+      cite(
+        'asc',
+        'ASC 31.1',
+        HALES.nativity,
+        'the 15th of Tiberius, reckoned from the death of Augustus, Aug. 19, u. c. 767',
+      ),
+    ],
+    observations: ['pannonia-moon'],
+    asks: [eclipseOn('lunar-14ad-09-27', 14, 'AD', 9, 27)],
+    asides: [
+      {
+        says: 'Aug. 19, u. c. 767',
+        why: 'The day Augustus died, which no table of the sky gives.',
+      },
+    ],
   },
   {
     id: 'smith-augustus',
@@ -893,6 +1534,10 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [],
     unasked: 'It rests on the prophecy, and names nothing in the sky.',
+    asides: [
+      { says: 'extend to the autumn of A. D. 27', why: 'Counted by the 483 years.' },
+      { says: 'In the autumn of A. D. 27', why: 'Counted by the 483 years.' },
+    ],
   },
   {
     id: 'smith-four-passovers',
@@ -929,6 +1574,14 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [
       { _tag: 'FourteenthOn', year: 31, era: 'AD', month: 'equinox', weekday: 'Friday' },
       { _tag: 'FourteenthOn', year: 31, era: 'AD', month: 'barley', weekday: 'Friday' },
+    ],
+    asides: [
+      { says: 'in the autumn of A. D. 27', why: 'Counted by the weeks.' },
+      { says: 'the following spring, A. D. 28;', why: 'A passover he counts, with no day given.' },
+      {
+        says: 'his second, A. D. 29; his third, A. D. 30;',
+        why: 'Passovers he counts, with no day given.',
+      },
     ],
   },
   {
@@ -983,7 +1636,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'ferguson-passover-33',
-    by: FERGUSON,
+    ...FERGUSON,
     topic: 'passover',
     what: 'He was crucified at a paschal full moon on a Friday, and the year in which there was such a full moon is the year of his death, the 4746th of the Julian period.',
     fixes: 'The 4746th year of the Julian period',
@@ -1019,12 +1672,12 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
-      { _tag: 'EquinoxOn', year: 33, date: { month: 3, day: 22 } },
+      { _tag: 'EquinoxOn', year: 33, era: 'AD', date: { month: 3, day: 22 } },
     ],
   },
   {
     id: 'ferguson-no-eclipse-33',
-    by: FERGUSON,
+    ...FERGUSON,
     topic: 'passover',
     what: 'No total eclipse of the sun could be seen at Jerusalem in the year of the crucifixion in a natural way, so the darkness then was altogether supernatural.',
     fixes: 'The darkness of the crucifixion, no eclipse',
@@ -1055,6 +1708,32 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [{ _tag: 'NoSolarEclipse', year: 33, total: true }],
   },
   {
+    id: 'signs-ferguson-april-3',
+    by: 'Signs of the Times, April 5, 1843',
+    topic: 'passover',
+    what: 'By the calculations of Ferguson our Savior was crucified in A. D. 33, 1810 years before April 3rd, 1843.',
+    fixes: 'April 3rd, A. D. 33',
+    at: { year: 33, era: 'AD' },
+    bears: CROSS_33,
+    authorities: ['Ferguson'],
+    quotes: [
+      cite(
+        'signs-1843',
+        'HST April 5,  1843, page 34.1',
+        'Signs of the Times, April 5, 1843',
+        'According to Ferguson, by astronomical calculations, our Savior was crucified A. D. 33, which is 1810 years to April 3rd, 1843.',
+      ),
+    ],
+    observations: ['moon-of-april-33'],
+    asks: [{ _tag: 'FullMoonOn', year: 33, month: 'equinox', date: { month: 4, day: 3 } }],
+    asides: [
+      {
+        says: 'April 3rd, 1843',
+        why: 'The day the 1810 years end. The question takes its month and day in A. D. 33.',
+      },
+    ],
+  },
+  {
     id: 'litch-passover-rule',
     by: LITCH,
     topic: 'passover',
@@ -1081,7 +1760,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'signs-only-friday-1842',
-    by: 'Signs of the Times, August 17, 1842',
+    ...LITCH_ON_DOWLING,
     topic: 'passover',
     what: 'Of the years in dispute but one had a paschal full moon on Friday, and by calculation no eclipse of the sun could have fallen in that year.',
     fixes: 'The crucifixion, 1,808 years before',
@@ -1092,25 +1771,25 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'signs-1842',
         herald('August 17,  1842', '154.10'),
-        'Signs of the Times, August 17, 1842',
+        LITCH_ON_DOWLING,
         'There are, however, but three or four years’ dispute about the time of Christ’s death, within which time there was but one paschal full moon on Friday.',
       ),
       cite(
         'signs-1842',
         herald('August 17,  1842', '154.10'),
-        'Signs of the Times, August 17, 1842',
+        LITCH_ON_DOWLING,
         'astronomical calculations prove that there could not have been an eclipse that year, nor for many years before nor after that year.',
       ),
       cite(
         'signs-1842',
         herald('August 17,  1842', '154.10'),
-        'Signs of the Times, August 17, 1842',
+        LITCH_ON_DOWLING,
         'That event was 1,808 years last April.',
       ),
       cite(
         'signs-1842',
         herald('August 17,  1842', '154.10'),
-        'Signs of the Times, August 17, 1842',
+        LITCH_ON_DOWLING,
         'who has recorded a great eclipse of the sun to have taken place the same year;',
       ),
     ],
@@ -1118,6 +1797,75 @@ export const claims: ReadonlyArray<Claim> = [
     asks: [
       { _tag: 'FullMoonOn', year: 33, month: 'equinox', weekday: 'Friday' },
       { _tag: 'NoSolarEclipse', year: 33, total: false },
+    ],
+  },
+  {
+    id: 'signs-day-at-sundown',
+    by: 'Signs of the Times, July 12, 1843',
+    topic: 'passover',
+    what: 'The Jews began the day at sundown, so the fourteenth, the day of the full moon and of the passover, began the evening before the crucifixion and ended on the day of it.',
+    fixes: 'The day of the passover, from sundown to sundown',
+    bears: [event('cross')],
+    authorities: [],
+    quotes: [
+      cite(
+        'signs-1843',
+        'HST July 12,  1843, page 152.1',
+        'Signs of the Times, July 12, 1843',
+        'the Jews began their day at sundown.',
+      ),
+      cite(
+        'signs-1843',
+        'HST July 12,  1843, page 152.1',
+        'Signs of the Times, July 12, 1843',
+        'Consequently the 14th day of the moon, which was the day of full moon, and the day of the passover, began at sundown the, night before the crucifixion.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked:
+      'It gives the rule of the day, by which the tables name a full moon and a fourteenth, and no date.',
+  },
+  {
+    id: 'herald-thursday-to-friday',
+    by: 'The Advent Herald, September 18, 1844',
+    topic: 'passover',
+    what: 'The day of the Lord’s passover ran from our Thursday evening to Friday evening.',
+    fixes: 'The day of the passover, from Thursday evening to Friday evening',
+    bears: [event('cross')],
+    authorities: [],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        'HST September 18,  1844, page 53.12',
+        'The Advent Herald, September 18, 1844',
+        'The day of the Lord’s passover, in which the lamb or kid must be killed, and the paschal supper eaten',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 18,  1844, page 53.12',
+        'The Advent Herald, September 18, 1844',
+        'must, therefore, have extended from our Thursday evening to Friday evening.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 18,  1844, page 53.12',
+        'The Advent Herald, September 18, 1844',
+        'that is, from the evening (about 6 o’clock) of the day which we should call Friday to the evening of Saturday.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It gives the rule of the day and the weekday of the crucifixion, and no year.',
+    asides: [
+      {
+        says: 'from our Thursday evening to Friday evening.',
+        why: 'The weekday of the crucifixion, with no year to ask of.',
+      },
+      {
+        says: 'which we should call Friday to the evening of Saturday.',
+        why: 'How a Sabbath runs, with no year to ask of.',
+      },
     ],
   },
   {
@@ -1225,6 +1973,7 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [],
     unasked: 'It argues from the law, and gives no date.',
+    asides: [{ says: 'in A. D. 33', why: 'The year whose proof he denies.' }],
   },
   {
     id: 'herald-next-full-moon-33',
@@ -1258,7 +2007,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'hales-full-moon-31',
-    by: 'William Hales, in the Signs of the Times',
+    ...HALES.signs,
     topic: 'passover',
     what: 'From an eclipse of the moon on April 25th the paschal full moon of A. D. 31 fell on the 27th of March, reckoned on Tuesday; it might have fallen on Thursday.',
     fixes: 'The 27th of March, A. D. 31',
@@ -1268,27 +2017,27 @@ export const claims: ReadonlyArray<Claim> = [
     quotes: [
       december5(
         '136.8',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'it follows from an eclipse of the moon in Pingre’s tables April 25th, at nine in the afternoon',
       ),
       december5(
         '136.8',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'that the Paschal full moon, that year fell on the 27th of March',
       ),
       december5(
         '136.8',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
       ),
       december5(
         '136.8',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'there is sometimes a variation of a day or two in their computations of the days of the week, so that it might have happened on Thursday.',
       ),
       december5(
         '136.8',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'If the year of the crucifixion was A. D. 31, as is most likely',
       ),
     ],
@@ -1307,7 +2056,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'hales-phlegon',
-    by: 'William Hales, in the Signs of the Times',
+    ...HALES.signs,
     topic: 'passover',
     what: "Phlegon's eclipse was that of A. D. 32, April 28. In the year of the passion before it the sun was eclipsed only on May 10, at 2 in the morning, in Asia.",
     fixes: "Phlegon's eclipse, A. D. 32",
@@ -1317,17 +2066,17 @@ export const claims: ReadonlyArray<Claim> = [
     quotes: [
       december5(
         '136.6',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'Phlegon’s eclipse, which is usually adduced; but which happened the next year, A. D. 32, April 28, by Pingre’s tables',
       ),
       december5(
         '136.6',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'May 10, at 2 in the morning, visible in Asia, and there central.',
       ),
       december5(
         '136.6',
-        'William Hales, in the Signs of the Times',
+        HALES.signs,
         'which state only one solar eclipse, this year of the passion',
       ),
     ],
@@ -1339,7 +2088,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bliss-passion-25-march',
-    by: BLISS,
+    ...CASSIODORUS,
     topic: 'passover',
     what: 'An old record puts the passion on the twenty-fifth March, A. D. 31, with an eclipse of the sun such as never was before nor since.',
     fixes: 'The twenty-fifth March, A. D. 31',
@@ -1350,16 +2099,16 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 173.1',
-        BLISS,
+        CASSIODORUS,
         'our Lord Jesus Christ suffered on the eighth of the Calends of April, (twenty-fifth March,)',
       ),
       cite(
         'asc',
         'ASC 173.1',
-        BLISS,
+        CASSIODORUS,
         'when there happened such an eclipse of the sun as was never before nor since.',
       ),
-      cite('asc', 'ASC 173.1', BLISS, '(U. C. 784, A. D. 31,)'),
+      cite('asc', 'ASC 173.1', CASSIODORUS, '(U. C. 784, A. D. 31,)'),
     ],
     observations: ['darkness-at-the-cross'],
     asks: [
@@ -1385,7 +2134,7 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 177.3',
-        HALES,
+        HALES.thursday,
         'for the true Paschal moon was the day before, Thursday, when Christ celebrated the Passover with his disciples.',
       ),
       cite('asc', 'ASC 177.3', BLISS, 'to conclude that this was the year of the crucifixion.'),
@@ -1398,7 +2147,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'smith-paschal-moon-thursday',
-    by: SMITH,
+    ...HALES.smithOnThursday,
     topic: 'passover',
     what: 'The true paschal full moon should come on the day before the crucifixion, when Christ ate the Passover, so the Friday full moon of the year 33 is against that year.',
     fixes: 'The crucifixion on the day after the paschal full moon',
@@ -1409,13 +2158,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'luj',
         'LUJ 193.1',
-        SMITH,
+        HALES.smithOnThursday,
         'for the true paschal full moon should come not on the day of the crucifixion, but the day before, when Christ ate the Passover with his disciples.',
       ),
       cite(
         'luj',
         'LUJ 192.2',
-        SMITH,
+        HALES.smithOnBacon,
         'finding by computation that the paschal full moon fell on Friday in the year 33, was led by that circumstance to suppose',
       ),
     ],
@@ -1428,7 +2177,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'bliss-darkness',
-    by: HALES,
+    ...HALES.passion,
     topic: 'passover',
     what: 'The darkness at the crucifixion came about full moon, when the moon could not possibly eclipse the sun, and it lasted from noon till three.',
     fixes: 'The darkness, no eclipse',
@@ -1438,13 +2187,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'asc',
         'ASC 172.2',
-        HALES,
+        HALES.passion,
         'or from noon till three in the afternoon, in its duration, and also in its time, about full moon, when the moon could not possibly eclipse the sun.',
       ),
       cite(
         'asc',
         'ASC 172.2',
-        HALES,
+        HALES.passion,
         'time of our Lord’s crucifixion, was preternatural, or miraculous, in its extent;',
       ),
     ],
@@ -1471,6 +2220,7 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [],
     unasked: 'It gives a weekday, and no year.',
+    asides: [{ says: 'Friday', why: 'The weekday, with no year to ask of.' }],
   },
   {
     id: 'herald-friday-1844',
@@ -1497,6 +2247,7 @@ export const claims: ReadonlyArray<Claim> = [
     observations: [],
     asks: [],
     unasked: 'It gives a weekday, and no year.',
+    asides: [{ says: 'Friday', why: 'The weekday, with no year to ask of.' }],
   },
   {
     id: 'white-fourteenth-day',
@@ -1526,7 +2277,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'jubilee-crucified-26-may',
-    by: 'S., in the Jubilee Standard',
+    by: S,
     topic: 'passover',
     what: 'By the Caraite reckoning, a moon after that of the harvest table, the passover and the crucifixion fell on Friday, May 26th, A. D. 31.',
     fixes: 'May 26th, A. D. 31',
@@ -1555,8 +2306,43 @@ export const claims: ReadonlyArray<Claim> = [
     ],
   },
   {
+    id: 'jubilee-passover-after-full-moon',
+    by: S,
+    topic: 'passover',
+    what: 'Months counted from the first sight of the new moon bring the passover to the day of the full moon or the day after, and in the Caraite first month of A. D. 31 to the day after.',
+    fixes: 'The day of the passover beside the full moon',
+    at: { year: 31, era: 'AD' },
+    bears: CROSS_31,
+    authorities: ['Caraite'],
+    quotes: [
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 93.4',
+        S,
+        'The Jews began their months with the first visible appearance of the new moon.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 93.4',
+        S,
+        'that the passover was always either on the day in which the moon came to the full, or the day following.',
+      ),
+      cite(
+        'jubilee-standard',
+        'JUBST May 29,  1845, page 93.4',
+        S,
+        'We find upon examination that this must have been the case with the Caraite first month, A. D. 31.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked:
+      'It gives a rule. The days it comes to in A. D. 31 are asked with his Friday, May 26th.',
+    asides: [{ says: 'A. D. 31', why: 'The days are asked with his Friday, May 26th.' }],
+  },
+  {
     id: 'jubilee-rabbinical-33',
-    by: 'S., in the Jubilee Standard',
+    by: S,
     topic: 'passover',
     what: 'By the Rabbinical Jews the Passover full moon fell on Friday in the year 33, and in no year for several before or after. The Caraite Jews deny their reckoning.',
     fixes: 'The year 33, if the Rabbinical Jews are right',
@@ -1585,7 +2371,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'review-no-friday-37',
-    by: 'The Review and Herald, October 10, 1854',
+    ...HERALD_1850.review,
     topic: 'passover',
     what: 'No Paschal full moon fell on Friday in A. D. 37, and the year of the crucifixion lies between A. D. 28 and A. D. 34.',
     fixes: 'The crucifixion between A. D. 28 and A. D. 34',
@@ -1608,6 +2394,7 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: [],
     asks: [{ _tag: 'FullMoonOn', year: 37, month: 'equinox', weekday: 'Friday', denied: true }],
+    asides: [{ says: 'A. D. 28 to A. D. 34', why: 'The bounds of a dispute, and no date.' }],
   },
   {
     id: 'bliss-jerusalem-70',
@@ -1704,6 +2491,78 @@ export const claims: ReadonlyArray<Claim> = [
     ],
   },
   {
+    id: 'herald-april-moon-passed',
+    by: 'The Advent Herald, May 1, 1844',
+    topic: 'seventh-month',
+    what: 'The new moon of April is past, so the Jewish year 1843 is over, civil and ecclesiastical.',
+    fixes: 'The end of the Jewish year 1843',
+    at: { year: 1844, era: 'AD' },
+    bears: [landmark('october-22-1844'), period('2300-miller')],
+    authorities: [],
+    quotes: [
+      cite(
+        'herald-1844-spring',
+        'HST May 1,  1844, page 101.2',
+        'The Advent Herald, May 1, 1844',
+        'The new moon in April being passed, we are consequently beyond 1843, not only Gentile, but Jewish, civil and ecclesiastical time',
+      ),
+      cite(
+        'herald-1844-spring',
+        'HST May 1,  1844, page 101.2',
+        'The Advent Herald, May 1, 1844',
+        'and are now in the year 1844, according to our chronology.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It names no day of the moon. By the almanac the moon of April was new on the 17th.',
+    asides: [
+      { says: 'now in the year 1844', why: 'The year that has begun.' },
+      { says: 'beyond 1843', why: 'The year that has ended.' },
+    ],
+  },
+  {
+    id: 'great-controversy-year-in-spring',
+    by: 'The Great Controversy, 1888, General Notes',
+    topic: 'seventh-month',
+    what: 'Anciently the year began at the first new moon after the vernal equinox, so 1843 was counted as ending in the spring of 1844.',
+    fixes: 'The end of the year 1843, in the spring of 1844',
+    at: { year: 1844, era: 'AD' },
+    bears: [landmark('october-22-1844'), period('2300-miller')],
+    authorities: [],
+    quotes: [
+      cite(
+        'gc88',
+        'GC88 681.4',
+        'The Great Controversy, 1888, General Notes',
+        'Anciently the year did not commence in midwinter, as now, but at the first new moon after the vernal equinox.',
+      ),
+      cite(
+        'gc88',
+        'GC88 681.4',
+        'The Great Controversy, 1888, General Notes',
+        'The year 1843 was, however, regarded as extending to the spring of 1844.',
+      ),
+      cite(
+        'gc88',
+        'GC88 681.4',
+        'The Great Controversy, 1888, General Notes',
+        'Hence, 1843 was counted as ending in the spring, and not in the winter.',
+      ),
+    ],
+    observations: [],
+    asks: [],
+    unasked: 'It gives the rule for the year, and no day.',
+    asides: [
+      {
+        says: 'extending to the spring of 1844',
+        why: 'The spring that ends the year, with no day given.',
+      },
+      { says: 'The year 1843', why: 'The year that ends in the spring.' },
+      { says: 'Hence, 1843', why: 'The year that ends in the spring.' },
+    ],
+  },
+  {
     id: 'bates-year-ends-17-april',
     by: 'Joseph Bates',
     topic: 'calendar',
@@ -1736,6 +2595,7 @@ export const claims: ReadonlyArray<Claim> = [
         date: { month: 4, day: 17 },
       },
     ],
+    asides: [{ says: 'the year 1843', why: 'The year that ends that day.' }],
   },
   {
     id: 'herald-rabbinical-and-caraite',
@@ -1758,11 +2618,104 @@ export const claims: ReadonlyArray<Claim> = [
     unasked: 'It gives the rule, and no date.',
   },
   {
+    id: 'herald-table-of-feasts',
+    by: 'The Advent Herald, September 25, 1844',
+    topic: 'seventh-month',
+    what: 'A table gives the feasts of 1844 by either moon: the year from March 19 or April 18, the passover April 3 or May 2, the day of atonement Sept 23 or Oct. 22.',
+    fixes: 'The feasts of 1844, by the moon of March or of April',
+    at: { year: 1844, era: 'AD' },
+    bears: OCTOBER,
+    authorities: [],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.2',
+        'The Advent Herald, September 25, 1844',
+        'New Year’s day March 19,',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.3',
+        'The Advent Herald, September 25, 1844',
+        'or April 18,',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.4',
+        'The Advent Herald, September 25, 1844',
+        'The Passover April 3, ”',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.5',
+        'The Advent Herald, September 25, 1844',
+        'May 2, Feast of unleavened bread, the week after.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.8',
+        'The Advent Herald, September 25, 1844',
+        'Day of Atonement, on the 10th of the 7th month, Sept 23, ”',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.9',
+        'The Advent Herald, September 25, 1844',
+        'Oct. 22, Feast of tabernacles, or ingathering 5 days after',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.1',
+        'The Advent Herald, September 25, 1844',
+        'As there is some uncertainty whether their year, 1844, began with the new moon of March, or that of April',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST September 25,  1844, page 60.1',
+        'The Advent Herald, September 25, 1844',
+        'The Jews began their year at the appearance of the moon, which is usually the second evening after the change',
+      ),
+    ],
+    observations: [],
+    asks: [
+      {
+        _tag: 'MonthOf1844',
+        season: 'spring',
+        month: 'equinox',
+        at: 'first',
+        date: { month: 3, day: 19 },
+      },
+      {
+        _tag: 'MonthOf1844',
+        season: 'spring',
+        month: 'barley',
+        at: 'first',
+        date: { month: 4, day: 18 },
+      },
+      { _tag: 'FourteenthOn', year: 1844, era: 'AD', month: 'equinox', date: { month: 4, day: 3 } },
+      { _tag: 'FourteenthOn', year: 1844, era: 'AD', month: 'barley', date: { month: 5, day: 2 } },
+      {
+        _tag: 'MonthOf1844',
+        season: 'autumn',
+        month: 'equinox',
+        at: 'tenth',
+        date: { month: 9, day: 23 },
+      },
+      {
+        _tag: 'MonthOf1844',
+        season: 'autumn',
+        month: 'barley',
+        at: 'tenth',
+        date: { month: 10, day: 22 },
+      },
+    ],
+  },
+  {
     id: 'herald-seventh-month-moon',
     by: 'The Advent Herald, October 30, 1844',
     topic: 'seventh-month',
-    what: 'The new moon of the seventh month was probably seen in Judea on the second evening from its change, when it was one day and 17 hours old.',
-    fixes: 'The first day of the Jewish seventh month',
+    what: 'The Jewish seventh month began on Sunday the 13th of October, its new moon seen in Judea on the second evening from the change, one day and 17 hours old.',
+    fixes: 'The first day of the Jewish seventh month, Sunday the 13th',
     at: { year: 1844, era: 'AD' },
     bears: OCTOBER,
     authorities: [],
@@ -1779,13 +2732,29 @@ export const claims: ReadonlyArray<Claim> = [
         'The Advent Herald, October 30, 1844',
         'on the first day of the Jewish seventh month',
       ),
+      cite(
+        'herald-1844-autumn',
+        herald('October 30,  1844', '93.8'),
+        'The Advent Herald, October 30, 1844',
+        'and on Sunday the 13th inst, the Advent meetings in many places were broken up by them.',
+      ),
     ],
     observations: [],
-    asks: [{ _tag: 'CrescentAge', hours: 41 }],
+    asks: [
+      { _tag: 'CrescentAge', hours: 41 },
+      {
+        _tag: 'MonthOf1844',
+        season: 'autumn',
+        month: 'barley',
+        at: 'first',
+        date: { month: 10, day: 13 },
+        weekday: 'Sunday',
+      },
+    ],
   },
   {
     id: 'dowling-23-september',
-    by: 'John Dowling, in the Advent Herald',
+    ...DOWLING,
     topic: 'seventh-month',
     what: 'An opponent puts the 10th day of the seventh Jewish month on the 23rd of September, in that year.',
     fixes: 'The 23rd of September',
@@ -1796,13 +2765,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'herald-1844-autumn',
         herald('November 6,  1844', '99.9'),
-        'John Dowling, in the Advent Herald',
+        DOWLING,
         'the 10th day corresponded with the 23rd of September last—and we are now, therefore, in the eighth Jewish month.',
       ),
       cite(
         'herald-1844-autumn',
         herald('November 6,  1844', '99.9'),
-        'John Dowling, in the Advent Herald',
+        DOWLING,
         'the seventh Jewish month began with the new moon in September, and ended with the new moon in October:',
       ),
       cite(
@@ -1814,6 +2783,40 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: [],
     asks: [{ _tag: 'FixedTenthOn', year: 1844, date: { month: 9, day: 23 } }],
+  },
+  {
+    id: 'kent-seventh-moon',
+    ...KENT,
+    topic: 'seventh-month',
+    what: 'By the almanac, the seventh moon began Sept. 12th, so the October moon was the eighth.',
+    fixes: 'The seventh month from Sept. 12th',
+    at: { year: 1844, era: 'AD' },
+    bears: OCTOBER,
+    authorities: [],
+    quotes: [
+      cite(
+        'herald-1844-autumn',
+        'HST November 27,  1844, page 124.6',
+        KENT,
+        'and he will find the seventh moon began Sept. 12th; but they took the October moon for the seventh.',
+      ),
+      cite(
+        'herald-1844-autumn',
+        'HST November 27,  1844, page 124.6',
+        KENT,
+        'But here they mistake the month, and have fixed upon the eighth, instead of the seventh!!',
+      ),
+    ],
+    observations: [],
+    asks: [
+      {
+        _tag: 'MonthOf1844',
+        season: 'autumn',
+        month: 'equinox',
+        at: 'new moon',
+        date: { month: 9, day: 12 },
+      },
+    ],
   },
   {
     id: 'herald-caraite-october',
@@ -1856,7 +2859,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'review-tenth-day-1844',
-    by: 'The Review and Herald, September 3, 1857',
+    ...SHIELD,
     topic: 'seventh-month',
     what: 'The Jewish year began with the moon seen on the 18th of April, the passover fell on the 1st of May, the seventh month began on the 13th of October, and its tenth day was the 22nd. The Rabbinical tenth day was the 23rd of September.',
     fixes: 'The 22nd of October',
@@ -1956,7 +2959,7 @@ export const claims: ReadonlyArray<Claim> = [
   },
   {
     id: 'snow-tenth-day-1844',
-    by: 'Samuel S. Snow',
+    by: SNOW,
     topic: 'seventh-month',
     what: 'The Lord will come on the tenth day of the seventh month of the present year, 1844, for the type of the day of atonement must be fulfilled on its day, and that day is about the 22nd of October.',
     fixes: 'The tenth day of the seventh month, 1844, about the 22nd of October',
@@ -1967,13 +2970,13 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'trmc',
         'TRMC August 22,  1844, page 4.3',
-        'Samuel S. Snow',
+        SNOW,
         'on the tenth day of the seventh month of the year of jubilee : and that is the present year, 1844.',
       ),
       cite(
         'trmc',
         'TRMC August 22,  1844, page 4.3',
-        'Samuel S. Snow',
+        SNOW,
         'Another type is given in Leviticus 23:26-32, that is, the day of atonement or reconciliation, on the tenth day of the 7th month',
       ),
       cite(
@@ -2097,6 +3100,7 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['dark-day-moon'],
     asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
+    asides: [{ says: 'May 19, 1780', why: 'The day of the darkness itself.' }],
   },
   {
     id: 'bliss-dark-day',
@@ -2155,13 +3159,14 @@ export const claims: ReadonlyArray<Claim> = [
     ],
     observations: ['dark-day-moon'],
     asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
+    asides: [{ says: '19th of May, 1780', why: 'The day of the darkness itself.' }],
   },
   {
     id: 'white-dark-day',
     by: EGW,
     topic: 'sign',
-    what: 'The dark day of May 19, 1780 was no eclipse, for the moon was then nearly full.',
-    fixes: 'The dark day, May 19, 1780',
+    what: 'The dark day of the 19th of May, 1780 was no eclipse, for the moon was then nearly full.',
+    fixes: 'The dark day, the 19th of May, 1780',
     at: { year: 1780, era: 'AD' },
     bears: DARK_DAY,
     authorities: [],
@@ -2172,10 +3177,59 @@ export const claims: ReadonlyArray<Claim> = [
         EGW,
         'That the darkness was not due to an eclipse is evident from the fact that the moon was then nearly full.',
       ),
-      cite('gc88', 'GC88 306.1', EGW, 'stands the dark day of May 19, 1780'),
+      cite('gc88', 'GC88 305.3', EGW, 'On the 19th of May, 1780, this prophecy was fulfilled.'),
     ],
     observations: ['dark-day-moon'],
     asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 18 } }],
+    asides: [{ says: '19th of May, 1780', why: 'The day of the darkness itself.' }],
+  },
+  {
+    id: 'cornell-dark-day',
+    by: 'M. E. Cornell',
+    topic: 'sign',
+    what: 'On May 19, 1780 the moon had just fulled, and there can be no total eclipse of the sun at full moon.',
+    fixes: 'The dark day, May 19, 1780',
+    at: { year: 1780, era: 'AD' },
+    bears: DARK_DAY,
+    authorities: [],
+    quotes: [
+      cite(
+        'review-1863',
+        'ARSH May 5,  1863, page 181.24',
+        'M. E. Cornell',
+        'the moon had just fulled, and that there never can be a total eclipse of the sun at the time of full moon.',
+      ),
+      cite(
+        'review-1863',
+        'ARSH May 5,  1863, page 181.24',
+        'M. E. Cornell',
+        'that the phenomenon of May 19, 1780, was the result of an eclipse?',
+      ),
+    ],
+    observations: ['dark-day-moon'],
+    asks: [],
+    unasked: 'It names no day of the full moon. The tables have it on 18 May, the day before.',
+    asides: [{ says: 'May 19, 1780', why: 'The day of the darkness itself.' }],
+  },
+  {
+    id: 'flavel-dark-day',
+    by: 'Abraham Flavel',
+    topic: 'sign',
+    what: 'The sun was darkened on May 19, 1780, at a full moon.',
+    fixes: 'The dark day, May 19, 1780',
+    at: { year: 1780, era: 'AD' },
+    bears: DARK_DAY,
+    authorities: [],
+    quotes: [
+      cite(
+        'jubilee-standard',
+        'JUBST July 31,  1845, page 159.3',
+        'Abraham Flavel',
+        'the sun was darkened May 19, 1780, at a full moon;',
+      ),
+    ],
+    observations: ['dark-day-moon'],
+    asks: [{ _tag: 'MoonOn', moon: 'dark-day-1780', date: { month: 5, day: 19 } }],
   },
   {
     id: 'james-white-moon-as-blood',
@@ -2197,10 +3251,11 @@ export const claims: ReadonlyArray<Claim> = [
     observations: ['dark-day-moon'],
     asks: [],
     unasked: 'It tells how the moon looked. The full moon was the day before.',
+    asides: [{ says: 'May 19, 1780', why: 'The day of the darkness itself.' }],
   },
   {
     id: 'smith-falling-stars',
-    by: SMITH,
+    ...FIRST_CENTURY,
     topic: 'sign',
     what: 'The most wonderful fall of the stars on record is that of the 13th of November, 1833, over all the United States.',
     fixes: 'The 13th of November, 1833',
@@ -2211,19 +3266,25 @@ export const claims: ReadonlyArray<Claim> = [
       cite(
         'dar',
         'DAR 424.1',
-        SMITH,
+        FIRST_CENTURY,
         'but the most universal and wonderful which has ever been recorded, is that of the 13th of November, 1833, the whole firmament, over all the United States',
       ),
       cite(
         'dar',
         'DAR 424.1',
-        SMITH,
+        FIRST_CENTURY,
         'Extensive and magnificent showers of shooting stars have been known to occur',
       ),
     ],
     observations: ['falling-stars'],
     asks: [],
     unasked: 'The tables compute the sun and the moon, not meteors.',
+    asides: [
+      {
+        says: '13th of November, 1833',
+        why: 'A shower of meteors, which no table of the sun and the moon gives.',
+      },
+    ],
   },
   {
     id: 'white-falling-stars',
@@ -2241,10 +3302,16 @@ export const claims: ReadonlyArray<Claim> = [
         EGW,
         'This prophecy received a striking and impressive fulfillment in the great meteoric shower of November 13, 1833.',
       ),
-      cite('gc88', 'GC88 332.4', EGW, 'The stars shall fall from heaven.'),
     ],
+    scriptures: [{ ref: 'Matthew 24:29', text: 'and the stars shall fall from heaven,' }],
     observations: ['falling-stars'],
     asks: [],
     unasked: 'The tables compute the sun and the moon, not meteors.',
+    asides: [
+      {
+        says: 'November 13, 1833',
+        why: 'A shower of meteors, which no table of the sun and the moon gives.',
+      },
+    ],
   },
 ];

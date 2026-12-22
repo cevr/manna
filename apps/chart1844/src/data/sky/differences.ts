@@ -1,11 +1,11 @@
-import { cite, herald } from '../cite.ts';
+import { herald, LITCH } from '../cite.ts';
 import { BLISS } from '../lives/works.ts';
-import { ezraSeven, lunarCanon, phaseTable, solarCanon } from './references.ts';
-import type { Difference } from './schema.ts';
+import { almagest, ezraSeven, lunarCanon, phaseTable, solarCanon } from './references.ts';
+import type { Difference, Voice } from './schema.ts';
+import { cite, FERGUSON, HALES, LOUGHBOROUGH, PRIDEAUX, SHIELD, SMITH, WHITING } from './voices.ts';
 
-const HALES = 'William Hales, in the Signs of the Times';
 const DECEMBER_5 = 'Signs of the Times, December 5, 1843';
-const december5 = (page: string, by: string, text: string) =>
+const december5 = (page: string, by: string | Voice, text: string) =>
   cite('signs-1843-winter', herald('December 5,  1843', page), by, text);
 
 const WITHIN_A_DAY = december5(
@@ -15,12 +15,12 @@ const WITHIN_A_DAY = december5(
 );
 const A_DAY_OR_TWO = december5(
   '136.8',
-  HALES,
+  HALES.signs,
   'there is sometimes a variation of a day or two in their computations of the days of the week',
 );
 const NOT_EXACTLY = december5(
   '135.6',
-  'Humphrey Prideaux, in the Signs of the Times',
+  PRIDEAUX.calendar,
   'they did not always do it exactly, but often varied from the astronomical truth therein.',
 );
 
@@ -100,7 +100,7 @@ export const differences: ReadonlyArray<Difference> = [
       cite(
         'jubilee-standard',
         'JUBST May 29,  1845, page 92.2',
-        'The Jubilee Standard, May 29, 1845',
+        WHITING,
         'His seventh year would commence in B. C. 458, (not earlier than Ab, the fifth month,) and end B. C. 457.',
       ),
     ],
@@ -130,7 +130,7 @@ export const differences: ReadonlyArray<Difference> = [
       cite(
         'asc',
         'ASC 40',
-        'William Hales, in Bliss',
+        HALES.list,
         '463.S.April 30. Aft. 3; dig. 11; Egyptians revolt from the Persians.',
       ),
     ],
@@ -182,10 +182,14 @@ export const differences: ReadonlyArray<Difference> = [
     computed:
       'The full moon of A. D. 31 fell on Tuesday 27 March, as Newton, Ferguson and Lamy reckoned it.',
     answers: [
-      december5('136.8', HALES, 'This shows the uncertainty of the precise day of full moon.'),
       december5(
         '136.8',
-        HALES,
+        HALES.signs,
+        'This shows the uncertainty of the precise day of full moon.',
+      ),
+      december5(
+        '136.8',
+        HALES.signs,
         'which in the calculations of Newton, Ferguson, and Lamy, and the computation of Bacon is reckoned on Tuesday;',
       ),
     ],
@@ -205,7 +209,7 @@ export const differences: ReadonlyArray<Difference> = [
       cite(
         'dar',
         'DAR 204.2',
-        'William Hales, in Smith',
+        HALES.smithOnPassion,
         'some reckoning it the 10th of the calends of April, others the 13th.',
       ),
     ],
@@ -241,7 +245,7 @@ export const differences: ReadonlyArray<Difference> = [
       { claim: 'snow-rabbinical-33', ask: 1, says: 'and not for several years before and after.' },
     ],
     computed:
-      'Of the years 26 to 36 the fourteenth after the equinox falls on Friday in two: 30, 33. In 30 the full moon itself fell on Thursday.',
+      'Of the years 26 to 36 the fourteenth after the equinox falls on Friday in these: 30, 33. In 30 the full moon came after sunset on Thursday 6 April, and by the day counted from sunset that is Friday.',
     answers: [
       cite(
         'signs-1843',
@@ -250,7 +254,9 @@ export const differences: ReadonlyArray<Difference> = [
         'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
       ),
     ],
-    references: [],
+    references: [
+      phaseTable('0001')('Full moon on 6 April A. D. 30, a Thursday, at 19:42 Universal Time.'),
+    ],
   },
   {
     id: 'only-friday-by-the-full-moon',
@@ -263,9 +269,17 @@ export const differences: ReadonlyArray<Difference> = [
       },
     ],
     computed:
-      'Of the years 26 to 36 the full moon after the equinox falls on Friday, by the time of Jerusalem, in two: 33, 36.',
-    answers: [],
+      'Of the years 26 to 36 the full moon after the equinox falls on Friday, its day counted from sunset at Jerusalem, in these: 30, 33, 36. In 30 it came after sunset on Thursday 6 April. By a day counted from midnight the years would be 33 and 36.',
+    answers: [
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '152.1'),
+        'Signs of the Times, July 12, 1843',
+        'the Jews began their day at sundown.',
+      ),
+    ],
     references: [
+      phaseTable('0001')('Full moon on 6 April A. D. 30, a Thursday, at 19:42 Universal Time.'),
       phaseTable('0001')('Full moon on 30 March A. D. 36 at 14:11 Universal Time, a Friday.'),
     ],
   },
@@ -284,13 +298,13 @@ export const differences: ReadonlyArray<Difference> = [
       cite(
         'mwv1',
         'MWV1 248.2',
-        'James Ferguson, in Miller',
+        FERGUSON,
         'there could be no total eclipse of the sun at Jerusalem, in a natural way, in that year.',
       ),
     ],
     references: [
       solarCanon('0001-0100')(
-        'A. D. 33 had a total eclipse of the sun on 19 March and an annular one on 12 September.',
+        'A. D. 33 had two eclipses of the sun: the first, a total one, on 19 March, and the second, an annular one, on 12 September.',
       ),
     ],
   },
@@ -351,12 +365,12 @@ export const differences: ReadonlyArray<Difference> = [
       },
     ],
     computed:
-      'The crescent was first to be seen at Jerusalem on the evening of Sunday 13 October, 40 hours after the new moon of the night of October 11 to 12.',
+      'The crescent was first to be seen at Jerusalem on the evening of Sunday 13 October; the moon was new in the night of October 11 to 12.',
     answers: [
       cite(
         'review-1857-smith',
         'ARSH September 3,  1857, page 138.18',
-        'The Review and Herald, September 3, 1857',
+        SHIELD,
         'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
       ),
     ],
@@ -389,6 +403,7 @@ export const differences: ReadonlyArray<Difference> = [
         ask: 0,
         says: 'which in the year 1844 fell upon the 22d of October',
       },
+      { claim: 'herald-table-of-feasts', ask: 5, says: 'Oct. 22, Feast of tabernacles' },
     ],
     computed:
       'Counted from the crescent of the evening of the 13th the tenth day begins at sunset on October 22, and its daylight is Wednesday 23 October. The pioneers count the 13th itself as the first day.',
@@ -396,7 +411,7 @@ export const differences: ReadonlyArray<Difference> = [
       cite(
         'review-1857-smith',
         'ARSH September 3,  1857, page 138.18',
-        'The Review and Herald, September 3, 1857',
+        SHIELD,
         'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
       ),
     ],
@@ -412,22 +427,196 @@ export const differences: ReadonlyArray<Difference> = [
   },
   {
     id: 'full-moon-of-the-dark-day',
-    of: [{ claim: 'bliss-dark-day', ask: 0, says: 'As this is the day of the full moon' }],
+    of: [
+      { claim: 'bliss-dark-day', ask: 0, says: 'As this is the day of the full moon' },
+      {
+        claim: 'flavel-dark-day',
+        ask: 0,
+        says: 'the sun was darkened May 19, 1780, at a full moon;',
+      },
+    ],
     computed: 'The moon was full on Thursday 18 May, the day before the dark day.',
     answers: [
       cite(
         'gsam',
         'GSAM 94.3',
-        'John N. Loughborough',
+        LOUGHBOROUGH,
         'It was no eclipse, as the moon had fulled the day before.',
       ),
       cite(
         'prex1',
         'PREX1 155.3',
-        'Josiah Litch',
+        LITCH,
         'the moon, although it fulled the 18th, the day before the dark day',
       ),
     ],
     references: [phaseTable('1701')('Full moon on 18 May 1780 at 11:03 Universal Time.')],
+  },
+  {
+    id: 'full-moon-of-30-thursday-or-friday',
+    of: [
+      {
+        claim: 'signs-caraite-30',
+        ask: 1,
+        says: 'Ferguson shows us that in A. D. 30, the Rabinical passover came on Thursday:',
+      },
+    ],
+    computed:
+      'The moon of A. D. 30 was full on Friday 7 April, which began on the evening of Thursday 6 April. By the almanac it is Thursday, as Ferguson has it. By the day of the Jews, which begins at sundown, it is Friday.',
+    answers: [
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '152.1'),
+        'Signs of the Times, July 12, 1843',
+        'the Jews began their day at sundown.',
+      ),
+    ],
+    references: [
+      phaseTable('0001')('Full moon on 6 April A. D. 30, a Thursday, at 19:42 Universal Time.'),
+    ],
+  },
+  {
+    id: 'journey-of-ezra-456-or-457',
+    of: [{ claim: 'snow-autumn-457', ask: 1, says: 'but in the year B. C. 456.' }],
+    computed:
+      'By the Jewish year with an accession year the seventh year ends in the autumn of 457, and its first month is in the spring of 457 B.C. The spring of 456 comes after it.',
+    answers: [
+      cite(
+        'herald-1844-spring',
+        herald('April 10,  1844', '77.17'),
+        'The Advent Herald, April 10, 1844',
+        'and the time of Ezra’s leaving Babylon to be March or April B. C. 456, which is a mistake.',
+      ),
+      cite(
+        'signs-1843',
+        herald('July 12,  1843', '148.14'),
+        'Signs of the Times, July 12, 1843',
+        'Ezra began to go up from Babylon on the first day of the first month, which would be in the Jewish year, B. C. 457.',
+      ),
+    ],
+    references: [
+      ezraSeven(
+        'By the Jewish reckoning the seventh year ran from the autumn of 458 to the autumn of 457 B.C., and the journey was made in the spring and summer of 457.',
+      ),
+    ],
+  },
+  {
+    id: 'first-day-of-the-seventh-month-of-1844',
+    of: [{ claim: 'herald-seventh-month-moon', ask: 1, says: 'on Sunday the 13th inst' }],
+    computed:
+      'The crescent was first to be seen on the evening of Sunday, the 13th of October. The first day counted from it began that evening, and its daylight is Monday 14 October. The Herald takes the Sunday itself, whose evening brings the crescent.',
+    answers: [
+      cite(
+        'review-1857-smith',
+        'ARSH September 3,  1857, page 138.18',
+        SHIELD,
+        'the seventh Jewish month commenced with the appearance of the moon on the 13th of October;',
+      ),
+    ],
+    references: [],
+  },
+  {
+    id: 'new-year-of-1844',
+    of: [
+      { claim: 'herald-table-of-feasts', ask: 0, says: 'New Year’s day March 19,' },
+      { claim: 'herald-table-of-feasts', ask: 1, says: 'or April 18,' },
+    ],
+    computed:
+      'Counted from the crescent the first day is Thursday 21 March, or a moon later Friday 19 April. The moon itself was new on 19 March, and the crescent of April was first to be seen on the evening of April 18, so the table takes the new moon in March and the crescent in April.',
+    answers: [],
+    references: [
+      phaseTable('1801')(
+        'New moons of 1844: 19 March at 00:17 and 17 April at 16:32 Universal Time.',
+      ),
+    ],
+  },
+  {
+    id: 'tenth-day-of-1844-on-23-september',
+    of: [
+      { claim: 'herald-table-of-feasts', ask: 4, says: 'on the 10th of the 7th month, Sept 23' },
+    ],
+    computed:
+      'Counted from the crescent the tenth day is Tuesday 24 September. By the fixed calendar of the Rabbinical Jews it was the 23rd.',
+    answers: [
+      cite(
+        'review-1857-smith',
+        'ARSH September 3,  1857, page 137.10',
+        SHIELD,
+        'According to the Rabbinical reckoning, it fell this year on the 23rd of our September;',
+      ),
+    ],
+    references: [],
+  },
+  {
+    id: 'nabopolassar-on-21-april',
+    of: [{ claim: 'hales-nabopolassar', ask: 0, says: '621.M.April 21. Morn. 6, 22;' }],
+    computed:
+      'The eclipse was greatest at Babylon on the morning of 22 April 621 B.C. Its night began on April 21, the day Hales gives.',
+    answers: [],
+    references: [
+      almagest(
+        'Year 5 of Nabopolassar, year 127 of Nabonassar, 27/28 Athyr, towards the end of the eleventh hour of the night, Babylon: 22 April 621 BC.',
+      ),
+    ],
+  },
+  {
+    id: 'cambyses-on-17-july',
+    of: [{ claim: 'hales-persian-eclipses', ask: 0, says: '523.M.July 17. Morn. 0, 12;' }],
+    computed:
+      'The eclipse was greatest at Babylon before midnight, on 16 July 523 B.C. Hales puts it twelve minutes after midnight, and so on July 17. It is one night, on two sides of midnight.',
+    answers: [
+      cite(
+        'asc',
+        'ASC 141.4',
+        BLISS,
+        'according to modern astronomical calculation, took place in the night following the 16th of July',
+      ),
+    ],
+    references: [
+      almagest(
+        'Cambyses, year 225 of Nabonassar, 17/18 Phamenoth, one hour before midnight, Babylon: 16 July 523 BC.',
+      ),
+    ],
+  },
+  {
+    id: 'canon-year-seven-on-december-16-of-458',
+    of: [
+      {
+        claim: 'herald-canon-corrected',
+        ask: 0,
+        says: 'The 7th of Artaxerxes should begin Dec. 16th, B.C. 458',
+      },
+    ],
+    computed:
+      "The first of Thoth of year 290 of Nabonassar is 16 December 459 B.C. The Herald's correction moves its table one year back, and the canon's own year is one year earlier still. In 458 the first of Thoth, by the same calendar, begins year 291.",
+    answers: [],
+    references: [
+      ezraSeven(
+        "Artaxerxes' seventh year by the canon is year 290 of Nabonassar, from the first of Thoth, 16 December 459 to 15 December 458 B.C., and year 291 follows it.",
+      ),
+    ],
+  },
+  {
+    id: 'twentieth-year-in-444',
+    of: [{ claim: 'smith-twentieth-year', ask: 0, says: 'was B. C. 444.' }],
+    computed:
+      "By the canon's own Egyptian year the twentieth year of Artaxerxes runs from December to December, 446 to 445 B.C. By the Jewish year it runs from the autumn of 445 to the autumn of 444 B.C.",
+    answers: [],
+    references: [
+      ezraSeven(
+        "By the canon, that is by the Egyptian year, Artaxerxes' seventh year is December 459 to December 458 B.C., and by the Jewish year the autumn of 458 to the autumn of 457.",
+      ),
+    ],
+  },
+  {
+    id: 'equinox-of-457',
+    of: [{ claim: 'hale-equinox-457', ask: 0, says: 'about March 21, 457 B. C.' }],
+    computed:
+      'By the Julian calendar the equinox of 457 B.C. fell on Tuesday 26 March. Counted back by the Gregorian calendar the same day is 21 March, but the years B.C. are told by the Julian.',
+    answers: [
+      cite('tbi', 'TBI 121.1', SMITH, 'This is called the Gregorian calendar'),
+      cite('tbi', 'TBI 121.1', SMITH, 'Old Style follows the Julian manner of reckoning'),
+    ],
+    references: [],
   },
 ];

@@ -12,6 +12,7 @@ import {
   dayOf,
   deltaT,
   deltaTError,
+  eveningDay,
   firstCrescent,
   fullMoonAfter,
   instantOf,
@@ -130,6 +131,7 @@ const lunation = (
     newMoon: phaseOf(beside, 'new', newMoon),
     crescent,
     fullMoon: phaseOf(beside, 'full', fullMoonAfter(newMoon)),
+    fullDay: dayOf(eveningDay(fullMoonAfter(newMoon), JERUSALEM)),
     days: numbers.map((number) => monthDay(evening, number)),
   }));
 
