@@ -650,7 +650,6 @@ describe.each([
           cut: el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1,
         })),
     );
-  const boxAt = async (selector: string) => Option.getOrThrow(Arr.head(await boxesOf(selector)));
 
   test('past the rule, a braid: two knots, the sealing on over the first, and the order the data gives', async () => {
     await pastTheRule();
@@ -659,12 +658,15 @@ describe.each([
       .evaluateAll((els) => els.map((el) => el.getAttribute('data-id')));
     expect(shownOrder).toEqual(toCome.toSorted((x, y) => x.order - y.order).map((e) => e.id));
     const wide = size.width > 760;
-    const knots = (await boxesOf(wide ? '.procession .knot' : '.procession .rail-knot')).toSorted(
-      (a, b) => a.left - b.left || a.top - b.top,
+    const boxes = await boxesOf(
+      '.procession :is(.knot, .rail-knot, [data-id="sealing"], [data-id="close-of-probation"])',
     );
+    const named = (id: string) => Option.getOrThrow(Arr.findFirst(boxes, (box) => box.name === id));
+    const [sealing, close] = [named('sealing'), named('close-of-probation')];
+    const knots = boxes
+      .filter((box) => ![sealing, close].includes(box))
+      .toSorted((a, b) => a.left - b.left || a.top - b.top);
     expect(knots.length).toBe(2);
-    const sealing = await boxAt('.station-btn[data-id="sealing"]');
-    const close = await boxAt('.station-btn[data-id="close-of-probation"]');
     const [first] = knots;
     if (wide) {
       expect(await page.locator('.procession .knot-name').allTextContents()).toEqual([
@@ -686,12 +688,12 @@ describe.each([
     expect(await page.locator('.procession .abreast-words').first().textContent()).toStartWith(
       'Side by side, in no one stated order.',
     );
-    const [frame, sealing] = [
-      await boxAt('.procession .abreast'),
-      await boxAt('.station-btn[data-id="sealing"]'),
-    ];
-    expect(sealing.top).toBeGreaterThan(frame.top);
-    expect(sealing.bottom).toBeLessThanOrEqual(frame.bottom);
+    const both = await boxesOf('.procession :is(.abreast, [data-id="sealing"])');
+    const [frame, sealing] = ['abreast', 'sealing'].map((name) =>
+      Option.getOrThrow(Arr.findFirst(both, (box) => box.name === name)),
+    );
+    expect(sealing?.top ?? 0).toBeGreaterThan(frame?.top ?? 0);
+    expect(sealing?.bottom ?? 0).toBeLessThanOrEqual(frame?.bottom ?? 0);
     const differs = eventButton('sealing').locator('.station-differs');
     expect(await differs.textContent()).toStartWith('the pioneers differ: the close of probation');
     const [red, rule] = await differs.evaluate((el) => {
