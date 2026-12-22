@@ -28,6 +28,8 @@ export interface Phone {
   readonly refuse: (method: Method, times: number, key?: string) => void;
   /** Refuses nothing more. */
   readonly heal: () => void;
+  /** The key of each call it has yet to refuse, as each refusal gave it. */
+  readonly pending: () => ReadonlyArray<string>;
   /** How many calls of `method` it has taken. */
   readonly count: (method: Method) => number;
 }
@@ -93,6 +95,7 @@ export const phoneWith = (stored: Readonly<Record<string, string>> = {}): Phone 
     },
     refuse: (method, times, key = '') => void refusals.push({ method, key, times }),
     heal: () => void refusals.splice(0),
+    pending: () => refusals.flatMap(({ key, times }) => Array.from({ length: times }, () => key)),
     count: (method) => calls.filter((call) => call.split(' ')[0] === method).length,
   };
 };

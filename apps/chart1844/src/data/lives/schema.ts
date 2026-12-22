@@ -25,7 +25,8 @@ export type EraYear = typeof EraYear.Type;
 
 /**
  * Where another reading of a figure differs from the one the axis follows: a plain reading of the verse, Snow,
- * Bliss or another pioneer. `axis` is the figure the data uses, `reads` the other one.
+ * Bliss or another pioneer. `axis` is the figure the data uses, `reads` the other one. `others` are the words of the note that
+ * state a number of the same kind which is neither, and what each counts.
  */
 export const Reading = Schema.Struct({
   figure: Schema.String,
@@ -33,6 +34,9 @@ export const Reading = Schema.Struct({
   reads: Schema.Int,
   by: Schema.String,
   note: Schema.String,
+  others: Schema.optionalKey(
+    Schema.Array(Schema.Struct({ words: Schema.String, counts: Schema.String })),
+  ),
   quotes: Schema.Array(Quote),
   scriptures: Schema.Array(Scripture),
 });

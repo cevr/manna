@@ -9,19 +9,22 @@
  * are a change's alone, so a stored value past them (a later tier's) reads
  * whole. A verse planted alone is a single verse, kept under a third key
  * as a one-verse range, up to 20 of them on a limit of their own; a join
- * puts each verse of a short pick there. At the read, a stored passage of
- * one verse moves into the single verses (`migrated`). The keys are read once, as the service starts, each tried three
- * times as the garden's read is: no key reads as none, and a value that
- * does not decode, or three failed reads, of either key read the whole view
- * as `Unread`, which claims nothing and is never written over. A stored
- * list id this build does not know is neither shown nor counted, and every
- * write keeps it in place. Each add, remove, plant and uproot runs in call
- * order, one at a time under one lock, writes its own key alone, and
- * changes the view only once its write has landed. No change touches a
- * recall: a removed passage's or list's plants stay in the garden. The
- * session plans over the app's own pieces, then each passage's verses,
- * then each list's, then the taught collections' verses (`piecesOf`), each
- * verse one piece, whole, however long.
+ * puts each verse of a short pick there. A stored passage of one verse (an
+ * earlier build's) is a single verse to the reader from the read on, and its
+ * move there (`migrated`) is tried at the read and finished before one of its
+ * verses is removed, so a refused write never brings a removed verse back or
+ * shows one twice; until then every other write to the passages' key keeps it
+ * stored there. The keys are read once, as the service starts, each tried
+ * three times as the garden's read is: no key reads as none, and a value that
+ * does not decode, or three failed reads, of either key read the whole view as
+ * `Unread`, which claims nothing and is never written over. A stored list id
+ * this build does not know is neither shown nor counted, and every write keeps
+ * it in place. Each add, remove, plant and uproot runs in call order, one at a
+ * time under one lock, writes its own key alone, and changes the view only
+ * once its write has landed. No change touches a recall: a removed passage's
+ * or list's plants stay in the garden. The session plans over the app's own
+ * pieces, then each passage's verses, then each list's, then the taught
+ * collections' verses (`piecesOf`), each verse one piece, whole, however long.
  */
 
 import { formatBibleReference, Reference } from '@manna/core/bible';
@@ -347,19 +350,28 @@ const writeKey = <A>(
     ),
   );
 
-/** What the service holds: the view, and the lists' stored ids as stored (unknown and repeated ones kept), none when unread. */
+/** What the service holds: the view; the passages as the store holds them, the older one-verse ones among them until their move is finished; and the lists' stored ids as stored (unknown and repeated ones kept). None of either when unread. */
 interface Holding {
   readonly view: PassagesView;
+  readonly ranges: ReadonlyArray<Range>;
   readonly stored: ReadonlyArray<string>;
 }
 
-/** The holding of `passages`, the stored ids `stored` and the single verses `singles`. */
+const isOneVerse = (range: Range): boolean => verseCount(range) === 1;
+
+/** The holding of the stored passages `ranges`, the stored ids `stored` and the single verses `singles`: a stored passage of one verse is none in the view. */
 const holdingOf = (
-  passages: ReadonlyArray<Range>,
+  ranges: ReadonlyArray<Range>,
   stored: ReadonlyArray<string>,
   singles: ReadonlyArray<Range>,
 ): Holding => ({
-  view: { _tag: 'Read', passages, lists: listsHeld(stored), singles },
+  view: {
+    _tag: 'Read',
+    passages: ranges.filter((range) => !isOneVerse(range)),
+    lists: listsHeld(stored),
+    singles,
+  },
+  ranges,
   stored,
 });
 
@@ -381,39 +393,44 @@ const versesAsSingles = (range: Range): ReadonlyArray<Range> =>
 /**
  * The upgrade to the single verses (owner, 2026-11-14: "minimum three"): a
  * stored passage of one verse is a one-verse list, which a list no longer
- * may be, so each moves into the single verses, after those held, in
- * stored order. The single verses' key is written first and the passages'
- * second, each only after the one before landed, so no write loses a
- * verse: a refused first write keeps the holding as read, and the next
- * launch tries again; a refused second write keeps the moved verses in the
- * single verses, and the next launch finds them there and writes the
- * passages again. Once both land no passage of one verse is stored, so it
- * writes nothing at any later launch. No recall is touched: a verse's
- * stage, schedule and history are its plant's, by its reference.
+ * may be, so each is a single verse, after those stored as such, in stored
+ * order. The reader holds it so whether or not the store has taken the
+ * move yet: the two keys read together say the same before it, half way
+ * and after it.
  */
-const migrated = (
-  store: KeyValueStore.KeyValueStore,
-  passages: ReadonlyArray<Range>,
+const upgraded = (
+  ranges: ReadonlyArray<Range>,
   stored: ReadonlyArray<string>,
   singles: ReadonlyArray<Range>,
-): Effect.Effect<Holding> => {
-  const moved = passages.filter((range) => verseCount(range) === 1);
-  const read = holdingOf(passages, stored, joined([], singles));
-  if (moved.length === 0) return Effect.succeed(read);
-  const kept = passages.filter((range) => verseCount(range) > 1);
-  const after = joined(singles, moved);
-  return Effect.flatMap(writeKey(store, SINGLES_KEY, StoredSingles, after), (landed) => {
-    if (!landed) return Effect.succeed(read);
-    return writeKey(store, PASSAGES_KEY, Stored, kept).pipe(
-      Effect.andThen(
-        Effect.logInfo('passages.migrated').pipe(Effect.annotateLogs({ passages: moved.length })),
-      ),
-      Effect.as(holdingOf(kept, stored, after)),
-    );
-  });
+): Holding => holdingOf(ranges, stored, joined(singles, ranges.filter(isOneVerse)));
+
+/**
+ * `holding` with its move finished in the store, or as it was when a write
+ * was refused; nothing is written when none is left to move. The single
+ * verses' key is written first and the passages' second, each only after
+ * the one before landed, so no write loses a verse. No recall is touched: a
+ * verse's stage, schedule and history are its plant's, by its reference.
+ */
+const migrated = (store: KeyValueStore.KeyValueStore, holding: Holding): Effect.Effect<Holding> => {
+  const { view, ranges, stored } = holding;
+  const older = ranges.filter(isOneVerse).length;
+  if (view._tag === 'Unread' || older === 0) return Effect.succeed(holding);
+  return writeKey(store, SINGLES_KEY, StoredSingles, view.singles).pipe(
+    Effect.flatMap((landed) => {
+      if (!landed) return Effect.succeed(false);
+      return writeKey(store, PASSAGES_KEY, Stored, view.passages);
+    }),
+    Effect.flatMap((landed) => {
+      if (!landed) return Effect.succeed(holding);
+      return Effect.logInfo('passages.migrated').pipe(
+        Effect.annotateLogs({ passages: older }),
+        Effect.as(holdingOf(view.passages, stored, view.singles)),
+      );
+    }),
+  );
 };
 
-/** The passages over the app's store. Its build includes the read and the upgrade (`migrated`), so its view is `Read` or `Unread` from the start. */
+/** The passages over the app's store. Its build includes the read and the upgrade (`upgraded`, `migrated`), so its view is `Read` or `Unread` from the start. */
 export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = Layer.effect(
   Passages,
   Effect.gen(function* () {
@@ -422,8 +439,8 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
     const lists = yield* readKey<ReadonlyArray<string>>(store, LISTS_KEY, StoredLists, []);
     const singles = yield* readKey<ReadonlyArray<Range>>(store, SINGLES_KEY, StoredSingles, []);
     const start = yield* Option.match(Option.all([passages, lists, singles]), {
-      onNone: () => Effect.succeed<Holding>({ view: UNREAD, stored: [] }),
-      onSome: ([read, stored, single]) => migrated(store, read, stored, single),
+      onNone: () => Effect.succeed<Holding>({ view: UNREAD, ranges: [], stored: [] }),
+      onSome: ([read, stored, single]) => migrated(store, upgraded(read, stored, single)),
     });
     const held = MutableRef.make(start);
     const views = yield* PubSub.sliding<PassagesView>({ capacity: WINDOW, replay: 1 });
@@ -440,12 +457,12 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
 
     const add = (range: Range): Effect.Effect<AddAnswer> =>
       Effect.suspend(() => {
-        const { view, stored } = MutableRef.get(held);
+        const { view, ranges, stored } = MutableRef.get(held);
         if (view._tag === 'Unread') return Effect.succeed<AddAnswer>('Unread');
         if (!choosable(range)) return Effect.succeed<AddAnswer>('Invalid');
         if (isShort(range)) return Effect.succeed<AddAnswer>('Short');
         if (heldCount(view) >= MOST_PASSAGES) return Effect.succeed<AddAnswer>('Full');
-        const after = [...view.passages, rangeOf(range)];
+        const after = [...ranges, rangeOf(range)];
         return settle<AddAnswer>(
           writeKey(store, PASSAGES_KEY, Stored, after),
           holdingOf(after, stored, view.singles),
@@ -456,11 +473,12 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
 
     const remove = (range: Range): Effect.Effect<RemoveAnswer> =>
       Effect.suspend(() => {
-        const { view, stored } = MutableRef.get(held);
+        const { view, ranges, stored } = MutableRef.get(held);
         if (view._tag === 'Unread') return Effect.succeed<RemoveAnswer>('Unread');
-        const at = view.passages.findIndex((each) => sameRange(each, range));
-        if (at < 0) return Effect.succeed<RemoveAnswer>('Absent');
-        const after = view.passages.filter((_, index) => index !== at);
+        if (!view.passages.some((each) => sameRange(each, range)))
+          return Effect.succeed<RemoveAnswer>('Absent');
+        const at = ranges.findIndex((each) => sameRange(each, range));
+        const after = ranges.filter((_, index) => index !== at);
         return settle<RemoveAnswer>(
           writeKey(store, PASSAGES_KEY, Stored, after),
           holdingOf(after, stored, view.singles),
@@ -471,7 +489,7 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
 
     const join = (range: Range): Effect.Effect<JoinAnswer> =>
       Effect.suspend(() => {
-        const { view, stored } = MutableRef.get(held);
+        const { view, ranges, stored } = MutableRef.get(held);
         if (view._tag === 'Unread') return Effect.succeed<JoinAnswer>('Unread');
         if (!choosable(range)) return Effect.succeed<JoinAnswer>('Invalid');
         const after = joined(view.singles, versesAsSingles(range));
@@ -479,22 +497,34 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
         if (after.length > MOST_SINGLES) return Effect.succeed<JoinAnswer>('Full');
         return settle<JoinAnswer>(
           writeKey(store, SINGLES_KEY, StoredSingles, after),
-          holdingOf(view.passages, stored, after),
+          holdingOf(ranges, stored, after),
           'Added',
           'Failed',
         );
       });
 
-    const part = (range: Range): Effect.Effect<RemoveAnswer> =>
+    /** Makes the holding one whose stored passages do not hold `range`, finishing the move when they do: whether they hold it no more. */
+    const cleared = (range: Range): Effect.Effect<boolean> =>
       Effect.suspend(() => {
-        const { view, stored } = MutableRef.get(held);
-        if (view._tag === 'Unread') return Effect.succeed<RemoveAnswer>('Unread');
-        if (!view.singles.some((each) => sameRange(each, range)))
-          return Effect.succeed<RemoveAnswer>('Absent');
+        const holds = () => MutableRef.get(held).ranges.some((each) => sameRange(each, range));
+        if (!holds()) return Effect.succeed(true);
+        return Effect.map(migrated(store, MutableRef.get(held)), (now) => {
+          MutableRef.set(held, now);
+          return !holds();
+        });
+      });
+
+    const part = (range: Range): Effect.Effect<RemoveAnswer> =>
+      Effect.gen(function* () {
+        const { view } = MutableRef.get(held);
+        if (view._tag === 'Unread') return 'Unread';
+        if (!view.singles.some((each) => sameRange(each, range))) return 'Absent';
+        if (!(yield* cleared(range))) return 'Failed';
+        const { ranges, stored } = MutableRef.get(held);
         const after = view.singles.filter((each) => !sameRange(each, range));
-        return settle<RemoveAnswer>(
+        return yield* settle<RemoveAnswer>(
           writeKey(store, SINGLES_KEY, StoredSingles, after),
-          holdingOf(view.passages, stored, after),
+          holdingOf(ranges, stored, after),
           'Removed',
           'Failed',
         );
@@ -502,7 +532,7 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
 
     const plant = (id: string): Effect.Effect<PlantAnswer> =>
       Effect.suspend(() => {
-        const { view, stored } = MutableRef.get(held);
+        const { view, ranges, stored } = MutableRef.get(held);
         if (view._tag === 'Unread') return Effect.succeed<PlantAnswer>('Unread');
         if (!KNOWN_LISTS.has(id)) return Effect.succeed<PlantAnswer>('Invalid');
         if (view.lists.includes(id)) return Effect.succeed<PlantAnswer>('Held');
@@ -510,7 +540,7 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
         const after = [...stored, id];
         return settle<PlantAnswer>(
           writeKey(store, LISTS_KEY, StoredLists, after),
-          holdingOf(view.passages, after, view.singles),
+          holdingOf(ranges, after, view.singles),
           'Added',
           'Failed',
         );
@@ -518,13 +548,13 @@ export const layer: Layer.Layer<Passages, never, KeyValueStore.KeyValueStore> = 
 
     const uproot = (id: string): Effect.Effect<RemoveAnswer> =>
       Effect.suspend(() => {
-        const { view, stored } = MutableRef.get(held);
+        const { view, ranges, stored } = MutableRef.get(held);
         if (view._tag === 'Unread') return Effect.succeed<RemoveAnswer>('Unread');
         if (!view.lists.includes(id)) return Effect.succeed<RemoveAnswer>('Absent');
         const after = stored.filter((each) => each !== id);
         return settle<RemoveAnswer>(
           writeKey(store, LISTS_KEY, StoredLists, after),
-          holdingOf(view.passages, after, view.singles),
+          holdingOf(ranges, after, view.singles),
           'Removed',
           'Failed',
         );

@@ -28,7 +28,7 @@ const PSALM_23 = { book: 19, chapter: 23, first: 1, last: 6 };
 
 /** The device as the earlier build left it: three one-verse passages (one repeated) around a psalm, a Handbook list, and the verses' records, opaque to the passages. */
 const FIXTURE: ReadonlyArray<[string, string | null]> = [
-  [PASSAGES_KEY, JSON.stringify([PROVERBS_4_23, PSALM_23, PROVERBS_22_6, PROVERBS_4_23])],
+  [PASSAGES_KEY, JSON.stringify([PROVERBS_4_23, PSALM_23, PROVERBS_4_23, PROVERBS_22_6])],
   [LISTS_KEY, JSON.stringify(['bhb-1695'])],
   ['heartseed/recall/Proverbs 4:23/1767225600000', '{"kept":"as stored, a"}'],
   ['heartseed/recall/Proverbs 4:23/1767312000000', '{"kept":"as stored, b"}'],
@@ -67,9 +67,9 @@ describe('the upgrade to the single verses, over a stored fixture', () => {
     expect(device.disk.get(PASSAGES_KEY)).toBe(JSON.stringify([PSALM_23]));
     expect(device.disk.get(LISTS_KEY)).toBe(JSON.stringify(['bhb-1695']));
     expect(recordsOf(device.disk)).toEqual(FIXTURE.slice(2));
-    expect(first.logs.some((line) => line.startsWith('passages.migrated {"passages":3}'))).toBe(
-      true,
-    );
+    expect(first.logs.filter((line) => line.startsWith('passages.migrated'))).toEqual([
+      expect.stringMatching(/^passages\.migrated \{"passages":3\}/),
+    ]);
 
     device.launch(device.disk);
     const second = await launch();
@@ -78,15 +78,17 @@ describe('the upgrade to the single verses, over a stored fixture', () => {
     expect(recordsOf(device.disk)).toEqual(FIXTURE.slice(2));
   });
 
-  it('keeps the passages as stored when the single verses’ write is refused, and moves them at the next launch', async () => {
+  it('shows each verse once, a single verse, when the single verses’ write is refused, the store left as it was, and moves them at the next launch', async () => {
     device.launch(FIXTURE).fail('set', 1);
     const refused = await launch();
     expect(refused.view).toEqual({
       _tag: 'Read',
-      passages: [PROVERBS_4_23, PSALM_23, PROVERBS_22_6, PROVERBS_4_23],
+      passages: [PSALM_23],
       lists: ['bhb-1695'],
-      singles: [],
+      singles: [PROVERBS_4_23, PROVERBS_22_6],
     });
+    expect(refused.writes).toBe(1);
+    expect(refused.logs.some((line) => line.startsWith('passages.migrated'))).toBe(false);
     expect(device.disk.get(SINGLES_KEY)).toBeUndefined();
     expect(device.disk.get(PASSAGES_KEY)).toBe(FIXTURE[0]?.[1]);
 
@@ -98,6 +100,44 @@ describe('the upgrade to the single verses, over a stored fixture', () => {
       lists: ['bhb-1695'],
       singles: [PROVERBS_4_23, PROVERBS_22_6],
     });
+  });
+
+  it('finishes a refused move at the first removal, after a list uprooted and planted, and the verse removed stays gone', async () => {
+    device.launch(FIXTURE).fail('set', 1);
+    const live = await Effect.runPromise(launchPassages);
+    expect(await live.run(live.passages.uproot('bhb-1695'))).toBe('Removed');
+    expect(await live.run(live.passages.plant('bhb-1695'))).toBe('Added');
+    expect(device.disk.get(PASSAGES_KEY)).toBe(FIXTURE[0]?.[1]);
+    expect(await live.run(live.passages.part(PROVERBS_4_23))).toBe('Removed');
+    await Effect.runPromise(Scope.close(live.scope, Exit.void));
+    expect(live.logs.filter((line) => line.startsWith('passages.migrated'))).toEqual([
+      expect.stringMatching(/^passages\.migrated \{"passages":3\}/),
+    ]);
+    expect(device.disk.get(PASSAGES_KEY)).toBe(JSON.stringify([PSALM_23]));
+
+    device.launch(device.disk);
+    const next = await launch();
+    expect(next.view).toMatchObject({ passages: [PSALM_23], singles: [PROVERBS_22_6] });
+    expect(next.writes).toBe(0);
+  });
+
+  it('loses no verse when a passage is removed while the move is unfinished: refused, or taken with the verses still stored there', async () => {
+    device.launch(FIXTURE).fail('set', 2);
+    const live = await Effect.runPromise(launchPassages);
+    const singles = [PROVERBS_4_23, PROVERBS_22_6];
+    expect(await live.run(live.passages.remove(PSALM_23))).toBe('Failed');
+    expect(await live.run(live.passages.view)).toMatchObject({ passages: [PSALM_23], singles });
+    expect(device.disk.get(PASSAGES_KEY)).toBe(FIXTURE[0]?.[1]);
+    expect(await live.run(live.passages.remove(PSALM_23))).toBe('Removed');
+    await Effect.runPromise(Scope.close(live.scope, Exit.void));
+    expect(device.disk.get(PASSAGES_KEY)).toBe(
+      JSON.stringify([PROVERBS_4_23, PROVERBS_4_23, PROVERBS_22_6]),
+    );
+
+    device.launch(device.disk);
+    expect((await launch()).view).toMatchObject({ passages: [], singles });
+    expect(device.disk.get(PASSAGES_KEY)).toBe('[]');
+    expect(device.disk.get(SINGLES_KEY)).toBe(JSON.stringify(singles));
   });
 
   it('loses and doubles no verse when the passages’ write is refused after the single verses’ landed', async () => {

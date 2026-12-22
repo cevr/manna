@@ -854,9 +854,16 @@ and removes one.
   upgrade**: at the read, a stored passage of one verse moves into the
   single verses (`migrated`, `src/passages.ts`), the single verses' key
   written first and the passages' second, each move once, its recall and
-  stage untouched, logged as `passages.migrated` with the count; a write
-  that does not land keeps the stored text, and the next launch moves it
-  again. A stored passage of two verses stays a list, as stored.
+  stage untouched, logged as `passages.migrated` with the count. The
+  reader sees such a verse as a single verse at once, whatever the store
+  refuses, and never twice. A write that does not land keeps the stored
+  text, and the next launch tries the move again. Until it lands each save
+  writes its own key alone, a passage's keeping the older verses stored
+  beside it, so it answers `Failed` only when its own write is refused;
+  `part` of a verse the passages' key still holds finishes the move first,
+  and answers `Failed` while that is refused, so a verse removed never
+  returns (`app-one3/state/test/refusals-law.ts`). A stored passage of
+  two verses stays a list, as stored.
 - **The limit is joint** (`heldCount(view)`): passages and lists held count
   together, and an add or a plant needs fewer than 3. The service, the
   sheet's offers and foot, and the field's `Lists` read that one function.
@@ -959,7 +966,9 @@ the field's scroll view, at the foot of the lists it changes.
   last among the passages or the lists; on `Full` the foot shows the limit
   line (shown too while 3 or more are held), on any other answer
   "<title> was not planted. Try again." (`role="alert"`), the shelf
-  still open, and the next tap clears it. From a tap of `Plant` until its
+  still open, and the next tap clears it. The foot shows one line: a
+  plant's answer before the line of a limit that stands, which is back at
+  the next tap. From a tap of `Plant` until its
   answer no tap in the sheet, Escape or the swipe-down changes anything.
   `Done`, Escape and the swipe-down close it.
 - **The chooser** (`src/chooser/screen.tsx`) opens at the books, with no
@@ -3034,6 +3043,10 @@ Rounded (`face`, `ui-rounded`), the verse's among them.
     cases over the same rig: `Full` by stale props as the limit line, a
     pending plant blocking every control and the close, and no paid word or
     verse text on any of the first 17 shelves.
+  - `test:shelves-failed`: `src/shelves/sheet-failed.test.tsx`, the plants
+    the device refuses over the same rig: the failure said with no limit
+    reached and at each limit, the limit's line back at the next tap, and a
+    plant that lands though an older verse's move is refused.
   - `test:shelves-lists` and `test:shelves-lists-b`:
     `src/shelves/sheet-lists.test.tsx`, each Handbook offer's state and the
     limit line over generated passages, lists and fields on four Handbook
