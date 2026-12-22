@@ -9,6 +9,7 @@ export const investigativeJudgment: ToComeEvent = {
   title: 'The investigative judgment in the most holy place',
   order: 1,
   names: [
+    'the decision of the investigative judgment',
     'the investigative judgment began',
     'the only cases considered',
     'The work of the investigative Judgment',
@@ -45,6 +46,31 @@ export const investigativeJudgment: ToComeEvent = {
     },
   ],
   bearings: [
+    {
+      relation: 'before',
+      event: 'michael-stands-up',
+      by: ANDREWS,
+      note: 'Andrews: when the people of God have passed the investigative judgment, they are prepared for the standing up of Michael.',
+      quotes: [
+        cite(
+          'jeo',
+          'JEO 35.1',
+          ANDREWS,
+          'the people of God have thus passed the decision of the investigative judgment',
+        ),
+        cite(
+          'jeo',
+          'JEO 35.1',
+          ANDREWS,
+          'they are prepared for the standing up of Michael to deliver his people',
+        ),
+      ],
+      reading: {
+        first: 'the decision of the investigative judgment',
+        carries: 'they are prepared for',
+        second: 'the standing up of Michael',
+      },
+    },
     {
       relation: 'before',
       event: 'second-advent',
@@ -2032,6 +2058,7 @@ export const michaelStandsUp: ToComeEvent = {
   title: 'Michael stands up',
   order: 10,
   names: [
+    'the standing up of Michael',
     'Michael, our Lord, stands up',
     'he thus stands up',
     'Michael stand up',

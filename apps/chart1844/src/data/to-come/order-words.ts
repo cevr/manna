@@ -54,6 +54,7 @@ export const orderWords: OrderWords = {
     ['then christ, finishing', [{ kind: 'within', prints: ['fws'] }]],
     ['then it is that', [{ kind: 'sequence', prints: ['fws'] }]],
     ['then jesus ceases', [{ kind: 'within', prints: ['fws'] }]],
+    ['they are prepared for', [{ kind: 'sequence', prints: ['fws'] }]],
     ['they had received', [{ kind: 'sequence', prints: ['wfs'] }]],
     ['those who have received', [{ kind: 'sequence', prints: ['swf'] }]],
     ['to hear', [{ kind: 'within', prints: ['fws'] }]],
