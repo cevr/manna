@@ -7335,16 +7335,6 @@ export const middleAges: ReadonlyArray<NamedRecord> = [
         text: 'Sweden, Norway, and a part of the smaller German states; England has Episcopacy for her state religion; and other countries have their established religions',
       },
       {
-        ref: 'DAR 605.1',
-        names: 'England',
-        text: 'Witness the long-continued oppression of dissenters by the Church of England.',
-      },
-      {
-        ref: 'DAR 606.1',
-        names: 'England',
-        text: 'A custom common in the Church of England would seem to come under this head.',
-      },
-      {
         ref: 'DAR 738.4',
         names: 'English',
         text: '1324, styled the “Morning Star of the Reformation,” was an English divine, whose piety and talents procured him one of the highest ecclesiastical positions',

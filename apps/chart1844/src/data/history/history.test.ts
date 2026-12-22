@@ -214,6 +214,13 @@ describe('the records of history', () => {
     ['the Wesleyan Methodist body', 'Wesleyan', 'Wesleyan Methodist'],
     ['In England, Wales was quiet', 'England', ''],
     ['The Turks took it. Rome fell', 'Turks', ''],
+    ['his Sketches of Persia tell it', 'Persia', 'Sketches of Persia'],
+    ['one Wesley, a grocer', 'Wesley', 'one Wesley'],
+    ['a certain Luther kept an inn', 'Luther', 'a certain Luther'],
+    ['the oppression by the Church of England', 'England', 'Church of England'],
+    ['the Bank of the United States', 'United States', 'Bank of the United States'],
+    ['the wars of Persia', 'Persia', ''],
+    ['Of Rome he says little', 'Rome', ''],
   ])('in "%s" what stands beside %s is "%s"', (text, phrase, beside) => {
     expect(
       namedAt(text, phrase)

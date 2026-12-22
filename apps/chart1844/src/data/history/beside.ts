@@ -1,4 +1,4 @@
-/** Words of the paragraphs in which a record's name stands directly beside another capitalised word, and why they still name that record. */
+/** Words of the paragraphs in which a record's name stands directly beside another capitalised word, or hangs on one by "of", and why they still name that record. */
 export interface Beside {
   readonly record: string;
   readonly words: ReadonlyArray<string>;
@@ -8,7 +8,8 @@ export interface Beside {
 /**
  * Every such pair of the data, each read in its paragraph. A name directly beside another capitalised word is most
  * often part of a longer name (New England, the Tennessee Baptist, Charles Beecher), so one that is not listed here
- * names no one until it has been read.
+ * names no one until it has been read. So is a name that hangs on a capitalised word by "of" (the Church of England, a
+ * book's Sketches of Persia) or on "one", "another" or "a certain" (one Wesley, a grocer).
  */
 export const reviewedBesides: ReadonlyArray<Beside> = [
   {
@@ -596,5 +597,86 @@ export const reviewedBesides: ReadonlyArray<Beside> = [
     record: 'zwingli',
     words: ['Ulric Zwingli'],
     why: 'his first name',
+  },
+  { record: 'susa', words: ['Hebrews of Shushan'], why: 'the Jews of the city itself' },
+  { record: 'rome', words: ['Dukedom of Rome'], why: 'the city as the seat of the dukedom' },
+  { record: 'rome', words: ['Divisions of Rome'], why: 'the empire that was divided' },
+  {
+    record: 'nebuchadnezzar-ii',
+    words: ['Babylon of Nebuchadnezzar'],
+    why: 'the city as he ruled it',
+  },
+  { record: 'grecia', words: ['V of Macedon'], why: 'the kingdom Philip ruled' },
+  { record: 'patmos', words: ['Isle of Patmos'], why: 'the island under its full name' },
+  { record: 'sasanian-empire', words: ['Chosroes of Persia'], why: 'the empire its king ruled' },
+  { record: 'franks', words: ['Duke of the Franks'], why: 'the people their duke ruled' },
+  {
+    record: 'constantinople',
+    words: ['John of Constantinople'],
+    why: 'the city as the see of its patriarch',
+  },
+  {
+    record: 'constantinople',
+    words: ['another Constantinople'],
+    why: 'the city itself, to which the writer likens Carthage',
+  },
+  {
+    record: 'byzantine-empire',
+    words: ['Italy of Greek scholars'],
+    why: 'the scholars of the empire; Italy is where they went',
+  },
+  { record: 'ravenna', words: ['Exarch of Ravenna'], why: 'the city as the seat of the exarch' },
+  { record: 'france', words: ['Convention of France'], why: 'the body that ruled the country' },
+  {
+    record: 'first-crusade',
+    words: ['one crusade'],
+    why: 'the word counts the crusades and is no person’s name',
+  },
+  {
+    record: 'ottoman-empire',
+    words: ['Waning of the Ottoman'],
+    why: 'an article whose subject is the empire itself',
+  },
+  {
+    record: 'orhan',
+    words: ['another Tamerlane'],
+    why: 'Tamerlane himself, whose victory had put off the fall of the city',
+  },
+  { record: 'calvin', words: ['Protestants of Geneva'], why: 'the Protestants whom he led there' },
+  {
+    record: 'reformation',
+    words: ['Star of the Reformation'],
+    why: 'a title of Wycliffe that names the Reformation itself',
+  },
+  {
+    record: 'st-bartholomew-1572',
+    words: ['Massacre of St. Bartholomew'],
+    why: 'the event under its full name',
+  },
+  {
+    record: 'united-states',
+    words: ['Constitution of the United States'],
+    why: 'the law of that state',
+  },
+  {
+    record: 'united-states',
+    words: ['States of the American Union'],
+    why: 'the state by its member states',
+  },
+  { record: 'united-states', words: ['Territory of the Union'], why: 'the state by its lands' },
+  {
+    record: 'united-states',
+    words: ['Congress of the United States'],
+    why: 'a body of that state',
+  },
+  {
+    record: 'dark-day-1780',
+    words: ['one dark day'],
+    why: 'the word counts the dark days of the past, of which that of 1780 is the one the writers date',
+  },
+  {
+    record: 'rome-1870',
+    words: ['Rome of the loss of civil power'],
+    why: 'what was lost is said to be lost to Rome; the phrase is the event itself',
   },
 ];

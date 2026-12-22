@@ -86,19 +86,45 @@ const nameWord = (word = '') => {
 };
 
 /**
+ * What a name hangs on by "of", where that opens with a capital ("Church of England", "Sketches of Persia"), or the
+ * "one", "another" or "a certain" that makes it a stranger's ("one Wesley, a grocer"); nothing where it hangs on neither.
+ */
+const headOf = (before: string): string => {
+  const head = /(?<!\p{L})(\p{Lu}[\p{L}’']*) of (?:the )?$/u.exec(before);
+  if (head && nameWord(head[1]) !== '') return head[0];
+  return /(?<!\p{L})(?:[Oo]ne|[Aa]nother|[Aa] certain) $/u.exec(before)?.[0] ?? '';
+};
+
+/**
  * A phrase with the capitalised word that stands directly before it and the one directly after it, parted from it by
- * a space, a hyphen or a possessive alone ("New England", "Tennessee Baptist", "Beecher’s Life"); nothing where
- * neither side has one.
+ * a space, a hyphen or a possessive alone ("New England", "Tennessee Baptist", "Beecher’s Life"), or with what
+ * it hangs on; nothing where it stands free.
  */
 export const besideAt = (text: string, { from, to }: Stretch): string => {
   const before = nameWord(/(?<!\p{L})(\p{Lu}[\p{L}’'.]*)[ -]$/u.exec(text.slice(0, from))?.[1]);
   const after = /^((?:[’']s?)?[ -])(\p{Lu}[\p{L}’']*)/u.exec(text.slice(to));
   const next = nameWord(after?.[2]);
+  const head = headOf(text.slice(0, from));
+  if (before === '' && head !== '') return text.slice(from - head.length, to);
   if (before === '' && next === '') return '';
   const start = from - Number(before !== '') * (before.length + 1);
   const end = to + Number(next !== '') * (after?.[0].length ?? 0);
   return text.slice(start, end);
 };
+
+const LINK =
+  /(?<!\p{L})(\p{Lu}[\p{L}’']*) (of|and|by|under|against|over|in|on|from|to|for|with) (?:the |ancient |all |old |a )*$/u;
+
+/** The words by which a phrase hangs on a capitalised word before it, wherever it stands as a name in a text, with the connective ("Jerusalem by the Roman", by). */
+export const linksOf = (
+  text: string,
+  phrase: string,
+): ReadonlyArray<{ readonly words: string; readonly by: string }> =>
+  namedAt(text, phrase).flatMap(({ from, to }) => {
+    const link = LINK.exec(text.slice(0, from));
+    if (!link || nameWord(link[1]) === '') return [];
+    return [{ words: text.slice(from - link[0].length, to), by: link[2] ?? '' }];
+  });
 
 /** What stands beside a phrase wherever it stands as a name in a text; nothing where one place at least is clear. */
 export const besides = (text: string, phrase: string): ReadonlyArray<string> => {

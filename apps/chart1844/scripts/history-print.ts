@@ -4,7 +4,7 @@ import { Console, Data, Effect, FileSystem, Match, Option, Path, Schema, Stdio }
 
 import { recordsByChapter } from '../src/data/history/chapters.ts';
 import { reviewedBesides } from '../src/data/history/beside.ts';
-import { besides, cited } from '../src/data/history/check.ts';
+import { besides, cited, linksOf } from '../src/data/history/check.ts';
 import { coverage, history, namedWriters, trumpetWritings } from '../src/data/history/index.ts';
 import type { HistoryRecord, Span } from '../src/data/history/schema.ts';
 import { lineOf, present } from '../src/data/lives/check.ts';
@@ -309,6 +309,55 @@ const versesPage = () => {
   ].join('\n');
 };
 
+/** What a connective makes of the two names it parts, each form of it read in its paragraph. */
+const CONNECTIVES = new Map([
+  ['of', 'the name stands clear elsewhere in the paragraph'],
+  ['and', 'two names side by side, each its own'],
+  ['by', 'the name is the one who did it'],
+  ['under', 'the name is the one who led'],
+  ['against', 'the name is the side fought'],
+  ['over', 'the name is the side beaten'],
+  ['in', 'the name is the place or the time'],
+  ['on', 'the name is the place, the time or the matter'],
+  ['from', 'the name is where it came from or began'],
+  ['to', 'the name is where it went or whom it reached'],
+  ['for', 'the name is whom it was for'],
+  ['with', 'the name is the other party'],
+]);
+
+/** Every name that hangs on a capitalised word by "of", "in" or the like, with its ruling: that of its pair in beside.ts, or that of the connective. */
+const linkedTable = (why: ReadonlyMap<string, string>) => {
+  const forms = Map.groupBy(
+    history.flatMap((record) =>
+      record.mentions.flatMap(({ quote, names }) =>
+        linksOf(quote.text, names).map(({ words, by }) => ({
+          id: record.id,
+          words,
+          by,
+          ref: quote.ref,
+        })),
+      ),
+    ),
+    ({ id, words }) => `${id}: ${words}`,
+  );
+  return [
+    '## Names reached through a connective',
+    '',
+    `${forms.size} forms, each read. None is a book or a stranger. "Church of England" is a church and names no nation; the paragraphs listed for it name England elsewhere, clear of it.`,
+    '',
+    table(
+      ['Record', 'The words', 'Paragraphs', 'Ruling'],
+      [...forms].map(([form, each]) => [
+        each[0]?.id ?? '',
+        each[0]?.words ?? '',
+        [...new Set(each.map(({ ref }) => ref))].join(', '),
+        why.get(form) ?? CONNECTIVES.get(each[0]?.by ?? '') ?? 'NOT READ',
+      ]),
+    ),
+    '',
+  ];
+};
+
 /** Every name that stands beside another capitalised word, with its paragraphs and why it names its record. */
 const adjacentPage = () => {
   const pairs = Map.groupBy(
@@ -331,7 +380,7 @@ const adjacentPage = () => {
   return [
     '# Names beside other capitalised words',
     '',
-    `${pairs.size} forms. A name is listed when no place of it in the quotation stands clear of another capitalised word; articles, prepositions, conjunctions, pronouns and auxiliaries that only open a sentence do not count.`,
+    `${pairs.size} forms. A name is listed when no place of it in the quotation stands clear of another capitalised word, of a capitalised word it hangs on by "of", and of "one", "another" and "a certain"; articles, prepositions, conjunctions, pronouns and auxiliaries that only open a sentence do not count.`,
     '',
     table(
       ['Record', 'The words', 'Paragraphs', 'Why it names the record'],
@@ -343,6 +392,7 @@ const adjacentPage = () => {
       ]),
     ),
     '',
+    ...linkedTable(why),
   ].join('\n');
 };
 
