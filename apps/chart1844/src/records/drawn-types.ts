@@ -93,6 +93,9 @@ export interface DrawnEvent {
   readonly lines: ReadonlyArray<LineId>;
   readonly differs: string;
   readonly over: boolean;
+  /** Whether it runs on beside the events within it. */
+  readonly holds: boolean;
+  readonly slot: number;
   readonly passes: boolean;
   readonly note: string;
   readonly box: BoxAt;

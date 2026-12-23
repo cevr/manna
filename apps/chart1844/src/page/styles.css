@@ -1947,15 +1947,17 @@ button {
   --strand: var(--ink-rule);
 }
 
-.procession-head {
+.procession-lay {
+  --map: clamp(290px, 24vw, 340px);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
-  margin: 0 0 14px;
+  grid-template-columns: minmax(0, 1fr) var(--map);
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
 }
 
-.procession-say {
+.procession-head {
   max-width: 74ch;
+  margin: 0 0 14px;
 }
 
 .procession-verse {
@@ -1980,13 +1982,14 @@ button {
 }
 
 .corner-map {
-  width: 640px;
+  position: sticky;
+  top: 18px;
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
 }
 
-.corner-map [data-awaits] {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 18px;
+.corner-map .map-words {
+  margin-top: 8px;
 }
 
 .place-map {
@@ -2161,7 +2164,7 @@ button {
   cursor: pointer;
 }
 
-.station[data-over='true'] .station-btn {
+.station[data-runs='true'] .station-btn {
   text-align: left;
 }
 
@@ -2245,8 +2248,18 @@ button {
   display: none;
 }
 
+@container procession (min-width: 760px) {
+  .station[data-runs='true'] .station-btn {
+    border-right: 0;
+  }
+
+  .station[data-runs='true']:not([data-open='true']) .station-btn:not(:focus-visible) {
+    mask-image: linear-gradient(to left, transparent, #000 28px);
+  }
+}
+
 @container procession (max-width: 759px) {
-  .procession-head {
+  .procession-lay {
     display: block;
   }
 
@@ -2276,7 +2289,7 @@ button {
     grid-template-columns: 58px minmax(0, 2fr) minmax(0, 3fr);
     width: auto;
     height: auto;
-    padding-right: 12px;
+    padding-right: calc(5px + var(--bars) * 7px);
   }
 
   .stations {
@@ -2295,7 +2308,7 @@ button {
 
   .abreast {
     grid-column: 1 / -1;
-    margin: 4px -12px 4px 0;
+    margin: 4px calc(-5px - var(--bars) * 7px) 4px 0;
     border-width: 1px 0;
   }
 
@@ -2403,7 +2416,7 @@ button {
     grid-column: 3;
     justify-self: end;
     width: 5px;
-    margin-right: -9px;
+    margin-right: calc((var(--slot) + 1) * -7px - 2px);
     background: var(--strand);
   }
 }
@@ -2470,15 +2483,11 @@ button {
     margin-right: 446px;
   }
 
+  .chart[data-reading='yes'] .procession-lay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .chart[data-reading='yes'] .corner-map {
-    width: 340px;
-  }
-
-  .chart[data-reading='yes'] .corner-map [data-awaits] {
-    display: block;
-  }
-
-  .chart:has(.corner-map):not(:has(.story-to-come)) .reader-map {
     display: none;
   }
 }

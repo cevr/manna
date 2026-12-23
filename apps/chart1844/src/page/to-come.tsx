@@ -9,8 +9,8 @@ import { pastTheRule } from './records.ts';
 
 const { braid } = drawn;
 
-/** Where the reader looks along the braid, as a share of what is shown of it, and how far to each side of it an event is in view. */
-const LOOKS = { at: 0.42, reach: 230 } as const;
+/** Where the reader looks along the braid, as a share of what is shown of it, from its start to its end, and how far to each side of it an event is in view. */
+const LOOKS = { from: 0.5, to: 0.9, reach: 230 } as const;
 
 /** Where each strand runs down a phone, across the rail, and where they meet. */
 const RAIL = { heaven: 6, church: 18, world: 30, satan: 42 } as const;
@@ -35,6 +35,11 @@ const boxRows = (event: DrawnEvent) => {
   return rowsOf({ row: event.row, to: event.row });
 };
 
+/** Whether an event runs on down a phone as a bar beside the rows. */
+const runsDown = (event: DrawnEvent) => event.lane !== 'side' && event.to > event.row;
+
+const BARS = Math.max(0, ...braid.events.filter(runsDown).map((event) => event.slot + 1));
+
 const nameOf = (line: DrawnEvent['lines'][number]) =>
   braid.strands.filter((strand) => strand.line === line).map((strand) => strand.name);
 
@@ -53,6 +58,7 @@ const StationOf = (props: {
     class="station"
     data-open={String(props.open === props.event.id)}
     data-over={String(props.event.over)}
+    data-runs={String(props.event.over || props.event.holds)}
     data-passes={String(props.event.passes)}
     data-lane={props.event.lane}
     style={boxRows(props.event)}
@@ -221,8 +227,10 @@ export const Procession = (props: {
   const [looks, setLooks] = createSignal(0);
   const [scroller, setScroller] = createSignal(Option.none<HTMLElement>());
   const look = () => {
-    for (const el of Option.toArray(scroller()))
-      setLooks(el.scrollLeft + el.clientWidth * LOOKS.at);
+    for (const el of Option.toArray(scroller())) {
+      const along = el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth);
+      setLooks(el.scrollLeft + el.clientWidth * (LOOKS.from + (LOOKS.to - LOOKS.from) * along));
+    }
   };
   onSettled(() => {
     look();
@@ -251,8 +259,8 @@ export const Procession = (props: {
   const placed = () => inView().filter((event) => event.placed);
   return (
     <section class="procession" aria-labelledby="to-come-head" data-cover>
-      <header class="procession-head">
-        <div class="procession-say">
+      <div class="procession-lay">
+        <header class="procession-head">
           <p class="procession-verse">
             “{pastTheRule.text}” <span class="ref">{pastTheRule.ref}</span>
           </p>
@@ -261,59 +269,71 @@ export const Procession = (props: {
             Four strands leave the 1844 rule. They part where events run side by side and meet at
             two knots: the close of probation, and the coming of Christ. An event the pioneers place
             differently against a knot runs on over it, and what they differ on stands in red. A
-            strand passes a knot by where no order to it is stated.{' '}
-            <span class="procession-down">A dot marks the strands an event is on. </span>
+            strand from one event to another means before. An event with others within it runs on
+            beside them; where it ends past them is not stated. A strand passes a knot by where no
+            order to it is stated, or to reach an event within it.{' '}
+            <span class="procession-down">
+              Down the page the events stand in the order they are read. A dot marks the strands an
+              event is on, and a bar at the side how far one runs on.{' '}
+            </span>
             The lengths mean nothing: no years, no scale.
           </p>
-        </div>
+        </header>
         <div class="corner-map">
           <PlaceMap events={placed()} />
         </div>
-      </header>
-      <div
-        class="braid"
-        tabindex="0"
-        role="group"
-        aria-label="The four strands, from 1844 on"
-        ref={(el: HTMLElement) => {
-          setScroller(Option.some(el));
-        }}
-        onScroll={look}
-      >
-        <div class="braid-track" style={{ '--wide': px(braid.width), '--tall': px(braid.height) }}>
-          <Strands />
-          <Rails />
-          <For each={braid.groups}>
-            {(group) => (
-              <div
-                class="abreast"
-                aria-hidden="true"
-                style={{ ...rowsOf(group), ...placeAt(group.frame) }}
-              />
-            )}
-          </For>
-          <For each={braid.events.filter((event) => event.over && event.lane !== 'side')}>
-            {(event) => (
-              <span
-                class="runs-on"
-                aria-hidden="true"
-                data-line={event.lines[0]}
-                style={rowsOf({ row: event.row + 1, to: event.to })}
-              />
-            )}
-          </For>
-          <ol class="stations" role="list">
-            <For each={braid.events}>
-              {(event) => (
-                <>
-                  <For each={braid.groups.filter((group) => group.first === event.id)}>
-                    {(group) => <WordsOver group={group} />}
-                  </For>
-                  <StationOf event={event} open={props.open} read={props.read} />
-                </>
+        <div
+          class="braid"
+          tabindex="0"
+          role="group"
+          aria-label="The four strands, from 1844 on"
+          ref={(el: HTMLElement) => {
+            setScroller(Option.some(el));
+          }}
+          onScroll={look}
+        >
+          <div
+            class="braid-track"
+            style={{
+              '--wide': px(braid.width),
+              '--tall': px(braid.height),
+              '--bars': String(BARS),
+            }}
+          >
+            <Strands />
+            <Rails />
+            <For each={braid.groups}>
+              {(group) => (
+                <div
+                  class="abreast"
+                  aria-hidden="true"
+                  style={{ ...rowsOf(group), ...placeAt(group.frame) }}
+                />
               )}
             </For>
-          </ol>
+            <For each={braid.events.filter(runsDown)}>
+              {(event) => (
+                <span
+                  class="runs-on"
+                  aria-hidden="true"
+                  data-line={event.lines[0]}
+                  style={{ ...rowsOf(event), '--slot': String(event.slot) }}
+                />
+              )}
+            </For>
+            <ol class="stations" role="list">
+              <For each={braid.events}>
+                {(event) => (
+                  <>
+                    <For each={braid.groups.filter((group) => group.first === event.id)}>
+                      {(group) => <WordsOver group={group} />}
+                    </For>
+                    <StationOf event={event} open={props.open} read={props.read} />
+                  </>
+                )}
+              </For>
+            </ol>
+          </div>
         </div>
       </div>
     </section>

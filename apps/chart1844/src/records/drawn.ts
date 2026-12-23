@@ -79,6 +79,8 @@ const drawnEvent = (event: Placed): DrawnEvent => ({
   lines: event.lines,
   differs: event.differs.join(', '),
   over: event.over,
+  holds: event.holds,
+  slot: event.slot,
   passes: event.passes,
   note: event.note,
   box: boxOf(event.box),
