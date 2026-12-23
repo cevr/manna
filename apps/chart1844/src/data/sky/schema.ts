@@ -64,6 +64,14 @@ export const Reading = Schema.Struct({
 });
 export type Reading = typeof Reading.Type;
 
+/** Evidence that a work was in print before an issue of a paper: words (`text`) of the issue's paragraph that cite the work. */
+export const Cites = Schema.Struct({
+  work: Schema.String,
+  by: Schema.Struct({ work: Schema.String, ref: Schema.String }),
+  text: Schema.String,
+});
+export type Cites = typeof Cites.Type;
+
 /** A day by the page's calendar (Julian to 1582, Gregorian after), counted from midnight, with its day of the week. */
 export const Day = Schema.Struct({
   year: Schema.Int.check(Schema.isGreaterThan(0)),
@@ -279,7 +287,7 @@ export type Question = typeof Question.Type;
 /** Words of a claim that state a date the tables are not asked for, and why they are not. */
 export const Aside = Schema.Struct({ says: Schema.String, why: Schema.String });
 
-/** Whose figure words give for a difference's question: the claim's, the computed tables', or neither, as a third figure or a caution over both. */
+/** Whose figure words give for a difference's question: the claim's, the computed tables', or neither, as a third figure, a caution over both, or a bare year that could stand with either. */
 export const Side = Schema.Literals(['claimed', 'computed', 'neither']);
 export type Side = typeof Side.Type;
 
@@ -287,13 +295,15 @@ export type Side = typeof Side.Type;
 export const Figure = Schema.Literals(['year B.C.', 'year A.D.', 'day of a month', 'weekday']);
 export type Figure = typeof Figure.Type;
 
-/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). `after` is the line before them that they are read on from, and `reports` names those whose figure the speaker hands on. */
+/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). `after` is the line before them that they are read on from, `reports` names those whose figure the speaker hands on, and `against` is the line in which he writes against the figure he hands on. `bare` marks a year given with no word of where it begins or of how it is counted, where the difference asks for that. */
 export const Reply = Schema.Struct({
   to: Schema.String,
   side: Side,
   says: Schema.String,
   after: Schema.optionalKey(Schema.Struct({ ref: Schema.String, text: Schema.String })),
   reports: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+  against: Schema.optionalKey(Schema.Struct({ ref: Schema.String, text: Schema.String })),
+  bare: Schema.optionalKey(Schema.Literal(true)),
 });
 export type Reply = typeof Reply.Type;
 
@@ -418,6 +428,8 @@ export type Sides = typeof Sides.Type;
  * kind of figure that answers it, `about` the words by which a text names it and `sides` those by which it gives a figure, `of` names each claim's own words
  * (`says`) and which of its questions fails, `computed` what the tables give, and `answers` and `references` a
  * pioneer's or a later history's own reply, where one was found. Each answer is a reply of the claim it stands in.
+ * `reckoned` holds the words by which a text says where the year it gives begins or how it is counted, for a question a bare
+ * year does not answer: a year given with none of them enters under the man who holds it, marked `bare`, with neither side.
  */
 export const Difference = Schema.Struct({
   id: Schema.String,
@@ -425,6 +437,7 @@ export const Difference = Schema.Struct({
   about: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
   figures: Schema.Array(Figure).check(Schema.isMinLength(1)),
   sides: Sides,
+  reckoned: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
   of: Schema.Array(
     Schema.Struct({ claim: Schema.String, ask: Schema.Int, says: Schema.String }),
   ).check(Schema.isMinLength(1)),
@@ -468,3 +481,18 @@ export const Unentered = Schema.Struct({
   why: Schema.String.check(Schema.isMinLength(20)),
 });
 export type Unentered = typeof Unentered.Type;
+
+/**
+ * A paragraph that gives a figure for what a difference asks (`to`) and waits to be entered there: the `figures` as the
+ * paragraph prints them, whose they are (`holder`) and why they are not entered yet. It is neither quoted for them nor
+ * set down as read and not entered.
+ */
+export const Awaiting = Schema.Struct({
+  work: Schema.String,
+  ref: Schema.String,
+  to: Schema.String,
+  figures: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
+  holder: Schema.String.check(Schema.isMinLength(1)),
+  why: Schema.String.check(Schema.isMinLength(20)),
+});
+export type Awaiting = typeof Awaiting.Type;

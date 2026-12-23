@@ -79,6 +79,11 @@ const holds = (text: string, words: ReadonlyArray<string>): boolean =>
 const without = (text: string, words: ReadonlyArray<string>): string =>
   words.reduce((left, word) => left.toLowerCase().replaceAll(word.toLowerCase(), ' '), text);
 
+const bareness = ({ bare }: Reply): string => {
+  if (bare) return 'is marked as a bare year, and says how it is reckoned';
+  return 'gives a year with no word of how it is reckoned, and is not marked as bare';
+};
+
 /** What is wrong with a reply's words: they do not name what the difference asks, or do not give the figure of the side they are said to give, or give another's too. */
 const wordProblems = (label: string, reply: Reply, difference: Difference) => {
   const { about, sides } = difference;
@@ -88,6 +93,18 @@ const wordProblems = (label: string, reply: Reply, difference: Difference) => {
     ...(reply.reports ?? [])
       .filter((name) => !read.includes(name))
       .map((name) => `${label}: "${reply.says}" does not name ${name}, whom it is said to report`),
+    ...unless(
+      !reply.against || (reply.reports ?? []).length > 0,
+      `${label}: writes against a figure, and reports no one who gives it`,
+    ),
+    ...unless(
+      !difference.reckoned || holds(read, difference.reckoned) !== (reply.bare ?? false),
+      `${label}: "${reply.says}" ${bareness(reply)}`,
+    ),
+    ...unless(
+      !reply.bare || (reply.side === 'neither' && 'reckoned' in difference),
+      `${label}: a bare year stands with neither side of a question that asks how it is reckoned`,
+    ),
     ...unless(
       holds(read, about),
       `${label}: "${reply.says}" does not name what is asked (${about.join(', ')})`,
@@ -112,6 +129,7 @@ const termProblems = (difference: Difference, replies: ReadonlyArray<Reply>, asi
     ...sides.claimed.filter((word) => !holds(`${said} \n ${answered}`, [word])),
     ...sides.computed.filter((word) => !holds(`${computed} \n ${answered}`, [word])),
     ...sides.neither.filter((word) => !holds(`${answered} \n ${aside}`, [word])),
+    ...(difference.reckoned ?? []).filter((word) => !holds(answered, [word])),
   ];
   return [
     ...unless(holds(question, about), `${id}: its question names nothing it is about`),
@@ -158,6 +176,16 @@ export const replyProblems = (
         );
       })
       .map(({ claim, to }) => `${to}: ${claim.id} reads on from words it does not quote`),
+    ...replies
+      .filter(
+        ({ against, claim }) =>
+          against &&
+          !claim.quotes.some(
+            ({ by, ref, text }) =>
+              ref === against.ref && by === claim.by && text.includes(against.text),
+          ),
+      )
+      .map(({ claim, to }) => `${to}: ${claim.id} writes against it in words it does not quote`),
     ...differences.flatMap((difference) => {
       const own = replies.filter(({ to }) => to === difference.id);
       const answersOf = (reply: (typeof own)[number]) =>

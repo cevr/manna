@@ -1,4 +1,6 @@
-import type { Quote } from './schema.ts';
+import { Option } from 'effect';
+
+import type { Quote, Reply } from './schema.ts';
 
 const PAGE = /(\d+)\.\d+$/;
 
@@ -16,3 +18,30 @@ export const printed = (quote: Pick<Quote, 'ref' | 'text'>): string => {
     (number) => ({ [next]: `[page ${next}]` })[number] ?? number,
   );
 };
+
+const SIDE_WORDS = {
+  claimed: ', with the claim',
+  computed: ', with the tables',
+  neither: ', with neither',
+};
+
+const having = <A>(value: Option.Option<A>, says: (value: A) => string): string =>
+  Option.match(value, { onNone: () => '', onSome: says });
+
+/** How an answer stands: its side, whether it is from the one who makes the claim, whose figure it hands on and whether he writes against it, a year given bare, and the words it is read on from. */
+export const standing = (reply: Reply, claimant: boolean): string =>
+  [
+    ['Answered', 'Handed on'][Number('reports' in reply)],
+    SIDE_WORDS[reply.side],
+    having(Option.fromUndefinedOr(reply.bare), () => ', a bare year that names no reckoning'),
+    [', by the one whose claim it is'].filter(() => claimant).join(''),
+    having(
+      Option.fromUndefinedOr(reply.reports),
+      (names) => `, the figure not the writer’s own but as he has it from “${names.join('”, “')}”`,
+    ),
+    having(
+      Option.fromUndefinedOr(reply.against),
+      ({ text }) => `, and he writes against it: “${text}”`,
+    ),
+    having(Option.fromUndefinedOr(reply.after), ({ text }) => `, read on from “${text}”`),
+  ].join('');

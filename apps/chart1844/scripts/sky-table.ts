@@ -20,7 +20,8 @@ import {
   regnals,
   years,
 } from '../src/data/sky/index.ts';
-import { printed } from '../src/data/sky/print.ts';
+import { printed, standing } from '../src/data/sky/print.ts';
+import { awaiting } from '../src/data/sky/awaiting.ts';
 import { readings } from '../src/data/sky/readings.ts';
 import { rules } from '../src/data/sky/rules.ts';
 import type {
@@ -92,6 +93,9 @@ const printedIn = ({ ref, work }: { readonly ref: string; readonly work: string 
       ].join(', '),
     )
     .join('');
+/** The titles of those of some works that carry no year. */
+const undated = (ids: ReadonlyArray<string>) =>
+  works.filter((work) => ids.includes(work.id) && !('year' in work)).map(({ title }) => title);
 const plural = (count: number, one: string, many: string) =>
   `${count} ${new Map([[1, one]]).get(count) ?? many}`;
 const witnessed = (witnesses: ReadonlyArray<Witness>) => {
@@ -166,37 +170,17 @@ const yearLines = (at: MoonYear) => [
   '',
 ];
 
-const SIDE_WORDS = {
-  claimed: ', with the claim',
-  computed: ', with the tables',
-  neither: ', with neither',
-};
-
-/** How an answer stands: its side, whether it is from the one who makes the claim, whose figure it hands on, and the words it is read on from. */
+/** How an answer of a difference stands, by the reply that gives it. */
 const sideOf = (difference: Difference, says: string): string =>
   claims
     .flatMap((claim) => (claim.replies ?? []).map((reply) => ({ claim: claim.id, reply })))
     .filter(({ reply }) => reply.to === difference.id && reply.says === says)
     .slice(0, 1)
     .map(({ claim, reply }) =>
-      [
-        Option.match(Option.fromUndefinedOr(reply.reports), {
-          onNone: () => 'Answered',
-          onSome: () => 'Handed on',
-        }),
-        SIDE_WORDS[reply.side],
-        ...difference.of
-          .filter((each) => each.claim === claim)
-          .slice(0, 1)
-          .map(() => ', by the one whose claim it is'),
-        listed(
-          ', the figure not the writer’s own but as he has it from “',
-          reply.reports ?? [],
-          '”, “',
-          '”',
-        ),
-        having(Option.fromUndefinedOr(reply.after), ({ text }) => `, read on from “${text}”`),
-      ].join(''),
+      standing(
+        reply,
+        difference.of.some((each) => each.claim === claim),
+      ),
     )
     .join('');
 
@@ -232,7 +216,7 @@ const page = [
   '',
   '## The speakers read, where the source has no mark of quotation',
   '',
-  'A quotation another writer prints is known by the marks of quotation in the source. These paragraphs keep none: who speaks in them is read from the words given here. The last column gives another printing of the same words, not known to be later than this one.',
+  'A quotation another writer prints is known by the marks of quotation in the source. These paragraphs keep none: who speaks in them is read from the words given here. The last column gives another printing of the same words, not known to be later than this one, nor than any other we hold, by the years of the works and by the issues that cite a work with no year. Where a work has no year the row says that which of the two is earlier is not known.',
   '',
   table(
     ['Paragraphs', 'Said by', 'Named in', 'By the words', 'The same words also printed in'],
@@ -241,7 +225,11 @@ const page = [
       each.by,
       each.names.ref,
       `“${each.names.text}”`,
-      having(Option.fromUndefinedOr(each.same), printedIn),
+      having(
+        Option.fromUndefinedOr(each.same),
+        (same) =>
+          `${printedIn(same)}${listed('. Which is earlier is not known: no year is printed in ', undated([each.work, same.work]), ' or in ', '')}`,
+      ),
     ]),
   ),
   '',
@@ -348,6 +336,12 @@ const page = [
     ...unanswering
       .filter(({ to }) => to === each.id)
       .map(({ claim, why }) => `- Read and set aside, \`${claim}\`: ${why}`),
+    ...awaiting
+      .filter(({ to }) => to === each.id)
+      .map(
+        ({ figures, holder, ref, why }) =>
+          `- Awaiting entry, ${figures.join(', ')} by ${holder} (${place(ref)}): ${why}`,
+      ),
     '',
   ]),
 ].join('\n');

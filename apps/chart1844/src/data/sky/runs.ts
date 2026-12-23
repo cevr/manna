@@ -2,7 +2,8 @@ import { Array as Arr, Option } from 'effect';
 
 import type { Sources } from '../../corpus.ts';
 import type { Work } from '../../schema.ts';
-import type { Quote, Reading } from './schema.ts';
+import { paragraphNamed, quotedIn } from '../../sources.ts';
+import type { Cites, Neighbour, Quote, Reading } from './schema.ts';
 import { unless } from '../lives/check.ts';
 import { witnessName } from './speakers.ts';
 
@@ -38,6 +39,9 @@ const runsAmong = (wanted: ReadonlySet<string>) => {
   };
 };
 
+/** The issue a paragraph of a paper stands in, or the paragraph's own reference in a book. */
+const issueOf = (ref: string) => ref.replace(/, page .*$/, '');
+
 /** The first run of words two texts have in common, or none. */
 const sharedRun = (left: ReadonlySet<string>, right: ReadonlyArray<string>) =>
   Option.toArray(Arr.findFirst(right, (run) => left.has(run)));
@@ -46,13 +50,16 @@ const sharedRun = (left: ReadonlySet<string>, right: ReadonlyArray<string>) =>
  * What is wrong between quotations that say the same twelve words in a row: two speakers of them, where no reading
  * names the other's paragraph as the `same` words; and an author said to speak for himself in words another pulled work,
  * not known to be later, already has. A reading whose words an earlier work has names one
- * paragraph there as the `same`, and that paragraph is held to have such a run too.
+ * paragraph there as the `same`, and that paragraph is held to have such a run too. The one named is not known to be
+ * later than the reading's own work, nor than another print of the words: by the years of the works, or, for a work with
+ * no year, by an issue we hold that cites it.
  */
 export const runProblems = (
   spoken: ReadonlyArray<readonly [string, Quote]>,
   readings: ReadonlyArray<Reading>,
   sources: Sources,
   works: ReadonlyArray<Work>,
+  citing: ReadonlyArray<Cites>,
 ): ReadonlyArray<string> => {
   const quotes = spoken.map(([id, quote]) => {
     const runs = runsOf(quote.text);
@@ -75,6 +82,12 @@ export const runProblems = (
   const yearOf = new Map(works.map((work) => [work.id, work.year]));
   const later = (other: string, own: string) =>
     (yearOf.get(other) ?? 0) > (yearOf.get(own) ?? Number.POSITIVE_INFINITY);
+  const before = (one: Neighbour, other: Neighbour) =>
+    later(other.work, one.work) ||
+    citing.some(
+      ({ by, work }) =>
+        work === one.work && by.work === other.work && issueOf(by.ref) === issueOf(other.ref),
+    );
   const joined = (one: Quote, other: Quote) =>
     readings.some(
       ({ refs, same, work }) =>
@@ -129,8 +142,28 @@ export const runProblems = (
       return unless(
         named || printed.length === 0,
         `${refs.join(', ')} read as ${reading.by}: the same words stand in ${printed.map(({ ref }) => ref).join(', ')}, and the reading names none of them`,
+      ).concat(
+        [same ?? []]
+          .flat()
+          .flatMap((one) => [
+            ...unless(
+              !later(one.work, work),
+              `${refs.join(', ')}: ${one.ref} is later than ${work}, and is named as the same words`,
+            ),
+            ...printed
+              .filter((each) => before(each, one))
+              .map((each) => `${refs.join(', ')}: ${one.ref} is named, and ${each.ref} is earlier`),
+          ]),
       );
     }),
+    ...citing.flatMap(({ by, text, work }) =>
+      unless(
+        Option.exists(paragraphNamed(sources.byWork.get(by.work) ?? [], by.ref), (paragraph) =>
+          quotedIn(paragraph.text, text),
+        ) && works.some((each) => each.id === work && !('year' in each)),
+        `${work}: has a year, or "${text}" is not in ${by.ref}`,
+      ),
+    ),
     ...readings.flatMap(({ refs, same, work }) => {
       if (!same) return [];
       const found = paragraphs

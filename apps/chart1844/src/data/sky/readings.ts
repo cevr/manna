@@ -1,5 +1,5 @@
 import { herald, review } from '../cite.ts';
-import type { Reading } from './schema.ts';
+import type { Cites, Reading } from './schema.ts';
 
 /** The writers of the paragraphs we quote whose words another prints with no mark of quotation the corpus keeps. */
 export const readings: ReadonlyArray<Reading> = [
@@ -152,5 +152,14 @@ export const readings: ReadonlyArray<Reading> = [
       ref: review('August 27,  1857', '129.7'),
       text: 'we take from the Advent Shield, published in January, 1845.',
     },
+  },
+];
+
+/** The works with no year of their own that an issue we hold cites, and so were in print before it. */
+export const citing: ReadonlyArray<Cites> = [
+  {
+    work: 'prex1',
+    by: { work: 'signs-1843-winter', ref: herald('December 20,  1843', '147.9') },
+    text: 'See Prophetic Expos., vol. i. p. 135.',
   },
 ];

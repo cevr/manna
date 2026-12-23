@@ -1,7 +1,15 @@
 import type { Sources } from '../../corpus.ts';
 import { plain } from '../../sources.ts';
 import { unless } from '../lives/check.ts';
-import type { Claim, Difference, Figure, Nameless, Neighbour, Unentered } from './schema.ts';
+import type {
+  Awaiting,
+  Claim,
+  Difference,
+  Figure,
+  Nameless,
+  Neighbour,
+  Unentered,
+} from './schema.ts';
 
 const MONTH =
   '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\b\\.?';
@@ -39,12 +47,16 @@ const figuresRead = (
   ];
 };
 
-/** One paragraph raised for a difference: the figures of the kind it holds that the words we quote from it there do not give, and whether we quote any. */
+/** One paragraph raised for a difference: the figures of the kind it holds that the words we quote from it there do not give, those of them a side of the difference gives (`sided`, by their number), and whether we quote any. */
 export type Raised = Neighbour & {
   readonly to: string;
   readonly quoted: boolean;
   readonly left: ReadonlyArray<string>;
+  readonly sided: ReadonlyArray<string>;
 };
+
+/** The years a text gives, bare of their era: 457 of "b. c. 457". */
+const yearsOf = (text: string): ReadonlyArray<string> => text.match(/\d{3,}/g) ?? [];
 
 /** Every paragraph the sources hold, and those beside a cited one that have no reference and are kept by their id, that could give a further figure for a difference. */
 export const raisedFor = (
@@ -67,6 +79,8 @@ export const raisedFor = (
         .flatMap((claim) => claim.quotes),
     ];
     const about = difference.about.map(folded);
+    const { claimed, computed, neither } = difference.sides;
+    const given = new Set([...claimed, ...computed, ...neither].flatMap(yearsOf));
     return paragraphs.flatMap(({ read, ref, work }) => {
       const figures = figuresRead(read, about, difference.figures);
       if (figures.length === 0) return [];
@@ -74,18 +88,25 @@ export const raisedFor = (
       const words = said.map((quote) => folded(quote.text)).join(' | ');
       const left = figures.filter((figure) => !words.includes(figure));
       if (left.length === 0) return [];
-      return [{ work, ref, to: difference.id, quoted: said.length > 0, left }];
+      const sided = [...new Set(left.flatMap(yearsOf))].filter((year) => given.has(year));
+      return [{ work, ref, to: difference.id, quoted: said.length > 0, left, sided }];
     });
   });
 };
 
+/** The words by which a reason owns that a figure is only not entered yet. */
+const WAITS = /\bnot yet entered\b|\bto be entered\b|\bawait|\bnot entered yet\b/i;
+
 /**
- * What is wrong with the paragraphs read for further figures: one raised and neither quoted for all its figures nor
- * listed with why it is not entered; one quoted, whose other figures the list does not name; and an entry nothing raises.
+ * What is wrong with the paragraphs read for further figures. Each figure a raised paragraph leaves is in one of three
+ * states: quoted, listed with why it is not entered, or awaiting entry. One quoted for some of its figures, or with one
+ * that waits, names the others in the list, and its reason names each year of them that a side of the difference gives. An entry
+ * of either list that nothing raises is wrong, and so is a figure set down as read and not entered that only waits.
  */
 export const figureProblems = (
   raised: ReadonlyArray<Raised>,
   unentered: ReadonlyArray<Unentered>,
+  awaiting: ReadonlyArray<Awaiting>,
 ): ReadonlyArray<string> => {
   const keyOf = (work: string, ref: string, to: string) => `${to}: ${work} ${ref}`;
   const listed = Map.groupBy(
@@ -94,22 +115,45 @@ export const figureProblems = (
     ),
     ({ key }) => key,
   );
+  const waiting = Map.groupBy(awaiting, ({ ref, to, work }) => keyOf(work, ref, to));
   const keys = new Set(raised.map(({ ref, to, work }) => keyOf(work, ref, to)));
   return [
-    ...raised.flatMap(({ left, quoted, ref, to, work }) => {
+    ...raised.flatMap(({ left, quoted, ref, sided, to, work }) => {
       const key = keyOf(work, ref, to);
+      const waits = (waiting.get(key) ?? []).flatMap(({ figures }) => figures);
+      const strays = waits
+        .filter((figure, index) => !left.includes(figure) || waits.indexOf(figure) !== index)
+        .map((figure) => `${key}: ${figure} awaits entry, and is not left there once`);
+      const rest = left.filter((figure) => !waits.includes(figure));
       const [entry, ...more] = listed.get(key) ?? [];
-      if (!entry) return [`${key} holds ${left.join(', ')}, neither entered nor set down as read`];
-      const besides = (entry.besides ?? []).join(', ');
+      if (rest.length === 0)
+        return [...strays, ...unless(!entry, `${key} awaits entry, and is set down as read`)];
+      if (!entry)
+        return [
+          ...strays,
+          `${key} holds ${rest.join(', ')}, neither entered nor awaiting entry nor set down as read`,
+        ];
+      const besides = entry.besides ?? [];
+      const partly = quoted || waits.length > 0;
       return [
+        ...strays,
         ...unless(more.length === 0, `${key} is listed twice`),
         ...unless(
-          besides === left.filter(() => quoted).join(', '),
-          `${key}: leaves ${left.join(', ')} beside the words quoted, and the list says "${besides}"`,
+          besides.join(', ') === rest.filter(() => partly).join(', '),
+          `${key}: leaves ${rest.join(', ')} beside the words quoted or awaiting entry, and the list says "${besides.join(', ')}"`,
         ),
+        ...sided
+          .filter((year) => besides.some((figure) => yearsOf(figure).includes(year)))
+          .filter((year) => !yearsOf(entry.why).includes(year))
+          .map(
+            (year) => `${key}: leaves ${year}, which a side gives, and its reason does not name it`,
+          ),
       ];
     }),
-    ...[...listed.keys()]
+    ...unentered
+      .filter(({ why }) => WAITS.test(why))
+      .map(({ ref, why }) => `${ref} is set down as read, and only awaits entry: ${why}`),
+    ...[...listed.keys(), ...waiting.keys()]
       .filter((key) => !keys.has(key))
       .map((key) => `${key} is listed, and nothing raises it`),
   ];

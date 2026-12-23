@@ -171,6 +171,11 @@ describe('the data', () => {
     expect(missing).toEqual([]);
   });
 
+  test('no two works share an id', () => {
+    const ids = works.map(({ id }) => id);
+    expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+  });
+
   law('every work and the KJV are committed with a URL and a retrieval date', (_, read) => {
     expect(read.manifest.map((entry) => entry.file).toSorted()).toEqual(
       [...works.map((work) => `corpus/${work.id}.txt`), 'kjv.txt'].toSorted(),

@@ -22,10 +22,11 @@ import {
 } from './check.ts';
 import { besideProblems, figureProblems, raisedFor } from './figures.ts';
 import { holderProblems } from './holders.ts';
+import { awaiting } from './awaiting.ts';
 import { missing, nameless } from './neighbours.ts';
 import { listed } from './pedersen.ts';
-import { printed } from './print.ts';
-import { readings } from './readings.ts';
+import { printed, standing } from './print.ts';
+import { citing, readings } from './readings.ts';
 import { replyProblems, unreadProblems } from './replies.ts';
 import { rules } from './rules.ts';
 import { runProblems } from './runs.ts';
@@ -51,6 +52,8 @@ import {
   years,
 } from './index.ts';
 import {
+  Awaiting,
+  Cites,
   Claim,
   type Day,
   Difference,
@@ -140,6 +143,8 @@ describe('the witness of the sky', () => {
       Schema.decodeExit(Schema.Array(Unanswering), strict)(unanswering),
       Schema.decodeExit(Schema.Array(Himself), strict)(himself),
       Schema.decodeExit(Schema.Array(Unentered), strict)(unentered),
+      Schema.decodeExit(Schema.Array(Awaiting), strict)(awaiting),
+      Schema.decodeExit(Schema.Array(Cites), strict)(citing),
       Schema.decodeExit(Schema.Array(Nameless), strict)(nameless),
       Schema.decodeExit(Schema.Array(Listed), strict)(listed),
       Schema.decodeExit(Schema.Array(Rule), strict)(rules),
@@ -187,8 +192,24 @@ describe('the witness of the sky', () => {
 
   test('twelve words in a row that two quotations or an earlier work share are one speaker’s, or a reading names where they are the same', () => {
     const { seen, count } = watchedSources();
-    expect(runProblems(spoken, readings, seen, works)).toEqual([]);
+    expect(runProblems(spoken, readings, seen, works, citing)).toEqual([]);
     expect(count()).toBe(paragraphsHeld);
+  });
+
+  test('the same words are not named in a print that cites the earlier one: Hawley’s of December 1843 answers Litch’s, so the earlier is Litch’s though it has no year', () => {
+    const held = new Set(['mwv1', 'prex1', 'signs-1843-winter']);
+    const { byWork, ...rest } = sources;
+    const seen = { ...rest, byWork: new Map([...byWork].filter(([work]) => held.has(work))) };
+    const extract = readings.filter(({ work }) => work === 'mwv1');
+    const said = spoken.filter(([, { work }]) => work === 'mwv1');
+    const same = { work: 'signs-1843-winter', ref: 'HST December 20,  1843, page 147.7' };
+    const named = extract.map((reading) => ({ ...reading, same }));
+    expect(runProblems(said, extract, seen, works, citing)).toEqual([]);
+    expect(
+      runProblems(said, named, seen, works, citing).filter((each) => each.includes('PREX1 139.2')),
+    ).toEqual([
+      'MWV1 244.1, MWV1 246.5, MWV1 247.1, MWV1 247.2, MWV1 248.2: HST December 20,  1843, page 147.7 is named, and PREX1 139.2 is earlier',
+    ]);
   });
 
   test('a text a paper printed once and three writers reprint is one witness with three reprints', () => {
@@ -409,10 +430,60 @@ describe('the witness of the sky', () => {
   test('every paragraph held that names what a difference asks and gives a figure of its kind is quoted for it, or set down as read with why it is not entered', () => {
     const { seen, count } = watchedSources();
     const unnamed = watched(nameless);
-    expect(figureProblems(raisedFor(claims, differences, seen, unnamed.seen), unentered)).toEqual(
-      [],
-    );
+    expect(
+      figureProblems(raisedFor(claims, differences, seen, unnamed.seen), unentered, awaiting),
+    ).toEqual([]);
     expect([count(), unnamed.count()]).toEqual([paragraphsHeld, nameless.length]);
+  });
+
+  test('a figure that awaits entry is a third state, neither quoted nor set down as read and not entered', () => {
+    const at = { work: 'sdp', ref: 'SDP 170.3', to: 'seventh-year-autumn-457-or-458' };
+    const raised = [{ ...at, quoted: false, left: ['457 b. c', '171'], sided: ['457'] }];
+    const waits = {
+      ...at,
+      figures: ['457 b. c'],
+      holder: 'Humphrey Prideaux',
+      why: 'Its reading is not agreed.',
+    };
+    const page = { ...at, to: [at.to], besides: ['171'], why: 'The figure left is a page number.' };
+    const key = `${at.to}: ${at.work} ${at.ref}`;
+    expect(figureProblems(raised, [page], [waits])).toEqual([]);
+    expect(figureProblems(raised, [], [waits])).toEqual([
+      `${key} holds 171, neither entered nor awaiting entry nor set down as read`,
+    ]);
+    expect(
+      figureProblems(raised, [{ ...page, besides: ['457 b. c', '171'] }], [waits]).length,
+    ).toBeGreaterThan(0);
+    expect(figureProblems(raised, [page], [{ ...waits, figures: ['457 b. c', '171'] }])).toEqual([
+      `${key} awaits entry, and is set down as read`,
+    ]);
+    expect(figureProblems([], [], [waits])).toEqual([`${key} is listed, and nothing raises it`]);
+    const filed = { ...at, to: [at.to], why: 'It gives 457 B. C., and is not yet entered.' };
+    expect(figureProblems(raised, [filed], [])).toEqual([
+      `${at.ref} is set down as read, and only awaits entry: ${filed.why}`,
+    ]);
+  });
+
+  test('a figure of his calculation, with no verb of telling and no name, still shows another holder', () => {
+    const his = claims
+      .filter(({ id }) => id === 'signs-ferguson-twenty-years')
+      .map((claim) => ({
+        ...claim,
+        replies: (claim.replies ?? []).map(({ says, side, to }) => ({ says, side, to })),
+      }));
+    expect(holderProblems(his, differences, sources, [])).toEqual([
+      'full-moon-of-33-friday-or-thursday: signs-ferguson-twenty-years HST December 5,  1843, page 133.19: "His calculation" may give the figure to another, and it neither reports him nor is said to speak for himself',
+    ]);
+  });
+
+  test('Everts is shown handing on the 445 of the preacher he writes against, in his own words', () => {
+    const told = claims
+      .filter(({ id }) => id === 'everts-preacher-445')
+      .flatMap(({ replies = [] }) => replies)
+      .map((reply) => standing(reply, false));
+    expect(told).toEqual([
+      'Handed on, with the tables, the figure not the writer’s own but as he has it from “a preacher”, and he writes against it: “The strong delusion is going through Maine, N. H., Mass. and part of Conn., like fire in stubble, as one of its advocates told me;”, read on from “Let us examine this new doctrine in part, as far as I learned from a preacher of it.”',
+    ]);
   });
 
   test('the paragraph before and the one after each paragraph cited are held, or kept by their id where they have no reference', () => {

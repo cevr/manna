@@ -12,6 +12,7 @@ import {
   FERGUSON_IN_LITCH,
   FITCH,
   HALES,
+  HASKELL,
   HAWLEY,
   HERALD_1850,
   JONES,
@@ -148,7 +149,12 @@ export const differences: ReadonlyArray<Difference> = [
     question: 'In which year B.C. did the seventh year of Artaxerxes begin, by the Jewish year?',
     about: ['seventh year', '7th year of Artaxerxes', 'begins this year', 'seventh of Artaxerxes'],
     figures: ['year B.C.'],
-    sides: { claimed: ['autumn of B. C. 457'], computed: ['458', '457-8'], neither: ['453'] },
+    sides: {
+      claimed: ['autumn of B. C. 457'],
+      computed: ['458', '457-8'],
+      neither: ['453', '459', 'was 457 B. C.'],
+    },
+    reckoned: ['begins', 'began', 'commence', '457-8', '458-7', '7th month of the Jewish year'],
     of: [
       {
         claim: 'snow-autumn-457',
@@ -201,6 +207,13 @@ export const differences: ReadonlyArray<Difference> = [
         LOUGHBOROUGH,
         'He placed the decree of Artaxerxes in B.C. 453, as the seventh year of Artaxerxes Longimanus.',
       ),
+      cite(
+        'herald-1844-autumn',
+        'HST January 15,  1845, page 178.10',
+        'F. G. Brown',
+        'Browne in his “Ordo Saculorum” takes the ground that the seventh of Artaxerxes, fell in the year B. C. 459:',
+      ),
+      cite('sdp', 'SDP 170.3', HASKELL, 'whose seventh year was 457 B. C.'),
       cite(
         'herald-1844-spring',
         'HST April 3,  1844, page 68.24',
@@ -967,6 +980,12 @@ export const differences: ReadonlyArray<Difference> = [
         'LUJ 196.1',
         SMITH,
         'Ezra did not arrive at Jerusalem till the fifth month of the seventh year of Artaxerxes (B.C.457).',
+      ),
+      cite(
+        'dar',
+        'DAR 207.3',
+        SMITH,
+        'it is not probable could be earlier than the seventh month (autumn) of 457, as he did not arrive at Jerusalem till the fifth month of that year.',
       ),
       cite(
         'jubilee-standard',
