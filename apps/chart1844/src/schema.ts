@@ -312,12 +312,17 @@ export type OtherReading = typeof OtherReading.Type;
  * What a pioneer says of where an event stands to another, in one passage: its quotations are of one paragraph, or of
  * paragraphs that adjoin. `reading` names the words in them that give the order, and only `order not stated` has none.
  * `alsoRead` is given where the words can be read two ways: the bearing then stands on both sides, and neither is preferred.
+ *
+ * `note` is what they say and no more: who says it is `by`, whose words he speaks of is `onWordsOf`, and the quoted work he
+ * is told as saying it in is `inWork`. The page prints all three from here, so a note names no one.
  */
 export const Bearing = Schema.Struct({
   relation: Relation,
   event: Schema.String,
   by: Schema.String,
-  note: Schema.String,
+  note: Words,
+  onWordsOf: Schema.optionalKey(Words),
+  inWork: Schema.optionalKey(Words),
   quotes: Schema.Array(Quote),
   reading: Schema.optionalKey(Reading),
   alsoRead: Schema.optionalKey(OtherReading),
@@ -360,13 +365,17 @@ export type Place = typeof Place.Type;
 export const DifferenceSide = Schema.Struct({ relation: Relation, quote: Quote });
 export type DifferenceSide = typeof DifferenceSide.Type;
 
+/** What one writer has of a difference: who he is, and a note that names no one, as a bearing's does. */
+export const Telling = Schema.Struct({ by: Words, note: Words });
+export type Telling = typeof Telling.Type;
+
 /**
  * Another event the pioneers place differently against this one, or one pioneer in two places. Each side names its
- * relation and its quotation, and stands as a bearing of one of the two events; the note says what each has.
+ * relation and its quotation, and stands as a bearing of one of the two events; `says` tells what each writer has, once.
  */
 export const Difference = Schema.Struct({
   event: Schema.String,
-  note: Schema.String.check(Schema.isNonEmpty()),
+  says: Schema.Array(Telling).check(Schema.isMinLength(1)),
   sides: Schema.Array(DifferenceSide).check(Schema.isMinLength(2)),
 });
 export type Difference = typeof Difference.Type;

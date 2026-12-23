@@ -25,7 +25,7 @@ import { Array as Arr, Option } from 'effect';
 import { chartElements } from '../src/data/charts/index.ts';
 import { layout } from '../src/page/layout.ts';
 import { quotesFrom } from '../src/records/body.ts';
-import { differencesOf } from '../src/records/procession.ts';
+import { differencesOf, writerSaid } from '../src/records/procession.ts';
 import { tour } from '../src/records/tour.ts';
 import { entries, entryById, type Cited } from '../src/records/whole.ts';
 import { entries as drawnEntries } from '../src/page/records.ts';
@@ -2720,6 +2720,30 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     await page.close();
   });
 
+  test.each(toCome.filter((event) => event.bearings.length > 0))(
+    'every note of $id stands under who says it, and nowhere else',
+    async (event) => {
+      const page = await context.newPage();
+      page.setDefaultTimeout(4500);
+      await page.goto(at(`view=scroll&at=${event.id}&depth=argument`));
+      await page.locator('.reader .bearings').waitFor();
+      const shown = await page.locator('.reader .bearings .note').evaluateAll((notes) =>
+        notes.map((note) => {
+          const over = note.previousElementSibling;
+          return [over?.className, over?.textContent, note.textContent];
+        }),
+      );
+      expect(shown).toEqual([
+        ...event.bearings.map((bearing) => ['by', writerSaid(bearing), bearing.note]),
+        ...differencesOf(event.id).flatMap(({ says }) =>
+          says.map((telling) => ['by', telling.by, telling.note]),
+        ),
+      ]);
+      expect(await page.locator('.reader .bearings .by').count()).toBe(shown.length);
+      await page.close();
+    },
+  );
+
   test('one side of a difference names the other, and each is fetched when it is opened, and once', async () => {
     const [one, other] = Option.getOrThrow(
       Option.fromUndefinedOr(
@@ -2735,7 +2759,8 @@ describe.each(WIDTHS)('the words of a record at $width wide', (size) => {
     await bearings.waitFor();
     expect(asked).toEqual([`event-${one}`]);
     expect(await bearings.textContent()).toContain(Option.getOrThrow(entryById(other)).title);
-    expect(await bearings.textContent()).toContain(differencesOf(one)[0]?.note ?? '-');
+    const [telling] = differencesOf(one)[0]?.says ?? [];
+    expect(await bearings.textContent()).toContain(`${telling?.by ?? '-'}${telling?.note ?? '-'}`);
     await page.locator('.reader .close').tap();
     await fromIndex(page, other, 'tap');
     await page.locator('.reader .line').waitFor();

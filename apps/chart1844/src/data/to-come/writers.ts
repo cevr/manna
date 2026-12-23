@@ -1,4 +1,7 @@
-import type { Difference, Quote, ToComeEvent, Work } from '../../schema.ts';
+import { Option } from 'effect';
+
+import type { Bearing, Difference, ToComeEvent, Work } from '../../schema.ts';
+import { unsaidNames } from '../lives/said.ts';
 
 /** A person's name as printed, in its words: given names or initials, then the family name. */
 interface Name {
@@ -55,133 +58,89 @@ export const namesReader = (writers: ReadonlyArray<string>) => {
 };
 type NamesReader = ReturnType<typeof namesReader>;
 
-const isWriter = (name: string, by: string) => {
-  if (isPerson(by)) return isNameOf(name, by);
-  return name === by;
-};
+/** The words two events are told in: their titles, their Scriptures, and what is quoted for them and for their bearings. */
+const heardOf = (events: ReadonlyArray<ToComeEvent>): string =>
+  events
+    .flatMap(({ title, scriptures, quotes, bearings }) => [
+      title,
+      ...scriptures.flatMap((verse) => [verse.ref, verse.text]),
+      ...[...quotes, ...bearings.flatMap((bearing) => bearing.quotes)].map((quote) => quote.text),
+    ])
+    .join(' \n ');
 
-const SIGNATURE = /\bsigned “[^”]*”/g;
-const WORDS_OF = /\bon ([^:,“”]+)’s words\b/g;
+/** The names a note gives: anyone the data knows, and any capitalised word its two events are not told in. */
+const namesIn = (note: string, heard: string, read: NamesReader): ReadonlyArray<string> => [
+  ...new Set([...read(note), ...unsaidNames(note, heard)]),
+];
 
-/**
- * A note without the names it may give beside its writers. A signature given whole is its own law's. In “on
- * Ellen White’s words” the writer tells of another's, who is then the one the quoted work's title names.
- */
-const ownWords = (note: string, titles: ReadonlyArray<string>, read: NamesReader): string => {
-  const toldOf = titles.flatMap(read);
-  return note.replaceAll(SIGNATURE, '').replaceAll(WORDS_OF, (whole, name: string) => {
-    if (toldOf.some((told) => isNameOf(name, told))) return '';
-    return whole;
-  });
-};
-
-/** The names a note gives that are no writer's of its quotations. */
-const strangersIn = (
-  note: string,
-  writers: ReadonlyArray<string>,
-  titles: ReadonlyArray<string>,
-  read: NamesReader,
-): ReadonlyArray<string> =>
-  read(ownWords(note, titles, read)).filter((name) => !writers.some((by) => isWriter(name, by)));
-
-/** A note up to its first colon, with a second “Name:” straight after it. */
-const HEADING = /^(?:[^:]|:(?=\d))*:(?:\s+(?:\p{Lu}\p{L}*\.?(?: |(?=:)))+(?=:))?/u;
-const CAPITALISED = /\p{Lu}\p{L}*\.?(?: \p{Lu}\p{L}*\.?)*/gu;
-/** What a heading may capitalise that is no person's name: a thing with its article (“the Review”), a chapter (“Revelation 18”), God. */
-const NO_PERSON = /\bthe \p{Lu}\p{L}+|\p{Lu}\p{L}+ \d+|\bGod\b/gu;
-
-/** The capitalised names in a note's heading that are no writer's of its quotations and no part of a quoted work's title. */
-const headingStrangers = (
-  note: string,
-  writers: ReadonlyArray<string>,
-  titles: ReadonlyArray<string>,
+/** What is wrong with whose words a bearing's writer is told as speaking of, and with the work he is told as saying it in. */
+const fieldProblems = (
+  { by, quotes, onWordsOf, inWork }: Bearing,
+  titleOf: ReadonlyMap<string, string>,
   read: NamesReader,
 ): ReadonlyArray<string> => {
-  const [heading = ''] = HEADING.exec(ownWords(note, titles, read)) ?? [];
-  return (heading.replaceAll(NO_PERSON, '').match(CAPITALISED) ?? []).filter(
-    (name) =>
-      !writers.some((by) => isWriter(name, by)) && !titles.some((title) => title.includes(name)),
-  );
+  const titles = quotes.flatMap((quote) => titleOf.get(quote.work) ?? []);
+  const told = titles.flatMap(read);
+  return [
+    ...Option.toArray(Option.fromUndefinedOr(onWordsOf))
+      .filter((person) => person === by || !told.some((name) => isNameOf(name, person)))
+      .map((person) => `no work it quotes names ${person} in its title`),
+    ...Option.toArray(Option.fromUndefinedOr(inWork))
+      .filter(
+        (work) =>
+          read(work).length > 0 ||
+          !titles.some((title) => title.includes(work.replace(/^the /, ''))),
+      )
+      .map((work) => `it quotes no work called ${work}`),
+  ];
 };
 
-const OPENING = /^(?:\p{Lu}\p{L}*\.?(?: |(?=[:,]|$)))+/u;
-/** An opening that gives what follows to someone: “Name:”, “Name, in …”, “Name has …”. */
-const NAMED_FIRST = /^(?:\p{Lu}\p{L}*\.?(?: |(?=[:,])))+(?::|, (?:in|on|of) |has )/u;
-const GOES_ON = /^(?:[:,] |)(?!and\b)[\p{Ll}“]|^: /u;
+const tellingProblems = (
+  { says, sides }: Difference,
+  heard: string,
+  read: NamesReader,
+): ReadonlyArray<string> => {
+  const writers = says.map((telling) => telling.by);
+  const sided = sides.map((side) => side.quote.by);
+  return [
+    ...says.flatMap(({ by, note }) => {
+      if (!sided.includes(by)) return [`${by} is on no side`];
+      return namesIn(note, heard, read).map((name) => `the note of ${by} names ${name}`);
+    }),
+    ...writers.filter((by, at) => writers.indexOf(by) !== at).map((by) => `${by} is told twice`),
+    ...[...new Set(sided)]
+      .filter((by) => !writers.includes(by))
+      .map((by) => `${by} is on a side and not told`),
+  ];
+};
 
 /**
- * How a note opens where it opens with no writer of its quotations: whoever is named there, known to the data or not.
- * It may open with the title of a work it quotes, and nobody is joined to the writer it opens with.
+ * What is wrong with who the bearings and differences are told as by. A note names no one: its writer is `by`, and
+ * another he speaks of is `onWordsOf`. Each writer on a side of a difference has one note there, and no one else has.
+ * `among` is where the words of a pair of events are read.
  */
-const openingProblems = (
-  note: string,
-  writers: ReadonlyArray<string>,
-  titles: ReadonlyArray<string>,
-): ReadonlyArray<string> => {
-  const [opening = ''] = OPENING.exec(note) ?? [];
-  const name = opening.trim();
-  const isTitle = titles.some((title) =>
-    `${title} `.replace(/^The /, '').startsWith(`${name.replace(/^The /, '')} `),
-  );
-  if (
-    (isTitle || writers.some((by) => isWriter(name, by))) &&
-    GOES_ON.test(note.slice(opening.length))
-  )
-    return [];
-  return [`it opens “${note.slice(0, 40)}”`];
-};
-
-/** The names in the notes of bearings and differences that are not the bearing's writer or the writer of a quotation it cites, and the notes that open with no such writer; a difference's note may name no one. */
-export const strangerProblems = (
+export const writerProblems = (
   events: ReadonlyArray<ToComeEvent>,
   works: ReadonlyArray<Work>,
   read: NamesReader,
+  among: ReadonlyArray<ToComeEvent> = events,
 ): ReadonlyArray<string> => {
   const titleOf = new Map(works.map((work) => [work.id, work.title]));
-  const titlesOf = (quotes: ReadonlyArray<Quote>) =>
-    quotes.flatMap((quote) => titleOf.get(quote.work) ?? []);
+  const heardWith = (event: ToComeEvent, other: string) =>
+    heardOf(among.filter((each) => each.id === event.id || each.id === other));
   return events.flatMap((event) => [
-    ...event.bearings.flatMap(({ by, note, quotes, event: other }) => {
-      const writers = [by, ...quotes.map((quote) => quote.by)];
-      const titles = titlesOf(quotes);
-      return [
-        ...openingProblems(note, writers, titles),
-        ...headingStrangers(note, writers, titles, read).map((name) => `its heading names ${name}`),
-        ...strangersIn(note, writers, titles, read).map((name) => `${name} wrote none of it`),
-      ].map((problem) => `${event.id}, ${other}, ${by}: ${problem}`);
-    }),
-    ...(event.differs ?? []).flatMap(({ note, sides, event: other }) => {
-      const writers = sides.map((side) => side.quote.by);
-      const titles = titlesOf(sides.map((side) => side.quote));
-      const opens = openingProblems(note, writers, titles).filter(
-        () => read(note).length > 0 || NAMED_FIRST.test(note),
-      );
-      return [
-        ...opens,
-        ...headingStrangers(note, writers, titles, read).map((name) => `its heading names ${name}`),
-        ...strangersIn(note, writers, titles, read).map((name) => `${name} is on no side`),
-      ].map((problem) => `${event.id}, ${other}: ${problem}`);
-    }),
-  ]);
-};
-
-const unnamedIn = ({ note, sides }: Difference, read: NamesReader): ReadonlyArray<string> => {
-  const named = read(note);
-  if (named.length === 0) return [];
-  return [...new Set(sides.map((side) => side.quote.by))].filter(
-    (by) => !named.some((name) => isWriter(name, by)),
-  );
-};
-
-/** The writers on a side of a difference that its note leaves out while it names others. */
-export const unnamedProblems = (
-  events: ReadonlyArray<ToComeEvent>,
-  read: NamesReader,
-): ReadonlyArray<string> =>
-  events.flatMap((event) =>
-    (event.differs ?? []).flatMap((difference) =>
-      unnamedIn(difference, read).map(
-        (by) => `${event.id}, ${difference.event}: ${by} is on a side and not in the note`,
+    ...event.bearings.flatMap((bearing) =>
+      [
+        ...namesIn(bearing.note, heardWith(event, bearing.event), read).map(
+          (name) => `the note names ${name}`,
+        ),
+        ...fieldProblems(bearing, titleOf, read),
+      ].map((problem) => `${event.id}, ${bearing.event}, ${bearing.by}: ${problem}`),
+    ),
+    ...(event.differs ?? []).flatMap((difference) =>
+      tellingProblems(difference, heardWith(event, difference.event), read).map(
+        (problem) => `${event.id}, ${difference.event}: ${problem}`,
       ),
     ),
-  );
+  ]);
+};

@@ -1,4 +1,4 @@
-import type { Work } from '../schema.ts';
+import type { Quote, Work } from '../schema.ts';
 import type { Signed } from './to-come/signed.ts';
 import { isNameOf, isPerson } from './to-come/writers.ts';
 
@@ -48,6 +48,28 @@ export const namedIn = (author: string): ReadonlyArray<string> =>
   author
     .split(/, with |, | and (?=\p{Lu}\p{L}*\.? (?:\p{Lu}|and))/u)
     .filter((part) => !OFFICE.test(part) && !/^vol\. \d+$/.test(part));
+
+const initialsOf = (name: string) => name.replaceAll(/(\p{Lu})\p{L}+/gu, '$1.');
+
+/**
+ * The quotations given to someone who did not write them: one the author's line of their work does not name, nor, where that
+ * line names no person, its basis, by his name or his initials.
+ */
+export const bylineProblems = (
+  quotes: ReadonlyArray<Quote>,
+  works: ReadonlyArray<Work>,
+): ReadonlyArray<string> => {
+  const workOf = new Map(works.map((work) => [work.id, work]));
+  return quotes.flatMap(({ work: id, ref, by }) => {
+    const work = workOf.get(id);
+    if (!work) return [`${ref}: no work ${id}`];
+    const named = namedIn(work.author);
+    const isShown =
+      !named.some(isPerson) && [by, initialsOf(by)].some((name) => work.yearBasis.includes(name));
+    if (named.includes(by) || isShown) return [];
+    return [`${ref} is of ${work.author}, not ${by}`];
+  });
+};
 
 const lettersOf = (text: string) => text.toLowerCase().match(/\p{L}+/gu) ?? [];
 

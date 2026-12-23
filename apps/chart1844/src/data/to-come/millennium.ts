@@ -33,7 +33,7 @@ export const satanBound: ToComeEvent = {
       relation: 'after',
       event: 'earth-desolate',
       by: EGW,
-      note: 'Ellen White: he is bound in this sense, that none remain on whom he can exercise his power.',
+      note: 'He is bound in this sense, that none remain on whom he can exercise his power.',
       quotes: [
         cite(
           'gc88',
@@ -114,7 +114,7 @@ export const millennialJudgment: ToComeEvent = {
       relation: 'after',
       event: 'first-resurrection',
       by: ANDREWS,
-      note: 'Andrews: the saints judge only after they are changed to immortality.',
+      note: 'The saints judge only after they are changed to immortality.',
       quotes: [
         cite(
           'jeo',
@@ -139,7 +139,7 @@ export const millennialJudgment: ToComeEvent = {
       relation: 'after',
       event: 'investigative-judgment',
       by: ANDREWS,
-      note: 'Andrews: the righteous pass the judgment before they judge the wicked.',
+      note: 'The righteous pass the judgment before they judge the wicked.',
       quotes: [
         cite(
           'jeo',
@@ -158,7 +158,7 @@ export const millennialJudgment: ToComeEvent = {
       relation: 'during',
       event: 'earth-desolate',
       by: SMITH,
-      note: 'Smith: the saints are with Christ in heaven during the thousand years while the earth lies desolate.',
+      note: 'The saints are with Christ in heaven during the thousand years while the earth lies desolate.',
       quotes: [
         cite(
           'dar',
@@ -177,7 +177,7 @@ export const millennialJudgment: ToComeEvent = {
       relation: 'at the same time',
       event: 'satan-bound',
       by: SMITH,
-      note: 'Smith: while Satan passes his thousand years bound upon the desolate earth, the saints accomplish that work of judgment.',
+      note: 'While Satan passes his thousand years bound upon the desolate earth, the saints accomplish that work of judgment.',
       quotes: [
         cite(
           'sttd',
@@ -264,7 +264,7 @@ export const secondResurrection: ToComeEvent = {
       relation: 'after',
       event: 'millennial-judgment',
       by: EGW,
-      note: 'Ellen White: at the close of the thousand years the wicked are raised for the execution of “the judgment written.”',
+      note: 'At the close of the thousand years the wicked are raised for the execution of “the judgment written.”',
       quotes: [
         cite(
           'gc88',
@@ -289,7 +289,7 @@ export const secondResurrection: ToComeEvent = {
       relation: 'at the same time',
       event: 'holy-city-descends',
       by: EGW,
-      note: 'Ellen White: as he descends, he bids the wicked dead arise.',
+      note: 'As he descends, he bids the wicked dead arise.',
       quotes: [
         cite(
           'gc88',
@@ -308,7 +308,7 @@ export const secondResurrection: ToComeEvent = {
       relation: 'after',
       event: 'satan-bound',
       by: EGW,
-      note: 'Ellen White: Satan was deprived of his power; but as the wicked dead are raised his hopes revive.',
+      note: 'Satan was deprived of his power; but as the wicked dead are raised his hopes revive.',
       quotes: [
         cite(
           'gc88',
@@ -405,7 +405,7 @@ export const holyCityDescends: ToComeEvent = {
       relation: 'after',
       event: 'millennial-judgment',
       by: SMITH,
-      note: 'Smith: the work of judgment accomplished, the thousand years expire; the holy city has then come down out of Heaven.',
+      note: 'The work of judgment accomplished, the thousand years expire; the holy city has then come down out of Heaven.',
       quotes: [
         cite(
           'sttd',
@@ -425,7 +425,7 @@ export const holyCityDescends: ToComeEvent = {
       relation: 'after',
       event: 'satan-bound',
       by: SMITH,
-      note: 'Smith: Satan passes his thousand years bound; the holy city has come down when they expire.',
+      note: 'Satan passes his thousand years bound; the holy city has come down when they expire.',
       quotes: [
         cite(
           'sttd',
@@ -522,7 +522,7 @@ export const lastAssault: ToComeEvent = {
       relation: 'after',
       event: 'second-resurrection',
       by: EGW,
-      note: 'Ellen White: as the wicked dead are raised, Satan’s hopes revive.',
+      note: 'As the wicked dead are raised, Satan’s hopes revive.',
       quotes: [
         cite(
           'gc88',
@@ -541,7 +541,7 @@ export const lastAssault: ToComeEvent = {
       relation: 'after',
       event: 'holy-city-descends',
       by: SMITH,
-      note: 'Smith: the city comes down, and the wicked dead come up against it.',
+      note: 'The city comes down, and the wicked dead come up against it.',
       quotes: [
         cite(
           'dar',
@@ -615,7 +615,7 @@ export const greatWhiteThrone: ToComeEvent = {
       relation: 'after',
       event: 'last-assault',
       by: SMITH,
-      note: 'Smith: the wicked dead come up against the city, and there receive their judgment.',
+      note: 'The wicked dead come up against the city, and there receive their judgment.',
       quotes: [
         cite(
           'dar',
@@ -686,7 +686,7 @@ export const fireDestroysWicked: ToComeEvent = {
       relation: 'after',
       event: 'great-white-throne',
       by: SMITH,
-      note: 'Smith: they receive their judgment, and purifying fires destroy them.',
+      note: 'They receive their judgment, and purifying fires destroy them.',
       quotes: [
         cite(
           'dar',
@@ -762,7 +762,7 @@ export const earthMadeNew: ToComeEvent = {
       relation: 'after',
       event: 'fire-destroys-wicked',
       by: EGW,
-      note: 'Ellen White: the fire that consumes the wicked purifies the earth.',
+      note: 'The fire that consumes the wicked purifies the earth.',
       quotes: [
         cite('gc88', 'GC88 673.4', EGW, 'The fire that consumes the wicked purifies the earth.'),
         cite('gc88', 'GC88 673.4', EGW, 'Every trace of the curse is swept away.'),

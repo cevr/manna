@@ -1,6 +1,15 @@
 import { Schema } from 'effect';
 
-import { Bearing, ChartId, ElementNote, Finding, Quote, Scripture, Standing } from '../schema.ts';
+import {
+  ChartId,
+  ElementNote,
+  Finding,
+  Quote,
+  Relation,
+  Scripture,
+  Standing,
+  Telling,
+} from '../schema.ts';
 
 /** A quotation as the page sets it: its words, who said them and where, and the year its work was printed. */
 export const Said = Schema.Struct({ ...Quote.fields, year: Schema.optionalKey(Schema.Int) });
@@ -70,12 +79,19 @@ export const Body = Schema.Struct({
     }),
   ),
   notes: Schema.Array(ElementNote),
-  /** Each with its relation as the reader tells it: both, where its words can be read two ways. */
+  /** Each with its relation as the reader tells it, both where its words can be read two ways, and with who says it. */
   bearings: Schema.Array(
-    Schema.Struct({ ...Bearing.fields, said: Schema.String, quotes: Schema.Array(Said) }),
+    Schema.Struct({
+      relation: Relation,
+      event: Schema.String,
+      note: Schema.String,
+      said: Schema.String,
+      writer: Schema.String,
+      quotes: Schema.Array(Said),
+    }),
   ),
   /** What the pioneers place differently against it, each with the other event's title. */
-  differences: Schema.Array(Schema.Struct({ title: Schema.String, note: Schema.String })),
+  differences: Schema.Array(Schema.Struct({ title: Schema.String, says: Schema.Array(Telling) })),
   findings: Schema.Array(
     Schema.Struct({
       ...Finding.fields,

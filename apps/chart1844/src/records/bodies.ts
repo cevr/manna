@@ -17,7 +17,7 @@ import {
 } from './body.ts';
 import { wordsFileOf } from './drawn-types.ts';
 import { LAND, MAP, onMap } from './land.ts';
-import { differencesOf, relationSaid } from './procession.ts';
+import { differencesOf, relationSaid, writerSaid } from './procession.ts';
 import { answer, epilogue, tour, type Block as TourBlock } from './tour.ts';
 import { elementsOf, entries, reckoningsOf, workOf, type Entry } from './whole.ts';
 
@@ -74,8 +74,11 @@ export const bodyOf = (entry: Entry): Body => ({
   })),
   notes: entry.notes,
   bearings: entry.bearings.map((bearing) => ({
-    ...bearing,
+    relation: bearing.relation,
+    event: bearing.event,
+    note: bearing.note,
     said: relationSaid(bearing),
+    writer: writerSaid(bearing),
     quotes: bearing.quotes.map(saidOf),
   })),
   differences: differencesOf(entry.id),

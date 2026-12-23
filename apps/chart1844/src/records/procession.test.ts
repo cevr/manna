@@ -8,7 +8,7 @@ import { boxName, KNOTS, STRANDS } from './braid-names.ts';
 import { filesOf } from './bodies.ts';
 import { MAP } from './land.ts';
 import { PlacesFile } from './body.ts';
-import { differencesOf, questionsAt, relationSaid } from './procession.ts';
+import { differencesOf, questionsAt, relationSaid, writerSaid } from './procession.ts';
 
 const { differ } = openingOrder(toCome);
 const titleOf = (id: string) => toCome.find((event) => event.id === id)?.title ?? id;
@@ -23,6 +23,24 @@ describe('the procession of the events to come', () => {
     ).toEqual([]);
   });
 
+  test('a bearing is told as by its writer alone, but for a work, a signature or another’s words he speaks of', () => {
+    const told = toCome.flatMap((event) =>
+      event.bearings
+        .filter((bearing) => writerSaid(bearing) !== bearing.by)
+        .map((bearing) => `${event.id}, ${bearing.event}: ${writerSaid(bearing)}`),
+    );
+    expect(told).toEqual([
+      'sealing, close-of-probation: J. H. Waggoner, in The Atonement',
+      'sealing, close-of-probation: Ellen G. White, in Early Writings',
+      'sealing, close-of-probation: James White, in the Review, signed “J. W.”',
+      'sealing, investigative-judgment: Uriah Smith, on the words of Ellen G. White',
+      'sealing, loud-cry: James White, in the Review',
+      'sealing, loud-cry: The General Conference Committee, signed “John Byington, James White, for J. N. Loughborough, Geo. W. Amadon”',
+      'satan-personates-christ, close-of-probation: Ellen G. White, in The Great Controversy',
+      'death-decree, seven-last-plagues: Ellen G. White, in Early Writings',
+    ]);
+  });
+
   test('the sealing and the close of probation, which one writer gives two ways, each open on the difference', () => {
     expect(differ('sealing', 'close-of-probation')).toBe(true);
     for (const [id, other] of [
@@ -31,7 +49,8 @@ describe('the procession of the events to come', () => {
     ] as const) {
       const shown = differencesOf(id).filter((each) => each.title === titleOf(other));
       expect(shown).toHaveLength(1);
-      expect(shown[0]?.note).toContain('Ellen White has it both ways');
+      const both = shown[0]?.says.filter(({ note }) => note.includes('both ways'));
+      expect(both?.map((telling) => telling.by)).toEqual(['Ellen G. White', 'J. H. Waggoner']);
     }
   });
 

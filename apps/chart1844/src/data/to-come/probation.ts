@@ -62,7 +62,7 @@ export const investigativeJudgment: ToComeEvent = {
       relation: 'before',
       event: 'michael-stands-up',
       by: ANDREWS,
-      note: 'Andrews: when the people of God have passed the investigative judgment, they are prepared for the standing up of Michael.',
+      note: 'When the people of God have passed the investigative judgment, they are prepared for the standing up of Michael.',
       quotes: [
         cite(
           'jeo',
@@ -87,7 +87,7 @@ export const investigativeJudgment: ToComeEvent = {
       relation: 'before',
       event: 'second-advent',
       by: EGW,
-      note: 'Ellen White: the judgment and the blotting out of sins are finished before the Lord comes.',
+      note: 'The judgment and the blotting out of sins are finished before the Lord comes.',
       quotes: [
         cite(
           'gc88',
@@ -106,7 +106,7 @@ export const investigativeJudgment: ToComeEvent = {
       relation: 'before',
       event: 'millennial-judgment',
       by: ANDREWS,
-      note: 'Andrews: the righteous pass the judgment before they sit in judgment on the wicked.',
+      note: 'The righteous pass the judgment before they sit in judgment on the wicked.',
       quotes: [
         cite(
           'jeo',
@@ -125,7 +125,7 @@ export const investigativeJudgment: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: HASKELL,
-      note: 'Haskell: the judgment continues until the sealing angel reports his work accomplished; then probation is closed.',
+      note: 'The judgment continues until the sealing angel reports his work accomplished; then probation is closed.',
       quotes: [
         cite(
           'ssp',
@@ -145,7 +145,7 @@ export const investigativeJudgment: ToComeEvent = {
       relation: 'order not stated',
       event: 'shaking',
       by: EGW,
-      note: 'Ellen White: we are now living in the great day of atonement. She does not name the shaking here, and no one passage was found that sets the two in order.',
+      note: 'We are now living in the great day of atonement. The shaking is not named here, and no one passage was found that sets the two in order.',
       quotes: [cite('gc88', 'GC88 490.1', EGW, 'We are now living in the great day of atonement.')],
     },
   ],
@@ -273,7 +273,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: when the third angel’s message closes, the loyal have received the seal.',
+      note: 'When the third angel’s message closes, the loyal have received the seal.',
       quotes: [
         cite(
           'gc88',
@@ -298,7 +298,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: the living righteous will receive the seal of God prior to the close of probation.',
+      note: 'The living righteous will receive the seal of God prior to the close of probation.',
       quotes: [
         cite(
           'sm-1',
@@ -317,7 +317,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: the saints were numbered and sealed; then she saw Jesus throw down the censer.',
+      note: 'The saints were numbered and sealed; then she saw Jesus throw down the censer.',
       quotes: [
         cite(
           'ew',
@@ -336,7 +336,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: HASKELL,
-      note: 'Haskell: his mediatorial work is over, and those who have been sealed must now stand wholly by faith.',
+      note: 'His mediatorial work is over, and those who have been sealed must now stand wholly by faith.',
       quotes: [
         cite(
           'sdp',
@@ -361,7 +361,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: HASKELL,
-      note: 'Haskell: the sealing angel returns with the words that his work has been accomplished; then Christ rises from the judgment throne, and probation is closed.',
+      note: 'The sealing angel returns with the words that his work has been accomplished; then Christ rises from the judgment throne, and probation is closed.',
       quotes: [
         cite(
           'ssp',
@@ -378,7 +378,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: HASKELL,
-      note: 'Haskell, on the censer: when the angel returns to heaven with the message that all are sealed, Christ casts the censer to the earth.',
+      note: 'On the censer: when the angel returns to heaven with the message that all are sealed, Christ casts the censer to the earth.',
       quotes: [
         cite(
           'ssp',
@@ -397,7 +397,8 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: J_H_WAGGONER,
-      note: 'J. H. Waggoner, in The Atonement: the blessing of the Spirit, given to the saints when they are sealed, will enable them to stand when Jesus ceases his priestly work.',
+      note: 'The blessing of the Spirit, given to the saints when they are sealed, will enable them to stand when Jesus ceases his priestly work.',
+      inWork: 'The Atonement',
       quotes: [
         cite(
           'aers',
@@ -422,7 +423,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: COTTRELL,
-      note: 'R. F. Cottrell: the sealing of the saints is the last work done for them in their probationary state. He sets it inside that state, and does not name its close.',
+      note: 'The sealing of the saints is the last work done for them in their probationary state. He sets it inside that state, and does not name its close.',
       quotes: [
         cite(
           'mbsg',
@@ -441,7 +442,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: EDSON,
-      note: 'Hiram Edson: may God help you by securing the seal of the living God before the last notes of the sealing angel die away, and the echo come back.',
+      note: 'May God help you by securing the seal of the living God before the last notes of the sealing angel die away, and the echo come back.',
       quotes: [
         cite(
           'advent-review-1850-september',
@@ -466,7 +467,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: JONES,
-      note: 'Jones: receiving the seal of God, with faith, prepares the character for the close of probation. His words say what the seal prepares for; they do not say when it is given.',
+      note: 'Receiving the seal of God, with faith, prepares the character for the close of probation. His words say what the seal prepares for; they do not say when it is given.',
       quotes: [
         cite(
           'home-missionary-1893-november',
@@ -491,7 +492,8 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White, in Early Writings: sins are pardoned now, “that they may be blotted out before He leaves the sanctuary”; and when Jesus leaves the sanctuary, of those who are holy and righteous, “they will be sealed with the seal of the living God”. Her words can be read as sealed at that time, or as standing sealed by then.',
+      note: 'Sins are pardoned now, “that they may be blotted out before He leaves the sanctuary”; and when Jesus leaves the sanctuary, of those who are holy and righteous, “they will be sealed with the seal of the living God”. The words can be read as sealed at that time, or as standing sealed by then.',
+      inWork: 'Early Writings',
       quotes: [
         cite(
           'ew',
@@ -527,7 +529,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White, in a letter: Jesus is soon to step out from between God and man, and the sealing will then be accomplished.',
+      note: 'In a letter: Jesus is soon to step out from between God and man, and the sealing will then be accomplished.',
       quotes: [
         cite(
           'ltms-1',
@@ -552,7 +554,8 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'close-of-probation',
       by: JAMES_WHITE,
-      note: 'James White, in the Review, in a piece signed “J. W.”: as Christ ceases to offer his blood for sinners, the saints will be sealed.',
+      note: 'As Christ ceases to offer his blood for sinners, the saints will be sealed.',
+      inWork: 'the Review',
       quotes: [
         cite(
           'review-1856-autumn',
@@ -571,7 +574,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'close-of-probation',
       by: SMITH,
-      note: 'Smith: with the sealing of the 144,000, probation ends.',
+      note: 'With the sealing of the 144,000, probation ends.',
       quotes: [
         cite('s144', 'S144 4.2', SMITH, 'hence, with the sealing of the 144,000, probation ends'),
       ],
@@ -585,7 +588,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'close-of-probation',
       by: J_H_WAGGONER,
-      note: 'J. H. Waggoner, on the age to come: when he leaves that station, as priest, the saints will be sealed.',
+      note: 'On the age to come: when he leaves that station, as priest, the saints will be sealed.',
       quotes: [
         cite(
           'rdac',
@@ -604,7 +607,8 @@ export const sealing: ToComeEvent = {
       relation: 'during',
       event: 'investigative-judgment',
       by: SMITH,
-      note: 'Smith, on Ellen White’s words that the sealing time is very short: it synchronizes exactly with the period during which Christ ministers in the most holy place. It lies within that period, and is as long as it.',
+      note: 'On her words that the sealing time is very short: it synchronizes exactly with the period during which Christ ministers in the most holy place. It lies within that period, and is as long as it.',
+      onWordsOf: EGW,
       quotes: [
         cite(
           'vegw',
@@ -623,7 +627,7 @@ export const sealing: ToComeEvent = {
       relation: 'during',
       event: 'investigative-judgment',
       by: HASKELL,
-      note: 'Haskell: the judgment work continues until the sealing angel reports his work accomplished.',
+      note: 'The judgment work continues until the sealing angel reports his work accomplished.',
       quotes: [
         cite(
           'ssp',
@@ -638,7 +642,7 @@ export const sealing: ToComeEvent = {
       relation: 'after',
       event: 'image-to-the-beast',
       by: EGW,
-      note: 'Ellen White, of the image to the beast she has just quoted from the prophecy: this is the test the people of God must have before they are sealed.',
+      note: 'Of the image to the beast she has just quoted from the prophecy: this is the test the people of God must have before they are sealed.',
       quotes: [
         cite(
           'ltms-6',
@@ -663,7 +667,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'image-to-the-beast',
       by: HASKELL,
-      note: 'Haskell: the sealing is going forward while the beast and his image are striving to gain the recognition of all.',
+      note: 'The sealing is going forward while the beast and his image are striving to gain the recognition of all.',
       quotes: [
         cite(
           'ssp',
@@ -682,7 +686,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'sunday-law',
       by: HASKELL,
-      note: 'Haskell: a counter sealing, the mark, goes on at the same time.',
+      note: 'A counter sealing, the mark, goes on at the same time.',
       quotes: [
         cite(
           'ssp',
@@ -702,7 +706,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'satan-personates-christ',
       by: HASKELL,
-      note: 'Haskell: when Satan thus appears, the lives of those who have received the seal of his law will be demanded.',
+      note: 'When Satan thus appears, the lives of those who have received the seal of his law will be demanded.',
       quotes: [
         cite(
           'ssp',
@@ -727,7 +731,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'king-of-the-north',
       by: HASKELL,
-      note: 'Haskell: while the sealing goes forward Turkey stands as a guidepost; when it leaves Europe, earth’s history will be short.',
+      note: 'While the sealing goes forward Turkey stands as a guidepost; when it leaves Europe, earth’s history will be short.',
       quotes: [
         cite(
           'sdp',
@@ -753,7 +757,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'king-of-the-north',
       by: NICOLA,
-      note: 'Nicola: only one thing prevents the Turk’s removal; God’s people are not yet sealed.',
+      note: 'Only one thing prevents the Turk’s removal; God’s people are not yet sealed.',
       quotes: [
         cite(
           'gcb-1896',
@@ -784,7 +788,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'shaking',
       by: EGW,
-      note: 'Ellen White: as soon as God’s people are sealed and prepared for the shaking, it will come.',
+      note: 'As soon as God’s people are sealed and prepared for the shaking, it will come.',
       quotes: [
         cite(
           'ltms-17',
@@ -803,7 +807,7 @@ export const sealing: ToComeEvent = {
       relation: 'order not stated',
       event: 'shaking',
       by: EGW,
-      note: 'Ellen White, in the next sentence, of the shaking: “Indeed, it has begun already”.',
+      note: 'In the next sentence, of the shaking: “Indeed, it has begun already”.',
       quotes: [
         cite('ltms-17', '17LtMs, Ms 173, 1902, par. 25', EGW, 'Indeed, it has begun already'),
       ],
@@ -812,7 +816,7 @@ export const sealing: ToComeEvent = {
       relation: 'after',
       event: 'loud-cry',
       by: EGW,
-      note: 'Ellen White: before the sealing of God’s people is finished, we shall have the outpouring of the Spirit of God.',
+      note: 'Before the sealing of God’s people is finished, we shall have the outpouring of the Spirit of God.',
       quotes: [
         cite(
           'ltms-22',
@@ -831,7 +835,7 @@ export const sealing: ToComeEvent = {
       relation: 'after',
       event: 'loud-cry',
       by: EGW,
-      note: 'Ellen White, in the order of her narrative and with no word of order between the two: they had received the latter rain; then the angel reported that the saints were numbered and sealed.',
+      note: 'In the order of her narrative and with no word of order between the two: they had received the latter rain; then the angel reported that the saints were numbered and sealed.',
       quotes: [
         cite(
           'ew',
@@ -851,7 +855,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'loud-cry',
       by: HASKELL,
-      note: 'Haskell: forty years from the preaching of the sealing message until the time of the loud cry.',
+      note: 'Forty years from the preaching of the sealing message until the time of the loud cry.',
       quotes: [
         cite(
           'sdp',
@@ -870,7 +874,7 @@ export const sealing: ToComeEvent = {
       relation: 'before',
       event: 'loud-cry',
       by: JAMES_WHITE,
-      note: 'James White: after the sealing message the next event, which immediately follows, is the day and night cry of the sealed ones. The loud cry he names is that of Revelation 14:14, 15.',
+      note: 'After the sealing message the next event, which immediately follows, is the day and night cry of the sealed ones. The loud cry he names is that of Revelation 14:14, 15.',
       quotes: [
         cite('ttam', 'TTAM 15.1', JAMES_WHITE, 'therefore, it is the sealing message.'),
         cite(
@@ -896,7 +900,8 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'loud-cry',
       by: JAMES_WHITE,
-      note: 'James White, in the Review: when a time of comparative peace comes the sealing work will move on in earnest, and the message will swell into the loud cry. Three paragraphs earlier he gives Revelation 18:1-5 as the figure of the message’s future power.',
+      note: 'When a time of comparative peace comes the sealing work will move on in earnest, and the message will swell into the loud cry. Three paragraphs earlier he gives Revelation 18:1-5 as the figure of the message’s future power.',
+      inWork: 'the Review',
       quotes: [
         cite(
           'review-1862',
@@ -921,7 +926,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'loud-cry',
       by: COMMITTEE,
-      note: 'The General Conference Committee, in a call to prayer signed “John Byington, James White, for J. N. Loughborough, Geo. W. Amadon”: after an earnest work in the church follows “the sealing work, or the loud cry of the third message”.',
+      note: 'In a call to prayer: after an earnest work in the church follows “the sealing work, or the loud cry of the third message”.',
       quotes: [
         cite(
           'review-1865',
@@ -940,7 +945,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'loud-cry',
       by: JONES,
-      note: 'Jones, on God’s people going up into the mount: their voice is lifted up in the loud cry, and then, too, the Lord’s own seal is affixed upon them.',
+      note: 'On God’s people going up into the mount: their voice is lifted up in the loud cry, and then, too, the Lord’s own seal is affixed upon them.',
       quotes: [
         cite(
           'bible-echo-1898',
@@ -965,7 +970,7 @@ export const sealing: ToComeEvent = {
       relation: 'at the same time',
       event: 'loud-cry',
       by: J_H_WAGGONER,
-      note: 'J. H. Waggoner: the refreshing is given to the saints when they are sealed.',
+      note: 'The refreshing is given to the saints when they are sealed.',
       quotes: [
         cite(
           'aers',
@@ -984,7 +989,34 @@ export const sealing: ToComeEvent = {
   differs: [
     {
       event: 'close-of-probation',
-      note: 'Ellen White has it both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, in a letter, the sealing is accomplished when Jesus steps out from between God and man. A passage of hers can be read either way: sins are pardoned now, “that they may be blotted out before He leaves the sanctuary”, and when Jesus leaves the sanctuary, of those who are holy and righteous, “they will be sealed with the seal of the living God”: as sealed at that time, or as standing sealed by then. Waggoner has it both ways too: the blessing of the Spirit, given to the saints when they are sealed, enabling them to stand when Jesus ceases his priestly work; and the saints sealed when he leaves that station. Haskell has the sealing done before probation is closed, and the censer cast to the earth when the angel returns with the message that all are sealed, Edson the seal secured before the word “HE THAT IS FILTHY LET HIM BE FILTHY STILL”, Jones the seal received as what prepares for the close of probation, and Cottrell the sealing as the last work done for the saints in their probationary state. James White has the saints sealed as Christ ceases to offer his blood for sinners, and Smith has probation end with the sealing of the 144,000.',
+      says: [
+        {
+          by: EGW,
+          note: 'It is told both ways, in passages of her own: the living righteous will receive the seal of God prior to the close of probation, and the loyal have received it, then Jesus ceases his intercession; and, in a letter, the sealing is accomplished when Jesus steps out from between God and man. A passage of hers can be read either way: sins are pardoned now, “that they may be blotted out before He leaves the sanctuary”, and when Jesus leaves the sanctuary, of those who are holy and righteous, “they will be sealed with the seal of the living God”: as sealed at that time, or as standing sealed by then.',
+        },
+        {
+          by: J_H_WAGGONER,
+          note: 'He has it both ways too: the blessing of the Spirit, given to the saints when they are sealed, enabling them to stand when Jesus ceases his priestly work; and the saints sealed when he leaves that station.',
+        },
+        {
+          by: HASKELL,
+          note: 'The sealing is done before probation is closed, and the censer is cast to the earth when the angel returns with the message that all are sealed.',
+        },
+        {
+          by: EDSON,
+          note: 'The seal is secured before the word “HE THAT IS FILTHY LET HIM BE FILTHY STILL”.',
+        },
+        { by: JONES, note: 'The seal is received as what prepares for the close of probation.' },
+        {
+          by: COTTRELL,
+          note: 'The sealing is the last work done for the saints in their probationary state.',
+        },
+        {
+          by: JAMES_WHITE,
+          note: 'The saints are sealed as Christ ceases to offer his blood for sinners.',
+        },
+        { by: SMITH, note: 'Probation ends with the sealing of the 144,000.' },
+      ],
       sides: [
         {
           relation: 'before',
@@ -1134,7 +1166,13 @@ export const sealing: ToComeEvent = {
     },
     {
       event: 'image-to-the-beast',
-      note: 'Ellen White has the test of the image come before they are sealed; Haskell has the sealing go forward while the beast and his image strive for the recognition of all.',
+      says: [
+        { by: EGW, note: 'The test of the image comes before the people of God are sealed.' },
+        {
+          by: HASKELL,
+          note: 'The sealing goes forward while the beast and his image strive for the recognition of all.',
+        },
+      ],
       sides: [
         {
           relation: 'after',
@@ -1158,7 +1196,12 @@ export const sealing: ToComeEvent = {
     },
     {
       event: 'shaking',
-      note: 'Ellen White has God’s people sealed and prepared before the shaking comes, and in the next sentence says “it has begun already”.',
+      says: [
+        {
+          by: EGW,
+          note: 'God’s people are sealed and prepared before the shaking comes, and in the next sentence she says “it has begun already”.',
+        },
+      ],
       sides: [
         {
           relation: 'before',
@@ -1182,7 +1225,23 @@ export const sealing: ToComeEvent = {
     },
     {
       event: 'loud-cry',
-      note: 'Ellen White has the outpouring of the Spirit come before the sealing is finished; Haskell has the sealing message preached before the loud cry; James White has the loud cry of Revelation 14:14, 15 follow the sealing message immediately, and has the sealing work move on in earnest, and the message swell into the loud cry, when comparative peace comes; The General Conference Committee names “the sealing work, or the loud cry” together; Jones has the Lord’s own seal affixed “then, too”, when the voice is lifted up in the loud cry; Waggoner has the blessing of the Spirit given when they are sealed.',
+      says: [
+        { by: EGW, note: 'The outpouring of the Spirit comes before the sealing is finished.' },
+        { by: HASKELL, note: 'The sealing message is preached before the loud cry.' },
+        {
+          by: JAMES_WHITE,
+          note: 'The loud cry of Revelation 14:14, 15 follows the sealing message immediately; and the sealing work moves on in earnest, and the message swells into the loud cry, when comparative peace comes.',
+        },
+        { by: COMMITTEE, note: 'It names “the sealing work, or the loud cry” together.' },
+        {
+          by: JONES,
+          note: 'The Lord’s own seal is affixed “then, too”, when the voice is lifted up in the loud cry.',
+        },
+        {
+          by: J_H_WAGGONER,
+          note: 'The blessing of the Spirit is given to the saints when they are sealed.',
+        },
+      ],
       sides: [
         {
           relation: 'after',
@@ -1368,7 +1427,7 @@ export const imageToTheBeast: ToComeEvent = {
       relation: 'after',
       event: 'loud-cry',
       by: JAMES_WHITE,
-      note: 'James White, of the call of Revelation 18:4: when the people of God are called out, and have all left the nominal churches, then these are fit for the formation of an image. He does not say “loud cry” here.',
+      note: 'Of the call of Revelation 18:4: when the people of God are called out, and have all left the nominal churches, then these are fit for the formation of an image. He does not say “loud cry” here.',
       quotes: [
         cite(
           'lifin',
@@ -1399,7 +1458,7 @@ export const imageToTheBeast: ToComeEvent = {
       relation: 'at the same time',
       event: 'loud-cry',
       by: SMITH,
-      note: 'Smith: the churches by whom the image is to be formed raise the arm of oppression, and the saints are called out when they begin.',
+      note: 'The churches by whom the image is to be formed raise the arm of oppression, and the saints are called out when they begin.',
       quotes: [
         cite('dar', 'DAR 673.2', SMITH, 'By these the “image of the beast” is to be formed.'),
         cite(
@@ -1419,7 +1478,7 @@ export const imageToTheBeast: ToComeEvent = {
       relation: 'before',
       event: 'sunday-law',
       by: HASKELL,
-      note: 'Haskell: the law that compels the mark gives life to the image, so the image stands first.',
+      note: 'The law that compels the mark gives life to the image, so the image stands first.',
       quotes: [
         cite(
           'ssp',
@@ -1438,7 +1497,7 @@ export const imageToTheBeast: ToComeEvent = {
       relation: 'after',
       event: 'investigative-judgment',
       by: JONES,
-      note: 'Jones: the people now living, called because the hour of his judgment is come, are they who will be called upon to make the image.',
+      note: 'The people now living, called because the hour of his judgment is come, are they who will be called upon to make the image.',
       quotes: [
         cite(
           'review-1900',
@@ -1463,7 +1522,7 @@ export const imageToTheBeast: ToComeEvent = {
       relation: 'at the same time',
       event: 'sunday-law',
       by: EGW,
-      note: 'Ellen White: in the very act of enforcing a religious duty the churches would form the image.',
+      note: 'In the very act of enforcing a religious duty the churches would form the image.',
       quotes: [
         cite(
           'gc88',
@@ -1482,7 +1541,7 @@ export const imageToTheBeast: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: the image is formed before probation closes, the great test for the people of God.',
+      note: 'The image is formed before probation closes, the great test for the people of God.',
       quotes: [
         cite(
           'ltms-6',
@@ -1501,7 +1560,16 @@ export const imageToTheBeast: ToComeEvent = {
   differs: [
     {
       event: 'loud-cry',
-      note: 'James White has the people of God called out, and then the image formed; Smith has them called out when the churches that form the image begin to oppress.',
+      says: [
+        {
+          by: JAMES_WHITE,
+          note: 'The people of God are called out, and then the image is formed.',
+        },
+        {
+          by: SMITH,
+          note: 'The saints are called out when the churches that form the image begin to oppress.',
+        },
+      ],
       sides: [
         {
           relation: 'after',
@@ -1525,7 +1593,10 @@ export const imageToTheBeast: ToComeEvent = {
     },
     {
       event: 'sunday-law',
-      note: 'Haskell has the law give life to an image already standing; Ellen White has the churches form the image in the very act of enforcing.',
+      says: [
+        { by: HASKELL, note: 'The law gives life to an image already standing.' },
+        { by: EGW, note: 'The churches form the image in the very act of enforcing.' },
+      ],
       sides: [
         {
           relation: 'before',
@@ -1654,7 +1725,7 @@ export const sundayLaw: ToComeEvent = {
       relation: 'after',
       event: 'image-to-the-beast',
       by: HASKELL,
-      note: 'Haskell: the law compelling the mark gives life to the image.',
+      note: 'The law compelling the mark gives life to the image.',
       quotes: [
         cite(
           'ssp',
@@ -1673,7 +1744,7 @@ export const sundayLaw: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: the final test has been brought upon the world; then Jesus ceases his intercession.',
+      note: 'The final test has been brought upon the world; then Jesus ceases his intercession.',
       quotes: [
         cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
         cite(
@@ -1693,7 +1764,7 @@ export const sundayLaw: ToComeEvent = {
       relation: 'during',
       event: 'investigative-judgment',
       by: EGW,
-      note: 'Ellen White: the final test is brought upon the world while his intercession in the sanctuary still goes on; then he ceases it.',
+      note: 'The final test is brought upon the world while his intercession in the sanctuary still goes on; then he ceases it.',
       quotes: [
         cite('gc88', 'GC88 613.2', EGW, 'the final test has been brought upon the world'),
         cite(
@@ -1809,7 +1880,7 @@ export const shaking: ToComeEvent = {
       relation: 'before',
       event: 'loud-cry',
       by: EGW,
-      note: 'Ellen White, in the order of her narrative: some had been shaken out; then what made the great change was the latter rain, the loud cry.',
+      note: 'In the order of her narrative: some had been shaken out; then what made the great change was the latter rain, the loud cry.',
       quotes: [
         cite('ew', 'EW 271.1', EGW, 'Some had been shaken out and left by the way.'),
         cite(
@@ -1829,7 +1900,7 @@ export const shaking: ToComeEvent = {
       relation: 'before',
       event: 'loud-cry',
       by: JONES,
-      note: 'Jones, of the chapter in the Testimonies: the shaking prepares for the loud cry.',
+      note: 'Of the chapter in the testimonies: the shaking prepares for the loud cry.',
       quotes: [
         cite(
           'gcdb-1893',
@@ -1844,7 +1915,7 @@ export const shaking: ToComeEvent = {
       relation: 'at the same time',
       event: 'sunday-law',
       by: EGW,
-      note: 'Ellen White: when the mark of the beast is urged upon us, in this time the gold is separated from the dross in the church.',
+      note: 'When the mark of the beast is urged upon us, in this time the gold is separated from the dross in the church.',
       quotes: [
         cite('testimonies-5', '5T 81.1', EGW, 'The mark of the beast will be urged upon us.'),
         cite(
@@ -1965,7 +2036,7 @@ export const loudCry: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: HASKELL,
-      note: 'Haskell: before the close of probation the angel comes down and joins the third angel.',
+      note: 'Before the close of probation the angel comes down and joins the third angel.',
       quotes: [
         cite(
           'ssp',
@@ -1984,7 +2055,7 @@ export const loudCry: ToComeEvent = {
       relation: 'after',
       event: 'shaking',
       by: EGW,
-      note: 'Ellen White, in the order of her narrative: some had been shaken out; then what made the great change was the latter rain, the loud cry.',
+      note: 'In the order of her narrative: some had been shaken out; then what made the great change was the latter rain, the loud cry.',
       quotes: [
         cite('ew', 'EW 271.1', EGW, 'Some had been shaken out and left by the way.'),
         cite(
@@ -2004,7 +2075,7 @@ export const loudCry: ToComeEvent = {
       relation: 'at the same time',
       event: 'sunday-law',
       by: EGW,
-      note: 'Ellen White joins the decree for the counterfeit sabbath and the loud cry in one “when”.',
+      note: 'The decree for the counterfeit sabbath and the loud cry are joined in one “when”.',
       quotes: [
         cite(
           'signs-egw',
@@ -2023,7 +2094,7 @@ export const loudCry: ToComeEvent = {
       relation: 'during',
       event: 'investigative-judgment',
       by: EGW,
-      note: 'Ellen White: the latter rain has been received and the third angel’s message is given while Jesus still intercedes; then he ceases.',
+      note: 'The latter rain has been received and the third angel’s message is given while Jesus still intercedes; then he ceases.',
       quotes: [
         cite(
           'gc88',
@@ -2048,7 +2119,7 @@ export const loudCry: ToComeEvent = {
       relation: 'at the same time',
       event: 'close-of-probation',
       by: SMITH,
-      note: 'Smith: the Lord comes near with the refreshing just as his people pass the line of their probation.',
+      note: 'The Lord comes near with the refreshing just as his people pass the line of their probation.',
       quotes: [
         cite(
           'ptv',
@@ -2067,7 +2138,13 @@ export const loudCry: ToComeEvent = {
   differs: [
     {
       event: 'close-of-probation',
-      note: 'Haskell has the angel join the third angel before the close of probation; Smith has the refreshing come just as his people pass the line of their probation.',
+      says: [
+        { by: HASKELL, note: 'The angel joins the third angel before the close of probation.' },
+        {
+          by: SMITH,
+          note: 'The refreshing comes just as the Lord’s people pass the line of their probation.',
+        },
+      ],
       sides: [
         {
           relation: 'before',
@@ -2213,7 +2290,8 @@ export const satanPersonatesChrist: ToComeEvent = {
       relation: 'order not stated',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Great Controversy tells it in the chapter that opens with the close of probation, but does not say whether it comes before or after the close.',
+      note: 'It is told in the chapter that opens with the close of probation, with no word whether it comes before or after the close.',
+      inWork: 'The Great Controversy',
       quotes: [
         cite(
           'gc88',
@@ -2227,7 +2305,7 @@ export const satanPersonatesChrist: ToComeEvent = {
       relation: 'before',
       event: 'second-advent',
       by: EGW,
-      note: 'Ellen White: while the church still looks to the Saviour’s advent, the great deceiver makes it appear that Christ has come.',
+      note: 'The great deceiver makes it appear that Christ has come while the church still looks to the Saviour’s advent.',
       quotes: [
         cite(
           'gc88',
@@ -2252,7 +2330,7 @@ export const satanPersonatesChrist: ToComeEvent = {
       relation: 'after',
       event: 'sunday-law',
       by: HASKELL,
-      note: 'Haskell: when he appears, the mark of the beast is already on men, and he demands the life of all who have it not.',
+      note: 'When he appears, the mark of the beast is already on men, and he demands the life of all who have it not.',
       quotes: [
         cite(
           'ssp',
@@ -2271,7 +2349,7 @@ export const satanPersonatesChrist: ToComeEvent = {
       relation: 'after',
       event: 'image-to-the-beast',
       by: HASKELL,
-      note: 'Haskell: when he appears, there are those who refuse to worship the image.',
+      note: 'When he appears, there are those who refuse to worship the image.',
       quotes: [
         cite(
           'ssp',
@@ -2290,7 +2368,7 @@ export const satanPersonatesChrist: ToComeEvent = {
       relation: 'at the same time',
       event: 'death-decree',
       by: HASKELL,
-      note: 'Haskell: when Satan thus appears, he demands the life of all who have not the mark.',
+      note: 'When Satan thus appears, he demands the life of all who have not the mark.',
       quotes: [
         cite(
           'ssp',
@@ -2415,7 +2493,7 @@ export const kingOfTheNorth: ToComeEvent = {
       relation: 'before',
       event: 'michael-stands-up',
       by: SMITH,
-      note: 'Smith: when the king of the north plants the tabernacles of his palace, then Michael stands up.',
+      note: 'When the king of the north plants the tabernacles of his palace, then Michael stands up.',
       quotes: [
         cite(
           'dar',
@@ -2440,7 +2518,7 @@ export const kingOfTheNorth: ToComeEvent = {
       relation: 'before',
       event: 'close-of-probation',
       by: HASKELL,
-      note: 'Haskell: when Turkey leaves Europe, earth’s history will be short; then the decree “He that is unjust, let him be unjust still.”',
+      note: 'When Turkey leaves Europe, earth’s history will be short; then the decree “He that is unjust, let him be unjust still.”',
       quotes: [
         cite(
           'sdp',
@@ -2465,7 +2543,7 @@ export const kingOfTheNorth: ToComeEvent = {
       relation: 'during',
       event: 'investigative-judgment',
       by: HASKELL,
-      note: 'Haskell: when the capital is removed to Palestine, Christ is finishing his work in the sanctuary.',
+      note: 'When the capital is removed to Palestine, Christ is finishing his work in the sanctuary.',
       quotes: [
         cite(
           'ssp',
@@ -2590,7 +2668,7 @@ export const closeOfProbation: ToComeEvent = {
       relation: 'at the same time',
       event: 'michael-stands-up',
       by: SMITH,
-      note: 'Smith: when Michael stands up, our Lord ceases his work as High Priest and the probation of the world is finished.',
+      note: 'When Michael stands up, our Lord ceases his work as High Priest and the probation of the world is finished.',
       quotes: [
         cite(
           'dar',
@@ -2616,7 +2694,7 @@ export const closeOfProbation: ToComeEvent = {
       relation: 'before',
       event: 'seven-last-plagues',
       by: EGW,
-      note: 'Ellen White: Jesus’ work is done in the sanctuary, and then come the plagues.',
+      note: 'Jesus’ work is done in the sanctuary, and then come the plagues.',
       quotes: [
         cite(
           'ew',
@@ -2701,7 +2779,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'king-of-the-north',
       by: SMITH,
-      note: 'Smith: when the king of the north plants his palace in the holy mountain, then Michael stands up.',
+      note: 'When the king of the north plants his palace in the holy mountain, then Michael stands up.',
       quotes: [
         cite(
           'dar',
@@ -2726,7 +2804,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'before',
       event: 'second-advent',
       by: SMITH,
-      note: 'Smith: Michael stands up for some length of time before he returns personally to this earth.',
+      note: 'Michael stands up for some length of time before he returns personally to this earth.',
       quotes: [
         cite(
           'dar',
@@ -2745,7 +2823,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'sealing',
       by: EGW,
-      note: 'Ellen White opens with the standing up of Michael, and says of that time that the loyal have received the seal.',
+      note: 'The passage opens with the standing up of Michael, and says of that time that the loyal have received the seal.',
       quotes: [
         cite(
           'gc88',
@@ -2770,7 +2848,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'sealing',
       by: JAMES_WHITE,
-      note: 'James White: when the work of sealing is done, Christ will lay aside his priestly attire.',
+      note: 'When the work of sealing is done, Christ will lay aside his priestly attire.',
       quotes: [
         cite(
           'bearf',
@@ -2789,7 +2867,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'sealing',
       by: BATES,
-      note: 'Bates: the saints are all sealed; now Michael stands up to reign.',
+      note: 'The saints are all sealed; now Michael stands up to reign.',
       quotes: [
         cite(
           'slg',
@@ -2808,7 +2886,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'loud-cry',
       by: EGW,
-      note: 'Ellen White opens with the standing up of Michael, and says of that time that God’s people have received the latter rain.',
+      note: 'The passage opens with the standing up of Michael, and says of that time that God’s people have received the latter rain.',
       quotes: [
         cite(
           'gc88',
@@ -2833,7 +2911,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'before',
       event: 'time-of-trouble',
       by: SMITH,
-      note: 'Smith: the priestly robes are laid aside, and the time of trouble follows.',
+      note: 'The priestly robes are laid aside, and the time of trouble follows.',
       quotes: [
         cite('dar', 'DAR 295.3', SMITH, 'His priestly robes are laid aside for royal vesture.'),
         cite(
@@ -2859,7 +2937,7 @@ export const michaelStandsUp: ToComeEvent = {
       relation: 'after',
       event: 'sunday-law',
       by: EGW,
-      note: 'Ellen White opens with the standing up of Michael, and says of that time that the final test has been brought upon the world.',
+      note: 'The passage opens with the standing up of Michael, and says of that time that the final test has been brought upon the world.',
       quotes: [
         cite(
           'gc88',

@@ -39,6 +39,14 @@ const VERDICT = {
   unrevisited: 'Not taken up again',
 } as const satisfies Record<string, string>;
 
+/** A note under the name of who says it, the one way every note of a bearing or a difference is shown. */
+const Told = (props: { readonly by: string; readonly note: string }) => (
+  <>
+    <p class="by">{props.by}</p>
+    <p class="note">{props.note}</p>
+  </>
+);
+
 /** What a pioneer says of where an event stands to another: before, after, during, at the same time, or no order stated; and where the pioneers differ on it. */
 const Bearings = (props: {
   readonly bearings: Body['bearings'];
@@ -56,9 +64,8 @@ const Bearings = (props: {
                 Option.map(entryById(bearing.event), (entry) => entry.title),
                 () => bearing.event,
               )}
-              <span class="by"> · {bearing.by}</span>
             </p>
-            <p class="note">{bearing.note}</p>
+            <Told by={bearing.writer} note={bearing.note} />
             <For each={bearing.quotes}>{(quote) => <Cite quote={quote} />}</For>
           </li>
         )}
@@ -71,7 +78,9 @@ const Bearings = (props: {
           {(difference) => (
             <li>
               <p>{difference.title}</p>
-              <p class="note">{difference.note}</p>
+              <For each={difference.says}>
+                {(telling) => <Told by={telling.by} note={telling.note} />}
+              </For>
             </li>
           )}
         </For>

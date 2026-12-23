@@ -93,6 +93,21 @@ const numbersHeard = (heard: string) => {
   return made;
 };
 
+const withoutNumbers = (sentence: string, numbers: ReturnType<typeof numbersIn>): string =>
+  numbers.reduce(
+    (text, figure) => text.replace(figure.text, ' '.repeat(figure.text.length)),
+    sentence,
+  );
+
+const namesUnsaid = (rest: string, heard: string): ReadonlyArray<string> =>
+  namesOf(rest)
+    .filter(({ word, opens }) => !saidName(word, heard, opens))
+    .map(({ word }) => word);
+
+/** The names of a sentence that the heard words do not carry, without its numbers. */
+export const unsaidNames = (sentence: string, heard: string): ReadonlyArray<string> =>
+  namesUnsaid(withoutNumbers(sentence, numbersIn(sentence)), heard);
+
 /**
  * The names and numbers of a sentence that the heard words do not carry: each number, whole, unless the heard words
  * print the same value counted the same way (seven and 7, eleventh and 11th); each word "half" unless heard whole;
@@ -108,17 +123,11 @@ export const unsaid = (sentence: string, heard: string, by = ''): ReadonlyArray<
         !spoken.some((each) => each.value === figure.value && each.ordinal === figure.ordinal),
     )
     .map((figure) => figure.text);
-  const rest = numbers.reduce(
-    (text, figure) => text.replace(figure.text, ' '.repeat(figure.text.length)),
-    sentence,
-  );
-  const unsaidNames = namesOf(rest)
-    .filter(({ word, opens }) => !saidName(word, `${heard} \n ${by}`, opens))
-    .map(({ word }) => word);
+  const rest = withoutNumbers(sentence, numbers);
   const unsaidHalves = [...rest.matchAll(/(?<![A-Za-z])half(?![A-Za-z])/gi)]
     .map((match) => match[0])
     .filter(() => !/(^|[^A-Za-z])half(?![A-Za-z])/i.test(heard));
-  return [...unsaidNames, ...unsaidHalves, ...unsaidNumbers].sort(
+  return [...namesUnsaid(rest, `${heard} \n ${by}`), ...unsaidHalves, ...unsaidNumbers].sort(
     (a, b) => sentence.indexOf(a) - sentence.indexOf(b),
   );
 };

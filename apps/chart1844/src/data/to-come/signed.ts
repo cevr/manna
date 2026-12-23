@@ -1,6 +1,6 @@
 import { Option } from 'effect';
 
-import type { Quote } from '../../schema.ts';
+import type { Bearing, Quote } from '../../schema.ts';
 import { cite, review } from '../cite.ts';
 import { COMMITTEE, JAMES_WHITE } from './names.ts';
 
@@ -48,3 +48,14 @@ export const signedPieces: ReadonlyArray<Signed> = [
     signature: cite('review-1856-autumn', '1675.8008', JAMES_WHITE, 'J. W.'),
   },
 ];
+
+/** The signed piece a bearing quotes. */
+export const pieceOf = (
+  bearing: Bearing,
+  pieces: ReadonlyArray<Signed> = signedPieces,
+): Option.Option<Signed> =>
+  Option.fromUndefinedOr(
+    pieces.find((piece) =>
+      bearing.quotes.some((quote) => quote.work === piece.work && quote.ref === piece.ref),
+    ),
+  );

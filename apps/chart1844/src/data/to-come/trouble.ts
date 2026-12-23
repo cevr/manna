@@ -57,7 +57,7 @@ export const timeOfTrouble: ToComeEvent = {
       relation: 'after',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: when he leaves the sanctuary, Satan plunges the earth into one great, final trouble.',
+      note: 'When he leaves the sanctuary, Satan plunges the earth into one great, final trouble.',
       quotes: [
         cite(
           'gc88',
@@ -160,7 +160,7 @@ export const sevenLastPlagues: ToComeEvent = {
       relation: 'after',
       event: 'close-of-probation',
       by: EGW,
-      note: 'Ellen White: Jesus’ work is done in the sanctuary, and then come the plagues.',
+      note: 'Jesus’ work is done in the sanctuary, and then come the plagues.',
       quotes: [
         cite(
           'ew',
@@ -179,7 +179,7 @@ export const sevenLastPlagues: ToComeEvent = {
       relation: 'during',
       event: 'time-of-trouble',
       by: SMITH,
-      note: 'Smith: the time of trouble includes the seven last plagues.',
+      note: 'The time of trouble includes the seven last plagues.',
       quotes: [
         cite(
           'dar',
@@ -199,7 +199,7 @@ export const sevenLastPlagues: ToComeEvent = {
       relation: 'before',
       event: 'first-resurrection',
       by: JAMES_WHITE,
-      note: 'James White, from the first: all seven are to be poured out before the first resurrection.',
+      note: 'From the first: all seven are to be poured out before the first resurrection.',
       quotes: [
         cite(
           'awlf',
@@ -323,7 +323,7 @@ export const deathDecree: ToComeEvent = {
       relation: 'after',
       event: 'sunday-law',
       by: EGW,
-      note: 'Ellen White: religious and secular authorities have combined to enforce the observance of the Sunday, and finally a decree is issued against those who hallow the Sabbath.',
+      note: 'Religious and secular authorities have combined to enforce the observance of the Sunday, and finally a decree is issued against those who hallow the Sabbath.',
       quotes: [
         cite(
           'gc88',
@@ -348,7 +348,8 @@ export const deathDecree: ToComeEvent = {
       relation: 'after',
       event: 'seven-last-plagues',
       by: EGW,
-      note: 'Early Writings: the plagues enraged the wicked, and then a decree went forth to slay the saints. The plagues have begun when the decree goes out.',
+      note: 'The plagues enraged the wicked, and then a decree went forth to slay the saints. The plagues have begun when the decree goes out.',
+      inWork: 'Early Writings',
       quotes: [
         cite('ew', 'EW 36.2', EGW, 'These plagues enraged the wicked against the righteous'),
         cite('ew', 'EW 36.2', EGW, 'A decree went forth to slay'),
@@ -431,7 +432,7 @@ export const jacobsTrouble: ToComeEvent = {
       relation: 'after',
       event: 'death-decree',
       by: EGW,
-      note: 'Ellen White: the decree went forth to slay the saints, which caused them to cry for deliverance; this was the time of Jacob’s trouble.',
+      note: 'The decree went forth to slay the saints, which caused them to cry for deliverance; this was the time of Jacob’s trouble.',
       quotes: [
         cite('ew', 'EW 36.2', EGW, 'A decree went forth to slay'),
         cite(
@@ -452,7 +453,7 @@ export const jacobsTrouble: ToComeEvent = {
       relation: 'during',
       event: 'seven-last-plagues',
       by: HASKELL,
-      note: 'Haskell: Jacob’s trouble is the time of the outpouring of the plagues.',
+      note: 'Jacob’s trouble is the time of the outpouring of the plagues.',
       quotes: [
         cite(
           'ssp',
@@ -553,7 +554,7 @@ export const sixthPlague: ToComeEvent = {
       relation: 'during',
       event: 'seven-last-plagues',
       by: SMITH,
-      note: 'Smith: the drying up of the river is the result of this plague, as in the case of all the others.',
+      note: 'The drying up of the river is the result of this plague, as in the case of all the others.',
       quotes: [
         cite(
           'dar',
@@ -578,7 +579,7 @@ export const sixthPlague: ToComeEvent = {
       relation: 'before',
       event: 'voice-of-god',
       by: J_H_WAGGONER,
-      note: 'Waggoner: the nations are gathered when the sixth vial is poured out; the voice of God is heard at the pouring out of the seventh and last plague.',
+      note: 'The nations are gathered when the sixth vial is poured out; the voice of God is heard at the pouring out of the seventh and last plague.',
       quotes: [
         cite(
           'rdac',
@@ -681,7 +682,7 @@ export const voiceOfGod: ToComeEvent = {
       relation: 'after',
       event: 'jacobs-trouble',
       by: EGW,
-      note: 'Ellen White: in the time of Jacob’s trouble the saints cried out, and then were delivered by the voice of God.',
+      note: 'In the time of Jacob’s trouble the saints cried out, and then were delivered by the voice of God.',
       quotes: [
         cite('ew', 'EW 36.2', EGW, 'This was the time of Jacob’s trouble.'),
         cite(
@@ -701,7 +702,7 @@ export const voiceOfGod: ToComeEvent = {
       relation: 'before',
       event: 'second-advent',
       by: EGW,
-      note: 'Ellen White: the voice of God declares the day and hour of Jesus’ coming, and then the cloud appears.',
+      note: 'The voice of God declares the day and hour of Jesus’ coming, and then the cloud appears.',
       quotes: [
         cite(
           'gc88',
@@ -811,7 +812,7 @@ export const specialResurrection: ToComeEvent = {
       relation: 'before',
       event: 'second-advent',
       by: HASKELL,
-      note: 'Haskell: just before his second coming the earth gives up some of its dead.',
+      note: 'Just before his second coming the earth gives up some of its dead.',
       quotes: [
         cite(
           'sdp',
@@ -830,7 +831,7 @@ export const specialResurrection: ToComeEvent = {
       relation: 'during',
       event: 'voice-of-god',
       by: EGW,
-      note: 'Ellen White: they come forth to hear God’s covenant of peace.',
+      note: 'They come forth to hear God’s covenant of peace.',
       quotes: [
         cite(
           'gc88',
@@ -849,7 +850,7 @@ export const specialResurrection: ToComeEvent = {
       relation: 'during',
       event: 'sixth-plague',
       by: LOUGHBOROUGH,
-      note: 'Loughborough: they are raised under the sixth plague.',
+      note: 'They are raised under the sixth plague.',
       quotes: [
         cite(
           'qsm',
@@ -864,7 +865,7 @@ export const specialResurrection: ToComeEvent = {
       relation: 'after',
       event: 'sixth-plague',
       by: HASKELL,
-      note: 'Haskell: the grave yields up a part of its dead while the seventh plague is falling.',
+      note: 'The grave yields up a part of its dead while the seventh plague is falling.',
       quotes: [
         cite(
           'sdp',
@@ -889,7 +890,10 @@ export const specialResurrection: ToComeEvent = {
   differs: [
     {
       event: 'sixth-plague',
-      note: 'Loughborough has them raised under the sixth plague; Haskell has the grave yield up its dead as the seventh plague is falling.',
+      says: [
+        { by: LOUGHBOROUGH, note: 'They are raised under the sixth plague.' },
+        { by: HASKELL, note: 'The grave yields up its dead as the seventh plague is falling.' },
+      ],
       sides: [
         {
           relation: 'during',
@@ -1000,7 +1004,7 @@ export const secondAdvent: ToComeEvent = {
       relation: 'after',
       event: 'michael-stands-up',
       by: SMITH,
-      note: 'Smith: Michael stands up some length of time before he returns.',
+      note: 'Michael stands up some length of time before he returns.',
       quotes: [
         cite(
           'dar',
@@ -1095,7 +1099,7 @@ export const firstResurrection: ToComeEvent = {
       relation: 'during',
       event: 'second-advent',
       by: EGW,
-      note: 'Ellen White: at his coming the living are changed and caught up with the risen saints.',
+      note: 'At his coming the living are changed and caught up with the risen saints.',
       quotes: [
         cite(
           'gc88',
@@ -1183,7 +1187,7 @@ export const earthDesolate: ToComeEvent = {
       relation: 'during',
       event: 'second-advent',
       by: EGW,
-      note: 'Ellen White: at the coming of Christ the wicked are blotted from the face of the earth.',
+      note: 'At the coming of Christ the wicked are blotted from the face of the earth.',
       quotes: [
         cite(
           'gc88',
@@ -1202,7 +1206,7 @@ export const earthDesolate: ToComeEvent = {
       relation: 'after',
       event: 'first-resurrection',
       by: EGW,
-      note: 'Ellen White: Christ takes his people to the city of God, and the earth is emptied of its inhabitants.',
+      note: 'Christ takes his people to the city of God, and the earth is emptied of its inhabitants.',
       quotes: [
         cite(
           'gc88',
