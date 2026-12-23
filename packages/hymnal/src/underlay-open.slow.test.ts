@@ -2,7 +2,16 @@ import * as BunServices from '@effect/platform-bun/BunServices';
 import { Effect } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 
-import { HELD, LAW, LOST, MISREAD, keepsOpening, laid, type Underlay } from './underlay-fixture.js';
+import {
+  HELD,
+  LAW,
+  LOST,
+  MISPINNED,
+  MISREAD,
+  keepsOpening,
+  laid,
+  type Underlay,
+} from './underlay-fixture.js';
 
 /** Every open line: the law, the held "-ed" price's losses, and the case once held from the compile's output. */
 const OPEN = [...LAW, ...LOST, ...MISREAD];
@@ -89,5 +98,18 @@ describe('the open underlay law: lines the compile lays off the printed page', (
           unnamed: [],
         });
       }),
+  );
+
+  it.effect('a pin its page contradicts is HELD once more, on other ticks, and stays unlaid', () =>
+    Effect.gen(function* () {
+      const now = yield* Effect.forEach(MISPINNED, matches);
+      expect(now).toEqual(MISPINNED.map(() => false));
+      expect(
+        MISPINNED.map(
+          (pin) =>
+            HELD.filter((held) => id(held) === id(pin) && pinned(held) !== pinned(pin)).length,
+        ),
+      ).toEqual(MISPINNED.map(() => 1));
+    }).pipe(Effect.provide(BunServices.layer)),
   );
 });
