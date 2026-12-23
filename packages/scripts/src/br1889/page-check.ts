@@ -47,7 +47,7 @@ const lettersLow = (text: string): string => text.replace(/[^A-Za-z]/g, '').toLo
 const WORD_USES = 20;
 
 /** The book's words: each word its paragraphs use often enough. */
-export const wordsOf = (held: readonly Held[]): ((word: string) => boolean) => {
+const wordsOf = (held: readonly Held[]): ((word: string) => boolean) => {
   const counts = new Map<string, number>();
   for (const paragraph of held)
     for (const word of paragraph.text.toLowerCase().match(/[a-z]+/g) ?? [])
@@ -57,7 +57,7 @@ export const wordsOf = (held: readonly Held[]): ((word: string) => boolean) => {
 
 /** The indent audit as findings: each pair it names a break at the
  *  indent, its counts and each pair it cannot place listed with why. */
-export const indentFindings = (
+const indentFindings = (
   held: readonly Held[],
   placedOf: (page: number) => readonly InkLine[],
 ): PageFindings => {
@@ -132,7 +132,7 @@ export const firstOutcome = (
 
 /** Each reading's first answer on its first page held against the line
  *  beside the drop capital: a lead before its text is the capital's art. */
-export const ornamentFindings = (
+const ornamentFindings = (
   held: readonly Held[],
   placedOf: (page: number) => readonly InkLine[],
   isWord: (word: string) => boolean,
@@ -282,7 +282,7 @@ export const insideFindings = (
 
 /** What the book's hymns are read against: its words used often, the
  *  first words a look at a page set, and the signatures the pages print. */
-export const verseWordsOf = (held: readonly Held[]): VerseWords => ({
+const verseWordsOf = (held: readonly Held[]): VerseWords => ({
   isWord: wordsOf(held),
   looked: (page, word) =>
     TEXT_FIXES.some((fix) => fix.page === page && firstWordOf(fix.right) === word),
@@ -291,7 +291,7 @@ export const verseWordsOf = (held: readonly Held[]): VerseWords => ({
 
 /** The book's blocks of verse read against the page: each fault named,
  *  and what the reading found and cannot see. */
-export const stanzaFindings = (
+const stanzaFindings = (
   held: readonly Held[],
   blocks: ReturnType<typeof verseBlocksOf>,
 ): PageFindings => {

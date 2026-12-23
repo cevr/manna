@@ -45,7 +45,7 @@ const nonEmpty = (text: string): readonly string[] =>
     .filter((line) => line.length > 0);
 
 /** The page numbers a scanned page prints, as OCR reads them. */
-export const printedNumbers = (text: string): readonly number[] => {
+const printedNumbers = (text: string): readonly number[] => {
   const lines = nonEmpty(text);
   const head = lines[0] ?? '';
   const found = new Set<number>();
@@ -63,7 +63,7 @@ export const printedNumbers = (text: string): readonly number[] => {
  *  places it: the longest chain of (scan page, printed number) both rising,
  *  a step's printed gap at most six past its scan gap (a lost leaf or two)
  *  and at most forty short of it (inserted plates and charts). */
-export const anchors = (scans: readonly ScanPage[]): ReadonlyMap<number, number> => {
+const anchors = (scans: readonly ScanPage[]): ReadonlyMap<number, number> => {
   const nodes = scans.flatMap((scan) =>
     printedNumbers(scan.text).map((page) => ({ pdfPage: scan.pdfPage, page })),
   );

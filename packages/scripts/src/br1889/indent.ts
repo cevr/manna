@@ -40,7 +40,7 @@ export const SPECK = /^[_&»*•,|~;:+=°-]+$/u;
 
 /** The left edge, in the scan's pixels, past which a line stands in the
  *  verse column or is centred; the prose column's lines lie left of it. */
-export const VERSE_EDGE = 420;
+const VERSE_EDGE = 420;
 
 /** How far, in the scan's pixels, a line may lie from an edge and still
  *  stand at it. */
@@ -145,7 +145,7 @@ export type Seam =
 /** Two neighbouring pieces of text on one page: the end of the one above
  *  (its last line, its first line where the page holds it, its text) and
  *  the start of the one below. */
-export interface Meeting {
+interface Meeting {
   readonly before: string;
   readonly after: string;
   readonly last: At;
@@ -178,7 +178,7 @@ export const LIST_ROW = /^\(\s?\d{1,2}\s?\.?\s?\)/u;
 
 /** Whether a text opens a note, which the page sets at the continuation
  *  edge yet as a paragraph of its own. */
-export const opensNote = (text: string): boolean => /^No[a-zA-Z]{1,4}\s*[.,]/u.test(text.trim());
+const opensNote = (text: string): boolean => /^No[a-zA-Z]{1,4}\s*[.,]/u.test(text.trim());
 
 /** Why the page's indent joins the text below to the paragraph above: one
  *  printed line OCR read in two; a line at the page's continuation indent,
@@ -262,7 +262,7 @@ export interface Held {
 
 /** Two paragraphs on one page the page's indent shows as one, or a pair
  *  the audit passes or cannot place. */
-export interface Pair {
+interface Pair {
   /** The two paragraphs' refs on their page, "227.13/227.14". */
   readonly refs: string;
   readonly page: number;
@@ -275,7 +275,7 @@ export interface Pair {
 
 /** What the indent audit found over a book's same-page pairs of answers,
  *  notes and paragraphs of prose. */
-export interface IndentAudit {
+interface IndentAudit {
   readonly audited: number;
   readonly named: readonly Pair[];
   /** Pairs the indent would join that a stated exception passes: a note
@@ -587,7 +587,7 @@ const overEllipsis = (text: string, at: number): number => {
 
 /** A line inside a paragraph, where the page places it: the line above
  *  it and the paragraph's text before and from it. */
-export interface Inside {
+interface Inside {
   readonly page: number;
   readonly ref: string;
   /** The paragraph's index in the book. */
@@ -788,7 +788,7 @@ export const noteInside = (text: string): Option.Option<string> =>
  *  test that decides a break: no seam runs it on, it is no bracket-numbered
  *  list row and stands in no verse column or centred, and the page's
  *  continuation indent is read. */
-export const setOff = (meeting: Meeting): boolean =>
+const setOff = (meeting: Meeting): boolean =>
   Option.isSome(meeting.continuation) &&
   Option.isNone(seamOf(meeting)) &&
   !LIST_ROW.test(meeting.after.trim()) &&
@@ -804,7 +804,7 @@ export const openingMarks = (text: string): string =>
 
 /** A line or a note's opening inside a prose paragraph where the page opens
  *  a paragraph: the line the indent sets off, or the note's opening. */
-export interface RunOn {
+interface RunOn {
   readonly index: number;
   readonly page: number;
   readonly ref: string;

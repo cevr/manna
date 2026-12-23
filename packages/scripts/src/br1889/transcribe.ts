@@ -21,7 +21,7 @@ import { Option } from 'effect';
 import type { BookPage } from './layout.ts';
 
 /** A reading of the contents: its title and first page. */
-export interface Reading {
+interface Reading {
   readonly title: string;
   readonly page: number;
 }
@@ -66,7 +66,7 @@ const DIGITS: ReadonlyMap<string, string> = new Map(
 );
 
 /** A printed number with OCR's letter-for-digit misreads read back. */
-export const readNumber = (printed: string): number => {
+const readNumber = (printed: string): number => {
   const digits = [...printed].map((char) => DIGITS.get(char) ?? char).join('');
   if (!/^\d+$/.test(digits)) return Number.NaN;
   return Number(digits);
@@ -77,7 +77,7 @@ const QUESTION = /^[.,'‘’“”•*\s]{0,3}([0-9oOIlirtzgSZ]{1,3})\s*[.,-]\s
 /** Question numbers another reading prints, by the first letters of the
  *  question they open: where tesseract misreads or loses a number ("rz.",
  *  "9g.", a "7" read as "4"), the other reading's line still names it. */
-export type QuestionHints = ReadonlyMap<string, number>;
+type QuestionHints = ReadonlyMap<string, number>;
 
 const HINT_LETTERS = 18;
 const hintKey = (text: string): string =>

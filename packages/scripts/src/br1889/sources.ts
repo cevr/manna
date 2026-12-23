@@ -18,7 +18,7 @@ import * as ChildProcess from 'effect/process/ChildProcess';
 import { ChildProcessSpawner } from 'effect/process/ChildProcessSpawner';
 
 /** One pinned file. */
-export interface PinnedFile {
+interface PinnedFile {
   readonly name: string;
   readonly url: string;
   readonly sha256: string;

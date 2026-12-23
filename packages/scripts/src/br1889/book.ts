@@ -69,7 +69,6 @@ import {
   cleanCitations,
   cleanText,
   firstQuestionFrom,
-  joinLines,
   likeness,
   linesOf,
   questionHints,
@@ -93,7 +92,7 @@ export interface OcrPage extends ScanPage {
 
 /** What the book is built from. `abbyyB` is archive.org's ABBYY text of
  *  copy B's images, one text for the whole scan. */
-export interface BookInput {
+interface BookInput {
   readonly meta: LocalBookMeta;
   readonly A: readonly OcrPage[];
   readonly B: readonly OcrPage[];
@@ -115,7 +114,7 @@ export interface BookInput {
 }
 
 /** A reading of the contents as built: how many questions it has. */
-export interface ReadingReport {
+interface ReadingReport {
   readonly title: string;
   readonly page: number;
   readonly questions: number;
@@ -123,7 +122,7 @@ export interface ReadingReport {
 }
 
 /** A break in a reading's question numbers and what explains it. */
-export interface ExplainedBreak extends QuestionBreak {
+interface ExplainedBreak extends QuestionBreak {
   readonly explanation: string;
   readonly by: 'not-a-question' | 'look' | 'open';
 }
@@ -159,7 +158,7 @@ export interface BuiltBook {
 
 /** A quotation whose words do not match its verse, and what the page shows
  *  ('' when nothing explains it yet). */
-export interface ExplainedMismatch extends Mismatch {
+interface ExplainedMismatch extends Mismatch {
   readonly explanation: string;
 }
 
@@ -487,7 +486,7 @@ const trimTitle = (
  *  number joined again: a citation's chapter and colon end one line and its
  *  verses open the next ("(Rev. 20:" / "4, 5) during"), or a date or a
  *  page list runs on ("Sept." / "27, 1540"). */
-export const joinBroken = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] =>
+const joinBroken = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] =>
   paragraphs.reduce<P[]>((out, paragraph) => {
     const last = out.at(-1);
     if (!last) {
@@ -569,9 +568,7 @@ const LONE_CITATION =
  *  paragraph that is only a citation the paragraph before already ends
  *  with, specks and all ("… the Lamb.” Verse 3 y sing Ss S" / "Verse 3."),
  *  the specks after it in the paragraph before taken off. */
-export const dropRepeatedCitations = <P extends LocalParagraph>(
-  paragraphs: readonly P[],
-): readonly P[] =>
+const dropRepeatedCitations = <P extends LocalParagraph>(paragraphs: readonly P[]): readonly P[] =>
   paragraphs.reduce<P[]>((out, paragraph) => {
     const cited = LONE_CITATION.exec(paragraph.text.trim())?.[1] ?? '';
     const last = out.at(-1);
@@ -1126,5 +1123,3 @@ export const buildBook = (input: BookInput): BuiltBook => {
     })),
   };
 };
-
-export { cleanCitations, cleanText, joinLines };

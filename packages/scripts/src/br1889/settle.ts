@@ -83,7 +83,7 @@ interface Folded {
 }
 
 /** A text's letters, lower-cased, each with its place in the text. */
-export const fold = (text: string): Folded => {
+const fold = (text: string): Folded => {
   let letters = '';
   const at: number[] = [];
   [...text].forEach((char, index) => {
@@ -114,7 +114,7 @@ const startOf = (citation: Citation): number => citation.end - citation.printed.
  *  linked ones, and each relative one it leaves unlinked read from the
  *  chapter the explicit citation before it names, else from `place`, so
  *  settling compares every citation the page prints whatever anchors it. */
-export const readAll = (
+const readAll = (
   text: string,
   place: Option.Option<CitationPlace>,
 ): ReturnType<typeof readCitations> => {
@@ -136,10 +136,7 @@ export const readAll = (
 };
 
 /** A paragraph's citations, each with the count of letters before it. */
-export const ownCitations = (
-  text: string,
-  place: Option.Option<CitationPlace>,
-): readonly Placed[] => {
+const ownCitations = (text: string, place: Option.Option<CitationPlace>): readonly Placed[] => {
   const folded = fold(text);
   const reading = readAll(text, place);
   const lettersBefore = (index: number): number => folded.at.filter((at) => at < index).length;
@@ -228,7 +225,7 @@ const span = (
  *  letters to the line its last letters end on, and the next line too when
  *  that line is only a citation's numbers (after a colon, or after a comma
  *  that carries a list of verses over the line). */
-export const locate = (mine: string, other: string): Option.Option<string> => {
+const locate = (mine: string, other: string): Option.Option<string> => {
   const own = fold(mine).letters;
   const theirs = fold(other);
   return Option.map(span(own, theirs.letters), ({ first, last }) => {
@@ -252,7 +249,7 @@ export const locate = (mine: string, other: string): Option.Option<string> => {
 /** Another reading's citations in its stretch of the paragraph, each placed
  *  in the transcription's letters; none when the stretch cannot be found or
  *  a citation in it cannot be placed. */
-export const otherCitations = (
+const otherCitations = (
   mine: string,
   other: string,
   place: Option.Option<CitationPlace>,
@@ -306,7 +303,7 @@ const nearest = (own: string, context: string, expected: number): Option.Option<
 const wordsOf = (text: string): readonly string[] => text.toLowerCase().match(/[a-z]{4,}/g) ?? [];
 
 /** How many of a quoted passage's last words the verses hold, 0 to 1. */
-export const quoteScore = (
+const quoteScore = (
   quote: string,
   verses: readonly { readonly book: number; readonly chapter: number; readonly verse: number }[],
   verseText: VerseText,
@@ -388,7 +385,7 @@ const valuePrinted = (value: Option.Option<Placed>): string =>
   Option.match(value, { onNone: () => '', onSome: (placed) => placed.printed });
 
 /** The input one paragraph is settled from. */
-export interface ParagraphInput {
+interface ParagraphInput {
   readonly page: number;
   readonly text: string;
   readonly place: Option.Option<CitationPlace>;
@@ -401,7 +398,7 @@ export interface ParagraphInput {
 
 /** A paragraph settled: its text with each disputed citation set to the
  *  settled one, and the settlements and mismatches it took. */
-export interface SettledParagraph {
+interface SettledParagraph {
   readonly text: string;
   /** The chapter its relative citations read from when the book means
    *  another than the one cited last, as `LocalParagraph.place` prints it. */
@@ -735,7 +732,7 @@ const placeFor = (input: ParagraphInput): PlaceChoice => {
 const GLUED =
   /((?:[1-3] )?[A-Z][a-z]+\.?) (\d{1,3}):((?:\d{1,3}(?:, |-))*)(\d{1,2})3(?= (?:[1-3] )?[A-Z][a-z]+\.? \d{1,3}:)/g;
 
-export const unglue = (text: string, verseText: VerseText): string =>
+const unglue = (text: string, verseText: VerseText): string =>
   text.replace(GLUED, (whole, book: string, chapter: string, list: string, verse: string) =>
     Option.match(placeOf(`${book} ${chapter}`), {
       onNone: () => whole,

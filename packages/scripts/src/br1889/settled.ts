@@ -737,7 +737,7 @@ export const CITATION_LOOKS: readonly Look[] = [
 ];
 
 /** A break in a reading's question numbers, explained by looking. */
-export interface BreakLook {
+interface BreakLook {
   readonly page: number;
   readonly printed: string;
   readonly saw: string;
@@ -754,7 +754,7 @@ export const BREAK_LOOKS: readonly BreakLook[] = [
 
 /** A quotation whose words do not match the verse it cites, explained by
  *  looking at the page. */
-export interface MismatchLook {
+interface MismatchLook {
   readonly page: number;
   readonly cited: string;
   readonly saw: string;
@@ -2415,7 +2415,7 @@ export const LINE_FIXES: readonly LineFix[] = [
 
 /** A citation the book prints that names no KJV verse, so the reader leaves
  *  it as text, and what the page shows it to be. */
-export interface UnreadLook {
+interface UnreadLook {
   readonly page: number;
   readonly printed: string;
   readonly saw: string;

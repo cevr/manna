@@ -81,7 +81,7 @@ const StoredNodeSchema: Schema.Codec<StoredNode> = Schema.Struct({
 const NodesJson = Schema.fromJsonString(Schema.Array(StoredNodeSchema));
 
 /** What a finding is. */
-export type FindingKind =
+type FindingKind =
   | 'unlinked'
   | 'wrong link'
   | 'verses differ'
@@ -107,7 +107,7 @@ export type FindingKind =
   | 'citation alone';
 
 /** A place the check finds, with what it saw. */
-export interface Finding {
+interface Finding {
   readonly refcode: string;
   readonly page: number;
   readonly kind: FindingKind;
@@ -115,7 +115,7 @@ export interface Finding {
 }
 
 /** Whether the KJV has the verse. */
-export type HasVerse = (book: number, chapter: number, verse: number) => boolean;
+type HasVerse = (book: number, chapter: number, verse: number) => boolean;
 
 const BOOKS: readonly (readonly [string, ...string[]])[] = [
   ['Genesis', 'gen'],
@@ -194,7 +194,7 @@ const NUMBER_OF = new Map<string, number>(
 const ONE_CHAPTER = new Set([31, 57, 63, 64, 65]);
 
 /** The book a printed name stands for: "1 Cor", "Ps", "Song of Sol". */
-export const bookOf = (printed: string): Option.Option<number> =>
+const bookOf = (printed: string): Option.Option<number> =>
   Option.fromUndefinedOr(
     NUMBER_OF.get(
       printed
@@ -223,7 +223,7 @@ const GARBLED_NUMBERS =
   /(?<![A-Za-z0-9])(?:(?:[1-3]\s)?[A-Z][a-z]{1,6}\.\s?\d{1,3}[a-z]{1,2}\s?:\s?\d{1,3}|\d{1,3}\s?:\s?[a-z]\d{1,3})/g;
 
 /** A citation the visible text prints, as this check reads it. */
-export interface Printed {
+interface Printed {
   readonly start: number;
   readonly end: number;
   readonly printed: string;
@@ -580,7 +580,7 @@ const nameFindings = (text: string): [FindingKind, string][] => {
 };
 
 /** What the check reads a verse's words from: its KJV text, '' when none. */
-export type VerseOf = (book: number, chapter: number, verse: number) => string;
+type VerseOf = (book: number, chapter: number, verse: number) => string;
 
 /** The book a citation's chapter is in, and its chapter. */
 interface Anchor {
@@ -827,7 +827,7 @@ const spanFindings = (
  *  rows in no printed chapter, the paragraph's first linked citation's) that
  *  it does not print. A chapter whole is its own row (verse 0), so "Dan. 7"
  *  stored as Daniel 7:7 and "Rev. 14:9" stored as 14:8-10 both differ. */
-export interface Compared {
+interface Compared {
   readonly printed: string;
   readonly missing: readonly string[];
   readonly extra: readonly string[];
@@ -835,7 +835,7 @@ export interface Compared {
 
 /** Every citation of a paragraph that names its verses (explicit, or
  *  relative and linked), each compared exactly with the stored rows. */
-export const compareParagraph = (paragraph: StoredParagraph): readonly Compared[] => {
+const compareParagraph = (paragraph: StoredParagraph): readonly Compared[] => {
   const text = paragraph.text;
   const printed = printedCitations(text);
   const links = linksOf(paragraph.nodes, text);
@@ -897,7 +897,7 @@ const garbledReferenceFindings = (text: string): [FindingKind, string][] =>
 
 /** One OCR reading of the page a paragraph starts on and of the next,
  *  raw. */
-export interface Reading {
+interface Reading {
   readonly name: string;
   readonly text: string;
   readonly next: string;
@@ -917,7 +917,7 @@ interface ReadPage extends Reading {
   readonly after: Letters;
 }
 
-export const lettersOf = (text: string): Letters => {
+const lettersOf = (text: string): Letters => {
   let letters = '';
   const at: number[] = [];
   for (const [index, char] of [...text].entries())
@@ -932,7 +932,7 @@ export const lettersOf = (text: string): Letters => {
  *  before them in the paragraph (its book's name, the words before it),
  *  found once in the reading of its page, else once in the next page's when
  *  its page has none; none when the key is found twice. */
-export const windowIn = (
+const windowIn = (
   before: string,
   pages: readonly { readonly letters: Letters; readonly raw: string }[],
 ): Option.Option<string> => {
@@ -1024,7 +1024,7 @@ const stepOf = (tokens: readonly string[], index: number, found: number): Step =
 /** The digit groups of the numbers a window opens with: up to a word, a
  *  quotation mark, a stop before a space or any other mark; a letter OCR
  *  reads for a digit counts as the digit where it stands among numbers. */
-export const numbersOf = (window: string): string => {
+const numbersOf = (window: string): string => {
   const out: string[] = [];
   const merged = window
     .replace(/^\.?\s*/, '')
@@ -1345,7 +1345,7 @@ export const NARROWED: readonly Narrowed[] = [];
 
 /** The links stored over the first place a paragraph prints `printed`, and
  *  the verses it holds in their books, as one line. */
-export const storedOver = (paragraph: StoredParagraph, printed: string): string => {
+const storedOver = (paragraph: StoredParagraph, printed: string): string => {
   const at = paragraph.text.indexOf(printed);
   if (at < 0) return '';
   const over = linksOf(paragraph.nodes, paragraph.text).filter((link) =>
@@ -1394,7 +1394,7 @@ const ORDINAL =
 
 /** The ordinal citations the book prints ("fifth chapter of Daniel"): a
  *  known class the format does not link, counted apart. */
-export const ordinalsOf = (
+const ordinalsOf = (
   paragraphs: readonly StoredParagraph[],
 ): readonly { readonly refcode: string; readonly printed: string }[] =>
   paragraphs.flatMap((paragraph) =>

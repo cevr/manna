@@ -12,7 +12,7 @@ import { Option } from 'effect';
 import { likeness } from './transcribe.ts';
 
 /** Why a paragraph in capitals was left out. */
-export type CaptionKind = 'headpiece' | 'running head' | 'speckle';
+type CaptionKind = 'headpiece' | 'running head' | 'speckle';
 
 /** A paragraph left out, with its page and why. */
 export interface DroppedCaption {
@@ -24,7 +24,7 @@ export interface DroppedCaption {
 const lettersOf = (text: string): string => text.replace(/[^A-Za-z]/g, '');
 
 /** Set mostly in capitals: at least four letters, seven in ten of them capitals. */
-export const inCapitals = (paragraph: LocalParagraph): boolean => {
+const inCapitals = (paragraph: LocalParagraph): boolean => {
   if (paragraph.kind === 'heading' || paragraph.kind === 'table') return false;
   const letters = lettersOf(paragraph.text);
   return letters.length >= 4 && letters.replace(/[^A-Z]/g, '').length / letters.length > 0.7;
