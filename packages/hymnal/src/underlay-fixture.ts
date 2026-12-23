@@ -9,10 +9,12 @@ import * as Sung from './sung.js';
  * Lines of the compiled hymnal held to the printed page: for each, the tick
  * (`PER_BEAT` units, as `Timing` keeps them) each listed word starts on as
  * the page lays it under its note, and, where the page splits a word over
- * notes the compile can miss, the tick of one of its later syllables. A
- * word is matched by its printed text in the line, in order; `page` names
- * the image the line was read from (a photo in `data/photos`, a hymnary.org
- * scan page, or an SDAHImages engraving at the pinned commit).
+ * notes the compile can miss, the tick of one of its later syllables, and,
+ * where the compile can sing a word in more syllables than the page, how
+ * many the page sings it in. A word is matched by its printed text in the
+ * line, in order; `page` names the image the line was read from (a photo in
+ * `data/photos`, a hymnary.org scan page, or an SDAHImages engraving at the
+ * pinned commit).
  */
 export interface Underlay {
   readonly hymn: number;
@@ -24,6 +26,8 @@ export interface Underlay {
   readonly words: ReadonlyArray<readonly [string, number]>;
   /** A word's later syllable (its place from 0 in the word) and the tick it starts on. */
   readonly pieces?: ReadonlyArray<readonly [string, number, number]>;
+  /** A word and how many syllables the page sings it in. */
+  readonly sings?: ReadonlyArray<readonly [string, number]>;
 }
 
 const SCAN = 'https://hymnary.org/page/fetch/SDAH1985/';
@@ -13606,6 +13610,7 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['for', 4560],
       ['Me?', 4608],
     ],
+    sings: [['given', 1]],
   },
   {
     hymn: 281,
@@ -13636,6 +13641,7 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['for', 5712],
       ['Me?', 5760],
     ],
+    sings: [['given', 1]],
   },
   {
     hymn: 281,
@@ -16053,6 +16059,7 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['undiminished', 2, 12480],
       ['undiminished', 3, 12576],
     ],
+    sings: [['undiminished', 4]],
   },
   {
     hymn: 408,
@@ -18036,6 +18043,7 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['burning', 1, 3552],
       ['radiance', 1, 3744],
     ],
+    sings: [['radiance', 2]],
   },
   {
     hymn: 536,
@@ -18084,6 +18092,7 @@ export const HELD: ReadonlyArray<Underlay> = [
       ['ventured', 1, 7968],
       ['undreamed', 1, 8256],
     ],
+    sings: [['undreamed', 2]],
   },
   {
     hymn: 536,
@@ -20064,7 +20073,8 @@ const decode = Schema.decodeEffect(Schema.fromJsonString(Hymn));
 /**
  * A listed line as the compiled hymn in `folder` lays it: each listed word
  * with the tick its first syllable starts on (`undefined` when the line has
- * no such word there), and each listed later syllable with its tick.
+ * no such word there), each listed later syllable with its tick, and each
+ * counted word with the syllables it is sung in.
  */
 export const laid = (
   underlay: Underlay,
@@ -20098,7 +20108,10 @@ export const laid = (
     const pieces = (underlay.pieces ?? []).map(
       ([text, k]) => [text, k, words.find((w) => w.text === text)?.ticks[k]] as const,
     );
-    return { words: found, pieces };
+    const sings = (underlay.sings ?? []).map(
+      ([text]) => [text, words.find((w) => w.text === text)?.ticks.length] as const,
+    );
+    return { words: found, pieces, sings };
   });
 
 /** Hymns whose verse 1, read alone, keeps its opening though its closing phrase repeats it. */

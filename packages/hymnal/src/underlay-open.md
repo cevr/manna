@@ -156,7 +156,10 @@ whose words already started on the right notes and only gained the held one (6,
 5 and 40), and 150's refrain line 5, which was wrong only in its later
 singings, where a pin does not read. The splitter cuts some of their words away from the page's hyphen
 (re-verence for rev-erence in 480, pro-mised for prom-ised in 620, cau-ses for
-caus-es in 158); the pins hold ticks, not cuts.
+caus-es in 158); the pins hold ticks, not cuts. Five also hold how
+many syllables the page sings a word in, where the compile without the records
+started every word right but cut one too often: 281:1:6 and 281:1:8 given,
+408:3:3 undiminished, 536:1:3 radiance, 536:2:1 undreamed.
 
 What stays:
 
