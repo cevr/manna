@@ -47,7 +47,7 @@ hc-page-all drew 40 of the four readers' kept records (seed 20261221, ten a
 range) and read each on its engraving again: all 40 are true.
 
 The pilot's 77 records moved 55 lines in 18 hymns: 25 wrong to right, 29
-wrong both ways, 1 right to wrong (376:3:3). The readers' 309 move 307 more
+wrong both ways, 1 right to wrong (376:3:3, since laid by its slurs). The readers' 309 move 307 more
 lines in 151 hymns, every one read against its page, and compiled together
 they move exactly the lines each range moved alone:
 
@@ -85,19 +85,6 @@ The other 23 are read right and left unpinned:
   cov-ering), 494:2:2 (Whe-reon for Where-on), 629:4:1 (je-wels for
   jew-els).
 
-- Lost, and kept by the orchestrator's ruling because each record gains two
-  lines against one loss (`LOST`):
-  - 122:3:2. Hail takes Peace's slurred G, the last note of line 1, once
-    heaven-born is laid in two, and Sun's dotted C goes to "of". Cause: a
-    slur the aligner does not see. Hymn 122's records gain 122:2:1 and LAW
-    122:3:1.
-  - 497:4:5. The record 497:4:3 power in one (the page's pow'r on a C-Db
-    pair) frees a note, and the aligner gives it to "seek", which takes
-    three notes and shifts from, a and far. Cause: a freed note laid as a
-    melisma where the page has none. The record gains 497:4:3 and 497:4:4.
-  - 376:3:3 (pilot). With blessed sung in one in line 4, the stanza's freed
-    note goes to For in line 2 as a three-note melisma, and lines 2-3 fall
-    a note early.
 - Read, true, and held out of the data, because each would break the bar:
   - A tie or slur the aligner does not see, so the note the record frees or
     takes lands on a neighbour: 17:5:5 heavenly in two (light takes three
@@ -137,6 +124,51 @@ The other 23 are read right and left unpinned:
   record frees or takes a note, and the aligner lays the difference as a
   melisma where the page has a slur elsewhere or none. The readers'
   `readings.md` name each line's cause (run hymnchords, pc-a to pc-d).
+
+## The page's slurs (`data/fixes/page-slurs.json`)
+
+The MIDI files mark no slurs, so where one line runs into the next with no
+rest, nothing says whether the note between is the held end of the first
+line or the start of the second. The page says so: a slur, a beam or a run of
+hyphens holds a syllable over its notes. A record gives one syllable's
+printed notes at one place, and the compile lays it on exactly those, with no
+further hold and no share. It is refused when its place is not in the text,
+when the tune does not play its notes in a row, or when no laying keeps every
+record (`src/page-slur.ts`). With no records the compile's output is byte for
+byte what it was.
+
+The file holds 229 records in 26 hymns: the held syllables of each stanza that
+had a line in `LAW` or `LOST`, and of its refrain, with stanzas 2 and 3 of 448
+and stanzas 2 to 4 of 125. 125 is laid by the line, and the app lights such a
+line only where its singings on the same notes agree: stanza 1 alone would
+have put out six lines of the others. A few records are of one note, where the
+page sings a word in fewer or more syllables than the aligner chose. They move
+136 lines, each read against its page (a refrain line counted once):
+
+|                 | Lines |
+| --------------- | ----- |
+| Wrong to right  | 134   |
+| Wrong both ways | 2     |
+| Right to wrong  | 0     |
+
+The 134 are held by `HELD`, but for 6 whose words already started on the
+right notes and only gained the held one (122:3:1, 122:3:3, 137 refrain 1,
+177:1:3, 412 refrain 2, 412:4:1). The splitter cuts some of their words away
+from the page's hyphen (re-verence for rev-erence in 480, pro-mised for
+prom-ised in 620, cau-ses for caus-es in 158); the pins hold ticks, not cuts.
+
+What stays:
+
+- 255:1:2 (`LAW`): the page slurs love over G-F-E, and the tune file has no
+  F there, so that record is refused. The compile lays love on G and up on E.
+- 255:1:6 and 255:1:7, wrong both ways: the tune file also lacks the E of
+  on-ly in line 6. Labored's slur (la G-E, bored C) would lay lines 7 and 8
+  right, but leaves line 6 a note short, and the stanza falls from chords on
+  syllables to chords by the line. It is held out; line 8 stays wrong.
+- 189:3:1-2 (`LOST`): below. The page's Ev-ery in two lays all of stanza 3
+  and refrain lines 1-2 right, but the tune has no note for the refrain's
+  echo, "(to me;)": refrain line 3 goes wrong in that stanza and the stanza
+  falls to chords by the line. Held out.
 
 ## Losses of the cut at sounded vowel pairs
 
@@ -180,22 +212,12 @@ syllables: 115 stanza 1 and its refrain (115 has three stanzas), 189 stanza
   twice, and lays both lines a note early. The notes it gives stanza 3 end on
   to's C, without me's Bb (line 4), so the right count leaves the stanza a
   note short. Cause: a MIDI note missing.
-- 194 stanza 3 line 7 (`LOST`): page By C, His A-Bb, time C, less D, pres
-  Bb, ence G-A, prov Bb, ing C. Line 5's be-yond is now cut in two, so line 5
-  is laid as printed. But line 6 holds Hu over the five-note run A-G-F-G-A
-  (the page has Hu A-G, man F-G, life A), and lines 7 and 8 fall a note late.
-  Cause: a melisma laid on another syllable.
 - 70 stanza 3 lines 1-2 (line 2 in `LOST`; line 1's words fall on the page's
   ticks, so only Israel's extra piece differs, which a pin cannot hold): page Is Ab, rael G; Sent C, of C, the C,
   Fa C.-Bb, ther Bb, as main. Head sings Is-ra-el in three, el on line 2's
   first C, so line 2 falls a note late. Cause: a word counted long of the
   page. Israel is [3, 2] and sung both ways (in three on 67, 170 and 682), and
   nothing in the text tells which.
-- 137 stanza 3 line 3 (`LOST`): page rais D-C, ing B, as main. Head sings
-  rais D, ing C-B. With De-i-ty in line 2 now cut in three, as the page
-  prints it, the stanza has one free note fewer. Its notes run on into the
-  refrain's first F#, so line 4 (page Wor A, ship B, Him A, God G, on F#, high
-  E) is wrong both ways. Cause: a line's last note given to the next.
 - Cut losses: main printed these as the page does, head does not.
   - 102:2:4: head sings Is-ra-el in three, where the page has Is-rael on
     C-Bb-A and F. The cause is Israel sung both ways, as at 70:3:1.
@@ -218,8 +240,6 @@ syllables: 115 stanza 1 and its refrain (115 has three stanzas), 189 stanza
   - 189:2:3: page Mer F., cy F, high G, er F, than D, the F, heav G, en Bb;
     the line's notes start late on both, and head sings higher and heaven in
     one.
-  - 194:3:6 and 194:3:8: Hu over A-G-F-G-A (6), Peo A-G, ple F-G (8); the
-    page has Hu A-G, man F-G and Peo A-G, ple F-G.
   - 211:2:6: listed below.
   - 229 stanza 1 lines 1-5: the page sings pow'r on one A ("All
     hail the power of Jesus' name"; the other stanzas' line 1 has 8
@@ -262,21 +282,6 @@ both ways and 2 are lost. The verifier drew and read 17 other moved lines: 9
 now laid as printed, 7 wrong both ways and 1 lost (440:2:6). Those 88 lines
 are all that were read; the other moved lines are unread.
 
-- 412 stanza 4 line 2 (`LOST`): page Jus F, ti F, fied E, by F., His Db.,
-  life Eb, pure Eb, and D, clean Eb. With line 1's "reconciled" now laid as
-  printed, the slur tail F of line 1's "sin" goes to line 2, and every
-  syllable of it starts a note late. Cause: a slur tail given to the next
-  line.
-- 392 stanza 4 line 2 (`LOST`): page And C, sin G~E, and C, death E half,
-  de D, stroyed C half. The compile now lays sin G, and E-C: holding sin's
-  slur and holding "and" cost alike, and the tie breaks the other way once
-  line 1 ("renewed") is laid as printed. Cause: a melisma laid on another
-  syllable.
-- 440 stanza 2 line 6 (`LOST`, found by the verifier, read by the
-  implementor): page And F# (bar 15, beat 4, where stanza 1's "This" sits),
-  nev D, er A, part G-F#, a E, gain D. The compile now lays And A-F#: with
-  "loved" in line 5 holding A-B, not A-B-A, the A that ends line 5 goes to
-  line 6. Cause: a line's last note given to the next line.
 - 194 stanza 3 drops from chords on syllables to chords per line: one
   syllable now shares its note inside its word, so the stanza's notes per
   syllable pass the line level's bound (78 over 59, against 1.3). Its line 7
@@ -304,7 +309,6 @@ Causes: (a) a word counted short of the page; (b) a slur tail or a line's last n
 - 149 stanza 2 line 6 (d): Lived D, on D, earth C dotted, our A, Sav A-G, ior F-E, ho-ly F~F; main Lived D-C and the rest late; head right to our, then Sav A-G-F, ior E (L5 low-ly A A: head right, main wrong)
 - 153 stanza 2 line 1 (d): with A, Thy F#, blood F#~E slur, O E, pened F#, wide G, the B, gate A, to G, God G~F#; main held with A-F#, Thy F#, blood E; head blood F# and O on blood's E, pened E-F#, from wide right
 - 161 stanza 1 line 4 (b): None D, its D-C, lines Bb, of D, woe C, can Bb, trace Bb~A slur, then L5 None on D; head right but for trace's A, which both lay as L5's None (L3 an C, guished Bb, face A: head right, main wrong)
-- 171 stanza 1 line 5 (d): An G-F eighths, gels G-Ab eighths, in G, bright G, rai F, ment Eb, Rolled Ab; main a note early from gels (Rolled Eb-Ab); head An G-F-G, gels Ab, then right from in (L6 right at head)
 - 174 stanza 2 line 2 (d): hold C#~B slur, the A, Lord G#~A, of B, glo A~G#, ry F#, crowned E half; both lay hold C#, the B-A; from Lord the head is right, main ry G#, crowned F#-E
 - 182 stanza 4 line 3 (d): Till D, in G, the A, end B, His D, love D~C, a B~A, dored G dotted half, Shall G; main right to His, then love D-C-B-A, a G, dored G-G; head two notes late from Till (L2 He on rules's G); L2 also wrong both (page world F~E, His D~C; main world F-E-D)
 - 198 stanza 3 line 1 (d): Long G, my G., im A, pris B., oned D, spir C~E, it F#~A, lay G; main right to pris, then oned D-C-E, spir F#, it A; head my G-A, im B, pris D, oned C-E
