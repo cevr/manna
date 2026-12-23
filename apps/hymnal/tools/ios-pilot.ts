@@ -36,9 +36,10 @@ import {
 } from './ios-sim';
 import { shotTo, asBitmap } from './ios-pictures';
 import { folder, appBuilt } from './ios-files';
-import { strayed } from './ios-describe';
+import { frontBegins, strayed, watchFront } from './ios-front';
 import { driveOf } from './ios-drive';
 import { theme } from '../src/theme';
+import { shots } from './ios-shapes';
 import { app } from './ios-touch';
 import { barTitleChecks } from './ios-steps/one3-hy-bar-title';
 import { chordRowsChecks } from './ios-steps/one3-hy-chord-rows';
@@ -57,8 +58,6 @@ import { settingsChecks } from './ios-steps/one3-hy-settings';
 import { switchChecks } from './ios-steps/one3-hy-switch';
 import { tunerChecks } from './ios-steps/one3-hy-native';
 
-const hymnal = new URL('..', import.meta.url).pathname;
-const shots = Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`;
 const simulator = Bun.env['IOS_PILOT_SIMULATOR'] ?? 'verify-hymnal-one3';
 const steps = Bun.env['IOS_PILOT_STEPS']?.split(',');
 /** Whether the checks named `name` run (`IOS_PILOT_STEPS`; all when it is unset). */
@@ -227,9 +226,9 @@ const inkHeight = (
 
 await folder(shots);
 if (!Bun.argv.includes('--no-build')) {
-  const built = await appBuilt(hymnal);
+  const built = await appBuilt();
   if (built.exitCode !== 0)
-    throw new Error(`the pilot's iOS build failed: ${built.stderr.toString().slice(-600)}`);
+    throw new Error(`the pilot's iOS build failed: ${built.stderr.slice(-600)}`);
 }
 /** The built app installed afresh, its store empty, and the simulator's display settings at their defaults, whatever a step or a run before left: a step that throws leaves its Reduce Motion, text size and appearance on. */
 const afresh = async () => {
@@ -239,9 +238,16 @@ const afresh = async () => {
   await contentSize(udid, 'large');
   await appearance(udid, 'light');
   await installed(udid);
+  frontBegins(udid);
+};
+/** A step's end: it fails when the step opened any other app, or left one in front. */
+const ended = async (name: string) => {
+  const stray = await strayed(udid);
+  if (stray !== undefined) report(`${name}: the step opens no other app`, false, stray);
 };
 
 await booted(udid);
+const unwatched = await watchFront(udid);
 try {
   await afresh();
   if (runs('pilot')) {
@@ -355,6 +361,7 @@ try {
       big !== undefined && strays === 0,
       `field=${Math.round(rect.x)},${Math.round(rect.y)} ${Math.round(rect.width)}x${Math.round(rect.height)} stray pixels past the border=${strays}`,
     );
+    await ended('pilot');
   }
   const d = { udid, drive, driveWhile, screenshot, report, open };
   /** The steps after the pilot's own, in order; each begins `afresh`, so none hangs on what a step before it left: an app uninstalled (tuner ends so), chords left on (pager ends so), Reduce Motion on (a step that threw). */
@@ -386,14 +393,13 @@ try {
     if (runs(name)) {
       await afresh();
       await step();
-      const stray = await strayed(udid);
-      if (stray !== undefined)
-        report(`${name}: the step ends with no other app in front`, false, stray);
+      await ended(name);
     }
 } finally {
-  await contentSize(udid, 'large').nothrow();
-  await appearance(udid, 'light').nothrow();
+  await contentSize(udid, 'large').catch(() => undefined);
+  await appearance(udid, 'light').catch(() => undefined);
   await drive(['close']);
+  unwatched();
   await shutDown(udid);
 }
 process.exit(failed === 0 ? 0 : 1);

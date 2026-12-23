@@ -21,7 +21,7 @@
  */
 
 import { pressBeside } from '../ios-beside';
-import { inHymnal } from '../ios-describe';
+import { inHymnal } from '../ios-front';
 import { openLink, contentSize, appearance, installed, uninstalled } from '../ios-sim';
 import { app } from '../ios-touch';
 import { stored as storeValue } from '../ios-store';

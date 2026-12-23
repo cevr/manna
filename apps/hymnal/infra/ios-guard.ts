@@ -12,11 +12,12 @@ import {
   parseSync,
 } from 'oxc-parser';
 
-/** A module allowed to start processes: what it runs, in a sentence, each command as written with `*` for a part filled in as it runs, and whether it also fetches. */
+/** A module allowed to start processes: what it runs, in a sentence, each command as written with `*` for a part filled in as it runs, and whether it also fetches. The one that `spawns` starts what the others name; each other starts its commands through it alone. */
 export interface Starter {
   readonly runs: string;
   readonly commands: ReadonlyArray<string>;
   readonly fetches?: boolean;
+  readonly spawns?: boolean;
 }
 
 /** The names a module may use without binding them: the language's own and data types. Anything else of the host, any way to look one up by name, and any way to run text as code is a finding. */
@@ -42,6 +43,9 @@ const packages = new Set([
   'node:fs',
   'node:fs/promises',
 ]);
+/** The module that starts processes, and its three ways to, each called with an array written out. */
+const spawner = /(^|\/)ios-spawn(\.ts)?$/;
+const spawning = new Set(['start', 'run', 'tried']);
 /** The properties that reach a function's maker, which runs text as code. */
 const makers = new Set(['constructor', '__proto__', 'prototype']);
 
@@ -80,7 +84,9 @@ const scan = (source: string, starter: Starter | undefined): Scan => {
   const imports: string[] = [];
   const mine = new Set<string>();
   const uses: string[] = [];
-  /** The identifiers a parent has already read: a property's name, a started command's `$`, a host object at its allowed member. */
+  /** The spawner's functions a listed module took by import: named anywhere but where one is called, a finding. */
+  const starters = new Set<string>();
+  /** The identifiers a parent has already read: a property's name, a started command's function, a host object at its allowed member. */
   const read = new Set<unknown>();
   let typing = 0;
   const typed = () => void typing++;
@@ -91,9 +97,9 @@ const scan = (source: string, starter: Starter | undefined): Scan => {
       if (host.has(name)) findings.add(`binds ${name}`);
     }
   };
-  const from = (specifier: string, dollar: boolean) => {
+  const from = (specifier: string) => {
     if (specifier.startsWith('.')) imports.push(specifier);
-    else if (!packages.has(specifier) && !(dollar && starter !== undefined))
+    if (specifier.startsWith('.') ? spawner.test(specifier) : !packages.has(specifier))
       findings.add(`imports ${specifier}`);
   };
   const member = (m: MemberExpression) => {
@@ -101,7 +107,8 @@ const scan = (source: string, starter: Starter | undefined): Scan => {
     const property = propertyOf(m);
     if (makers.has(property)) findings.add(`reads .${property}`);
     const of = m.object.type === 'Identifier' ? m.object.name : '';
-    if (!m.computed && members.get(of)?.has(property)) read.add(m.object);
+    const which = starter?.spawns === true && of === 'Bun' && property === 'which';
+    if (!m.computed && (which || members.get(of)?.has(property))) read.add(m.object);
     if (m.object.type === 'MetaProperty' && !m.computed && ['url', 'dir'].includes(property))
       read.add(m.object);
   };
@@ -109,35 +116,39 @@ const scan = (source: string, starter: Starter | undefined): Scan => {
   if (errors.length > 0) findings.add('does not parse');
   new Visitor({
     ImportDeclaration: (n) => {
-      const dollar =
-        n.source.value === 'bun' &&
+      const starting =
+        starter !== undefined &&
+        spawner.test(n.source.value) &&
         n.specifiers.every(
           (s) =>
             s.type === 'ImportSpecifier' &&
             s.imported.type === 'Identifier' &&
-            s.imported.name === '$' &&
-            s.local.name === '$',
+            spawning.has(s.imported.name) &&
+            s.local.name === s.imported.name,
         );
       for (const s of n.specifiers) {
         read.add(s.local);
         if (s.type === 'ImportSpecifier') read.add(s.imported);
       }
       if (n.importKind === 'type') return;
-      from(n.source.value, dollar);
-      for (const s of n.specifiers) {
-        if (s.type === 'ImportSpecifier' && s.importKind === 'type') continue;
-        if (!(dollar && starter !== undefined)) bind([s.local.name]);
+      if (starting) {
+        imports.push(n.source.value);
+        for (const s of n.specifiers) starters.add(s.local.name);
+        return;
       }
+      from(n.source.value);
+      for (const s of n.specifiers)
+        if (!(s.type === 'ImportSpecifier' && s.importKind === 'type')) bind([s.local.name]);
     },
     ExportNamedDeclaration: (n) => {
-      if (n.source !== null && n.exportKind !== 'type') from(n.source.value, false);
+      if (n.source !== null && n.exportKind !== 'type') from(n.source.value);
       for (const s of n.specifiers) {
         read.add(s.exported);
         if (n.source !== null) read.add(s.local);
       }
     },
     ExportAllDeclaration: (n) => {
-      from(n.source.value, false);
+      from(n.source.value);
       read.add(n.exported);
     },
     ImportExpression: () => void findings.add('imports as it runs'),
@@ -165,18 +176,21 @@ const scan = (source: string, starter: Starter | undefined): Scan => {
     LabeledStatement: (n) => void read.add(n.label),
     BreakStatement: (n) => void read.add(n.label),
     ContinueStatement: (n) => void read.add(n.label),
-    TaggedTemplateExpression: (n) => {
-      if (starter === undefined || n.tag.type !== 'Identifier' || n.tag.name !== '$') return;
-      read.add(n.tag);
-      commands.push(template(n.quasi));
-    },
     CallExpression: (n) => {
       const [argv] = n.arguments;
       const called = n.callee;
-      if (starter === undefined || called.type !== 'MemberExpression' || called.computed) return;
-      if (called.object.type !== 'Identifier' || called.object.name !== 'Bun') return;
-      if (propertyOf(called) !== 'spawn' || argv?.type !== 'ArrayExpression') return;
-      read.add(called.object);
+      if (starter === undefined || argv?.type !== 'ArrayExpression') return;
+      if (called.type === 'Identifier' && starters.has(called.name)) read.add(called);
+      else if (
+        starter.spawns === true &&
+        called.type === 'MemberExpression' &&
+        !called.computed &&
+        called.object.type === 'Identifier' &&
+        called.object.name === 'Bun' &&
+        propertyOf(called) === 'spawn'
+      )
+        read.add(called.object);
+      else return;
       commands.push(
         argv.elements
           .map((e) => (e === null || e.type === 'SpreadElement' ? '*' : word(e)))

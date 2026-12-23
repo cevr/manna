@@ -1,7 +1,8 @@
 /* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noThrowStatement, effect/noNewError, effect/noNullish, effect/noNewPromise -- the simulator drive, a host boundary: it runs agent-device on the pilot's simulator. */
 
-import { $ } from 'bun';
-
+import { noneOpened } from './ios-front';
+import { matching, simulator } from './ios-shapes';
+import { start, tried } from './ios-spawn';
 import { isTouch, onScreen } from './ios-touch';
 
 /** The runner's answer to a command sent while a command before it (a heavy snapshot's capture) still runs past its watchdog: the command was never run. */
@@ -12,12 +13,22 @@ const touched = (args: string[], out: string) => {
     throw new Error(`driver refused ${args.join(' ')}: ${out.split('\n')[0]}`);
 };
 
-/** The drive of the simulator `udid`, named `simulator`: the one place a touch is sent from. */
-export const driveOf = (simulator: string, udid: string) => {
-  const pin = ['--session', `ios-pilot-${simulator}`, '--udid', udid, '--platform', 'ios'];
+/** The drive of the simulator `udid`, named `named`: the one place a touch is sent from. */
+export const driveOf = (named: string, udid: string) => {
+  const pin = [
+    '--session',
+    `ios-pilot-${matching("a simulator's name", /^[\w-]+$/, named)}`,
+    '--udid',
+    simulator(udid),
+    '--platform',
+    'ios',
+  ];
   /**
    * Runs agent-device `args` on the pilot's simulator and answers what it
-   * printed. A touch outside the screen, or of a kind the drive does not know, throws before it is sent. A command
+   * printed. Once another app than the hymnal was opened, it throws in place of
+   * any command more but the app's close, so none opens the hymnal over it. A
+   * touch outside the screen, or of a kind the drive does not know, throws
+   * before it is sent. A command
    * the runner refuses as busy never ran, so it waits for the runner to be
    * free (until the runner itself calls its work wedged) and sends it once
    * more, printing how many refusals it waited out; a touch the driver answers
@@ -26,10 +37,11 @@ export const driveOf = (simulator: string, udid: string) => {
    */
   const drive = async (args: string[]) => {
     onScreen(args);
+    if (args[0] !== 'close') noneOpened(udid);
     let refused = 0;
     for (;;) {
-      const r = await $`agent-device ${args} ${pin}`.nothrow().quiet();
-      const out = (r.stdout.toString() + r.stderr.toString()).trim();
+      const r = await tried(['agent-device', ...args, ...pin]);
+      const out = (r.stdout + r.stderr).trim();
       if (busy.test(out)) {
         refused++;
         await Bun.sleep(500);
@@ -51,9 +63,10 @@ export const driveOf = (simulator: string, udid: string) => {
    */
   const driveWhile = async <A>(args: string[], after: number, during: () => Promise<A>) => {
     onScreen(args);
+    noneOpened(udid);
     let refused = 0;
     for (;;) {
-      const held = Bun.spawn(['agent-device', ...args, ...pin], { stdout: 'pipe', stderr: 'pipe' });
+      const held = start(['agent-device', ...args, ...pin]);
       const answer = Promise.all([
         new Response(held.stdout).text(),
         new Response(held.stderr).text(),

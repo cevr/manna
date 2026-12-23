@@ -1,15 +1,23 @@
-/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noTernary, effect/noThrowStatement, effect/noNewError -- the simulator's accessibility reader, a host boundary: it runs idb's two describe commands. */
+/* oxlint-disable effect/noGlobals, effect/noAsyncFunction, eslint/no-await-in-loop, effect/noNullish, effect/noThrowStatement, effect/noNewError -- the simulator's accessibility reader, a host boundary: it runs idb's two describe commands. */
 
-import { $ } from 'bun';
+import { numeral, simulator } from './ios-shapes';
+import { tried } from './ios-spawn';
 
 /** What VoiceOver's hit test finds at `x`, `y`, as idb prints it. */
-export const describePoint = (udid: string, x: number, y: number) =>
-  $`idb ui describe-point --udid ${udid} --json ${Math.round(x)} ${Math.round(y)}`
-    .nothrow()
-    .quiet();
+export const describePoint = async (udid: string, x: number, y: number) =>
+  tried([
+    'idb',
+    'ui',
+    'describe-point',
+    '--udid',
+    simulator(udid),
+    '--json',
+    numeral(Math.round(x)),
+    numeral(Math.round(y)),
+  ]);
 /** Every element of the app in front, as idb prints them. */
-export const describeAll = (udid: string) =>
-  $`idb ui describe-all --udid ${udid} --json`.nothrow().quiet();
+export const describeAll = async (udid: string) =>
+  tried(['idb', 'ui', 'describe-all', '--udid', simulator(udid), '--json']);
 
 type Element = {
   readonly type?: string;
@@ -23,30 +31,20 @@ export const frontOf = (all: ReadonlyArray<Element>) => ({
   url:
     all
       .flatMap((e) => [e.AXValue ?? '', e.AXLabel ?? ''])
-      .find((v) => /\b[a-z0-9-]+\.[a-z]{2,}(\/|$)/i.test(v)) ?? 'none read',
+      .map((v) => /\b[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*|$)/i.exec(v)?.[0])
+      .find((v) => v !== undefined) ?? 'none read',
 });
 
-/** The app in front, read until idb answers. */
+/** The app in front, read until idb answers: a record idb keeps of a helper that has ended makes it answer nothing until `idb list-targets` clears it, so the second read is after that. */
 export const inFront = async (udid: string) => {
   for (let tries = 0; ; tries++) {
     const out = await describeAll(udid);
-    if (out.exitCode === 0) return frontOf(JSON.parse(out.stdout.toString()));
-    if (tries === 4) throw new Error(`idb read no screen: ${out.stderr.toString().slice(0, 200)}`);
+    if (out.exitCode === 0) return frontOf(JSON.parse(out.stdout));
+    if (tries === 4)
+      throw new Error(
+        `idb read no screen, even after idb list-targets: ${out.stderr.slice(0, 200)}`,
+      );
+    if (tries === 0) await tried(['idb', 'list-targets']);
     await Bun.sleep(1000);
   }
-};
-
-/** The home screen's name, as idb reads it: a step may end there, its app closed or taken off. */
-const HOME_SCREEN = ' ';
-/** The app other than the hymnal in front, and the web address it shows; none when the hymnal or the home screen is. */
-export const strayed = async (udid: string) => {
-  const { name, url } = await inFront(udid);
-  return name === 'Hymnal' || name === HOME_SCREEN ? undefined : `${name}, web address ${url}`;
-};
-
-/** Throws unless the hymnal is the app in front, naming the app that is and the web address it shows. */
-export const inHymnal = async (udid: string) => {
-  const { name, url } = await inFront(udid);
-  if (name !== 'Hymnal')
-    throw new Error(`the hymnal is not in front: ${name} is, web address ${url}`);
 };

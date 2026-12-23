@@ -16,7 +16,7 @@
  * `Refrain` keeps its 13 points (its `R` 8 to 10.5 points of ink). Each check prints one line, `ok` or `FAIL`.
  */
 
-import { openLink, contentSize, appearance } from '../ios-sim';
+import { type TextSize, openLink, contentSize, appearance } from '../ios-sim';
 import { theme } from '../../src/theme';
 import type { IosDrive } from './one3-hy-player';
 
@@ -62,7 +62,7 @@ const steps = (d: IosDrive) => {
 const TITLE = 'Break Forth, O Beauteous Heavenly Light';
 
 /** The bar's frames on hymn 128: the star inside the bar, right of the title, the heading free. */
-async function barPlace(d: IosDrive, s: ReturnType<typeof steps>, size: string) {
+async function barPlace(d: IosDrive, s: ReturnType<typeof steps>, size: TextSize) {
   await contentSize(d.udid, size);
   await s.hymn(128, TITLE);
   const ns = await s.all();
@@ -164,7 +164,7 @@ async function stanzaNumber(
   d: IosDrive,
   s: ReturnType<typeof steps>,
   scheme: 'light' | 'dark',
-  size: string,
+  size: TextSize,
 ) {
   await contentSize(d.udid, size);
   await appearance(d.udid, scheme);
@@ -198,7 +198,7 @@ export async function readerHeadChecks(d: IosDrive) {
   await press(d, s, usual.star);
   await barPlace(d, s, 'accessibility-extra-extra-extra-large');
   for (const scheme of ['light', 'dark'] as const)
-    for (const size of ['large', 'extra-small']) await stanzaNumber(d, s, scheme, size);
+    for (const size of ['large', 'extra-small'] as const) await stanzaNumber(d, s, scheme, size);
   await contentSize(d.udid, 'large');
   await appearance(d.udid, 'light');
 }

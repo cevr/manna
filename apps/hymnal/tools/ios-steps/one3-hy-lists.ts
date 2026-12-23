@@ -61,7 +61,7 @@ const loadHymnal = async (): Promise<Array<{ number: number; title: string; topi
 async function kitOf({ udid, drive, report, shots }: ListsSim) {
   const sections = await loadHymnal();
   const topicOf = (n: number) => sections.find((h) => h.number === n)?.topic ?? '';
-  const words = await wordReader(shots);
+  const words = await wordReader();
 
   const raw = async (): Promise<Array<Node>> =>
     (await drive(['snapshot', '--raw']))

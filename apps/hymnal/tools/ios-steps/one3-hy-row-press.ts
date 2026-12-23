@@ -21,7 +21,7 @@
 
 import { pressBeside } from '../ios-beside';
 import { atRest } from '../ios-rest';
-import { inHymnal } from '../ios-describe';
+import { inHymnal } from '../ios-front';
 import { openLink, appearance, terminated } from '../ios-sim';
 import { storeSet } from '../ios-store';
 import { theme } from '../../src/theme';

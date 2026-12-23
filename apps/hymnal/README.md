@@ -73,13 +73,29 @@ A step, and every module it imports, starts no process: only the
 `tools/ios-*.ts` modules listed in `infra/ios-drive.test.ts` (test:infra)
 do, each only the commands the list writes out, and `infra/ios-guard.ts`
 reads the whole import graph for any other. A new command goes on that
-list. A check read from films judges three, all of which must be right
-(`tools/ios-takes.ts`). A press beside a link to a web page goes through
-`pressBeside` (`tools/ios-beside.ts`), which sends it only when the tree
-has it inside its button and off every link, and after every step the pilot
-fails if a browser is in front. The pilot installs the app afresh and
-resets the display settings before each step, so a step runs alone or after
-any other.
+list. The listed modules start them through `tools/ios-spawn.ts` alone: an
+array of texts, never shell text, each tool found once at load, and nothing
+once `PATH` has changed. What a step hands them must be of its shape
+(`tools/ios-shapes.ts`) or it throws before anything starts, and
+`appBuilt` builds this app alone.
+
+The guard holds a step to the drive against a slip, not against a step
+written to get round it. It does not see a function made from text through a
+property whose name is joined as it runs, or through a property's
+descriptor: reading the diff holds those two. The list of modules and
+commands is itself only text in a test: reading the diff holds what is added
+to it.
+
+A check read from films judges three, all of which must be right, and takes
+none again (`tools/ios-takes.ts`): the film cannot tell a recorder that
+stopped from an app that stood still. A press beside a link to a web page
+goes through `pressBeside` (`tools/ios-beside.ts`), which sends it only
+when the tree has it inside its button and off every link. The pilot follows
+SpringBoard's log for the apps it opens (`tools/ios-front.ts`): once a step
+has opened any but the hymnal, even one still opening or since covered, the
+drive sends nothing more and the step fails. The pilot installs the app
+afresh and resets the display settings before each step, so a step runs
+alone or after any other.
 
 ## The reader
 

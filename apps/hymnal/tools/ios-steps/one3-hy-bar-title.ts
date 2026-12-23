@@ -82,7 +82,7 @@ const endsCut = (lines: Line[], title: string) =>
 export async function barTitleChecks(d: IosDrive) {
   const { udid, drive, report, open } = d;
   await folder(shots);
-  const words = await wordReader(shots);
+  const words = await wordReader();
   const all = async (): Promise<Node[]> =>
     (await drive(['snapshot', '--raw']))
       .split('\n')

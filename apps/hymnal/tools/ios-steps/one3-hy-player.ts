@@ -18,7 +18,7 @@
  * check prints one line, `ok` or `FAIL`.
  */
 
-import { openLink, contentSize, appearance } from '../ios-sim';
+import { type TextSize, openLink, contentSize, appearance } from '../ios-sim';
 import { plistValue } from '../ios-files';
 import { theme } from '../../src/theme';
 
@@ -323,7 +323,7 @@ async function overChecks(d: IosDrive, r: Reader, scheme: 'light' | 'dark') {
 }
 
 /** The Stanzas group's height in chips (32 points, fixed) as the system's text size reads it. */
-async function stanzasHeight(d: IosDrive, r: Reader, size: string) {
+async function stanzasHeight(d: IosDrive, r: Reader, size: TextSize) {
   await contentSize(d.udid, size);
   await r.hymn();
   await d.drive(['press', 'label="Open player"']);
@@ -389,8 +389,7 @@ async function toggleChecks(d: IosDrive, r: Reader) {
 
 /** The built app declares audio among its background modes, as v2's `audio: { background: true }`. */
 async function backgroundCheck(d: IosDrive) {
-  const plist = `${import.meta.dir}/../../app-one3/.one/native/ios-simulator/Hymnal.app/Info.plist`;
-  const modes = await plistValue('UIBackgroundModes', plist);
+  const modes = await plistValue('UIBackgroundModes');
   d.report(
     'player plays on in the background: UIBackgroundModes holds audio',
     modes.includes('"audio"'),

@@ -7,6 +7,7 @@ import { Effect } from 'effect';
 
 import { pressBeside } from '../tools/ios-beside.ts';
 import { frontOf } from '../tools/ios-describe.ts';
+import { bundleIn } from '../tools/ios-front.ts';
 import { clearOf, onScreen, screen, touchPoints } from '../tools/ios-touch.ts';
 import { type Starter, processFindings } from './ios-guard.ts';
 
@@ -18,6 +19,17 @@ const steps = readdirSync(`${tools}ios-steps`)
 /** Every module allowed to start a process, with the commands it may start. */
 const starters = new Map<string, Starter>(
   Object.entries({
+    'ios-spawn.ts': {
+      runs: 'The spawner: each command of the modules below, as an array of texts, its tool found once at load; no other module starts a process.',
+      commands: ['* *'],
+      spawns: true,
+    },
+    'ios-front.ts': {
+      runs: "The front watch: SpringBoard's own log, followed for the apps it opens.",
+      commands: [
+        'xcrun simctl spawn * log stream --style compact --predicate process == "SpringBoard" AND (eventMessage CONTAINS "open application request for" OR eventMessage CONTAINS "request to open" OR eventMessage BEGINSWITH "Front display did change")',
+      ],
+    },
     'ios-drive.ts': {
       runs: "The drive: agent-device on the pilot's simulator, the one place a touch is sent from.",
       commands: ['agent-device * *'],
@@ -27,15 +39,16 @@ const starters = new Map<string, Starter>(
       commands: ['xcrun simctl io * recordVideo --codec=h264 --force *'],
     },
     'ios-describe.ts': {
-      runs: "The describe reader: idb's two describe commands, which only read.",
+      runs: "The describe reader: idb's two describe commands, which only read, and its list of targets, which clears its record of a helper that has ended.",
       commands: [
         'idb ui describe-point --udid * --json * *',
         'idb ui describe-all --udid * --json',
+        'idb list-targets',
       ],
     },
     'ios-words.ts': {
       runs: 'The words reader: the Swift compiler over its own source, then the tool that makes, which reads a picture.',
-      commands: ['xcrun swiftc -O */words.swift -o */words', '*/words *'],
+      commands: ['xcrun swiftc -O * -o *', '*/words *'],
     },
     'ios-pictures.ts': {
       runs: 'The pictures: a screenshot taken, and pictures and films converted by sips and ffmpeg.',
@@ -70,7 +83,7 @@ const starters = new Map<string, Starter>(
         'xcrun simctl get_app_container * * data',
         'xcrun simctl privacy * grant microphone *',
         'xcrun simctl keychain * add-root-cert *',
-        'xcrun simctl spawn * log show --last 2m --style compact --predicate *',
+        'xcrun simctl spawn * log show --last 2m --style compact --predicate eventMessage CONTAINS "[feel]"',
       ],
     },
     'ios-files.ts': {
@@ -146,6 +159,10 @@ const ways: ReadonlyArray<readonly [string, string, Record<string, string>?]> = 
     "const c = await import('node:child_process');\nc.execSync('agent-device press 1 2');",
   ],
   ['text run as code', "[]['constructor']['constructor']('return Bun')().spawn(['agent-device']);"],
+  [
+    'the spawner imported by a step',
+    "import { run } from '../ios-spawn';\nawait run(['agent-device', 'press', '1', '2']);",
+  ],
   ["the driver's own daemon asked", "await fetch('http://127.0.0.1:4310/press');"],
 ];
 
@@ -182,10 +199,35 @@ describe('the One 3 iOS steps start no process of their own', () => {
       }),
     );
 
+  it.effect(
+    'a listed module starts its commands by the spawner alone, and hands it to no one',
+    () =>
+      Effect.sync(() => {
+        const film = `${tools}ios-film.ts`;
+        const said = (text: string) =>
+          processFindings([film], starters, new Map([[film, text]])).findings.filter(
+            (f) => !f.includes('never runs'),
+          );
+        expect(said("import { $ } from 'bun';\nexport const t = () => $`echo`;")).toEqual([
+          `${film}: imports bun`,
+          `${film}: binds $`,
+          `${film}: uses $`,
+        ]);
+        expect(said("export const t = () => Bun.spawn(['echo']);")).toEqual([`${film}: uses Bun`]);
+        expect(said("import { run } from './ios-spawn';\nexport const t = run;")).toEqual([
+          `${film}: uses run`,
+        ]);
+        expect(said("export { run } from './ios-spawn';")).toEqual([
+          `${film}: imports ./ios-spawn`,
+        ]);
+      }),
+  );
+
   it.effect('a listed module is refused a command off its list', () =>
     Effect.sync(() => {
       const film = `${tools}ios-film.ts`;
-      const tap = "import { $ } from 'bun';\nexport const t = () => $`idb ui tap 1 2`;";
+      const tap =
+        "import { run } from './ios-spawn';\nexport const t = () => run(['idb', 'ui', 'tap', '1', '2']);";
       expect(processFindings([film], starters, new Map([[film, tap]])).findings).toEqual([
         `${film}: runs idb ui tap 1 2`,
         `${film}: never runs xcrun simctl io * recordVideo --codec=h264 --force *`,
@@ -349,6 +391,27 @@ describe('a press beside a link out of the app', () => {
     }),
   );
 
+  it.effect('reads the app SpringBoard opens from its log, at the request and at the front', () =>
+    Effect.sync(() => {
+      const said = [
+        '[com.apple.FrontBoard:Common] [FBSystemService][0x518e] Received request to open "com.apple.Preferences" from CoreSimulatorBr:96591.',
+        '[com.apple.SpringBoard:Workspace] Received trusted open application request for "com.apple.mobilesafari" from <FBProcess: 0x10b7d0600>',
+        '[com.apple.SpringBoard:Common] Front display did change: <SBApplication: 0x11c125500; im.cvr.hymnal.one3>',
+        '[com.apple.SpringBoard:Common] Front display did change: (null)',
+        '[com.apple.FrontBoard:Common] [FBSystemService][0x2196] Received request to open "com.apple.mobilecal" from calaccessd:86349.',
+        '[com.apple.SpringBoard:Workspace] Received trusted open application request for "com.apple.mobilecal" from <FBProcess: 0x117f24480; osservice<com.apple.calaccessd>:86349(v484E716)>.',
+        '[com.apple.SpringBoard:Common] Front display did change: <SBApplication: 0x11c125500; com.apple.mobilecal>',
+        'Filtering the log data using "process == \\"SpringBoard\\""',
+      ].map(bundleIn);
+      expect(said.filter(Boolean)).toEqual([
+        'com.apple.Preferences',
+        'com.apple.mobilesafari',
+        'im.cvr.hymnal.one3',
+        'com.apple.mobilecal',
+      ]);
+    }),
+  );
+
   it.effect('names a browser in front and the page it shows', () =>
     Effect.sync(() => {
       expect(
@@ -357,6 +420,10 @@ describe('a press beside a link out of the app', () => {
           { type: 'TextField', AXLabel: 'Address', AXValue: 'ai.google.dev/gemma' },
         ]),
       ).toEqual({ name: 'Safari', url: 'ai.google.dev/gemma' });
+      const page = 'Terms of use: see ai.google.dev/gemma/terms and\nthe rest of the page';
+      expect(frontOf([{ type: 'StaticText', AXLabel: page }]).url).toBe(
+        'ai.google.dev/gemma/terms',
+      );
       expect(frontOf([{ type: 'Application', AXLabel: 'Hymnal' }]).url).toBe('none read');
     }),
   );

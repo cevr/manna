@@ -2,6 +2,8 @@
 
 import { folder, namesIn, removed } from './ios-files';
 import { framesOf } from './ios-pictures';
+import { fileIn, shots, simulator } from './ios-shapes';
+import { start } from './ios-spawn';
 
 /** What to film: the frames' names, ffmpeg's filter over them, and how long the recorder runs before the act. */
 interface Film {
@@ -13,8 +15,6 @@ interface Film {
   /** Whether the frames' files stay, for a reader that comes back to them. */
   readonly kept?: boolean;
 }
-
-const shots = Bun.env['IOS_PILOT_SHOTS'] ?? `${Bun.env['TMPDIR'] ?? '/tmp'}/ios-pilot`;
 
 /**
  * The screen filmed while `act` runs and `ms` after it, each frame read by
@@ -30,10 +30,16 @@ export const filmed = async <A>(
   const dir = `${shots}/${name}-${Date.now()}`;
   await folder(dir);
   const video = `${dir}.mp4`;
-  const recorder = Bun.spawn(
-    ['xcrun', 'simctl', 'io', udid, 'recordVideo', '--codec=h264', '--force', video],
-    { stdout: 'ignore', stderr: 'ignore' },
-  );
+  const recorder = start([
+    'xcrun',
+    'simctl',
+    'io',
+    simulator(udid),
+    'recordVideo',
+    '--codec=h264',
+    '--force',
+    fileIn(video),
+  ]);
   await Bun.sleep(lead);
   await act();
   await Bun.sleep(ms);

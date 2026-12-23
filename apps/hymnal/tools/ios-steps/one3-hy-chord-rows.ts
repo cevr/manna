@@ -38,6 +38,7 @@
  */
 
 import {
+  type TextSize,
   openLink,
   contentSize,
   appearance,
@@ -674,7 +675,7 @@ const rowsOf = (ns: Node[]) =>
 
 /** F18: hymn 100's boxed lines at the default and the largest text size. */
 async function textSize(k: Kit) {
-  const read = async (size: string) => {
+  const read = async (size: TextSize) => {
     await contentSize(k.udid, size);
     await k.d.open();
     await k.hymn(100);
