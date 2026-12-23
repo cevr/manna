@@ -432,6 +432,13 @@ describe('the text beside a citation', () => {
       ['45.12:3', '45.12:4'],
     ],
     [
+      'prints a numbered book',
+      '2 John 1:9',
+      '2 John 9-10',
+      ', “For as many as are of the works of the law are under the curse.”',
+      ['63.1:9', '63.1:10'],
+    ],
+    [
       'cites the quotation itself',
       'Jude 1:12',
       'Jude 12, 13',

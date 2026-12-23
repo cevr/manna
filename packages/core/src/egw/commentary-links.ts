@@ -374,6 +374,9 @@ interface Placed {
   readonly textsAfterSame: () => readonly string[];
 }
 
+/** A citation that prints no chapter of its own: "verses 4 and 5", "55 and 56". */
+const PRINTS_ONLY_VERSES = /^\s*(?:v|\d+(?!\d|\s*:|\s*[a-z]{2}))/i;
+
 /** Whether the text beside a link shows that `verses`, read by its title, are not what it
  *  cites: the link ends inside a number ("1 Peter 1:7 and 1", then "3"), or the words after its
  *  numbers name another place, or, where it prints only verses, the quotation after it or after the same link said again
@@ -389,7 +392,7 @@ const citesElsewhere = (
   const after = placed.textAfter();
   if (/\d$/.test(text) && /^\d/.test(after)) return true;
   if (namesAnotherPlace((PLACE_WORDS.exec(text)?.[0] ?? '') + after, head.place)) return true;
-  if (!/^\s*(?:v|\d+(?![\d:]))/i.test(text)) return false;
+  if (!PRINTS_ONLY_VERSES.test(text)) return false;
   if (followsAnotherPlace(bible, placed.textBefore(), head.place)) return true;
   const numbered = verses.map((cited) => ({
     book: cited.bibleBook,
