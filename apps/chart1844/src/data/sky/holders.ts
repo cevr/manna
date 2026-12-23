@@ -4,6 +4,7 @@ import type { Sources } from '../../corpus.ts';
 import { paragraphNamed, plain } from '../../sources.ts';
 import { unless } from '../lives/check.ts';
 import { gives } from './replies.ts';
+import { sentences } from './sentences.ts';
 import type { Claim, Difference, Himself, Quote, Reply } from './schema.ts';
 
 /** Verbs by which a paragraph hands a figure to someone: he says it, they claimed it, it is found, placed or reckoned. */
@@ -14,9 +15,6 @@ const TELLS =
 const THEIRS =
   /\b(?:his|her|their) (?:\w+ )?(?:reckonings?|computations?|calculations?|tables?|chronology|opinion|view|account|margin)\b/i;
 
-/** Where one sentence ends and the next begins; an initial or an era (B. C.) ends none. */
-const ENDS = /(?<=[a-z0-9)\]]{2}['"]?[.?!]['"]?) (?=['"[]?[A-Z])/;
-
 const HONOURS = new Set(['Advent', 'Herald', 'Review', 'Signs', 'Times', 'Shield', 'Standard']);
 const surname = (name: string) => (name.replace(/,.*$/, '').match(/[A-Z][a-z]{3,}/g) ?? []).at(-1);
 
@@ -26,8 +24,7 @@ const sentencesOf = (paragraph: string, words: string): string => {
   const from = text.indexOf(plain(words));
   const to = from + plain(words).length;
   let at = 0;
-  return text
-    .split(ENDS)
+  return sentences(paragraph)
     .filter((sentence) => {
       const start = at;
       at += sentence.length + 1;

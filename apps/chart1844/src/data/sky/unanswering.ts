@@ -5,7 +5,7 @@ export const unanswering: ReadonlyArray<Unanswering> = [
   {
     claim: 'signs-ezra-spring-457',
     to: 'seventh-year-autumn-457-or-458',
-    why: 'It dates the journey of Ezra, and does not say when the king’s seventh year began.',
+    why: 'It dates the journey of Ezra by the Jewish year, and gives the king’s seventh year no year of its own.',
   },
   {
     claim: 'signs-ferguson-april-3',
@@ -136,5 +136,35 @@ export const unanswering: ReadonlyArray<Unanswering> = [
     claim: 'signs-decree-prideaux-458',
     to: 'journey-of-ezra-456-or-457',
     why: 'It dates the decree Ezra carried, and not his going up.',
+  },
+  {
+    claim: 'review-seventh-457',
+    to: 'canon-year-seven-and-457',
+    why: 'It gives the year of the seventh of Artaxerxes, and names no canon.',
+  },
+  {
+    claim: 'hale-seventh-457',
+    to: 'canon-year-seven-and-457',
+    why: 'It counts the year from the death of Christ, and names no canon.',
+  },
+  {
+    claim: 'signs-polyglott-457',
+    to: 'canon-year-seven-and-457',
+    why: 'It gives the year most Polyglott Bibles print, and names no canon.',
+  },
+  {
+    claim: 'herald-canon-corrected',
+    to: 'seventh-year-autumn-457-or-458',
+    why: 'It gives the seventh year by the canon and the era of Nabonassar, which has a question of its own.',
+  },
+  {
+    claim: 'smith-seventh-457',
+    to: 'journey-of-ezra-456-or-457',
+    why: 'It dates the decree given to Ezra, and not his journey.',
+  },
+  {
+    claim: 'haskell-seventh-457',
+    to: 'journey-of-ezra-456-or-457',
+    why: 'It dates the decree of the seventh year, and not the journey.',
   },
 ];

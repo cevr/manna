@@ -20,6 +20,7 @@ import {
   unsaidProblems,
   yearProblems,
 } from './check.ts';
+import { bareProblems } from './bare.ts';
 import { besideProblems, figureProblems, raisedFor } from './figures.ts';
 import { holderProblems } from './holders.ts';
 import { awaiting } from './awaiting.ts';
@@ -56,6 +57,8 @@ import {
   Cites,
   Claim,
   type Day,
+  type Ground,
+  type Unentered as UnenteredEntry,
   Difference,
   Eclipse,
   Himself,
@@ -434,6 +437,48 @@ describe('the witness of the sky', () => {
       figureProblems(raisedFor(claims, differences, seen, unnamed.seen), unentered, awaiting),
     ).toEqual([]);
     expect([count(), unnamed.count()]).toEqual([paragraphsHeld, nameless.length]);
+  });
+
+  test('a year given for the king’s seventh year, with no word of how it is counted, is entered under its holder and never left out for being bare', () => {
+    const { seen, count } = watchedSources();
+    const raised = raisedFor(claims, differences, sources, nameless);
+    expect(bareProblems(raised, differences, unentered, unanswering, seen)).toEqual([]);
+    expect(count()).toBeGreaterThan(0);
+    const to = 'seventh-year-autumn-457-or-458';
+    const browne = { work: 'herald-1844-autumn', ref: 'HST January 15,  1845, page 178.10' };
+    const without = claims.filter(({ id }) => id !== 'brown-browne-459');
+    const unsaid = differences.map((each) => ({
+      ...each,
+      answers: each.answers.filter(({ ref }) => ref !== browne.ref),
+      sides: { ...each.sides, neither: each.sides.neither.filter((word) => word !== '459') },
+    }));
+    const left = raisedFor(without, unsaid, sources, nameless);
+    const filed = (entry: Partial<UnenteredEntry>) => [
+      ...unentered.filter(({ ref }) => ref !== browne.ref),
+      { ...browne, to: [to], why: 'It gives B. C. 459 for the seventh year by Browne.', ...entry },
+    ];
+    const told = (entry: Partial<UnenteredEntry>) =>
+      bareProblems(left, unsaid, filed(entry), unanswering, sources);
+    const why =
+      'It gives B. C. 459 for the seventh year by Browne, and does not say when the king’s year began.';
+    const unfounded = `${to}: ${browne.work} ${browne.ref} gives b. c. 459, b. c. 464 for the king’s year, and is neither entered under its holder nor left out by its own words`;
+    expect(told({})).toEqual([unfounded]);
+    expect(told({ why })).toEqual([
+      `${to}: ${browne.ref} is left out for what makes a year bare: ${why}`,
+      unfounded,
+    ]);
+    const text = 'fell in the year B. C. 459:';
+    const grounds: ReadonlyArray<Ground> = [
+      { _tag: 'Canon', ref: browne.ref, text },
+      { _tag: 'Asks', text },
+      { _tag: 'Counted', text },
+      { _tag: 'Other', text },
+    ];
+    expect(grounds.map((ground) => told({ ground }))).toEqual(
+      grounds.map(() => [
+        `${to}: ${browne.work} ${browne.ref}: "${text}" is no ground to leave its year out`,
+      ]),
+    );
   });
 
   test('a figure that awaits entry is a third state, neither quoted nor set down as read and not entered', () => {

@@ -430,6 +430,7 @@ export type Sides = typeof Sides.Type;
  * pioneer's or a later history's own reply, where one was found. Each answer is a reply of the claim it stands in.
  * `reckoned` holds the words by which a text says where the year it gives begins or how it is counted, for a question a bare
  * year does not answer: a year given with none of them enters under the man who holds it, marked `bare`, with neither side.
+ * `king` names the king whose year it is, and the years B.C. of his reign, by which a paragraph is known to give him one.
  */
 export const Difference = Schema.Struct({
   id: Schema.String,
@@ -438,6 +439,9 @@ export const Difference = Schema.Struct({
   figures: Schema.Array(Figure).check(Schema.isMinLength(1)),
   sides: Sides,
   reckoned: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+  king: Schema.optionalKey(
+    Schema.Struct({ name: Schema.String, from: Schema.Int, to: Schema.Int }),
+  ),
   of: Schema.Array(
     Schema.Struct({ claim: Schema.String, ask: Schema.Int, says: Schema.String }),
   ).check(Schema.isMinLength(1)),
@@ -469,15 +473,30 @@ export const Himself = Schema.Struct({
 export type Himself = typeof Himself.Type;
 
 /**
+ * The words by which a year given for a king's year is not one man's answer to how it is reckoned: they rest it on the
+ * canon or its eclipses, there or in the paragraph they sum up (`ref`), and the canon has its own question; they ask
+ * whether it is so; they count it, and it is held where it is counted; or the year is of something else.
+ */
+export const Ground = Schema.Union([
+  Schema.TaggedStruct('Canon', { ref: Schema.String, text: Schema.String }),
+  Schema.TaggedStruct('Asks', { text: Schema.String }),
+  Schema.TaggedStruct('Counted', { text: Schema.String }),
+  Schema.TaggedStruct('Other', { text: Schema.String }),
+]);
+export type Ground = typeof Ground.Type;
+
+/**
  * A paragraph of the sources that names what a difference asks and holds a figure of its kind, read and not entered
  * there: the differences it was read for (`to`) and why. `besides` names the figures left in a paragraph whose other
- * words we do quote.
+ * words we do quote. `ground` holds the words by which a paragraph that gives a year for a king's year is left out where
+ * the question asks how that year is reckoned.
  */
 export const Unentered = Schema.Struct({
   work: Schema.String,
   ref: Schema.String,
   to: Schema.Array(Schema.String).check(Schema.isMinLength(1)),
   besides: Schema.optionalKey(Schema.Array(Schema.String).check(Schema.isMinLength(1))),
+  ground: Schema.optionalKey(Ground),
   why: Schema.String.check(Schema.isMinLength(20)),
 });
 export type Unentered = typeof Unentered.Type;

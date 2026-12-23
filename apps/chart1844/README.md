@@ -47,7 +47,7 @@ The story is held to the same law, and more:
 The unit tests (`*.test.*`, not `*.slow.test.*`) run as parts, each a package script and a task of `turbo.json` that the commandless `test` task depends on, so the gate runs each as its own task and `bun run test:budget @manna/chart1844` times each alone (under 1 s):
 
 - `test:law`: `src/law.test.ts`, the events, the landmarks, and `scripts/parts.test.ts`, which holds that every unit-test file is in exactly one part, that no part names a path with no test, and that `test:slow` runs them all;
-- `test:sky`: `src/data/sky`; each figure its paragraphs give for a difference is quoted under the man who holds it, set down in `unentered.ts` as read and not entered, or listed in `awaiting.ts` as waiting to be entered; its two laws over the pulled paragraphs hold the count they read to the manifest's;
+- `test:sky`: `src/data/sky`; each figure its paragraphs give for a difference is quoted under the man who holds it, set down in `unentered.ts` as read and not entered (a year given for a king's year only by its own words that rest it on the canon, ask it, count it or give it to something else), or listed in `awaiting.ts` as waiting to be entered; its two laws over the pulled paragraphs hold the count they read to the manifest's;
 - `test:lives`: the lives from Adam and their readings;
 - `test:history`: `src/data/history`, the outside history the pioneers name, its contexts and their grounds;
 - `test:line`: `src/data/lives/line`, the line from Joshua to Christ;

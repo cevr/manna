@@ -95,7 +95,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'mwv2',
     ref: 'MWV2 53.1',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'Its 457 is the year Ezra set out, by the Bible Chronology, which another question holds; it does not say when the king’s seventh year began.',
+    ground: {
+      _tag: 'Other',
+      text: 'Ezra started to go up to Jerusalem in the 12th day of the first month, (see Ezra 8:31,) 457 years before the birth of Christ;',
+    },
+    why: 'Its 457 is the year Ezra set out, by the Bible Chronology, which another question holds.',
   },
   {
     work: 'mwv2',
@@ -116,11 +120,17 @@ export const unentered: ReadonlyArray<Unentered> = [
     to: [
       'canon-year-seven-and-457',
       'canon-year-seven-on-december-16',
-      'seventh-year-autumn-457-or-458',
       'journey-of-ezra-456-or-457',
       'canon-year-seven-on-december-16-of-458',
     ],
     why: 'It counts the 490 years back from the death of Christ to 457 B. C., the claim’s own year, and names no canon, no day and no journey.',
+  },
+  {
+    work: 'tsam',
+    ref: 'TSAM 56.3',
+    to: ['seventh-year-autumn-457-or-458'],
+    besides: ['490', '457 b. c'],
+    why: 'The figures left are the 490 of the seventy weeks, and 457 B. C. in the line before, the same year by the same count.',
   },
   {
     work: 'dar',
@@ -139,6 +149,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'dar',
     ref: 'DAR 205.2',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'DAR 205.2',
+      text: 'This canon places the seventh year of Artaxerxes in the year B. C. 457;',
+    },
     why: 'Its 457 is the year of the seventh by the canon, held as a claim there; it says nothing of the Jewish year.',
   },
   {
@@ -164,6 +179,7 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'tbi',
     ref: 'TBI 61.1',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: { _tag: 'Canon', ref: 'TBI 61.1', text: 'is placed in B.C.457 by Ptolemy’s canon,' },
     why: 'Its 457 is the year of the seventh by the canon, held as a claim there; it says nothing of the Jewish year.',
   },
   {
@@ -234,6 +250,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'review-1865-spring',
     ref: 'ARSH May 2,  1865, page 170.30',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'ARSH May 2,  1865, page 170.30',
+      text: '“This canon places the seventh year of Artaxerxes in the year b. c. 457;',
+    },
     why: 'Its 457 is the year of the seventh by the canon; it says nothing of the Jewish year.',
   },
   {
@@ -253,6 +274,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 's23d',
     ref: 'S23D 20.1',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'S23D 20.1',
+      text: 'This Canon places the seventh year of Artaxerxes in the year B.C. 457',
+    },
     why: 'Its 457 is the year of the seventh by the canon; it says nothing of the Jewish year.',
   },
   {
@@ -288,6 +314,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 's23d',
     ref: 'S23D 26.1',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'S23D 20.1',
+      text: 'This Canon places the seventh year of Artaxerxes in the year B.C. 457',
+    },
     why: 'Its 457 for the seventh year is the Herald’s evidence summed up, which is the canon’s (S23D 20.1) and held as a claim there; it says nothing of the Jewish year.',
   },
   {
@@ -306,6 +337,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'stthd',
     ref: 'STTHD 78.1',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'STTHD 78.1',
+      text: 'This Canon places the seventh year of Artaxerxes in the year B.C. 457',
+    },
     why: 'Its 457 is the year of the seventh by the canon; it says nothing of the Jewish year.',
   },
   {
@@ -332,10 +368,16 @@ export const unentered: ReadonlyArray<Unentered> = [
     to: [
       'canon-year-seven-and-457',
       'canon-year-seven-on-december-16',
-      'seventh-year-autumn-457-or-458',
       'canon-year-seven-on-december-16-of-458',
     ],
     why: 'It repeats B. C. 457 for the seventh year, in which Ezra came to Jerusalem; 456 is what is left of the count before Christ. It names no canon, no day and no beginning of the king’s year.',
+  },
+  {
+    work: 'luj',
+    ref: 'LUJ 196.1',
+    to: ['seventh-year-autumn-457-or-458'],
+    besides: ['456'],
+    why: 'The figure left, 456, is what remains of the count before Christ.',
   },
   {
     work: 'luj',
@@ -358,7 +400,8 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'trmc',
     ref: 'TRMC August 22,  1844, page 2.2',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'It dates Ezra’s coming to Jerusalem in the seventh year, B. C. 457, and does not say when that year began; the other years are of the decree of Cyrus.',
+    besides: ['490', 'b. c. 536', 'b. c. 46'],
+    why: 'The figures left are the 490 of the seventy weeks and the years of the decree of Cyrus.',
   },
   {
     work: 'trmc',
@@ -371,7 +414,8 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'herald-1844-spring',
     ref: 'HST April 24,  1844, page 92.20',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'It dates the decree of the seventh year in B. C. 457, the claim’s own year, and does not say when the king’s year began; the rest are other periods.',
+    besides: ['b. c. 677', 'b. c. 607', '508'],
+    why: 'The figures left are the captivities of Manasseh and Jehoiakim and the taking away of Paganism.',
   },
   {
     work: 'herald-1844-spring',
@@ -390,7 +434,8 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'herald-1844-autumn',
     ref: 'HST January 1,  1845, page 165.2',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'It dates the decree of the seventh year in B. C. 457 and does not say when the king’s year began; the other years are of the twentieth.',
+    besides: ['4260', 'b. c. 454', 'b. c. 455'],
+    why: 'The figures left are of the twentieth year: 4260 of the Julian period, which is 454, and 455.',
   },
   {
     work: 'herald-1844-autumn',
@@ -404,6 +449,10 @@ export const unentered: ReadonlyArray<Unentered> = [
     ref: 'HST July 12,  1843, page 148.14',
     to: ['seventh-year-autumn-457-or-458'],
     besides: ['457', 'b. c. 457', '127'],
+    ground: {
+      _tag: 'Other',
+      text: 'Ezra began to go up from Babylon on the first day of the first month, which would be in the Jewish year, B. C. 457.',
+    },
     why: 'The figures left are the 457 of Ezra’s setting out, held under his journey, and the 127 provinces.',
   },
   {
@@ -435,7 +484,8 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'review-1857-smith',
     ref: 'ARSH September 10,  1857, page 146.10',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'It dates the decree of the seventh year in B. C. 457 and does not say when the king’s year began; the other years are of the twentieth.',
+    besides: ['4260', 'b. c. 454', 'b. c. 455'],
+    why: 'The figures left are of the twentieth year: 4260 of the Julian period, which is 454, and 455.',
   },
   {
     work: 'review-1857-smith',
@@ -447,20 +497,32 @@ export const unentered: ReadonlyArray<Unentered> = [
   {
     work: 'dar',
     ref: 'DAR 205.1',
-    to: ['seventh-year-autumn-457-or-458', 'journey-of-ezra-456-or-457'],
+    to: ['journey-of-ezra-456-or-457'],
     why: 'It asks whether the seventh of Artaxerxes was B. C. 457, the claim’s own year, and dates no journey.',
   },
   {
     work: 'dar',
+    ref: 'DAR 205.1',
+    to: ['seventh-year-autumn-457-or-458'],
+    ground: { _tag: 'Asks', text: 'Was the seventh of Artaxerxes B. C. 457?' },
+    why: 'It asks whether the seventh of Artaxerxes was B. C. 457, and the canon answers in the next paragraph.',
+  },
+  {
+    work: 'dar',
     ref: 'DAR 206.1',
-    to: ['seventh-year-autumn-457-or-458', 'journey-of-ezra-456-or-457'],
+    to: ['journey-of-ezra-456-or-457'],
     why: 'It repeats B. C. 457 for the decree given to Ezra in the seventh year, and dates neither the beginning of that year nor the journey.',
   },
   {
     work: 'sdp',
     ref: 'SDP 131.1',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'It gives 457 B. C. as the beginning of the seventy weeks, and not the beginning of the king’s year.',
+    ground: {
+      _tag: 'Canon',
+      ref: 'SDP 131.1',
+      text: 'as the seventh of Artaxerxes by more than twenty eclipses.',
+    },
+    why: 'It rests its 457 on the eclipses of the canon, which has a question of its own.',
   },
   {
     work: 'asc',
@@ -491,7 +553,7 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'asc',
     ref: 'ASC 146.2',
     to: ['seventh-year-autumn-457-or-458'],
-    why: 'Its B. C. 458 is the year of Ezra’s journey, held as the claim there; it does not say when the king’s year began.',
+    why: 'Its B. C. 458 is the year of Ezra’s journey, held as the claim there.',
   },
   {
     work: 'signs-1843-winter',
@@ -529,6 +591,10 @@ export const unentered: ReadonlyArray<Unentered> = [
     ref: 'JUBST May 29,  1845, page 92.2',
     to: ['seventh-year-autumn-457-or-458'],
     besides: ['b. c. 464', '464', '463 b. c', 'b. c. 463'],
+    ground: {
+      _tag: 'Other',
+      text: 'His first year would, therefore, embrace part of 464 and part of 463 B. C.',
+    },
     why: 'The figures left are the year of the eclipse and of Xerxes’s death and the first year of Artaxerxes.',
   },
   {
@@ -595,6 +661,7 @@ export const unentered: ReadonlyArray<Unentered> = [
     ref: 'S23D 22.1',
     to: ['seventh-year-autumn-457-or-458'],
     besides: ['b.c. 464', 'b.c. 445'],
+    ground: { _tag: 'Counted', text: 'his seventh year must have been B.C. 458-7;' },
     why: 'The figures left are the first year of Artaxerxes and the other of the two years it counts from.',
   },
   {
@@ -627,6 +694,11 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'gsam',
     ref: 'GSAM 502.4',
     to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'GSAM 502.4',
+      text: 'without first demonstrating the inaccuracy of Ptolemy’s Canon.',
+    },
     why: 'Its 457 is the year of the seventh by the canon, held as a claim there; it says nothing of the Jewish year.',
   },
   {
@@ -2395,27 +2467,39 @@ export const unentered: ReadonlyArray<Unentered> = [
       'canon-year-seven-and-457',
       'canon-year-seven-on-december-16',
       'canon-year-seven-on-december-16-of-458',
-      'seventh-year-autumn-457-or-458',
       'journey-of-ezra-456-or-457',
     ],
     why: 'Its 457 is the year from which Smith counts the weeks from the decree to Ezra, 408 the end of the forty-nine years, and 322 a page of Prideaux; it names no canon, no beginning of the king’s year and no journey.',
   },
   {
     work: 'dar',
+    ref: 'DAR 201.1',
+    to: ['seventh-year-autumn-457-or-458'],
+    why: 'Its 457 is the year from which Smith counts the weeks from the decree to Ezra, 408 the end of the forty-nine years, and 322 a page of Prideaux.',
+  },
+  {
+    work: 'dar',
     ref: 'DAR 206.2',
-    to: ['seventh-year-autumn-457-or-458', 'journey-of-ezra-456-or-457'],
+    to: ['journey-of-ezra-456-or-457'],
     why: 'It repeats B. C. 457 for the decree given to Ezra in the seventh year, and dates neither the beginning of that year nor the journey.',
   },
   {
     work: 'dar',
     ref: 'DAR 53.1',
-    to: ['seventh-year-autumn-457-or-458', 'journey-of-ezra-456-or-457'],
+    to: ['journey-of-ezra-456-or-457'],
     why: 'Its 457 is the decree completed in the seventh year; 538 and 536 are the taking of Babylon and the decree of Cyrus. It dates neither the beginning of the king’s year nor the journey.',
+  },
+  {
+    work: 'dar',
+    ref: 'DAR 53.1',
+    to: ['seventh-year-autumn-457-or-458'],
+    besides: ['b. c. 538', 'b. c. 536'],
+    why: 'The figures left are the taking of Babylon, 538, and the decree of Cyrus, 536.',
   },
   {
     work: 'sdp',
     ref: 'SDP 126.1',
-    to: ['seventh-year-autumn-457-or-458', 'journey-of-ezra-456-or-457'],
+    to: ['journey-of-ezra-456-or-457'],
     why: 'It dates the third decree, of the seventh year, in 457 B. C., and dates neither the beginning of that year nor the journey.',
   },
   {
@@ -2427,8 +2511,15 @@ export const unentered: ReadonlyArray<Unentered> = [
   {
     work: 'sdp',
     ref: 'SDP 176.3',
-    to: ['seventh-year-autumn-457-or-458', 'journey-of-ezra-456-or-457', 'twentieth-year-in-444'],
+    to: ['journey-of-ezra-456-or-457', 'twentieth-year-in-444'],
     why: 'Its 457 is the decree given to Ezra in the seventh year, and 126 and 177 are pages; it dates neither the beginning of that year nor the journey, and gives the twentieth no year.',
+  },
+  {
+    work: 'sdp',
+    ref: 'SDP 176.3',
+    to: ['seventh-year-autumn-457-or-458'],
+    besides: ['126', '177'],
+    why: 'The figures left, 126 and 177, are pages.',
   },
   {
     work: 'dar',
@@ -2701,6 +2792,7 @@ export const unentered: ReadonlyArray<Unentered> = [
     ref: 'HST January 15,  1845, page 178.10',
     to: ['seventh-year-autumn-457-or-458'],
     besides: ['b. c. 464'],
+    ground: { _tag: 'Other', text: 'makes the reign of Artaxerxes commence B. C. 464.' },
     why: 'The figure left is 464, in which Jahn makes the reign of Artaxerxes commence; it gives the seventh no year by him.',
   },
   {
@@ -2714,5 +2806,40 @@ export const unentered: ReadonlyArray<Unentered> = [
     ref: 'ARSH January 10,  1854, page 201.12',
     to: ['nabopolassar-on-21-april', 'cambyses-on-17-july'],
     why: 'Its March 2nd is the date of an issue of the Herald, and its eclipses are the more than twenty that fix the seventy weeks.',
+  },
+  {
+    work: 'signs-1843-winter',
+    ref: 'HST January 10,  1844, page 174.4',
+    to: ['seventh-year-autumn-457-or-458'],
+    besides: ['137', 'b. c. 454'],
+    why: 'The figures left are 137, a page of Usher’s Annals, and 454, his twentieth year.',
+  },
+  {
+    work: 'herald-1844-spring',
+    ref: 'HST April 10,  1844, page 77.16',
+    to: ['seventh-year-autumn-457-or-458'],
+    why: 'The number, 163, is a page of Hales.',
+  },
+  {
+    work: 'herald-1844-spring',
+    ref: 'HST April 10,  1844, page 77.17',
+    to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'HST April 10,  1844, page 77.17',
+      text: 'The 7th of Artaxerxes was the 290th of the Nabonassarean era',
+    },
+    why: 'Its 457 and 458 are where the seventh year by the canon’s era falls, which has a question of its own; the rest are the numbers of that sum.',
+  },
+  {
+    work: 'herald-1844-spring',
+    ref: 'HST February 21,  1844, page 23.49',
+    to: ['seventh-year-autumn-457-or-458'],
+    ground: {
+      _tag: 'Canon',
+      ref: 'HST February 21,  1844, page 23.49',
+      text: 'Now the reign of each king in this canon was always reckoned from “the new-year’s day before his accession;”',
+    },
+    why: 'Its 457 is the seventh year by the canon, held as the claim there; the rest are pages and the numbers of that era.',
   },
 ];

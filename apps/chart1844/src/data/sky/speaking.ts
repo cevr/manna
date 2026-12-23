@@ -176,4 +176,28 @@ export const himself: ReadonlyArray<Himself> = [
     says: 'and on Sunday the 13th inst, the Advent meetings in many places were broken up by them.',
     why: '“Places” is where the meetings were broken up; the paper states the day of the month itself.',
   },
+  {
+    claim: 'smith-seventh-457',
+    to: 'seventh-year-autumn-457-or-458',
+    says: 'reckoning the seventy weeks from the decree given to Ezra in the seventh of Artaxerxes, B. C. 457,',
+    why: 'The decree is given to Ezra; the reckoning and the year are Smith’s.',
+  },
+  {
+    claim: 'haskell-seventh-457',
+    to: 'seventh-year-autumn-457-or-458',
+    says: 'This is the decree of the year 457 B. C.,',
+    why: 'The date is one to reckon from, and Haskell gives it as his own from an earlier page.',
+  },
+  {
+    claim: 'hale-seventh-457',
+    to: 'seventh-year-autumn-457-or-458',
+    says: 'and we have 457 for the year B. C. when the 70 week must have begun. That year is the remarkable seventh year of Artaxerxes,',
+    why: 'What is according to another is the ram, by his will; the count is Hale’s own.',
+  },
+  {
+    claim: 'snow-journey-457',
+    to: 'seventh-year-autumn-457-or-458',
+    says: 'arrived at Jerusalem on the first day of the fifth month, in the 7th year of Artaxerxes, B. C. 457.',
+    why: 'We must reckon from the decree, Snow says; the year is his own.',
+  },
 ];
