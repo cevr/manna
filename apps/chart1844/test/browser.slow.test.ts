@@ -771,7 +771,7 @@ describe.each([
     expect(await corner.isVisible()).toBe(size.width > 760);
     for (const [to, id] of [
       [0, 'image-to-the-beast'],
-      [99_999, 'holy-city-descends'],
+      [3240, 'holy-city-descends'],
     ] as const) {
       if (size.width < 760) break;
       await page.locator('.braid').evaluate((el, left) => {
@@ -802,6 +802,56 @@ describe.each([
     }
     await nothingPastTheRule(page);
     expect(errors).toEqual([]);
+  });
+});
+
+/** The share of the one map in sight that is on the screen, clear of the masthead, and what it says. */
+const mapInSight = async (page: Page) => {
+  const map = page.locator('.place-map:visible');
+  await map.locator('.map-says').first().waitFor({ timeout: 3000 });
+  expect(await map.count()).toBe(1);
+  return map.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const over = document.querySelector('.masthead')?.getBoundingClientRect().bottom ?? 0;
+    const across = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
+    const down = Math.min(r.bottom, innerHeight) - Math.max(r.top, over);
+    return {
+      share: (Math.max(0, across) * Math.max(0, down)) / (r.width * r.height),
+      events: [...el.querySelectorAll('.map-says')].map((says) => says.getAttribute('data-event')),
+      says: el.querySelector('.map-words')?.textContent ?? '',
+    };
+  });
+};
+
+describe.each([
+  { width: 1440, height: 900 },
+  { width: 1280, height: 720 },
+] as const)('the small map in sight at $width by $height', (size) => {
+  test('the map of the event opened, and of those in view down the braid, stays on the screen', async () => {
+    const context = await browser.newContext({
+      viewport: size,
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    await page.goto(`${server.url.href}?step=${String(LAST)}&draw=2d`);
+    await page.locator('.procession .braid').waitFor({ state: 'visible', timeout: 3000 });
+    for (const id of ['satan-personates-christ', 'king-of-the-north', 'sunday-law']) {
+      const station = page.locator(`.station-btn[data-id="${id}"]`);
+      await station.scrollIntoViewIfNeeded();
+      expect((await mapInSight(page)).share).toBeGreaterThanOrEqual(0.9);
+      await station.focus();
+      await page.keyboard.press('Enter');
+      await page.locator('.reader').waitFor({ state: 'visible', timeout: 2000 });
+      const shown = await mapInSight(page);
+      const [place] = toCome.find((event) => event.id === id)?.places ?? [];
+      expect(shown.events).toEqual([id]);
+      expect(shown.says).toContain(place?.note ?? 'no place');
+      expect(shown.share).toBeGreaterThanOrEqual(0.9);
+      await page.locator('.reader .close').tap();
+      await page.locator('.reader').waitFor({ state: 'detached', timeout: 2000 });
+    }
+    await context.close();
   });
 });
 
