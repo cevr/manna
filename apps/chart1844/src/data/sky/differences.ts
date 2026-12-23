@@ -183,6 +183,7 @@ export const differences: ReadonlyArray<Difference> = [
       '458-7',
       '7th month of the Jewish year',
       'deduct',
+      'carry back',
     ],
     of: [
       {

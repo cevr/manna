@@ -295,7 +295,7 @@ export type Side = typeof Side.Type;
 export const Figure = Schema.Literals(['year B.C.', 'year A.D.', 'day of a month', 'weekday']);
 export type Figure = typeof Figure.Type;
 
-/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). `after` is the line before them that they are read on from, `reports` names those whose figure the speaker hands on, and `against` is the line in which he writes against the figure he hands on. `bare` marks a year given with no word of where it begins or of how it is counted, where the difference asks for that. */
+/** A claim's words read as an answer to a recorded difference: which one (`to`), whose figure they give there (`side`), and the words that speak to its question (`says`). `after` is the line before them that they are read on from, `reports` names those whose figure the speaker hands on, in his words or as the speaker of the line before, and `against` is the line in which he writes against the figure he hands on. `bare` marks a man's year of which the passage says neither where it begins nor how it is counted, where the difference asks for that: it is said of his year and not of the one paragraph quoted, so a year whose count can be read in the same passage is not bare, and its answer carries the count. */
 export const Reply = Schema.Struct({
   to: Schema.String,
   side: Side,

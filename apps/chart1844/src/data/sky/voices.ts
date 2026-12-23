@@ -21,6 +21,20 @@ export const CLARK: Voice = {
   ],
 };
 
+/** Marsh, summing up his reckoning in his paper, in the words Loughborough prints from it. */
+export const MARSH: Voice = {
+  by: 'Marsh',
+  original: 'The Voice, May 27, 1846',
+  quotedIn: [
+    {
+      by: LOUGHBOROUGH,
+      work: 'gsam',
+      ref: 'GSAM 502.2',
+      how: 'There you have it in his own words. It is seen from this reasoning that Marsh not only gave up the “shut door,”',
+    },
+  ],
+};
+
 export const HASKELL = 'Stephen N. Haskell';
 /** A writer the Jubilee Standard names only by a letter; its articles on prophetic chronology carry it. */
 export const S = 'S., a writer of the Jubilee Standard';

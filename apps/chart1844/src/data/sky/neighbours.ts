@@ -277,6 +277,7 @@ export const neighbours: ReadonlyArray<Neighbour> = [
   { work: 'gsam', ref: 'GSAM 95.1' },
   { work: 'gsam', ref: 'GSAM 108.4' },
   { work: 'gsam', ref: 'GSAM 109' },
+  { work: 'gsam', ref: 'GSAM 501.1' },
   { work: 'gsam', ref: 'GSAM 502.1' },
   { work: 'gsam', ref: 'GSAM 503.1' },
 ];
@@ -414,5 +415,6 @@ export const missing: ReadonlyArray<string> = [
   'p1317.955',
   'p1140.558',
   'p1140.663',
+  'p1140.3308',
   'p1140.3314',
 ];

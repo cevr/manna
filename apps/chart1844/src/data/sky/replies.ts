@@ -84,14 +84,14 @@ const bareness = ({ bare }: Reply): string => {
   return 'gives a year with no word of how it is reckoned, and is not marked as bare';
 };
 
-/** What is wrong with a reply's words: they do not name what the difference asks, or do not give the figure of the side they are said to give, or give another's too. */
-const wordProblems = (label: string, reply: Reply, difference: Difference) => {
+/** What is wrong with a reply's words, read on from words of the speakers `before`: a man they are said to report is neither named nor speaking there, they do not name what the difference asks, or do not give the figure of the side they are said to give, or give another's too. */
+const wordProblems = (label: string, reply: Reply, before: string, difference: Difference) => {
   const { about, sides } = difference;
   const read = `${reply.after?.text ?? ''} ${reply.says}`;
   const rest = without(reply.says, sides[reply.side]);
   return [
     ...(reply.reports ?? [])
-      .filter((name) => !read.includes(name))
+      .filter((name) => !`${before} ${read}`.includes(name))
       .map((name) => `${label}: "${reply.says}" does not name ${name}, whom it is said to report`),
     ...unless(
       !reply.against || (reply.reports ?? []).length > 0,
@@ -203,7 +203,17 @@ export const replyProblems = (
             .join(' \n '),
         ),
         ...own.flatMap((reply) =>
-          wordProblems(`${difference.id}: ${reply.claim.id}`, reply, difference),
+          wordProblems(
+            `${difference.id}: ${reply.claim.id}`,
+            reply,
+            reply.claim.quotes
+              .filter(
+                ({ ref, text }) => ref === reply.after?.ref && text.includes(reply.after.text),
+              )
+              .map(({ by }) => by)
+              .join(' '),
+            difference,
+          ),
         ),
         ...own
           .filter((reply) => answersOf(reply).length !== 1)

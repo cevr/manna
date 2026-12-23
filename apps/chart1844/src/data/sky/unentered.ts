@@ -2842,4 +2842,20 @@ export const unentered: ReadonlyArray<Unentered> = [
     },
     why: 'Its 457 is the seventh year by the canon, held as the claim there; the rest are pages and the numbers of that era.',
   },
+  {
+    work: 'gsam',
+    ref: 'GSAM 501.2',
+    to: [
+      'canon-year-seven-and-457',
+      'canon-year-seven-on-december-16',
+      'canon-year-seven-on-december-16-of-458',
+    ],
+    why: 'Its 453 B.C. is Marsh’s own count from the close of the seventy weeks, by no canon; 490 is their length, 502 a page and May 27 the date of his paper.',
+  },
+  {
+    work: 'gsam',
+    ref: 'GSAM 501.2',
+    to: ['seventh-year-autumn-457-or-458'],
+    why: 'Its 453 B.C. is Marsh’s count, entered with the answer that reads on from it (GSAM 502.2); 490 is the length of the weeks and 502 a page.',
+  },
 ];
