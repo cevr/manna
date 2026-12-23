@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Option } from 'effect';
 
-import { bibleOf, placeOf, readCitations, readTable } from './citations.js';
+import { bibleOf } from '../bible/quoted.js';
+import { placeOf, readCitations, readTable } from './citations.js';
 
 const verses = (text: string, place = Option.none<{ book: number; chapter: number }>()) =>
   readCitations(text, place).citations.map((citation) => ({
@@ -137,6 +138,10 @@ describe('readCitations', () => {
     ['Dan. viii. 13 and 14.', 'Daniel 8:13 and 14', ['8:13', '8:14']],
     ['Jude 11-13.', 'Jude 11-13', ['1:11', '1:12', '1:13']],
     ['Jude 14 and 15.', 'Jude 14 and 15', ['1:14', '1:15']],
+    ['Dan. 7:11 and 26 (see above)', 'Dan. 7:11 and 26', ['7:11', '7:26']],
+    ['Rom. 1:16 and 17 it is said', 'Rom. 1:16 and 17', ['1:16', '1:17']],
+    ['Rom. 1:16 and 17—the gospel', 'Rom. 1:16 and 17', ['1:16', '1:17']],
+    ['Rom. 1:16 and 17”', 'Rom. 1:16 and 17', ['1:16', '1:17']],
     ['Obadiah 3, 4 and 7.', 'Obadiah 3, 4 and 7', ['1:3', '1:4', '1:7']],
     ['Philemon 10 and 11.', 'Philemon 10 and 11', ['1:10', '1:11']],
     ['2 John 9 and 10.', '2 John 9 and 10', ['1:9', '1:10']],
@@ -176,9 +181,28 @@ describe('readCitations', () => {
     ['Dan. 8:14, and p. 20', ['Dan. 8:14']],
     ['Dan. 8:14 and 20 pp.', ['Dan. 8:14']],
     ['Dan. 7:7 and 8th', ['Dan. 7:7']],
+    ['John 3:16 and 17 centuries', ['John 3:16']],
+    ['John 3:16 and 30 pieces of silver', ['John 3:16']],
+    ['Rom. 8:28 and 31 articles', ['Rom. 8:28']],
+    ['Jude 9 and 14 letters', ['Jude 9']],
+    ['Heb. 9:3 and 7 lamps', ['Heb. 9:3']],
+    ['Dan. 9:24 and 27 A.D.', ['Dan. 9:24']],
+    ['Dan. 8:14 and 22 October', ['Dan. 8:14']],
+    ['Rom. 5:3, 4, and 7 golden bowls', ['Rom. 5:3, 4']],
     ['Numbers 5:31 and 6; Rom. 5:3', ['Numbers 5:31', 'Rom. 5:3']],
   ])('joins no verse by the "and" of %p', (text, linked) => {
     expect(verses(text).map((cited) => cited.linked)).toEqual(linked);
+  });
+
+  it.each([
+    ['verse 14 and 30 pieces', '14'],
+    ['verses 3 and 20 years', '3'],
+    ['verses 3, 4 and 7 lamps', '3, 4'],
+    ['verses 36 and 37 the French nation', '36 and 37'],
+  ])('reads %p as linking %p', (text, linked) => {
+    expect(
+      verses(text, Option.some({ book: 27, chapter: 11 })).map((cited) => cited.linked),
+    ).toEqual([linked]);
   });
 
   it('cuts a relative list before a joined number its chapter lacks', () => {

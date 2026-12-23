@@ -24,6 +24,7 @@ import { Option } from 'effect';
 import { BIBLE_BOOK_ALIASES, BIBLE_BOOKS, getBibleBook } from '../bible/canon.js';
 import { kjvChapterEnds } from '../bible/chapter-ends.js';
 import { parseBibleQuery } from '../bible/parse.js';
+import { type Bible, noBible, QUOTED_WORDS, wordsOf } from '../bible/quoted.js';
 import type { Node } from '../egw/ast.js';
 
 /** Where a relative citation stands: a book and chapter (0 when only the book is known). */
@@ -130,13 +131,19 @@ const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?![\d:]|\s*\.\s*[A-Z][a-z]*\
 const ROMAN = String.raw`[ivxlc]+\.\s*`;
 /** Words that, after a book's name and a number, make it a count ("John 7 years"), not a chapter. */
 const COUNT_WORDS = String.raw`(?!\s+(?:years?|months?|weeks?|days?|hours?|minutes?|nights?|times|men|women|persons?|people|children|sons|daughters|brethren|miles?|feet|cubits?|talents?|shekels?|pounds?|dollars?|cents?|generations?|o'clock)\b)`;
-/** A verse an "and" joins to the verses before it (" and 37", ", and 7"): never the ordinal of
- *  the next book ("and 2 Peter"), an ordinal ("and 8th"), a larger number's start ("and
- *  12,000"), a count ("and 20 years", "and 16 other passages") or a page ("and 20 pp."). */
-const AND_VERSE = String.raw`\s*,?\s*\band\s+${LAST}(?![A-Za-z]|,\d{3}|\.\d|/|-[A-Za-z])${COUNT_WORDS}(?!\s+(?:others?|more|pages?|pp?|per)\b)`;
-/** An "and" verse after a book or a chapter: a number of some thing ("and 17 of them") is none. */
-const AND_VERSE_THERE = String.raw`${AND_VERSE}(?!\s+of\b)`;
-const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*|${ROMAN})?${LAST}|${AND_VERSE_THERE})*`;
+/** What may follow a verse an "and" joins, as text after its number: the end, a mark, or a word
+ *  that opens no name of things counted. Any other word is what the number counts ("and 17
+ *  centuries", "and 30 pieces", "and 27 A.D."), whatever it names. */
+const AFTER_VERSE = String.raw`(?=\s*$|\s*[^\sA-Za-z\d$£%]|\s+(?:and|or|but|nor|yet|for|so|if|as|than|that|which|who|whom|whose|where|when|while|to|in|on|at|by|with|from|into|unto|upon|through|against|before|after|above|below|under|between|we|he|she|it|they|you|I|this|these|those|the|a|an|is|are|was|were|has|have|had|do|does|did|be|may|might|must|can|could|will|would|shall|should|also|both|not|only|together|inclusive|respectively|quoted|compared|reads?|says?|shows?|tells?|speaks?|describes?|teach(?:es)?|declares?|proves?|states?|refers?|means?|gives?|contains?)\b(?!\.?[A-Z]))`;
+/** A number an "and" joins to those before it: never the ordinal of the next book ("and 2
+ *  Peter"), an ordinal ("and 8th") or a larger number's start ("and 12,000"). */
+const AND_NUMBER = String.raw`\s*,?\s*\band\s+${LAST}(?![A-Za-z]|,\d{3}|\.\d|/|-[A-Za-z])`;
+/** A verse an "and" joins to the verses before it (" and 37", ", and 7"). */
+const AND_VERSE = String.raw`${AND_NUMBER}${AFTER_VERSE}`;
+/** The verse an "and" joins after "verses" and one number ("verses 36 and 37 describe"): the
+ *  plural says it is one, unless it counts something ("verses 3 and 20 years"). */
+const PAIRED_VERSE = String.raw`(?<=(?:[Vv]erses|[Vv]s\.|[Vv]{2}s?\.|[Vv]ers\.)\s*${NUMBER})${AND_NUMBER}${COUNT_WORDS}(?!\s+(?:others?|more|pages?|pp?|per)\b)`;
+const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*|${ROMAN})?${LAST}|${AND_VERSE})*`;
 
 const ABSOLUTE = new RegExp(
   String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?:(?<chapter>${NUMBER})\s*:\s*|(?<roman>[ivxlc]+)\.\s*)(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>${REST})`,
@@ -145,7 +152,7 @@ const ABSOLUTE = new RegExp(
 /** A verse of a book of one chapter, printed with no chapter ("Jude 14",
  *  "2 John 7"): read as chapter 1, as the platform titles it ("Jude 1:14"). */
 const ONE_CHAPTER = new RegExp(
-  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${AND_VERSE_THERE})*)`,
+  String.raw`(?:(?<![A-Za-z\d])(?<ordinal>[1-3]|III|II|I)\.?\s*|(?<![A-Za-z]))(?<name>${NAME_TOKENS.map(capitalised).join('|')})\.?\s+(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${AND_VERSE})*)`,
   'g',
 );
 /** A chapter cited whole ("Ps. 23", "Numbers 6"): titled with its first
@@ -211,7 +218,7 @@ const NOT_BIBLE: ReadonlySet<string> = new Set([
 const WORD_BEFORE =
   /(?:\b(?!(?:Do|Cf|See|Comp|Compare|Also)\b)[A-Z][A-Za-z]*|\b[Pp]p?|\b[Pp]age|\b[Vv]ols?)\.?\s*$/;
 const RELATIVE_VERSE = new RegExp(
-  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${AND_VERSE})*)`,
+  String.raw`(?<![A-Za-z])(?<word>Key-verses?,|[Vv]erses?|[Vv]ers?\.|[Vv]er,|[Vv]{1,2}s?\.)\s*(?<verse>${NUMBER})(?!\d|\s*:\s*\d)(?<rest>(?:\s*(?:[-–]|,)\s*${NUMBER}(?![\d:]|\s+[A-Z][a-z])|${PAIRED_VERSE}|${AND_VERSE}|${AND_NUMBER}(?=\s+of\s+(?:the\s+)?(?:[\w-]+\s+)?ch))*)`,
   'g',
 );
 const RELATIVE_CHAPTER = new RegExp(
@@ -926,91 +933,6 @@ const ofAnotherWork = (preceding: string, after: string): boolean => {
         namedAsPeople(rest.slice(0, found.index))
       ),
   );
-};
-
-/** One verse of the KJV by its canon number, chapter and verse. */
-export interface KjvVerse {
-  readonly book: number;
-  readonly chapter: number;
-  readonly verse: number;
-}
-
-/** The KJV as the reader asks it: the verses a text quotes. */
-export interface Bible {
-  readonly quotedIn: (text: string) => readonly KjvVerse[];
-}
-
-/** No Bible to read: nothing is quoted, so every quotation is taken as from elsewhere. */
-export const noBible: Bible = { quotedIn: () => [] };
-
-const wordsOf = (text: string): readonly string[] => text.toLowerCase().match(/[a-z]+/g) ?? [];
-
-/** How many of a verse's words in a row a text prints to quote it. */
-const QUOTED_WORDS = 8;
-/** A verse shorter than this is never taken as quoted: its words are too common. */
-const SHORTEST_QUOTED = 4;
-
-const hashOf = (words: readonly string[]): number => {
-  let hash = 0x811c9dc5;
-  for (const char of words.join(' ')) {
-    hash ^= char.charCodeAt(0);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
-  }
-  return hash;
-};
-
-/** Whether `text` quotes `verse`: `QUOTED_WORDS` of its words in a row, or the whole of a
- *  shorter verse. */
-const quotes = (text: readonly string[], verse: readonly string[]): boolean => {
-  const need = Math.min(QUOTED_WORDS, verse.length);
-  let previous: readonly number[] = Array.from({ length: verse.length + 1 }, () => 0);
-  for (const word of text) {
-    const current = [0];
-    for (const [index, other] of verse.entries()) {
-      let run = 0;
-      if (word === other) run = (previous[index] ?? 0) + 1;
-      if (run >= need) return true;
-      current.push(run);
-    }
-    previous = current;
-  }
-  return false;
-};
-
-/** The KJV's verses indexed by each run of `QUOTED_WORDS` words (a shorter verse by all its
- *  words), so the verses a text quotes are found without reading every verse. */
-export const bibleOf = (verses: Iterable<KjvVerse & { readonly text: string }>): Bible => {
-  const kept: { readonly verse: KjvVerse; readonly words: readonly string[] }[] = [];
-  const index = new Map<number, number[]>();
-  const lengths = new Set<number>();
-  for (const { text, ...verse } of verses) {
-    const words = wordsOf(text.replace(/^\s*\d+\s*/, ''));
-    if (words.length < SHORTEST_QUOTED) continue;
-    const size = Math.min(QUOTED_WORDS, words.length);
-    lengths.add(size);
-    const at = kept.length;
-    kept.push({ verse, words });
-    for (let from = 0; from + size <= words.length; from += 1) {
-      const key = hashOf(words.slice(from, from + size));
-      const list = index.get(key) ?? [];
-      if (list.at(-1) !== at) list.push(at);
-      index.set(key, list);
-    }
-  }
-  return {
-    quotedIn: (text) => {
-      const words = wordsOf(text);
-      const hits = new Set<number>();
-      for (const size of lengths)
-        for (let from = 0; from + size <= words.length; from += 1)
-          for (const at of index.get(hashOf(words.slice(from, from + size))) ?? []) hits.add(at);
-      return [...hits].flatMap((at) =>
-        Option.toArray(
-          Option.filter(Option.fromUndefinedOr(kept[at]), (found) => quotes(words, found.words)),
-        ).map((found) => found.verse),
-      );
-    },
-  };
 };
 
 /** The verses a relative citation names, as numbers: its first and those its rest lists. */

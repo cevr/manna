@@ -72,9 +72,13 @@ An "and" joins a verse to the list before it, after a book or a chapter and in a
 relative citation alike: "Dan. 11:36 and 37", "Rom. 5:3, 4, and 7", "Jude 14 and
 15" and "verses 36 and 37" are each one link that names every verse. It joins
 nothing when the number starts another citation ("and 2 Peter 1:4", "and
-7:27"), is no verse of the chapter ("Jude 14 and 40"), counts something ("and
-20 years", "and 16 other passages", "and 17 of them") or is a page ("and 20
-pp."); nor, except after "verses", when it is no later than the verse before it
+7:27"), is no verse of the chapter ("Jude 14 and 40"), or is followed by
+anything but what may follow a verse: the end, a mark, or a word that opens no
+name of things ("and", "is", "we", "in", "the"). So "and 17 centuries", "and 30
+pieces of silver", "and 27 A.D.", "and 22 October" and "and 17 of them" join
+nothing, whatever the noun; after "verses" and one number ("verses 36 and 37
+describe") the plural says a second verse comes, and only a count ("and 20
+years") or a page ("and 20 pp.") is refused. It joins nothing either, except after "verses", when it is no later than the verse before it
 ("Numbers 5:31 and 6", more often a chapter). "Verses 3 and 4 of chapter 5" is
 of somewhere else, and stays unlinked. A range or list after a one-chapter book
 names its verses: "Jude 11-13", "Obadiah 3, 4".
