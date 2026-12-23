@@ -38,7 +38,7 @@ describe('the committed pioneer list', () => {
       Effect.sync(() => {
         const ids = pioneerLine().books.map((book) => book.id);
         expect(new Set(ids).size).toBe(ids.length);
-        expect(ids.length).toBe(1486);
+        expect(ids.length).toBe(1487);
         const incomplete = pioneerLine().books.filter(
           (book) =>
             book.code === '' ||
@@ -75,6 +75,44 @@ describe('the committed pioneer list', () => {
       expect(ruled('DAAR')).toEqual(['out: an author off the line']);
     }),
   );
+
+  it.effect(
+    "keeps the 1889 Bible Readings by the owner's ruling on it, which lets no other in",
+    () =>
+      Effect.sync(() => {
+        const items = pioneerLine().books.filter((book) =>
+          book.rule.startsWith('pioneer-era item'),
+        );
+        expect(items.map((book) => `${book.code}: ${book.rule}`)).toEqual([
+          'EGWARGC: pioneer-era item (owner, q228)',
+          'FP1889: pioneer-era item (owner, q228)',
+          'HSFM: pioneer-era item (owner, q228)',
+          'BRHC89: pioneer-era item (owner, q267)',
+        ]);
+        const [readings] = items.slice(-1);
+        expect(readings?.author).toContain('Review and Herald');
+        expect(
+          Option.flatMap(Option.fromUndefinedOr(readings), (book) =>
+            shownYear(book, 'BRHC89 1.11'),
+          ),
+        ).toEqual(Option.some('1889'));
+        expect(
+          pioneerLine()
+            .books.filter((book) => book.local)
+            .map((book) => book.code),
+        ).toEqual(['BRHC89']);
+        expect(ruled('PH116')).toEqual([
+          'out: a compilation: another hand frames her words in its text',
+        ]);
+        expect(ruled('BRHC99')[0]).toMatch(/^doubtful-out/u);
+        expect(
+          pioneerLine()
+            .books.filter((book) => book.ruling === 'kept' && book.rule.includes('compilation'))
+            .map((book) => book.code),
+        ).toEqual([]);
+      }),
+  );
+
   it.effect("dates a kept undated book by its text only within its author's life", () =>
     Effect.sync(() => {
       const died = pioneerLine().lineAuthorsDied;
