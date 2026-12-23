@@ -130,7 +130,7 @@ const placesMap: Places = {
   events: toCome.flatMap(({ id, places }) =>
     Option.toArray(Option.fromUndefinedOr(places)).map((named) => ({
       id,
-      notes: named.map((place) => place.note),
+      says: named.map(({ by, note }) => ({ by, note })),
       points: named.flatMap((place) =>
         Option.toArray(Option.fromUndefinedOr(place.at)).map((at) => ({
           name: at.name,

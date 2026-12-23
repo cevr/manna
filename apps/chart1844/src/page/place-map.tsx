@@ -7,6 +7,7 @@ import { Awaited, busyOf } from './arriving.tsx';
 import { placesMap, type Places } from './bodies-browser.ts';
 import { arrivalOf } from './loader.ts';
 import { labelsOf } from './place-labels.ts';
+import { Told } from './told.tsx';
 
 /** The height of a name on the map, in its units: `.map-point text` sets it so. */
 const SIZE = 24;
@@ -30,7 +31,7 @@ const Drawing = (props: { readonly map: Places; readonly events: ReadonlyArray<L
       props.map.width,
       SIZE,
     );
-  const beyond = () => lit().some((each) => each.notes.length > each.points.length);
+  const beyond = () => lit().some((each) => each.says.length > each.points.length);
   return (
     <>
       <svg
@@ -64,9 +65,12 @@ const Drawing = (props: { readonly map: Places; readonly events: ReadonlyArray<L
         <Show when={lit().length > 0} fallback={<p class="map-says">No place is named here.</p>}>
           <For each={lit()}>
             {(each) => (
-              <p class="map-says" data-event={each.id}>
-                <span class="map-event">{each.name}.</span> {each.notes.join(' ')}
-              </p>
+              <div class="map-says" data-event={each.id}>
+                <p class="map-event">{each.name}.</p>
+                <For each={each.says}>
+                  {(telling) => <Told by={telling.by} note={telling.note} />}
+                </For>
+              </div>
             )}
           </For>
         </Show>

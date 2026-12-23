@@ -17,7 +17,8 @@ export const satanBound: ToComeEvent = {
   lines: [
     {
       line: 'satan',
-      note: 'Ellen White: the empty earth is the home of Satan with his evil angels.',
+      by: EGW,
+      note: 'The empty earth is the home of Satan with his evil angels.',
       quotes: [
         cite(
           'gc88',
@@ -86,7 +87,8 @@ export const millennialJudgment: ToComeEvent = {
   lines: [
     {
       line: 'heaven',
-      note: 'Smith: the saints are with Christ in heaven during the thousand years.',
+      by: SMITH,
+      note: 'The saints are with Christ in heaven during the thousand years.',
       quotes: [
         cite(
           'dar',
@@ -98,7 +100,8 @@ export const millennialJudgment: ToComeEvent = {
     },
     {
       line: 'church',
-      note: 'Ellen White: Satan and evil angels are judged by Christ and his people.',
+      by: EGW,
+      note: 'Satan and evil angels are judged by Christ and his people.',
       quotes: [
         cite(
           'gc88',
@@ -248,7 +251,8 @@ export const secondResurrection: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: the wicked dead arise to receive their doom.',
+      by: EGW,
+      note: 'The wicked dead arise to receive their doom.',
       quotes: [
         cite(
           'gc88',
@@ -382,7 +386,8 @@ export const holyCityDescends: ToComeEvent = {
   lines: [
     {
       line: 'heaven',
-      note: 'Ellen White: the New Jerusalem comes down out of Heaven.',
+      by: EGW,
+      note: 'The New Jerusalem comes down out of Heaven.',
       quotes: [
         cite(
           'gc88',
@@ -395,7 +400,8 @@ export const holyCityDescends: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Ellen White: Christ descends upon the Mount of Olives.',
+      by: EGW,
+      note: 'Christ descends upon the Mount of Olives.',
       quotes: [cite('gc88', 'GC88 662.3', EGW, 'Christ descends upon the Mount of Olives')],
       at: MOUNT_OF_OLIVES,
     },
@@ -494,7 +500,8 @@ export const lastAssault: ToComeEvent = {
   lines: [
     {
       line: 'satan',
-      note: 'Ellen White: Satan prepares for a last mighty struggle for the supremacy.',
+      by: EGW,
+      note: 'Satan prepares for a last mighty struggle for the supremacy.',
       quotes: [
         cite(
           'gc88',
@@ -506,7 +513,8 @@ export const lastAssault: ToComeEvent = {
     },
     {
       line: 'world',
-      note: 'Smith: the wicked dead come up against the city.',
+      by: SMITH,
+      note: 'The wicked dead come up against the city.',
       quotes: [
         cite(
           'dar',
@@ -599,7 +607,8 @@ export const greatWhiteThrone: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: the wicked are conscious of every sin which they have ever committed.',
+      by: EGW,
+      note: 'The wicked are conscious of every sin which they have ever committed.',
       quotes: [
         cite(
           'gc88',
@@ -670,14 +679,16 @@ export const fireDestroysWicked: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: the wicked receive their recompense in the earth.',
+      by: EGW,
+      note: 'The wicked receive their recompense in the earth.',
       quotes: [
         cite('gc88', 'GC88 673.1', EGW, 'The wicked receive their recompense in the earth.'),
       ],
     },
     {
       line: 'satan',
-      note: 'Ellen White: Satan’s work of ruin is forever ended.',
+      by: EGW,
+      note: 'Satan’s work of ruin is forever ended.',
       quotes: [cite('gc88', 'GC88 673.2', EGW, 'Satan’s work of ruin is forever ended.')],
     },
   ],
@@ -746,7 +757,8 @@ export const earthMadeNew: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Smith: it is the abode of the righteous throughout endless ages.',
+      by: SMITH,
+      note: 'It is the abode of the righteous throughout endless ages.',
       quotes: [
         cite(
           'dar',

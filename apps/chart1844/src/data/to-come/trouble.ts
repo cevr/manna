@@ -17,7 +17,8 @@ export const timeOfTrouble: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Smith: it is national calamity.',
+      by: SMITH,
+      note: 'It is national calamity.',
       quotes: [
         cite(
           'dar',
@@ -29,7 +30,8 @@ export const timeOfTrouble: ToComeEvent = {
     },
     {
       line: 'church',
-      note: 'Ellen White: the righteous must live without an intercessor.',
+      by: EGW,
+      note: 'The righteous must live without an intercessor.',
       quotes: [
         cite(
           'gc88',
@@ -41,7 +43,8 @@ export const timeOfTrouble: ToComeEvent = {
     },
     {
       line: 'satan',
-      note: 'Ellen White: it is Satan who plunges the inhabitants of the earth into it.',
+      by: EGW,
+      note: 'It is Satan who plunges the inhabitants of the earth into it.',
       quotes: [
         cite(
           'gc88',
@@ -144,7 +147,8 @@ export const sevenLastPlagues: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: the judgments fall upon the world.',
+      by: EGW,
+      note: 'The judgments fall upon the world.',
       quotes: [
         cite(
           'gc88',
@@ -294,7 +298,8 @@ export const deathDecree: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: a decree is issued against those who hallow the Sabbath.',
+      by: EGW,
+      note: 'A decree is issued against those who hallow the Sabbath.',
       quotes: [
         cite(
           'gc88',
@@ -307,7 +312,8 @@ export const deathDecree: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Ellen White: a simultaneous movement, in different lands.',
+      by: EGW,
+      note: 'A simultaneous movement, in different lands.',
       quotes: [
         cite(
           'gc88',
@@ -416,7 +422,8 @@ export const jacobsTrouble: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Ellen White: the people of God are plunged into it.',
+      by: EGW,
+      note: 'The people of God are plunged into it.',
       quotes: [
         cite(
           'gc88',
@@ -517,7 +524,8 @@ export const sixthPlague: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Smith: the river is the Turkish empire.',
+      by: SMITH,
+      note: 'The river is the Turkish empire.',
       quotes: [
         cite(
           'dar',
@@ -529,7 +537,8 @@ export const sixthPlague: ToComeEvent = {
     },
     {
       line: 'satan',
-      note: 'Smith: the spirits of devils go forth to deceive the kings of the earth.',
+      by: SMITH,
+      note: 'The spirits of devils go forth to deceive the kings of the earth.',
       quotes: [
         cite(
           'dar',
@@ -542,7 +551,8 @@ export const sixthPlague: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Smith: the battle is fought near Jerusalem.',
+      by: SMITH,
+      note: 'The battle is fought near Jerusalem.',
       quotes: [
         cite('dar', 'DAR 648.6', SMITH, 'Where is the battle to be fought? — Near Jerusalem.'),
       ],
@@ -654,7 +664,8 @@ export const voiceOfGod: ToComeEvent = {
   lines: [
     {
       line: 'heaven',
-      note: 'Ellen White: the voice of God is heard from Heaven.',
+      by: EGW,
+      note: 'The voice of God is heard from Heaven.',
       quotes: [
         cite(
           'gc88',
@@ -666,7 +677,8 @@ export const voiceOfGod: ToComeEvent = {
     },
     {
       line: 'church',
-      note: 'Ellen White: his power is manifested for the deliverance of his people.',
+      by: EGW,
+      note: 'His power is manifested for the deliverance of his people.',
       quotes: [
         cite(
           'gc88',
@@ -784,7 +796,8 @@ export const specialResurrection: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Ellen White: those who died in the faith of the third angel’s message come forth glorified.',
+      by: EGW,
+      note: 'All who have died in the faith of the third angel’s message come forth glorified.',
       quotes: [
         cite(
           'gc88',
@@ -796,7 +809,8 @@ export const specialResurrection: ToComeEvent = {
     },
     {
       line: 'world',
-      note: 'Smith: many of both righteous and wicked come up together.',
+      by: SMITH,
+      note: 'Many of both righteous and wicked come up together.',
       quotes: [
         cite(
           'dar',
@@ -892,7 +906,10 @@ export const specialResurrection: ToComeEvent = {
       event: 'sixth-plague',
       says: [
         { by: LOUGHBOROUGH, note: 'They are raised under the sixth plague.' },
-        { by: HASKELL, note: 'The grave yields up its dead as the seventh plague is falling.' },
+        {
+          by: HASKELL,
+          note: 'The grave yields up a part of its dead as the seventh plague is falling.',
+        },
       ],
       sides: [
         {
@@ -976,7 +993,8 @@ export const secondAdvent: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Haskell: he comes to gather his people.',
+      by: HASKELL,
+      note: 'He comes to gather his people.',
       quotes: [
         cite(
           'cis',
@@ -988,7 +1006,8 @@ export const secondAdvent: ToComeEvent = {
     },
     {
       line: 'world',
-      note: 'Smith: it is literal, personal, visible, resulting in destruction to all his foes.',
+      by: SMITH,
+      note: 'It is literal, personal, visible, resulting in destruction to all his foes.',
       quotes: [
         cite(
           'dar',
@@ -1083,7 +1102,8 @@ export const firstResurrection: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Ellen White: the living are made immortal and caught up with the risen saints.',
+      by: EGW,
+      note: 'The living are made immortal and caught up with the risen saints.',
       quotes: [
         cite(
           'gc88',
@@ -1171,7 +1191,8 @@ export const earthDesolate: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: the wicked are blotted from the face of the whole earth.',
+      by: EGW,
+      note: 'The wicked are blotted from the face of the whole earth.',
       quotes: [
         cite(
           'gc88',

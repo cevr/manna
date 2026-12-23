@@ -22,6 +22,7 @@ import { PlaceMap } from './place-map.tsx';
 import { entryById, HANDS, wordsFileOf, type Depth, type Entry } from './records.ts';
 import { Sources } from './source.tsx';
 import { sourcesAnnouncement } from './sources-browser.ts';
+import { Told } from './told.tsx';
 import { DEPTHS } from './url.ts';
 
 const DEPTH_NAME: Record<Depth, string> = {
@@ -38,14 +39,6 @@ const VERDICT = {
   dropped: 'Dropped',
   unrevisited: 'Not taken up again',
 } as const satisfies Record<string, string>;
-
-/** A note under the name of who says it, the one way every note of a bearing or a difference is shown. */
-const Told = (props: { readonly by: string; readonly note: string }) => (
-  <>
-    <p class="by">{props.by}</p>
-    <p class="note">{props.note}</p>
-  </>
-);
 
 /** What a pioneer says of where an event stands to another: before, after, during, at the same time, or no order stated; and where the pioneers differ on it. */
 const Bearings = (props: {

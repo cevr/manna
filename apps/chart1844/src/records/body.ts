@@ -166,7 +166,7 @@ export const Places = Schema.Struct({
   events: Schema.Array(
     Schema.Struct({
       id: Schema.String,
-      notes: Schema.Array(Schema.String),
+      says: Schema.Array(Telling),
       points: Schema.Array(Schema.Struct({ name: Schema.String, x: Schema.Int, y: Schema.Int })),
     }),
   ),

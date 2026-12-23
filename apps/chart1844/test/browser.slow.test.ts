@@ -792,6 +792,29 @@ describe.each([
     expect(errors).toEqual([]);
   });
 
+  test.each(toCome.filter((event) => event.places))(
+    'past the rule, every note of a place of $id stands on the small map under who says it',
+    async ({ id, places = [] }) => {
+      await pastTheRule();
+      await eventButton(id).focus();
+      await page.keyboard.press('Enter');
+      await page.locator('.reader').waitFor({ state: 'visible', timeout: 2000 });
+      const says = page.locator(`.place-map:visible .map-says[data-event="${id}"]`);
+      await says.waitFor({ timeout: 3000 });
+      const shown = await says
+        .locator('.note')
+        .evaluateAll((notes) =>
+          notes.map((note) => [
+            note.previousElementSibling?.className,
+            note.previousElementSibling?.textContent,
+            note.textContent,
+          ]),
+        );
+      expect(shown).toEqual(places.map(({ by, note }) => ['by', by, note]));
+      expect(await says.locator('.by').count()).toBe(shown.length);
+    },
+  );
+
   test('past the rule, the small map follows what is in view across a desk', async () => {
     await pastTheRule();
     const corner = page.locator('.corner-map');
