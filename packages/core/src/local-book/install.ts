@@ -33,7 +33,7 @@ const encodeNodes = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Node)))
 const encodeBook = Schema.encodeSync(Schema.fromJsonString(LocalBook));
 
 /** The first id of the local range: the library's ids run below 20,000. */
-export const LOCAL_BOOK_ID_BASE = 900_000_000;
+const LOCAL_BOOK_ID_BASE = 900_000_000;
 const LOCAL_BOOK_ID_SPAN = 90_000_000;
 
 /** A local book's id, from its code alone (upper-cased), so the same book has
@@ -56,7 +56,7 @@ export class LocalBookRefusedError extends Schema.TaggedError<LocalBookRefusedEr
 ) {}
 
 /** One paragraph row as the installer writes it. */
-export interface LocalParagraphRow {
+interface LocalParagraphRow {
   readonly ref_code: string;
   readonly refcode_short: string;
   readonly nodes: readonly Node[];
@@ -74,7 +74,7 @@ export interface LocalParagraphRow {
  *  reader found in them. `ownLinks` counts each paragraph's verses once, as
  *  the citations name them; relink's count of the written rows is held to
  *  it. */
-export interface LocalBookPlan {
+interface LocalBookPlan {
   readonly bookId: number;
   readonly code: string;
   readonly rows: readonly LocalParagraphRow[];
@@ -412,7 +412,7 @@ export const addLocalBook = Effect.fn('LocalBook.add')(function* (
 });
 
 /** What `removeLocalBook` took out. */
-export interface LocalBookRemoveReport {
+interface LocalBookRemoveReport {
   readonly code: string;
   readonly bookId: number;
   readonly paragraphs: number;

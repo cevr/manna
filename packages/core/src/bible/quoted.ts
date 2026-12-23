@@ -6,7 +6,7 @@
 import { Option } from 'effect';
 
 /** One verse of the KJV by its canon number, chapter and verse. */
-export interface KjvVerse {
+interface KjvVerse {
   readonly book: number;
   readonly chapter: number;
   readonly verse: number;

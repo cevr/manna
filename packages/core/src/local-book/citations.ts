@@ -56,7 +56,7 @@ export interface Citation {
 /** A relative citation left unlinked because nothing anchors it: where it lies, what it
  *  printed, and the verse an explicit citation earlier in its paragraph suggests ("Daniel
  *  8:14" for a "verse 14" after "Dan. 8:13"), which a person accepts by declaring the place. */
-export interface Unlinked {
+interface Unlinked {
   readonly start: number;
   readonly end: number;
   readonly printed: string;

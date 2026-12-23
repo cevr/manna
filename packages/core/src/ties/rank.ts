@@ -8,7 +8,7 @@ import { citationsIn, excerptOf, isBare, names, type Excerpt } from './excerpt.j
 export const TIES_SHOWN = 3;
 
 /** The kinds of tie; this version knows one: two verses cited in one pioneer paragraph. */
-export type TieKind = 'together';
+type TieKind = 'together';
 
 /** A kept pioneer paragraph that cites one of the asked verses: its index row, its book's row,
  *  its ref code, its text and every verse it cites. */
@@ -27,7 +27,7 @@ export interface TiesReader {
 }
 
 /** One book a source is filed under: its code, title and author. */
-export interface TieFiling {
+interface TieFiling {
   readonly code: string;
   readonly title: string;
   readonly author: string;
@@ -111,7 +111,7 @@ export const PASSAGE_SPAN = 9;
 
 /** What a paragraph's vote for a tie is worth when it reaches the pair only through one printed
  *  citation naming both (a range such as "14:6-12"), beside a vote through separate citations. */
-export const RANGE_VOTE = 0.25;
+const RANGE_VOTE = 0.25;
 
 /** Whether the verse is in the asked verses' own passage: their book and chapter, at most
  *  `PASSAGE_SPAN` verses from one of them. */
@@ -131,7 +131,7 @@ export const isThin = (tie: { readonly paragraphs: number; readonly authors: num
 
 /** One verse cited beside the asked ones, as ranked: the paragraphs and distinct authors that make
  *  it, whether it is in the asked passage or thin, and its vote. */
-export interface RankedTie {
+interface RankedTie {
   readonly key: number;
   readonly paragraphs: number;
   readonly authors: number;

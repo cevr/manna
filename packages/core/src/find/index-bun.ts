@@ -371,7 +371,7 @@ const sha256 = (text: string): string => new Bun.CryptoHasher('sha256').update(t
 const FORMAT = '1';
 
 /** A hash of the pioneer list as `books.json` holds it. */
-export const listStamp = (): string =>
+const listStamp = (): string =>
   sha256(Schema.encodeSync(Schema.fromJsonString(PioneerLine))(pioneerLine()));
 
 declare global {
@@ -404,7 +404,7 @@ export const sourceReaderStamp = (): string =>
   );
 
 /** The pioneer reader's stamp: the compiled binary's baked value, else computed from source. */
-export const readerStamp = (): string =>
+const readerStamp = (): string =>
   Option.getOrElse(
     Schema.decodeUnknownOption(Schema.String)(globalThis.__MANNA_FIND_READER_STAMP__),
     sourceReaderStamp,
@@ -420,11 +420,11 @@ const tableStamp = (db: Database, sql: string): string =>
   );
 
 /** A bible.db's stamp: its meta table. */
-export const bibleStamp = (db: Database): string =>
+const bibleStamp = (db: Database): string =>
   tableStamp(db, "SELECT key || char(9) || coalesce(value, '') AS line FROM meta ORDER BY key");
 
 /** An egw-paragraphs.db's stamp: its schema versions and every book's sync record. */
-export const writingsStamp = (db: Database): string =>
+const writingsStamp = (db: Database): string =>
   [
     tableStamp(
       db,
@@ -482,7 +482,7 @@ const stampFrom = (file: string, stamp: (db: Database) => string) =>
   });
 
 /** The two index files under a data directory. */
-export const indexFiles = (dir: string) => ({
+const indexFiles = (dir: string) => ({
   verses: `${dir}/find-verses.db`,
   pioneer: `${dir}/find-pioneer.db`,
 });
