@@ -8,7 +8,7 @@ import { authorProblems, authorSigns, namedIn } from './data/authors.ts';
 import { EDSON } from './data/cite.ts';
 import corpusAuthors from './data/corpus-authors.json' with { type: 'json' };
 import { unsaid } from './data/lives/said.ts';
-import { historyQuotes } from './data/history/index.ts';
+import { history, historyQuotes } from './data/history/index.ts';
 import { livesQuotes } from './data/lives/cited.ts';
 import { quotesIn } from './data/lives/quoted.ts';
 import { claims } from './data/sky/claims.ts';
@@ -1172,6 +1172,16 @@ describe('the events to come after 1844', () => {
       ...toCome.flatMap((event) => event.bearings.map((bearing) => bearing.by)),
       ...periods.map((period) => period.reckonedBy),
       ...claims.flatMap((claim) => claim.authorities),
+      ...signedPieces.flatMap(({ signature }) =>
+        signature.text.split(/, for |, /).filter(isPerson),
+      ),
+      ...history
+        .filter((record) => record.kind === 'person')
+        .flatMap((record) => record.name.split(' and '))
+        .flatMap((name) => name.match(/^\p{Lu}[\p{L}.]*(?: \p{Lu}[\p{L}.]*)*/u) ?? []),
+      ...history.flatMap((record) =>
+        record.mentions.flatMap(({ cites = '' }) => cites.match(/^.+?(?=’s$|,|$)/)?.[0] ?? []),
+      ),
     ]),
   ]);
 
@@ -1187,6 +1197,22 @@ describe('the events to come after 1844', () => {
     ['S. N. Haskell', 'Haskell:', 'Haskell and Thornbury:'],
     ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Loughborough says,'],
     ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Matthias says,'],
+    ['S. N. Haskell', 'Haskell:', 'Haskell, with Pemberton:'],
+    ['S. N. Haskell', 'Haskell:', 'Haskell with Pemberton:'],
+    ['S. N. Haskell', 'Haskell:', 'Haskell, quoting Pemberton:'],
+    ['S. N. Haskell', 'Haskell:', 'Haskell: Pemberton:'],
+    ['J. H. Waggoner', 'Waggoner:', 'Waggoner, with Thornbury:'],
+    ['J. H. Waggoner', 'Waggoner:', 'Waggoner, after Thornbury:'],
+    [
+      'J. H. Waggoner',
+      'Waggoner, in The Atonement:',
+      'Waggoner, in The Atonement, with Pemberton:',
+    ],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as John Byington says,'],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Amadon says,'],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Joseph Wolff says,'],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as George Croly says,'],
+    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Charles Beecher says,'],
   ])('over the words of %s, a note may say “%s” and not “%s”', (by, own, other) => {
     const [bearing] = toCome.flatMap((event) => event.bearings.filter((each) => each.by === by));
     const [first] = toCome;
@@ -1244,11 +1270,11 @@ describe('the events to come after 1844', () => {
       }));
     const problemsWith = (was: string, now: string) =>
       strangerProblems(withNote(was, now), works, readNames);
+    const notesCaught = (was: string, now: string) =>
+      new Set(problemsWith(was, now).map((problem) => problem.split(':')[0])).size;
     expect(problemsWith('', '')).toEqual([]);
-    expect(problemsWith('on Ellen White’s', 'on Haskell’s')).toHaveLength(told.length);
-    expect(problemsWith('Smith, on Ellen White’s', 'Ellen White, on the')).toHaveLength(
-      2 * told.length,
-    );
+    expect(notesCaught('on Ellen White’s', 'on Haskell’s')).toBe(told.length);
+    expect(notesCaught('Smith, on Ellen White’s', 'Ellen White, on the')).toBe(told.length);
   });
 
   test('every writer on a side of a difference stands in its note, or the note names no one', () => {

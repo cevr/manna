@@ -64,21 +64,44 @@ const SIGNATURE = /\bsigned “[^”]*”/g;
 const WORDS_OF = /\bon ([^:,“”]+)’s words\b/g;
 
 /**
- * The names a note gives that are no writer's of its quotations. A signature given whole is its own law's. In “on
+ * A note without the names it may give beside its writers. A signature given whole is its own law's. In “on
  * Ellen White’s words” the writer tells of another's, who is then the one the quoted work's title names.
  */
+const ownWords = (note: string, titles: ReadonlyArray<string>, read: NamesReader): string => {
+  const toldOf = titles.flatMap(read);
+  return note.replaceAll(SIGNATURE, '').replaceAll(WORDS_OF, (whole, name: string) => {
+    if (toldOf.some((told) => isNameOf(name, told))) return '';
+    return whole;
+  });
+};
+
+/** The names a note gives that are no writer's of its quotations. */
 const strangersIn = (
   note: string,
   writers: ReadonlyArray<string>,
   titles: ReadonlyArray<string>,
   read: NamesReader,
+): ReadonlyArray<string> =>
+  read(ownWords(note, titles, read)).filter((name) => !writers.some((by) => isWriter(name, by)));
+
+/** A note up to its first colon, with a second “Name:” straight after it. */
+const HEADING = /^(?:[^:]|:(?=\d))*:(?:\s+(?:\p{Lu}\p{L}*\.?(?: |(?=:)))+(?=:))?/u;
+const CAPITALISED = /\p{Lu}\p{L}*\.?(?: \p{Lu}\p{L}*\.?)*/gu;
+/** What a heading may capitalise that is no person's name: a thing with its article (“the Review”), a chapter (“Revelation 18”), God. */
+const NO_PERSON = /\bthe \p{Lu}\p{L}+|\p{Lu}\p{L}+ \d+|\bGod\b/gu;
+
+/** The capitalised names in a note's heading that are no writer's of its quotations and no part of a quoted work's title. */
+const headingStrangers = (
+  note: string,
+  writers: ReadonlyArray<string>,
+  titles: ReadonlyArray<string>,
+  read: NamesReader,
 ): ReadonlyArray<string> => {
-  const toldOf = titles.flatMap(read);
-  const own = note.replaceAll(SIGNATURE, '').replaceAll(WORDS_OF, (whole, name: string) => {
-    if (toldOf.some((told) => isNameOf(name, told))) return '';
-    return whole;
-  });
-  return read(own).filter((name) => !writers.some((by) => isWriter(name, by)));
+  const [heading = ''] = HEADING.exec(ownWords(note, titles, read)) ?? [];
+  return (heading.replaceAll(NO_PERSON, '').match(CAPITALISED) ?? []).filter(
+    (name) =>
+      !writers.some((by) => isWriter(name, by)) && !titles.some((title) => title.includes(name)),
+  );
 };
 
 const OPENING = /^(?:\p{Lu}\p{L}*\.?(?: |(?=[:,]|$)))+/u;
@@ -123,6 +146,7 @@ export const strangerProblems = (
       const titles = titlesOf(quotes);
       return [
         ...openingProblems(note, writers, titles),
+        ...headingStrangers(note, writers, titles, read).map((name) => `its heading names ${name}`),
         ...strangersIn(note, writers, titles, read).map((name) => `${name} wrote none of it`),
       ].map((problem) => `${event.id}, ${other}, ${by}: ${problem}`);
     }),
@@ -134,6 +158,7 @@ export const strangerProblems = (
       );
       return [
         ...opens,
+        ...headingStrangers(note, writers, titles, read).map((name) => `its heading names ${name}`),
         ...strangersIn(note, writers, titles, read).map((name) => `${name} is on no side`),
       ].map((problem) => `${event.id}, ${other}: ${problem}`);
     }),
