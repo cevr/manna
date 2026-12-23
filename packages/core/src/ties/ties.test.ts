@@ -14,16 +14,8 @@ import {
 } from '../pioneer-line/index.js';
 import { excerptOf, isBare } from './excerpt.js';
 import { tiesReaderOf } from './index-bun.js';
-import {
-  inPassage,
-  PASSAGE_SPAN,
-  rankedTies,
-  TIES_SHOWN,
-  tiesIn,
-  type Tie,
-  type TiesReader,
-  type TieSource,
-} from './rank.js';
+import { tiesIn, type Tie, type TiesReader, type TieSource } from './rank.js';
+import { inPassage, rankedTies } from './ranked.js';
 
 const WORDS = ['grace', 'law', 'faith', 'judgment', 'sanctuary', 'rest', 'sabbath', 'light'];
 
@@ -230,6 +222,12 @@ const checkSource = (
     Option.flatMap(Option.fromUndefinedOr(first), (row) => shownYear(row, source.ref)),
   );
 };
+
+/** How many verses from an asked verse its own passage reaches. */
+const PASSAGE_SPAN = 9;
+
+/** How many sources a tie shows. */
+const TIES_SHOWN = 3;
 
 const sameChapterNear = (asked: number, key: number) => {
   const [book, chapter, verse] = keyVerse(asked);

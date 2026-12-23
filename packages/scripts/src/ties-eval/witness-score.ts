@@ -17,14 +17,11 @@ import {
 import { EGW_SCOPE_AUTHORS } from '@manna/core/writings';
 import type { Database } from 'bun:sqlite';
 import { Clock, Effect, Layer, Option } from 'effect';
-
 import { anyOf, contentWords } from '@manna/core/find';
+import { bareId } from './paragraph-id.ts';
 
 /** How deep the witness test looks. */
 export const WITNESS_DEPTH = 20;
-
-/** A paragraph id without the book code the vector index qualifies it by (`DA:130.3740`). */
-export const bareId = (id: string): string => id.slice(id.indexOf(':') + 1);
 
 /** Paragraph ids a witness leg returned for one query, and how long it took. */
 export interface Answer {

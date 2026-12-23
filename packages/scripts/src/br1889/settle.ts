@@ -16,16 +16,10 @@
  * where OCR lost it, or taken out.
  */
 
-import {
-  noBible,
-  placeOf,
-  readCitations,
-  type Citation,
-  type CitationPlace,
-} from '@manna/core/local-book';
+import { placeOf, type Citation, type CitationPlace } from '@manna/core/local-book';
 import { Option } from 'effect';
-
 import { cleanCitations, cleanText, joinLines } from './transcribe.ts';
+import { startOf, readAll, onceEach } from './once-each.ts';
 
 /** The KJV text of one verse, empty when the KJV has none. */
 export type VerseText = (book: number, chapter: number, verse: number) => string;
@@ -83,7 +77,7 @@ interface Folded {
 }
 
 /** A text's letters, lower-cased, each with its place in the text. */
-export const fold = (text: string): Folded => {
+const fold = (text: string): Folded => {
   let letters = '';
   const at: number[] = [];
   [...text].forEach((char, index) => {
@@ -108,38 +102,8 @@ interface Placed {
   readonly end: number;
 }
 
-const startOf = (citation: Citation): number => citation.end - citation.printed.length;
-
-/** A paragraph's citations as the transcription holds them: the reader's
- *  linked ones, and each relative one it leaves unlinked read from the
- *  chapter the explicit citation before it names, else from `place`, so
- *  settling compares every citation the page prints whatever anchors it. */
-export const readAll = (
-  text: string,
-  place: Option.Option<CitationPlace>,
-): ReturnType<typeof readCitations> => {
-  const reading = readCitations(text, place, [], noBible);
-  const relative = reading.unlinked.flatMap((entry) => {
-    const from = Option.firstSomeOf([
-      Option.flatMap(entry.candidate, (title) => placeOf(title.replace(/:\d+$/, ''))),
-      place,
-    ]);
-    if (Option.isNone(from)) return [];
-    const found = readCitations(entry.printed, from, [], noBible).citations[0];
-    if (!found) return [];
-    return [{ ...found, start: found.start + entry.start, end: found.end + entry.start }];
-  });
-  return {
-    ...reading,
-    citations: [...reading.citations, ...relative].toSorted((left, right) => left.end - right.end),
-  };
-};
-
 /** A paragraph's citations, each with the count of letters before it. */
-export const ownCitations = (
-  text: string,
-  place: Option.Option<CitationPlace>,
-): readonly Placed[] => {
+const ownCitations = (text: string, place: Option.Option<CitationPlace>): readonly Placed[] => {
   const folded = fold(text);
   const reading = readAll(text, place);
   const lettersBefore = (index: number): number => folded.at.filter((at) => at < index).length;
@@ -228,7 +192,7 @@ const span = (
  *  letters to the line its last letters end on, and the next line too when
  *  that line is only a citation's numbers (after a colon, or after a comma
  *  that carries a list of verses over the line). */
-export const locate = (mine: string, other: string): Option.Option<string> => {
+const locate = (mine: string, other: string): Option.Option<string> => {
   const own = fold(mine).letters;
   const theirs = fold(other);
   return Option.map(span(own, theirs.letters), ({ first, last }) => {
@@ -252,7 +216,7 @@ export const locate = (mine: string, other: string): Option.Option<string> => {
 /** Another reading's citations in its stretch of the paragraph, each placed
  *  in the transcription's letters; none when the stretch cannot be found or
  *  a citation in it cannot be placed. */
-export const otherCitations = (
+const otherCitations = (
   mine: string,
   other: string,
   place: Option.Option<CitationPlace>,
@@ -306,7 +270,7 @@ const nearest = (own: string, context: string, expected: number): Option.Option<
 const wordsOf = (text: string): readonly string[] => text.toLowerCase().match(/[a-z]{4,}/g) ?? [];
 
 /** How many of a quoted passage's last words the verses hold, 0 to 1. */
-export const quoteScore = (
+const quoteScore = (
   quote: string,
   verses: readonly { readonly book: number; readonly chapter: number; readonly verse: number }[],
   verseText: VerseText,
@@ -388,7 +352,7 @@ const valuePrinted = (value: Option.Option<Placed>): string =>
   Option.match(value, { onNone: () => '', onSome: (placed) => placed.printed });
 
 /** The input one paragraph is settled from. */
-export interface ParagraphInput {
+interface ParagraphInput {
   readonly page: number;
   readonly text: string;
   readonly place: Option.Option<CitationPlace>;
@@ -401,7 +365,7 @@ export interface ParagraphInput {
 
 /** A paragraph settled: its text with each disputed citation set to the
  *  settled one, and the settlements and mismatches it took. */
-export interface SettledParagraph {
+interface SettledParagraph {
   readonly text: string;
   /** The chapter its relative citations read from when the book means
    *  another than the one cited last, as `LocalParagraph.place` prints it. */
@@ -735,7 +699,7 @@ const placeFor = (input: ParagraphInput): PlaceChoice => {
 const GLUED =
   /((?:[1-3] )?[A-Z][a-z]+\.?) (\d{1,3}):((?:\d{1,3}(?:, |-))*)(\d{1,2})3(?= (?:[1-3] )?[A-Z][a-z]+\.? \d{1,3}:)/g;
 
-export const unglue = (text: string, verseText: VerseText): string =>
+const unglue = (text: string, verseText: VerseText): string =>
   text.replace(GLUED, (whole, book: string, chapter: string, list: string, verse: string) =>
     Option.match(placeOf(`${book} ${chapter}`), {
       onNone: () => whole,
@@ -748,67 +712,6 @@ export const unglue = (text: string, verseText: VerseText): string =>
       },
     }),
   );
-
-/** The verses a citation names, as keys. */
-const versesKeys = (citation: Citation): readonly string[] => [
-  ...citation.verses.map(
-    (verse) => `${String(citation.book)}:${String(verse.chapter)}:${String(verse.verse)}`,
-  ),
-  ...citation.chapters.map((chapter) => `${String(citation.book)}:${String(chapter)}`),
-];
-
-const numbersOf = (printed: string): readonly string[] => printed.match(/\d+/g) ?? [];
-
-/** The settled text with each citation printed once, as the page prints it:
- *  a citation whose verses the citations just before it in the same list
- *  already name is taken out with its separator ("Gen. 1:31; 2:1 2:1"), a
- *  number repeated at a list's end goes ("3:3, 4, 4", "11:8-10-10"), OCR's
- *  leftover of the numbers after a citation goes ("Dan. 2:39° 39"), a
- *  degree sign read for a colon is a colon ("Col. 3° 3"), and a chapter and
- *  verse set after a citation with no separator gets the semicolon the page
- *  prints ("1 John 5:1 1:6, 7"). */
-export const onceEach = (given: string, place: Option.Option<CitationPlace>): string => {
-  let text = given
-    .replace(/((?:[1-3] )?[A-Z][a-z]+\.? \d{1,3})°\s?(\d{1,3})(?!\d)/g, '$1:$2')
-    .replace(/(?<=\d)(,\s?|-)(\d{1,3})\1\2(?!\d)/g, '$1$2')
-    .replace(/(?<=[^\d]|^)(\d{1,3})(,\s?|-)\1(?![\d:])/g, '$1')
-    .replace(/(?<![\d:])(\d{1,3}:\d{1,3}(?:[-–]\d{1,3})?)(?:[;,]\s?|\s)\1(?![\d:–-])/g, '$1');
-  const citations = readAll(text, place).citations.toSorted((left, right) => left.end - right.end);
-  const cuts: { from: number; to: number; text: string }[] = [];
-  let seen = new Set<string>();
-  let previousEnd = -1;
-  for (const citation of citations) {
-    const start = startOf(citation);
-    const gap = text.slice(Math.max(previousEnd, 0), start);
-    const follows = previousEnd >= 0;
-    if (!follows || !/^[\s;,.]*$/.test(gap)) seen = new Set();
-    const keys = versesKeys(citation);
-    if (follows && keys.length > 0 && keys.every((key) => seen.has(key))) {
-      cuts.push({ from: previousEnd, to: citation.end, text: '' });
-      continue;
-    }
-    if (follows && /^\s+$/.test(gap) && /^\d/.test(citation.printed))
-      cuts.push({ from: previousEnd, to: start, text: '; ' });
-    for (const key of keys) seen.add(key);
-    const rest = text.slice(citation.end);
-    const tail =
-      /^(?:\s?[°'‘’:;,.)]*\s?\d{1,5})+(?=[.;,)]?(?:$|\s+(?![1-3]\s|[A-Z])))/.exec(rest)?.[0] ?? '';
-    const own = numbersOf(citation.printed);
-    const repeats =
-      tail.length > 0 &&
-      numbersOf(tail).every((number) =>
-        own.some((mine) => mine.endsWith(number) || number.endsWith(mine)),
-      );
-    const next = citations.find((other) => startOf(other) >= citation.end);
-    const clear = !next || startOf(next) >= citation.end + tail.length;
-    if (repeats && clear)
-      cuts.push({ from: citation.end, to: citation.end + tail.length, text: '' });
-    previousEnd = citation.end;
-  }
-  for (const cut of cuts.toSorted((left, right) => right.from - left.from))
-    text = `${text.slice(0, cut.from)}${cut.text}${text.slice(cut.to)}`;
-  return text.replace(/\s{2,}/g, ' ');
-};
 
 export const settleParagraph = (given: ParagraphInput): SettledParagraph => {
   const input = { ...given, text: unglue(given.text, given.verseText) };

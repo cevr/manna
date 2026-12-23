@@ -13,7 +13,7 @@ const IN_ALPHABET = new RegExp(`^[${PRINTED}]+$`);
 const QUOTE_IN_WORD = /[A-Za-z][“”"‘][A-Za-z]/;
 
 /** Whether a token is printed in the book's alphabet. */
-export const inAlphabet = (token: string): boolean =>
+const inAlphabet = (token: string): boolean =>
   IN_ALPHABET.test(token) && !QUOTE_IN_WORD.test(token);
 
 /** The tokens of a text outside the book's alphabet, in order. */
@@ -149,7 +149,7 @@ const distance = (left: string, right: string): number => {
 };
 
 /** A question's text as the other readings settle it. */
-export interface SpelledQuestion {
+interface SpelledQuestion {
   readonly text: string;
   readonly settled: number;
   readonly left: readonly string[];
@@ -199,7 +199,7 @@ export interface SettledWord {
 }
 
 /** A text with its misread words settled, and those words. */
-export interface SettledText {
+interface SettledText {
   readonly text: string;
   readonly settled: readonly SettledWord[];
 }

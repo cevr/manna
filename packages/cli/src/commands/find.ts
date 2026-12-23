@@ -44,7 +44,7 @@ const PioneerJson = Schema.Struct({
 });
 
 /** `manna find --json`'s output. */
-export const FindJson = Schema.Struct({
+const FindJson = Schema.Struct({
   query: Schema.String,
   results: Schema.Array(
     Schema.Struct({
@@ -77,7 +77,7 @@ const resultJson = (result: FindResult) => {
 };
 
 /** One result as a block of plain lines: the reference and score, the verse, then why. */
-export const resultLines = (result: FindResult): readonly string[] => [
+const resultLines = (result: FindResult): readonly string[] => [
   `${result.reference}  (score ${result.score.toFixed(4)})`,
   result.text,
   ...Option.toArray(

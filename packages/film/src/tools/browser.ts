@@ -196,7 +196,7 @@ export const lumaOf = (page: FramePage, i: number, area: LumaArea) =>
  * grid (`cellDrift`); an empty or short read is refused, so motion is never judged on
  * nothing.
  */
-export const driftGrid = (area: LumaArea) =>
+const driftGrid = (area: LumaArea) =>
   Schema.Array(Schema.Finite).check(
     Schema.makeFilter(
       (cells) =>

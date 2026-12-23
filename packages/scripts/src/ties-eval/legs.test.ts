@@ -14,14 +14,17 @@ import {
 } from '@manna/core/find/bun';
 import { rankedTies } from '@manna/core/ties';
 import { tiesReaderOf } from '@manna/core/ties/bun';
-import { pooled } from './embed.ts';
+import { pooled } from './pooled.ts';
 import type { FindItem } from './extract.ts';
-import { findLines, fusion, rankOfKeys, type Listed } from './legs.ts';
+import { findLines } from './legs.ts';
+import { fusion, rankOfKeys, type Listed } from './fusion.ts';
 import { rulingLines } from './scratch.ts';
-import { cell, interval, median, rate, reciprocal } from './stats.ts';
+import { cell, median, rate, reciprocal } from './stats.ts';
+import { interval } from './interval.ts';
 import { bestOn, fused, weightGrid } from './tune.ts';
-import { bareId } from './witness-score.ts';
-import { claimOf, quotes, witnessPool } from './witness.ts';
+import { bareId } from './paragraph-id.ts';
+import { witnessPool } from './witness-pool.ts';
+import { claimOf, quotes } from './witness-claim.ts';
 
 const GEN_1_1 = verseKey(1, 1, 1);
 const JOHN_3_16 = verseKey(43, 3, 16);

@@ -7,14 +7,14 @@ import { quantize } from '../search/vector-index.js';
 import { FIND_WIDTH } from './rank.js';
 
 /** The model the verse vectors and the query vectors come from. */
-export const FIND_MODEL = 'onnx-community/embeddinggemma-300m-ONNX';
+const FIND_MODEL = 'onnx-community/embeddinggemma-300m-ONNX';
 
 /** What the verse vectors are, as the index records it: the model, its dtype, the document
  *  prompt, the width and the int8 geometry. */
 export const FIND_VECTORS = `${FIND_MODEL} fp32, sentence_embedding, "${DOCUMENT_PREFIX}", ${FIND_WIDTH}-d MRL int8`;
 
 /** How many texts go through the model at once while the index is built. */
-export const FIND_BATCH = 16;
+const FIND_BATCH = 16;
 
 /** The model could not be loaded or run. */
 export class FindEncoderUnavailable extends Schema.TaggedError<FindEncoderUnavailable>()(

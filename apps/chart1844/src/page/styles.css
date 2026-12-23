@@ -2463,6 +2463,14 @@ button {
   letter-spacing: 0.04em;
 }
 
+.bearings li > p:first-child {
+  margin-bottom: 0;
+}
+
+.bearings .by {
+  margin: 2px 0 0;
+}
+
 .bearings .note,
 .findings .note {
   margin: 2px 0 6px;

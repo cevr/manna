@@ -4,7 +4,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
-import { authorProblems, authorSigns, namedIn } from './data/authors.ts';
+import { authorProblems, authorSigns, bylineProblems, namedIn } from './data/authors.ts';
 import { EDSON } from './data/cite.ts';
 import corpusAuthors from './data/corpus-authors.json' with { type: 'json' };
 import { unsaid } from './data/lives/said.ts';
@@ -37,13 +37,8 @@ import {
   wordsWith,
   type SearchTerm,
 } from './data/to-come/search.ts';
-import { footOf, signedPieces, type Signed } from './data/to-come/signed.ts';
-import {
-  isPerson,
-  namesReader,
-  strangerProblems,
-  unnamedProblems,
-} from './data/to-come/writers.ts';
+import { footOf, pieceOf, signedPieces, type Signed } from './data/to-come/signed.ts';
+import { isPerson, namesReader, writerProblems } from './data/to-come/writers.ts';
 import {
   chartElements,
   periods,
@@ -539,7 +534,7 @@ const laterYears = (event: ToComeEvent): ReadonlyArray<string> =>
     ...event.bearings.map((bearing) => bearing.note),
     ...event.lines.map((line) => line.note),
     ...(event.places ?? []).map((place) => place.note),
-    ...(event.differs ?? []).map((difference) => difference.note),
+    ...(event.differs ?? []).flatMap(({ says }) => says.map((telling) => telling.note)),
   ].flatMap((text) =>
     [...text.matchAll(/\b(18\d\d|19\d\d|20\d\d)\b/g)]
       .map((found) => found[1] ?? '')
@@ -726,7 +721,7 @@ const bearingsBetween = (events: ReadonlyArray<ToComeEvent>, a: string, b: strin
     ),
   );
 
-/** The bearings read two ways that their difference does not tell so: its note without both of the words they are read from. */
+/** The bearings read two ways that their difference does not tell so: their writer's note there without both of the words they are read from. */
 const untoldReadings = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<string> =>
   events.flatMap((event) =>
     event.bearings.flatMap((bearing) => {
@@ -737,7 +732,9 @@ const untoldReadings = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<strin
           .filter((difference) =>
             [each.id, difference.event].every((id) => id === event.id || id === bearing.event),
           )
-          .map((difference) => difference.note),
+          .flatMap((difference) => difference.says)
+          .filter((telling) => telling.by === bearing.by)
+          .map((telling) => telling.note),
       );
       return [bearing.note, ...notes].flatMap((note) =>
         [alsoRead.words, reading?.second ?? '', 'can be read']
@@ -788,14 +785,18 @@ const differenceProblems = (events: ReadonlyArray<ToComeEvent>): ReadonlyArray<s
         (bearing) => bearing.quotes,
       );
       return [
-        ...unsaidNote(event, difference.note, quotes),
+        ...difference.says.flatMap((telling) =>
+          unsaidNote(
+            event,
+            telling.note,
+            quotes.filter((quote) => quote.by === telling.by),
+          ),
+        ),
         ...sideProblems(events, event.id, difference),
       ];
     }),
   ]);
 };
-
-const SIGNED = /\bsigned “([^”]*)”/;
 
 /** The names a signature prints: each between commas, without the “for” of one who signs for another, and without the office. */
 const namesIn = (signature: string): ReadonlyArray<string> =>
@@ -823,7 +824,7 @@ const isBody = (piece: Signed) => namesIn(piece.signature.text).length > 1;
 /**
  * What is wrong with who signed what the events quote: a signature that is not the paragraph after the piece, that is
  * short of a name its paragraph prints, or whose one name or initials are not the speaker's; or a
- * bearing on a signed piece whose note does not give its signature whole, or gives one no record holds.
+ * bearing that gives a signed piece to another, or a body's words to a piece no record holds.
  */
 const signatureProblems = (
   events: ReadonlyArray<ToComeEvent>,
@@ -865,14 +866,11 @@ const signatureProblems = (
     }),
     ...events.flatMap((event) =>
       event.bearings.flatMap((bearing) => {
-        const piece = pieces.find(
-          (each) =>
-            (isBody(each) && each.by === bearing.by) ||
-            bearing.quotes.some((quote) => quote.work === each.work && quote.ref === each.ref),
-        );
-        const given = SIGNED.exec(bearing.note)?.[1];
-        if (given === piece?.signature.text && (!piece || piece.by === bearing.by)) return [];
-        return [`${event.id} ${bearing.relation} ${bearing.event}: signed “${given ?? ''}”`];
+        const isSignedFor = pieces.some((piece) => isBody(piece) && piece.by === bearing.by);
+        return Option.match(pieceOf(bearing, pieces), {
+          onNone: () => ['no one'].filter(() => isSignedFor),
+          onSome: (piece) => [piece.by].filter((by) => by !== bearing.by),
+        }).map((by) => `${event.id} ${bearing.relation} ${bearing.event}: signed by ${by}`);
       }),
     ),
   ];
@@ -1120,12 +1118,12 @@ describe('the events to come after 1844', () => {
     const [piece] = signedPieces;
     expect(piece).toBeTruthy();
     if (!piece) return;
-    const withNote = (note: (was: string) => string) =>
+    const withBearing = (change: (was: Bearing) => Bearing) =>
       toCome.map((event) => ({
         ...event,
         bearings: event.bearings.map((bearing) => {
           if (bearing.by !== piece.by) return bearing;
-          return { ...bearing, note: note(bearing.note) };
+          return change(bearing);
         }),
       }));
     for (const name of ['John Byington, ', ', Geo. W. Amadon']) {
@@ -1133,7 +1131,7 @@ describe('the events to come after 1844', () => {
       const signed = { ...piece, signature: { ...piece.signature, text: short } };
       expect(
         signatureProblems(
-          withNote((was) => was.replace(piece.signature.text, short)),
+          toCome,
           signedPieces.map((each) => {
             if (each === piece) return signed;
             return each;
@@ -1144,21 +1142,30 @@ describe('the events to come after 1844', () => {
     const elsewhere = { ...piece, ref: piece.signature.ref };
     expect(
       signatureProblems(
-        withNote((was) => was.replace('James White, for ', '')),
+        withBearing((was) => ({ ...was, by: 'James White' })),
         signedPieces,
       ),
-    ).toHaveLength(1);
+    ).toEqual([expect.stringContaining(`signed by ${piece.by}`)]);
     expect(
       signatureProblems(
-        withNote((was) => was.replace(SIGNED, 'unsigned')),
+        withBearing((was) => ({
+          ...was,
+          quotes: was.quotes.map((quote) => ({ ...quote, ref: piece.signature.ref })),
+        })),
         signedPieces,
       ),
-    ).toHaveLength(1);
-    expect(signatureProblems(toCome, [])).toHaveLength(signedPieces.length);
+    ).toEqual([expect.stringContaining('signed by no one')]);
     expect(signatureProblems(toCome, [elsewhere])).toContain(
       `${piece.signature.ref} does not follow ${piece.signature.ref}`,
     );
   });
+
+  const STORY = works.filter((work) => work.title.includes('Story')).map((work) => work.id);
+  const isFromStory = (bearing: Bearing) =>
+    bearing.quotes.some((quote) => STORY.includes(quote.work));
+
+  /** What the names law finds in one event. */
+  const writersOf = (event: ToComeEvent) => writerProblems([event], works, readNames, toCome);
 
   const readNames = namesReader([
     ...new Set([
@@ -1186,126 +1193,151 @@ describe('the events to come after 1844', () => {
   ]);
 
   test.each([
-    ['S. N. Haskell', 'Haskell:', 'Nichols:'],
-    ['S. N. Haskell', 'Haskell:', 'Otis Nichols:'],
-    ['S. N. Haskell', 'Haskell:', 'Himes:'],
-    ['S. N. Haskell', 'Haskell:', 'Prescott:'],
-    ['J. H. Waggoner', 'Waggoner:', 'Cornell:'],
-    ['J. H. Waggoner', 'Waggoner:', 'Crosier:'],
-    ['S. N. Haskell', 'Haskell:', 'Thornbury:'],
-    ['J. H. Waggoner', 'J. H. Waggoner, in The Atonement:', 'Thornbury, in The Atonement:'],
-    ['S. N. Haskell', 'Haskell:', 'Haskell and Thornbury:'],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Loughborough says,'],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Matthias says,'],
-    ['S. N. Haskell', 'Haskell:', 'Haskell, with Pemberton:'],
-    ['S. N. Haskell', 'Haskell:', 'Haskell with Pemberton:'],
-    ['S. N. Haskell', 'Haskell:', 'Haskell, quoting Pemberton:'],
-    ['S. N. Haskell', 'Haskell:', 'Haskell: Pemberton:'],
-    ['J. H. Waggoner', 'Waggoner:', 'Waggoner, with Thornbury:'],
-    ['J. H. Waggoner', 'Waggoner:', 'Waggoner, after Thornbury:'],
-    [
-      'J. H. Waggoner',
-      'Waggoner, in The Atonement:',
-      'Waggoner, in The Atonement, with Pemberton:',
+    ...[
+      'Haskell:',
+      'Nichols:',
+      'Otis Nichols:',
+      'Himes:',
+      'Prescott:',
+      'Cornell:',
+      'Crosier:',
+      'Thornbury:',
+      'Thornbury, in The Atonement:',
+      'Haskell and Thornbury:',
+      'Haskell: as Loughborough says,',
+      'Haskell: as Matthias says,',
     ],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as John Byington says,'],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Amadon says,'],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Joseph Wolff says,'],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as George Croly says,'],
-    ['S. N. Haskell', 'Haskell: as he says,', 'Haskell: as Charles Beecher says,'],
-  ])('over the words of %s, a note may say “%s” and not “%s”', (by, own, other) => {
-    const [bearing] = toCome.flatMap((event) => event.bearings.filter((each) => each.by === by));
-    const [first] = toCome;
-    expect(first && bearing).toBeTruthy();
-    if (!first || !bearing) return;
-    const { differs: _differs, ...event } = first;
-    const problemsWith = (opening: string) =>
-      strangerProblems(
-        [{ ...event, bearings: [{ ...bearing, note: `${opening} the plagues fall.` }] }],
-        works,
-        readNames,
-      );
-    expect(problemsWith(own)).toEqual([]);
-    expect(problemsWith(other)).not.toEqual([]);
+    ...[
+      'Haskell, with Pemberton:',
+      'Haskell with Pemberton:',
+      'Haskell, quoting Pemberton:',
+      'Haskell: Pemberton:',
+      'Waggoner, with Thornbury:',
+      'Waggoner, after Thornbury:',
+      'Waggoner, in The Atonement, with Pemberton:',
+      'Haskell: as John Byington says,',
+      'Haskell: as Amadon says,',
+      'Haskell: as Joseph Wolff says,',
+      'Haskell: as George Croly says,',
+      'Haskell: as Charles Beecher says,',
+    ],
+    ...[
+      'Haskell, with Pemberton, says',
+      'With Pemberton, he says',
+      'Haskell: Pemberton, in a tract:',
+      'In the order told, Pemberton, in a tract:',
+      'Haskell, with Story:',
+      'With Story:',
+      'Story:',
+    ],
+    ...[
+      'As Pemberton says,',
+      'In the Pemberton tract:',
+      'On Pemberton 18:',
+      'As Joseph Wolff says,',
+    ],
+  ])('no note may say “%s”, of a bearing or of a side of a difference', (naming) => {
+    const [event] = toCome.filter((each) => each.differs && each.bearings.some(isFromStory));
+    const bearing = event?.bearings.find(isFromStory);
+    const [difference] = event?.differs ?? [];
+    expect(event && bearing && difference).toBeTruthy();
+    if (!event || !bearing || !difference) return;
+    const problemsWith = (opening: string) => {
+      const note = `${opening} the plagues fall.`.trim();
+      const [first, ...rest] = difference.says;
+      const says = [{ by: '', ...first, note }, ...rest];
+      const { differs: _differs, ...bare } = event;
+      return [
+        writersOf({ ...bare, bearings: [{ ...bearing, note }] }),
+        writersOf({ ...event, bearings: [], differs: [{ ...difference, says }] }),
+      ];
+    };
+    expect(problemsWith('')).toEqual([[], []]);
+    for (const problems of problemsWith(naming)) expect(problems).not.toEqual([]);
   });
 
-  test('a name in the note of a bearing or a difference is its writer’s, or the writer’s of a quotation it cites', () => {
-    expect(strangerProblems(toCome, works, readNames)).toEqual([]);
+  test('every quotation of an event to come is given to one who wrote its work', () => {
+    expect(bylineProblems(toCome.flatMap(eventQuotes), works)).toEqual([]);
   });
 
-  test('a note that gives a bearing’s words to any other writer is caught', () => {
-    const people = [...new Set(toCome.flatMap((event) => event.bearings.map(({ by }) => by)))];
-    const given = toCome.flatMap(({ differs: _differs, ...event }) =>
-      event.bearings.flatMap((bearing) =>
-        people
-          .filter((by) => by !== bearing.by)
-          .map((by) => {
-            const note = `${by}, in The Atonement: ${bearing.note}`;
-            return { by, event: { ...event, bearings: [{ ...bearing, note }] } };
-          }),
-      ),
+  test('a bearing’s quotations given to any other writer of the bearings are caught, but where the author’s line of its work names several', () => {
+    const bearings = toCome.flatMap((event) => event.bearings);
+    const people = [...new Set(bearings.map((bearing) => bearing.by))];
+    const taken = people.flatMap((by) =>
+      bearings
+        .filter((bearing) => bearing.by !== by)
+        .filter(({ quotes }) => {
+          const given = quotes.map((quote) => ({ ...quote, by }));
+          return bylineProblems(given, works).length === 0;
+        })
+        .map((bearing) => `${bearing.quotes[0]?.work ?? ''} to ${by}`),
     );
-    expect(given.length).toBeGreaterThan(500);
-    expect(
-      given
-        .filter(({ event }) => strangerProblems([event], works, readNames).length === 0)
-        .map(({ by, event }) => `${event.id}: ${by}`),
-    ).toEqual([]);
+    expect([...new Set(taken)]).toEqual([
+      'awlf to Ellen G. White',
+      'review-1865 to James White',
+      'awlf to Joseph Bates',
+      'review-1865 to J. N. Loughborough',
+    ]);
   });
 
-  test('“on Ellen White’s words” stands only where the work quoted names her in its title', () => {
-    const told = toCome.flatMap(({ differs: _differs, ...event }) =>
-      event.bearings
-        .filter((bearing) => bearing.note.includes('on Ellen White’s words'))
-        .map((bearing) => ({ ...event, bearings: [bearing] })),
-    );
-    expect(told.length).toBeGreaterThan(0);
-    const withNote = (was: string, now: string) =>
-      told.map((event) => ({
+  test('no note of a bearing or a difference names anyone: who says it, and whose words he speaks of, are fields', () => {
+    expect(writerProblems(toCome, works, readNames)).toEqual([]);
+    expect(toCome.flatMap((event) => event.bearings).length).toBeGreaterThan(100);
+  });
+
+  test('every note headed by its writer’s name is caught', () => {
+    const headed = toCome.flatMap(({ differs: _differs, ...event }) =>
+      event.bearings.map((bearing) => ({
         ...event,
-        bearings: event.bearings.map((bearing) => ({
-          ...bearing,
-          note: bearing.note.replace(was, now),
-        })),
-      }));
-    const problemsWith = (was: string, now: string) =>
-      strangerProblems(withNote(was, now), works, readNames);
-    const notesCaught = (was: string, now: string) =>
-      new Set(problemsWith(was, now).map((problem) => problem.split(':')[0])).size;
-    expect(problemsWith('', '')).toEqual([]);
-    expect(notesCaught('on Ellen White’s', 'on Haskell’s')).toBe(told.length);
-    expect(notesCaught('Smith, on Ellen White’s', 'Ellen White, on the')).toBe(told.length);
+        bearings: [{ ...bearing, note: `${bearing.by}: ${bearing.note}` }],
+      })),
+    );
+    expect(headed.length).toBeGreaterThan(100);
+    expect(headed.filter((event) => writersOf(event).length === 0)).toEqual([]);
   });
 
-  test('every writer on a side of a difference stands in its note, or the note names no one', () => {
-    expect(unnamedProblems(toCome, readNames)).toEqual([]);
+  test('another’s words are spoken of only where the quoted work’s title names him, and a work named is one quoted', () => {
+    const told = toCome.flatMap((event) =>
+      event.bearings
+        .filter((bearing) => bearing.onWordsOf || bearing.inWork)
+        .map((bearing) => ({ event, bearing })),
+    );
+    const caught = (change: (was: Bearing) => Partial<Bearing>) =>
+      told.filter(({ event, bearing }) => {
+        const { differs: _differs, ...bare } = event;
+        return writersOf({ ...bare, bearings: [{ ...bearing, ...change(bearing) }] }).length > 0;
+      });
+    const all = told.length;
+    expect(all).toBeGreaterThan(5);
+    expect(caught(() => ({}))).toEqual([]);
+    expect(caught(() => ({ onWordsOf: 'S. N. Haskell' }))).toHaveLength(all);
+    expect(caught((was) => ({ onWordsOf: was.by }))).toHaveLength(all);
+    expect(caught(() => ({ inWork: 'Pemberton' }))).toHaveLength(all);
+    expect(caught(() => ({ inWork: 'Mrs. E. G. White' }))).toHaveLength(all);
   });
 
-  test('a writer taken out of the note on a difference, or one on no side put in, is caught', () => {
+  test('a writer left untold in a difference, told twice, or on no side of it, is caught', () => {
     const differences = toCome.flatMap((event) =>
       (event.differs ?? []).map((difference) => ({ event, difference })),
     );
     expect(differences.length).toBeGreaterThan(5);
     for (const { event, difference } of differences) {
+      const problemsWith = (says: Difference['says']) =>
+        writersOf({ ...event, bearings: [], differs: [{ ...difference, says }] });
       const pair = `${event.id}, ${difference.event}`;
-      const noted = (note: string) => [
-        { ...event, bearings: [], differs: [{ ...difference, note }] },
-      ];
-      const sides = [...new Set(difference.sides.map((side) => side.quote.by))];
-      for (const by of sides.filter(() => sides.length > 1)) {
-        const [first = '', family = ''] = [/^\S+/, /\S+$/].map((part) => part.exec(by)?.[0]);
-        const named = [by, `${first} ${family}`, family].find((name) =>
-          difference.note.includes(name),
-        );
-        expect(named).toBeTruthy();
-        expect(
-          unnamedProblems(noted(difference.note.replaceAll(named ?? by, 'he')), readNames),
-        ).toEqual([`${pair}: ${by} is on a side and not in the note`]);
-      }
-      expect(unnamedProblems(noted('They differ.'), readNames)).toEqual([]);
-      expect(
-        strangerProblems(noted(`${difference.note} Litch has neither.`), works, readNames),
-      ).toEqual([`${pair}: Litch is on no side`]);
+      const [first] = difference.says;
+      expect(first).toBeTruthy();
+      if (!first) continue;
+      for (const { by } of difference.says)
+        expect(problemsWith(difference.says.filter((telling) => telling.by !== by))).toEqual([
+          `${pair}: ${by} is on a side and not told`,
+        ]);
+      expect(problemsWith([...difference.says, first])).toEqual([
+        `${pair}: ${first.by} is told twice`,
+      ]);
+      expect(problemsWith([...difference.says, { by: 'Josiah Litch', note: 'Neither.' }])).toEqual([
+        `${pair}: Josiah Litch is on no side`,
+      ]);
     }
   });
 
@@ -1675,7 +1707,7 @@ describe('the events to come after 1844', () => {
     expect(differenceProblems([{ ...one, bearings: [before, together] }, second])).toContain(
       `${one.id}, ${two.id}: the bearings differ and no event says so`,
     );
-    const differs = [{ event: two.id, note: 'probe', sides: [] }];
+    const differs = [{ event: two.id, says: [{ by: 'probe', note: 'probe' }], sides: [] }];
     expect(differenceProblems([{ ...one, bearings: [before], differs }, second])).toEqual([
       `${one.id}, ${two.id}: the bearings do not differ`,
     ]);

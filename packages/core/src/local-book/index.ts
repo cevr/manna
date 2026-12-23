@@ -4,7 +4,7 @@
  */
 
 export * from './format.js';
-export { bibleOf, noBible, type Bible, type KjvVerse } from '../bible/quoted.js';
+export { bibleOf, noBible, type Bible } from '../bible/quoted.js';
 export {
   placeOf,
   readCitations,
@@ -12,20 +12,13 @@ export {
   type Citation,
   type CitationPlace,
   type CitationReading,
-  type Unlinked,
 } from './citations.js';
 export {
   addLocalBook,
   checkLocalBook,
   checkRemoval,
-  listLocalBooks,
-  LOCAL_BOOK_ID_BASE,
-  localBookId,
   LocalBookRefusedError,
-  planLocalBook,
   removeLocalBook,
   requireParagraphDatabase,
   type LocalBookAddReport,
-  type LocalBookPlan,
-  type LocalBookRemoveReport,
 } from './install.js';

@@ -29,7 +29,7 @@ export interface QuoteFix {
 }
 
 /** What a paragraph's quotations need to be corrected against. */
-export interface QuoteSources {
+interface QuoteSources {
   readonly bible: Bible;
   readonly verseText: VerseText;
   /** Every word of the KJV, lower-cased. */
@@ -209,7 +209,7 @@ const correctQuote = (
 };
 
 /** A paragraph and the words of its quotations corrected. */
-export interface Corrected {
+interface Corrected {
   readonly paragraph: LocalParagraph;
   readonly fixes: readonly QuoteFix[];
 }

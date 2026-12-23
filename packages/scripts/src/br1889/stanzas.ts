@@ -28,13 +28,13 @@ export interface VerseInk {
 
 /** Where a line of verse starts in the book: its paragraph's index and the
  *  character its text starts at. */
-export interface VerseAt {
+interface VerseAt {
   readonly index: number;
   readonly offset: number;
 }
 
 /** A line of a verse block: its text and box, and where the book holds it. */
-export interface VerseLine {
+interface VerseLine {
   readonly text: string;
   readonly top: number;
   readonly bottom: number;
@@ -44,7 +44,7 @@ export interface VerseLine {
 
 /** A block of verse on a page: its lines top down, the line each stanza
  *  opens with, and the author or source signed under it. */
-export interface VerseBlock {
+interface VerseBlock {
   readonly page: number;
   readonly lines: readonly VerseLine[];
   /** The index in `lines` of each stanza's first line, the first 0. */
@@ -158,7 +158,7 @@ const lettersAt = (text: string) => {
  *  line starts: three in five of the pieces of five letters of the line's
  *  opening found in their order and spacing, the start set back to the word it falls in, or
  *  on to the next word where that is nearer. */
-export const lineStart = (text: string, line: string, from = 0): Option.Option<number> => {
+const lineStart = (text: string, line: string, from = 0): Option.Option<number> => {
   const { letters, at } = lettersAt(text);
   const first = at.findIndex((index) => index >= from);
   if (first < 0) return Option.none();
@@ -323,7 +323,7 @@ const signatureOf = (verse: readonly VerseInk[], after: Option.Option<VerseInk>,
  *  smaller of their tops' and their bottoms' distance) wider than the
  *  stanza gap; never between the first two, whose drop capital moves the
  *  first line's box. */
-export const stanzasOf = (lines: readonly { readonly top: number; readonly bottom: number }[]) => {
+const stanzasOf = (lines: readonly { readonly top: number; readonly bottom: number }[]) => {
   const pitch = median(lines.slice(1).map((line, index) => line.top - (lines[index]?.top ?? 0)));
   const starts = lines.flatMap((line, index) => {
     const above = lines[index - 1];
@@ -647,7 +647,7 @@ const TRAILING_MARK = /\s[^\p{L}\d\s“”‘’"'()[\].?!,;:—–-]{1,2}$|\s[,
  *  paragraph, a paragraph break inside a stanza, the hymn's opening run on
  *  prose or opening on no word, the signature run on its last stanza,
  *  missing from the book or not as the pages print one. */
-export type VerseFault =
+type VerseFault =
   | 'a stanza gap inside a paragraph'
   | 'a paragraph break inside a stanza'
   | 'a hymn opening joined to prose'
@@ -683,7 +683,7 @@ const opensOnWord = (block: VerseBlock, opening: string, words: VerseWords): boo
 };
 
 /** One fault the check names, at a line of a block. */
-export interface VerseFinding {
+interface VerseFinding {
   readonly page: number;
   readonly fault: VerseFault;
   readonly line: string;

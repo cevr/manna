@@ -6,13 +6,13 @@ import { fuse } from '../search/fusion.js';
 import { contentWords } from './words.js';
 
 /** How many verses each leg hands to the fusion. */
-export const FIND_POOL = 50;
+const FIND_POOL = 50;
 
 /** How many pioneer paragraphs the word search returns for co-citation. */
-export const FIND_PARAGRAPHS = 200;
+const FIND_PARAGRAPHS = 200;
 
 /** How many of those paragraphs co-citation reads (tuned on dev). */
-export const FIND_DEPTH = 25;
+const FIND_DEPTH = 25;
 
 /** The width of the verse vectors: the current model's first 256 dimensions as int8. */
 export const FIND_WIDTH = 256;
@@ -22,7 +22,7 @@ export const FIND_WIDTH = 256;
 export const FIND_WEIGHTS = { loose: 1, vectors: 3, cocite: 3 } as const;
 
 /** How many pioneer paragraphs a result shows. */
-export const FIND_SHOWN = 3;
+const FIND_SHOWN = 3;
 
 /** A verse as one number: book, chapter and verse packed so the order is canonical. */
 export const verseKey = (book: number, chapter: number, verse: number): number =>
@@ -36,7 +36,7 @@ export const keyVerse = (key: number): readonly [book: number, chapter: number, 
 ];
 
 /** Whether a verse key lies in the book, or no book is asked. */
-export const inBook = (key: number, book: Option.Option<number>): boolean =>
+const inBook = (key: number, book: Option.Option<number>): boolean =>
   Option.match(book, { onNone: () => true, onSome: (want) => keyVerse(key)[0] === want });
 
 /** How a paragraph's place in the word search weighs the verses it cites: each paragraph
@@ -108,7 +108,7 @@ export const nearest = (input: {
 
 /** A pioneer paragraph a result shows: its ref, its book's code, title and author, and the year
  *  `shownYear` gives for it (none when the book shows no year). */
-export interface FindPioneer {
+interface FindPioneer {
   readonly ref: string;
   readonly code: string;
   readonly title: string;
@@ -145,7 +145,7 @@ export interface FindReader {
 }
 
 /** What one search asks. */
-export interface FindQuery {
+interface FindQuery {
   readonly query: string;
   readonly vector: Int8Array;
   readonly limit: number;

@@ -247,7 +247,8 @@ export const toComeWorks: ReadonlyArray<Work> = [
     author: 'Review and Herald',
     voice: 'PIONEER',
     year: 1900,
-    yearBasis: 'The issue of October 9, 1900.',
+    yearBasis:
+      'The issue of October 9, 1900; the piece quoted is signed by A. T. Jones, at paragraph 1065.2443.',
   },
   {
     id: 'sttd',

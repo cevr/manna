@@ -68,7 +68,12 @@ describe('the records cut in two', () => {
   });
 
   test('a bearing read two ways reaches the reader with both relations, and every other with its one', () => {
-    const bearings = [...bodies.values()].flatMap((body) => body.bearings);
+    const bearings = entries.flatMap((entry) =>
+      entry.bearings.map(({ alsoRead }, at) => {
+        const shown = Option.fromUndefinedOr(bodyFor(entry).bearings[at]);
+        return { ...Option.getOrThrow(shown), alsoRead };
+      }),
+    );
     const twice = bearings.filter((bearing) => bearing.alsoRead);
     expect(twice.map(({ said }) => said)).toEqual(['at the same time, or before']);
     expect(
@@ -83,7 +88,15 @@ describe('the records cut in two', () => {
       const { who, line, paragraph, argument, scriptures, printed, notes } = entry;
       expect(body).toMatchObject({ who, line, paragraph, argument, scriptures, printed, notes });
       expect(body.quotes).toMatchObject(entry.quotes.map((quote) => ({ ...quote })));
-      expect(body.bearings).toMatchObject(entry.bearings.map((bearing) => ({ ...bearing })));
+      expect(body.bearings).toMatchObject(
+        entry.bearings.map((bearing) => ({
+          relation: bearing.relation,
+          event: bearing.event,
+          note: bearing.note,
+          writer: expect.stringMatching(new RegExp(`^${bearing.by}(?:, |$)`)),
+          quotes: bearing.quotes,
+        })),
+      );
       expect(body.findings).toMatchObject(entry.findings.map((finding) => ({ ...finding })));
       expect(body.cited).toMatchObject(entry.cited.map((cited) => ({ ...cited })));
       expect(Option.isSome(body.standing)).toBe(Option.isSome(entry.standing));

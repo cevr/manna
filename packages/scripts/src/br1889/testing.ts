@@ -10,7 +10,7 @@ import { describe, expect, test } from 'bun:test';
 import { Effect, FileSystem } from 'effect';
 
 import { rowsPoint } from './check.ts';
-import { addAfresh, addThenRelink, type BookCommands, type LinkRows } from './link-rows.ts';
+import { addAfresh, addThenRelink, type LinkRows } from './link-rows.ts';
 
 export const CODE = 'BRHC89';
 
@@ -23,11 +23,9 @@ const LINKS = 2;
 
 /** The commands over a corpus, and the count of paragraphs its add reports.
  *  `remove` succeeds where the book is not held. */
-export type CorpusCommands<E, R> = BookCommands<
-  { readonly links: number; readonly paragraphs: number },
-  E,
-  R
->;
+export type CorpusCommands<E, R> = Parameters<
+  typeof addThenRelink<{ readonly links: number; readonly paragraphs: number }, E, R>
+>[2];
 
 /** Runs `statement` over the database at `path` by hand, as no command would. */
 const byHand = (path: string, statement = '') =>

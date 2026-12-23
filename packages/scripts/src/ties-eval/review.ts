@@ -2,7 +2,7 @@ import type { FindGroup, FindItem, TiePair } from './extract.ts';
 import { drawn } from './sample.ts';
 
 /** How many items of each group, and how many ties, the owner's sheet shows. */
-export const REVIEW_SIZE = 30;
+const REVIEW_SIZE = 30;
 
 const cell = (text: string) => text.replaceAll('|', '\\|');
 const place = (file: string, line: number) =>

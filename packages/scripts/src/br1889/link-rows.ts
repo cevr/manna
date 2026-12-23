@@ -17,7 +17,7 @@ export interface LinkRows {
 
 /** The three commands the check runs over its scratch database. `add` and
  *  `relink` answer with the counts they print. */
-export interface BookCommands<Report extends { readonly links: number }, E, R> {
+interface BookCommands<Report extends { readonly links: number }, E, R> {
   readonly remove: Effect.Effect<unknown, E, R>;
   readonly add: Effect.Effect<Report, E, R>;
   readonly relink: Effect.Effect<number, E, R>;

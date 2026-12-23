@@ -10,7 +10,7 @@ export interface Verse {
 
 /** One platform Scripture link: its span in the paragraph's text, the text it covers, and
  *  the verse its title names, none when the title does not read as a verse. */
-export interface PlatformLink {
+interface PlatformLink {
   readonly start: number;
   readonly end: number;
   readonly printed: string;
@@ -38,7 +38,7 @@ const RawNode: Schema.Codec<RawNode> = Schema.Struct({
 const decodeNodes = Schema.decodeUnknownSync(Schema.fromJsonString(Schema.Array(RawNode)));
 
 /** A paragraph read back from its nodes: its plain text and its Scripture links. */
-export interface PlatformParagraph {
+interface PlatformParagraph {
   readonly text: string;
   readonly links: readonly PlatformLink[];
 }
@@ -51,7 +51,7 @@ const BOOK_NUMBERS: ReadonlyMap<string, number> = new Map([
 ]);
 
 /** The verse a platform title names ("Psalms 119:105", "Song of Solomon 2:4"). */
-export const verseOfTitle = (title: string): Option.Option<Verse> => {
+const verseOfTitle = (title: string): Option.Option<Verse> => {
   const match = /^(.+?)\s+(\d+):(\d+)$/u.exec(title.trim());
   return Option.flatMap(Option.fromNullOr(match), (found) =>
     Option.map(

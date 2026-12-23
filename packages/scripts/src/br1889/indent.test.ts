@@ -5,7 +5,6 @@ import { linesOfTsv } from './crop.ts';
 import {
   indentAudit,
   insideLines,
-  noteInside,
   openingMarks,
   ornamentOf,
   runOnsOf,
@@ -14,7 +13,8 @@ import {
   twiceOf,
   type InkLine,
 } from './indent.ts';
-import { firstOutcome, insideFindings, questionFindings } from './page-check.ts';
+import { noteInside } from './note-opening.ts';
+import { firstOutcome, insideFindings, questionFindings } from './page-findings.ts';
 
 const at = (left: number, top: number, apart = 0) => ({ left, top, apart });
 const meeting = (

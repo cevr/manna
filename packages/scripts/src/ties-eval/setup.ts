@@ -13,7 +13,7 @@ import {
   listMismatch,
   openReadOnly,
 } from '@manna/core/find/bun';
-import type { Resolve } from './witness.ts';
+import type { Resolve } from './witness-pool.ts';
 
 /** The scratch files the legs read, all under the cache dir, none in git or `~/.bible`. */
 export interface Scratch {

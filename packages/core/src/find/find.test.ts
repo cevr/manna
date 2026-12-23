@@ -11,7 +11,9 @@ import {
   type PioneerBook,
 } from '../pioneer-line/index.js';
 import type { Encode } from './encoder-transformers.js';
-import { buildFind, buildPioneer, buildVerses, openFind, readerOf } from './index-bun.js';
+import { openIndexes } from './index-bun.js';
+import { buildFind, buildPioneer, buildVerses } from './build-bun.js';
+import { readerOf } from './reader-bun.js';
 import { FIND_WIDTH, findIn, keyVerse, verseKey } from './rank.js';
 
 const VOCAB = [
@@ -241,7 +243,7 @@ describe('manna find', () => {
             Float32Array.from({ length: 768 }, (_, at) => ((text.length + at) % 7) - 3),
           ),
         );
-      const missing = yield* Effect.exit(openFind(paths));
+      const missing = yield* Effect.exit(openIndexes(paths));
       expect(Exit.isFailure(missing) && String(missing.cause).includes('manna find --build')).toBe(
         true,
       );
@@ -250,11 +252,12 @@ describe('manna find', () => {
       const second = yield* buildFind(paths, Effect.succeed(encode), list);
       expect(second.map((one) => one.built)).toEqual([false, false]);
       expect(second[0]?.said).toContain('nothing to do');
-      yield* openFind(paths);
+      const opened = yield* openIndexes(paths);
+      expect(readerOf(opened.verses, opened.pioneer).verseText(0)).toBe('');
       const changed = new Database(paths.bible);
       changed.run("UPDATE meta SET value = 'rebuilt'");
       changed.close();
-      const stale = yield* Effect.exit(openFind(paths));
+      const stale = yield* Effect.exit(openIndexes(paths));
       expect(
         Exit.isFailure(stale) &&
           String(stale.cause).includes('bible.db changed') &&

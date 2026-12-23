@@ -6,14 +6,14 @@ import { extract } from './extract.ts';
 import { checkLock, lockText, LOCKED, parseLock, sha256Of } from './lock.ts';
 
 /** The repo root: this file is four levels below it. */
-export const repoRoot = new URL('../../../../', import.meta.url).pathname.replace(/\/$/u, '');
+const repoRoot = new URL('../../../../', import.meta.url).pathname.replace(/\/$/u, '');
 export const EVAL_DIR = `${repoRoot}/packages/scripts/src/ties-eval/eval`;
-export const VERSION = 1;
+const VERSION = 1;
 export const SEED = 1;
 export const LOCK = `v${VERSION}.lock`;
 
 /** A ties:eval run that cannot go on: a changed test file, a missing lock, a git failure. */
-export class EvalFailed extends Schema.TaggedError<EvalFailed>()('EvalFailed', {
+class EvalFailed extends Schema.TaggedError<EvalFailed>()('EvalFailed', {
   message: Schema.String,
 }) {
   override readonly [Runtime.errorReported] = false;

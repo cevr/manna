@@ -4,7 +4,7 @@ import { BIBLE_BOOK_ALIASES } from '../bible/canon.js';
 import { keyVerse } from '../find/rank.js';
 
 /** The longest excerpt a source shows, in characters. */
-export const EXCERPT_LENGTH = 320;
+const EXCERPT_LENGTH = 320;
 
 const CITATION =
   /(\d{1,3})\s*:\s*(\d{1,3})((?:\s*[-–]\s*\d{1,3})?(?:\s*,\s*\d{1,3}(?:\s*[-–]\s*\d{1,3})?)*)/gu;
@@ -56,7 +56,7 @@ const bookBefore = (text: string, at: number): Option.Option<number> =>
 
 /** One printed `chapter:verse` citation: its offset, the book its preceding words name (none when
  *  they name none), its chapter and every verse it names. */
-export interface Citation {
+interface Citation {
   readonly at: number;
   readonly book: Option.Option<number>;
   readonly chapter: number;
@@ -84,13 +84,13 @@ export const names = (citation: Citation, key: number): boolean => {
 
 /** Where the paragraph cites one of `keys`: the offset of each printed `chapter:verse` that
  *  names one of them, a citation whose words name another book left out. */
-export const citationsOf = (text: string, keys: readonly number[]): readonly number[] =>
+const citationsOf = (text: string, keys: readonly number[]): readonly number[] =>
   citationsIn(text)
     .filter((citation) => keys.some((key) => names(citation, key)))
     .map((citation) => citation.at);
 
 /** Fewer words than this left in an excerpt once its citations are taken out make it bare. */
-export const BARE_WORDS = 6;
+const BARE_WORDS = 6;
 
 const BOOK_NAMES = new RegExp(
   `\\b(?:${[...BIBLE_BOOK_ALIASES.keys()]
@@ -118,7 +118,7 @@ export const isBare = (excerpt: string): boolean =>
 
 /** The offsets where the paragraph's sentences start, the first at 0; a full stop after a known
  *  abbreviation, an initial or a book's short name ends no sentence. */
-export const sentenceStarts = (text: string): readonly number[] => {
+const sentenceStarts = (text: string): readonly number[] => {
   const starts = [0];
   for (const match of text.matchAll(/[.!?]["'”’)\]]*\s+(?=["'“‘([]?[A-Z])/gu)) {
     const word =

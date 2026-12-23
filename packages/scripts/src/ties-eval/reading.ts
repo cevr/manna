@@ -40,7 +40,7 @@ export interface Candidate {
 }
 
 /** A folded paragraph as a candidate reads it. */
-export interface Paragraph {
+interface Paragraph {
   readonly ref: string;
   readonly text: string;
   readonly books: readonly PioneerBook[];
