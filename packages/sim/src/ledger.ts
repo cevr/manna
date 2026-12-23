@@ -107,7 +107,7 @@ export interface Item {
 type Place = 'object' | 'gesture' | 'effect';
 
 /** A literal whose text a reader can see. */
-export type Shown = StringLiteral | TemplateLiteral;
+type Shown = StringLiteral | TemplateLiteral;
 
 /** The offset each line of `source` starts at. */
 export const lineStarts = (source: string): ReadonlyArray<number> => {
@@ -426,7 +426,7 @@ export interface Cite {
   readonly to: number;
 }
 
-export interface Ledger {
+interface Ledger {
   readonly rows: ReadonlyArray<Cite>;
   readonly notBehaviour: ReadonlyArray<Cite>;
   readonly unreasoned: ReadonlyArray<string>;

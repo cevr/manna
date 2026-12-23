@@ -6,7 +6,7 @@ import { Effect, Option, Scope, Semaphore } from 'effect';
  * one (a generation of its own). Every caller of the resource holds it for
  * as long as it uses it, so no release stops it under a holder still at work.
  */
-export interface Lease<A> {
+interface Lease<A> {
   /** The resource that runs now, held until the scope closes; started when none runs. */
   readonly hold: Effect.Effect<A, never, Scope.Scope>;
   /** How many scopes hold it now. */

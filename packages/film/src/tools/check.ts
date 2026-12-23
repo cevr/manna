@@ -1746,10 +1746,10 @@ export const PICTURE_NOISE = 0;
  * changed, so a broad soft pan of a few levels counts as a sharp slide does,
  * and one stray pixel does not.
  */
-export const PICTURE_MIN = 4;
+const PICTURE_MIN = 4;
 
 /** How a frame's drift grid reads: the pixels it changed past `PICTURE_NOISE`, and its largest change of one channel. */
-export const driftOfGrid = (grid: ReadonlyArray<number>) => {
+const driftOfGrid = (grid: ReadonlyArray<number>) => {
   let changed = 0;
   let peak = 0;
   for (let k = 0; k + 1 < grid.length; k += 2) {
@@ -1760,7 +1760,7 @@ export const driftOfGrid = (grid: ReadonlyArray<number>) => {
 };
 
 /** Some frame changed at least `PICTURE_MIN` pixels from the first past `PICTURE_NOISE`. */
-export const pictureMoved = (picture: DrawnPicture): boolean =>
+const pictureMoved = (picture: DrawnPicture): boolean =>
   picture.drifts.some((grid) => driftOfGrid(grid).changed >= PICTURE_MIN);
 
 /** The open's drift as a log line reads it: its most-changed frame's pixels, and the largest change of any. */
