@@ -8,7 +8,7 @@ export const LOCKED = ['find.jsonl', 'ties.jsonl', 'exclude.txt'] as const;
 
 /** What a lock records: the seed, the commit the teaching files were read at, the counts
  *  of the draw, each test file's SHA-256 and each source file's split. */
-export interface Lock {
+interface Lock {
   readonly version: number;
   readonly seed: number;
   readonly source: string;

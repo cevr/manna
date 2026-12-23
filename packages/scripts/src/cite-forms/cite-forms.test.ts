@@ -2,9 +2,12 @@ import { describe, expect, it } from 'bun:test';
 import { noBible, readCitations } from '@manna/core/local-book';
 import { Option } from 'effect';
 
-import { blindTokens, oracleLinks, romanValue } from './oracle.ts';
-import { classesOf, scoreParagraph } from './score.ts';
-import { quotes, sharedRun } from './verse.ts';
+import { blindTokens, oracleLinks } from './oracle.ts';
+import { romanValue } from './roman.ts';
+import { scoreParagraph } from './score.ts';
+import { classesOf } from './classes.ts';
+import { quotes } from './verse.ts';
+import { sharedRun } from './shared-run.ts';
 import { platformLinks } from './spans.ts';
 
 describe('platformLinks', () => {

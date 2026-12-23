@@ -3,7 +3,7 @@ import { describe, expect, it } from 'effect-bun-test';
 import { Effect, FileSystem, Layer, Path } from 'effect';
 
 import { lockExcludes } from './freeze.ts';
-import { checkLock, LOCKED, lockText, parseLock, sha256Of, type Lock } from './lock.ts';
+import { checkLock, LOCKED, lockText, parseLock, sha256Of } from './lock.ts';
 
 const Live = Layer.mergeAll(BunServices.layer, BunCrypto.layer);
 
@@ -12,7 +12,7 @@ const lockOver = Effect.fn('lockTest.lockOver')(function* (dir: string) {
   const sums = yield* Effect.forEach(LOCKED, (file) =>
     Effect.map(sha256Of(path.join(dir, file)), (sum) => [file, sum] as const),
   );
-  const lock: Lock = {
+  const lock: Parameters<typeof lockText>[0] = {
     version: 1,
     seed: 1,
     source: 'abc123',

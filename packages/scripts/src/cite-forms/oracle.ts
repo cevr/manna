@@ -1,4 +1,5 @@
 import { Option } from 'effect';
+import { romanValue } from './roman.ts';
 
 /** The Roman stratum's oracle reads "Dan. viii. 13" apart from the local-book reader, with
  *  its own book list and Roman parser. Each book's printed names, lower case without the full stop: the full name and the
@@ -75,26 +76,6 @@ const NAMES: readonly (readonly [number, readonly string[]])[] = [
 const BOOKS: ReadonlyMap<string, number> = new Map(
   NAMES.flatMap(([book, names]) => names.map((name) => [name, book] as const)),
 );
-
-const ROMAN_DIGITS: ReadonlyMap<string, number> = new Map([
-  ['i', 1],
-  ['v', 5],
-  ['x', 10],
-  ['l', 50],
-  ['c', 100],
-]);
-
-/** A lower-case Roman numeral's value, 0 when it is not one written the usual way. */
-export const romanValue = (printed: string): number => {
-  const digits = [...printed].map((char) => ROMAN_DIGITS.get(char) ?? 0);
-  if (digits.includes(0)) return 0;
-  let total = 0;
-  digits.forEach((digit, index) => {
-    if (digit < (digits[index + 1] ?? 0)) total -= digit;
-    else total += digit;
-  });
-  return total;
-};
 
 /** One verse the oracle reads: the span from the book's name to the verse number. */
 interface OracleLink {
