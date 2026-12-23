@@ -20,7 +20,7 @@
  */
 
 import { openLink, appearance, reduceMotion, installed, uninstalled } from '../ios-sim';
-import { everyTake, recorderStop } from '../ios-takes';
+import { everyTake } from '../ios-takes';
 import { type Bitmap, bitmap } from '../ios-bitmap';
 import { filmed } from '../ios-film';
 import type { IosDrive } from './one3-hy-player';
@@ -218,7 +218,7 @@ const pulse = async (k: Kit, reduced: boolean) => {
   await reduceMotion(k.udid, reduced);
   const { ok, seen } = await everyTake(async (n) => {
     const line = (await k.hymn(100, false)).find((node) => node.label === first100)?.rect;
-    if (!line) return { ok: false, seen: 'no first line on the page' };
+    if (!line) return { frames: 1, ok: false, seen: 'no first line on the page' };
     const row = marksOver(line);
     const frames = await film(
       k.udid,
@@ -232,14 +232,9 @@ const pulse = async (k: Kit, reduced: boolean) => {
     const rest = widths.filter((w) => w >= 6).toSorted((a, b) => a - b)[0] ?? 0;
     const widest = Math.max(0, ...widths);
     const ok = rest >= 6 && (reduced ? widest <= rest + 1 : widest >= rest * 1.3);
-    const stop = recorderStop(
-      widths,
-      (w) => w > rest + 0.5,
-      (a, b) => a === b,
-    );
     return {
+      frames: frames.length,
       ok,
-      unread: ok ? undefined : stop,
       seen: `${frames.length} frames, mark at rest ${rest.toFixed(1)} widest ${widest.toFixed(1)} points`,
     };
   });

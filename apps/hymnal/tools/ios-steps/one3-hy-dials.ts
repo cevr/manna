@@ -16,7 +16,7 @@
  */
 
 import { openLink, contentSize, appearance, reduceMotion } from '../ios-sim';
-import { everyTake, recorderStop } from '../ios-takes';
+import { everyTake } from '../ios-takes';
 import { describePoint, describeAll } from '../ios-describe';
 import { type Bitmap, bitmap } from '../ios-bitmap';
 import { filmed } from '../ios-film';
@@ -24,7 +24,7 @@ import { Option } from 'effect';
 
 import { ITEM, itemsOf, ORIGIN_X, overOf, slotOf } from '../../src/player/wheel';
 import { theme } from '../../src/theme';
-import { midFade, type Read, readFilm, seenOf } from '../../app-one3/dials/film';
+import { midFade, readFilm, seenOf } from '../../app-one3/dials/film';
 import type { IosDrive } from './one3-hy-player';
 
 /** The dials' stop, in points: `src/player/dial.ts`'s `DETENT`, which the tools' typecheck cannot import (its `~` paths are the app's). A drift shows as a drag that lands off its stop. */
@@ -513,14 +513,6 @@ const withoutSpecks = (frame: Bitmap, shut: Bitmap, scale: number): Bitmap => {
   };
 };
 
-/** The recorder's stop in a read film of the panel, while the panel fades. */
-const stopOf = (reads: ReadonlyArray<Read>) =>
-  recorderStop(
-    reads,
-    (r) => r.share > 0.05 && r.share < 0.95,
-    (a, b) => a.share === b.share && a.width === b.width,
-  );
-
 /** The panel's open and close, filmed with Reduce Motion as it stands, read by `app-one3/dials/film.ts`: its width on the frames it is seen in (half solid where drawn), its fade (the frames between 5 and 95 % solid), its rows' stagger (the frames between each row's name a quarter seen). */
 async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string) {
   const ns = await r.all();
@@ -560,7 +552,7 @@ async function filmPanel(d: IosDrive, r: ReturnType<typeof reader>, name: string
     first: seen.slice(0, 3),
     stagger: capoRow - keyRow,
     frames: opening.length,
-    unread: stopOf(opening) ?? stopOf(closing),
+    filmed: Math.min(opening.length, closing.length),
   };
 }
 
@@ -577,10 +569,9 @@ const filmsOfPanel = (
     await r.openDials();
     const f = await filmPanel(d, r, `${name}-${n}`);
     const first = f.first.map((s) => `${s.width.toFixed(2)}@${s.share.toFixed(2)}`).join(' ');
-    const ok = right(f);
     return {
-      ok,
-      unread: ok ? undefined : f.unread,
+      frames: f.filmed,
+      ok: right(f),
       seen: `widths while seen ${f.least.toFixed(2)}..${f.most.toFixed(2)} of its rest, first ${first}, mid-fade open ${f.openFade} close ${f.closeFade}, capo row half-seen ${f.stagger} frames after the key row, ${f.frames} frames`,
     };
   });
