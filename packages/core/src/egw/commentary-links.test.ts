@@ -4,11 +4,19 @@ import { Option } from 'effect';
 import { getBibleBook } from '../bible/canon.js';
 import { kjvChapterEnds } from '../bible/chapter-ends.js';
 import { type Bible, bibleOf, noBible } from '../bible/quoted.js';
-import { citationVerses, readerFor, type VersesReader, volumeVerses } from './commentary-links.js';
+import { readerFor, type VersesReader } from './commentary-links.js';
 
 type VolumeParagraph = Parameters<VersesReader>[0][number];
 type CitedVerse = ReturnType<VersesReader>[number][number];
 type Node = VolumeParagraph['nodes'][number];
+
+/** A KJV at hand that no text here quotes. */
+const quotesNothing = Option.some(noBible);
+
+const citationVerses: VersesReader = (paragraphs) =>
+  readerFor('GC', quotesNothing).read(paragraphs);
+/** A whole volume read at once. */
+const volumeVerses: VersesReader = (paragraphs) => readerFor('5BC', quotesNothing).read(paragraphs);
 
 const label = (verse: CitedVerse): string =>
   `${String(verse.bibleBook)}.${String(verse.bibleChapter)}:${Option.match(verse.bibleVerse, {
@@ -200,11 +208,9 @@ const besideText = (
   bible: Bible = noBible,
 ): readonly string[] =>
   labels(
-    readerFor(
-      'SITI',
-      kjvChapterEnds,
-      bible,
-    )([{ nodes: [text('made up '), cite(title, printed), text(after)] }])[0] ?? [],
+    readerFor('SITI', Option.some(bible)).read([
+      { nodes: [text('made up '), cite(title, printed), text(after)] },
+    ])[0] ?? [],
   );
 
 describe('the text beside a citation', () => {
@@ -279,6 +285,15 @@ describe('the text beside a citation', () => {
       ' of the preceding chapter',
       ['23.41:6'],
     ],
+    [
+      'the chapter that stands before',
+      'Isaiah 41:6',
+      'verses 6 and 7',
+      ' of the chapter before.',
+      ['23.41:6'],
+    ],
+    ['a Roman chapter', 'Daniel 11:9', 'verses 9 and 10', ' of chapter xii.', ['27.11:9']],
+    ['an upper-case one', 'Daniel 11:9', 'verses 9 and 10', ' of chap. VII, we read', ['27.11:9']],
     ['an ordinal chapter', 'Daniel 8:9', 'verses 9 and 10', ' in the seventh chapter', ['27.8:9']],
     [
       'a compound ordinal',
@@ -327,6 +342,9 @@ describe('the text beside a citation', () => {
       ['23.41:6', '23.41:7'],
     ],
     ['Daniel 9:21', 'verses 21 and 23', ', compared with Daniel 8:16', ['27.9:21', '27.9:23']],
+    ['Daniel 11:9', 'verses 9 and 10', ' of chapter xi. we read', ['27.11:9', '27.11:10']],
+    ['Daniel 11:9', 'verses 9 and 10', ' of the chapter before us', ['27.11:9', '27.11:10']],
+    ['Daniel 11:9', 'verses 9 and 10', ' in the chapter I quoted', ['27.11:9', '27.11:10']],
     ['Revelation 6:16', 'verses 16 and 17', ' of the words of John', ['66.6:16', '66.6:17']],
   ])('keeps the verses of %p, printed %p, before %p', (title, printed, after, named) => {
     expect(besideText(title, printed, after)).toEqual(named);
@@ -392,7 +410,7 @@ describe('the text beside a citation', () => {
     ['keeps the verses', 'another verse cited', 'Verse 9. This repeats ', ['62.3:1', '62.3:2']],
   ])('%s after a quotation cited by its verse in another chapter: %s', (_, __, between, named) => {
     const quoted = '“For what the law could not do, in that it was weak through the flesh.” ';
-    const read = readerFor('SITI', kjvChapterEnds, bible);
+    const read = readerFor('SITI', Option.some(bible)).read;
     expect(
       labels(
         read([{ nodes: [text(quoted + between), cite('1 John 3:1', 'verses 1 and 2')] }])[0] ?? [],
@@ -408,10 +426,30 @@ describe('the text beside a citation', () => {
     expect(besideText('Romans 12:3', 'verses 3 and 4', after, bible)).toEqual(named);
   });
 
+  test('with no KJV at hand, leaves a citation that prints only verses waiting', () => {
+    const reader = readerFor('SITI', Option.none());
+    const paragraphs = [
+      { nodes: [cite('Colossians 1:9', 'verses 9 and 10')] },
+      { nodes: [cite('Romans 12:3', 'Romans 12:3 and 4')] },
+      { nodes: [cite('Daniel 11:36', '36 and 37')] },
+      { nodes: [cite('John 3:18', 'verse 18')] },
+      { nodes: [cite('Acts 26:4', 'verses 4 and 5'), text(' of chapter 12')] },
+    ];
+
+    expect(reader.read(paragraphs).map(labels)).toEqual([
+      ['51.1:9'],
+      ['45.12:3', '45.12:4'],
+      ['27.11:36'],
+      ['43.3:18'],
+      ['44.26:4'],
+    ]);
+    expect(reader.waiting()).toBe(2);
+  });
+
   test('adds no verse where the same citation, said again, quotes another chapter', () => {
     const again = cite('Romans 12:3', 'verses 3 and 4');
     const quoted = text(': “For what the law could not do, in that it was weak through the flesh”');
-    const read = readerFor('SITI', kjvChapterEnds, bible);
+    const read = readerFor('SITI', Option.some(bible)).read;
     expect(
       labels(read([{ nodes: [again, text(' are close. Read '), again, quoted] }])[0] ?? []),
     ).toEqual(['45.12:3']);
@@ -506,11 +544,11 @@ describe("a citation past its chapter's last verse", () => {
     const tens = (book: number, chapter: number) =>
       Option.filter(Option.some(10), () => book === 43 && chapter <= 3);
     const paragraphs = [plain(cite('John 1:9', 'John 1:9-12')), plain(cite('John 3:9', '3:9-41'))];
-    expect(readerFor('GC', tens)(paragraphs).map(labels)).toEqual([
+    expect(readerFor('GC', quotesNothing, tens).read(paragraphs).map(labels)).toEqual([
       ['43.1:9', '43.1:10'],
       ['43.3:9', '43.3:10'],
     ]);
-    expect(readerFor('GC')(paragraphs).map(labels)).toEqual([
+    expect(readerFor('GC', quotesNothing).read(paragraphs).map(labels)).toEqual([
       ['43.1:9', '43.1:10', '43.1:11', '43.1:12'],
       [...Array.from({ length: 28 }, (_, at) => `43.3:${String(at + 9)}`), '43.4:1'],
     ]);
@@ -544,7 +582,7 @@ describe("a citation past its chapter's last verse", () => {
         );
       });
       const code = ['5BC', 'GC'][below(2)] ?? 'GC';
-      const rows = readerFor(code)(paragraphs).flat();
+      const rows = readerFor(code, quotesNothing).read(paragraphs).flat();
       const past = rows.filter((row) =>
         Option.exists(row.bibleVerse, (number) =>
           Option.match(kjvChapterEnds(row.bibleBook, row.bibleChapter), {
@@ -595,8 +633,16 @@ describe("a volume's paragraphs", () => {
 describe('a book outside the commentary', () => {
   test('is read for its citations alone: an opening citation is no heading', () => {
     const paragraphs = [heading('John 1:14', '14'), plain(), sectionTitle(cite('John 1:1', '1'))];
-    expect(readerFor('GC')(paragraphs).map(labels)).toEqual([['43.1:14'], [], ['43.1:1']]);
-    expect(readerFor('5BC')(paragraphs).map(labels)).toEqual([['43.1:14'], ['43.1:14'], []]);
+    expect(readerFor('GC', quotesNothing).read(paragraphs).map(labels)).toEqual([
+      ['43.1:14'],
+      [],
+      ['43.1:1'],
+    ]);
+    expect(readerFor('5BC', quotesNothing).read(paragraphs).map(labels)).toEqual([
+      ['43.1:14'],
+      ['43.1:14'],
+      [],
+    ]);
   });
 });
 
@@ -659,7 +705,7 @@ describe('a volume, generated', () => {
     for (let seed = 1; seed <= 200; seed++) {
       const below = seeded(seed);
       const paragraphs = madeVolume(below).map(madeParagraph);
-      const read = readerFor('5BC');
+      const read = readerFor('5BC', quotesNothing).read;
       const parts: (readonly CitedVerse[])[] = [];
       for (let from = 0; from < paragraphs.length;) {
         const to = from + below(5) + 1;

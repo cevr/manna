@@ -6,7 +6,7 @@
 
 import type { Database } from 'bun:sqlite';
 
-import { placeOf, readCitations, type LocalParagraph } from '@manna/core/local-book';
+import { noBible, placeOf, readCitations, type LocalParagraph } from '@manna/core/local-book';
 import { Option } from 'effect';
 
 import type { BuiltBook } from './book.ts';
@@ -106,7 +106,7 @@ export const cutQuestions = (paragraphs: readonly LocalParagraph[]) =>
       /\?\s*[—–-][^?]*[A-Za-z-]$/.test(paragraph.text) || !/[?.!:—]["”’)\]]?$/.test(paragraph.text);
     const rest =
       /^[^A-Za-z]*[a-z]/.test(next.text) ||
-      readCitations(next.text, Option.none()).citations.length === 0;
+      readCitations(next.text, Option.none(), [], noBible).citations.length === 0;
     if (!short || !rest) return [];
     return [{ page: paragraph.page, question: paragraph.text, answer: next.text }];
   });
@@ -1054,6 +1054,8 @@ export const questionSample = (
       readCitations(
         answer.text,
         Option.flatMap(Option.fromUndefinedOr(answer.place), placeOf),
+        [],
+        noBible,
       ).citations.map((citation) => citation.printed),
     );
     return `| ${String(question?.page ?? 0)} | ${shortCodes[index] ?? ''} | ${(question?.text ?? '').replaceAll('|', '/')} | ${cited.join('; ')} |`;

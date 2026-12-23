@@ -10,7 +10,7 @@
 
 import { Option, Predicate } from 'effect';
 
-import { citationVerses, type VersesReader } from './commentary-links.js';
+import type { VersesReader } from './commentary-links.js';
 import type { Paragraph } from './schemas.js';
 
 interface ExtractedBibleRef {
@@ -36,15 +36,13 @@ export const paragraphRefcode = (paragraph: Paragraph, bookId: number): string =
 
 /**
  * The rows `paragraphs` link, in order: each paragraph's verses as `read`
- * reads them (its citations by default; a volume laid out by verse headings
- * passes `readerFor(code)`), one row per verse, a whole chapter as an absent
- * `bibleVerse`, each (paragraph, verse) once.
+ * reads them, one row per verse, a whole chapter as an absent `bibleVerse`, each (paragraph, verse) once.
  */
 export const extractScriptureRefs = (
   paragraphs: readonly Paragraph[],
   bookId: number,
-  refcodeOf: (paragraph: Paragraph, bookId: number) => string = paragraphRefcode,
-  read: VersesReader = citationVerses,
+  refcodeOf: (paragraph: Paragraph, bookId: number) => string,
+  read: VersesReader,
 ): readonly ExtractedBibleRef[] => {
   const verses = read(paragraphs);
   const seen = new Set<string>();

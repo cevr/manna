@@ -3,7 +3,7 @@
  * books, a paragraph a verse.
  */
 
-import { Effect, Option } from 'effect';
+import { Array as Arr, Effect, Option } from 'effect';
 import type * as SqlClient from 'effect/sql/SqlClient';
 
 import { BIBLE_BOOKS } from '../bible/canon.js';
@@ -32,7 +32,7 @@ export const kjvRefcode = (title: string): string => {
 };
 
 /** The database's KJV, read from its KJV book's paragraphs ("KJV — 1Samuel 3:4"), as a
- *  reader asks it which verses a text quotes; one that quotes nothing when it holds none. */
+ *  reader asks it which verses a text quotes; none until that book is downloaded. */
 export const kjvQuotations = Effect.fn('KjvText.quotations')(function* (sql: SqlClient.SqlClient) {
   const rows = yield* sql<{ readonly refcode_short: string; readonly content_text: string }>`
     SELECT refcode_short, content_text FROM paragraphs WHERE book_id = ${KJV_BOOK_ID}
@@ -40,17 +40,16 @@ export const kjvQuotations = Effect.fn('KjvText.quotations')(function* (sql: Sql
   const books = new Map(
     BIBLE_BOOKS.map((book) => [kjvRefcode(`${book.name} 1:1`).slice(6, -4), book.number]),
   );
-  return bibleOf(
-    rows.flatMap((row) => {
-      const found = /^KJV — (.+) (\d+):(\d+)$/.exec(row.refcode_short);
-      return Option.toArray(
-        Option.map(Option.fromUndefinedOr(books.get(found?.[1] ?? '')), (book) => ({
-          book,
-          chapter: Number(found?.[2]),
-          verse: Number(found?.[3]),
-          text: row.content_text,
-        })),
-      );
-    }),
-  );
+  const verses = rows.flatMap((row) => {
+    const found = /^KJV — (.+) (\d+):(\d+)$/.exec(row.refcode_short);
+    return Option.toArray(
+      Option.map(Option.fromUndefinedOr(books.get(found?.[1] ?? '')), (book) => ({
+        book,
+        chapter: Number(found?.[2]),
+        verse: Number(found?.[3]),
+        text: row.content_text,
+      })),
+    );
+  });
+  return Option.map(Option.liftPredicate(verses, Arr.isReadonlyArrayNonEmpty), bibleOf);
 });

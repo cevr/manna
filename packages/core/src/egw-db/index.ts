@@ -6,6 +6,7 @@
  */
 
 export { EGWParagraphDatabase, ParagraphChangeRow, paragraphIdentity } from './book-database.js';
+export { KJV_BOOK_ID } from './kjv-text.js';
 export { SqlAtomic } from '../db/atomic.js';
 export type {
   BookRow,

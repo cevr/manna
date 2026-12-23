@@ -1242,7 +1242,7 @@ describe('EGWParagraphDatabase', () => {
 
           const report = yield* db.relinkBibleRefs(['5BC']);
 
-          expect(report).toEqual({ books: 1, paragraphs: 2, links: 2 });
+          expect(report).toEqual({ books: 1, paragraphs: 2, links: 2, waiting: 0 });
           const onVerse = yield* db.getParagraphsByBibleRef(43, 1, 14);
           expect(onVerse.map((row) => Option.getOrNull(row.refcode_short))).toEqual([
             '5BC 1.1',
@@ -1252,7 +1252,7 @@ describe('EGWParagraphDatabase', () => {
           expect(onStale.map((row) => Option.getOrNull(row.refcode_short))).toEqual(['GC 1.2']);
 
           const all = yield* db.relinkBibleRefs([]);
-          expect(all).toEqual({ books: 2, paragraphs: 4, links: 3 });
+          expect(all).toEqual({ books: 2, paragraphs: 4, links: 3, waiting: 0 });
           const relinked = yield* db.getParagraphsByBibleRef(43, 1, 14);
           expect(relinked.map((row) => Option.getOrNull(row.refcode_short))).toEqual([
             '5BC 1.1',

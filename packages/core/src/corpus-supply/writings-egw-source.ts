@@ -8,7 +8,8 @@ import {
   type VerseReference,
 } from '../bible/model.js';
 import { EGWApiClient } from '../egw/client.js';
-import { readerFor, type VersesReader } from '../egw/commentary-links.js';
+import { EGWParagraphDatabase } from '../egw-db/book-database.js';
+import type { VersesReader } from '../egw/commentary-links.js';
 import { extractScriptureRefs, paragraphRefcode } from '../egw/extract.js';
 import { chapterIdFromTocItem, isChapterHeading } from '../egw/parse.js';
 import * as EGWSchemas from '../egw/schemas.js';
@@ -249,15 +250,18 @@ const archiveChapter = (
     return ArchiveChapter.make({ paragraphs: archived, bibleReferences });
   });
 
+/** The library as a source of publications. It reads each book's Bible links with the reader
+ *  the paragraph database gives, so it needs the database the books go into. */
 export const layerEgwWritingsAssetSource: Layer.Layer<
   WritingsAssetRecipe,
   never,
-  EGWApiClient | Digest.Digest
+  EGWApiClient | EGWParagraphDatabase | Digest.Digest
 > = Layer.effect(
   WritingsAssetRecipe,
   Effect.gen(function* () {
     const api = yield* EGWApiClient;
     const crypto = yield* Digest.Digest;
+    const database = yield* EGWParagraphDatabase;
     const sections = yield* Effect.cached(
       api
         .getFoldersByLanguage('en')
@@ -329,9 +333,11 @@ export const layerEgwWritingsAssetSource: Layer.Layer<
         );
       }
       const archived = Stream.unwrap(
-        Effect.sync(() => {
+        Effect.gen(function* () {
           const seen = new Set<string>();
-          const read = readerFor(book.code);
+          const { read } = yield* database
+            .linkReader(requestedId, book.code)
+            .pipe(Effect.mapError(sourceUnavailable('read-installed-kjv')));
           let kept = 0;
           const noParagraphs = Effect.suspend(() => {
             if (kept > 0) return Effect.void;

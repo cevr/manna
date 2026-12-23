@@ -1,7 +1,9 @@
 import { Option } from 'effect';
 import { describe, expect, it } from 'vitest';
 import type { Node } from './ast.js';
-import { extractScriptureRefs } from './extract.js';
+import { noBible } from '../bible/quoted.js';
+import { readerFor } from './commentary-links.js';
+import { extractScriptureRefs, paragraphRefcode } from './extract.js';
 import type { Paragraph } from './schemas.js';
 
 const scriptureRef = (title: string): Node => ({
@@ -26,12 +28,17 @@ const paragraph = (overrides: Partial<Paragraph>): Paragraph => ({
   ...overrides,
 });
 
+const refsOf = (paragraphs: readonly Paragraph[], bookId: number) =>
+  extractScriptureRefs(
+    paragraphs,
+    bookId,
+    paragraphRefcode,
+    readerFor('GC', Option.some(noBible)).read,
+  );
+
 describe('extractScriptureRefs', () => {
   it('emits one row per single-verse reference', () => {
-    const refs = extractScriptureRefs(
-      [paragraph({ nodes: [text('See '), scriptureRef('Genesis 3:1')] })],
-      99,
-    );
+    const refs = refsOf([paragraph({ nodes: [text('See '), scriptureRef('Genesis 3:1')] })], 99);
     expect(refs).toEqual([
       {
         bookId: 99,
@@ -44,23 +51,23 @@ describe('extractScriptureRefs', () => {
   });
 
   it('expands a verse range into one row per verse', () => {
-    const refs = extractScriptureRefs([paragraph({ nodes: [scriptureRef('Genesis 3:1-3')] })], 99);
+    const refs = refsOf([paragraph({ nodes: [scriptureRef('Genesis 3:1-3')] })], 99);
     expect(refs.map((r) => Option.getOrThrow(r.bibleVerse))).toEqual([1, 2, 3]);
     expect(refs.every((r) => r.bibleBook === 1 && r.bibleChapter === 3)).toBe(true);
   });
 
   it('skips a reversed verse range from provider data', () => {
-    const refs = extractScriptureRefs([paragraph({ nodes: [scriptureRef('Genesis 3:3-1')] })], 99);
+    const refs = refsOf([paragraph({ nodes: [scriptureRef('Genesis 3:3-1')] })], 99);
     expect(refs).toEqual([]);
   });
 
   it('skips a zero verse from provider data', () => {
-    const refs = extractScriptureRefs([paragraph({ nodes: [scriptureRef('Genesis 3:0')] })], 99);
+    const refs = refsOf([paragraph({ nodes: [scriptureRef('Genesis 3:0')] })], 99);
     expect(refs).toEqual([]);
   });
 
   it('represents a whole-chapter reference with an absent verse', () => {
-    const refs = extractScriptureRefs([paragraph({ nodes: [scriptureRef('Genesis 3')] })], 99);
+    const refs = refsOf([paragraph({ nodes: [scriptureRef('Genesis 3')] })], 99);
     expect(refs).toEqual([
       {
         bookId: 99,
@@ -73,7 +80,7 @@ describe('extractScriptureRefs', () => {
   });
 
   it('skips chapter ranges, full-book, and unparseable titles', () => {
-    const refs = extractScriptureRefs(
+    const refs = refsOf(
       [
         paragraph({
           nodes: [
@@ -89,7 +96,7 @@ describe('extractScriptureRefs', () => {
   });
 
   it('walks into Emphasis/Comment/Unknown wrappers', () => {
-    const refs = extractScriptureRefs(
+    const refs = refsOf(
       [
         paragraph({
           nodes: [
@@ -110,7 +117,7 @@ describe('extractScriptureRefs', () => {
   });
 
   it('dedupes duplicate refs within the same paragraph', () => {
-    const refs = extractScriptureRefs(
+    const refs = refsOf(
       [paragraph({ nodes: [scriptureRef('Genesis 3:1'), scriptureRef('Genesis 3:1')] })],
       99,
     );
@@ -118,7 +125,7 @@ describe('extractScriptureRefs', () => {
   });
 
   it('uses the canonical refCode fallback chain', () => {
-    const refs = extractScriptureRefs(
+    const refs = refsOf(
       [
         paragraph({
           refcode_short: Option.none(),

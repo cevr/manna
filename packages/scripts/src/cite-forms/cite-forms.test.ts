@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { readCitations } from '@manna/core/local-book';
+import { noBible, readCitations } from '@manna/core/local-book';
 import { Option } from 'effect';
 
 import { blindTokens, oracleLinks, romanValue } from './oracle.ts';
@@ -58,7 +58,7 @@ describe('scoreParagraph', () => {
         verse: Option.some({ book: 15, chapter: 8, verse: 35 }),
       },
     ];
-    const { tally } = scoreParagraph(text, truth, readCitations(text, Option.none()));
+    const { tally } = scoreParagraph(text, truth, readCitations(text, Option.none(), [], noBible));
     expect([tally.right, tally.wrong, tally.missed, tally.silent, tally.extra]).toEqual([
       1, 1, 1, 1, 1,
     ]);

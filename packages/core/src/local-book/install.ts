@@ -23,6 +23,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 
 import { type Bible, noBible } from '../bible/quoted.js';
 import { Node, nodesToText } from '../egw/ast.js';
+import { readerFor } from '../egw/commentary-links.js';
 import { EGWParagraphDatabase } from '../egw-db/book-database.js';
 import { KJV_BOOK_ID, kjvQuotations, kjvRefcode } from '../egw-db/kjv-text.js';
 import { placeOf, readCitations, readTable } from './citations.js';
@@ -106,7 +107,7 @@ const elementOf = (paragraph: LocalParagraph): Element => {
 };
 
 /** The rows `book` becomes, pure: the same book plans the same rows. */
-export const planLocalBook = (book: LocalBook, bible: Bible = noBible): LocalBookPlan => {
+export const planLocalBook = (book: LocalBook, bible: Bible): LocalBookPlan => {
   const code = book.meta.code;
   const bookId = localBookId(code);
   const perPage = new Map<number, number>();
@@ -223,6 +224,9 @@ export interface LocalBookAddReport {
   readonly converted: number;
   readonly ownLinks: number;
   readonly links: number;
+  /** The citations whose added verses wait for the KJV (`LinkReader.waiting`): 0 when the
+   *  database holds it. */
+  readonly waiting: number;
   readonly unread: LocalBookPlan['unread'];
   readonly unlinked: LocalBookPlan['unlinked'];
   readonly digest: string;
@@ -317,7 +321,7 @@ const reportOf = (
   plan: LocalBookPlan,
   digest: string,
   outcome: LocalBookAddReport['outcome'],
-  links: number,
+  { links, waiting }: Pick<LocalBookAddReport, 'links' | 'waiting'>,
 ): LocalBookAddReport => ({
   code: plan.code,
   bookId: plan.bookId,
@@ -327,23 +331,30 @@ const reportOf = (
   converted: plan.converted,
   ownLinks: plan.ownLinks,
   links,
+  waiting,
   unread: plan.unread,
   unlinked: plan.unlinked,
   digest,
 });
 
-/** The database's KJV (`kjvQuotations`); none when it has no paragraphs table. */
+/** The database's KJV (`kjvQuotations`), none also when it has no paragraphs table. */
 const kjvVerses = Effect.fn('LocalBook.kjvVerses')(function* (sql: SqlClient.SqlClient) {
   if (yield* hasTable(sql, 'paragraphs')) return yield* kjvQuotations(sql);
-  return noBible;
+  return Option.none<Bible>();
 });
 
 const checked = Effect.fn('LocalBook.checked')(function* (book: LocalBook) {
   const sql = yield* SqlClient.SqlClient;
-  const plan = planLocalBook(book, yield* kjvVerses(sql));
+  const kjv = yield* kjvVerses(sql);
+  const plan = planLocalBook(
+    book,
+    Option.getOrElse(kjv, () => noBible),
+  );
+  const reader = readerFor(plan.code, kjv);
+  reader.read(plan.rows);
   const digest = yield* digestOf(book);
   const before = yield* refuseCollision(sql, plan.code, plan.bookId);
-  return { plan, digest, before };
+  return { plan, digest, before, waiting: reader.waiting() };
 });
 
 /** `addLocalBook`'s dry run: checks and plans `book` against the database
@@ -351,8 +362,8 @@ const checked = Effect.fn('LocalBook.checked')(function* (book: LocalBook) {
  *  database exists yet, is enough; a code or id another book holds is
  *  refused. */
 export const checkLocalBook = Effect.fn('LocalBook.check')(function* (book: LocalBook) {
-  const { plan, digest } = yield* checked(book);
-  return reportOf(plan, digest, 'dry-run', 0);
+  const { plan, digest, waiting } = yield* checked(book);
+  return reportOf(plan, digest, 'dry-run', { links: 0, waiting });
 });
 
 /** Adds `book`, or replaces the rows of the same book added before when its
@@ -366,9 +377,9 @@ export const addLocalBook = Effect.fn('LocalBook.add')(function* (
   if (options.dryRun) return yield* checkLocalBook(book);
   const sql = yield* SqlClient.SqlClient;
   const database = yield* EGWParagraphDatabase;
-  const { plan, digest, before } = yield* checked(book);
+  const { plan, digest, before, waiting } = yield* checked(book);
   const report = (outcome: LocalBookAddReport['outcome'], links: number) =>
-    reportOf(plan, digest, outcome, links);
+    reportOf(plan, digest, outcome, { links, waiting });
   if (Option.exists(before, (row) => row.digest === digest)) return report('unchanged', 0);
   const now = DateTime.formatIso(yield* DateTime.now);
   const meta = book.meta;

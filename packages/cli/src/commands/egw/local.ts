@@ -17,6 +17,7 @@ import type { PlatformError } from 'effect/PlatformError';
 import { Argument, Command, Flag } from 'effect/cli';
 
 import { encodeJson } from './format.js';
+import { waitingLines } from './waiting.js';
 
 const database = Flag.String('db').pipe(
   Flag.withDescription(
@@ -147,6 +148,7 @@ const addLines = (report: LocalBookAddReport): readonly string[] => [
     (entry) =>
       `  unlinked relative citation at ${entry.refCode}: ${entry.printed}${Option.match(entry.candidate, { onNone: () => '', onSome: (candidate) => `, perhaps ${candidate}` })}`,
   ),
+  ...waitingLines(report.waiting),
 ];
 
 const folder = Argument.Directory('folder').pipe(

@@ -24,7 +24,8 @@ import { Option } from 'effect';
 import { BIBLE_BOOK_ALIASES, BIBLE_BOOKS, getBibleBook } from '../bible/canon.js';
 import { kjvChapterEnds } from '../bible/chapter-ends.js';
 import { parseBibleQuery } from '../bible/parse.js';
-import { type Bible, noBible, QUOTED_WORDS, wordsOf } from '../bible/quoted.js';
+import { type Bible, QUOTED_WORDS, wordsOf } from '../bible/quoted.js';
+import { romanValue } from '../bible/roman.js';
 import type { Node } from '../egw/ast.js';
 
 /** Where a relative citation stands: a book and chapter (0 when only the book is known). */
@@ -131,17 +132,25 @@ const LAST = String.raw`(?:(?![1-3](?!\d))${NUMBER}(?![\d:]|\s*\.\s*[A-Z][a-z]*\
 const ROMAN = String.raw`[ivxlc]+\.\s*`;
 /** Words that, after a book's name and a number, make it a count ("John 7 years"), not a chapter. */
 const COUNT_WORDS = String.raw`(?!\s+(?:years?|months?|weeks?|days?|hours?|minutes?|nights?|times|men|women|persons?|people|children|sons|daughters|brethren|miles?|feet|cubits?|talents?|shekels?|pounds?|dollars?|cents?|generations?|o'clock)\b)`;
+/** The rest of a count an "or" or a "to" goes on with ("70 or 80 years", "40 to 45 people",
+ *  "20 or more texts"), as text after its first number. */
+const COUNT_GOES_ON = String.raw`(?!\s+(?:or|to)\s+(?:\d|(?:more|less|fewer|so|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[a-z]+teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|a\s+hundred|a\s+thousand)\b))`;
 /** What may follow a verse an "and" joins, as text after its number: the end, a mark, or a word
  *  that opens no name of things counted. Any other word is what the number counts ("and 17
- *  centuries", "and 30 pieces", "and 27 A.D."), whatever it names. */
+ *  centuries", "and 30 pieces", "and 27 A.D."), whatever it names. This list of words decides
+ *  for every citation but one said "verses" with one number before the "and" (`PAIRED_VERSE`):
+ *  a word it holds joins the number, though it may open what is counted, and a word it lacks
+ *  leaves the number out, though a verb may follow a verse ("and 37 foretell"). */
 const AFTER_VERSE = String.raw`(?=\s*$|\s*[^\sA-Za-z\d$£%]|\s+(?:and|or|but|nor|yet|for|so|if|as|than|that|which|who|whom|whose|where|when|while|to|in|on|at|by|with|from|into|unto|upon|through|against|before|after|above|below|under|between|we|he|she|it|they|you|I|this|these|those|the|a|an|is|are|was|were|has|have|had|do|does|did|be|may|might|must|can|could|will|would|shall|should|also|both|not|only|together|inclusive|respectively|quoted|compared|reads?|says?|shows?|tells?|speaks?|describes?|teach(?:es)?|declares?|proves?|states?|refers?|means?|gives?|contains?)\b(?!\.?[A-Z]))`;
 /** A number an "and" joins to those before it: never the ordinal of the next book ("and 2
  *  Peter"), an ordinal ("and 8th") or a larger number's start ("and 12,000"). */
-const AND_NUMBER = String.raw`\s*,?\s*\band\s+${LAST}(?![A-Za-z]|,\d{3}|\.\d|/|-[A-Za-z])`;
+const AND_NUMBER = String.raw`\s*,?\s*\band\s+${LAST}(?![A-Za-z]|,\d{3}|\.\d|/|-[A-Za-z])${COUNT_GOES_ON}`;
 /** A verse an "and" joins to the verses before it (" and 37", ", and 7"). */
 const AND_VERSE = String.raw`${AND_NUMBER}${AFTER_VERSE}`;
 /** The verse an "and" joins after "verses" and one number ("verses 36 and 37 describe"): the
- *  plural says it is one, unless it counts something ("verses 3 and 20 years"). */
+ *  plural says it is one, unless it counts something ("verses 3 and 20 years"). Here the
+ *  lists of words decide the other way: only a noun they hold (`COUNT_WORDS` and those below)
+ *  leaves the number out, and any other joins it ("verses 3 and 20 sermons"). */
 const PAIRED_VERSE = String.raw`(?<=(?:[Vv]erses|[Vv]s\.|[Vv]{2}s?\.|[Vv]ers\.)\s*${NUMBER})${AND_NUMBER}${COUNT_WORDS}(?!\s+(?:others?|more|pages?|pp?|per)\b)`;
 const REST = String.raw`(?:\s*(?:[-–]|,|;)\s*(?:${NUMBER}\s*:\s*|${ROMAN})?${LAST}|${AND_VERSE})*`;
 
@@ -257,23 +266,6 @@ const bookOf = (ordinal: Option.Option<string>, name: string): Option.Option<num
   const parsed = parseBibleQuery(`${prefix} ${key} 1:1`.trim());
   if (parsed._tag === 'single') return Option.some(parsed.ref.book);
   return Option.none();
-};
-
-const ROMAN_DIGITS: ReadonlyMap<string, number> = new Map([
-  ['i', 1],
-  ['v', 5],
-  ['x', 10],
-  ['l', 50],
-  ['c', 100],
-]);
-
-/** A lower-case Roman numeral's value ("viii" 8, "xiv" 14). */
-const romanValue = (roman: string): number => {
-  const digits = [...roman].map((char) => ROMAN_DIGITS.get(char) ?? 0);
-  return digits.reduce((total, digit, index) => {
-    if (digit < (digits[index + 1] ?? 0)) return total - digit;
-    return total + digit;
-  }, 0);
 };
 
 const inChapter = (book: number, chapter: number, verse: number): boolean =>
@@ -1102,8 +1094,8 @@ const candidateOf = (
 export const readCitations = (
   text: string,
   place: Option.Option<CitationPlace>,
-  placed: readonly { readonly printed: string; readonly place: CitationPlace }[] = [],
-  bible: Bible = noBible,
+  placed: readonly { readonly printed: string; readonly place: CitationPlace }[],
+  bible: Bible,
 ): CitationReading => {
   const citations: Citation[] = [];
   const unread: string[] = [];
@@ -1339,7 +1331,7 @@ const looksCited = (text: string, matches: readonly Match[]): readonly string[] 
  *  last in the rows above (columns counted from the row's end, so a row whose first cells
  *  are joined keeps its last ones in line), or the table cited last when its column has cited none; nothing carries into or out of the table. Each citation's span
  *  is where it lies in the whole table's text, and the nodes keep its line breaks and tabs. */
-export const readTable = (text: string, bible: Bible = noBible): CitationReading => {
+export const readTable = (text: string, bible: Bible): CitationReading => {
   const columns: Option.Option<CitationPlace>[] = [];
   let last: Option.Option<CitationPlace> = Option.none();
   const citations: Citation[] = [];

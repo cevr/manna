@@ -1,8 +1,22 @@
 import { describe, expect, it } from 'bun:test';
 import { Option } from 'effect';
 
-import { bibleOf } from '../bible/quoted.js';
-import { placeOf, readCitations, readTable } from './citations.js';
+import { type Bible, bibleOf, noBible } from '../bible/quoted.js';
+import {
+  type CitationPlace,
+  placeOf,
+  readCitations as readCitationsOf,
+  readTable,
+} from './citations.js';
+
+/** A paragraph read with no place given for a printed citation and no KJV at hand, unless the
+ *  test gives them. */
+const readCitations = (
+  text: string,
+  place: Option.Option<CitationPlace>,
+  placed: Parameters<typeof readCitationsOf>[2] = [],
+  bible: Bible = noBible,
+) => readCitationsOf(text, place, placed, bible);
 
 const verses = (text: string, place = Option.none<{ book: number; chapter: number }>()) =>
   readCitations(text, place).citations.map((citation) => ({
@@ -137,6 +151,8 @@ describe('readCitations', () => {
     ],
     ['Dan. viii. 13 and 14.', 'Daniel 8:13 and 14', ['8:13', '8:14']],
     ['Jude 11-13.', 'Jude 11-13', ['1:11', '1:12', '1:13']],
+    ['Dan. 11:36 and 37 or the whole passage', 'Dan. 11:36 and 37', ['11:36', '11:37']],
+    ['Rom. 1:16 and 17 to the end', 'Rom. 1:16 and 17', ['1:16', '1:17']],
     ['Jude 14 and 15.', 'Jude 14 and 15', ['1:14', '1:15']],
     ['Dan. 7:11 and 26 (see above)', 'Dan. 7:11 and 26', ['7:11', '7:26']],
     ['Rom. 1:16 and 17 it is said', 'Rom. 1:16 and 17', ['1:16', '1:17']],
@@ -177,6 +193,13 @@ describe('readCitations', () => {
     ['John 3:16 and 17 of them', ['John 3:16']],
     ['Rev. 7:4 and 12,000 of each', ['Rev. 7:4']],
     ['Dan. 8:14 and 20 years', ['Dan. 8:14']],
+    ['Ps. 119:1 and 70 or 80 years', ['Ps. 119:1']],
+    ['John 3:16 and 17 or 18 centuries', ['John 3:16']],
+    ['Heb. 1:1 and 2 or 3 witnesses', ['Heb. 1:1']],
+    ['Matt. 5:36 and 40 to 45 people', ['Matt. 5:36']],
+    ['John 3:16 and 17 to 20 others', ['John 3:16']],
+    ['John 3:16 and 20 or more texts', ['John 3:16']],
+    ['John 3:16 and 17 or eighteen centuries', ['John 3:16']],
     ['Dan. 8:14 and page 20', ['Dan. 8:14']],
     ['Dan. 8:14, and p. 20', ['Dan. 8:14']],
     ['Dan. 8:14 and 20 pp.', ['Dan. 8:14']],
@@ -197,6 +220,7 @@ describe('readCitations', () => {
   it.each([
     ['verse 14 and 30 pieces', '14'],
     ['verses 3 and 20 years', '3'],
+    ['verses 3 and 20 or 30 sermons', '3'],
     ['verses 3, 4 and 7 lamps', '3, 4'],
     ['verses 36 and 37 the French nation', '36 and 37'],
   ])('reads %p as linking %p', (text, linked) => {
@@ -565,7 +589,10 @@ describe('the forms the measurement taught', () => {
   });
 
   it('reads a table by rows and cells, a ditto from its column above', () => {
-    const table = readTable('Hosea 1:10\tthe Gentiles\tRomans 9:25\n” 3:5\tReturn\tMatthew 2:15');
+    const table = readTable(
+      'Hosea 1:10\tthe Gentiles\tRomans 9:25\n” 3:5\tReturn\tMatthew 2:15',
+      noBible,
+    );
     expect(table.citations.map((citation) => [citation.title, citation.start])).toEqual([
       ['Hosea 1:10', 0],
       ['Romans 9:25', 24],

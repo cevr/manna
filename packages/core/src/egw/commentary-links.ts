@@ -27,7 +27,7 @@ import { Array as Arr, Option } from 'effect';
 
 import { type ChapterEnds, kjvChapterEnds } from '../bible/chapter-ends.js';
 import { parseBibleQuery } from '../bible/parse.js';
-import { type Bible, noBible } from '../bible/quoted.js';
+import type { Bible } from '../bible/quoted.js';
 import { followsAnotherPlace, namesAnotherPlace, quotesAnotherPlace } from './beside-link.js';
 import type { Paragraph } from './schemas.js';
 
@@ -298,10 +298,12 @@ const joinsVerses = (
     onSome: (found) => !found.place.chapters,
   });
 
-/** What a reading holds its citations to: where each chapter ends, and the Bible's words. */
+/** What a reading holds its citations to: where each chapter ends, the KJV's words (none when it
+ *  is not at hand), and what hears of each citation read short for want of them. */
 interface Canon {
   readonly ends: ChapterEnds;
-  readonly bible: Bible;
+  readonly bible: Option.Option<Bible>;
+  readonly onWaiting: () => void;
 }
 
 /** The verses `text` names in the context of its title, `head`. A first segment the reading
@@ -375,38 +377,44 @@ interface Placed {
 }
 
 /** A citation that prints no chapter of its own: "verses 4 and 5", "55 and 56". */
-const PRINTS_ONLY_VERSES = /^\s*(?:v|\d+(?!\d|\s*:|\s*[a-z]{2}))/i;
+const PRINTS_ONLY_VERSES = /^\s*(?:v|\d+(?!\d|\s*:|\s*(?!and\b)[a-z]{2}))/i;
 
-/** Whether the text beside a link shows that `verses`, read by its title, are not what it
+/** What the text beside a link says of `verses`, read by its title: `waiting` when only the
+ *  KJV's words could tell and they are not at hand, `elsewhere` when they are not what it
  *  cites: the link ends inside a number ("1 Peter 1:7 and 1", then "3"), or the words after its
  *  numbers name another place, or, where it prints only verses, the quotation after it or after the same link said again
  *  is of another place's same verses, or the last quotation cited before it by a verse alone
  *  is another place's. */
-const citesElsewhere = (
-  bible: Bible,
+const besideSays = (
+  held: Option.Option<Bible>,
   head: Read,
   text: string,
   placed: Placed,
   verses: readonly CitedVerse[],
-): boolean => {
+): 'here' | 'elsewhere' | 'waiting' => {
   const after = placed.textAfter();
-  if (/\d$/.test(text) && /^\d/.test(after)) return true;
-  if (namesAnotherPlace((PLACE_WORDS.exec(text)?.[0] ?? '') + after, head.place)) return true;
-  if (!PRINTS_ONLY_VERSES.test(text)) return false;
-  if (followsAnotherPlace(bible, placed.textBefore(), head.place)) return true;
+  if (/\d$/.test(text) && /^\d/.test(after)) return 'elsewhere';
+  if (namesAnotherPlace((PLACE_WORDS.exec(text)?.[0] ?? '') + after, head.place))
+    return 'elsewhere';
+  if (!PRINTS_ONLY_VERSES.test(text)) return 'here';
+  if (Option.isNone(held)) return 'waiting';
+  const bible = held.value;
+  if (followsAnotherPlace(bible, placed.textBefore(), head.place)) return 'elsewhere';
   const numbered = verses.map((cited) => ({
     book: cited.bibleBook,
     chapter: cited.bibleChapter,
     verse: Option.getOrElse(cited.bibleVerse, () => 0),
   }));
-  return placed.textsAfterSame().some((same) => quotesAnotherPlace(bible, same, numbered));
+  if (placed.textsAfterSame().some((same) => quotesAnotherPlace(bible, same, numbered)))
+    return 'elsewhere';
+  return 'here';
 };
 
 /** The verses one citation names: its printed text read in the context of its title, with
  *  every verse it lists, unless the text beside it shows those are another place's
- *  (`citesElsewhere`): then only what it names without them. A chapter or verse past its
- *  book's or chapter's last is no verse. */
-const citedVerses = ({ ends, bible }: Canon, placed: Placed): readonly CitedVerse[] =>
+ *  or cannot say without the KJV (`besideSays`): then only what it names without them. A
+ *  chapter or verse past its book's or chapter's last is no verse. */
+const citedVerses = ({ ends, bible, onWaiting }: Canon, placed: Placed): readonly CitedVerse[] =>
   Option.match(named(ends, parseBibleQuery(placed.link.title)), {
     onNone: () => [],
     onSome: (head) => {
@@ -414,8 +422,11 @@ const citedVerses = ({ ends, bible }: Canon, placed: Placed): readonly CitedVers
       const single = versesRead(ends, head, text, false);
       if (!LISTS.test(text)) return single;
       const every = versesRead(ends, head, text, true);
-      if (citesElsewhere(bible, head, text, placed, every)) return single;
-      return every;
+      if (every.map(keyOf).join() === single.map(keyOf).join()) return every;
+      const says = besideSays(bible, head, text, placed, every);
+      if (says === 'here') return every;
+      if (says === 'waiting') onWaiting();
+      return single;
     },
   });
 
@@ -487,12 +498,6 @@ const citationReader =
       once(placedIn(paragraph.nodes).flatMap((placed) => citedVerses(canon, placed))),
     );
 
-/** Each paragraph's own citations, once each. */
-export const citationVerses: VersesReader = citationReader({
-  ends: kjvChapterEnds,
-  bible: noBible,
-});
-
 /** A reader of one volume given in parts, in publication order: the heading a
  *  part ends under carries into the next, so reading a volume chapter by
  *  chapter gives what reading it whole gives. Each paragraph's verses are its
@@ -511,19 +516,33 @@ const volumeReader = (canon: Canon): VersesReader => {
     });
 };
 
-/** A whole volume's paragraphs read at once (`volumeReader`). */
-export const volumeVerses: VersesReader = (paragraphs) =>
-  volumeReader({ ends: kjvChapterEnds, bible: noBible })(paragraphs);
+/** A book's links as its paragraphs are read, and how many citations read so far were left
+ *  without the verses they add because no KJV was at hand: a reading made with one adds them. */
+export interface LinkReader {
+  readonly read: VersesReader;
+  readonly waiting: () => number;
+}
 
 /** The reader for the book `code` names: its headings and citations for a
  *  volume laid out by verse headings, its citations alone for any other,
- *  every verse within the chapters `ends` counts, and the quotation after a citation held to
- *  `bible`'s words. */
+ *  every verse within the chapters `ends` counts, and a citation that prints
+ *  only verses held to `bible`'s words. Whoever has the paragraph database
+ *  asks it for the reader (`EGWParagraphDatabase.linkReader`), which passes
+ *  the KJV it holds. */
 export const readerFor = (
   code: string,
+  bible: Option.Option<Bible>,
   ends: ChapterEnds = kjvChapterEnds,
-  bible: Bible = noBible,
-): VersesReader => {
-  if (VERSE_HEADING_BOOKS.includes(code)) return volumeReader({ ends, bible });
-  return citationReader({ ends, bible });
+): LinkReader => {
+  let waiting = 0;
+  const canon: Canon = {
+    ends,
+    bible,
+    onWaiting: () => {
+      waiting += 1;
+    },
+  };
+  let read = citationReader(canon);
+  if (VERSE_HEADING_BOOKS.includes(code)) read = volumeReader(canon);
+  return { read, waiting: () => waiting };
 };

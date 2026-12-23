@@ -9,6 +9,7 @@ import { Array as Arr, Option } from 'effect';
 
 import { parseBibleQuery } from '../bible/parse.js';
 import type { Bible } from '../bible/quoted.js';
+import { romanValue } from '../bible/roman.js';
 
 /** A book and chapter of the canon. */
 interface ChapterPlace {
@@ -26,6 +27,7 @@ const TENS: readonly string[] = 'twent thirt fort fift sixt sevent eight ninet'.
 const ordinalValue = (word: string): Option.Option<number> => {
   const digits = /^(\d+)(?:st|nd|rd|th|d)?$/.exec(word);
   if (digits) return Option.some(Number(digits[1]));
+  if (/^[ivxlc]+$/.test(word)) return Option.some(romanValue(word));
   const unit = UNITS.indexOf(word) + 1;
   if (unit > 0) return Option.some(unit);
   const tens = /^([a-z]+?)(?:ieth|y[- ]([a-z]+))$/.exec(word);
@@ -41,6 +43,14 @@ const ordinalValue = (word: string): Option.Option<number> => {
 
 /** "of chapter 12", "in chap. 3": the chapter by its number. */
 const CHAPTER_NUMBER = /^[\s,(]*(?:of|in|from)\s+(?:the\s+)?ch(?:ap(?:ter)?)?\.?\s*(\d+)/i;
+/** "of chapter xii.", "of chap. XII": the same in Roman numerals; a bare "I" is the pronoun
+ *  ("in the chapter I quoted"). */
+const CHAPTER_ROMAN =
+  /^[\s,(]*(?:of|in|from)\s+(?:the\s+)?[Cc]h(?:ap(?:ter)?)?\.?\s+(?!I\b(?!\.))([ivxlc]+|[IVXLC]+)\b/;
+/** "of the chapter before": another chapter, said by where it stands; not "the chapter before
+ *  us", which is the text's own. */
+const CHAPTER_BESIDE =
+  /^[\s,(]*(?:of|in|from)\s+the\s+chapter\s+(?:before|preceding|following)\b(?!\s+(?:us|you|me|him|them)\b)/i;
 /** "of the next chapter", "in the seventh chapter", "of the 90th Psalm": the words that say
  *  which chapter. */
 const CHAPTER_WORDS =
@@ -81,7 +91,8 @@ const comparedWith = (after: string, place: ChapterPlace): boolean => {
  *  chapter") or another book, or set the verses beside one of `place` with its book and chapter
  *  printed, as no text does within one chapter. */
 export const namesAnotherPlace = (after: string, place: ChapterPlace): boolean => {
-  const numbered = CHAPTER_NUMBER.exec(after);
+  if (CHAPTER_BESIDE.test(after)) return true;
+  const numbered = CHAPTER_NUMBER.exec(after) ?? CHAPTER_ROMAN.exec(after);
   const worded = CHAPTER_WORDS.exec(after);
   const ofBook = CHAPTER_OF.exec(after);
   const ordinal = Option.filter(Option.fromNullOr(ofBook), (found) =>
