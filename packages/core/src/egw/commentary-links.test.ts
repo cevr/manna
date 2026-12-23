@@ -400,6 +400,14 @@ describe('the text beside a citation', () => {
     ).toEqual(named);
   });
 
+  test.each([
+    ['adds no verse', 'close by', 230, ['45.12:3']],
+    ['keeps the verses', 'far on', 300, ['45.12:3', '45.12:4']],
+  ])('%s where another chapter is quoted %s', (_, __, distance, named) => {
+    const after = `${'made up '.repeat(40).slice(0, distance)}“For what the law could not do, in that it was weak”`;
+    expect(besideText('Romans 12:3', 'verses 3 and 4', after, bible)).toEqual(named);
+  });
+
   test('adds no verse where the same citation, said again, quotes another chapter', () => {
     const again = cite('Romans 12:3', 'verses 3 and 4');
     const quoted = text(': “For what the law could not do, in that it was weak through the flesh”');

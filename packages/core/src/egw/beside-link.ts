@@ -100,7 +100,7 @@ export const namesAnotherPlace = (after: string, place: ChapterPlace): boolean =
 
 const QUOTATION = /[“"]([^“”"]+)/g;
 /** How far after a link a quotation may open and still be of what it cites. */
-const QUOTATION_REACH = 200;
+const QUOTATION_REACH = 250;
 
 /** The quotations that follow a link closely, before any number that could cite them. */
 const quotationsAfter = (after: string): readonly string[] =>
