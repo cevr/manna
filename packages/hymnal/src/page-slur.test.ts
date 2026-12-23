@@ -28,7 +28,7 @@ const parts = { stanzas: [['Birds fill the open sky', 'And every tree, every hil
 const place = (
   records: ReadonlyArray<PageSlur.PageSlur>,
   counts: ReadonlyArray<PageCount.PageCount & { readonly at: string }> = [],
-) => PageSlur.placesOf(records, counts, parts, Align.wordsOf);
+) => PageSlur.placesOf(records, counts, parts, Align.wordsOf, ['001.png']);
 
 const refused = (
   records: ReadonlyArray<PageSlur.PageSlur>,
@@ -44,6 +44,14 @@ describe('PageSlur.placesOf', () => {
     Effect.gen(function* () {
       const places = yield* place([record({}), record({ line: 2, word: 'every', nth: 2, of: 2 })]);
       expect(places.map(({ at }) => at)).toEqual(['0:4', '1:3']);
+    }),
+  );
+
+  it.effect('refuses a page not listed for its hymn', () =>
+    Effect.gen(function* () {
+      expect(yield* refused([record({}), record({ page: '002.png' })])).toBe(
+        'a page not listed for its hymn',
+      );
     }),
   );
 
@@ -92,6 +100,7 @@ const source = (slurs?: ReadonlyArray<PageSlur.PageSlur>): Parameters<typeof com
   held: undefined,
   order: undefined,
   slurs,
+  pages: ['001.png'],
 });
 
 const notes = (slurs?: ReadonlyArray<PageSlur.PageSlur>) =>
@@ -129,20 +138,23 @@ describe('compile with page slurs', () => {
     }),
   );
 
-  it.effect('refuses notes the tune does not play, and records no one laying keeps', () =>
-    Effect.gen(function* () {
-      const reason = (slurs: ReadonlyArray<PageSlur.PageSlur>) =>
-        compile(source(slurs)).pipe(
-          Effect.flip,
-          Effect.map((error) => error.reason),
+  it.effect(
+    'refuses an unlisted page, notes the tune does not play, and records no one laying keeps',
+    () =>
+      Effect.gen(function* () {
+        const reason = (slurs: ReadonlyArray<PageSlur.PageSlur>) =>
+          compile(source(slurs)).pipe(
+            Effect.flip,
+            Effect.map((error) => error.reason),
+          );
+        expect(yield* reason([record({ page: '002.png' })])).toBe('a page not listed for its hymn');
+        expect(yield* reason([record({ notes: ['A', 'Gb', 'G'] })])).toBe(
+          'the tune does not play these notes',
         );
-      expect(yield* reason([record({ notes: ['A', 'Gb', 'G'] })])).toBe(
-        'the tune does not play these notes',
-      );
-      expect(yield* reason([record({}), record({ line: 2, word: 'While', notes: ['A'] })])).toBe(
-        'no laying gives every record its notes',
-      );
-    }),
+        expect(yield* reason([record({}), record({ line: 2, word: 'While', notes: ['A'] })])).toBe(
+          'no laying gives every record its notes',
+        );
+      }),
   );
 });
 

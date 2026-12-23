@@ -42,10 +42,11 @@ export const PageSlurs = Schema.fromJsonString(
   Schema.Struct({ print: Schema.String, places: Schema.Array(PageSlur) }),
 );
 
-/** Why a record is refused: a place the text lacks, as a page count's is, or notes that cannot be laid there. */
+/** Why a record is refused: a place the text lacks, as a page count's is, a page `data/pages.json` does not list for the hymn, or notes that cannot be laid there. */
 export const PageSlurReason = Schema.Union([
   PageCount.PageCountReason,
   Schema.Literals([
+    'a page not listed for its hymn',
     'a syllable the word does not have',
     'another record counts the word otherwise',
     'the tune does not play these notes',
@@ -68,14 +69,17 @@ export type Placed = PageSlur & { readonly at: string };
 const refuse = (record: PageSlur, reason: typeof PageSlurReason.Type) =>
   Effect.fail(PageSlurError.make({ ...record, reason }));
 
-/** Each record at its word's place in its part; a record the text, or the page's own count of its word (`counts`, and the records beside it), cannot hold fails. */
+/** Each record at its word's place in its part; a record read off a page not among the hymn's (`pages`) fails, as does one the text, or the page's own count of its word (`counts`, and the records beside it), cannot hold. */
 export const placesOf = (
   records: ReadonlyArray<PageSlur>,
   counts: ReadonlyArray<PageCount.PageCount & { readonly at: string }>,
   parts: Parameters<typeof PageCount.placesOf>[1],
   words: (line: string) => readonly string[],
+  pages: ReadonlyArray<string>,
 ): Effect.Effect<ReadonlyArray<Placed>, PageSlurError> =>
   Effect.gen(function* () {
+    const unlisted = records.find((record) => !pages.includes(record.page));
+    if (unlisted !== undefined) return yield* refuse(unlisted, 'a page not listed for its hymn');
     const placed = yield* Effect.forEach(records, (record) =>
       PageCount.placesOf([{ ...record, count: record.of }], parts, words).pipe(
         Effect.mapError((error) => PageSlurError.make({ ...record, reason: error.reason })),
