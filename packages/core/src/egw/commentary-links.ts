@@ -28,7 +28,7 @@ import { Array as Arr, Option } from 'effect';
 import { type ChapterEnds, kjvChapterEnds } from '../bible/chapter-ends.js';
 import { parseBibleQuery } from '../bible/parse.js';
 import { type Bible, noBible } from '../bible/quoted.js';
-import { namesAnotherPlace, quotesAnotherPlace } from './beside-link.js';
+import { followsAnotherPlace, namesAnotherPlace, quotesAnotherPlace } from './beside-link.js';
 import type { Paragraph } from './schemas.js';
 
 type Node = Paragraph['nodes'][number];
@@ -365,10 +365,11 @@ const LISTS = /\sand\s+\d|[a-z.]\s*\d+(?!\d*\s*:)/i;
 /** The words after a citation's last number that say where its verses are ("of chapter 10"). */
 const PLACE_WORDS = /\s+(?:of|in)\s.*$/i;
 
-/** A citation's link, the paragraph's text after it, and the text after each link of the
+/** A citation's link, the paragraph's text before and after it, and the text after each link of the
  *  paragraph that has its title and prints its words, itself among them. */
 interface Placed {
   readonly link: Extract<Node, { readonly _tag: 'ScriptureRef' }>;
+  readonly textBefore: () => string;
   readonly textAfter: () => string;
   readonly textsAfterSame: () => readonly string[];
 }
@@ -376,7 +377,8 @@ interface Placed {
 /** Whether the text beside a link shows that `verses`, read by its title, are not what it
  *  cites: the link ends inside a number ("1 Peter 1:7 and 1", then "3"), or the words after its
  *  numbers name another place, or, where it prints only verses, the quotation after it or after the same link said again
- *  is of another place's same verses. */
+ *  is of another place's same verses, or the last quotation cited before it by a verse alone
+ *  is another place's. */
 const citesElsewhere = (
   bible: Bible,
   head: Read,
@@ -388,6 +390,7 @@ const citesElsewhere = (
   if (/\d$/.test(text) && /^\d/.test(after)) return true;
   if (namesAnotherPlace((PLACE_WORDS.exec(text)?.[0] ?? '') + after, head.place)) return true;
   if (!/^\s*(?:v|\d+(?![\d:]))/i.test(text)) return false;
+  if (followsAnotherPlace(bible, placed.textBefore(), head.place)) return true;
   const numbered = verses.map((cited) => ({
     book: cited.bibleBook,
     chapter: cited.bibleChapter,
@@ -434,7 +437,13 @@ const placedIn = (nodes: readonly Node[]): readonly Placed[] => {
   const flat = inOrder(nodes);
   const links = flat.flatMap((node, index) => {
     if (node._tag !== 'ScriptureRef') return [];
-    return [{ link: node, textAfter: () => textOf(flat.slice(index + 1)) }];
+    return [
+      {
+        link: node,
+        textBefore: () => textOf(flat.slice(0, index)),
+        textAfter: () => textOf(flat.slice(index + 1)),
+      },
+    ];
   });
   return links.map((at) => ({
     ...at,

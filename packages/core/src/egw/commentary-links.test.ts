@@ -381,6 +381,25 @@ describe('the text beside a citation', () => {
     },
   );
 
+  test.each([
+    ['adds no verse', 'SITI 1537.820', 'Verse 3. This repeats ', ['62.3:1']],
+    [
+      'keeps the verses',
+      'a citation between',
+      'Verse 3. See 1 John 3:4 and ',
+      ['62.3:1', '62.3:2'],
+    ],
+    ['keeps the verses', 'another verse cited', 'Verse 9. This repeats ', ['62.3:1', '62.3:2']],
+  ])('%s after a quotation cited by its verse in another chapter: %s', (_, __, between, named) => {
+    const quoted = '“For what the law could not do, in that it was weak through the flesh.” ';
+    const read = readerFor('SITI', kjvChapterEnds, bible);
+    expect(
+      labels(
+        read([{ nodes: [text(quoted + between), cite('1 John 3:1', 'verses 1 and 2')] }])[0] ?? [],
+      ),
+    ).toEqual(named);
+  });
+
   test('adds no verse where the same citation, said again, quotes another chapter', () => {
     const again = cite('Romans 12:3', 'verses 3 and 4');
     const quoted = text(': “For what the law could not do, in that it was weak through the flesh”');

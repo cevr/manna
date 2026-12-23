@@ -1,11 +1,11 @@
 /**
- * What the words right after a citation's link say of its place: whether they
+ * What the words beside a citation's link say of its place: whether they
  * put its verses in another chapter or book than its title does ("verses 4
  * and 5" and then "of chapter 12"). The library titles such a link with the
  * chapter it stands in, and only the text beside it tells.
  */
 
-import { Option } from 'effect';
+import { Array as Arr, Option } from 'effect';
 
 import { parseBibleQuery } from '../bible/parse.js';
 import type { Bible } from '../bible/quoted.js';
@@ -129,3 +129,23 @@ export const quotesAnotherPlace = (
   );
   return !own && quoted.some((found) => verses.some((cited) => cited.verse === found.verse));
 };
+
+/** A quotation and the verse cited for it by number alone (“What then? …” Verse 15). */
+const QUOTATION_CITED = /[“"]([^“”"]+)[”"]\s*\(?(?:verses?|vv?\.)\s*(\d+)/gi;
+/** A citation that prints its own chapter ("6:15"). */
+const PRINTS_CHAPTER = /\d\s*:\s*\d/;
+
+/** Whether the text before a link that prints only verses stands in another chapter than
+ *  `place`: the last quotation cited there by its verse alone is of that verse of another
+ *  chapter, and no citation after it prints a chapter. */
+export const followsAnotherPlace = (bible: Bible, before: string, place: ChapterPlace): boolean =>
+  Option.exists(Arr.last([...before.matchAll(QUOTATION_CITED)]), (cited) => {
+    if (PRINTS_CHAPTER.test(before.slice(cited.index + cited[0].length))) return false;
+    const quoted = bible
+      .quotedIn(cited[1] ?? '')
+      .filter((found) => found.verse === Number(cited[2]));
+    return (
+      quoted.length > 0 &&
+      !quoted.some((found) => found.book === place.book && found.chapter === place.chapter)
+    );
+  });
