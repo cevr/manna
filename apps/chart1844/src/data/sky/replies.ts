@@ -84,7 +84,7 @@ const bareness = ({ bare }: Reply): string => {
   return 'gives a year with no word of how it is reckoned, and is not marked as bare';
 };
 
-/** What is wrong with a reply's words, read on from words of the speakers `before`: a man they are said to report is neither named nor speaking there, they do not name what the difference asks, or do not give the figure of the side they are said to give, or give another's too. */
+/** What is wrong with a reply's words, read on from words of the speakers `before`, who are never the claim's own writer: a man they are said to report is neither named nor speaking there, they do not name what the difference asks, or do not give the figure of the side they are said to give, or give another's too. */
 const wordProblems = (label: string, reply: Reply, before: string, difference: Difference) => {
   const { about, sides } = difference;
   const read = `${reply.after?.text ?? ''} ${reply.says}`;
@@ -208,7 +208,10 @@ export const replyProblems = (
             reply,
             reply.claim.quotes
               .filter(
-                ({ ref, text }) => ref === reply.after?.ref && text.includes(reply.after.text),
+                ({ ref, text, by }) =>
+                  by !== reply.claim.by &&
+                  ref === reply.after?.ref &&
+                  text.includes(reply.after.text),
               )
               .map(({ by }) => by)
               .join(' '),
