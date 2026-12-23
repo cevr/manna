@@ -148,7 +148,7 @@ moved lines, a refrain line counted once in each set:
 |                 | First | Second | Third |
 | --------------- | ----- | ------ | ----- |
 | Wrong to right  | 134   | 155    | 684   |
-| Wrong both ways | 2     | 11     | 5     |
+| Wrong both ways | 2     | 11     | 6     |
 | Right to wrong  | 0     | 0      | 0     |
 
 No stanza or refrain changes level. `HELD` pins each line now right, but for 51
@@ -181,7 +181,8 @@ What stays:
   accents no longer confirm the file's bars (`Placement.confirms`), so the
   guitar takes its folded chords, and one comes a beat after the full harmony
   in line 5 of stanzas 1 and 3 and in line 2 of stanza 2. Those four records
-  are held out until the guitar's rule is changed.
+  are held out until the guitar's rule is changed. Line 9 alone still moves: its
+  C-D is one note later than on the page.
 - 311 and 73, no record: the tune file repeats a note the page prints once
   (311: the D of line 4's last Je-sus; 73: the B of Lord and, in line 3, the A
   of ho-ly), so the lines after it start a note off. A hold the page does not print
