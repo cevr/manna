@@ -10,7 +10,7 @@ import { pastTheRule } from './records.ts';
 const { braid } = drawn;
 
 /** Where the reader looks along the braid, as a share of what is shown of it, from its start to its end, and how far to each side of it an event is in view. */
-const LOOKS = { from: 0.5, to: 0.9, reach: 230 } as const;
+const LOOKS = { from: 0.7, to: 0.9, reach: 230 } as const;
 
 /** Where each strand runs down a phone, across the rail, and where they meet. */
 const RAIL = { heaven: 6, church: 18, world: 30, satan: 42 } as const;
