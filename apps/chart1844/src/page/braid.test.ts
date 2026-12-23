@@ -119,19 +119,18 @@ const readerOf = (events: ReadonlyArray<ToComeEvent>) => {
 const falseClaims = (events: ReadonlyArray<ToComeEvent>) => {
   const on = drawnOf(events);
   const { isWithin, together } = readerOf(events);
-  return on.events.flatMap((bar) => {
-    const allows = (id: string) => isWithin(id, bar.id) || (!bar.holds && together(id, bar.id));
-    const others = on.events.filter(
-      (other) => other.id !== bar.id && !allows(other.id) && !isWithin(bar.id, other.id),
+  const runsOn = on.events.filter((bar) => bar.holds || bar.box.w > bar.head);
+  return runsOn.flatMap((bar) => {
+    const isFalse = (id: string) =>
+      id !== bar.id &&
+      !isWithin(id, bar.id) &&
+      !isWithin(bar.id, id) &&
+      (bar.holds || !together(id, bar.id));
+    const across = on.events.filter(
+      ({ id, box }) => box.x < bar.box.x + bar.box.w && bar.box.x < box.x + box.w && isFalse(id),
     );
-    const across = others.filter(
-      ({ box }) =>
-        (bar.holds || bar.box.w > bar.head) &&
-        box.x < bar.box.x + bar.box.w &&
-        bar.box.x < box.x + box.w,
-    );
-    const down = others.filter(({ row }) =>
-      bar.runs.some((run) => row >= run.row && row <= run.to),
+    const down = on.events.filter(
+      ({ id, row }) => bar.runs.some((run) => row >= run.row && row <= run.to) && isFalse(id),
     );
     return [
       ...across.map(({ id }) => `across: ${id} beside ${bar.id}`),
