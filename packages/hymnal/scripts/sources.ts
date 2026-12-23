@@ -7,15 +7,18 @@
  * is listed there, and only those: a refrain with no place, or a place for a
  * hymn with no refrain, is refused, never filled with a default. The counts
  * the page prints for words sung both ways come from
- * `data/fixes/page-counts.json`, each record read off its engraving.
+ * `data/fixes/page-counts.json`, and the notes it gives a syllable from
+ * `data/fixes/page-slurs.json`, each record read off its page.
  */
 
 import { Effect, Schema } from 'effect';
 
 import pageCountsFile from '../data/fixes/page-counts.json' with { type: 'json' };
+import pageSlursFile from '../data/fixes/page-slurs.json' with { type: 'json' };
 import type { compile } from '../src/compile.js';
 import { Order } from '../src/hymn.js';
 import { PageCounts } from '../src/page-count.js';
+import { PageSlurs } from '../src/page-slur.js';
 
 type Source = Parameters<typeof compile>[0];
 
@@ -49,7 +52,13 @@ export const PAGE_COUNTS: ReadonlyMap<number, Source['counts']> = Map.groupBy(
   (place) => place.hymn,
 );
 
-/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung and the counts its page prints. */
+/** Every page slur `data/fixes/page-slurs.json` records, by hymn. */
+export const PAGE_SLURS: ReadonlyMap<number, Source['slurs']> = Map.groupBy(
+  Schema.decodeSync(PageSlurs)(JSON.stringify(pageSlursFile)).places,
+  (place) => place.hymn,
+);
+
+/** Hymn n's source: its row, its MIDI file, its held reason, where its refrain is sung, and the counts and slurs its page prints. */
 export const sourceOf = (
   row: {
     readonly number: number;
@@ -59,6 +68,7 @@ export const sourceOf = (
   midi: Uint8Array,
   orders: ReadonlyMap<number, Order>,
   counts: ReadonlyMap<number, Source['counts']> = PAGE_COUNTS,
+  slurs: ReadonlyMap<number, Source['slurs']> = PAGE_SLURS,
 ): Effect.Effect<Source, RefrainPlaceError> => {
   const order = orders.get(row.number);
   const refrain = row.verses.some((verse) => verse.id < 0);
@@ -79,5 +89,6 @@ export const sourceOf = (
     held: HELD.get(row.number),
     order,
     counts: counts.get(row.number),
+    slurs: slurs.get(row.number),
   });
 };

@@ -4,6 +4,7 @@ import { Console, Effect, Option, Schema } from 'effect';
 import { expect, it } from 'effect-bun-test';
 import * as Align from './align.js';
 import * as PageCount from './page-count.js';
+import * as PageSlur from './page-slur.js';
 import * as Midi from './midi.js';
 import * as Score from './score.js';
 import * as Chord from './chord.js';
@@ -146,14 +147,12 @@ const alignedStanzas = (score: Score.Score, source: Parameters<typeof compile>[0
     const stanzas = source.verses.filter((v) => v.id >= 0).toSorted((a, b) => a.id - b.id);
     const refrain = source.verses.find((v) => v.id < 0);
     const lastOnly = source.order === 'first-and-last' || source.order === 'after-last';
-    const places = yield* PageCount.placesOf(
-      source.counts ?? [],
-      {
-        stanzas: stanzas.map((stanza) => linesOf(stanza.text)),
-        refrain: refrain === undefined ? undefined : linesOf(refrain.text),
-      },
-      Align.wordsOf,
-    );
+    const parts = {
+      stanzas: stanzas.map((stanza) => linesOf(stanza.text)),
+      refrain: refrain === undefined ? undefined : linesOf(refrain.text),
+    };
+    const counts = yield* PageCount.placesOf(source.counts ?? [], parts, Align.wordsOf);
+    const slurs = yield* PageSlur.placesOf(source.slurs ?? [], counts, parts, Align.wordsOf);
     return stanzas.map((stanza, v) => {
       const lines = linesOf(stanza.text);
       const tail =
@@ -161,16 +160,12 @@ const alignedStanzas = (score: Score.Score, source: Parameters<typeof compile>[0
           ? []
           : linesOf(refrain.text);
       const index = Math.min(v, score.verses.spans.length - 1);
+      const page = PageSlur.sungOf(slurs, counts, v, lines.length, tail.length > 0);
       return {
         v,
         count: lines.length,
         span: score.verses.spans[index],
-        alignment: Align.align(
-          score,
-          index,
-          [...lines, ...tail],
-          PageCount.pagesOf(places, v, lines.length, tail.length > 0),
-        ),
+        alignment: Align.align(score, index, [...lines, ...tail], page.counts, page.slurs),
       };
     });
   });
