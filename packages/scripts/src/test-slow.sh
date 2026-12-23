@@ -9,7 +9,10 @@
 #    one task at a time: the browser checks hold time limits that hold only
 #    with nothing else beside them. A failed task stops only the tasks that
 #    depend on it (`--continue=dependencies-successful`), so one run names
-#    every failing workspace.
+#    every failing workspace. A task alive past 60 min is a hang: a watchdog
+#    names it (`test:slow: <workspace>#<task> alive past 60 min`), ends it
+#    and lets the tasks after it run, and the turbo step exits 124
+#    (`slow-tasks.ts`, `SLOW_TASK_BOUND_MS` in `gate-tests/bound.ts`).
 # 2. The full lint (`bun run lint`): the judged rules, then every rule over
 #    every file, no file kept.
 # 3. The format check and the dead exports.
@@ -29,7 +32,7 @@ if [ "${MANNA_TEST_SLOW_LOCKED:-}" != 1 ]; then
   exec lockf -k "$LOCK" sh "$0" "$@"
 fi
 
-node_modules/.bin/turbo run typecheck build test:slow --concurrency=1 --continue=dependencies-successful --ui=stream --output-logs=errors-only
+bun packages/scripts/src/slow-tasks.ts node_modules/.bin/turbo run typecheck build test:slow --concurrency=1 --continue=dependencies-successful --ui=stream --output-logs=errors-only
 turbo=$?
 bun run lint
 lint=$?

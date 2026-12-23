@@ -1,7 +1,7 @@
 import { Option } from 'effect';
 
 /** One process of the table: its pid, its parent's and its arguments. */
-interface Row {
+export interface Row {
   readonly pid: number;
   readonly ppid: number;
   readonly args: string;
@@ -58,11 +58,22 @@ const isTurbo = (args: string) =>
     .slice(0, 2)
     .some((word) => /(^|\/)turbo$/u.test(word));
 
-/** What one poll holds: each watched process by pid, and every one past the bound, by its arguments a line. */
+/**
+ * What one poll holds: each watched process by pid, every one past the
+ * bound by its arguments a line, and of those the tasks: the processes the
+ * root or turbo started itself.
+ */
 interface Polled {
   readonly held: ReadonlyMap<number, Held>;
   readonly over: Option.Option<string>;
+  readonly tasks: ReadonlyArray<Row>;
 }
+
+/** The process `pid` and every one under it. */
+export const treeOf = (rows: ReadonlyArray<Row>, pid: number): ReadonlyArray<Row> => [
+  ...rows.filter((row) => row.pid === pid),
+  ...descendants(rows, pid),
+];
 
 /**
  * One poll of the table at `now`: each live descendant of `root` but turbo,
@@ -87,9 +98,17 @@ export const step = (
         ),
       ]),
   );
-  const over = [...next.values()].filter((each) => now - each.since > boundMs);
+  const over = new Map([...next].filter(([, each]) => now - each.since > boundMs));
+  const starters = new Set([
+    root,
+    ...rows.filter((row) => isTurbo(row.args)).map((row) => row.pid),
+  ]);
   return {
     held: next,
-    over: Option.liftPredicate(over.map((each) => each.args).join('\n'), () => over.length > 0),
+    over: Option.liftPredicate(
+      [...over.values()].map((each) => each.args).join('\n'),
+      () => over.size > 0,
+    ),
+    tasks: rows.filter((row) => over.has(row.pid) && starters.has(row.ppid)),
   };
 };
