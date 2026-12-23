@@ -68,6 +68,27 @@ number after a book's name that a unit or count word follows ("John 7 years",
 pages of other works: neither linked nor reported. A range into another chapter
 ("Dan. 11:40-12:3") links its first verse alone, as relink writes it.
 
+An "and" joins a verse to the list before it, after a book or a chapter and in a
+relative citation alike: "Dan. 11:36 and 37", "Rom. 5:3, 4, and 7", "Jude 14 and
+15" and "verses 36 and 37" are each one link that names every verse. It joins
+nothing when the number starts another citation ("and 2 Peter 1:4", "and
+7:27"), is no verse of the chapter ("Jude 14 and 40"), or is followed by
+anything but what may follow a verse: the end, a mark, or a word that opens no
+name of things ("and", "is", "we", "in", "the"). So "and 17 centuries", "and 30
+pieces of silver", "and 27 A.D.", "and 22 October" and "and 17 of them" join
+nothing, whatever the noun. An "or" or a "to" may follow a verse ("37 or the whole
+passage"), but not before a number, "more", "less", "fewer" or "so": "and 70 or 80
+years", "and 40 to 45 people" and "and 20 or more texts" are counts. After "verses" and one number ("verses 36 and 37
+describe") the plural says a second verse comes, and only a count ("and 20
+years") or a page ("and 20 pp.") is refused. Lists of words decide both ways, in
+`citations.ts`: `AFTER_VERSE` holds the words that may follow a verse, so a word it
+lacks leaves a real verse out ("and 37 foretell") and one it holds can let a count in;
+after "verses" and one number, `COUNT_WORDS` and the nouns in `PAIRED_VERSE` hold what
+is counted, so a noun they lack is let in ("verses 3 and 20 sermons"). It joins nothing either, except after "verses", when it is no later than the verse before it
+("Numbers 5:31 and 6", more often a chapter). "Verses 3 and 4 of chapter 5" is
+of somewhere else, and stays unlinked. A range or list after a one-chapter book
+names its verses: "Jude 11-13", "Obadiah 3, 4".
+
 A chapter in Roman numerals after a book's name ("Dan. viii. 14", "Rev. xiv.
 6-12", "Dan. viii. 13, 14; ix. 24") is read, and its link is written in Arabic
 with the book's full name, as the platform prints the same citations in the

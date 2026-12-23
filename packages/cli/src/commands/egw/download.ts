@@ -1,10 +1,12 @@
 import { EGWApiClient, type Schemas as EGWSchemas } from '@manna/core/egw';
 import { CorpusSupply, CorpusSupplyInput, Target } from '@manna/core/corpus-supply';
+import { EGWParagraphDatabase } from '@manna/core/egw-db';
 import { publicationId } from '@manna/core/writings';
 import { Console, Effect, Option, Stream } from 'effect';
 import { Argument, Command, Flag } from 'effect/cli';
 
 import { FullLayer } from './layers.js';
+import { waitingLines } from './waiting.js';
 
 const downloadCode = Argument.String('code').pipe(Argument.optional);
 const downloadId = Flag.Int('id').pipe(
@@ -89,5 +91,7 @@ export const egwDownload = Command.make(
         return;
       }
       yield* Console.log(`✓ Stored ${activation.value.installed} paragraphs.`);
+      const database = yield* EGWParagraphDatabase;
+      for (const line of waitingLines(yield* database.linksWaiting)) yield* Console.log(line);
     }),
 ).pipe(Command.provide(() => FullLayer));

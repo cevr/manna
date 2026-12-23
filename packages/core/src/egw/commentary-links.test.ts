@@ -3,11 +3,20 @@ import { Option } from 'effect';
 
 import { getBibleBook } from '../bible/canon.js';
 import { kjvChapterEnds } from '../bible/chapter-ends.js';
-import { citationVerses, readerFor, type VersesReader, volumeVerses } from './commentary-links.js';
+import { type Bible, bibleOf, noBible } from '../bible/quoted.js';
+import { readerFor, type VersesReader } from './commentary-links.js';
 
 type VolumeParagraph = Parameters<VersesReader>[0][number];
 type CitedVerse = ReturnType<VersesReader>[number][number];
 type Node = VolumeParagraph['nodes'][number];
+
+/** A KJV at hand that no text here quotes. */
+const quotesNothing = Option.some(noBible);
+
+const citationVerses: VersesReader = (paragraphs) =>
+  readerFor('GC', quotesNothing).read(paragraphs);
+/** A whole volume read at once. */
+const volumeVerses: VersesReader = (paragraphs) => readerFor('5BC', quotesNothing).read(paragraphs);
 
 const label = (verse: CitedVerse): string =>
   `${String(verse.bibleBook)}.${String(verse.bibleChapter)}:${Option.match(verse.bibleVerse, {
@@ -65,6 +74,47 @@ describe('a citation', () => {
       '60.2:24',
     ]);
     expect(labels(citedVerses('Genesis 39:9', 'ch. 39:9'))).toEqual(['1.39:9']);
+  });
+
+  test.each([
+    ['Daniel 11:36', '36 and 37', ['27.11:36', '27.11:37']],
+    ['Daniel 11:36', 'verses 36 and 37', ['27.11:36', '27.11:37']],
+    ['Daniel 11:3', 'verses 3, 4 and 7', ['27.11:3', '27.11:4', '27.11:7']],
+    [
+      '2 Corinthians 3:13',
+      'verses 13, 14, and 15 and 16',
+      ['47.3:13', '47.3:14', '47.3:15', '47.3:16'],
+    ],
+    ['Daniel 8:13', 'Daniel 8:13 and 14', ['27.8:13', '27.8:14']],
+    ['Daniel 8:3', 'Dan. 8:3-5 and 9, 10', ['27.8:3', '27.8:4', '27.8:5', '27.8:9', '27.8:10']],
+    ['Jude 1:11', 'Jude 11-13', ['65.1:11', '65.1:12', '65.1:13']],
+    ['Jude 1:1', 'Jude 1-3', ['65.1:1', '65.1:2', '65.1:3']],
+    ['Jude 1:14', 'Jude 14 and 15', ['65.1:14', '65.1:15']],
+    ['Jude 1:1', 'Jude 1, 2', ['65.1:1', '65.1:2']],
+    ['Obadiah 1:3', 'Obad. 3-5', ['31.1:3', '31.1:4', '31.1:5']],
+    ['Philemon 1:10', 'Philem. 10–12', ['57.1:10', '57.1:11', '57.1:12']],
+    ['2 John 1:9', '2 Jno. 9-11', ['63.1:9', '63.1:10', '63.1:11']],
+    ['3 John 1:5', 'III John 5-7', ['64.1:5', '64.1:6', '64.1:7']],
+    ['Obadiah 1:3', 'Obadiah 3; Jude 6-8', ['31.1:3', '65.1:6', '65.1:7', '65.1:8']],
+    ['Jude 1:11', 'Jude 1:11-13', ['65.1:11', '65.1:12', '65.1:13']],
+  ])('titled %p, printed %p, names every verse', (title, printed, named) => {
+    expect(labels(citedVerses(title, printed))).toEqual(named);
+  });
+
+  test.each([
+    ['Daniel 11:36', 'Daniel 11:36 and 2 Peter 1:4', ['27.11:36', '61.1:4']],
+    ['Jude 1:14', 'Jude 14 and 40', ['65.1:14']],
+    ['Jude 1:20', 'Jude 20-40', ['65.1:20', '65.1:21', '65.1:22', '65.1:23', '65.1:24', '65.1:25']],
+    ['Daniel 8:13', 'Daniel 8:13 and 200', ['27.8:13']],
+    ['Daniel 8:13', 'Daniel 8:13 and page 14', ['27.8:13']],
+    ['Jude 1:1', 'Jude 1', ['65.1:*']],
+    ['John 3:1', 'John 3', ['43.3:*']],
+    ['Daniel 2:1', 'Daniel 2 and 7', ['27.2:1']],
+    ['Isaiah 9:1', 'versus 1 and 2 of chapter 9', ['23.9:1', '23.9:2']],
+    ['Daniel 2:1', 'Daniel 2 and 7, and 8 and 11', ['27.2:1']],
+    ['Daniel 5:1', "chap's 5 and 8", ['27.5:1']],
+  ])('titled %p, printed %p, names no verse more', (title, printed, named) => {
+    expect(labels(citedVerses(title, printed))).toEqual(named);
   });
 
   test('a chapter heading names the whole chapter', () => {
@@ -150,6 +200,302 @@ describe('a citation', () => {
   });
 });
 
+/** The verses a citation names with `after` beside it, its quotations held to `bible`. */
+const besideText = (
+  title: string,
+  printed: string,
+  after: string,
+  bible: Bible = noBible,
+): readonly string[] =>
+  labels(
+    readerFor('SITI', Option.some(bible)).read([
+      { nodes: [text('made up '), cite(title, printed), text(after)] },
+    ])[0] ?? [],
+  );
+
+describe('the text beside a citation', () => {
+  test.each([
+    [
+      'SITI July 26, 1883, page 329.11',
+      'Acts 26:4',
+      'verses 4 and 5',
+      ' of chapter 12 is worthy of notice.',
+      ['44.26:4'],
+    ],
+    [
+      'SITI September 6, 1883, page 401.8',
+      'Acts 20:15',
+      'verses 15 and 33',
+      ' of chapter 16, to be convinced',
+      ['44.20:15'],
+    ],
+    [
+      'ARSH February 14, 1865, page 92.3',
+      'Hebrews 4:14',
+      'verses 14 and 15',
+      ' of chap. 3: “For we are made partakers',
+      ['58.4:14'],
+    ],
+    [
+      'SITI January 20, 1888, page 46.1',
+      '1 John 5:6',
+      'verses 6 and 7',
+      ' of Genesis 4 are not quoted',
+      ['62.5:6'],
+    ],
+    [
+      'ARSH June 3, 1862, page 6.14',
+      'Revelation 2:10',
+      'verses 10, 14 and 15',
+      ' of the next chapter, we may see',
+      ['66.2:10'],
+    ],
+    [
+      'SITI January 10, 1884, page 21.7',
+      '2 Corinthians 11:12',
+      'verses 12 and 13',
+      ' of the next chapter. Continuing',
+      ['47.11:12'],
+    ],
+    [
+      'MWM 250.3',
+      '1 Peter 1:7',
+      '1 Peter 1:7 and 1',
+      '3: ‘That the trial of your faith',
+      ['60.1:7'],
+    ],
+    [
+      'S23D 18.2',
+      'Daniel 8:21',
+      'verses 21 and 23',
+      ', compared with Daniel 8:16, show that the ninth chapter',
+      ['27.8:21'],
+    ],
+    [
+      'the chapter in the link',
+      'Daniel 11:36',
+      'verses 36 and 37 of chapter 12',
+      ', we read',
+      ['27.11:36'],
+    ],
+    [
+      'the chapter before',
+      'Isaiah 41:6',
+      'verses 6 and 7',
+      ' of the preceding chapter',
+      ['23.41:6'],
+    ],
+    [
+      'the chapter that stands before',
+      'Isaiah 41:6',
+      'verses 6 and 7',
+      ' of the chapter before.',
+      ['23.41:6'],
+    ],
+    ['a Roman chapter', 'Daniel 11:9', 'verses 9 and 10', ' of chapter xii.', ['27.11:9']],
+    ['an upper-case one', 'Daniel 11:9', 'verses 9 and 10', ' of chap. VII, we read', ['27.11:9']],
+    ['an ordinal chapter', 'Daniel 8:9', 'verses 9 and 10', ' in the seventh chapter', ['27.8:9']],
+    [
+      'a compound ordinal',
+      'Psalms 31:1',
+      'verses 1 and 2',
+      ' of the thirty-second Psalm',
+      ['19.31:1'],
+    ],
+    [
+      'an ordinal with no "chapter"',
+      'Romans 7:3',
+      'verses 3 and 4',
+      ' of the 8th of Romans',
+      ['45.7:3'],
+    ],
+    [
+      'the same chapter of another book',
+      'John 4:6',
+      'verses 6 and 7',
+      ' of chapter 4 of Genesis',
+      ['43.4:6'],
+    ],
+  ])('adds no verse where it names another place: %s', (_, title, printed, after, named) => {
+    expect(besideText(title, printed, after)).toEqual(named);
+  });
+
+  test.each([
+    [
+      'Daniel 11:2',
+      'verses 2 and 3',
+      ' of chapter 11: “There shall stand up',
+      ['27.11:2', '27.11:3'],
+    ],
+    ['Daniel 7:26', 'verses 26 and 27', ' of Daniel 7. Now', ['27.7:26', '27.7:27']],
+    ['Deuteronomy 10:6', 'verses 6 and 7', ' in Deuteronomy 10 interrupting', ['5.10:6', '5.10:7']],
+    ['Romans 8:3', 'verse 3 and 4 of the 8th chapter', ': “For what', ['45.8:3', '45.8:4']],
+    ['Genesis 49:16', 'verses 16 and 28', ' of this very chapter: “Dan', ['1.49:16', '1.49:28']],
+    ['James 2:17', 'verses 17 and 18', ' of the same chapter.', ['59.2:17', '59.2:18']],
+    ['Psalms 89:14', 'verses 14 and 15', ' of the Psalm from which', ['19.89:14', '19.89:15']],
+    ['Psalms 32:8', 'verses 8 and 9', ' of the thirty-second Psalm', ['19.32:8', '19.32:9']],
+    ['Hebrews 9:8', 'verses 8 and 12', ', and chap 10:19, in each', ['58.9:8', '58.9:12']],
+    [
+      'Isaiah 41:6',
+      'verses 6 and 7',
+      ' with verses 18-20 of the preceding chapter.',
+      ['23.41:6', '23.41:7'],
+    ],
+    ['Daniel 9:21', 'verses 21 and 23', ', compared with Daniel 8:16', ['27.9:21', '27.9:23']],
+    ['Daniel 11:9', 'verses 9 and 10', ' of chapter xi. we read', ['27.11:9', '27.11:10']],
+    ['Daniel 11:9', 'verses 9 and 10', ' of the chapter before us', ['27.11:9', '27.11:10']],
+    ['Daniel 11:9', 'verses 9 and 10', ' in the chapter I quoted', ['27.11:9', '27.11:10']],
+    ['Revelation 6:16', 'verses 16 and 17', ' of the words of John', ['66.6:16', '66.6:17']],
+  ])('keeps the verses of %p, printed %p, before %p', (title, printed, after, named) => {
+    expect(besideText(title, printed, after)).toEqual(named);
+  });
+
+  const bible = bibleOf([
+    {
+      book: 45,
+      chapter: 8,
+      verse: 3,
+      text: 'For what the law could not do, in that it was weak through the flesh',
+    },
+    {
+      book: 45,
+      chapter: 12,
+      verse: 3,
+      text: 'For I say, through the grace given unto me, to every man that is among you',
+    },
+    {
+      book: 48,
+      chapter: 3,
+      verse: 10,
+      text: 'For as many as are of the works of the law are under the curse',
+    },
+    {
+      book: 61,
+      chapter: 3,
+      verse: 12,
+      text: 'Looking for and hasting unto the coming of the day of God',
+    },
+  ]);
+
+  test.each([
+    [
+      'ARSH September 26, 1865, page 134.6',
+      'Romans 12:3',
+      'verses 3 and 4',
+      ', “For what the law could not do, in that it was weak through the flesh, God sending”',
+      ['45.12:3'],
+    ],
+    [
+      'GTI 107.1',
+      'Colossians 1:9',
+      'verses 9 and 10',
+      '. “They which be of faith,” but “as many as are of the works of the law are under the curse.”',
+      ['51.1:9'],
+    ],
+  ])(
+    'adds no verse where it quotes the same verses of another chapter: %s',
+    (_, title, printed, after, named) => {
+      expect(besideText(title, printed, after, bible)).toEqual(named);
+    },
+  );
+
+  test.each([
+    ['adds no verse', 'SITI 1537.820', 'Verse 3. This repeats ', ['62.3:1']],
+    [
+      'keeps the verses',
+      'a citation between',
+      'Verse 3. See 1 John 3:4 and ',
+      ['62.3:1', '62.3:2'],
+    ],
+    ['keeps the verses', 'another verse cited', 'Verse 9. This repeats ', ['62.3:1', '62.3:2']],
+  ])('%s after a quotation cited by its verse in another chapter: %s', (_, __, between, named) => {
+    const quoted = '“For what the law could not do, in that it was weak through the flesh.” ';
+    const read = readerFor('SITI', Option.some(bible)).read;
+    expect(
+      labels(
+        read([{ nodes: [text(quoted + between), cite('1 John 3:1', 'verses 1 and 2')] }])[0] ?? [],
+      ),
+    ).toEqual(named);
+  });
+
+  test.each([
+    ['adds no verse', 'close by', 230, ['45.12:3']],
+    ['keeps the verses', 'far on', 300, ['45.12:3', '45.12:4']],
+  ])('%s where another chapter is quoted %s', (_, __, distance, named) => {
+    const after = `${'made up '.repeat(40).slice(0, distance)}“For what the law could not do, in that it was weak”`;
+    expect(besideText('Romans 12:3', 'verses 3 and 4', after, bible)).toEqual(named);
+  });
+
+  test('with no KJV at hand, leaves a citation that prints only verses waiting', () => {
+    const reader = readerFor('SITI', Option.none());
+    const paragraphs = [
+      { nodes: [cite('Colossians 1:9', 'verses 9 and 10')] },
+      { nodes: [cite('Romans 12:3', 'Romans 12:3 and 4')] },
+      { nodes: [cite('Daniel 11:36', '36 and 37')] },
+      { nodes: [cite('John 3:18', 'verse 18')] },
+      { nodes: [cite('Acts 26:4', 'verses 4 and 5'), text(' of chapter 12')] },
+    ];
+
+    expect(reader.read(paragraphs).map(labels)).toEqual([
+      ['51.1:9'],
+      ['45.12:3', '45.12:4'],
+      ['27.11:36'],
+      ['43.3:18'],
+      ['44.26:4'],
+    ]);
+    expect(reader.waiting()).toBe(2);
+  });
+
+  test('adds no verse where the same citation, said again, quotes another chapter', () => {
+    const again = cite('Romans 12:3', 'verses 3 and 4');
+    const quoted = text(': “For what the law could not do, in that it was weak through the flesh”');
+    const read = readerFor('SITI', Option.some(bible)).read;
+    expect(
+      labels(read([{ nodes: [again, text(' are close. Read '), again, quoted] }])[0] ?? []),
+    ).toEqual(['45.12:3']);
+  });
+
+  test.each([
+    [
+      'quotes a verse the citation names',
+      'Romans 12:3',
+      'verses 3 and 4',
+      ', “For I say, through the grace given unto me, to every man that is among you,”',
+      ['45.12:3', '45.12:4'],
+    ],
+    [
+      'quotes a verse of another number',
+      'Romans 12:5',
+      'verses 5 and 6',
+      ', “For what the law could not do, in that it was weak through the flesh”',
+      ['45.12:5', '45.12:6'],
+    ],
+    [
+      'quotes words the KJV lacks',
+      'Romans 12:3',
+      'verses 3 and 4',
+      ', “what the law was unable to do”',
+      ['45.12:3', '45.12:4'],
+    ],
+    [
+      'prints a numbered book',
+      '2 John 1:9',
+      '2 John 9-10',
+      ', “For as many as are of the works of the law are under the curse.”',
+      ['63.1:9', '63.1:10'],
+    ],
+    [
+      'cites the quotation itself',
+      'Jude 1:12',
+      'Jude 12, 13',
+      '. Or, as Peter says, 2 Peter 3:12, “Looking for and hasting unto the coming of the day of God.”',
+      ['65.1:12', '65.1:13'],
+    ],
+  ])('keeps the verses where it %s', (_, title, printed, after, named) => {
+    expect(besideText(title, printed, after, bible)).toEqual(named);
+  });
+});
+
 describe("a citation past its chapter's last verse", () => {
   test('a range stops at the last verse', () => {
     expect(labels(citedVerses('John 21:24', 'John 21:24-26'))).toEqual(['43.21:24', '43.21:25']);
@@ -198,11 +544,11 @@ describe("a citation past its chapter's last verse", () => {
     const tens = (book: number, chapter: number) =>
       Option.filter(Option.some(10), () => book === 43 && chapter <= 3);
     const paragraphs = [plain(cite('John 1:9', 'John 1:9-12')), plain(cite('John 3:9', '3:9-41'))];
-    expect(readerFor('GC', tens)(paragraphs).map(labels)).toEqual([
+    expect(readerFor('GC', quotesNothing, tens).read(paragraphs).map(labels)).toEqual([
       ['43.1:9', '43.1:10'],
       ['43.3:9', '43.3:10'],
     ]);
-    expect(readerFor('GC')(paragraphs).map(labels)).toEqual([
+    expect(readerFor('GC', quotesNothing).read(paragraphs).map(labels)).toEqual([
       ['43.1:9', '43.1:10', '43.1:11', '43.1:12'],
       [...Array.from({ length: 28 }, (_, at) => `43.3:${String(at + 9)}`), '43.4:1'],
     ]);
@@ -236,7 +582,7 @@ describe("a citation past its chapter's last verse", () => {
         );
       });
       const code = ['5BC', 'GC'][below(2)] ?? 'GC';
-      const rows = readerFor(code)(paragraphs).flat();
+      const rows = readerFor(code, quotesNothing).read(paragraphs).flat();
       const past = rows.filter((row) =>
         Option.exists(row.bibleVerse, (number) =>
           Option.match(kjvChapterEnds(row.bibleBook, row.bibleChapter), {
@@ -287,8 +633,16 @@ describe("a volume's paragraphs", () => {
 describe('a book outside the commentary', () => {
   test('is read for its citations alone: an opening citation is no heading', () => {
     const paragraphs = [heading('John 1:14', '14'), plain(), sectionTitle(cite('John 1:1', '1'))];
-    expect(readerFor('GC')(paragraphs).map(labels)).toEqual([['43.1:14'], [], ['43.1:1']]);
-    expect(readerFor('5BC')(paragraphs).map(labels)).toEqual([['43.1:14'], ['43.1:14'], []]);
+    expect(readerFor('GC', quotesNothing).read(paragraphs).map(labels)).toEqual([
+      ['43.1:14'],
+      [],
+      ['43.1:1'],
+    ]);
+    expect(readerFor('5BC', quotesNothing).read(paragraphs).map(labels)).toEqual([
+      ['43.1:14'],
+      ['43.1:14'],
+      [],
+    ]);
   });
 });
 
@@ -351,7 +705,7 @@ describe('a volume, generated', () => {
     for (let seed = 1; seed <= 200; seed++) {
       const below = seeded(seed);
       const paragraphs = madeVolume(below).map(madeParagraph);
-      const read = readerFor('5BC');
+      const read = readerFor('5BC', quotesNothing).read;
       const parts: (readonly CitedVerse[])[] = [];
       for (let from = 0; from < paragraphs.length;) {
         const to = from + below(5) + 1;

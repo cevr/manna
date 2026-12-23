@@ -30,6 +30,7 @@ import * as SqlClient from 'effect/sql/SqlClient';
 import type { SqlError } from 'effect/sql/SqlError';
 import type * as Statement from 'effect/sql/Statement';
 
+import type { Bible } from '../bible/quoted.js';
 import { EGW_SCOPE_AUTHORS, type CorpusScope } from '../writings/corpus-scope.js';
 import {
   APPARATUS_AUTHORS,
@@ -50,9 +51,10 @@ import {
 } from '../db/schema-version.js';
 import * as EGWSchemas from '../egw/schemas.js';
 import { Node, nodesToText } from '../egw/ast.js';
-import { readerFor } from '../egw/commentary-links.js';
+import { type LinkReader, readerFor } from '../egw/commentary-links.js';
 import { extractScriptureRefs } from '../egw/extract.js';
 import { headingLevel, isChapterHeading, isFurniture } from '../egw/parse.js';
+import { kjvQuotations } from './kjv-text.js';
 import {
   type ArchiveChapter,
   collectPublication,
@@ -114,12 +116,14 @@ export const BookRow = Schema.Struct({
 
 export type BookRow = Schema.Schema.Type<typeof BookRow>;
 
-/** What `relinkBibleRefs` did: the books it read, their paragraphs, and the
- *  link rows they now have. */
+/** What `relinkBibleRefs` did: the books it read, their paragraphs, the
+ *  link rows they now have, and the citations left waiting for the KJV
+ *  (`LinkReader.waiting`). */
 interface RelinkReport {
   readonly books: number;
   readonly paragraphs: number;
   readonly links: number;
+  readonly waiting: number;
 }
 
 const { refcode_long, puborder, element_type, element_subtype } = EGWSchemas.Paragraph.fields;
@@ -821,9 +825,23 @@ export interface EGWParagraphDatabaseService {
     bibleChapter: number,
   ) => Effect.Effect<readonly number[], ParagraphDatabaseError>;
   /**
+   * The reader of a book's Bible links, held to the KJV this database has:
+   * the one way a download, an added book, a relink and the commentary pack
+   * read links, so each gives a paragraph the same rows. The KJV is absent
+   * until its own book (`KJV_BOOK_ID`) is downloaded; the reader then leaves
+   * citations `waiting`.
+   */
+  readonly linkReader: (
+    bookId: number,
+    code: string,
+  ) => Effect.Effect<LinkReader, ParagraphDatabaseError>;
+  /** The citations the readers this service gave left waiting for the KJV,
+   *  each book counted by its last reader. */
+  readonly linksWaiting: Effect.Effect<number>;
+  /**
    * Replaces the `paragraph_bible_refs` rows of each book `codes` names
    * (every book when `codes` is empty) with the rows its stored paragraphs
-   * give today, read in publication order by `readerFor` of its code: the
+   * give today, read in publication order by its `linkReader`: the
    * same reading an install makes, run over the paragraphs already stored,
    * so a changed reading reaches an installed corpus without a download.
    * Each book is replaced in one transaction.
@@ -2463,8 +2481,24 @@ export class EGWParagraphDatabase extends Context.Service<
           .unsafe(`INSERT INTO paragraphs_fts(paragraphs_fts) VALUES('rebuild')`)
           .pipe(Effect.asVoid);
 
+        let kjv: Option.Option<Bible> = Option.none();
+        const readers = new Map<number, LinkReader>();
+        const linkReader = Effect.fn('EGWParagraphDatabase.linkReader')(function* (
+          bookId: number,
+          code: string,
+        ) {
+          if (Option.isNone(kjv)) kjv = yield* kjvQuotations(sql);
+          const reader = readerFor(code, kjv);
+          readers.set(bookId, reader);
+          return reader;
+        });
+        const linksWaiting = Effect.sync(() =>
+          [...readers.values()].reduce((total, reader) => total + reader.waiting(), 0),
+        );
+
         const relinkBook = (book: { readonly book_id: number; readonly book_code: string }) =>
           Effect.gen(function* () {
+            const reader = yield* linkReader(book.book_id, book.book_code);
             const rows = yield* sql<ParagraphRow>`
             SELECT * FROM paragraphs WHERE book_id = ${book.book_id} ORDER BY puborder
           `;
@@ -2479,7 +2513,7 @@ export class EGWParagraphDatabase extends Context.Service<
               paragraphs,
               book.book_id,
               (paragraph) => refCodes.get(paragraph) ?? '',
-              readerFor(book.book_code),
+              reader.read,
             );
             yield* sql.withTransaction(
               Effect.gen(function* () {
@@ -2495,7 +2529,7 @@ export class EGWParagraphDatabase extends Context.Service<
                 }
               }),
             );
-            return { paragraphs: rows.length, links: links.length };
+            return { paragraphs: rows.length, links: links.length, waiting: reader.waiting() };
           });
 
         const relinkBibleRefs = (codes: readonly string[]) =>
@@ -2507,12 +2541,13 @@ export class EGWParagraphDatabase extends Context.Service<
             if (codes.length > 0)
               named = Effect.map(Effect.forEach(codes, getBooksByCode), (found) => found.flat());
             const books = yield* named;
-            const report = { books: 0, paragraphs: 0, links: 0 };
+            const report = { books: 0, paragraphs: 0, links: 0, waiting: 0 };
             for (const book of books) {
               const relinked = yield* relinkBook(book);
               report.books += 1;
               report.paragraphs += relinked.paragraphs;
               report.links += relinked.links;
+              report.waiting += relinked.waiting;
             }
             return report;
           });
@@ -2558,6 +2593,8 @@ export class EGWParagraphDatabase extends Context.Service<
           paragraphChanges,
           pruneParagraphChanges,
           rebuildFtsIndex,
+          linkReader,
+          linksWaiting,
           relinkBibleRefs,
         });
       }),
@@ -2586,6 +2623,8 @@ export class EGWParagraphDatabase extends Context.Service<
       installPublication?: (archive: PublicationArchive, provenance?: CorpusProvenance) => number;
       needsSync?: (bookId: number, expected?: CorpusProvenance) => boolean;
       paragraphChanges?: readonly ParagraphChangeRow[];
+      /** The KJV its link readers are held to: absent by default. */
+      kjv?: Bible;
     } = {},
   ): Layer.Layer<EGWParagraphDatabase> =>
     Layer.succeed(
@@ -2945,7 +2984,10 @@ export class EGWParagraphDatabase extends Context.Service<
           ),
         pruneParagraphChanges: () => Effect.succeed(0),
         rebuildFtsIndex: Effect.void,
-        relinkBibleRefs: () => Effect.succeed({ books: 0, paragraphs: 0, links: 0 }),
+        linkReader: (_, code) =>
+          Effect.sync(() => readerFor(code, Option.fromNullishOr(config.kjv))),
+        linksWaiting: Effect.succeed(0),
+        relinkBibleRefs: () => Effect.succeed({ books: 0, paragraphs: 0, links: 0, waiting: 0 }),
       }),
     );
 }

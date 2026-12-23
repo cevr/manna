@@ -1341,23 +1341,7 @@ interface Narrowed {
 
 /** The links the reader narrows, by printed shape: "X and Y" of verses, and
  *  a range in a book of one chapter. */
-export const NARROWED: readonly Narrowed[] = [
-  {
-    refcode: 'BRHC89 392.6',
-    printed: 'verses 36 and 37',
-    stored: 'Daniel 11:36 over "36"; verses 27:11:36',
-  },
-  {
-    refcode: 'BRHC89 424.3',
-    printed: 'verses 12 and 13',
-    stored: 'Revelation 9:12 over "12"; verses 66:9:12',
-  },
-  {
-    refcode: 'BRHC89 522.4',
-    printed: 'Jude 11-13',
-    stored: 'Jude 1:11 over "Jude 11-13"; verses 65:1:11',
-  },
-];
+export const NARROWED: readonly Narrowed[] = [];
 
 /** The links stored over the first place a paragraph prints `printed`, and
  *  the verses it holds in their books, as one line. */

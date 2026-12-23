@@ -437,9 +437,9 @@ describe('the fix tables', () => {
       ),
     ).toEqual({
       'settled words': [427, 'b67c478e12333c1a'],
-      'text fixes': [230, 'ddddd7e3b20ca2ae'],
+      'text fixes': [229, 'b3e767330cf62fbf'],
       'line fixes': [13, 'ac7bea9aed3499cf'],
-      'citation looks': [118, 'b1c28635deaffabc'],
+      'citation looks': [118, '462c1c75e66f4ee0'],
       'break looks': [1, '925ffb01ecdf55f4'],
       'mismatch looks': [0, 'f79406e351348da1'],
       'place looks': [14, '601e4e0923ec31eb'],
@@ -449,7 +449,7 @@ describe('the fix tables', () => {
       'structure keys': [9, '7e7440369326956b'],
       'indent keys': [5, '155084649d7ef116'],
       explained: [25, '31aee0070f740e3c'],
-      narrowed: [3, 'aeee2206653e693a'],
+      narrowed: [0, 'f79406e351348da1'],
       misprints: [1, 'ff734dc034d61694'],
     });
   });

@@ -16,7 +16,13 @@
  * where OCR lost it, or taken out.
  */
 
-import { placeOf, readCitations, type Citation, type CitationPlace } from '@manna/core/local-book';
+import {
+  noBible,
+  placeOf,
+  readCitations,
+  type Citation,
+  type CitationPlace,
+} from '@manna/core/local-book';
 import { Option } from 'effect';
 
 import { cleanCitations, cleanText, joinLines } from './transcribe.ts';
@@ -112,14 +118,14 @@ export const readAll = (
   text: string,
   place: Option.Option<CitationPlace>,
 ): ReturnType<typeof readCitations> => {
-  const reading = readCitations(text, place);
+  const reading = readCitations(text, place, [], noBible);
   const relative = reading.unlinked.flatMap((entry) => {
     const from = Option.firstSomeOf([
       Option.flatMap(entry.candidate, (title) => placeOf(title.replace(/:\d+$/, ''))),
       place,
     ]);
     if (Option.isNone(from)) return [];
-    const found = readCitations(entry.printed, from).citations[0];
+    const found = readCitations(entry.printed, from, [], noBible).citations[0];
     if (!found) return [];
     return [{ ...found, start: found.start + entry.start, end: found.end + entry.start }];
   });

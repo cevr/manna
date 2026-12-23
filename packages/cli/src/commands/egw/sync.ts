@@ -1,10 +1,12 @@
 import { syncEgwCorpus, type EgwSyncProgress } from '@manna/core/corpus-supply';
+import { EGWParagraphDatabase } from '@manna/core/egw-db';
 import { Console, Effect } from 'effect';
 import { Command, Flag } from 'effect/cli';
 
 import { CliProcess } from '../../services/process.js';
 import { encodeJson } from './format.js';
 import { FullLayer } from './layers.js';
+import { waitingLines } from './waiting.js';
 
 const syncLang = Flag.String('lang').pipe(
   Flag.withDescription('Language code (default: en)'),
@@ -83,6 +85,9 @@ export const egwSync = Command.make(
           );
         }
       }
+
+      const database = yield* EGWParagraphDatabase;
+      for (const line of waitingLines(yield* database.linksWaiting)) yield* Console.error(line);
 
       if (report.missing.length > 0) {
         const cliProcess = yield* CliProcess;
