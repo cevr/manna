@@ -1,23 +1,17 @@
 import { Option } from 'effect';
 
 import { questions, story, toCome } from '../data/index.ts';
+import { STRANDS } from './braid-names.ts';
+import { braidOf, type Link, type Placed, type Thread } from './braid.ts';
 import {
   shortName,
+  type BoxAt,
   type Drawn,
+  type DrawnBraid,
   type DrawnEvent,
-  type DrawnGroup,
   type DrawnRecord,
-  type DrawnRow,
 } from './drawn-types.ts';
-import {
-  besideName,
-  isDiffering,
-  notesOf,
-  procession,
-  questionsAt,
-  type Row,
-  type Step,
-} from './procession.ts';
+import { questionsAt } from './procession.ts';
 import { detailOf, pastTheRule, tour } from './tour.ts';
 import { entries, type Entry } from './whole.ts';
 
@@ -50,64 +44,103 @@ const recordOf = (entry: Entry): DrawnRecord => ({
   }),
 });
 
-const titleOf = (id: string) => toCome.find((event) => event.id === id)?.title ?? id;
+/** The braid the page draws, with room under each event for the questions asked there. */
+export const plan = braidOf(toCome, (id) =>
+  questionsAt(id).flatMap((asked) =>
+    questions.filter((question) => question.id === asked).map((question) => question.question),
+  ),
+);
 
-const eventOf = (id: string): ReadonlyArray<DrawnEvent> =>
-  toCome
-    .filter((event) => event.id === id)
-    .map((event) => ({
-      id,
-      title: event.title,
-      taught: [...new Set(event.quotes.map((quote) => shortName(quote.by)))].join(', '),
-      asked: questionsAt(id).flatMap((asked) =>
-        questions
-          .filter((question) => question.id === asked)
-          .map((question) => ({ id: question.id, question: question.question })),
-      ),
-    }));
-
-const groupOf = (step: Step): DrawnGroup => ({
-  name: [step]
-    .filter((chains) => chains.length > 1)
-    .map(besideName)
-    .join(''),
-  chains: step.map((chain) => chain.flatMap(eventOf)),
+const tenth = (value: number) => Math.round(value * 10) / 10;
+const boxOf = ({ x, y, w, h }: BoxAt): BoxAt => ({
+  x: tenth(x),
+  y: tenth(y),
+  w: tenth(w),
+  h: tenth(h),
 });
 
-/** What stands above a row: the bearing that says two events in it have no order between them, where no other bearing gives them one, else how its lanes stand to each other. */
-const aboveOf = (row: Row): ReadonlyArray<string> =>
-  Option.match(
-    Option.fromUndefinedOr(
-      toCome
-        .filter((event) => row.ids.includes(event.id))
-        .flatMap((event) => event.bearings.map((bearing) => ({ ...bearing, from: event.id })))
-        .find(
-          (bearing) =>
-            bearing.relation === 'order not stated' &&
-            row.ids.includes(bearing.event) &&
-            !isDiffering(bearing.from, bearing.event),
-        ),
+/** A strand's runs as one path, each level to its bend, through it, and level on; a stretch two runs share is drawn once, so its dashes do not fill each other in. */
+const pathOf = (links: ReadonlyArray<Link>): string =>
+  links
+    .map(({ x0, y0, x1, y1, bend: [from, to] }, at) => {
+      const [a, b, middle] = [tenth(y0), tenth(y1), tenth((from + to) / 2)];
+      const before = links.slice(0, at);
+      const left = before.some((link) => link.x0 === x0 && link.y0 === y0 && link.bend[0] === from);
+      const right = before.some((link) => link.x1 === x1 && link.y1 === y1 && link.bend[1] === to);
+      const start =
+        [`M${tenth(x0)} ${a}H${tenth(from)}`, `M${tenth(from)} ${a}`][Number(left)] ?? '';
+      const end = [`H${tenth(x1)}`, ''][Number(right)] ?? '';
+      return `${start}C${middle} ${a} ${middle} ${b} ${tenth(to)} ${b}${end}`;
+    })
+    .join('');
+
+const THREAD_TURN = 16;
+
+/** A thread as a path: level, one round corner, and down. */
+const threadOf = ({ x0, y0, x1, y1 }: Thread): string =>
+  `M${tenth(x0)} ${tenth(y0)}H${tenth(x1 - THREAD_TURN)}Q${tenth(x1)} ${tenth(y0)} ${tenth(x1)} ${tenth(y0 + THREAD_TURN)}V${tenth(y1)}`;
+
+const drawnEvent = (event: Placed): DrawnEvent => ({
+  id: event.id,
+  name: event.name,
+  lines: event.lines,
+  differs: event.differs.join(', '),
+  holds: event.holds,
+  runs: event.runs,
+  slot: event.slot,
+  passes: event.passes,
+  note: event.note,
+  box: boxOf(event.box),
+  head: tenth(event.head),
+  ...Option.match(event.noteBox, {
+    onNone: () => ({}),
+    onSome: (box) => ({ noteBox: boxOf(box) }),
+  }),
+  asked: questionsAt(event.id).flatMap((asked) =>
+    questions
+      .filter((question) => question.id === asked)
+      .map((question) => ({ id: question.id, question: question.question })),
+  ),
+  ...Option.match(event.askedBox, {
+    onNone: () => ({}),
+    onSome: (box) => ({ askedBox: boxOf(box) }),
+  }),
+  placed: toCome.some((each) => each.id === event.id && Object.hasOwn(each, 'places')),
+  row: event.row,
+});
+
+const braid: DrawnBraid = {
+  width: tenth(plan.width),
+  height: tenth(plan.height),
+  rows: plan.rows,
+  strands: STRANDS.map(({ line, name }) => ({
+    line,
+    name,
+    path: pathOf(plan.links.filter((link) => link.line === line)),
+    y: tenth(plan.roots.find((root) => root.line === line)?.y ?? 0),
+    ends: Math.max(
+      ...plan.events.filter((event) => event.lines.includes(line)).map((event) => event.row),
     ),
-    {
-      onNone: () => [row].filter((each) => each.unordered).map((each) => besideName(each.lanes)),
-      onSome: (bearing) => [
-        titleOf(bearing.from),
-        ' and ',
-        titleOf(bearing.event),
-        ': ',
-        bearing.relation,
-        ' · ',
-        shortName(bearing.by),
-      ],
-    },
-  );
-
-const rowOf = (row: Row): DrawnRow => ({
-  unordered: row.unordered,
-  above: aboveOf(row),
-  lanes: row.steps.map((lane) => lane.map(groupOf)),
-  below: notesOf(row),
-});
+  })),
+  threads: plan.threads.map(threadOf),
+  knots: plan.knots.map(({ name, x, y, nameY, row, joins }) => ({
+    name,
+    x: tenth(x),
+    y: tenth(y),
+    nameY: tenth(nameY),
+    row,
+    joins,
+  })),
+  groups: plan.groups.map((group) => ({
+    first: plan.events.find((event) => group.ids.includes(event.id))?.id ?? '',
+    words: group.words,
+    frame: boxOf(group.frame),
+    wordsBox: boxOf(group.wordsBox),
+    row: group.row,
+    to: group.to,
+  })),
+  events: plan.events.map(drawnEvent),
+};
 
 /**
  * All the opening script carries of the data. The build runs this module and writes its value in
@@ -134,6 +167,6 @@ export const drawn: Drawn = {
     end: step.end,
     ...Option.match(detailOf(step), { onNone: () => ({}), onSome: (detail) => ({ detail }) }),
   })),
-  phases: procession.map((phase) => ({ name: phase.name, rows: phase.rows.map(rowOf) })),
+  braid,
   pastTheRule,
 };
