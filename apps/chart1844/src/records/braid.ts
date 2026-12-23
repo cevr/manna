@@ -58,6 +58,8 @@ export interface Placed {
   readonly passes: boolean;
   readonly note: string;
   readonly box: BoxAt;
+  /** How wide its name stands at the head of its box, which may run on past it. */
+  readonly head: number;
   readonly noteBox: Option.Option<BoxAt>;
   readonly askedBox: Option.Option<BoxAt>;
   readonly row: number;
@@ -159,6 +161,8 @@ interface Card {
   readonly passes: Option.Option<string>;
   /** Every event within it, and within those. */
   readonly holds: ReadonlyArray<string>;
+  /** The width its words are set to. */
+  readonly head: number;
   readonly width: number;
   readonly height: number;
   readonly asked: { readonly w: number; readonly h: number };
@@ -229,7 +233,8 @@ const cardsOf = (
     const told = differs.length + questions.w > 0;
     const width = [PLAIN_WIDTH, TOLD_WIDTH][Number(told)] ?? PLAIN_WIDTH;
     const long = KNOTS.some((knot) => knot.event !== id && order.differ(id, knot.event));
-    const measure = ([width, LONG_WIDTH][Number(long)] ?? width) - 20;
+    const head = [width, LONG_WIDTH][Number(long)] ?? width;
+    const measure = head - 20;
     const red = differs
       .slice(0, 1)
       .map(() => heightOf(DIFFER + differs.join(', '), measure, SMALL) + 2);
@@ -247,6 +252,7 @@ const cardsOf = (
         (knot) => knot.event,
       ),
       holds: events.filter((other) => order.within(other.id, id)).map((other) => other.id),
+      head,
       width,
       height: Math.max(40, 14 + heightOf(name, measure, NAME) + sum(red)),
       asked: questions,
@@ -1097,6 +1103,7 @@ export const braidOf = (
       passes: Option.isSome(card.passes),
       note: notes.get(card.id) ?? '',
       box: boxOf(card.id),
+      head: Math.min(card.head, boxOf(card.id).w),
       noteBox: Option.fromUndefinedOr(noteBoxes.get(card.id)),
       askedBox: askedAt(card),
       ...down.placeOf(card),

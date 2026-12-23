@@ -659,12 +659,12 @@ describe.each([
     expect(shownOrder).toEqual(toCome.toSorted((x, y) => x.order - y.order).map((e) => e.id));
     const wide = size.width > 760;
     const boxes = await boxesOf(
-      '.procession :is(.knot, .rail-knot, [data-id="sealing"], [data-id="close-of-probation"])',
+      '.procession :is(.knot, .rail-knot, [data-id="sealing"], [data-id="close-of-probation"], .station:has([data-id="sealing"]) .station-bar)',
     );
     const named = (id: string) => Option.getOrThrow(Arr.findFirst(boxes, (box) => box.name === id));
     const [sealing, close] = [named('sealing'), named('close-of-probation')];
     const knots = boxes
-      .filter((box) => ![sealing, close].includes(box))
+      .filter((box) => ![sealing, close].includes(box) && box.name !== 'station-bar')
       .toSorted((a, b) => a.left - b.left || a.top - b.top);
     expect(knots.length).toBe(2);
     const [first] = knots;
@@ -674,7 +674,7 @@ describe.each([
         'The coming of Christ',
       ]);
       expect(sealing.left).toBeLessThan(first?.left ?? 0);
-      expect(sealing.right).toBeGreaterThan(close.right);
+      expect(named('station-bar').right).toBeGreaterThan(close.right);
     } else {
       expect(sealing.top).toBeLessThan(first?.top ?? 0);
       expect(sealing.bottom).toBeGreaterThanOrEqual(close.bottom - 1);

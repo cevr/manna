@@ -134,7 +134,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       el.firstElementChild?.append(piece);
     });
     expect(await neverWhole(page, '.procession .braid')).toEqual(['wider than the view']);
-    await page.locator('.procession-say').evaluate((el) => {
+    await page.locator('.procession-head').evaluate((el) => {
       const held = document.createElement('div');
       held.style.cssText = 'overflow:hidden;width:60px;white-space:nowrap';
       held.innerHTML = '<span class="held">cut by a box that does not scroll</span>';

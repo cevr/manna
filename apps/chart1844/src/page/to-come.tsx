@@ -63,13 +63,22 @@ const StationOf = (props: {
     data-lane={props.event.lane}
     style={boxRows(props.event)}
   >
+    <Show when={props.event.over || props.event.holds}>
+      <span
+        class="station-bar"
+        aria-hidden="true"
+        data-line={props.event.lines[0]}
+        style={placeAt(props.event.box)}
+        onClick={() => props.read(props.event.id)}
+      />
+    </Show>
     <button
       type="button"
       class="station-btn"
       data-id={props.event.id}
       data-line={props.event.lines[0]}
       aria-describedby={`on-${props.event.id}`}
-      style={placeAt(props.event.box)}
+      style={placeAt({ ...props.event.box, w: props.event.head })}
       onClick={() => props.read(props.event.id)}
     >
       <span class="station-title">{props.event.name}</span>

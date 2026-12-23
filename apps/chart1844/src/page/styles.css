@@ -2081,6 +2081,7 @@ button {
 .strands,
 .abreast,
 .abreast-words,
+.station-bar,
 .station-btn,
 .station-note,
 .asked {
@@ -2250,11 +2251,32 @@ button {
 
 @container procession (min-width: 760px) {
   .station[data-runs='true'] .station-btn {
-    border-right: 0;
+    border-color: transparent;
+    background: none;
   }
 
-  .station[data-runs='true']:not([data-open='true']) .station-btn:not(:focus-visible) {
+  .station[data-runs='true'][data-open='true'] .station-btn:not(:focus-visible) {
+    outline: 0;
+  }
+
+  .station-bar {
+    height: var(--h);
+    border: 1px solid var(--strand);
+    border-right: 0;
+    border-radius: 2px 0 0 2px;
+    background: var(--paper-2);
+    cursor: pointer;
     mask-image: linear-gradient(to left, transparent, #000 28px);
+  }
+
+  .station-bar:hover,
+  .station-bar:has(+ .station-btn:hover) {
+    background: color-mix(in srgb, var(--strand) 10%, var(--paper-2));
+  }
+
+  .station[data-open='true'] .station-bar {
+    border-width: 3px 0 3px 3px;
+    background: color-mix(in srgb, var(--strand) 14%, var(--paper-2));
   }
 }
 
@@ -2264,6 +2286,7 @@ button {
   }
 
   .corner-map,
+  .station-bar,
   .strands {
     display: none;
   }

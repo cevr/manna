@@ -84,6 +84,7 @@ const drawnEvent = (event: Placed): DrawnEvent => ({
   passes: event.passes,
   note: event.note,
   box: boxOf(event.box),
+  head: tenth(event.head),
   ...Option.match(event.noteBox, {
     onNone: () => ({}),
     onSome: (box) => ({ noteBox: boxOf(box) }),

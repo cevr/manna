@@ -99,6 +99,8 @@ export interface DrawnEvent {
   readonly passes: boolean;
   readonly note: string;
   readonly box: BoxAt;
+  /** How wide its name stands at the head of its box. */
+  readonly head: number;
   readonly noteBox?: BoxAt;
   readonly asked: ReadonlyArray<{ readonly id: string; readonly question: string }>;
   readonly askedBox?: BoxAt;
