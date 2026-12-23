@@ -170,7 +170,8 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
       await quiet(page);
       return (await collisions(page)).filter((hit) => /cut-box|over-both/.test(hit));
     };
-    const onMap = (hit: string) => hit.includes('cut-box') && hit.includes('map-says');
+    const isOnWords = (hit: string) => /p\.(?:map-says|map-event|by|note) /.test(hit);
+    const onMap = (hit: string) => hit.includes('cut-box') && isOnWords(hit);
     const onPiece = (hit: string) => hit.includes('cut-box') && hit.includes('over-both');
     expect((await hits()).filter(onMap)).toEqual([]);
 
@@ -185,7 +186,7 @@ describe.each(SIZES)('nothing lies on anything at $width by $height', (size) => 
     });
     const over = await hits();
     expect(over.filter(onPiece).length).toBeGreaterThan(0);
-    expect(over.some((hit) => hit.includes('over-both') && hit.includes('map-says'))).toBe(true);
+    expect(over.some((hit) => hit.includes('over-both') && isOnWords(hit))).toBe(true);
 
     await page.locator('.over-both').evaluate((piece) => {
       piece.textContent = 'over the box';

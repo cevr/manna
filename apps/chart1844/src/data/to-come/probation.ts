@@ -34,7 +34,8 @@ export const investigativeJudgment: ToComeEvent = {
   lines: [
     {
       line: 'heaven',
-      note: 'Haskell: it began before the throne of God, in the most holy apartment.',
+      by: HASKELL,
+      note: 'It began before the throne of God, in the most holy apartment.',
       quotes: [
         cite(
           'ssp',
@@ -46,7 +47,8 @@ export const investigativeJudgment: ToComeEvent = {
     },
     {
       line: 'church',
-      note: 'Ellen White: only the professed people of God are considered.',
+      by: EGW,
+      note: 'Only the professed people of God are considered.',
       quotes: [
         cite(
           'gc88',
@@ -257,7 +259,8 @@ export const sealing: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Haskell: the sealing angel goes through the church.',
+      by: HASKELL,
+      note: 'The sealing angel goes through the church.',
       quotes: [
         cite(
           'sdp',
@@ -1397,7 +1400,8 @@ export const imageToTheBeast: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: Protestant America will have formed an image of the Roman hierarchy.',
+      by: EGW,
+      note: 'Protestant America will have formed an image of the Roman hierarchy.',
       quotes: [
         cite(
           'gc88',
@@ -1410,7 +1414,8 @@ export const imageToTheBeast: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Ellen White: the leading churches of the United States.',
+      by: EGW,
+      note: 'The leading churches of the United States.',
       quotes: [
         cite(
           'gc88',
@@ -1684,7 +1689,8 @@ export const sundayLaw: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Ellen White: the rulers of our nation will enforce it by legislative enactments.',
+      by: EGW,
+      note: 'The rulers of our nation will enforce it by legislative enactments.',
       quotes: [
         cite(
           'review-egw',
@@ -1697,7 +1703,8 @@ export const sundayLaw: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Ellen White: the enforcement of Sunday-keeping in the United States.',
+      by: EGW,
+      note: 'The enforcement of Sunday-keeping in the United States.',
       quotes: [
         cite(
           'gc88',
@@ -1709,7 +1716,8 @@ export const sundayLaw: ToComeEvent = {
       at: UNITED_STATES,
     },
     {
-      note: 'Ellen White: foreign nations will follow the United States.',
+      by: EGW,
+      note: 'Foreign nations will follow the United States.',
       quotes: [
         cite(
           'testimonies-6',
@@ -1864,7 +1872,8 @@ export const shaking: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Ellen White: a shaking among God’s people.',
+      by: EGW,
+      note: 'A shaking among God’s people.',
       quotes: [
         cite(
           'ltms-6',
@@ -1900,8 +1909,20 @@ export const shaking: ToComeEvent = {
       relation: 'before',
       event: 'loud-cry',
       by: JONES,
-      note: 'Of the chapter in the testimonies: the shaking prepares for the loud cry.',
+      note: 'Of Joel’s second chapter, as given in the Testimony on “The Shaking”: the shaking prepares for the loud cry.',
       quotes: [
+        cite(
+          'gcdb-1893',
+          'GCB/GCDB 1893, page 150.6',
+          JONES,
+          'Now let us turn to the book of Joel and read that second chapter again.',
+        ),
+        cite(
+          'gcdb-1893',
+          'GCB/GCDB 1893, page 150.6',
+          JONES,
+          'If you turn to that Testimony (Vol. 1, p. 180) that tells about “The Shaking,” you will find this chapter there given by the Spirit of the Lord',
+        ),
         cite(
           'gcdb-1893',
           'GCB/GCDB 1893, page 150.6',
@@ -1995,7 +2016,8 @@ export const loudCry: ToComeEvent = {
   lines: [
     {
       line: 'church',
-      note: 'Ellen White: they had received the latter rain.',
+      by: EGW,
+      note: 'They had received the latter rain.',
       quotes: [
         cite(
           'ew',
@@ -2007,7 +2029,8 @@ export const loudCry: ToComeEvent = {
     },
     {
       line: 'world',
-      note: 'Ellen White: the warning is given all over the earth.',
+      by: EGW,
+      note: 'The warning is given all over the earth.',
       quotes: [
         cite(
           'gc88',
@@ -2020,7 +2043,8 @@ export const loudCry: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Ellen White: all over the earth.',
+      by: EGW,
+      note: 'All over the earth.',
       quotes: [
         cite(
           'gc88',
@@ -2249,7 +2273,8 @@ export const satanPersonatesChrist: ToComeEvent = {
   lines: [
     {
       line: 'satan',
-      note: 'Ellen White: the crowning act in the drama of deception is his own.',
+      by: EGW,
+      note: 'The crowning act in the drama of deception is his own.',
       quotes: [
         cite(
           'gc88',
@@ -2261,7 +2286,8 @@ export const satanPersonatesChrist: ToComeEvent = {
     },
     {
       line: 'world',
-      note: 'Ellen White: he manifests himself among men in different parts of the earth.',
+      by: EGW,
+      note: 'He manifests himself among men in different parts of the earth.',
       quotes: [
         cite(
           'gc88',
@@ -2274,7 +2300,8 @@ export const satanPersonatesChrist: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Ellen White: in different parts of the earth.',
+      by: EGW,
+      note: 'In different parts of the earth.',
       quotes: [
         cite(
           'gc88',
@@ -2433,7 +2460,8 @@ export const kingOfTheNorth: ToComeEvent = {
   lines: [
     {
       line: 'world',
-      note: 'Smith: the Turk, driven from Europe, moves his seat of government.',
+      by: SMITH,
+      note: 'The Turk, driven from Europe, moves his seat of government.',
       quotes: [
         cite(
           'dar',
@@ -2446,7 +2474,8 @@ export const kingOfTheNorth: ToComeEvent = {
   ],
   places: [
     {
-      note: 'Smith: the Turk makes Jerusalem his temporary seat of government.',
+      by: SMITH,
+      note: 'The Turk makes Jerusalem his temporary seat of government.',
       quotes: [
         cite(
           'dar',
@@ -2458,7 +2487,8 @@ export const kingOfTheNorth: ToComeEvent = {
       at: JERUSALEM,
     },
     {
-      note: 'Haskell: he will remove from Constantinople.',
+      by: HASKELL,
+      note: 'He will remove from Constantinople.',
       quotes: [
         cite(
           'sdp',
@@ -2470,7 +2500,8 @@ export const kingOfTheNorth: ToComeEvent = {
       at: CONSTANTINOPLE,
     },
     {
-      note: 'Haskell: in Palestine, between the Mediterranean and Red Seas.',
+      by: HASKELL,
+      note: 'In Palestine, between the Mediterranean and Red Seas.',
       quotes: [
         cite(
           'sdp',
@@ -2640,7 +2671,8 @@ export const closeOfProbation: ToComeEvent = {
   lines: [
     {
       line: 'heaven',
-      note: 'Ellen White: Jesus ceases his intercession in the sanctuary above.',
+      by: EGW,
+      note: 'Jesus ceases his intercession in the sanctuary above.',
       quotes: [
         cite(
           'gc88',
@@ -2652,7 +2684,8 @@ export const closeOfProbation: ToComeEvent = {
     },
     {
       line: 'world',
-      note: 'Ellen White: mercy no longer pleads for the guilty inhabitants of the earth.',
+      by: EGW,
+      note: 'Mercy no longer pleads for the guilty inhabitants of the earth.',
       quotes: [
         cite(
           'gc88',
@@ -2763,7 +2796,8 @@ export const michaelStandsUp: ToComeEvent = {
   lines: [
     {
       line: 'heaven',
-      note: 'Smith: Michael receives the kingdom from his Father.',
+      by: SMITH,
+      note: 'Michael receives the kingdom from his Father.',
       quotes: [
         cite(
           'dar',

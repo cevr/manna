@@ -80,8 +80,8 @@ describe('the procession of the events to come', () => {
     const map = Schema.decodeSync(PlacesFile)(filesOf('').get('places') ?? '');
     const named = toCome.filter((event) => Object.hasOwn(event, 'places'));
     expect(map.events.map((event) => event.id)).toEqual(named.map((event) => event.id));
-    expect(map.events.map((event) => event.notes)).toEqual(
-      named.map((event) => (event.places ?? []).map((place) => place.note)),
+    expect(map.events.map((event) => event.says)).toEqual(
+      named.map((event) => (event.places ?? []).map(({ by, note }) => ({ by, note }))),
     );
     const points = map.events.flatMap((event) => event.points);
     expect(points.length).toBeGreaterThan(0);

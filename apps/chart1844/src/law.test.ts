@@ -63,10 +63,13 @@ import {
   type ChartSum,
   type Difference,
   type DifferenceSide,
+  type EventLine,
+  type Place,
   type Quote,
   type Relation,
   type Scripture,
   type StoryLine,
+  type Telling,
   type WebWork,
 } from './schema.ts';
 import { paragraphNamed, quotedIn, wordCount } from './sources.ts';
@@ -1236,23 +1239,36 @@ describe('the events to come after 1844', () => {
       'On Pemberton 18:',
       'As Joseph Wolff says,',
     ],
-  ])('no note may say “%s”, of a bearing or of a side of a difference', (naming) => {
+    ...[
+      'haskell says',
+      'as haskell says,',
+      'as joseph bates says,',
+      'as HASKELL says,',
+      'the general conference committee says',
+    ],
+  ])('no note may say “%s”, of a bearing, a side of a difference, a line or a place', (naming) => {
     const [event] = toCome.filter((each) => each.differs && each.bearings.some(isFromStory));
     const bearing = event?.bearings.find(isFromStory);
     const [difference] = event?.differs ?? [];
-    expect(event && bearing && difference).toBeTruthy();
-    if (!event || !bearing || !difference) return;
+    const placed = toCome.find((each) => each.places);
+    const [line] = placed?.lines ?? [];
+    const [place] = placed?.places ?? [];
+    expect(event && bearing && difference && line && place).toBeTruthy();
+    if (!event || !bearing || !difference || !line || !place) return;
     const problemsWith = (opening: string) => {
       const note = `${opening} the plagues fall.`.trim();
       const [first, ...rest] = difference.says;
       const says = [{ by: '', ...first, note }, ...rest];
-      const { differs: _differs, ...bare } = event;
+      const { differs: _differs, ...told } = event;
+      const bare = { ...told, lines: [], places: [], bearings: [] };
       return [
         writersOf({ ...bare, bearings: [{ ...bearing, note }] }),
-        writersOf({ ...event, bearings: [], differs: [{ ...difference, says }] }),
+        writersOf({ ...bare, differs: [{ ...difference, says }] }),
+        writersOf({ ...bare, lines: [{ ...line, note }] }),
+        writersOf({ ...bare, places: [{ ...place, note }] }),
       ];
     };
-    expect(problemsWith('')).toEqual([[], []]);
+    expect(problemsWith('')).toEqual([[], [], [], []]);
     for (const problems of problemsWith(naming)) expect(problems).not.toEqual([]);
   });
 
@@ -1280,7 +1296,7 @@ describe('the events to come after 1844', () => {
     ]);
   });
 
-  test('no note of a bearing or a difference names anyone: who says it, and whose words he speaks of, are fields', () => {
+  test('no note of a line, a place, a bearing or a difference names anyone: who says it, and whose words he speaks of, are fields', () => {
     expect(writerProblems(toCome, works, readNames)).toEqual([]);
     expect(toCome.flatMap((event) => event.bearings).length).toBeGreaterThan(100);
   });
@@ -1289,11 +1305,30 @@ describe('the events to come after 1844', () => {
     const headed = toCome.flatMap(({ differs: _differs, ...event }) =>
       event.bearings.map((bearing) => ({
         ...event,
+        lines: [],
+        places: [],
         bearings: [{ ...bearing, note: `${bearing.by}: ${bearing.note}` }],
       })),
     );
     expect(headed.length).toBeGreaterThan(100);
     expect(headed.filter((event) => writersOf(event).length === 0)).toEqual([]);
+  });
+
+  test('every note of a line or a place headed by its writer’s name, or given to one its quotations are not by, is caught', () => {
+    const untold = (change: (was: EventLine | Place) => Partial<Telling>) =>
+      toCome.flatMap(({ differs: _differs, ...event }) => {
+        const bare = { ...event, bearings: [], lines: [], places: [] };
+        return [
+          ...event.lines.map((line) => ({ ...bare, lines: [{ ...line, ...change(line) }] })),
+          ...(event.places ?? []).map((place) => ({
+            ...bare,
+            places: [{ ...place, ...change(place) }],
+          })),
+        ].filter((each) => writersOf(each).length === 0);
+      });
+    expect(untold(() => ({})).length).toBeGreaterThan(50);
+    expect(untold((was) => ({ note: `${was.by}: ${was.note}` }))).toEqual([]);
+    expect(untold(() => ({ by: 'Joseph Bates' }))).toEqual([]);
   });
 
   test('another’s words are spoken of only where the quoted work’s title names him, and a work named is one quoted', () => {
@@ -1321,9 +1356,10 @@ describe('the events to come after 1844', () => {
       (event.differs ?? []).map((difference) => ({ event, difference })),
     );
     expect(differences.length).toBeGreaterThan(5);
+    const alone = { bearings: [], lines: [], places: [] };
     for (const { event, difference } of differences) {
       const problemsWith = (says: Difference['says']) =>
-        writersOf({ ...event, bearings: [], differs: [{ ...difference, says }] });
+        writersOf({ ...event, ...alone, differs: [{ ...difference, says }] });
       const pair = `${event.id}, ${difference.event}`;
       const [first] = difference.says;
       expect(first).toBeTruthy();

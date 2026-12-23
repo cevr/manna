@@ -336,10 +336,14 @@ export type Bearing = typeof Bearing.Type;
 export const LineId = Schema.Literals(['heaven', 'church', 'world', 'satan']);
 export type LineId = typeof LineId.Type;
 
+/** What one writer has of an event: who he is, and a note that names no one, as a bearing's does. */
+export const Telling = Schema.Struct({ by: Words, note: Words });
+export type Telling = typeof Telling.Type;
+
 /** A line an event runs on, held to a pioneer's words that place it there. */
 export const EventLine = Schema.Struct({
+  ...Telling.fields,
   line: LineId,
-  note: Schema.String.check(Schema.isNonEmpty()),
   quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
 });
 export type EventLine = typeof EventLine.Type;
@@ -355,7 +359,7 @@ export type MapPoint = typeof MapPoint.Type;
 
 /** A place a pioneer names for an event, in his words, with its point where it is one on a map. */
 export const Place = Schema.Struct({
-  note: Schema.String.check(Schema.isNonEmpty()),
+  ...Telling.fields,
   quotes: Schema.Array(Quote).check(Schema.isMinLength(1)),
   at: Schema.optionalKey(MapPoint),
 });
@@ -364,10 +368,6 @@ export type Place = typeof Place.Type;
 /** One side of a difference: how the event stands to the other in one pioneer's words. */
 export const DifferenceSide = Schema.Struct({ relation: Relation, quote: Quote });
 export type DifferenceSide = typeof DifferenceSide.Type;
-
-/** What one writer has of a difference: who he is, and a note that names no one, as a bearing's does. */
-export const Telling = Schema.Struct({ by: Words, note: Words });
-export type Telling = typeof Telling.Type;
 
 /**
  * Another event the pioneers place differently against this one, or one pioneer in two places. Each side names its

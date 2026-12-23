@@ -1,6 +1,6 @@
 import { Option } from 'effect';
 
-import type { Bearing, Difference, ToComeEvent, Work } from '../../schema.ts';
+import type { Bearing, Difference, EventLine, Place, ToComeEvent, Work } from '../../schema.ts';
 import { unsaidNames } from '../lives/said.ts';
 
 /** A person's name as printed, in its words: given names or initials, then the family name. */
@@ -41,20 +41,26 @@ const FAMILY = /^\p{Lu}\p{L}+$/u;
 /** Whether a byline is one person's name, and not a periodical's or a body's. */
 export const isPerson = (by: string): boolean => PERSON.test(by) && !PERIODICAL.test(by);
 
-/** Reads the names of a set of writers in a text: a person by his family name with what given names stand before it, a body by its whole name. */
+/** Reads the names of a set of writers in a text: a person by his family name with what given names stand before it, a body by its whole name, in capitals or in lower case alike. */
 export const namesReader = (writers: ReadonlyArray<string>) => {
-  const people = writers.filter((writer) => isPerson(writer) || FAMILY.test(writer));
+  const isOne = (writer: string) => isPerson(writer) || FAMILY.test(writer);
+  const people = writers.filter(isOne).map((writer) => writer.toLowerCase());
   const families = new Set(people.flatMap((person) => person.match(/\p{L}+$/u) ?? []));
   const given = new Set(people.flatMap((person) => person.match(/\p{L}{2,}(?= )/gu) ?? []));
   const person = new RegExp(
-    `(?<!\\p{L})(?:(?:\\p{Lu}\\.|${[...given].join('|')})\\s*)*(?:${[...families].join('|')})(?!\\p{L})`,
+    `(?<!\\p{L})(?:(?:\\p{L}\\.|${[...given].join('|')})\\s*)*(?:${[...families].join('|')})(?!\\p{L})`,
     'gu',
   );
-  const bodies = [...new Set(writers.filter((writer) => !people.includes(writer)))];
-  return (text: string): ReadonlyArray<string> => [
-    ...(text.match(person) ?? []),
-    ...bodies.filter((body) => text.includes(body)),
-  ];
+  const bodies = new Set(
+    writers.filter((writer) => !isOne(writer)).map((body) => body.toLowerCase()),
+  );
+  return (text: string): ReadonlyArray<string> => {
+    const lowered = text.toLowerCase();
+    return [
+      ...(lowered.match(person) ?? []),
+      ...[...bodies].filter((body) => lowered.includes(body)),
+    ];
+  };
 };
 type NamesReader = ReturnType<typeof namesReader>;
 
@@ -114,9 +120,20 @@ const tellingProblems = (
   ];
 };
 
+/** The names in the note of a line or a place that its own quotations do not carry, and the quotations that are not its writer's. */
+const placingProblems = (
+  { by, note, quotes }: EventLine | Place,
+  read: NamesReader,
+): ReadonlyArray<string> => [
+  ...namesIn(note, quotes.map((quote) => quote.text).join(' \n '), read).map(
+    (name) => `the note names ${name}`,
+  ),
+  ...quotes.filter((quote) => quote.by !== by).map((quote) => `it quotes ${quote.by}`),
+];
+
 /**
- * What is wrong with who the bearings and differences are told as by. A note names no one: its writer is `by`, and
- * another he speaks of is `onWordsOf`. Each writer on a side of a difference has one note there, and no one else has.
+ * What is wrong with who the lines, places, bearings and differences are told as by. A note names no one: its writer is
+ * `by`, and another he speaks of is `onWordsOf`. Each writer on a side of a difference has one note there, and no one else has.
  * `among` is where the words of a pair of events are read.
  */
 export const writerProblems = (
@@ -129,6 +146,9 @@ export const writerProblems = (
   const heardWith = (event: ToComeEvent, other: string) =>
     heardOf(among.filter((each) => each.id === event.id || each.id === other));
   return events.flatMap((event) => [
+    ...[...event.lines, ...(event.places ?? [])].flatMap((noted) =>
+      placingProblems(noted, read).map((problem) => `${event.id}, ${noted.by}: ${problem}`),
+    ),
     ...event.bearings.flatMap((bearing) =>
       [
         ...namesIn(bearing.note, heardWith(event, bearing.event), read).map(
