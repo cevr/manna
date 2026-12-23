@@ -135,7 +135,11 @@ const limitWalk = (seed: number) =>
         const want = `${change.answer}, holding ${change.after.shown.join()}`;
         if (seen !== want) faults.push(`seed ${seed}: ${change.name}: ${seen}; not ${want}`);
         held = change.after;
-        byUnmoved ||= change.byUnmoved;
+        byUnmoved ||=
+          change.byUnmoved &&
+          older.every((verse) =>
+            (device.disk.get(PASSAGES_KEY) ?? '').includes(JSON.stringify(law(verse))),
+          );
       }
     });
     yield* Effect.promise(() => run(changes));
