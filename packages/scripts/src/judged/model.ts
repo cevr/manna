@@ -38,7 +38,7 @@ const typesafeKey = Effect.gen(function* () {
 /**
  * A model that refuses every question as asked with no key: it reads no key,
  * from the environment or the keychain, and calls no host. The lint asks it
- * when it finds no key, and a review (`lint:review`) asks it always.
+ * when it finds no key, and a review (`lint:judged --review`) asks it always.
  */
 export const refusingModel = Layer.effect(DecisionModel.DecisionModel)(
   DecisionModel.make({

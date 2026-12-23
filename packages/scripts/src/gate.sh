@@ -3,8 +3,8 @@
 #
 # 1. The lint (`lint-gate.ts`): every deterministic rule. The native rules run
 #    over every file; the JS plugins' rules only over the files whose content
-#    no earlier run passed. The judged rules are not here: `bun run lint`
-#    runs them in the slow suite.
+#    no earlier run passed. The judged rules are not here:
+#    `bun run lint:judged` alone runs them, by hand.
 # 2. The lessons ledger (`lessons/check.ts`): each entry of `docs/lessons.md`
 #    and of `docs/lessons/` held to the files its guard names, read every run, since those files lie
 #    anywhere in the repo and no workspace's cached inputs can list them.

@@ -13,8 +13,8 @@
 #    names it (`test:slow: <workspace>#<task> alive past 60 min`), ends it
 #    and lets the tasks after it run, and the turbo step exits 124
 #    (`slow-tasks.ts`, `SLOW_TASK_BOUND_MS` in `gate-tests/bound.ts`).
-# 2. The full lint (`bun run lint`): the judged rules, then every rule over
-#    every file, no file kept.
+# 2. The full lint (`bun run lint`): every deterministic rule over every
+#    file, no file kept.
 # 3. The format check and the dead exports.
 # 4. `bun run test:reads`: each file, module and native library a unit
 #    test's bun processes open is one its cached `test` task hashes

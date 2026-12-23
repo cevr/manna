@@ -6,7 +6,7 @@ import { Diagnostic, Plugin, Rule, RuleContext, Visitor } from 'oxlint-plugin-ef
 
 import {
   Findings,
-  REVIEW_ENV,
+  LINT_ENV,
   findingsFileOf,
   makersHash,
   ruleSignature,
@@ -205,13 +205,8 @@ const keptOf = (
     },
   });
 
-/** Whether this oxlint run is a review's (`REVIEW_ENV`), read once a process. */
-const reviewing = Effect.runSync(
-  Config.Boolean(REVIEW_ENV).pipe(
-    Config.withDefault(false),
-    Effect.orElseSucceed(() => false),
-  ),
-);
+/** What this oxlint run reports the kept answers from (`LINT_ENV`), read once a process; none, and it reports none. */
+const reads = Effect.runSync(Config.Literals(['last-run', 'store'], LINT_ENV).pipe(Effect.option));
 
 /**
  * The findings of rule `id` (its options `options`) in `file`, whose text is
@@ -220,6 +215,7 @@ const reviewing = Effect.runSync(
  * always, so a findings file left from an earlier run hides none.
  */
 const reportedOf = (
+  from: 'last-run' | 'store',
   cwd: string,
   settings: Settings,
   id: string,
@@ -227,7 +223,7 @@ const reportedOf = (
   file: string,
   text: string,
 ): ReadonlyArray<Reported> => {
-  if (reviewing) return keptOf(cwd, settings, options, file, text);
+  if (from === 'store') return keptOf(cwd, settings, options, file, text);
   return Option.getOrElse(lastRunOf(cwd, settings, id, options, file, text), () =>
     keptOf(cwd, settings, options, file, text),
   );
@@ -235,7 +231,8 @@ const reportedOf = (
 
 /**
  * The rule `judged/<id>`: each item of a file it reads whose kept answer is
- * at or over its threshold (`reportedOf`).
+ * at or over its threshold (`reportedOf`), in a run `LINT_ENV` turns it on
+ * for; in any other it reads no answer and reports nothing.
  */
 const judgedRule = (id: string) =>
   Rule.define({
@@ -248,6 +245,8 @@ const judgedRule = (id: string) =>
     }),
     options: RuleOptions,
     create: function* (options) {
+      if (Option.isNone(reads)) return Visitor.on('Program', () => Effect.void);
+      const from = reads.value;
       const context = yield* RuleContext;
       const file = relative(context.cwd, context.filename);
       const settings = Schema.decodeUnknownOption(SharedSettings)(context.settings);
@@ -256,7 +255,7 @@ const judgedRule = (id: string) =>
       const { judged } = settings.value;
       return Visitor.on('Program', () =>
         Effect.forEach(
-          reportedOf(context.cwd, judged, id, options, file, context.sourceCode.text),
+          reportedOf(from, context.cwd, judged, id, options, file, context.sourceCode.text),
           ({ start, p }) =>
             context.report(
               Diagnostic.make({

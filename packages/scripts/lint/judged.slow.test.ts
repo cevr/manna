@@ -3,7 +3,7 @@ import { Clock, Effect, FileSystem, Path, Schema, Stream } from 'effect';
 import { describe, expect, it } from 'effect-bun-test';
 import { ChildProcess, ChildProcessSpawner } from 'effect/process';
 
-import { Findings, makersHash, ruleSignature, textHash } from '../src/judged/findings.ts';
+import { Findings, LINT_ENV, makersHash, ruleSignature, textHash } from '../src/judged/findings.ts';
 import { itemsOf, parse } from '../src/judged/items.ts';
 import { MAX_AGE_DAYS, Store, cacheKey, dayOf } from '../src/judged/store.ts';
 import { historyComment, ruleKeyOf } from '../src/judged/testing.ts';
@@ -34,14 +34,16 @@ const MOVED = [
   '};',
 ].join('\n');
 
-/** Runs oxlint in `cwd`; answers its exit code and the judged lines it prints. */
-const oxlint = (cwd: string) =>
+/** Runs oxlint in `cwd` with `reads` as its `LINT_ENV` (empty, as a plain lint runs it); answers its exit code and the judged lines it prints. */
+const oxlint = (cwd: string, reads: 'last-run' | '' = 'last-run') =>
   Effect.scoped(
     Effect.gen(function* () {
       const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
       const handle = yield* spawner.spawn(
         ChildProcess.make(OXLINT, ['--format', 'unix', '-c', 'oxlintrc.json', 'src'], {
           cwd,
+          env: { [LINT_ENV]: reads },
+          extendEnv: true,
           forceKillAfter: '5 seconds',
         }),
       );
@@ -105,6 +107,26 @@ const REPORT =
   "the comment tells the code's history: say what it does today and why; how it got here lives in git log";
 
 describe('the judged plugin', () => {
+  it.live(
+    'reports nothing in a run that does not turn it on, though the store holds a finding at error',
+    () =>
+      Effect.gen(function* () {
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const dir = yield* scratch('error');
+        yield* fs.writeFileString(path.join(dir, 'src/x.ts'), SOURCE);
+        yield* fs.writeFileString(
+          path.join(dir, '.git', 'kept.json'),
+          yield* storeOf([0.95, 0.95, 0.95]),
+        );
+        expect((yield* oxlint(dir)).lines).toHaveLength(3);
+        const plain = yield* oxlint(dir, '');
+        expect(plain.lines).toEqual([]);
+        expect(plain.code).toBe(0);
+      }).pipe(Effect.scoped, Effect.provide(BunServices.layer)),
+    SPAWNS_MS,
+  );
+
   it.live(
     'reports a kept answer at or over its threshold, at its line, and nothing with no store',
     () =>

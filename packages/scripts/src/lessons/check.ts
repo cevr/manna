@@ -11,13 +11,13 @@ Effect.gen(function* () {
   const started = yield* Clock.currentTimeMillis;
   const [given] = yield* (yield* Stdio.Stdio).args;
   const root = path.resolve(given ?? path.join(import.meta.dir, '..', '..', '..', '..'));
-  const { entries, problems } = yield* ledgerProblems(root);
+  const { entries, off, problems } = yield* ledgerProblems(root);
   yield* Effect.forEach(problems, (problem) => Console.log(`lessons ${problem}`), {
     discard: true,
   });
   const ended = yield* Clock.currentTimeMillis;
   yield* Console.log(
-    `lessons: ${entries} entries, ${problems.length} problem(s), ${ended - started} ms`,
+    `lessons: ${entries} entries, ${off} guard(s) off, ${problems.length} problem(s), ${ended - started} ms`,
   );
   yield* Effect.sync(() => {
     process.exitCode = Math.min(problems.length, 1);

@@ -99,10 +99,11 @@
     // wait), never a fixed time: under load the fixed wait guesses wrong.
     "effect/noFixedWaitInTests": "error",
     // The judged rules (packages/scripts/src/judged): a model decides each
-    // item its selector reads. `bun run lint` runs `lint:judged` first, which
-    // asks it about every item of the repo it holds no answer for and keeps
-    // the answers by content, then oxlint, which reports the kept ones
-    // wherever their text lives, at each rule's severity. Each entry's
+    // item its selector reads. `bun run lint:judged`, by hand, alone runs
+    // them: it asks about every item of the repo it holds no answer for and
+    // keeps the answers by content, then runs oxlint, which reports the kept
+    // ones wherever their text lives, at each rule's severity; in any other
+    // oxlint run they report nothing. Each entry's
     // options are the rule (rule.ts); a rule is `warn` until its labelled
     // corpus (judged/fixtures) shows the precision a gate needs, measured by
     // `bun run --cwd packages/scripts judged:measure --rule <id>`. Each
