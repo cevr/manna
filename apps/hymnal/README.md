@@ -77,14 +77,17 @@ list. The listed modules start them through `tools/ios-spawn.ts` alone: an
 array of texts, never shell text, each tool found once at load, and nothing
 once `PATH` has changed. What a step hands them must be of its shape
 (`tools/ios-shapes.ts`) or it throws before anything starts, and
-`appBuilt` builds this app alone.
+`appBuilt` builds this app alone. The words reader's program is built in
+`node_modules/.cache/ios-words`, outside the folders a step keeps files in.
 
 The guard holds a step to the drive against a slip, not against a step
 written to get round it. It does not see a function made from text through a
 property whose name is joined as it runs, or through a property's
 descriptor: reading the diff holds those two. The list of modules and
 commands is itself only text in a test: reading the diff holds what is added
-to it.
+to it. A module that changed `PATH` and was loaded before the tools would
+have its own programs found: the pilot's load order holds that, since it
+imports the tools before any step.
 
 A check read from films judges three, all of which must be right, and takes
 none again (`tools/ios-takes.ts`): the film cannot tell a recorder that

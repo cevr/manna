@@ -61,7 +61,7 @@ const starters = new Map<string, Starter>(
     },
     'ios-store.ts': {
       runs: "The app's store: sqlite3 over its key-value file, to set and read what the app keeps.",
-      commands: ['sqlite3 * *', 'sqlite3 -readonly * *'],
+      commands: ['sqlite3 -safe * *', 'sqlite3 -safe -readonly * *'],
     },
     'ios-sim.ts': {
       runs: "The simulator's settings: simctl to boot it, install the app, open the app's own links, and set text size, appearance and preferences.",

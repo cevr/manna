@@ -1,7 +1,10 @@
 /* oxlint-disable effect/noGlobals, effect/noAsyncFunction -- the simulator drive's text reader, a host boundary: it runs a Swift tool over a screenshot, as tools/ios-pilot.ts runs simctl. */
 
-import { fileIn, shots } from './ios-shapes';
+import { fileIn } from './ios-shapes';
 import { run } from './ios-spawn';
+
+/** Where the reader is built: the one place `tools/ios-spawn.ts` runs it from. */
+const readerPlace = new URL('../node_modules/.cache/ios-words', import.meta.url).pathname;
 
 /**
  * Vision's text recognition over a picture: each line found, its box in the
@@ -34,10 +37,11 @@ for o in request.results ?? [] {
 }
 `;
 
-/** The reader, built among the pilot's pictures: a picture's lines, one a row as `x y width height\ttext`. */
+/** The reader, built in its own place, outside the steps' folders: a picture's lines, one a row as `x y width height\ttext`. */
 export const wordReader = async () => {
-  const text = fileIn(`${shots}/words.swift`);
+  const text = `${readerPlace}/words.swift`;
+  const program = `${readerPlace}/words`;
   await Bun.write(text, source);
-  await run(['xcrun', 'swiftc', '-O', text, '-o', fileIn(`${shots}/words`)]);
-  return async (png: string) => (await run([`${shots}/words`, fileIn(png)])).stdout;
+  await run(['xcrun', 'swiftc', '-O', text, '-o', program]);
+  return async (png: string) => (await run([`${readerPlace}/words`, fileIn(png)])).stdout;
 };
