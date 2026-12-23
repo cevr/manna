@@ -9,11 +9,13 @@
  *   tapped again puts the limit's line back before its answer, and lands.
  * - A plant while an older one-verse passage could not be moved lands by
  *   its own key's write alone, as with no such passage.
+ * - With both limits reached, the lists' line is the one that stands.
  * - An answer `Full` for one limit is said while the other stands, until a
  *   tap of a shelf's head.
  *
  * It catches a failure swallowed by a limit's line, a failure that outlives
- * the next tap, a limit's line lost after one, and a plant that waits for
+ * the next tap, a limit's line lost after one, the single verses' line
+ * standing where the lists' should, and a plant that waits for
  * the move of another key's verses.
  */
 
@@ -108,6 +110,21 @@ describe('a plant the device refuses', () => {
         expect(await rig.until(() => rig.counts.added === 1)).toBe(true);
         expect(lineNow()).toBe('closed');
       }));
+});
+
+describe('the foot with both limits reached', () => {
+  it('shows the lists’ line on a shelf of verses and on a shelf of passages', () => {
+    const disk = new Map([
+      [KEY, storedText(THREE)],
+      [SINGLES, storedText(singlesOf(20))],
+    ]);
+    return onDevice(disk, SINGLES, 0, async (rig) => {
+      expect(await rig.tap(pick.shelf)).toBe(true);
+      expect(lineNow()).toBe(LIMIT_WORDS);
+      expect(await rig.tap(psalm.shelf)).toBe(true);
+      expect(lineNow()).toBe(LIMIT_WORDS);
+    });
+  });
 });
 
 describe('a plant answered Full', () => {
