@@ -4,7 +4,9 @@ import { describe, expect, test } from 'bun:test';
 
 import { bases } from './basis.ts';
 import { loadCharts, loadSources, type ChartSource, type Sources } from './corpus.ts';
+import { authorProblems, authorSigns } from './data/authors.ts';
 import { EDSON } from './data/cite.ts';
+import corpusAuthors from './data/corpus-authors.json' with { type: 'json' };
 import { unsaid } from './data/lives/said.ts';
 import { openingOrder, relationsOf } from './data/to-come/order.ts';
 import { orderWords } from './data/to-come/order-words.ts';
@@ -21,12 +23,19 @@ import corpusForms from './data/to-come/corpus-forms.json' with { type: 'json' }
 import {
   excludedBy,
   isSearchedBy,
+  ownFormsLeftOut,
   searchPhrases,
   searchTerms,
   wordsWith,
   type SearchTerm,
 } from './data/to-come/search.ts';
 import { footOf, signedPieces, type Signed } from './data/to-come/signed.ts';
+import {
+  isPerson,
+  namesReader,
+  strangerProblems,
+  unnamedProblems,
+} from './data/to-come/writers.ts';
 import {
   chartElements,
   periods,
@@ -861,6 +870,57 @@ const signatureProblems = (
   ];
 };
 
+const corpusRecord = {
+  books: new Map(Object.entries(corpusAuthors.books)),
+  signs: new Map(Object.entries(corpusAuthors.signs)),
+};
+
+describe('who the works are by', () => {
+  const problemsIn = (of: ReadonlyArray<Work>) =>
+    authorProblems(of, corpusRecord, authorSigns, signedPieces);
+
+  test('every work of the corpus is by the author its record of the book names, or one a signature or a paragraph of the corpus names', () => {
+    expect(problemsIn(works)).toEqual([]);
+  });
+
+  test('the one work the law cannot hold is the one that is no book of the corpus', () => {
+    expect(works.filter((work) => 'archive' in work).map((work) => work.id)).toEqual([
+      'keith-signs',
+    ]);
+  });
+
+  test('a work given to any other writer is caught, but for two volumes the corpus itself puts under one man', () => {
+    const people = [...new Set(works.map((work) => work.author).filter(isPerson))];
+    const taken = works
+      .filter((work) => !('archive' in work))
+      .flatMap((work) =>
+        people
+          .filter((author) => !work.author.includes(author.replace(/^.* /, '')))
+          .filter((author) => problemsIn([{ ...work, author }]).length === 0)
+          .map((author) => `${work.id}: ${author}`),
+      );
+    expect(taken.toSorted()).toEqual(['review-1863: James White', 'review-1900: A. T. Jones']);
+    const [mbsg] = works.filter((work) => work.id === 'mbsg');
+    expect(mbsg).toBeTruthy();
+    if (!mbsg) return;
+    expect(problemsIn([{ ...mbsg, author: 'Uriah Smith' }])).toEqual([
+      'mbsg: the corpus has Roswell Fenner Cottrell, not Uriah Smith',
+    ]);
+    expect(problemsIn([{ ...mbsg, author: 'Review and Herald' }])).toHaveLength(1);
+    expect(problemsIn([{ ...mbsg, author: 'editor' }])).toEqual(['mbsg: by no one']);
+    expect(authorProblems([mbsg], { ...corpusRecord, books: new Map() }, [], [])).toEqual([
+      'mbsg: no record of book 1015',
+    ]);
+  });
+
+  test('every sign is needed: it names an author of its work that the record of the book does not', () => {
+    const unsigned = authorProblems(works, corpusRecord, [], signedPieces);
+    expect(unsigned.map((each) => each.replace(/: .*, not /, ': ')).toSorted()).toEqual(
+      authorSigns.map((sign) => `${sign.work}: ${sign.author}`).toSorted(),
+    );
+  });
+});
+
 const linkable = new Set([...periods, ...witnesses, ...chartElements].map((record) => record.id));
 
 describe('the events to come after 1844', () => {
@@ -1070,6 +1130,96 @@ describe('the events to come after 1844', () => {
     );
   });
 
+  const readNames = namesReader([
+    ...new Set([
+      ...works.map((work) => work.author),
+      ...toCome.flatMap((event) => [
+        ...ownQuotes(event).map((quote) => quote.by),
+        ...event.bearings.map((bearing) => bearing.by),
+      ]),
+    ]),
+  ]);
+
+  test('a name in the note of a bearing or a difference is its writer’s, or the writer’s of a quotation it cites', () => {
+    expect(strangerProblems(toCome, works, readNames)).toEqual([]);
+  });
+
+  test('a note that gives a bearing’s words to any other writer is caught', () => {
+    const people = [...new Set(toCome.flatMap((event) => event.bearings.map(({ by }) => by)))];
+    const given = toCome.flatMap(({ differs: _differs, ...event }) =>
+      event.bearings.flatMap((bearing) =>
+        people
+          .filter((by) => by !== bearing.by)
+          .map((by) => {
+            const note = `${by}, in The Atonement: ${bearing.note}`;
+            return { by, event: { ...event, bearings: [{ ...bearing, note }] } };
+          }),
+      ),
+    );
+    expect(given.length).toBeGreaterThan(500);
+    expect(
+      given
+        .filter(({ event }) => strangerProblems([event], works, readNames).length === 0)
+        .map(({ by, event }) => `${event.id}: ${by}`),
+    ).toEqual([]);
+  });
+
+  test('“on Ellen White’s words” stands only where the work quoted names her in its title', () => {
+    const told = toCome.flatMap(({ differs: _differs, ...event }) =>
+      event.bearings
+        .filter((bearing) => bearing.note.includes('on Ellen White’s words'))
+        .map((bearing) => ({ ...event, bearings: [bearing] })),
+    );
+    expect(told.length).toBeGreaterThan(0);
+    const withNote = (was: string, now: string) =>
+      told.map((event) => ({
+        ...event,
+        bearings: event.bearings.map((bearing) => ({
+          ...bearing,
+          note: bearing.note.replace(was, now),
+        })),
+      }));
+    const problemsWith = (was: string, now: string) =>
+      strangerProblems(withNote(was, now), works, readNames);
+    expect(problemsWith('', '')).toEqual([]);
+    expect(problemsWith('on Ellen White’s', 'on Haskell’s')).toHaveLength(told.length);
+    expect(problemsWith('Smith, on Ellen White’s', 'Ellen White, on the')).toHaveLength(
+      told.length,
+    );
+  });
+
+  test('every writer on a side of a difference stands in its note, or the note names no one', () => {
+    expect(unnamedProblems(toCome, readNames)).toEqual([]);
+  });
+
+  test('a writer taken out of the note on a difference, or one on no side put in, is caught', () => {
+    const differences = toCome.flatMap((event) =>
+      (event.differs ?? []).map((difference) => ({ event, difference })),
+    );
+    expect(differences.length).toBeGreaterThan(5);
+    for (const { event, difference } of differences) {
+      const pair = `${event.id}, ${difference.event}`;
+      const noted = (note: string) => [
+        { ...event, bearings: [], differs: [{ ...difference, note }] },
+      ];
+      const sides = [...new Set(difference.sides.map((side) => side.quote.by))];
+      for (const by of sides.filter(() => sides.length > 1)) {
+        const [first = '', family = ''] = [/^\S+/, /\S+$/].map((part) => part.exec(by)?.[0]);
+        const named = [by, `${first} ${family}`, family].find((name) =>
+          difference.note.includes(name),
+        );
+        expect(named).toBeTruthy();
+        expect(
+          unnamedProblems(noted(difference.note.replaceAll(named ?? by, 'he')), readNames),
+        ).toEqual([`${pair}: ${by} is on a side and not in the note`]);
+      }
+      expect(unnamedProblems(noted('They differ.'), readNames)).toEqual([]);
+      expect(
+        strangerProblems(noted(`${difference.note} Litch has neither.`), works, readNames),
+      ).toEqual([`${pair}: Litch is on no side`]);
+    }
+  });
+
   test('no quotation is cut so that the “which” its order is read from hangs on other words than its writer’s', () => {
     expect(cutProblems(toCome, pulled)).toEqual([]);
   });
@@ -1138,8 +1288,56 @@ describe('the events to come after 1844', () => {
     expect(passagesNaming(only, saying, pair, 'loud-cry')).toEqual(['S144 4.2']);
   });
 
-  const formsOf = (term: SearchTerm): ReadonlyArray<string> =>
-    Object.keys(new Map(Object.entries(corpusForms)).get(term.stem) ?? {});
+  const corpusOf = new Map(
+    Object.entries(corpusForms).map(([stem, { searched, leftOut }]) => [
+      stem,
+      { searched: Object.keys(searched), leftOut: Object.keys(leftOut) },
+    ]),
+  );
+  const formsOf = (term: SearchTerm): ReadonlyArray<string> => {
+    const { searched, leftOut } = corpusOf.get(term.stem) ?? { searched: [], leftOut: [] };
+    return [...searched, ...leftOut];
+  };
+
+  /** The words a term leaves out that the count of the corpus has as searched, or the other way about, and the forms of its own word it leaves out. */
+  const leftOutProblems = (term: SearchTerm): ReadonlyArray<string> => {
+    const counted = new Set(corpusOf.get(term.stem)?.leftOut);
+    const out = new Set(excludedBy(term));
+    return [
+      ...[...out.symmetricDifference(counted)].map(
+        (word) => `${term.stem}: ${word} is not as the corpus was searched`,
+      ),
+      ...ownFormsLeftOut(term, formsOf(term)).map(
+        (word) => `${term.stem}: ${word} is a form of it`,
+      ),
+    ];
+  };
+
+  test('every word left out of the search is one the count of the whole corpus left out, and no form of the word searched for', () => {
+    expect(searchTerms.flatMap(leftOutProblems)).toEqual([]);
+  });
+
+  test('any searched word of the corpus left out by name is caught, whatever paragraph holds it', () => {
+    const without = (term: SearchTerm, word: string): SearchTerm => ({
+      ...term,
+      excluded: [...term.excluded, { reason: 'A name.', words: [word] }],
+    });
+    const searched = searchTerms.flatMap((term) =>
+      (corpusOf.get(term.stem)?.searched ?? []).map((word) => ({ term, word })),
+    );
+    expect(searched.length).toBeGreaterThan(200);
+    expect(
+      searched.filter(({ term, word }) => leftOutProblems(without(term, word)).length === 0),
+    ).toEqual([]);
+    const forms = searched
+      .filter(({ term, word }) =>
+        ownFormsLeftOut(without(term, word), formsOf(term)).includes(word),
+      )
+      .map(({ word }) => word);
+    expect(forms).toEqual(
+      expect.arrayContaining(['sealeth', 'probationers', 'stationer', 'ceaseth', 'stepped']),
+    );
+  });
 
   test('every word of the searched works that begins with a stem is searched, or left out by name', () => {
     expect(searchTerms.map((term) => term.stem).toSorted()).toEqual(

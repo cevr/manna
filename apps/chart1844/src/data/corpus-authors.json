@@ -1,0 +1,381 @@
+{
+  "books": {
+    "28": {
+      "author": "Ellen Gould White",
+      "title": "Early Writings"
+    },
+    "84": {
+      "author": "Ellen Gould White",
+      "title": "Patriarchs and Prophets"
+    },
+    "98": {
+      "author": "Ellen Gould White",
+      "title": "Selected Messages Book 1"
+    },
+    "113": {
+      "author": "Ellen Gould White",
+      "title": "Testimonies for the Church, vol. 5"
+    },
+    "118": {
+      "author": "Ellen Gould White",
+      "title": "Testimonies for the Church, vol. 6"
+    },
+    "133": {
+      "author": "Ellen Gould White",
+      "title": "The Great Controversy (1888 ed.)"
+    },
+    "517": {
+      "author": "Ellen Gould White",
+      "title": "The Present Truth"
+    },
+    "820": {
+      "author": "Ellen Gould White",
+      "title": "The Signs of the Times"
+    },
+    "821": {
+      "author": "Ellen Gould White",
+      "title": "The Review and Herald"
+    },
+    "957": {
+      "author": "Joseph Bates",
+      "title": "A Seal of the Living God"
+    },
+    "958": {
+      "author": "Josiah Litch",
+      "title": "An Address to the Public, and Especially the Clergy"
+    },
+    "959": {
+      "author": "Sylvester Bliss",
+      "title": "Analysis of Sacred Chronology"
+    },
+    "973": {
+      "author": "Joseph Bates",
+      "title": "[Bates’ Pamphlet #2] Second Advent Way Marks and High Heaps"
+    },
+    "974": {
+      "author": "Joseph Bates",
+      "title": "[Bates’ Pamphlet #3] An Explanation of the Typical and Anti-typical Sanctuary by the Scriptures"
+    },
+    "1002": {
+      "author": "Alonzo Trevier Jones",
+      "title": "General Conference Daily Bulletin, vol. 5"
+    },
+    "1009": {
+      "author": "Sylvester Bliss",
+      "title": "Memoirs of William Miller"
+    },
+    "1015": {
+      "author": "Roswell Fenner Cottrell",
+      "title": "Mark of the Beast, And Seal of The Living God"
+    },
+    "1024": {
+      "author": "Daniel T. Bourdeau",
+      "title": "Sanctification"
+    },
+    "1029": {
+      "author": "Josiah Litch",
+      "title": "Prophetic Expositions, vol. 1"
+    },
+    "1030": {
+      "author": "Josiah Litch",
+      "title": "Prophetic Expositions, vol. 2"
+    },
+    "1065": {
+      "author": "Alonzo Trevier Jones",
+      "title": "The Advent Review and Sabbath Herald, vol. 77"
+    },
+    "1086": {
+      "author": "Joseph Bates",
+      "title": "The Autobiography of Elder Joseph Bates"
+    },
+    "1092": {
+      "author": "Alonzo Trevier Jones",
+      "title": "The Bible Echo, vol. 13"
+    },
+    "1127": {
+      "author": "Stephen Nelson Haskell",
+      "title": "The Cross and its Shadow"
+    },
+    "1134": {
+      "author": "Alonzo Trevier Jones",
+      "title": "The Home Missionary, vol. 5"
+    },
+    "1140": {
+      "author": "John Norton Loughborough",
+      "title": "The Great Second Advent Movement: Its Rise and Progress"
+    },
+    "1149": {
+      "author": "John Nevins Andrews",
+      "title": "The Judgment. Its Events and Their Order"
+    },
+    "1194": {
+      "author": "Josiah Litch",
+      "title": "The Probability of the Second Coming of Christ About A.D. 1843"
+    },
+    "1200": {
+      "author": "John Nevins Andrews",
+      "title": "The Sanctuary and Twenty-three Hundred Days"
+    },
+    "1203": {
+      "author": "Apollos Hale",
+      "title": "The Second Advent Manual"
+    },
+    "1236": {
+      "author": "Stephen Nelson Haskell",
+      "title": "The Story of Daniel the Prophet"
+    },
+    "1237": {
+      "author": "Stephen Nelson Haskell",
+      "title": "The Story of the Seer of Patmos"
+    },
+    "1265": {
+      "author": "William Miller",
+      "title": "A Lecture on the Typical Sabbaths and Great Jubilee"
+    },
+    "1282": {
+      "author": "Uriah Smith",
+      "title": "A Study of the 144,000"
+    },
+    "1296": {
+      "author": "William Miller",
+      "title": "Evidences from Scripture and History of the Second Coming of Christ About the Year A. D. 1843, and of His Personal Reign of 1000 Years"
+    },
+    "1317": {
+      "author": "Uriah Smith",
+      "title": "Looking Unto Jesus"
+    },
+    "1320": {
+      "author": "William Miller",
+      "title": "Miller’s Works, vol. 1. Views of the Prophecies and Prophetic Chronology"
+    },
+    "1321": {
+      "author": "William Miller",
+      "title": "Miller’s Works, vol. 2. Evidence from Scripture and History of the Second Coming of Christ about the Year"
+    },
+    "1325": {
+      "author": "Uriah Smith",
+      "title": "Parable of the Ten Virgins"
+    },
+    "1331": {
+      "author": "John Norton Loughborough",
+      "title": "Questions on the Sealing Message"
+    },
+    "1343": {
+      "author": "Uriah Smith",
+      "title": "The 2300 Days and the Sanctuary"
+    },
+    "1381": {
+      "author": "Uriah Smith",
+      "title": "The Biblical Institute"
+    },
+    "1408": {
+      "author": "Uriah Smith",
+      "title": "The Sanctuary and the Twenty-three Hundred Days of Daniel 8:14"
+    },
+    "1420": {
+      "author": "Uriah Smith",
+      "title": "The Visions of Mrs. E.G. White"
+    },
+    "1427": {
+      "author": "William Miller",
+      "title": "William Miller’s Apology and Defence, August 1"
+    },
+    "1437": {
+      "author": "James Springer White",
+      "title": "A Brief Exposition of the Angels of Revelation XIV"
+    },
+    "1462": {
+      "author": "James Springer White",
+      "title": "Life Incidents"
+    },
+    "1463": {
+      "author": "James Springer White",
+      "title": "Life Sketches"
+    },
+    "1476": {
+      "author": "Joseph Harvey Waggoner",
+      "title": "Refutation of the Doctrine Called The Age to Come"
+    },
+    "1485": {
+      "author": "Joseph Harvey Waggoner",
+      "title": "The Atonement"
+    },
+    "1540": {
+      "author": "Ellet Joseph Waggoner",
+      "title": "The Signs of the Times, vol. 13"
+    },
+    "1560": {
+      "author": "James Springer White",
+      "title": "The Sounding of the Seven Trumpets of Revelation 8 and 9"
+    },
+    "1564": {
+      "author": "James Springer White",
+      "title": "The Third Angel’s Message"
+    },
+    "1582": {
+      "author": "LeRoy Edwin Froom",
+      "title": "The Prophetic Faith of Our Fathers, vol. 3"
+    },
+    "1615": {
+      "author": "John Nevins Andrews",
+      "title": "The Three Angels of Revelation 14:6-12"
+    },
+    "1635": {
+      "author": "The True Midnight Cry, vol. 1, no. E",
+      "title": "The True Midnight Cry, vol. 1, no. 1"
+    },
+    "1637": {
+      "author": "The Jubilee Standard",
+      "title": "The Jubilee Standard, vol. 1"
+    },
+    "1640": {
+      "author": "Advent Review",
+      "title": "The Advent Review, vol. 1"
+    },
+    "1641": {
+      "author": "The Advent Review and Sabbath Herald",
+      "title": "The Advent Review, and Sabbath Herald, vol. 7"
+    },
+    "1642": {
+      "author": "The Advent Review and Sabbath Herald",
+      "title": "The Advent Review, and Sabbath Herald, vol. 6"
+    },
+    "1643": {
+      "author": "The Advent Review and Sabbath Herald",
+      "title": "The Advent Review, and Sabbath Herald, vol. 5"
+    },
+    "1644": {
+      "author": "The Advent Review and Sabbath Herald",
+      "title": "The Advent Review, and Sabbath Herald, vol. 4"
+    },
+    "1645": {
+      "author": "The Advent Review and Sabbath Herald",
+      "title": "The Advent Review, and Sabbath Herald, vol. 3"
+    },
+    "1646": {
+      "author": "The Advent Review and Sabbath Herald",
+      "title": "The Advent Review, and Sabbath Herald, vol. 2"
+    },
+    "1648": {
+      "author": "Signs of the Times [J.V. Himes]",
+      "title": "The Advent Herald, and Signs of the Times Reporter [Himes], vol. 8"
+    },
+    "1652": {
+      "author": "Signs of the Times [J.V. Himes]",
+      "title": "The Advent Herald, and Signs of the Times Reporter [Himes], vol. 7"
+    },
+    "1653": {
+      "author": "Signs of the Times [J.V. Himes]",
+      "title": "Signs of the Times [Himes], vol. 1"
+    },
+    "1654": {
+      "author": "Signs of the Times [J.V. Himes]",
+      "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 6"
+    },
+    "1655": {
+      "author": "Signs of the Times [J.V. Himes]",
+      "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 5"
+    },
+    "1657": {
+      "author": "Signs of the Times [J.V. Himes]",
+      "title": "Signs of the Times and Expositor of Prophecy [Himes], vol. 3"
+    },
+    "1659": {
+      "author": "Second Advent Review, and Sabbath Herald",
+      "title": "Second Advent Review, and Sabbath Herald, vol. 1"
+    },
+    "1673": {
+      "author": "General Conference of SDA",
+      "title": "General Conference Bulletin, vol. 1"
+    },
+    "1675": {
+      "author": "Uriah Smith",
+      "title": "Advent Review, and Sabbath Herald, vol. 8"
+    },
+    "1676": {
+      "author": "Advent Review, and Sabbath Herald",
+      "title": "Advent Review, and Sabbath Herald, vol. 27"
+    },
+    "1678": {
+      "author": "Advent Review, and Sabbath Herald",
+      "title": "Advent Review, and Sabbath Herald, vol. 25"
+    },
+    "1680": {
+      "author": "Advent Review, and Sabbath Herald",
+      "title": "Advent Review, and Sabbath Herald, vol. 23"
+    },
+    "1681": {
+      "author": "James Springer White",
+      "title": "Advent Review, and Sabbath Herald, vol. 22"
+    },
+    "1682": {
+      "author": "James Springer White",
+      "title": "Advent Review, and Sabbath Herald, vol. 21"
+    },
+    "1683": {
+      "author": "James Springer White",
+      "title": "Advent Review, and Sabbath Herald, vol. 20"
+    },
+    "1687": {
+      "author": "James Springer White",
+      "title": "Advent Review, and Sabbath Herald, vol. 16"
+    },
+    "1689": {
+      "author": "Uriah Smith",
+      "title": "Advent Review, and Sabbath Herald, vol. 14"
+    },
+    "1691": {
+      "author": "Uriah Smith",
+      "title": "Advent Review, and Sabbath Herald, vol. 12"
+    },
+    "1693": {
+      "author": "Uriah Smith",
+      "title": "Advent Review, and Sabbath Herald, vol. 10"
+    },
+    "1998": {
+      "author": "James Springer White",
+      "title": "A Word to the “Little Flock”"
+    },
+    "12861": {
+      "author": "Uriah Smith",
+      "title": "Daniel and The Revelation"
+    },
+    "13961": {
+      "author": "Ellen Gould White",
+      "title": "Letters and Manuscripts — Volume 1 (1844 - 1868)"
+    },
+    "14055": {
+      "author": "Ellen Gould White",
+      "title": "Letters and Manuscripts — Volume 5 (1887-1888)"
+    },
+    "14056": {
+      "author": "Ellen Gould White",
+      "title": "Letters and Manuscripts — Volume 6 (1889-1890)"
+    },
+    "14065": {
+      "author": "Ellen Gould White",
+      "title": "Letters and Manuscripts — Volume 15 (1900)"
+    },
+    "14067": {
+      "author": "Ellen Gould White",
+      "title": "Letters and Manuscripts — Volume 17 (1902)"
+    },
+    "14072": {
+      "author": "Ellen Gould White",
+      "title": "Letters and Manuscripts — Volume 22 (1907)"
+    }
+  },
+  "signs": {
+    "1086.1220": "On the 22nd of August, S.S.Snow issued a paper called the “Midnight Cry,” setting forth all the points in the types, with the calculations showing that the definite time for the ending of the vision of 2300 days would be on the tenth day of the seventh month, 1844. Following this, at a camp-meeting in Pawtucket, R.I., Elder J.V. Himes, and several of the leading Advent ministers, pressed their objections respecting the genuineness of the midnight cry. But before the meeting closed they were returning to their stations, and a few days after, the “Advent Herald” was heralding their confessions, and how all their objections were removed, and their faith in the cry steadfast and unwavering.",
+    "1998.8": "While this pamphlet, issued in May, 1847, contains statements signed by three early workers, James White, Ellen G. White, and Joseph Bates, it is primarily a James White publication devoted to the setting forth of his views of unfulfilled prophecy. At that time there were probably not more than one hundred Sabbath-keeping Adventists in the United States. As a youthful minister of twenty-five, he worked almost alone in setting forth the views he had, up to that time, formulated. This was nearly a year before the first of the five Sabbath conferences convened, at which time those whom we today revere as our spiritual forefathers met together and with open minds and hearts searched the Word of God to better understand its truths.",
+    "1659.578": "The “Review and Herald” will be published occasionally in our absence. All communications relating to the paper, should be directed to James White, Paris, Me. Letters requiring an immediate answer, may be directed to Waterbury, Vt., JAMES WHITE.",
+    "1645.12": "All communications, orders, and remittances, should be addressed to JAMES WHITE, Editor of the Review and Herald, Rochester, N.Y. (post-paid.)",
+    "1642.12": "IS PUBLISHED WEEKLY\n At South St. Paul -st., Stone’s Block.\n TERMS.-One Dollar a Year, in Advance.\n J. N. ANDREWS, R. F. COTTRELL, URIAH SMITH,\n Publishing Committee.\n JAMES WHITE, Editor.",
+    "1644.292": "IS PUBLISHED SEMI-MONTHLY\n At South St. Paul Street, Stone’s Block, No. 21, Third Floor.\n JOSEPH BATES, J. N. ANDREWS, JOSEPH BAKER,\n Publishing Committee.\n JAMES WHITE, Editor.",
+    "1643.354": "JOSEPH BATES, J. N. ANDREWS, JOSEPH BAKER,\r\n Publishing Committee\r\n JAMES WHITE, Editor",
+    "1680.125": "“Sanctify them through thy truth: thy word is truth.”\n BATTLE CREEK, MICH., THIRD-DAY, DECEMBER 1, 1863\n JAMES WHITE, EDITOR.",
+    "1640.756": "O, do not suffer your minds to be diverted from the present truth, by the enemy. On your speedy decision and action, with respect to the present truth, hangs your eternal destiny, for weal or woe. Oh! may God help you to make your calling and election sure, by securing the seal of the living God, before the last notes of the sealing angel shall die away, and the doleful echo come back, ‘HE THAT IS FILTHY LET HIM BE FILTHY STILL.’ HIRAM EDSON. Port Gibson, N. Y. Sept. 1850.",
+    "1637.251": "By S. S. Snow and B. Matthias, Editors.",
+    "1687.13": "is published weekly, at One Dollar a Volume of 26 Nos. in advance.\n J. P. KELLOGG, CYRENIUS SMITH AND D. R. PALMER,\n Publishing Committee.\n Uriah Smith, Resident Editor. J. N. Andrews, James White, J. H. Waggoner, R. F. Cottrell, and Stephen Pierce, Corresponding Editors.\n Address REVIEW AND HERALD Battle Creek, Mich."
+  }
+}
