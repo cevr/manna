@@ -65,6 +65,7 @@ import {
 import { outsideAlphabet } from './alphabet.ts';
 import { cropOf, linesOfTsv } from './crop.ts';
 import { pageFindings } from './page-check.ts';
+import { clearOldCopy } from './scratch-copy.ts';
 import type { PlacedLine } from './turns.ts';
 import { citationPoint, readStored, type ReadingsOf } from './cite-check.ts';
 import { numberPages } from './layout.ts';
@@ -138,19 +139,10 @@ const run = (command: string, args: readonly string[], env: Record<string, strin
   );
 
 /** A copy of `from` at `to` (a clone where the file system makes one), with
- *  its write-ahead log; the original is only read. Refused, before anything is
- *  deleted, when both are one file, since the old copy is deleted first. */
+ *  its write-ahead log; the original is only read. */
 const copyDatabase = Effect.fn('br1889.copyDatabase')(function* (from: string, to: string) {
   const fs = yield* FileSystem.FileSystem;
-  const real = (path: string) => fs.realPath(path).pipe(Effect.option);
-  const given = yield* real(from);
-  const old = yield* real(to);
-  if (Option.isSome(given) && Option.isSome(old) && given.value === old.value)
-    return yield* SourceError.make({
-      message: `${from} is the check's own scratch copy, which it deletes and copies anew: give it another database`,
-    });
-  for (const suffix of ['', '-wal', '-shm'])
-    yield* fs.remove(`${to}${suffix}`, { force: true }).pipe(Effect.orDie);
+  yield* clearOldCopy(from, to);
   for (const suffix of ['', '-wal']) {
     if (!(yield* fs.exists(`${from}${suffix}`).pipe(Effect.orElseSucceed(() => false)))) continue;
     yield* run('cp', ['-c', `${from}${suffix}`, `${to}${suffix}`]).pipe(
