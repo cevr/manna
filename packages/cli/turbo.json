@@ -3,7 +3,11 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      "dependsOn": ["$TURBO_EXTENDS$", "@manna/scripts#build:webster"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json", ".env"]
+    },
+    "test:slow": {
+      "dependsOn": ["$TURBO_EXTENDS$", "@manna/scripts#build:webster"]
     }
   }
 }

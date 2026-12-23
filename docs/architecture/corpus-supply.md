@@ -16,9 +16,12 @@ and SHA-256, and emits ignored `packages/core/data/webster.db` and
 `.bible` directory. Compilation uses a fresh sibling, validates SQLite/FTS,
 closes the connection and atomically replaces the selected database. The
 adjacent manifest holds size and digest; no self-hash is stored in the database.
-The manifest names the basename, not a build machine's absolute path. Run
-`bun run build:webster` once in each checkout before Webster's slow tests or the
-repository slow suite; tests never fetch or silently build the corpus.
+The manifest names the basename, not a build machine's absolute path. Under
+turbo, the core and CLI `test:slow` tasks and the CLI `build` depend on
+`@manna/scripts#build:webster`, which turbo caches on the compiler, core's
+Webster modules and the pinned source, so a fresh checkout builds the corpus
+first. Run `bun run build:webster` before running a Webster slow test with a
+bare `bun test`; tests never fetch or silently build the corpus.
 
 The snapshot retains all 62,391 records and 62,388 normalized keys, including
 two `anticonstitutional` and three `counter-revolution` rows. Each entry keeps
