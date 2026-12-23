@@ -182,6 +182,7 @@ export const differences: ReadonlyArray<Difference> = [
       '457-8',
       '458-7',
       '7th month of the Jewish year',
+      'deduct',
     ],
     of: [
       {
@@ -283,7 +284,7 @@ export const differences: ReadonlyArray<Difference> = [
         'tsam',
         'TSAM 56.3',
         'Apollos Hale',
-        'and we have 457 for the year B. C. when the 70 week must have begun. That year is the remarkable seventh year of Artaxerxes,',
+        'From 490 deduct 33 and we have 457 for the year B. C. when the 70 week must have begun. That year is the remarkable seventh year of Artaxerxes,',
       ),
       cite(
         'signs-1843-winter',

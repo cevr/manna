@@ -191,7 +191,7 @@ export const himself: ReadonlyArray<Himself> = [
   {
     claim: 'hale-seventh-457',
     to: 'seventh-year-autumn-457-or-458',
-    says: 'and we have 457 for the year B. C. when the 70 week must have begun. That year is the remarkable seventh year of Artaxerxes,',
+    says: 'From 490 deduct 33 and we have 457 for the year B. C. when the 70 week must have begun. That year is the remarkable seventh year of Artaxerxes,',
     why: 'What is according to another is the ram, by his will; the count is Hale’s own.',
   },
   {

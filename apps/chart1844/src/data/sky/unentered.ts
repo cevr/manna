@@ -129,8 +129,8 @@ export const unentered: ReadonlyArray<Unentered> = [
     work: 'tsam',
     ref: 'TSAM 56.3',
     to: ['seventh-year-autumn-457-or-458'],
-    besides: ['490', '457 b. c'],
-    why: 'The figures left are the 490 of the seventy weeks, and 457 B. C. in the line before, the same year by the same count.',
+    besides: ['457 b. c'],
+    why: 'The figure left is 457 B. C. in the lines before the sum, the same year by the same count.',
   },
   {
     work: 'dar',
